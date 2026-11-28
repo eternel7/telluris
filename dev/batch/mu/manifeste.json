@@ -6,7 +6,8 @@
 		"batches/861i6n7nl5gus6ul4s1orz2w71lvbxe8m3sl",
 		"batches/pgn0kvfjaju41dyhzn3t7l4lsdcncaegt94l",
 		"batches/rifs0qga94zaywv6v0kzohvfd6knsqvp7fl8",
-		"batches/q8s3w0knlx7nhfh4apyhphmdysrdg5188hil"
+		"batches/q8s3w0knlx7nhfh4apyhphmdysrdg5188hil",
+		"batches/rn4xch4hx29g38vnlc4puyaj773xmemoo1vt"
 	],
 	"images": {
 		"jardiniere_nain_f_marche_du_dome01": "jardiniere_nain_f_marche_du_dome01.webp",
@@ -29,7 +30,9 @@
 		"jardiniere_hobbit_f_jardins_de_mu01": "jardiniere_hobbit_f_jardins_de_mu01.webp",
 		"temple_de_tangaroa_de_mu01": "temple_de_tangaroa_de_mu01.webp",
 		"siege_d_enmebulugga_de_mu01": "siege_d_enmebulugga_de_mu01.webp",
-		"baku_transparent": "baku_transparent.webp"
+		"baku_transparent": "baku_transparent.webp",
+		"boucher_ogre_m_boucherie_des_failles01": "boucher_ogre_m_boucherie_des_failles01.webp",
+		"boucherie_des_failles_de_mu01": "boucherie_des_failles_de_mu01.webp"
 	},
 	"echecs": []
 }

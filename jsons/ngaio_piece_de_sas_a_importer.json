@@ -1,0 +1,149 @@
+[
+ {
+  "_id": "pnj:ngaio_jardiniere",
+  "type": "pnj",
+  "nom": "Ngaio",
+  "race": "hobbit",
+  "portrait": "jardiniere_hobbit_f_jardins_de_mu01.webp",
+  "description": "Jardinière de la lisière, à Mu.",
+  "dialogue": {
+   "noeud_depart": "accueil",
+   "noeuds": {
+    "accueil": {
+     "texte": "Une hobbit agenouillée entre deux rangs de fougères d'eau, les mains dans une terre noire et humide. Au-dessus d'elle, la paroi de la bulle laisse passer une lumière verte et lente.",
+     "choix": [
+      {
+       "id": "jardins",
+       "label": "« Que cultivez-vous ici ? »",
+       "next": "jardins"
+      },
+      {
+       "id": "equipe",
+       "label": "« L'équipe de Tama ? »",
+       "next": "equipe",
+       "condition": {
+        "quete_active": {
+         "id": "quete:service_qui_ne_peut_attendre"
+        },
+        "passages": {
+         "lieu": "lieu:sas_des_jardiniers",
+         "max": 0
+        }
+       }
+      },
+      {
+       "id": "tama",
+       "label": "« Tama est avec moi. »",
+       "next": "tama",
+       "condition": {
+        "quete_active": {
+         "id": "quete:service_qui_ne_peut_attendre"
+        },
+        "passages": {
+         "lieu": "lieu:sas_des_jardiniers",
+         "min": 1
+        }
+       }
+      },
+      {
+       "id": "venir",
+       "label": "Aller vers le sas, le long de la faille.",
+       "condition": {
+        "acces_ouvrable": true
+       },
+       "action": {
+        "service": "acces",
+        "op": "passer"
+       }
+      },
+      {
+       "id": "apres",
+       "label": "« Les jardins ? »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:service_qui_ne_peut_attendre"
+        }
+       }
+      },
+      {
+       "id": "fin",
+       "label": "(La laisser travailler.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "jardins": {
+     "texte": "« Ce qui pousse sans soleil. Les algues, les fougères d'eau, les racines blanches. » Elle essuie ses mains. « La moitié de ce qu'on mange à Mu vient d'ici. Personne ne le sait, et c'est bien comme ça. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "equipe": {
+     "texte": "« Ils sont au sas, au bout de la faille. Ils ont frappé toute la nuit pour qu'on les entende, et ce sont les murènes qui ont entendu. » Elle baisse la voix. « Deux. Elles gardent la faille, maintenant. Elles sortent de l'eau, vous savez : elles rampent sur la roche mouillée aussi vite qu'on y court. Et le sas est coincé : il faudra une pièce neuve pour le rouvrir. Les techniciens n'en prêtent pas sans papier. Kahu Rehua en vend, au marché du Dôme. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "lisiere_ouverte": {
+     "texte": "Le sol devient pierre, puis eau. Dans la faille, deux têtes marbrées se tournent vers vous ensemble, lentement. Puis les corps suivent, et glissent hors de l'eau sur la roche luisante.",
+     "choix": [
+      {
+       "id": "arme",
+       "label": "Tirer votre arme.",
+       "next": "fin"
+      }
+     ]
+    },
+    "lisiere_close": {
+     "texte": "« Plus rien ne bouge dans la faille. Le sas est par là. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "apres": {
+     "texte": "« On travaille en silence, maintenant. Tama le premier. » Elle sourit à peine. « Il dit que vous ne regardiez pas la faille, en sortant. Vous regardiez la paroi. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "tama": {
+     "texte": "Ngaio se relève d'un bond, de la terre jusqu'aux coudes. Elle regarde Tama, puis la faille derrière vous, puis encore Tama. « Tu as les mains en sang. » Il cache ses poings, gêné : « On a frappé longtemps. » Elle se tourne vers vous. « Ramenez-le au fare des Marées. Moana compte les heures, et elle compte mal quand elle a peur. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    }
+   }
+  },
+  "vocation": "forestier",
+  "services": {
+   "acces": {
+    "lieu": "lieu:lisiere_des_jardins",
+    "noeuds": {
+     "ouvre": "lisiere_ouverte",
+     "refus": "lisiere_close"
+    }
+   }
+  }
+ }
+]

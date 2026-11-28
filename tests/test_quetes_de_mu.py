@@ -14,6 +14,7 @@ import pytest
 
 from models import character_stats
 from utils import acces, lint_dialogues, marche, pnj
+from tests.vue_generee import VueGeneree
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -37,7 +38,7 @@ RANGS = {"espece:naga": "D", "espece:murene_geante": "D", "espece:echidna": "B"}
 if _DUMPS:
 	with open(_DUMPS[-1], encoding="utf-8") as _f:
 		BASE = {d["_id"]: d for d in json.load(_f)["docs"]}
-	DOCS = {d["_id"]: d for d in G.generer(BASE, lambda docs: RANGS)}
+	DOCS = VueGeneree(BASE, G.generer(BASE, lambda docs: RANGS))
 
 # (donneur, quête, objet, quête prérequise) — un apport par donneur.
 APPORTS = [

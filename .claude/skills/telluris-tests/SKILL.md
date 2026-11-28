@@ -24,6 +24,12 @@ Annoncer le nombre de tests passés avant de clore (CLAUDE.md §14).
 - Hasard **injecté** (`rand_fn`/`des_fn`), jamais `random` direct ; une fixture de compagnon porte `caracteristiques_current`.
 
 
+### Tester un générateur `dev/gen_*.py` lancé contre le dump
+- ⚠️ Un générateur n'émet que le **DELTA** : un doc déjà au dump à l'identique (espèce, butin, lieu…) n'est pas ressorti. Après l'import du fichier puis un nouvel export, il quitte la sortie, et un test qui le lisait casse en `KeyError` alors que rien n'a changé (pris le 28/11 : Mu, Hekla, `item:naga`, `espece:malebranche`).
+- **Toujours** `DOCS = VueGeneree(BASE, G.generer(BASE, …))` (`tests/vue_generee.py`), jamais `{d["_id"]: d for d in G.generer(…)}`. Lecture (`DOCS[k]`, `.get`) : la sortie prime, le dump en repli. Appartenance (`in`, itération, `==`) : la sortie seule, donc « le générateur émet-il ce doc ? » et le contrôle d'idempotence gardent leur sens.
+- Un contrôle « aucune autre source de X » qui cherche l'id dans le texte des docs ne compte pas une recette qui **consomme** X (`matieres_premieres`) : seule celle qui le **produit** (`objet_final`) en est une source (`test_le_cristal_jaune_ne_vient_que_des_coffres_de_donjon`).
+
+
 ### `dev/check_js.js` — syntaxe
 - Neutralise les expressions Jinja en **`(0)`**, pas `0` : `{{ liste | tojson }}.forEach(...)` deviendrait `0.forEach(...)`, faux positif garanti.
 - Contrôle aussi **`templates/scripts/*.js`**, fichier entier = un bloc : les `<script src=…>` n'ont pas de corps dans la page, ces fichiers n'étaient couverts par rien.

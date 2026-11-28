@@ -651,7 +651,12 @@ def quete_service(par_id):
 			"Une hobbit agenouillée entre deux rangs de fougères d'eau, les mains dans une terre noire et "
 			"humide. Au-dessus d'elle, la paroi de la bulle laisse passer une lumière verte et lente.",
 			choix("jardins", "« Que cultivez-vous ici ? »", "jardins"),
-			choix("equipe", "« L'équipe de Tama ? »", "equipe", condition=pendant(Q_SERVICE)),
+			# Tama rejoint le groupe à la PREMIÈRE entrée dans le sas (rendez-vous de l'escorte), et le
+			# sas ne s'ouvre que pendant la quête : un passage au sas = Tama est avec le joueur.
+			choix("equipe", "« L'équipe de Tama ? »", "equipe",
+				  condition={**pendant(Q_SERVICE), "passages": {"lieu": SAS, "max": 0}}),
+			choix("tama", "« Tama est avec moi. »", "tama",
+				  condition={**pendant(Q_SERVICE), "passages": {"lieu": SAS, "min": 1}}),
 			choix("venir", "Aller vers le sas, le long de la faille.", condition={"acces_ouvrable": True},
 				  action={"service": "acces", "op": "passer"}),
 			choix("apres", "« Les jardins ? »", "apres", condition=apres(Q_SERVICE)),
@@ -665,7 +670,14 @@ def quete_service(par_id):
 			"« Ils sont au sas, au bout de la faille. Ils ont frappé toute la nuit pour qu'on les entende, "
 			"et ce sont les murènes qui ont entendu. » Elle baisse la voix. « Deux. Elles gardent la faille, "
 			"maintenant. Elles sortent de l'eau, vous savez : elles rampent sur la roche mouillée aussi vite "
-			"qu'on y court. Et le sas est coincé : il faudra une pièce neuve pour le rouvrir. »",
+			"qu'on y court. Et le sas est coincé : il faudra une pièce neuve pour le rouvrir. Les "
+			"techniciens n'en prêtent pas sans papier. Kahu Rehua en vend, au marché du Dôme. »",
+			choix("ok", "Revenir.", "accueil")),
+		"tama": noeud(
+			"Ngaio se relève d'un bond, de la terre jusqu'aux coudes. Elle regarde Tama, puis la faille "
+			"derrière vous, puis encore Tama. « Tu as les mains en sang. » Il cache ses poings, gêné : "
+			"« On a frappé longtemps. » Elle se tourne vers vous. « Ramenez-le au fare des Marées. Moana "
+			"compte les heures, et elle compte mal quand elle a peur. »",
 			choix("ok", "Revenir.", "accueil")),
 		"lisiere_ouverte": noeud(
 			"Le sol devient pierre, puis eau. Dans la faille, deux têtes marbrées se tournent vers vous "

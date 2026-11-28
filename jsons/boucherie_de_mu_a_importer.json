@@ -1,0 +1,115 @@
+[
+  {
+    "_id": "lieu:boucherie_des_failles_de_mu",
+    "type": "lieu",
+    "label": "La boucherie des Failles",
+    "image": "boucherie_des_failles_de_mu01.webp",
+    "categorie": "boucherie",
+    "lieu_parent": "lieu:mu",
+    "texte": "Une échoppe de pierre au fond du marché, où pendent à des crochets de corail des quartiers de chair pâle et des peaux marbrées. Un billot noir, des seaux d'eau salée, et une odeur de sel et de fer que les lanternes ne parviennent pas à couvrir.",
+    "pnj": [
+      {
+        "character": "pnj:tamati_kotuku",
+        "nom": "Tamati Kōtuku",
+        "portrait": "boucher_ogre_m_boucherie_des_failles01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un ogre immense au tablier raide de sel, derrière un billot noir."
+      }
+    ]
+  },
+  {
+    "_id": "pnj:tamati_kotuku",
+    "type": "pnj",
+    "nom": "Tamati Kōtuku",
+    "race": "ogre",
+    "portrait": "boucher_ogre_m_boucherie_des_failles01.webp",
+    "description": "Boucher du marché du Dôme : il découpe ce que les chasseurs remontent des failles.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "manger": {
+          "texte": "« Ce qui pousse contre la paroi, ce que les pêcheurs ramènent quand ils osent, et ce que les failles laissent sortir. » Il tapote un quartier marbré. « De la murène géante. Dure comme une corde, mais ça nourrit une rue entière. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "acheter": {
+          "texte": "« Tout ce qui a été une bête et ne l'est plus. Posez-le sur le billot : la chair, les os, le cuir, je vous dis ce que ça vaut. Je ne demande pas où vous l'avez tué. Seulement si c'est frais. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "poisson": {
+          "texte": "« Le poisson, c'est Rūrū, quand il en a. » Il hausse ses épaules énormes. « Moi, je prends ce qui a des crocs. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Un ogre immense, au tablier de cuir raide de sel, essuie un couperet de pierre noire. Derrière lui, des quartiers de chair pâle pendent à des crochets de corail. « Ce que les chasseurs remontent des failles, je le découpe. Le reste, la mer le garde. »",
+          "choix": [
+            {
+              "id": "manger",
+              "label": "« Qu'est-ce qu'on mange, à Mu ? »",
+              "next": "manger"
+            },
+            {
+              "id": "acheter",
+              "label": "« Vous prenez ce qu'on vous apporte ? »",
+              "next": "acheter"
+            },
+            {
+              "id": "poisson",
+              "label": "« Et le poisson ? »",
+              "next": "poisson"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "link:boucherie_des_failles_de_mu_to_marche_du_dome",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:marche_du_dome",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Revenir au marché du Dôme"
+      },
+      {
+        "lieu": "lieu:boucherie_des_failles_de_mu",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Entrer à la boucherie des Failles"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  }
+]

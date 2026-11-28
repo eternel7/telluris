@@ -16,6 +16,7 @@ import pytest
 from models import character_stats
 from utils import acces, apport, lint_dialogues, offres, pnj, quetes, transport
 from utils.recrutement import RANGS
+from tests.vue_generee import VueGeneree
 
 RACINE = os.path.join(os.path.dirname(__file__), "..")
 
@@ -31,7 +32,7 @@ def _gen():
 GEN = _gen()
 with open(GEN.dernier_dump([]), encoding="utf-8") as _f:
 	DUMP = {d["_id"]: d for d in json.load(_f)["docs"]}
-DOCS = {d["_id"]: d for d in GEN.generer(DUMP)}
+DOCS = VueGeneree(DUMP, GEN.generer(DUMP))
 BUREAU = {"_id": GEN.BUREAU, "lieu_parent": GEN.LUTECIA}
 MAELYS = DOCS[GEN.MAELYS]
 
@@ -245,6 +246,11 @@ def test_le_cristal_jaune_ne_vient_que_des_coffres_de_donjon():
 		if (portail.get("cout") or {}).get("item") == GEN.CRISTAL_JAUNE:
 			d = copy.deepcopy(d)
 			del d["services"]["portail"]["cout"]["item"]
+		# Une recette qui CONSOMME le cristal (cristallerie et Salle des Harmoniques de Mu : couleurs
+		# taillées dans un jaune) n'en est pas une source ; seule celle qui le PRODUIT en serait une.
+		if d.get("type") == "recette" and f'item:{d.get("objet_final")}' != GEN.CRISTAL_JAUNE:
+			d = copy.deepcopy(d)
+			d.pop("matieres_premieres", None)
 		return d
 	sources = [d["_id"] for d in DUMP.values()
 			   if d["_id"] not in (GEN.CRISTAL_JAUNE, GEN.COMMANDEUR) and d.get("type") not in ("character", "propriete", "combat")

@@ -147,6 +147,12 @@ ENTREES["jardiniere_hobbit_f_jardins_de_mu01"] = ("Ngaio, jardinière hobbit des
 	"de toile vert d'eau, foulard noué, panier tressé à côté d'elle.",
 	"des rangs d'algues et de fougères d'eau sur des cadres de corail mort, une lumière douce qui devient verte entre "
 	"les feuilles, au fond une allée de pierre claire et des façades de corail.", f=True))
+# Boucher ogre de la boucherie des Failles (dev/gen_boucherie_de_mu.py).
+ENTREES["boucher_ogre_m_boucherie_des_failles01"] = ("Boucher ogre de la boucherie des Failles", _p(
+	f"{OGRE}, d'une quarantaine d'années, massif, le crâne rasé, un tablier de cuir raide de sel sur une tunique "
+	"sombre, les avant-bras puissants, essuyant un couperet de pierre noire avec un chiffon.",
+	"une échoppe de boucher en pierre claire : des quartiers de chair pâle et des peaux marbrées de murène pendus à "
+	"des crochets de corail, un billot de bois noir, des seaux d'eau salée, des lanternes chaudes."))
 # Monstre (1:1, fond uni → détourage) : le baku avait verdi au détourage sur fond magenta ; fond BLEU cette fois,
 # et consigne explicite de ne pas teinter la créature avec la couleur du fond.
 MONSTRES_GEN = {
@@ -201,6 +207,16 @@ LIEUX = {
 		"animaux marins, un banc de poissons, une raie, des méduses, en silhouettes douces, qui font comprendre que la "
 		"cité est sous l'eau. Un forgeron et un apprenti travaillent au foyer : un nain et un humain, sans autre foule. "
 		+ ABRI + " " + STYLE_LIEU)),
+	"boucherie_des_failles_de_mu01": ("La boucherie des Failles", (
+		"Réalise l'image de la boucherie des Failles de Mu, vue de l'intérieur, en format paysage large 16:9. Une "
+		"échoppe de boucher en pierre claire au fond d'un marché : des quartiers de chair pâle et des peaux marbrées de "
+		"grandes murènes pendus à des crochets de corail, un épais billot de bois noir marqué de coups, des couperets "
+		"et des crochets accrochés au mur, des seaux d'eau salée, des tonneaux de sel, des lanternes chaudes. Une large "
+		"arcade ouverte au fond donne sur l'allée du marché, ses étals et ses auvents de toile pâle, sous un ciel "
+		"lumineux d'un blanc doré, sans soleil visible ni nuage ; dans ce ciel flottent des animaux marins, un banc de "
+		"poissons, une raie, des méduses, en silhouettes douces, qui font comprendre que la cité est sous l'eau. Un "
+		"boucher et une cliente : un ogre au teint de peau humain, jamais vert, au billot, et une hobbit, sans autre "
+		"foule. " + ABRI + " " + STYLE_LIEU)),
 }
 TOUT = {**ENTREES, **LIEUX, **MONSTRES_GEN}
 DOSSIER_DE = {b: (magasins.DOSSIER_TOWNS if b in LIEUX else DOSSIER_MONSTRES if b in MONSTRES_GEN else CIBLE) for b in TOUT}

@@ -13,6 +13,7 @@ import re
 import pytest
 
 from utils import acces, combat_arrivee, lint_dialogues, pnj, portails
+from tests.vue_generee import VueGeneree
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -36,7 +37,7 @@ RANGS = {"espece:" + s: "B" for s in G.M.NOUVELLES}
 if _DUMPS:
 	with open(_DUMPS[-1], encoding="utf-8") as _f:
 		BASE = {d["_id"]: d for d in json.load(_f)["docs"]}
-	DOCS = {d["_id"]: d for d in G.generer(BASE, lambda docs: RANGS)}
+	DOCS = VueGeneree(BASE, G.generer(BASE, lambda docs: RANGS))
 
 
 def _get(i):

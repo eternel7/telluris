@@ -456,6 +456,7 @@
 		display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px;
 	}
 	.chips-filtre .zchip { flex-shrink: 0; white-space: nowrap; }
+	.zchip-n { opacity: .6; margin-left: 4px; font-size: .9em; }
 	/* Ombre à droite tant que des chips restent cachées hors de la zone (classe `.plus`, posée en JS). */
 	.chips-filtre-wrap::after {
 		content: ''; position: absolute; top: 0; right: 0; bottom: 4px; width: 22px;
@@ -828,7 +829,9 @@ header .aide-btn:hover, header .aide-btn:focus-visible { background: #e6c98e; ou
 		<!-- Image & dimensions -->
 		<div class="card accordeon" id="lieu-card">
 			<div class="card-title">📍️ Sélection du Lieu</div>
-			<label for="lieu-select">Choisir un lieu</label>
+			<div class="chips-filtre-wrap" title="Type de carte"><div id="lieu-chips-famille" class="chips-filtre"></div></div>
+			<div class="chips-filtre-wrap" title="Tags"><div id="lieu-chips-tag" class="chips-filtre"></div></div>
+			<label for="lieu-select">Choisir un lieu <span id="lieu-filtre-compte" style="color:#888;"></span></label>
 			<select id="lieu-select">
 				<option value="" disabled selected>-- Choisir un lieu --</option>
 				{% for lieu in lieux %}
@@ -1825,6 +1828,92 @@ function renderRessourceSelect() {
 		}
 	} catch (e) { console.warn('Profils non chargés', e); }
 })();
+
+// ── PASTILLES DE FILTRE DU SÉLECTEUR DE LIEUX ──────────────────────────────
+// Deux rangées EN CASCADE (comme les ressources) : type de carte (catégorie), puis tags bruts.
+// OU dans une rangée, ET entre rangées ; une rangée et ses compteurs ne voient
+// que les lieux retenus par les rangées du dessus. ⚠️ Les options filtrées sont MASQUÉES
+// (`hidden` + `disabled`, Safari ignore `hidden`), jamais retirées : d'autres chemins
+// éprouvent leur présence (`option[value=…]`) et y posent `lieuSelect.value`.
+const LIEUX_SELECTEUR = {{ lieux | tojson }};
+const LIEU_FAMILLES = [
+	['pays', '🗺 Pays'], ['ville', '🏰 Villes'], ['battle_map', '⚔️ Battle maps'],
+	['modele_colonie', '🏕 Colonies'], ['autre', '✨ Autres'],
+];
+const lieuFiltres = { famille: new Set(), tag: new Set() };
+
+function _lieuFamille(l) {
+	const c = l.categorie || '';
+	return LIEU_FAMILLES.some(([k]) => k === c && k !== 'autre') ? c : 'autre';
+}
+// Pur : rangées [[valeur, libellé, compte]] + `visibles` (Set d'_id). Purge `actifs` des
+// valeurs sorties du périmètre de leur rangée (elles ne filtreraient plus rien de visible).
+function lieuxFiltrage(lieux, actifs) {
+	const passe = (set, vals) => set.size === 0 || vals.some(v => set.has(v));
+	const compter = (liste, valsDe) => {
+		const n = new Map();
+		liste.forEach(l => [...new Set(valsDe(l))].forEach(v => n.set(v, (n.get(v) || 0) + 1)));
+		return n;
+	};
+	const purger = (set, n) => [...set].forEach(v => { if (!n.has(v)) set.delete(v); });
+
+	const nFam = compter(lieux, l => [_lieuFamille(l)]);
+	purger(actifs.famille, nFam);
+	const p1 = lieux.filter(l => passe(actifs.famille, [_lieuFamille(l)]));
+
+	const nTag = compter(p1, l => l.tags || []);
+	purger(actifs.tag, nTag);
+	const p2 = p1.filter(l => passe(actifs.tag, l.tags || []));
+
+	return {
+		rangees: {
+			famille: LIEU_FAMILLES.filter(([k]) => nFam.has(k)).map(([k, lib]) => [k, lib, nFam.get(k)]),
+			tag: [...nTag].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([t, n]) => [t, t, n]),
+		},
+		perimetres: { famille: lieux.length, tag: p1.length },
+		visibles: new Set(p2.map(l => l._id)),
+	};
+}
+const LIEU_CHIPS = { famille: 'lieu-chips-famille', tag: 'lieu-chips-tag' };
+Object.values(LIEU_CHIPS).forEach(id => {
+	const el = document.getElementById(id);
+	el.addEventListener('scroll', () => _ombreChipsFiltre(el), { passive: true });
+	new ResizeObserver(() => _ombreChipsFiltre(el)).observe(el);
+});
+function renderLieuFiltres() {
+	const r = lieuxFiltrage(LIEUX_SELECTEUR, lieuFiltres);
+	Object.entries(LIEU_CHIPS).forEach(([rangee, id]) => {
+		const el = document.getElementById(id);
+		const actives = lieuFiltres[rangee];
+		const valeurs = r.rangees[rangee];
+		const chip = (v, label, n, on) =>
+			`<span class="zchip${on ? ' on' : ''}" data-v="${_escAttr(v)}">${_escHtml(label)}<span class="zchip-n">${n}</span></span>`;
+		const defilement = el.scrollLeft;
+		// Une rangée à une seule valeur ne trie rien (sauf si elle est active : on doit pouvoir la défaire).
+		el.parentElement.style.display = (valeurs.length > 1 || actives.size) ? '' : 'none';
+		el.innerHTML = chip('', 'Tout', r.perimetres[rangee], actives.size === 0)
+			+ valeurs.map(([v, lib, n]) => chip(v, lib, n, actives.has(v))).join('');
+		el.scrollLeft = defilement;
+		_ombreChipsFiltre(el);
+		el.querySelectorAll('.zchip').forEach(c => c.addEventListener('click', () => {
+			const v = c.dataset.v;
+			if (!v) actives.clear();
+			else if (actives.has(v)) actives.delete(v);
+			else actives.add(v);
+			renderLieuFiltres();
+		}));
+	});
+	// Le lieu ouvert reste toujours visible : le select ne doit pas sembler vide ni changer seul.
+	lieuSelect.querySelectorAll('option[value]:not([value=""])').forEach(o => {
+		const montre = r.visibles.has(o.value) || o.value === lieuSelect.value;
+		o.hidden = !montre;
+		o.disabled = !montre;
+	});
+	document.getElementById('lieu-filtre-compte').textContent =
+		r.visibles.size < LIEUX_SELECTEUR.length ? `(${r.visibles.size} / ${LIEUX_SELECTEUR.length})` : '';
+}
+lieuSelect.addEventListener('change', renderLieuFiltres);
+renderLieuFiltres();
 
 // ── GET LIEU & GENERATE GRID FROM SERVER ───────────────────────────────────
 lieuSelect.addEventListener('change', async (e) => {
@@ -7322,7 +7411,8 @@ const AIDE_ED_ETAPES = [
 		<li>Position et sections repliées sont retenues par ce navigateur.</li></ul>` },
 	{ cible: '#lieu-card', titre: '📍 Choisir un lieu',
 	  html: `<p>Tout commence ici : choisir un lieu charge son image et sa grille. Le dernier lieu ouvert est rouvert à la visite suivante.</p>
-		<p>Seuls les lieux <b>qui ont une grille</b> figurent dans la liste ; une boutique n'en a pas, elle s'atteint par une connexion (mode Lieux).</p>` },
+		<p>Seuls les lieux <b>qui ont une grille</b> figurent dans la liste ; une boutique n'en a pas, elle s'atteint par une connexion (mode Lieux).</p>
+		<p>Les <b>pastilles</b> au-dessus de la liste la filtrent : type de carte, puis tags (plusieurs choix dans une rangée = l'un ou l'autre ; d'une rangée à l'autre = les deux à la fois). Le chiffre compte les lieux concernés.</p>` },
 	{ cible: '#grid-container', titre: '🖼️ La carte',
 	  html: `<p>L'image du lieu, découpée en cases. Ce que fait un clic dépend du <b>mode d'édition</b> : peindre du terrain, poser un mur, placer une zone, sélectionner une connexion…</p>
 		<p>⚠️ Le pinceau (Terrain, Navigation) <b>s'enregistre tout seul</b>, moins d'une seconde après le dernier coup — il n'y a pas de bouton 💾 pour la grille.</p>`,

@@ -12,6 +12,7 @@ import os
 import pytest
 
 from utils import acces, lint_dialogues, pnj, portails
+from tests.vue_generee import VueGeneree
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -31,7 +32,7 @@ pytestmark = pytest.mark.skipif(not _DUMPS, reason="aucun dump jsons/telluris-du
 if _DUMPS:
 	with open(_DUMPS[-1], encoding="utf-8") as _f:
 		BASE = {d["_id"]: d for d in json.load(_f)["docs"]}
-	DOCS = {d["_id"]: d for d in G.generer(BASE)}
+	DOCS = VueGeneree(BASE, G.generer(BASE))
 
 RANG_A = {G.LUTECIA: "A"}
 RANG_B = {G.LUTECIA: "B"}
