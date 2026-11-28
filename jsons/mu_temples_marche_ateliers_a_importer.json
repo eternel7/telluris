@@ -1,0 +1,2191 @@
+[
+  {
+    "_id": "lieu:marche_du_dome",
+    "type": "lieu",
+    "label": "Le marché du Dôme",
+    "image": "marche_du_dome01.jpg",
+    "categorie": "marche",
+    "lieu_parent": "lieu:mu",
+    "pnj": [
+      {
+        "character": "pnj:kahu_rehua",
+        "nom": "Kahu Rehua",
+        "portrait": "marchande_hobbit_f_marche_du_dome01.jpg",
+        "probabilite": 1,
+        "description": "Une hobbit assise sous un auvent de toile pâle, devant des paniers de nacre, de perles et de sel, et un coffret fermé qu'elle n'ouvre pas pour tout le monde."
+      },
+      {
+        "character": "pnj:tane_moerai",
+        "nom": "Tane Moerai",
+        "portrait": "marchand_nain_m_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un nain derrière un étal tendu de toile noire, où brillent des objets plus vieux que la cité."
+      },
+      {
+        "character": "pnj:ngaio_au_marche",
+        "nom": "Ngaio",
+        "portrait": "jardiniere_nain_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une naine sèche aux mains vertes, derrière des bacs de légumes d'eau."
+      },
+      {
+        "character": "pnj:ruru_aperahama",
+        "nom": "Rūrū Aperahama",
+        "portrait": "poissonnier_humain_m_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un gros homme jovial, devant un étal presque vide."
+      },
+      {
+        "character": "pnj:mareikura_tuhoe",
+        "nom": "Mareikura Tūhoe",
+        "portrait": "herboriste_humain_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une vieille femme à l'œil laiteux, parmi des flacons d'infusions."
+      },
+      {
+        "character": "pnj:pania_whetu",
+        "nom": "Pania Whetū",
+        "portrait": "bijoutiere_elfe_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une elfe aux bagues à tous les doigts, qui polit un talisman."
+      },
+      {
+        "character": "pnj:ihaka_pounamu",
+        "nom": "Ihaka Pounamu",
+        "portrait": "changeur_humain_m_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un homme sec derrière un comptoir de pierre, un registre ouvert."
+      },
+      {
+        "character": "pnj:aroha_tawhiri",
+        "nom": "Aroha Tāwhiri",
+        "portrait": "courtiere_hobbit_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une hobbit vive, un carnet à chaque main, qui vous attrape le coude."
+      },
+      {
+        "character": "pnj:aria_koputai",
+        "nom": "Aria Kōpūtai",
+        "portrait": "cristalliere_elfe_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une elfe au monocle de cristal, qui fait tourner un éclat sous une loupe."
+      }
+    ]
+  },
+  {
+    "_id": "link:institut_de_mu_to_mu",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:mu",
+        "pos": [
+          34,
+          23
+        ],
+        "label": "Ressortir sur la place"
+      },
+      {
+        "lieu": "lieu:institut_de_mu",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Entrer à l'Institut de Mu"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "lieu:conseil_et_templiers_de_mu",
+    "type": "lieu",
+    "label": "Le Conseil et les Templiers de Mu",
+    "image": "conseil_et_templiers_de_mu01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:mu",
+    "texte": "Une pyramide à degrés sous un soleil d'or, dont l'escalier monte à des salles où siègent des assemblées qui n'ont jamais eu d'empereur. Des Templiers en gris montent la garde, sans regarder personne.",
+    "pnj": [
+      {
+        "character": "pnj:tuwhare_ihimaera",
+        "nom": "Tūwhare Ihimaera",
+        "portrait": "maitre_de_seance_humain_m_conseil_de_mu01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un homme grave en robe grise, au pied de l'escalier."
+      }
+    ]
+  },
+  {
+    "_id": "lieu:siege_d_uanna_de_mu",
+    "type": "lieu",
+    "label": "Le siège d'Uanna",
+    "image": "siege_d_uanna_de_mu01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:mu",
+    "texte": "Le plus en retrait des édifices de Mu, dont les portes de pierre sont closes. Le siège de la cosmologie et des seuils naturels garde un relevé des entrées de ce monde que les Sages ne confient à personne.",
+    "acces": {
+      "cycle": 1,
+      "refus": "Le siège d'Uanna est clos. Les Sages ne reçoivent personne, et nul ne dit depuis quand.",
+      "conditions": [
+        {
+          "quete_reussie": {
+            "id": "quete:le_siege_d_uanna"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "_id": "lieu:siege_d_enmebulugga_de_mu",
+    "type": "lieu",
+    "label": "Le siège d'Enmebulugga",
+    "image": "siege_d_enmebulugga_de_mu01.webp",
+    "categorie": "cristallerie_de_mu",
+    "lieu_parent": "lieu:mu",
+    "texte": "Un temple à dôme au bord de la bulle, près des bassins où pousse le corail de mana abyssal. Des fours ronds, des tables de taille, des vasques d'eau noire, et partout des éclats de couleur sous des loupes.",
+    "acces": {
+      "cycle": 1,
+      "refus": "Le Siège d'Enmebulugga ne reçoit que ceux que l'Institut a pesés. Ana Hereheretue ne vous a pas encore confié ce que vous devez à sa confiance.",
+      "conditions": [
+        {
+          "quete_reussie": {
+            "id": "quete:confiance_qui_se_merite"
+          }
+        }
+      ]
+    },
+    "pnj": [
+      {
+        "character": "pnj:rongo_matiu",
+        "nom": "Rongo Matiu",
+        "portrait": "maitre_cristallier_elfe_m_siege_enmebulugga01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un très vieil elfe sous une coupole d'or pâle, une loupe de cristal sur les genoux."
+      },
+      {
+        "character": "pnj:keri_wharepapa",
+        "nom": "Keri Wharepapa",
+        "portrait": "fondeur_ogre_m_siege_enmebulugga01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un ogre barbu et enfumé, penché sur un four."
+      },
+      {
+        "character": "pnj:marama_turei",
+        "nom": "Marama Tūrei",
+        "portrait": "accordeuse_humain_f_siege_enmebulugga01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une jeune femme aux yeux mi-clos, qui écoute un cristal."
+      }
+    ]
+  },
+  {
+    "_id": "lieu:salle_des_harmoniques_de_mu",
+    "type": "lieu",
+    "label": "La Salle des Harmoniques",
+    "image": "salle_des_harmoniques_de_mu01.webp",
+    "categorie": "salle_des_harmoniques",
+    "lieu_parent": "lieu:siege_d_enmebulugga_de_mu",
+    "texte": "Une salle ronde sans fenêtre au cœur du Siège. Sur des vasques d'eau noire, du corail vivant luit d'un jaune presque blanc. On y fond deux, parfois trois couleurs dans l'ordre, et le bruit qu'elles font en s'accordant est le seul qu'on y entende.",
+    "acces": {
+      "cycle": 1,
+      "refus": "La Salle des Harmoniques n'ouvre qu'aux Maîtres : il faut avoir descendu jusqu'au sceau et en être revenu.",
+      "conditions": [
+        {
+          "quete_reussie": {
+            "id": "quete:confiance_qui_se_merite"
+          }
+        },
+        {
+          "quete_reussie": {
+            "id": "quete:la_descente_de_mu"
+          }
+        }
+      ]
+    },
+    "pnj": [
+      {
+        "character": "pnj:te_awhina",
+        "nom": "Te Awhina",
+        "portrait": "gardienne_du_corail_humain_f_salle_des_harmoniques01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une femme au regard dur, devant une vasque de corail vivant."
+      }
+    ]
+  },
+  {
+    "_id": "lieu:temple_de_tangaroa_de_mu",
+    "type": "lieu",
+    "label": "Le temple de Tangaroa",
+    "image": "temple_de_tangaroa_de_mu01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:mu",
+    "texte": "Le plus petit des temples de Mu, à la limite de la bulle, avec deux bassins devant sa porte : l'un reçoit les morts, l'autre ce qu'on doit à la mer. On y entend l'eau du dehors contre la paroi du dôme.",
+    "pnj": [
+      {
+        "character": "pnj:hinemoana_veilleuse",
+        "nom": "Hinemoana",
+        "portrait": "veilleuse_elfe_f_temple_de_tangaroa01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une elfe aux cheveux d'algue sèche, entre les deux bassins."
+      }
+    ]
+  },
+  {
+    "_id": "lieu:forge_de_resonance_de_mu",
+    "type": "lieu",
+    "label": "La forge de résonance",
+    "image": "forge_de_resonance_de_mu01.webp",
+    "categorie": "armurerie",
+    "lieu_parent": "lieu:mu",
+    "texte": "Une forge de pierre qui sent le corail chauffé et la braise. Des armes et des armures encore sans couleur pendent aux murs, en attente d'un cristal.",
+    "tags": [
+      "sur_mesure"
+    ],
+    "pnj": [
+      {
+        "character": "pnj:tutanekai_rakau",
+        "nom": "Tūtānekai Rākau",
+        "portrait": "armurier_nain_m_forge_de_resonance01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un nain large au tablier roussi, devant son enclume."
+      }
+    ]
+  },
+  {
+    "_id": "lieu:atelier_d_artefacts_de_mu",
+    "type": "lieu",
+    "label": "L'atelier d'artefacts des Architectes",
+    "image": "atelier_d_artefacts_de_mu01.webp",
+    "categorie": "laboratoire_d_alchimie",
+    "lieu_parent": "lieu:mu",
+    "texte": "Un atelier de l'Institut, encombré de clés de laiton, d'anneaux d'ancrage et de mécanismes ouverts. Des outils, des lanternes et des talismans y attendent un cristal pour s'allumer.",
+    "tags": [
+      "sur_mesure"
+    ],
+    "pnj": [
+      {
+        "character": "pnj:hohepa_turanga",
+        "nom": "Hōhepa Tūranga",
+        "portrait": "artificier_hobbit_m_atelier_d_artefacts01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un hobbit en tablier tâché d'huile, penché sur un mécanisme."
+      }
+    ]
+  },
+  {
+    "_id": "link:conseil_et_templiers_de_mu_to_mu",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:mu",
+        "pos": [
+          55,
+          22
+        ],
+        "label": "Ressortir sur la place"
+      },
+      {
+        "lieu": "lieu:conseil_et_templiers_de_mu",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Monter au Conseil et aux Templiers"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:siege_d_uanna_de_mu_to_mu",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:mu",
+        "pos": [
+          44,
+          17
+        ],
+        "label": "Ressortir devant le siège"
+      },
+      {
+        "lieu": "lieu:siege_d_uanna_de_mu",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Aller au siège d'Uanna"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:siege_d_enmebulugga_de_mu_to_mu",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:mu",
+        "pos": [
+          60,
+          29
+        ],
+        "label": "Ressortir sur les quais"
+      },
+      {
+        "lieu": "lieu:siege_d_enmebulugga_de_mu",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Entrer au siège d'Enmebulugga"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:temple_de_tangaroa_de_mu_to_mu",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:mu",
+        "pos": [
+          25,
+          31
+        ],
+        "label": "Ressortir au bord de la bulle"
+      },
+      {
+        "lieu": "lieu:temple_de_tangaroa_de_mu",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Entrer au temple de Tangaroa"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:forge_de_resonance_de_mu_to_mu",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:mu",
+        "pos": [
+          50,
+          27
+        ],
+        "label": "Ressortir de la forge"
+      },
+      {
+        "lieu": "lieu:forge_de_resonance_de_mu",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Entrer à la forge de résonance"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:atelier_d_artefacts_de_mu_to_mu",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:mu",
+        "pos": [
+          56,
+          31
+        ],
+        "label": "Ressortir de l'atelier"
+      },
+      {
+        "lieu": "lieu:atelier_d_artefacts_de_mu",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Entrer à l'atelier d'artefacts"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:salle_des_harmoniques_de_mu_to_siege_d_enmebulugga_de_mu",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:siege_d_enmebulugga_de_mu",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Retourner au Siège"
+      },
+      {
+        "lieu": "lieu:salle_des_harmoniques_de_mu",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Descendre à la Salle des Harmoniques"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "pnj:ngaio_au_marche",
+    "type": "pnj",
+    "nom": "Ngaio",
+    "race": "nain",
+    "portrait": "jardiniere_nain_f_marche_du_dome01.webp",
+    "description": "Jardinière de la lisière : elle cultive les algues et les fougères d'eau contre la paroi de la bulle, et tient un étal le matin.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "lisiere": {
+          "texte": "« Au bout du quai, là où l'or du dôme tourne au vert. Ne frappez pas contre la pierre, si vous n'y êtes pas obligé : mon équipe l'a fait toute une nuit, et ce sont des murènes qui ont répondu. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "vendu": {
+          "texte": "Elle emballe {objet} dans une feuille humide. « {prix}. Vous les mangerez frais. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "sans_fonds": {
+          "texte": "Elle compte, et vous rend ce que vous lui tendiez. « Pas assez, l'invité. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "trop_charge": {
+          "texte": "« Vous ne porterez pas ça en plus. » Elle repose {objet} dans son bac.",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Une naine sèche aux mains vertes tient un étal de légumes mouillés. Elle regarde l'eau d'un bac avant de vous regarder. « Ce que je vends est cueilli à l'aube, contre la paroi. Après, ça tourne. »",
+          "choix": [
+            {
+              "id": "lisiere",
+              "label": "« La lisière, c'est loin ? »",
+              "next": "lisiere"
+            },
+            {
+              "id": "acheter_Feves_de_carreau",
+              "label": "Acheter des fèves des marées.",
+              "action": {
+                "service": "vente",
+                "op": "acheter",
+                "item": "item:Feves_de_carreau"
+              }
+            },
+            {
+              "id": "acheter_Chou_pomme",
+              "label": "Acheter un chou pommé.",
+              "action": {
+                "service": "vente",
+                "op": "acheter",
+                "item": "item:Chou_pomme"
+              }
+            },
+            {
+              "id": "acheter_Panais_de_sillon",
+              "label": "Acheter des panais de sillon.",
+              "action": {
+                "service": "vente",
+                "op": "acheter",
+                "item": "item:Panais_de_sillon"
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "services": {
+      "vente": {
+        "articles": [
+          {
+            "item": "item:Feves_de_carreau",
+            "cout_cuivre": 6
+          },
+          {
+            "item": "item:Chou_pomme",
+            "cout_cuivre": 8
+          },
+          {
+            "item": "item:Panais_de_sillon",
+            "cout_cuivre": 8
+          }
+        ],
+        "noeuds": {
+          "fait": "vendu",
+          "sans_fonds": "sans_fonds",
+          "trop_charge": "trop_charge"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:ruru_aperahama",
+    "type": "pnj",
+    "nom": "Rūrū Aperahama",
+    "race": "humain",
+    "portrait": "poissonnier_humain_m_marche_du_dome01.webp",
+    "description": "Poissonnier du marché du Dôme. Les prises sont rares, depuis que les eaux sont presque vides.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "vide": {
+          "texte": "« Une zone entière de la mer s'est vidée depuis le sacrifice du continent. Les pêcheurs l'évitent. On dit que les instruments de mana s'y affolent, et que des silhouettes immenses passent au fond. Vous voulez en savoir plus, voyez Tamatoa Paepae, au quai. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "etal": {
+          "texte": "« Pas aujourd'hui. Revenez quand la mer se sera remise, ou quand quelqu'un l'aura remise pour elle. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Un gros homme jovial devant un étal presque vide, qui a l'air d'un deuil en train de plaisanter. « Du poisson, il y en a. Du bon marché, plus. »",
+          "choix": [
+            {
+              "id": "vide",
+              "label": "« Pourquoi si peu de poisson ? »",
+              "next": "vide"
+            },
+            {
+              "id": "etal",
+              "label": "« Rien à vendre, alors ? »",
+              "next": "etal"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:mareikura_tuhoe",
+    "type": "pnj",
+    "nom": "Mareikura Tūhoe",
+    "race": "humain",
+    "portrait": "herboriste_humain_f_marche_du_dome01.webp",
+    "description": "Herboriste du marché du Dôme, vieille, aveugle d'un œil.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "corail": {
+          "texte": "« Du corail mort, jamais du vivant. Le vivant ne se broie pas, il s'écoute. L'Institut a des gens pour ça. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "pression": {
+          "texte": "« Les gens d'en haut ont la tête qui tourne les premiers jours. Du repos, de l'eau, une tisane. Rien de plus. Ceux qui vendent autre chose vous mentent. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "vendu": {
+          "texte": "Elle verse dans un flacon sans le regarder. « {prix}. Bien. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "sans_fonds": {
+          "texte": "« Pas assez. Je sens le poids de votre bourse. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "trop_charge": {
+          "texte": "« Vous n'avez plus de place. Je ne vous vendrai pas de quoi vous encombrer. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Une vieille femme au regard laiteux renifle l'air quand vous approchez. « Pas de mauvaise odeur. Bien. Asseyez-vous. »",
+          "choix": [
+            {
+              "id": "corail",
+              "label": "« Vous broyez du corail ? »",
+              "next": "corail"
+            },
+            {
+              "id": "pression",
+              "label": "« Un remède contre la pression des grands fonds ? »",
+              "next": "pression"
+            },
+            {
+              "id": "acheter_Tisane_concentration",
+              "label": "Acheter une tisane de concentration.",
+              "action": {
+                "service": "vente",
+                "op": "acheter",
+                "item": "item:Tisane_concentration"
+              }
+            },
+            {
+              "id": "acheter_Hydromel_du_pelerin",
+              "label": "Acheter de l'hydromel du pèlerin.",
+              "action": {
+                "service": "vente",
+                "op": "acheter",
+                "item": "item:Hydromel_du_pelerin"
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "services": {
+      "vente": {
+        "articles": [
+          {
+            "item": "item:Tisane_concentration",
+            "cout_cuivre": 25
+          },
+          {
+            "item": "item:Hydromel_du_pelerin",
+            "cout_cuivre": 60
+          }
+        ],
+        "noeuds": {
+          "fait": "vendu",
+          "sans_fonds": "sans_fonds",
+          "trop_charge": "trop_charge"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:pania_whetu",
+    "type": "pnj",
+    "nom": "Pania Whetū",
+    "race": "elfe",
+    "portrait": "bijoutiere_elfe_f_marche_du_dome01.webp",
+    "description": "Bijoutière du marché du Dôme : talismans de deuil et de mariage, bijoux sertis de corail.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "couleurs": {
+          "texte": "« Quand on me les apporte. Je sais ce que valent les couleurs : le bleu pour qui porte, le vert pour qui soigne, le rouge pour qui frappe. Pour un cristal composé, voyez la forge : je ne fais pas les armes. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "rachat": {
+          "texte": "« Un cristal de rebut n'existe pas, il existe des cristaux mal sertis. Venez me le montrer. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Une elfe élégante, des bagues à tous les doigts, ne lève pas les yeux d'un talisman qu'elle polit. « Un bijou, ça se commande. Ça ne se choisit pas dans un panier. »",
+          "choix": [
+            {
+              "id": "couleurs",
+              "label": "« Vous sertissez les cristaux de couleur ? »",
+              "next": "couleurs"
+            },
+            {
+              "id": "rachat",
+              "label": "« Vous rachetez les cristaux de rebut ? »",
+              "next": "rachat"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:tutanekai_rakau",
+    "type": "pnj",
+    "nom": "Tūtānekai Rākau",
+    "race": "nain",
+    "portrait": "armurier_nain_m_forge_de_resonance01.webp",
+    "description": "Maître de la forge de résonance de Mu : armes et armures durcies au corail mort.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "resonance": {
+          "texte": "« Un cristal qu'on sertit, c'est une couleur qui travaille avec la pièce. Le rouge durcit, le bleu accorde, le vert referme. Je ne les fabrique pas : je les accueille. Apportez-les. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "envie": {
+          "texte": "Il serre la mâchoire. « Je rêve de sertir autre chose que du jaune. Mais la guilde ne me prend pas, et je ne mendie pas. Apportez-moi la couleur ; la forge fera le reste. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Un nain large, un tablier de cuir roussi, vous jauge de la tête aux pieds. « On ne forge pas ce qu'on ne sait pas porter. Qu'est-ce que vous voulez faire de vos mains ? »",
+          "choix": [
+            {
+              "id": "resonance",
+              "label": "« La résonance, qu'est-ce que c'est ? »",
+              "next": "resonance"
+            },
+            {
+              "id": "envie",
+              "label": "« Vous aimeriez fabriquer les couleurs vous-même ? »",
+              "next": "envie"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:ihaka_pounamu",
+    "type": "pnj",
+    "nom": "Ihaka Pounamu",
+    "race": "humain",
+    "portrait": "changeur_humain_m_marche_du_dome01.webp",
+    "description": "Changeur du Conseil au marché du Dôme : monnaies de la surface, quotas de corail mort.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "quota": {
+          "texte": "« Le Conseil n'aime pas qu'il en sorte trop. Un éclat de corail mort, un or, et pas plus que ce que j'ai inscrit pour vous. Ne me demandez pas qui a acheté combien : je ne le dis qu'au Conseil. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "couleurs": {
+          "texte": "« Ils se vendent chez Aria Kōpūtai, au prix qu'elle fixe avec le Siège. Je ne les change pas : un cristal est une promesse, pas une monnaie. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Un homme sec derrière un comptoir de pierre, un registre ouvert. « La surface a sa monnaie, Mu a la sienne : un or, ici, s'échange comme ailleurs. Mais le corail sort au compte-gouttes. »",
+          "choix": [
+            {
+              "id": "quota",
+              "label": "« Les quotas de corail ? »",
+              "next": "quota"
+            },
+            {
+              "id": "couleurs",
+              "label": "« Et les cristaux de couleur ? »",
+              "next": "couleurs"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:aroha_tawhiri",
+    "type": "pnj",
+    "nom": "Aroha Tāwhiri",
+    "race": "hobbit",
+    "portrait": "courtiere_hobbit_f_marche_du_dome01.webp",
+    "description": "Courtière du marché du Dôme : elle vend et achète pour le compte des autres, met aux enchères les pièces rares.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "encheres": {
+          "texte": "« Pour les pièces rares : plaques d'accès, outils d'Architecte, cristaux composés quand il y en a. Je prends ma part ; l'Institut prend la sienne. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "rumeur": {
+          "texte": "« Que le corail vivant disparaît des bassins. Que le Siège d'Enmebulugga ne dit plus un mot depuis la dernière lune. Que les Cristalliers ont un client dont ils ne disent pas le nom. Je vous le dis gratuitement : la prochaine information, vous me la devrez. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Une hobbit vive, un carnet à chaque main, vous attrape le coude. « Vous cherchez quelque chose ? Ou quelqu'un qui cherche ? Moi, je trouve les deux. »",
+          "choix": [
+            {
+              "id": "encheres",
+              "label": "« Vous organisez des enchères ? »",
+              "next": "encheres"
+            },
+            {
+              "id": "rumeur",
+              "label": "« Qu'est-ce qu'on dit, au marché ? »",
+              "next": "rumeur"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:aria_koputai",
+    "type": "pnj",
+    "nom": "Aria Kōpūtai",
+    "race": "elfe",
+    "portrait": "cristalliere_elfe_f_marche_du_dome01.webp",
+    "description": "Tailleuse de la Guilde des Cristalliers, seul stand de la guilde au marché du Dôme : « Taille des couleurs ».",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "guilde": {
+          "texte": "« On n'y entre pas. On vous y laisse entrer, après que vous avez rendu service à l'Institut sans qu'on vous l'ait demandé. Au stand, je vends trois couleurs. Au Siège, il y en a d'autres. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "couleurs": {
+          "texte": "« Le bleu pour le flux, le vert pour le vivant, le rouge pour la force. Chaque couleur est le sceau d'un siège des Sept. Ne me demandez pas lequel est le vôtre. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "vendu": {
+          "texte": "Elle enveloppe {objet} dans un linge noir. « {prix}. Portez-le à la forge, pas dans votre poche. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "sans_fonds": {
+          "texte": "« Pas assez. Une couleur coûte ce qu'elle coûte. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "trop_charge": {
+          "texte": "« Vous n'en porterez pas plus. Un cristal que l'on laisse tomber ne se rattrape pas. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Une elfe aux mains gantées et au monocle de cristal ne détourne pas les yeux d'un éclat qu'elle fait tourner sous une loupe. « Le jaune, vous le trouverez chez Kahu. Les couleurs, c'est ici. Mais une couleur, ça ne se vend pas : ça se mérite. »",
+          "choix": [
+            {
+              "id": "guilde",
+              "label": "« La guilde, comment on y entre ? »",
+              "next": "guilde"
+            },
+            {
+              "id": "couleurs",
+              "label": "« À quoi servent les couleurs ? »",
+              "next": "couleurs"
+            },
+            {
+              "id": "acheter_cristal_de_mana_bleu",
+              "label": "Acheter un cristal de mana bleu (3 or).",
+              "action": {
+                "service": "vente",
+                "op": "acheter",
+                "item": "item:cristal_de_mana_bleu"
+              }
+            },
+            {
+              "id": "acheter_cristal_de_mana_vert",
+              "label": "Acheter un cristal de mana vert (3 or).",
+              "action": {
+                "service": "vente",
+                "op": "acheter",
+                "item": "item:cristal_de_mana_vert"
+              }
+            },
+            {
+              "id": "acheter_cristal_de_mana_rouge",
+              "label": "Acheter un cristal de mana rouge (3 or).",
+              "action": {
+                "service": "vente",
+                "op": "acheter",
+                "item": "item:cristal_de_mana_rouge"
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "services": {
+      "vente": {
+        "articles": [
+          {
+            "item": "item:cristal_de_mana_bleu",
+            "cout_cuivre": 30000
+          },
+          {
+            "item": "item:cristal_de_mana_vert",
+            "cout_cuivre": 30000
+          },
+          {
+            "item": "item:cristal_de_mana_rouge",
+            "cout_cuivre": 30000
+          }
+        ],
+        "noeuds": {
+          "fait": "vendu",
+          "sans_fonds": "sans_fonds",
+          "trop_charge": "trop_charge"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:rongo_matiu",
+    "type": "pnj",
+    "nom": "Rongo Matiu",
+    "race": "elfe",
+    "portrait": "maitre_cristallier_elfe_m_siege_enmebulugga01.webp",
+    "description": "Maître cristallier, titulaire du siège d'Enmebulugga : la matière et la cristallisation.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "couleurs": {
+          "texte": "« Les voix des sept Sages qui tiennent la bulle. Un cristal bleu, c'est Enmedugga qui a accepté de vous répondre. Un cristal rouge, An-Enlilda. » Il sourit. « Une couleur, c'est un Sage qui répond. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "dore": {
+          "texte": "« Une promesse faite à la bulle. On n'en fait pas pour les vivants. » Il se tait, puis : « Si un jour vous êtes digne d'entrer à la Salle des Harmoniques, vous comprendrez pourquoi on n'en vend pas. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Un très vieil elfe à la voix douce, assis sous une coupole d'or pâle, une loupe de cristal sur les genoux. « Vous avez été invité par l'Institut. Cela me suffit. Entrez, et ne touchez à rien. »",
+          "choix": [
+            {
+              "id": "couleurs",
+              "label": "« Que sont les couleurs, pour vous ? »",
+              "next": "couleurs"
+            },
+            {
+              "id": "dore",
+              "label": "« Et le doré ? »",
+              "next": "dore"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:keri_wharepapa",
+    "type": "pnj",
+    "nom": "Keri Wharepapa",
+    "race": "ogre",
+    "portrait": "fondeur_ogre_m_siege_enmebulugga01.webp",
+    "description": "Fondeur du Siège d'Enmebulugga : il fait fondre le jaune et le corail mort en cristaux de couleur.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "fusion": {
+          "texte": "« Un jaune, du corail mort, ce qu'il faut pour teinter. Du nacre pour le bleu, du sang pour le rouge, de la fève pour le vert. Pas de recette secrète : un bon feu, une bonne main, et la patience que vous n'avez pas. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "dore": {
+          "texte": "Il lève les mains, noires de suie. « Pas moi. Moi, je suis en retard sur mes commandes, et je veux le rester. Allez demander à la gardienne. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Un ogre barbu et enfumé, un tablier de cuir aux couleurs de dix fournées, vous salue d'un grognement. « En retard. Toujours en retard. Qu'est-ce que vous voulez ? »",
+          "choix": [
+            {
+              "id": "fusion",
+              "label": "« Comment fondez-vous les couleurs ? »",
+              "next": "fusion"
+            },
+            {
+              "id": "dore",
+              "label": "« Vous fabriquez du doré ? »",
+              "next": "dore"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:marama_turei",
+    "type": "pnj",
+    "nom": "Marama Tūrei",
+    "race": "humain",
+    "portrait": "accordeuse_humain_f_siege_enmebulugga01.webp",
+    "description": "Accordeuse du Siège d'Enmebulugga : elle accorde les cristaux à un lieu ou à un porteur.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accord": {
+          "texte": "« L'écouter jusqu'à ce qu'il réponde. Chaque pièce a son bruit ; le cristal doit s'y tenir. Ceux qui disent que c'est de la magie n'ont jamais attendu assez longtemps. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "instruments": {
+          "texte": "« Je les ai entendus avant tout le monde. Une structure sous la mer résonne avec le mana de Mu. Elle n'est pas hostile. Elle est… ancienne. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Une jeune femme discrète, les yeux mi-clos, vous écoute avant de vous parler. « Vous portez quelque chose qui bourdonne. Pas un cristal. Autre chose. »",
+          "choix": [
+            {
+              "id": "accord",
+              "label": "« Accorder un cristal, c'est quoi ? »",
+              "next": "accord"
+            },
+            {
+              "id": "instruments",
+              "label": "« Les instruments qui s'affolent, dans les eaux sans poissons ? »",
+              "next": "instruments"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:te_awhina",
+    "type": "pnj",
+    "nom": "Te Awhina",
+    "race": "humain",
+    "portrait": "gardienne_du_corail_humain_f_salle_des_harmoniques01.webp",
+    "description": "Gardienne du corail vivant à la Salle des Harmoniques.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "vivant": {
+          "texte": "« Il ne se prête pas. Il se donne, et il se paie. Ce qui est vivant ne s'achète pas : on le laisse partir. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "dore": {
+          "texte": "« On ne le dit pas. On le fait. Et on ne le refait pas. » Elle ne dit rien d'autre.",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "hemo": {
+          "texte": "Elle serre la vasque contre elle. « Ce qui est vivant ne se prête pas. Si on vous l'a pris, cherchez d'abord qui n'a pas pu s'en passer. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "vendu": {
+          "texte": "Elle sort une vasque de l'eau noire et la dépose dans vos mains. « {prix}. Vous avez deux jours avant qu'il vous quitte, hors de Mu. Ne tardez pas. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "sans_fonds": {
+          "texte": "« Vous n'avez pas ce qu'il faut. Ce qui est vivant ne se négocie pas. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "trop_charge": {
+          "texte": "« Vous ne porterez rien de plus. Posez quelque chose. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Une femme d'âge mûr au regard dur, devant une vasque où une branche de corail luit d'un jaune presque blanc. Elle ne tourne pas la tête. « Vous êtes Maître. Je le vois à vos mains. Ne touchez pas à la vasque. »",
+          "choix": [
+            {
+              "id": "vivant",
+              "label": "« Le corail vivant, il vous appartient ? »",
+              "next": "vivant"
+            },
+            {
+              "id": "dore",
+              "label": "« Comment fait-on du doré ? »",
+              "next": "dore"
+            },
+            {
+              "id": "hemo",
+              "label": "« Le corail de l'Institut, celui qui a disparu… »",
+              "next": "hemo"
+            },
+            {
+              "id": "acheter_branche_de_corail_de_mana_vivant",
+              "label": "Acheter une branche de corail vivant (15 or).",
+              "action": {
+                "service": "vente",
+                "op": "acheter",
+                "item": "item:branche_de_corail_de_mana_vivant"
+              },
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:la_descente_de_mu"
+                }
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "services": {
+      "vente": {
+        "articles": [
+          {
+            "item": "item:branche_de_corail_de_mana_vivant",
+            "cout_cuivre": 150000
+          }
+        ],
+        "noeuds": {
+          "fait": "vendu",
+          "sans_fonds": "sans_fonds",
+          "trop_charge": "trop_charge"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:hohepa_turanga",
+    "type": "pnj",
+    "nom": "Hōhepa Tūranga",
+    "race": "hobbit",
+    "portrait": "artificier_hobbit_m_atelier_d_artefacts01.webp",
+    "description": "Artificier de l'Institut : composants de portails, entretien de la bulle, outils d'Architecte.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "bulle": {
+          "texte": "« Des anneaux, des clés, des ancrages. On remplace une pièce par saison. Les sept sièges de l'Institut font le reste. » Il hésite. « Ne le répétez pas : nous n'en savons plus assez. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "cristaux": {
+          "texte": "« Le bleu pour les instruments, le blanc pour les relevés. Le vert, parfois, pour un outil qui doit guérir ce qu'il touche. Apportez-moi ce que vous voulez accorder. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Un hobbit en tablier tâché d'huile, une clé de laiton à chaque poche, lève les yeux d'un mécanisme ouvert. « On ne regarde pas dans la bulle, on l'entretient. Qu'est-ce qu'il vous faut ? »",
+          "choix": [
+            {
+              "id": "bulle",
+              "label": "« Vous entretenez la bulle ? »",
+              "next": "bulle"
+            },
+            {
+              "id": "cristaux",
+              "label": "« Les cristaux de couleur, vous les utilisez ? »",
+              "next": "cristaux"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:tuwhare_ihimaera",
+    "type": "pnj",
+    "nom": "Tūwhare Ihimaera",
+    "race": "humain",
+    "portrait": "maitre_de_seance_humain_m_conseil_de_mu01.webp",
+    "description": "Maître de séance du Conseil de Mu et des Templiers.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "conseil": {
+          "texte": "« Les lignées, les temples, les guildes, les maîtres Architectes. Celui qui tient l'équilibre entre eux porte le titre de Ra-Mu. La surface en a fait un empereur. Ici, on n'en a jamais eu. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "sceau": {
+          "texte": "« Les Templiers veulent le renforcer, quitte à détruire une partie du portail. L'Institut s'y oppose. Le Conseil entend les deux. Il ne tranche pas vite. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "acces": {
+          "texte": "« En rendant service. En gardant un secret. En n'étant indispensable à personne. Ici, c'est plus rare qu'ailleurs. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Un homme grave en robe grise reçoit les visiteurs au pied d'un escalier de pierre. « Vous êtes l'invité de l'Institut. Le Conseil vous voit. Il ne vous juge pas. Pas encore. »",
+          "choix": [
+            {
+              "id": "conseil",
+              "label": "« Qui siège au Conseil ? »",
+              "next": "conseil"
+            },
+            {
+              "id": "sceau",
+              "label": "« Le sceau, le Conseil en décide ? »",
+              "next": "sceau"
+            },
+            {
+              "id": "acces",
+              "label": "« Comment obtenir l'accès aux quartiers fermés ? »",
+              "next": "acces"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:hinemoana_veilleuse",
+    "type": "pnj",
+    "nom": "Hinemoana",
+    "race": "elfe",
+    "portrait": "veilleuse_elfe_f_temple_de_tangaroa01.webp",
+    "description": "Veilleuse des bassins du temple de Tangaroa.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "morts": {
+          "texte": "« On y dit leurs noms, on y laisse un peu de sel. Tangaroa les prend. Du moins, on l'a toujours cru. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "offrandes": {
+          "texte": "« Les premières prises, les premiers coraux, un peu de ce qu'on aime. Les pêcheurs y viennent avant de partir. Depuis que les eaux sont vides, ils viennent plus souvent. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "silence": {
+          "texte": "Elle ne répond pas tout de suite. « Il s'est tu pendant l'effondrement. On ne dit pas qu'il était absent. On dit qu'il n'a pas entendu. C'est plus supportable. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Une elfe aux cheveux d'algue sèche, assise entre deux bassins, laisse tremper ses doigts dans l'un puis dans l'autre. « Celui de gauche reçoit les morts. Celui de droite, ce qu'on doit à la mer. Choisissez. »",
+          "choix": [
+            {
+              "id": "morts",
+              "label": "« Le bassin des morts, c'est quoi ? »",
+              "next": "morts"
+            },
+            {
+              "id": "offrandes",
+              "label": "« Et les offrandes ? »",
+              "next": "offrandes"
+            },
+            {
+              "id": "silence",
+              "label": "« Tangaroa vous répond ? »",
+              "next": "silence"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "item:cristal_de_mana_bleu",
+    "type": "item",
+    "nom": "Cristal de mana bleu",
+    "icon": "💙",
+    "description": "Éclat de mana bleu, froid comme une eau profonde. Les cristalliers de Mu y entendent le flux du mana, celui qu'Enmedugga suit dans la bulle.",
+    "categorie": "composant",
+    "sous_categorie": "cristal",
+    "rarete": "rare",
+    "slots": [],
+    "poids": 0.1,
+    "tags": [
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "valeur": [
+      {
+        "cu": 30000
+      }
+    ],
+    "fabrication": {
+      "nom": "au cristal bleu",
+      "modificateurs": {
+        "bonus_pm": 6,
+        "bonus": {
+          "Int": 2
+        },
+        "effets": {
+          "canalisation": 1
+        },
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:cristal_de_mana_vert",
+    "type": "item",
+    "nom": "Cristal de mana vert",
+    "icon": "💚",
+    "description": "Éclat de mana vert, tiède, qui bat comme un pouls. On le dit fait de ce que la mer garde vivant ; c'est le siège d'Enmegalamma qui l'a nommé.",
+    "categorie": "composant",
+    "sous_categorie": "cristal",
+    "rarete": "rare",
+    "slots": [],
+    "poids": 0.1,
+    "tags": [
+      "fabrication_armure",
+      "fabrication_catalyseur",
+      "fabrication_consommable"
+    ],
+    "valeur": [
+      {
+        "cu": 30000
+      }
+    ],
+    "fabrication": {
+      "nom": "au cristal vert",
+      "modificateurs": {
+        "bonus_pv": 6,
+        "bonus": {
+          "R": 1,
+          "Vol": 1
+        },
+        "effets": {
+          "regen_pv": 1,
+          "pv": 5
+        },
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:cristal_de_mana_rouge",
+    "type": "item",
+    "nom": "Cristal de mana rouge",
+    "icon": "❤️",
+    "description": "Éclat de mana rouge, lourd dans la main. Ce que An-Enlilda protège, il le durcit ; les armuriers de Mu le sertissent sur le tranchant comme sur la cuirasse.",
+    "categorie": "composant",
+    "sous_categorie": "cristal",
+    "rarete": "rare",
+    "slots": [],
+    "poids": 0.1,
+    "tags": [
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "valeur": [
+      {
+        "cu": 30000
+      }
+    ],
+    "fabrication": {
+      "nom": "au cristal rouge",
+      "modificateurs": {
+        "bonus_degats": 3,
+        "bonus_pa": 3,
+        "bonus": {
+          "F": 1
+        },
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:cristal_de_mana_blanc_irise",
+    "type": "item",
+    "nom": "Cristal de mana blanc irisé",
+    "icon": "🤍",
+    "description": "Éclat de mana blanc aux reflets de nacre, qui change de teinte selon l'heure du dôme. Uanna y lit les seuils, Utuabzu le temps ; aucun cristallier n'explique pourquoi il ne se fabrique qu'au Siège.",
+    "categorie": "composant",
+    "sous_categorie": "cristal",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": 0.1,
+    "tags": [
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "valeur": [
+      {
+        "cu": 60000
+      }
+    ],
+    "fabrication": {
+      "nom": "au cristal irisé",
+      "modificateurs": {
+        "bonus_pm": 4,
+        "bonus": {
+          "Ag": 2,
+          "Int": 2
+        },
+        "effets": {
+          "esquive": 2,
+          "canalisation": 2
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:cristal_compose_d_inertie",
+    "type": "item",
+    "nom": "Cristal composé d'inertie",
+    "icon": "🔶",
+    "description": "Rouge et bleu fondus dans l'ordre : le cristal tient ce qu'on lui demande de tenir, et ne bouge plus que lorsqu'on le décide. Composé de la Salle des Harmoniques.",
+    "categorie": "composant",
+    "sous_categorie": "cristal",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": 0.1,
+    "tags": [
+      "fabrication_arme",
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "valeur": [
+      {
+        "cu": 90000
+      }
+    ],
+    "fabrication": {
+      "nom": "au cristal d'inertie",
+      "modificateurs": {
+        "bonus_degats": 3,
+        "bonus_pa": 3,
+        "bonus_pm": 4,
+        "bonus": {
+          "Vol": 2
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:cristal_compose_de_memoire",
+    "type": "item",
+    "nom": "Cristal composé de mémoire",
+    "icon": "🔷",
+    "description": "Vert et blanc fondus dans l'ordre : le cristal se souvient de ce qu'on lui a fait, et le rend avec intérêts. Composé de la Salle des Harmoniques.",
+    "categorie": "composant",
+    "sous_categorie": "cristal",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": 0.1,
+    "tags": [
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "valeur": [
+      {
+        "cu": 90000
+      }
+    ],
+    "fabrication": {
+      "nom": "au cristal de mémoire",
+      "modificateurs": {
+        "bonus_pv": 8,
+        "bonus": {
+          "Int": 2,
+          "Vol": 2
+        },
+        "effets": {
+          "regen_pm": 1,
+          "canalisation": 1
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:cristal_compose_d_aurore",
+    "type": "item",
+    "nom": "Cristal composé d'aurore",
+    "icon": "🔸",
+    "description": "Rouge et vert fondus dans l'ordre : un éclat chaud, qui blesse et referme à la fois. Composé de la Salle des Harmoniques.",
+    "categorie": "composant",
+    "sous_categorie": "cristal",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": 0.1,
+    "tags": [
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "valeur": [
+      {
+        "cu": 90000
+      }
+    ],
+    "fabrication": {
+      "nom": "au cristal d'aurore",
+      "modificateurs": {
+        "bonus_degats": 3,
+        "bonus_cc": 2,
+        "bonus_pv": 6,
+        "bonus": {
+          "F": 1,
+          "V": 1
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:cristal_compose_de_brume",
+    "type": "item",
+    "nom": "Cristal composé de brume",
+    "icon": "🔹",
+    "description": "Bleu et blanc fondus dans l'ordre : le cristal laisse passer ce qu'on lui jette. Composé de la Salle des Harmoniques.",
+    "categorie": "composant",
+    "sous_categorie": "cristal",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": 0.1,
+    "tags": [
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "valeur": [
+      {
+        "cu": 90000
+      }
+    ],
+    "fabrication": {
+      "nom": "au cristal de brume",
+      "modificateurs": {
+        "bonus_pm": 8,
+        "bonus": {
+          "Int": 2
+        },
+        "effets": {
+          "esquive": 2,
+          "canalisation": 2
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:cristal_de_concorde",
+    "type": "item",
+    "nom": "Cristal de concorde",
+    "icon": "🔮",
+    "description": "Rouge, bleu et vert accordés d'un seul souffle. Les Maîtres de la Salle des Harmoniques n'en font qu'un par saison, et refusent de dire pourquoi.",
+    "categorie": "composant",
+    "sous_categorie": "cristal",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": 0.1,
+    "tags": [
+      "fabrication_arme",
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "valeur": [
+      {
+        "cu": 200000
+      }
+    ],
+    "fabrication": {
+      "nom": "de concorde",
+      "modificateurs": {
+        "bonus_degats": 4,
+        "bonus_pa": 3,
+        "bonus_pm": 8,
+        "bonus_pv": 6,
+        "bonus": {
+          "Vol": 2
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    }
+  },
+  {
+    "_id": "item:cristal_de_mana_dore",
+    "type": "item",
+    "nom": "Cristal de mana doré",
+    "icon": "🌟",
+    "description": "Un cristal d'or pâle né d'un corail vivant, que nul n'a vu se consumer. Enmebulugga le tient pour une promesse faite à la bulle ; les Sages ne l'ont jamais mis en vente.",
+    "categorie": "composant",
+    "sous_categorie": "cristal",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": 0.1,
+    "tags": [
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "valeur": [
+      {
+        "cu": 350000
+      }
+    ],
+    "fabrication": {
+      "nom": "doré",
+      "modificateurs": {
+        "bonus_pm": 8,
+        "bonus_pv": 8,
+        "bonus": {
+          "Int": 2,
+          "Vol": 2
+        },
+        "effets": {
+          "regen_pm": 1,
+          "regen_pv": 1
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    }
+  },
+  {
+    "_id": "item:branche_de_corail_de_mana_vivant",
+    "type": "item",
+    "nom": "Branche de corail de mana vivant",
+    "icon": "🪸",
+    "description": "Une branche de corail de mana abyssal encore vivante, dans l'eau des abysses d'une vasque de verre. Hors de la bulle, elle meurt en quelques heures ; à Mu, elle suffit à faire ce que le cristal jaune ne sait pas faire.",
+    "categorie": "composant",
+    "sous_categorie": "corail",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": 0.5,
+    "tags": [
+      "mu"
+    ],
+    "valeur": [
+      {
+        "cu": 150000
+      }
+    ]
+  },
+  {
+    "_id": "recette:cristallerie_de_mu_cristal_de_mana_bleu",
+    "type": "recette",
+    "lieu_categorie": "cristallerie_de_mu",
+    "objet_final": "cristal_de_mana_bleu",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:cristal_de_mana_jaune",
+        "quantite": 1
+      },
+      {
+        "item": "item:Nacre",
+        "quantite": 2
+      }
+    ]
+  },
+  {
+    "_id": "recette:cristallerie_de_mu_cristal_de_mana_vert",
+    "type": "recette",
+    "lieu_categorie": "cristallerie_de_mu",
+    "objet_final": "cristal_de_mana_vert",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:cristal_de_mana_jaune",
+        "quantite": 1
+      },
+      {
+        "item": "item:Corail",
+        "quantite": 2
+      },
+      {
+        "item": "item:Feves_de_carreau",
+        "quantite": 1
+      }
+    ]
+  },
+  {
+    "_id": "recette:cristallerie_de_mu_cristal_de_mana_rouge",
+    "type": "recette",
+    "lieu_categorie": "cristallerie_de_mu",
+    "objet_final": "cristal_de_mana_rouge",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:cristal_de_mana_jaune",
+        "quantite": 1
+      },
+      {
+        "item": "item:Corail",
+        "quantite": 2
+      },
+      {
+        "item": "item:sang",
+        "quantite": 1
+      }
+    ]
+  },
+  {
+    "_id": "recette:cristallerie_de_mu_cristal_de_mana_blanc_irise",
+    "type": "recette",
+    "lieu_categorie": "cristallerie_de_mu",
+    "objet_final": "cristal_de_mana_blanc_irise",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:cristal_de_mana_jaune",
+        "quantite": 1
+      },
+      {
+        "item": "item:perles",
+        "quantite": 2
+      },
+      {
+        "item": "item:Nacre",
+        "quantite": 1
+      }
+    ]
+  },
+  {
+    "_id": "recette:salle_des_harmoniques_cristal_compose_d_inertie",
+    "type": "recette",
+    "lieu_categorie": "salle_des_harmoniques",
+    "objet_final": "cristal_compose_d_inertie",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:cristal_de_mana_rouge",
+        "quantite": 1
+      },
+      {
+        "item": "item:cristal_de_mana_bleu",
+        "quantite": 1
+      }
+    ]
+  },
+  {
+    "_id": "recette:salle_des_harmoniques_cristal_compose_de_memoire",
+    "type": "recette",
+    "lieu_categorie": "salle_des_harmoniques",
+    "objet_final": "cristal_compose_de_memoire",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:cristal_de_mana_vert",
+        "quantite": 1
+      },
+      {
+        "item": "item:cristal_de_mana_blanc_irise",
+        "quantite": 1
+      }
+    ]
+  },
+  {
+    "_id": "recette:salle_des_harmoniques_cristal_compose_d_aurore",
+    "type": "recette",
+    "lieu_categorie": "salle_des_harmoniques",
+    "objet_final": "cristal_compose_d_aurore",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:cristal_de_mana_rouge",
+        "quantite": 1
+      },
+      {
+        "item": "item:cristal_de_mana_vert",
+        "quantite": 1
+      }
+    ]
+  },
+  {
+    "_id": "recette:salle_des_harmoniques_cristal_compose_de_brume",
+    "type": "recette",
+    "lieu_categorie": "salle_des_harmoniques",
+    "objet_final": "cristal_compose_de_brume",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:cristal_de_mana_bleu",
+        "quantite": 1
+      },
+      {
+        "item": "item:cristal_de_mana_blanc_irise",
+        "quantite": 1
+      }
+    ]
+  },
+  {
+    "_id": "recette:salle_des_harmoniques_cristal_de_concorde",
+    "type": "recette",
+    "lieu_categorie": "salle_des_harmoniques",
+    "objet_final": "cristal_de_concorde",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:cristal_de_mana_rouge",
+        "quantite": 1
+      },
+      {
+        "item": "item:cristal_de_mana_bleu",
+        "quantite": 1
+      },
+      {
+        "item": "item:cristal_de_mana_vert",
+        "quantite": 1
+      }
+    ]
+  },
+  {
+    "_id": "recette:salle_des_harmoniques_cristal_de_mana_dore",
+    "type": "recette",
+    "lieu_categorie": "salle_des_harmoniques",
+    "objet_final": "cristal_de_mana_dore",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:branche_de_corail_de_mana_vivant",
+        "quantite": 1
+      },
+      {
+        "item": "item:cristal_de_mana_jaune",
+        "quantite": 2
+      }
+    ]
+  }
+]

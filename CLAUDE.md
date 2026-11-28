@@ -393,9 +393,13 @@ Règles qui valent **partout** ; les compétences ne répètent que ce qui leur 
 
 **18. Un seul fichier à importer par demande.** Quand l'utilisateur demande de générer du contenu à importer, produire **UN SEUL** `jsons/*_a_importer.json` (fusionner les générateurs/lots dans ce fichier), jamais plusieurs à charger l'un après l'autre. ⚠️ **Il ne porte QUE le delta de la demande** : les docs neufs ou modifiés qu'elle exige, comparés au dump le plus récent — jamais les docs d'une demande antérieure qu'un générateur partagé ressort aussi (filtrer sa sortie, fichier propre à la demande).
 
-**19. Lien de téléchargement systématique.** Tout fichier à importer généré est **envoyé dans l'interface** (`SendUserFile`, `display:"attach"`) ET cité dans la réponse avec son lien GitHub brut `https://github.com/eternel7/telluris/raw/<sha>/jsons/<fichier>` (sha du commit poussé) — l'utilisateur doit pouvoir le télécharger en un clic.
+**19. Lien de téléchargement systématique.** Tout fichier à importer généré est **envoyé dans l'interface** (`SendUserFile`, `display:"attach"`) ET cité dans la réponse avec son lien GitHub brut `https://github.com/eternel7/telluris/raw/<sha>/jsons/<fichier>` (sha du commit poussé) — l'utilisateur doit pouvoir le télécharger en un clic. ⚠️ Sans commit poussé (règle 21), pas de lien GitHub : donner le chemin local et proposer le commit.
 
 **20. `jsons/` est TEMPORAIRE — aucun test n'en dépend.** Les `*_a_importer.json` ne vivent que jusqu'à leur import, les dumps environ deux mois (nettoyage périodique par l'auteur). ⚠️ Un test ne lit **jamais** un `*_a_importer.json` (ni un dump NOMMÉ ; « le plus récent » par glob est toléré) : un contrôle de contenu à livrer (validité, collision d'`_id`, sortie conforme au générateur) se fait au lancement du générateur, pas en test ; une donnée nécessaire au moteur va **dans le test** (constante) ou, si elle est volumineuse, en copie figée sous `tests/donnees/` (ex. `proprietes.json`, 6 docs tirés d'un dump).
+
+**21. Jamais de commit (ni de push) sans demande explicite de l'utilisateur.** Une tâche terminée, un lien de téléchargement à fournir ou une règle qui le suggère ne valent pas demande : proposer le commit en une ligne, attendre le « oui ».
+
+**22. Images Gemini : toujours en mode batch.** Toute génération d'image par l'API Gemini passe par l'API batch (−50 %), via les fonctions de `dev/gen_images_magasins.py` (`soumettre_lot`, `statut_lot`, `reponses_lot`) et le modèle par défaut `MODELE_GEMINI` ; modèle de départ : `dev/gen_images_mu.py` (compter → avancer). Jamais d'appel interactif `generateContent` ni d'autre modèle (Nano Banana…) sans demande explicite de l'utilisateur pour cette génération. Annoncer le coût estimé avant de soumettre un lot.
 
 ## Core Design Patterns
 

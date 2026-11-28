@@ -1,0 +1,35 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/sd968bpxteg8hb19p9gcjzpajmiq4ff2ss89",
+		"batches/861i6n7nl5gus6ul4s1orz2w71lvbxe8m3sl",
+		"batches/pgn0kvfjaju41dyhzn3t7l4lsdcncaegt94l",
+		"batches/rifs0qga94zaywv6v0kzohvfd6knsqvp7fl8",
+		"batches/q8s3w0knlx7nhfh4apyhphmdysrdg5188hil"
+	],
+	"images": {
+		"jardiniere_nain_f_marche_du_dome01": "jardiniere_nain_f_marche_du_dome01.webp",
+		"poissonnier_humain_m_marche_du_dome01": "poissonnier_humain_m_marche_du_dome01.webp",
+		"herboriste_humain_f_marche_du_dome01": "herboriste_humain_f_marche_du_dome01.webp",
+		"bijoutiere_elfe_f_marche_du_dome01": "bijoutiere_elfe_f_marche_du_dome01.webp",
+		"changeur_humain_m_marche_du_dome01": "changeur_humain_m_marche_du_dome01.webp",
+		"courtiere_hobbit_f_marche_du_dome01": "courtiere_hobbit_f_marche_du_dome01.webp",
+		"maitre_de_seance_humain_m_conseil_de_mu01": "maitre_de_seance_humain_m_conseil_de_mu01.webp",
+		"maitre_cristallier_elfe_m_siege_enmebulugga01": "maitre_cristallier_elfe_m_siege_enmebulugga01.webp",
+		"fondeur_ogre_m_siege_enmebulugga01": "fondeur_ogre_m_siege_enmebulugga01.webp",
+		"accordeuse_humain_f_siege_enmebulugga01": "accordeuse_humain_f_siege_enmebulugga01.webp",
+		"gardienne_du_corail_humain_f_salle_des_harmoniques01": "gardienne_du_corail_humain_f_salle_des_harmoniques01.webp",
+		"veilleuse_elfe_f_temple_de_tangaroa01": "veilleuse_elfe_f_temple_de_tangaroa01.webp",
+		"armurier_nain_m_forge_de_resonance01": "armurier_nain_m_forge_de_resonance01.webp",
+		"artificier_hobbit_m_atelier_d_artefacts01": "artificier_hobbit_m_atelier_d_artefacts01.webp",
+		"conseil_et_templiers_de_mu01": "conseil_et_templiers_de_mu01.webp",
+		"forge_de_resonance_de_mu01": "forge_de_resonance_de_mu01.webp",
+		"cristalliere_elfe_f_marche_du_dome01": "cristalliere_elfe_f_marche_du_dome01.webp",
+		"jardiniere_hobbit_f_jardins_de_mu01": "jardiniere_hobbit_f_jardins_de_mu01.webp",
+		"temple_de_tangaroa_de_mu01": "temple_de_tangaroa_de_mu01.webp",
+		"siege_d_enmebulugga_de_mu01": "siege_d_enmebulugga_de_mu01.webp",
+		"baku_transparent": "baku_transparent.webp"
+	},
+	"echecs": []
+}
