@@ -1,6 +1,6 @@
 # L'Hekla — arc narratif de rang A
 
-**État :** conception consolidée au 28/11/2026 (document de l'Auteur + cinq questionnaires). Rien n'est encore en jeu.
+**État :** conception consolidée au 28/11/2026 (document de l'Auteur + cinq questionnaires). **En jeu** depuis le 28/11 (`dev/gen_quetes_de_l_hekla.py`, verrouillé par `tests/test_quetes_de_l_hekla.py`) ; grilles retouchées dans l'éditeur le 29/11, la base fait foi.
 **Place :** après *Le serpent sous la cité* (Mu), avant *Rome, vers le Paradis*.
 **Récit canon :** `docs/lore/cites/20260820_decrire_l_histoire_de_reykjavik.md` § Le gouffre de l'Hekla, § La descente de l'Hekla.
 **Arbitrage et document d'origine :** `docs/archives/lore/cites/20260820_decrire_akureyri_fortifiee.md`.
