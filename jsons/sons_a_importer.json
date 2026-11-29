@@ -1,0 +1,880 @@
+[
+  {
+    "_id": "rules:world_variables",
+    "type": "rules",
+    "value": {
+      "FACTEUR_DEGATS_ARMURE": 20,
+      "MONSTRE_DES_CC_NATURELS": 2,
+      "MONSTRE_EQUIPEMENT_PROBA": 0.65,
+      "LOCALISATION_TOUCHES": {
+        "tete": 7,
+        "epaules": 15,
+        "torse": 50,
+        "bras": 73,
+        "jambes": 89,
+        "pieds": 100
+      },
+      "JET_PORTEE_F_DIV": 20,
+      "DEUX_ARMES_MALUS_SECOND": 20,
+      "DETECTION_DISTANCE_FACTEUR": 5,
+      "XP_DECOUVERTE_LIEU": 10,
+      "XP_NIVEAU_BASE": 50,
+      "XP_NIVEAU_INCREMENT": 100,
+      "TOWN_PROFIL_NIVEAU_MAX": 2,
+      "XP_COEFF": {
+        "V": 10
+      },
+      "XP_VOC_COEFF": 5,
+      "VOC_NIVEAU_MAX": 10,
+      "VOC_CHANGEMENT_BASE": 5,
+      "VOC_CHANGEMENT_FACTEUR": 1.5,
+      "VOC_RETOUR_COUT": 10,
+      "SUB_CAP_REDUCTION": {
+        "V": 1
+      },
+      "PRIX_DERIVE_BASE": 2,
+      "MULT_RARETE": {
+        "commun": 1,
+        "peu_commun": 10,
+        "rare": 30,
+        "tres_rare": 100,
+        "legendaire": 500,
+        "mythique": 1000,
+        "divin": 10000
+      },
+      "CATEGORIES_INTERMEDIAIRES": [
+        "composant",
+        "metal"
+      ],
+      "CATEGORIES_NON_PERSONNALISABLES": [
+        "document",
+        "livre",
+        "munition"
+      ],
+      "SOUS_CATEGORIES_NON_PERSONNALISABLES": [
+        "boulangerie",
+        "cuisine",
+        "fruit",
+        "legume"
+      ],
+      "APPRO_DEBIT": {
+        "fer": 5,
+        "acier": 3,
+        "bronze": 5,
+        "mithril": 1,
+        "herbe": 0,
+        "seve": 0,
+        "item:mithril": 1,
+        "item:orichalque": 1,
+        "item:adamantite": 1,
+        "cuir_brut": 1,
+        "crins": 1,
+        "tendons": 1,
+        "boyaux": 1,
+        "graisse": 1,
+        "poils": 1,
+        "os": 1,
+        "plumes": 1,
+        "sang": 1,
+        "coeur": 1,
+        "crocs": 1,
+        "yeux": 1,
+        "crane": 1,
+        "griffes": 1,
+        "viande": 1,
+        "foie": 1,
+        "item:viande": 1,
+        "item:foie": 1,
+        "item:boyaux": 1,
+        "item:graisse": 1,
+        "item:Herbes_medicinales": 2,
+        "item:Seve_de_chene": 2,
+        "item:Herbes_a_bruler": 2
+      },
+      "APPRO_DEBIT_DEFAUT": 5,
+      "APPRO_EXTRA": {
+        "grand_arsenal": [
+          "item:mithril",
+          "item:orichalque",
+          "item:adamantite"
+        ],
+        "tannerie": [
+          "cuir_brut",
+          "tendons",
+          "graisse"
+        ],
+        "armurerie": [
+          "crins",
+          "tendons",
+          "plumes",
+          "crocs"
+        ],
+        "atelier_de_cirier": [
+          "crins",
+          "graisse",
+          "poils",
+          "sang"
+        ],
+        "bourrellerie": [
+          "crins"
+        ],
+        "brosserie": [
+          "crins",
+          "poils",
+          "plumes"
+        ],
+        "corderie": [
+          "crins"
+        ],
+        "lutherie": [
+          "crins",
+          "boyaux",
+          "poils",
+          "os"
+        ],
+        "atelier_de_l_empenneur": [
+          "tendons",
+          "boyaux",
+          "plumes"
+        ],
+        "cordonnerie": [
+          "tendons"
+        ],
+        "fletcher": [
+          "tendons",
+          "boyaux",
+          "plumes"
+        ],
+        "taxidermie": [
+          "tendons",
+          "graisse",
+          "poils",
+          "os",
+          "plumes",
+          "crocs",
+          "yeux",
+          "crane",
+          "griffes"
+        ],
+        "boyauderie": [
+          "boyaux",
+          "graisse",
+          "viande"
+        ],
+        "apothicairerie": [
+          "graisse",
+          "foie"
+        ],
+        "cabinet_des_specimens": [
+          "graisse",
+          "sang",
+          "coeur",
+          "yeux"
+        ],
+        "fumoir": [
+          "graisse",
+          "coeur",
+          "viande",
+          "foie"
+        ],
+        "laboratoire_d_alchimie": [
+          "graisse",
+          "sang",
+          "coeur",
+          "yeux",
+          "griffes"
+        ],
+        "salaison": [
+          "graisse",
+          "coeur",
+          "viande"
+        ],
+        "savonnerie": [
+          "graisse"
+        ],
+        "necromancie": [
+          "poils",
+          "crane"
+        ],
+        "tissage": [
+          "poils"
+        ],
+        "atelier_d_artisan": [
+          "os"
+        ],
+        "bijouterie": [
+          "os",
+          "crocs",
+          "griffes"
+        ],
+        "tabletterie": [
+          "os",
+          "sang",
+          "crocs",
+          "crane"
+        ],
+        "grande_manufacture_textile": [
+          "plumes"
+        ],
+        "plumasserie": [
+          "plumes"
+        ],
+        "scriptorium": [
+          "plumes",
+          "sang"
+        ],
+        "cuisine": [
+          "coeur",
+          "viande",
+          "foie"
+        ],
+        "maison_des_conserves": [
+          "item:viande",
+          "item:boyaux"
+        ],
+        "grandes_halles_alimentaires": [
+          "item:foie",
+          "item:graisse"
+        ]
+      },
+      "CHA_MARCHAND": 50,
+      "CHA_MARCHAND_PAR_CATEGORIE": {
+        "bijouterie": 70,
+        "grande_apothicairerie": 65,
+        "institut_medico_alchimique": 65,
+        "grand_arsenal": 65,
+        "grande_manufacture_du_cuir": 65,
+        "grande_manufacture_textile": 65,
+        "grandes_halles_alimentaires": 65,
+        "grande_orfevrerie": 65,
+        "manufacture_des_instruments": 65,
+        "grande_maison_des_arts": 65,
+        "manufacture_des_savons_et_parfums": 65,
+        "grand_scriptorium": 65,
+        "grand_laboratoire_alchimique": 65,
+        "institut_de_thanaturgie": 65,
+        "cabinet_des_specimens": 65,
+        "grande_corderie": 65,
+        "grand_atelier_d_empennage": 65,
+        "grande_boulangerie": 65,
+        "maison_des_conserves": 65
+      },
+      "LIEU_CATEGORIES_FUSION": {
+        "grande_apothicairerie": [
+          "apothicairerie",
+          "jardinier"
+        ],
+        "institut_medico_alchimique": [
+          "apothicairerie",
+          "laboratoire_d_alchimie"
+        ],
+        "grand_arsenal": [
+          "armurerie",
+          "tannerie",
+          "bourrellerie",
+          "corderie",
+          "fletcher",
+          "atelier_de_l_empenneur"
+        ],
+        "grande_manufacture_du_cuir": [
+          "tannerie",
+          "maroquinerie",
+          "cordonnerie",
+          "bourrellerie"
+        ],
+        "grande_manufacture_textile": [
+          "tissage",
+          "plumasserie",
+          "brosserie"
+        ],
+        "grandes_halles_alimentaires": [
+          "boucherie",
+          "salaison",
+          "fumoir",
+          "cuisine"
+        ],
+        "grande_orfevrerie": [
+          "bijouterie",
+          "tabletterie"
+        ],
+        "manufacture_des_instruments": [
+          "lutherie",
+          "boyauderie",
+          "plumasserie"
+        ],
+        "grande_maison_des_arts": [
+          "atelier_d_artisan",
+          "bijouterie",
+          "tabletterie"
+        ],
+        "manufacture_des_savons_et_parfums": [
+          "savonnerie",
+          "apothicairerie",
+          "atelier_de_cirier"
+        ],
+        "grand_scriptorium": [
+          "scriptorium",
+          "atelier_de_cirier"
+        ],
+        "grand_laboratoire_alchimique": [
+          "laboratoire_d_alchimie",
+          "apothicairerie",
+          "bijouterie"
+        ],
+        "institut_de_thanaturgie": [
+          "necromancie",
+          "laboratoire_d_alchimie"
+        ],
+        "cabinet_des_specimens": [
+          "taxidermie",
+          "plumasserie",
+          "tabletterie"
+        ],
+        "grande_corderie": [
+          "corderie",
+          "boyauderie",
+          "tissage"
+        ],
+        "grand_atelier_d_empennage": [
+          "atelier_de_l_empenneur",
+          "plumasserie",
+          "fletcher"
+        ],
+        "grande_boulangerie": [
+          "boulangerie",
+          "cuisine"
+        ],
+        "maison_des_conserves": [
+          "boucherie",
+          "salaison",
+          "fumoir",
+          "boulangerie"
+        ]
+      },
+      "PRIX_MAX_FACTEUR": 3,
+      "MARGE_TRANSFO": 5,
+      "RACHAT_FACTEUR": 0.6,
+      "CATEGORIES_NEGOCE": [
+        "negociant"
+      ],
+      "NEGOCE_COMMISSION_MIN": 0.1,
+      "NEGOCE_COMMISSION_MAX": 0.3,
+      "NEGOCE_SEUIL_REVENTE_CUIVRE": 2000,
+      "NEGOCE_BONUS_CONVERSION": 0.25,
+      "DEPECAGE_TAGS": {
+        "_charnu_base": [
+          "viande",
+          "viande",
+          "coeur",
+          "os",
+          "sang",
+          "graisse",
+          "tendons",
+          "boyaux",
+          "foie",
+          "crane"
+        ],
+        "animal": [
+          "cuir_brut",
+          "crocs",
+          "coeur",
+          "poils",
+          "tendons",
+          "boyaux",
+          "foie",
+          "crane"
+        ],
+        "monstre": [
+          "cuir_brut",
+          "crocs",
+          "coeur",
+          "boyaux",
+          "foie",
+          "crane"
+        ],
+        "humanoide": [
+          "cuir_brut",
+          "coeur",
+          "foie",
+          "crane"
+        ],
+        "monture": [
+          "cuir_brut",
+          "coeur",
+          "crins",
+          "tendons",
+          "boyaux",
+          "foie",
+          "crane"
+        ],
+        "bete_de_somme": [
+          "cuir_brut",
+          "coeur",
+          "crins",
+          "tendons",
+          "boyaux",
+          "foie",
+          "crane"
+        ],
+        "draconique": [
+          "cuir_brut",
+          "crocs",
+          "griffes",
+          "tendons",
+          "coeur",
+          "boyaux",
+          "foie",
+          "crane"
+        ],
+        "reptile": [
+          "cuir_brut",
+          "crocs"
+        ],
+        "demon": [
+          "cuir_brut",
+          "crocs",
+          "griffes",
+          "coeur",
+          "item:Sang_demon_seche",
+          "foie",
+          "crane"
+        ],
+        "infernal": [
+          "griffes",
+          "coeur"
+        ],
+        "celeste": [
+          "griffes",
+          "coeur"
+        ],
+        "ange": [
+          "plumes",
+          "coeur",
+          "tendons",
+          "foie",
+          "crane"
+        ],
+        "vol": [
+          "plumes",
+          "griffes"
+        ],
+        "venin": [
+          "crocs",
+          "item:Poison_de_base"
+        ],
+        "foret": [
+          "poils",
+          "tendons"
+        ],
+        "froid": [
+          "poils",
+          "tendons"
+        ],
+        "geant": [
+          "tendons",
+          "boyaux",
+          "foie",
+          "crane"
+        ],
+        "grande_taille": [
+          "boyaux",
+          "tendons",
+          "crane"
+        ],
+        "boss": [
+          "coeur",
+          "yeux",
+          "crane"
+        ],
+        "legendaire": [
+          "coeur",
+          "foie",
+          "yeux"
+        ],
+        "magique": [
+          "yeux"
+        ],
+        "petrification": [
+          "yeux"
+        ],
+        "undead": [
+          "os",
+          "os",
+          "crane"
+        ],
+        "non_mort": [
+          "os",
+          "os",
+          "crane"
+        ]
+      },
+      "DEPECAGE_POIDS_REF": 5,
+      "ATELIER_TRANSFO_PROBA": 0.1,
+      "STOCK_CIBLE_DEFAUT": 25,
+      "PRIX_AMPLITUDE_STOCK": 0.3,
+      "VENTE_PNJ_PROBA": 0.1,
+      "VENTE_PNJ_FRACTION": 0.05,
+      "VENTE_PNJ_REDISTRIB": 0.5,
+      "FLUX_SURPLUS_PART": 1,
+      "FLUX_PART_MAX": 0.5,
+      "STOCK_INTERMEDIAIRE_MAX": 50,
+      "REVENTE_MAJORATION": 1.15,
+      "CRIT_REUSSITE_MAX": 5,
+      "CRIT_ECHEC_MIN": 96,
+      "CRIT_CHANCE_DIVISEUR": 10,
+      "COMBAT_SLOTS_MAX": 15,
+      "COMBAT_ANIMATIONS_DEFAUT": {
+        "cac": "animation:son_cac",
+        "jet": "animation:son_jet",
+        "tir": "animation:son_tir",
+        "monstre": "animation:son_monstre",
+        "sort": "animation:son_sort",
+        "competence": "animation:son_competence",
+        "consommable": "animation:son_consommable",
+        "soin": "animation:son_soin",
+        "buff": "animation:son_buff",
+        "debuff": "animation:son_debuff",
+        "miss": "animation:son_miss",
+        "fumble": "animation:son_fumble",
+        "dissipation": "animation:son_dissipation"
+      },
+      "RELATION_INITIALE": 50,
+      "RELATION_SEUIL_COEFF": 2,
+      "MARCHANDAGE_BLOCAGE_SECONDES": 3600,
+      "MARCHANDAGE_COMPAGNON_AFFINITE_MIN": 50,
+      "RELATION_FIDELITE_TRANSACTIONS": 10,
+      "RELATION_FIDELITE_SEUIL": 55,
+      "PNJ_REPUTATION_SEUIL": 56,
+      "QUETE_BOARD_TAILLE": 6,
+      "QUETE_QTE_MIN": 2,
+      "QUETE_QTE_MAX": 8,
+      "QUETE_XP_FACTEUR": 1.5,
+      "QUETE_CUIVRE_PAR_XP": 3,
+      "QUETE_COLLECT_POIDS_MAX": 100,
+      "QUETE_PAYS_RAYON": 10,
+      "QUETE_BOARD_DUREE_SECONDES": 3600,
+      "QUETE_BOARD_DUREE_JITTER": 0.5,
+      "QUETE_TRANSPORT_PROBA": 0.3,
+      "QUETE_TRANSPORT_DUREE_SECONDES": 3600,
+      "QUETE_TRANSPORT_POIDS_MAX": 100,
+      "QUETE_TRANSPORT_NB_MAX": 10,
+      "QUETE_TRANSPORT_XP": 10,
+      "QUETE_TRANSPORT_RELATION_DELTA": 1,
+      "QUETE_REUSSITE_RELATION_DELTA": 1,
+      "QUETE_TRANSPORT_RELATION_MIN": 50,
+      "QUETE_TRANSPORT_STOCK_PROBA": 0.5,
+      "QUETE_CHASSE_XP_FACTEUR": 3,
+      "QUETE_CHASSE_PROBA_RANG": 0.5,
+      "RANG_GUILDE_MAX_DEFAUT": "D",
+      "QUETE_RANG_POTENTIEL_MIN": {
+        "E": 25,
+        "D": 50,
+        "C": 105,
+        "B": 175,
+        "A": 250,
+        "S": 400,
+        "S+": 600
+      },
+      "QUETE_RANG_NIVEAU_ENTREE": {
+        "E": 10,
+        "D": 21,
+        "C": 31,
+        "B": 41,
+        "A": 51,
+        "S": 61,
+        "S+": 81
+      },
+      "QUETE_RANG_PART_NIVEAU": 0.3333333333333333,
+      "XP_MONSTRE_PART_NIVEAU": 0.05,
+      "CARCASSE_PRIX_REF_XP": 700,
+      "CARCASSE_PRIX_REF_CUIVRE": 36000,
+      "CARCASSE_PRIX_EXPOSANT": 2.66,
+      "FOCUS_EVENEMENT_MULT": 3,
+      "FOCUS_CIBLE_MULT": 3,
+      "SORT_COUT_COEFF": 2,
+      "CONCENTRATION_VOL_DIV": 2,
+      "SORT_VOCATIONS_DEPART": [
+        "elementaliste",
+        "mage",
+        "illusionniste",
+        "lettre",
+        "druide",
+        "chaman",
+        "pretre",
+        "necromancien",
+        "demoniste"
+      ],
+      "MAGIE_POLYVALENTE_VOCATIONS": [
+        "lettre"
+      ],
+      "MAGIE_ECOLE_COUT_COEFF": 2,
+      "COMPETENCE_COUT_COEFF": 2,
+      "CHARGE_MAGIE_FRANCHISE": 0.25,
+      "CHARGE_MAGIE_PEN_MAX": 0.6,
+      "CHARGE_MAGIE_PENTE_SURCHARGE": 1.5,
+      "CHARGE_MAGIE_PEN_PLAFOND": 3,
+      "SENSIBILITE_CHARGE_DEFAUT": 0.5,
+      "CHARGE_MAGIQUE_COEF_MAX": 10,
+      "CHARGE_MAGIE_PALIERS": {
+        "legere": 0.25,
+        "moderee": 0.5,
+        "importante": 0.75,
+        "lourde": 1
+      },
+      "CANALISATION_REDUCTION_MAX": 90,
+      "RECRUTEMENT_OFFRE_PAR_SOUS_CATEGORIE": {
+        "capitale": {
+          "nb": 6,
+          "niveau_max": 5
+        },
+        "ville": {
+          "nb": 4,
+          "niveau_max": 2
+        },
+        "defaut": {
+          "nb": 2,
+          "niveau_max": 1
+        }
+      },
+      "RECRUTEMENT_GROUPE_TAILLE_MAX": 2,
+      "RECRUTEMENT_BOARD_DUREE_SECONDES": 7200,
+      "RECRUTEMENT_BOARD_DUREE_JITTER": 0.5,
+      "RECRUTEMENT_PART_BUTIN_MIN": 10,
+      "RECRUTEMENT_PART_BUTIN_MAX": 30,
+      "RECRUTEMENT_NIVEAU_POINTS_PAR_NIVEAU": 6,
+      "RECRUTEMENT_CARTE_REQUISE": true,
+      "RECRUTEMENT_CAUTION_CUIVRE": 0,
+      "RECRUTEMENT_MISSION_COUT_CUIVRE": 300,
+      "RECRUTEMENT_MISSION_COUT_PAR_NIVEAU": 200,
+      "RECRUTEMENT_MISSION_PART_FACTEUR": 0.5,
+      "RECRUTEMENT_MISSION_PART_MIN": 0,
+      "AFFINITE_INITIALE": 50,
+      "AFFINITE_DELTA_QUETE": 2,
+      "AFFINITE_DELTA_VICTOIRE": 1,
+      "AFFINITE_DELTA_KO": -5,
+      "AFFINITE_DELTA_CONGEDIE": -1,
+      "AFFINITE_DELTA_CONGEDIE_EN_QUETE": -3,
+      "AFFINITE_DELTA_CONGEDIE_PERMANENT": -15,
+      "AFFINITE_SEUIL_DEPART": 30,
+      "AFFINITE_SEUIL_REMISE": 60,
+      "AFFINITE_SEUIL_ENGAGEMENT": 90,
+      "AFFINITE_REDUC_PART": 10,
+      "MONTURE_GROUPE_MAX": 2,
+      "MONTURE_CHARGE_MULT_DEFAUT": 1.2,
+      "MONTURE_PRIX_DEFAUT": 2000,
+      "MONTURE_MORT_DEFINITIVE": true,
+      "ESCORTE_MORT_DEFINITIVE": true,
+      "ESCORTE_PROGENITURE_PROBA": 0.05,
+      "ESCORTE_PROGENITURE_RELATION_MIN": 60,
+      "ESCORTE_GUILDE_PROBA": 0.25,
+      "ESCORTE_PROGENITURE_XP": 25,
+      "SECOURS_PROBA": 0.25,
+      "SECOURS_XP": 20,
+      "SECOURS_DELAI_H": 48,
+      "SECOURS_PV_DEPART": 0.5,
+      "SECOURS_FENETRE_H": 24,
+      "SECOURS_NB_MIN": 2,
+      "SECOURS_NB_MAX": 3,
+      "AUBERGE_NUIT_COUT_CUIVRE": 50,
+      "TRAVERSEE_PAS_MS": 900,
+      "CLIC_PORTEE_MAX": 0,
+      "PORTAIL_FENETRE_MINUTES": 2,
+      "PORTAIL_SEUILS_OUVERTS": 3,
+      "MAREE_PERIODE_S": 44712,
+      "MAREE_FENETRE_S": 10800,
+      "MAREE_REFERENCE_EPOCH": 1793606400,
+      "AUBERGE_NUIT_PASSES_ATELIER": 2,
+      "AUBERGE_MESSAGE_DUREE_SECONDES": 86400,
+      "AUBERGE_TABLE_MESSAGES_MAX": 10,
+      "AUBERGE_TABLES_MAX": 8,
+      "AUBERGE_ANNONCE_LONGUEUR_MAX": 800,
+      "MERCENAIRE_CLAUSES_MAX": 5,
+      "MERCENAIRE_CLAUSE_LONGUEUR_MAX": 120,
+      "JOURNAL_LONGUEUR_MAX": 800,
+      "JOURNAL_ENTREES_MAX": 50,
+      "JOURNAL_BESTIAIRE_LIEUX_MAX": 5,
+      "RENS_DELAI_MINUTES": 240,
+      "RENS_PORTEE_LIEUX": 12,
+      "RENS_FAUSSE_PCT": 20,
+      "RENS_EXACT_FACTEUR": 0.5,
+      "RENS_RELATION_POIDS": 0.2,
+      "RENS_RELATION_MAX": 15,
+      "RENS_COUT_MULT": {
+        "rumeur": 1,
+        "region": 1.5,
+        "exact": 2
+      },
+      "RENS_BRAS_DE_FER_PV": "1D6",
+      "RENS_INFORMATEUR_MULT": 1.5,
+      "RENS_INFORMATEUR_PROBA": 0.5,
+      "RENS_POURBOIRE_FACTEUR": 2,
+      "RENS_POURBOIRE_DES": "1D10",
+      "RENS_XP_BELLE": 10,
+      "RENS_RECRUE_POURBOIRE": 5,
+      "RENS_RECRUE_ORIGINE_BONUS": 15,
+      "RENS_RECRUE_AFFINITE": 1,
+      "SCRIPTORIUM_LIVRE_LONGUEUR_MAX": 800,
+      "SCRIPTORIUM_LIVRE_PAPIER": 3,
+      "SCRIPTORIUM_LIVRE_ENCRE": 2,
+      "COMMANDE_DELAI_SECONDES": 600,
+      "COMMANDE_PEREMPTION_SECONDES": 259200,
+      "COMMANDE_MATIERES_MAX": 3,
+      "COMMANDE_QUANTITE_MAX": 1,
+      "FABRICATION_PLAFOND_HORS_FAMILLE": 5,
+      "COMMANDE_FACTEUR_VALEUR_MAX": 3,
+      "COMMANDE_FACON_PART": 0.25,
+      "COMMANDE_COMPLEXITE_PART": 0.15,
+      "ACCES_GARDIEN_ACTIF": true,
+      "INDICATEURS_ACTIFS": true,
+      "BOIS_A_COUPER": [
+        "branche",
+        "petit_rondin",
+        "rondin",
+        "gros_rondin",
+        "tronc",
+        "arbre"
+      ],
+      "OUTIL_COUPE_BOIS_TAG": "outil_coupe_bois",
+      "COUPE_MAX_PIECES": 40,
+      "CARCASSE_TRANCHANT_TAG": "tranchant",
+      "CARCASSE_DECOUPE_POIDS_MIN": 100
+    }
+  },
+  {
+    "_id": "animation:0_a",
+    "type": "animation",
+    "nom": "0",
+    "fichier": "0.png",
+    "largeur": 2048,
+    "hauteur": 2048,
+    "colonnes": 4,
+    "lignes": 4,
+    "sens_lignes": "haut_bas",
+    "debut": 0,
+    "fin": 15,
+    "duree_ms": 800,
+    "echelle": 1.5,
+    "decalage_y": 0,
+    "ancrage": "cible",
+    "actif": true,
+    "sens_colonnes": "gauche_droite",
+    "son": "power_up_sound_v3.ogg",
+    "son_debut_ms": 0,
+    "son_fin_ms": 0,
+    "son_volume": 0.8
+  },
+  {
+    "_id": "animation:17_implode002green_a",
+    "type": "animation",
+    "nom": "17 Implode002Green",
+    "fichier": "17 Implode002Green .png",
+    "largeur": 960,
+    "hauteur": 1344,
+    "colonnes": 5,
+    "lignes": 7,
+    "sens_lignes": "haut_bas",
+    "sens_colonnes": "gauche_droite",
+    "debut": 0,
+    "fin": 29,
+    "duree_ms": 801,
+    "echelle": 1.5,
+    "decalage_y": 0,
+    "ancrage": "cible",
+    "actif": true,
+    "son": "power_up_sound_v2.ogg",
+    "son_debut_ms": 0,
+    "son_fin_ms": 0,
+    "son_volume": 0.8
+  },
+  {
+    "_id": "animation:19_freezing_spritesheet_a",
+    "type": "animation",
+    "nom": "19_freezing_spritesheet",
+    "fichier": "19_freezing_spritesheet.png",
+    "largeur": 1000,
+    "hauteur": 1000,
+    "colonnes": 10,
+    "lignes": 10,
+    "sens_lignes": "haut_bas",
+    "debut": 0,
+    "fin": 85,
+    "duree_ms": 1000,
+    "echelle": 1.5,
+    "decalage_y": 0,
+    "ancrage": "acteur",
+    "actif": true,
+    "sens_colonnes": "gauche_droite",
+    "son": "17.mp3",
+    "son_debut_ms": 0,
+    "son_fin_ms": 0,
+    "son_volume": 0.8
+  },
+  {
+    "_id": "animation:2_a",
+    "type": "animation",
+    "nom": "2",
+    "fichier": "2.png",
+    "largeur": 2048,
+    "hauteur": 2048,
+    "colonnes": 4,
+    "lignes": 4,
+    "sens_lignes": "haut_bas",
+    "debut": 0,
+    "fin": 11,
+    "duree_ms": 600,
+    "echelle": 1.5,
+    "decalage_y": 0,
+    "ancrage": "cible",
+    "actif": true,
+    "son": "sword sound.wav",
+    "son_debut_ms": 0,
+    "son_fin_ms": 0,
+    "son_volume": 0.9
+  },
+  {
+    "_id": "animation:8_protectioncircle_spritesheet_a",
+    "type": "animation",
+    "nom": "8_protectioncircle_spritesheet",
+    "fichier": "8_protectioncircle_spritesheet.png",
+    "largeur": 800,
+    "hauteur": 800,
+    "colonnes": 8,
+    "lignes": 8,
+    "sens_lignes": "haut_bas",
+    "debut": 0,
+    "fin": 60,
+    "duree_ms": 600,
+    "echelle": 3,
+    "decalage_y": 0,
+    "ancrage": "cible",
+    "actif": true,
+    "sens_colonnes": "gauche_droite",
+    "son": "power_up_sound_v2.ogg",
+    "son_debut_ms": 0,
+    "son_fin_ms": 0,
+    "son_volume": 0.8
+  },
+  {
+    "_id": "animation:heal_a",
+    "type": "animation",
+    "nom": "heal",
+    "fichier": "heal.png",
+    "largeur": 1536,
+    "hauteur": 511,
+    "colonnes": 3,
+    "lignes": 1,
+    "sens_lignes": "haut_bas",
+    "sens_colonnes": "gauche_droite",
+    "debut": 0,
+    "fin": 2,
+    "duree_ms": 600,
+    "echelle": 1.5,
+    "decalage_y": 0,
+    "ancrage": "cible",
+    "actif": true,
+    "son": "power_up_sound_v1.ogg",
+    "son_debut_ms": 0,
+    "son_fin_ms": 0,
+    "son_volume": 0.8
+  }
+]
