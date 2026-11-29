@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
+	<script src="{{ script_url('session.js') }}"></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Telluris — {{ title }}</title>
+	<link rel="icon" type="image/png" href="{{ url_for('icons', path='favicon.svg') }}" sizes="any">
+	<style>
+		:root {
+			--bg: #0d0f14;
+			--panel: #141720;
+			--border: #2a3040;
+			--accent: #c8a84b;
+			--accent2: #4b8fc8;
+			--text: #fff;
+			--muted: #9aa3b2;
+		}
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		html, body { height: 100%; }
+		body {
+			background: var(--bg); color: var(--text);
+			font-family: 'Share Tech Mono', monospace;
+			display: flex; flex-direction: column;
+		}
+		header {
+			width: 100%; padding: 14px 24px; border-bottom: 1px solid var(--border);
+			background: linear-gradient(90deg, #0d0f14 0%, #141a24 100%);
+			display: flex; align-items: center; justify-content: space-between; gap: 16px;
+		}
+		header h1 { font-size: 1.2rem; letter-spacing: 0.12em; color: var(--accent); }
+		header a { color: var(--muted); font-size: 0.8rem; text-decoration: none; }
+		header a:hover { color: var(--accent); }
+
+		.outils {
+			display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+			padding: 10px 24px; border-bottom: 1px solid var(--border); background: var(--panel);
+			font-size: 0.8rem; color: var(--muted);
+		}
+		.outils label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+		.outils select, .outils button {
+			background: var(--bg); color: var(--text); border: 1px solid var(--border);
+			border-radius: 4px; padding: 4px 8px; font-family: inherit; font-size: 0.8rem; cursor: pointer;
+		}
+		.outils button:hover { border-color: var(--accent); color: var(--accent); }
+		.outils .groupe { display: inline-flex; align-items: center; gap: 10px; }
+		.outils .groupe-titre { color: var(--accent); }
+		.outils .compte { margin-left: auto; }
+
+		.corps { flex: 1; min-height: 0; display: flex; }
+		.vue { flex: 1; min-width: 0; position: relative; background: #0a1420; }
+		.vue svg { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+		.vue svg.glisse { cursor: grabbing; }
+		.aide-vue {
+			position: absolute; left: 10px; bottom: 8px; font-size: 0.7rem; color: var(--muted);
+			pointer-events: none;
+		}
+
+		.graticule line { stroke: rgba(255,255,255,0.10); vector-effect: non-scaling-stroke; stroke-width: 1; }
+		.graticule line.majeure { stroke: rgba(255,255,255,0.28); }
+		.carte image { pointer-events: auto; }
+		.carte rect.aplat { fill: var(--accent); pointer-events: auto; }
+		#fonds .carte rect.aplat { fill: var(--accent2); }
+		.carte rect.cadre { fill: none; stroke: var(--accent2); stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
+		#fonds .carte rect.cadre { stroke: #6fc3a0; stroke-dasharray: 4 3; }
+		.carte.focus rect.cadre { stroke: var(--accent) !important; stroke-width: 2.5; }
+		.carte.focus image { opacity: 1 !important; }
+		.etiquettes text {
+			fill: #fff; text-anchor: middle; dominant-baseline: middle; pointer-events: none;
+			paint-order: stroke; stroke: rgba(0,0,0,0.85); stroke-width: 0.25em; stroke-linejoin: round;
+		}
+		svg.sans-cadres rect.cadre { display: none; }
+		svg.sans-etiquettes .etiquettes { display: none; }
+		svg.sans-graticule .graticule { display: none; }
+		svg.sans-fonds #fonds, svg.sans-fonds #etiquettes-fonds { display: none; }
+		svg.mode-aplats .carte image { display: none; }
+		svg:not(.mode-aplats) .carte rect.aplat { display: none; }
+
+		aside {
+			width: 320px; border-left: 1px solid var(--border); background: var(--panel);
+			overflow-y: auto; padding: 12px 14px; font-size: 0.78rem;
+		}
+		aside h2 { font-size: 0.8rem; color: var(--accent); letter-spacing: 0.08em; margin: 14px 0 8px; }
+		aside p.desc { color: var(--muted); line-height: 1.5; margin-bottom: 4px; }
+		.entree {
+			display: flex; align-items: flex-start; gap: 8px; padding: 5px 4px;
+			border-radius: 4px; cursor: pointer;
+		}
+		.entree:hover, .entree.focus { background: rgba(200,168,75,0.12); }
+		.entree input { margin-top: 2px; }
+		.entree .nom { color: var(--text); }
+		.entree .meta { display: block; color: var(--muted); font-size: 0.7rem; }
+		.entree .meta.fort { color: #e08a5a; }
+		.ecartee { color: var(--muted); padding: 3px 4px; }
+	</style>
+	{% include "part-defilement.html" %}
+</head>
+<body>
+	<header>
+		<h1>🌍 Cartes du monde superposées</h1>
+		{% include 'part-admin-retour.html' %}
+	</header>
+	<div class="outils">
+		<span class="groupe"><span class="groupe-titre">Pays</span>
+			<input type="range" id="opacite-cartes" min="0.1" max="1" step="0.05" value="0.55" title="Transparence des cartes de pays">
+			<span id="opacite-cartes-val">0,55</span>
+		</span>
+		<span class="groupe"><label class="groupe-titre"><input type="checkbox" id="opt-fonds" checked> Fonds</label>
+			<input type="range" id="opacite-fonds" min="0.1" max="1" step="0.05" value="0.35" title="Transparence des fonds">
+			<span id="opacite-fonds-val">0,35</span>
+		</span>
+		<label>Placement
+			<select id="source">
+				<option value="reperes">repères géographiques (calés)</option>
+				<option value="cadre">cadres écrits</option>
+			</select>
+		</label>
+		<label><input type="checkbox" id="opt-aplats"> Aplats (couverture)</label>
+		<label><input type="checkbox" id="opt-cadres" checked> Cadres</label>
+		<label><input type="checkbox" id="opt-etiquettes"> Noms</label>
+		<label><input type="checkbox" id="opt-graticule" checked> Graticule 15°</label>
+		<button type="button" id="btn-tout">Tout afficher</button>
+		<button type="button" id="btn-rien">Tout masquer</button>
+		<button type="button" id="btn-recadrer">Recadrer</button>
+		<span class="compte" id="compte"></span>
+	</div>
+	<div class="corps">
+		<div class="vue">
+			<svg id="monde" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+				<g class="graticule" id="graticule"></g>
+				<g id="fonds"></g>
+				<g id="cartes"></g>
+				<g class="etiquettes" id="etiquettes-fonds"></g>
+				<g class="etiquettes" id="etiquettes"></g>
+			</svg>
+			<div class="aide-vue">Molette : zoom · glisser : déplacer · projection équirectangulaire</div>
+		</div>
+		<aside>
+			<p class="desc">
+				Chaque carte est posée par ses bornes en longitude et latitude, ajustées sur ses
+				repères (<code>dev/georeferencement_cartes.py</code>), ou à défaut sur son cadre écrit
+				(<code>docs/prompts_cartes_*.md</code> pour les pays, <code>utils/superposition_monde.py</code>
+				pour les fonds). L'écart indique de combien de cases, en moyenne, le dessin s'éloigne
+				de la géographie réelle. Les fonds (continents, océans, monde) sont dessinés sous les
+				cartes de pays, bordures décorées comprises.
+			</p>
+			<h2>Cartes de pays</h2>
+			<div id="liste-cartes"></div>
+			<h2>Fonds</h2>
+			<div id="liste-fonds"></div>
+			<h2>Non superposées</h2>
+			{% for c in ecartees %}
+				<div class="ecartee">{{ c.label }} — {{ c.raison }}</div>
+			{% else %}
+				<div class="ecartee">aucune</div>
+			{% endfor %}
+		</aside>
+	</div>
+
+	<script>
+		const CARTES = {{ cartes | tojson }};
+		const FONDS = {{ fonds | tojson }};
+		const URL_CARTES = {{ url_for('maps', path='') | string | tojson }};
+		const NS = 'http://www.w3.org/2000/svg';
+		const VUE_INITIALE = { x: -180, y: -85, w: 360, h: 150 };   // lon −180..180, lat 85..−65
+
+		const svg = document.getElementById('monde');
+		const selectSource = document.getElementById('source');
+		let vue = { ...VUE_INITIALE };
+
+		function el(nom, attrs) {
+			const n = document.createElementNS(NS, nom);
+			for (const k in attrs) n.setAttribute(k, attrs[k]);
+			return n;
+		}
+
+		function format(n) {
+			return String(n).replace('.', ',');
+		}
+
+		// Graticule : méridiens et parallèles tous les 15°, équateur et méridien origine marqués.
+		(function graticule() {
+			const g = document.getElementById('graticule');
+			for (let lon = -360; lon <= 360; lon += 15) {
+				g.appendChild(el('line', { x1: lon, y1: -90, x2: lon, y2: 90, class: lon % 360 === 0 ? 'majeure' : '' }));
+			}
+			for (let lat = -90; lat <= 90; lat += 15) {
+				g.appendChild(el('line', { x1: -360, y1: -lat, x2: 360, y2: -lat, class: lat === 0 ? 'majeure' : '' }));
+			}
+		})();
+
+		// Un calque = des cartes (groupe SVG + étiquette + ligne de liste) et sa transparence.
+		// Dans un calque, de la plus grande à la plus petite (ordre des données) ; le calque des
+		// fonds est dessiné sous celui des pays.
+		function creerCalque(donnees, idGroupe, idEtiquettes, idListe, idOpacite) {
+			const gCalque = document.getElementById(idGroupe);
+			const gEtiquettes = document.getElementById(idEtiquettes);
+			const liste = document.getElementById(idListe);
+			const opacite = document.getElementById(idOpacite);
+			const calque = { donnees, opacite, items: [] };
+
+			function remettreOrdre() {
+				calque.items.forEach(({ g }) => gCalque.appendChild(g));
+			}
+			function focaliser(item, actif) {
+				item.g.classList.toggle('focus', actif);
+				item.ligne.classList.toggle('focus', actif);
+				if (actif) gCalque.appendChild(item.g);   // au premier plan le temps du survol
+				else remettreOrdre();
+			}
+
+			donnees.forEach(c => {
+				const g = el('g', { class: 'carte' });
+				const titre = el('title', {});
+				titre.textContent = c.label;
+				g.appendChild(titre);
+				gCalque.appendChild(g);
+				const etiquette = el('text', {});
+				etiquette.textContent = c.label;
+				gEtiquettes.appendChild(etiquette);
+
+				const ligne = document.createElement('label');
+				ligne.className = 'entree';
+				const coche = document.createElement('input');
+				coche.type = 'checkbox';
+				coche.checked = true;
+				coche.addEventListener('change', majVisibilite);
+				const texte = document.createElement('span');
+				const nom = document.createElement('span');
+				nom.className = 'nom';
+				nom.textContent = c.label;
+				const meta = document.createElement('span');
+				meta.className = 'meta';
+				if (c.source === 'reperes') {
+					meta.textContent = `repères · écart ${format(c.rms)} case(s)` + (c.cadre ? '' : ' · sans cadre écrit');
+					if (c.rms >= 6) meta.classList.add('fort');
+				} else {
+					meta.textContent = 'cadre écrit (aucun repère)';
+				}
+				texte.append(nom, meta);
+				ligne.append(coche, texte);
+				liste.appendChild(ligne);
+
+				const item = { c, g, etiquette, ligne, coche };
+				calque.items.push(item);
+				g.addEventListener('mouseenter', () => focaliser(item, true));
+				g.addEventListener('mouseleave', () => focaliser(item, false));
+				g.addEventListener('click', () => ligne.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+				ligne.addEventListener('mouseenter', () => focaliser(item, true));
+				ligne.addEventListener('mouseleave', () => focaliser(item, false));
+			});
+
+			calque.dessiner = function () {
+				const source = selectSource.value;
+				const alpha = opacite.value;
+				calque.items.forEach(({ c, g, etiquette }) => {
+					g.querySelectorAll('image, rect').forEach(n => n.remove());
+					const b = (source === 'cadre' && c.cadre) ? c.cadre : c;
+					const w = b.lon_max - b.lon_min, h = b.lat_max - b.lat_min;
+					// Copie décalée de ±360° quand la carte franchit l'antiméridien.
+					const decalages = [0];
+					if (b.lon_min < -180) decalages.push(360);
+					if (b.lon_max > 180) decalages.push(-360);
+					for (const d of decalages) {
+						const pos = { x: b.lon_min + d, y: -b.lat_max, width: w, height: h };
+						g.appendChild(el('image', {
+							...pos, href: URL_CARTES + encodeURIComponent(c.image),
+							preserveAspectRatio: 'none', opacity: alpha,
+						}));
+						g.appendChild(el('rect', { ...pos, class: 'aplat', opacity: alpha * 0.5 }));
+						g.appendChild(el('rect', { ...pos, class: 'cadre' }));
+					}
+					let cx = b.lon_min + w / 2;
+					if (cx > 180) cx -= 360;
+					if (cx < -180) cx += 360;
+					etiquette.setAttribute('x', cx);
+					etiquette.setAttribute('y', -(b.lat_min + h / 2));
+				});
+			};
+
+			opacite.addEventListener('input', () => {
+				document.getElementById(idOpacite + '-val').textContent = format(opacite.value);
+				calque.dessiner();
+			});
+			return calque;
+		}
+
+		const calques = [
+			creerCalque(FONDS, 'fonds', 'etiquettes-fonds', 'liste-fonds', 'opacite-fonds'),
+			creerCalque(CARTES, 'cartes', 'etiquettes', 'liste-cartes', 'opacite-cartes'),
+		];
+
+		function majVisibilite() {
+			const compte = calques.map(calque => {
+				let n = 0;
+				calque.items.forEach(({ g, etiquette, coche }) => {
+					g.style.display = coche.checked ? '' : 'none';
+					etiquette.style.display = coche.checked ? '' : 'none';
+					if (coche.checked) n++;
+				});
+				return n;
+			});
+			document.getElementById('compte').textContent =
+				`${compte[1]} / ${CARTES.length} cartes · ${compte[0]} / ${FONDS.length} fonds`;
+		}
+
+		function appliquerVue() {
+			svg.setAttribute('viewBox', `${vue.x} ${vue.y} ${vue.w} ${vue.h}`);
+			svg.style.setProperty('font-size', (vue.w / 110) + 'px');
+		}
+
+		function toutCocher(etat) {
+			calques.forEach(calque => calque.items.forEach(({ coche }) => { coche.checked = etat; }));
+			majVisibilite();
+		}
+
+		selectSource.addEventListener('change', () => calques.forEach(c => c.dessiner()));
+		const bascules = { 'opt-aplats': ['mode-aplats', true], 'opt-cadres': ['sans-cadres', false],
+			'opt-etiquettes': ['sans-etiquettes', false], 'opt-graticule': ['sans-graticule', false],
+			'opt-fonds': ['sans-fonds', false] };
+		for (const id in bascules) {
+			const [classe, siCoche] = bascules[id];
+			const caseOpt = document.getElementById(id);
+			const appliquer = () => svg.classList.toggle(classe, caseOpt.checked === siCoche);
+			caseOpt.addEventListener('change', appliquer);
+			appliquer();
+		}
+		document.getElementById('btn-tout').addEventListener('click', () => toutCocher(true));
+		document.getElementById('btn-rien').addEventListener('click', () => toutCocher(false));
+		document.getElementById('btn-recadrer').addEventListener('click', () => { vue = { ...VUE_INITIALE }; appliquerVue(); });
+
+		// Zoom à la molette autour du curseur, déplacement au glisser.
+		function versMonde(evt) {
+			const p = svg.createSVGPoint();
+			p.x = evt.clientX; p.y = evt.clientY;
+			return p.matrixTransform(svg.getScreenCTM().inverse());
+		}
+		svg.addEventListener('wheel', evt => {
+			evt.preventDefault();
+			const m = versMonde(evt);
+			const f = evt.deltaY < 0 ? 0.8 : 1.25;
+			const w = Math.min(720, Math.max(4, vue.w * f));
+			const k = w / vue.w;
+			vue = { x: m.x - (m.x - vue.x) * k, y: m.y - (m.y - vue.y) * k, w, h: vue.h * k };
+			appliquerVue();
+		}, { passive: false });
+		let glisse = null;
+		svg.addEventListener('pointerdown', evt => {
+			evt.preventDefault();   // pas de glisser natif de l'<image>
+			glisse = { depart: versMonde(evt) };
+			svg.classList.add('glisse');
+		});
+		window.addEventListener('pointermove', evt => {
+			if (!glisse) return;
+			const m = versMonde(evt);
+			vue.x -= m.x - glisse.depart.x;
+			vue.y -= m.y - glisse.depart.y;
+			appliquerVue();
+		});
+		const finGlisse = () => { glisse = null; svg.classList.remove('glisse'); };
+		window.addEventListener('pointerup', finGlisse);
+		window.addEventListener('pointercancel', finGlisse);
+
+		calques.forEach(c => c.dessiner());
+		appliquerVue();
+		majVisibilite();
+	</script>
+</body>
+</html>

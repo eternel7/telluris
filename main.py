@@ -43,6 +43,7 @@ from utils.auth import get_current_user, create_access_token, expiration_acces
 from utils import session as session_util
 from utils.characters import get_user_characters, get_selected_character, sync_equipment_bonus, resolve_item_ref, charge_max_of, credit_character, marquer_joue
 from utils import derniers_joues as derniers_joues_util
+from utils import superposition_monde as superposition_monde_util
 from utils import aide as aide_util
 from utils import enigmes as enigmes_util
 from utils import images_lieu as images_lieu_util
@@ -1773,6 +1774,39 @@ def admin_dialogues(request: Request, current_user: Annotated[User, Depends(get_
 		request=request,
 		name="admin_dialogues.html",
 		context={"title": "Dialogues & quêtes", "vocabulaire": _vocabulaire_dialogues()},
+	)
+
+
+@app.get("/admin/cartes-monde", response_class=HTMLResponse)
+def admin_cartes_monde(request: Request, current_user: Annotated[User, Depends(get_current_user)]):
+	"""Superposition des cartes de pays sur le monde (`utils/superposition_monde`)."""
+	redirect = _require_admin_page(request, current_user)
+	if redirect:
+		return redirect
+	from dev.georeferencement_cartes import REPERES
+	textes = []
+	for doc in ("docs/prompts_cartes_europe_afrique.md", "docs/prompts_cartes_monde.md"):
+		try:
+			with open(doc, encoding="utf-8") as f:
+				textes.append(f.read())
+		except OSError:
+			pass
+	lieux = find_docs({"type": "lieu", "categorie": "pays"}, fields=[
+		"_id", "label", "categorie", "sous_categorie", "image", "dimensions",
+	]) or []
+	image_existe = lambda image: os.path.isfile(os.path.join(MAPS_IMAGES_PATH, image))
+	posees, ecartees = superposition_monde_util.cartes_du_monde(
+		lieux, REPERES, superposition_monde_util.lire_cadres(textes), image_existe,
+	)
+	return templates.TemplateResponse(
+		request=request,
+		name="admin_cartes_monde.html",
+		context={
+			"title": "Cartes du monde superposées",
+			"cartes": posees,
+			"fonds": superposition_monde_util.fonds_du_monde(REPERES, image_existe),
+			"ecartees": ecartees,
+		},
 	)
 
 

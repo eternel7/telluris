@@ -43,7 +43,7 @@ La CouchDB live est distante, NON joignable en local. Valeurs réelles des docs 
 ```
 main.py                  # FastAPI app, page routes (/play, /combat/{id}, /reinitialisation, /admin*, /admin/simulateur, /admin/recettes-graphe,
                          #   /admin/sorts, /admin/competences, /admin/zones, /admin/lore (+ /chronologie, /encyclopedie,
-                         #   /carte, /livre(.epub), /recherche), /admin/personnages-recents), static mounts
+                         #   /carte, /livre(.epub), /recherche), /admin/personnages-recents, /admin/cartes-monde), static mounts
 routers/
   user.py                # /api/* : auth (dont sceau oublié : mot-de-passe/oubli + /reinitialiser),
                          #   character CRUD (dont renommer_personnage), movement, equip/unequip, drop/pickup, spend_xp
@@ -92,6 +92,9 @@ utils/
   palier_vocation.py     # palier de la montée de vocation (pur) : n → n+1 exige `VOC_TALENTS_MIN` talents du niveau n
                          #   appris (compétences + sorts de l'école native), plafonné au contenu du palier
   derniers_joues.py      # /admin/personnages-recents (pur) : tri sur `dernier_jeu`, emplacement (lieu + parents, combat, mer)
+  superposition_monde.py # /admin/cartes-monde (pur) : cartes de pays posées en équirectangulaire, bornes AJUSTÉES sur
+                         #   `dev/georeferencement_cartes.REPERES`, repli sur le cadre de `docs/prompts_cartes_*.md` ;
+                         #   calque de FONDS (`FONDS` : continents, océans, monde) dessiné sous les pays
   lieux.py               # lieu_router, movement logic, navigation bitmask
   combat.py              # logique de combat pure (snapshots, A*, résolution, loot, finalize)
   zones.py               # géométrie des zones d'influence + tirage d'événements + resolve_profil_weights ;
