@@ -87,10 +87,69 @@
 		svg:not(.mode-aplats) .carte rect.aplat { display: none; }
 
 		aside {
-			width: 320px; border-left: 1px solid var(--border); background: var(--panel);
-			overflow-y: auto; padding: 12px 14px; font-size: 0.78rem;
+			width: 340px; border-left: 1px solid var(--border); background: var(--panel);
+			overflow-y: auto; padding: 0 14px 12px; font-size: 0.78rem;
 		}
-		aside h2 { font-size: 0.8rem; color: var(--accent); letter-spacing: 0.08em; margin: 14px 0 8px; }
+		/* Panneau ANCRÉ ⇄ VOLANT, comme le panneau de l'éditeur de cartes : détaché, il flotte
+		   au-dessus de la carte (qui prend toute la largeur) et se glisse par sa poignée
+		   (`scripts/deplacable.js`). 80vh et non toute la hauteur : `placerPanneau` borne le panneau
+		   à la fenêtre, un panneau aussi haut qu'elle ne pourrait plus bouger. */
+		.panneau-barre {
+			position: sticky; top: 0; z-index: 3; background: var(--panel);
+			display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 8px 0 4px;
+		}
+		.panneau-poignee {
+			display: none; flex: 1; min-width: 0; cursor: move; user-select: none;
+			color: var(--accent); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+		}
+		aside.flottant {
+			position: fixed; z-index: 40;   /* sous le panneau des repères (50) */
+			top: 120px; right: 18px; max-width: calc(100vw - 16px); max-height: 80vh;
+			border: 1px solid var(--accent); border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,0.55);
+		}
+		aside.flottant .panneau-poignee { display: block; }
+		/* Sections en ACCORDÉON indépendant (titre = bouton ; un bouton DANS le titre — tri,
+		   bascule — n'ouvre ni ne ferme). `!important` : des enfants portent un display inline. */
+		.card.accordeon { border-top: 1px solid var(--border); padding-top: 2px; }
+		.card.accordeon > .card-title { cursor: pointer; user-select: none; }
+		.card.accordeon > .card-title::before { content: '▾'; margin-right: 6px; }
+		.card.accordeon.ferme > .card-title::before { content: '▸'; }
+		.card.accordeon > .card-title:focus-visible { outline: 1px solid var(--accent); }
+		.card.accordeon.ferme > :not(.card-title) { display: none !important; }
+		aside h2 { font-size: 0.8rem; color: var(--accent); letter-spacing: 0.08em; margin: 10px 0 8px; }
+
+		/* ── 🛤️ Voies du monde ── */
+		.voies-groupe { margin: 10px 0; }
+		.voies-titre { display: block; color: var(--muted); margin-bottom: 4px; }
+		.voies-groupe label { display: inline-flex; align-items: center; gap: 5px; margin: 2px 10px 2px 0; cursor: pointer; }
+		.voies-etat { color: var(--muted); margin-left: 8px; }
+		.voies-resume { line-height: 1.5; margin-top: 6px; }
+		.voies-resume .fort { color: #e08a5a; }
+		.voies-ab { display: flex; gap: 6px; }
+		.voies-ab button.arme { border-color: var(--accent); color: var(--accent); background: rgba(200,168,75,0.15); }
+		.voies-resultat { margin-top: 6px; line-height: 1.5; }
+		.voies-resultat ol { margin: 4px 0 0 18px; }
+		.voies-survol { min-height: 2.6em; color: var(--muted); line-height: 1.3; }
+		.voies-min { width: 4.5em; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 3px; padding: 1px 4px; font-family: inherit; font-size: 0.75rem; }
+		.voies-carte { color: var(--text); margin-top: 6px; }
+		.voies-trou { display: block; width: 100%; text-align: left; margin: 2px 0; border-color: transparent; background: none; }
+		.voies-trou:hover { border-color: var(--accent); }
+		.voies-trou .meta { color: var(--muted); }
+		.pastille { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+		.pastille.trou { background: #ff3b30; }
+		.pastille.mer { background: #2f7cff; }
+		.pastille.bord { background: #d24bd2; }
+		.pastille.principal { background: #3ccf6e; }
+		#voies-calque image { image-rendering: pixelated; pointer-events: none; }
+		#voies-traces { pointer-events: none; }
+		#voies-traces .liens { stroke: rgba(255,255,255,0.55); stroke-width: 1; stroke-dasharray: 3 3; fill: none; vector-effect: non-scaling-stroke; }
+		#voies-traces .portes { stroke: #ffe14a; stroke-width: 4; stroke-linecap: round; fill: none; vector-effect: non-scaling-stroke; }
+		#voies-traces .chemin { stroke: #ff8a00; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; vector-effect: non-scaling-stroke; }
+		#voies-traces .saut { stroke: #fff; stroke-width: 2; stroke-dasharray: 5 4; fill: none; vector-effect: non-scaling-stroke; }
+		#voies-traces .point-a { stroke: #3ccf6e; stroke-width: 12; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+		#voies-traces .point-b { stroke: #ff3b30; stroke-width: 12; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+		#voies-traces .repere { stroke: #fff; stroke-width: 2; fill: none; vector-effect: non-scaling-stroke; }
+		svg.visee { cursor: crosshair; }
 		aside h2.tete-groupe { display: flex; align-items: center; gap: 6px; }
 		aside h2.tete-groupe .titre { flex: 1; }
 		/* Tri A↓Z / Z↓A et bascule tout / rien : des icônes, comme l'inventaire de /play.
@@ -202,38 +261,103 @@
 				<g class="graticule" id="graticule"></g>
 				<g id="fonds"></g>
 				<g id="cartes"></g>
+				<g id="voies-calque"></g>
+				<g id="voies-traces"></g>
 				<g class="etiquettes" id="etiquettes-fonds"></g>
 				<g class="etiquettes" id="etiquettes"></g>
 			</svg>
 			<div class="aide-vue">Molette : zoom · glisser : déplacer · projection équirectangulaire</div>
 		</div>
-		<aside>
-			<p class="desc">
-				Chaque carte est posée par ses bornes en longitude et latitude, ajustées sur ses
-				repères, ou à défaut sur son cadre écrit (<code>docs/prompts_cartes_*.md</code> pour
-				les pays, <code>utils/superposition_monde.py</code> pour les fonds). Repères : doc
-				<code>georef:&lt;slug&gt;</code> en base, sinon ceux de
-				<code>dev/georeferencement_cartes.py</code>. L'écart indique de combien de cases, en
-				moyenne, le dessin s'éloigne de la géographie réelle. Clic sur un nom : éditer ses repères.
-			</p>
-			<h2 class="tete-groupe" data-calque="1">
-				<span class="titre">Cartes de pays</span>
-				<button type="button" class="ico-btn tri" title="Trier par nom (clic : A→Z, Z→A, puis annuler)" aria-label="Trier les cartes de pays par nom">A↓Z</button>
-				<button type="button" class="ico-btn bascule" title="Tout afficher / tout masquer" aria-label="Afficher ou masquer toutes les cartes de pays">☑</button>
-			</h2>
-			<div id="liste-cartes"></div>
-			<h2 class="tete-groupe" data-calque="0">
-				<span class="titre">Fonds</span>
-				<button type="button" class="ico-btn tri" title="Trier par nom (clic : A→Z, Z→A, puis annuler)" aria-label="Trier les fonds par nom">A↓Z</button>
-				<button type="button" class="ico-btn bascule" title="Tout afficher / tout masquer" aria-label="Afficher ou masquer tous les fonds">☑</button>
-			</h2>
-			<div id="liste-fonds"></div>
-			<h2>Non superposées</h2>
-			{% for c in ecartees %}
-				<div class="ecartee">{{ c.label }} — {{ c.raison }}</div>
-			{% else %}
-				<div class="ecartee">aucune</div>
-			{% endfor %}
+		<aside id="panneau">
+			<div class="panneau-barre">
+				<span class="panneau-poignee" id="panneau-poignee" title="Glisser pour déplacer">⠿ Cartes et voies</span>
+				<button type="button" id="panneau-detacher" title="Détacher le panneau (panneau volant)">⧉</button>
+			</div>
+
+			<section class="card accordeon" id="sec-voies">
+				<h2 class="card-title">🛤️ Voies du monde</h2>
+				<p class="desc">
+					Où circule-t-on, d'une carte de pays à l'autre ? Règle des flèches (case à 1, murs
+					<code>nav</code> ; 0 et 5 inaccessibles à pied), connexions (une ville, un quai… comptent
+					pour un bloc) et traversées maritimes. Même calcul que
+					<code>dev/verifier_voies_monde.py</code>.
+				</p>
+				<div><button type="button" class="principal" id="voies-tracer">🛤️ Tracer les voies</button><span class="voies-etat" id="voies-etat"></span></div>
+				<div id="voies-corps" hidden>
+					<div class="voies-resume" id="voies-resume"></div>
+					<div class="voies-groupe">
+						<span class="voies-titre">Liaisons comptées</span>
+						<div id="voies-types"></div>
+					</div>
+					<div class="voies-groupe">
+						<span class="voies-titre">Afficher</span>
+						<label><input type="checkbox" id="voies-voir-trous" checked> <span class="pastille trou"></span> terres hors réseau</label>
+						<label><input type="checkbox" id="voies-voir-mers"> <span class="pastille mer"></span> mers</label>
+						<label><input type="checkbox" id="voies-voir-bords"> <span class="pastille bord"></span> bords</label>
+						<label><input type="checkbox" id="voies-voir-principal"> <span class="pastille principal"></span> réseau principal</label>
+						<label><input type="checkbox" id="voies-voir-liens" checked> liaisons</label>
+					</div>
+					<div class="voies-groupe">
+						<span class="voies-titre">Chemin A → B (clic sur la carte, Échap pour annuler)</span>
+						<div class="voies-ab">
+							<button type="button" id="voies-viser-a">🅰 Viser A</button>
+							<button type="button" id="voies-viser-b">🅱 Viser B</button>
+							<button type="button" id="voies-effacer" title="Effacer A, B et le chemin">✕</button>
+						</div>
+						<div class="voies-resultat" id="voies-chemin"></div>
+					</div>
+					<div class="voies-survol" id="voies-survol"></div>
+					<div class="voies-groupe">
+						<span class="voies-titre">Terres hors réseau, ≥ <input type="number" class="voies-min" id="voies-min" value="20" min="1"> cases — clic : y aller</span>
+						<div id="voies-trous"></div>
+					</div>
+					<div class="voies-groupe">
+						<span class="voies-titre">Cases de porte hors règle</span>
+						<div id="voies-anomalies"></div>
+					</div>
+				</div>
+			</section>
+
+			<section class="card accordeon" id="sec-apropos">
+				<h2 class="card-title">ℹ️ Placement des cartes</h2>
+				<p class="desc">
+					Chaque carte est posée par ses bornes en longitude et latitude, ajustées sur ses
+					repères, ou à défaut sur son cadre écrit (<code>docs/prompts_cartes_*.md</code> pour
+					les pays, <code>utils/superposition_monde.py</code> pour les fonds). Repères : doc
+					<code>georef:&lt;slug&gt;</code> en base, sinon ceux de
+					<code>dev/georeferencement_cartes.py</code>. L'écart indique de combien de cases, en
+					moyenne, le dessin s'éloigne de la géographie réelle. Clic sur un nom : éditer ses repères.
+				</p>
+			</section>
+
+			<section class="card accordeon" id="sec-cartes">
+				<h2 class="card-title tete-groupe" data-calque="1">
+					<span class="titre">Cartes de pays</span>
+					<button type="button" class="ico-btn tri" title="Trier par nom (clic : A→Z, Z→A, puis annuler)" aria-label="Trier les cartes de pays par nom">A↓Z</button>
+					<button type="button" class="ico-btn bascule" title="Tout afficher / tout masquer" aria-label="Afficher ou masquer toutes les cartes de pays">☑</button>
+				</h2>
+				<div id="liste-cartes"></div>
+			</section>
+
+			<section class="card accordeon" id="sec-fonds">
+				<h2 class="card-title tete-groupe" data-calque="0">
+					<span class="titre">Fonds</span>
+					<button type="button" class="ico-btn tri" title="Trier par nom (clic : A→Z, Z→A, puis annuler)" aria-label="Trier les fonds par nom">A↓Z</button>
+					<button type="button" class="ico-btn bascule" title="Tout afficher / tout masquer" aria-label="Afficher ou masquer tous les fonds">☑</button>
+				</h2>
+				<div id="liste-fonds"></div>
+			</section>
+
+			<section class="card accordeon" id="sec-ecartees">
+				<h2 class="card-title">Non superposées</h2>
+				<div>
+				{% for c in ecartees %}
+					<div class="ecartee">{{ c.label }} — {{ c.raison }}</div>
+				{% else %}
+					<div class="ecartee">aucune</div>
+				{% endfor %}
+				</div>
+			</section>
 		</aside>
 	</div>
 
@@ -275,6 +399,12 @@
 		</div>
 	</div>
 
+	{# Tracé des voies : nav.js et deplacement.js (règle de pas), voies.js puis voies_monde.js. #}
+	<script src="{{ script_url('nav.js') }}"></script>
+	<script src="{{ script_url('deplacement.js') }}"></script>
+	<script src="{{ script_url('voies.js') }}"></script>
+	<script src="{{ script_url('voies_monde.js') }}"></script>
+	<script src="{{ script_url('deplacable.js') }}"></script>
 	<script>
 		const CARTES = {{ cartes | tojson }};
 		const FONDS = {{ fonds | tojson }};
@@ -550,6 +680,7 @@
 			sauverConfig();
 			document.getElementById('compte').textContent =
 				`${compte[1]} / ${CARTES.length} cartes · ${compte[0]} / ${FONDS.length} fonds`;
+			voiesDessiner();
 		}
 
 		function appliquerVue() {
@@ -605,6 +736,7 @@
 
 		selectSource.addEventListener('change', () => {
 			calques.forEach(c => c.dessiner());
+			voiesDessiner();
 			config.source = selectSource.value;
 			sauverConfig();
 		});
@@ -846,6 +978,7 @@
 					item.c = null;
 				}
 				item.calque.dessinerItem(item);
+				voiesDessiner();
 				majMeta(item);
 				if (edition === enCours) fermerEditeur();
 			} catch (e) {
@@ -853,6 +986,449 @@
 			} finally {
 				btnEnregistrer.disabled = false;
 			}
+		});
+
+		// ── Panneau de droite : ancré ⇄ volant, sections en accordéon ─────────────────────
+		// Mêmes gestes que le panneau de l'éditeur de cartes (`setPanneauFlottant`) ; état par
+		// navigateur, try/catch : sans stockage, ancré et tout déplié.
+		const panneau = document.getElementById('panneau');
+		const btnDetacher = document.getElementById('panneau-detacher');
+		const CLE_PANNEAU = 'telluris.cartes_monde.panneau';
+		function sauverPanneau() {
+			const etat = {
+				flottant: panneau.classList.contains('flottant'),
+				left: parseFloat(panneau.style.left) || 0,
+				top: parseFloat(panneau.style.top) || 0,
+				fermees: [...panneau.querySelectorAll('.card.accordeon.ferme')].map(c => c.id).filter(Boolean),
+			};
+			try { localStorage.setItem(CLE_PANNEAU, JSON.stringify(etat)); } catch (e) {}
+		}
+		function setPanneauFlottant(flottant, pos) {
+			panneau.classList.toggle('flottant', flottant);
+			btnDetacher.textContent = flottant ? '⇥' : '⧉';
+			btnDetacher.title = flottant ? 'Ancrer le panneau à droite' : 'Détacher le panneau (panneau volant)';
+			if (flottant) {
+				if (pos) placerPanneau(panneau, pos.left, pos.top);
+			} else {
+				['left', 'top', 'right', 'bottom', 'transform'].forEach(p => { panneau.style[p] = ''; });
+			}
+		}
+		btnDetacher.addEventListener('click', () => {
+			setPanneauFlottant(!panneau.classList.contains('flottant'));
+			sauverPanneau();
+		});
+		rendreDeplacable(panneau, document.getElementById('panneau-poignee'), () => sauverPanneau());
+		window.addEventListener('resize', () => {
+			if (panneau.classList.contains('flottant') && panneau.style.left) {
+				placerPanneau(panneau, parseFloat(panneau.style.left) || 0, parseFloat(panneau.style.top) || 0);
+			}
+		});
+		function basculerSection(card) {
+			const ferme = card.classList.toggle('ferme');
+			card.querySelector(':scope > .card-title').setAttribute('aria-expanded', String(!ferme));
+			sauverPanneau();
+		}
+		panneau.querySelectorAll('.card.accordeon > .card-title').forEach(titre => {
+			const card = titre.parentElement;
+			titre.setAttribute('role', 'button');
+			titre.tabIndex = 0;
+			titre.setAttribute('aria-expanded', 'true');
+			titre.addEventListener('click', evt => { if (!evt.target.closest('button')) basculerSection(card); });
+			titre.addEventListener('keydown', evt => {
+				if (evt.target === titre && (evt.key === 'Enter' || evt.key === ' ')) { evt.preventDefault(); basculerSection(card); }
+			});
+		});
+		(() => {
+			let etat = {};
+			try { etat = JSON.parse(localStorage.getItem(CLE_PANNEAU) || 'null') || {}; } catch (e) {}
+			(Array.isArray(etat.fermees) ? etat.fermees : []).forEach(id => {
+				const card = document.getElementById(id);
+				if (!card || !panneau.contains(card) || !card.classList.contains('accordeon')) return;
+				card.classList.add('ferme');
+				card.querySelector(':scope > .card-title').setAttribute('aria-expanded', 'false');
+			});
+			const aPos = Number.isFinite(etat.left) && Number.isFinite(etat.top) && (etat.left || etat.top);
+			setPanneauFlottant(!!etat.flottant, etat.flottant && aPos ? { left: etat.left, top: etat.top } : null);
+		})();
+
+		// ── 🛤️ Voies du monde ─────────────────────────────────────────────────────────────
+		// LECTURE SEULE. Calcul : `voies_monde.js` (règle de pas de deplacement.js, jamais recopiée) ;
+		// ici, le chargement paresseux (`GET /admin/cartes-monde/voies`), le calque des régions posé
+		// sur chaque carte de pays par ses bornes, la visée A/B et la liste des trous.
+		const voiesEl = id => document.getElementById(id);
+		const gVoiesCalque = voiesEl('voies-calque');
+		const gVoiesTraces = voiesEl('voies-traces');
+		const VOIES_COULEURS = { trou: [255, 59, 48, 150], mer: [47, 124, 255, 110], bord: [210, 75, 210, 120], principal: [60, 207, 110, 70] };
+		let voiesDonnees = null;   // entrée brute du serveur
+		let monde = null;          // résultat de mondeConstruire
+		let voiesTypesEcartes = new Set(MONDE_TYPES_ECARTES);
+		const voiesPoints = { A: null, B: null };   // { carte, x, y }
+		let voiesVisee = null;     // 'A' | 'B' | null
+		let cheminMonde = null;
+		let voiesRepere = null;    // [lon, y] du dernier trou visité
+
+		function voiesItemCarte(id) {
+			return calques[1].items.find(i => i.c && i.c.id === id) || null;
+		}
+		function voiesBornes(c) {
+			return (selectSource.value === 'cadre' && c.cadre) ? c.cadre : c;
+		}
+		// Centre de la case (x, y) d'une carte posée, en coordonnées du monde (lon, −lat).
+		function voiesCaseVersMonde(c, x, y) {
+			const b = voiesBornes(c);
+			return [b.lon_min + (x + 0.5) * (b.lon_max - b.lon_min) / c.cols,
+				-b.lat_max + (y + 0.5) * (b.lat_max - b.lat_min) / c.rows];
+		}
+		// Point du monde → { carte, x, y } sur la carte de pays VISIBLE la plus haute qui le couvre.
+		function voiesMondeVersCase(m) {
+			if (!monde) return null;
+			const items = calques[1].items;
+			for (let k = items.length - 1; k >= 0; k--) {
+				const { c, coche } = items[k];
+				if (!c || !coche.checked || !monde.parId.has(c.id)) continue;
+				const b = voiesBornes(c);
+				for (const d of [0, 360, -360]) {
+					const lon = m.x + d, lat = -m.y;
+					if (lon < b.lon_min || lon >= b.lon_max || lat <= b.lat_min || lat > b.lat_max) continue;
+					const x = Math.floor((lon - b.lon_min) / (b.lon_max - b.lon_min) * c.cols);
+					const y = Math.floor((b.lat_max - lat) / (b.lat_max - b.lat_min) * c.rows);
+					return { carte: c.id, x, y };
+				}
+			}
+			return null;
+		}
+		const voiesLabel = id => (monde && monde.parId.get(id) && monde.parId.get(id).label)
+			|| (voiesDonnees && voiesDonnees.lieux[id]) || id;
+		const VOIES_STATUTS = { principale: 'réseau principal', piege: 'PIÈGE : on y entre, on n’en sort pas',
+			sans_entree: 'sans entrée : on en sort, on n’y entre pas', isolee: 'isolée : ni entrée ni sortie' };
+
+		function voiesCouleurRegion(carte, r) {
+			const st = carte.statuts[r], nat = carte.natures[r];
+			if (st === 'principale') return voiesEl('voies-voir-principal').checked ? VOIES_COULEURS.principal : null;
+			if (nat === 'mer') return voiesEl('voies-voir-mers').checked ? VOIES_COULEURS.mer : null;
+			if (nat === 'bord') return voiesEl('voies-voir-bords').checked ? VOIES_COULEURS.bord : null;
+			return voiesEl('voies-voir-trous').checked ? VOIES_COULEURS.trou : null;
+		}
+		function voiesImageCarte(carte) {
+			const cle = ['trous', 'mers', 'bords', 'principal'].map(k => voiesEl('voies-voir-' + k).checked ? 1 : 0).join('');
+			carte._images = carte._images || {};
+			if (carte._images[cle] !== undefined) return carte._images[cle];
+			const { x: W, y: H } = carte.dims;
+			const canvas = document.createElement('canvas');
+			canvas.width = W; canvas.height = H;
+			const ctx = canvas.getContext('2d');
+			const img = ctx.createImageData(W, H);
+			const couleurs = carte.statuts.map((_, r) => voiesCouleurRegion(carte, r));
+			let vide = true;
+			carte.regions.region.forEach((r, i) => {
+				const col = r >= 0 ? couleurs[r] : null;
+				if (!col) return;
+				img.data.set(col, i * 4);
+				vide = false;
+			});
+			ctx.putImageData(img, 0, 0);
+			carte._images[cle] = vide ? null : canvas.toDataURL();
+			return carte._images[cle];
+		}
+		// Petit trait de longueur nulle = un point de taille fixe à l'écran (stroke-linecap round).
+		const voiesPoint = ([x, y]) => `M${x} ${y}l0 0`;
+
+		function voiesDessiner() {
+			gVoiesCalque.replaceChildren();
+			gVoiesTraces.replaceChildren();
+			if (!monde) return;
+			for (const carte of monde.cartes) {
+				const item = voiesItemCarte(carte.id);
+				if (!item || !item.coche.checked) continue;
+				const url = voiesImageCarte(carte);
+				if (!url) continue;
+				const b = voiesBornes(item.c);
+				const decalages = [0];
+				if (b.lon_min < -180) decalages.push(360);
+				if (b.lon_max > 180) decalages.push(-360);
+				for (const d of decalages) {
+					gVoiesCalque.appendChild(el('image', { x: b.lon_min + d, y: -b.lat_max, width: b.lon_max - b.lon_min,
+						height: b.lat_max - b.lat_min, href: url, preserveAspectRatio: 'none' }));
+				}
+			}
+			const visible = id => { const it = voiesItemCarte(id); return it && it.coche.checked ? it : null; };
+			if (voiesEl('voies-voir-liens').checked) {
+				let portes = '', liens = '';
+				for (const l of voiesDonnees.liens) {
+					if (voiesTypesEcartes.has(l.type)) continue;
+					const bouts = l.noeuds.filter(n => monde.parId.has(n.lieu)).map(n => {
+						const it = visible(n.lieu);
+						return it && Array.isArray(n.pos) ? voiesCaseVersMonde(it.c, n.pos[0], n.pos[1]) : null;
+					}).filter(Boolean);
+					bouts.forEach(p => { portes += voiesPoint(p); });
+					if (bouts.length === 2) liens += `M${bouts[0][0]} ${bouts[0][1]}L${bouts[1][0]} ${bouts[1][1]}`;
+				}
+				if (liens) gVoiesTraces.appendChild(el('path', { class: 'liens', d: liens }));
+				if (portes) gVoiesTraces.appendChild(el('path', { class: 'portes', d: portes }));
+			}
+			if (cheminMonde) {
+				let trace = '', sauts = '', precedent = null;
+				for (const e of cheminMonde.etapes) {
+					if (!e.carte) continue;
+					const it = visible(e.carte);
+					if (!it) { precedent = null; continue; }
+					const pts = e.cases.map(([x, y]) => voiesCaseVersMonde(it.c, x, y));
+					if (precedent) sauts += `M${precedent[0]} ${precedent[1]}L${pts[0][0]} ${pts[0][1]}`;
+					trace += 'M' + pts.map(p => `${p[0]} ${p[1]}`).join('L') + (pts.length === 1 ? 'l0 0' : '');
+					precedent = pts[pts.length - 1];
+				}
+				if (sauts) gVoiesTraces.appendChild(el('path', { class: 'saut', d: sauts }));
+				if (trace) gVoiesTraces.appendChild(el('path', { class: 'chemin', d: trace }));
+			}
+			for (const cle of ['A', 'B']) {
+				const p = voiesPoints[cle];
+				const it = p && visible(p.carte);
+				if (it) gVoiesTraces.appendChild(el('path', { class: cle === 'A' ? 'point-a' : 'point-b', d: voiesPoint(voiesCaseVersMonde(it.c, p.x, p.y)) }));
+			}
+			if (voiesRepere) {
+				gVoiesTraces.appendChild(el('circle', { class: 'repere', cx: voiesRepere[0], cy: voiesRepere[1], r: Math.max(0.3, vue.w / 60) }));
+			}
+		}
+
+		function voiesTypes() {
+			// Types des liens qui touchent une carte de pays, plus le portail (écarté par défaut).
+			const comptes = new Map();
+			for (const l of voiesDonnees.liens) {
+				if (!l.noeuds.some(n => monde && monde.parId.has(n.lieu)) && !MONDE_TYPES_ECARTES.includes(l.type)) continue;
+				comptes.set(l.type, (comptes.get(l.type) || 0) + 1);
+			}
+			const boite = voiesEl('voies-types');
+			boite.replaceChildren();
+			[...comptes].sort((a, b) => b[1] - a[1]).forEach(([type, n]) => {
+				const label = document.createElement('label');
+				const coche = document.createElement('input');
+				coche.type = 'checkbox';
+				coche.checked = !voiesTypesEcartes.has(type);
+				coche.addEventListener('change', () => {
+					if (coche.checked) voiesTypesEcartes.delete(type); else voiesTypesEcartes.add(type);
+					voiesCalculer();
+				});
+				label.append(coche, document.createTextNode(`${type || '(sans type)'} (${n})`));
+				boite.appendChild(label);
+			});
+			const trav = document.createElement('span');
+			trav.className = 'voies-titre';
+			trav.textContent = `+ ${voiesDonnees.traversees.length} traversée(s) maritime(s), toujours comptées`;
+			boite.appendChild(trav);
+		}
+
+		function voiesResume() {
+			const a = monde.analyse;
+			const terres = a.trous.filter(t => t.nature === 'terre');
+			const casesTerres = terres.reduce((s, t) => s + t.taille, 0);
+			const mers = a.trous.filter(t => t.nature === 'mer');
+			const pieges = terres.filter(t => t.statut === 'piege' || t.statut === 'sans_entree');
+			const boite = voiesEl('voies-resume');
+			boite.replaceChildren();
+			const ligne = (texte, fort) => {
+				const d = document.createElement('div');
+				d.textContent = texte;
+				if (fort) d.className = 'fort';
+				boite.appendChild(d);
+			};
+			ligne(`${monde.cartes.length} cartes · ${monde.liensComptes} liens comptés · ${a.composantes} composantes`);
+			ligne(`Terres hors réseau : ${terres.length} région(s), ${casesTerres} cases`, terres.length > 0);
+			ligne(`Mers et lacs fermés par la côte : ${mers.length} région(s) (masque d'eau lu sur l'image, indicatif)`);
+			if (pieges.length) ligne(`⚠ ${pieges.length} région(s) à sens unique (piège ou sans entrée)`, true);
+			ligne(`Cases de porte hors règle : ${monde.anomalies.length}`, monde.anomalies.length > 0);
+		}
+
+		function voiesListeTrous() {
+			const min = Math.max(1, Number(voiesEl('voies-min').value) || 1);
+			const boite = voiesEl('voies-trous');
+			boite.replaceChildren();
+			const parCarte = new Map();
+			for (const t of monde.analyse.trous) {
+				if (t.nature !== 'terre' || t.taille < min) continue;
+				if (!parCarte.has(t.carte.id)) parCarte.set(t.carte.id, []);
+				parCarte.get(t.carte.id).push(t);
+			}
+			if (!parCarte.size) { boite.textContent = 'aucune'; return; }
+			const total = l => l.reduce((s, t) => s + t.taille, 0);
+			[...parCarte].sort((a, b) => total(b[1]) - total(a[1])).forEach(([id, trous]) => {
+				const titre = document.createElement('div');
+				titre.className = 'voies-carte';
+				titre.textContent = `${voiesLabel(id)} — ${total(trous)} cases` + (voiesItemCarte(id) ? '' : ' (carte non posée)');
+				boite.appendChild(titre);
+				trous.forEach(t => {
+					const centre = mondeCentreRegion(t.carte, t.region);
+					const btn = document.createElement('button');
+					btn.type = 'button';
+					btn.className = 'voies-trou';
+					btn.textContent = `${t.taille} cases autour de (${centre})`;
+					const meta = document.createElement('span');
+					meta.className = 'meta';
+					meta.textContent = ' · ' + (VOIES_STATUTS[t.statut] || t.statut);
+					btn.appendChild(meta);
+					btn.addEventListener('click', () => voiesAller(id, centre));
+					boite.appendChild(btn);
+				});
+			});
+		}
+
+		function voiesAnomalies() {
+			const boite = voiesEl('voies-anomalies');
+			boite.replaceChildren();
+			if (!monde.anomalies.length) { boite.textContent = 'aucune'; return; }
+			monde.anomalies.forEach(a => {
+				const d = document.createElement(a.pos && a.genre !== 'hors carte' ? 'button' : 'div');
+				d.className = 'voies-trou';
+				d.textContent = `${a.lien} : ${voiesLabel(a.carte)} (${a.pos}) — ${a.genre}` + (a.valeur != null ? ` (terrain ${a.valeur})` : '');
+				if (d.tagName === 'BUTTON') { d.type = 'button'; d.addEventListener('click', () => voiesAller(a.carte, a.pos)); }
+				boite.appendChild(d);
+			});
+		}
+
+		// Centre la vue sur une case (zoom conservé s'il est déjà serré) et l'entoure d'un repère.
+		function voiesAller(id, xy) {
+			const item = voiesItemCarte(id);
+			if (!item || !xy) return;
+			if (!item.coche.checked) { item.coche.checked = true; majVisibilite(); }
+			const [mx, my] = voiesCaseVersMonde(item.c, xy[0], xy[1]);
+			const w = Math.min(vue.w, 40), h = vue.h * w / vue.w;
+			vue = { x: mx - w / 2, y: my - h / 2, w, h };
+			voiesRepere = [mx, my];
+			appliquerVue();
+			voiesDessiner();
+		}
+
+		function voiesTracerChemin() {
+			cheminMonde = null;
+			const sortie = voiesEl('voies-chemin');
+			sortie.replaceChildren();
+			const { A, B } = voiesPoints;
+			const decrire = p => p ? `${voiesLabel(p.carte)} (${p.x}, ${p.y})` : '—';
+			const tete = document.createElement('div');
+			tete.textContent = `A : ${decrire(A)} · B : ${decrire(B)}`;
+			sortie.appendChild(tete);
+			if (!monde || !A || !B) { voiesDessiner(); return; }
+			cheminMonde = mondeChemin(monde, A, B);
+			const res = document.createElement('div');
+			if (!cheminMonde) {
+				const statutDe = p => {
+					const carte = monde.parId.get(p.carte);
+					const r = carte.regions.region[p.y * carte.dims.x + p.x];
+					return r >= 0 ? `${VOIES_STATUTS[carte.statuts[r]]}, ${carte.regions.tailles[r]} cases` : 'case non praticable';
+				};
+				res.className = 'fort';
+				res.textContent = `✗ B injoignable depuis A. Région de A : ${statutDe(A)} ; de B : ${statutDe(B)}.`;
+				sortie.appendChild(res);
+			} else {
+				res.textContent = `✓ ${cheminMonde.longueur} étape(s) :`;
+				sortie.appendChild(res);
+				const ol = document.createElement('ol');
+				cheminMonde.etapes.forEach(e => {
+					if (e.saut) return;
+					const li = document.createElement('li');
+					li.textContent = e.carte ? `${voiesLabel(e.carte)} — ${e.cases.length} case(s)` : `${voiesLabel(e.lieu)} (lieu)`;
+					ol.appendChild(li);
+				});
+				sortie.appendChild(ol);
+			}
+			voiesDessiner();
+		}
+
+		function voiesArmer(cle) {
+			voiesVisee = voiesVisee === cle ? null : cle;
+			voiesEl('voies-viser-a').classList.toggle('arme', voiesVisee === 'A');
+			voiesEl('voies-viser-b').classList.toggle('arme', voiesVisee === 'B');
+			svg.classList.toggle('visee', !!voiesVisee);
+		}
+
+		function voiesCalculer() {
+			voiesEl('voies-etat').textContent = 'calcul…';
+			// Laisse le navigateur afficher « calcul… » avant ~1 s de calcul.
+			setTimeout(() => {
+				monde = mondeConstruire(voiesDonnees, { ecartes: [...voiesTypesEcartes] });
+				voiesEl('voies-etat').textContent = '';
+				voiesEl('voies-corps').hidden = false;
+				voiesEl('voies-tracer').textContent = '↻ Recalculer';
+				voiesTypes();
+				voiesResume();
+				voiesListeTrous();
+				voiesAnomalies();
+				voiesTracerChemin();
+			}, 20);
+		}
+
+		voiesEl('voies-tracer').addEventListener('click', async () => {
+			const btn = voiesEl('voies-tracer');
+			btn.disabled = true;
+			voiesEl('voies-etat').textContent = 'chargement…';
+			try {
+				// ↻ relit la base : une grille ou une connexion a pu changer depuis.
+				const reponse = await fetch('/admin/cartes-monde/voies');
+				if (!reponse.ok) throw new Error(String(reponse.status));
+				voiesDonnees = await reponse.json();
+				voiesCalculer();
+			} catch (e) {
+				voiesEl('voies-etat').textContent = 'échec du chargement (' + e.message + ')';
+			} finally {
+				btn.disabled = false;
+			}
+		});
+		['trous', 'mers', 'bords', 'principal', 'liens'].forEach(k =>
+			voiesEl('voies-voir-' + k).addEventListener('change', voiesDessiner));
+		voiesEl('voies-min').addEventListener('input', () => { if (monde) voiesListeTrous(); });
+		voiesEl('voies-viser-a').addEventListener('click', () => voiesArmer('A'));
+		voiesEl('voies-viser-b').addEventListener('click', () => voiesArmer('B'));
+		voiesEl('voies-effacer').addEventListener('click', () => {
+			voiesPoints.A = voiesPoints.B = null;
+			voiesRepere = null;
+			if (voiesVisee) voiesArmer(voiesVisee);
+			voiesTracerChemin();
+		});
+		document.addEventListener('keydown', evt => {
+			if (evt.key === 'Escape' && voiesVisee && editeur.hidden) voiesArmer(voiesVisee);
+		});
+		// Visée : un CLIC (pas un glisser, qui reste le déplacement de la vue) pose A ou B sur la
+		// case praticable la plus proche (3 cases au plus) de la carte visible la plus haute.
+		// ⚠️ Lu au `pointerup`, pas au `click` : le survol remet la carte survolée au premier plan
+		// (`focaliser` la ré-insère dans le DOM) et le navigateur n'envoie alors plus de `click`.
+		let voiesAppui = null;
+		svg.addEventListener('pointerdown', evt => { voiesAppui = [evt.clientX, evt.clientY]; }, true);
+		window.addEventListener('pointerup', evt => {
+			const appui = voiesAppui;
+			voiesAppui = null;
+			if (!voiesVisee || !monde || !appui) return;
+			if (Math.hypot(evt.clientX - appui[0], evt.clientY - appui[1]) > 5) return;
+			const p = voiesMondeVersCase(versMonde(evt));
+			const carte = p && monde.parId.get(p.carte);
+			const proche = carte && mondeCaseProche(carte, p.x, p.y, 3);
+			if (!proche) {
+				voiesEl('voies-survol').textContent = 'Aucune case praticable ici (carte de pays visible requise).';
+				return;
+			}
+			voiesPoints[voiesVisee] = { carte: p.carte, x: proche[0], y: proche[1] };
+			const suivante = voiesVisee === 'A' && !voiesPoints.B ? 'B' : null;
+			voiesArmer(voiesVisee);
+			if (suivante) voiesArmer(suivante);
+			voiesTracerChemin();
+		});
+		// Survol : carte, case, terrain et région sous le pointeur.
+		let voiesSurvolDemande = false;
+		svg.addEventListener('pointermove', evt => {
+			if (!monde || voiesSurvolDemande) return;
+			voiesSurvolDemande = true;
+			const m = versMonde(evt);
+			requestAnimationFrame(() => {
+				voiesSurvolDemande = false;
+				const p = voiesMondeVersCase(m);
+				const sortie = voiesEl('voies-survol');
+				if (!p) { sortie.textContent = ''; return; }
+				const carte = monde.parId.get(p.carte);
+				const i = p.y * carte.dims.x + p.x;
+				const r = carte.regions.region[i];
+				const terrain = (carte.cells[p.y] || [])[p.x];
+				sortie.textContent = `${carte.label} (${p.x}, ${p.y}) · terrain ${terrain}` + (r >= 0
+					? ` · région de ${carte.regions.tailles[r]} cases, ${carte.natures[r]}, ${VOIES_STATUTS[carte.statuts[r]]}`
+					: ' · hors voie');
+			});
 		});
 
 		// Cartes masquées retenues (par `id`) : une carte disparue depuis est ignorée.

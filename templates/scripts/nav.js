@@ -43,10 +43,19 @@ function getFinalMask(nav, x, y) {
 	return mask;
 }
 
+// nav sans aucune entrée propre ?
+function _navVide(nav) {
+	for (const k in nav) if (Object.prototype.hasOwnProperty.call(nav, k)) return false;
+	return true;
+}
+
 // La direction (dx,dy) depuis (x,y) est-elle autorisée par nav ? nav vide -> tout permis.
+// ⚠️ Pas de test « nav vide » d'emblée : il énumère toutes les clés à CHAQUE pas (le tracé des
+// voies du monde, 82 cartes, y passait 20 s). Inutile pour une direction valide — sans entrée,
+// `getFinalMask` rend tout permis ; seule une direction invalide le consulte (vide ⇒ permis).
 function navAllows(nav, x, y, dx, dy) {
-	if (!nav || Object.keys(nav).length === 0) return true;
+	if (!nav) return true;
 	const bit = DIR_BIT[`${dx},${dy}`];
-	if (!bit) return false;
+	if (!bit) return _navVide(nav);
 	return !!(getFinalMask(nav, x, y) & bit);
 }

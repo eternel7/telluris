@@ -1827,6 +1827,41 @@ def _reperes_cartes_monde():
 	return superposition_monde_util.fusionner_reperes(REPERES, docs)
 
 
+# Masques d'eau des cartes de pays, par (image, date de modification, colonnes, rangées) : lus
+# une fois par process (~70 ms par image), l'outil 🛤️ les redemande à chaque tracé.
+_EAU_CARTES_CACHE = {}
+
+
+def _eau_carte_monde(lieu):
+	image = lieu.get("image")
+	dims = lieu.get("dimensions") or {}
+	chemin = os.path.join(MAPS_IMAGES_PATH, image) if image else None
+	if not chemin or not os.path.isfile(chemin):
+		return None
+	cle = (image, os.path.getmtime(chemin), dims.get("x"), dims.get("y"))
+	if cle not in _EAU_CARTES_CACHE:
+		_EAU_CARTES_CACHE[cle] = superposition_monde_util.eau_de_l_image(chemin, dims["x"], dims["y"])
+	return _EAU_CARTES_CACHE[cle]
+
+
+@app.get("/admin/cartes-monde/voies")
+def admin_cartes_monde_voies(current_user: Annotated[User, Depends(get_current_user)]):
+	"""Entrée de l'outil 🛤️ Voies du monde (`templates/scripts/voies_monde.js`) : grilles des
+	cartes de pays, connexions, traversées (`superposition_monde.donnees_voies`)."""
+	_require_admin_api(current_user)
+	pays = find_docs({"type": "lieu", "categorie": "pays"}, fields=[
+		"_id", "label", "categorie", "sous_categorie", "image", "dimensions", "cells", "nav",
+	]) or []
+	ids_pays = {l.get("_id") for l in pays}
+	autres = [l for l in find_docs({"type": "lieu"}, fields=["_id", "label"]) or [] if l.get("_id") not in ids_pays]
+	return superposition_monde_util.donnees_voies(
+		pays + autres,
+		find_docs({"type": "connection"}, fields=["_id", "nodes", "metadata"]) or [],
+		find_docs({"type": "traversee"}, fields=["_id", "depart", "arrivee"]) or [],
+		eau_de=_eau_carte_monde,
+	)
+
+
 _SLUG_CARTE = re.compile(r"^[a-z0-9_]{1,80}$")
 
 
