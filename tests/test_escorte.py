@@ -797,6 +797,21 @@ def test_une_escorte_ecrite_deja_reussie_ne_fait_pas_taire_la_suivante():
 	assert escorte_util.donneur_present([moana, aelis], tout_fait) == moana
 
 
+def test_l_offre_tiree_n_appartient_qu_a_son_auteur():
+	"""L'offre d'Aélis, tirée au fare : Moana (autre escorte écrite) ne la voit pas — ni
+	choix rouvert, ni acceptation de la descente chez elle. Un PNJ sans offre écrite garde la
+	lecture d'avant."""
+	def doc(pid, qid=None):
+		esc = {"offre": {"id": qid, "destination": "lieu:x", "proteges": [{"prenom": "P"}]}} if qid else {}
+		return {"_id": pid, "services": {"escorte": esc}} if qid else {"_id": pid}
+	lieu = {"_id": "lieu:fare"}
+	perso = {"escorte_offerte": {"lieu": "lieu:fare", "quete": {"id": "quete:descente"}}}
+	assert escorte_util.offre_courante(perso, lieu, doc("pnj:moana", "quete:tama")) is None
+	assert escorte_util.offre_courante(perso, lieu, doc("pnj:aelis", "quete:descente"))["id"] == "quete:descente"
+	assert escorte_util.offre_courante(perso, lieu, doc("pnj:hine"))["id"] == "quete:descente"
+	assert escorte_util.offre_courante(perso, lieu)["id"] == "quete:descente"
+
+
 def test_progeniture_sans_enfant_nomme_n_ouvre_rien():
 	# Une famille vide, ou dont aucun enfant n'a de prénom, ne doit pas produire d'offre.
 	assert escorte_util.progeniture_de({"progeniture": {"nom": "X", "enfants": []}}, None) is None

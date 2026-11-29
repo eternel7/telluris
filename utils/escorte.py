@@ -704,13 +704,21 @@ def poser_escorte_offerte(character: dict, lieu_doc: dict, find_docs_fn, get_doc
 	return True
 
 
-def offre_courante(character: dict, lieu_doc: dict) -> dict | None:
-	"""L'offre tirée pour le lieu courant, ou None (tirage périmé / pas d'offre)."""
+def offre_courante(character: dict, lieu_doc: dict, pnj_doc: dict | None = None) -> dict | None:
+	"""L'offre tirée pour le lieu courant, ou None (tirage périmé / pas d'offre).
+
+	Avec `pnj_doc` : un PNJ qui ÉCRIT sa propre escorte ne voit que la sienne. Au fare des
+	Marées, l'offre tirée est celle d'Aélis : sans ce filtre, Moana (Tama, déjà réussie) la
+	voyait comme la sienne — choix rouvert, et accepter chez elle lançait la descente."""
 	offert = (character or {}).get("escorte_offerte") or {}
 	lieu_id = (lieu_doc or {}).get("_id")
 	if not lieu_id or offert.get("lieu") != lieu_id:
 		return None
-	return offert.get("quete") or None
+	quete = offert.get("quete") or None
+	spec = offre_spec(pnj_doc) if pnj_doc else None
+	if quete and spec and spec.get("id") and quete.get("id") != spec.get("id"):
+		return None
+	return quete
 
 
 def rencontre_attendue(character: dict, lieu_id: str) -> dict | None:

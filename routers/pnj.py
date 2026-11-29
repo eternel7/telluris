@@ -180,7 +180,7 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 		# La PROGÉNITURE d'un magasin : le bloc vit sur l'ENTRÉE du lieu (un `pnj:marchand_*`
 		# est générique et partagé par plusieurs boutiques), avec repli sur le doc.
 		bloc_esc = escorte.progeniture_de(entree, pnj_doc)
-		offre_esc = escorte.offre_courante(character, lieu_doc)
+		offre_esc = escorte.offre_courante(character, lieu_doc, pnj_doc)
 		en_cours_esc = escorte.escorte_du_donneur(character, lieu_doc.get("_id"))
 		# Une escorte à DÉPOSER ici, quel qu'en soit le donneur : c'est ainsi que le parent a
 		# un mot pour l'enfant que la GUILDE lui ramène — sans quoi il resterait muet pendant
@@ -1030,7 +1030,7 @@ def _resoudre_escorte(character: dict, pnj_doc: dict, lieu_doc: dict, op: str,
 	noeuds = ((pnj_doc.get("services") or {}).get("escorte") or {}).get("noeuds") or {}
 
 	if op == "accepter":
-		offre = escorte.offre_courante(character, lieu_doc)
+		offre = escorte.offre_courante(character, lieu_doc, pnj_doc)
 		if not offre:
 			raise HTTPException(status_code=422, detail="Aucune escorte à prendre ici.")
 		# Un secours a son propre nœud de suite (le comptoir d'Auxerre parle aussi d'enfants).
