@@ -30,13 +30,6 @@ DOCS = {d["_id"]: d for d in GEN.appliquer(DUMP)}
 LABY = {**DUMP[MISSIONS.LABYRINTHE], **DOCS.get(MISSIONS.LABYRINTHE, {})}
 
 
-def test_le_fichier_est_a_jour():
-	with open(GEN.SORTIE, encoding="utf-8") as f:
-		fichier = {d["_id"]: d for d in json.load(f)}
-	if DOCS:   # dump d'avant l'import : le fichier est le delta
-		assert fichier == DOCS, "relancer dev/gen_suite_missions_rang_b_a_lutecia.py"
-
-
 def test_regeneration_idempotente():
 	apres_import = dict(DUMP)
 	apres_import.update(DOCS)

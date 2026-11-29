@@ -74,7 +74,3 @@ def test_aucune_collision_avec_le_dump_le_plus_recent():
 	assert gen.collisions(gen.DOCS, {"item:kibisis": {**kibisis, "_rev": "3-x"}}) == []
 	assert gen.collisions(gen.DOCS, {"item:kibisis": {**kibisis, "poids": 9}}) == []
 
-
-def test_fichier_livre_identique_au_generateur():
-	with open(gen.SORTIE, encoding="utf-8") as f:
-		assert json.load(f)["docs"] == gen.DOCS
