@@ -475,3 +475,10 @@ def test_la_grille_d_une_salle_est_d_un_seul_tenant(salle_id):
 				vus.add(q)
 				pile.append(q)
 	assert vus == sol
+
+def test_aucune_scene_coupee():
+	"""Aucune action d'un dialogue de CE lot n'efface son PNJ en pleine scène, aucun choix « après la
+	quête » chez un PNJ présent pendant seulement (`lint_dialogues.fautes_scenes_coupees`, cas réel de la
+	porte scellée sous Mu). Lu sur le dump + la sortie du générateur, fautes du lot seules."""
+	monde = list({**BASE, **dict(DOCS)}.values())
+	assert lint_dialogues.fautes_scenes_coupees(monde, ids=set(dict(DOCS))) == []

@@ -404,3 +404,10 @@ def test_hors_du_3x3_ou_tete_remise_la_rencontre_redevient_ordinaire(monkeypatch
 	assert appels == []
 	_lancer_combat(monkeypatch, _chasseur(px, py))
 	assert len(appels) == 1
+
+def test_aucune_scene_coupee():
+	"""Aucune action d'un dialogue de CE lot n'efface son PNJ en pleine scène, aucun choix « après la
+	quête » chez un PNJ présent pendant seulement (`lint_dialogues.fautes_scenes_coupees`, cas réel de la
+	porte scellée sous Mu). Lu sur le dump + la sortie du générateur, fautes du lot seules."""
+	monde = list({**DUMP, **dict(DOCS)}.values())
+	assert lint_dialogues.fautes_scenes_coupees(monde, ids=set(dict(DOCS))) == []

@@ -192,3 +192,10 @@ def test_aucun_dialogue_neuf_ne_porte_de_faute_de_linter():
 	for d in DOCS.values():
 		fautes = [t for t in lint_dialogues.analyser_doc(d) if t.get("niveau") == "erreur"]
 		assert not fautes, (d["_id"], fautes)
+
+def test_aucune_scene_coupee():
+	"""Aucune action d'un dialogue de CE lot n'efface son PNJ en pleine scène, aucun choix « après la
+	quête » chez un PNJ présent pendant seulement (`lint_dialogues.fautes_scenes_coupees`, cas réel de la
+	porte scellée sous Mu). Lu sur le dump + la sortie du générateur, fautes du lot seules."""
+	monde = list({**BASE, **dict(DOCS)}.values())
+	assert lint_dialogues.fautes_scenes_coupees(monde, ids=set(dict(DOCS))) == []

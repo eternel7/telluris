@@ -747,6 +747,125 @@ def analyser_doc(doc: dict) -> list:
 	return trouvailles
 
 
+# ── Scènes coupées : présence ↔ action du dialogue (lieux ET PNJ, donc hors `analyser_doc`) ──
+# La condition d'une présence est REPASSÉE à chaque clic (`pnj.entrees_pnj_actives`). Une action qui
+# la fait tomber (« Poser l'écaille sur le seuil » livre le transport dont dépendent Ana, Échidna et
+# Aélis devant la porte scellée) efface le PNJ au clic suivant : « Personne à qui parler ici », et un
+# choix « après la quête » chez lui n'est jamais visible. Remède : `reste_la_visite` sur l'entrée.
+# Op d'un service qui TERMINE une quête (active → réussie) / qui en ACCEPTE une (→ active), le type
+# d'objectif de ses quêtes, et les issues (`services[s].noeuds`) où l'état du monde a bougé — une issue
+# d'échec (`trop_charge`, `incomplet`…) laisse la présence telle quelle.
+OPS_TERMINENT = {"livrer", "rapporter", "apporter", "remettre"}
+OPS_ACCEPTENT = {"accepter"}
+TYPE_DU_SERVICE = {"transport": "transport", "escorte": "escorte", "apport": "collect"}
+ISSUES_REUSSITE = {"accepte", "secours_accepte", "livre", "livre_retour", "rapporte", "remis", "apporte"}
+
+
+def _clause_tombe(clause, op: str, type_q: str | None, quetes: dict) -> bool:
+	"""La clause de présence peut-elle cesser de tenir après `op`, qui touche `quetes` (id →
+	destination, None si inconnue) de type `type_q` ? Une clause qui nomme une autre quête, une autre
+	destination ou un autre type ne tombe pas ; une clause sans filtre tombe (prudence)."""
+	if not isinstance(clause, dict) or len(clause) != 1:
+		return False
+	(cle, f), = clause.items()
+	if cle == "ou":
+		return isinstance(f, list) and bool(f) and all(_clause_tombe(c, op, type_q, quetes) for c in f)
+	if cle not in ("quete_active", "quete_reussie") or not isinstance(f, dict):
+		return False
+	attendu = f.get("attendu", True)
+	vise = (not f.get("id") or f["id"] in quetes) \
+		and (not f.get("cible") or f["cible"] in quetes.values()) \
+		and (not f.get("types") or type_q in f["types"])
+	if not vise:
+		return False
+	if op in OPS_TERMINENT:
+		return (cle == "quete_active" and attendu is not False) or (cle == "quete_reussie" and attendu is False)
+	if op in OPS_ACCEPTENT:
+		return cle == "quete_active" and attendu is False
+	return False
+
+
+def _ids_quete_active(clause, offres: dict) -> set:
+	"""Ids des quêtes qu'une clause `quete_active` (attendue) désigne : par `id`, ou par `cible`
+	pour une offre de transport/escorte écrite vers cette destination (`offres` : id → destination)."""
+	if not isinstance(clause, dict) or list(clause) != ["quete_active"]:
+		return set()
+	f = clause["quete_active"] or {}
+	if f.get("attendu", True) is False:
+		return set()
+	if f.get("id"):
+		return {f["id"]}
+	return {q for q, dest in offres.items() if f.get("cible") and dest == f.get("cible")}
+
+
+def fautes_scenes_coupees(docs, ids=None) -> list:
+	"""Messages de `scenes_coupees` (voir ci-dessous)."""
+	return [m for concernes, _pid, m in scenes_coupees(docs) if ids is None or concernes & set(ids)]
+
+
+def scenes_coupees(docs) -> list:
+	"""Contrôle CROISÉ lieux × PNJ d'un lot de docs (sortie de générateur, dump) : [(ids concernés, pnj, message)].
+
+	1. Scène coupée : entrée `pnj` conditionnée, sans `reste_la_visite`, dont le PNJ porte un choix
+	   à action (service à op `OPS_TERMINENT`/`OPS_ACCEPTENT`) qui peut faire tomber la condition, et
+	   dont le nœud d'issue (`services[s].noeuds`) offre encore un choix qui n'est pas `choix_ferme`.
+	2. Choix inaccessible : choix conditionné `quete_reussie: {id: Q}` chez un PNJ dont TOUTES les
+	   présences exigent Q en cours (par id ou par la destination de son offre), sans `reste_la_visite`.
+
+	`ids` : ne garder que les fautes qui nomment l'un de ces docs (la sortie d'UN générateur, lue
+	sur le dump : un défaut d'un autre lot, pas encore importé, ne fait pas échouer celui-ci)."""
+	par_id = {d.get("_id"): d for d in docs if isinstance(d, dict)}
+	offres = {}
+	for d in par_id.values():
+		for _, conf in services_deplies(d):
+			o = conf.get("offre")
+			if isinstance(o, dict) and o.get("id") and o.get("destination"):
+				offres[o["id"]] = o["destination"]
+	presences = {}
+	for lieu in par_id.values():
+		for e in lieu.get("pnj") or []:
+			if isinstance(e, dict) and e.get("character"):
+				presences.setdefault(e["character"], []).append((lieu.get("_id"), e))
+	fautes = []
+	for pid, entrees in presences.items():
+		doc = par_id.get(pid) or {}
+		noeuds = (doc.get("dialogue") or {}).get("noeuds") or {}
+		services = dict(services_deplies(doc))
+		actions = [(nid, c) for nid, n in noeuds.items() for c in (n.get("choix") or [])
+				   if isinstance(c.get("action"), dict)]
+		for lieu_id, e in entrees:
+			conds = e.get("conditions") or []
+			if not conds or e.get(pnj_util.CLE_RESTE_LA_VISITE) is True:
+				continue
+			for nid, c in actions:
+				service, op = c["action"].get("service"), c["action"].get("op") or ""
+				conf = services.get(service) or {}
+				if op in OPS_ACCEPTENT:     # la quête acceptée : l'offre de CE service
+					o = conf.get("offre") or {}
+					quetes = {o["id"]: o.get("destination")} if o.get("id") else {}
+				else:                       # la quête terminée ici : celles qui y sont livrées
+					quetes = {q: d for q, d in offres.items() if d == lieu_id}
+				if not quetes or not any(_clause_tombe(cl, op, TYPE_DU_SERVICE.get(service), quetes) for cl in conds):
+					continue
+				issues = [i for k, i in (conf.get("noeuds") or {}).items() if k in ISSUES_REUSSITE]
+				suite = [i for i in issues if i in noeuds and not all(
+					pnj_util.choix_ferme(x) for x in noeuds[i].get("choix") or [])]
+				if suite:
+					fautes.append(({lieu_id, pid}, pid, f"{lieu_id} · {pid} : le choix « {c.get('id')} » ({nid}, {service}/{op}) "
+								  f"fait tomber sa présence, mais l'issue {sorted(suite)} continue la scène — "
+								  "« Personne à qui parler ici » au clic suivant (`reste_la_visite` sur l'entrée)"))
+		if any(e.get(pnj_util.CLE_RESTE_LA_VISITE) is True for _, e in entrees):
+			continue
+		for nid, n in noeuds.items():
+			for c in n.get("choix") or []:
+				q = ((c.get("condition") or {}).get("quete_reussie") or {}).get("id")
+				if q and all(any(q in _ids_quete_active(cl, offres) for cl in (e.get("conditions") or []))
+							 for _, e in entrees):
+					fautes.append(({pid} | {l for l, _ in entrees}, pid, f"{pid} : le choix « {c.get('id')} » ({nid}) exige {q} réussie, mais le PNJ "
+								  f"n'est présent que {q} en cours — choix jamais visible"))
+	return fautes
+
+
 def analyser(payload) -> dict:
 	"""Analyse un payload d'import complet — les deux formats acceptés par
 	`/admin/import-bulk` (tableau d'objets, ou `{"docs": [...]}`).
@@ -782,6 +901,11 @@ def analyser(payload) -> dict:
 			continue
 		analyses += 1
 		trouvailles.extend(analyser_doc(doc))
+
+	# Contrôle CROISÉ lieux × PNJ du lot : un dialogue qui efface son PNJ en pleine scène, un choix
+	# jamais visible (`scenes_coupees`). Ne voit que ce que le lot contient.
+	for _concernes, pid, message in scenes_coupees([d for d in docs if isinstance(d, dict)]):
+		trouvailles.append({"doc_id": pid, "niveau": "erreur", "noeud": None, "message": message})
 
 	return {
 		"analyses": analyses,
