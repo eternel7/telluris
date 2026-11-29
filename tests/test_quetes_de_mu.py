@@ -262,6 +262,21 @@ def test_aelis_propose_la_descente_apres_la_confiance():
 	assert "descente_offre" not in _visibles(G.AELIS_MU, reussies=[G.PARTIR, G.Q_SERVICE], flags=offerte)
 
 
+@pytest.mark.parametrize("pid", list(G.INDICES_DESCENTE))
+def test_l_indice_mene_a_aelis_entre_la_confiance_et_la_descente(pid):
+	base = [G.PARTIR, G.Q_EAUX, G.Q_SERVICE]
+	assert "indice_descente" not in _visibles(pid, reussies=base)
+	assert "indice_descente" in _visibles(pid, reussies=base + [G.Q_CONFIANCE])
+	assert "indice_descente" not in _visibles(pid, actives=[G.Q_DESCENTE], reussies=base + [G.Q_CONFIANCE])
+	# Escorte lâchée avant le réseau : l'indice revient ; une fois le réseau atteint, il se tait.
+	assert "indice_descente" not in _visibles(pid, reussies=base + [G.Q_CONFIANCE], passages={G.RESEAU: 1})
+	assert "indice_descente" not in _visibles(pid, reussies=base + [G.Q_CONFIANCE, G.Q_DESCENTE],
+											   passages={G.RESEAU: 1})
+	# Rejoué sur un doc qui le porte déjà : un seul choix.
+	doc = G.indice_descente(G.sans_rev(DOCS[pid]))
+	assert [c["id"] for c in doc["dialogue"]["noeuds"]["accueil"]["choix"]].count("indice_descente") == 1
+
+
 def test_aelis_quitte_le_fare_pendant_la_descente_et_devant_le_sceau():
 	cond = _entree(G.AUBERGE, G.AELIS_MU)["conditions"]
 	descente = [(G.Q_DESCENTE, {"type": "escorte", "cible": G.CHAMBRE})]

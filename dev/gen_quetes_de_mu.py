@@ -295,6 +295,14 @@ def apres(q):
 	return {"quete_reussie": {"id": q}}
 
 
+def avant_descente():
+	"""Entre la confiance d'Ana et la descente : rien ne disait au joueur qu'Aélis tient la suite.
+	`passages` du réseau à 0 remplace un second `quete_reussie` (un dict de condition n'en porte qu'un) ;
+	une escorte abandonnée avant le réseau rouvre l'indice."""
+	return {"quete_reussie": {"id": Q_CONFIANCE}, "quete_active": {"id": Q_DESCENTE, "attendu": False},
+			"passages": {"lieu": RESEAU, "max": 0}}
+
+
 def apport_actif(item, attendu=True):
 	"""Clause d'ACCÈS (le vocabulaire des barrières ne nomme pas les quêtes par id) : un apport de
 	cet objet est en cours."""
@@ -536,7 +544,7 @@ def quete_eaux(par_id):
 	d = donjon(D_CONDUITES, "Les conduites de la lisière",
 			   "Les conduites d'eau de la périphérie de Mu, contre la paroi de la bulle, où des Naga forcent les grilles.",
 			   OUVRAGES, CONDUITES, {E_NAGA: 3}, 3, 4)
-	return [rangi, conduites, d]
+	return [indice_descente(rangi), conduites, d]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -606,7 +614,7 @@ def moana(doc):
 		"« Un apprenti. » Elle le répète comme on goûte un plat. « Demain, tout le quai le saura. » Elle "
 		"retourne à ses verres.",
 		choix("accueil", "Revenir.", "accueil"))
-	return doc
+	return indice_descente(doc)
 
 
 def kahu(doc):
@@ -849,7 +857,7 @@ def quete_confiance():
 		"Un four rond, des cannes de souffleur, des vasques de verre d'eau qui sèchent sur des étagères, et "
 		"l'odeur du sel chauffé. On y fabrique les seuls récipients où le corail vivant survit hors de Mu.",
 		pnj=[present(KORO, "Koro Hapai", "Un ogre penché sur son four, qui tourne une boule de verre au bout d'une canne.")])
-	return [ana, koro, e, atelier]
+	return [indice_descente(ana), koro, e, atelier]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -946,6 +954,36 @@ def lien_auberge(doc):
 	return doc
 
 
+# Indice vers Aélis (fare des Marées) après la confiance, tant que la descente n'a pas commencé : quatre
+# voix, quatre raisons différentes, aucune ne dit ce qu'il y a sous la cité.
+INDICES_DESCENTE = {
+	ANA: ("« Et Aélis ? »",
+		  "« Elle n'est pas venue ce matin. » Ana regarde la place vide à côté de la vasque. « Elle a "
+		  "emporté ses plans au fare des Marées, et elle ne les finit pas. Quand une Architecte ne finit "
+		  "pas un plan, c'est que le plan lui pose une question. Allez la voir. »"),
+	AUBERGISTE: ("« Aélis est rentrée ? »",
+				 "« Elle n'est pas ressortie. » Moana montre du menton une table couverte de feuilles, au "
+				 "fond, près du bassin. « Trois jours qu'elle dessine des flèches qui tournent en rond. "
+				 "Elle ne mange pas. Allez lui parler, vous : moi, elle ne m'écoute pas. »"),
+	RANGI: ("« Vous avez l'air soucieux. »",
+			"« L'eau du quartier des citernes fait des siennes. » Il roule son plan, vite. « Votre "
+			"architecte est venue lorgner mes vieux plans. Je ne les montre à personne. » Il hésite. "
+			"« Elle loge au fare des Marées. Si elle veut descendre, qu'elle ne descende pas seule. »"),
+	TEMPLIER: ("« Rien à signaler ? »",
+			   "« L'architecte de Lutecia pose des questions sur l'eau des citernes. » L'ogre ne quitte pas "
+			   "la porte des yeux. « Elle loge au fare des Marées. Vous l'accompagnez souvent, il paraît. Si "
+			   "elle trouve quelque chose, je veux le savoir avant qu'elle y touche. »"),
+}
+
+
+def indice_descente(doc):
+	"""Ajoute (idempotent) la réplique d'indice à un PNJ de `INDICES_DESCENTE`, avant « Prendre congé »."""
+	label, texte = INDICES_DESCENTE[doc["_id"]]
+	ajouter_choix(doc, "accueil", [choix("indice_descente", label, "indice_descente", condition=avant_descente())])
+	doc["dialogue"]["noeuds"]["indice_descente"] = noeud(texte, choix("accueil", "Revenir.", "accueil"))
+	return doc
+
+
 def hemi(doc):
 	doc = sans_rev(doc)
 	n = doc["dialogue"]["noeuds"]
@@ -981,7 +1019,7 @@ def hemi(doc):
 		"yeux. « Je ne sais pas de quel nom vous parlez. Si je le savais, je ne vous dirais pas s'il faut "
 		"le rendre. »",
 		choix("accueil", "Revenir.", "accueil"))
-	return doc
+	return indice_descente(doc)
 
 
 def aelis_descente():
