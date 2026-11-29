@@ -65,6 +65,18 @@ AIRE_RESTE = 3
 DEJA_COUVERTE = 0.5
 CASE_PX = 16
 
+# Lieux HORS DE TOUT BIOME : aucune zone, donc aucun événement ni monstre sur ces cases.
+# (x0, y0, x1, y1) en cases INCLUSES.
+HORS_BIOME = {
+	# Le mont Hermon, montagne des Grigori, « hors de toute cité, qu'aucun monstre n'approche, sans
+	# que l'on sache pourquoi » (docs/lore/redige/07_mysteres_et_cosmologie.md ; Auteur, 29/11).
+	# Non dessiné : 33,4° N 35,9° E tombe au bord haut, à la source du Jourdain (case 56,0 par
+	# `georeferencement_cartes.vers_case`) ; rangées 0-1 = cadre, le massif (~50 × 30 km) tient
+	# les rangées 2-5. Absent de la Mésopotamie : il y tomberait dans la frise du bord, par une
+	# projection extrapolée (aucun repère à l'ouest de Mossoul).
+	"lieu:levant": [(53, 2, 59, 5)],
+}
+
 # ── 1. Grappes ───────────────────────────────────────────────────────────────────────────────
 
 
@@ -285,8 +297,15 @@ def poser(lid, doc):
 	libres = jouable.copy()
 	for x, y in cases_occupees(doc):
 		libres[y, x] = False
+	for x, y in cases_hors_biome(lid):
+		libres[y, x] = False
 	neufs = [SIMP.rectangle_cases(noms[v], x0, y0, w, h) for v, x0, y0, w, h in paver(grille, libres)]
 	return neufs, grille, noms
+
+
+def cases_hors_biome(lid):
+	return {(x, y) for x0, y0, x1, y1 in HORS_BIOME.get(lid, ()) for y in range(y0, y1 + 1)
+			for x in range(x0, x1 + 1)}
 
 
 def a_traiter(lid, doc, grille):
@@ -329,6 +348,7 @@ def main(argv=None) -> int:
 	ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	ap.add_argument("--dump", default=None)
 	ap.add_argument("--sortie", default=SORTIE)
+	ap.add_argument("--lieux", default=None, help="ne traiter que ces lieux (ids séparés par des virgules)")
 	ap.add_argument("--apercus", default=None, help="dossier où écrire une vue des rectangles par carte")
 	args = ap.parse_args(argv)
 	dump = args.dump or SIMP.dernier_dump()
@@ -341,6 +361,8 @@ def main(argv=None) -> int:
 		sys.exit(f"ERREUR : cartes sans table (à lire et à ajouter à TABLE) : {sans_table}")
 	sortie = []
 	total = 0
+	if args.lieux:
+		ids = [i for i in ids if i in args.lieux.split(",")]
 	for lid in ids:
 		doc = docs[lid]
 		W, H = doc["dimensions"]["x"], doc["dimensions"]["y"]
@@ -358,6 +380,8 @@ def main(argv=None) -> int:
 				vues[c] = vues.get(c, 0) + 1
 		doubles = [c for c, n in vues.items() if n > 1] + [c for c in cases_occupees(doc) if c in vues]
 		assert not doubles, f"{lid} : cases couvertes deux fois {doubles[:5]}"
+		dans_reserve = cases_hors_biome(lid) & set(vues)
+		assert not dans_reserve, f"{lid} : zone posée hors biome {sorted(dans_reserve)[:5]}"
 		a_couvrir = int((grille > 0).sum())
 		print(f"  {lid:36} {len(neufs):3} zones · {len(vues):4}/{a_couvrir} cases de biome couvertes "
 			  f"({100 * len(vues) // max(1, a_couvrir)} %)")

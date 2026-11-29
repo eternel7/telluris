@@ -56,3 +56,14 @@ def test_chaque_carte_nomme_une_entree_lisible_par_grappe(cle):
 		if "@" in e:
 			choix, borne = e.split("@")
 			assert len(choix.split("|")) == 2 and float(borne) == float(borne)
+
+
+def test_le_mont_hermon_reste_hors_de_tout_biome():
+	"""Lore : l'Hermon des Grigori, « qu'aucun monstre n'approche » — aucune zone ne s'y pose."""
+	reserve = G.cases_hors_biome("lieu:levant")
+	assert (56, 2) in reserve
+	grille = np.ones((48, 86), int)
+	libres = np.ones_like(grille, bool)
+	for x, y in reserve:
+		libres[y, x] = False
+	assert not reserve & set(_cases(G.paver(grille, libres)))
