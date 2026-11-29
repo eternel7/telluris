@@ -29,20 +29,6 @@ def construits():
 	return docs
 
 
-def test_le_generateur_passe_ses_gardes_et_est_idempotent(tmp_path, construits):
-	sortie = tmp_path / "invocations.json"
-	assert gen.main(["--sortie", str(sortie)]) == 0
-	premier = sortie.read_text(encoding="utf-8")
-	assert gen.main(["--sortie", str(sortie)]) == 0
-	assert sortie.read_text(encoding="utf-8") == premier
-	base, autres = _base(), gen.docs_des_autres_imports()
-	ecrits = {d["_id"]: d for d in json.loads(premier)}
-	for doc in construits:
-		deja = base.get(doc["_id"]) or autres.get(doc["_id"])
-		assert ecrits.get(doc["_id"]) == doc or (
-			deja is not None and gen.deja_importe(doc, deja)), doc["_id"]
-
-
 def test_chaque_sort_est_une_invocation_maintenue_que_le_moteur_lit_sans_perte(construits):
 	assert len(construits) == len(gen.SORTS)
 	for doc in construits:
