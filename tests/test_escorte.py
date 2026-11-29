@@ -783,6 +783,20 @@ def test_donneur_present_suit_les_trois_branches_dans_l_ordre():
 	assert escorte_util.donneur_present([]) == (None, None)
 
 
+def test_une_escorte_ecrite_deja_reussie_ne_fait_pas_taire_la_suivante():
+	"""Fare des Marées : Moana (Tama, `unique`, réussie) en tête de liste, Aélis (la descente)
+	après. Sans le personnage, l'ordre d'avant ; avec, l'offre encore recevable."""
+	def ecrite(pid, qid):
+		return ({}, {"_id": pid, "services": {"escorte": {"offre": {
+			"id": qid, "unique": True, "destination": "lieu:x", "proteges": [{"prenom": "P"}]}}}})
+	moana, aelis = ecrite("pnj:moana", "quete:tama"), ecrite("pnj:aelis", "quete:descente")
+	perso = {"quetes_terminees": [{"id": "quete:tama", "echec": False}], "quetes_actives": []}
+	assert escorte_util.donneur_present([moana, aelis]) == moana
+	assert escorte_util.donneur_present([moana, aelis], perso) == aelis
+	tout_fait = dict(perso, quetes_terminees=perso["quetes_terminees"] + [{"id": "quete:descente", "echec": False}])
+	assert escorte_util.donneur_present([moana, aelis], tout_fait) == moana
+
+
 def test_progeniture_sans_enfant_nomme_n_ouvre_rien():
 	# Une famille vide, ou dont aucun enfant n'a de prénom, ne doit pas produire d'offre.
 	assert escorte_util.progeniture_de({"progeniture": {"nom": "X", "enfants": []}}, None) is None
