@@ -980,7 +980,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# Offre d'ESCORTE : même sémantique, même recherche de donneur. L'ENTRÉE du lieu part avec —
 	# c'est elle qui porte la `progeniture` d'un tenancier (le doc `pnj:marchand_*` est
 	# générique, deux boutiques d'un même métier le partagent).
-	entree_esc, pnj_doc_esc = escorte_util.donneur_present(pnj_paires)
+	entree_esc, pnj_doc_esc = escorte_util.donneur_present(pnj_paires, character)
 	change |= escorte_util.poser_escorte_offerte(character, grid_doc, find_docs, get_doc,
 												 pnj_doc=pnj_doc_esc, entree=entree_esc)
 	# Compagnons : départs volontaires paresseux (affinité tombée sous le seuil pendant

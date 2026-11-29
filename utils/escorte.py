@@ -607,15 +607,26 @@ def _offre_du_registre(character: dict, lieu_doc: dict, recherche: dict, find_do
 		recompenses_defaut=recherche.get("recompenses"))
 
 
-def donneur_present(paires: list) -> tuple:
+def donneur_present(paires: list, character: dict | None = None) -> tuple:
 	"""`(entrée, doc)` du PNJ présent qui peut confier une escorte, ou `(None, None)`.
 	`paires` = les `(entrée du lieu, doc PNJ)` présents, dans l'ordre du lieu.
+
+	Avec `character`, une offre écrite que CE personnage peut encore recevoir (pas `unique`
+	déjà réussie, rang suffisant) passe devant les autres offres écrites : au fare des Marées,
+	l'escorte de Tama (Moana, en tête de liste) déjà menée à bien rendait muette la descente
+	d'Aélis. Aucune écrite recevable ⇒ ordre d'avant, inchangé.
 
 	⚠️ Existe pour le CUMUL des présences (miroir de `transport.donneur_present`), avec les
 	QUATRE branches de `poser_escorte_offerte` comme ordre de priorité — écrite, puis
 	progéniture, puis registre, puis secours : ce qu'un seul PNJ arbitrait entre ses propres services se
 	tranche maintenant entre plusieurs, et le choisir au hasard de l'ordre de la liste
 	rendrait muette la mission écrite d'un lieu qui tient aussi un registre."""
+	if character is not None:
+		for entree, pnj_doc in paires:
+			spec = offre_spec(pnj_doc)
+			if (spec and not (spec.get("unique") and deja_reussie(character, spec.get("id")))
+					and rang_suffisant(character, spec)):
+				return entree, pnj_doc
 	from utils import secours
 	for porte in (lambda e, d: offre_spec(d),
 				  lambda e, d: progeniture_de(e, d),
