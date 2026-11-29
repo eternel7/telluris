@@ -282,17 +282,15 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - Conseil à six institutions, **veto des gardiens des sources** sur l'eau. Guilde : **Le Caravansérail des Seuils**, dans les coursives du bâtiment à cour ; maîtresse **Shaqilath la Caravanière** (ogresse, `pnj:shaqilath`, mandate les 4 donjons), réceptionniste **Zaydu** (hobbit, fils de gardien, reconnaît le rang de Lutecia). Templiers : Natiru (Urne), Abd-Obodas (Soie), Wa'ilu (Corinthien), Aslah (Palais). Accès : Notre-Dame, **rang A** ; rangs des donjons : crue et djinns A, trésor S, cités S+. Enceinte bâtie complète ; Petite Petra hors de la ville. En jeu : `dev/gen_petra.py` (`lieu:levant`, `lieu:petra`).
 
 ## Carthage — [cites/20261129_histoire_de_carthage.md]
-**Auteur** (29/11, trois questionnaires) — pas de `lieu:carthage` au dump (seul `lieu:afrique_du_nord`, pays) ; rien en jeu.
+**Auteur** (29/11, quatre questionnaires) — pas de `lieu:carthage` au dump (seul `lieu:afrique_du_nord`, pays) ; rien en jeu.
 - Fonction : **port-arsenal du Cothon** — chasse des monstres du détroit de Sicile, la passe se paie.
 - **Élissa / Didon** fuit Tyr ; **peau de bœuf** en lanières → premier rempart de **Byrsa** (Âge des Remparts), ruse et non conquête ; son **bûcher** = mystère.
-- **Un transversal → Tyr** (héritiers des frères, diaspora, Melqart). **Tophet** (Baal Hammon, Tanit) = temple-donjon des **Templiers** : monde de bronze et de braises, taureaux d'airain, djinns de feu, **cristaux rouges** ; **Moloch** = être du donjon jamais vu de près. Urnes = cendres des gardiens (et peut-être d'enfants mort-nés confiés à Tanit) ; « Carthage brûle ses enfants » = **calomnie romaine**, doute permis.
-- **Vague** : le donjon déborde, **Byrsa brûle dix-sept jours** ; la cité actuelle est la rebâtie.
+- **Un transversal → Tyr** (héritiers des frères, diaspora), au **sanctuaire de Melqart** de Byrsa. **Tophet** (Baal Hammon, Tanit) = temple-donjon des **Templiers** : monde de bronze et de braises, taureaux d'airain, djinns de feu, **cristaux rouges** ; **Moloch** = être du donjon jamais vu de près. Urnes = cendres des gardiens (et peut-être d'enfants mort-nés confiés à Tanit) ; « Carthage brûle ses enfants » = **calomnie romaine**, doute permis.
+- **Vague** : le donjon déborde, **Byrsa brûle dix-sept jours** ; la cité rebâtie creuse le **Cothon** (contenir le tophet par la mer, chasser ce que la Vague a amené) : **deux bassins** (marchand rectangulaire, militaire en anneau), **amirauté** sur l'îlot central.
 - **Hannibal** (Âge des Donjons) franchit les Alpes avec ses éléphants contre un **débordement d'Étrurie** : Trébie, Trasimène, Cannes = lieux de la marée refoulée (comme Arthur) ; jamais entré dans Rome, dette effacée ; rivalité **commerciale** (« delenda est » = tarifs de la passe). Éléphants héritiers aux chantiers.
 - **Deux suffètes** annuels, Conseil des anciens, tribunal des **Cent-Quatre** (amiraux échoués) ; vrai pouvoir : l'**amiral du Cothon**.
-- Mythes voisins retenus : **périple d'Hannon** (Char des dieux, « gorilles »), **lac Tritonis** (Gorgones, Triton, Méduse fille de Cétô toujours disputée), **Antée**, **Atlas** pétrifié et **Hespérides** (Ladon).
+- Mythes voisins retenus : **périple d'Hannon** (Char des dieux, « gorilles » : peaux encore au temple de Tanit, disputées à Alexandrie), **lac Tritonis** (Gorgones, Triton, Méduse fille de Cétô toujours disputée), **Antée** (être unique, mort incertain), **Atlas** pétrifié et **Hespérides** (Ladon).
 - Accès **par la mer au rang B** (Rome, Gênes, Cordoue) ; portail de Tyr au rang A. **Tyr** = esquisse (île de la pourpre et de Melqart), séance à venir.
-
-**Proposé** (dans le récit, `?{…}?`) : portail de Tyr au sanctuaire de Melqart de Byrsa ; Cothon creusé par la cité renaissante ; deux bassins et amirauté sur l'îlot ; peaux d'Hannon au temple de Tanit ; Antée être unique.
 
 ## Mu et Atlantis — [monde/20261011_frise_chronologique_fusionnee.md]
 **Auteur**

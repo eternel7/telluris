@@ -1,6 +1,6 @@
 # Carthage — séance complète (29/11/2026)
 
-Séance Claude Code, trois questionnaires. Récit : `docs/lore/cites/20261129_histoire_de_carthage.md`.
+Séance Claude Code, quatre questionnaires. Récit : `docs/lore/cites/20261129_histoire_de_carthage.md`.
 
 ## ✍️ Auteur
 
@@ -38,13 +38,16 @@ Séance Claude Code, trois questionnaires. Récit : `docs/lore/cites/20261129_hi
 | Tyr | Esquisse, séance à venir · Tyr déchue · Décrire Tyr ici | **Esquisse** : cité insulaire de la pourpre et de Melqart ; séance plus tard |
 | Accès | Par la mer, rang B · Rang A seulement · Rang C par Gênes | **Par la mer, rang B** depuis Rome, Gênes ou Cordoue ; portail de Tyr au rang A |
 
-## Ajouts du récit restés propositions
+## Questionnaire 4 — propositions du récit
 
-- Portail de Tyr dans un sanctuaire de Melqart à Byrsa.
-- Cothon creusé dans sa forme actuelle par la Carthage renaissante (l'option « le détroit s'est peuplé » n'a pas été retenue : à arbitrer).
-- Cothon à deux bassins, amirauté sur l'îlot central.
-- Peaux des « gorilles » d'Hannon encore au temple de Tanit.
-- Antée être unique, mort incertain.
+| Question | Options proposées | Retenu |
+|---|---|---|
+| Portail de Tyr | Sanctuaire de Melqart, Byrsa · Au Cothon · Au tophet | **Sanctuaire de Melqart**, au sommet de Byrsa |
+| Âge du Cothon | Créé par la cité rebâtie · Plus ancien que la Vague · Ne pas dater | **Creusé par la cité rebâtie** après les dix-sept jours, pour contenir le tophet depuis la mer et chasser ce que la Vague a amené ; la mission naît de l'incendie |
+| Plan du Cothon | Deux bassins et amirauté · Un seul anneau · Laisser libre | **Deux bassins** (marchand rectangulaire, militaire en anneau), **amirauté** sur l'îlot central |
+| Hannon et Antée (multiple) | Peaux au temple de Tanit · Antée être unique vivant ? · Antée récit seulement · Peaux perdues dans l'incendie | **Peaux au temple de Tanit** (savants d'Alexandrie en désaccord) ; **Antée être unique**, mort incertain (futur boss possible) |
+
+Toutes les propositions du récit sont tranchées.
 
 ## Points de cohérence relevés
 

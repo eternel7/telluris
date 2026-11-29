@@ -10,9 +10,7 @@ Le récit s'achève sur un bûcher. Élissa y serait montée d'elle-même, pour 
 
 ## Le portail de Tyr
 
-À l'**Âge des Portails**, des héritiers des trois frères bâtissent à Carthage un **portail transversal**, le seul de la cité. Il mène à **Tyr**, la cité-mère. Il relie la fille à sa mère, et les marins de la diaspora au temple de **Melqart**. Carthage ne l'a jamais étendu ailleurs : la mer lui suffit pour tout le reste.
-
-?{Le portail de Tyr s'ouvre dans un sanctuaire de Melqart à Byrsa, au sommet de la colline d'Élissa.}?
+À l'**Âge des Portails**, des héritiers des trois frères bâtissent à Carthage un **portail transversal**, le seul de la cité. Il mène à **Tyr**, la cité-mère. Il relie la fille à sa mère, et les marins de la diaspora au temple de **Melqart**. Le portail s'ouvre dans un **sanctuaire de Melqart**, à Byrsa, au sommet de la colline d'Élissa. Carthage ne l'a jamais étendu ailleurs : la mer lui suffit pour tout le reste.
 
 ## Le tophet et le royaume de Baal Hammon
 
@@ -24,7 +22,7 @@ Le tophet est rempli d'urnes. Elles contiennent les cendres des gardiens morts a
 
 Quand la **Vague** passe, le portail du tophet change de couleur. Le donjon déborde, et **Byrsa brûle dix-sept jours**. Bronze fondu, braises, bêtes de feu : la cité d'Élissa est détruite. La Carthage d'aujourd'hui est la cité qui a été rebâtie sur ses cendres.
 
-?{C'est pour contenir le tophet et chasser ce que la Vague a amené dans le détroit que la Carthage renaissante creuse le Cothon dans sa forme actuelle.}?
+C'est la cité renaissante qui creuse le **Cothon** sous sa forme actuelle. Elle veut pouvoir contenir le tophet depuis la mer, et chasser ce que la Vague a amené dans le détroit. Sa mission de garde de la passe est née de l'incendie.
 
 ## Hannibal et les éléphants
 
@@ -38,20 +36,20 @@ Les éléphants de Carthage descendent de ceux d'Hannibal. Aujourd'hui, ils tire
 
 Carthage élit chaque année **deux suffètes**, qui gouvernent avec un **Conseil des anciens**. Le tribunal des **Cent-Quatre** juge les amiraux qui ont échoué. Le vrai pouvoir appartient pourtant à l'**amiral du Cothon**, qui tient la passe. La ville vit de ses marins, de la pourpre et de sa fierté, et la foule y est mêlée comme dans toute cité de mer.
 
-?{Le Cothon a deux bassins : le port marchand, rectangulaire, puis le port militaire en anneau ; au centre de l'anneau, sur un îlot, se dresse l'amirauté, d'où l'amiral voit la passe sans que l'on voie ses navires.}?
+Le Cothon a deux bassins. On entre d'abord dans le port marchand, rectangulaire, puis dans le port militaire, en anneau. Au centre de l'anneau, sur un îlot, se dresse l'**amirauté** : de là, l'amiral voit la passe, sans que personne voie ses navires.
 
 ## Le périple d'Hannon
 
 Le temple de Tanit garde le récit de **Hannon le Navigateur**. Hannon a franchi le détroit de Gibraltar et longé l'Afrique vers le sud, loin au-delà de ce que la carte connaît. Il a vu une montagne de feu, le **Char des dieux**. Sur une île, il a affronté des êtres velus que ses interprètes appelaient « gorilles », et il en a rapporté les peaux au temple. Pour Carthage, son périple montre la route vers les zones blanches de l'Afrique.
 
-?{Les peaux des « gorilles » d'Hannon sont encore suspendues au temple de Tanit, et les savants d'Alexandrie se disputent sur ce qu'elles furent.}?
+Les peaux sont encore suspendues au temple de Tanit. Les savants d'Alexandrie se disputent sur ce qu'elles ont été.
 
 ## Les terres de Libye
 
 Autour de Carthage, la Libye des anciens récits n'est pas une fable.
 
 - **Le lac Tritonis**, dans les chotts du sud, serait le pays des **Gorgones** et de **Triton**. Il nourrit les théories qui font de **Méduse** une fille de **Cétô** ([Licornes et Pégase](../monde/20261101_licornes_et_pegase.md)), et rien n'y est tranché.
-- **Antée**, le géant libyen, restait invincible tant qu'il touchait la terre. Héraclès l'aurait étouffé en le soulevant. ?{Antée est un être unique, une créature qui reprend des forces en touchant le sol, et nul ne sait s'il est mort.}?
+- **Antée**, le géant libyen, restait invincible tant qu'il touchait la terre. Héraclès l'aurait étouffé en le soulevant. Antée est un **être unique**, qui reprend des forces chaque fois qu'il touche le sol, et personne ne sait s'il est vraiment mort.
 - **L'Atlas** s'élève à l'ouest : un titan pétrifié par la tête de Méduse, que Persée brandissait. À ses pieds s'étend le **jardin des Hespérides**, gardé par **Ladon** ([Dragons et serpents](../monde/20261016_dragons_et_serpents.md)).
 
 ## Rejoindre Carthage
@@ -60,7 +58,7 @@ On rejoint Carthage **par la mer dès le rang B**, sur un navire parti de Rome, 
 
 ## 🗂 Échanges de travail
 
-- **Source :** séance Claude Code du 29/11/2026, trois questionnaires de l'Auteur. Avant elle, Carthage n'était qu'un nom cité dans une liste de ChatGPT (12/08/2026). En jeu : seul `lieu:afrique_du_nord` (pays), sans cité.
+- **Source :** séance Claude Code du 29/11/2026, quatre questionnaires de l'Auteur (le quatrième tranche les propositions du récit). Avant elle, Carthage n'était qu'un nom cité dans une liste de ChatGPT (12/08/2026). En jeu : seul `lieu:afrique_du_nord` (pays), sans cité.
 - **Créée :** 29/11/2026
-- **Statut :** l'arbitrage de l'Auteur **fait foi**. Les détails ajoutés au récit sont notés `?{…}?` (propositions non tranchées). **Tyr** est seulement esquissée : sa séance reste à faire.
+- **Statut :** l'arbitrage de l'Auteur **fait foi** ; aucune proposition ouverte. **Tyr** est seulement esquissée : sa séance reste à faire.
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20261129_histoire_de_carthage.md`.
