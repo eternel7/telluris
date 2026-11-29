@@ -126,7 +126,7 @@ Rien de cela ne se laisse trancher. **Aélis** croit les dieux absents : des dem
 
 Le siège d'**Uanna**, celui des Sages qui veille sur les seuils naturels, tient un **relevé des seuils naturels** connus de Mu. Quelques entrées y portent la mention « **demeure** » : la porte enfouie sous la cité, Saint-Pierre, l'Hekla, un arbre du nord. Les Sages refusent de le confier. L'aventurier l'obtient par la voie qu'il a choisie : sur la voie de la parole, Échidna l'a vu et le lui révèle ; sur celle du combat, il en retrouve la trace dans l'antre abandonné. L'original reste au siège d'Uanna ; l'aventurier n'emporte qu'une **copie partielle**, qui ne se vend pas, et c'est elle qui ouvre la route de l'Hekla. Il part vérifier si les autres demeures sont vides, elles aussi.
 
-?{Dans le jeu : sur la voie de la parole, Échidna trace dans la vase ce dont elle se souvient du relevé, qu'elle a vu du temps où les Sages descendaient la voir ; sur celle du combat, c'est Aélis qui recopie la liste gravée d'une griffe sur la paroi de l'antre. La copie partielle ne se vend pas. Le siège d'Uanna lui-même n'est pas encore en jeu.}?
+?{Dans le jeu : sur la voie de la parole, Échidna trace dans la vase ce dont elle se souvient du relevé, qu'elle a vu du temps où les Sages descendaient la voir ; sur celle du combat, c'est Aélis qui recopie la liste gravée d'une griffe sur la paroi de l'antre. La copie partielle ne se vend pas. Le siège d'Uanna s'ouvre par une pierre de séance du Conseil, portée à sa lectrice ; on n'y voit jamais le relevé.}?
 
 ## Après Mu, les mondes divins
 

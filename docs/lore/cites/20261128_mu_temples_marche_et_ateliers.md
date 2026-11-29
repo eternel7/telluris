@@ -24,7 +24,7 @@ Mu n'a jamais eu d'empereur : elle se gouverne par assemblées de lignées, de t
 
 ### Le Siège d'Uanna
 
-Uanna est le siège des Sept Sages qui tient la cosmologie et les **seuils naturels**. Il garde le **relevé des seuils naturels** connus de Mu, dont quelques entrées portent la mention « demeure ». Les Sages refusent de le confier : l'aventurier n'en emporte qu'une copie partielle, par la voie qu'il a choisie avec Échidna, et c'est elle qui ouvre la route de l'Hekla. Le Siège lui-même est **fermé** au joueur pendant tout le séjour. ?{Il peut s'ouvrir plus tard, avec la suite de la trame.}?
+Uanna est le siège des Sept Sages qui tient la cosmologie et les **seuils naturels**. Il garde le **relevé des seuils naturels** connus de Mu, dont quelques entrées portent la mention « demeure ». Les Sages refusent de le confier : l'aventurier n'en emporte qu'une copie partielle, par la voie qu'il a choisie avec Échidna, et c'est elle qui ouvre la route de l'Hekla. Le Siège lui-même est **fermé** au joueur pendant tout le séjour. ?{Dans le jeu : une fois le scellement de la porte compris, Tūwhare Ihimaera, maître de séance du Conseil, confie une pierre de séance à porter au Siège ; la lectrice Atareta Pōtiki, naine, la remet au Sage, qui ne reçoit personne, puis répond « pas à tout » : le relevé ne sort pas, et « demeure » se lit de deux façons, quelqu'un y demeure ou le seuil demeure, sans que le Sage tranche.}?
 
 ### Le Siège d'Enmebulugga
 
