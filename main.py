@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import logging
 from typing import Annotated
@@ -1783,20 +1784,12 @@ def admin_cartes_monde(request: Request, current_user: Annotated[User, Depends(g
 	redirect = _require_admin_page(request, current_user)
 	if redirect:
 		return redirect
-	from dev.georeferencement_cartes import REPERES
-	textes = []
-	for doc in ("docs/prompts_cartes_europe_afrique.md", "docs/prompts_cartes_monde.md"):
-		try:
-			with open(doc, encoding="utf-8") as f:
-				textes.append(f.read())
-		except OSError:
-			pass
+	reperes, meta = _reperes_cartes_monde()
 	lieux = find_docs({"type": "lieu", "categorie": "pays"}, fields=[
-		"_id", "label", "categorie", "sous_categorie", "image", "dimensions",
+		"_id", "label", "categorie", "sous_categorie", "image", "dimensions", "cells",
 	]) or []
-	image_existe = lambda image: os.path.isfile(os.path.join(MAPS_IMAGES_PATH, image))
 	posees, ecartees = superposition_monde_util.cartes_du_monde(
-		lieux, REPERES, superposition_monde_util.lire_cadres(textes), image_existe,
+		lieux, reperes, _cadres_cartes_monde(), _image_carte_existe, meta,
 	)
 	return templates.TemplateResponse(
 		request=request,
@@ -1804,10 +1797,76 @@ def admin_cartes_monde(request: Request, current_user: Annotated[User, Depends(g
 		context={
 			"title": "Cartes du monde superposées",
 			"cartes": posees,
-			"fonds": superposition_monde_util.fonds_du_monde(REPERES, image_existe),
+			"fonds": superposition_monde_util.fonds_du_monde(
+				reperes, _image_carte_existe, meta=meta, lieux_existants={l.get("_id") for l in lieux}),
 			"ecartees": ecartees,
 		},
 	)
+
+
+def _image_carte_existe(image):
+	return os.path.isfile(os.path.join(MAPS_IMAGES_PATH, image))
+
+
+def _cadres_cartes_monde():
+	"""Cadres écrits des cartes de pays (tableaux des prompts)."""
+	textes = []
+	for doc in ("docs/prompts_cartes_europe_afrique.md", "docs/prompts_cartes_monde.md"):
+		try:
+			with open(doc, encoding="utf-8") as f:
+				textes.append(f.read())
+		except OSError:
+			pass
+	return superposition_monde_util.lire_cadres(textes)
+
+
+def _reperes_cartes_monde():
+	"""Repères effectifs : docs `georef:*` en base, sinon le fichier (amorce)."""
+	from dev.georeferencement_cartes import REPERES
+	docs = find_docs({"type": "georef"}) or []
+	return superposition_monde_util.fusionner_reperes(REPERES, docs)
+
+
+_SLUG_CARTE = re.compile(r"^[a-z0-9_]{1,80}$")
+
+
+@app.put("/admin/cartes-monde/reperes")
+def admin_cartes_monde_reperes(
+	current_user: Annotated[User, Depends(get_current_user)],
+	payload: dict = Body(...),
+):
+	"""Enregistre les repères d'une carte dans `georef:<slug>` (relu puis fusionné ; `rev` =
+	version vue par le client, 409 si le doc a bougé depuis). Renvoie l'entrée recalculée."""
+	_require_admin_api(current_user)
+	slug = str(payload.get("slug") or "")
+	if not _SLUG_CARTE.match(slug):
+		raise HTTPException(status_code=400, detail="Carte inconnue.")
+	fond = slug in superposition_monde_util.FONDS
+	lieu = None if fond else get_doc("lieu:" + slug)
+	dims = superposition_monde_util.dimensions_editables(slug, lieu)
+	if not dims:
+		raise HTTPException(status_code=404, detail="Carte inconnue.")
+	liste, erreur = superposition_monde_util.valider_reperes(payload.get("reperes"), *dims)
+	if erreur:
+		raise HTTPException(status_code=422, detail=erreur)
+	doc_id = superposition_monde_util.PREFIXE_GEOREF + slug
+	doc = get_doc(doc_id)
+	if (doc or {}).get("_rev") != (payload.get("rev") or None):
+		raise HTTPException(status_code=409, detail="Conflit de sauvegarde : ces repères ont changé depuis le chargement de la page.")
+	doc = dict(doc or {}, _id=doc_id, type="georef", reperes=liste)
+	if save_doc(doc) is None:
+		raise HTTPException(status_code=409, detail="Conflit de sauvegarde : rechargez la page.")
+	lid = "lieu:" + slug
+	reperes = {lid: superposition_monde_util.reperes_de_liste(liste)}
+	meta = {lid: {"origine": "base", "rev": doc.get("_rev")}}
+	if fond:
+		cartes = superposition_monde_util.fonds_du_monde(
+			reperes, _image_carte_existe, {slug: superposition_monde_util.FONDS[slug]}, meta,
+			lieux_existants={lid} if get_doc(lid) else ())
+	else:
+		cartes, _ = superposition_monde_util.cartes_du_monde(
+			[lieu], reperes, _cadres_cartes_monde(), _image_carte_existe, meta)
+	return {"carte": cartes[0] if cartes else None, "rev": doc.get("_rev")}
 
 
 @app.get("/admin/personnages-recents", response_class=HTMLResponse)

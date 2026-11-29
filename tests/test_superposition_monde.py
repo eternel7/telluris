@@ -109,3 +109,76 @@ def test_fonds_declares_coherents():
 		assert image.startswith(slug + "."), slug
 		assert label and cols > 0 and rows > 0
 		assert cadre["lon_min"] < cadre["lon_max"] and cadre["lat_min"] < cadre["lat_max"], slug
+
+
+def test_fusionner_reperes_la_base_recouvre_le_fichier_carte_par_carte():
+	fichier = {"lieu:a": {"f": ((1, 2), (3, 4))}, "lieu:b": {"g": ((5, 6), (7, 8))}}
+	docs = [
+		{"_id": "georef:a", "_rev": "3-x", "reperes": [{"nom": "n", "lon": 10, "lat": 20, "x": 1, "y": 2}]},
+		{"_id": "georef:ocean", "_rev": "1-y", "reperes": []},
+		{"_id": "autre:z", "reperes": [{"nom": "ignoré", "lon": 0, "lat": 0, "x": 0, "y": 0}]},
+	]
+	reperes, meta = sm.fusionner_reperes(fichier, docs)
+	assert reperes == {"lieu:a": {"n": ((10, 20), (1, 2))}, "lieu:b": {"g": ((5, 6), (7, 8))}, "lieu:ocean": {}}
+	assert meta["lieu:a"] == {"origine": "base", "rev": "3-x"}
+	assert meta["lieu:b"] == {"origine": "fichier", "rev": None}
+	assert fichier["lieu:a"] == {"f": ((1, 2), (3, 4))}   # le fichier n'est pas muté
+
+
+def test_liste_et_dict_de_reperes_aller_retour():
+	r = {"cap": ((-5.5, 36.0), (12.25, 30.5))}
+	assert sm.reperes_de_liste(sm.liste_de_reperes(r)) == r
+
+
+@pytest.mark.parametrize("liste, erreur", [
+	("pas une liste", "Liste"),
+	([{"nom": "", "lon": 0, "lat": 0, "x": 1, "y": 1}], "nom manquant"),
+	([{"nom": "a", "lon": 0, "lat": 0, "x": 1, "y": 1}, {"nom": "a", "lon": 1, "lat": 1, "x": 2, "y": 2}], "double"),
+	([{"nom": "a", "lon": "3", "lat": 0, "x": 1, "y": 1}], "nombres"),
+	([{"nom": "a", "lon": True, "lat": 0, "x": 1, "y": 1}], "nombres"),
+	([{"nom": "a", "lon": 0, "lat": 95, "x": 1, "y": 1}], "hors bornes"),
+	([{"nom": "a", "lon": 0, "lat": 0, "x": 41, "y": 1}], "hors de l'image"),
+])
+def test_valider_reperes_refus(liste, erreur):
+	sortie, message = sm.valider_reperes(liste, 40, 30)
+	assert sortie is None and erreur in message
+
+
+def test_valider_reperes_normalise():
+	sortie, message = sm.valider_reperes(
+		[{"nom": "  Hawaï ", "lon": 204.5, "lat": 19.6, "x": 10.12345, "y": 0, "extra": 1}], 40, 30)
+	assert message is None
+	assert sortie == [{"nom": "Hawaï", "lon": 204.5, "lat": 19.6, "x": 10.123, "y": 0.0}]
+	assert sm.valider_reperes([], 40, 30) == ([], None)
+
+
+def test_masque_cells():
+	assert sm.masque_cells([[1, 0, 3], [5, 1, 1]]) == ["101", "111"]
+	assert sm.masque_cells([[1, 1], [1, 5]]) is None   # rien à masquer
+	assert sm.masque_cells(None) is None
+
+
+def test_cartes_du_monde_porte_masque_et_edition():
+	lieu = {"_id": "lieu:petite", "label": "Petite", "categorie": "pays", "image": "p.jpg",
+		"dimensions": {"x": 40, "y": 30}, "cells": [[0, 1], [1, 1]]}
+	meta = {"lieu:petite": {"origine": "base", "rev": "2-a"}}
+	(carte,), _ = sm.cartes_du_monde([lieu], {"lieu:petite": _reperes_lineaires()}, {}, lambda i: True, meta)
+	assert carte["masque"] == ["01", "11"]
+	assert (carte["slug"], carte["cols"], carte["rows"]) == ("petite", 40, 30)
+	assert (carte["origine"], carte["rev"]) == ("base", "2-a")
+	assert sm.reperes_de_liste(carte["reperes"]) == _reperes_lineaires()
+	assert carte["lieu"] is True   # ouvrable dans l'éditeur de cartes
+
+
+def test_fonds_lieu_seulement_si_le_doc_existe():
+	sortie = sm.fonds_du_monde({}, lambda i: True, lieux_existants={"lieu:afrique"})
+	par_id = {f["id"]: f["lieu"] for f in sortie}
+	assert par_id["lieu:afrique"] is True
+	assert par_id["lieu:atlantique_nord"] is False
+
+
+def test_dimensions_editables():
+	assert sm.dimensions_editables("atlantique_nord", None) == sm.FONDS["atlantique_nord"][2]
+	assert sm.dimensions_editables("x", {"categorie": "pays", "dimensions": {"x": 86, "y": 48}}) == (86, 48)
+	assert sm.dimensions_editables("x", {"categorie": "ville", "dimensions": {"x": 86, "y": 48}}) is None
+	assert sm.dimensions_editables("x", None) is None

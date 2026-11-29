@@ -93,8 +93,9 @@ utils/
                          #   appris (compétences + sorts de l'école native), plafonné au contenu du palier
   derniers_joues.py      # /admin/personnages-recents (pur) : tri sur `dernier_jeu`, emplacement (lieu + parents, combat, mer)
   superposition_monde.py # /admin/cartes-monde (pur) : cartes de pays posées en équirectangulaire, bornes AJUSTÉES sur
-                         #   `dev/georeferencement_cartes.REPERES`, repli sur le cadre de `docs/prompts_cartes_*.md` ;
-                         #   calque de FONDS (`FONDS` : continents, océans, monde) dessiné sous les pays
+                         #   les repères du doc `georef:<slug>` (édités sur la page, PUT /admin/cartes-monde/reperes),
+                         #   amorce `dev/georeferencement_cartes.REPERES` (les générateurs lisent TOUJOURS le fichier),
+                         #   repli sur le cadre écrit ; calque de FONDS (`FONDS`) sous les pays ; masque des cases à 0
   lieux.py               # lieu_router, movement logic, navigation bitmask
   combat.py              # logique de combat pure (snapshots, A*, résolution, loot, finalize)
   zones.py               # géométrie des zones d'influence + tirage d'événements + resolve_profil_weights ;

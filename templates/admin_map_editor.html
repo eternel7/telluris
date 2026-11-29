@@ -7152,11 +7152,15 @@ function _choixSauverChamp(el) {
 	miniOutilsEl.querySelectorAll('.mini-mode-btn').forEach(b => b.addEventListener('click', sauverMode));
 	if (etat.mode && modeSelect.querySelector(`option[value="${CSS.escape(etat.mode)}"]`)) setMode(etat.mode);
 
-	// Dernier lieu ouvert, rechargé par le même chemin qu'une sélection à la main. Un lieu
-	// supprimé depuis n'a plus d'option : on reste sur « Choisir un lieu ».
+	// Lieu demandé par l'URL (`?lieu=lieu:…`, lien 🗺 de /admin/cartes-monde), sinon le dernier
+	// ouvert, rechargé par le même chemin qu'une sélection à la main. Un lieu supprimé depuis
+	// n'a plus d'option : on reste sur « Choisir un lieu ».
 	lieuSelect.addEventListener('change', () => { if (lieuSelect.value) _choixSauver('lieu', lieuSelect.value); });
-	if (etat.lieu && lieuSelect.querySelector(`option[value="${CSS.escape(etat.lieu)}"]`)) {
-		lieuSelect.value = etat.lieu;
+	const aOption = id => id && lieuSelect.querySelector(`option[value="${CSS.escape(id)}"]`);
+	const lieuUrl = new URLSearchParams(location.search).get('lieu');
+	const lieuInitial = aOption(lieuUrl) ? lieuUrl : (aOption(etat.lieu) ? etat.lieu : null);
+	if (lieuInitial) {
+		lieuSelect.value = lieuInitial;
 		lieuSelect.dispatchEvent(new Event('change'));
 	}
 })();

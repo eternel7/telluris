@@ -4,11 +4,16 @@ But : CONSTATER que les cartes de pays, posées ensemble, refont le monde (recou
 trous). Chaque image est placée en projection équirectangulaire par ses bornes (lon, lat) :
 
   · source `reperes` : ajustement aux moindres carrés des repères géographiques de la carte
-    (`dev/georeferencement_cartes.REPERES` : nom → ((lon, lat), (x, y) en cases)), lon → x et
-    lat → y séparément ; l'image couvre les cases [0, dimensions.x] × [0, dimensions.y].
-    `rms` = écart moyen des repères à l'ajustement, en cases (déformation du dessin) ;
+    (nom → ((lon, lat), (x, y) en cases)), lon → x et lat → y séparément ; l'image couvre les
+    cases [0, colonnes] × [0, rangées]. `rms` = écart moyen des repères à l'ajustement, en
+    cases (déformation du dessin) ;
   · source `cadre` : à défaut, le cadre écrit dans les prompts des cartes
     (`docs/prompts_cartes_*.md`, colonne « Cadre », ex. « 10°S–8°N · 95–120°E »).
+
+REPÈRES : doc `georef:<slug>` en base (`{type: "georef", reperes: [{nom, lon, lat, x, y}]}`),
+écrit par le panneau d'édition de la page ; une carte SANS doc prend ceux de
+`dev/georeferencement_cartes.REPERES` (amorce — les générateurs de grilles lisent toujours le
+fichier, la base ne vaut que pour cette page). `fusionner_reperes`.
 
 Écartées : vues d'ensemble (`sous_categorie` continent / monde), cartes sans image, sans
 repères exploitables ni cadre lisible (l'Antarctique : « le pôle Sud au centre »).
@@ -16,12 +21,17 @@ repères exploitables ni cadre lisible (l'Antarctique : « le pôle Sud au centr
 FONDS (`FONDS`, `fonds_du_monde`) : continents, océans et monde, dessinés SOUS les cartes de
 pays. Mêmes deux sources ; leur cadre écrit est ici (les prompts disent « tout le continent »).
 Les océans n'ont pas de lieu : liste lue ici, image cherchée dans le dossier des cartes.
+
+MASQUE : `masque_cells` — une chaîne par rangée, « 0 » là où la case vaut 0 (inaccessible),
+« 1 » ailleurs ; sur une carte de pays, la mer est à 1 (fermée par les murs `nav`) et reste visible.
 """
 
 import math
 import re
 
 SOUS_CATEGORIES_ECARTEES = ("continent", "monde")
+PREFIXE_GEOREF = "georef:"
+NOM_MAX = 80
 
 
 def _cadre(lon_min, lon_max, lat_min, lat_max):
@@ -33,7 +43,7 @@ def _cadre(lon_min, lon_max, lat_min, lat_max):
 FONDS = {
 	"world": ("world.webp", "Monde", (88, 48), _cadre(-180, 180, -72, 85)),
 	"afrique": ("afrique.jpg", "Afrique", (86, 48), _cadre(-45, 85, -40, 42)),
-	"europe": ("europe.png", "Europe", (88, 48), _cadre(-30, 60, 34, 72)),
+	"europe": ("europe.webp", "Europe", (88, 48), _cadre(-30, 60, 34, 72)),
 	"asie": ("asie.webp", "Asie", (86, 48), _cadre(25, 170, -5, 78)),
 	"oceanie": ("oceanie.webp", "Océanie", (86, 48), _cadre(90, 250, -50, 25)),
 	"amerique_du_nord": ("amerique_du_nord.webp", "Amérique du Nord", (86, 48), _cadre(-175, -15, 5, 83)),
@@ -50,6 +60,7 @@ _LIGNE_CADRE = re.compile(r"^\|\s*\w+\s*\|\s*`(\w+)`\s*\|\s*([^|]*)\|", re.M)
 _BORNE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:°\s*([NSEO]))?")
 
 
+# ── Cadres écrits ───────────────────────────────────────────────────────────────────────
 def _partie(texte, positif, negatif):
 	"""« 47–34°S » → (-47, -34) trié ; l'hémisphère absent reprend le dernier écrit."""
 	bornes = _BORNE.findall(texte)
@@ -93,6 +104,7 @@ def lire_cadres(textes):
 	return cadres
 
 
+# ── Ajustement ──────────────────────────────────────────────────────────────────────────
 def _droite(points):
 	"""Moindres carrés v = a + b·u ; None si les u ne varient pas."""
 	n = len(points)
@@ -129,13 +141,111 @@ def ajuster_reperes(reperes, largeur, hauteur):
 	}
 
 
-def cartes_du_monde(lieux, reperes, cadres, image_existe):
+# ── Repères en base ─────────────────────────────────────────────────────────────────────
+def reperes_de_liste(liste):
+	"""[{nom, lon, lat, x, y}] → {nom: ((lon, lat), (x, y))}."""
+	return {r["nom"]: ((r["lon"], r["lat"]), (r["x"], r["y"])) for r in liste or []}
+
+
+def liste_de_reperes(reperes):
+	"""{nom: ((lon, lat), (x, y))} → [{nom, lon, lat, x, y}] (format du doc et du client)."""
+	return [
+		{"nom": nom, "lon": lon, "lat": lat, "x": round(x, 3), "y": round(y, 3)}
+		for nom, ((lon, lat), (x, y)) in (reperes or {}).items()
+	]
+
+
+def fusionner_reperes(fichier, docs):
+	"""Repères du fichier (`lieu:<slug>` → repères) recouverts carte par carte par les docs
+	`georef:<slug>`. → (repères par `lieu:<slug>`, méta {origine: base|fichier, rev})."""
+	reperes = {lid: dict(r) for lid, r in (fichier or {}).items()}
+	meta = {lid: {"origine": "fichier", "rev": None} for lid in reperes}
+	for doc in docs or []:
+		did = doc.get("_id", "")
+		if not did.startswith(PREFIXE_GEOREF):
+			continue
+		lid = "lieu:" + did[len(PREFIXE_GEOREF):]
+		reperes[lid] = reperes_de_liste(doc.get("reperes"))
+		meta[lid] = {"origine": "base", "rev": doc.get("_rev")}
+	return reperes, meta
+
+
+def _nombre(v):
+	if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+		raise ValueError
+	return float(v)
+
+
+def valider_reperes(liste, cols, rows):
+	"""Repères saisis → (liste normalisée, None) ou (None, message). Nom non vide et unique
+	(borné à `NOM_MAX`), lon ∈ [−360, 360] (la longitude continue au-delà de l'antiméridien),
+	lat ∈ [−90, 90], case dans l'image ; liste vide permise (la carte retombe sur son cadre)."""
+	if not isinstance(liste, list):
+		return None, "Liste de repères attendue."
+	sortie, noms = [], set()
+	for i, r in enumerate(liste, 1):
+		if not isinstance(r, dict):
+			return None, f"Repère {i} : objet attendu."
+		nom = str(r.get("nom") or "").strip()[:NOM_MAX]
+		if not nom:
+			return None, f"Repère {i} : nom manquant."
+		if nom in noms:
+			return None, f"Repère « {nom} » en double."
+		noms.add(nom)
+		try:
+			lon, lat, x, y = (_nombre(r.get(k)) for k in ("lon", "lat", "x", "y"))
+		except ValueError:
+			return None, f"Repère « {nom} » : lon, lat, x et y doivent être des nombres."
+		if not -360 <= lon <= 360 or not -90 <= lat <= 90:
+			return None, f"Repère « {nom} » : longitude ou latitude hors bornes."
+		if not 0 <= x <= cols or not 0 <= y <= rows:
+			return None, f"Repère « {nom} » : case hors de l'image ({cols}×{rows})."
+		sortie.append({"nom": nom, "lon": lon, "lat": lat, "x": round(x, 3), "y": round(y, 3)})
+	return sortie, None
+
+
+# ── Masque ──────────────────────────────────────────────────────────────────────────────
+def masque_cells(cells):
+	"""Grille → une chaîne par rangée, « 0 » pour une case à 0, « 1 » sinon ; None sans grille
+	ou sans aucune case à 0 (rien à masquer)."""
+	if not isinstance(cells, list) or not cells:
+		return None
+	lignes = ["".join("0" if v in (0, "0") else "1" for v in rangee) for rangee in cells]
+	return lignes if any("0" in l for l in lignes) else None
+
+
+# ── Cartes et fonds ─────────────────────────────────────────────────────────────────────
+def _entree(lid, label, image, cols, rows, reperes, cadre, meta):
+	"""Entrée posée (bornes par repères, sinon cadre) ou None. Porte de quoi éditer ses repères."""
+	bornes = ajuster_reperes(reperes, cols, rows) if cols and rows else None
+	if bornes:
+		entree = dict(bornes, source="reperes")
+		if cadre:
+			entree["cadre"] = dict(cadre)
+	elif cadre:
+		entree = dict(cadre, source="cadre")
+	else:
+		return None
+	entree.update(
+		id=lid, slug=lid.split(":", 1)[-1], label=label, image=image, cols=cols, rows=rows,
+		reperes=liste_de_reperes(reperes),
+		origine=(meta or {}).get("origine"), rev=(meta or {}).get("rev"),
+	)
+	return entree
+
+
+def _par_aire(cartes):
+	cartes.sort(key=lambda c: -(c["lon_max"] - c["lon_min"]) * (c["lat_max"] - c["lat_min"]))
+
+
+def cartes_du_monde(lieux, reperes, cadres, image_existe, meta=None):
 	"""Lieux de catégorie pays → (cartes posées, cartes écartées).
 
-	Posées : {id, label, image, source, lon_min, lon_max, lat_min, lat_max, rms?, cadre?},
-	de la plus GRANDE à la plus petite (les détaillées dessinées par-dessus). `cadre` = le
-	cadre des prompts quand la carte est calée sur ses repères (comparaison).
-	Écartées : {id, label, raison}."""
+	Posées : {id, slug, label, image, source, lon_min, lon_max, lat_min, lat_max, rms?, cadre?,
+	cols, rows, reperes, origine, rev, masque?}, de la plus GRANDE à la plus petite (les
+	détaillées dessinées par-dessus). `cadre` = le cadre écrit quand la carte est calée sur
+	ses repères (comparaison). Écartées : {id, label, raison}."""
+	meta = meta or {}
 	posees, ecartees = [], []
 	for lieu in lieux:
 		if lieu.get("categorie") != "pays":
@@ -152,43 +262,45 @@ def cartes_du_monde(lieux, reperes, cadres, image_existe):
 			ecartees.append({"id": lid, "label": label, "raison": "image absente"})
 			continue
 		dims = lieu.get("dimensions") or {}
-		cadre = cadres.get(slug)
-		bornes = None
-		if dims.get("x") and dims.get("y"):
-			bornes = ajuster_reperes(reperes.get(lid), dims["x"], dims["y"])
-		if bornes:
-			entree = dict(bornes, source="reperes")
-			if cadre:
-				entree["cadre"] = dict(cadre)
-		elif cadre:
-			entree = dict(cadre, source="cadre")
-		else:
+		entree = _entree(lid, label, image, dims.get("x"), dims.get("y"),
+			reperes.get(lid), cadres.get(slug), meta.get(lid))
+		if not entree:
 			ecartees.append({"id": lid, "label": label, "raison": "ni repères ni cadre lisible"})
 			continue
-		entree.update(id=lid, label=label, image=image)
+		masque = masque_cells(lieu.get("cells"))
+		if masque:
+			entree["masque"] = masque
+		entree["lieu"] = True
 		posees.append(entree)
 	_par_aire(posees)
 	ecartees.sort(key=lambda c: c["label"])
 	return posees, ecartees
 
 
-def _par_aire(cartes):
-	cartes.sort(key=lambda c: -(c["lon_max"] - c["lon_min"]) * (c["lat_max"] - c["lat_min"]))
-
-
-def fonds_du_monde(reperes, image_existe, fonds=None):
+def fonds_du_monde(reperes, image_existe, fonds=None, meta=None, lieux_existants=()):
 	"""`FONDS` → entrées au format des cartes posées (repères, sinon cadre écrit), de la plus
-	grande à la plus petite ; une image absente est omise."""
+	grande à la plus petite ; une image absente est omise. `lieu` : un doc `lieu:<slug>` existe
+	(`lieux_existants`) — l'éditeur de cartes peut l'ouvrir (les océans n'en ont pas encore)."""
+	meta = meta or {}
 	sortie = []
 	for slug, (image, label, (cols, rows), cadre) in (fonds or FONDS).items():
 		if not image_existe(image):
 			continue
-		bornes = ajuster_reperes(reperes.get("lieu:" + slug), cols, rows)
-		if bornes:
-			entree = dict(bornes, source="reperes", cadre=dict(cadre))
-		else:
-			entree = dict(cadre, source="cadre")
-		entree.update(id="lieu:" + slug, label=label, image=image)
+		lid = "lieu:" + slug
+		entree = _entree(lid, label, image, cols, rows, reperes.get(lid), cadre, meta.get(lid))
+		entree["lieu"] = lid in lieux_existants
 		sortie.append(entree)
 	_par_aire(sortie)
 	return sortie
+
+
+def dimensions_editables(slug, lieu):
+	"""(colonnes, rangées) d'une carte dont on peut éditer les repères : un fond, ou un lieu de
+	catégorie pays avec dimensions ; None sinon."""
+	if slug in FONDS:
+		return FONDS[slug][2]
+	if lieu and lieu.get("categorie") == "pays":
+		dims = lieu.get("dimensions") or {}
+		if dims.get("x") and dims.get("y"):
+			return dims["x"], dims["y"]
+	return None

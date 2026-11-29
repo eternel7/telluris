@@ -14,6 +14,7 @@
 			--border: #2a3040;
 			--accent: #c8a84b;
 			--accent2: #4b8fc8;
+			--danger: #c84b4b;
 			--text: #fff;
 			--muted: #9aa3b2;
 		}
@@ -33,17 +34,24 @@
 		header a { color: var(--muted); font-size: 0.8rem; text-decoration: none; }
 		header a:hover { color: var(--accent); }
 
+		button {
+			background: var(--bg); color: var(--text); border: 1px solid var(--border);
+			border-radius: 4px; padding: 4px 8px; font-family: inherit; font-size: 0.8rem; cursor: pointer;
+		}
+		button:hover { border-color: var(--accent); color: var(--accent); }
+		button.principal { border-color: var(--accent); color: var(--accent); background: rgba(200,168,75,0.1); }
+		button:disabled { opacity: 0.5; cursor: default; }
+
 		.outils {
 			display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
 			padding: 10px 24px; border-bottom: 1px solid var(--border); background: var(--panel);
 			font-size: 0.8rem; color: var(--muted);
 		}
 		.outils label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-		.outils select, .outils button {
+		.outils select {
 			background: var(--bg); color: var(--text); border: 1px solid var(--border);
 			border-radius: 4px; padding: 4px 8px; font-family: inherit; font-size: 0.8rem; cursor: pointer;
 		}
-		.outils button:hover { border-color: var(--accent); color: var(--accent); }
 		.outils .groupe { display: inline-flex; align-items: center; gap: 10px; }
 		.outils .groupe-titre { color: var(--accent); }
 		.outils .compte { margin-left: auto; }
@@ -66,6 +74,7 @@
 		#fonds .carte rect.cadre { stroke: #6fc3a0; stroke-dasharray: 4 3; }
 		.carte.focus rect.cadre { stroke: var(--accent) !important; stroke-width: 2.5; }
 		.carte.focus image { opacity: 1 !important; }
+		mask image { image-rendering: pixelated; }
 		.etiquettes text {
 			fill: #fff; text-anchor: middle; dominant-baseline: middle; pointer-events: none;
 			paint-order: stroke; stroke: rgba(0,0,0,0.85); stroke-width: 0.25em; stroke-linejoin: round;
@@ -82,17 +91,77 @@
 			overflow-y: auto; padding: 12px 14px; font-size: 0.78rem;
 		}
 		aside h2 { font-size: 0.8rem; color: var(--accent); letter-spacing: 0.08em; margin: 14px 0 8px; }
-		aside p.desc { color: var(--muted); line-height: 1.5; margin-bottom: 4px; }
-		.entree {
-			display: flex; align-items: flex-start; gap: 8px; padding: 5px 4px;
-			border-radius: 4px; cursor: pointer;
+		aside h2.tete-groupe { display: flex; align-items: center; gap: 6px; }
+		aside h2.tete-groupe .titre { flex: 1; }
+		/* Tri A↓Z / Z↓A et bascule tout / rien : des icônes, comme l'inventaire de /play.
+		   L'état neutre du tri se lit à la couleur (estompé), l'actif à l'accent. */
+		.ico-btn {
+			min-width: 2.2rem; padding: 3px 6px; display: inline-flex; align-items: center;
+			justify-content: center; font-size: 0.78rem; letter-spacing: -0.02em;
 		}
+		.ico-btn:not(.active) { opacity: 0.75; }
+		.ico-btn.active { border-color: var(--accent); color: var(--accent); opacity: 1; }
+		.ico-btn.bascule { font-size: 1rem; line-height: 1; }
+		aside p.desc { color: var(--muted); line-height: 1.5; margin-bottom: 4px; }
+		.entree { display: flex; align-items: flex-start; gap: 8px; padding: 5px 4px; border-radius: 4px; }
 		.entree:hover, .entree.focus { background: rgba(200,168,75,0.12); }
-		.entree input { margin-top: 2px; }
+		.entree input { margin-top: 2px; cursor: pointer; }
+		.entree .texte { flex: 1; cursor: pointer; }
 		.entree .nom { color: var(--text); }
+		.entree .texte:hover .nom { color: var(--accent); text-decoration: underline; }
 		.entree .meta { display: block; color: var(--muted); font-size: 0.7rem; }
 		.entree .meta.fort { color: #e08a5a; }
 		.ecartee { color: var(--muted); padding: 3px 4px; }
+		.entree .vers-editeur {
+			font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+			color: var(--text); text-decoration: none; font-size: 1.15rem; line-height: 1;
+			padding: 3px 5px; border-radius: 4px; border: 1px solid transparent;
+			opacity: 0.8; transition: opacity 0.15s;
+		}
+		.entree .vers-editeur:hover, .entree .vers-editeur:focus-visible { border-color: var(--accent); }
+		.entree .vers-editeur:hover, .entree .vers-editeur:focus-visible { opacity: 1; background: rgba(200,168,75,0.2); }
+
+		/* Panneau d'édition des repères — ✕ / Échap / clic sur le fond = annuler. */
+		.overlay {
+			position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 50;
+			display: flex; align-items: center; justify-content: center; padding: 20px;
+		}
+		.overlay[hidden] { display: none; }
+		.panneau {
+			background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+			width: min(1500px, 100%); max-height: 100%; display: flex; flex-direction: column;
+		}
+		.panneau-tete {
+			display: flex; align-items: center; gap: 14px; padding: 12px 16px;
+			border-bottom: 1px solid var(--border);
+		}
+		.panneau-tete h3 { color: var(--accent); font-size: 1rem; letter-spacing: 0.06em; }
+		.panneau-tete .info { color: var(--muted); font-size: 0.78rem; flex: 1; }
+		.panneau-corps { display: flex; gap: 16px; padding: 14px 16px; min-height: 0; overflow: auto; }
+		.edit-image { flex: 1; min-width: 0; }
+		.cadre-img { position: relative; line-height: 0; }
+		.cadre-img img { width: 100%; height: auto; display: block; border: 1px solid var(--border); }
+		.cadre-img svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+		.point circle { fill: rgba(200,168,75,0.85); stroke: #000; stroke-width: 0.12; }
+		.point.actif circle { fill: #ff5a3c; }
+		.point text { fill: #fff; font-size: 1.1px; paint-order: stroke; stroke: #000; stroke-width: 0.25px; pointer-events: none; }
+		.point line { stroke: #ff5a3c; stroke-width: 0.15; }
+		.point .prevu { fill: none; stroke: #6fc3a0; stroke-width: 0.15; }
+		.edit-liste { width: 470px; flex-shrink: 0; font-size: 0.78rem; display: flex; flex-direction: column; gap: 8px; }
+		.edit-liste .aide { color: var(--muted); line-height: 1.5; }
+		.edit-table-boite { max-height: 55vh; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px; }
+		.edit-liste table { width: 100%; border-collapse: collapse; }
+		.edit-liste th { color: var(--muted); font-weight: normal; text-align: left; padding: 4px; position: sticky; top: 0; background: var(--panel); }
+		.edit-liste td { padding: 2px 3px; }
+		.edit-liste tr.actif td { background: rgba(255,90,60,0.15); }
+		.edit-liste input {
+			width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+			border-radius: 3px; padding: 3px 4px; font-family: inherit; font-size: 0.75rem;
+		}
+		.edit-liste td.num { color: var(--muted); width: 22px; text-align: right; }
+		.edit-liste td.nom-col { width: 34%; }
+		.edit-erreur { color: var(--danger); min-height: 1em; }
+		.edit-actions { display: flex; gap: 8px; justify-content: flex-end; }
 	</style>
 	{% include "part-defilement.html" %}
 </head>
@@ -116,6 +185,7 @@
 				<option value="cadre">cadres écrits</option>
 			</select>
 		</label>
+		<label title="Masque les cases à 0 de la grille de chaque carte de pays (la mer, à 1, reste visible)"><input type="checkbox" id="opt-masque"> Masquer les cases à 0</label>
 		<label><input type="checkbox" id="opt-aplats"> Aplats (couverture)</label>
 		<label><input type="checkbox" id="opt-cadres" checked> Cadres</label>
 		<label><input type="checkbox" id="opt-etiquettes"> Noms</label>
@@ -128,6 +198,7 @@
 	<div class="corps">
 		<div class="vue">
 			<svg id="monde" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+				<defs id="masques"></defs>
 				<g class="graticule" id="graticule"></g>
 				<g id="fonds"></g>
 				<g id="cartes"></g>
@@ -139,15 +210,23 @@
 		<aside>
 			<p class="desc">
 				Chaque carte est posée par ses bornes en longitude et latitude, ajustées sur ses
-				repères (<code>dev/georeferencement_cartes.py</code>), ou à défaut sur son cadre écrit
-				(<code>docs/prompts_cartes_*.md</code> pour les pays, <code>utils/superposition_monde.py</code>
-				pour les fonds). L'écart indique de combien de cases, en moyenne, le dessin s'éloigne
-				de la géographie réelle. Les fonds (continents, océans, monde) sont dessinés sous les
-				cartes de pays, bordures décorées comprises.
+				repères, ou à défaut sur son cadre écrit (<code>docs/prompts_cartes_*.md</code> pour
+				les pays, <code>utils/superposition_monde.py</code> pour les fonds). Repères : doc
+				<code>georef:&lt;slug&gt;</code> en base, sinon ceux de
+				<code>dev/georeferencement_cartes.py</code>. L'écart indique de combien de cases, en
+				moyenne, le dessin s'éloigne de la géographie réelle. Clic sur un nom : éditer ses repères.
 			</p>
-			<h2>Cartes de pays</h2>
+			<h2 class="tete-groupe" data-calque="1">
+				<span class="titre">Cartes de pays</span>
+				<button type="button" class="ico-btn tri" title="Trier par nom (clic : A→Z, Z→A, puis annuler)" aria-label="Trier les cartes de pays par nom">A↓Z</button>
+				<button type="button" class="ico-btn bascule" title="Tout afficher / tout masquer" aria-label="Afficher ou masquer toutes les cartes de pays">☑</button>
+			</h2>
 			<div id="liste-cartes"></div>
-			<h2>Fonds</h2>
+			<h2 class="tete-groupe" data-calque="0">
+				<span class="titre">Fonds</span>
+				<button type="button" class="ico-btn tri" title="Trier par nom (clic : A→Z, Z→A, puis annuler)" aria-label="Trier les fonds par nom">A↓Z</button>
+				<button type="button" class="ico-btn bascule" title="Tout afficher / tout masquer" aria-label="Afficher ou masquer tous les fonds">☑</button>
+			</h2>
 			<div id="liste-fonds"></div>
 			<h2>Non superposées</h2>
 			{% for c in ecartees %}
@@ -158,6 +237,44 @@
 		</aside>
 	</div>
 
+	<div class="overlay" id="editeur" hidden>
+		<div class="panneau" role="dialog" aria-modal="true" aria-labelledby="edit-titre">
+			<div class="panneau-tete">
+				<h3 id="edit-titre"></h3>
+				<span class="info" id="edit-info"></span>
+				<button type="button" id="edit-fermer" title="Annuler (Échap)">✕</button>
+			</div>
+			<div class="panneau-corps">
+				<div class="edit-image">
+					<div class="cadre-img">
+						<img id="edit-img" alt="">
+						<svg id="edit-points" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"></svg>
+					</div>
+				</div>
+				<div class="edit-liste">
+					<p class="aide">
+						Clic sur l'image : place la case du repère sélectionné (ligne en rouge), ou en
+						ajoute un s'il n'y en a pas. Longitude continue au-delà de l'antiméridien
+						(Hawaï : 204,5). Cercle vert : où l'ajustement place le repère — le trait rouge
+						est son écart.
+					</p>
+					<div class="edit-table-boite">
+						<table>
+							<thead><tr><th></th><th>nom</th><th>lon</th><th>lat</th><th>x</th><th>y</th><th></th></tr></thead>
+							<tbody id="edit-lignes"></tbody>
+						</table>
+					</div>
+					<div><button type="button" id="edit-ajouter">+ Repère</button></div>
+					<div class="edit-erreur" id="edit-erreur"></div>
+					<div class="edit-actions">
+						<button type="button" id="edit-annuler">Annuler</button>
+						<button type="button" class="principal" id="edit-enregistrer">Enregistrer</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
 	<script>
 		const CARTES = {{ cartes | tojson }};
 		const FONDS = {{ fonds | tojson }};
@@ -166,8 +283,12 @@
 		const VUE_INITIALE = { x: -180, y: -85, w: 360, h: 150 };   // lon −180..180, lat 85..−65
 
 		const svg = document.getElementById('monde');
+		const defsMasques = document.getElementById('masques');
 		const selectSource = document.getElementById('source');
+		const optMasque = document.getElementById('opt-masque');
 		let vue = { ...VUE_INITIALE };
+		let numeroMasque = 0;
+		let focusCourant = null;
 
 		function el(nom, attrs) {
 			const n = document.createElementNS(NS, nom);
@@ -177,6 +298,27 @@
 
 		function format(n) {
 			return String(n).replace('.', ',');
+		}
+
+		// Ajustement aux moindres carrés, lon → x et lat → y séparément : même calcul que
+		// `superposition_monde.ajuster_reperes` (le serveur tranche à l'enregistrement).
+		function droite(points) {
+			const n = points.length;
+			const mu = points.reduce((s, p) => s + p[0], 0) / n;
+			const mv = points.reduce((s, p) => s + p[1], 0) / n;
+			const suu = points.reduce((s, p) => s + (p[0] - mu) ** 2, 0);
+			if (suu <= 1e-9) return null;
+			const b = points.reduce((s, p) => s + (p[0] - mu) * (p[1] - mv), 0) / suu;
+			return [mv - b * mu, b];
+		}
+		function ajuster(reperes) {
+			if (reperes.length < 2) return null;
+			const fx = droite(reperes.map(r => [r.lon, r.x]));
+			const fy = droite(reperes.map(r => [r.lat, r.y]));
+			if (!fx || !fy || fx[1] <= 0 || fy[1] >= 0) return null;
+			const prevu = r => [fx[0] + fx[1] * r.lon, fy[0] + fy[1] * r.lat];
+			const e2 = reperes.map(r => { const [px, py] = prevu(r); return (px - r.x) ** 2 + (py - r.y) ** 2; });
+			return { prevu, rms: Math.round(Math.sqrt(e2.reduce((s, v) => s + v, 0) / e2.length) * 100) / 100 };
 		}
 
 		// Graticule : méridiens et parallèles tous les 15°, équateur et méridien origine marqués.
@@ -190,6 +332,34 @@
 			}
 		})();
 
+		// Masque d'une carte : une image cols × rows, blanche (visible) sauf les cases à 0.
+		function urlMasque(c) {
+			if (c._urlMasque) return c._urlMasque;
+			const canvas = document.createElement('canvas');
+			canvas.width = c.masque[0].length;
+			canvas.height = c.masque.length;
+			const ctx = canvas.getContext('2d');
+			ctx.fillStyle = '#000';
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
+			ctx.fillStyle = '#fff';
+			c.masque.forEach((ligne, y) => {
+				for (let x = 0; x < ligne.length; x++) if (ligne[x] !== '0') ctx.fillRect(x, y, 1, 1);
+			});
+			c._urlMasque = canvas.toDataURL();
+			return c._urlMasque;
+		}
+
+		function metaTexte(c) {
+			const origine = c.origine === 'base' ? 'base' : (c.origine === 'fichier' ? 'fichier' : '');
+			if (c.source === 'reperes') {
+				return {
+					texte: `repères (${origine}) · écart ${format(c.rms)} case(s)` + (c.cadre ? '' : ' · sans cadre écrit'),
+					fort: c.rms >= 6,
+				};
+			}
+			return { texte: c.reperes && c.reperes.length ? `cadre écrit (repères inexploitables, ${origine})` : 'cadre écrit (aucun repère)', fort: false };
+		}
+
 		// Un calque = des cartes (groupe SVG + étiquette + ligne de liste) et sa transparence.
 		// Dans un calque, de la plus grande à la plus petite (ordre des données) ; le calque des
 		// fonds est dessiné sous celui des pays.
@@ -198,12 +368,16 @@
 			const gEtiquettes = document.getElementById(idEtiquettes);
 			const liste = document.getElementById(idListe);
 			const opacite = document.getElementById(idOpacite);
-			const calque = { donnees, opacite, items: [] };
+			const calque = { opacite, liste, items: [] };
 
 			function remettreOrdre() {
 				calque.items.forEach(({ g }) => gCalque.appendChild(g));
 			}
 			function focaliser(item, actif) {
+				// Une seule carte en surbrillance : un redessin sous le curseur peut priver
+				// l'ancienne de son `mouseleave`.
+				if (actif && focusCourant && focusCourant !== item) focusCourant.defocaliser();
+				focusCourant = actif ? item : (focusCourant === item ? null : focusCourant);
 				item.g.classList.toggle('focus', actif);
 				item.ligne.classList.toggle('focus', actif);
 				if (actif) gCalque.appendChild(item.g);   // au premier plan le temps du survol
@@ -220,30 +394,42 @@
 				etiquette.textContent = c.label;
 				gEtiquettes.appendChild(etiquette);
 
-				const ligne = document.createElement('label');
+				const ligne = document.createElement('div');
 				ligne.className = 'entree';
 				const coche = document.createElement('input');
 				coche.type = 'checkbox';
 				coche.checked = true;
+				coche.title = 'Afficher / masquer';
 				coche.addEventListener('change', majVisibilite);
 				const texte = document.createElement('span');
+				texte.className = 'texte';
+				texte.title = 'Éditer les repères';
 				const nom = document.createElement('span');
 				nom.className = 'nom';
 				nom.textContent = c.label;
 				const meta = document.createElement('span');
 				meta.className = 'meta';
-				if (c.source === 'reperes') {
-					meta.textContent = `repères · écart ${format(c.rms)} case(s)` + (c.cadre ? '' : ' · sans cadre écrit');
-					if (c.rms >= 6) meta.classList.add('fort');
-				} else {
-					meta.textContent = 'cadre écrit (aucun repère)';
-				}
 				texte.append(nom, meta);
 				ligne.append(coche, texte);
+				if (c.lieu) {
+					// Nouvel onglet : la vue (zoom, cases cochées) reste en place ici.
+					const lien = document.createElement('a');
+					lien.className = 'vers-editeur';
+					lien.href = '/admin/editor?lieu=' + encodeURIComponent(c.id);
+					lien.target = '_blank';
+					lien.rel = 'noopener';
+					lien.textContent = '🗺';
+					lien.title = `Ouvrir ${c.label} dans l'éditeur de cartes`;
+					lien.setAttribute('aria-label', lien.title);
+					ligne.appendChild(lien);
+				}
 				liste.appendChild(ligne);
 
-				const item = { c, g, etiquette, ligne, coche };
+				const item = { c, g, etiquette, ligne, coche, meta, calque };
+				item.defocaliser = () => focaliser(item, false);
 				calque.items.push(item);
+				majMeta(item);
+				texte.addEventListener('click', () => ouvrirEditeur(item));
 				g.addEventListener('mouseenter', () => focaliser(item, true));
 				g.addEventListener('mouseleave', () => focaliser(item, false));
 				g.addEventListener('click', () => ligne.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
@@ -251,39 +437,62 @@
 				ligne.addEventListener('mouseleave', () => focaliser(item, false));
 			});
 
-			calque.dessiner = function () {
-				const source = selectSource.value;
+			calque.dessinerItem = function (item) {
+				const { c, g, etiquette } = item;
+				g.querySelectorAll('image, rect').forEach(n => n.remove());
+				(item.masques || []).forEach(m => m.remove());
+				item.masques = [];
+				if (!c) return;
+				const b = (selectSource.value === 'cadre' && c.cadre) ? c.cadre : c;
+				const w = b.lon_max - b.lon_min, h = b.lat_max - b.lat_min;
 				const alpha = opacite.value;
-				calque.items.forEach(({ c, g, etiquette }) => {
-					g.querySelectorAll('image, rect').forEach(n => n.remove());
-					const b = (source === 'cadre' && c.cadre) ? c.cadre : c;
-					const w = b.lon_max - b.lon_min, h = b.lat_max - b.lat_min;
-					// Copie décalée de ±360° quand la carte franchit l'antiméridien.
-					const decalages = [0];
-					if (b.lon_min < -180) decalages.push(360);
-					if (b.lon_max > 180) decalages.push(-360);
-					for (const d of decalages) {
-						const pos = { x: b.lon_min + d, y: -b.lat_max, width: w, height: h };
-						g.appendChild(el('image', {
-							...pos, href: URL_CARTES + encodeURIComponent(c.image),
-							preserveAspectRatio: 'none', opacity: alpha,
-						}));
-						g.appendChild(el('rect', { ...pos, class: 'aplat', opacity: alpha * 0.5 }));
-						g.appendChild(el('rect', { ...pos, class: 'cadre' }));
+				const masquer = optMasque.checked && c.masque;
+				// Copie décalée de ±360° quand la carte franchit l'antiméridien.
+				const decalages = [0];
+				if (b.lon_min < -180) decalages.push(360);
+				if (b.lon_max > 180) decalages.push(-360);
+				for (const d of decalages) {
+					const pos = { x: b.lon_min + d, y: -b.lat_max, width: w, height: h };
+					const attrsMasque = {};
+					if (masquer) {
+						const id = 'masque-' + (++numeroMasque);
+						const m = el('mask', { id, maskUnits: 'userSpaceOnUse', ...pos });
+						m.appendChild(el('image', { ...pos, href: urlMasque(c), preserveAspectRatio: 'none' }));
+						defsMasques.appendChild(m);
+						item.masques.push(m);
+						attrsMasque.mask = `url(#${id})`;
 					}
-					let cx = b.lon_min + w / 2;
-					if (cx > 180) cx -= 360;
-					if (cx < -180) cx += 360;
-					etiquette.setAttribute('x', cx);
-					etiquette.setAttribute('y', -(b.lat_min + h / 2));
-				});
+					g.appendChild(el('image', {
+						...pos, ...attrsMasque, href: URL_CARTES + encodeURIComponent(c.image),
+						preserveAspectRatio: 'none', opacity: alpha,
+					}));
+					g.appendChild(el('rect', { ...pos, ...attrsMasque, class: 'aplat', opacity: alpha * 0.5 }));
+					g.appendChild(el('rect', { ...pos, class: 'cadre' }));
+				}
+				let cx = b.lon_min + w / 2;
+				if (cx > 180) cx -= 360;
+				if (cx < -180) cx += 360;
+				etiquette.setAttribute('x', cx);
+				etiquette.setAttribute('y', -(b.lat_min + h / 2));
 			};
+			calque.dessiner = () => calque.items.forEach(calque.dessinerItem);
 
 			opacite.addEventListener('input', () => {
 				document.getElementById(idOpacite + '-val').textContent = format(opacite.value);
 				calque.dessiner();
 			});
 			return calque;
+		}
+
+		function majMeta(item) {
+			if (!item.c) {
+				item.meta.textContent = 'ni repères exploitables ni cadre : retirée de la vue';
+				item.meta.classList.add('fort');
+				return;
+			}
+			const { texte, fort } = metaTexte(item.c);
+			item.meta.textContent = texte;
+			item.meta.classList.toggle('fort', fort);
 		}
 
 		const calques = [
@@ -299,6 +508,9 @@
 					etiquette.style.display = coche.checked ? '' : 'none';
 					if (coche.checked) n++;
 				});
+				if (calque.btnBascule) {
+					calque.btnBascule.textContent = n === calque.items.length ? '☑' : (n === 0 ? '☐' : '▣');
+				}
 				return n;
 			});
 			document.getElementById('compte').textContent =
@@ -310,12 +522,53 @@
 			svg.style.setProperty('font-size', (vue.w / 110) + 'px');
 		}
 
-		function toutCocher(etat) {
-			calques.forEach(calque => calque.items.forEach(({ coche }) => { coche.checked = etat; }));
+		function cocher(items, etat) {
+			items.forEach(({ coche }) => { coche.checked = etat; });
 			majVisibilite();
 		}
 
+		// Tête de groupe : ☑ tout affiché, ☐ rien, ▣ en partie ; un clic : tout coché → tout
+		// décocher, sinon tout cocher. Tri A↓Z comme l'inventaire de /play (A→Z, Z→A, puis
+		// l'ordre d'origine, de la plus grande carte à la plus petite), mémorisé par groupe ;
+		// il ne touche que la LISTE, jamais l'ordre de dessin.
+		function chargerTri(cle) {
+			try { const s = localStorage.getItem(cle); return (s === 'asc' || s === 'desc') ? s : null; } catch (e) { return null; }
+		}
+		function sauverTri(cle, etat) {
+			try { if (etat) localStorage.setItem(cle, etat); else localStorage.removeItem(cle); } catch (e) {}
+		}
+		function trierListe(calque, etat) {
+			const items = [...calque.items];
+			if (etat) {
+				const sens = etat === 'asc' ? 1 : -1;
+				items.sort((a, b) => sens * String(a.c ? a.c.label : a.etiquette.textContent)
+					.localeCompare(String(b.c ? b.c.label : b.etiquette.textContent), undefined, { numeric: true, sensitivity: 'base' }));
+			}
+			items.forEach(({ ligne }) => calque.liste.appendChild(ligne));
+		}
+		document.querySelectorAll('h2.tete-groupe').forEach(h2 => {
+			const calque = calques[Number(h2.dataset.calque)];
+			const btnTri = h2.querySelector('.tri');
+			const cle = 'telluris.cartes_monde.tri_' + h2.dataset.calque;
+			let etat = chargerTri(cle);
+			const appliquerTri = () => {
+				btnTri.textContent = etat === 'desc' ? 'Z↓A' : 'A↓Z';
+				btnTri.classList.toggle('active', !!etat);
+				trierListe(calque, etat);
+			};
+			btnTri.addEventListener('click', () => {
+				etat = etat === null ? 'asc' : (etat === 'asc' ? 'desc' : null);
+				sauverTri(cle, etat);
+				appliquerTri();
+			});
+			appliquerTri();
+			calque.btnBascule = h2.querySelector('.bascule');
+			calque.btnBascule.addEventListener('click', () =>
+				cocher(calque.items, !calque.items.every(({ coche }) => coche.checked)));
+		});
+
 		selectSource.addEventListener('change', () => calques.forEach(c => c.dessiner()));
+		optMasque.addEventListener('change', () => calques.forEach(c => c.dessiner()));
 		const bascules = { 'opt-aplats': ['mode-aplats', true], 'opt-cadres': ['sans-cadres', false],
 			'opt-etiquettes': ['sans-etiquettes', false], 'opt-graticule': ['sans-graticule', false],
 			'opt-fonds': ['sans-fonds', false] };
@@ -326,8 +579,9 @@
 			caseOpt.addEventListener('change', appliquer);
 			appliquer();
 		}
-		document.getElementById('btn-tout').addEventListener('click', () => toutCocher(true));
-		document.getElementById('btn-rien').addEventListener('click', () => toutCocher(false));
+		const tousLesItems = () => calques.flatMap(c => c.items);
+		document.getElementById('btn-tout').addEventListener('click', () => cocher(tousLesItems(), true));
+		document.getElementById('btn-rien').addEventListener('click', () => cocher(tousLesItems(), false));
 		document.getElementById('btn-recadrer').addEventListener('click', () => { vue = { ...VUE_INITIALE }; appliquerVue(); });
 
 		// Zoom à la molette autour du curseur, déplacement au glisser.
@@ -361,6 +615,198 @@
 		const finGlisse = () => { glisse = null; svg.classList.remove('glisse'); };
 		window.addEventListener('pointerup', finGlisse);
 		window.addEventListener('pointercancel', finGlisse);
+
+		// ── Panneau d'édition des repères ────────────────────────────────────────────────
+		// Les champs mettent l'état à jour SANS redessiner le tableau (on ne casse pas une
+		// saisie en cours) ; seuls les points de l'image et l'écart sont redessinés.
+		const editeur = document.getElementById('editeur');
+		const editPoints = document.getElementById('edit-points');
+		const editLignes = document.getElementById('edit-lignes');
+		const editErreur = document.getElementById('edit-erreur');
+		const btnEnregistrer = document.getElementById('edit-enregistrer');
+		let edition = null;   // { item, slug, cols, rows, rev, lignes: [{nom, lon, lat, x, y}], actif }
+
+		function nombre(v) {
+			const n = typeof v === 'number' ? v : parseFloat(String(v).replace(',', '.'));
+			return Number.isFinite(n) ? n : null;
+		}
+		function reperesComplets() {
+			return edition.lignes
+				.map(r => ({ nom: String(r.nom).trim(), lon: nombre(r.lon), lat: nombre(r.lat), x: nombre(r.x), y: nombre(r.y) }))
+				.filter(r => r.nom && r.lon !== null && r.lat !== null && r.x !== null && r.y !== null);
+		}
+
+		function ouvrirEditeur(item) {
+			const c = item.c || item.cInitial;
+			if (!c) return;
+			edition = {
+				item, slug: c.slug, cols: c.cols, rows: c.rows, rev: c.rev || null,
+				lignes: (c.reperes || []).map(r => ({ ...r })), actif: null,
+			};
+			document.getElementById('edit-titre').textContent = c.label;
+			const img = document.getElementById('edit-img');
+			img.src = URL_CARTES + encodeURIComponent(c.image);
+			img.alt = c.label;
+			editPoints.setAttribute('viewBox', `0 0 ${c.cols} ${c.rows}`);
+			editErreur.textContent = '';
+			btnEnregistrer.disabled = false;
+			dessinerTableau();
+			editeur.hidden = false;
+		}
+
+		function fermerEditeur() {
+			editeur.hidden = true;
+			edition = null;
+		}
+
+		function infoEdition() {
+			const complets = reperesComplets();
+			const fit = ajuster(complets);
+			const origine = edition.item.c && edition.item.c.origine === 'base' ? `doc georef:${edition.slug}` : 'fichier (pas encore en base)';
+			document.getElementById('edit-info').textContent =
+				`${edition.cols} × ${edition.rows} cases · ${complets.length} repère(s) complet(s) · ` +
+				(fit ? `écart ${format(fit.rms)} case(s)` : 'ajustement impossible (au moins 2 repères cohérents)') +
+				` · source : ${origine}`;
+			return fit;
+		}
+
+		function dessinerPoints() {
+			editPoints.replaceChildren();
+			const fit = infoEdition();
+			edition.lignes.forEach((r, i) => {
+				const x = nombre(r.x), y = nombre(r.y);
+				if (x === null || y === null) return;
+				const g = el('g', { class: 'point' + (i === edition.actif ? ' actif' : '') });
+				const lon = nombre(r.lon), lat = nombre(r.lat);
+				if (fit && lon !== null && lat !== null) {
+					const [px, py] = fit.prevu({ lon, lat });
+					g.appendChild(el('line', { x1: x, y1: y, x2: px, y2: py }));
+					g.appendChild(el('circle', { cx: px, cy: py, r: 0.45, class: 'prevu' }));
+				}
+				g.appendChild(el('circle', { cx: x, cy: y, r: 0.4 }));
+				const t = el('text', { x: x + 0.6, y: y - 0.4 });
+				t.textContent = String(i + 1);
+				g.appendChild(t);
+				editPoints.appendChild(g);
+			});
+		}
+
+		function marquerActif() {
+			[...editLignes.children].forEach((tr, i) => tr.classList.toggle('actif', i === edition.actif));
+			dessinerPoints();
+		}
+
+		function dessinerTableau() {
+			editLignes.replaceChildren();
+			edition.lignes.forEach((r, i) => {
+				const tr = document.createElement('tr');
+				const num = document.createElement('td');
+				num.className = 'num';
+				num.textContent = String(i + 1);
+				tr.appendChild(num);
+				for (const k of ['nom', 'lon', 'lat', 'x', 'y']) {
+					const td = document.createElement('td');
+					if (k === 'nom') td.className = 'nom-col';
+					const input = document.createElement('input');
+					input.value = r[k] ?? '';
+					input.dataset.cle = k;
+					if (k !== 'nom') input.inputMode = 'decimal';
+					input.addEventListener('input', () => { r[k] = input.value; dessinerPoints(); });
+					input.addEventListener('focus', () => { edition.actif = i; marquerActif(); });
+					td.appendChild(input);
+					tr.appendChild(td);
+				}
+				const tdSuppr = document.createElement('td');
+				const suppr = document.createElement('button');
+				suppr.type = 'button';
+				suppr.textContent = '🗑';
+				suppr.title = 'Supprimer ce repère';
+				suppr.addEventListener('click', () => {
+					edition.lignes.splice(i, 1);
+					edition.actif = null;
+					dessinerTableau();
+				});
+				tdSuppr.appendChild(suppr);
+				tr.appendChild(tdSuppr);
+				tr.addEventListener('click', () => { edition.actif = i; marquerActif(); });
+				editLignes.appendChild(tr);
+			});
+			marquerActif();
+		}
+
+		function ajouterLigne(x, y) {
+			edition.lignes.push({ nom: '', lon: '', lat: '', x: x ?? '', y: y ?? '' });
+			edition.actif = edition.lignes.length - 1;
+			dessinerTableau();
+			const tr = editLignes.children[edition.actif];
+			tr.scrollIntoView({ block: 'nearest' });
+			tr.querySelector('input').focus();
+		}
+
+		editPoints.addEventListener('click', evt => {
+			const rect = editPoints.getBoundingClientRect();
+			const x = Math.round((evt.clientX - rect.left) / rect.width * edition.cols * 100) / 100;
+			const y = Math.round((evt.clientY - rect.top) / rect.height * edition.rows * 100) / 100;
+			if (edition.actif === null || !edition.lignes[edition.actif]) {
+				ajouterLigne(x, y);
+				return;
+			}
+			const r = edition.lignes[edition.actif];
+			r.x = x;
+			r.y = y;
+			const tr = editLignes.children[edition.actif];
+			tr.querySelector('input[data-cle="x"]').value = x;
+			tr.querySelector('input[data-cle="y"]').value = y;
+			dessinerPoints();
+		});
+
+		document.getElementById('edit-ajouter').addEventListener('click', () => ajouterLigne());
+		document.getElementById('edit-fermer').addEventListener('click', fermerEditeur);
+		document.getElementById('edit-annuler').addEventListener('click', fermerEditeur);
+		editeur.addEventListener('click', evt => { if (evt.target === editeur) fermerEditeur(); });
+		document.addEventListener('keydown', evt => { if (evt.key === 'Escape' && !editeur.hidden) fermerEditeur(); });
+
+		btnEnregistrer.addEventListener('click', async () => {
+			const incomplet = edition.lignes.findIndex(r =>
+				!String(r.nom).trim() || [r.lon, r.lat, r.x, r.y].some(v => nombre(v) === null));
+			if (incomplet >= 0) {
+				editErreur.textContent = `Repère ${incomplet + 1} incomplet : nom, lon, lat, x et y sont requis.`;
+				return;
+			}
+			const enCours = edition;
+			btnEnregistrer.disabled = true;
+			editErreur.textContent = '';
+			try {
+				const reponse = await fetch('/admin/cartes-monde/reperes', {
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ slug: enCours.slug, rev: enCours.rev, reperes: reperesComplets() }),
+				});
+				const donnees = await reponse.json().catch(() => ({}));
+				if (!reponse.ok) {
+					editErreur.textContent = donnees.detail || `Échec de l'enregistrement (${reponse.status}).`;
+					return;
+				}
+				const item = enCours.item;
+				if (!item.cInitial) item.cInitial = item.c;
+				if (donnees.carte) {
+					item.c = donnees.carte;
+					item.cInitial = donnees.carte;
+				} else {
+					// Plus de repères exploitables ni de cadre : la carte quitte la vue, ses
+					// repères (vides) restent éditables.
+					item.cInitial = { ...item.cInitial, reperes: [], origine: 'base', rev: donnees.rev };
+					item.c = null;
+				}
+				item.calque.dessinerItem(item);
+				majMeta(item);
+				if (edition === enCours) fermerEditeur();
+			} catch (e) {
+				editErreur.textContent = 'Serveur injoignable.';
+			} finally {
+				btnEnregistrer.disabled = false;
+			}
+		});
 
 		calques.forEach(c => c.dessiner());
 		appliquerVue();
