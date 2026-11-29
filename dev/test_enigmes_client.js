@@ -119,6 +119,26 @@ t('scène illustrée : rien sans image, zones en % avec image', () => {
 	assert.ok(h.includes('onerror="this.parentNode.remove()"'));
 });
 
+t('carte de liaisons : aucun libellé n\'en chevauche un autre, le viewBox les contient', () => {
+	// Les 7 nœuds du passage de Cerbère : les deux du bas se couvraient (même hauteur, 95 px d'écart).
+	const noeuds = ['Le seuil (l\'écaille)', 'Corail de gauche', 'Corail de droite', 'Le cercle des sept sceaux',
+		'Le chien à trois têtes', 'Le fleuve', 'L\'autre rive'].map((label, i) => ({ id: 'n' + i, label }));
+	const v = { famille: 'reseau', etat: { actives: [], ancrees: [] }, elements: { noeuds, liaisons: [] } };
+	const h = enigmeCorps(v, enigmeBrouillonInitial(v), 'cle');
+	const textes = [...h.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([^<]*)</g)].map(m => {
+		const texte = m[4].replace(/&#39;|&quot;|&amp;|&lt;|&gt;/g, '_');  // longueur affichée, pas échappée
+		const x = +m[1], w = texte.length * ENI_CHAR_PX;
+		const x0 = m[3] === 'start' ? x : m[3] === 'end' ? x - w : x - w / 2;
+		return { x0, w, y: +m[2] };
+	});
+	assert.strictEqual(textes.length, noeuds.length);
+	textes.forEach((a, i) => textes.slice(i + 1).forEach(b => assert.ok(
+		!(a.x0 < b.x0 + b.w && b.x0 < a.x0 + a.w && Math.abs(a.y - b.y) < ENI_LIGNE_PX), JSON.stringify([a, b]))));
+	const [, y0, , hauteur] = h.match(/viewBox="([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+)"/).slice(1).map(Number)
+		.reduce((acc, v, i) => (acc[i + 1] = v, acc), []);
+	textes.forEach(t => assert.ok(t.y - 11 >= y0 && t.y <= y0 + hauteur, JSON.stringify(t)));
+});
+
 t('le brouillon est une copie de l\'état serveur', () => {
 	const v = JSON.parse(JSON.stringify(VUES.reseau));
 	const b = enigmeBrouillonInitial(v);

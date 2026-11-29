@@ -252,6 +252,25 @@ def _ids_presents(character: dict) -> list:
 	return [pnj_id] if pnj_id else []
 
 
+# Entrée `pnj` marquée `reste_la_visite: true` : une fois TIRÉE à l'entrée (condition tenue), elle reste
+# rendue jusqu'au départ du lieu même si sa condition cesse de tenir — la scène que l'action vient
+# de clore se finit (Ana, Échidna et Aélis devant la porte scellée : poser l'écaille livre le transport
+# qui conditionne leur présence ; sans cela, « Regarder » répondait « Personne à qui parler ici » et
+# Échidna ne pouvait plus remettre son relevé). `pnj_present` étant vidé au premier déplacement réel
+# (Conventions §6), la visite suivante repasse par la condition. Le TIRAGE, lui, la garde toujours.
+CLE_RESTE_LA_VISITE = "reste_la_visite"
+
+
+def _entrees_relues(lieu_doc: dict, marchand_fn, condition_fn, presents: set) -> list:
+	"""`entrees_pnj` à la RELECTURE du tirage : même chokepoint, sauf qu'une entrée
+	`reste_la_visite` déjà tirée (`presents`) passe sans repasser sa condition."""
+	explicites = (lieu_doc or {}).get("pnj") or []
+	if not explicites:
+		return entrees_pnj(lieu_doc, marchand_fn, condition_fn)
+	return [e for e in explicites if _entree_visible(e, condition_fn)
+			or (isinstance(e, dict) and e.get(CLE_RESTE_LA_VISITE) is True and e.get("character") in presents)]
+
+
 def entrees_pnj_actives(character: dict, lieu_doc: dict, marchand_fn=None,
 						condition_fn=None, toutes_cases: bool = False) -> list:
 	"""Les entrées `pnj` du lieu correspondant au tirage persisté, dans l'ordre du lieu.
@@ -279,7 +298,7 @@ def entrees_pnj_actives(character: dict, lieu_doc: dict, marchand_fn=None,
 	# l'ancienne règle « la première entrée qui passe gagne », les suivantes étaient
 	# inatteignables ; les rendre toutes ferait quatre boutons pour un seul interlocuteur.
 	vues, retenues = set(), []
-	for e in entrees_pnj(lieu_doc, marchand_fn, condition_fn):
+	for e in _entrees_relues(lieu_doc, marchand_fn, condition_fn, presents):
 		pnj_id = e.get("character")
 		if (pnj_id in presents and pnj_id not in vues
 				and (toutes_cases or sur_sa_case(e, (character or {}).get("position")))):

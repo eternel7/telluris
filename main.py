@@ -50,6 +50,7 @@ from utils import filtres_boutique
 from utils.statiques import PortraitsStatic
 from utils import quetes
 from utils import donjon as donjon_util
+from utils import musique as musique_util
 from utils import dump as dump_util
 from utils import bois
 from utils import consommables
@@ -1298,11 +1299,14 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# Intro narrative : overlay au premier rendu (tant qu'aucune raison de fuite n'est
 	# choisie) — le bloc de personnalisation vit sur le doc lieu de la cité.
 	intro_payload = intro_util.payload_overlay(character, grid_doc)
-	# Musique de l'intro : de l'écran-seuil jusqu'à la conclusion, rechargements compris.
-	intro_musique = intro_util.musique(character, grid_doc)
-	# Musique d'ambiance d'une taverne : un morceau au hasard du dossier `sounds/taverne`.
-	taverne_musique = auberge_util.musique_taverne(grid_doc, lambda: os.listdir(
-		os.path.join(SOUNDS_PATH, auberge_util.MUSIQUE_TAVERNE_DOSSIER)))
+	# UNE musique par page (utils/musique.py) : l'intro (écran-seuil → conclusion, rechargements
+	# compris), sinon la taverne (un morceau au hasard de `sounds/taverne`), sinon celle du LIEU
+	# (`musique` du doc, même contrat que le donjon : l'antre d'Échidna, la chambre du sceau).
+	page_musique = musique_util.musique_de_page(
+		intro_util.musique(character, grid_doc),
+		auberge_util.musique_taverne(grid_doc, lambda: os.listdir(
+			os.path.join(SOUNDS_PATH, auberge_util.MUSIQUE_TAVERNE_DOSSIER))),
+		donjon_util.musique_du_donjon(grid_doc))
 
 	return templates.TemplateResponse(
 		request=request,
@@ -1418,8 +1422,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 			],
 			"chambres_reprises": chambres_reprises,
 			"intro": intro_payload,
-			"intro_musique": intro_musique,
-			"taverne_musique": taverne_musique,
+			"page_musique": page_musique,
 			"ressource_recoltable": ressource_recoltable,
 			# Hache / lame portées par N'IMPORTE QUEL membre de l'expédition (bouton 🪓/🔪) ;
 			# resynchronisé par `outils_groupe` de `_inventory_payload`.

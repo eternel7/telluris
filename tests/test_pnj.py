@@ -178,6 +178,35 @@ def test_entrees_pnj_actives_rend_TOUS_les_presents_dans_l_ordre_du_lieu():
         == ["pnj:a", "pnj:b"]
 
 
+def test_reste_la_visite_survit_a_sa_condition_jusqu_au_depart():
+    """Ana devant la porte scellée : poser l'écaille livre le transport qui conditionne sa
+    présence. Marquée `reste_la_visite`, tirée à l'entrée, elle reste joignable pour la fin de
+    la scène ; sans la marque, elle disparaît dès que sa condition cesse (relecture autoritative)."""
+    etat = {"tient": True}
+    cond = lambda conds: etat["tient"]  # noqa: E731
+    lieu = _lieu([dict(_entree("pnj:ana", proba=1.0), conditions=[{"x": 1}], reste_la_visite=True),
+                  dict(_entree("pnj:autre", proba=1.0), conditions=[{"x": 1}])])
+    character = _character()
+    pnj.poser_pnj_present(character, lieu, rand_fn=lambda: 0.0, condition_fn=cond)
+    etat["tient"] = False
+    assert [e["character"] for e in pnj.entrees_pnj_actives(character, lieu, condition_fn=cond)] == ["pnj:ana"]
+    assert pnj.entree_pnj_active(character, lieu, condition_fn=cond, pnj_id="pnj:ana")
+    # Départ (tirage d'un autre lieu), puis retour : le tirage repasse par la condition.
+    pnj.poser_pnj_present(character, _lieu(_id="lieu:autre"), rand_fn=lambda: 0.0, condition_fn=cond)
+    pnj.poser_pnj_present(character, lieu, rand_fn=lambda: 0.0, condition_fn=cond)
+    assert pnj.entrees_pnj_actives(character, lieu, condition_fn=cond) == []
+
+
+def test_reste_la_visite_ne_fait_pas_apparaitre_qui_n_a_pas_ete_tire():
+    """La marque prolonge une présence TIRÉE, elle n'en crée aucune : condition fausse dès
+    l'entrée ⇒ absente, marque ou pas (ni ajoutée à la main dans `pnj_present` par un autre lieu)."""
+    lieu = _lieu([dict(_entree("pnj:ana", proba=1.0), conditions=[{"x": 1}], reste_la_visite=True)])
+    character = _character()
+    pnj.poser_pnj_present(character, lieu, rand_fn=lambda: 0.0, condition_fn=lambda c: False)
+    assert character["pnj_present"]["characters"] == []
+    assert pnj.entrees_pnj_actives(character, lieu, condition_fn=lambda c: False) == []
+
+
 def test_entree_pnj_active_designe_son_interlocuteur():
     """Plusieurs PNJ présents : c'est l'id qui dit à qui l'on parle ; sans id, le premier."""
     character = _character()

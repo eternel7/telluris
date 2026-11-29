@@ -303,7 +303,7 @@ def test_la_chambre_s_ouvre_aux_vannes_reglees_et_l_antre_au_scellement_compris(
 
 def test_parler_ferme_le_combat_et_combattre_fait_fuir_echidna():
 	salle = DOCS[G.COMBAT_ANTRE]["acces"]["conditions"]
-	parole = [(G.Q_PAROLE, {"type": "transport", "cible": G.INSTITUT})]
+	parole = [(G.Q_PAROLE, {"type": "transport", "cible": G.CHAMBRE})]
 	assert _ok(_perso(), salle)
 	assert not _ok(_perso(actives=parole), salle)
 	assert not _ok(_perso(reussies=[G.Q_PAROLE]), salle)
@@ -323,8 +323,104 @@ def test_echidna_trois_etats_et_le_releve_sur_la_voie_de_la_parole():
 	assert {"parole_apres", "releve"} <= apres and "combattre" not in apres
 	assert DOCS[G.ECHIDNA]["services"]["don"]["item"] == G.COPIE_RELEVE
 	assert DOCS[G.AELIS_ANTRE]["services"]["don"]["item"] == G.COPIE_RELEVE
-	assert DOCS[G.ECHIDNA]["services"]["transport"]["offre"]["destination"] == G.INSTITUT
-	assert "ecaille_livree" == DOCS[G.ANA]["services"]["transport"]["noeuds"]["livre"]
+	assert DOCS[G.ECHIDNA]["services"]["transport"]["offre"]["destination"] == G.CHAMBRE
+
+
+# ── La fin de la parole, devant la porte (29/11) ───────────────────────────────
+
+PAROLE = (G.Q_PAROLE, {"type": "transport", "cible": G.CHAMBRE})
+ESCORTE_ANA = (G.Q_ESCORTE_ANA, {"type": "escorte", "cible": G.CHAMBRE})
+
+
+def test_l_ecaille_se_remet_devant_la_porte_et_plus_a_l_institut():
+	offre = DOCS[G.ECHIDNA]["services"]["transport"]["offre"]
+	# Un transport écrit sans `duree` expire en une heure réelle : bien plus long que l'énigme et le combat.
+	assert offre["destination"] == G.CHAMBRE and offre["duree"] > character_stats.QUETE_TRANSPORT_DUREE_SECONDES
+	assert "transport" not in DOCS[G.ANA]["services"]
+	assert DOCS[G.ANA]["services"]["escorte"]["offre"]["destination"] == G.CHAMBRE
+	assert DOCS[G.ANA_PORTE]["services"]["transport"]["noeuds"]["livre"] == "passage_01"
+	assert DOCS[G.ANA_PORTE]["services"]["acces"]["lieu"] == G.COMBAT_PORTE
+
+
+def test_ana_propose_l_escorte_pendant_la_parole_seulement():
+	offerte = {"escorte_offerte": True}
+	assert "ecaille_porte" in _visibles(G.ANA, actives=[G.Q_PAROLE], flags=offerte)
+	assert "ecaille_porte" not in _visibles(G.ANA, flags=offerte)
+	assert "ecaille_porte" not in _visibles(G.ANA, reussies=[G.Q_PAROLE], flags=offerte)
+	assert DOCS[G.ANA_ESCORTE]["voix_protege"] == {"quete": G.Q_ESCORTE_ANA, "prenom": "Ana"}
+
+
+def test_ana_quitte_l_institut_le_temps_de_l_escorte_et_du_passage():
+	cond = _entree(G.INSTITUT, G.ANA)["conditions"]
+	assert _ok(_perso(), cond)
+	assert _ok(_perso(actives=[PAROLE]), cond)
+	assert not _ok(_perso(actives=[PAROLE, ESCORTE_ANA]), cond)
+	assert not _ok(_perso(actives=[PAROLE], reussies=[G.Q_ESCORTE_ANA]), cond)
+	assert _ok(_perso(reussies=[G.Q_PAROLE, G.Q_ESCORTE_ANA]), cond)
+	# La descente vise aussi la chambre : Ana reste à l'Institut (elle y parle de la descente).
+	assert _ok(_perso(actives=[(G.Q_DESCENTE, {"type": "escorte", "cible": G.CHAMBRE})]), cond)
+
+
+def test_devant_la_porte_pendant_la_parole_puis_chacun_chez_soi():
+	ana = _entree(G.CHAMBRE, G.ANA_PORTE)["conditions"]
+	assert not _ok(_perso(actives=[PAROLE]), ana)
+	assert _ok(_perso(actives=[PAROLE], reussies=[G.Q_ESCORTE_ANA]), ana)
+	assert not _ok(_perso(reussies=[G.Q_PAROLE, G.Q_ESCORTE_ANA]), ana)
+	for pid in (G.ECHIDNA_PORTE, G.AELIS_PORTE):
+		cond = _entree(G.CHAMBRE, pid)["conditions"]
+		assert _ok(_perso(actives=[PAROLE]), cond) and not _ok(_perso(reussies=[G.Q_PAROLE]), cond)
+	antre = _entree(G.ANTRE, G.ECHIDNA)["conditions"]
+	assert not _ok(_perso(actives=[PAROLE]), antre) and _ok(_perso(reussies=[G.Q_PAROLE]), antre)
+	fare = _entree(G.AUBERGE, G.AELIS_MU)["conditions"]
+	sceau = {"reussies": [G.PARTIR, G.Q_DESCENTE], "enigmes": [G.E_SCELLEMENT]}
+	assert _ok(_perso(**sceau), fare) and not _ok(_perso(actives=[PAROLE], **sceau), fare)
+
+
+def test_ana_devant_la_porte_passage_puis_defense_puis_ecaille():
+	tenir = _visibles(G.ANA_PORTE, actives=[G.Q_PAROLE])
+	defendre = _visibles(G.ANA_PORTE, actives=[G.Q_PAROLE], enigmes=[G.E_PASSAGE], flags={"acces_ouvrable": True})
+	poser = _visibles(G.ANA_PORTE, actives=[G.Q_PAROLE], enigmes=[G.E_PASSAGE],
+					  flags={"transport_a_livrer": True, "acces_libere": True})
+	apres = _visibles(G.ANA_PORTE, reussies=[G.Q_PAROLE])
+	assert "consignes" in tenir and not {"defendre", "poser", "apres"} & tenir
+	assert "defendre" in defendre and not {"consignes", "poser"} & defendre
+	assert "poser" in poser and "defendre" not in poser
+	assert "apres" in apres and not {"consignes", "defendre", "poser"} & apres
+
+
+def test_echidna_devant_la_porte_puis_le_releve():
+	avant = _visibles(G.ECHIDNA_PORTE, actives=[G.Q_PAROLE])
+	tenu = _visibles(G.ECHIDNA_PORTE, actives=[G.Q_PAROLE], enigmes=[G.E_PASSAGE])
+	apres = _visibles(G.ECHIDNA_PORTE, reussies=[G.Q_PAROLE], flags={"don_recu": False})
+	assert "montee" in avant and "fonds" not in avant
+	assert "fonds" in tenu and "montee" not in tenu
+	assert {"retrouvailles", "releve"} <= apres
+	assert DOCS[G.ECHIDNA_PORTE]["services"]["don"]["item"] == G.COPIE_RELEVE
+
+
+def test_la_defense_de_la_porte_s_ouvre_passage_tenu_et_une_seule_fois():
+	cond = DOCS[G.COMBAT_PORTE]["acces"]["conditions"]
+	assert not _ok(_perso(actives=[PAROLE]), cond)
+	assert _ok(_perso(actives=[PAROLE], enigmes=[G.E_PASSAGE]), cond)
+	assert not _ok(_perso(actives=[PAROLE], enigmes=[G.E_PASSAGE], victoires=[G.COMBAT_PORTE]), cond)
+	assert DOCS[G.D_PORTE]["battle_maps"][0]["composition"] == {G.E_NAGA: 2, G.E_MURENE: 1}
+	assert _ok(_perso(actives=[PAROLE]), DOCS[G.E_PASSAGE]["conditions"])
+	assert not _ok(_perso(reussies=[G.Q_PAROLE]), DOCS[G.E_PASSAGE]["conditions"])
+
+
+def test_musiques_de_l_antre_et_de_la_chambre_sur_disque():
+	for lieu_id, fichier in ((G.ANTRE, G.MUSIQUE_ANTRE), (G.CHAMBRE, G.MUSIQUE_CHAMBRE),
+							 (G.D_PORTE, G.MUSIQUE_COMBAT_PORTE)):
+		assert DOCS[lieu_id]["musique"] == fichier
+		assert os.path.exists(os.path.join(RACINE, "templates", "resources", "sounds", fichier)), fichier
+
+
+def test_la_fin_se_rejoue_sans_rien_changer():
+	"""Appliquée deux fois (générateur complet puis générateur delta sur le dump importé)."""
+	ids = list(G.FIN_PAROLE_RETOUCHES)
+	une = {d["_id"]: d for d in G.fin_de_la_parole([DOCS[i] for i in ids])}
+	deux = {d["_id"]: d for d in G.fin_de_la_parole(list(une.values()))}
+	assert une == deux
 
 
 def test_echidna_fuit_et_laisse_sa_mue():
@@ -364,7 +460,7 @@ def test_toutes_les_images_livrees_sont_presentes():
 			assert os.path.exists(os.path.join(RESSOURCES, "monsters", d["image"])), d["_id"]
 
 
-@pytest.mark.parametrize("salle_id", [G.CONDUITES, G.LISIERE, G.COMBAT_ANTRE])
+@pytest.mark.parametrize("salle_id", [G.CONDUITES, G.LISIERE, G.COMBAT_ANTRE, G.COMBAT_PORTE])
 def test_la_grille_d_une_salle_est_d_un_seul_tenant(salle_id):
 	salle = DOCS[salle_id]
 	assert salle["dimensions"] == {"x": G.L_CARTE, "y": G.H_CARTE}

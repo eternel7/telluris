@@ -22,5 +22,8 @@ node_modules/
 #recycle/
 .pytest_cache/
 
+# Tirages de cartes écartés par l'Auteur (WebP), gardés en local seulement.
+/dev/batch/cartes_monde/ecartes/
+
 # Claude Code : réglages personnels (permissions locales), jamais partagés.
 .claude/settings.local.json

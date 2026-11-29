@@ -15,7 +15,11 @@
 #     4. La descente                   escorte — Aélis (fare des Marées) : réseau ancien (vannes, crans) →
 #                                               chambre du sceau ; puis la déduction du scellement ouvre l'antre
 #   Échidna (« Le serpent sous la cité »), choix DÉFINITIF par l'état du monde du joueur :
-#     5a. La mère des serpents         transport — Échidna → Ana : son écaille, le passage de Cerbère
+#     5a. La mère des serpents         transport — Échidna → la porte scellée : son écaille ; Ana, descendue
+#                                               (Mahina le dit à l'Institut), y tient le passage (énigme),
+#                                               on défend la porte (salle : 2 Naga + 1 murène), Cerbère passe
+#                                               (§ 5 bis, `fin_de_la_parole`, aussi rejouée par
+#                                               dev/gen_fin_mere_des_serpents.py sur les docs du dump)
 #     5b. le combat                    salle de donjon (Échidna seule, grade 5-6) ; elle fuit, Aélis reste
 #     Quitter Mu : la copie partielle du relevé des seuils (don unique : Échidna sur la voie de la parole,
 #     Aélis dans l'antre déserté sur celle du combat) — invendable.
@@ -118,8 +122,9 @@ Q_POISSONS = "quete:eaux_sans_poissons"
 Q_CARTOGRAPHES = "quete:cartographes_qui_ne_dessinent_plus"
 Q_GARDIEN = "quete:dernier_gardien_de_mu"
 Q_NOM = "quete:nom_efface"
+Q_ESCORTE_ANA = "quete:ana_jusqu_a_la_porte"      # 29/11 : escorter Ana de l'Institut à la porte scellée
 QUETES = (Q_EAUX, Q_SERVICE, Q_CONFIANCE, Q_DESCENTE, Q_PAROLE, Q_CHANT, Q_MARCHAND, Q_ENFANTS,
-		  Q_POISSONS, Q_CARTOGRAPHES, Q_GARDIEN, Q_NOM)
+		  Q_POISSONS, Q_CARTOGRAPHES, Q_GARDIEN, Q_NOM, Q_ESCORTE_ANA)
 
 # ── Objets ──
 NAGA = "item:naga"                          # butin de l'espèce (gen_monstres_mu)
@@ -163,6 +168,11 @@ ECHIDNA = "pnj:echidna"
 AELIS_DESCENTE = "pnj:aelis_de_montfaucon_descente"      # sa voix pendant la descente (`voix_protege`)
 AELIS_SCEAU = "pnj:aelis_de_montfaucon_sceau"
 AELIS_ANTRE = "pnj:aelis_de_montfaucon_antre"
+# La fin de la parole, devant la porte (29/11) : présents à la chambre du sceau pendant la quête.
+ANA_PORTE = "pnj:ana_hereheretue_porte"
+ANA_ESCORTE = "pnj:ana_hereheretue_escorte"     # sa voix pendant l'escorte (`voix_protege`)
+ECHIDNA_PORTE = "pnj:echidna_porte"
+AELIS_PORTE = "pnj:aelis_de_montfaucon_porte"
 
 # ── Énigmes ──
 E_SOUFFLEUR = "enigme:atelier_du_souffleur"
@@ -175,10 +185,19 @@ E_COURANTS = "enigme:courants_de_la_structure"
 E_RELEVES = "enigme:reperes_de_la_pierre"
 E_RITE = "enigme:rite_de_la_sentinelle"
 E_REGISTRES = "enigme:registres_grattes"
+E_PASSAGE = "enigme:passage_de_cerbere"
 
 # ── Espèces, donjons ──
 E_NAGA, E_MURENE, E_ECHIDNA = "espece:naga", "espece:murene_geante", "espece:echidna"
 D_CONDUITES, D_LISIERE, D_ANTRE = "donjon:conduites_de_la_lisiere", "donjon:lisiere_des_jardins", "donjon:antre_d_echidna"
+COMBAT_PORTE, D_PORTE = "lieu:combat_devant_la_porte_scellee", "donjon:devant_la_porte_scellee"
+# Carte de la défense de la porte : PROVISOIRE, celle de l'antre (même grille) en attendant l'image de
+# l'Auteur (`devant_la_porte_scellee.webp`, prompt donné le 29/11) — remplacer l'image ET la grille.
+IMAGE_COMBAT_PORTE = "antre_d_echidna.webp"
+# Musiques de lieu (`musique` du doc, utils/musique.py) — Auteur, 29/11.
+MUSIQUE_ANTRE = "Iwan Gabovitch - Dark Ambience Loop.ogg"
+MUSIQUE_CHAMBRE = "Mystical Theme.mp3"
+MUSIQUE_COMBAT_PORTE = "Juhani Junkala - Epic Boss Battle [Seamlessly Looping].wav"
 # Cartes de combat de l'Auteur (26/11), 1376 × 768 px, grilles de 30 × 17 cases (45,9 px) RELEVÉES À L'ŒIL sur
 # l'image (`grille_*` ; la lecture automatique de dev/gen_grille_image.py ne les suit pas) — à retoucher dans
 # l'éditeur. 0 = vide ou eau profonde, 1 = sol, 5 = eau (praticable). Versions animées gardées sans usage :
@@ -243,6 +262,7 @@ CARTES_COMBAT = {
 	CONDUITES: ("conduites_de_la_lisiere.webp", grille_conduites),
 	LISIERE: ("lisiere_des_jardins.webp", grille_lisiere),
 	COMBAT_ANTRE: ("antre_d_echidna.webp", grille_antre),
+	COMBAT_PORTE: (IMAGE_COMBAT_PORTE, grille_antre),
 }
 
 # ── Images des lieux (Auteur, 27/11, en WebP) ──
@@ -277,6 +297,9 @@ PORTRAITS = {
 PORTRAITS[MAHINA_BASSIN] = "linguiste_humain_f_chambre_hydraulique01.webp"  # Auteur, 29/11 : remplace institut_de_mu01 (gardée sans usage)
 PORTRAITS[RAWIRI_SANCTUAIRE] = PORTRAITS[RAWIRI]
 PORTRAITS[NGAIRE_STRUCTURE] = PORTRAITS[NGAIRE]
+PORTRAITS[ANA_ESCORTE] = PORTRAITS[ANA]
+PORTRAITS[ANA_PORTE] = "architecte_elfe_f_porte_du_sceau01.webp"  # Auteur, 29/11 : agenouillée au pied de la porte
+PORTRAITS[ECHIDNA_PORTE] = "echidna_porte01.webp"  # Auteur, 29/11 : devant la porte, les yeux sur la fresque du chien
 
 
 # ---------------------------------------------------------------------------------------------
@@ -314,6 +337,14 @@ def apport_actif(item, attendu=True):
 
 def escorte_active(destination, attendu=True):
 	f = {"types": ["escorte"], "cible": destination}
+	if not attendu:
+		f["attendu"] = False
+	return {"quete_active": f}
+
+
+def transport_actif(destination, attendu=True):
+	"""Clause d'ACCÈS : un transport vers ce lieu est en cours (la parole d'Échidna, vers la porte)."""
+	f = {"types": ["transport"], "cible": destination}
 	if not attendu:
 		f["attendu"] = False
 	return {"quete_active": f}
@@ -784,8 +815,6 @@ def quete_confiance():
 		  "« Vous avez tenu les deux consignes. »")],
 		extra_accueil=(
 			choix("descente", "« Aélis m'emmène sous la cité. »", "descente", condition=pendant(Q_DESCENTE)),
-			choix("ecaille", "Lui tendre l'écaille d'Échidna.", condition={"transport_a_livrer": True},
-				  action={"service": "transport", "op": "livrer"}),
 			choix("parole_apres", "« Cerbère… »", "parole_apres", condition=apres(Q_PAROLE)),
 			choix("gardien", "« La sentinelle de la porte condamnée ? »", "gardien", condition=pendant(Q_GARDIEN)),
 		),
@@ -796,16 +825,6 @@ def quete_confiance():
 				"trouvera, quitte à le casser. Elle ne les laissera pas faire. Je ne sais pas qui a "
 				"raison. »",
 				choix("ok", "Revenir.", "accueil")),
-			"ecaille_livree": noeud(
-				"Ana prend l'écaille à deux mains, et elle tremble. « Elle vous l'a donnée. À vous. » Elle "
-				"rassemble trois Architectes en un souffle. Il faut une nuit pour tenir un passage étroit, "
-				"bref, sous la cité, sans rouvrir la porte. Vous y êtes. Par l'interstice, vous voyez une "
-				"prairie d'asphodèles sans une ombre, et un trône vide. Puis un grand chien noir à trois "
-				"têtes passe, sans un bruit, et le passage se referme. « Il gardait une maison "
-				"abandonnée », murmure Ana. « Où sont partis les dieux ? »",
-				choix("fin", "(Ne rien répondre.)", "fin")),
-			"ecaille_absente": noeud("« Elle vous aurait donné quelque chose. Vous ne l'avez plus ? »",
-									 choix("ok", "Revenir.", "accueil")),
 			"parole_apres": noeud(
 				"« Il est avec elle, sous la cité. La porte est restée close. » Ana regarde sa vasque. « Ce "
 				"que ce passage nous coûtera, je n'en sais rien. Ce qui suivra non plus. Aélis dit que les "
@@ -815,8 +834,7 @@ def quete_confiance():
 				"« Mahina a raison de vouloir comprendre avant d'éteindre. » Elle hésite. « Les sentinelles "
 				"de ce temps-là ne gardaient pas des portes : elles gardaient des réponses. »",
 				choix("ok", "Revenir.", "accueil")),
-		},
-		services={"transport": {"noeuds": {"livre": "ecaille_livree", "incomplet": "ecaille_absente"}}})
+		})
 	koro = remettant(
 		KORO, "Koro Hapai", "ogre", "Souffleur de vasques, près du marché du Dôme.", "guerrier", Q_CONFIANCE, REGISTRE,
 		E_SOUFFLEUR,
@@ -1130,13 +1148,27 @@ def quete_descente():
 
 
 
+# La quête se CONCLUT devant la porte (Auteur, 29/11) : on va chercher Ana à l'Institut et on l'escorte
+# jusqu'à la chambre du sceau ; l'écaille s'y remet, après le passage tenu (énigme) et la porte défendue
+# (combat). Délai long : un transport écrit sans `duree` expire en une heure réelle.
+PAROLE_DUREE = 30 * 24 * 3600
+
+
 def offre_parole():
 	return {"id": Q_PAROLE, "titre": "La mère des serpents",
-			"description": "Échidna vous a confié une de ses écailles. Portez-la à Ana Hereheretue, à "
-						   "l'Institut de Mu : les Architectes peuvent tenir un passage étroit et bref sous "
-						   "la cité, sans rouvrir la porte, pour que Cerbère rejoigne sa mère.",
-			"destination": INSTITUT, "cargaison": [{"item": ECAILLE, "quantite": 1, "poids": 2}],
-			"proba": 1, "unique": True, "recompenses": {"xp": 400, "cuivre": 0}}
+			"description": "Échidna vous a confié une de ses écailles. Allez chercher Ana Hereheretue à "
+						   "l'Institut de Mu : elle saura tenir sous la cité un passage étroit et bref, sans "
+						   "rouvrir la porte, pour que Cerbère rejoigne sa mère. Échidna attendra devant la "
+						   "porte scellée : c'est là que l'écaille doit arriver.",
+			"destination": CHAMBRE, "cargaison": [{"item": ECAILLE, "quantite": 1, "poids": 2}],
+			"duree": PAROLE_DUREE, "proba": 1, "unique": True, "recompenses": {"xp": 400, "cuivre": 0}}
+
+
+TEXTE_PAROLE_ACCEPTE = (
+	"« Ana Hereheretue. » Elle connaît le nom. « Elle a les mains sûres. Elle sentira l'écaille avant de "
+	"la voir. » Elle tourne la tête vers le passage qui remonte à la chambre du sceau. « Je monterai "
+	"devant la porte. Je n'en ai pas approché depuis qu'ils l'ont fermée. »")
+TEXTE_PAROLE_EN_COURS = "« Devant la porte. C'est là que je l'attendrai. »"
 
 
 def echidna():
@@ -1184,13 +1216,10 @@ def echidna():
 			"Anthropes. »",
 			choix("accepter", "Prendre l'écaille.", action={"service": "transport", "op": "accepter"}),
 			choix("refuser", "« Pas encore. »", "accueil")),
-		"parole_accepte": noeud(
-			"« Ana Hereheretue. » Elle connaît le nom. « Elle a les mains sûres. » Elle se recouche dans "
-			"l'eau noire. « Je n'irai nulle part. »",
-			choix("fin", "(Remonter.)", "fin")),
+		"parole_accepte": noeud(TEXTE_PAROLE_ACCEPTE, choix("fin", "(Remonter.)", "fin")),
 		"parole_trop_charge": noeud("« Vous portez trop. Une écaille de moi ne se laisse pas au fond d'un sac. »",
 									choix("ok", "Revenir.", "accueil")),
-		"parole_en_cours": noeud("« À l'Institut. Je n'irai nulle part. »", choix("ok", "Revenir.", "accueil")),
+		"parole_en_cours": noeud(TEXTE_PAROLE_EN_COURS, choix("ok", "Revenir.", "accueil")),
 		"parole_apres": noeud(
 			"Un grand chien noir à trois têtes dort contre ses anneaux, les trois museaux sur ses écailles. "
 			"Elle ne le quitte pas des yeux. « Il gardait une maison vide. Un trône sans personne, des fleurs "
@@ -1264,20 +1293,444 @@ def quete_echidna(par_id):
 		acces={"cycle": 1, "refus": "La dalle derrière les fresques ne bouge pas.",
 			   "conditions": [{"enigme_resolue": {"id": E_SCELLEMENT}}]},
 		pnj=[present(ECHIDNA, "Échidna", "Une femme dressée sur des anneaux de serpent, dans l'eau noire.",
-					 [{"combat_gagne": {"lieu": COMBAT_ANTRE, "attendu": False}}]),
+					 # Montée devant la porte tant que l'écaille n'y est pas arrivée.
+					 [{"combat_gagne": {"lieu": COMBAT_ANTRE, "attendu": False}}, transport_actif(CHAMBRE, attendu=False)]),
 			 present(AELIS_ANTRE, "Aélis", "Aélis, accroupie devant une paroi gravée, dans l'antre déserté.",
 					 [{"combat_gagne": {"lieu": COMBAT_ANTRE}}])])
 	antre["pnj"][1]["portrait"] = PORTRAIT_AELIS_DIALOGUE
+	antre["musique"], antre["musique_volume"] = MUSIQUE_ANTRE, 0.45
 	combat = salle(COMBAT_ANTRE, "L'antre d'Échidna",
 				   ["sous-terrain", "donjon", "couvert", "humide", "eau"],
 				   {"gardien": ECHIDNA, "cycle": 1, "refus": "Échidna ne se battra plus.",
 					# Le combat n'est plus ouvert dès que la parole est engagée : le choix est définitif.
 					"conditions": [{"combat_gagne": {"lieu": COMBAT_ANTRE, "attendu": False}},
-								   {"quete_active": {"types": ["transport"], "cible": INSTITUT, "attendu": False}},
+								   transport_actif(CHAMBRE, attendu=False),
 								   {"quete_reussie": {"id": Q_PAROLE, "attendu": False}}]})
 	d = donjon(D_ANTRE, "L'antre d'Échidna", "Sous la chambre du sceau de Mu, la grotte d'eau noire de la mère des serpents.",
 			   ANTRE, COMBAT_ANTRE, {E_ECHIDNA: 1}, 5, 6)
 	return [echidna(), aelis_antre(), antre, combat, d]
+
+
+# ---------------------------------------------------------------------------------------------
+# 5 bis. La fin de la parole, devant la porte (Auteur, 29/11)
+# ---------------------------------------------------------------------------------------------
+# À l'Institut, le corail d'Ana a viré au bleu nuit : elle propose qu'on l'ESCORTE jusqu'à la porte
+# (`Q_ESCORTE_ANA`, déposée à l'arrivée à la chambre du sceau ; voix d'escortée en chemin). Devant la
+# porte : Ana (escorte réussie) et deux Architectes, Échidna montée de l'antre, Aélis. Trois temps,
+# chacun tenu par un état du monde, jamais par un drapeau de dialogue :
+#   1. tenir le passage   — énigme `reseau` (l'écaille = la pierre qui ancre ce qui tremble) ;
+#   2. défendre la porte  — salle de donjon ouverte par Ana (`acces`), 2 Naga + 1 murène, grade 4-5 ;
+#   3. poser l'écaille    — livraison du transport (`acces_libere` = la salle gagnée) : Cerbère passe,
+#                           la quête est réussie à ce moment-là ; Échidna remet la copie du relevé.
+# Présences à la chambre : transport EN COURS seulement. Tirées à l'entrée, elles restent pour la fin
+# de la visite (dialogues APRÈS) par `reste_la_visite` — sans la clé, le serveur repasse la condition à
+# chaque clic et la livraison les effaçait au milieu du passage ; à la visite suivante, Échidna et Cerbère sont dans l'antre, Aélis
+# au fare (Hekla), Ana à l'Institut.
+
+EN_COURS_PAROLE = transport_actif(CHAMBRE)
+ANA_ESCORTEE = {"quete_reussie": {"id": Q_ESCORTE_ANA}}
+# Ana à l'Institut SAUF pendant la parole une fois l'escorte engagée (en route, puis devant la porte).
+# Pas de ET dans un `ou` : « parole finie OU (ni escorte en cours NI escorte réussie) », mis sous la
+# forme de deux `ou` liés par le ET de la liste (De Morgan). L'escorte en cours se lit par `cible` :
+# la descente vise aussi la chambre, mais jamais pendant la parole.
+ANA_A_L_INSTITUT = [
+	{"ou": [transport_actif(CHAMBRE, attendu=False), escorte_active(CHAMBRE, attendu=False)]},
+	{"ou": [transport_actif(CHAMBRE, attendu=False), {"quete_reussie": {"id": Q_ESCORTE_ANA, "attendu": False}}]},
+]
+
+
+def offre_escorte_ana():
+	return {
+		"id": Q_ESCORTE_ANA, "titre": "Jusqu'à la porte",
+		"description": "Ana Hereheretue veut tenir elle-même le passage de Cerbère, devant la porte scellée "
+					   "sous la cité. Elle n'est jamais descendue dans le réseau ancien. Accompagnez-la "
+					   "jusqu'à la chambre du sceau, vivante : sans elle, l'écaille d'Échidna ne sert à rien.",
+		"destination": CHAMBRE,
+		"proteges": [{"prenom": "Ana", "nom": "Hereheretue", "race": "elfe", "sex": "F", "image": PORTRAITS[ANA],
+					  "description": "Architecte de l'Institut de Mu. Des tresses de nacre, une vasque de "
+									 "corail bleu nuit dans les bras. Elle ne sait pas se battre."}],
+		"unique": True, "proba": 1, "recompenses": {"xp": 150, "cuivre": 0},
+	}
+
+
+def ana_escorte():
+	"""La VOIX d'Ana sous votre protection, de l'Institut à la chambre du sceau."""
+	doc = pnj_doc(ANA_ESCORTE, "Ana Hereheretue", "elfe",
+		"Ana Hereheretue, qui descend avec vous vers la porte scellée.", PORTRAITS[ANA_ESCORTE], vocation="mage",
+		noeuds={
+		"accueil": noeud(
+			"Ana marche serrée contre vous, la vasque dans les bras. Le corail y luit d'un bleu nuit qui "
+			"éclaire ses mains.",
+			choix("chemin", "« Par où ? »", "chemin"),
+			choix("peur", "« Vous avez peur ? »", "peur"),
+			choix("fin", "(Reprendre la route.)", "fin")),
+		"chemin": noeud(
+			"« Les ouvrages de Rangi, le réseau ancien, l'escalier sous le dernier bassin. Aélis m'a tout "
+			"raconté. » Elle serre la vasque. « Deux des nôtres prennent le chemin des techniciens avec les "
+			"autres vasques. Ils seront en bas avant nous. »",
+			choix("ok", "Revenir.", "accueil")),
+		"peur": noeud(
+			"« De la porte, non. Elle est close depuis avant ma naissance, et celle de ma mère. » Elle "
+			"regarde le corail. « J'ai peur de ce qu'il y a derrière. Ou de ce qu'il n'y a pas. »",
+			choix("ok", "Revenir.", "accueil")),
+	})
+	doc["voix_protege"] = {"quete": Q_ESCORTE_ANA, "prenom": "Ana"}
+	return doc
+
+
+def ana_porte():
+	pendant_ = pendant(Q_PAROLE)
+	return pnj_doc(ANA_PORTE, "Ana Hereheretue", "elfe",
+		"Ana Hereheretue, devant la porte scellée sous Mu.", PORTRAITS[ANA_PORTE], vocation="mage",
+		services={
+			"transport": {"noeuds": {"livre": "passage_01", "incomplet": "sans_ecaille"}},
+			"acces": {"lieu": COMBAT_PORTE, "noeuds": {"ouvre": "defense_ouverte", "refus": "defense_refusee"}},
+		},
+		noeuds={
+		"accueil": noeud(
+			"Ana Hereheretue s'est agenouillée au pied de la porte scellée, entre les deux Architectes "
+			"arrivés par le chemin des techniciens. Chacun tient une vasque où le corail a la couleur des "
+			"écailles d'Échidna. Ana pose la sienne sur la pierre et ne lève pas les yeux.",
+			choix("prete", "« Vous êtes prête ? »", "prete", condition=pendant_),
+			choix("consignes", "« Que dois-je faire ? »", "consignes",
+				  condition=dict(pendant_, enigme_resolue={"id": E_PASSAGE, "attendu": False})),
+			choix("defendre", "Se placer devant la porte.", "defendre", condition={"acces_ouvrable": True}),
+			choix("poser", "Poser l'écaille sur le seuil.",
+				  condition={"transport_a_livrer": True, "acces_libere": True},
+				  action={"service": "transport", "op": "livrer"}),
+			choix("apres", "« Et maintenant ? »", "apres", condition=apres(Q_PAROLE)),
+			choix("fin", "(La laisser travailler.)", "fin")),
+		"prete": noeud(
+			"« Un passage étroit, bref, sans rouvrir la porte. Personne ne l'a fait depuis qu'elle est close. "
+			"Personne ne l'a fait du tout, peut-être. » Elle regarde ses deux Architectes, qui hochent la "
+			"tête. « Prête, non. Mais nous sommes là. »",
+			choix("ok", "Revenir.", "accueil")),
+		"consignes": noeud(
+			"« La fresque est un plan. » Elle vous montre la porte : un cercle de sept sceaux, un chien à trois "
+			"têtes, un fleuve, et des traits de pierre qui les relient. « Trois règles. Le sceau tient la "
+			"porte : aucun fil ne le touche. Un seul fil, du seuil à l'autre rive, pas deux. Et ce qui "
+			"tremble, l'écaille le tient. » Elle vous tend un éclat de miroir poli. « Ce que la pierre ne "
+			"montre pas, ceci le montre. »",
+			choix("tenir", "Aider à tenir le passage.", "fin", enigme=E_PASSAGE,
+				  condition={"enigme_resolue": {"id": E_PASSAGE, "attendu": False}}),
+			choix("ok", "« Pas encore. »", "accueil")),
+		"defendre": noeud(
+			"Le passage tient, un fil de lumière sur la fresque du chien. Dans l'eau de l'antre, en bas, "
+			"quelque chose s'est mis à remuer. « Les fonds l'ont senti », dit Ana sans lâcher sa vasque. "
+			"« Une porte qui respire, ça s'entend de loin. Nous ne pouvons pas lâcher le fil. Tenez-les loin "
+			"de la porte. »",
+			choix("lutter", "Faire face à ce qui remonte.", condition={"acces_ouvrable": True},
+				  action={"service": "acces", "op": "passer"}),
+			choix("ok", "« Un instant. »", "accueil")),
+		"defense_ouverte": noeud("« Gardez le seuil. Le reste est à nous. »", choix("face", "(Faire face.)", "fin")),
+		"defense_refusee": noeud("« Pas encore. Le passage n'est pas tenu. »", choix("ok", "Revenir.", "accueil")),
+		"sans_ecaille": noeud("« L'écaille. Sans elle, le passage ne reconnaît personne. »",
+							  choix("ok", "Revenir.", "accueil")),
+		"passage_01": noeud(
+			"Vous posez l'écaille sur le seuil. Elle s'enfonce dans la pierre comme dans de l'eau. Les deux "
+			"Architectes lèvent leurs vasques, et Ana pose les deux mains à plat sur la porte. Elle ne s'ouvre "
+			"pas. Le fil de lumière court sur la fresque du chien, puis s'écarte, à peine, de quoi laisser "
+			"passer un corps. Derrière, il ne fait ni jour ni nuit.",
+			choix("regarder", "Regarder.", "passage_02")),
+		"passage_02": noeud(
+			"Une prairie d'asphodèles pâles, à perte de vue, sans une ombre. Un fleuve noir qui ne coule pas. "
+			"Au loin, sur une estrade de pierre, un trône. Personne n'y est assis, et personne ne l'a été "
+			"depuis longtemps : la poussière s'y est posée comme une neige.",
+			choix("attendre", "Attendre.", "passage_03")),
+		"passage_03": noeud(
+			"Rien ne bouge. Puis, très loin, trois aboiements, l'un après l'autre. Échidna se dresse de toute "
+			"sa hauteur. Un grand chien noir à trois têtes traverse la prairie sans se presser, comme on "
+			"rentre d'une garde trop longue. Au bord de l'interstice, il s'arrête, et se retourne vers le "
+			"trône vide. Puis il passe.",
+			choix("suite", "(Retenir votre souffle.)", "passage_04")),
+		"passage_04": noeud(
+			"Le fil se referme sans un bruit. La porte est close, le sceau intact. Cerbère pose ses trois "
+			"museaux sur les anneaux de sa mère, et Échidna ferme les yeux. Ana ne quitte pas le seuil du "
+			"regard. « Il gardait une maison abandonnée », murmure-t-elle. Puis, plus bas : « Où sont partis "
+			"les dieux ? »",
+			choix("fin", "(Ne rien répondre.)", "fin")),
+		"apres": noeud(
+			"Ana se relève, les mains encore tremblantes, et regarde les vasques : le corail redevient jaune, "
+			"lentement. « Hemi dira que la porte a respiré, et il aura raison. Aélis dira que le trône vide "
+			"est une réponse. » Elle secoue la tête. « Un trône vide n'est pas une réponse. C'est une "
+			"question qu'on a laissée là, pour nous. »",
+			choix("ok", "Revenir.", "accueil")),
+	})
+
+
+RELEVE_PORTE = (
+	"« Ce que vous avez fait, aucun héros ne l'a fait pour moi. » Elle trace des signes dans la poussière du "
+	"seuil, d'une griffe. « Le siège d'Uanna tient un relevé des seuils naturels. Je l'ai vu, du temps où les "
+	"Sages descendaient me voir. Quelques lignes y portent un mot : demeure. La porte d'ici. Saint-Pierre. "
+	"L'Hekla. Un arbre du nord. Les Sages ne vous le donneront pas. Recopiez ce que je me rappelle. Ce n'est "
+	"qu'une part. »")
+
+
+def echidna_porte():
+	pendant_ = pendant(Q_PAROLE)
+	return pnj_doc(ECHIDNA_PORTE, "Échidna", "serpent",
+		"Échidna, montée de son antre jusqu'à la porte scellée.", PORTRAITS[ECHIDNA_PORTE], vocation="mage",
+		services={"don": {"item": COPIE_RELEVE, "quantite": 1, "cout_cuivre": 0, "unique": True, "unique_porteurs": True,
+						  "noeuds": {"fait": "releve_donne", "sans_fonds": "releve_donne", "trop_charge": "releve_lourd"}}},
+		noeuds={
+		"accueil": noeud(
+			"Échidna s'est hissée hors de l'eau jusqu'au pied de la porte, et ses anneaux couvrent la moitié "
+			"de la chambre. Elle ne regarde ni vous ni les Architectes : seulement la fresque du chien.",
+			choix("montee", "« Vous êtes montée. »", "montee",
+				  condition=dict(pendant_, enigme_resolue={"id": E_PASSAGE, "attendu": False})),
+			choix("fonds", "« Ce qui remonte de l'eau ? »", "fonds",
+				  condition=dict(pendant_, enigme_resolue={"id": E_PASSAGE})),
+			choix("retrouvailles", "« Il est là. »", "retrouvailles", condition=apres(Q_PAROLE)),
+			choix("releve", "« Que puis-je faire, maintenant ? »", "releve",
+				  condition=dict(apres(Q_PAROLE), don_recu=False)),
+			choix("fin", "(Reculer.)", "fin")),
+		"montee": noeud(
+			"« Je n'avais pas approché cette porte depuis qu'ils l'ont fermée. Je l'entendais respirer, d'en "
+			"bas. » Elle ne détourne pas les yeux de la fresque. « Le chien passe par où on l'a peint. Dites-le "
+			"à votre Architecte, si elle ne le sait pas. »",
+			choix("ok", "Revenir.", "accueil")),
+		"fonds": noeud(
+			"« Les fonds ont senti la porte respirer. Ce ne sont pas mes enfants : ce sont des affamés. » Ses "
+			"anneaux se resserrent autour du seuil. « Moi, je ne quitte pas cette pierre. Tenez-les loin "
+			"d'elle. »",
+			choix("ok", "Revenir.", "accueil")),
+		"retrouvailles": noeud(
+			"Elle ne répond pas tout de suite. Cerbère dort déjà, les trois têtes sur ses anneaux, comme un "
+			"chien qui n'a pas dormi depuis des siècles. « Il gardait une maison vide. Un trône sans personne, "
+			"des fleurs sans ombres. » Elle relève la tête vers vous. « Vous l'avez vu comme moi. Où sont "
+			"partis les dieux, Anthrope ? Je ne le sais pas plus que vous. Ce que ce passage coûtera, nul ne "
+			"le sait encore. »",
+			choix("ok", "Revenir.", "accueil")),
+		"releve": noeud(RELEVE_PORTE,
+			choix("copier", "Recopier les lignes tracées dans la poussière.", action={"service": "don"}),
+			choix("ok", "Revenir.", "accueil")),
+		"releve_donne": noeud(
+			"Vous recopiez. Le reste lui échappe. « Allez voir si les autres demeures sont vides, elles aussi. "
+			"Et revenez me le dire, si vous en revenez. » Elle se laisse glisser vers l'antre, Cerbère sur ses "
+			"talons.",
+			choix("fin", "(La regarder partir.)", "fin")),
+		"releve_lourd": noeud("« Allégez-vous d'abord. »", choix("ok", "Revenir.", "accueil")),
+	})
+
+
+def aelis_porte():
+	return pnj_doc(AELIS_PORTE, "Aélis de Montfaucon", "humain",
+		"Aélis de Montfaucon, devant la porte scellée, pendant le passage.", PORTRAIT_AELIS_DIALOGUE, vocation="lettre",
+		noeuds={
+		"accueil": noeud(
+			"Aélis est assise contre la paroi, le carnet ouvert sur les genoux, et ne recopie rien. Elle "
+			"regarde les Architectes, puis Échidna, puis vous.",
+			choix("avant", "« Ils vont y arriver ? »", "avant",
+				  condition=dict(pendant(Q_PAROLE), enigme_resolue={"id": E_PASSAGE, "attendu": False})),
+			choix("tient", "« Le passage tient. »", "tient",
+				  condition=dict(pendant(Q_PAROLE), enigme_resolue={"id": E_PASSAGE})),
+			choix("trone", "« Qu'avez-vous vu ? »", "trone", condition=apres(Q_PAROLE)),
+			choix("fin", "(La laisser.)", "fin")),
+		"avant": noeud(
+			"« Ana ne l'a jamais fait. Un passage sans ouvrir la porte, c'est vouloir regarder par une serrure "
+			"sans la toucher. » Elle sourit à peine. « Je ne sais pas si c'est possible. Je veux voir. »",
+			choix("ok", "Revenir.", "accueil")),
+		"tient": noeud(
+			"« Il tient. Il tremble, mais il tient. » Elle a les doigts blancs sur son crayon. « Je n'ai jamais "
+			"rien vu d'aussi beau, ni d'aussi fragile. »",
+			choix("ok", "Revenir.", "accueil")),
+		"trone": noeud(
+			"« Un trône vide. Pas brisé, pas renversé : vide, et propre sous la poussière. On ne fuit pas en "
+			"laissant un trône en ordre. » Elle tourne le carnet vers vous : elle a dessiné le trône. « Ana dit "
+			"qu'un trône vide n'est pas une réponse. Moi, je crois qu'ils n'ont pas disparu. Ils ont déménagé, "
+			"et ils ont laissé le chien. » Elle se remet à dessiner. « Je reste un peu. Les fresques ont bougé, "
+			"autour du chien. Je veux les recopier avant qu'elles se rendorment. »",
+			choix("ok", "Revenir.", "accueil")),
+	})
+
+
+def enigme_passage():
+	return enigme(E_PASSAGE, "Le passage de Cerbère", "reseau", CHAMBRE,
+		"La fresque de la porte est un plan. Au pied, le seuil, où repose l'écaille d'Échidna. De part et "
+		"d'autre, les deux branches de corail que tiennent les Architectes. Au-dessus, le cercle des sept "
+		"sceaux, un chien à trois têtes, un fleuve. Ana a dit trois règles : le sceau tient la porte, aucun "
+		"fil ne le touche ; un seul fil, du seuil à l'autre rive ; ce qui tremble, l'écaille le tient. Une "
+		"clé ouvre un trait, une pierre l'ancre, un miroir montre ce que la porte ne montre pas.",
+		{"noeuds": [
+			{"id": "seuil", "label": "Le seuil (l'écaille)"}, {"id": "corail_gauche", "label": "Corail de gauche"},
+			{"id": "corail_droit", "label": "Corail de droite"}, {"id": "sceau", "label": "Le cercle des sept sceaux"},
+			{"id": "chien", "label": "Le chien à trois têtes"}, {"id": "fleuve", "label": "Le fleuve"},
+			{"id": "rive", "label": "L'autre rive"},
+		], "liaisons": [
+			{"id": "seuil_corail_gauche", "a": "seuil", "b": "corail_gauche"},
+			{"id": "seuil_corail_droit", "a": "seuil", "b": "corail_droit"},
+			{"id": "corail_gauche_sceau", "a": "corail_gauche", "b": "sceau"},
+			{"id": "corail_droit_sceau", "a": "corail_droit", "b": "sceau"},
+			{"id": "corail_gauche_chien", "a": "corail_gauche", "b": "chien"},
+			{"id": "sceau_fleuve", "a": "sceau", "b": "fleuve"},
+		]},
+		# Le chien passe par où on l'a peint : seule route vers la rive qui ne touche pas le sceau.
+		{"liaisons_cachees": [{"id": "chien_rive", "a": "chien", "b": "rive"},
+							  {"id": "fleuve_rive", "a": "fleuve", "b": "rive"}],
+		 "actives": ["seuil_corail_gauche", "corail_gauche_chien", "chien_rive"], "ancrees": ["chien_rive"]},
+		"Le fil de lumière court du seuil au corail, du corail au chien, et du chien vers rien du tout, un "
+		"rien qui tremble puis se tient. La porte ne bouge pas. Le sceau ne bouge pas. Mais la fresque du "
+		"chien s'est entrouverte, d'un doigt. Et dans l'eau de l'antre, en bas, quelque chose a senti la "
+		"porte respirer.",
+		"Les traits s'éteignent sur la pierre. Ana rattrape le fil d'un geste, sans un mot : rien ne s'est ouvert.",
+		[compagnon("mage", "ouverture", "Le corail porte le mana, l'écaille le reconnaît. Ce qu'il faut, c'est un chemin qui ne frôle pas le sceau."),
+		 compagnon("lettre", "revele:chien", "Sur les vieilles portes, la figure peinte est souvent le chemin. On la peignait là où l'on passait."),
+		 compagnon("forestier", "echec", "Deux fils, ça fait un courant d'air. Elle a dit un seul."),
+		 compagnon("voleur", "revele:fleuve", "Par le fleuve, il faudrait passer par le sceau. C'est justement ce qu'on ne touche pas.")],
+		conditions=[EN_COURS_PAROLE])
+
+
+def salle_porte():
+	return salle(COMBAT_PORTE, "Devant la porte scellée", ["sous-terrain", "donjon", "couvert", "humide", "eau"],
+				 {"gardien": ANA_PORTE, "cycle": 1, "refus": "Le passage n'est pas tenu.",
+				  "conditions": [{"enigme_resolue": {"id": E_PASSAGE}}, EN_COURS_PAROLE,
+								 {"combat_gagne": {"lieu": COMBAT_PORTE, "attendu": False}}]})
+
+
+def donjon_porte():
+	# Mesuré sur les salles voisines : Naga ≈ rang B, murène ≈ C ; à grade 4-5, défi de groupe de rang A.
+	return donjon(D_PORTE, "Devant la porte scellée",
+				  "La chambre du sceau de Mu, pendant que les Architectes tiennent le passage de Cerbère.",
+				  CHAMBRE, COMBAT_PORTE, {E_NAGA: 2, E_MURENE: 1}, 4, 5, musique=MUSIQUE_COMBAT_PORTE)
+
+
+def _ajouter_conditions(entree, clauses):
+	entree["conditions"] = [c for c in entree.get("conditions") or [] if c not in clauses] + list(clauses)
+
+
+def _presence(doc, pid, nom, description, conditions, portrait=None, reste_la_visite=False):
+	"""Pose (ou remplace) l'entrée de présence `pid` d'un lieu RELU. `reste_la_visite` : tirée à
+	l'entrée, elle reste jusqu'au départ même si sa condition cesse (`utils/pnj.CLE_RESTE_LA_VISITE`)."""
+	e = present(pid, nom, description, conditions)
+	if portrait:
+		e["portrait"] = portrait
+	if reste_la_visite:
+		e["reste_la_visite"] = True
+	doc["pnj"] = [x for x in doc.get("pnj") or [] if x.get("character") != pid] + [e]
+
+
+def _fin_echidna(doc):
+	doc["services"]["transport"]["offre"] = offre_parole()
+	n = doc["dialogue"]["noeuds"]
+	n["parole_accepte"]["texte"] = TEXTE_PAROLE_ACCEPTE
+	n["parole_en_cours"]["texte"] = TEXTE_PAROLE_EN_COURS
+
+
+def _fin_ana(doc):
+	"""L'écaille ne se remet plus à l'Institut : Ana demande qu'on l'escorte jusqu'à la porte."""
+	n = doc["dialogue"]["noeuds"]
+	n["accueil"]["choix"] = [c for c in n["accueil"]["choix"] if c.get("id") != "ecaille"]
+	for k in ("ecaille_livree", "ecaille_absente"):
+		n.pop(k, None)
+	services = doc.setdefault("services", {})
+	services.pop("transport", None)
+	services["escorte"] = {"offre": offre_escorte_ana(), "noeuds": {"accepte": "porte_accepte"}}
+	ajouter_choix(doc, "accueil", [choix("ecaille_porte", "« Échidna m'a confié une écaille. »", "porte_01",
+										 condition=dict(pendant(Q_PAROLE), escorte_offerte=True))])
+	n["porte_01"] = noeud(
+		"Ana ne regarde pas l'écaille : elle regarde sa vasque. Le corail n'y est plus jaune. Il a viré au "
+		"bleu nuit, veiné d'or. « Cette nuit, d'un coup. J'ai compris qu'elle avait parlé, et à qui. » Elle "
+		"pose la main sur le bord de la vasque. « Elle veut son fils. Un passage étroit, bref, sans rouvrir "
+		"la porte. Ici, on ne peut rien tenir : il faut être devant la porte. »",
+		choix("porte_02", "« Alors venez. »", "porte_02"))
+	n["porte_02"] = noeud(
+		"« Je ne suis jamais descendue dans le réseau ancien. Aélis, oui. Moi, je dessine des passages, je ne "
+		"marche pas dedans. » Elle soulève la vasque, avec précaution. « Deux des nôtres prendront le chemin "
+		"des techniciens avec les autres vasques. Moi, je viens avec vous. Ramenez-moi entière devant "
+		"cette porte, et je vous montrerai ce qu'une Architecte de Mu sait faire. »",
+		choix("escorter", "« Je vous emmène. »", action={"service": "escorte", "op": "accepter"}),
+		choix("plus_tard", "« Pas encore. »", "accueil"))
+	n["porte_accepte"] = noeud(
+		"« Aux ouvrages de Rangi, d'abord. » Elle cale la vasque contre sa hanche. « Et ne marchez pas trop "
+		"vite : le corail n'aime pas qu'on le secoue. Moi non plus. »",
+		choix("route", "(Partir.)", "fin"))
+
+
+def _fin_institut(doc):
+	for e in doc.get("pnj") or []:
+		if e.get("character") == ANA:
+			_ajouter_conditions(e, ANA_A_L_INSTITUT)
+
+
+def _fin_hemi(doc):
+	ajouter_choix(doc, "accueil", [choix("porte_respire", "« Il s'est passé quelque chose sous la cité. »",
+										 "porte_respire", condition=apres(Q_PAROLE))])
+	doc["dialogue"]["noeuds"]["porte_respire"] = noeud(
+		"La main d'Hemi ne quitte pas la roue de pierre. « Je sais. Cette nuit, la roue a tourné d'un cran, toute "
+		"seule, puis elle est revenue. » Il vous regarde enfin vraiment. « On me dit que la porte est restée "
+		"close. Une porte qui respire n'est pas close. Il faudra la sceller deux fois. » Un temps. « Ana et "
+		"l'architecte de Lutecia ne me laisseront pas faire. Pas encore. »",
+		choix("ok", "Revenir.", "accueil"))
+
+
+def _fin_aelis_mu(doc):
+	ajouter_choix(doc, "accueil", [choix("fresques_chien", "« Les fresques du chien ? »", "fresques_chien",
+										 condition=apres(Q_PAROLE))])
+	doc["dialogue"]["noeuds"]["fresques_chien"] = noeud(
+		"« Recopiées. » Elle pose deux dessins côte à côte : la même porte, deux fois. Sur le second, le chien "
+		"n'est plus sur la fresque. « Je ne sais pas si c'est la pierre qui a changé, ou si nous avions mal "
+		"regardé avant. Ana penche pour la pierre. Moi, je ne penche pas encore. »",
+		choix("accueil", "Revenir.", "accueil"))
+
+
+def _fin_antre(doc):
+	doc["musique"], doc["musique_volume"] = MUSIQUE_ANTRE, 0.45
+	for e in doc.get("pnj") or []:
+		if e.get("character") == ECHIDNA:
+			_ajouter_conditions(e, [transport_actif(CHAMBRE, attendu=False)])
+
+
+def _fin_combat_antre(doc):
+	conds = doc["acces"]["conditions"]
+	ancienne = {"quete_active": {"types": ["transport"], "cible": INSTITUT, "attendu": False}}
+	doc["acces"]["conditions"] = [c for c in conds if c != ancienne]
+	_ajouter_conditions(doc["acces"], [transport_actif(CHAMBRE, attendu=False)])
+
+
+def _fin_chambre(doc):
+	doc["musique"], doc["musique_volume"] = MUSIQUE_CHAMBRE, 0.4
+	_presence(doc, ANA_PORTE, "Ana Hereheretue", "Ana, agenouillée au pied de la porte, entre deux Architectes.",
+			  [EN_COURS_PAROLE, ANA_ESCORTEE], reste_la_visite=True)
+	_presence(doc, ECHIDNA_PORTE, "Échidna", "Échidna, ses anneaux enroulés devant la porte scellée.",
+			  [EN_COURS_PAROLE], reste_la_visite=True)
+	_presence(doc, AELIS_PORTE, "Aélis", "Aélis, assise contre la paroi, le carnet ouvert.",
+			  [EN_COURS_PAROLE], portrait=PORTRAIT_AELIS_DIALOGUE, reste_la_visite=True)
+
+
+def _absent_pendant(pid):
+	def f(doc):
+		for e in doc.get("pnj") or []:
+			if e.get("character") == pid:
+				_ajouter_conditions(e, [transport_actif(CHAMBRE, attendu=False)])
+	return f
+
+
+# Docs RELUS que la fin retouche (idempotent : rejouée sur un doc déjà retouché, elle ne change rien).
+FIN_PAROLE_RETOUCHES = {
+	ECHIDNA: _fin_echidna, ANA: _fin_ana, TEMPLIER: _fin_hemi, AELIS_MU: _fin_aelis_mu,
+	ANTRE: _fin_antre, COMBAT_ANTRE: _fin_combat_antre, CHAMBRE: _fin_chambre,
+	INSTITUT: _fin_institut, AUBERGE: _absent_pendant(AELIS_MU),
+}
+
+
+def fin_parole_neufs():
+	return [ana_escorte(), ana_porte(), echidna_porte(), aelis_porte(), enigme_passage(), salle_porte(),
+			donjon_porte()]
+
+
+def fin_de_la_parole(docs):
+	"""Applique la fin devant la porte à une liste de docs (sortie du générateur OU docs relus du dump) :
+	retouches en place sur des copies, docs neufs remplacés ou ajoutés."""
+	neufs = {d["_id"]: d for d in fin_parole_neufs()}
+	sortie = []
+	for d in docs:
+		if d["_id"] in neufs:
+			continue
+		if d["_id"] in FIN_PAROLE_RETOUCHES:
+			d = sans_rev(d)
+			FIN_PAROLE_RETOUCHES[d["_id"]](d)
+		sortie.append(d)
+	return sortie + list(neufs.values())
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1999,7 +2452,7 @@ def generer(par_id, rangs_fn=None):
 	neufs = (lieux_ville() + objets() + quete_eaux(par_id) + quete_service(par_id) + quete_confiance()
 			 + quete_descente() + quete_echidna(par_id) + affaire_chant() + affaire_marchand() + affaire_enfants()
 			 + affaire_poissons() + affaire_cartographes() + affaire_gardien() + affaire_nom())
-	return M.docs_monstres(par_id, rangs_fn) + relus + neufs
+	return fin_de_la_parole(M.docs_monstres(par_id, rangs_fn) + relus + neufs)
 
 
 def main(argv):

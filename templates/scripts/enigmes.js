@@ -111,6 +111,32 @@ function _eniPlacement(vue, b) {
 	return lignes + `<button type="button" class="eni-btn eni-essayer" data-eni-essayer="1">Essayer</button>`;
 }
 
+// Place des libellés de la carte de liaisons (pur) : [{x, y, ancre}] dans l'ordre des nœuds.
+// Ancré du côté du nœud : centré, un long libellé à gauche ou à droite déborde du viewBox et y est
+// rogné (« ogement du cristal ») ; à gauche il part du nœud vers le centre, à droite il y finit.
+// Moitié haute : au-dessus du nœud ; moitié basse : dessous. Deux libellés qui se chevauchent (largeur
+// ESTIMÉE, police de 11 px) : le second s'écarte d'une ligne, vers l'extérieur — avec 7 nœuds, les deux
+// du bas, à 95 px l'un de l'autre, se couvraient (« Le cercle des sept sceaux » / « Le chien à trois têtes »).
+const ENI_CHAR_PX = 6.2, ENI_LIGNE_PX = 13;
+function _eniLibelles(noeuds, pos) {
+	const places = [];
+	return noeuds.map(x => {
+		const [cx, cy] = pos[x.id];
+		const w = String(x.label || x.id).length * ENI_CHAR_PX;
+		const dessous = cy > 130;
+		// Dessous : centré sous SON nœud (deux libellés empilés restent lisibles), ramené dans le cadre.
+		const [tx, ancre] = dessous
+			? (cx - w / 2 < 2 ? [2, 'start'] : cx + w / 2 > 298 ? [298, 'end'] : [cx, 'middle'])
+			: cx < 110 ? [cx - 9, 'start'] : cx > 190 ? [cx + 9, 'end'] : [cx, 'middle'];
+		const x0 = ancre === 'start' ? tx : ancre === 'end' ? tx - w : tx - w / 2;
+		const touche = y => places.some(p => p.x0 < x0 + w && x0 < p.x0 + p.w && Math.abs(p.y - y) < ENI_LIGNE_PX);
+		let y = dessous ? cy + 23 : cy - 14;
+		while (touche(y)) y += dessous ? ENI_LIGNE_PX : -ENI_LIGNE_PX;
+		places.push({ x0, w, y });
+		return { x: tx, y, ancre };
+	});
+}
+
 // Carte de liaisons : nœuds sur un cercle, liaisons en traits (SVG). Clé = ouvrir une liaison,
 // pierre = l'ancrer, miroir = révéler les liens cachés d'un lieu.
 function _eniReseau(vue, b, outil) {
@@ -128,21 +154,22 @@ function _eniReseau(vue, b, outil) {
 			l.revelee ? 'eni-revele' : ''].filter(Boolean).join(' ');
 		return `<line class="${cls}" data-eni-lien="${_eniEsc(l.id)}" x1="${pos[l.a][0]}" y1="${pos[l.a][1]}" x2="${pos[l.b][0]}" y2="${pos[l.b][1]}"/>`;
 	}).join('');
-	// Libellé ancré du côté du nœud : centré, un long libellé à gauche ou à droite déborde du viewBox
-	// et y est rogné (« ogement du cristal »). À gauche, il part du nœud vers le centre ; à droite, il y finit.
-	const points = noeuds.map(x => {
+	const libelles = _eniLibelles(noeuds, pos);
+	const points = noeuds.map((x, i) => {
 		const [cx, cy] = pos[x.id];
-		const [tx, ancre] = cx < 110 ? [cx - 9, 'start'] : cx > 190 ? [cx + 9, 'end'] : [cx, 'middle'];
+		const l = libelles[i];
 		return `<g class="eni-noeud" data-eni-noeud="${_eniEsc(x.id)}"><circle cx="${cx}" cy="${cy}" r="9"/>`
-			+ `<text x="${tx}" y="${cy - 14}" text-anchor="${ancre}">${_eniEsc(x.label || x.id)}</text></g>`;
+			+ `<text x="${l.x}" y="${l.y}" text-anchor="${l.ancre}">${_eniEsc(x.label || x.id)}</text></g>`;
 	}).join('');
+	const haut = Math.min(0, ...libelles.map(l => l.y - 12));
+	const bas = Math.max(260, ...libelles.map(l => l.y + 6));
 	const outils = [['cle', '🗝️ Clé'], ['pierre', '🪨 Pierre'], ['miroir', '🪞 Miroir']].map(([k, l]) =>
 		`<button type="button" class="eni-btn${outil === k ? ' eni-choisi' : ''}" data-eni-outil="${k}">${l}</button>`).join('');
 	const liste = (el.liaisons || []).map(l =>
 		`<button type="button" class="eni-btn${actives.includes(l.id) ? ' eni-choisi' : ''}" data-eni-lien="${_eniEsc(l.id)}">`
 		+ `${ancrees.includes(l.id) ? '🪨 ' : ''}${_eniEsc(_eniLabel(noeuds, l.a))} — ${_eniEsc(_eniLabel(noeuds, l.b))}</button>`).join('');
 	return `<div class="eni-grille">${outils}</div>`
-		+ `<svg class="eni-carte" viewBox="0 0 300 260" role="img" aria-label="Carte des liaisons">${traits}${points}</svg>`
+		+ `<svg class="eni-carte" viewBox="0 ${haut} 300 ${bas - haut}" role="img" aria-label="Carte des liaisons">${traits}${points}</svg>`
 		+ `<div class="eni-grille">${liste}</div>`
 		+ `<button type="button" class="eni-btn eni-essayer" data-eni-essayer="1">Essayer</button>`;
 }

@@ -56,9 +56,9 @@ CARTES = {
 	"roumanie.png": ("Roumanie", "pays"),
 	"world.webp": ("Monde", "monde"),
 	# Europe jusqu'à l'Oural (découpage du 02/11/2026, docs/prompts_cartes_europe_afrique.md).
+	# Germanie du Sud écartée : ses voisines en jeu couvrent déjà toute sa terre (gen_europe_orientale).
 	"scandinavie_meridionale.jpg": ("Scandinavie méridionale", "region"),
 	"laponie.jpg": ("Laponie", "region"),
-	"germanie_du_sud.jpg": ("Germanie du Sud", "region"),
 	"baltique_orientale.jpg": ("Baltique orientale", "region"),
 	"pologne_ruthenie.jpg": ("Pologne et Ruthénie", "region"),
 	"balkans.jpg": ("Balkans", "region"),
