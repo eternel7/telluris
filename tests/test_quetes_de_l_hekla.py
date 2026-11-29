@@ -12,7 +12,7 @@ import re
 
 import pytest
 
-from utils import acces, combat_arrivee, lint_dialogues, pnj, portails
+from utils import acces, combat_arrivee, lieux, lint_dialogues, pnj, portails
 from tests.vue_generee import VueGeneree
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -216,6 +216,25 @@ def test_un_gardien_vaincu_ne_revient_pas(cle):
 
 
 @pytest.mark.parametrize("cle", list(G.GARDIENS))
+def test_la_salle_et_son_espace_partagent_la_grille(cle):
+	"""Même image ⇒ même grille : une retouche d'éditeur faite d'un seul côté passe à l'autre (Auteur, 29/11)."""
+	sid, eid, *_ = G.GARDIENS[cle]
+	assert DOCS[sid]["cells"] == DOCS[eid]["cells"]
+	assert (DOCS[sid].get("nav") or {}) == (DOCS[eid].get("nav") or {})
+
+
+def test_une_retouche_d_un_seul_cote_passe_a_l_autre():
+	sid, eid, *_ = G.GARDIENS["minos"]
+	releve = G.ESPACES[eid][1]()
+	retouche = [[0] * len(r) for r in releve]
+	retouche[0][0] = 1
+	docs = [{"_id": sid, "type": "lieu", "cells": [r[:] for r in releve]},
+			{"_id": eid, "type": "lieu", "cells": retouche, "nav": {"0,0": 8}}]
+	G.aligner_salles_sur_espaces(docs)
+	assert docs[0]["cells"] == retouche and docs[0]["nav"] == {"0,0": 8}
+
+
+@pytest.mark.parametrize("cle", list(G.GARDIENS))
 def test_chaque_gardien_ouvre_sa_salle(cle):
 	sid, eid, pid, compo, *_ = G.GARDIENS[cle]
 	assert DOCS[pid]["services"]["acces"]["lieu"] == sid
@@ -289,12 +308,16 @@ def test_toutes_les_images_sont_presentes():
 def test_la_grille_d_un_espace_est_d_un_seul_tenant(eid):
 	cells = DOCS[eid]["cells"]
 	assert len(cells) == G.H_CARTE and all(len(r) == G.L_CARTE for r in cells)
+	# La règle de marche (scripts/deplacement.js) : huit directions, seul le `nav` ferme un pas — les
+	# grilles retouchées dans l'éditeur (base) relient parfois deux corniches par une diagonale.
+	nav = DOCS[eid].get("nav") or {}
 	sol = {(x, y) for y, r in enumerate(cells) for x, v in enumerate(r) if v}
 	vus, pile = {min(sol)}, [min(sol)]
 	while pile:
 		x, y = pile.pop()
-		for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-			if q in sol and q not in vus:
+		for dx, dy in lieux.MOVE_OFFSETS:
+			q = (x + dx, y + dy)
+			if q in sol and q not in vus and lieux.nav_allows(nav, x, y, dx, dy):
 				vus.add(q)
 				pile.append(q)
 	assert vus == sol

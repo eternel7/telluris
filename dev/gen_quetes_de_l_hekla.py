@@ -1422,7 +1422,7 @@ def controler_portes(docs, par_id):
 			if cells and tuple(n["pos"]) != (0, 0) and not _praticable(cells, n["pos"]):
 				fautes.append(f"{d['_id']} : {n['lieu']} {n['pos']} n'est pas praticable")
 	for cle, (_s, eid, _p, *_r, cases) in GARDIENS.items():
-		cells = ESPACES[eid][1]()
+		cells = (tous.get(eid) or {}).get("cells") or ESPACES[eid][1]()
 		mortes = [c for c in cases if not _praticable(cells, c)]
 		if len(mortes) == len(cases):
 			fautes.append(f"gardien {cle} : aucune de ses cases n'est praticable sur {eid}")
@@ -1442,7 +1442,41 @@ def generer(par_id, rangs_fn=None):
 								 lucifer()]
 			 + les_gardiens() + les_detenus() + les_lieux_de_l_enfer() + les_salles_et_donjons() + liens_de_l_enfer()
 			 + objets())
-	return M.docs_monstres(par_id, rangs_fn) + relus + neufs
+	return M.docs_monstres(par_id, rangs_fn) + relus + garder_grilles_de_la_base(neufs, par_id)
+
+
+def garder_grilles_de_la_base(docs, par_id):
+	"""Une grille déjà en base fait foi : relevée à l'œil ici, elle se retouche dans l'éditeur (29/11 : corniches,
+	fosse de poix, salle de Malacoda). Sans cela, rejouer le générateur effacerait ces retouches."""
+	for d in docs:
+		base = par_id.get(d["_id"])
+		if d.get("type") == "lieu" and base and base.get("cells"):
+			for cle in ("cells", "nav"):
+				if cle in base:
+					d[cle] = base[cle]
+	return aligner_salles_sur_espaces(docs)
+
+
+def aligner_salles_sur_espaces(docs):
+	"""Même carte ⇒ même grille : la salle gardée et l'espace où l'on marche montrent la même image. Une
+	retouche faite d'un seul côté (celui qui s'écarte de la grille relevée ici) passe à l'autre (Auteur, 29/11 :
+	Minos, Malacoda). Retouchés tous deux, et autrement : faute, à trancher dans l'éditeur."""
+	par = {d["_id"]: d for d in docs}
+	for cle, (sid, eid, *_r) in GARDIENS.items():
+		salle_, espace_ = par.get(sid), par.get(eid)
+		if not salle_ or not espace_ or salle_["cells"] == espace_["cells"]:
+			continue
+		releve = ESPACES[eid][1]()
+		if salle_["cells"] == releve:
+			source, cible = espace_, salle_
+		elif espace_["cells"] == releve:
+			source, cible = salle_, espace_
+		else:
+			sys.exit(f"ERREUR : {sid} et {eid} retouchés tous deux, différemment — à aligner dans l'éditeur")
+		cible["cells"] = source["cells"]
+		if source.get("nav") or "nav" in cible:
+			cible["nav"] = source.get("nav") or {}
+	return docs
 
 
 def main(argv):
