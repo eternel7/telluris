@@ -2735,6 +2735,22 @@ canvas.addEventListener('mousemove', e => {
 	paintEtTest(e);
 });
 canvas.addEventListener('mouseup',		() => { isPainting = false; });
+// Double-clic sur un point du mode Lieux : ouvre le 🧾 JSON du lieu qui s'y trouve (le premier
+// clic a déjà sélectionné la case et filtré la liste). Aucune visée ni outil armé : le clic
+// leur appartient. Plusieurs connexions sur la case : la première, les autres dans la liste.
+canvas.addEventListener('dblclick', e => {
+	if (editMode !== 'lieux' || !grid.length || modeDeplacement || e.shiftKey) return;
+	if (lieuxRepos || cxVisee || ptVisee || nlpVisee !== null || voiesVisee || entreesVisee !== null) return;
+	const c = cellAt(e);
+	if (!c) return;
+	const conns = lieuxConnections.filter(conn => (conn.nodes || []).some(n =>
+		n.lieu === currentLocId && n.pos && n.pos[0] === c.cx && n.pos[1] === c.cy));
+	if (!conns.length) return;
+	const conn = conns[0];
+	const destId = _connInterne(conn) ? conn.nodes[0].lieu : ((_connDest(conn, currentLocId) || {}).lieu || '');
+	ouvrirSousLieuJson(conn._id, destId);
+	if (conns.length > 1) setStatus(`[${c.cx}, ${c.cy}] : ${conns.length} connexions — JSON de la première, les autres dans la liste.`);
+});
 canvas.addEventListener('mouseleave', () => { isPainting = false; hoverCell = null; if (grid.length) renderGrid(); });
 
 // Touch support

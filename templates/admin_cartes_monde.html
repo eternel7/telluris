@@ -286,7 +286,38 @@
 		const defsMasques = document.getElementById('masques');
 		const selectSource = document.getElementById('source');
 		const optMasque = document.getElementById('opt-masque');
-		let vue = { ...VUE_INITIALE };
+
+		// Configuration retenue dans le navigateur (localStorage) : transparences, placement,
+		// options, cartes masquées, vue. Relue AVANT le premier dessin ; une valeur absente ou
+		// invalide garde le défaut du markup. Le tri A↓Z a ses propres clés (par groupe).
+		const CLE_CONFIG = 'telluris.cartes_monde.config';
+		const OPTIONS = ['opt-fonds', 'opt-masque', 'opt-aplats', 'opt-cadres', 'opt-etiquettes', 'opt-graticule'];
+		const config = (() => {
+			try { return JSON.parse(localStorage.getItem(CLE_CONFIG)) || {}; } catch (e) { return {}; }
+		})();
+		function sauverConfig() {
+			try { localStorage.setItem(CLE_CONFIG, JSON.stringify(config)); } catch (e) {}
+		}
+		let minuterieVue = null;
+		function sauverVuePlusTard() {
+			clearTimeout(minuterieVue);
+			minuterieVue = setTimeout(() => { config.vue = { ...vue }; sauverConfig(); }, 300);
+		}
+		for (const id of ['opacite-cartes', 'opacite-fonds']) {
+			const v = Number((config.opacites || {})[id]);
+			if (v >= 0.1 && v <= 1) {
+				document.getElementById(id).value = v;
+				document.getElementById(id + '-val').textContent = String(v).replace('.', ',');
+			}
+		}
+		if (['reperes', 'cadre'].includes(config.source)) selectSource.value = config.source;
+		for (const id of OPTIONS) {
+			if (typeof (config.options || {})[id] === 'boolean') document.getElementById(id).checked = config.options[id];
+		}
+		const vueRetenue = config.vue;
+		let vue = (vueRetenue && ['x', 'y', 'w', 'h'].every(k => Number.isFinite(vueRetenue[k])) && vueRetenue.w > 0 && vueRetenue.h > 0)
+			? { x: vueRetenue.x, y: vueRetenue.y, w: vueRetenue.w, h: vueRetenue.h }
+			: { ...VUE_INITIALE };
 		let numeroMasque = 0;
 		let focusCourant = null;
 
@@ -480,6 +511,8 @@
 			opacite.addEventListener('input', () => {
 				document.getElementById(idOpacite + '-val').textContent = format(opacite.value);
 				calque.dessiner();
+				config.opacites = { ...(config.opacites || {}), [idOpacite]: Number(opacite.value) };
+				sauverConfig();
 			});
 			return calque;
 		}
@@ -513,6 +546,8 @@
 				}
 				return n;
 			});
+			config.masquees = calques.flatMap(calque => calque.items.filter(i => !i.coche.checked).map(i => i.c ? i.c.id : i.cInitial.id));
+			sauverConfig();
 			document.getElementById('compte').textContent =
 				`${compte[1]} / ${CARTES.length} cartes · ${compte[0]} / ${FONDS.length} fonds`;
 		}
@@ -520,6 +555,7 @@
 		function appliquerVue() {
 			svg.setAttribute('viewBox', `${vue.x} ${vue.y} ${vue.w} ${vue.h}`);
 			svg.style.setProperty('font-size', (vue.w / 110) + 'px');
+			sauverVuePlusTard();
 		}
 
 		function cocher(items, etat) {
@@ -567,8 +603,19 @@
 				cocher(calque.items, !calque.items.every(({ coche }) => coche.checked)));
 		});
 
-		selectSource.addEventListener('change', () => calques.forEach(c => c.dessiner()));
+		selectSource.addEventListener('change', () => {
+			calques.forEach(c => c.dessiner());
+			config.source = selectSource.value;
+			sauverConfig();
+		});
 		optMasque.addEventListener('change', () => calques.forEach(c => c.dessiner()));
+		for (const id of OPTIONS) {
+			const caseOpt = document.getElementById(id);
+			caseOpt.addEventListener('change', () => {
+				config.options = { ...(config.options || {}), [id]: caseOpt.checked };
+				sauverConfig();
+			});
+		}
 		const bascules = { 'opt-aplats': ['mode-aplats', true], 'opt-cadres': ['sans-cadres', false],
 			'opt-etiquettes': ['sans-etiquettes', false], 'opt-graticule': ['sans-graticule', false],
 			'opt-fonds': ['sans-fonds', false] };
@@ -808,6 +855,9 @@
 			}
 		});
 
+		// Cartes masquées retenues (par `id`) : une carte disparue depuis est ignorée.
+		const masquees = new Set(Array.isArray(config.masquees) ? config.masquees : []);
+		calques.forEach(calque => calque.items.forEach(i => { if (i.c && masquees.has(i.c.id)) i.coche.checked = false; }));
 		calques.forEach(c => c.dessiner());
 		appliquerVue();
 		majVisibilite();

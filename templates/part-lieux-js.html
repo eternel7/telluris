@@ -106,7 +106,7 @@ function lieuxLigneHtml(conn, ici, opts) {
 		const [a, b] = conn.nodes;
 		const p = n => Array.isArray(n.pos) ? `[${n.pos[0]},${n.pos[1]}]` : '—';
 		const sens = (de, vers) => `${p(de)} ➔ « ${_escHtml(vers.label || 'sans label')} » ${p(vers)}`;
-		return `<div class="lieux-ligne" style="border:1px solid var(--border);border-radius:4px;padding:6px;margin-bottom:6px;">
+		return `<div class="lieux-ligne" style="border:1px solid var(--border);border-radius:4px;padding:6px;margin-bottom:6px;" ondblclick="_ligneDblclick(event,'${conn._id}','${a.lieu}')" title="Double-clic : 🧾 JSON">
 		<div><b>🔀 Connexion interne</b></div>
 		${o.link ? `<div style="color:#888;">🔗 ${_escHtml(conn._id)}</div>` : ''}
 		<div style="color:#888;">${sens(a, b)}<br>${sens(b, a)}</div>
@@ -142,7 +142,7 @@ function lieuxLigneHtml(conn, ici, opts) {
 	const pastille = `<span title="${_escHtml((LIEUX_PNJ_ETATS.find(e => e.cle === etat) || {}).label || '')}"`
 		+ ` style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;`
 		+ `background:${LIEUX_PNJ_COULEURS[etat]};border:1px solid rgba(255,255,255,0.5);"></span>`;
-	return `<div class="lieux-ligne" style="border:1px solid var(--border);border-radius:4px;padding:6px;margin-bottom:6px;">
+	return `<div class="lieux-ligne" style="border:1px solid var(--border);border-radius:4px;padding:6px;margin-bottom:6px;" ondblclick="_ligneDblclick(event,'${conn._id}','${destId}')" title="Double-clic : 🧾 JSON">
 		<div>${pastille}<b>➔ ${_escHtml(label)}</b></div>
 		${o.link ? `<div style="color:#888;">🔗 ${_escHtml(conn._id)}</div>` : ''}
 		<div style="color:#888;">${_escHtml(type)}${statut ? ' · ' + _escHtml(statut) : ''} — ici ${pos} → là-bas ${posLa}</div>
@@ -267,6 +267,19 @@ async function toggleSousLieuJson(connId, destId, opts) {
 	lieuxJsonHorsListe = horsListe;
 	LIEUX_HOTE.rendreListe();   // le bouton de la ligne passe à « ✕ Fermer »
 	renderLieuJsonOverlay();
+}
+
+// OUVRE le 🧾 JSON (double-clic sur une ligne ou un point de la carte) — sans le refermer s'il
+// l'est déjà : un double-clic ne doit jamais faire disparaître ce qu'on vient de demander.
+function ouvrirSousLieuJson(connId, destId) {
+	if (lieuxJsonOuvert === connId) return;
+	toggleSousLieuJson(connId, destId);
+}
+
+// Double-clic sur une ligne de la liste : hors de ses boutons (dont le 🧾, qui bascule déjà).
+function _ligneDblclick(evt, connId, destId) {
+	if (evt.target.closest('button, a, input, textarea, select')) return;
+	ouvrirSousLieuJson(connId, destId);
 }
 
 // Fermer = abandonner les modifications non enregistrées, comme le ✕ d'admin_table.
