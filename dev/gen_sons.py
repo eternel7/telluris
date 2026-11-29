@@ -18,6 +18,12 @@
 #   3. PIÈGES — `animation:piege_declenche` passe de `foom_0.wav` au déclic de piège.
 #   4. DONJONS — `musique` (+ `musique_volume`) sur le puits de Chartres (Minotaure) et les
 #      catacombes de Lutécia : jouée en boucle par la page de combat (`donjon.musique_du_donjon`).
+#   5. CAPACITÉS — un sort ou une compétence ACTIVE lié(e) à une feuille SANS son (ni nappe de
+#      zone sonore) restait muet : la feuille reçoit un son (`SONS_FEUILLES`, même choix que le
+#      thème `capa_*` de `gen_animations_capacites.py` qui copie cette feuille). ⚠️ Table
+#      EXHAUSTIVE : le script échoue sur une capacité muette dont la feuille n'y figure pas.
+#      Une feuille déjà sonore n'est jamais touchée ; un `capa_impact_*` muet d'un cône l'est
+#      exprès (le son appartient à la nappe) et n'est donc jamais vu ici.
 #
 # ⚠️ `rules:world_variables` part ENTIER (PUT complet de `admin_import_bulk`) depuis le dump :
 # un réglage fait dans /admin APRÈS l'export serait écrasé. Relancer sur un dump FRAIS.
@@ -155,6 +161,23 @@ MUSIQUES = {
 }
 
 
+# ── 5. Capacités ─────────────────────────────────────────────────────────────────
+# feuille → (son, volume) ; volumes repris des thèmes `capa_*` de même feuille.
+SONS_FEUILLES = {
+	"animation:0_a": ("power_up_sound_v3.ogg", 0.8),                     # Anathème (malédiction)
+	"animation:19_freezing_spritesheet_a": ("17.mp3", 0.8),              # Armure de givre
+	"animation:8_protectioncircle_spritesheet_a": ("power_up_sound_v2.ogg", 0.8),  # boucliers
+	"animation:17_implode002green_a": ("power_up_sound_v2.ogg", 0.8),    # soins de sève
+	"animation:heal_a": ("power_up_sound_v1.ogg", 0.8),                  # Soin mineur
+	"animation:2_a": ("sword sound.wav", 0.9),                           # Coup de fureur, Sentence
+}
+
+
+def _capacite_active(doc: dict) -> bool:
+	return doc.get("type") == "sort" or (doc.get("type") == "competence"
+										  and doc.get("mode") != "passive")
+
+
 def _dump_le_plus_recent() -> str:
 	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
 	if not dumps:
@@ -248,6 +271,26 @@ def generer(docs: list) -> list:
 		d["musique"] = fichier
 		d["musique_volume"] = volume
 		sortie.append(_sans_rev(d))
+
+	# 5. Capacités : feuille liée sans son, et pas de nappe de zone sonore pour la couvrir
+	def sonore(aid):
+		return bool(str((base.get(aid) or {}).get("son") or "").strip())
+
+	muettes = {}
+	for d in sorted((d for d in base.values() if _capacite_active(d)), key=lambda d: d["_id"]):
+		aid = str(d.get("animation") or "").strip()
+		zid = str(d.get("animation_zone") or "").strip()
+		if not aid or aid not in base or sonore(aid) or (zid and sonore(zid)):
+			continue
+		muettes.setdefault(aid, []).append(d["_id"])
+	inconnues = {a: c for a, c in muettes.items() if a not in SONS_FEUILLES}
+	if inconnues:
+		raise SystemExit(f"ERREUR : feuilles muettes hors de SONS_FEUILLES : {inconnues}")
+	for aid in sorted(muettes):
+		fichier, volume = SONS_FEUILLES[aid]
+		a = json.loads(json.dumps(base[aid]))
+		a.update({"son": fichier, "son_debut_ms": 0, "son_fin_ms": 0, "son_volume": volume})
+		sortie.append(_sans_rev(a))
 	return sortie
 
 
