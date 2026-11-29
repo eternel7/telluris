@@ -3,7 +3,7 @@ import os
 from fastapi import APIRouter, Request
 from fastapi.responses import RedirectResponse
 from db.config import get_doc, save_doc
-from utils.auth import ouvrir_session
+from utils.auth import ouvrir_session, revoquer_sessions
 from utils.oauth_config import oauth, ENABLED_PROVIDERS, generate_apple_client_secret
 
 router = APIRouter()
@@ -23,6 +23,14 @@ def upsert_user(provider: str, sub: str, email: str | None, email_verified: bool
         if user_doc:
             user_id = user_doc["_id"]
             identities = user_doc.get("identities", [])
+            # ⚠️ Pré-détournement : `/register` ne vérifie pas le courriel, donc un compte à
+            # mot de passe SANS identité peut avoir été ouvert par un tiers au nom de la
+            # victime. Au PREMIER rattachement (courriel prouvé par le fournisseur), le sceau
+            # et les sessions ouvertes tombent : le vrai titulaire le regrave par « Sceau
+            # Secret oublié ? » (lien posté à CE courriel).
+            if not identities and user_doc.get("password"):
+                user_doc.pop("password", None)
+                revoquer_sessions(user_id)
             identities.append({"provider": provider, "sub": sub})
             user_doc["identities"] = identities
             save_doc(user_doc)
@@ -30,6 +38,11 @@ def upsert_user(provider: str, sub: str, email: str | None, email_verified: bool
     # 3. Create new user
     if not user_id:
         user_id = f"user:{email}" if email else f"user:apple_{sub}"
+        # ⚠️ Courriel NON vérifié déjà pris par un compte : sans ce détour, l'écriture
+        # échouait en conflit et l'identité était quand même rattachée à `user:{email}`
+        # — n'importe quel courriel non prouvé ouvrait le compte de son titulaire.
+        if email and get_doc(user_id):
+            user_id = f"user:{provider}_{sub}"
         save_doc({
             "_id": user_id,
             "type": "user",
@@ -105,7 +118,8 @@ async def auth_facebook(request: Request):
         provider="facebook",
         sub=profile["id"],
         email=profile.get("email"),
-        email_verified=bool(profile.get("email")),
+        # La Graph API ne dit pas si le courriel est vérifié : jamais de rattachement par courriel.
+        email_verified=False,
         name=profile.get("name"),
     )
     return _auth_redirect(user_id)
@@ -148,7 +162,8 @@ async def auth_apple(request: Request):
         provider="apple",
         sub=sub,
         email=email,
-        email_verified=not userinfo.get("is_private_email", False),
+        # Claim `email_verified` du jeton d'identité Apple (booléen ou chaîne "true").
+        email_verified=userinfo.get("email_verified") in (True, "true"),
         name=name,
     )
     return _auth_redirect(user_id)

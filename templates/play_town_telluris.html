@@ -7907,7 +7907,7 @@ function _renderMarchandDetail(st) {
 	if (it.contenu_scelle) html += `<div class="item-detail-desc">🔏 Contenu scellé : il se lit une fois l'ouvrage acheté.</div>`;
 	else if (it.description) html += `<div class="item-detail-desc">${escapeHtml(it.description)}</div>`;
 	html += livreImagesHtml(it);
-	if (it.compagnon_id || it.contenant) html += `<div class="item-cmp-slotsel"><span>${it.contenant ? 'Rangé dans' : 'Porteur'} :</span><strong>${it.porteur_icon || '👤'} ${it.porteur_nom || 'Porteur'}</strong></div>`;
+	if (it.compagnon_id || it.contenant) html += `<div class="item-cmp-slotsel"><span>${it.contenant ? 'Rangé dans' : 'Porteur'} :</span><strong>${it.porteur_icon || '👤'} ${escapeHtml(it.porteur_nom || 'Porteur')}</strong></div>`;
 	if (it.prix) html += `<div class="item-cmp-slotsel"><span>Prix :</span><strong>${it.negocie ? '🤝 ' : ''}${formatPrix(it.prix)}</strong></div>`;
 	if (st.slots.length) {
 		const equipped = _slots[st.slot] || null;
@@ -8518,7 +8518,7 @@ async function demanderCibleAllie(titre) {
 		`<h3 style="margin:.1rem 0 .7rem">${titre}</h3>`
 		+ cibles.map(c => `<button type="button" class="cible-allie-btn"
 			onclick="_choisirCibleAllie('${c.id}')">
-			<span>${c.icon}</span><span class="cible-allie-nom">${c.nom}</span>
+			<span>${c.icon}</span><span class="cible-allie-nom">${escapeHtml(c.nom)}</span>
 			${c.pv != null ? `<span class="cible-allie-pv">${c.pv}/${c.pv_max} PV</span>` : ''}
 		</button>`).join('');
 	document.getElementById('cible-allie-overlay').classList.remove('clauses-hidden');
@@ -9955,7 +9955,7 @@ function renderSellList(data) {
 	}
 	list.innerHTML = ordre.map(idx => {
 		const v = vendables[idx];
-		const owner = (v.compagnon_id || v.contenant) ? `<span class="sell-owner" title="${v.contenant ? 'Rangé dans' : 'Objet de'} ${v.porteur_nom}">${v.porteur_icon || '👤'} ${v.porteur_nom}</span>` : '';
+		const owner = (v.compagnon_id || v.contenant) ? `<span class="sell-owner" title="${v.contenant ? 'Rangé dans' : 'Objet de'} ${escapeHtml(v.porteur_nom)}">${v.porteur_icon || '👤'} ${escapeHtml(v.porteur_nom)}</span>` : '';
 		return `<li class="sh-inv-item">
 		<span class="sh-inv-open" onclick="openMarchandDetail('vente',${idx})" title="Voir la fiche">${v.icon || '📦'}</span>
 		<span class="sh-inv-name sh-inv-open" onclick="openMarchandDetail('vente',${idx})" title="Voir la fiche">${v.nom || '—'}${owner}</span>
@@ -13882,11 +13882,11 @@ function renderGroupeInventaire() {
 	const sel = document.getElementById('grp-inv-select');
 	if (sel) {
 		const opt = c => `<option value="${c.id}"${c.id === _grpSelId ? ' selected' : ''}>`
-			+ `${`${c.prenom || ''} ${c.nom || ''}`.trim()}</option>`;
+			+ `${escapeHtml(`${c.prenom || ''} ${c.nom || ''}`.trim())}</option>`;
 		// Les montures dans leur propre groupe : on ne confond pas un compagnon et une bête.
 		sel.innerHTML = groupe.map(opt).join('')
 			+ (montures.length ? `<optgroup label="🐴 Montures">${montures.map(opt).join('')}</optgroup>` : '')
-			+ (ctns.length ? `<optgroup label="👜 Contenants">${ctns.map(c => opt(Object.assign({}, c, { nom: escapeHtml(c.nom) }))).join('')}</optgroup>` : '');
+			+ (ctns.length ? `<optgroup label="👜 Contenants">${ctns.map(c => opt(c)).join('')}</optgroup>` : '');
 		// Un seul porteur : le sélecteur n'a rien à sélectionner, il devient une étiquette.
 		sel.disabled = porteurs.length < 2;
 	}
@@ -14201,7 +14201,7 @@ function _applySheetIdentite(p) {
 		const vitals = `<span class="pv-val">PV ${v.currentPV}/<span id="stat-left-drv-pv_max">${v.pv_max}</span></span>`
 			+ `<span class="pm-val">PM ${v.currentPM}/<span id="stat-left-drv-pm_max">${v.pm_max}</span></span>`
 			+ `<span class="sh-card-points pts-dispo" title="Points d'attribut à répartir">★ <span data-points></span></span>`;
-		els.gauche.innerHTML = `<div class="char-name">${p.prenom} ${p.nom}</div>`
+		els.gauche.innerHTML = `<div class="char-name">${escapeHtml(p.prenom)} ${escapeHtml(p.nom)}</div>`
 			+ `<div class="char-class">${classe}</div>`
 			+ `<div class="char-vitals" style="margin-top:8px">${vitals}</div>`
 			+ `<div id="sh-effets-actifs" class="sh-effets-chips"></div>`;
