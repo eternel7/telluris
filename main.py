@@ -126,20 +126,34 @@ _TYPES_PRIX = {"recette", "item", "lieu"}
 
 
 @app.on_event("startup")
+def _exiger_secrets() -> None:
+	"""Refus de démarrer sans secrets. Les replis de `db/config.py` sont PUBLICS (dans le dépôt) :
+	avec la `SECRET_KEY` par défaut, n'importe qui forge le cookie d'accès d'un admin."""
+	manquants = [v for v in ("SECRET_KEY", "COUCHDB_PASSWORD") if not os.getenv(v)]
+	if manquants:
+		raise RuntimeError("Variable(s) d'environnement requise(s) absente(s) du .env : "
+						   + ", ".join(manquants))
+
+
+@app.on_event("startup")
 def _charger_variables_monde() -> None:
 	"""Charge les variables de monde (rules:world_variables) au démarrage.
 	Fallback silencieux sur les valeurs par défaut du module si la DB/doc manque."""
 	load_world_variables()
 
 
-# Add CORS middleware
-app.add_middleware(
-	CORSMiddleware,
-	allow_origins=["*"],	# In production, limit this to your frontend domain
-	allow_credentials=True,
-	allow_methods=["*"],
-	allow_headers=["*"],
-)
+# CORS : l'app est servie sur UNE origine, aucun appel croisé n'est attendu. ⚠️ Jamais `*` avec
+# `allow_credentials` : Starlette renvoie alors l'`Origin` de CHAQUE requête comme autorisée,
+# cookies compris. Seule l'origine publique déclarée (`APP_BASE_URL`) est admise.
+_ORIGINE_APP = os.getenv("APP_BASE_URL", "").rstrip("/")
+if _ORIGINE_APP:
+	app.add_middleware(
+		CORSMiddleware,
+		allow_origins=[_ORIGINE_APP],
+		allow_credentials=True,
+		allow_methods=["*"],
+		allow_headers=["*"],
+	)
 # SameSite=none required for Apple's cross-site POST callback; fine for Google/Facebook too.
 # ⚠️ Un cookie SameSite=none SANS `Secure` est rejeté par le navigateur : la session (le
 # `state` OAuth) ne revient jamais → `mismatching_state`. En HTTPS (`APP_BASE_URL`) : none +
@@ -323,7 +337,7 @@ def bestiaire_editor(request: Request, current_user: Annotated[User, Depends(get
 	if (not current_user or
 		"admin" not in current_user or
 		current_user["admin"] != 1):
-		return RedirectResponse(url="/auth", headers=request.headers)
+		return RedirectResponse(url="/auth")
 	return templates.TemplateResponse(
 		request=request,
 		name="admin_bestiaire_editor.html",
@@ -335,7 +349,7 @@ def read_root(request: Request, current_user: Annotated[User, Depends(get_curren
 	if (not current_user or
 		"admin" not in current_user or
 		current_user["admin"] != 1 ):
-		return RedirectResponse(url="/auth", headers=request.headers)	
+		return RedirectResponse(url="/auth")	
 	lieux = get_lieux_ids(current_user)
 	return templates.TemplateResponse(
 		request=request,
@@ -349,7 +363,7 @@ def read_root(request: Request, current_user: Annotated[User, Depends(get_curren
 def _require_admin_page(request: Request, current_user):
 	"""Retourne une RedirectResponse vers /auth si l'utilisateur n'est pas admin, sinon None."""
 	if (not current_user or "admin" not in current_user or current_user["admin"] != 1):
-		return RedirectResponse(url="/auth", headers=request.headers)
+		return RedirectResponse(url="/auth")
 	return None
 
 @app.get("/admin", response_class=HTMLResponse)
@@ -708,7 +722,7 @@ async def read_page_reinitialisation(request: Request):
 @app.get("/embleme", response_class=HTMLResponse)
 def get_embleme(request: Request, current_user: Annotated[User, Depends(get_current_user)]):
 	if not current_user:
-		return RedirectResponse(url="/auth", headers=request.headers)
+		return RedirectResponse(url="/auth")
 	# rules :
 	races = get_doc("rules:races")
 	races_proximity = get_doc("rules:races_proximity")
@@ -765,39 +779,24 @@ def get_embleme(request: Request, current_user: Annotated[User, Depends(get_curr
 		}
 	)
 	
-@app.get("/tableau/{x}/{y}")
-def get_tableau(x: int, y: int):
-    # Génère dynamiquement le tableau de 24 lignes et 43 colonnes
-    tableau = [[1] * x for _ in range(y)]
-	
-    return {
-			  "type": "lieu",
-			  "label": "La capitale Lutecia",
-			  "image": "lutecia.png",
-			  "dimensions": {
-				"x": x,
-				"y": y
-			  },
-			  "cells": tableau}
-	
 # ⚠️ `def`, PAS `async def` : l'accès base est synchrone — en coroutine il gèlerait la boucle
 # d'événements (donc TOUS les joueurs) le temps de la requête ; en `def`, FastAPI l'exécute
 # dans son threadpool. Cf. telluris-db § Endpoints hors de la boucle.
 @app.get("/play", response_class=HTMLResponse)
 def get_playground(request: Request, current_user: Annotated[User, Depends(get_current_user)]):
 	if not current_user:
-		return RedirectResponse(url="/auth", headers=request.headers)
+		return RedirectResponse(url="/auth")
 	
 	user_id = current_user["_id"]
 	db_user = get_doc(user_id)
 	if not db_user:
-		return RedirectResponse(url="/auth", headers=request.headers)
+		return RedirectResponse(url="/auth")
 	
 	# Selected character for current user
 	character = get_selected_character(current_user)
 
 	if not character:
-		return RedirectResponse(url="/auth", headers=request.headers)
+		return RedirectResponse(url="/auth")
 
 	# Combats : on ne peut pas abandonner un combat actif en quittant la page.
 	# Un combat actif → on y retourne ; les combats terminés → récompense (filet de
@@ -808,7 +807,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 		if c.get("character_id") != character["_id"]:
 			continue
 		if c.get("status") == "active":
-			return RedirectResponse(url=f"/combat/{c['_id']}", headers=request.headers)
+			return RedirectResponse(url=f"/combat/{c['_id']}")
 		finalize_combat(c)  # filet de sécurité, idempotent
 		# ⚠️ Le doc n'est PAS supprimé ici : il porte encore son `butin_disponible`, et le sol
 		# doit être persisté avant qu'il ne disparaisse (suppression après le save, plus bas).
@@ -1448,20 +1447,20 @@ def get_combat_page(
 	current_user: Annotated[User, Depends(get_current_user)],
 ):
 	if not current_user:
-		return RedirectResponse(url="/auth", headers=request.headers)
+		return RedirectResponse(url="/auth")
 
 	combat_doc = get_doc(combat_id)
 	if not combat_doc or combat_doc.get("type") != "combat":
 		# Combat disparu (terminé, purgé, lien périmé) : retour à l'emblème plutôt qu'un 404 brut.
-		return RedirectResponse(url="/embleme", headers=request.headers)
+		return RedirectResponse(url="/embleme")
 
 	if combat_doc["user_id"] != current_user["_id"]:
-		return RedirectResponse(url="/play", headers=request.headers)
+		return RedirectResponse(url="/play")
 	annoter_passages(combat_doc)
 
 	character = get_doc(combat_doc["character_id"])
 	if not character:
-		return RedirectResponse(url="/play", headers=request.headers)
+		return RedirectResponse(url="/play")
 
 	# Taille native du portrait : permet de reproduire dans les jetons de combat la portion
 	# d'image cadrée par le joueur (portrait_zoom/portrait_translate), comme dans play_town.

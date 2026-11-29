@@ -4452,7 +4452,7 @@ function slotJouable(slot, data, canAct, modes) {
 function refreshTargetSelect() {
 	const sel = document.getElementById('target-select');
 	sel.innerHTML = targetableMonsters(currentMode).map(m =>
-		`<option value="${m.id}">${m.nom} (${m.currentPV}/${m.pv_max})</option>`
+		`<option value="${m.id}">${_lootEsc(m.nom)} (${m.currentPV}/${m.pv_max})</option>`
 	).join('');
 }
 
@@ -5360,8 +5360,8 @@ function buildLootList(dispo) {
 		const st = portraitStyle(j.id);
 		const inner = st
 			? `<span class="lb-portrait"></span>`
-			: `<span class="lb-portrait">${(j.nom || '?').charAt(0).toUpperCase()}</span>`;
-		return `<button type="button" class="loot-benef-btn" data-benef="${j.character_id}" data-ctn="" data-jid="${j.id}" title="${j.nom || ''}">${inner}</button>`;
+			: `<span class="lb-portrait">${_lootEsc((j.nom || '?').charAt(0).toUpperCase())}</span>`;
+		return `<button type="button" class="loot-benef-btn" data-benef="${j.character_id}" data-ctn="" data-jid="${j.id}" title="${_lootEsc(j.nom || '')}">${inner}</button>`;
 	};
 	const ctnHtml = c => `<button type="button" class="loot-benef-btn loot-benef-ctn" data-benef="${c.character_id}"
 		data-ctn="${c.index}" data-ctn-item="${_lootEsc(c.item_id || '')}"

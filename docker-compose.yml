@@ -27,7 +27,9 @@ services:
     volumes:
       - /volume1/docker/couchdb_data:/opt/couchdb/data
     ports:
-      - "5984:5984"
+      # Hôte local seulement : FastAPI joint CouchDB par le réseau interne du compose.
+      # Publier 5984 sur toutes les interfaces exposait la base (et Fauxton) au réseau.
+      - "127.0.0.1:5984:5984"
     restart: always
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:5984"]

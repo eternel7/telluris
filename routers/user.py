@@ -97,6 +97,11 @@ class RegisterRequest(BaseModel):
 
 @user_router.post("/register")
 async def register_user(user: RegisterRequest, response: Response):
+	# Une adresse, pas un identifiant libre : `user:google_<sub>` / `user:apple_<sub>` sont
+	# réservés aux comptes sociaux (routers/oauth.py), et l'id du doc est bâti dessus.
+	if (len(user.email) > 254 or user.email.count("@") != 1
+			or any(c.isspace() or c in "/\\" for c in user.email)):
+		raise HTTPException(status_code=400, detail="Adresse de courriel invalide")
 	user_id = "user:"+user.email
 	user_doc = get_doc(user_id)
 	if user_doc:
@@ -131,7 +136,9 @@ class LoginRequest(BaseModel):
 @user_router.post("/login")
 async def login_user(user: LoginRequest, response: Response):
 	user_doc = get_doc("user:"+user.email)
-	if not user_doc or not bcrypt.checkpw(user.password.encode(), user_doc["password"].encode()):
+	# Compte social (ou sceau tombé au rattachement OAuth) : pas de `password` → refus net, pas de 500.
+	if (not user_doc or not user_doc.get("password")
+			or not bcrypt.checkpw(user.password.encode(), user_doc["password"].encode())):
 		raise HTTPException(status_code=400, detail="Invalid credentials")
 		
 	token = create_access_token({"user_id": user_doc["_id"]})
