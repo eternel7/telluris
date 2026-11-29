@@ -274,7 +274,7 @@ PORTRAITS = {
 # gardées dans pnj/ sans usage : soigneuse_elfe_f_fare_des_marees02.webp (ogre au teint vert, contraire
 # à la règle des prompts), marchand_nain_m_marche_du_dome02.webp (étal sans la toile noire),
 # technicien_nain_m_ouvrages_de_mu02.webp (seconde version de Rangi).
-PORTRAITS[MAHINA_BASSIN] = "linguiste_humain_f_institut_de_mu01.webp"
+PORTRAITS[MAHINA_BASSIN] = "linguiste_humain_f_chambre_hydraulique01.webp"  # Auteur, 29/11 : remplace institut_de_mu01 (gardée sans usage)
 PORTRAITS[RAWIRI_SANCTUAIRE] = PORTRAITS[RAWIRI]
 PORTRAITS[NGAIRE_STRUCTURE] = PORTRAITS[NGAIRE]
 
