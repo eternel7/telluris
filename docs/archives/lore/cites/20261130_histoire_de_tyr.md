@@ -57,3 +57,5 @@ L'Auteur demande si la date proposée est cohérente avec Alexandre et le reste 
 | Question | Options proposées | Retenu |
 |---|---|---|
 | Date de la jetée | Âge des Portails · Âge des Remparts · Ne pas dater | **Âge des Portails** : la même ère qu'Hiram et Hannibal |
+
+L'option retenue liait la jetée à la fondation d'Alexandrie (Alexandre « choisit le site d'Alexandrie, que Petra relie ensuite par portail »). L'Auteur valide aussi ce point : « Oui valide ».

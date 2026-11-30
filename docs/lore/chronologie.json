@@ -1754,6 +1754,17 @@
 			"origine": ["levant"],
 			"tags": {"lieux": ["tyr"], "themes": ["mythes"]},
 			"sources": [{"fichier": "cites/20261130_histoire_de_tyr.md", "date": "2026-11-30", "citation": "**Âge des Portails** : la même ère qu'Hiram et Hannibal", "archive": "cites/20261130_histoire_de_tyr.md"}]
+		},
+		{
+			"id": "alexandre_fonde_alexandrie",
+			"titre": "Alexandre choisit le site d'Alexandrie",
+			"titre_court": "Fondation d'Alexandrie",
+			"resume": "Alexandre de Macédoine, celui de la jetée de Tyr, choisit le site d'Alexandrie, mais ne voit jamais la cité achevée. Des héritiers des trois frères la relient ensuite à Petra.",
+			"quand": {"moment": {"ere": "portails", "inconnu": true}, "autorite": "auteur", "note": "Âge des Portails (Auteur, 30/11)."},
+			"couche": "histoire", "categorie": "evenement", "autorite": "auteur", "visibilite": "public",
+			"origine": ["egypte"],
+			"tags": {"lieux": ["alexandrie", "tyr"], "themes": ["savoir"]},
+			"sources": [{"fichier": "cites/20260819_decrire_alexandrie_occulte.md", "date": "2026-11-30", "citation": "Alexandre de Macédoine choisit le site d'Alexandrie à l'Âge des Portails", "archive": "cites/20260819_decrire_alexandrie_occulte.md"}]
 		}
 	]
 }

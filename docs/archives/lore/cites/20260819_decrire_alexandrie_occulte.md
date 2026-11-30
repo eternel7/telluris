@@ -332,3 +332,7 @@ Aujourd'hui, les plus audacieux demandent :
 :::
 
 ---
+
+## ✍️ Auteur (30/11/2026, séance de Tyr)
+
+Alexandre de Macédoine choisit le site d'Alexandrie à l'Âge des Portails, le même qui bâtit la jetée de Tyr : « Oui valide » (questionnaire 4 de `cites/20261130_histoire_de_tyr.md`). Le reste du passage sur la cité du savoir (Bibliothèque, Ératosthène, traités des flux, Hypatie) reste une proposition.
