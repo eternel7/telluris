@@ -45,3 +45,7 @@ Séance Claude Code, trois questionnaires. Récit : `docs/lore/cites/20261130_hi
 - **Alexandre** : Alexandrie le cite seulement en proposition (`cites/20260819_decrire_alexandrie_occulte.md`) ; la date de la jetée reste une proposition.
 - **Cadmos** apporte l'écriture à Thèbes : « signes d'écriture », sans dater l'alphabet.
 - Propositions du récit : date de la jetée (Âge des Portails) ; portail du récif manifesté de lui-même à la Vague.
+
+## ✍️ Auteur (30/11/2026)
+
+« Ok pour la proposition du portail du récif. » — le portail du récif s'est manifesté de lui-même à la Vague : **validé**.

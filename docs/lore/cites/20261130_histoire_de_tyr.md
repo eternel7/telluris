@@ -38,7 +38,7 @@ Depuis, l'île est une presqu'île. Les Tyriens restent partagés sur ce don, qu
 
 ## Le récif de pourpre
 
-Avant la Vague, la pourpre venait de murex ordinaires, ramassés par milliers sur les rochers. Quand la **Vague** passe, une arche s'ouvre dans les hauts-fonds, au large de l'île, et ne se découvre qu'à marée basse : c'est un **portail de donjon**. ?{Il se serait manifesté de lui-même à la Vague, comme d'autres portails naturels.}? Derrière s'étend un **récif sans fond**, baigné d'une lumière rouge et violette. Il est peuplé de **murex géants** aux coquilles tranchantes et au venin brûlant, d'anguilles teintes et de bêtes à coquille. On y entre en **scaphandre de cuir enchanté**. Au plus profond se trouvent des **cristaux pourpres**, que certains croient parents des cristaux violets.
+Avant la Vague, la pourpre venait de murex ordinaires, ramassés par milliers sur les rochers. Quand la **Vague** passe, une arche s'ouvre dans les hauts-fonds, au large de l'île, et ne se découvre qu'à marée basse : c'est un **portail de donjon**. Il s'est manifesté de lui-même à la Vague, comme d'autres portails naturels. Derrière s'étend un **récif sans fond**, baigné d'une lumière rouge et violette. Il est peuplé de **murex géants** aux coquilles tranchantes et au venin brûlant, d'anguilles teintes et de bêtes à coquille. On y entre en **scaphandre de cuir enchanté**. Au plus profond se trouvent des **cristaux pourpres**, que certains croient parents des cristaux violets.
 
 Des **Templiers plongeurs** gardent l'arche sous la mer. Les ateliers de Tyr vivent de ce donjon : la pourpre des murex géants est plus vive et plus durable que l'ancienne, et c'est elle qui a fait la fortune de la cité.
 
@@ -62,5 +62,5 @@ On rejoint Tyr au **rang A**, par le portail de Carthage ou par la mer depuis le
 
 - **Source :** séance Claude Code du 30/11/2026, trois questionnaires de l'Auteur. Avant elle, Tyr n'était qu'une esquisse dans la séance de Carthage (cité-mère, pourpre, Melqart, portail vers Carthage). En jeu : `lieu:levant` (pays), sans Tyr.
 - **Créée :** 30/11/2026
-- **Statut :** l'arbitrage de l'Auteur **fait foi** ; deux propositions ouvertes : la date de la jetée, et l'origine du portail du récif.
+- **Statut :** l'arbitrage de l'Auteur **fait foi** ; une proposition ouverte : la date de la jetée.
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20261130_histoire_de_tyr.md`.
