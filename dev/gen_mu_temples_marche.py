@@ -72,7 +72,7 @@ LIEN_INSTITUT = "link:institut_de_mu_to_mu"
 
 Q_CONFIANCE = "quete:confiance_qui_se_merite"
 Q_DESCENTE = "quete:la_descente_de_mu"
-Q_UANNA = "quete:le_siege_d_uanna"   # à écrire : le siège reste fermé tant qu'elle n'existe pas
+Q_UANNA = "quete:le_siege_d_uanna"   # écrite par dev/gen_siege_d_uanna.py, qui réécrit aussi la barrière du siège
 
 # ── Lieux neufs ──
 CONSEIL = "lieu:conseil_et_templiers_de_mu"

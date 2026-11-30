@@ -153,6 +153,14 @@ ENTREES["boucher_ogre_m_boucherie_des_failles01"] = ("Boucher ogre de la boucher
 	"sombre, les avant-bras puissants, essuyant un couperet de pierre noire avec un chiffon.",
 	"une échoppe de boucher en pierre claire : des quartiers de chair pâle et des peaux marbrées de murène pendus à "
 	"des crochets de corail, un billot de bois noir, des seaux d'eau salée, des lanternes chaudes."))
+# Lectrice du siège d'Uanna (dev/gen_siege_d_uanna.py).
+ENTREES["lectrice_naine_f_siege_d_uanna01"] = ("Lectrice naine du siège d'Uanna", _p(
+	"Une naine trapue d'une soixantaine d'années, le visage large et paisible, les cheveux blancs nattés très serré "
+	"autour de la tête, une robe ample d'un blanc irisé, assise derrière une table basse, une main posée à plat sur "
+	"un registre fermé d'un fermoir de corail rose.",
+	"une antichambre haute et nue de pierre pâle, les murs couverts de grands cercles gravés qui se recoupent, "
+	"certains barrés d'un trait ; une lumière blanche irisée comme l'intérieur d'un coquillage tombe d'une fente du "
+	"plafond ; une lampe de laiton sur la table ; au fond, une haute porte de pierre close.", f=True))
 # Monstre (1:1, fond uni → détourage) : le baku avait verdi au détourage sur fond magenta ; fond BLEU cette fois,
 # et consigne explicite de ne pas teinter la créature avec la couleur du fond.
 MONSTRES_GEN = {
