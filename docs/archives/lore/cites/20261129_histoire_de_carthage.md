@@ -1,6 +1,6 @@
 # Carthage — séance complète (29/11/2026)
 
-Séance Claude Code, quatre questionnaires. Récit : `docs/lore/cites/20261129_histoire_de_carthage.md`.
+Séance Claude Code, quatre questionnaires le 29/11, un cinquième le 30/11. Récit : `docs/lore/cites/20261129_histoire_de_carthage.md`.
 
 ## ✍️ Auteur
 
@@ -51,6 +51,21 @@ Toutes les propositions du récit sont tranchées.
 
 ## Points de cohérence relevés
 
-- **Hannibal à l'Âge des Donjons** : un débordement suppose un donjon, donc l'après-Vague. Ses éléphants et lui sont postérieurs à l'incendie de Byrsa.
+- **Hannibal à l'Âge des Portails** (30/11) : le débordement vient d'un portail **naturel**, qui n'attend pas la Vague (comme la porte d'Hadès sous Mu) ; Hannibal passe donc la Porte du grain avant que la Vague ne la fasse virer et n'embrase Byrsa.
 - **Hannon au-delà de Gibraltar** : il longe l'Afrique sans aborder Atlantis (isolement d'Atlantis préservé).
 - **Tyr** : aucune séance ; ajoutée aux entités (page : Carthage, comme Bucarest attend la sienne) avec le lien Carthage ↔ Tyr au réseau des portails.
+
+## ✍️ Auteur (30/11/2026)
+
+« L'actuel donjon de Carthage est une énorme porte qui avant menait à Rome et qui est la porte qui a permis à Hannibal de faire passer ses éléphants pour défendre Rome contre un donjon naturel qui avait déversé ses monstres sur le nord de l'Italie, ravageant déjà quelques cités avant d'arriver à Rome. Prends en compte cet ajout et élabore quelque chose de crédible dans le monde de Tellurys pour ce qui s'est passé donc avec Hannibal. »
+
+## Questionnaire 5 — la Porte de Rome (30/11/2026)
+
+| Question | Options proposées | Retenu |
+|---|---|---|
+| Tophet et Porte | Tophet bâti autour · Deux donjons · La Porte remplace tout | **Tophet bâti autour** : une seule porte ; le monde de bronze et de braises est ce qu'elle ouvre depuis sa mutation ; Moloch, cristaux rouges, Templiers, urnes inchangés |
+| Chronologie | Avant la Vague · Après, Rome mure son côté · Après, la charge l'a brisée | **Avant la Vague** : Hannibal à l'Âge des Portails contre un donjon naturel ; la Vague fait virer la Porte, Byrsa brûle dix-sept jours — la porte qui a sauvé Rome détruit Carthage |
+| Origine de la Porte | Porte du grain · Bâtie pour Hannibal · Œuvre d'un des frères | **Porte du grain** : héritiers des frères, convois de blé d'Afrique à pied sec ; Rome dépend de Carthage et le déteste ; Hannibal la réquisitionne |
+| Mémoire | Alpes = récit romain · Les deux vrais · Plus d'Alpes | **Alpes = récit romain** : Rome efface la Porte et la dette ; « Hannibal ad portas », cri d'espoir devenu cri de peur ; arche romaine murée, emplacement inconnu (Aventin, Circus Maximus… théories) |
+
+Détails du récit ajoutés à la rédaction : Porte près du rivage sous Byrsa ; Trasimène puis Trébie, Cannes = bras de la marée parti au sud ; Rome perd son grain à la Vague, d'où les tarifs de la passe ; Cothon creusé à côté de l'ancienne Porte. Proposition du récit : portail d'Étrurie rendormi, emplacement oublié — **validée par l'Auteur** (30/11 : « Je valide la proposition ouverte pour le portail des Truries. »).

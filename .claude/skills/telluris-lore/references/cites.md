@@ -3,7 +3,7 @@
 Chaque entrée sépare **Auteur** (décision, niveau 2) et **Proposé** (réponse ChatGPT non adoptée, niveau 4). Source : le fichier entre crochets dans `docs/lore/`. Lieux réellement en jeu : `lieu:*` du dump (catégories `ville`, `pays`, `portail`, `temple`, `guilde_aventurier`).
 
 ## Sommaire
-France : Lutecia · Auxerre · Rhemi · Chartres · Orléans — Italie : Rome · Venise · Gênes — Nord : Bruges · Aix-la-Chapelle · Reykjavik · Akureyri · Camelot — Méditerranée et Orient : Constantinople · Cordoue · Alexandrie · Abou Simbel · Babylone · Jérusalem · Petra · Aksoum · Carthage · Sydney — Mythiques : Mu · Atlantis — Réseau des portails
+France : Lutecia · Auxerre · Rhemi · Chartres · Orléans — Italie : Rome · Venise · Gênes — Nord : Bruges · Aix-la-Chapelle · Reykjavik · Akureyri · Camelot — Méditerranée et Orient : Constantinople · Cordoue · Alexandrie · Abou Simbel · Babylone · Jérusalem · Petra · Aksoum · Carthage · Tyr · Sydney — Mythiques : Mu · Atlantis — Réseau des portails
 
 ---
 
@@ -207,6 +207,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 	- les échanges de savoir et d'objets magiques entre hautes sphères.
 - Le Nord **offre ses défunts aristocrates** (du Caire et d'Alexandrie) au Sud, contre la promesse de vie éternelle.
 - Tableau de l'Auteur : pas de portail propre décrit ; échange du savoir sur les portails avec le Sud.
+- **Alexandre de Macédoine** choisit le site à l'**Âge des Portails** (ne voit pas la cité achevée) ; le même bâtit la jetée de Tyr ; Petra s'y relie ensuite. **Grande Bibliothèque** (savants, copie des ouvrages lointains) ; **Hypatie**, bien plus tard, étudie astres et courants magiques (Auteur, 30/11). Propositions : Ératosthène, premiers traités des flux.
 
 ## Abou Simbel / Égypte du Sud — [cites/20260821_decrire_abou_simbel_fantastique.md]
 **Auteur**
@@ -282,15 +283,28 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - Conseil à six institutions, **veto des gardiens des sources** sur l'eau. Guilde : **Le Caravansérail des Seuils**, dans les coursives du bâtiment à cour ; maîtresse **Shaqilath la Caravanière** (ogresse, `pnj:shaqilath`, mandate les 4 donjons), réceptionniste **Zaydu** (hobbit, fils de gardien, reconnaît le rang de Lutecia). Templiers : Natiru (Urne), Abd-Obodas (Soie), Wa'ilu (Corinthien), Aslah (Palais). Accès : Notre-Dame, **rang A** ; rangs des donjons : crue et djinns A, trésor S, cités S+. Enceinte bâtie complète ; Petite Petra hors de la ville. En jeu : `dev/gen_petra.py` (`lieu:levant`, `lieu:petra`).
 
 ## Carthage — [cites/20261129_histoire_de_carthage.md]
-**Auteur** (29/11, quatre questionnaires) — pas de `lieu:carthage` au dump (seul `lieu:afrique_du_nord`, pays) ; rien en jeu.
+**Auteur** (29/11, quatre questionnaires ; 30/11, Porte du grain + un questionnaire) — pas de `lieu:carthage` au dump (seul `lieu:afrique_du_nord`, pays) ; rien en jeu.
 - Fonction : **port-arsenal du Cothon** — chasse des monstres du détroit de Sicile, la passe se paie.
 - **Élissa / Didon** fuit Tyr ; **peau de bœuf** en lanières → premier rempart de **Byrsa** (Âge des Remparts), ruse et non conquête ; son **bûcher** = mystère.
-- **Un transversal → Tyr** (héritiers des frères, diaspora), au **sanctuaire de Melqart** de Byrsa. **Tophet** (Baal Hammon, Tanit) = temple-donjon des **Templiers** : monde de bronze et de braises, taureaux d'airain, djinns de feu, **cristaux rouges** ; **Moloch** = être du donjon jamais vu de près. Urnes = cendres des gardiens (et peut-être d'enfants mort-nés confiés à Tanit) ; « Carthage brûle ses enfants » = **calomnie romaine**, doute permis.
-- **Vague** : le donjon déborde, **Byrsa brûle dix-sept jours** ; la cité rebâtie creuse le **Cothon** (contenir le tophet par la mer, chasser ce que la Vague a amené) : **deux bassins** (marchand rectangulaire, militaire en anneau), **amirauté** sur l'îlot central.
-- **Hannibal** (Âge des Donjons) franchit les Alpes avec ses éléphants contre un **débordement d'Étrurie** : Trébie, Trasimène, Cannes = lieux de la marée refoulée (comme Arthur) ; jamais entré dans Rome, dette effacée ; rivalité **commerciale** (« delenda est » = tarifs de la passe). Éléphants héritiers aux chantiers.
+- **Un transversal → Tyr** (héritiers des frères, diaspora), au **sanctuaire de Melqart** de Byrsa.
+- **Porte du grain** (Âge des Portails, héritiers des frères) : **porte énorme → Rome**, près du rivage sous Byrsa, pour les convois de blé d'Afrique sans passer la passe ; Rome dépend de Carthage et le déteste.
+- **Hannibal** (**Âge des Portails**, avant la Vague) : un **portail naturel d'Étrurie** (« donjon naturel ») ravage le nord de l'Italie puis assiège Rome ; Hannibal passe la Porte avec ses éléphants, débouche dans Rome, refoule la marée (Trasimène, Trébie ; Cannes = bras parti au sud) — comme Arthur. **Version romaine** : les **Alpes**, jamais entré dans Rome (efface la Porte et la dette) ; « Hannibal ad portas » = cri d'**espoir** devenu cri de peur. Arche romaine **murée, introuvable** (Aventin, Circus Maximus, greniers du port fluvial : théories). Éléphants héritiers aux chantiers. Portail d'Étrurie **rendormi** après la Trébie, emplacement oublié.
+- **Vague** : la **Porte du grain vire** en donjon et déborde, **Byrsa brûle dix-sept jours** ; Rome perd son grain, qui passe désormais la passe par mer (« delenda est » = tarifs ; rivalité **commerciale**). La cité rebâtie creuse le **Cothon** à côté de l'ancienne Porte (contenir le donjon par la mer) : **deux bassins** (marchand rectangulaire, militaire en anneau), **amirauté** sur l'îlot central.
+- **Tophet** (Baal Hammon, Tanit) = temple-donjon des **Templiers** bâti **autour de l'ancienne Porte du grain** : monde de bronze et de braises, taureaux d'airain, djinns de feu, **cristaux rouges** ; **Moloch** = être du donjon jamais vu de près. Urnes = cendres des gardiens (et peut-être d'enfants mort-nés confiés à Tanit) ; « Carthage brûle ses enfants » = **calomnie romaine**, doute permis.
 - **Deux suffètes** annuels, Conseil des anciens, tribunal des **Cent-Quatre** (amiraux échoués) ; vrai pouvoir : l'**amiral du Cothon**.
 - Mythes voisins retenus : **périple d'Hannon** (Char des dieux, « gorilles » : peaux encore au temple de Tanit, disputées à Alexandrie), **lac Tritonis** (Gorgones, Triton, Méduse fille de Cétô toujours disputée), **Antée** (être unique, mort incertain), **Atlas** pétrifié et **Hespérides** (Ladon).
-- Accès **par la mer au rang B** (Rome, Gênes, Cordoue) ; portail de Tyr au rang A. **Tyr** = esquisse (île de la pourpre et de Melqart), séance à venir.
+- Accès **par la mer au rang B** (Rome, Gênes, Cordoue) ; portail de Tyr au rang A.
+
+## Tyr — [cites/20261130_histoire_de_tyr.md]
+**Auteur** (30/11, trois questionnaires) — pas de `lieu:tyr` au dump (seul `lieu:levant`, pays) ; rien en jeu.
+- Fonction : **cité de la pourpre** — murex géants pêchés comme des monstres, teinture des rois, son poids d'argent ; ateliers hors les murs.
+- Fondation (Âge des Remparts) : **roches ambrosiennes** fixées par **Melqart** (aigle sacrifié, **olivier qui brûle sans se consumer**, serpent) ; la mer = premier rempart ; l'olivier brûle encore au temple, inexpliqué.
+- Mythes : **chien de Melqart** (naissance de la pourpre, nymphe Tyros) · **Europe** (fille d'Agénor) et le taureau blanc — dieu, bête de la mer ou être d'un portail crétois père du Minotaure : **théories ouvertes** ; Cadmos fonde Thèbes, y porte l'écriture · **egersis** (éveil de Melqart au printemps), colonnes d'**or** et d'**émeraude**, « colonnes de Melqart » = Gibraltar · **prince déchu** (être ailé chassé d'un jardin divin ; Lucifer/Hekla = **théorie disputée**).
+- **Pygmalion** tue **Sychée** (grand prêtre de Melqart) pour son trésor → fuite d'**Élissa** ; crime de cour, pas de guerre ; roi aux pouvoirs **limités** depuis.
+- Portails (temple de Melqart) : transversal → **Carthage** (héritiers des frères, réconciliation) ; **Porte des cèdres** → **Jérusalem**, bâtie par **Hiram** pour Salomon (Âge des Portails), **active** ; Tyr = relais Carthage ↔ Jérusalem. **Hiram-Abi** coule **Jakin** et **Boaz**, tué par trois compagnons, secret perdu ; légende disputée des Architectes (théorie : colonnes = armature de portail).
+- **Jetée d'Alexandre** (**Âge des Portails**) : un **Charybde** dans le bras de mer coupe l'île ; Alexandre de Macédoine le comble, le tourbillon disparaît (mort ou parti) ; presqu'île depuis, don disputé ; « prendre Tyr » = récit romain déformé.
+- Donjon (Vague) : **récif de pourpre** derrière une arche des hauts-fonds découverte à marée basse — murex géants, anguilles teintes, scaphandre de cuir enchanté, **Templiers plongeurs**, **cristaux pourpres** (parents des violets ?) ; fait la fortune des teinturiers ; portail **manifesté de lui-même** à la Vague.
+- Gouvernement : **roi héréditaire** + **grand prêtre de Melqart** + **conseil des teinturiers** (la bourse). Accès **rang A** (portail de Carthage, ou mer depuis le Levant).
 
 ## Mu et Atlantis — [monde/20261011_frise_chronologique_fusionnee.md]
 **Auteur**

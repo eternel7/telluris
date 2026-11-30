@@ -4,7 +4,11 @@ L'Égypte est coupée en deux. Au nord, **Alexandrie** est une Cité-État tourn
 
 ## La cité du savoir
 
-?{Alexandre de Macédoine choisit le site, mais ne vit jamais la cité achevée. Alexandrie fut conçue comme une ville ouverte aux savoirs : on y confronte, on classe, on expérimente et l'on transmet. Sa Grande Bibliothèque attira les savants et fit copier les ouvrages des contrées lointaines ; Ératosthène y mesura le monde. C'est là que furent écrits les premiers grands traités sur la nature des flux, quand on s'aperçut que les phénomènes magiques obéissent à des règles mesurables. Bien plus tard, Hypatie y étudia le lien entre le mouvement des astres et les courants magiques.}?
+À l'**Âge des Portails**, **Alexandre de Macédoine** choisit le site, mais ne vit jamais la cité achevée. C'est le même Alexandre qui bâtit la jetée de [Tyr](20261130_histoire_de_tyr.md). Peu après, des héritiers des trois frères relient Alexandrie à Petra par un portail transversal.
+
+Sa **Grande Bibliothèque** attira les savants et fit copier les ouvrages des contrées lointaines. Bien plus tard, **Hypatie** y étudia le lien entre le mouvement des astres et les courants magiques.
+
+?{Alexandrie fut conçue comme une ville ouverte aux savoirs : on y confronte, on classe, on expérimente et l'on transmet. Ératosthène y mesura le monde. C'est là que furent écrits les premiers grands traités sur la nature des flux, quand on s'aperçut que les phénomènes magiques obéissent à des règles mesurables.}?
 
 ## Le phare
 
@@ -25,6 +29,6 @@ Alexandrie n'avait pas de portail propre. Elle échange avec le Sud son savoir s
 ## 🗂 Échanges de travail
 
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a8615c2-b718-83eb-9c5c-24251aafcdce)
-- **Créée :** 19/08/2026 · **mise à jour :** 21/08/2026
+- **Créée :** 19/08/2026 · **mise à jour :** 30/11/2026 (Alexandre fondateur, Âge des Portails ; Grande Bibliothèque ; Hypatie : Auteur)
 - **Messages :** 2
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260819_decrire_alexandrie_occulte.md`.

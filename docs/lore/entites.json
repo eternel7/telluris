@@ -32,8 +32,8 @@
 		{"id": "jerusalem", "nom": "Jérusalem", "variantes": ["Jérusalem"], "type": "cite", "resume": "Cité de Salomon, dont l'héritage est un portail ancien, coûteux et mal compris.", "lat": 31.78, "lon": 35.23},
 		{"id": "petra", "nom": "Petra", "variantes": ["Petra", "Pétra"], "type": "cite", "page": "cites/20261024_histoire_de_petra.md", "resume": "Cité de l'eau et de la pierre ; trois portails transversaux et quatre donjons dans les tombeaux royaux.", "image": "towns/petra_city.jpg", "lat": 30.33, "lon": 35.44},
 		{"id": "aksoum", "nom": "Aksoum", "variantes": ["Aksoum"], "type": "cite", "page": "cites/20261101_histoire_d_aksoum.md", "resume": "Cité de la reine, des pégases et d'Adulis ; l'Arche gardée par un être du donjon.", "image": "towns/aksoum_capital.jpg", "lat": 14.13, "lon": 38.72},
-		{"id": "carthage", "nom": "Carthage", "variantes": ["Carthage"], "type": "cite", "page": "cites/20261129_histoire_de_carthage.md", "resume": "Cité du Cothon qui tient la passe entre les deux mers ; fondée par la ruse d'Élissa, portail vers Tyr, donjon de Baal Hammon au tophet.", "lat": 36.85, "lon": 10.33},
-		{"id": "tyr", "nom": "Tyr", "variantes": ["Tyr"], "type": "cite", "page": "cites/20261129_histoire_de_carthage.md", "resume": "Cité-mère de Carthage, île de la pourpre et de Melqart ; son histoire attend sa séance.", "lat": 33.27, "lon": 35.20},
+		{"id": "carthage", "nom": "Carthage", "variantes": ["Carthage"], "type": "cite", "page": "cites/20261129_histoire_de_carthage.md", "resume": "Cité du Cothon qui tient la passe entre les deux mers ; fondée par la ruse d'Élissa, portail vers Tyr ; la Porte du grain, qui mena Hannibal à Rome, est devenue le donjon de Baal Hammon au tophet.", "lat": 36.85, "lon": 10.33},
+		{"id": "tyr", "nom": "Tyr", "variantes": ["Tyr"], "type": "cite", "page": "cites/20261130_histoire_de_tyr.md", "resume": "Cité-mère de Carthage, cité de la pourpre et de Melqart ; portails vers Carthage et Jérusalem, récif-donjon des murex géants.", "lat": 33.27, "lon": 35.20},
 		{"id": "sydney", "nom": "Sydney", "variantes": ["Sydney"], "type": "cite", "page": "cites/20261029_maisons_de_guilde_des_cites.md", "resume": "Sortie d'une porte d'Aix ; un temple blanc à la gloire des trois frères domine la baie.", "image": "towns/sydney_start_city.png", "lat": -33.87, "lon": 151.21},
 		{"id": "melbourne", "nom": "Melbourne", "variantes": ["Melbourne"], "type": "cite", "page": "monde/20261120_reseau_des_portails.md", "resume": "Pays de Bunjil l'aigle ; le cercle du premier portail des frères, relié à Sydney.", "image": "towns/melbourne_capital.png", "lat": -37.81, "lon": 144.96},
 		{"id": "tokyo", "nom": "Tokyo", "variantes": ["Tokyo"], "type": "cite", "page": "cites/20260824_decrire_aix_la_chapelle.md", "resume": "Sortie d'une porte d'Aix au Sensō-ji ; relié à Pékin.", "image": "towns/tokyo_capital.png", "lat": 35.68, "lon": 139.69},
@@ -127,6 +127,6 @@
 		["cordoue", "tolede"], ["cordoue", "fes"], ["cordoue", "kairouan"], ["cordoue", "babylone"],
 		["petra", "alexandrie"], ["petra", "bucarest"], ["petra", "muziris"],
 		["aksoum", "jerusalem"], ["aksoum", "muziris"], ["muziris", "pekin"], ["tokyo", "pekin"],
-		["carthage", "tyr"]
+		["carthage", "tyr"], ["tyr", "jerusalem"]
 	]
 }
