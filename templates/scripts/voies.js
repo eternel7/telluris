@@ -38,13 +38,11 @@ const VOIES_CHEMINS_NOUVEAUTE = 0.3;
 // part plus loin. Borne le coût (8 × 6 = 48 Dijkstra au pire, quelques ms sur Auxerre).
 const VOIES_CHEMINS_ESSAIS = 6;
 
-// Prédicat de CASE de la règle — celui de deplacement.js, jamais recopié.
+// Prédicat de CASE de la règle — `caseTientRegle` de deplacement.js, jamais recopié.
 // ⚠️ `caseFranchissable(null, …)` rend true : sans grille, TOUT deviendrait praticable.
 function _voiesTient(cells, regle) {
 	const grille = Array.isArray(cells) ? cells : [];
-	return regle === 'combat'
-		? (x, y) => caseFranchissable(grille, x, y)
-		: (x, y) => caseType1(grille, x, y);
+	return (x, y) => caseTientRegle(regle, grille, x, y);
 }
 
 // Graphe de marche : un nœud par case qui TIENT sous la règle, une arête par pas accepté.

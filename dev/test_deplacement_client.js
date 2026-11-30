@@ -226,6 +226,26 @@ t('combat : hors carte, ligne absente et mur nav', () => {
 		{ ok: false, raison: 'mur nav' });
 });
 
+t('pays : 1 et 5 passent, 0 et les autres terrains refusés, mur nav refusé', () => {
+	const pays = [[1, 5, 0, 2, 3]];
+	const d = { x: 5, y: 1 };
+	assert.deepStrictEqual(pasAutoriseRegle('pays', pays, {}, d, 0, 0, 1, 0), { ok: true, raison: '' });
+	assert.deepStrictEqual(pasAutoriseRegle('pays', pays, {}, d, 1, 0, 1, 0), { ok: false, raison: 'terrain 0' });
+	assert.deepStrictEqual(pasAutoriseRegle('pays', pays, {}, d, 2, 0, 1, 0), { ok: false, raison: 'terrain 2' });
+	assert.deepStrictEqual(pasAutoriseRegle('pays', pays, {}, d, 3, 0, 1, 0), { ok: false, raison: 'terrain 3' });
+	assert.deepStrictEqual(pasAutoriseRegle('pays', pays, { '0,0': 4 }, d, 0, 0, 1, 0), { ok: false, raison: 'mur nav' });
+	assert.deepStrictEqual(pasAutoriseRegle('pays', pays, {}, d, 0, 0, -1, 0), { ok: false, raison: 'hors carte' });
+});
+
+t('caseTientRegle : un prédicat de case par règle nommée', () => {
+	const g = [[1, 5, 2, 3, 0]];
+	const lire = regle => g[0].map((_, x) => caseTientRegle(regle, g, x, 0));
+	assert.deepStrictEqual(lire('exploration'), [true, false, false, false, false]);
+	assert.deepStrictEqual(lire('combat'), [true, true, true, false, false]);
+	assert.deepStrictEqual(lire('pays'), [true, true, false, false, false]);
+	assert.strictEqual(caseTientRegle('pays', null, 0, 0), false);
+});
+
 console.log('\n── majFleches / verrouillerFleches : le PARCOURS du DOM ────────────────────');
 
 // Faux boutons : juste ce que les deux fonctions touchent (dataset, disabled, classList).

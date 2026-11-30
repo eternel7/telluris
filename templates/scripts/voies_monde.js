@@ -14,10 +14,10 @@
 // chargés AVANT ce fichier). Sert la page /admin/cartes-monde et `dev/verifier_voies_monde.js`.
 // Testé par dev/test_voies_monde_client.js.
 
-// Règle de pas des cartes de pays : 'combat' de deplacement.js (case >= 1 hors falaise 3, murs
-// nav) — sur une carte de pays, dont les cases valent 0, 1 ou 5, cela rend 1 ET 5 accessibles
-// (choix de l'Auteur, 30/11/2026), 0 inaccessible. Aucune règle recopiée ici.
-const MONDE_REGLE = 'combat';
+// Règle de pas des cartes de pays : la règle nommée 'pays' de deplacement.js (`casePays` : 1 et 5
+// accessibles, 0 non ; murs nav) — choix de l'Auteur, 30/11/2026. Règle d'OUTIL : les flèches de
+// /play gardent `=== 1`. Aucune règle recopiée ici.
+const MONDE_REGLE = 'pays';
 
 // Région de BORD : au moins MONDE_BORD_PART de ses cases à moins de MONDE_BORD cases du bord de la
 // carte — le cadre décoratif laissé à 1 (souvent soudé aux navires et aux ornements dessinés sur la
