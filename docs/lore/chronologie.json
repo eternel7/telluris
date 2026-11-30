@@ -165,7 +165,8 @@
 			"glastonbury": "Glastonbury",
 			"dinas_emrys": "Dinas Emrys",
 			"petra": "Petra",
-			"orleans": "Orléans"
+			"orleans": "Orléans",
+			"carthage": "Carthage"
 		},
 		"institutions": {
 			"paladins": "Paladins",
@@ -1660,6 +1661,29 @@
 			"tags": {"themes": ["meta", "mystere"]},
 			"sources": [{"fichier": "cites/20261124_de_mu_aux_mondes_divins.md", "date": "2026-11-24", "citation": "Celui qui était avant"}],
 			"apres": ["trame_s"]
+		},
+		{
+			"id": "hannibal_porte_du_grain",
+			"titre": "Hannibal passe la Porte du grain",
+			"titre_court": "Hannibal",
+			"resume": "Un portail naturel surgi en Étrurie ravage le nord de l'Italie et assiège Rome. Carthage réquisitionne sa Porte du grain, l'énorme porte qui menait ses convois de blé à Rome : Hannibal la franchit avec ses éléphants et refoule la marée (Trasimène, Trébie, Cannes). Rome efface la dette et raconte qu'il a franchi les Alpes.",
+			"quand": {"moment": {"ere": "portails", "inconnu": true}, "autorite": "auteur", "note": "Avant la Vague (Auteur, 30/11)."},
+			"couche": "histoire", "categorie": "evenement", "autorite": "auteur", "visibilite": "public",
+			"origine": ["afrique_nord", "italie"],
+			"tags": {"peuples": ["romains"], "lieux": ["carthage", "rome"], "themes": ["portails", "donjons", "commerce"]},
+			"sources": [{"fichier": "cites/20261129_histoire_de_carthage.md", "date": "2026-11-30", "citation": "L'actuel donjon de Carthage est une énorme porte qui avant menait à Rome", "archive": "cites/20261129_histoire_de_carthage.md"}, {"fichier": "cites/20261129_histoire_de_carthage.md", "date": "2026-11-30", "citation": "pour défendre Rome contre un donjon naturel qui avait déversé ses monstres sur le nord de l'Italie", "archive": "cites/20261129_histoire_de_carthage.md"}, {"fichier": "cites/20261129_histoire_de_carthage.md", "date": "2026-11-30", "citation": "**Avant la Vague** : Hannibal à l'Âge des Portails contre un donjon naturel ; la Vague fait virer la Porte, Byrsa brûle dix-sept jours", "archive": "cites/20261129_histoire_de_carthage.md"}]
+		},
+		{
+			"id": "byrsa_dix_sept_jours",
+			"titre": "Byrsa brûle dix-sept jours",
+			"titre_court": "Byrsa brûle",
+			"resume": "À la Vague, la Porte du grain vire : elle ne mène plus à Rome mais à un monde de bronze et de braises, qui déborde et embrase Byrsa dix-sept jours. La cité rebâtie creuse le Cothon et élève le tophet autour de la porte devenue donjon ; Rome a perdu son grain.",
+			"quand": {"moment": {"ere": "donjons", "entre": [800, 700]}, "autorite": "auteur", "note": "À la Vague (Auteur, 29 et 30/11)."},
+			"couche": "histoire", "categorie": "evenement", "autorite": "auteur", "visibilite": "public",
+			"origine": ["afrique_nord"],
+			"tags": {"lieux": ["carthage"], "institutions": ["templiers"], "themes": ["vague", "donjons"]},
+			"sources": [{"fichier": "cites/20261129_histoire_de_carthage.md", "date": "2026-11-30", "citation": "Quand la **Vague** passe"}, {"fichier": "cites/20261129_histoire_de_carthage.md", "date": "2026-11-30", "citation": "**Avant la Vague** : Hannibal à l'Âge des Portails contre un donjon naturel ; la Vague fait virer la Porte, Byrsa brûle dix-sept jours", "archive": "cites/20261129_histoire_de_carthage.md"}],
+			"apres": ["vague", "hannibal_porte_du_grain"]
 		}
 	]
 }
