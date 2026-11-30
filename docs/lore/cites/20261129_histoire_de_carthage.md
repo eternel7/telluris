@@ -20,7 +20,7 @@ Pendant des générations, Rome mange par la main de Carthage. Elle en dépend, 
 
 ## Hannibal et les éléphants
 
-À l'**Âge des Portails**, un **portail naturel** surgit en **Étrurie**. On l'appellerait aujourd'hui un donjon naturel. Il déverse ses monstres sur le nord de l'Italie, et plusieurs cités sont ravagées avant que la marée de bêtes n'atteigne les murs de Rome. ?{Le portail d'Étrurie se serait rendormi après la Trébie ; nul ne sait plus exactement où il s'ouvrait.}?
+À l'**Âge des Portails**, un **portail naturel** surgit en **Étrurie**. On l'appellerait aujourd'hui un donjon naturel. Il déverse ses monstres sur le nord de l'Italie, et plusieurs cités sont ravagées avant que la marée de bêtes n'atteigne les murs de Rome. Après la Trébie, le portail d'Étrurie s'est rendormi, et nul ne sait plus exactement où il s'ouvrait.
 
 Rome appelle à l'aide. Carthage réquisitionne la Porte du grain, et **Hannibal** la franchit avec ses troupes et ses **éléphants**. Il débouche au cœur de Rome, alors assiégée, et sort de la ville pour refouler la marée vers le nord : au **lac Trasimène**, puis jusqu'à la **Trébie**. Une partie des bêtes avait déjà coulé vers le sud, le long des Apennins : il la rattrape à **Cannes**. Ce ne sont pas des batailles entre Anthropes. Ce sont les endroits où il a repoussé les monstres, comme les douze débordements contenus par Arthur.
 
@@ -72,5 +72,5 @@ On rejoint Carthage **par la mer dès le rang B**, sur un navire parti de Rome, 
 
 - **Source :** séance Claude Code du 29/11/2026, quatre questionnaires de l'Auteur (le quatrième tranche les propositions du récit), puis le 30/11 la Porte du grain (Auteur) et un cinquième questionnaire (tophet, chronologie d'Hannibal, origine de la Porte, mémoire romaine). Avant elle, Carthage n'était qu'un nom cité dans une liste de ChatGPT (12/08/2026). En jeu : seul `lieu:afrique_du_nord` (pays), sans cité.
 - **Créée :** 29/11/2026
-- **Statut :** l'arbitrage de l'Auteur **fait foi** ; une proposition ouverte (le sort du portail d'Étrurie). **Tyr** est seulement esquissée : sa séance reste à faire.
+- **Statut :** l'arbitrage de l'Auteur **fait foi** ; aucune proposition ouverte. **Tyr** est seulement esquissée : sa séance reste à faire.
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20261129_histoire_de_carthage.md`.
