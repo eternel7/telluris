@@ -335,4 +335,4 @@ Aujourd'hui, les plus audacieux demandent :
 
 ## ✍️ Auteur (30/11/2026, séance de Tyr)
 
-Alexandre de Macédoine choisit le site d'Alexandrie à l'Âge des Portails, le même qui bâtit la jetée de Tyr : « Oui valide » (questionnaire 4 de `cites/20261130_histoire_de_tyr.md`). Le reste du passage sur la cité du savoir (Bibliothèque, Ératosthène, traités des flux, Hypatie) reste une proposition.
+Alexandre de Macédoine choisit le site d'Alexandrie à l'Âge des Portails, le même qui bâtit la jetée de Tyr : « Oui valide » (questionnaire 4 de `cites/20261130_histoire_de_tyr.md`). Puis : « Valide aussi la Bibliothèque et Hypatie » — la **Grande Bibliothèque** (savants, copie des ouvrages des contrées lointaines) et **Hypatie** (astres et courants magiques, bien plus tard) sont validées. Restent en proposition : la ville conçue ouverte aux savoirs, Ératosthène, les premiers traités sur la nature des flux.

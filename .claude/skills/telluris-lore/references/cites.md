@@ -207,7 +207,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 	- les échanges de savoir et d'objets magiques entre hautes sphères.
 - Le Nord **offre ses défunts aristocrates** (du Caire et d'Alexandrie) au Sud, contre la promesse de vie éternelle.
 - Tableau de l'Auteur : pas de portail propre décrit ; échange du savoir sur les portails avec le Sud.
-- **Alexandre de Macédoine** choisit le site à l'**Âge des Portails** (ne voit pas la cité achevée) ; le même bâtit la jetée de Tyr ; Petra s'y relie ensuite (Auteur, 30/11).
+- **Alexandre de Macédoine** choisit le site à l'**Âge des Portails** (ne voit pas la cité achevée) ; le même bâtit la jetée de Tyr ; Petra s'y relie ensuite. **Grande Bibliothèque** (savants, copie des ouvrages lointains) ; **Hypatie**, bien plus tard, étudie astres et courants magiques (Auteur, 30/11). Propositions : Ératosthène, premiers traités des flux.
 
 ## Abou Simbel / Égypte du Sud — [cites/20260821_decrire_abou_simbel_fantastique.md]
 **Auteur**
