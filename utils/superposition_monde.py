@@ -24,6 +24,9 @@ Les océans n'ont pas de lieu : liste lue ici, image cherchée dans le dossier d
 
 MASQUE : `masque_cells` — une chaîne par rangée, « 0 » là où la case vaut 0 (inaccessible),
 « 1 » ailleurs ; sur une carte de pays, la mer est à 1 (fermée par les murs `nav`) et reste visible.
+
+VOIES DU MONDE : `donnees_voies` — grilles des cartes de pays, connexions et traversées projetées
+pour `templates/scripts/voies_monde.js` (outil 🛤️ de la page, `dev/verifier_voies_monde.py`).
 """
 
 import math
@@ -304,3 +307,72 @@ def dimensions_editables(slug, lieu):
 		if dims.get("x") and dims.get("y"):
 			return dims["x"], dims["y"]
 	return None
+
+
+# ── Voies du monde ──────────────────────────────────────────────────────────────────────
+def _rangees(cells):
+	"""Grille → une chaîne par rangée quand toutes les valeurs sont des chiffres (0-9), sinon
+	la grille telle quelle (lue par `mondeCells`)."""
+	if all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 9 for r in cells for v in r):
+		return ["".join(str(v) for v in r) for r in cells]
+	return cells
+
+
+def eau_de_l_image(chemin, cols, rows):
+	"""Masque d'eau d'une carte de pays lu sur son image (`grille_image.masque_eau`, profil pays :
+	mer et lacs), une chaîne de « 0 »/« 1 » par rangée ; None si l'image est illisible. Pillow
+	importé ici seulement : le reste du module reste pur."""
+	from PIL import Image
+	from utils import grille_image
+	try:
+		with Image.open(chemin) as img:
+			petite = img.convert("RGB").resize((int(cols), int(rows)), Image.BOX)
+			couleurs = list(petite.getdata())
+	except OSError:
+		return None
+	masque = grille_image.masque_eau(couleurs, cols, rows, profil="pays")
+	return ["".join("1" if v else "0" for v in ligne) for ligne in masque]
+
+
+def donnees_voies(lieux, connexions, traversees, eau_de=None):
+	"""Entrée de `mondeConstruire` (voies_monde.js) : {cartes, liens, traversees, lieux}.
+
+	`eau_de(lieu)` (optionnel) → masque d'eau de la carte (`eau_de_l_image`) : les régions en
+	majorité d'eau sont des MERS, qui ne comptent pas comme des trous.
+
+	cartes : lieux de catégorie pays, hors vues d'ensemble, avec `dimensions` et `cells`
+	({id, label, dims, cells en chaînes, nav}) ; liens : toutes les connexions ({id, type,
+	noeuds: [{lieu, pos, bouton?}]}) — un nœud ailleurs que sur une carte devient le bloc de son
+	lieu ; traversees : {id, de, vers} ; lieux : libellé de chaque lieu (affichage)."""
+	cartes = []
+	for lieu in lieux or []:
+		if lieu.get("categorie") != "pays" or lieu.get("sous_categorie") in SOUS_CATEGORIES_ECARTEES:
+			continue
+		dims, cells = lieu.get("dimensions") or {}, lieu.get("cells")
+		if not dims.get("x") or not dims.get("y") or not isinstance(cells, list) or not cells:
+			continue
+		carte = {"id": lieu["_id"], "label": lieu.get("label") or lieu["_id"],
+			"dims": {"x": dims["x"], "y": dims["y"]}, "cells": _rangees(cells), "nav": lieu.get("nav") or {}}
+		eau = eau_de(lieu) if eau_de else None
+		if eau:
+			carte["eau"] = eau
+		cartes.append(carte)
+	cartes.sort(key=lambda c: c["id"])
+	liens = []
+	for conn in connexions or []:
+		noeuds = []
+		for n in conn.get("nodes") or []:
+			if not isinstance(n, dict) or not n.get("lieu"):
+				continue
+			noeud = {"lieu": n["lieu"], "pos": list(n.get("pos") or [])[:2]}
+			if n.get("bouton") is False:
+				noeud["bouton"] = False
+			noeuds.append(noeud)
+		if len(noeuds) >= 2:
+			liens.append({"id": conn.get("_id"), "type": (conn.get("metadata") or {}).get("type"), "noeuds": noeuds})
+	liens.sort(key=lambda l: l["id"] or "")
+	trav = [{"id": t.get("_id"), "de": (t.get("depart") or {}).get("lieu"), "vers": (t.get("arrivee") or {}).get("lieu")}
+		for t in traversees or [] if (t.get("depart") or {}).get("lieu") and (t.get("arrivee") or {}).get("lieu")]
+	trav.sort(key=lambda t: t["id"] or "")
+	return {"cartes": cartes, "liens": liens, "traversees": trav,
+		"lieux": {l["_id"]: l.get("label") or l["_id"] for l in lieux or [] if l.get("_id")}}

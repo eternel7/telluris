@@ -182,3 +182,53 @@ def test_dimensions_editables():
 	assert sm.dimensions_editables("x", {"categorie": "pays", "dimensions": {"x": 86, "y": 48}}) == (86, 48)
 	assert sm.dimensions_editables("x", {"categorie": "ville", "dimensions": {"x": 86, "y": 48}}) is None
 	assert sm.dimensions_editables("x", None) is None
+
+
+# ── Voies du monde ──────────────────────────────────────────────────────────────────────
+def _pays(lid, **kw):
+	return dict({"_id": lid, "type": "lieu", "categorie": "pays", "label": lid[5:].title(),
+		"dimensions": {"x": 3, "y": 2}, "cells": [[1, 0, 5], [1, 1, 1]], "nav": {"0,0": 4}}, **kw)
+
+
+def test_donnees_voies_cartes_liens_traversees():
+	lieux = [
+		_pays("lieu:b"), _pays("lieu:a"),
+		_pays("lieu:europe", sous_categorie="continent"),         # vue d'ensemble : écartée
+		_pays("lieu:sans_grille", cells=None),                    # rien à parcourir
+		{"_id": "lieu:quai", "type": "lieu", "categorie": "quai", "label": "Le quai"},
+	]
+	connexions = [
+		{"_id": "link:z", "nodes": [{"lieu": "lieu:a", "pos": [0, 1, 9], "label": "x"},
+			{"lieu": "lieu:quai", "pos": [0, 0], "bouton": False}], "metadata": {"type": "quai"}},
+		{"_id": "link:seul", "nodes": [{"lieu": "lieu:a", "pos": [0, 0]}], "metadata": {}},
+	]
+	traversees = [{"_id": "traversee:q", "depart": {"lieu": "lieu:quai"}, "arrivee": {"lieu": "lieu:b", "pos": [0, 0]}},
+		{"_id": "traversee:incomplete", "depart": {"lieu": "lieu:quai"}, "arrivee": {}}]
+	d = sm.donnees_voies(lieux, connexions, traversees, eau_de=lambda l: ["001", "000"] if l["_id"] == "lieu:a" else None)
+	assert [c["id"] for c in d["cartes"]] == ["lieu:a", "lieu:b"]
+	assert d["cartes"][0] == {"id": "lieu:a", "label": "A", "dims": {"x": 3, "y": 2},
+		"cells": ["105", "111"], "nav": {"0,0": 4}, "eau": ["001", "000"]}
+	assert "eau" not in d["cartes"][1]
+	assert d["liens"] == [{"id": "link:z", "type": "quai", "noeuds": [
+		{"lieu": "lieu:a", "pos": [0, 1]}, {"lieu": "lieu:quai", "pos": [0, 0], "bouton": False}]}]
+	assert d["traversees"] == [{"id": "traversee:q", "de": "lieu:quai", "vers": "lieu:b"}]
+	assert d["lieux"]["lieu:quai"] == "Le quai"
+
+
+def test_donnees_voies_grille_hors_chiffres_gardee_telle_quelle():
+	d = sm.donnees_voies([_pays("lieu:a", cells=[[1, 12], [-1, 1]])], [], [])
+	assert d["cartes"][0]["cells"] == [[1, 12], [-1, 1]]
+
+
+def test_eau_de_l_image(tmp_path):
+	from PIL import Image
+	img = Image.new("RGB", (40, 20), (200, 170, 110))               # parchemin
+	for x in range(20, 40):
+		for y in range(20):
+			img.putpixel((x, y), (40, 90, 200))                     # mer à l'est
+	chemin = tmp_path / "carte.png"
+	img.save(chemin)
+	# 8 × 4 cases : la mer (16 cases) passe le seuil de bruit `mer_min` du profil pays.
+	masque = sm.eau_de_l_image(str(chemin), 8, 4)
+	assert masque == ["00001111"] * 4
+	assert sm.eau_de_l_image(str(tmp_path / "absente.png"), 4, 2) is None

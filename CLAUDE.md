@@ -29,7 +29,7 @@ node dev/check_js.js               # syntaxe du JS inline des templates ET de te
 node dev/test_<x>_client.js        # EXÉCUTION du JS client, sans dépendance, code 1 en échec
 ```
 
-Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
+Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
 
 - ⚠️ **Aucune règle de marche côté serveur** (`move_character` ne valide que les bornes) : `scripts/deplacement.js` EST la règle, `test_deplacement_client.js` son seul test.
 - **Environnement local de l'agent** : Node (`C:\Program Files\nodejs\`) et Python (`C:\Python314\`) souvent **hors `PATH`** — `"/c/Program Files/nodejs/node.exe"` depuis Bash, `python -m pytest`. CouchDB injoignable en local ; Docker et l'app tournent côté utilisateur.
@@ -95,7 +95,9 @@ utils/
   superposition_monde.py # /admin/cartes-monde (pur) : cartes de pays posées en équirectangulaire, bornes AJUSTÉES sur
                          #   les repères du doc `georef:<slug>` (édités sur la page, PUT /admin/cartes-monde/reperes),
                          #   amorce `dev/georeferencement_cartes.REPERES` (les générateurs lisent TOUJOURS le fichier),
-                         #   repli sur le cadre écrit ; calque de FONDS (`FONDS`) sous les pays ; masque des cases à 0
+                         #   repli sur le cadre écrit ; calque de FONDS (`FONDS`) sous les pays ; masque des cases à 0 ;
+                         #   VOIES DU MONDE (`donnees_voies`, masque d'eau lu sur l'image) → outil 🛤️ de la page,
+                         #   `dev/verifier_voies_monde.py` (aucun trou : cartes de pays, liens, traversées)
   lieux.py               # lieu_router, movement logic, navigation bitmask
   combat.py              # logique de combat pure (snapshots, A*, résolution, loot, finalize)
   zones.py               # géométrie des zones d'influence + tirage d'événements + resolve_profil_weights ;
@@ -306,6 +308,7 @@ templates/
                          #   (URL versionnée par mtime : sinon Chrome garde l'ancien fichier en cache)
                          #   battle_map.js · nav.js (bitmask nav) · deplacement.js (règles de marche)
                          #   voies.js (tracé des voies de l'éditeur : régions, goulots, passage)
+                         #   voies_monde.js (voies du MONDE : cartes de pays + liens orientés + traversées, trous, chemin A→B ; après voies.js)
                          #   zones_effet.js (géométrie des zones d'effet : APERÇU, le serveur tranche)
                          #   jetons.js (emprise des grands jetons : portée, cases prises, dessin)
                          #   sceau_visuel.js (icône du mot de passe : /auth ↔ /reinitialisation)

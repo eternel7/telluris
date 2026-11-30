@@ -168,6 +168,16 @@ CATALOGUE = [
 			"--optimiser (en console).",
 	},
 	{
+		"id": "verifier_voies_monde",
+		"label": "🛤️ Vérifier les voies du monde (trous entre les cartes de pays)",
+		"argv": _py("verifier_voies_monde.py", "--min", "20"),
+		"ecrit": "Lecture seule (dump + images).",
+		"description": "Règle des flèches sur chaque carte de pays, connexions orientées et "
+			"traversées maritimes (templates/scripts/voies_monde.js, comme l'outil 🛤️ de "
+			"/admin/cartes-monde) : terres hors du réseau principal, pièges, portes hors règle. "
+			"Code 1 s'il reste une porte hors règle ou un piège.",
+	},
+	{
 		"id": "export_bestiaire",
 		"label": "🐉 Export bestiaire (.xlsx)",
 		"argv": _py("export_bestiaire.py"),

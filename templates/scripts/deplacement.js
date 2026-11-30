@@ -14,6 +14,9 @@
 //   • exploration      : `=== 1`            (ce fichier : `caseType1`)
 //   • combat / guidage : `>= 1 && != 3`     (ce fichier : `caseFranchissable`)
 //   • voile du mode Lieux (éditeur) : `>= 1` (`_caseAccessible`, dans le template)
+// et une quatrième, d'OUTIL seulement :
+//   • pays (voies du monde, /admin/cartes-monde) : 1 ou 5 (ce fichier : `casePays`) — ⚠️ PAS
+//     celle des flèches de /play, qui gardent `=== 1` sur une carte de pays (choix de l'Auteur).
 // Un mode test bâti sur `>= 1` validerait des chemins que le joueur ne peut pas emprunter.
 
 // Terrain « falaise » : franchissable en combat pour un volant seulement.
@@ -89,8 +92,27 @@ function pasAutoriseLocal(cells, nav, dims, x, y, dx, dy) {
 	return { ok: true, raison: '' };
 }
 
+// Valeurs de terrain praticables d'une CARTE DE PAYS pour le tracé des voies du monde
+// (`templates/scripts/voies_monde.js`) : la terre (1) et l'eau (5) ; 0 = hors pays et cadre.
+const TERRAINS_PAYS = [1, 5];
+function casePays(cells, x, y) {
+	if (!cells) return false;
+	const row = cells[y];
+	return !!row && TERRAINS_PAYS.includes(row[x]);
+}
+
+// Prédicat de CASE de la règle nommée (source unique de `pasAutoriseRegle` et des nœuds du tracé
+// des voies) : 'combat' → `caseFranchissable`, 'pays' → `casePays`, sinon exploration (`caseType1`).
+// ⚠️ `caseFranchissable(null, …)` rend true : l'appelant passe toujours une grille.
+function caseTientRegle(regle, cells, x, y) {
+	if (regle === 'combat') return caseFranchissable(cells, x, y);
+	if (regle === 'pays') return casePays(cells, x, y);
+	return caseType1(cells, x, y);
+}
+
 // Le pas (dx,dy) est-il permis sous la RÈGLE nommée ? `'exploration'` (=== 1, les flèches de
-// play_town) ou `'combat'` (>= 1 && != 3, combat et guidage 🧭). Toute autre valeur ⇒ exploration.
+// play_town), `'combat'` (>= 1 && != 3, combat et guidage 🧭) ou `'pays'` (1 ou 5, voies du
+// monde). Toute autre valeur ⇒ exploration.
 // SOURCE UNIQUE du mode test de l'éditeur ET du tracé des voies (scripts/voies.js) : ce que le
 // jeton refuse et ce que les régions coloriées disent ne peuvent pas diverger.
 //
@@ -99,12 +121,12 @@ function pasAutoriseLocal(cells, nav, dims, x, y, dx, dy) {
 // inonde avec `_walkable` (>= 1, le terrain difficile servant de tissu conjonctif) là où
 // l'exploration exige `=== 1`.
 function pasAutoriseRegle(regle, cells, nav, dims, x, y, dx, dy) {
-	if (regle !== 'combat') return pasAutoriseLocal(cells, nav, dims, x, y, dx, dy);
+	if (regle !== 'combat' && regle !== 'pays') return pasAutoriseLocal(cells, nav, dims, x, y, dx, dy);
 	const nx = x + dx, ny = y + dy;
 	if (!dims || nx < 0 || nx >= dims.x || ny < 0 || ny >= dims.y) {
 		return { ok: false, raison: 'hors carte' };
 	}
-	if (!caseFranchissable(cells, nx, ny)) {
+	if (!caseTientRegle(regle, cells, nx, ny)) {
 		const v = ((cells || [])[ny] || [])[nx];
 		return { ok: false, raison: v === undefined ? 'case absente de cells' : 'terrain ' + v };
 	}
