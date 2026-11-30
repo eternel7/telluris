@@ -49,3 +49,11 @@ Séance Claude Code, trois questionnaires. Récit : `docs/lore/cites/20261130_hi
 ## ✍️ Auteur (30/11/2026)
 
 « Ok pour la proposition du portail du récif. » — le portail du récif s'est manifesté de lui-même à la Vague : **validé**.
+
+## Questionnaire 4 — date de la jetée (30/11/2026)
+
+L'Auteur demande si la date proposée est cohérente avec Alexandre et le reste du lore. Constat : Alexandre n'est ancré que par une proposition de la séance d'Alexandrie (fondateur) ; Alexandrie existe à l'Âge des Portails (transversal canon Petra → Alexandrie) ; inversions admises ; le Charybde n'a pas besoin de la Vague.
+
+| Question | Options proposées | Retenu |
+|---|---|---|
+| Date de la jetée | Âge des Portails · Âge des Remparts · Ne pas dater | **Âge des Portails** : la même ère qu'Hiram et Hannibal |

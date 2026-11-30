@@ -32,7 +32,7 @@ Avec les cèdres, Hiram envoie son maître fondeur, **Hiram-Abi**. Celui-ci coul
 
 ## La jetée d'Alexandre
 
-Un jour, un **Charybde** vint s'installer dans le bras de mer qui séparait l'île de la terre. Son tourbillon engloutissait les barques, et Tyr se retrouva coupée du continent et de son blé. **Alexandre de Macédoine**, qui passait par le Levant, fit combler le passage en bâtissant une **jetée** de pierre jusqu'à l'île. Privé d'eau, le tourbillon disparut. Personne ne sait si le Charybde est mort ou s'il est parti hanter une autre côte. ?{La jetée daterait de l'Âge des Portails, avant la Vague.}?
+À l'**Âge des Portails**, un **Charybde** vint s'installer dans le bras de mer qui séparait l'île de la terre. Son tourbillon engloutissait les barques, et Tyr se retrouva coupée du continent et de son blé. **Alexandre de Macédoine**, qui passait par le Levant, fit combler le passage en bâtissant une **jetée** de pierre jusqu'à l'île. Privé d'eau, le tourbillon disparut. Personne ne sait si le Charybde est mort ou s'il est parti hanter une autre côte.
 
 Depuis, l'île est une presqu'île. Les Tyriens restent partagés sur ce don, qui les a sauvés mais leur a ôté leur rempart d'eau. Rome raconte encore qu'Alexandre « prit Tyr ». C'est un récit déformé, et il fait rire les Tyriens.
 
@@ -62,5 +62,5 @@ On rejoint Tyr au **rang A**, par le portail de Carthage ou par la mer depuis le
 
 - **Source :** séance Claude Code du 30/11/2026, trois questionnaires de l'Auteur. Avant elle, Tyr n'était qu'une esquisse dans la séance de Carthage (cité-mère, pourpre, Melqart, portail vers Carthage). En jeu : `lieu:levant` (pays), sans Tyr.
 - **Créée :** 30/11/2026
-- **Statut :** l'arbitrage de l'Auteur **fait foi** ; une proposition ouverte : la date de la jetée.
+- **Statut :** l'arbitrage de l'Auteur **fait foi** ; aucune proposition ouverte.
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20261130_histoire_de_tyr.md`.
