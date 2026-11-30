@@ -1,18 +1,23 @@
 // voies_monde.js — TRACÉ DES VOIES DU MONDE : les cartes de pays et ce qui les relie.
 //
 // Où circule-t-on VRAIMENT, d'une carte à l'autre ? Un graphe ORIENTÉ à l'échelle de la case :
-//   • sur chaque carte, les pas de la règle d'EXPLORATION (`voiesGraphe`, `pasAutoriseRegle` :
-//     case === 1, murs nav) — case à 0 inaccessible, eau à 5 non plus (on n'y marche pas) ;
+//   • sur chaque carte, les pas de la règle MONDE_REGLE (`voiesGraphe`, `pasAutoriseRegle`) :
+//     cases à 1 ET à 5 accessibles, case à 0 inaccessible, murs nav ;
 //   • les CONNEXIONS (`link:*`) : un nœud sur une carte = sa case, un nœud ailleurs (ville, quai,
 //     temple…) = un BLOC unique par lieu (son intérieur n'est pas jugé ici). Orientées : on ne part
 //     pas d'un nœud `bouton: false` (`lieux.depart_interdit`) ;
 //   • les TRAVERSÉES maritimes (`traversee:*`) : quai de départ → lieu d'arrivée.
-// Une case de porte qui n'est pas à 1 reçoit quand même ses pas sortants (le serveur ne juge que
+// Une case de porte hors règle (0) reçoit quand même ses pas sortants (le serveur ne juge que
 // la destination) : on en part, on n'y revient pas à pied — aller simple, signalé.
 //
 // ⚠️ LECTURE SEULE et PUR : aucune règle de pas recopiée (nav.js, deplacement.js, voies.js
 // chargés AVANT ce fichier). Sert la page /admin/cartes-monde et `dev/verifier_voies_monde.js`.
 // Testé par dev/test_voies_monde_client.js.
+
+// Règle de pas des cartes de pays : 'combat' de deplacement.js (case >= 1 hors falaise 3, murs
+// nav) — sur une carte de pays, dont les cases valent 0, 1 ou 5, cela rend 1 ET 5 accessibles
+// (choix de l'Auteur, 30/11/2026), 0 inaccessible. Aucune règle recopiée ici.
+const MONDE_REGLE = 'combat';
 
 // Région de BORD : au moins MONDE_BORD_PART de ses cases à moins de MONDE_BORD cases du bord de la
 // carte — le cadre décoratif laissé à 1 (souvent soudé aux navires et aux ornements dessinés sur la
@@ -42,7 +47,7 @@ function mondeConstruire(donnees, opts) {
 		if (!(dims.x > 0 && dims.y > 0)) continue;
 		const cells = mondeCells(c.cells);
 		const nav = c.nav || {};
-		const graphe = voiesGraphe(cells, nav, dims, 'exploration');
+		const graphe = voiesGraphe(cells, nav, dims, MONDE_REGLE);
 		const carte = { id: c.id, label: c.label || c.id, dims, cells, nav, graphe,
 			regions: voiesRegions(graphe), off: total, eau: c.eau ? mondeCells(c.eau) : null };
 		total += graphe.N;
@@ -79,7 +84,7 @@ function mondeConstruire(donnees, opts) {
 			if (!ancres.has(gid)) {
 				ancres.add(gid);
 				for (const [dx, dy] of VOIES_DIRS) {
-					if (pasAutoriseRegle('exploration', carte.cells, carte.nav, carte.dims, x, y, dx, dy).ok) {
+					if (pasAutoriseRegle(MONDE_REGLE, carte.cells, carte.nav, carte.dims, x, y, dx, dy).ok) {
 						ajouter(gid, carte.off + (y + dy) * carte.dims.x + (x + dx), 'pas', null);
 					}
 				}

@@ -101,6 +101,16 @@ test('traversée maritime : quai → quai relie deux cartes par leurs blocs de l
 	assert.strictEqual(m.analyse.trous.length, 0);
 });
 
+test('cases à 5 accessibles : une colonne de 5 ne coupe pas la carte, une porte sur 5 est dans la règle', () => {
+	const E = { ...A, id: 'lieu:a', cells: A.cells.map(r => r.replace('0', '5')) };
+	const sur5 = lien('link:sur5', { lieu: 'lieu:a', pos: [3, 2] }, { lieu: 'lieu:b', pos: [4, 4] });
+	const m = mondeConstruire({ cartes: [E, B], liens: [AB, sur5], traversees: [] });
+	assert.strictEqual(region(m, 'lieu:a', 0, 0), region(m, 'lieu:a', 6, 0));
+	assert.strictEqual(statut(m, 'lieu:a', 3, 2), 'principale');
+	assert.deepStrictEqual(m.anomalies, []);
+	assert.strictEqual(m.analyse.trous.length, 0);
+});
+
 test('porte sur une case à 0 : signalée, on en part à pied, on n\'y revient pas', () => {
 	const mur = lien('link:mur', { lieu: 'lieu:a', pos: [3, 2] }, { lieu: 'lieu:b', pos: [4, 4] });
 	const m = mondeConstruire({ cartes: [A, B], liens: [AB, mur], traversees: [] });

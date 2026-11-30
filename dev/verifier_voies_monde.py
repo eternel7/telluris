@@ -2,8 +2,8 @@
 d'une carte à l'autre.
 
 Même code que l'outil 🛤️ de /admin/cartes-monde (`templates/scripts/voies_monde.js`, par
-`dev/verifier_voies_monde.js`) : règle de pas d'exploration (case === 1, murs nav ; 0 et 5
-inaccessibles à pied), connexions orientées (`bouton: false`), traversées maritimes ; un lieu
+`dev/verifier_voies_monde.js`) : règle de pas `MONDE_REGLE` (cases à 1 et à 5 accessibles, 0
+inaccessible, murs nav), connexions orientées (`bouton: false`), traversées maritimes ; un lieu
 hors carte (ville, quai…) compte pour un bloc. Portails écartés (téléportation) sauf
 `--avec-portails`.
 
