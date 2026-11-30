@@ -3,7 +3,7 @@
 Chaque entrée sépare **Auteur** (décision, niveau 2) et **Proposé** (réponse ChatGPT non adoptée, niveau 4). Source : le fichier entre crochets dans `docs/lore/`. Lieux réellement en jeu : `lieu:*` du dump (catégories `ville`, `pays`, `portail`, `temple`, `guilde_aventurier`).
 
 ## Sommaire
-France : Lutecia · Auxerre · Rhemi · Chartres · Orléans — Italie : Rome · Venise · Gênes — Nord : Bruges · Aix-la-Chapelle · Reykjavik · Akureyri · Camelot — Méditerranée et Orient : Constantinople · Cordoue · Alexandrie · Abou Simbel · Babylone · Jérusalem · Petra · Aksoum · Carthage · Sydney — Mythiques : Mu · Atlantis — Réseau des portails
+France : Lutecia · Auxerre · Rhemi · Chartres · Orléans — Italie : Rome · Venise · Gênes — Nord : Bruges · Aix-la-Chapelle · Reykjavik · Akureyri · Camelot — Méditerranée et Orient : Constantinople · Cordoue · Alexandrie · Abou Simbel · Babylone · Jérusalem · Petra · Aksoum · Carthage · Tyr · Sydney — Mythiques : Mu · Atlantis — Réseau des portails
 
 ---
 
@@ -292,7 +292,18 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - **Tophet** (Baal Hammon, Tanit) = temple-donjon des **Templiers** bâti **autour de l'ancienne Porte du grain** : monde de bronze et de braises, taureaux d'airain, djinns de feu, **cristaux rouges** ; **Moloch** = être du donjon jamais vu de près. Urnes = cendres des gardiens (et peut-être d'enfants mort-nés confiés à Tanit) ; « Carthage brûle ses enfants » = **calomnie romaine**, doute permis.
 - **Deux suffètes** annuels, Conseil des anciens, tribunal des **Cent-Quatre** (amiraux échoués) ; vrai pouvoir : l'**amiral du Cothon**.
 - Mythes voisins retenus : **périple d'Hannon** (Char des dieux, « gorilles » : peaux encore au temple de Tanit, disputées à Alexandrie), **lac Tritonis** (Gorgones, Triton, Méduse fille de Cétô toujours disputée), **Antée** (être unique, mort incertain), **Atlas** pétrifié et **Hespérides** (Ladon).
-- Accès **par la mer au rang B** (Rome, Gênes, Cordoue) ; portail de Tyr au rang A. **Tyr** = esquisse (île de la pourpre et de Melqart), séance à venir.
+- Accès **par la mer au rang B** (Rome, Gênes, Cordoue) ; portail de Tyr au rang A.
+
+## Tyr — [cites/20261130_histoire_de_tyr.md]
+**Auteur** (30/11, trois questionnaires) — pas de `lieu:tyr` au dump (seul `lieu:levant`, pays) ; rien en jeu.
+- Fonction : **cité de la pourpre** — murex géants pêchés comme des monstres, teinture des rois, son poids d'argent ; ateliers hors les murs.
+- Fondation (Âge des Remparts) : **roches ambrosiennes** fixées par **Melqart** (aigle sacrifié, **olivier qui brûle sans se consumer**, serpent) ; la mer = premier rempart ; l'olivier brûle encore au temple, inexpliqué.
+- Mythes : **chien de Melqart** (naissance de la pourpre, nymphe Tyros) · **Europe** (fille d'Agénor) et le taureau blanc — dieu, bête de la mer ou être d'un portail crétois père du Minotaure : **théories ouvertes** ; Cadmos fonde Thèbes, y porte l'écriture · **egersis** (éveil de Melqart au printemps), colonnes d'**or** et d'**émeraude**, « colonnes de Melqart » = Gibraltar · **prince déchu** (être ailé chassé d'un jardin divin ; Lucifer/Hekla = **théorie disputée**).
+- **Pygmalion** tue **Sychée** (grand prêtre de Melqart) pour son trésor → fuite d'**Élissa** ; crime de cour, pas de guerre ; roi aux pouvoirs **limités** depuis.
+- Portails (temple de Melqart) : transversal → **Carthage** (héritiers des frères, réconciliation) ; **Porte des cèdres** → **Jérusalem**, bâtie par **Hiram** pour Salomon (Âge des Portails), **active** ; Tyr = relais Carthage ↔ Jérusalem. **Hiram-Abi** coule **Jakin** et **Boaz**, tué par trois compagnons, secret perdu ; légende disputée des Architectes (théorie : colonnes = armature de portail).
+- **Jetée d'Alexandre** : un **Charybde** dans le bras de mer coupe l'île ; Alexandre de Macédoine le comble, le tourbillon disparaît (mort ou parti) ; presqu'île depuis, don disputé ; « prendre Tyr » = récit romain déformé. Proposition : jetée à l'Âge des Portails.
+- Donjon (Vague) : **récif de pourpre** derrière une arche des hauts-fonds découverte à marée basse — murex géants, anguilles teintes, scaphandre de cuir enchanté, **Templiers plongeurs**, **cristaux pourpres** (parents des violets ?) ; fait la fortune des teinturiers. Proposition : portail manifesté de lui-même.
+- Gouvernement : **roi héréditaire** + **grand prêtre de Melqart** + **conseil des teinturiers** (la bourse). Accès **rang A** (portail de Carthage, ou mer depuis le Levant).
 
 ## Mu et Atlantis — [monde/20261011_frise_chronologique_fusionnee.md]
 **Auteur**

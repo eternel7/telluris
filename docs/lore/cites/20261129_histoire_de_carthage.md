@@ -4,13 +4,13 @@ Carthage tient la passe entre les deux mers. Sur la côte d'Afrique du Nord, fac
 
 ## Élissa et la peau de bœuf
 
-La cité naît à l'**Âge des Remparts**, d'une ruse. **Élissa**, que d'autres récits nomment **Didon**, fuit **Tyr**, sa cité, par la mer, avec ceux qui la suivent. Elle aborde au pied d'une colline. Le roi du pays lui accorde ce qu'une peau de bœuf peut couvrir. Élissa découpe la peau en lanières si fines qu'elles font le tour de la colline entière. Ce tracé devient le premier rempart de **Byrsa**. Carthage n'a rien pris à personne : elle doit son mur à la ruse d'Élissa, pas à une conquête.
+La cité naît à l'**Âge des Remparts**, d'une ruse. **Élissa**, que d'autres récits nomment **Didon**, fuit **Tyr**, sa cité, par la mer, après le meurtre de son mari Sychée par son frère, le roi Pygmalion ([Tyr — la cité de la pourpre](20261130_histoire_de_tyr.md)). Elle part avec ceux qui la suivent. Elle aborde au pied d'une colline. Le roi du pays lui accorde ce qu'une peau de bœuf peut couvrir. Élissa découpe la peau en lanières si fines qu'elles font le tour de la colline entière. Ce tracé devient le premier rempart de **Byrsa**. Carthage n'a rien pris à personne : elle doit son mur à la ruse d'Élissa, pas à une conquête.
 
 Le récit s'achève sur un bûcher. Élissa y serait montée d'elle-même, pour échapper à un mariage ou pour sauver sa cité. Certains parlent d'un sacrifice, d'autres d'une disparition dans la fumée. À Carthage, chacun choisit sa version, et aucune n'est sûre.
 
 ## Le portail de Tyr
 
-À l'**Âge des Portails**, des héritiers des trois frères bâtissent à Carthage un **portail transversal**, le seul de la cité. Il mène à **Tyr**, la cité-mère. Il relie la fille à sa mère, et les marins de la diaspora au temple de **Melqart**. Le portail s'ouvre dans un **sanctuaire de Melqart**, à Byrsa, au sommet de la colline d'Élissa. Il n'a jamais porté plus que des voyageurs et des marchandises légères.
+À l'**Âge des Portails**, des héritiers des trois frères bâtissent à Carthage un **portail transversal**, le seul de la cité. Il mène à **Tyr**, la cité-mère. Il relie la fille à sa mère, scelle leur réconciliation après le crime de Pygmalion, et mène les marins de la diaspora au temple de **Melqart**. Le portail s'ouvre dans un **sanctuaire de Melqart**, à Byrsa, au sommet de la colline d'Élissa. Il n'a jamais porté plus que des voyageurs et des marchandises légères.
 
 ## La Porte du grain
 
@@ -72,5 +72,5 @@ On rejoint Carthage **par la mer dès le rang B**, sur un navire parti de Rome, 
 
 - **Source :** séance Claude Code du 29/11/2026, quatre questionnaires de l'Auteur (le quatrième tranche les propositions du récit), puis le 30/11 la Porte du grain (Auteur) et un cinquième questionnaire (tophet, chronologie d'Hannibal, origine de la Porte, mémoire romaine). Avant elle, Carthage n'était qu'un nom cité dans une liste de ChatGPT (12/08/2026). En jeu : seul `lieu:afrique_du_nord` (pays), sans cité.
 - **Créée :** 29/11/2026
-- **Statut :** l'arbitrage de l'Auteur **fait foi** ; aucune proposition ouverte. **Tyr** est seulement esquissée : sa séance reste à faire.
+- **Statut :** l'arbitrage de l'Auteur **fait foi** ; aucune proposition ouverte. **Tyr** a sa séance : `cites/20261130_histoire_de_tyr.md`.
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20261129_histoire_de_carthage.md`.
