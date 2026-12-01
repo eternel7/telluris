@@ -24,6 +24,7 @@ from utils.characters import (
 )
 from utils.marche import debit_character
 from utils import colonisation
+from utils import banc_test
 from utils import echanges_cite
 from utils import filtres_boutique
 from utils import proprietes
@@ -49,6 +50,10 @@ def _personnage(current_user: dict) -> dict:
 	character = get_selected_character(current_user)
 	if not character:
 		raise HTTPException(status_code=404, detail="Personnage introuvable")
+	# Banc de quête : la colonisation n'est que monde partagé (implantation sur la carte d'un
+	# pays, dons, chantiers, défense chez l'implantation d'un autre) — toutes ses routes passent ici.
+	if banc_test.est_test(character):
+		raise HTTPException(status_code=403, detail=banc_test.REFUS_MONDE_PARTAGE)
 	return character
 
 

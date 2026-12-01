@@ -14872,5 +14872,6 @@ async function choisirPnj(choixId, extra) {
 {% else %}
 {{ pleinecran.pastille(compact=true) }}
 {% endif %}
+{% if banc_test %}{% with banc_mode = 'play' %}{% include 'part-banc-test.html' %}{% endwith %}{% endif %}
 </body>
 </html>

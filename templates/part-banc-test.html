@@ -1,0 +1,104 @@
+{# Banc de quête 🧪 (routers/banc_test.py, utils/banc_test.py, scripts/banc_test.js).
+   Paramètre : `banc_mode` = "play" (panneau des raccourcis) ou "combat" (bouton 🏆).
+   ⚠️ Inclure SOUS `{% if banc_test %}` : rendu pour un administrateur sur un personnage de test
+   seulement — chaque route revérifie la même garde. #}
+<style>
+	#banc-test { --banc-fond: #141720; --banc-bord: #c8a84b; --banc-texte: #f2efe6; --banc-muet: #9aa3b2; --banc-err: #e07a7a; }
+	/* À DROITE de la pastille plein écran (part-plein-ecran : bas-gauche, 10–20px), jamais dessus. */
+	#banc-test .banc-flottant {
+		position: fixed; left: 56px; bottom: 12px; z-index: 9000;
+		font: 600 0.9rem/1 system-ui, sans-serif; padding: 9px 13px; border-radius: 999px;
+		border: 2px solid var(--banc-bord); background: var(--banc-fond); color: var(--banc-texte);
+		cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+	}
+	#banc-test .banc-flottant:hover, #banc-test .banc-flottant:focus-visible { background: #232838; outline: none; }
+	#banc-panel {
+		position: fixed; left: 14px; bottom: 62px; z-index: 9000;
+		width: min(440px, calc(100vw - 28px)); max-height: min(72vh, 640px); overflow: auto;
+		background: var(--banc-fond); color: var(--banc-texte); border: 2px solid var(--banc-bord);
+		border-radius: 10px; padding: 12px 14px; box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+		font: 0.82rem/1.4 system-ui, sans-serif;
+	}
+	#banc-panel[hidden] { display: none; }
+	#banc-panel h3 { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--banc-bord); margin: 12px 0 6px; }
+	#banc-panel .banc-tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+	#banc-panel .banc-tete strong { font-size: 0.95rem; }
+	#banc-panel button { font: inherit; cursor: pointer; }
+	#banc-panel .banc-x { background: none; border: none; color: var(--banc-muet); font-size: 1rem; }
+	#banc-panel .banc-quete { border: 1px solid #2a3040; border-radius: 7px; padding: 8px; margin-bottom: 7px; }
+	#banc-panel .banc-quete.complete { border-color: #4bc87a; }
+	#banc-panel .banc-quete-titre { font-weight: 600; }
+	#banc-panel .banc-type { color: var(--banc-muet); font-weight: 400; font-size: 0.75rem; }
+	#banc-panel .banc-quete-prog { color: var(--banc-muet); margin: 3px 0 6px; }
+	#banc-panel .banc-actions, #banc-panel .banc-ligne { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+	#banc-panel .banc-mini, #banc-panel .banc-go {
+		padding: 4px 9px; border-radius: 6px; border: 1px solid var(--banc-bord);
+		background: rgba(200,168,75,0.12); color: var(--banc-texte); text-align: left;
+	}
+	#banc-panel .banc-mini:hover, #banc-panel .banc-go:hover { background: rgba(200,168,75,0.26); }
+	#banc-panel button:disabled { opacity: 0.4; cursor: not-allowed; }
+	#banc-panel input[type=text], #banc-panel input[type=number], #banc-panel select {
+		font: inherit; padding: 4px 7px; border-radius: 5px; border: 1px solid #2a3040;
+		background: #0d0f14; color: var(--banc-texte); min-width: 0;
+	}
+	#banc-panel input[type=text] { flex: 1 1 150px; }
+	#banc-panel input[type=number] { width: 80px; }
+	#banc-panel .banc-vide, #banc-panel .banc-note { color: var(--banc-muet); }
+	#banc-panel .banc-note { font-size: 0.74rem; margin-top: 4px; }
+	#banc-test .banc-statut { min-height: 1.2em; margin-top: 8px; color: var(--banc-muet); }
+	#banc-test .banc-statut.err { color: var(--banc-err); }
+	#banc-test[data-mode="combat"] .banc-statut {
+		position: fixed; left: 14px; bottom: 58px; z-index: 9000; margin: 0;
+		background: var(--banc-fond); padding: 2px 8px; border-radius: 5px;
+	}
+	#banc-test[data-mode="combat"] .banc-statut:empty { display: none; }
+</style>
+<div id="banc-test" data-mode="{{ banc_mode }}" data-character="{{ character._id }}">
+{% if banc_mode == 'combat' %}
+	<button type="button" class="banc-flottant" id="banc-victoire" title="Banc de test : tous les ennemis tombent, la vraie fin de combat s'applique">🧪 🏆 Gagner le combat</button>
+	<div class="banc-statut" id="banc-statut" role="status"></div>
+{% else %}
+	<button type="button" class="banc-flottant" id="banc-btn" aria-controls="banc-panel" title="Banc de quête (personnage de test)">🧪 Banc</button>
+	<div id="banc-panel" hidden role="dialog" aria-label="Banc de quête">
+		<div class="banc-tete">
+			<strong>🧪 Banc de quête</strong>
+			<button type="button" class="banc-x" id="banc-fermer" title="Fermer">✕</button>
+		</div>
+		<div class="banc-note">Personnage de test : chaque raccourci est noté au carnet 📖.</div>
+
+		<h3>Quêtes actives</h3>
+		<div id="banc-quetes"></div>
+		<div class="banc-note">🧭 = téléportation avec l'arrivée réelle (rencontre et dépose d'escorte, visite). Rendre une quête : 🧭 vers le donneur, puis comme en jeu.</div>
+
+		<h3>Horloge</h3>
+		<div class="banc-ligne">
+			<input type="number" id="banc-horloge-h" min="1" step="1" value="1" aria-label="Heures">
+			<span>heure(s)</span>
+			<button type="button" class="banc-go" id="banc-horloge-go">⏩ Avancer</button>
+			<span class="banc-note" id="banc-horloge-cumul"></span>
+		</div>
+		<div class="banc-note">Vieillit les dates des quêtes de ce personnage (échéances, délais) ; le reste du monde ne bouge pas.</div>
+
+		<h3>Forcer une condition</h3>
+		<div class="banc-ligne">
+			<select id="banc-cond-cle" aria-label="Condition"></select>
+			<input type="text" id="banc-cond-ident" data-champ="ident" aria-label="Identifiant">
+			<button type="button" class="banc-mini" id="banc-cond-ici" data-champ="ident" title="Le lieu courant">📍 ici</button>
+			<input type="text" id="banc-cond-cite" data-champ="cite" placeholder="lieu:… (cité)" aria-label="Cité">
+			<select id="banc-cond-rang" data-champ="rang" aria-label="Rang"></select>
+		</div>
+		<div class="banc-ligne" style="margin-top:6px">
+			<label><input type="checkbox" id="banc-cond-retirer"> retirer au lieu de poser</label>
+			<button type="button" class="banc-go" id="banc-cond-go">✔ Appliquer</button>
+		</div>
+
+		<h3>Instantané</h3>
+		<div class="banc-ligne">
+			<button type="button" class="banc-go" id="banc-restaurer">↺ Restaurer l'instantané</button>
+			<a class="banc-note" href="/admin#banc-card">gérer les personnages de test →</a>
+		</div>
+		<div class="banc-statut" id="banc-statut" role="status"></div>
+	</div>
+{% endif %}
+</div>
+<script src="{{ script_url('banc_test.js') }}"></script>

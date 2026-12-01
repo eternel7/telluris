@@ -446,3 +446,20 @@ Bloc `intro` sur le doc lieu de la cité : spawn en périphérie, choix de raiso
 
 ### Service `rachat` — le collectionneur
 `services.rachat` : `{articles:[{item, cout_cuivre > 0, prime_signee?}], noeuds:{fait, sans_objet}}` ; action `{"service":"rachat","op":"vendre"[, "item"]}` — sans `item`, TOUT ce que le groupe porte parmi les articles (sacs `_sacs_remise`). Pièce signée (`ref.chasse`) prise d'abord, payée + prime (50 % par défaut). Flag `rachat_possible`. Linter : nœuds requis, articles lisibles. Hôte : `pnj:marchand_cabinet_des_specimens` (têtes des bêtes légendaires, 1,5 × coût de marché).
+
+### Banc de quête 🧪 — tester un déroulement sans difficulté
+`utils/banc_test.py` (pur), `routers/banc_test.py`, `scripts/banc_test.js`, `part-banc-test.html`. Verrouillé par `tests/test_banc_test.py`, `tests/test_apercu_dialogue.py`, `dev/test_banc_client.js`.
+- **Garde unique** `banc_test.actif(user, character)` : `admin == 1` ET `character.test` ET `character.user_id == user._id`. Panneau 🧪 de /play et bouton 🏆 de /combat (combat actif seulement) rendus sous `{% if banc_test %}` ; chaque route `/api/banc/*` revérifie (403).
+- **Personnage de test** (carte 🧪 de /admin) : `cloner` copie l'un de SES personnages, retire `CHAMPS_LIENS_EXTERNES` (compagnons, montures, protégés, biens, implantation, table de taverne…) et les escortes en cours (leurs protégés suivent l'original) — commandes d'artisan comprises (déjà payées : copiées, retirées deux fois) ; `test_instantane` pris au clonage, « Restaurer » le réapplique (les docs externes créés entre-temps restent en base).
+- **Hors du monde partagé** (`REFUS_MONDE_PARTAGE`, 403) : pas de vente aux boutiques (`sell_item`) ; à l'auberge, ni compagnon à louer (`proposer_services`) ni embauche d'un compagnon-joueur (`engager_services` : XP et part remonteraient au vrai joueur) ; ni bien acheté ou loué (`proprietes/acheter|louer`) ; aucune route de colonisation (garde dans `colonisation._personnage`, seul résolveur — verrouillé par test). Victoire forcée : marque `combat_arrivee` retirée (aucun `reapparition:*`), refusée sur un combat d'implantation (`colonie`).
+- **Restaurer** garde `CHAMPS_GARDES` (`combats_recompenses`, `butin_collectes`) : sinon un combat fini encore en base se finaliserait deux fois.
+- **Entrées** : identifiants bornés (`IDENT_MAX`, sans espace ni contrôle), `laissez_passer` ne lit qu'un id `lieu:` / `implantation:` ; l'aperçu relit chaque champ d'`etat` à sa forme et répond 422 sur un arbre mal formé.
+- **Raccourcis** — tous passent par le chemin du vrai jeu :
+  - 🧭 *Aller* : `destinations(q)` (élite de chasse, zone de la cible kill/collect lue sur la cité PEUPLÉE puis les pays d'une capitale, rendez-vous et dépose d'escorte, livraison, donneur) → `routers.user._effets_arrivee` (visite, rencontre/dépose d'escorte, événement de zone, save). Jamais une salle de donjon. Case : la position connue, sinon `position_d_entree` (une porte du lieu).
+  - *Avancer* (`kill`/`collect`/`visite`/`chasse`) : hooks `quetes.maj_progress_*` ; `collect` = le compteur de `deposer_collect`. Transport et escorte ne s'avancent pas : on y VA.
+  - *Horloge* : `vieillir` recule les `*_at` des quêtes actives de CE personnage (cumul `test_horloge_h`) ; l'expiration suit au passage. Rien de global ne bouge.
+  - *Condition* : `rang_min`, `quete_reussie`, `enigme_resolue`, `lieu_visite`, `combat_gagne`, `laissez_passer` — poser ou retirer.
+  - 🏆 *Victoire* : `victoire_immediate` (étage à étages : sortie par un passage `surface` s'il y en a un) puis la VRAIE `finalize_combat` (XP, butin, quêtes kill/chasse).
+  - Rendre une quête : 🧭 vers le donneur, puis l'interface normale.
+- **Carnet** : chaque raccourci y laisse une ligne `🧪 …` (`journaliser`).
+- **Aperçu des dialogues** (`/admin/dialogues`, `utils/apercu_dialogue.py`, `POST /admin/dialogues/apercu`) : le doc EN COURS D'ÉDITION, un personnage fictif bâti des cases cochées (inventaire des conditions de l'arbre), verdicts `pnj.condition_ok`, texte `pnj.noeud_client` ; choix masqués montrés grisés, cliquables ; actions de service non exécutées.

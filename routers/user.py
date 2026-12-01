@@ -13,6 +13,7 @@ from utils import pouvoirs_objets
 from utils import exigence_arme
 from utils import exigence_caract
 from utils import palier_vocation
+from utils import banc_test as banc_test_util
 from utils.auth import get_current_user, create_access_token, ouvrir_session, fermer_session, revoquer_sessions
 from utils.characters import (
 	get_user_characters, get_selected_character, grant_xp,
@@ -2520,6 +2521,9 @@ async def sell_item(
 	ses compagnons via leur part de butin). Adressage par index vérifié par item_id (robuste
 	au décalage après chaque vente puisqu'on re-render depuis `vendables`)."""
 	porteur, principal = _acteur(current_user, body)
+	# Banc de quête : le butin d'un personnage de test n'entre pas dans les rayons des joueurs.
+	if banc_test_util.est_test(principal):
+		raise HTTPException(status_code=403, detail=banc_test_util.REFUS_MONDE_PARTAGE)
 
 	lieu_doc = _current_lieu_doc(principal)
 	if proprietes.vend_au_proprietaire(principal, lieu_doc, get_doc):

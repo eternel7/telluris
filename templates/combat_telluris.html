@@ -5587,5 +5587,6 @@ if (state.chasse_narration) {
 }
 </script>
 {{ pleinecran.pastille(compact=true) }}
+{% if banc_test %}{% with banc_mode = 'combat' %}{% include 'part-banc-test.html' %}{% endwith %}{% endif %}
 </body>
 </html>

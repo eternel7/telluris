@@ -35,6 +35,7 @@ from routers.enigmes import enigmes_router
 from routers.renseignement import renseignement_router
 from routers import renseignement as renseignement_routes
 from routers.animations import animations_router
+from routers.banc_test import banc_router
 from utils.combat import (
 	get_combat_grid, finalize_combat, verser_butin_au_sol, etat_charge_snapshot, caracts_effectives,
 	bloc_charge_snapshot, annoter_passages, vue_client,
@@ -89,6 +90,7 @@ from utils import motdepasse as motdepasse_util
 from utils import journal as journal_util
 from utils import animations as animations_util
 from utils import lint_dialogues
+from utils import banc_test as banc_test_util
 from utils import dev_tools
 from utils import serveur as serveur_util
 from utils import grimoires as grimoires_util
@@ -280,6 +282,8 @@ app.include_router(renseignement_router, prefix="/api")
 # Sans préfixe : ce router porte des chemins des DEUX familles (`/api/admin/...` en
 # lecture, `/admin/...` en écriture, comme les endpoints d'admin de main.py).
 app.include_router(animations_router)
+# Banc de quête 🧪 : `/api/banc/*` (raccourcis, personnages de test) et `/admin/dialogues/apercu`.
+app.include_router(banc_router)
 app.include_router(oauth_router)
 	
 @app.get("/", response_class=HTMLResponse)
@@ -1439,6 +1443,8 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 			# Traversée maritime en cours (utils/traversee.py) : mode voyage — le navire avance
 			# seul, pavé et lieux masqués. None à terre.
 			"traversee": traversee_payload_play(character),
+			# Banc de quête 🧪 (utils/banc_test.py) : panneau rendu pour un ADMIN sur un personnage de test.
+			"banc_test": banc_test_util.actif(current_user, character),
 		},
 		# Page dynamique par-personnage (PV/XP changent après combat) : jamais en cache,
 		# sinon le retour de combat affiche un état périmé tant qu'on n'a pas rechargé.
@@ -1542,6 +1548,9 @@ def get_combat_page(
 		name="combat_telluris.html",
 		context={
 			"title": "Combat",
+			# Banc de quête 🧪 : bouton 🏆 « Gagner le combat » (admin + personnage de test),
+			# tant que le combat est actif — sinon il flotterait au-dessus de l'écran de fin.
+			"banc_test": banc_test_util.actif(current_user, character) and combat_doc.get("status") == "active",
 			# ⚠️ `vue_client` et jamais le doc brut : il contient les pièges CACHÉS.
 			"combat": vue_client(combat_doc),
 			"character": character,
@@ -1720,6 +1729,8 @@ def _vocabulaire_dialogues() -> dict:
 		"conditions_quete": sorted(lint_dialogues.CONDITIONS_QUETE),
 		"quete_cles": sorted(lint_dialogues.QUETE_REUSSIE_CLES),
 		"relation_cles": sorted(lint_dialogues.RELATION_CLES),
+		# Échelle des rangs de guilde, DANS L'ORDRE (sélecteurs de l'aperçu pas à pas).
+		"rangs": acces.vocabulaire_conditions()["rangs"],
 		"fin": lint_dialogues.FIN,
 		# Nœuds de résultat par service : tout ce que `routers/pnj.py` va chercher par sa
 		# clé. Le transport n'est pas dans `NOEUDS_REQUIS` (ses deux rôles ne sont pas

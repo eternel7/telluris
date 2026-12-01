@@ -171,6 +171,16 @@
 		}
 		.srv-log.active { display: block; }
 
+		/* ── Carte Banc de quête ── */
+		.banc-ligne {
+			display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+			padding: 8px 0; border-top: 1px solid var(--border); font-size: 0.8rem;
+		}
+		.banc-ligne:first-child { border-top: none; }
+		.banc-nom { flex: 1 1 200px; overflow-wrap: anywhere; }
+		.banc-nom .k { color: var(--muted); font-size: 0.72rem; }
+		.banc-ligne .btn { padding: 6px 11px; font-size: 0.75rem; }
+
 		/* Téléphone : gouttières de 16px, boutons pleine largeur et hauts de 44px (cible tactile). */
 		@media (max-width: 560px) {
 			header { padding: 14px 16px; }
@@ -305,6 +315,23 @@
 				n'écrit rien en base.
 			</div>
 			<a class="dl-btn" href="/admin/dialogues">→ Ouvrir les dialogues &amp; quêtes</a>
+		</div>
+		<div class="card" id="banc-card">
+			<div class="card-title">🧪 Banc de quête</div>
+			<div class="card-desc">
+				Tester le déroulement d'une quête sans difficulté, sur un <strong>personnage de
+				test</strong> : un clone de l'un de vos personnages (compagnons, montures,
+				propriétés, escortes et commandes en cours ne suivent pas). Il ne vend pas aux
+				boutiques, ne loue ni n'embauche de compagnon-joueur, n'achète aucun bien et ne
+				colonise pas : rien de lui n'arrive chez un vrai joueur. Une fois en jeu, le bouton
+				<strong>🧪 Banc</strong> de <code>/play</code> téléporte à l'objectif, l'avance,
+				vieillit les échéances et force les conditions ; le bouton 🏆 de
+				<code>/combat</code> gagne le combat. Chaque raccourci est noté au carnet 📖.
+				<strong>Restaurer</strong> remet le clone dans l'état de son instantané — les docs
+				créés entre-temps (combats, protégés, biens achetés) restent en base.
+			</div>
+			<div id="banc-liste" class="banc-liste">…</div>
+			<div class="status" id="banc-status"></div>
 		</div>
 		<div class="card">
 			<div class="card-title">🧭 Derniers personnages joués</div>
@@ -951,9 +978,70 @@ srvRestart.addEventListener('click', async () => {
 
 srvCharger(false).catch(e => setStatusOn(srvStatus, 'État indisponible : ' + e.message, 'err'));
 
+// ── Banc de quête : personnages de test (routers/banc_test.py) ─────────────
+const bancListe = document.getElementById('banc-liste');
+const bancStatus = document.getElementById('banc-status');
+
+function bancRendre(persos) {
+	if (!persos.length) { bancListe.textContent = 'Aucun personnage.'; return; }
+	bancListe.innerHTML = persos.map(p => {
+		const id = escapeHtml(p.id);
+		const etiquette = p.test
+			? `<span class="k">🧪 test${p.selectionne ? ' · sélectionné' : ''}${p.instantane ? '' : ' · sans instantané'}</span>`
+			: `<span class="k">${p.selectionne ? 'sélectionné' : ''}</span>`;
+		const actions = p.test
+			? `<button class="btn" data-banc="jouer" data-id="${id}">▶ Jouer</button>`
+			+ `<button class="btn secondary" data-banc="instantane" data-id="${id}">📸 Instantané</button>`
+			+ `<button class="btn danger" data-banc="restaurer" data-id="${id}"${p.instantane ? '' : ' disabled'}>↺ Restaurer</button>`
+			: `<button class="btn secondary" data-banc="cloner" data-id="${id}">🧪 Cloner en test</button>`;
+		return `<div class="banc-ligne"><div class="banc-nom">${escapeHtml(p.nom)}<br>${etiquette}</div>${actions}</div>`;
+	}).join('');
+}
+
+async function bancCharger() {
+	try {
+		const r = await fetch('/api/banc/personnages');
+		const d = await r.json().catch(() => ({}));
+		if (!r.ok) throw new Error(d.detail || r.status);
+		bancRendre(d.personnages || []);
+	} catch (e) {
+		bancListe.textContent = '';
+		setStatusOn(bancStatus, 'Liste indisponible : ' + e.message, 'err');
+	}
+}
+
+const BANC_CONFIRMER = {
+	instantane: 'Remplacer l\'instantané par l\'état actuel de ce personnage ?',
+	restaurer: 'Remettre ce personnage dans l\'état de son instantané ?',
+};
+bancListe.addEventListener('click', async e => {
+	const b = e.target.closest('button[data-banc]');
+	if (!b) return;
+	const action = b.dataset.banc;
+	if (BANC_CONFIRMER[action] && !confirm(BANC_CONFIRMER[action])) return;
+	b.disabled = true;
+	setStatusOn(bancStatus, '…');
+	try {
+		const r = await fetch('/api/banc/' + action, {
+			method: 'POST', headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ character_id: b.dataset.id }),
+		});
+		const d = await r.json().catch(() => ({}));
+		if (!r.ok) throw new Error(d.detail || r.status);
+		if (d.url) { window.location.href = d.url; return; }
+		bancRendre(d.personnages || []);
+		setStatusOn(bancStatus, { cloner: '✓ Clone de test créé.', instantane: '✓ Instantané pris.',
+			restaurer: '✓ Personnage restauré.' }[action] || '✓', 'ok');
+	} catch (err) {
+		setStatusOn(bancStatus, 'Échec : ' + err.message, 'err');
+		b.disabled = false;
+	}
+});
+
 loadVariables();
 loadCodeDefaults();
 chargerGrimoiresManquants();
+bancCharger();
 </script>
 </body>
 </html>
