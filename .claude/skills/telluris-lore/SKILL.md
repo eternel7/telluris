@@ -111,7 +111,7 @@ Le joueur ne doit pas apprendre tôt la vérité méta : **Jésus était un joue
 ### Cités-États
 Une ligne par cité ; portails, monuments et décisions de l'Auteur : [references/cites.md](references/cites.md).
 
-- **Lutecia** — capitale du **portail ancien de Notre-Dame** (œuvre d'un des frères), intact grâce au **mana faible**, relie tout lieu du monde connu. Montmartre et le Sacré-Cœur sont tenus par les paladins (défense aérienne). Pas de grandes écoles de magie. Sous-sol : carrières et catacombes.
+- **Lutecia** — gouvernée par un **conseil des institutions** (Guilde, Architectes, Templiers, Paladins, marchands) présidé par un **prévôt** sacré à Rhemi (Auteur, 01/12) ; capitale du **portail ancien de Notre-Dame** (œuvre d'un des frères), intact grâce au **mana faible**, relie tout lieu du monde connu. Montmartre et le Sacré-Cœur sont tenus par les paladins (défense aérienne). Pas de grandes écoles de magie. Sous-sol : carrières et catacombes.
 - **Auxerre** — ville de départ ; **sans** portail transversal ; temple-donjon = mine de cristaux réinitialisée périodiquement, portail gardé par les **Templiers**, entrepôt et convois vers Lutecia par les **Paladins** (24/11).
 - **Rome** — la pieuse (Saint-Pierre, portail **naturel** vers le Paradis, gardé par le pape-Templier) et la pécheresse (orgies, Colisée).
 - **Reykjavik** — guidée en secret par un **dragon empereur** antérieur aux Anthropes ; Hallgrímskirkja. Ses **Templiers** gardent le gouffre de l'**Hekla** (sous le volcan, **au sud** de l'île) vers l'Enfer de Lucifer : commanderie dans la cité, forteresse avancée au volcan (Auteur, 28/11). **Akureyri** — cité fortifiée sœur, **hors de l'arc de l'Hekla** ; Sæmundr en est natif.

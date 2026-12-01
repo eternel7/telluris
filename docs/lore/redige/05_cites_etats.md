@@ -18,6 +18,8 @@ Sous la ville s'étendent d'anciennes **carrières et catacombes**. Gargouilles 
 
 La guilde de Lutecia siège au **Grand Relais des Frontières**. Sa maîtresse, **Maëlys de Valombre**, est une naine d'âge mûr, ancienne aventurière, qui a succédé à un vieil elfe aujourd'hui porté disparu.
 
+Lutecia est gouvernée par un **conseil des institutions** : la Guilde, les Architectes, les Templiers, les Paladins et les marchands y siègent, sous la présidence d'un **prévôt** sacré à Rhemi.
+
 ### Auxerre, la ville du départ
 
 Auxerre n'a pas de portail transversal. On y arrive par la route, à travers des forêts denses. Son plus grand monument est son **temple**. Les **Templiers** y gardent le portail ; les **Paladins** y entreposent les marchandises et en font partir les convois vers Lutecia.

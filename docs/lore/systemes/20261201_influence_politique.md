@@ -1,7 +1,7 @@
 # L'influence politique — proposition de système
 
 - **Rédigé le :** 01/12/2026, d'après une note de conception fournie par l'Auteur (« Système politique et progression par l'influence »), dédoublonnée et réordonnée.
-- **Statut :** **proposition**, rien n'est en jeu. Aucun chiffre n'est fixé. Les points qui demandent un arbitrage sont réunis au § 12.
+- **Statut :** **proposition**, rien n'est en jeu. Aucun chiffre n'est fixé. Les arbitrages de l'Auteur sont au § 12 ; ils priment sur le reste du texte.
 - **Adaptations au canon** (`redige/00_cahier_des_regles.md`) : la note parlait de guerres entre cités, de conquête et d'armées. Sur Telluris il n'y a **aucune guerre entre Anthropes**. Ici, les rivalités entre cités sont commerciales et d'influence, et la « force » désigne ce qui affronte les monstres et les donjons qui débordent.
 
 En une phrase : **la politique est un système de relations et d'intérêts contradictoires, où le joueur devient peu à peu quelqu'un dont les autres doivent tenir compte.** Ce n'est pas une suite de quêtes de faction qui donnent des points. La question qui compte n'est pas « qui est le plus puissant ? » mais **« qui a besoin de qui, qui doit quoi à qui, qui sait quoi, et qui peut empêcher qui d'atteindre ses objectifs ? »**
@@ -93,7 +93,7 @@ Les trois couches s'articulent : les **relations** (§ 2.1) sont tenues par pers
 |---|---|
 | **Participer** | Assister à des réunions, donner son avis, voter dans certaines assemblées, prendre part à des négociations, recevoir des missions confidentielles |
 | **Exercer une responsabilité** (pouvoirs limités mais réels) | Représentant d'une Guilde, responsable d'un quartier, conseiller d'un dirigeant, ambassadeur, officier de la garde ou d'un ordre, administrateur d'un portail, membre d'un conseil marchand |
-| **Détenir le pouvoir** (ses décisions modifient le monde) | Maître d'une grande Guilde, gouverneur, chef d'une faction, responsable d'une institution majeure, dirigeant d'une Cité-État |
+| **Détenir le pouvoir** (ses décisions modifient le monde) | Maître d'une grande Guilde, chef d'une faction, responsable d'une institution majeure ; dirigeant de **sa propre** implantation ou Guilde de joueurs. Le dirigeant d'une Cité-État reste un PNJ (§ 12). |
 
 ### 5.2 Comment on obtient une fonction
 
@@ -103,7 +103,7 @@ Toutes les fonctions ne se désignent pas de la même façon, et c'est ce qui di
 - **élection** par les membres d'une organisation (un maître de Guilde) ;
 - **vote** d'un conseil ;
 - **succession** (un souverain qui hérite) ;
-- **coup de force intérieur** : la note parlait de conquête ou de coup d'État. Sur Telluris, seule une prise de pouvoir **au sein** d'une cité serait concevable, jamais la conquête d'une autre (§ 12).
+- **destitution légale** : on fait tomber un détenteur de fonction par les procédures, le scandale ou la perte de ses soutiens. La note parlait de conquête et de coup d'État : **ni l'un ni l'autre** n'existe sur Telluris (§ 12).
 
 ### 5.3 Les voies, qui se combinent
 
@@ -184,7 +184,7 @@ La politique tient sur deux étages.
 
 ### 9.1 La politique des PNJ, permanente
 
-Les PNJ poursuivent leurs objectifs et prennent des décisions même quand aucun joueur n'est connecté :
+Les PNJ poursuivent leurs objectifs et prennent des décisions même quand aucun joueur n'est connecté. Chaque cité a son **horloge politique**, rattrapée au passage d'un joueur (§ 12) :
 
 - un souverain prépare une alliance ou veut asseoir une taxe ;
 - un marchand cherche à monopoliser le commerce des cristaux ;
@@ -223,17 +223,26 @@ Une ascension possible à Lutecia, ni obligatoire ni linéaire :
 3. **Le personnage incontournable** : il découvre qu'une compagnie marchande exploite un portail illégalement. Il peut dénoncer l'affaire, y participer, ou négocier un accord entre les parties.
 4. **L'intermédiaire** : les factions sollicitent son intervention, il siège à certaines réunions et prend part aux décisions sur les portails de Lutecia.
 5. **Le personnage influent** : relations, richesse, alliés et reconnaissance suffisent pour briguer une fonction (conseiller, représentant de Guilde, responsable d'une institution).
-6. **Le détenteur du pouvoir** : il prend la tête d'une organisation importante, voire participe à la gouvernance de Lutecia.
+6. **Le détenteur du pouvoir** : il prend la tête d'une institution et siège pour elle au conseil des institutions qui gouverne Lutecia, sous la présidence du prévôt.
 
 Un autre joueur peut atteindre le même poids en finançant des expéditions, en tenant le commerce des cristaux ou en dirigeant une organisation clandestine.
 
-## 12. Points à trancher
+## 12. Décisions de l'Auteur
 
-La note ne les tranche pas, et certains touchent le cahier des règles :
+Arbitrées le 01/12/2026 par deux questionnaires.
 
-- ?{**Persistance** : le cahier veut une trame personnelle et des actions collectives qui « ne ferment rien aux autres ». Une décision politique (fermer un portail, donner les droits d'un donjon) vaut-elle pour le monde du seul joueur, pour tous, ou pour tous mais réversible (§ 10) ?}?
-- ?{**Joueurs dirigeants** : un joueur peut-il vraiment diriger une Cité-État décrite (Lutecia), ou seulement une institution, une implantation, une Guilde de joueurs ? Toucher une Cité-État relève de l'Auteur.}?
-- ?{**Coup de force intérieur** (§ 5.2) : admis dans certaines cités, ou exclu partout ?}?
-- ?{**Régime de chaque cité** : « l'organisation politique de chaque cité » est un point ouvert du cahier. Qui est le dirigeant de Lutecia, comment est-il désigné, quels personnages du § 2 y existent déjà ?}?
-- ?{**Raccords avec l'existant** : relations de lieu (`marche`), rangs de Guilde, propriétés, voie de colonisation et guilde du joueur, compagnie de recrutement, 🔎 renseignement (information), dialogues PNJ (faveurs et dettes comme conditions). Lesquels deviennent des sources de ressources (§ 3) ou de reconnaissance (§ 4) ?}?
-- ?{**PNJ autonomes** (§ 9.1) : sans tick de fond (CLAUDE.md § 5), leurs décisions devraient se rattraper paresseusement au passage, comme l'implantation. Une horloge politique par cité ?}?
+| Question | Décision |
+|---|---|
+| **Pour qui vaut une décision ?** | Pour **tous les joueurs**, mais elle reste **réversible**. Elle a une **durée de validité** (un mandat), et une contre-décision qui réunit assez de soutiens peut la renverser plus tôt. Aucune ne ferme un contenu pour toujours. |
+| **Jusqu'où monte un joueur dans une Cité-État décrite ?** | Jusqu'à la tête d'une **institution** (conseiller, maître de Guilde, administrateur d'un portail…), **jamais jusqu'à celle de la cité** : le dirigeant reste un PNJ. Un joueur ne dirige que ce qui est à lui : une implantation, une Guilde de joueurs. |
+| **Coup de force intérieur ?** | **Exclu.** On renverse un détenteur de fonction par la **destitution légale** : procédures, scandale, perte de ses soutiens. |
+| **Comment avancent les PNJ ?** | Par une **horloge politique par cité**, rattrapée paresseusement au passage d'un joueur (comme l'implantation) : un agenda de décisions qui mûrissent avec le temps. |
+| **Régime de Lutecia** (premier terrain politique) | Un **conseil des institutions** : la Guilde, les Architectes, les Templiers, les Paladins, les marchands, et un **prévôt** sacré à Rhemi qui le préside. |
+| **Raccords avec l'existant** | **Relations de lieu** → Commerce et cercle local ; **rang de Guilde** → milieu Guilde et Légitimité ; **🔎 renseignement** (informateurs, notes) → Information ; **propriétés, ateliers, implantation** (associés, soutiens) → Richesse et Réseau ; **compagnie, compagnons, compagnons-joueurs** → Force. |
+
+Ces règles sont reportées dans le [cahier des règles du monde](../redige/00_cahier_des_regles.md).
+
+### Reste ouvert
+
+- ?{Le régime des autres Cités-États, à fixer cité par cité dans leurs séances.}?
+- ?{Les chiffres : durée d'un mandat, seuil de soutiens d'une contre-décision, rythme de l'horloge politique.}?
