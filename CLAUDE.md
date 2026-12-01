@@ -291,7 +291,8 @@ utils/
   banc_test.py           # banc de quête 🧪 (pur) : garde UNIQUE `actif` (admin ET perso `test` à lui), clone sans liens
                          #   externes + instantané, destinations (arrivée RÉELLE `_effets_arrivee`), avancer par les hooks
                          #   `maj_progress_*`, horloge = dates des quêtes VIEILLIES (rien de global), conditions forcées,
-                         #   victoire puis VRAIE `finalize_combat` ; chaque raccourci noté 🧪 au carnet
+                         #   victoire puis VRAIE `finalize_combat` (sans `reapparition:*` global) ; chaque raccourci
+                         #   noté 🧪 au carnet ; perso de test refusé à la vente et à l'auberge (`REFUS_MONDE_PARTAGE`)
   apercu_dialogue.py     # aperçu pas à pas de /admin/dialogues (pur) : personnage FICTIF des cases cochées,
                          #   verdicts `pnj.condition_ok` / rendu `pnj.noeud_client`, choix masqués montrés
   dev_tools.py           # catalogue + lanceur des scripts de dev/ (liste blanche) — /admin/dev-tools,

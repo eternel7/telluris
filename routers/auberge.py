@@ -25,6 +25,7 @@ from utils.marche import debit_character, tick_atelier, appro_leaves_lieu, flux_
 from utils import auberge
 from utils import recrutement
 from utils import mercenaires
+from utils import banc_test
 from utils import montures
 from utils import scriptorium
 from utils import commande as commande_util
@@ -487,6 +488,8 @@ async def proposer_services(
 	⚠️ Seul le PRINCIPAL s'inscrit (`get_selected_character`) ; et on ne change pas les
 	termes d'un contrat en cours (409)."""
 	character, lieu_doc = _acces_auberge(current_user)
+	if banc_test.est_test(character):
+		raise HTTPException(status_code=403, detail=banc_test.REFUS_MONDE_PARTAGE)
 	ancienne = get_doc(mercenaires.id_offre(character["_id"]))
 	if ancienne and mercenaires.clone_courant(ancienne, get_doc):
 		raise HTTPException(status_code=409,

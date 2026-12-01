@@ -42,6 +42,7 @@ def test_garde_exige_admin_et_personnage_de_test_qui_lui_appartient():
 def test_clone_retire_les_liens_externes_et_les_escortes_sans_toucher_l_original():
 	original = _perso(_rev="5-abc", groupe=["aventurier:a"], montures=["monture:m"],
 					  proteges=["protege:p"], proprietes=["lieu:maison"], compagnie={"nom": "x"},
+					  commandes=[{"id": "cmd:1", "statut": "en_cours"}],
 					  quetes_actives=[_quete(), _quete("quete:esc", type_="escorte", cible="lieu:x", quantite=1)])
 	clone = banc_test.cloner(original, "character:user:admin_2")
 	assert clone["_id"] == "character:user:admin_2" and "_rev" not in clone
@@ -298,6 +299,30 @@ def test_victoire_immediate_en_donjon_a_etages_remonte_par_la_surface():
 	assert banc_test.victoire_immediate(c)
 	assert c["xp_gagnee"] == 112
 	assert c["sortie"] == {"lieu": "lieu:dehors", "pos": {"x": 3, "y": 4}}
+
+
+def test_victoire_immediate_sur_un_gardien_n_ecrit_rien_de_partage():
+	"""Le gardien d'un lieu tombé se note dans `reapparition:*`, partagé par TOUS les joueurs :
+	une victoire forcée retire la marque, la VRAIE finalisation n'écrit donc rien de global."""
+	from utils import combat_arrivee
+	c = _combat(**{combat_arrivee.CHAMP: {"lieu": "lieu:sommet"}})
+	assert banc_test.victoire_immediate(c)
+	assert combat_arrivee.CHAMP not in c
+
+
+def test_personnage_de_test_refuse_au_monde_partage(monkeypatch):
+	"""Ni vente aux boutiques, ni compagnon à louer : refus AVANT toute lecture du lieu."""
+	import asyncio
+	from fastapi import HTTPException
+	from routers import auberge as auberge_routes, user as user_routes
+	test = _perso(test=True)
+	monkeypatch.setattr(user_routes, "_acteur", lambda u, b: (test, test))
+	monkeypatch.setattr(auberge_routes, "_acces_auberge", lambda u: (test, {"_id": "lieu:auberge"}))
+	for appel in (lambda: user_routes.sell_item(ADMIN, {"item_id": "item:x", "index": 0}),
+				  lambda: auberge_routes.proposer_services(ADMIN, {})):
+		with pytest.raises(HTTPException) as e:
+			asyncio.run(appel())
+		assert e.value.status_code == 403 and e.value.detail == banc_test.REFUS_MONDE_PARTAGE
 
 
 def test_victoire_immediate_en_donjon_sans_sortie_a_cet_etage():

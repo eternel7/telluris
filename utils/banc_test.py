@@ -43,12 +43,19 @@ SUFFIXE_NOM = " · test"
 PREFIXE_JOURNAL = "🧪 "
 PAR_BANC = "banc_test"            # auteur des laissez-passer posés par le banc
 
-# Liens vers des docs EXTERNES qui appartiennent à l'original : retirés du clone.
+# Retirés du clone : les liens vers des docs EXTERNES qui appartiennent à l'original, et ses
+# COMMANDES chez les artisans (déjà payées par l'original : copiées, la même pièce se
+# retirerait deux fois).
 CHAMPS_LIENS_EXTERNES = (
 	"groupe", "montures", "proteges", "compagnie", "residence", "proprietes", "colons",
 	"association", "demande_association", "implantations", "taverne_table", "atelier_courant",
-	"encaisse_clones", "escorte_offerte",
+	"encaisse_clones", "escorte_offerte", "commandes",
 )
+
+# Le personnage de test ne nourrit pas le monde des joueurs : ni compagnon à louer à l'auberge
+# (`routers/auberge.proposer_services`), ni vente aux boutiques (`routers/user.sell_item`) —
+# son butin forcé et ses restaurations n'arrivent jamais chez un vrai joueur.
+REFUS_MONDE_PARTAGE = "Personnage de test 🧪 : réservé aux vrais personnages."
 # Ce que la restauration ne touche jamais : l'identité du doc et du banc lui-même.
 CHAMPS_HORS_INSTANTANE = ("_id", "_rev", "user_id", CHAMP_TEST, CHAMP_INSTANTANE, CHAMP_SOURCE)
 
@@ -350,8 +357,12 @@ def victoire_immediate(combat_doc: dict) -> bool:
 	Donjon à étages : on remonte par un passage vers la surface s'il y en a un à cet étage,
 	sinon on reste au lieu d'où l'on est descendu. False si le combat n'est plus actif."""
 	from utils import combat as combat_util   # paresseux : 9 000 lignes, inutiles au reste du banc
+	from utils import combat_arrivee
 	if combat_doc.get("status") != "active":
 		return False
+	# ⚠️ Gardien d'un lieu : sa mort se note dans un doc PARTAGÉ (`reapparition:*`) qui le retire
+	# à TOUS les joueurs pendant `reapparition_min`. Une victoire forcée n'a pas d'effet global.
+	combat_doc.pop(combat_arrivee.CHAMP, None)
 	for m in combat_doc.get("monstres") or []:
 		if m.get("vivant", True):
 			m["vivant"] = False
