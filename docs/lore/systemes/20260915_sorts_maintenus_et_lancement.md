@@ -3,6 +3,7 @@
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6aa8dc52-d774-83ed-8e5d-e2589699202e)
 - **Créée :** 15/09/2026 · **mise à jour :** 16/09/2026
 - **Messages :** 16
+- **Séance complète :** archivée dans `docs/archives/lore/systemes/20260915_sorts_maintenus_et_lancement.md` ; les passages repris d'une réponse à l'autre n'y figurent ici qu'une fois.
 
 ---
 
@@ -96,10 +97,6 @@ S'il n'a plus assez de PM :
 > **le sort maintenu s'arrête immédiatement.**
 
 Cela évite les situations ambiguës où un joueur bénéficie du dernier round d'un sort alors qu'il n'avait déjà plus les moyens de le maintenir.
-
-**En résumé :**
-
-> **Maintenir un sort ne consomme pas une action et n'interdit pas de lancer d'autres sorts. Il impose simplement une dépense récurrente de PM à chaque round.**
 
 Je pense que c'est particulièrement adapté à Telluris : **la limite du sorcier est son énergie magique, pas une interdiction abstraite de faire deux choses à la fois.**
 
@@ -561,49 +558,7 @@ Réécris donc ta proposition en fonction de ces remarques.
 
 Oui. En retirant les mécaniques que tu considères déjà couvertes ou incompatibles avec le fonctionnement de Telluris, la liste se resserre.
 
-### Mécaniques encore pertinentes
-
-#### Effets sur les cibles
-- **Altération d'état** — applique un état particulier à une cible, comme poison, paralysie, peur, sommeil ou silence.
-- **Dissipation** — supprime un effet magique actif sur une cible.
-- **Purification** — retire une altération négative, une maladie magique ou une corruption.
-- **Vol de caractéristique** — réduit temporairement une caractéristique de la cible pour augmenter celle du jeteur.
-
-#### Déplacement et contrôle
-- **Immobilisation** — empêche totalement ou partiellement une cible de se déplacer.
-- **Attraction / répulsion** — déplace une cible de plusieurs cases vers ou à l'écart d'un point.
-- **Contrôle de cible** — permet d'imposer temporairement certaines actions ou déplacements à une créature.
-- **Traversée** — permet à une créature de franchir temporairement un obstacle ou un type de terrain normalement infranchissable.
-
-#### Défense et interaction avec les sorts
-- **Bouclier magique** — absorbe une quantité déterminée de dégâts avant de disparaître.
-- **Réduction de dégâts** — diminue directement les dégâts reçus par une cible.
-- **Renvoi de dégâts** — retourne une partie des dégâts reçus vers leur source.
-- **Contre-sort** — interrompt ou neutralise un sort avant qu'il ne produise son effet.
-- **Sort réactionnel** — permet de lancer un sort en réponse à une action ou un événement plutôt que pendant son propre tour.
-
-#### Ciblage et propagation
-- **Propagation** — transmet un effet d'une cible à une autre lorsque certaines conditions sont réunies.
-- **Chaîne** — fait successivement passer un même effet d'une cible à plusieurs autres.
-- **Ciblage multiple** — permet à un même sort de sélectionner plusieurs cibles indépendantes.
-
-#### Déclenchement
-- **Déclenchement conditionnel** — un effet déjà actif ou préparé se déclenche lorsqu'une condition déterminée est remplie.
-- **Sort préparé** — permet de préparer un sort afin de le déclencher ultérieurement selon une condition définie.
-
-#### Ressources
-- **Coût mixte PV/PM** — permet de payer un même sort avec une combinaison de PV et de PM.
-- **Coût conditionnel** — fait varier le coût en fonction de la cible, de la distance ou des circonstances.
-- **Modification de coût** — un effet peut temporairement augmenter ou réduire le coût en PA, PV ou PM d'un sort.
-
-#### Récupération
-- **Régénération** — restaure progressivement des PV ou PM pendant plusieurs rounds.
-- **Récupération différée** — restitue une ressource après un délai ou lorsque certaines conditions sont remplies.
-
-#### Magie
-- **Détection magique** — révèle la présence de magie, d'effets magiques, de créatures ou d'objets selon les capacités du sort.
-- **Ancrage magique** — empêche ou limite les effets de téléportation dans une zone.
-- **Création magique temporaire** — matérialise temporairement un objet ou une structure magique.
+*Liste précédente, moins buff/debuff, zones d'effet, effets cumulatifs, durée limitée, délai, canalisation, invocation et création de portail ; « Passage à travers les obstacles » devient **Traversée**. Elle est reprise en entier, révisée une dernière fois, à la fin de la séance (« Liste révisée des mécaniques encore à envisager »).*
 
 ### Deux points que je sortirais explicitement de la liste
 

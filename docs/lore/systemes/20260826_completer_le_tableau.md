@@ -3,6 +3,7 @@
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a8f0ffc-c228-83ed-bf03-4f2fd4c044bf)
 - **Créée :** 26/08/2026 · **mise à jour :** 26/08/2026
 - **Messages :** 2
+- **Séance complète :** archivée dans `docs/archives/lore/systemes/20260826_completer_le_tableau.md` ; les passages repris d'une réponse à l'autre n'y figurent ici qu'une fois.
 
 ---
 
@@ -91,11 +92,7 @@ Voici le **tableau complété à partir des données canoniques du fichier joint
 | Cité d'origine | Destination | Lieu du portail | Nature | Statut / notes |
 |---|---|---|---|---|
 | **Constantinople** | **Rome** | Sainte-Sophie | Liaison Sainte-Sophie ↔ Rome | Portail transversal stable depuis des millénaires ; grande artère de Telluris. |
-| **Aix-la-Chapelle** | **Sydney** | Chapelle Palatine | Porte d'Aix — ancienne, stable | Une des **5 Portes** ; intacte depuis la Grande Vague. |
-| **Aix-la-Chapelle** | **Tokyo** | Chapelle Palatine | Porte d'Aix — ancienne, stable | Une des **5 Portes** ; intacte depuis la Grande Vague. |
-| **Aix-la-Chapelle** | **Teotihuacan** | Chapelle Palatine | Porte d'Aix — ancienne, stable | Une des **5 Portes** ; intacte depuis la Grande Vague. |
-| **Aix-la-Chapelle** | **Pichao / Pcho** | Chapelle Palatine | Porte d'Aix — ancienne, stable | Une des **5 Portes** ; intacte depuis la Grande Vague. |
-| **Aix-la-Chapelle** | **Abou Simbel** | Chapelle Palatine | Porte d'Aix — ancienne, stable | Une des **5 Portes** ; intacte depuis la Grande Vague. |
+| **Aix-la-Chapelle** | **Sydney**, **Tokyo**, **Teotihuacan**, **Pichao / Pcho**, **Abou Simbel** | Chapelle Palatine | Portes d'Aix — anciennes, stables | Les **5 Portes**, une par destination ; intactes depuis la Grande Vague. |
 | **Aix-la-Chapelle** | **Cités germaniques alliées** | Réseau carolingien | Réseau carolingien | Créé par Charlemagne après la Vague ; aucun portail ne mène à un Donjon. |
 | **Akureyri** | **Reykjavik** | Forteresse-portail des Templiers | Liaison du Nord | Liaison commerciale altérée par la Vague ; passages instables scellés. |
 

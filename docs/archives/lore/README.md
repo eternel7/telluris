@@ -18,6 +18,7 @@ Sources brutes sorties de `docs/lore/` : **hors canon** et hors de `/admin/lore`
 | `personnages/20261003_prompt_pour_elise.md` | `personnages/20261003_scenario_d_elise.md` |
 | `personnages/20260831_prompt_mission_pnj_json.md` | `personnages/20260831_scenario_mission_auxerre.md` |
 | `monde/20261008_generer_documentation_maitre.md` | — (histoire du corpus ; la synthèse est `docs/Telluris_Document_Maitre.md`) |
+| `systemes/20260826_completer_le_tableau.md`, `systemes/20260827_evolution_des_lieux_de_production.md`, `systemes/20260915_sorts_maintenus_et_lancement.md`, `systemes/20260917_reformulation_des_mecaniques_magiques.md`, `systemes/20260924_progression_des_lieux_de_guilde.md` | la séance de même nom, redites d'une réponse à l'autre retirées (01/12/2026) |
 | `contenu/` (listes de noms, recettes, prompts) | — (contenu de jeu, pas du lore) |
 
 `docs/lore/chronologie.json` : une source dont la citation n'est plus dans le lore porte `archive`, chemin relatif à ce dossier.
