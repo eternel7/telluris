@@ -2,7 +2,7 @@
 
 Les portails transversaux relient les cités de Telluris en un réseau. Chaque lien a deux bouts, et une porte à chaque bout : chaque cité possède et entretient **la sienne**. Le coût s'en trouve doublé, et c'est pourquoi un lien n'existe qu'entre deux cités qui en tirent chacune un intérêt. Presque tous datent de l'Âge des Portails ; les liens carolingiens sont venus après la Vague.
 
-Un portail transversal relie **deux lieux de Telluris** ; aucun sort ne sait en faire autant. Les portails des trois frères, et la plupart de ceux de leurs héritiers, ont une **destination fixe**. **Notre-Dame** est l'exception : elle n'a pas de liens, elle court-circuite un portail du monde le temps que son seuil reste chaud. Les portails originaux des frères se passent presque toujours de cristaux ; ceux de leurs héritiers en demandent.
+Un portail transversal relie **deux lieux de Telluris** ; aucun sort ne sait en faire autant. Les portails des trois frères, et la plupart de ceux de leurs héritiers, ont une **destination fixe**. **Notre-Dame** est l'exception : elle n'a pas de liens, elle court-circuite un portail du monde le temps que son seuil reste chaud. Ce que les portails demandent en cristaux : [la frise](20261011_frise_chronologique_fusionnee.md).
 
 ?{Une destination devient fixe par **ancrage** : l'Architecte identifie deux lieux réels et les accorde l'un à l'autre, et le lieu d'arrivée doit lui-même devenir un point d'ancrage, avec sa propre structure. Plus un portail est ancien, plus il **déforme son environnement**.}?
 

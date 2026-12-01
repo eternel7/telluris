@@ -15,7 +15,7 @@ L'Institut n'est ni une caserne ni un temple. C'est une institution savante, et 
 
 C'est à la Cour des Arches que l'aventurier retrouve **Aélis de Montfaucon**, la jeune Architecte qu'il a tirée d'une grotte près d'Auxerre et escortée jusqu'à Notre-Dame. L'Institut l'a réclamée dès le premier soir : elle avait mesuré l'autel d'ancrage du portail avant même d'ôter son manteau. Spécialiste des cristaux et de leur emploi dans la pierre des bâtiments, elle étudie le portail des frères, que personne n'a su reproduire.
 
-Leur lien est fait de confiance et du regard neuf que l'aventurier lui apporte ; rien d'ambigu. Aélis porte, comme d'autres, des théories sur le mystère des portails, et aucune n'est tranchée. Cette retrouvaille mène à une mission : **le portail de Jumièges**, l'épreuve du rang C que confie Maëlys. Plus tard, on offrira à Aélis d'approfondir sa formation à Mu, et elle voudra que l'aventurier l'accompagne.
+Leur lien est fait de confiance et du regard neuf que l'aventurier lui apporte ; rien d'ambigu. Aélis porte, comme d'autres, des théories sur le mystère des portails, et aucune n'est tranchée. Cette retrouvaille mène au **portail de Jumièges**, puis, plus tard, à Mu ([Deux histoires d'Aélis](../personnages/20260916_ecrire_deux_histoires_d_aelis.md)).
 
 ## 🗂 Échanges de travail
 

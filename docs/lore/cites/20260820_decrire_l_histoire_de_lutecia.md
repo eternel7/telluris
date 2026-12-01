@@ -24,7 +24,7 @@ Sous Lutecia s'étendent d'anciennes carrières et les catacombes. On y chasse l
 
 ## La guilde
 
-La guilde des aventuriers de Lutecia, **le Grand Relais des Frontières**, se dresse au débouché des rues commerçantes, sur la grande voie des portes. Au-dessus de l'entrée, une porte est sculptée avec la devise : *Toute porte s'ouvre. Toute route a son prix.* Éléonore de Vaugirard tient la réception ; la maîtresse de guilde est **Maëlys de Valombre**, une naine qui a succédé à un vieil elfe porté disparu.
+La guilde des aventuriers de Lutecia, **le Grand Relais des Frontières**, se dresse sur la grande voie des portes ([Maëlys, maîtresse de guilde](../personnages/20261011_maelys_maitresse_de_guilde.md)). Éléonore de Vaugirard tient la réception ; la maîtresse de guilde est **Maëlys de Valombre**, une naine qui a succédé à un vieil elfe porté disparu.
 
 ## Les noms de la mémoire
 
