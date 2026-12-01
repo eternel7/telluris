@@ -56,13 +56,14 @@ Les trois doivent s'accorder, sans jamais se fondre l'un dans l'autre. Le joueur
 - **[Jeu]** **Le joueur s'écrit au neutre** et on lui parle en « vous ». On n'impose aucune ambiguïté romantique. Les morts marquantes sont banales.
 - **[Jeu]** **On progresse sur plusieurs plans** : la puissance, le rang à la Guilde, la richesse, les relations avec les lieux, la connaissance (journal, bestiaire, renseignement, lore), un toit, une implantation, une guilde à soi. Trois fins : maître de guilde, découvrir le pot aux roses, devenir une armée en une seule personne.
 - **[Jeu] La persistance est personnelle pour la trame et collective dans des limites.** Un choix de trame (Échidna, Mu…) ne change que le monde du joueur qui l'a fait. Les actions collectives durent pour tous (implantations, propriétés, échanges des ateliers avec leur cité), mais aucune ne ferme un contenu aux autres : une implantation que ni son fondateur, ni un associé, ni un soutien n'a visitée depuis **soixante jours** tombe en ruine et libère son site ; ce qu'on y avait laissé est perdu.
+- **[Jeu] Le pouvoir politique** (Auteur, 01/12/2026 ; voir [L'influence politique](../systemes/20261201_influence_politique.md)). Une décision politique vaut pour tous les joueurs, mais elle est réversible : elle a une durée de validité et une contre-décision soutenue peut la renverser plus tôt. Un joueur peut prendre la tête d'une institution d'une Cité-État, jamais de la cité elle-même : son dirigeant reste un PNJ. On fait tomber quelqu'un par la destitution légale, jamais par un coup de force. Les PNJ font de la politique sans les joueurs, sur une horloge par cité rattrapée au passage.
 - **[Jeu] Les joueurs dépendent les uns des autres** par ce que le jeu permet : les ateliers d'une propriété échangent avec les boutiques de la cité, un joueur peut se louer comme compagnon à un autre, une implantation a ses visiteurs, ses soutiens et ses associés, et les tables de taverne servent à se retrouver.
 
 ## Les règles qui peuvent évoluer
 
 Elles valent tant qu'une décision de l'Auteur ne les change pas. Une décision nouvelle **réécrit** la règle là où elle figure.
 
-- **[Monde]** Les points ouverts : la taxonomie des écoles de magie, les règles de stabilisation des portails, l'organisation politique de chaque cité, le statut juridique des Lignées.
+- **[Monde]** Les points ouverts : la taxonomie des écoles de magie, les règles de stabilisation des portails, l'organisation politique de chaque cité (celle de Lutecia est fixée : un conseil des institutions présidé par un prévôt), le statut juridique des Lignées.
 - **[Monde]** Le **réseau des portails transversaux** : des liens s'ajoutent à mesure que des cités sont décrites, toujours avec une utilité qui justifie leur coût (voir [Le réseau des portails](../monde/20261120_reseau_des_portails.md)).
 - **[Monde]** Le **nombre de Lignées** : cinq aujourd'hui. La Lignée féline reste une proposition.
 - **[Jeu]** **Le jeu rattrape le lore avec le temps** : une cité décrite peut n'être encore, en jeu, qu'un comptoir de la Guilde.
