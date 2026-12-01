@@ -52,12 +52,22 @@ CHAMPS_LIENS_EXTERNES = (
 	"encaisse_clones", "escorte_offerte", "commandes",
 )
 
-# Le personnage de test ne nourrit pas le monde des joueurs : ni compagnon à louer à l'auberge
-# (`routers/auberge.proposer_services`), ni vente aux boutiques (`routers/user.sell_item`) —
-# son butin forcé et ses restaurations n'arrivent jamais chez un vrai joueur.
+# Le personnage de test ne touche pas le monde des joueurs (refus 403, contrôlé par `est_test`) :
+#   · ni vente aux boutiques (`routers/user.sell_item`) — son butin forcé n'entre pas en rayon ;
+#   · ni compagnon à louer, ni embauche d'un compagnon-JOUEUR (`routers/auberge`) — l'XP et la
+#     part des victoires forcées remonteraient à l'original d'un vrai joueur ;
+#   · ni bien acheté ou loué (`routers/proprietes`) — une porte neuve sur la carte de tous ;
+#   · ni colonisation (`routers/colonisation._personnage`) — implantation sur la carte d'un pays,
+#     dons et défense chez l'implantation d'un autre.
 REFUS_MONDE_PARTAGE = "Personnage de test 🧪 : réservé aux vrais personnages."
 # Ce que la restauration ne touche jamais : l'identité du doc et du banc lui-même.
 CHAMPS_HORS_INSTANTANE = ("_id", "_rev", "user_id", CHAMP_TEST, CHAMP_INSTANTANE, CHAMP_SOURCE)
+# Gardes d'idempotence (« déjà versé / déjà collecté » par id de combat) : elles ne font que
+# CROÎTRE. Restaurées, un combat fini encore en base se finaliserait une seconde fois (XP et
+# butin en double) : la restauration garde leur valeur courante.
+CHAMPS_GARDES = ("combats_recompenses", "butin_collectes")
+# Borne des identifiants saisis dans le panneau (cité, quête, énigme, lieu).
+IDENT_MAX = 200
 
 # Types d'objectif à compteur, que « Avancer » fait progresser par les hooks du vrai jeu.
 # Transport et escorte n'ont pas de compteur : ils se jouent en ALLANT à l'objectif (la
@@ -124,9 +134,11 @@ def restaurer(character: dict) -> bool:
 	inst = character.get(CHAMP_INSTANTANE)
 	if not est_test(character) or not isinstance(inst, dict):
 		return False
+	gardes = {k: character[k] for k in CHAMPS_GARDES if k in character}
 	for k in [k for k in character if k not in CHAMPS_HORS_INSTANTANE]:
 		del character[k]
 	character.update(copy.deepcopy(inst))
+	character.update(gardes)
 	return True
 
 
@@ -292,16 +304,28 @@ def vieillir(character: dict, heures: float) -> int:
 
 # ── Conditions ─────────────────────────────────────────────────────────────────
 
+PREFIXES_LIEU = ("lieu:", "implantation:")
+
+
+def _ident_valide(ident) -> bool:
+	"""Identifiant saisi : texte non vide, borné, sans caractère de contrôle ni espace."""
+	return (isinstance(ident, str) and 0 < len(ident) <= IDENT_MAX
+			and not any(c.isspace() or ord(c) < 32 for c in ident))
+
+
 def forcer_condition(character: dict, cle: str, filtre: dict, valeur: bool, get_doc_fn,
 					 now: int) -> str:
 	"""Pose (`valeur` True) ou retire (False) l'état qu'une condition teste. Renvoie le libellé
 	de ce qui a été fait ; lève ValueError sur une clé ou un filtre inutilisable (422)."""
-	filtre = filtre or {}
+	if filtre is None:
+		filtre = {}
+	if not isinstance(filtre, dict):
+		raise ValueError("Filtre illisible.")
 	if cle not in CONDITIONS_FORCABLES:
 		raise ValueError(f"Condition non forçable : {cle}")
 	if cle == "rang_min":
 		cite, rang = filtre.get("cite"), filtre.get("rang")
-		if not cite or rang not in RANGS:
+		if not _ident_valide(cite) or rang not in RANGS:
 			raise ValueError("rang_min exige une cité et un rang de l'échelle.")
 		rangs = character.setdefault("rangs_guilde", {})
 		if valeur:
@@ -310,7 +334,7 @@ def forcer_condition(character: dict, cle: str, filtre: dict, valeur: bool, get_
 			rangs.pop(cite, None)
 		return f"rang {rang if valeur else 'retiré'} — {cite}"
 	ident = filtre.get("id") or filtre.get("lieu")
-	if not isinstance(ident, str) or not ident:
+	if not _ident_valide(ident):
 		raise ValueError(f"{cle} exige un identifiant.")
 	if cle == "quete_reussie":
 		terminees = character.setdefault("quetes_terminees", [])
@@ -339,7 +363,9 @@ def forcer_condition(character: dict, cle: str, filtre: dict, valeur: bool, get_
 			character["battle_maps_gagnees"] = [
 				v for v in character.get("battle_maps_gagnees") or [] if v != ident]
 	elif cle == "laissez_passer":
-		lieu_doc = get_doc_fn(ident)
+		# Lu en base : seulement un LIEU (jamais un doc `user:*` ou autre, même pour en tester
+		# l'existence).
+		lieu_doc = get_doc_fn(ident) if ident.startswith(PREFIXES_LIEU) else None
 		if not lieu_doc:
 			raise ValueError(f"Lieu introuvable : {ident}")
 		if valeur:

@@ -65,24 +65,39 @@ def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 	`{flags: [..], quetes_reussies: [..], quetes_actives: [..], enigmes_resolues: [..],
 	rangs_guilde: {cite: rang}, relations: {lieu: n}, intro_raison: str, passages: {lieu: n},
 	offres_retenues: [..], donjons_commission: [..], prenom: str}` — tout est facultatif."""
-	etat = etat or {}
+	# ⚠️ `etat` vient du client : chaque champ est RELU à sa forme (dict de nombres, liste de
+	# textes), un champ d'une autre forme vaut vide — jamais une erreur 500.
+	etat = etat if isinstance(etat, dict) else {}
+
+	def textes(cle):
+		v = etat.get(cle)
+		return [x for x in v if isinstance(x, str)] if isinstance(v, list) else []
+
+	def table(cle, garder):
+		v = etat.get(cle)
+		return {k: x for k, x in v.items() if isinstance(k, str) and garder(x)} if isinstance(v, dict) else {}
+
+	def entier(x):
+		return isinstance(x, (int, float)) and not isinstance(x, bool) and x == x and abs(x) < 1e9
+
+	raison = etat.get("intro_raison")
+	prenom = etat.get("prenom")
 	fictif = {
-		"prenom": str(etat.get("prenom") or "Aventurier"),
-		"intro": {"raison": etat.get("intro_raison")} if etat.get("intro_raison") else {},
-		"passages": {k: int(v) for k, v in (etat.get("passages") or {}).items()
-					 if isinstance(v, (int, float)) and not isinstance(v, bool)},
-		"rangs_guilde": dict(etat.get("rangs_guilde") or {}),
-		"enigmes": {e: {"resolue": True} for e in etat.get("enigmes_resolues") or [] if isinstance(e, str)},
+		"prenom": prenom if isinstance(prenom, str) and prenom else "Aventurier",
+		"intro": {"raison": raison} if isinstance(raison, str) and raison else {},
+		"passages": {k: int(v) for k, v in table("passages", entier).items()},
+		"rangs_guilde": table("rangs_guilde", lambda x: isinstance(x, str)),
+		"enigmes": {e: {"resolue": True} for e in textes("enigmes_resolues")},
 	}
-	relations = etat.get("relations") or {}
+	relations = {k: int(v) for k, v in table("relations", entier).items()}
 	doc = dict(pnj_doc or {})
-	doc["_offres_retenues"] = list(etat.get("offres_retenues") or [])
+	doc["_offres_retenues"] = textes("offres_retenues")
 	return pnj.contexte_dialogue(
 		fictif, doc, lambda lid: relations.get(lid, 0),
-		flags={f: True for f in etat.get("flags") or [] if isinstance(f, str)},
-		quetes_reussies=set(etat.get("quetes_reussies") or ()),
-		quetes_actives=set(etat.get("quetes_actives") or ()),
-		donjons_commission=set(etat.get("donjons_commission") or ()),
+		flags={f: True for f in textes("flags")},
+		quetes_reussies=set(textes("quetes_reussies")),
+		quetes_actives=set(textes("quetes_actives")),
+		donjons_commission=set(textes("donjons_commission")),
 	)
 
 

@@ -231,6 +231,9 @@ def banc_victoire(current_user: Annotated[dict, Depends(get_current_user)], body
 			or combat_doc.get("user_id") != current_user["_id"]
 			or combat_doc.get("character_id") != character["_id"]):
 		raise HTTPException(status_code=404, detail="Combat introuvable.")
+	# Combat d'implantation : son issue s'écrit sur le doc PARTAGÉ du lieu (`_finalize_colonie`).
+	if combat_doc.get("colonie"):
+		raise HTTPException(status_code=403, detail=banc_test.REFUS_MONDE_PARTAGE)
 	if not banc_test.victoire_immediate(combat_doc):
 		raise HTTPException(status_code=409, detail="Ce combat est terminé.")
 	# Carnet AVANT la finalisation : `finalize_combat` relit le personnage et le sauve.
@@ -248,7 +251,13 @@ def banc_victoire(current_user: Annotated[dict, Depends(get_current_user)], body
 def dialogues_apercu(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
 	_admin(current_user)
 	doc = body.get("doc")
-	if not isinstance(doc, dict) or not isinstance((doc.get("dialogue") or {}).get("noeuds"), dict):
+	dialogue = doc.get("dialogue") if isinstance(doc, dict) else None
+	if not isinstance(dialogue, dict) or not isinstance(dialogue.get("noeuds"), dict):
 		raise HTTPException(status_code=422, detail="Document PNJ sans arbre de dialogue.")
 	noeud = body.get("noeud")
-	return apercu_dialogue.apercu(doc, str(noeud) if noeud else None, body.get("etat") or {})
+	try:
+		return apercu_dialogue.apercu(doc, str(noeud) if noeud else None, body.get("etat"))
+	except (AttributeError, TypeError, ValueError, KeyError):
+		# Un arbre en cours d'édition peut être mal formé (nœud ou choix qui n'est pas un objet) :
+		# le dire, pas répondre 500. Le linter (🔍 Vérifier) en donne le détail.
+		raise HTTPException(status_code=422, detail="Arbre mal formé — lancez 🔍 Vérifier les dialogues.")

@@ -90,6 +90,34 @@ def test_entrees_et_noeud_absent():
 	assert apercu_dialogue.apercu(_doc(), "attente", {})["noeud"]["texte"] == "Reviens plus tard."
 
 
+def test_etat_mal_forme_vaut_vide_sans_erreur():
+	"""`etat` vient du client : une forme inattendue ne doit jamais lever (500)."""
+	for etat in (None, "x", [1], {"flags": "transport_offert", "relations": ["lieu:cite"],
+								  "passages": {"lieu:cite": "2"}, "rangs_guilde": ["C"],
+								  "enigmes_resolues": {"a": 1}, "quetes_reussies": [1, None],
+								  "intro_raison": ["fuite"], "prenom": 3,
+								  "relations_bis": float("nan")}):
+		assert _visibles(etat) == {"avant", "payer", "partir"}
+	assert "ami" not in _visibles({"relations": {"lieu:cite": float("nan")}})
+
+
+def test_route_refuse_un_non_admin_et_un_arbre_mal_forme():
+	import pytest
+	from fastapi import HTTPException
+	from routers import banc_test as banc_routes
+	admin = {"_id": "user:a", "admin": 1}
+	for user, body, code in (
+			(None, {"doc": _doc()}, 403),
+			({"_id": "user:j"}, {"doc": _doc()}, 403),
+			(admin, {"doc": {"dialogue": []}}, 422),
+			(admin, {"doc": {"dialogue": {"noeud_depart": "a", "noeuds": {"a": "texte"}}}}, 422),
+			(admin, {"doc": {"dialogue": {"noeud_depart": "a", "noeuds": {"a": {"choix": ["x"]}}}}}, 422)):
+		with pytest.raises(HTTPException) as e:
+			banc_routes.dialogues_apercu(user, body)
+		assert e.value.status_code == code, (body, e.value.detail)
+	assert banc_routes.dialogues_apercu(admin, {"doc": _doc(), "etat": "x"})["noeud"]["id"] == "accueil"
+
+
 def test_l_apercu_ne_mute_pas_le_doc():
 	doc = _doc()
 	avant = repr(doc)

@@ -26,6 +26,7 @@ from utils.characters import (
 from utils.marche import debit_character
 from utils import marche as marche_util
 from utils import auberge
+from utils import banc_test
 from utils import recrutement
 from utils import montures
 from utils import proprietes
@@ -339,6 +340,9 @@ async def acheter(current_user: Annotated[dict, Depends(get_current_user)], body
 	"""Achète une propriété du type proposé par la zone habitable de CETTE case. La
 	propriété naît à l'achat, avec sa connexion depuis cette case (visible de tous)."""
 	character = _personnage(current_user)
+	# Banc de quête : un bien acquis met une porte neuve sur la carte de tous les joueurs.
+	if banc_test.est_test(character):
+		raise HTTPException(status_code=403, detail=banc_test.REFUS_MONDE_PARTAGE)
 	lieu_doc = get_doc(character.get("lieu", "")) or {}
 	cat = proprietes.catalogue(get_doc)
 	type_id = body.get("type")
@@ -376,6 +380,9 @@ async def louer(current_user: Annotated[dict, Depends(get_current_user)]):
 	"""Loue (ou prolonge) une chambre dans CETTE auberge. Relouer réactive la même
 	chambre : ses affaires y sont restées, rien n'est recréé."""
 	character = _personnage(current_user)
+	# Banc de quête : un bien acquis met une porte neuve sur la carte de tous les joueurs.
+	if banc_test.est_test(character):
+		raise HTTPException(status_code=403, detail=banc_test.REFUS_MONDE_PARTAGE)
 	lieu_doc = get_doc(character.get("lieu", "")) or {}
 	if not auberge.lieu_est_taverne(lieu_doc):
 		raise HTTPException(status_code=403, detail="On ne loue de chambre qu'à l'auberge.")

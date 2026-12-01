@@ -316,13 +316,81 @@ def test_personnage_de_test_refuse_au_monde_partage(monkeypatch):
 	from fastapi import HTTPException
 	from routers import auberge as auberge_routes, user as user_routes
 	test = _perso(test=True)
+	from routers import colonisation as colonisation_routes, proprietes as proprietes_routes
 	monkeypatch.setattr(user_routes, "_acteur", lambda u, b: (test, test))
 	monkeypatch.setattr(auberge_routes, "_acces_auberge", lambda u: (test, {"_id": "lieu:auberge"}))
+	monkeypatch.setattr(proprietes_routes, "_personnage", lambda u: test)
+	monkeypatch.setattr(colonisation_routes, "get_selected_character", lambda u: test)
 	for appel in (lambda: user_routes.sell_item(ADMIN, {"item_id": "item:x", "index": 0}),
-				  lambda: auberge_routes.proposer_services(ADMIN, {})):
+				  lambda: auberge_routes.proposer_services(ADMIN, {}),
+				  lambda: auberge_routes.engager_services(ADMIN, {"offre_id": "service:x"}),
+				  lambda: proprietes_routes.acheter(ADMIN, {"type": "maison"}),
+				  lambda: proprietes_routes.louer(ADMIN)):
 		with pytest.raises(HTTPException) as e:
 			asyncio.run(appel())
 		assert e.value.status_code == 403 and e.value.detail == banc_test.REFUS_MONDE_PARTAGE
+	# Colonisation : toutes ses routes passent par `_personnage`.
+	with pytest.raises(HTTPException) as e:
+		colonisation_routes._personnage(ADMIN)
+	assert e.value.status_code == 403
+	# Un vrai personnage passe la garde de colonisation.
+	monkeypatch.setattr(colonisation_routes, "get_selected_character", lambda u: _perso())
+	assert colonisation_routes._personnage(ADMIN)["_id"] == _perso()["_id"]
+
+
+def test_toutes_les_routes_de_colonisation_passent_par_la_garde():
+	"""Une route ajoutée qui résoudrait son personnage autrement contournerait l'isolement."""
+	import re
+	from pathlib import Path
+	src = (Path(__file__).resolve().parent.parent / "routers" / "colonisation.py").read_text(encoding="utf-8")
+	gardes = ("_personnage(current_user)", "_ici(current_user)", "_ici_guilde(current_user)",
+			  "_seance_negociant(current_user")
+	routes = re.split(r"\n@colonisation_router\.", src)[1:]
+	assert routes
+	sans = [r.split("\n", 1)[0] for r in routes
+			if not any(g in r.split("\n@", 1)[0] for g in gardes)]
+	assert not sans, sans
+	assert src.count("get_selected_character(") == 1      # le seul, dans `_personnage`
+
+
+def test_victoire_forcee_refusee_sur_un_combat_d_implantation(monkeypatch):
+	from fastapi import HTTPException
+	from routers import banc_test as banc_routes
+	test = _perso(test=True)
+	combat = _combat(type="combat", user_id=ADMIN["_id"], character_id=test["_id"], colonie={"lieu": "implantation:x"})
+	monkeypatch.setattr(banc_routes, "_test_courant", lambda u: test)
+	monkeypatch.setattr(banc_routes, "get_doc", lambda i: combat if i == "combat:1" else None)
+	with pytest.raises(HTTPException) as e:
+		banc_routes.banc_victoire(ADMIN, {"combat_id": "combat:1"})
+	assert e.value.status_code == 403
+	assert combat["status"] == "active"                 # rien n'a été touché
+
+
+def test_restaurer_garde_les_gardes_d_idempotence():
+	"""Restaurées, elles laisseraient un combat fini encore en base se finaliser deux fois."""
+	clone = banc_test.cloner(_perso(combats_recompenses=["combat:a"], butin_collectes={}), "character:x")
+	clone["combats_recompenses"] = ["combat:a", "combat:b"]
+	clone["butin_collectes"] = {"combat:b": ["m0"]}
+	assert banc_test.restaurer(clone)
+	assert clone["combats_recompenses"] == ["combat:a", "combat:b"]
+	assert clone["butin_collectes"] == {"combat:b": ["m0"]}
+
+
+def test_identifiants_de_condition_bornes_et_laissez_passer_reserve_aux_lieux():
+	c = _perso()
+	lus = []
+	get_doc = lambda i: (lus.append(i), {"_id": i})[1]
+	for filtre in ("x", ["quete:a"], {"id": "a b"}, {"id": "q" * (banc_test.IDENT_MAX + 1)}, {"id": "x\n"}):
+		with pytest.raises(ValueError):
+			banc_test.forcer_condition(c, "quete_reussie", filtre, True, get_doc, 1)
+	with pytest.raises(ValueError):
+		banc_test.forcer_condition(c, "rang_min", {"cite": "a b", "rang": "C"}, True, get_doc, 1)
+	with pytest.raises(ValueError):
+		banc_test.forcer_condition(c, "laissez_passer", {"lieu": "user:victime@x"}, True, get_doc, 1)
+	assert lus == []                                    # aucun doc hors lieu n'a été lu
+	banc_test.forcer_condition(c, "laissez_passer", {"lieu": "implantation:x"}, True, get_doc, 1)
+	assert lus == ["implantation:x"]
+	assert c.get("quetes_terminees") == [] and "rangs_guilde" not in c
 
 
 def test_victoire_immediate_en_donjon_sans_sortie_a_cet_etage():

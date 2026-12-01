@@ -527,6 +527,9 @@ async def engager_services(
 	⚠️ Ordre d'écriture : l'OFFRE d'abord, autoritative — deux recruteurs qui se croisent
 	butent sur son `_rev` (409), il n'y en a jamais deux. Puis le personnage, puis le clone."""
 	character, lieu_doc = _acces_auberge(current_user)
+	# Banc de quête : l'XP et la part des victoires forcées remonteraient au vrai joueur.
+	if banc_test.est_test(character):
+		raise HTTPException(status_code=403, detail=banc_test.REFUS_MONDE_PARTAGE)
 	offre_id = str(body.get("offre_id") or "")
 	offre = get_doc(offre_id) if offre_id.startswith(mercenaires.PREFIXE_OFFRE) else None
 	if offre and offre.get("lieu") != lieu_doc.get("_id"):
