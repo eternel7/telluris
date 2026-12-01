@@ -1132,6 +1132,44 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 										expedition_util.membres(character, get_doc),
 										lieu_est_ville_image(grid_doc))
 
+	# Propriétés : `est_propriete` ouvre le panneau « 🏠 » du bien où l'on se tient. Dans une
+	# propriété, chaque visite RATTRAPE le temps écoulé (`utils/echanges_cite` : une passe par
+	# heure réelle environ, plafonnée) — production, échanges avec les boutiques de la cité,
+	# récoltes. Le propriétaire n'a même pas à entrer : n'importe quel lieu de sa cité rattrape
+	# ses biens. Les marchands se présentent ensuite comme les PNJ d'un lieu (plus bas).
+	# ⚠️ ICI et pas plus bas : le relevé de caisse SAUVE le personnage, et à partir de la ligne
+	# « Dérivées bufées » ce dict est DÉCORÉ pour le template (inventaire/slots/sol remplacés par
+	# les docs item RÉSOLUS, `derived_stats`, `niveau`, `rang`…). Sauvé après, il écrivait en
+	# base des copies complètes des docs item à la place des références.
+	est_propriete = proprietes_util.est_propriete(grid_doc)
+	dort_chez_soi = est_propriete and proprietes_util.peut_dormir(character, grid_doc)
+	_cat_proprietes = proprietes_util.catalogue(get_doc)
+	role_propriete = proprietes_util.role_de(character, grid_doc) if est_propriete else None
+	releve_caisse = 0
+	gain_echanges = 0
+	_employes = []
+	if est_propriete:
+		_employes = proprietes_util.employes_effectifs(grid_doc, get_doc)
+		_bilan = echanges_cite.rattraper(grid_doc, _cat_proprietes, get_doc, find_docs, employes=_employes)
+		echanges_cite.persister(_bilan, save_doc)
+		if role_propriete == proprietes_util.PROPRIETAIRE:
+			gain_echanges += _bilan["gain"]
+	if character.get("proprietes"):
+		gain_echanges += echanges_cite.rattraper_biens(
+			echanges_cite.biens_a_rattraper(character, grid_doc, get_doc), _cat_proprietes,
+			get_doc, find_docs, save_doc, exclure=(grid_doc.get("_id"),))
+	# Intendant au Bureau administratif : la caisse est relevée à l'arrivée du maître.
+	# Les caisses d'abord (jamais de double relevé), le personnage ensuite.
+	if (est_propriete and role_propriete == proprietes_util.PROPRIETAIRE
+			and proprietes_util.releve_auto(grid_doc, _cat_proprietes, _employes)):
+		_ateliers = [_e for _e in _employes if proprietes_util.est_atelier(_e)]
+		releve_caisse = proprietes_util.relever_caisse(_ateliers)
+		if releve_caisse:
+			for _e in _ateliers:
+				save_doc(_e)
+			credit_character(character, releve_caisse)
+			save_doc(character)
+
 	# Dérivées bufées (équipement, passives, consommables/sorts), charge max exceptée : elle
 	# reste brute, c'est la limite réellement appliquée par la garde de surcharge. Les stats
 	# BRUTES restent la référence des plafonds/coûts d'XP (stat_caps, dans bloc_fiche).
@@ -1227,40 +1265,11 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# `proprietes_offre` ouvre celui d'acquisition (zone habitable peinte sur CETTE case
 	# d'une ville, ou chambre à louer dans une auberge). Chez soi, la nuit est GRATUITE et
 	# passe par le même flux que celle de l'auberge (`routers/auberge._acces_nuit`).
-	est_propriete = proprietes_util.est_propriete(grid_doc)
-	dort_chez_soi = est_propriete and proprietes_util.peut_dormir(character, grid_doc)
-	_cat_proprietes = proprietes_util.catalogue(get_doc)
-	# Dans une propriété, chaque visite RATTRAPE le temps écoulé (`utils/echanges_cite` : une
-	# passe par heure réelle environ, plafonnée) — production, échanges avec les boutiques de la
-	# cité, récoltes. Le propriétaire n'a même pas à entrer : n'importe quel lieu de sa cité
-	# rattrape ses biens. Les marchands se présentent ensuite comme les PNJ d'un lieu.
-	role_propriete = proprietes_util.role_de(character, grid_doc) if est_propriete else None
+	# (`est_propriete`, `dort_chez_soi`, rattrapage et relevé de caisse : calculés plus haut,
+	# AVANT la décoration du personnage pour le template.)
 	proprietes_ateliers = []
-	releve_caisse = 0
 	caisse_accessible = False
-	gain_echanges = 0
 	if est_propriete:
-		_employes = proprietes_util.employes_effectifs(grid_doc, get_doc)
-		_bilan = echanges_cite.rattraper(grid_doc, _cat_proprietes, get_doc, find_docs, employes=_employes)
-		echanges_cite.persister(_bilan, save_doc)
-		if role_propriete == proprietes_util.PROPRIETAIRE:
-			gain_echanges += _bilan["gain"]
-	if character.get("proprietes"):
-		gain_echanges += echanges_cite.rattraper_biens(
-			echanges_cite.biens_a_rattraper(character, grid_doc, get_doc), _cat_proprietes,
-			get_doc, find_docs, save_doc, exclure=(grid_doc.get("_id"),))
-	if est_propriete:
-		# Intendant au Bureau administratif : la caisse est relevée à l'arrivée du maître.
-		# Les caisses d'abord (jamais de double relevé), le personnage ensuite.
-		if (role_propriete == proprietes_util.PROPRIETAIRE
-				and proprietes_util.releve_auto(grid_doc, _cat_proprietes, _employes)):
-			_ateliers = [_e for _e in _employes if proprietes_util.est_atelier(_e)]
-			releve_caisse = proprietes_util.relever_caisse(_ateliers)
-			if releve_caisse:
-				for _e in _ateliers:
-					save_doc(_e)
-				credit_character(character, releve_caisse)
-				save_doc(character)
 		# Même source que la resync d'embauche/renvoi (`routers/proprietes`, clé `sidebar`).
 		_vue = proprietes_util.vue_sidebar(grid_doc, _cat_proprietes, _employes, role_propriete)
 		proprietes_ateliers = _vue["ateliers"]
