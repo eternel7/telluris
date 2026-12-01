@@ -1,7 +1,7 @@
 # L'influence politique — proposition de système
 
 - **Rédigé le :** 01/12/2026, d'après une note de conception fournie par l'Auteur (« Système politique et progression par l'influence »), dédoublonnée et réordonnée.
-- **Statut :** **proposition**, rien n'est en jeu. Aucun chiffre n'est fixé. Les arbitrages de l'Auteur sont au § 12 ; ils priment sur le reste du texte.
+- **Statut :** **proposition**, rien n'est en jeu. Les chiffres de départ sont au § 12, comme les autres arbitrages de l'Auteur sont au § 12 ; ils priment sur le reste du texte.
 - **Adaptations au canon** (`redige/00_cahier_des_regles.md`) : la note parlait de guerres entre cités, de conquête et d'armées. Sur Telluris il n'y a **aucune guerre entre Anthropes**. Ici, les rivalités entre cités sont commerciales et d'influence, et la « force » désigne ce qui affronte les monstres et les donjons qui débordent.
 
 En une phrase : **la politique est un système de relations et d'intérêts contradictoires, où le joueur devient peu à peu quelqu'un dont les autres doivent tenir compte.** Ce n'est pas une suite de quêtes de faction qui donnent des points. La question qui compte n'est pas « qui est le plus puissant ? » mais **« qui a besoin de qui, qui doit quoi à qui, qui sait quoi, et qui peut empêcher qui d'atteindre ses objectifs ? »**
@@ -229,7 +229,7 @@ Un autre joueur peut atteindre le même poids en finançant des expéditions, en
 
 ## 12. Décisions de l'Auteur
 
-Arbitrées le 01/12/2026 par deux questionnaires.
+Arbitrées le 01/12/2026 par trois questionnaires.
 
 | Question | Décision |
 |---|---|
@@ -244,5 +244,18 @@ Ces règles sont reportées dans le [cahier des règles du monde](../redige/00_c
 
 ### Reste ouvert
 
+### Les chiffres de départ
+
+Des valeurs de départ, en temps réel (le jeu n'a qu'une horloge). Le cahier des règles ne recopie aucun chiffre ; c'est le jeu en cours qui fera foi une fois le système en place.
+
+| Grandeur | Valeur |
+|---|---|
+| Validité d'une décision collective | **30 jours** |
+| Contre-décision avant le terme | **Majorité du conseil** : plus de la moitié des sièges ; à Lutecia, 3 institutions sur 5, et le prévôt départage. Les sièges tenus par des PNJ votent selon leurs intérêts. |
+| Mandat d'un joueur à la tête d'une institution | **60 jours, renouvelable une fois** : 120 jours d'affilée au plus |
+| Horloge politique d'une cité | **Une décision de PNJ par semaine**, rattrapée au passage d'un joueur, avec un plafond de rattrapage pour une cité longtemps sans visiteur |
+
+### Reste ouvert
+
 - ?{Le régime des autres Cités-États, à fixer cité par cité dans leurs séances.}?
-- ?{Les chiffres : durée d'un mandat, seuil de soutiens d'une contre-décision, rythme de l'horloge politique.}?
+- ?{Le plafond de rattrapage de l'horloge politique (combien de décisions au plus après une longue absence).}?
