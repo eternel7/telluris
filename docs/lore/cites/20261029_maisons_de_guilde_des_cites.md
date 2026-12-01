@@ -8,7 +8,7 @@ Sur une pointe de la baie de Sydney se dresse un grand édifice blanc aux voûte
 
 ## Les deux villes d'Abou Simbel
 
-Abou Simbel est **deux villes**. La **ville extérieure**, au jour, au bord du Nil, avec ses quais, ses marchés et ses ateliers, mêle **vivants et morts-vivants**. La **ville souterraine**, sous la falaise et la pierre, avec ses cryptes, ses salles rituelles et ses tombeaux, n'abrite **que des morts-vivants**. La maison de guilde est dans la ville extérieure, sur la place du marché, derrière la grande porte.
+Abou Simbel est **deux villes** ([Abou Simbel](20260821_decrire_abou_simbel_fantastique.md)) ; la maison de guilde est dans la ville extérieure, celle qui mêle vivants et morts-vivants, sur la place du marché, derrière la grande porte.
 
 ## Les maisons de guilde
 

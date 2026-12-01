@@ -36,7 +36,7 @@ La boîte n'est pas un contenant : des vivants l'habitent, ce que Villard interd
 
 Au **rang B** viendra « **Les vestiges du premier passage** », puis au **rang A** l'offre faite à Aélis de partir pour Mu. Le chemin se suit dans cet ordre, sans raccourci : c'est par Aélis que l'aventurier arrive à Mu.
 
-Au fond de l'ossuaire des catacombes, là où les Templiers extraient les cristaux jaunes, une paroi s'est ouverte sur une porte de pierre tiède, gravée d'un signe que personne n'a su lire. Ce sont les gravures de la boîte de Villard. Aélis les a reconnues, et c'est elle, seule, qui demande à l'aventurier de l'y conduire. Une fois encore, elle ne se bat pas : il faut la ramener vivante.
+La porte de pierre tiède ouverte au fond de l'ossuaire des catacombes ([La porte qui ne devait pas s'ouvrir](20261025_missions_rang_b_a_lutecia.md)) porte les gravures de la boîte de Villard. Aélis les a reconnues, et c'est elle, seule, qui demande à l'aventurier de l'y conduire. Une fois encore, elle ne se bat pas : il faut la ramener vivante.
 
 ## Les vestiges du premier passage
 
@@ -52,7 +52,7 @@ C'est devant l'arche qu'Aélis prononce pour la première fois le nom de **Mu**.
 
 Au **rang A**, l'Institut offre à Aélis de parfaire sa formation à Mu. Elle le dit elle-même aux Archives des Seuils, et Maëlys le fait savoir à la Guilde : Aélis veut l'aventurier à ses côtés. On ne se bat pas pour partir. Sous les voûtes de Notre-Dame, Aénor de Sully, commanderesse des Templiers, ouvre le passage à qui pose un cristal jaune sur l'autel d'ancrage, et c'est à l'aventurier de l'apporter. De l'autre côté, un seuil gardé, une auberge, un marché où l'on ne vend pas tout à n'importe qui.
 
-?{Au seuil de Mu, Hemi Taurua, Templier de Mu, tient une roue plus petite que celle de Notre-Dame et n'ouvre que le retour, au même prix. Au marché du Dôme, Kahu Rehua vend aux invités des éclats de corail mort, durcis : « chez vous, on dit cristal jaune », un or l'éclat, parce que le Conseil n'aime pas qu'il en sorte trop. Aélis attend au fare des Marées que l'Institut de Mu vienne la chercher.}?
+?{Au seuil de Mu, Hemi Taurua, Templier de Mu, tient une roue plus petite que celle de Notre-Dame et n'ouvre que le retour, au même prix. Au marché du Dôme, Kahu Rehua vend aux invités des éclats de corail mort ([Mu — temples, marché et ateliers](../cites/20261128_mu_temples_marche_et_ateliers.md)). Aélis attend au fare des Marées que l'Institut de Mu vienne la chercher.}?
 
 À **Mu-la-Centrale**, on entre en invité de l'Institut. Quelques quartiers sont ouverts : une auberge, un marché restreint. Le reste est gardé et ne s'ouvre qu'avec la réputation et les quêtes. Il n'y a là aucune maison de la Guilde des Aventuriers. Sous la cité vit **Échidna**. On peut lui parler ou la combattre, et la parole peut aboutir sans combat comme elle peut y basculer. Ce qui s'est passé reste attaché à l'aventurier pour toujours, et aucune des deux voies n'est la bonne.
 

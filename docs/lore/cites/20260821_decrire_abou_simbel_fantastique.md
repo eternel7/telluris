@@ -8,7 +8,7 @@ On connaît peu de choses de ses origines. Néfertiti était là **avant les pyr
 
 Une seule histoire a traversé les âges jusqu'aux savants d'Alexandrie. **Akhénaton**, son époux, fut le premier à recevoir le don ; il fut aussi l'un des premiers à se lasser de cette non-vie. Sa perte fut pour Néfertiti un traumatisme. Elle eut ensuite bien des amants, vivants ou morts, tous désemparés devant son charisme et son intelligence ; aucun ne prit la place restée vide dans son cœur.
 
-Les morts-vivants intelligents sont sujets à l'ennui et au suicide. Pour entretenir sa population, Néfertiti mène un commerce macabre avec le Nord : elle offre l'immortalité, dans les terres du Sud, aux défunts de l'aristocratie du Caire et d'Alexandrie.
+Pour entretenir sa population, Néfertiti mène un commerce macabre avec le Nord, qui lui offre ses défunts ([Alexandrie](20260819_decrire_alexandrie_occulte.md)).
 
 ## Le Grand Temple
 
@@ -20,7 +20,7 @@ Aucun bruit naturel n'y résonne, seulement le battement sourd des énergies et 
 
 ## Les deux villes
 
-Abou Simbel est **deux villes**. La **ville extérieure**, au jour, au bord du Nil, avec ses quais, ses marchés et ses ateliers, mêle **vivants et morts-vivants**. La **ville souterraine**, sous la falaise, n'abrite **que des morts-vivants**. ?{On y voit un marchand vendre ses étoffes le jour et rejoindre ses ancêtres dans la crypte familiale après sa mort, un artisan transmettre son métier pendant des siècles avant de devenir lui-même un gardien momifié du temple.}?
+Abou Simbel est **deux villes**. La **ville extérieure**, au jour, au bord du Nil, avec ses quais, ses marchés et ses ateliers, mêle **vivants et morts-vivants**. La **ville souterraine**, sous la falaise et la pierre, avec ses cryptes, ses salles rituelles et ses tombeaux, n'abrite **que des morts-vivants**. ?{On y voit un marchand vendre ses étoffes le jour et rejoindre ses ancêtres dans la crypte familiale après sa mort, un artisan transmettre son métier pendant des siècles avant de devenir lui-même un gardien momifié du temple.}?
 
 Abou Simbel est reliée au monde par l'une des cinq portes de la Chapelle Palatine d'Aix-la-Chapelle. Aksoum y commerce prudemment, en vendant aux morts-vivants ce que les vivants refusent de leur vendre.
 

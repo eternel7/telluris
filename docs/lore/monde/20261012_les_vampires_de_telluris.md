@@ -56,7 +56,7 @@ Le **draugr**, dans les terres du Nord, n'est pas un vampire mais un mort-vivant
 
 ## Ce que rencontre l'aventurier
 
-L'aventurier croise son premier vampire au rang D, au détour d'une **enquête** : dans un village, les morts s'enchaînent et l'on rouvre les tombes. Toutes ces enquêtes ne mènent pas à un vampire. Parfois la superstition est le vrai danger, et la vérité reste incertaine.
+L'aventurier croise son premier vampire au rang D, au détour d'une **enquête** ([Les morts d'Escolives](../personnages/20261013_enquete_d_escolives.md)). Toutes ces enquêtes ne mènent pas à un vampire. Parfois la superstition est le vrai danger, et la vérité reste incertaine.
 
 ## Ce qui reste à trancher
 
