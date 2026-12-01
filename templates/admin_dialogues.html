@@ -162,6 +162,23 @@
 		}
 		.editor-close:hover { color: var(--danger); }
 		.portrait-apercu { max-height: 84px; border-radius: 6px; border: 1px solid var(--border); }
+
+		/* Aperçu pas à pas : conditions à gauche, scène à droite. */
+		.apercu-split { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 16px; align-items: start; }
+		@media (max-width: 760px) { .apercu-split { grid-template-columns: 1fr; } }
+		.apercu-conds { border: 1px solid var(--border); border-radius: 6px; padding: 10px; max-height: 60vh; overflow: auto; font-size: 0.75rem; }
+		.apercu-conds h4 { font-size: 0.68rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin: 10px 0 5px; font-weight: normal; }
+		.apercu-conds h4:first-child { margin-top: 0; }
+		.apercu-conds label { display: flex; gap: 6px; align-items: center; color: var(--text); margin-bottom: 4px; overflow-wrap: anywhere; font-size: 0.75rem; }
+		.apercu-conds input[type=number] { width: 70px; padding: 3px 6px; }
+		.apercu-conds select { padding: 3px 6px; }
+		.apercu-fil { font-size: 0.7rem; color: var(--muted); margin: 10px 0 6px; overflow-wrap: anywhere; }
+		.apercu-texte { white-space: pre-wrap; line-height: 1.55; font-size: 0.85rem; padding: 12px; border: 1px solid var(--border); border-radius: 6px; background: #0f131b; min-height: 3em; }
+		.apercu-c { display: block; width: 100%; text-align: left; margin-top: 7px; padding: 8px 10px; border-radius: 6px;
+			border: 1px solid var(--accent2); background: rgba(75,143,200,0.08); color: var(--text); font-family: inherit; font-size: 0.8rem; cursor: pointer; }
+		.apercu-c:hover { background: rgba(75,143,200,0.2); }
+		.apercu-c.masque { border-style: dashed; border-color: var(--border); color: var(--muted); background: none; }
+		.apercu-c .meta { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
 	</style>
 	{% include "part-defilement.html" %}
 </head>
@@ -244,6 +261,31 @@
 		</div>
 
 		<!-- Services & offres -->
+		<div class="card" id="apercu-card" style="display:none">
+			<div class="card-title">▶ Aperçu pas à pas</div>
+			<div class="card-desc">
+				Parcourir le dialogue <strong>en cours d'édition</strong> comme un joueur, avec les
+				conditions cochées à gauche (relevées dans l'arbre). Le verdict de chaque choix est
+				celui du moteur (<code>pnj.condition_ok</code>) ; les choix masqués restent visibles,
+				grisés, avec leur condition — cliquer dessus suit leur <code>next</code> quand même.
+				Les actions de service ne sont pas exécutées. N'écrit rien en base.
+			</div>
+			<div class="apercu-split">
+				<div class="apercu-conds" id="apercu-conds"></div>
+				<div class="apercu-scene">
+					<div class="btn-row" style="margin-top:0">
+						<button class="btn mini" type="button" id="apercu-depart">▶ Départ</button>
+						<button class="btn mini secondary" type="button" id="apercu-attente">⏳ Attente</button>
+						<button class="btn mini secondary" type="button" id="apercu-retour">← Retour</button>
+					</div>
+					<div class="apercu-fil" id="apercu-fil"></div>
+					<div class="apercu-texte" id="apercu-texte"></div>
+					<div id="apercu-choix"></div>
+					<div class="status" id="apercu-status"></div>
+				</div>
+			</div>
+		</div>
+
 		<div class="card" id="svc-card" style="display:none">
 			<div class="card-title">Services &amp; offres de quête</div>
 			<div class="card-desc">
@@ -743,6 +785,152 @@ function _dlgLayoutGraphe(noeudsDoc, entrees) {
 // Chargement
 // ═══════════════════════════════════════════════════════════════════════════
 
+// ── Aperçu pas à pas (POST /admin/dialogues/apercu, utils/apercu_dialogue.py) ──
+
+// État coché → `etat` attendu par `apercu_dialogue.contexte_apercu`. Les champs vides sont
+// omis : un rang ou un nombre de passages non saisi n'existe pas (et non « 0 » ou « F »).
+function _apEtat(saisies) {
+	const s = saisies || {};
+	const c = s.coches || {};
+	const nombres = src => {
+		const out = {};
+		for (const [k, v] of Object.entries(src || {})) {
+			if (v === '' || v === null || v === undefined) continue;
+			const n = Number(v);
+			if (Number.isFinite(n)) out[k] = Math.trunc(n);
+		}
+		return out;
+	};
+	const rangs = {};
+	for (const [cite, rang] of Object.entries(s.rangs || {})) if (rang) rangs[cite] = rang;
+	return {
+		flags: [...(c.flags || [])],
+		quetes_reussies: [...(c.quete_reussie || [])],
+		quetes_actives: [...(c.quete_active || [])],
+		enigmes_resolues: [...(c.enigme_resolue || [])],
+		offres_retenues: [...(c.offre || [])],
+		donjons_commission: [...(c.commission_donjon || [])],
+		rangs_guilde: rangs,
+		relations: nombres(s.relations),
+		passages: nombres(s.passages),
+		intro_raison: s.intro || null,
+	};
+}
+
+// Où mène un choix de l'aperçu : `{vers, fin, mort}` — `fin` pour la sentinelle (ou l'absence
+// de `next`), `mort` pour un `next` qui ne désigne aucun nœud.
+function _apSuite(choix, noeudsDoc, fin) {
+	const next = (choix || {}).next;
+	if (!next || next === fin) return { vers: null, fin: true, mort: false };
+	if (Object.prototype.hasOwnProperty.call(noeudsDoc || {}, next)) return { vers: next, fin: false, mort: false };
+	return { vers: null, fin: false, mort: true };
+}
+
+let apercuFil = [];          // ids des nœuds parcourus (le dernier = nœud affiché)
+let apercuInvCle = '';       // inventaire déjà rendu (JSON) : on ne réécrit pas les cases cochées
+let apercuDernier = null;    // dernière réponse du serveur
+
+function apercuSaisies() {
+	const coches = {};
+	$('apercu-conds').querySelectorAll('input[data-ap-cat]').forEach(el => {
+		if (el.checked) (coches[el.dataset.apCat] = coches[el.dataset.apCat] || []).push(el.dataset.apId);
+	});
+	const lire = sel => {
+		const out = {};
+		$('apercu-conds').querySelectorAll(sel).forEach(el => { out[el.dataset.cle] = el.value; });
+		return out;
+	};
+	const intro = $('ap-intro');
+	return { coches, rangs: lire('[data-ap-rang]'), relations: lire('[data-ap-rel]'),
+		passages: lire('[data-ap-pass]'), intro: intro ? intro.value : '' };
+}
+
+function apercuRendreConditions(inv) {
+	const cle = JSON.stringify(inv);
+	if (cle === apercuInvCle) return;
+	apercuInvCle = cle;
+	const e = escapeHtml;
+	const blocs = [];
+	const cases = (cat, titre) => {
+		if (!(inv[cat] || []).length) return;
+		blocs.push(`<h4>${titre}</h4>` + inv[cat].map(id =>
+			`<label><input type="checkbox" data-ap-cat="${e(cat)}" data-ap-id="${e(id)}">${e(id)}</label>`).join(''));
+	};
+	cases('flags', 'Flags');
+	cases('quete_active', 'Quêtes en cours');
+	cases('quete_reussie', 'Quêtes réussies');
+	cases('enigme_resolue', 'Énigmes résolues');
+	cases('offre', 'Offres retenues');
+	cases('commission_donjon', 'Commissions de donjon');
+	if ((inv.rang_min || []).length) {
+		const cites = [...new Set(inv.rang_min.map(r => r.cite).filter(Boolean))];
+		blocs.push('<h4>Rangs de guilde</h4>' + cites.map(cite =>
+			`<label>${e(cite)} <select data-ap-rang data-cle="${e(cite)}"><option value="">—</option>`
+			+ (VOCAB.rangs || []).map(r => `<option value="${e(r)}">${e(r)}</option>`).join('')
+			+ '</select></label>').join(''));
+	}
+	if ((inv.relation_min || []).length) {
+		blocs.push('<h4>Relations</h4>' + inv.relation_min.map(l =>
+			`<label>${e(l)} <input type="number" step="1" value="0" data-ap-rel data-cle="${e(l)}"></label>`).join(''));
+	}
+	if ((inv.passages || []).length) {
+		blocs.push('<h4>Passages</h4>' + inv.passages.map(l =>
+			`<label>${e(l)} <input type="number" min="0" step="1" data-ap-pass data-cle="${e(l)}"></label>`).join(''));
+	}
+	if ((inv.intro_raison || []).length) {
+		blocs.push('<h4>Raison d\'intro</h4><label><select id="ap-intro"><option value="">—</option>'
+			+ inv.intro_raison.map(r => `<option value="${e(r)}">${e(r)}</option>`).join('') + '</select></label>');
+	}
+	$('apercu-conds').innerHTML = blocs.join('') || '<span class="hint">Aucune condition dans cet arbre.</span>';
+}
+
+function apercuRendreNoeud(data) {
+	const e = escapeHtml;
+	const n = data.noeud;
+	$('apercu-fil').textContent = apercuFil.join(' → ');
+	if (!n) {
+		$('apercu-texte').textContent = data.demande ? `Nœud « ${data.demande} » introuvable.` : 'Aucun nœud de départ.';
+		$('apercu-choix').innerHTML = '';
+		return;
+	}
+	$('apercu-texte').textContent = n.texte || '(texte vide)';
+	$('apercu-choix').innerHTML = n.choix.map((c, i) => {
+		const meta = [];
+		if (!c.visible) meta.push('masqué · ' + JSON.stringify(c.condition));
+		else if (c.condition) meta.push('si ' + JSON.stringify(c.condition));
+		if (c.action) meta.push('action ' + JSON.stringify(c.action) + ' (non exécutée)');
+		if (c.hooks.length) meta.push('hook ' + c.hooks.join(', '));
+		meta.push('→ ' + (c.next || VOCAB.fin));
+		return `<button type="button" class="apercu-c${c.visible ? '' : ' masque'}" data-i="${i}">`
+			+ `${c.marque ? e(c.marque) + ' ' : ''}${e(c.label || c.id)}<span class="meta">${e(meta.join(' · '))}</span></button>`;
+	}).join('') || '<span class="hint">Aucun choix : le joueur reste bloqué.</span>';
+}
+
+async function apercuAller(noeud) {
+	const st = $('apercu-status');
+	try {
+		const res = await fetch('/admin/dialogues/apercu', {
+			method: 'POST', headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ doc: docCourant(), noeud, etat: _apEtat(apercuSaisies()) }),
+		});
+		const data = await res.json().catch(() => ({}));
+		if (!res.ok) { setStatus(st, 'Échec : ' + (data.detail || res.status), 'err'); return; }
+		apercuDernier = data;
+		apercuRendreConditions(data.inventaire);
+		apercuRendreNoeud(data);
+		setStatus(st, '');
+	} catch (err) {
+		setStatus(st, 'Erreur réseau : ' + err.message, 'err');
+	}
+}
+
+function apercuDemarrer(attente) {
+	const id = attente ? attenteId : departId;
+	if (!id) { setStatus($('apercu-status'), attente ? 'Pas de noeud_attente.' : 'Pas de noeud_depart.', 'err'); return; }
+	apercuFil = [id];
+	apercuAller(id);
+}
+
 async function chargerListe() {
 	setStatus($('load-status'), 'Chargement des documents PNJ…');
 	$('reload-btn').disabled = true;
@@ -764,7 +952,7 @@ async function chargerListe() {
 
 function ouvrirPnj(pnjId) {
 	const trouve = docsPnj.filter(d => d._id === pnjId)[0];
-	if (!trouve) { ['ident-card', 'dlg-card', 'svc-card', 'json-card'].forEach(i => $(i).style.display = 'none'); return; }
+	if (!trouve) { ['ident-card', 'dlg-card', 'apercu-card', 'svc-card', 'json-card'].forEach(i => $(i).style.display = 'none'); return; }
 	docExistant = trouve;
 	const dialogue = trouve.dialogue || {};
 	noeuds = JSON.parse(JSON.stringify(dialogue.noeuds || {}));
@@ -786,9 +974,12 @@ function ouvrirPnj(pnjId) {
 	$('f-portrait').value = identite.portrait;
 	$('f-description').value = identite.description;
 	majPortrait();
-	['ident-card', 'dlg-card', 'svc-card', 'json-card'].forEach(i => $(i).style.display = '');
+	['ident-card', 'dlg-card', 'apercu-card', 'svc-card', 'json-card'].forEach(i => $(i).style.display = '');
 	rendreServices();
 	rendreTout();
+	// Aperçu : repart du départ de CE PNJ, avec les cases de SES conditions.
+	apercuInvCle = '';
+	apercuDemarrer(false);
 }
 
 function majPortrait() {
@@ -1430,6 +1621,28 @@ $('lint-btn').addEventListener('click', async () => {
 	} finally {
 		btn.disabled = false;
 	}
+});
+
+$('apercu-depart').addEventListener('click', () => apercuDemarrer(false));
+$('apercu-attente').addEventListener('click', () => apercuDemarrer(true));
+$('apercu-retour').addEventListener('click', () => {
+	if (apercuFil.length > 1) apercuFil.pop();
+	apercuAller(apercuFil[apercuFil.length - 1] || departId);
+});
+// Une case cochée ou un nombre changé : le même nœud, réévalué.
+$('apercu-conds').addEventListener('change', () => {
+	if (apercuFil.length) apercuAller(apercuFil[apercuFil.length - 1]);
+});
+$('apercu-choix').addEventListener('click', e => {
+	const b = e.target.closest('button[data-i]');
+	if (!b || !apercuDernier || !apercuDernier.noeud) return;
+	const choix = apercuDernier.noeud.choix[Number(b.dataset.i)];
+	const suite = _apSuite(choix, docCourant().dialogue.noeuds, VOCAB.fin);
+	if (suite.vers) { apercuFil.push(suite.vers); apercuAller(suite.vers); return; }
+	setStatus($('apercu-status'), suite.mort
+		? `⚠ « ${choix.next} » ne désigne aucun nœud.`
+		: (choix.action ? 'Action de service (non exécutée) — le routeur choisit le nœud de résultat.' : 'Fin du dialogue.'),
+		suite.mort ? 'err' : 'ok');
 });
 
 chargerListe();

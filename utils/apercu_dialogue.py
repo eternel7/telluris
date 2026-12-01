@@ -1,0 +1,130 @@
+# utils/apercu_dialogue.py
+# Aperçu PAS À PAS d'un arbre de dialogue pour /admin/dialogues (pur) : l'administrateur
+# parcourt le dialogue en cours d'édition avec des conditions qu'il coche ou décoche (flags,
+# quêtes réussies ou en cours, énigmes, rangs, relations, passages…), sans personnage et sans
+# rien écrire en base.
+#
+# ⚠️ Aucune règle recopiée : le verdict d'un choix est celui de `pnj.condition_ok`, le rendu du
+# nœud celui de `pnj.noeud_client`, le contexte celui de `pnj.contexte_dialogue`. L'aperçu ne
+# fait que fabriquer un personnage FICTIF à partir des cases cochées.
+#
+# Contrairement au client de /play, l'aperçu MONTRE les choix masqués (grisés, avec leur
+# condition) : c'est un outil d'auteur, pas une vue joueur.
+
+from utils import pnj
+
+# Clés de condition structurées dont la valeur porte un IDENTIFIANT à inventorier.
+_IDS = ("quete_reussie", "quete_active", "enigme_resolue")
+
+
+def _conditions(pnj_doc: dict):
+	"""Chaque condition de choix de l'arbre (dict non vide), dans l'ordre des nœuds."""
+	noeuds = (((pnj_doc or {}).get("dialogue") or {}).get("noeuds") or {})
+	for noeud in noeuds.values():
+		for choix in (noeud or {}).get("choix") or []:
+			cond = choix.get("condition")
+			if isinstance(cond, dict) and cond:
+				yield cond
+
+
+def _ajouter(liste: list, valeur) -> None:
+	if valeur not in (None, "") and valeur not in liste:
+		liste.append(valeur)
+
+
+def inventaire_conditions(pnj_doc: dict) -> dict:
+	"""Ce que les conditions de cet arbre testent — de quoi bâtir les cases de l'aperçu."""
+	inv = {"flags": [], "quete_reussie": [], "quete_active": [], "enigme_resolue": [],
+		   "rang_min": [], "relation_min": [], "intro_raison": [], "passages": [],
+		   "offre": [], "commission_donjon": []}
+	for cond in _conditions(pnj_doc):
+		for cle, val in cond.items():
+			if cle in _IDS:
+				_ajouter(inv[cle], (val or {}).get("id") if isinstance(val, dict) else None)
+			elif cle == "rang_min" and isinstance(val, dict):
+				_ajouter(inv["rang_min"], {"cite": val.get("cite"), "rang": val.get("rang")})
+			elif cle == "relation_min" and isinstance(val, dict):
+				for lid in val.get("lieux") or []:
+					_ajouter(inv["relation_min"], lid)
+			elif cle == "intro_raison":
+				_ajouter(inv["intro_raison"], val)
+			elif cle == "passages" and isinstance(val, dict):
+				_ajouter(inv["passages"], val.get("lieu"))
+			elif cle in ("offre", "commission_donjon"):
+				_ajouter(inv[cle], val if isinstance(val, str) else None)
+			elif cle not in pnj.CONDITIONS_STRUCTUREES:
+				_ajouter(inv["flags"], cle)
+	for cle in ("flags", "quete_reussie", "quete_active", "enigme_resolue", "relation_min",
+				"intro_raison", "passages", "offre", "commission_donjon"):
+		inv[cle].sort(key=str)
+	return inv
+
+
+def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
+	"""Le contexte de `condition_ok` pour l'état coché. `etat` :
+	`{flags: [..], quetes_reussies: [..], quetes_actives: [..], enigmes_resolues: [..],
+	rangs_guilde: {cite: rang}, relations: {lieu: n}, intro_raison: str, passages: {lieu: n},
+	offres_retenues: [..], donjons_commission: [..], prenom: str}` — tout est facultatif."""
+	etat = etat or {}
+	fictif = {
+		"prenom": str(etat.get("prenom") or "Aventurier"),
+		"intro": {"raison": etat.get("intro_raison")} if etat.get("intro_raison") else {},
+		"passages": {k: int(v) for k, v in (etat.get("passages") or {}).items()
+					 if isinstance(v, (int, float)) and not isinstance(v, bool)},
+		"rangs_guilde": dict(etat.get("rangs_guilde") or {}),
+		"enigmes": {e: {"resolue": True} for e in etat.get("enigmes_resolues") or [] if isinstance(e, str)},
+	}
+	relations = etat.get("relations") or {}
+	doc = dict(pnj_doc or {})
+	doc["_offres_retenues"] = list(etat.get("offres_retenues") or [])
+	return pnj.contexte_dialogue(
+		fictif, doc, lambda lid: relations.get(lid, 0),
+		flags={f: True for f in etat.get("flags") or [] if isinstance(f, str)},
+		quetes_reussies=set(etat.get("quetes_reussies") or ()),
+		quetes_actives=set(etat.get("quetes_actives") or ()),
+		donjons_commission=set(etat.get("donjons_commission") or ()),
+	)
+
+
+def noeud_apercu(pnj_doc: dict, noeud_id: str, contexte: dict) -> dict | None:
+	"""Le nœud tel que le joueur le lirait (`pnj.noeud_client`), plus TOUS les choix de la donnée :
+	`visible` (verdict de `condition_ok`), `condition`, `next`, `action`, `hooks`. None si absent."""
+	vue = pnj.noeud_client(pnj_doc, noeud_id, contexte)
+	if vue is None:
+		return None
+	labels = {c["id"]: c for c in vue["choix"]}
+	noeud = pnj_doc["dialogue"]["noeuds"][noeud_id]
+	choix = []
+	for c in noeud.get("choix") or []:
+		cid = c.get("id")
+		visible = cid in labels
+		choix.append({
+			"id": cid,
+			"label": labels[cid]["label"] if visible else str(c.get("label") or ""),
+			"visible": visible,
+			"marque": pnj.marque_de_condition(c.get("condition")),
+			"condition": c.get("condition") or None,
+			"next": c.get("next") or None,
+			"action": c.get("action") or None,
+			"hooks": [h for h in ("deplacer", "enigme", "saisie", "rejouer") if c.get(h)],
+		})
+	return {"id": noeud_id, "texte": vue["texte"], "choix": choix}
+
+
+def depart(pnj_doc: dict) -> dict:
+	"""Les deux entrées possibles de l'arbre : départ et attente (sous `delai_min`)."""
+	d = (pnj_doc or {}).get("dialogue") or {}
+	return {"noeud_depart": d.get("noeud_depart"), "noeud_attente": d.get("noeud_attente")}
+
+
+def apercu(pnj_doc: dict, noeud_id: str | None, etat: dict | None) -> dict:
+	"""Réponse complète de l'aperçu : nœud courant (départ par défaut), entrées, inventaire."""
+	entrees = depart(pnj_doc)
+	nid = noeud_id or entrees["noeud_depart"]
+	contexte = contexte_apercu(pnj_doc, etat)
+	return {
+		"noeud": noeud_apercu(pnj_doc, nid, contexte) if nid else None,
+		"demande": nid,
+		"entrees": entrees,
+		"inventaire": inventaire_conditions(pnj_doc),
+	}

@@ -66,7 +66,7 @@ for (const f of ['_dlgEntrees', '_dlgAtteignables', '_dlgNextMorts',
 	'_dlgFusionChoix', '_dlgFusionNoeud', '_dlgFusionDoc',
 	'_dlgPoserTexte', '_dlgPoserNombre', '_dlgPoserBooleen', '_dlgPoserRecompenses',
 	'_dlgOffreTransport', '_dlgOffreEscorte',
-	'_dlgValiderNoeud', '_dlgValiderDoc', '_dlgLayoutGraphe']) {
+	'_dlgValiderNoeud', '_dlgValiderDoc', '_dlgLayoutGraphe', '_apEtat', '_apSuite']) {
 	vm.runInThisContext(extraire(f));
 }
 
@@ -542,6 +542,33 @@ t('un graphe vide ne lève pas', () => {
 	const layout = _dlgLayoutGraphe({}, new Set());
 	assert.deepStrictEqual(layout.noeuds, []);
 	assert.deepStrictEqual(layout.liens, []);
+});
+
+// ── Aperçu pas à pas ─────────────────────────────────────────────────────────
+
+t('aperçu : les cases cochées deviennent l\'état du serveur, les champs vides sont omis', () => {
+	const etat = _apEtat({
+		coches: { flags: ['transport_offert'], quete_reussie: ['quete:a'], enigme_resolue: ['enigme:s'] },
+		rangs: { 'lieu:cite': 'C', 'lieu:autre': '' },
+		relations: { 'lieu:cite': '7', 'lieu:x': '' },
+		passages: { 'lieu:cite': '2.9', 'lieu:y': 'abc' },
+		intro: '',
+	});
+	assert.deepStrictEqual(etat, {
+		flags: ['transport_offert'], quetes_reussies: ['quete:a'], quetes_actives: [],
+		enigmes_resolues: ['enigme:s'], offres_retenues: [], donjons_commission: [],
+		rangs_guilde: { 'lieu:cite': 'C' }, relations: { 'lieu:cite': 7 }, passages: { 'lieu:cite': 2 },
+		intro_raison: null,
+	});
+	assert.deepStrictEqual(_apEtat(undefined).flags, []);
+});
+
+t('aperçu : suite d\'un choix — nœud, fin, next mort', () => {
+	const noeuds = docRef().dialogue.noeuds;
+	assert.deepStrictEqual(_apSuite({ next: 'registre' }, noeuds, 'fin'), { vers: 'registre', fin: false, mort: false });
+	assert.deepStrictEqual(_apSuite({ next: 'fin' }, noeuds, 'fin'), { vers: null, fin: true, mort: false });
+	assert.deepStrictEqual(_apSuite({ action: { service: 'acces' } }, noeuds, 'fin'), { vers: null, fin: true, mort: false });
+	assert.deepStrictEqual(_apSuite({ next: 'nulle_part' }, noeuds, 'fin'), { vers: null, fin: false, mort: true });
 });
 
 console.log(`\n${passes} test(s) OK, ${echecs} échec(s).`);

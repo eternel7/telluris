@@ -29,7 +29,7 @@ node dev/check_js.js               # syntaxe du JS inline des templates ET de te
 node dev/test_<x>_client.js        # EXÉCUTION du JS client, sans dépendance, code 1 en échec
 ```
 
-Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
+Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde` · `banc`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
 
 - ⚠️ **Aucune règle de marche côté serveur** (`move_character` ne valide que les bornes) : `scripts/deplacement.js` EST la règle, `test_deplacement_client.js` son seul test.
 - **Environnement local de l'agent** : Node (`C:\Program Files\nodejs\`) et Python (`C:\Python314\`) souvent **hors `PATH`** — `"/c/Program Files/nodejs/node.exe"` depuis Bash, `python -m pytest`. CouchDB injoignable en local ; Docker et l'app tournent côté utilisateur.
@@ -65,6 +65,8 @@ routers/
   scriptorium.py         # /api/scriptorium(/ecrire) : écrit personnel (papier+encre+plume → livre)
   commande.py            # /api/commande(/devis,/passer,/relancer,/retirer,/annuler) : commande chez un artisan
   animations.py          # /admin/animations/* : scan des feuilles de sprites, liaison au contenu
+  banc_test.py           # 🧪 banc de quête (admin) : /api/banc/* — personnages de test (cloner, instantané, restaurer,
+                         #   jouer) ; raccourcis aller / avancer / horloge / condition / victoire ; /admin/dialogues/apercu
   pnj.py                 # /api/pnj/dialogue (+ /choix) : dialogues PNJ + services (dont `portail` de Notre-Dame, `enseignement` d'un maître, `vente` à prix fixe) ; /api/intro/raison
   traversee.py           # /api/traversee/avancer : une case de traversée maritime (rencontre, débarquement)
   renseignement.py       # /api/renseignement/* : offre, catalogue, chercher, lire (🔎 Se renseigner)
@@ -286,6 +288,12 @@ utils/
                          #   workers ni conservé au redémarrage ; `TRUST_PROXY_HOPS` pour X-Forwarded-For
   xlsx.py                # writer xlsx OOXML pur stdlib (zipfile) — partagé bestiaire + export tableau admin
   lint_dialogues.py      # contrôle des arbres de dialogue (pur) — partagé CLI dev + bouton /admin
+  banc_test.py           # banc de quête 🧪 (pur) : garde UNIQUE `actif` (admin ET perso `test` à lui), clone sans liens
+                         #   externes + instantané, destinations (arrivée RÉELLE `_effets_arrivee`), avancer par les hooks
+                         #   `maj_progress_*`, horloge = dates des quêtes VIEILLIES (rien de global), conditions forcées,
+                         #   victoire puis VRAIE `finalize_combat` ; chaque raccourci noté 🧪 au carnet
+  apercu_dialogue.py     # aperçu pas à pas de /admin/dialogues (pur) : personnage FICTIF des cases cochées,
+                         #   verdicts `pnj.condition_ok` / rendu `pnj.noeud_client`, choix masqués montrés
   dev_tools.py           # catalogue + lanceur des scripts de dev/ (liste blanche) — /admin/dev-tools,
                          #   et outils PARAMÉTRÉS (ville, lieux, spec JSON) de /admin/lieux
   serveur.py             # carte 🖥 Serveur de /admin : mise à jour `fetch` + `merge --ff-only` NON destructive
@@ -323,6 +331,7 @@ templates/
                          #   enigmes.js (panneau d'énigme de /play : scène illustrée `/enigmes` + commandes parchemin/SVG ; hook `enigme` d'un choix)
                          #   sons.js (sons d'action : chokepoint `installerSonsApi` des POST, coupe-son /play ↔ /combat, musique de donjon)
                          #   lecture.js (lecture à voix haute : fonctions pures du lore ↔ ▶ Lire et images d'un livre dans la fiche d'objet de /play)
+                         #   banc_test.js (panneau 🧪 de /play, bouton 🏆 de /combat ; part-banc-test.html, sous `{% if banc_test %}`)
   resources/sounds/      # sonothèque À PLAT (mount /sounds, URL par `urlSon`) sauf `taverne/` (musiques tirées au hasard) ; détail : telluris-social-ui § Sons
   resources/             # assets statiques (characters, towns, maps, monsters, icons, pnj, sounds)
 dev/
