@@ -3371,8 +3371,11 @@
 		.col-filtre.bas { border-color: #e17055; }
 		/* Interrupteur (« Vend son surplus aux boutiques ») : la piste dit l'état, le libellé reste fixe. */
 		.col-vente { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; font-size: .9em; }
-		.col-interrupteur { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; vertical-align: middle; }
-		.col-interrupteur input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+		/* `position: relative` OBLIGATOIRE : sans lui, la case cachée (absolue) prend #colonie-panel pour
+		   bloc conteneur, HORS du défilement de `.col-corps` — elle reste à sa position non défilée, sous
+		   le bas du panneau, et le focus du clic fait défiler toute la page pour l'atteindre (écran vidé). */
+		.col-interrupteur { position: relative; display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; vertical-align: middle; }
+		.col-interrupteur input { position: absolute; top: 0; left: 0; margin: 0; opacity: 0; width: 1px; height: 1px; }
 		.col-interrupteur-piste { position: relative; flex: 0 0 auto; width: 2.1rem; height: 1.1rem; border-radius: 999px;
 			background: rgba(120, 90, 50, .35); border: 1px solid var(--border-color); transition: background-color .15s; }
 		.col-interrupteur-piste::after { content: ''; position: absolute; top: 1px; left: 1px; width: calc(1.1rem - 4px); height: calc(1.1rem - 4px);
