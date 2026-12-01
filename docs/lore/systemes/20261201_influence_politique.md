@@ -229,7 +229,7 @@ Un autre joueur peut atteindre le même poids en finançant des expéditions, en
 
 ## 12. Décisions de l'Auteur
 
-Arbitrées le 01/12/2026 par trois questionnaires.
+Arbitrées le 01/12/2026 par quatre questionnaires.
 
 | Question | Décision |
 |---|---|
@@ -253,9 +253,8 @@ Des valeurs de départ, en temps réel (le jeu n'a qu'une horloge). Le cahier de
 | Validité d'une décision collective | **30 jours** |
 | Contre-décision avant le terme | **Majorité du conseil** : plus de la moitié des sièges ; à Lutecia, 3 institutions sur 5, et le prévôt départage. Les sièges tenus par des PNJ votent selon leurs intérêts. |
 | Mandat d'un joueur à la tête d'une institution | **60 jours, renouvelable une fois** : 120 jours d'affilée au plus |
-| Horloge politique d'une cité | **Une décision de PNJ par semaine**, rattrapée au passage d'un joueur, avec un plafond de rattrapage pour une cité longtemps sans visiteur |
+| Horloge politique d'une cité | **Une décision de PNJ par semaine**, rattrapée au passage d'un joueur, avec un plafond de **4 décisions** (un mois) pour une cité longtemps sans visiteur : au-delà, le temps écoulé ne mûrit plus rien |
 
 ### Reste ouvert
 
 - ?{Le régime des autres Cités-États, à fixer cité par cité dans leurs séances.}?
-- ?{Le plafond de rattrapage de l'horloge politique (combien de décisions au plus après une longue absence).}?
