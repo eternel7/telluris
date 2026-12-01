@@ -356,6 +356,7 @@ Chaque mécanique est documentée dans une compétence `.claude/skills/telluris-
 | `/admin/editor` : mode Lieux, formulaires de lieu/connexion, portes de rempart, maison de guilde, lot de lieux, voies, redimensionnement ; `/admin/lieux` et le contrat `LIEUX_HOTE` des parts partagées | `telluris-editeur-carte` |
 | items, poids, marché, recettes, grandes maisons, portée des recettes, flux de cité, commande chez un artisan et variantes sur mesure, graphe des recettes | `telluris-economie` |
 | quêtes (guilde, transport, chasse, escorte), PNJ et dialogues, `/admin/dialogues`, accès, donjons, intro | `telluris-quetes-pnj` |
+| conception narrative : quête, série, arc, intrigue — intention, structure, choix, indices, fiche de scénario, méthode cadrage → développement | `telluris-scenarios` |
 | recrutement, groupe, compagnie, contrat de mission, montures | `telluris-recrutement` |
 | propriétés du joueur (achat, location, aménagements, personnel, coffre, zones habitables) | `telluris-proprietes` |
 | voie de colonisation (fonder, paliers, lieux modèles, bâtiments, stocks, sécurité, moral, menace, associés) | `telluris-colonisation` |

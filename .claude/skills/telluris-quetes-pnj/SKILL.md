@@ -3,7 +3,7 @@ name: telluris-quetes-pnj
 description: Quests, NPCs, dungeons and access gates — guild board and quest engine, transport/hunt/escort quests (incl. generated progeny escorts), NPC dialogue trees and services, the dialogue linter and the /admin/dialogues editor for authored quest offers, gated place access (acces blocks, laissez-passer), dungeons and eradication commissions, resource gathering and zone events, woodcutting, and the intro narrative (utils/quetes.py, transport.py, chasse.py, escorte.py, donjon.py, acces.py, pnj.py, lint_dialogues.py, bois.py, intro.py, routers/quetes.py, routers/pnj.py, jsons/pnj-*.json). Load whenever a request touches a quest, a PNJ or its dialogue JSON, a guard or locked door, a dungeon, table_evenements, harvesting or wood — including French requests such as « écris une quête », « écris un dialogue », « quête de transport », « escorte », « un garde bloque l'accès », « laissez-passer », « donjon », « le choix ne s'affiche pas ».
 ---
 
-Quêtes, PNJ, barrières d'accès et donjons. Tout ce contenu (docs `pnj:*`, blocs `acces`, `donjon:*`) part par `import-bulk`, un PUT complet (CLAUDE.md §11) ; valeurs à jour dans le dump, docs PNJ exportés dans `jsons/pnj-*.json`.
+Quêtes, PNJ, barrières d'accès et donjons — la mécanique en jeu ; la conception narrative (intention, structure, choix, indices, arcs, fiche de scénario) est dans **telluris-scenarios**. Tout ce contenu (docs `pnj:*`, blocs `acces`, `donjon:*`) part par `import-bulk`, un PUT complet (CLAUDE.md §11) ; valeurs à jour dans le dump, docs PNJ exportés dans `jsons/pnj-*.json`.
 
 
 ### Écrire une quête — AVANT · PENDANT · APRÈS (règle de l'Auteur, 15/10)
@@ -35,11 +35,9 @@ Référence : `dev/gen_enquete_escolives.py`, `dev/gen_enquete_morvan.py` (const
     - ⚠️ Aucune espèce d'Anthropes villageois n'existe au bestiaire (dump du 13/10) : il faut créer des `espece:*` neuves, une foule mêlée des cinq Lignées.
 - **Ids de quête vérifiés** : tout `quete:*` cité dans une condition correspond à une offre existante, verrouillé par un test (modèle `test_toute_quete_nommee_est_l_offre`) — un id mal recopié masque un choix sans symptôme (fail-closed).
 
-**Narration** (règles d'écriture : telluris-lore)
+**Narration** (règles d'écriture : telluris-lore ; témoins qui varient, trace visible, doute après et toute la conception du scénario : **telluris-scenarios**)
 - **« Avant » qui annonce** : le bonjour peut glisser un détail d'ambiance (terre fraîche, brassard noir, aubépine clouée) sans rien dire de l'affaire.
-- **Pendant, des PNJ qui varient** : chaque témoin apporte un indice ou une théorie **différente** (fossoyeur contre guérisseuse) ; jamais deux qui disent la même chose.
-- **Le monde change après** : au moins un signe visible — un PNJ part ou arrive, un lieu apparaît ou disparaît (présence `combat_gagne … attendu:false` du charbonnier, restes du convoi de Milo).
-- **Doute après** : au moins un PNJ garde une théorie contraire ; le mystère n'est jamais tranché.
+- **Trace visible après, en jeu** : présence d'un PNJ conditionnée par `combat_gagne … attendu:false` (le charbonnier), lieu qui apparaît (restes du convoi de Milo).
 
 
 ### Quêtes — guilde + moteur
