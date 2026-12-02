@@ -72,6 +72,10 @@ function _sortEffetsLabel(e, prefixeDegats) {
 	if (e.echange) parts.push('🔄 échange de place');
 	if (e.vol) parts.push('🪽 vol (eau, falaises)');
 	if (e.abattre) parts.push('🪢 abat les volants');
+	// États mentaux posés sur un monstre (combat._etat_mental) ; `sans_esprit` y échappe.
+	if (e.charme) parts.push('💫 charme (rompu au premier dégât)');
+	if (e.envoutement) parts.push('🌀 envoûtement (change de camp)');
+	if (e.deroute) parts.push('😱 déroute (fuit le lanceur)');
 	// Passive : lève le malus de précision de la seconde arme (combat.coups_du_profil).
 	if (e.ambidextre) parts.push('⚔️ seconde arme sans malus');
 	// Passive : nomme l'espèce et le grade des traces relevées (utils/traces.pisteur).

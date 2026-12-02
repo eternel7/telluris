@@ -90,6 +90,13 @@ INCANTATION_PA_DEFAUT = 1
 INCANTATION_PA_MAX = 12
 MAINTIEN_PM_MAX = 20
 
+# ÉTATS MENTAUX — clés 0/1 de `_bonus_dict`, parts à durée posées sur un monstre touché
+# (combat `_etat_mental` ; le tour du monstre les lit dans `_jouer_tour_monstre`). Ordre =
+# PRIORITÉ quand plusieurs vivent à la fois : fasciné, il ne fait rien d'autre.
+ETATS_MENTAUX = ("charme", "envoutement", "deroute")
+# Tag d'ESPÈCE qui immunise contre les trois (golems, vases, morts sans conscience).
+TAG_SANS_ESPRIT = "sans_esprit"
+
 # Bornes des clés d'effet neuves (cf. `_bonus_dict`). Un drain ne rend jamais plus que les
 # dégâts infligés, un saut ne franchit pas la moitié d'une carte.
 DRAIN_PCT_MAX = 100
@@ -422,6 +429,11 @@ def _bonus_dict(raw) -> dict:
 		# l'entrée vit (ailes ou vol magique : `vol.abattu`, lu par combat `_can_fly`), et
 		# tombe aussitôt s'il surplombe une case qu'on ne foule pas (`combat._atterrir`).
 		"abattre": min(1, _as_int(raw.get("abattre"))),
+		# ÉTATS MENTAUX (1) : parts à DURÉE posées sur un MONSTRE touché (cf. combat
+		# `_etat_mental`). CHARME : il passe ses tours, fasciné — rompu au premier dégât.
+		# ENVOÛTEMENT : il change de camp et s'en prend au monstre le plus proche. DÉROUTE :
+		# il fuit le lanceur ; acculé, il se bat. Une espèce taguée `sans_esprit` y échappe.
+		**{cle: min(1, _as_int(raw.get(cle))) for cle in ETATS_MENTAUX},
 		# Renforts d'un sort qui ne pose pas d'`effets` : ils ne valent QUE comme bonus de
 		# composant, appliqués au doc par `doc_effectif` (cf. INVOCATION_* / MAINTIEN_*).
 		"invocation_duree": _as_int(raw.get("invocation_duree")),
@@ -728,6 +740,7 @@ def fusionner_effets(base: dict, bonus_list: list) -> dict:
 		"echange": _as_int(base.get("echange")),
 		"vol": min(1, _as_int(base.get("vol"))),
 		"abattre": min(1, _as_int(base.get("abattre"))),
+		**{cle: min(1, _as_int(base.get(cle))) for cle in ETATS_MENTAUX},
 	}
 	formules = _fusionner_formules(base.get("formules"), {})
 	for bonus in bonus_list or []:
@@ -753,6 +766,8 @@ def fusionner_effets(base: dict, bonus_list: list) -> dict:
 		out["echange"] = max(out["echange"], min(1, _as_int(bonus.get("echange"))))
 		out["vol"] = max(out["vol"], min(1, _as_int(bonus.get("vol"))))
 		out["abattre"] = max(out["abattre"], min(1, _as_int(bonus.get("abattre"))))
+		for cle in ETATS_MENTAUX:
+			out[cle] = max(out[cle], min(1, _as_int(bonus.get(cle))))
 		for k, delta in (bonus.get("buffs") or {}).items():
 			if str(k) == "V":
 				continue
@@ -835,7 +850,8 @@ def doc_effectif(sort: dict, effets: dict) -> dict:
 
 def part_durative(effets: dict) -> bool:
 	"""Vrai si `effets` porte quelque chose à empiler sur la durée : une `duree` > 0 ET
-	au moins un bénéfice prolongé (buffs de caract, régén, esquive, provocation, vol, abattre).
+	au moins un bénéfice prolongé (buffs de caract, régén, esquive, provocation, vol, abattre,
+	états mentaux).
 
 	SOURCE UNIQUE de ce test — utilisée par les éligibilités combat/exploration des sorts,
 	des compétences et des consommables, et par les deux `empiler_effet_*`. Un critère qui
@@ -847,7 +863,8 @@ def part_durative(effets: dict) -> bool:
 		eff.get("buffs") or _as_signed_int(eff.get("regen_pv"))
 		or _as_signed_int(eff.get("regen_pm")) or _as_int(eff.get("esquive"))
 		or _as_int(eff.get("provocation")) or _as_int(eff.get("vol"))
-		or _as_int(eff.get("abattre")))
+		or _as_int(eff.get("abattre"))
+		or any(_as_int(eff.get(cle)) for cle in ETATS_MENTAUX))
 
 
 # ── Éligibilité d'une CAPACITÉ — source unique des sorts ET des compétences ──────
@@ -915,15 +932,17 @@ def effets_agissent_sur_cible(effets: dict) -> bool:
 
 
 def provocation_pure(effets: dict) -> bool:
-	"""Les effets (RÉSOLUS) sont-ils une PROVOCATION sans dégâts ni aux PV ni aux PM ?
+	"""Les effets (RÉSOLUS) sont-ils une PROVOCATION — ou un ÉTAT MENTAL (charme,
+	envoûtement, déroute) — sans dégâts ni aux PV ni aux PM ?
 
 	SOURCE UNIQUE de l'exception « provoquer à distance même engagé » (combat, branche
 	offensive ; miroir client `capaProvocationPure`). Restreinte aux provocations PURES : une
 	frappe à distance qui porterait aussi une provocation contournerait sinon la règle de
 	l'engagement. La ligne de vue reste exigée — on provoque qui vous voit."""
 	eff = effets or {}
-	return (_as_int(eff.get("provocation")) > 0 and not eff.get("degats")
-			and not eff.get("degats_pm"))
+	entrave = (_as_int(eff.get("provocation")) > 0
+			   or any(_as_int(eff.get(cle)) > 0 for cle in ETATS_MENTAUX))
+	return entrave and not eff.get("degats") and not eff.get("degats_pm")
 
 
 def capacite_utilisable_exploration(capacite: dict) -> bool:

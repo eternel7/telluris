@@ -1,0 +1,197 @@
+# tests/test_combat_etats_mentaux.py
+#
+# ÉTATS MENTAUX (`sorts.ETATS_MENTAUX`) : parts à durée posées sur un MONSTRE touché, lues à
+# son tour (`combat._etat_mental`, `_jouer_tour_monstre`).
+#   • CHARME      : il passe son tour, fasciné — rompu au premier dégât ;
+#   • ENVOÛTEMENT : il change de camp et frappe le monstre le plus proche (victime sans XP
+#                   ni butin) ; seul, il reste immobile ;
+#   • DÉROUTE     : il fuit son auteur ; acculé, il se bat.
+# Tag d'espèce `sans_esprit` ⇒ immunisé. Une entrave mentale PURE se lance engagé.
+
+import pytest
+
+from utils import combat as combat_mod
+from utils import sorts as sorts_util
+from utils import capacites_monstre
+from utils.combat import _run_monster_turn, resolve_action
+from _fixtures_magie import combat, joueur, monstre, sort, textes
+
+
+@pytest.fixture(autouse=True)
+def _des_fixes(monkeypatch):
+	"""d100 à 50 (touche, pas de critique), chaque autre dé à 2."""
+	monkeypatch.setattr(combat_mod.random, "randint", lambda a, b: 50 if b == 100 else 2)
+
+
+def _etat(cle, duree=3, **effets):
+	return sort(cout_pm=5, cible="ennemi", portee=8, nom=f"Sort {cle}", icon="🎭",
+				effets={cle: 1, "duree": duree, **effets})
+
+
+def _tour(doc, m, monkeypatch=None):
+	"""Tour du monstre ; avec `monkeypatch`, ses jets touchent (d100 à 20)."""
+	if monkeypatch is not None:
+		monkeypatch.setattr(combat_mod.random, "randint", lambda a, b: 20 if b == 100 else 2)
+	doc["acteur_courant_index"] = doc["ordre_initiative"].index(m["id"])
+	_run_monster_turn(doc, m, doc["grid"])
+
+
+def _entree(m, cle):
+	return next((e for e in m.get("effets_actifs") or [] if e.get(cle)), None)
+
+
+# ── Normalisation ────────────────────────────────────────────────────────────────
+
+@pytest.mark.parametrize("cle", sorts_util.ETATS_MENTAUX)
+def test_cle_normalisee_bornee_a_1_part_a_duree(cle):
+	assert sorts_util._bonus_dict({cle: 3})[cle] == 1
+	assert sorts_util._bonus_dict({})[cle] == 0
+	assert sorts_util.part_durative({cle: 1, "duree": 2})
+	assert not sorts_util.part_durative({cle: 1, "duree": 0})
+	assert sorts_util.effets_agissent_sur_cible({cle: 1, "duree": 2})
+	assert sorts_util.fusionner_effets({cle: 1, "duree": 2}, [{cle: 1}])[cle] == 1
+
+
+@pytest.mark.parametrize("cle", sorts_util.ETATS_MENTAUX)
+def test_entrave_pure_se_lance_engage_mais_pas_avec_degats(cle):
+	assert sorts_util.provocation_pure({cle: 1, "duree": 2})
+	assert not sorts_util.provocation_pure({cle: 1, "duree": 2, "degats": "1D6"})
+	assert not sorts_util.provocation_pure({cle: 1, "duree": 2, "degats_pm": "1D6"})
+
+
+def test_les_monstres_ne_les_lancent_pas():
+	for cle in sorts_util.ETATS_MENTAUX:
+		assert cle in capacites_monstre.EFFETS_HORS_IA
+
+
+# ── Charme ───────────────────────────────────────────────────────────────────────
+
+def test_charme_le_monstre_passe_son_tour():
+	"""Au contact : un charme PUR se lance engagé (`provocation_pure`)."""
+	j, m = joueur(), monstre(x=4, y=5)
+	doc = combat([j], [m])
+	res = resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("charme"))
+	assert not res.get("error") and res["hit"]
+	pv = j["currentPV"]
+	_tour(doc, m)
+	assert j["currentPV"] == pv, "fasciné : il ne frappe pas"
+	assert any("fasciné" in t for t in textes(doc))
+
+
+def test_charme_rompu_des_qu_il_est_frappe():
+	j, m = joueur(), monstre(x=4, y=5)
+	doc = combat([j], [m])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("charme"))
+	assert _entree(m, "charme")
+	combat_mod._concentration_monstre(doc, m, j, 0)
+	assert _entree(m, "charme"), "aucun dégât : rien ne le réveille"
+	m["currentPV"] -= 5
+	combat_mod._concentration_monstre(doc, m, j, 5)
+	assert not _entree(m, "charme")
+	assert any("fascination" in t for t in textes(doc))
+
+
+def test_charme_rompu_paresseusement_par_une_blessure_hors_coup(monkeypatch):
+	"""Zone persistante, poison… : les PV ont baissé depuis la pose ⇒ rompu à son tour."""
+	j, m = joueur(), monstre(x=4, y=5)
+	doc = combat([j], [m])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("charme"))
+	m["currentPV"] -= 10
+	pv = j["currentPV"]
+	_tour(doc, m, monkeypatch)
+	assert not _entree(m, "charme")
+	assert j["currentPV"] < pv, "réveillé, il frappe aussitôt"
+
+
+def test_charme_avec_degats_reste_pose_apres_l_impact():
+	"""Les dégâts du même coup précèdent la pose : ils ne rompent pas le charme. (Hors
+	contact : une frappe à distance reste interdite engagé.)"""
+	j, m = joueur(), monstre(x=6, y=5)
+	doc = combat([j], [m])
+	res = resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("charme", degats="1D4"))
+	assert res["dmg"] > 0
+	assert _entree(m, "charme")["pv_pose"] == m["currentPV"]
+
+
+def test_charme_maintenu_rompu_libere_la_concentration_du_lanceur():
+	j, m = joueur(), monstre(x=4, y=5)
+	doc = combat([j], [m])
+	res = resolve_action(doc, "sort", cible_id=m["id"],
+						 sort=sort(cout_pm=5, cible="ennemi", portee=8, nom="Mélopée",
+								   maintien=3, effets={"charme": 1, "duree": 1}))
+	assert not res.get("error")
+	assert combat_mod._concentrations(j), "le lanceur tient le charme"
+	m["currentPV"] -= 5
+	combat_mod._concentration_monstre(doc, m, j, 5)
+	assert not _entree(m, "charme")
+	assert not combat_mod._concentrations(j), "plus rien à payer"
+
+
+# ── Sans esprit ──────────────────────────────────────────────────────────────────
+
+def test_sans_esprit_immunise_mais_garde_les_autres_parts():
+	j = joueur()
+	m = monstre(x=4, y=5, tags=[sorts_util.TAG_SANS_ESPRIT])
+	doc = combat([j], [m])
+	resolve_action(doc, "sort", cible_id=m["id"],
+				   sort=_etat("charme", buffs={"Ag": -5}))
+	assert not _entree(m, "charme")
+	assert any(e.get("buffs", {}).get("Ag") == -5 for e in m["effets_actifs"])
+	assert any("pas d'esprit" in t for t in textes(doc))
+
+
+# ── Envoûtement ──────────────────────────────────────────────────────────────────
+
+def test_envoute_frappe_son_congenere_et_epargne_les_joueurs(monkeypatch):
+	j = joueur()
+	m = monstre(0, x=4, y=5)
+	autre = monstre(1, x=5, y=5, pv=4)
+	doc = combat([j], [m, autre])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("envoutement"))
+	pv = j["currentPV"]
+	xp = autre["xp_reward"]
+	_tour(doc, m, monkeypatch)
+	assert j["currentPV"] == pv
+	assert not autre["vivant"], "le congénère tombe sous ses coups"
+	assert autre["xp_reward"] == 0 and autre.get("sans_butin")
+	assert combat_mod._butin_du_monstre(autre) == []
+	assert xp is not None
+
+
+def test_envoute_seul_reste_immobile():
+	j, m = joueur(), monstre(x=4, y=5)
+	doc = combat([j], [m])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("envoutement"))
+	pv, pos = j["currentPV"], dict(m["pos"])
+	_tour(doc, m)
+	assert j["currentPV"] == pv and m["pos"] == pos
+	assert any("en vain" in t for t in textes(doc))
+
+
+# ── Déroute ──────────────────────────────────────────────────────────────────────
+
+def test_deroute_fuit_son_auteur():
+	j, m = joueur(x=3, y=4), monstre(x=4, y=4)
+	doc = combat([j], [m])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("deroute"))
+	assert _entree(m, "deroute")["etat_par"] == j["id"]
+	pv = j["currentPV"]
+	avant = combat_mod._cheby(m, j)
+	_tour(doc, m)
+	assert combat_mod._cheby(m, j) > avant
+	assert j["currentPV"] == pv
+	assert any("déroute" in t for t in textes(doc))
+
+
+def test_deroute_acculee_se_bat(monkeypatch):
+	"""Coincé dans une impasse d'une case : il ne peut pas fuir, il frappe."""
+	w, h = 12, 9
+	cells = [[0] * w for _ in range(h)]
+	cells[5][3] = cells[5][4] = 1
+	j, m = joueur(x=3, y=5), monstre(x=4, y=5)
+	doc = combat([j], [m], cells=cells)
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("deroute"))
+	pv = j["currentPV"]
+	_tour(doc, m, monkeypatch)
+	assert m["pos"] == {"x": 4, "y": 5}
+	assert j["currentPV"] < pv
