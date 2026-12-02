@@ -1,0 +1,1840 @@
+[
+  {
+    "_id": "sort:bourrasque_d_eole",
+    "type": "sort",
+    "nom": "Bourrasque d'Éole",
+    "icon": "🌬️",
+    "animation": "animation:capa_vent",
+    "description": "Les marins disent qu'Éole garde les vents dans une outre et qu'il suffit d'en dénouer le cordon. Le mage en lâche une bouffée devant lui : ce qui vole est plaqué au sol, ce qui marche titube.",
+    "magie": "Élémentaire",
+    "niveau": 1,
+    "cout_pm": 14,
+    "cible": "ennemi",
+    "portee": 3,
+    "jet": "magique",
+    "zone": {
+      "forme": "cone",
+      "origine": "lanceur",
+      "orientation": "cible",
+      "longueur": 3,
+      "decalage": 1,
+      "angle": 90
+    },
+    "effets": {
+      "degats": "1D6",
+      "abattre": 1,
+      "buffs": {
+        "Ag": -5
+      },
+      "duree": 1
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "degats": "1"
+        }
+      },
+      {
+        "item": "item:plumes",
+        "consomme": true,
+        "bonus": {
+          "degats": "1D4"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:pierres_acerees",
+    "type": "sort",
+    "nom": "Pierres acérées",
+    "icon": "🪨",
+    "animation": "animation:capa_roc",
+    "description": "Le sol se hérisse de pointes de roche autour de la cible. Elles restent dressées tant que le mage les tient, et chaque pas sur elles coûte du sang.",
+    "magie": "Élémentaire",
+    "niveau": 2,
+    "cout_pm": 12,
+    "cible": "ennemi",
+    "portee": 6,
+    "jet": "magique",
+    "zone": {
+      "forme": "carre",
+      "origine": "cible",
+      "rayon": 1
+    },
+    "maintien": 3,
+    "effets": {
+      "degats": "1D6",
+      "buffs": {
+        "V": -1
+      },
+      "duree": 1
+    },
+    "composants": [
+      {
+        "item": "item:Pierre_a_aiguiser",
+        "consomme": false,
+        "bonus": {
+          "degats": "1"
+        }
+      },
+      {
+        "item": "item:Sel_gemme",
+        "consomme": true,
+        "bonus": {
+          "degats": "1D4"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:appel_de_l_elementaire",
+    "type": "sort",
+    "nom": "Appel de l'élémentaire",
+    "icon": "🌀",
+    "animation": "animation:capa_roc",
+    "description": "Le mage trace dans l'air le signe d'un élément, et l'élément répond : une forme de roche, de flamme, d'eau ou de vent se lève à ses côtés. Elle reste tant qu'il la tient de sa volonté, et pas une seconde de plus.",
+    "magie": "Élémentaire",
+    "famille": "invocation",
+    "niveau": 3,
+    "cout_pm": 18,
+    "maintien": 4,
+    "cible": "soi",
+    "portee": 0,
+    "effets": {},
+    "invocation": {
+      "espece": "espece:elementaux",
+      "nombre": 1,
+      "duree": 3
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "maintien_reduction": 1
+        }
+      },
+      {
+        "item": "item:poudre_alchimique",
+        "consomme": true,
+        "bonus": {
+          "maintien_reduction": 2
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:mur_de_vent",
+    "type": "sort",
+    "nom": "Mur de vent",
+    "icon": "🌀",
+    "animation": "animation:capa_vent",
+    "description": "Une muraille d'air qui tourne sur elle-même enveloppe les compagnons. Les traits s'y perdent, les lames y dévient, et l'on y voit à peine ceux qu'elle protège.",
+    "magie": "Élémentaire",
+    "niveau": 3,
+    "cout_pm": 24,
+    "cible": "allie",
+    "portee": 5,
+    "zone": {
+      "forme": "cercle",
+      "origine": "cible",
+      "rayon": 1
+    },
+    "effets": {
+      "esquive": 15,
+      "duree": "2+{Int/20}"
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "esquive": 5
+        }
+      },
+      {
+        "item": "item:plumes",
+        "consomme": true,
+        "bonus": {
+          "duree": 2
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:souffle_de_boree",
+    "type": "sort",
+    "nom": "Souffle de Borée",
+    "icon": "❄️",
+    "animation": "animation:capa_givre",
+    "description": "Le vent du nord, celui que les Grecs nommaient Borée, descend des montagnes avec le givre dans la barbe. Le mage souffle comme lui : devant sa bouche, tout se raidit de froid.",
+    "magie": "Élémentaire",
+    "niveau": 3,
+    "cout_pm": 26,
+    "cible": "ennemi",
+    "portee": 3,
+    "jet": "magique",
+    "zone": {
+      "forme": "cone",
+      "origine": "lanceur",
+      "orientation": "cible",
+      "longueur": 3,
+      "decalage": 1,
+      "angle": 90
+    },
+    "effets": {
+      "degats": "2D6+{Int/10}",
+      "buffs": {
+        "Ag": -10
+      },
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "degats": "1"
+        }
+      },
+      {
+        "item": "item:poudre_alchimique",
+        "consomme": true,
+        "bonus": {
+          "degats": "1D6"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:foudre_de_perkunas",
+    "type": "sort",
+    "nom": "Foudre de Perkūnas",
+    "icon": "⚡",
+    "animation": "animation:capa_foudre",
+    "description": "Dans les campagnes de Riga, on dit que le tonnerre est la hache de Perkūnas qui frappe les chênes et ce qui rôde dessous. Le mage tend le bras vers le ciel, et le ciel répond.",
+    "magie": "Élémentaire",
+    "niveau": 4,
+    "cout_pm": 22,
+    "cible": "ennemi",
+    "portee": 8,
+    "jet": "magique",
+    "effets": {
+      "degats": "2D8+{Int/8}"
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "degats": "1"
+        }
+      },
+      {
+        "item": "item:poudre_alchimique",
+        "consomme": true,
+        "bonus": {
+          "degats": "1D6"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:manteau_de_salamandre",
+    "type": "sort",
+    "nom": "Manteau de salamandre",
+    "icon": "🔥",
+    "animation": "animation:capa_manteau_feu",
+    "description": "Les alchimistes prêtent à la salamandre le don de vivre dans le feu sans s'y consumer. Le mage s'en drape : une flamme sans chaleur court sur sa peau, durcit les coups qui la touchent et brouille son contour.",
+    "magie": "Élémentaire",
+    "niveau": 4,
+    "cout_pm": 26,
+    "cible": "soi",
+    "portee": 0,
+    "effets": {
+      "buffs": {
+        "R": "{Int/6}"
+      },
+      "esquive": 5,
+      "duree": "2+{Int/20}"
+    },
+    "composants": [
+      {
+        "item": "item:Bougie",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "R": 5
+          }
+        }
+      },
+      {
+        "item": "item:Soufre",
+        "consomme": true,
+        "bonus": {
+          "duree": 2
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:tempete_de_grele",
+    "type": "sort",
+    "nom": "Tempête de grêle",
+    "icon": "🧊",
+    "animation": "animation:capa_givre",
+    "description": "Un nuage noir se forme au-dessus de la cible et crève d'un coup : une grêle grosse comme le poing martèle tout ce qui se tient dessous.",
+    "magie": "Élémentaire",
+    "niveau": 4,
+    "cout_pm": 24,
+    "cible": "ennemi",
+    "portee": 7,
+    "jet": "magique",
+    "zone": {
+      "forme": "cercle",
+      "origine": "cible",
+      "rayon": 2
+    },
+    "effets": {
+      "degats": "2D6+{Int/8}",
+      "buffs": {
+        "Ag": -5
+      },
+      "duree": 1
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "degats": "1"
+        }
+      },
+      {
+        "item": "item:poudre_alchimique",
+        "consomme": true,
+        "bonus": {
+          "degats": "1D6"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:bourbier",
+    "type": "sort",
+    "nom": "Bourbier",
+    "icon": "🟫",
+    "animation": "animation:capa_eau",
+    "description": "La roche se change en boue sous les pieds de l'ennemi. Tant que le mage tient le sort, le sol aspire les bottes, avale les sabots et ne rend rien de ce qu'il a pris.",
+    "magie": "Élémentaire",
+    "niveau": 5,
+    "cout_pm": 28,
+    "cible": "ennemi",
+    "portee": 6,
+    "jet": "magique",
+    "zone": {
+      "forme": "cercle",
+      "origine": "cible",
+      "rayon": 2
+    },
+    "incantation": 2,
+    "maintien": 4,
+    "effets": {
+      "degats": "1D6",
+      "buffs": {
+        "V": -2,
+        "Ag": -10
+      },
+      "duree": 1
+    },
+    "composants": [
+      {
+        "item": "item:Pierre_a_aiguiser",
+        "consomme": false,
+        "bonus": {
+          "degats": "1"
+        }
+      },
+      {
+        "item": "item:Eau_de_source",
+        "consomme": true,
+        "bonus": {
+          "degats": "1D6"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:etreinte_de_la_roche",
+    "type": "sort",
+    "nom": "Étreinte de la roche",
+    "icon": "🗿",
+    "animation": "animation:capa_roc",
+    "description": "La pierre monte des pieds aux genoux, puis aux hanches. Ce n'est pas une illusion : la chair durcit pour de bon, et la cible ne peut plus que frapper ce qui vient à elle en attendant que la roche la relâche.",
+    "magie": "Élémentaire",
+    "niveau": 5,
+    "cout_pm": 36,
+    "cible": "ennemi",
+    "portee": 5,
+    "jet": "magique",
+    "famille": "envoutement",
+    "effets": {
+      "petrification": 1,
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Pierre_a_aiguiser",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Ag": -5
+          }
+        }
+      },
+      {
+        "item": "item:Sel_gemme",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:lance_de_skadi",
+    "type": "sort",
+    "nom": "Lance de Skaði",
+    "icon": "🏹",
+    "animation": "animation:capa_givre",
+    "description": "Les skaldes de Reykjavik chantent Skaði, chasseresse des montagnes, qui chausse ses patins de neige et ne manque jamais sa proie. Un rayon de froid blanc part de la main du mage, et la cible se fige à demi.",
+    "magie": "Élémentaire",
+    "niveau": 5,
+    "cout_pm": 28,
+    "cible": "ennemi",
+    "portee": 8,
+    "jet": "magique",
+    "effets": {
+      "degats": "3D8+{Int/12}",
+      "buffs": {
+        "Ag": -10
+      },
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "degats": "1"
+        }
+      },
+      {
+        "item": "item:poudre_alchimique",
+        "consomme": true,
+        "bonus": {
+          "degats": "1D6"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:corps_d_airain_de_talos",
+    "type": "sort",
+    "nom": "Corps d'airain de Talos",
+    "icon": "🛡️",
+    "animation": "animation:capa_bouclier",
+    "description": "On raconte qu'un géant de bronze faisait trois fois par jour le tour de la Crète, et que rien ne l'entamait hors une veine à sa cheville. La peau du mage prend la couleur de l'airain : il ralentit, mais les coups sonnent creux sur lui.",
+    "magie": "Élémentaire",
+    "niveau": 6,
+    "cout_pm": 34,
+    "cible": "soi",
+    "portee": 0,
+    "effets": {
+      "buffs": {
+        "R": "{Int/4}",
+        "V": -1
+      },
+      "duree": "2+{Int/20}"
+    },
+    "composants": [
+      {
+        "item": "item:Pierre_a_aiguiser",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "R": 5
+          }
+        }
+      },
+      {
+        "item": "item:Sel_gemme",
+        "consomme": true,
+        "bonus": {
+          "duree": 2
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:vague_d_aegir",
+    "type": "sort",
+    "nom": "Vague d'Ægir",
+    "icon": "🌊",
+    "animation": "animation:capa_eau",
+    "description": "Ægir, disent les gens d'Akureyri, brasse la mer dans un chaudron grand comme une baie. Le mage en renverse une louche : un mur d'eau déferle devant lui et renverse tout ce qu'il trouve.",
+    "magie": "Élémentaire",
+    "niveau": 6,
+    "cout_pm": 36,
+    "cible": "ennemi",
+    "portee": 5,
+    "jet": "magique",
+    "zone": {
+      "forme": "rectangle",
+      "origine": "lanceur",
+      "orientation": "cible",
+      "longueur": 5,
+      "largeur": 3,
+      "decalage": 1
+    },
+    "effets": {
+      "degats": "2D8+{Int/10}",
+      "buffs": {
+        "Ag": -10
+      },
+      "duree": 1
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "degats": "1"
+        }
+      },
+      {
+        "item": "item:Eau_de_source",
+        "consomme": true,
+        "bonus": {
+          "degats": "1D6"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:haleine_de_typhon",
+    "type": "sort",
+    "nom": "Haleine de Typhon",
+    "icon": "☁️",
+    "animation": "animation:capa_poison",
+    "description": "Les vieux récits grecs prêtent à Typhon cent têtes de serpent et une haleine qui noircit l'air. Le mage exhale une nuée jaune et lourde : elle brûle la gorge et ronge encore longtemps ceux qui l'ont respirée.",
+    "magie": "Élémentaire",
+    "niveau": 7,
+    "cout_pm": 38,
+    "cible": "ennemi",
+    "portee": 4,
+    "jet": "magique",
+    "zone": {
+      "forme": "cone",
+      "origine": "lanceur",
+      "orientation": "cible",
+      "longueur": 4,
+      "decalage": 1,
+      "angle": 90
+    },
+    "effets": {
+      "degats": "2D8+{Int/10}",
+      "regen_pv": -3,
+      "duree": 3
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "degats": "2"
+        }
+      },
+      {
+        "item": "item:Soufre",
+        "consomme": true,
+        "bonus": {
+          "degats": "1D6"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:sphere_de_glace",
+    "type": "sort",
+    "nom": "Sphère de glace",
+    "icon": "🔵",
+    "animation": "animation:capa_givre",
+    "description": "Une bille de froid pur, pas plus grosse qu'une prune, file vers la cible et s'y brise. Le gel prend aussitôt la chair et les jointures.",
+    "magie": "Élémentaire",
+    "niveau": 7,
+    "cout_pm": 38,
+    "cible": "ennemi",
+    "portee": 8,
+    "jet": "magique",
+    "effets": {
+      "degats": "3D10+{Int/8}",
+      "buffs": {
+        "Ag": -10
+      },
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "degats": "2"
+        }
+      },
+      {
+        "item": "item:poudre_alchimique",
+        "consomme": true,
+        "bonus": {
+          "degats": "1D8"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:tourbillon_de_charybde",
+    "type": "sort",
+    "nom": "Tourbillon de Charybde",
+    "icon": "🌀",
+    "animation": "animation:capa_eau",
+    "description": "Plus d'un Charybde hante les côtes, et les marins savent qu'on ne sort pas d'un de leurs remous. Le mage en ouvre un sur la terre ferme : il tourne tant qu'il le nourrit, et broie ce qui s'y laisse prendre.",
+    "magie": "Élémentaire",
+    "niveau": 7,
+    "cout_pm": 40,
+    "cible": "ennemi",
+    "portee": 6,
+    "jet": "magique",
+    "zone": {
+      "forme": "cercle",
+      "origine": "cible",
+      "rayon": 2
+    },
+    "incantation": 2,
+    "maintien": 5,
+    "effets": {
+      "degats": "2D6+{Int/10}",
+      "buffs": {
+        "V": -2
+      },
+      "duree": 1
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "degats": "2"
+        }
+      },
+      {
+        "item": "item:Eau_de_source",
+        "consomme": true,
+        "bonus": {
+          "degats": "1D6"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:ebranleur_des_terres",
+    "type": "sort",
+    "nom": "Ébranleur des terres",
+    "icon": "🌋",
+    "animation": "animation:capa_roc",
+    "description": "À Atlantis on donne à Poséidon un nom de plus : l'Ébranleur. Trois respirations durant le mage frappe le sol, puis la terre se soulève ; rien ne tient debout, pas même ce qui volait au-dessus.",
+    "magie": "Élémentaire",
+    "niveau": 8,
+    "cout_pm": 55,
+    "cible": "ennemi",
+    "portee": 8,
+    "jet": "magique",
+    "zone": {
+      "forme": "cercle",
+      "origine": "cible",
+      "rayon": 3
+    },
+    "incantation": 3,
+    "effets": {
+      "degats": "2D8+{Int/10}",
+      "abattre": 1,
+      "buffs": {
+        "Ag": -10
+      },
+      "duree": 1
+    },
+    "composants": [
+      {
+        "item": "item:Pierre_a_aiguiser",
+        "consomme": false,
+        "bonus": {
+          "degats": "3"
+        }
+      },
+      {
+        "item": "item:gemmes",
+        "consomme": true,
+        "bonus": {
+          "degats": "2D6"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:cyclone_de_fujin",
+    "type": "sort",
+    "nom": "Cyclone de Fūjin",
+    "icon": "🌪️",
+    "animation": "animation:capa_vent",
+    "description": "Fūjin, le dieu des vents des îles du Levant, porte sur ses épaules un sac d'où sortent les tempêtes. Le mage en ouvre la gueule : une colonne d'air file en ligne droite, traverse les murs et jette au sol tout ce qui vole.",
+    "magie": "Élémentaire",
+    "niveau": 9,
+    "cout_pm": 48,
+    "cible": "ennemi",
+    "portee": 8,
+    "jet": "magique",
+    "zone": {
+      "forme": "ligne",
+      "longueur": 8,
+      "perce": true
+    },
+    "effets": {
+      "degats": "3D8+{Int/10}",
+      "abattre": 1,
+      "duree": 1
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "degats": "3"
+        }
+      },
+      {
+        "item": "item:plumes",
+        "consomme": true,
+        "bonus": {
+          "degats": "2D6"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:fimbulvetr",
+    "type": "sort",
+    "nom": "Fimbulvetr",
+    "icon": "🌨️",
+    "animation": "animation:capa_givre",
+    "description": "Les skaldes parlent d'un hiver de trois ans sans été, qui annoncerait la fin des dieux. Le mage en appelle une seule nuit : le ciel blanchit, et le froid tombe sur tout ce qui se trouve là.",
+    "magie": "Élémentaire",
+    "niveau": 9,
+    "cout_pm": 72,
+    "cible": "ennemi",
+    "portee": 8,
+    "jet": "magique",
+    "zone": {
+      "forme": "cercle",
+      "origine": "cible",
+      "rayon": 3
+    },
+    "incantation": 3,
+    "effets": {
+      "degats": "4D8+{Int/8}",
+      "buffs": {
+        "Ag": -15
+      },
+      "duree": 3
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "degats": "1D6"
+        }
+      },
+      {
+        "item": "item:gemmes",
+        "consomme": true,
+        "bonus": {
+          "degats": "2D6"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:vajra_d_indra",
+    "type": "sort",
+    "nom": "Vajra d'Indra",
+    "icon": "🌩️",
+    "animation": "animation:capa_foudre",
+    "description": "Au-delà de l'Indus, on dit qu'Indra fendit d'un coup de foudre le serpent Vritra, qui retenait les eaux du monde. Le mage forge l'éclair trois respirations durant, puis le lâche sur un seul ennemi.",
+    "magie": "Élémentaire",
+    "niveau": 9,
+    "cout_pm": 60,
+    "cible": "ennemi",
+    "portee": 8,
+    "jet": "magique",
+    "incantation": 3,
+    "effets": {
+      "degats": "5D10+{Int/7}"
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "degats": "4"
+        }
+      },
+      {
+        "item": "item:poudre_alchimique",
+        "consomme": true,
+        "bonus": {
+          "degats": "2D6"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:souffle_de_pele",
+    "type": "sort",
+    "nom": "Souffle de Pélé",
+    "icon": "🌋",
+    "animation": "animation:capa_explosion_feu",
+    "description": "Les navigateurs du grand océan parlent de Pélé, dont la colère fait sortir le feu de la mer. Le mage ouvre la terre trois respirations durant : la lave monte, s'étale, et reste là tant qu'il la nourrit.",
+    "magie": "Élémentaire",
+    "niveau": 10,
+    "cout_pm": 90,
+    "cible": "ennemi",
+    "portee": 6,
+    "jet": "magique",
+    "zone": {
+      "forme": "cercle",
+      "origine": "cible",
+      "rayon": 2
+    },
+    "incantation": 3,
+    "maintien": 8,
+    "effets": {
+      "degats": "4D10+{Int/6}",
+      "regen_pv": -5,
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "degats": "3"
+        }
+      },
+      {
+        "item": "item:Soufre",
+        "consomme": true,
+        "bonus": {
+          "degats": "2D6"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_bourrasque_d_eole",
+    "type": "item",
+    "nom": "Grimoire : Bourrasque d'Éole",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Bourrasque d'Éole », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "peu_commun",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:bourrasque_d_eole"
+    ],
+    "valeur": [
+      {
+        "ag": 10
+      },
+      {
+        "ag": 30
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_bourrasque_d_eole",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_bourrasque_d_eole",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_pierres_acerees",
+    "type": "item",
+    "nom": "Grimoire : Pierres acérées",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Pierres acérées », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "peu_commun",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:pierres_acerees"
+    ],
+    "valeur": [
+      {
+        "ag": 20
+      },
+      {
+        "ag": 60
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_pierres_acerees",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_pierres_acerees",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_appel_de_l_elementaire",
+    "type": "item",
+    "nom": "Grimoire : Appel de l'élémentaire",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Appel de l'élémentaire », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "peu_commun",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:appel_de_l_elementaire"
+    ],
+    "valeur": [
+      {
+        "ag": 30
+      },
+      {
+        "ag": 90
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_appel_de_l_elementaire",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_appel_de_l_elementaire",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_mur_de_vent",
+    "type": "item",
+    "nom": "Grimoire : Mur de vent",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Mur de vent », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "peu_commun",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:mur_de_vent"
+    ],
+    "valeur": [
+      {
+        "ag": 30
+      },
+      {
+        "ag": 90
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_mur_de_vent",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_mur_de_vent",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_souffle_de_boree",
+    "type": "item",
+    "nom": "Grimoire : Souffle de Borée",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Souffle de Borée », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "peu_commun",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:souffle_de_boree"
+    ],
+    "valeur": [
+      {
+        "ag": 30
+      },
+      {
+        "ag": 90
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_souffle_de_boree",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_souffle_de_boree",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_foudre_de_perkunas",
+    "type": "item",
+    "nom": "Grimoire : Foudre de Perkūnas",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Foudre de Perkūnas », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:foudre_de_perkunas"
+    ],
+    "valeur": [
+      {
+        "ag": 40
+      },
+      {
+        "ag": 120
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_foudre_de_perkunas",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_foudre_de_perkunas",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_manteau_de_salamandre",
+    "type": "item",
+    "nom": "Grimoire : Manteau de salamandre",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Manteau de salamandre », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:manteau_de_salamandre"
+    ],
+    "valeur": [
+      {
+        "ag": 40
+      },
+      {
+        "ag": 120
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_manteau_de_salamandre",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_manteau_de_salamandre",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_tempete_de_grele",
+    "type": "item",
+    "nom": "Grimoire : Tempête de grêle",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Tempête de grêle », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:tempete_de_grele"
+    ],
+    "valeur": [
+      {
+        "ag": 40
+      },
+      {
+        "ag": 120
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_tempete_de_grele",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_tempete_de_grele",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_bourbier",
+    "type": "item",
+    "nom": "Grimoire : Bourbier",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Bourbier », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:bourbier"
+    ],
+    "valeur": [
+      {
+        "ag": 50
+      },
+      {
+        "ag": 150
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_bourbier",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_bourbier",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_etreinte_de_la_roche",
+    "type": "item",
+    "nom": "Grimoire : Étreinte de la roche",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Étreinte de la roche », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:etreinte_de_la_roche"
+    ],
+    "valeur": [
+      {
+        "ag": 50
+      },
+      {
+        "ag": 150
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_etreinte_de_la_roche",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_etreinte_de_la_roche",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_lance_de_skadi",
+    "type": "item",
+    "nom": "Grimoire : Lance de Skaði",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Lance de Skaði », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:lance_de_skadi"
+    ],
+    "valeur": [
+      {
+        "ag": 50
+      },
+      {
+        "ag": 150
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_lance_de_skadi",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_lance_de_skadi",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_corps_d_airain_de_talos",
+    "type": "item",
+    "nom": "Grimoire : Corps d'airain de Talos",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Corps d'airain de Talos », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:corps_d_airain_de_talos"
+    ],
+    "valeur": [
+      {
+        "ag": 60
+      },
+      {
+        "ag": 180
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_corps_d_airain_de_talos",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_corps_d_airain_de_talos",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_vague_d_aegir",
+    "type": "item",
+    "nom": "Grimoire : Vague d'Ægir",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Vague d'Ægir », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:vague_d_aegir"
+    ],
+    "valeur": [
+      {
+        "ag": 60
+      },
+      {
+        "ag": 180
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_vague_d_aegir",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_vague_d_aegir",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_haleine_de_typhon",
+    "type": "item",
+    "nom": "Grimoire : Haleine de Typhon",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Haleine de Typhon », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "tres_rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:haleine_de_typhon"
+    ],
+    "valeur": [
+      {
+        "ag": 70
+      },
+      {
+        "ag": 210
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_haleine_de_typhon",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_haleine_de_typhon",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_sphere_de_glace",
+    "type": "item",
+    "nom": "Grimoire : Sphère de glace",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Sphère de glace », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "tres_rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:sphere_de_glace"
+    ],
+    "valeur": [
+      {
+        "ag": 70
+      },
+      {
+        "ag": 210
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_sphere_de_glace",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_sphere_de_glace",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_tourbillon_de_charybde",
+    "type": "item",
+    "nom": "Grimoire : Tourbillon de Charybde",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Tourbillon de Charybde », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "tres_rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:tourbillon_de_charybde"
+    ],
+    "valeur": [
+      {
+        "ag": 70
+      },
+      {
+        "ag": 210
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_tourbillon_de_charybde",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_tourbillon_de_charybde",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_ebranleur_des_terres",
+    "type": "item",
+    "nom": "Grimoire : Ébranleur des terres",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Ébranleur des terres », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "tres_rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:ebranleur_des_terres"
+    ],
+    "valeur": [
+      {
+        "ag": 80
+      },
+      {
+        "ag": 240
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_ebranleur_des_terres",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_ebranleur_des_terres",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_cyclone_de_fujin",
+    "type": "item",
+    "nom": "Grimoire : Cyclone de Fūjin",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Cyclone de Fūjin », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "tres_rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:cyclone_de_fujin"
+    ],
+    "valeur": [
+      {
+        "ag": 90
+      },
+      {
+        "ag": 270
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_cyclone_de_fujin",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_cyclone_de_fujin",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_fimbulvetr",
+    "type": "item",
+    "nom": "Grimoire : Fimbulvetr",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Fimbulvetr », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "tres_rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:fimbulvetr"
+    ],
+    "valeur": [
+      {
+        "ag": 90
+      },
+      {
+        "ag": 270
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_fimbulvetr",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_fimbulvetr",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_vajra_d_indra",
+    "type": "item",
+    "nom": "Grimoire : Vajra d'Indra",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Vajra d'Indra », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "tres_rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:vajra_d_indra"
+    ],
+    "valeur": [
+      {
+        "ag": 90
+      },
+      {
+        "ag": 270
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_vajra_d_indra",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_vajra_d_indra",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_souffle_de_pele",
+    "type": "item",
+    "nom": "Grimoire : Souffle de Pélé",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Souffle de Pélé », de l'école Élémentaire. Il n'est pas consumé par l'étude.",
+    "rarete": "legendaire",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:souffle_de_pele"
+    ],
+    "valeur": [
+      {
+        "ag": 100
+      },
+      {
+        "ag": 300
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_souffle_de_pele",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_souffle_de_pele",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  }
+]
