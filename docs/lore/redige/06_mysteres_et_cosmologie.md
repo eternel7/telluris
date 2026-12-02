@@ -30,17 +30,13 @@ Sous Telluris et sous les mondes divins existe une mémoire qui n'est pas un mon
 
 Les séances proposent deux anges venus à Babylone à l'époque de Salomon, après l'œuvre des trois frères. Ils auraient enseigné une magie dangereuse comme une épreuve : « Le sort n'est pas coupable. Celui qui le lance répond de son intention. » Les tablettes de Babylone auraient gardé une part de leur savoir. Qui les a envoyés reste une question ouverte.
 
-## Ce que le joueur ne doit pas apprendre tôt
+## La vérité qu'on ne dit pas aux débutants
 
 Au bout de la route se trouve une vérité que l'on ne dit pas aux débutants.
 
 Dieux et aventuriers sont les marionnettes des **joueurs**, et d'êtres qui ont fait de Telluris leur terrain de jeu. **Jésus** était un joueur. Il a fini le jeu en **Révélateur**, et il a dû vulgariser une vérité qu'aucun Anthrope ne pouvait concevoir, comme la Vérité de Platon que l'homme ne saisit qu'en ombres : le joueur est devenu Dieu, le monde extérieur le Royaume des Cieux, la réapparition la Résurrection, l'intervention extérieure le Miracle. D'autres joueurs devenus Révélateurs expliqueraient les autres mythologies.
 
 Même le Révélateur ne découvre pas toute la vérité. Il découvre surtout qu'il existe une réalité au-delà de la sienne.
-
-## Les questions du personnage
-
-Le chemin de l'aventurier est une suite de questions. Comment survivre ? Comment devenir puissant ? Pourquoi les monstres existent-ils ? Qui crée les monstres ? Qui a créé les dieux ? Qui a créé Telluris ?
 
 ## Ce qui ne sera pas tranché
 
@@ -54,8 +50,7 @@ Certaines questions restent volontairement ouvertes. On peut les placer dans la 
 - le lien entre le mana, les cristaux et la magie de chacun ;
 - le père des jumeaux de Rome, la nature de la Louve, la fin de Romulus ;
 - la fin des Grigori ;
-- si les êtres dont les Archives gardent la trace observent le monde ou l'écrivent ;
-- qui, ou quoi, a ouvert le portail de Jumièges.
+- si les êtres dont les Archives gardent la trace observent le monde ou l'écrivent.
 
 ---
 

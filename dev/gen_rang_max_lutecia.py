@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # dev/gen_rang_max_lutecia.py
 # Le Grand Relais des Frontières (Lutecia) délivre TOUTE l'échelle des rangs, jusqu'à S+ : la
-# capitale est le lieu de la trame D → S+ (docs/lore/redige/06_personnages_et_trame.md).
+# capitale est le lieu de la trame D → S+ (docs/lore/redige/21_le_chemin_de_l_aventurier.md).
 #
 # Deux retouches, relues sur le DERNIER DUMP (l'import est un PUT complet, CLAUDE.md §11) :
 #   · lieu:le_grand_relais_des_frontieres_comptoir — `rang_max: "S+"`. Sans le champ, le comptoir

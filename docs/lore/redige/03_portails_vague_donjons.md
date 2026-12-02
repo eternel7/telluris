@@ -30,6 +30,21 @@ Il y a sept à huit siècles, une **vague de mana** a balayé Telluris. Personne
 
 Les portails bien faits et bien entretenus y ont résisté. Ceux de Notre-Dame, de la Chapelle Palatine et de la Notre-Dame de Bruges sont restés intacts. Mais les portails mal créés ou mal entretenus **ont changé de couleur**. Au Grand Palais de Constantinople, plus de la moitié des portes ont été touchées.
 
+Pourquoi telle porte a tenu et telle autre a viré, nul ne le sait vraiment. La Cour des Arches avance pour chacune l'explication la plus admise, et chaque fois une voix la conteste. Les Architectes retiennent quatre raisons : l'**œuvre d'un frère**, dont la magie était plus intense ou la maîtrise plus innée ; l'**entretien continu**, quand des Architectes et des Templiers se tenaient au seuil la nuit de la Vague, des cristaux jaunes sous la main ; le **mana faible du lieu**, quand un sol de craie, de tourbe, de polders ou de marais a amorti le choc ; et l'**ancienneté des concepteurs**, car les premiers héritiers, élèves directs d'un frère, étaient encore proches du savoir originel. L'Islande montre que l'entretien seul ne suffit pas : le portail des Templiers entre Reykjavik et Akureyri n'a jamais été dégarni, mais sur cette terre au mana violent, il a viré en partie.
+
+## Le réseau des portails
+
+Les portails transversaux qui ont survécu relient les cités en un réseau. Chaque lien a deux bouts, et chaque cité possède et entretient **sa** porte : le coût s'en trouve doublé, et c'est pourquoi un lien n'existe qu'entre deux cités qui y trouvent chacune leur intérêt. Presque tous datent de l'Âge des Portails, et presque tous ont une destination fixe.
+
+- **Les artères des frères.** Notre-Dame, à Lutecia, et les cinq portes de la Chapelle Palatine d'Aix. Le premier portail des frères s'ouvre entre **Sydney** et **Melbourne**, au pays même des frères ; à Sydney, il débouche au **Sanctuaire de Baiame**, comme la porte venue d'Aix. Sur une pointe de la baie se dresse un grand édifice blanc aux voûtes en forme de coquilles, un temple à la gloire des trois frères, dont on ne sait ni le nom, ni la date, ni s'il garde un portail. **Sainte-Sophie** relie Constantinople et Rome depuis des millénaires.
+- **Le Nord.** La Hallgrímskirkja de Reykjavik mène à **Nidaros**, la cité des fjords d'où partirent les colons de l'Islande. La Notre-Dame de **Bruges** porte trois seuils : vers **Novgorod**, l'autre bout de la Hanse ; vers **Orléans** ; et l'arrivée de la porte des voyageurs de Venise.
+- **L'Italie.** À Rome, le Panthéon mène à **Athènes**, et le Château Saint-Ange à une commanderie du Temple de **Jérusalem**. Venise a trois portes : Saint-Marc, la diplomatique, vers **Constantinople** ; les Frari, la marchande, vers **Alexandrie** ; San Zanipolo, celle des voyageurs, vers **Bruges**. À Constantinople, les portes du Grand Palais qui n'ont pas viré mènent à **Kiev**, **Trébizonde** et **Antioche**. À Gênes, San Lorenzo, la porte qui n'appartient à aucune famille, mène à **Caffa**, sur la mer Noire, et une porte des Fieschi mène à **Lyon**, qu'Orléans rejoint aussi.
+- **Les arcades de la Mezquita.** De Cordoue, elles mènent à **Tolède**, **Fès**, **Kairouan** et **Babylone**.
+- **La mer Rouge, l'Inde et l'Extrême-Orient.** Petra a trois portes, vers **Alexandrie**, **Bucarest** et **Muziris**. Aksoum en a deux, l'héritage de Salomon vers **Jérusalem** et la route de **Muziris**. Muziris, carrefour du poivre sur la côte de Malabar, a une troisième porte, vers **Pékin**, et Pékin une seconde, vers **Tokyo**, qui la rattache au réseau d'Aix. Tyr relie Carthage et Jérusalem, par la porte de la réconciliation et par la Porte des cèdres.
+- **Le réseau carolingien.** Un siècle après la Vague, Charlemagne relie Aix à **Cologne**, **Mayence**, **Trèves** et **Ratisbonne** par les portes de l'Hôtel de Ville. Aucune ne mène à un donjon : la preuve qu'un savoir dégradé peut encore bâtir, pourvu que l'entretien soit sans faille *(proposé, non tranché)*.
+
+Bien des cités n'ont **aucun** portail transversal : Auxerre, Rhemi, Chartres, Camelot, Atlantis. Teotihuacan, Pichao et Abou Simbel ne sont reliées qu'à Aix, Bucarest qu'à Petra, Mu qu'à Notre-Dame.
+
 ## Les donjons
 
 Les premiers voyageurs qui ont franchi ces portails transformés n'ont pas trouvé la cité attendue. Ils ont trouvé un champ de céréales, une forêt, une mine, des salles closes… ou un autre monde. Ce furent les premiers **donjons**.
@@ -52,4 +67,4 @@ Nul ne sait ce qu'est vraiment la Vague, ni si elle était la première. Nul ne 
 
 ---
 
-Sources : [Monde médiéval fantastique](../monde/20260812_monde_medieval_fantastique.md) · [Créer un système de portails](../monde/20261120_reseau_des_portails.md) · [Frise chronologique fusionnée](../monde/20261011_frise_chronologique_fusionnee.md) · [Décrire Aix-la-Chapelle](../cites/20260824_decrire_aix_la_chapelle.md) · [Document maître](../../Telluris_Document_Maitre.md)
+Sources : [Monde médiéval fantastique](../monde/20260812_monde_medieval_fantastique.md) · [Le réseau des portails](../monde/20261120_reseau_des_portails.md) · [Maisons de guilde des cités](../cites/20261029_maisons_de_guilde_des_cites.md) · [Frise chronologique fusionnée](../monde/20261011_frise_chronologique_fusionnee.md) · [Décrire Aix-la-Chapelle](../cites/20260824_decrire_aix_la_chapelle.md) · [Document maître](../../Telluris_Document_Maitre.md)
