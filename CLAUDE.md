@@ -368,6 +368,7 @@ Chaque mécanique est documentée dans une compétence `.claude/skills/telluris-
 | lanceur `dev/`, générateurs de contenu, variables de monde | `telluris-admin-tools` |
 | harnais Node, `check_js`, collecte pytest | `telluris-tests` |
 | lore : canon vs propositions (`docs/lore/`), règles d'écriture de l'Auteur, cités, PNJ, trame par rang | `telluris-lore` |
+| relecture, audit et validation d'un texte de lore (huit contrôles, gravité, rapport, sources qui font foi) | `telluris-lore-quality-control` |
 
 ## Conventions transverses
 
