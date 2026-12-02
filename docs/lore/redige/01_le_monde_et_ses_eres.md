@@ -32,7 +32,7 @@ Avant même les premiers Anthropes, un **dragon empereur** veille déjà sur l'I
 
 Quelques portails existent déjà, sans que personne les ait bâtis. Le plus connu des Occidentaux est celui de **Saint-Pierre**, au fond d'une grotte, sur une butte au bord du Tibre, avant même que Rome existe. D'autres, comme le gouffre de l'Hekla en Islande ou la brèche de Cordoue, n'ont pas d'âge connu.
 
-L'ère se ferme sur le **Déluge**. Nul ne sait ce qu'il fut. Un homme, **Utnapishtim**, y a survécu ; où il vit, s'il vit encore, personne ne le sait. Mu, elle, n'y a pas sombré. Certains Architectes affirment que le Déluge était déjà une vague de mana, et que la Grande Vague n'est que la seconde ; d'autres le nient.
+L'ère se ferme sur le **Déluge** : plusieurs catastrophes, en des temps et des lieux différents, que les récits ont fondues en une seule. Nul ne sait ce qu'elles furent. Un homme, **Utnapishtim**, y a survécu ; où il vit, s'il vit encore, personne ne le sait. Mu, elle, n'y a pas sombré. Certains Architectes affirment que le Déluge était déjà une vague de mana, et que la Grande Vague n'est que la seconde ; d'autres le nient. L'ère et ses Déluges sont racontés en détail dans [L'ère antédiluvienne](../monde/20261202_l_ere_antediluvienne.md).
 
 ### L'Âge des Remparts
 

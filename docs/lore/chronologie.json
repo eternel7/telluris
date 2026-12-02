@@ -6,13 +6,13 @@
 			"id": "antediluvien",
 			"carte": "maps/world_globe5.webp",
 			"libelle": "Antédiluvien",
-			"sous_titre": "des origines au Déluge — durée inconnue",
+			"sous_titre": "des origines aux Déluges — durée inconnue",
 			"type": "ordinal",
 			"px_rang": 190,
 			"rangs": [
 				{"id": "origines", "libelle": "Avant les Anthropes"},
 				{"id": "premiers_ages", "libelle": "Premiers Âges"},
-				{"id": "deluge", "libelle": "Le Déluge"}
+				{"id": "deluge", "libelle": "Les Déluges"}
 			]
 		},
 		{
@@ -223,7 +223,7 @@
 		{"id": "mu", "libelle": "Mu", "famille": "cite", "couleur": "#138a72", "evenement": "mu", "rattache": {"lieux": ["mu"], "peuples": ["mu"]}, "largeur": [{"l": 3}, {"depuis": {"ere": "donjons", "entre": [800, 700]}, "l": 1, "note": "Mu sombre ; sa cité survit sous la mer"}], "image": "towns/mu_capital.jpg", "autorite": "auteur", "sources": [{"fichier": "monde/20261011_frise_chronologique_fusionnee.md", "date": "2026-10-11", "citation": "sombre au moment de la Vague", "archive": "monde/20261011_frise_chronologique_fusionnee.md"}, {"fichier": "monde/20261011_frise_chronologique_fusionnee.md", "date": "2026-10-11", "citation": "Ce n'est pas une Cité-État", "archive": "monde/20261011_frise_chronologique_fusionnee.md"}]}
 	],
 	"bandeaux": [
-		{"evenement": "deluge", "libelle": "Le Déluge"},
+		{"evenement": "deluge", "libelle": "Les Déluges"},
 		{"evenement": "remparts", "libelle": "Les premières murailles"},
 		{"evenement": "trois_freres", "libelle": "Les trois frères"},
 		{"evenement": "vague", "libelle": "La Vague de mana"}
@@ -362,14 +362,14 @@
 		},
 		{
 			"id": "deluge",
-			"titre": "Le Déluge",
-			"titre_court": "Déluge",
-			"resume": "Une catastrophe de nature inconnue clôt l'antédiluvien ; Utnapishtim y survit. Certains Architectes affirment que ce fut une première vague de mana ; d'autres le nient. Mu, elle, n'y a pas sombré.",
+			"titre": "Les Déluges",
+			"titre_court": "Déluges",
+			"resume": "Plusieurs catastrophes de nature inconnue, en des temps et des lieux différents, que les récits ont fondues en un seul Déluge, closent l'antédiluvien ; chaque peuple garde son survivant (Utnapishtim, Manu, Yu le Grand, Deucalion et Pyrrha, Nu'u, Bergelmir…). Certains Architectes affirment que ce fut une première vague de mana ; d'autres le nient. Mu, elle, n'y a pas sombré.",
 			"quand": {"moment": {"ere": "antediluvien", "rang": "deluge"}, "autorite": "auteur"},
 			"couche": "histoire", "categorie": "evenement", "autorite": "auteur", "visibilite": "public",
 			"origine": ["monde"],
 			"tags": {"peuples": ["sumeriens"], "themes": ["mythes", "mystere"]},
-			"sources": [{"fichier": "monde/20261011_frise_chronologique_fusionnee.md", "date": "2026-10-11", "citation": "Le Déluge clôt l'antédiluvien.", "archive": "monde/20261011_frise_chronologique_fusionnee.md"}, {"fichier": "cites/20261011_histoire_de_mu_chatgpt.md", "date": "2026-10-11", "citation": "le déluge n'a pas enseveli Mu", "archive": "cites/20261011_histoire_de_mu_chatgpt.md"}],
+			"sources": [{"fichier": "monde/20261011_frise_chronologique_fusionnee.md", "date": "2026-10-11", "citation": "Le Déluge clôt l'antédiluvien.", "archive": "monde/20261011_frise_chronologique_fusionnee.md"}, {"fichier": "cites/20261011_histoire_de_mu_chatgpt.md", "date": "2026-10-11", "citation": "le déluge n'a pas enseveli Mu", "archive": "cites/20261011_histoire_de_mu_chatgpt.md"}, {"fichier": "monde/20261202_l_ere_antediluvienne.md", "date": "2026-12-02", "citation": "En vérité, ce furent plusieurs catastrophes, à des époques et en des lieux différents, que les récits ont fondues en une seule."}],
 			"liens": ["gilgamesh", "vague"]
 		},
 		{
