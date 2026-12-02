@@ -240,7 +240,7 @@ Arbitrées le 01/12/2026 par quatre questionnaires.
 | **Régime de Lutecia** (premier terrain politique) | Un **conseil des institutions** : la Guilde, les Architectes, les Templiers, les Paladins, les marchands, et un **prévôt** sacré à Rhemi qui le préside. |
 | **Raccords avec l'existant** | **Relations de lieu** → Commerce et cercle local ; **rang de Guilde** → milieu Guilde et Légitimité ; **🔎 renseignement** (informateurs, notes) → Information ; **propriétés, ateliers, implantation** (associés, soutiens) → Richesse et Réseau ; **compagnie, compagnons, compagnons-joueurs** → Force. |
 
-Ces règles sont reportées dans le [cahier des règles du monde](../redige/00_cahier_des_regles.md).
+Ces règles sont reportées dans [Les règles du jeu et de la technique](20261202_regles_du_jeu.md).
 
 ### Reste ouvert
 
