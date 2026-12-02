@@ -56,8 +56,12 @@ En France, le **loup-garou** est un anthrope maudit que la **pleine lune** chang
 
 En Bretagne, on conte l'histoire de **Bisclavret**, un chevalier qui devenait loup et cachait ses vêtements pour pouvoir les retrouver. Privé d'eux, il reste loup. On dit qu'un seigneur breton garde à sa cour un loup doux et loyal, sans savoir qui il est.
 
-Quant à la **Bête du Gévaudan**, personne n'a jamais su si c'était un loup-garou, un loup géant ou une autre bête *(proposé, non tranché)*. C'est dans le **Morvan**, à quelques jours d'Auxerre, qu'une bête décime les troupeaux d'un village : l'aventurier, au rang E, y croise pour la première fois la question des loups-garous, et n'en tire pas toujours une réponse.
+Quant à la **Bête du Gévaudan**, personne n'a jamais su si c'était un loup-garou, un loup géant ou une autre bête *(proposé, non tranché)*.
 
 ## Les loups-garous et les vampires
 
 Le mot ***vrykolakas***, qui désigne en Grèce une forme des Strigoï, viendrait du vieux mot slave pour « poil de loup ». Certains en concluent qu'un loup-garou mort sans les rites se relève en vampire. D'autres répondent que seul le mot a voyagé, et que personne n'a jamais vu un loup-garou se relever.
+
+---
+
+Sources : [Les loups-garous de Telluris](../monde/20261014_les_loups_garous_de_telluris.md)

@@ -69,7 +69,7 @@ CASE_PX = 16
 # (x0, y0, x1, y1) en cases INCLUSES.
 HORS_BIOME = {
 	# Le mont Hermon, montagne des Grigori, « hors de toute cité, qu'aucun monstre n'approche, sans
-	# que l'on sache pourquoi » (docs/lore/redige/07_mysteres_et_cosmologie.md ; Auteur, 29/11).
+	# que l'on sache pourquoi » (docs/lore/redige/11_mysteres_et_cosmologie.md ; Auteur, 29/11).
 	# Non dessiné : 33,4° N 35,9° E tombe au bord haut, à la source du Jourdain (case 56,0 par
 	# `georeferencement_cartes.vers_case`) ; rangées 0-1 = cadre, le massif (~50 × 30 km) tient
 	# les rangées 2-5. Absent de la Mésopotamie : il y tomberait dans la frise du bord, par une

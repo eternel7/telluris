@@ -95,7 +95,7 @@ Candidats au bestiaire, à créer dans une prochaine session (doc `espece:*`, im
 | 28 | Kongamato | Afrique centrale | prédateur aérien, créature rare | cours d'eau |
 
 - **Mngwa** — Félin plus grand qu'un lion, à fourrure grise ou tachetée. Il chasse les humains dans les villages isolés et tue un homme adulte en quelques secondes.
-- **Adze** — Esprit vampirique ewe qui prend la forme d'une luciole. Il entre dans les maisons et boit le sang des dormeurs ; sous forme humaine, il passe inaperçu. ⚠️ À rapprocher du lore des vampires (`docs/lore/redige/09_vampires.md`) avant de le créer.
+- **Adze** — Esprit vampirique ewe qui prend la forme d'une luciole. Il entre dans les maisons et boit le sang des dormeurs ; sous forme humaine, il passe inaperçu. ⚠️ À rapprocher du lore des vampires (`docs/lore/redige/08_vampires.md`) avant de le créer.
 - **Mokele-Mbembe** — Grand animal au long cou et à la queue massive, comme un sauropode, dans les marécages et les rivières profondes.
 - **Pontianak** — Esprit d'une femme morte enceinte : belle femme aux longs cheveux noirs qui révèle sa nature monstrueuse en attaquant. Associée aux bananiers, à la nuit et aux cris d'enfants.
 - **Kongamato** — Grand reptile ailé sans plumes des fleuves du Congo, qui attaque les embarcations et les voyageurs près de l'eau.

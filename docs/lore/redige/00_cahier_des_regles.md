@@ -7,10 +7,10 @@ Ce cahier est la référence de toute création sur Telluris : une cité, un PNJ
 Chaque règle s'applique à un niveau, indiqué entre crochets.
 
 - **[Monde]** — ce qui existe réellement dans Telluris : géographie, histoire, Lignées, magie, monstres, institutions, cosmologie. Il se divise lui-même en trois : la **vérité du monde**, **ce que croient les personnages** et **ce que découvre le joueur**. Un texte ne mélange pas ces trois plans sans le dire.
-- **[Jeu]** — ce que le joueur peut faire : combattre, explorer, commercer, faire travailler des artisans, progresser, s'installer, fonder.
-- **[Technique]** — ce que le jeu sait représenter : un donjon qui ouvre sur un monde entier dans la fiction est, dans le jeu, une suite de salles de combat ; l'horloge est la même pour tous ; les états qui expirent sont vérifiés au moment où l'on passe.
+- **[Jeu]** — ce que le joueur peut faire.
+- **[Technique]** — ce que le jeu sait représenter.
 
-Les trois doivent s'accorder, sans jamais se fondre l'un dans l'autre. Le joueur n'a pas à connaître le troisième niveau.
+Les trois doivent s'accorder, sans jamais se fondre l'un dans l'autre. Ce cahier ne garde que les règles du monde ; celles du jeu et de la technique vivent dans [Les règles du jeu et de la technique](../systemes/20261202_regles_du_jeu.md).
 
 ## Les règles immuables
 
@@ -42,9 +42,7 @@ Les trois doivent s'accorder, sans jamais se fondre l'un dans l'autre. Le joueur
 ### Les questions fondamentales
 
 - **[Monde] La défaite.** Tomber au combat et s'en relever, aucun aventurier ne le vit : c'est comme si le combat n'avait pas eu lieu. Des scènes en reviennent pourtant en rêve, des « déjà-vu » que nul ne s'explique. La résurrection par la magie existe, mais elle est rare et chère.
-- **[Jeu]** Une défaite relève le groupe sur place, à 1 PV.
-- **[Technique] Le retour du joueur.** C'est la réapparition du joueur, que Jésus, Révélateur, a dû vulgariser sous le nom de Résurrection. Cette vérité ne s'écrit jamais au niveau du monde avant la fin de la trame.
-- **[Monde] Le temps** s'écoule partout de la même manière sur Telluris. Derrière un portail de donjon, dans un autre monde, il peut aller autrement : c'est le donjon qui décide. À Mu, ce savoir est celui du siège d'Utuabzu. **[Technique]** Le jeu garde une seule horloge.
+- **[Monde] Le temps** s'écoule partout de la même manière sur Telluris. Derrière un portail de donjon, dans un autre monde, il peut aller autrement : c'est le donjon qui décide. À Mu, ce savoir est celui du siège d'Utuabzu.
 - **[Monde] Les créatures.** Hors des donjons, les monstres sont une **faune** : ils naissent, se reproduisent et tiennent leurs territoires. Les donjons se repeuplent d'eux-mêmes, et ce qui en déborde fait souche dehors. D'où viennent les monstres, au fond ? Cela reste un mystère.
 - **[Monde] Les ressources** de surface repoussent, et les donjons-mines se renouvellent à intervalles réguliers (comme celui d'Auxerre). La rareté vient du lieu et du danger, jamais d'un épuisement définitif.
 - **[Monde] Le transport** se fait par la route que gardent les Paladins, par la mer, toujours dangereuse (serpents géants, dragons de mer, Charybde et Scylla), et par les portails transversaux, rares et chers à entretenir.
@@ -52,12 +50,6 @@ Les trois doivent s'accorder, sans jamais se fondre l'un dans l'autre. Le joueur
 ### Le joueur et les autres
 
 - **[Monde]** **Le monde est plus grand que le joueur.** Les cités, les ordres et les PNJ ont leur propre histoire et leurs propres buts. Le joueur découvre un monde qui existait avant lui ; ce n'est pas un décor construit pour lui.
-- **[Jeu]** **Le personnage joueur ne fabrique rien qui demande un savoir d'artisan.** Ce sont des PNJ, marchands et artisans, qui forgent, cousent et distillent. Trois gestes restent au joueur, parce qu'ils ne sont pas un artisanat : **écrire** un écrit personnel au scriptorium, **débiter du bois** avec un outil (un geste de récolte), **poser un piège** acheté à un artisan (un geste de combat).
-- **[Jeu]** **Le joueur s'écrit au neutre** et on lui parle en « vous ». On n'impose aucune ambiguïté romantique. Les morts marquantes sont banales.
-- **[Jeu]** **On progresse sur plusieurs plans** : la puissance, le rang à la Guilde, la richesse, les relations avec les lieux, la connaissance (journal, bestiaire, renseignement, lore), un toit, une implantation, une guilde à soi. Trois fins : maître de guilde, découvrir le pot aux roses, devenir une armée en une seule personne.
-- **[Jeu] La persistance est personnelle pour la trame et collective dans des limites.** Un choix de trame (Échidna, Mu…) ne change que le monde du joueur qui l'a fait. Les actions collectives durent pour tous (implantations, propriétés, échanges des ateliers avec leur cité), mais aucune ne ferme un contenu aux autres : une implantation que ni son fondateur, ni un associé, ni un soutien n'a visitée depuis **soixante jours** tombe en ruine et libère son site ; ce qu'on y avait laissé est perdu.
-- **[Jeu] Le pouvoir politique** (Auteur, 01/12/2026 ; voir [L'influence politique](../systemes/20261201_influence_politique.md)). Une décision politique vaut pour tous les joueurs, mais elle est réversible : elle a une durée de validité et une contre-décision soutenue peut la renverser plus tôt. Un joueur peut prendre la tête d'une institution d'une Cité-État, jamais de la cité elle-même : son dirigeant reste un PNJ. On fait tomber quelqu'un par la destitution légale, jamais par un coup de force. Les PNJ font de la politique sans les joueurs, sur une horloge par cité rattrapée au passage.
-- **[Jeu] Les joueurs dépendent les uns des autres** par ce que le jeu permet : les ateliers d'une propriété échangent avec les boutiques de la cité, un joueur peut se louer comme compagnon à un autre, une implantation a ses visiteurs, ses soutiens et ses associés, et les tables de taverne servent à se retrouver.
 
 ## Les règles qui peuvent évoluer
 
@@ -66,8 +58,6 @@ Elles valent tant qu'une décision de l'Auteur ne les change pas. Une décision 
 - **[Monde]** Les points ouverts : la taxonomie des écoles de magie, les règles de stabilisation des portails, l'organisation politique de chaque cité (celle de Lutecia est fixée : un conseil des institutions présidé par un prévôt), le statut juridique des Lignées.
 - **[Monde]** Le **réseau des portails transversaux** : des liens s'ajoutent à mesure que des cités sont décrites, toujours avec une utilité qui justifie leur coût (voir [Le réseau des portails](../monde/20261120_reseau_des_portails.md)).
 - **[Monde]** Le **nombre de Lignées** : cinq aujourd'hui. La Lignée féline reste une proposition.
-- **[Jeu]** **Le jeu rattrape le lore avec le temps** : une cité décrite peut n'être encore, en jeu, qu'un comptoir de la Guilde.
-- **[Jeu]** **Les chiffres** : rangs et niveaux, prix, poids, équilibrage. C'est le jeu en cours (le dump) qui fait foi ; ce cahier ne recopie aucun chiffre.
 
 ## Les libertés des concepteurs
 

@@ -26,8 +26,14 @@ C'est pourquoi la foule, dans les rues de Telluris, est toujours mêlée. Des og
 
 ## Ni peuples ni nations
 
-Les Lignées n'ont ni territoire, ni histoire, ni royaume qui leur soit propre. Ce qui fait l'identité des Anthropes, c'est leur cité et leur région : on est Lutécien, Vénitien ou Islandais avant d'être nain ou elfe. Le statut juridique exact des Lignées, d'une cité à l'autre, n'a pas encore été fixé.
+Les Lignées n'ont ni territoire, ni histoire, ni royaume qui leur soit propre. Ce qui fait l'identité des Anthropes, c'est leur cité et leur région : on est Lutécien, Vénitien ou Islandais avant d'être nain ou elfe. Chaque cité règle à sa façon ce que la loi dit, ou ne dit pas, des Lignées.
+
+## Les peuples restés à l'écart
+
+Après des millénaires, une population anthrope n'a que deux destins : soit elle s'est mêlée aux autres et vit partout, soit elle est restée si différente qu'elle vit à l'écart, dans un lieu reculé ou derrière un donjon. Les peuples qu'évoquent les Nāgas, les tengu ou les garuda, Cernunnos, les ours sacrés des Aïnous, les selkies ou les cynocéphales relèvent du second destin. Ce ne sont pas des Lignées ; ce seraient des peuplades locales, des civilisations isolées ou des créatures de donjon *(proposé, non tranché)*.
+
+On parle parfois d'une sixième Lignée, les **Félins** : un même sang différencié très anciennement, d'apparence anthrope mais avec des oreilles et une queue de chat et des yeux félins, nés dans l'archipel qui correspond au Japon puis dispersés dans toutes les cités *(proposé, non tranché ; le monde compte cinq Lignées)*. Les **bakeneko** et les **nekomata**, eux, existent bel et bien : ce sont des créatures surnaturelles, et leurs légendes se sont mêlées à celles des Félins.
 
 ---
 
-Sources : [Monde médiéval fantastique](../monde/20260812_monde_medieval_fantastique.md) · [Document maître](../../Telluris_Document_Maitre.md)
+Sources : [Monde médiéval fantastique](../monde/20260812_monde_medieval_fantastique.md) · [La Lignée féline et les peuples isolés](../monde/20261122_lignee_feline.md) · [Document maître](../../Telluris_Document_Maitre.md)

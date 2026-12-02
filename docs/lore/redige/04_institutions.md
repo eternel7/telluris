@@ -34,22 +34,22 @@ Lutecia les forme dans son **Institut des Architectes**, installé à la Cour de
 
 Après la Vague, l'exploration des donjons s'est organisée, et sont nées les **Guildes d'Aventuriers**. Pour qui n'est pas né noble, c'est le seul chemin légal vers la fortune. C'est aussi là que les Lignées se mêlent le plus.
 
-Chaque cité a sa maison de guilde : le **Bastion de l'Yonne** à Auxerre, le **Grand Relais des Frontières** à Lutecia, dont la devise est sculptée au-dessus de l'entrée : « Toute porte s'ouvre. Toute route a son prix. »
+Chaque cité a sa maison de guilde : le **Bastion de l'Yonne** à Auxerre, le **Grand Relais des Frontières** à Lutecia, dont la devise est sculptée au-dessus de l'entrée : « Toute porte s'ouvre. Toute route a son prix. » À Orléans, c'est le **Relais de la Loire** ; à Abou Simbel, la maison de guilde se tient dans la ville extérieure, celle des vivants et des morts-vivants. Aucune guilde ne siège à Mu : on s'y intéresse du dehors.
 
-L'aventurier y fait reconnaître sa vocation, puis gravit les rangs, chacun marqué d'un métal :
+On y fait reconnaître sa vocation, puis l'on gravit les rangs, chacun marqué d'un métal :
 
-| Métal | Rang | Niveaux |
-|---|---|---|
-| Cuivre | F | 3 à 10 |
-| Fer | E | 10 à 20 |
-| Argent | D | 21 à 30 |
-| Or | C | 31 à 40 |
-| Platine | B | 41 à 50 |
-| Mythril | A | 51 à 60 |
-| Orichalque | S | 61 à 80 |
-| Adamantite | S+ | 81 et plus |
+| Métal | Rang |
+| --- | --- |
+| Cuivre | F |
+| Fer | E |
+| Argent | D |
+| Or | C |
+| Platine | B |
+| Mythril | A |
+| Orichalque | S |
+| Adamantite | S+ |
 
-Les quêtes les plus graves, celles que l'on dit SSS+, engagent la survie d'une Cité-État tout entière.
+Au-dessus de tous les rangs, on parle de contrats qui engagent la survie d'une Cité-État tout entière.
 
 ## Les monothéismes
 

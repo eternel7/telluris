@@ -1,12 +1,14 @@
 # La magie, les vocations et la vie de l'aventurier
 
+*Ici commence la seconde partie du lore rédigé : le monde d'aujourd'hui, tel que le vit l'aventurier.*
+
 ## Une magie qui coûte
 
 Sur Telluris, la magie n'est jamais gratuite. Chaque sort consomme quelque chose de réel : une boule de feu brûle du **soufre**, et sans soufre, pas de boule de feu. La puissance d'un magicien est donc aussi un choix économique : ce qu'il peut lancer dépend de ce qu'il peut payer et porter.
 
-Elle a d'autres limites encore. Un sort que l'on maintient se paie à chaque instant, jusqu'à l'épuisement. Les sorts les plus puissants demandent un long temps d'incantation, et un magicien chargé canalise moins bien. Les effets d'un même sort ne s'empilent pas. Et la magie des portails échappe aux magiciens : aucun sort ne transporte d'une cité à une autre ; le plus qu'un magicien puisse faire est un saut d'une enjambée sur le champ de bataille.
+Elle a d'autres limites encore. Un sort que l'on maintient se paie à chaque instant, jusqu'à l'épuisement. Les sorts les plus puissants demandent un long temps d'incantation. Et la magie des portails échappe aux magiciens : aucun sort ne transporte d'une cité à une autre ; le plus qu'un magicien puisse faire est un saut d'une enjambée sur le champ de bataille.
 
-La magie s'apprend dans des **écoles** : sainte, élémentaire, de bataille, illusoire, de la nature, de la démonologie, de la nécromancie. Leur classement exact reste à fixer.
+La magie s'apprend dans des **écoles** : sainte, élémentaire, de bataille, illusoire, de la nature, de la démonologie, de la nécromancie. Les érudits ne s'accordent pas sur leur classement.
 
 ## Les vocations
 
@@ -26,7 +28,7 @@ Dans chaque cité, les auberges sont les lieux où l'on se retrouve. On y prend 
 
 ## Une demeure à soi
 
-Avec la fortune vient le désir d'un toit. Les logis vont de la simple **chambre** au **logement**, à la **maison**, à la **demeure** et jusqu'au **domaine**. Un logis ne se transforme pas en un autre : pour monter, il faut vendre ou abandonner le sien et en acquérir un plus grand. Chacun a ses aménagements, dans la limite de ce que son type permet. On peut y employer du personnel, y loger ses compagnons, y garder un coffre, à condition d'y poster un gardien.
+Avec la fortune vient le désir d'un toit. Les logis vont de la simple **chambre** au **logement**, à la **maison**, à la **demeure** et jusqu'au **domaine**. Chacun a ses aménagements ; on peut y employer du personnel, y loger ses compagnons, y garder ses biens.
 
 Hors des villes, une autre voie s'ouvre : fonder un **hameau** dans les terres sauvages, le fortifier, le voir grandir jusqu'à devenir une ville. C'est dans une telle ville que l'aventurier peut fonder sa propre guilde.
 

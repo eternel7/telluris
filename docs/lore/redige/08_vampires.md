@@ -54,6 +54,6 @@ La **penanggalan** est une tête de femme qui vole la nuit en traînant ses visc
 
 Le **draugr**, dans les terres du Nord, n'est pas un vampire mais un mort-vivant : il boit la force des vivants, pas leur sang. Grettir terrassa Glámr, mais en garda la peur du noir jusqu'à la fin de ses jours.
 
-## Ce que rencontre l'aventurier
+---
 
-L'aventurier croise son premier vampire au rang D, au détour d'une **enquête** : dans un village, les morts s'enchaînent et l'on rouvre les tombes. Toutes ces enquêtes ne mènent pas à un vampire. Parfois la superstition est le vrai danger, et la vérité reste incertaine.
+Sources : [Les vampires de Telluris](../monde/20261012_les_vampires_de_telluris.md) · [Dragons et serpents des mythes](../monde/20261016_dragons_et_serpents.md) · [Décrire Abou Simbel](../cites/20260821_decrire_abou_simbel_fantastique.md)
