@@ -49,7 +49,8 @@ def test_le_delta_ne_reprend_pas_un_doc_deja_identique_en_base():
 def test_hors_de_la_regle_2_plus_5_du_generateur_1_10():
 	"""Option (a) de l'Auteur : en SUS du compte par niveau — déclarées hors compte."""
 	import gen_competences_1_10
-	assert gen_competences_1_10.HORS_COMPTE == {d["_id"] for d in DOCS}
+	# Sous-ensemble : d'autres exceptions s'y ajoutent (chants d'état mental du ménestrel).
+	assert {d["_id"] for d in DOCS} <= gen_competences_1_10.HORS_COMPTE
 
 
 def test_la_passive_apprise_pose_l_ambidextrie():

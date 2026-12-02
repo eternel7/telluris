@@ -1,6 +1,6 @@
 # tests/test_etats_mentaux_contenu.py
 #
-# Contenu des états mentaux (`dev/gen_etats_mentaux.py`) : 9 sorts Illusoire (3 par état),
+# Contenu des états mentaux (`dev/gen_etats_mentaux.py`) : sorts Illusoire (un état chacun),
 # 3 chants de ménestrel à instrument, tag `sans_esprit` posé sans doublon. Les sorts passent
 # par le moteur RÉEL (normalisation, éligibilité) : une clé mal écrite y disparaîtrait.
 
@@ -26,13 +26,17 @@ def test_sort_illusoire_lancable_avec_sa_paire_de_composants(doc):
 	assert [c["consomme"] for c in compos] == [False, True], "catalyseur AVANT le consommé"
 
 
-def test_trois_sorts_par_etat_dont_un_maintenu_pour_charme_et_envoutement():
+def test_chaque_etat_a_au_moins_un_sort_et_charme_envoutement_un_maintenu():
 	for cle in sorts.ETATS_MENTAUX:
-		lot = [d for d in gen.SORTS if d["effets"].get(cle)]
-		assert len(lot) == 3, cle
+		assert any(d["effets"].get(cle) for d in gen.SORTS), cle
 	maintenus = {next(c for c in sorts.ETATS_MENTAUX if d["effets"].get(c))
 				 for d in gen.SORTS if d.get("maintien")}
 	assert maintenus == {"charme", "envoutement"}
+
+
+def test_famille_envoutement_sur_chaque_doc():
+	for d in gen.SORTS + gen.CHANTS:
+		assert d["famille"] == sorts.FAMILLE_ENVOUTEMENT, d["_id"]
 
 
 @pytest.mark.parametrize("doc", gen.CHANTS, ids=lambda d: d["_id"])
@@ -43,9 +47,11 @@ def test_chant_de_menestrel_exige_un_instrument(doc):
 	assert sorts.capacite_utilisable_combat(norm)
 
 
-def test_un_chant_par_etat():
+def test_trois_chants_trois_etats_distincts_et_hors_compte_de_parite():
+	import gen_competences_1_10
 	etats = [next(c for c in sorts.ETATS_MENTAUX if d["effets"].get(c)) for d in gen.CHANTS]
-	assert sorted(etats) == sorted(sorts.ETATS_MENTAUX)
+	assert sorted(etats) == ["charme", "deroute", "envoutement"]
+	assert {d["_id"] for d in gen.CHANTS} <= gen_competences_1_10.HORS_COMPTE
 
 
 def test_ids_uniques():

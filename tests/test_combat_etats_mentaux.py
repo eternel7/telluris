@@ -195,3 +195,99 @@ def test_deroute_acculee_se_bat(monkeypatch):
 	_tour(doc, m, monkeypatch)
 	assert m["pos"] == {"x": 4, "y": 5}
 	assert j["currentPV"] < pv
+
+
+# ── Sommeil ──────────────────────────────────────────────────────────────────────
+
+def test_sommeil_il_dort_puis_le_premier_coup_est_critique_et_le_reveille():
+	j, m = joueur(), monstre(x=4, y=5)
+	doc = combat([j], [m])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("sommeil"))
+	assert combat_mod._endormi(m)
+	jet = combat_mod._resoudre_jet(j, m, seuil=0)
+	assert jet["touche"] and jet["critique"] and jet["mult_degats"] == 2
+	m["currentPV"] -= 5
+	combat_mod._concentration_monstre(doc, m, j, 5)
+	assert not combat_mod._endormi(m) and not _entree(m, "sommeil")
+	assert any("sommeil" in t for t in textes(doc))
+
+
+def test_sommeil_le_monstre_passe_son_tour():
+	j, m = joueur(), monstre(x=4, y=5)
+	doc = combat([j], [m])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("sommeil"))
+	pv = j["currentPV"]
+	_tour(doc, m)
+	assert j["currentPV"] == pv
+	assert any("dort" in t for t in textes(doc))
+
+
+# ── Confusion ────────────────────────────────────────────────────────────────────
+
+def _confus(monkeypatch, tirage, monstres_en_plus=()):
+	j, m = joueur(x=3, y=5), monstre(0, x=6, y=5)
+	doc = combat([j], [m, *monstres_en_plus])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("confusion"))
+	monkeypatch.setattr(combat_mod.random, "randint",
+						lambda a, b: tirage if b == 3 else (20 if b == 100 else 2))
+	monkeypatch.setattr(combat_mod.random, "choice", lambda seq: seq[0])
+	doc["acteur_courant_index"] = doc["ordre_initiative"].index(m["id"])
+	_run_monster_turn(doc, m, doc["grid"])
+	return doc, j, m
+
+
+def test_confusion_tirage_errance(monkeypatch):
+	doc, j, m = _confus(monkeypatch, 2)
+	assert any("confus" in t for t in textes(doc))
+	assert combat_mod._cheby(m, j) >= 2, "il ne vient pas frapper"
+
+
+def test_confusion_tirage_normal_il_attaque(monkeypatch):
+	doc, j, m = _confus(monkeypatch, 1)
+	assert combat_mod._cheby(m, j) <= 1 or any("avance" in t for t in textes(doc))
+
+
+def test_confusion_frappe_le_plus_proche_meme_un_congenere(monkeypatch):
+	voisin = monstre(1, x=7, y=5, pv=4)
+	doc, j, m = _confus(monkeypatch, 3, (voisin,))
+	assert not voisin["vivant"] and voisin["xp_reward"] == 0
+	assert j["currentPV"] == j["pv_max"]
+
+
+# ── Silence ──────────────────────────────────────────────────────────────────────
+
+def test_silence_aucune_capacite():
+	j, m = joueur(), monstre(x=4, y=5)
+	doc = combat([j], [m])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("silence"))
+	assert _entree(m, "silence")
+	assert combat_mod._tenter_capacite_monstre(doc, m, doc["grid"]) is False
+
+
+# ── Mirage ───────────────────────────────────────────────────────────────────────
+
+def test_mirage_ses_coups_frappent_un_double(monkeypatch):
+	j, m = joueur(), monstre(x=4, y=5)
+	doc = combat([j], [m])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("mirage"))
+	pv = j["currentPV"]
+	_tour(doc, m, monkeypatch)
+	assert j["currentPV"] == pv
+	assert any("double illusoire" in t for t in textes(doc))
+
+
+# ── Miroir client ────────────────────────────────────────────────────────────────
+
+def test_le_client_recopie_la_liste_des_etats():
+	import os
+	import re
+	racine = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+	html = open(os.path.join(racine, "templates", "combat_telluris.html"), encoding="utf-8").read()
+	listes = re.findall(r"\[('sommeil'[^\]]*)\]", html)
+	assert listes, "liste des états absente du template"
+	for liste in listes:
+		assert tuple(re.findall(r"'(\w+)'", liste)) == sorts_util.ETATS_MENTAUX
+	js = open(os.path.join(racine, "templates", "scripts", "capacites_texte.js"),
+			  encoding="utf-8").read()
+	for cle in sorts_util.ETATS_MENTAUX:
+		assert f"e.{cle})" in js, cle

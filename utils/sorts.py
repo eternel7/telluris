@@ -90,10 +90,19 @@ INCANTATION_PA_DEFAUT = 1
 INCANTATION_PA_MAX = 12
 MAINTIEN_PM_MAX = 20
 
-# ÉTATS MENTAUX — clés 0/1 de `_bonus_dict`, parts à durée posées sur un monstre touché
-# (combat `_etat_mental` ; le tour du monstre les lit dans `_jouer_tour_monstre`). Ordre =
-# PRIORITÉ quand plusieurs vivent à la fois : fasciné, il ne fait rien d'autre.
-ETATS_MENTAUX = ("charme", "envoutement", "deroute")
+# ÉTATS MENTAUX — famille OUVERTE de clés 0/1 de `_bonus_dict`, parts à durée posées sur un
+# monstre touché (combat § états mentaux). Les uns GOUVERNENT son tour (`ETATS_TOUR`, dans
+# l'ordre de PRIORITÉ quand plusieurs vivent à la fois : endormi, il ne fait rien d'autre),
+# les autres le MODIFIENT (silence : aucune capacité ; mirage : ses coups frappent un double).
+# Un état neuf s'ajoute ici, puis se lit dans `combat._jouer_tour_monstre` (tour) ou à son
+# site (modificateur), et son libellé dans `capacites_texte.js` / `combat_telluris.html`.
+ETATS_TOUR = ("sommeil", "charme", "envoutement", "confusion", "deroute")
+ETATS_MODIFICATEURS = ("silence", "mirage")
+ETATS_MENTAUX = ETATS_TOUR + ETATS_MODIFICATEURS
+# Rompus au premier dégât encaissé (`combat._rompre_fascination`).
+ETATS_ROMPUS_AU_DEGAT = ("sommeil", "charme")
+# Famille de contenu (`famille`, cf. `apprentissage_exclu`) des sorts et compétences d'état.
+FAMILLE_ENVOUTEMENT = "envoutement"
 # Tag d'ESPÈCE qui immunise contre les trois (golems, vases, morts sans conscience).
 TAG_SANS_ESPRIT = "sans_esprit"
 
@@ -429,10 +438,8 @@ def _bonus_dict(raw) -> dict:
 		# l'entrée vit (ailes ou vol magique : `vol.abattu`, lu par combat `_can_fly`), et
 		# tombe aussitôt s'il surplombe une case qu'on ne foule pas (`combat._atterrir`).
 		"abattre": min(1, _as_int(raw.get("abattre"))),
-		# ÉTATS MENTAUX (1) : parts à DURÉE posées sur un MONSTRE touché (cf. combat
-		# `_etat_mental`). CHARME : il passe ses tours, fasciné — rompu au premier dégât.
-		# ENVOÛTEMENT : il change de camp et s'en prend au monstre le plus proche. DÉROUTE :
-		# il fuit le lanceur ; acculé, il se bat. Une espèce taguée `sans_esprit` y échappe.
+		# ÉTATS MENTAUX (1) : parts à DURÉE posées sur un MONSTRE touché (cf. `ETATS_MENTAUX`
+		# et combat § états mentaux). Une espèce taguée `sans_esprit` y échappe.
 		**{cle: min(1, _as_int(raw.get(cle))) for cle in ETATS_MENTAUX},
 		# Renforts d'un sort qui ne pose pas d'`effets` : ils ne valent QUE comme bonus de
 		# composant, appliqués au doc par `doc_effectif` (cf. INVOCATION_* / MAINTIEN_*).

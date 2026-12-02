@@ -12,6 +12,7 @@
     "cible": "ennemi",
     "jet": "magique",
     "portee": 5,
+    "famille": "envoutement",
     "effets": {
       "charme": 1,
       "duree": "1+{Int/40}"
@@ -48,6 +49,7 @@
     "cible": "ennemi",
     "jet": "magique",
     "portee": 6,
+    "famille": "envoutement",
     "zone": {
       "forme": "cercle",
       "rayon": 1
@@ -88,6 +90,7 @@
     "cible": "ennemi",
     "jet": "magique",
     "portee": 6,
+    "famille": "envoutement",
     "maintien": 6,
     "effets": {
       "charme": 1,
@@ -123,6 +126,7 @@
     "cible": "ennemi",
     "jet": "magique",
     "portee": 5,
+    "famille": "envoutement",
     "effets": {
       "envoutement": 1,
       "duree": 1
@@ -159,6 +163,7 @@
     "cible": "ennemi",
     "jet": "magique",
     "portee": 6,
+    "famille": "envoutement",
     "effets": {
       "envoutement": 1,
       "duree": "1+{Int/40}"
@@ -195,6 +200,7 @@
     "cible": "ennemi",
     "jet": "magique",
     "portee": 6,
+    "famille": "envoutement",
     "maintien": 9,
     "effets": {
       "envoutement": 1,
@@ -230,6 +236,7 @@
     "cible": "ennemi",
     "jet": "magique",
     "portee": 5,
+    "famille": "envoutement",
     "effets": {
       "deroute": 1,
       "duree": "1+{Int/40}"
@@ -266,6 +273,7 @@
     "cible": "ennemi",
     "jet": "magique",
     "portee": 3,
+    "famille": "envoutement",
     "zone": {
       "forme": "cone",
       "longueur": 3,
@@ -310,6 +318,7 @@
     "cible": "ennemi",
     "jet": "magique",
     "portee": 6,
+    "famille": "envoutement",
     "zone": {
       "forme": "cercle",
       "rayon": 2
@@ -325,6 +334,277 @@
         "bonus": {
           "buffs": {
             "Vol": -6
+          }
+        }
+      },
+      {
+        "item": "item:Poudre_de_miroir",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:sommeil_d_endymion",
+    "type": "sort",
+    "nom": "Sommeil d'Endymion",
+    "icon": "💤",
+    "animation": "animation:capa_illusion",
+    "description": "Le berger que la Lune aimait fut plongé, dit-on, dans un sommeil sans fin pour garder sa jeunesse. Celui-ci ne dure que quelques instants : assez pour que la première lame trouve le défaut — et réveille le dormeur.",
+    "magie": "Illusoire",
+    "niveau": 5,
+    "cout_pm": 40,
+    "cible": "ennemi",
+    "jet": "magique",
+    "portee": 6,
+    "famille": "envoutement",
+    "effets": {
+      "sommeil": 1,
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Plume_d_oie",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Ag": -5
+          }
+        }
+      },
+      {
+        "item": "item:Poudre_de_miroir",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:brume_du_lethe",
+    "type": "sort",
+    "nom": "Brume du Léthé",
+    "icon": "🌫️",
+    "animation": "animation:capa_illusion_zone",
+    "description": "Une brume montée du fleuve de l'oubli, que les âmes boivent pour ne plus se souvenir. Autour de la cible, les monstres s'affaissent, endormis ; chaque coup en réveille un.",
+    "magie": "Illusoire",
+    "niveau": 10,
+    "cout_pm": 90,
+    "cible": "ennemi",
+    "jet": "magique",
+    "portee": 6,
+    "famille": "envoutement",
+    "zone": {
+      "forme": "cercle",
+      "rayon": 1
+    },
+    "effets": {
+      "sommeil": 1,
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Ag": -6
+          }
+        }
+      },
+      {
+        "item": "item:Poudre_de_miroir",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:voile_de_maya",
+    "type": "sort",
+    "nom": "Voile de Maya",
+    "icon": "❓",
+    "animation": "animation:capa_illusion",
+    "description": "Les sages du Gange enseignent que le monde visible n'est qu'un voile tendu devant le vrai. Le mage en épaissit les plis : la cible ne sait plus qui est l'ennemi, ni où elle va.",
+    "magie": "Illusoire",
+    "niveau": 3,
+    "cout_pm": 24,
+    "cible": "ennemi",
+    "jet": "magique",
+    "portee": 6,
+    "famille": "envoutement",
+    "effets": {
+      "confusion": 1,
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Miroir_de_poche",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Int": -4
+          }
+        }
+      },
+      {
+        "item": "item:Poudre_de_miroir",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:labyrinthe_de_dedale",
+    "type": "sort",
+    "nom": "Labyrinthe de Dédale",
+    "icon": "🌀",
+    "animation": "animation:capa_illusion_zone",
+    "description": "Le bâtisseur du labyrinthe s'y perdit presque lui-même. Le mage en dresse les murs invisibles autour de la cible : les monstres qui s'y trouvent errent, ou frappent le premier venu.",
+    "magie": "Illusoire",
+    "niveau": 7,
+    "cout_pm": 48,
+    "cible": "ennemi",
+    "jet": "magique",
+    "portee": 6,
+    "famille": "envoutement",
+    "zone": {
+      "forme": "cercle",
+      "rayon": 1
+    },
+    "effets": {
+      "confusion": 1,
+      "duree": "2+{Int/40}"
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Int": -5
+          }
+        }
+      },
+      {
+        "item": "item:Poudre_de_miroir",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:sceau_d_harpocrate",
+    "type": "sort",
+    "nom": "Sceau d'Harpocrate",
+    "icon": "🤐",
+    "animation": "animation:capa_arcane",
+    "description": "Le dieu enfant d'Alexandrie, un doigt sur les lèvres, imposait le secret. Le sceau ferme la gorge et l'esprit de la cible : ni souffle, ni regard, ni sortilège tant qu'il tient.",
+    "magie": "Illusoire",
+    "niveau": 2,
+    "cout_pm": 14,
+    "cible": "ennemi",
+    "jet": "magique",
+    "portee": 6,
+    "famille": "envoutement",
+    "effets": {
+      "silence": 1,
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Plume_d_oie",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Vol": -3
+          }
+        }
+      },
+      {
+        "item": "item:Poudre_de_miroir",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:mutisme_de_philomele",
+    "type": "sort",
+    "nom": "Mutisme de Philomèle",
+    "icon": "🕊️",
+    "animation": "animation:capa_illusion_zone",
+    "description": "On avait ôté la parole à Philomèle ; elle tissa son récit au lieu de le dire. Autour de la cible, les monstres perdent la leur : ils frappent encore, mais ne lancent plus rien.",
+    "magie": "Illusoire",
+    "niveau": 6,
+    "cout_pm": 36,
+    "cible": "ennemi",
+    "jet": "magique",
+    "portee": 6,
+    "famille": "envoutement",
+    "zone": {
+      "forme": "cercle",
+      "rayon": 1
+    },
+    "effets": {
+      "silence": 1,
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Miroir_de_poche",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Vol": -5
+          }
+        }
+      },
+      {
+        "item": "item:Poudre_de_miroir",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:reflet_de_narcisse",
+    "type": "sort",
+    "nom": "Reflet de Narcisse",
+    "icon": "🪞",
+    "animation": "animation:capa_double",
+    "description": "Narcisse ne put jamais se détacher de son reflet. La cible, elle, s'acharne sur celui de ses adversaires : chacun de ses coups traverse un double qui n'existe pas.",
+    "magie": "Illusoire",
+    "niveau": 4,
+    "cout_pm": 30,
+    "cible": "ennemi",
+    "jet": "magique",
+    "portee": 6,
+    "famille": "envoutement",
+    "effets": {
+      "mirage": 1,
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Miroir_de_poche",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Ag": -4
           }
         }
       },
@@ -356,6 +636,7 @@
         "instrument"
       ]
     },
+    "famille": "envoutement",
     "portee": 5,
     "effets": {
       "charme": 1,
@@ -381,6 +662,7 @@
         "instrument"
       ]
     },
+    "famille": "envoutement",
     "portee": 1,
     "zone": {
       "forme": "carre",
@@ -411,6 +693,7 @@
         "instrument"
       ]
     },
+    "famille": "envoutement",
     "portee": 6,
     "effets": {
       "envoutement": 1,
@@ -559,6 +842,53 @@
     ]
   },
   {
+    "_id": "item:grimoire_sceau_d_harpocrate",
+    "type": "item",
+    "nom": "Grimoire : Sceau d'Harpocrate",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Sceau d'Harpocrate », de l'école Illusoire. Il n'est pas consumé par l'étude.",
+    "rarete": "peu_commun",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:sceau_d_harpocrate"
+    ],
+    "valeur": [
+      {
+        "ag": 20
+      },
+      {
+        "ag": 60
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_sceau_d_harpocrate",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_sceau_d_harpocrate",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
     "_id": "item:grimoire_berceuse_d_hypnos",
     "type": "item",
     "nom": "Grimoire : Berceuse d'Hypnos",
@@ -606,6 +936,53 @@
     ]
   },
   {
+    "_id": "item:grimoire_voile_de_maya",
+    "type": "item",
+    "nom": "Grimoire : Voile de Maya",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Voile de Maya », de l'école Illusoire. Il n'est pas consumé par l'étude.",
+    "rarete": "peu_commun",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:voile_de_maya"
+    ],
+    "valeur": [
+      {
+        "ag": 30
+      },
+      {
+        "ag": 90
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_voile_de_maya",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_voile_de_maya",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
     "_id": "item:grimoire_panique_de_pan",
     "type": "item",
     "nom": "Grimoire : Panique de Pan",
@@ -636,6 +1013,100 @@
     "type": "recette",
     "lieu_categorie": "scriptorium",
     "objet_final": "grimoire_panique_de_pan",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_reflet_de_narcisse",
+    "type": "item",
+    "nom": "Grimoire : Reflet de Narcisse",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Reflet de Narcisse », de l'école Illusoire. Il n'est pas consumé par l'étude.",
+    "rarete": "rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:reflet_de_narcisse"
+    ],
+    "valeur": [
+      {
+        "ag": 40
+      },
+      {
+        "ag": 120
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_reflet_de_narcisse",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_reflet_de_narcisse",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_sommeil_d_endymion",
+    "type": "item",
+    "nom": "Grimoire : Sommeil d'Endymion",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Sommeil d'Endymion », de l'école Illusoire. Il n'est pas consumé par l'étude.",
+    "rarete": "rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:sommeil_d_endymion"
+    ],
+    "valeur": [
+      {
+        "ag": 50
+      },
+      {
+        "ag": 150
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_sommeil_d_endymion",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_sommeil_d_endymion",
     "quantite_produite": 1,
     "matieres_premieres": [
       {
@@ -747,6 +1218,100 @@
     ]
   },
   {
+    "_id": "item:grimoire_mutisme_de_philomele",
+    "type": "item",
+    "nom": "Grimoire : Mutisme de Philomèle",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Mutisme de Philomèle », de l'école Illusoire. Il n'est pas consumé par l'étude.",
+    "rarete": "rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:mutisme_de_philomele"
+    ],
+    "valeur": [
+      {
+        "ag": 60
+      },
+      {
+        "ag": 180
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_mutisme_de_philomele",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_mutisme_de_philomele",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_labyrinthe_de_dedale",
+    "type": "item",
+    "nom": "Grimoire : Labyrinthe de Dédale",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Labyrinthe de Dédale », de l'école Illusoire. Il n'est pas consumé par l'étude.",
+    "rarete": "tres_rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:labyrinthe_de_dedale"
+    ],
+    "valeur": [
+      {
+        "ag": 70
+      },
+      {
+        "ag": 210
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_labyrinthe_de_dedale",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_labyrinthe_de_dedale",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
     "_id": "item:grimoire_cor_de_la_chasse_sauvage",
     "type": "item",
     "nom": "Grimoire : Cor de la Chasse sauvage",
@@ -824,6 +1389,53 @@
     "type": "recette",
     "lieu_categorie": "scriptorium",
     "objet_final": "grimoire_lyre_d_orphee",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_brume_du_lethe",
+    "type": "item",
+    "nom": "Grimoire : Brume du Léthé",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Brume du Léthé », de l'école Illusoire. Il n'est pas consumé par l'étude.",
+    "rarete": "legendaire",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:brume_du_lethe"
+    ],
+    "valeur": [
+      {
+        "ag": 100
+      },
+      {
+        "ag": 300
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_brume_du_lethe",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_brume_du_lethe",
     "quantite_produite": 1,
     "matieres_premieres": [
       {
