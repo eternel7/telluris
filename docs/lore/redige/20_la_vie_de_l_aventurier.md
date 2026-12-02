@@ -8,7 +8,7 @@ Sur Telluris, la magie n'est jamais gratuite. Chaque sort consomme quelque chose
 
 Elle a d'autres limites encore. Un sort que l'on maintient se paie à chaque instant, jusqu'à l'épuisement. Les sorts les plus puissants demandent un long temps d'incantation. Et la magie des portails échappe aux magiciens : aucun sort ne transporte d'une cité à une autre ; le plus qu'un magicien puisse faire est un saut d'une enjambée sur le champ de bataille.
 
-La magie s'apprend dans des **écoles** : sainte, élémentaire, de bataille, illusoire, de la nature, de la démonologie, de la nécromancie. Leur classement exact reste à fixer.
+La magie s'apprend dans des **écoles** : sainte, élémentaire, de bataille, illusoire, de la nature, de la démonologie, de la nécromancie. Les érudits ne s'accordent pas sur leur classement.
 
 ## Les vocations
 

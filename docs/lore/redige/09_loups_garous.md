@@ -61,3 +61,7 @@ Quant à la **Bête du Gévaudan**, personne n'a jamais su si c'était un loup-g
 ## Les loups-garous et les vampires
 
 Le mot ***vrykolakas***, qui désigne en Grèce une forme des Strigoï, viendrait du vieux mot slave pour « poil de loup ». Certains en concluent qu'un loup-garou mort sans les rites se relève en vampire. D'autres répondent que seul le mot a voyagé, et que personne n'a jamais vu un loup-garou se relever.
+
+---
+
+Sources : [Les loups-garous de Telluris](../monde/20261014_les_loups_garous_de_telluris.md)

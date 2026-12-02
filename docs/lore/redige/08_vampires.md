@@ -53,3 +53,7 @@ La **lamie** est le vampire de la reine Lamia. La **lamia** est une femme-serpen
 La **penanggalan** est une tête de femme qui vole la nuit en traînant ses viscères. Les morts de **Mu** sont rendus à la mer. Ceux qui ne trouvent pas le chemin du royaume de **Tangaroa**, dieu de la mer et père des poissons, reviennent sous cette forme, dévorés par les poissons. Le jour, la penanggalan passe pour une femme ordinaire. Si l'aube la surprend loin de son corps, elle ne peut plus le rejoindre et meurt. Les **épines** l'accrochent, le **vinaigre** la brûle.
 
 Le **draugr**, dans les terres du Nord, n'est pas un vampire mais un mort-vivant : il boit la force des vivants, pas leur sang. Grettir terrassa Glámr, mais en garda la peur du noir jusqu'à la fin de ses jours.
+
+---
+
+Sources : [Les vampires de Telluris](../monde/20261012_les_vampires_de_telluris.md) · [Dragons et serpents des mythes](../monde/20261016_dragons_et_serpents.md) · [Décrire Abou Simbel](../cites/20260821_decrire_abou_simbel_fantastique.md)

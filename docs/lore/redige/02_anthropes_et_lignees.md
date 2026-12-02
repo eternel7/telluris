@@ -26,7 +26,7 @@ C'est pourquoi la foule, dans les rues de Telluris, est toujours mêlée. Des og
 
 ## Ni peuples ni nations
 
-Les Lignées n'ont ni territoire, ni histoire, ni royaume qui leur soit propre. Ce qui fait l'identité des Anthropes, c'est leur cité et leur région : on est Lutécien, Vénitien ou Islandais avant d'être nain ou elfe. Le statut juridique exact des Lignées, d'une cité à l'autre, n'a pas encore été fixé.
+Les Lignées n'ont ni territoire, ni histoire, ni royaume qui leur soit propre. Ce qui fait l'identité des Anthropes, c'est leur cité et leur région : on est Lutécien, Vénitien ou Islandais avant d'être nain ou elfe. Chaque cité règle à sa façon ce que la loi dit, ou ne dit pas, des Lignées.
 
 ## Les peuples restés à l'écart
 

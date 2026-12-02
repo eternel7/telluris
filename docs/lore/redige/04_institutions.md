@@ -49,7 +49,7 @@ On y fait reconnaître sa vocation, puis l'on gravit les rangs, chacun marqué d
 | Orichalque | S |
 | Adamantite | S+ |
 
-Les quêtes les plus graves, celles que l'on dit SSS+, engagent la survie d'une Cité-État tout entière.
+Au-dessus de tous les rangs, on parle de contrats qui engagent la survie d'une Cité-État tout entière.
 
 ## Les monothéismes
 
