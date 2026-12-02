@@ -69,6 +69,14 @@ t('une provocation qui porte des dégâts n\'est PAS pure : interdite engagé', 
 	assert.deepStrictEqual(sortTargets({ effets: { provocation: 1, degats_pm: '1D6', duree: 2 } }), []);
 });
 
+for (const cle of ['charme', 'envoutement', 'deroute']) {
+	t(`un état mental pur (${cle}) se lance engagé, pas avec des dégâts`, () => {
+		assert.deepStrictEqual(sortTargets({ effets: { [cle]: 1, duree: 2 } }).map(m => m.id),
+			['monstre_0', 'monstre_1']);
+		assert.deepStrictEqual(sortTargets({ effets: { [cle]: 1, degats: '1D6', duree: 2 } }), []);
+	});
+}
+
 t('la ligne de vue reste exigée pour une provocation pure', () => {
 	global.vueSurLoin = false;
 	assert.deepStrictEqual(sortTargets(PROVOCATION).map(m => m.id), ['monstre_0']);

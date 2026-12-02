@@ -28,7 +28,7 @@ from utils.sorts import (
 	capacite_utilisable_combat, effets_agissent_sur_cible,
 	est_incantation_longue, est_maintenu, pm_par_pa, seuil_concentration,
 	sorts_eligibles_espece, resoudre_effets, portee_effective, resoudre_temps,
-	provocation_pure,
+	provocation_pure, ETATS_MENTAUX, ETATS_TOUR, ETATS_ROMPUS_AU_DEGAT, TAG_SANS_ESPRIT,
 )
 from utils.zones_effet import axe_facing, cases_effet, placement_visuel
 from utils.quetes import maj_progress_kills, maj_progress_chasse
@@ -366,6 +366,11 @@ def _empiler_effet_combat(acteur: dict, source: dict, effets: dict, tour: int) -
 		# ABATTRE : la cible ne vole plus tant que l'entrée vit (`vol.abattu`, lu par
 		# `_can_fly`) ; la chute éventuelle est jouée par `_resoudre_coup_capacite`.
 		entry["abattu"] = 1
+	for cle in ETATS_MENTAUX:
+		if _eff_int(eff.get(cle)):
+			# ÉTAT MENTAL : lu par `_etat_mental` au tour du monstre. L'auteur (`etat_par`) est
+			# timbré par l'appelant qui connaît le lanceur, comme `provocateur_id`.
+			entry[cle] = 1
 	if maintien:
 		# ⚠️ `maintenu` fait SAUTER le décrément (cf. _tick_effets_combat) : « tant qu'il
 		# peut payer, le sort reste actif ». `duree` ne veut donc plus rien dire pour lui —
@@ -495,9 +500,23 @@ def _appliquer_effet_sur_cible(combat_doc: dict, cible: dict, source: dict,
 	"""
 	if not cible or not cible.get("vivant", True):
 		return None
+	if hostile and _sans_esprit(cible) and any(_eff_int((effets or {}).get(c)) for c in ETATS_MENTAUX):
+		# SANS ESPRIT (tag d'espèce) : rien à fasciner, envoûter ni effrayer. Les autres parts
+		# du même effet (buffs, poison…) s'appliquent normalement.
+		effets = {k: v for k, v in effets.items() if k not in ETATS_MENTAUX}
+		combat_doc.setdefault("log", []).append(_avec_etat({
+			"tour": int(tour or 0), "acteur": cible.get("nom", "?"), "kind": "sys",
+			"texte": f"🗿 {cible.get('nom', '?')} n'a pas d'esprit à troubler : "
+					 f"{(source or {}).get('nom', 'le sort')} glisse sur lui.",
+		}, cible))
 	entry = _empiler_effet_combat(cible, source, effets, tour)
 	if not entry:
 		return None
+	if _rompu_au_degat(entry):
+		# SOMMEIL / CHARME : rompus au premier dégât. PV de référence = ceux de la POSE (après
+		# les dégâts du même coup) ; `_blesse_depuis_pose` compare, `_rompre_fascination` les
+		# défait aussitôt frappé.
+		entry["pv_pose"] = int(cible.get("currentPV", 0) or 0)
 	# `cible` en état : poser l'effet est passé par _refresh_snapshot_stats, qui re-clampe
 	# ses PV/PM (un debuff de R abaisse pv_max).
 	combat_doc.setdefault("log", []).append(_avec_etat(_avec_vfx({
@@ -1078,6 +1097,9 @@ def _resoudre_coup_capacite(combat_doc: dict, joueur: dict, monstre: dict, sourc
 		# quelle) : la timbrer ici suffit. Relancer la même capacité la remplace — donc le
 		# dernier qui provoque avec elle devient la cible.
 		effet_cible["provocateur_id"] = joueur.get("id")
+	if effet_cible and any(effet_cible.get(c) for c in ETATS_MENTAUX):
+		# Auteur de l'état : la DÉROUTE fuit devant lui (`_tour_en_deroute`).
+		effet_cible["etat_par"] = joueur.get("id")
 	return {"hit": True, "dmg": dmg, "critique": jet["critique"],
 			"cible": monstre["nom"], "cible_id": monstre.get("id"),
 			"cible_pv": monstre["currentPV"],
@@ -5454,6 +5476,11 @@ def _resoudre_jet(attaquant: dict, defenseur: dict, seuil: int, furtif: bool = F
 	"""
 	crit_ok, crit_ko = _seuils_critiques(attaquant, defenseur)
 	roll = random.randint(1, 100)
+	if _endormi(defenseur):
+		# ENDORMI (état mental `sommeil`) : tout coup touche, et critique — le jet ne sert
+		# plus qu'au journal ; le coup le réveillera (`_rompre_fascination`).
+		return {"roll": roll, "seuil": seuil, "touche": True, "critique": True,
+				"fumble": False, "mult_degats": 4 if furtif else 2, "furtif": furtif}
 	if roll <= crit_ok:
 		return {"roll": roll, "seuil": seuil, "touche": True,
 				"critique": True, "fumble": False, "mult_degats": 4 if furtif else 2,
@@ -6039,6 +6066,7 @@ def _concentration_monstre(combat_doc: dict, monstre: dict, attaquant: dict, dmg
 	"""Un MONSTRE frappé et encore debout teste sa concentration, comme un lanceur du camp du
 	joueur (`_tester_concentration`) : son incantation et ses sorts maintenus sont fragiles."""
 	if dmg > 0 and monstre.get("currentPV", 0) > 0:
+		_rompre_fascination(combat_doc, monstre)
 		_tester_concentration(combat_doc, monstre, attaquant, dmg)
 
 
@@ -6235,6 +6263,13 @@ def _coup_sur(combat_doc: dict, attaquant: dict, defenseur: dict, profil: dict,
 	"""UN coup d'arme d'un monstre (cf. `_do_attack_on`) : jet, dégâts, journal, KO.
 	Renvoie True sur un échec critique — la pénalité est appliquée par l'appelant, une fois."""
 	est_joueur = str(defenseur.get("id", "")).startswith("joueur_")
+	if est_joueur and _entree_etat(attaquant, "mirage") is not None:
+		# MIRAGE (état mental) : il s'acharne sur un double illusoire — le coup se perd.
+		combat_doc["log"].append(_avec_etat({
+			"tour": combat_doc["tour"], "acteur": attaquant["nom"], "kind": "miss",
+			"texte": f"🪞 {attaquant['nom']} frappe un double illusoire de {defenseur['nom']}.",
+		}, attaquant))
+		return False
 	seuil = _hit_threshold(skill, _defense_physique(defenseur))
 	jet = _resoudre_jet(attaquant, defenseur, seuil)
 	roll = jet["roll"]
@@ -6725,7 +6760,10 @@ def invoquer_monstre(combat_doc: dict, monstre: dict, sort: dict, grid: dict) ->
 
 
 def _tenter_capacite_monstre(combat_doc: dict, monstre: dict, grid: dict, rand_fn=None) -> bool:
-	"""Au plus UNE capacité par tour : rend True si le monstre en a lancé une."""
+	"""Au plus UNE capacité par tour : rend True si le monstre en a lancé une. RÉDUIT AU
+	SILENCE (état mental `silence`) : aucune."""
+	if _entree_etat(monstre, "silence") is not None:
+		return False
 	if (monstre.get("capacite_lancee") or not monstre.get("vivant")
 			or monstre.get("actions_restantes", 0) <= 0 or combat_doc.get("status") != "active"):
 		return False
@@ -7187,6 +7225,235 @@ def _chasse_ou_erre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 		}, monstre))
 
 
+# ── États mentaux (sorts.ETATS_MENTAUX) ──────────────────────────────────────────────────
+# Parts à durée posées sur un MONSTRE touché. Les états de TOUR (`ETATS_TOUR`) sont lus à SON
+# tour, un seul à la fois et par priorité : sommeil (rien, coups subis critiques), charme
+# (rien), pétrification illusoire (immobile, frappe ce qui est au contact), envoûtement
+# (frappe ses congénères), confusion (agit, erre ou frappe le plus proche, au hasard),
+# attirance (marche vers le lanceur sans frapper), déroute (fuit le lanceur ; acculé, se
+# bat). Les MODIFICATEURS jouent à leur site : silence (`_tenter_capacite_monstre`), mirage
+# (`_coup_sur`), oubli (cible de `_jouer_tour_monstre`). Sommeil et charme
+# rompent au premier dégât. Les monstres ne les lancent jamais
+# (`capacites_monstre.EFFETS_HORS_IA`) : aucun tour de joueur n'est sauté.
+
+def _sans_esprit(acteur: dict) -> bool:
+	"""Espèce immunisée contre les états mentaux (tag `sans_esprit` du snapshot)."""
+	return TAG_SANS_ESPRIT in ((acteur or {}).get("tags") or [])
+
+
+def _rompu_au_degat(entree: dict) -> bool:
+	return any(entree.get(c) for c in ETATS_ROMPUS_AU_DEGAT)
+
+
+def _rompre_fascination(combat_doc: dict, monstre: dict) -> bool:
+	"""Retire SOMMEIL et CHARME d'un monstre frappé (ligne de journal) ; vrai s'il en portait.
+	Appelé au coup (`_concentration_monstre`) et, paresseusement (`_blesse_depuis_pose`), pour
+	les blessures qui ne passent pas par là (zone persistante, poison…)."""
+	actifs = monstre.get("effets_actifs") or []
+	rompus = [e for e in actifs if _rompu_au_degat(e)]
+	if not rompus:
+		return False
+	monstre["effets_actifs"] = [e for e in actifs if not _rompu_au_degat(e)]
+	_refresh_snapshot_stats(monstre)
+	reveil = "son sommeil" if any(e.get("sommeil") for e in rompus) else "sa fascination"
+	combat_doc.setdefault("log", []).append(_avec_etat({
+		"tour": combat_doc.get("tour", 0), "acteur": monstre.get("nom", "?"), "kind": "sys",
+		"texte": f"💢 La douleur arrache {monstre.get('nom', '?')} à {reveil}.",
+	}, monstre))
+	# Charme MAINTENU : le lanceur cesse de payer pour une fascination qui n'est plus.
+	for entree in rompus:
+		if not entree.get("maintenu"):
+			continue
+		sort_id = str(entree.get("source_id") or "")
+		for lanceur in combat_doc.get("joueurs") or []:
+			if lanceur.get("id") != entree.get("etat_par"):
+				continue
+			conc = next((c for c in _concentrations(lanceur)
+						 if str(c.get("sort_id") or "") == sort_id), None)
+			if conc is not None:
+				_rompre_concentration(combat_doc, lanceur, conc,
+									  f"{lanceur.get('nom', '?')} relâche "
+									  f"{entree.get('nom', 'son charme')} : la cible est éveillée.")
+	return True
+
+
+def _entree_etat(monstre: dict, cle: str) -> dict | None:
+	"""Entrée vivante de l'état `cle` (sans effet sur une espèce `sans_esprit`)."""
+	if _sans_esprit(monstre):
+		return None
+	return next((e for e in monstre.get("effets_actifs") or [] if e.get(cle)), None)
+
+
+def _blesse_depuis_pose(combat_doc: dict, monstre: dict) -> None:
+	"""Rupture PARESSEUSE : un sommeil / charme dont le porteur a perdu des PV depuis la pose."""
+	pv = int(monstre.get("currentPV", 0) or 0)
+	if any(_rompu_au_degat(e) and pv < int(e.get("pv_pose", pv) or 0)
+		   for e in monstre.get("effets_actifs") or []):
+		_rompre_fascination(combat_doc, monstre)
+
+
+def _endormi(monstre: dict) -> bool:
+	"""Endormi, et pas encore blessé depuis : les coups qu'il subit sont critiques."""
+	entree = _entree_etat(monstre, "sommeil")
+	return entree is not None and int(monstre.get("currentPV", 0) or 0) >= int(
+		entree.get("pv_pose", 0) or 0)
+
+
+def _etat_mental(combat_doc: dict, monstre: dict) -> tuple:
+	"""`(état, entrée)` de l'état de TOUR qui gouverne ce tour, ou `(None, None)`."""
+	_blesse_depuis_pose(combat_doc, monstre)
+	for cle in ETATS_TOUR:
+		entree = _entree_etat(monstre, cle)
+		if entree is not None:
+			return cle, entree
+	return None, None
+
+
+def _tour_envoute(combat_doc: dict, monstre: dict, grid: dict, verbe: str = "envoûté") -> None:
+	"""ENVOÛTÉ (ou CONFUS tombé sur un congénère) : il marche sur le monstre vivant le plus
+	proche et le frappe de ses attaques ordinaires (`_frapper_monstre`, même jet, même
+	journal qu'un allié du joueur). Aucun autre monstre ⇒ il reste immobile.
+	⚠️ Une victime qu'il abat ne rapporte ni XP ni butin (`xp_reward` 0, `sans_butin`)."""
+	profil = _profil_arme_monstre(monstre)
+	portee = max(1, int(profil.get("portee", monstre.get("portee", 1)) or 1))
+
+	def proche():
+		autres = [m for m in combat_doc["monstres"]
+				  if m is not monstre and m.get("vivant") and not m.get("dissipe")]
+		return min(autres, key=lambda m: _cheby(monstre, m)) if autres else None
+
+	cible = proche()
+	if cible is None:
+		combat_doc["log"].append(_avec_etat({
+			"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "sys",
+			"texte": f"🌀 {monstre['nom']}, {verbe}, cherche en vain un ennemi parmi les siens.",
+		}, monstre))
+		return
+	steps, _ = _deplacement_ia(combat_doc, monstre, cible, grid, profil)
+	if steps > 0 and _debout(monstre):
+		combat_doc["log"].append(_avec_etat({
+			"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "move",
+			"texte": f"🌀 {monstre['nom']}, {verbe}, se retourne contre {cible['nom']} "
+					 f"({steps} case(s)).",
+		}, monstre))
+	safety = 0
+	while (combat_doc["status"] == "active" and _debout(monstre)
+		   and monstre["actions_restantes"] > 0 and safety < 100):
+		safety += 1
+		if cible is None or not cible.get("vivant"):
+			cible = proche()
+		if (cible is None or _cheby(monstre, cible) > portee
+				or not _pret_a_frapper(combat_doc, monstre, cible, grid)):
+			break
+		_, jet = _frapper_monstre(combat_doc, monstre, cible, profil)
+		if not cible.get("vivant"):
+			cible["xp_reward"] = 0
+			cible["sans_butin"] = True
+		monstre["attaques"] = monstre.get("attaques", 0) + 1
+		_refresh_actions(monstre)
+		if jet["fumble"]:
+			_appliquer_fumble(combat_doc, monstre)
+		_check_victory(combat_doc)
+
+
+def _tour_confus(combat_doc: dict, monstre: dict, grid: dict) -> bool:
+	"""CONFUS : un tiers des tours il agit normalement (faux), un tiers il erre d'une case,
+	un tiers il frappe la créature la plus proche, quel que soit son camp — un joueur au plus
+	près, c'est son tour ordinaire (faux). Vrai si le tour est joué ici."""
+	tirage = random.randint(1, 3)
+	if tirage == 1:
+		return False
+	if tirage == 2:
+		bouge = _wander_step(combat_doc, monstre, grid)
+		combat_doc["log"].append(_avec_etat({
+			"tour": combat_doc["tour"], "acteur": monstre["nom"],
+			"kind": "move" if bouge else "sys",
+			"texte": (f"❓ {monstre['nom']}, confus, titube sans but." if bouge
+					  else f"❓ {monstre['nom']}, confus, reste hébété."),
+		}, monstre))
+		return True
+	monstres = [m for m in combat_doc["monstres"]
+				if m is not monstre and m.get("vivant") and not m.get("dissipe")]
+	joueurs = _joueurs_vivants(combat_doc)
+	m_proche = min((_cheby(monstre, m) for m in monstres), default=None)
+	j_proche = min((_cheby(monstre, j) for j in joueurs), default=None)
+	if m_proche is None or (j_proche is not None and j_proche <= m_proche):
+		return False
+	_tour_envoute(combat_doc, monstre, grid, verbe="confus")
+	return True
+
+
+def _auteur_ou_plus_proche(combat_doc: dict, monstre: dict, entree: dict) -> dict | None:
+	"""Le joueur debout auteur de l'état (`etat_par`), à défaut le plus proche."""
+	vivants = _joueurs_vivants(combat_doc)
+	auteur = next((j for j in vivants if j.get("id") == entree.get("etat_par")), None)
+	if auteur is None and vivants:
+		auteur = min(vivants, key=lambda j: _cheby(monstre, j))
+	return auteur
+
+
+def _tour_petrifie(combat_doc: dict, monstre: dict, grid: dict) -> None:
+	"""PÉTRIFIÉ (illusion) : il ne fait pas un pas ni ne lance rien, mais frappe tout joueur
+	visible à son allonge, tant qu'il lui reste des actions."""
+	profil = _profil_arme_monstre(monstre)
+	portee = max(1, int(profil.get("portee", monstre.get("portee", 1)) or 1))
+	coups = 0
+	while (combat_doc["status"] == "active" and monstre["vivant"]
+		   and monstre["actions_restantes"] > 0 and coups < 100):
+		a_portee = [j for j in _cibles_visibles(combat_doc, monstre)
+					if _cheby(monstre, j) <= portee and _vue_acteurs(grid["cells"], monstre, j)]
+		if not a_portee:
+			break
+		cible = min(a_portee, key=lambda j: _cheby(monstre, j))
+		if not _pret_a_frapper(combat_doc, monstre, cible, grid):
+			break
+		_do_monster_attack(combat_doc, monstre, cible, profil)
+		coups += 1
+	if not coups:
+		combat_doc["log"].append(_avec_etat({
+			"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "sys",
+			"texte": f"🗿 {monstre['nom']} se croit changé en pierre et ne bouge pas.",
+		}, monstre))
+
+
+def _tour_attire(combat_doc: dict, monstre: dict, entree: dict, grid: dict) -> None:
+	"""ATTIRÉ : il marche vers l'auteur de l'état jusqu'à son contact, sans frapper ni rien
+	lancer."""
+	auteur = _auteur_ou_plus_proche(combat_doc, monstre, entree)
+	pas = _rejoindre(combat_doc, monstre, auteur, grid, 1) if auteur is not None else 0
+	combat_doc["log"].append(_avec_etat({
+		"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "move" if pas else "sys",
+		"texte": (f"✨ {monstre['nom']}, attiré, s'approche de {auteur['nom']} ({pas} case(s))."
+				  if pas else f"✨ {monstre['nom']}, attiré, ne quitte pas des yeux "
+							  f"{auteur['nom'] if auteur else 'son charmeur'}."),
+	}, monstre))
+
+
+def _cible_oubliee(combat_doc: dict, monstre: dict, joueur: dict | None) -> dict | None:
+	"""OUBLI (modificateur) : il perd sa cible et marche sur le joueur visible le PLUS
+	LOINTAIN — provocation comprise, il l'a oubliée aussi. Sans oubli : `joueur` inchangé."""
+	if _entree_etat(monstre, "oubli") is None:
+		return joueur
+	visibles = [j for j in _joueurs_vivants(combat_doc)
+				if not (j.get("furtif") and not monstre.get("detecte"))]
+	return max(visibles, key=lambda j: _cheby(monstre, j)) if visibles else joueur
+
+
+def _tour_en_deroute(combat_doc: dict, monstre: dict, entree: dict, grid: dict) -> bool:
+	"""EN DÉROUTE : il fuit son auteur (`etat_par`, à défaut le joueur debout le plus proche)
+	de tout son déplacement. Vrai s'il a fui ; faux s'il est acculé — il se bat alors."""
+	menace = _auteur_ou_plus_proche(combat_doc, monstre, entree)
+	if menace is None:
+		return False
+	pas = _fuir(combat_doc, monstre, menace, grid)
+	if pas:
+		combat_doc["log"].append(_avec_etat({
+			"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "move",
+			"texte": f"😱 {monstre['nom']}, en déroute, fuit devant {menace['nom']} ({pas} case(s)).",
+		}, monstre))
+	return bool(pas)
+
+
 def _run_monster_turn(combat_doc: dict, monstre: dict, grid: dict) -> None:
 	"""Tour d'un monstre (`_jouer_tour_monstre`), plus la DURÉE d'une créature qu'un monstre a
 	invoquée : décomptée à la fin de SON tour (elle agit `duree` fois, celui de son
@@ -7215,6 +7482,35 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 	if monstre.get("incantation"):
 		_avancer_tour(combat_doc)
 		return
+	# ÉTAT MENTAL (charme / envoûtement / déroute) : il gouverne le tour entier, sauf une
+	# déroute acculée, qui laisse le monstre se battre normalement.
+	etat, entree_etat = _etat_mental(combat_doc, monstre)
+	if etat in ("sommeil", "charme"):
+		combat_doc["log"].append(_avec_etat({
+			"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "sys",
+			"texte": (f"💤 {monstre['nom']} dort profondément." if etat == "sommeil"
+					  else f"💫 {monstre['nom']}, fasciné, ne fait rien."),
+		}, monstre))
+		_avancer_tour(combat_doc)
+		return
+	if etat == "petrification":
+		_tour_petrifie(combat_doc, monstre, grid)
+		_avancer_tour(combat_doc)
+		return
+	if etat == "envoutement":
+		_tour_envoute(combat_doc, monstre, grid)
+		_avancer_tour(combat_doc)
+		return
+	if etat == "attirance":
+		_tour_attire(combat_doc, monstre, entree_etat, grid)
+		_avancer_tour(combat_doc)
+		return
+	if etat == "confusion" and _tour_confus(combat_doc, monstre, grid):
+		_avancer_tour(combat_doc)
+		return
+	if etat == "deroute" and _tour_en_deroute(combat_doc, monstre, entree_etat, grid):
+		_avancer_tour(combat_doc)
+		return
 	# PIÈGES du joueur à portée : il les flaire (ou non) avant de choisir ses pas.
 	_flairer_pieges(combat_doc, monstre)
 	profil = _profil_arme_monstre(monstre)
@@ -7232,6 +7528,9 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 			_avancer_tour(combat_doc)
 			return
 		joueur = cible_furtive
+	# OUBLI : il a perdu sa cible — le joueur le plus lointain devient la sienne.
+	oublieux = _entree_etat(monstre, "oubli") is not None
+	joueur = _cible_oubliee(combat_doc, monstre, joueur)
 
 	# TYPE D'IA (tags `ia_*`, utils/ia_monstre) : défaut = brute / plus proche / jamais de fuite.
 	ia = ia_monstre.ia_de(monstre)
@@ -7261,6 +7560,8 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 		return
 	if joueur.get("currentPV", 0) <= 0:
 		joueur = _cible_joueur(combat_doc, monstre)
+		if oublieux:
+			joueur = _cible_oubliee(combat_doc, monstre, joueur)
 		if joueur is None:
 			_avancer_tour(combat_doc)
 			return
@@ -7305,6 +7606,8 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 		   and not (dep == "hit_and_run" and recule and coups >= ia_monstre.coups_hit_and_run(ia))):
 		if joueur is None or joueur.get("currentPV", 0) <= 0:
 			joueur = _cible_joueur(combat_doc, monstre)
+			if oublieux:
+				joueur = _cible_oubliee(combat_doc, monstre, joueur)
 		if joueur is None or _cheby(monstre, joueur) > portee:
 			break
 		if _coup_de_queue_possible(grid, monstre, joueur):
@@ -8814,6 +9117,8 @@ def _butin_du_monstre(monstre: dict) -> list[dict]:
 	concerne QUE la carcasse) puis, pour un humanoïde, chacun de ses objets équipés."""
 	if monstre.get("est_invocation"):
 		return []   # une créature appelée retourne d'où elle vient : rien à dépecer
+	if monstre.get("sans_butin"):
+		return []   # abattu par un congénère ENVOÛTÉ (`_tour_envoute`) : rien à prendre
 	lignes = []
 	if not monstre.get("loote"):
 		payload = _carcasse_payload(monstre)

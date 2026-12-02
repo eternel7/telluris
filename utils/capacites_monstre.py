@@ -29,7 +29,7 @@ import unicodedata
 from utils.competences import competence_utilisable_combat, est_active, est_passive, normaliser_competence
 from utils.consommables import _as_int, _as_signed_int
 from utils.sorts import (est_incantation_longue, est_maintenu, normaliser_sort, part_durative,
-						 resoudre_effets, sort_utilisable_combat)
+						 resoudre_effets, sort_utilisable_combat, ETATS_MENTAUX)
 
 VOCATION_MONSTRE = "monstre"
 
@@ -122,7 +122,8 @@ def effets_a_l_impact(competences: list, caracts: dict) -> dict | None:
 
 # Clés d'effet qu'un sort de MONSTRE ne sait pas encore jouer (elles visent une case, un
 # allié ou un état propre au joueur) : un sort qui en porte n'est pas lancé par l'IA.
-EFFETS_HORS_IA = ("saut", "echange", "vol", "lien_vie", "partage_soin", "provocation")
+EFFETS_HORS_IA = ("saut", "echange", "vol", "lien_vie", "partage_soin", "provocation",
+				  *ETATS_MENTAUX)
 
 
 def sort_lancable_par_ia(sort: dict | None) -> bool:
