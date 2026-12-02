@@ -618,6 +618,240 @@
     ]
   },
   {
+    "_id": "sort:regard_de_meduse",
+    "type": "sort",
+    "nom": "Regard de Méduse",
+    "icon": "🗿",
+    "animation": "animation:capa_spectre",
+    "description": "Le mage emprunte un instant les yeux de la Gorgone. Sa chair ne change pas, mais la cible se croit de pierre : elle ne fait plus un pas, et ne frappe que ce qui vient à elle.",
+    "magie": "Illusoire",
+    "niveau": 5,
+    "cout_pm": 36,
+    "cible": "ennemi",
+    "jet": "magique",
+    "portee": 5,
+    "famille": "envoutement",
+    "effets": {
+      "petrification": 1,
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Miroir_de_poche",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Ag": -5
+          }
+        }
+      },
+      {
+        "item": "item:Poudre_de_miroir",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:jardin_de_la_gorgone",
+    "type": "sort",
+    "nom": "Jardin de la Gorgone",
+    "icon": "🏛️",
+    "animation": "animation:capa_illusion_zone",
+    "description": "On raconte que l'antre de la Gorgone était peuplé de statues qui avaient été des voyageurs. Autour de la cible, les monstres se figent dans la même illusion.",
+    "magie": "Illusoire",
+    "niveau": 8,
+    "cout_pm": 62,
+    "cible": "ennemi",
+    "jet": "magique",
+    "portee": 6,
+    "famille": "envoutement",
+    "zone": {
+      "forme": "cercle",
+      "rayon": 1
+    },
+    "effets": {
+      "petrification": 1,
+      "duree": "2+{Int/40}"
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Ag": -6
+          }
+        }
+      },
+      {
+        "item": "item:Poudre_de_miroir",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:feu_follet",
+    "type": "sort",
+    "nom": "Feu follet",
+    "icon": "✨",
+    "animation": "animation:capa_illusion",
+    "description": "La petite flamme des marais qui égare les voyageurs danse devant les yeux de la cible. Elle la suit jusqu'au mage, sans songer à frapper.",
+    "magie": "Illusoire",
+    "niveau": 3,
+    "cout_pm": 22,
+    "cible": "ennemi",
+    "jet": "magique",
+    "portee": 7,
+    "famille": "envoutement",
+    "effets": {
+      "attirance": 1,
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Plume_d_oie",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Vol": -4
+          }
+        }
+      },
+      {
+        "item": "item:Poudre_de_miroir",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:ronde_des_fees",
+    "type": "sort",
+    "nom": "Ronde des fées",
+    "icon": "🍄",
+    "animation": "animation:capa_illusion_zone",
+    "description": "Qui entre dans un cercle de champignons, disent les campagnes, danse jusqu'à l'aube sans pouvoir en sortir. Autour de la cible, les monstres entrent dans la ronde et viennent au mage.",
+    "magie": "Illusoire",
+    "niveau": 7,
+    "cout_pm": 46,
+    "cible": "ennemi",
+    "jet": "magique",
+    "portee": 6,
+    "famille": "envoutement",
+    "zone": {
+      "forme": "cercle",
+      "rayon": 1
+    },
+    "effets": {
+      "attirance": 1,
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Cristal_canalisation",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Vol": -5
+          }
+        }
+      },
+      {
+        "item": "item:Poudre_de_miroir",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:lotus_des_lotophages",
+    "type": "sort",
+    "nom": "Lotus des Lotophages",
+    "icon": "🪷",
+    "animation": "animation:capa_illusion",
+    "description": "Les marins qui goûtaient au lotus oubliaient jusqu'au chemin du retour. La cible oublie l'adversaire qui la presse, et s'en va chercher le plus lointain.",
+    "magie": "Illusoire",
+    "niveau": 2,
+    "cout_pm": 14,
+    "cible": "ennemi",
+    "jet": "magique",
+    "portee": 6,
+    "famille": "envoutement",
+    "effets": {
+      "oubli": 1,
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Miroir_de_poche",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Int": -3
+          }
+        }
+      },
+      {
+        "item": "item:Poudre_de_miroir",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "sort:prairie_d_asphodeles",
+    "type": "sort",
+    "nom": "Prairie d'asphodèles",
+    "icon": "🌼",
+    "animation": "animation:capa_illusion_zone",
+    "description": "Dans la prairie des ombres, les âmes errent sans plus savoir qui elles furent. Autour de la cible, les monstres perdent le fil du combat et se détournent de leurs adversaires proches.",
+    "magie": "Illusoire",
+    "niveau": 6,
+    "cout_pm": 38,
+    "cible": "ennemi",
+    "jet": "magique",
+    "portee": 6,
+    "famille": "envoutement",
+    "zone": {
+      "forme": "cercle",
+      "rayon": 1
+    },
+    "effets": {
+      "oubli": 1,
+      "duree": 2
+    },
+    "composants": [
+      {
+        "item": "item:Plume_d_oie",
+        "consomme": false,
+        "bonus": {
+          "buffs": {
+            "Int": -5
+          }
+        }
+      },
+      {
+        "item": "item:Poudre_de_miroir",
+        "consomme": true,
+        "bonus": {
+          "duree": 1
+        }
+      }
+    ]
+  },
+  {
     "_id": "competence:chant_de_la_lorelei",
     "type": "competence",
     "nom": "Chant de la Lorelei",
@@ -795,6 +1029,53 @@
     ]
   },
   {
+    "_id": "item:grimoire_lotus_des_lotophages",
+    "type": "item",
+    "nom": "Grimoire : Lotus des Lotophages",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Lotus des Lotophages », de l'école Illusoire. Il n'est pas consumé par l'étude.",
+    "rarete": "peu_commun",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:lotus_des_lotophages"
+    ],
+    "valeur": [
+      {
+        "ag": 20
+      },
+      {
+        "ag": 60
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_lotus_des_lotophages",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_lotus_des_lotophages",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
     "_id": "item:grimoire_murmure_de_discorde",
     "type": "item",
     "nom": "Grimoire : Murmure de discorde",
@@ -936,6 +1217,53 @@
     ]
   },
   {
+    "_id": "item:grimoire_feu_follet",
+    "type": "item",
+    "nom": "Grimoire : Feu follet",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Feu follet », de l'école Illusoire. Il n'est pas consumé par l'étude.",
+    "rarete": "peu_commun",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:feu_follet"
+    ],
+    "valeur": [
+      {
+        "ag": 30
+      },
+      {
+        "ag": 90
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_feu_follet",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_feu_follet",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
     "_id": "item:grimoire_voile_de_maya",
     "type": "item",
     "nom": "Grimoire : Voile de Maya",
@@ -1060,6 +1388,53 @@
     "type": "recette",
     "lieu_categorie": "scriptorium",
     "objet_final": "grimoire_reflet_de_narcisse",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_regard_de_meduse",
+    "type": "item",
+    "nom": "Grimoire : Regard de Méduse",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Regard de Méduse », de l'école Illusoire. Il n'est pas consumé par l'étude.",
+    "rarete": "rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:regard_de_meduse"
+    ],
+    "valeur": [
+      {
+        "ag": 50
+      },
+      {
+        "ag": 150
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_regard_de_meduse",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_regard_de_meduse",
     "quantite_produite": 1,
     "matieres_premieres": [
       {
@@ -1265,6 +1640,53 @@
     ]
   },
   {
+    "_id": "item:grimoire_prairie_d_asphodeles",
+    "type": "item",
+    "nom": "Grimoire : Prairie d'asphodèles",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Prairie d'asphodèles », de l'école Illusoire. Il n'est pas consumé par l'étude.",
+    "rarete": "rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:prairie_d_asphodeles"
+    ],
+    "valeur": [
+      {
+        "ag": 60
+      },
+      {
+        "ag": 180
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_prairie_d_asphodeles",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_prairie_d_asphodeles",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
     "_id": "item:grimoire_labyrinthe_de_dedale",
     "type": "item",
     "nom": "Grimoire : Labyrinthe de Dédale",
@@ -1312,6 +1734,53 @@
     ]
   },
   {
+    "_id": "item:grimoire_ronde_des_fees",
+    "type": "item",
+    "nom": "Grimoire : Ronde des fées",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Ronde des fées », de l'école Illusoire. Il n'est pas consumé par l'étude.",
+    "rarete": "tres_rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:ronde_des_fees"
+    ],
+    "valeur": [
+      {
+        "ag": 70
+      },
+      {
+        "ag": 210
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_ronde_des_fees",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_ronde_des_fees",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
     "_id": "item:grimoire_cor_de_la_chasse_sauvage",
     "type": "item",
     "nom": "Grimoire : Cor de la Chasse sauvage",
@@ -1342,6 +1811,53 @@
     "type": "recette",
     "lieu_categorie": "scriptorium",
     "objet_final": "grimoire_cor_de_la_chasse_sauvage",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      },
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      }
+    ]
+  },
+  {
+    "_id": "item:grimoire_jardin_de_la_gorgone",
+    "type": "item",
+    "nom": "Grimoire : Jardin de la Gorgone",
+    "icon": "📖",
+    "description": "Un grimoire relié qui enseigne le sort « Jardin de la Gorgone », de l'école Illusoire. Il n'est pas consumé par l'étude.",
+    "rarete": "tres_rare",
+    "categorie": "livre",
+    "sous_categorie": "grimoire",
+    "slots": [],
+    "tags": [
+      "grimoire"
+    ],
+    "poids": 1,
+    "sorts": [
+      "sort:jardin_de_la_gorgone"
+    ],
+    "valeur": [
+      {
+        "ag": 80
+      },
+      {
+        "ag": 240
+      }
+    ]
+  },
+  {
+    "_id": "recette:grimoire_jardin_de_la_gorgone",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "grimoire_jardin_de_la_gorgone",
     "quantite_produite": 1,
     "matieres_premieres": [
       {

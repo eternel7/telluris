@@ -80,6 +80,9 @@ function _sortEffetsLabel(e, prefixeDegats) {
 	if (e.deroute) parts.push('😱 déroute (fuit le lanceur)');
 	if (e.silence) parts.push('🤐 silence (aucune capacité)');
 	if (e.mirage) parts.push('🪞 mirage (ses coups frappent un double)');
+	if (e.petrification) parts.push('🗿 pétrification illusoire (immobile, frappe au contact)');
+	if (e.attirance) parts.push('✨ attirance (vient au lanceur sans frapper)');
+	if (e.oubli) parts.push('🫥 oubli (marche sur le plus lointain)');
 	// Passive : lève le malus de précision de la seconde arme (combat.coups_du_profil).
 	if (e.ambidextre) parts.push('⚔️ seconde arme sans malus');
 	// Passive : nomme l'espèce et le grade des traces relevées (utils/traces.pisteur).

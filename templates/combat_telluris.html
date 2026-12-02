@@ -4188,11 +4188,12 @@ function capaProfilEmprunte(c) {
 // Provocation PURE — ou état mental pur (miroir de `sorts.ETATS_MENTAUX`) —, sans dégâts aux
 // PV ni aux PM : se lance à distance même engagé — miroir de `sorts.provocation_pure`, sur les
 // effets RÉSOLUS du payload.
-const ETATS_MENTAUX = ['sommeil', 'charme', 'envoutement', 'confusion', 'deroute', 'silence', 'mirage'];
+const ETATS_MENTAUX = ['sommeil', 'charme', 'petrification', 'envoutement', 'confusion', 'attirance', 'deroute', 'silence', 'mirage', 'oubli'];
 // Libellés des états mentaux (onglet ⚡ et barre de combat) ; la durée suit.
 const ETATS_MENTAUX_LIBELLES = {
 	sommeil: '💤 endort', charme: '💫 charme', envoutement: '🌀 envoûte', confusion: '❓ rend confus',
 	deroute: '😱 met en déroute', silence: '🤐 réduit au silence', mirage: '🪞 mirage',
+	petrification: '🗿 pétrifie', attirance: '✨ attire', oubli: '🫥 fait oublier',
 };
 function libellesEtatsMentaux(e) {
 	return ETATS_MENTAUX.filter(k => e && e[k])
@@ -4203,7 +4204,7 @@ function capaProvocationPure(s) {
 	// Liste recopiée (et non `ETATS_MENTAUX`) : la fonction reste extractible seule par les
 	// harnais (dev/test_provocation_client.js).
 	const entrave = !!e.provocation
-		|| ['sommeil', 'charme', 'envoutement', 'confusion', 'deroute', 'silence', 'mirage'].some(k => e[k]);
+		|| ['sommeil', 'charme', 'petrification', 'envoutement', 'confusion', 'attirance', 'deroute', 'silence', 'mirage', 'oubli'].some(k => e[k]);
 	return entrave && !e.degats && !e.degats_pm;
 }
 function sortTargets(s) {

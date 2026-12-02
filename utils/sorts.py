@@ -93,11 +93,13 @@ MAINTIEN_PM_MAX = 20
 # ÉTATS MENTAUX — famille OUVERTE de clés 0/1 de `_bonus_dict`, parts à durée posées sur un
 # monstre touché (combat § états mentaux). Les uns GOUVERNENT son tour (`ETATS_TOUR`, dans
 # l'ordre de PRIORITÉ quand plusieurs vivent à la fois : endormi, il ne fait rien d'autre),
-# les autres le MODIFIENT (silence : aucune capacité ; mirage : ses coups frappent un double).
+# les autres le MODIFIENT (silence : aucune capacité ; mirage : ses coups frappent un double ;
+# oubli : il perd sa cible et marche sur le joueur le plus lointain).
 # Un état neuf s'ajoute ici, puis se lit dans `combat._jouer_tour_monstre` (tour) ou à son
 # site (modificateur), et son libellé dans `capacites_texte.js` / `combat_telluris.html`.
-ETATS_TOUR = ("sommeil", "charme", "envoutement", "confusion", "deroute")
-ETATS_MODIFICATEURS = ("silence", "mirage")
+ETATS_TOUR = ("sommeil", "charme", "petrification", "envoutement", "confusion", "attirance",
+			  "deroute")
+ETATS_MODIFICATEURS = ("silence", "mirage", "oubli")
 ETATS_MENTAUX = ETATS_TOUR + ETATS_MODIFICATEURS
 # Rompus au premier dégât encaissé (`combat._rompre_fascination`).
 ETATS_ROMPUS_AU_DEGAT = ("sommeil", "charme")

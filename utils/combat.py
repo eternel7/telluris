@@ -7228,9 +7228,11 @@ def _chasse_ou_erre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 # ── États mentaux (sorts.ETATS_MENTAUX) ──────────────────────────────────────────────────
 # Parts à durée posées sur un MONSTRE touché. Les états de TOUR (`ETATS_TOUR`) sont lus à SON
 # tour, un seul à la fois et par priorité : sommeil (rien, coups subis critiques), charme
-# (rien), envoûtement (frappe ses congénères), confusion (agit, erre ou frappe le plus
-# proche, au hasard), déroute (fuit le lanceur ; acculé, se bat). Les MODIFICATEURS jouent à
-# leur site : silence (`_tenter_capacite_monstre`), mirage (`_coup_sur`). Sommeil et charme
+# (rien), pétrification illusoire (immobile, frappe ce qui est au contact), envoûtement
+# (frappe ses congénères), confusion (agit, erre ou frappe le plus proche, au hasard),
+# attirance (marche vers le lanceur sans frapper), déroute (fuit le lanceur ; acculé, se
+# bat). Les MODIFICATEURS jouent à leur site : silence (`_tenter_capacite_monstre`), mirage
+# (`_coup_sur`), oubli (cible de `_jouer_tour_monstre`). Sommeil et charme
 # rompent au premier dégât. Les monstres ne les lancent jamais
 # (`capacites_monstre.EFFETS_HORS_IA`) : aucun tour de joueur n'est sauté.
 
@@ -7381,13 +7383,66 @@ def _tour_confus(combat_doc: dict, monstre: dict, grid: dict) -> bool:
 	return True
 
 
+def _auteur_ou_plus_proche(combat_doc: dict, monstre: dict, entree: dict) -> dict | None:
+	"""Le joueur debout auteur de l'état (`etat_par`), à défaut le plus proche."""
+	vivants = _joueurs_vivants(combat_doc)
+	auteur = next((j for j in vivants if j.get("id") == entree.get("etat_par")), None)
+	if auteur is None and vivants:
+		auteur = min(vivants, key=lambda j: _cheby(monstre, j))
+	return auteur
+
+
+def _tour_petrifie(combat_doc: dict, monstre: dict, grid: dict) -> None:
+	"""PÉTRIFIÉ (illusion) : il ne fait pas un pas ni ne lance rien, mais frappe tout joueur
+	visible à son allonge, tant qu'il lui reste des actions."""
+	profil = _profil_arme_monstre(monstre)
+	portee = max(1, int(profil.get("portee", monstre.get("portee", 1)) or 1))
+	coups = 0
+	while (combat_doc["status"] == "active" and monstre["vivant"]
+		   and monstre["actions_restantes"] > 0 and coups < 100):
+		a_portee = [j for j in _cibles_visibles(combat_doc, monstre)
+					if _cheby(monstre, j) <= portee and _vue_acteurs(grid["cells"], monstre, j)]
+		if not a_portee:
+			break
+		cible = min(a_portee, key=lambda j: _cheby(monstre, j))
+		if not _pret_a_frapper(combat_doc, monstre, cible, grid):
+			break
+		_do_monster_attack(combat_doc, monstre, cible, profil)
+		coups += 1
+	if not coups:
+		combat_doc["log"].append(_avec_etat({
+			"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "sys",
+			"texte": f"🗿 {monstre['nom']} se croit changé en pierre et ne bouge pas.",
+		}, monstre))
+
+
+def _tour_attire(combat_doc: dict, monstre: dict, entree: dict, grid: dict) -> None:
+	"""ATTIRÉ : il marche vers l'auteur de l'état jusqu'à son contact, sans frapper ni rien
+	lancer."""
+	auteur = _auteur_ou_plus_proche(combat_doc, monstre, entree)
+	pas = _rejoindre(combat_doc, monstre, auteur, grid, 1) if auteur is not None else 0
+	combat_doc["log"].append(_avec_etat({
+		"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "move" if pas else "sys",
+		"texte": (f"✨ {monstre['nom']}, attiré, s'approche de {auteur['nom']} ({pas} case(s))."
+				  if pas else f"✨ {monstre['nom']}, attiré, ne quitte pas des yeux "
+							  f"{auteur['nom'] if auteur else 'son charmeur'}."),
+	}, monstre))
+
+
+def _cible_oubliee(combat_doc: dict, monstre: dict, joueur: dict | None) -> dict | None:
+	"""OUBLI (modificateur) : il perd sa cible et marche sur le joueur visible le PLUS
+	LOINTAIN — provocation comprise, il l'a oubliée aussi. Sans oubli : `joueur` inchangé."""
+	if _entree_etat(monstre, "oubli") is None:
+		return joueur
+	visibles = [j for j in _joueurs_vivants(combat_doc)
+				if not (j.get("furtif") and not monstre.get("detecte"))]
+	return max(visibles, key=lambda j: _cheby(monstre, j)) if visibles else joueur
+
+
 def _tour_en_deroute(combat_doc: dict, monstre: dict, entree: dict, grid: dict) -> bool:
 	"""EN DÉROUTE : il fuit son auteur (`etat_par`, à défaut le joueur debout le plus proche)
 	de tout son déplacement. Vrai s'il a fui ; faux s'il est acculé — il se bat alors."""
-	vivants = _joueurs_vivants(combat_doc)
-	menace = next((j for j in vivants if j.get("id") == entree.get("etat_par")), None)
-	if menace is None and vivants:
-		menace = min(vivants, key=lambda j: _cheby(monstre, j))
+	menace = _auteur_ou_plus_proche(combat_doc, monstre, entree)
 	if menace is None:
 		return False
 	pas = _fuir(combat_doc, monstre, menace, grid)
@@ -7438,8 +7493,16 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 		}, monstre))
 		_avancer_tour(combat_doc)
 		return
+	if etat == "petrification":
+		_tour_petrifie(combat_doc, monstre, grid)
+		_avancer_tour(combat_doc)
+		return
 	if etat == "envoutement":
 		_tour_envoute(combat_doc, monstre, grid)
+		_avancer_tour(combat_doc)
+		return
+	if etat == "attirance":
+		_tour_attire(combat_doc, monstre, entree_etat, grid)
 		_avancer_tour(combat_doc)
 		return
 	if etat == "confusion" and _tour_confus(combat_doc, monstre, grid):
@@ -7465,6 +7528,9 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 			_avancer_tour(combat_doc)
 			return
 		joueur = cible_furtive
+	# OUBLI : il a perdu sa cible — le joueur le plus lointain devient la sienne.
+	oublieux = _entree_etat(monstre, "oubli") is not None
+	joueur = _cible_oubliee(combat_doc, monstre, joueur)
 
 	# TYPE D'IA (tags `ia_*`, utils/ia_monstre) : défaut = brute / plus proche / jamais de fuite.
 	ia = ia_monstre.ia_de(monstre)
@@ -7494,6 +7560,8 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 		return
 	if joueur.get("currentPV", 0) <= 0:
 		joueur = _cible_joueur(combat_doc, monstre)
+		if oublieux:
+			joueur = _cible_oubliee(combat_doc, monstre, joueur)
 		if joueur is None:
 			_avancer_tour(combat_doc)
 			return
@@ -7538,6 +7606,8 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 		   and not (dep == "hit_and_run" and recule and coups >= ia_monstre.coups_hit_and_run(ia))):
 		if joueur is None or joueur.get("currentPV", 0) <= 0:
 			joueur = _cible_joueur(combat_doc, monstre)
+			if oublieux:
+				joueur = _cible_oubliee(combat_doc, monstre, joueur)
 		if joueur is None or _cheby(monstre, joueur) > portee:
 			break
 		if _coup_de_queue_possible(grid, monstre, joueur):

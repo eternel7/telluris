@@ -291,3 +291,54 @@ def test_le_client_recopie_la_liste_des_etats():
 			  encoding="utf-8").read()
 	for cle in sorts_util.ETATS_MENTAUX:
 		assert f"e.{cle})" in js, cle
+
+
+# ── Pétrification illusoire ──────────────────────────────────────────────────────
+
+def test_petrifie_ne_bouge_pas_mais_frappe_au_contact(monkeypatch):
+	j, m = joueur(x=3, y=5), monstre(x=4, y=5)
+	doc = combat([j], [m])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("petrification"))
+	pv = j["currentPV"]
+	_tour(doc, m, monkeypatch)
+	assert m["pos"] == {"x": 4, "y": 5}
+	assert j["currentPV"] < pv
+
+
+def test_petrifie_a_distance_reste_immobile(monkeypatch):
+	j, m = joueur(x=1, y=5), monstre(x=6, y=5)
+	doc = combat([j], [m])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("petrification"))
+	pv = j["currentPV"]
+	_tour(doc, m, monkeypatch)
+	assert m["pos"] == {"x": 6, "y": 5} and j["currentPV"] == pv
+	assert any("pierre" in t for t in textes(doc))
+
+
+# ── Attirance ────────────────────────────────────────────────────────────────────
+
+def test_attire_vient_au_lanceur_sans_frapper(monkeypatch):
+	j, m = joueur(x=1, y=5), monstre(x=6, y=5)
+	doc = combat([j], [m])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("attirance"))
+	pv, avant = j["currentPV"], combat_mod._cheby(m, j)
+	_tour(doc, m, monkeypatch)
+	assert combat_mod._cheby(m, j) < avant
+	assert j["currentPV"] == pv
+	assert any("attiré" in t for t in textes(doc))
+
+
+# ── Oubli ────────────────────────────────────────────────────────────────────────
+
+def test_oubli_marche_sur_le_plus_lointain_et_epargne_le_voisin(monkeypatch):
+	proche = joueur(0, x=5, y=5, nom="Proche")
+	loin = joueur(1, x=0, y=0, nom="Loin")
+	m = monstre(x=6, y=5)
+	doc = combat([proche, loin], [m])
+	resolve_action(doc, "sort", cible_id=m["id"], sort=_etat("oubli"))
+	assert combat_mod._cible_oubliee(doc, m, proche) is loin
+	pv = proche["currentPV"]
+	avant = combat_mod._cheby(m, loin)
+	_tour(doc, m, monkeypatch)
+	assert proche["currentPV"] == pv, "le voisin est oublié"
+	assert combat_mod._cheby(m, loin) < avant

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""États mentaux — 16 sorts Illusoire, 3 chants de ménestrel, tag `sans_esprit` sur 10 espèces."""
+"""États mentaux — 22 sorts Illusoire, 3 chants de ménestrel, tag `sans_esprit` sur 10 espèces."""
 # dev/gen_etats_mentaux.py
 #
 # Mécanique : `sorts.ETATS_MENTAUX`, famille OUVERTE (cf. telluris-magie § États mentaux) :
@@ -9,7 +9,10 @@
 #   • CONFUSION   : au hasard, il agit, erre ou frappe le plus proche, quel que soit son camp ;
 #   • DÉROUTE     : il fuit le lanceur ; acculé, il se bat ;
 #   • SILENCE     : il ne lance aucune capacité ;
-#   • MIRAGE      : ses coups frappent un double illusoire.
+#   • MIRAGE      : ses coups frappent un double illusoire ;
+#   • PÉTRIFICATION (illusoire) : immobile, il frappe ce qui est au contact ;
+#   • ATTIRANCE   : il marche vers le lanceur sans frapper ;
+#   • OUBLI       : il perd sa cible et marche sur le joueur le plus lointain.
 # Décisions de l'Auteur (02/12/2026, trois questionnaires) : un TYPE de sort plutôt qu'une
 # liste fermée, dans l'école Illusoire (commune à l'illusionniste et au ménestrel) ; 3 chants
 # de ménestrel exigeant un instrument, HORS du compte de parité de gen_competences_1_10 ;
@@ -194,6 +197,45 @@ SORTS = [
 		  (POUDRE, DUREE), (MIROIR, {"buffs": {"Ag": -4}}),
 		  "Narcisse ne put jamais se détacher de son reflet. La cible, elle, s'acharne sur celui "
 		  "de ses adversaires : chacun de ses coups traverse un double qui n'existe pas."),
+	# ── Pétrification illusoire ──────────────────────────────────────────────────
+	_sort("regard_de_meduse", "Regard de Méduse", "🗿", "animation:capa_spectre", 5, 36, 5,
+		  {"petrification": 1, "duree": 2},
+		  (POUDRE, DUREE), (MIROIR, {"buffs": {"Ag": -5}}),
+		  "Le mage emprunte un instant les yeux de la Gorgone. Sa chair ne change pas, mais la "
+		  "cible se croit de pierre : elle ne fait plus un pas, et ne frappe que ce qui vient à "
+		  "elle."),
+	_sort("jardin_de_la_gorgone", "Jardin de la Gorgone", "🏛️", "animation:capa_illusion_zone", 8,
+		  62, 6, {"petrification": 1, "duree": "2+{Int/40}"},
+		  (POUDRE, DUREE), (CRISTAL, {"buffs": {"Ag": -6}}),
+		  "On raconte que l'antre de la Gorgone était peuplé de statues qui avaient été des "
+		  "voyageurs. Autour de la cible, les monstres se figent dans la même illusion.",
+		  zone={"forme": "cercle", "rayon": 1}),
+	# ── Attirance ────────────────────────────────────────────────────────────────
+	_sort("feu_follet", "Feu follet", "✨", "animation:capa_illusion", 3, 22, 7,
+		  {"attirance": 1, "duree": 2},
+		  (POUDRE, DUREE), (PLUME, {"buffs": {"Vol": -4}}),
+		  "La petite flamme des marais qui égare les voyageurs danse devant les yeux de la "
+		  "cible. Elle la suit jusqu'au mage, sans songer à frapper."),
+	_sort("ronde_des_fees", "Ronde des fées", "🍄", "animation:capa_illusion_zone", 7, 46, 6,
+		  {"attirance": 1, "duree": 2},
+		  (POUDRE, DUREE), (CRISTAL, {"buffs": {"Vol": -5}}),
+		  "Qui entre dans un cercle de champignons, disent les campagnes, danse jusqu'à l'aube "
+		  "sans pouvoir en sortir. Autour de la cible, les monstres entrent dans la ronde et "
+		  "viennent au mage.",
+		  zone={"forme": "cercle", "rayon": 1}),
+	# ── Oubli ────────────────────────────────────────────────────────────────────
+	_sort("lotus_des_lotophages", "Lotus des Lotophages", "🪷", "animation:capa_illusion", 2, 14, 6,
+		  {"oubli": 1, "duree": 2},
+		  (POUDRE, DUREE), (MIROIR, {"buffs": {"Int": -3}}),
+		  "Les marins qui goûtaient au lotus oubliaient jusqu'au chemin du retour. La cible "
+		  "oublie l'adversaire qui la presse, et s'en va chercher le plus lointain."),
+	_sort("prairie_d_asphodeles", "Prairie d'asphodèles", "🌼", "animation:capa_illusion_zone", 6,
+		  38, 6, {"oubli": 1, "duree": 2},
+		  (POUDRE, DUREE), (PLUME, {"buffs": {"Int": -5}}),
+		  "Dans la prairie des ombres, les âmes errent sans plus savoir qui elles furent. Autour "
+		  "de la cible, les monstres perdent le fil du combat et se détournent de leurs "
+		  "adversaires proches.",
+		  zone={"forme": "cercle", "rayon": 1}),
 ]
 
 CHANTS = [
