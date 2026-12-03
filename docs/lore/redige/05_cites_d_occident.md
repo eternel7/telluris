@@ -72,7 +72,7 @@ Avant la Vague, l'arche des Tourelles et celle du tombeau de l'Urne, à Petra, �
 
 Deux portails transversaux vivent encore, entretenus par les Architectes de Lutecia : au **port du Châtelet**, une arche capricieuse mène à **Lyon**, le vieux portage de la Loire au Rhône ; à la **porte de Bourgogne**, une arche calme mène à la Notre-Dame de **Bruges**, où les draps de Flandre passent contre le grain et le vin.
 
-Aujourd'hui, la **Communauté des marchands fréquentant la rivière de Loire** règle le fleuve. Les gabarres sortent de ses chantiers, halées à contre-courant ; on y trouve le sel de l'estuaire, le bois de la forêt, le cotignac, et surtout le **vinaigre d'Orléans**, dont on charge les navires qui partent vers les mers de Mu, car c'est la faiblesse de la penanggalan. Un conseil gouverne la cité, où l'École des Turcies a un droit de veto sur tout ce qui touche à l'eau, et où siège le maître de la guilde, **Agnan le Gabarrier**, un ancien convoyeur de gabarres.
+Aujourd'hui, la **Communauté des marchands fréquentant la rivière de Loire** règle le fleuve. Les gabarres sortent de ses chantiers, halées à contre-courant ; on y trouve le sel de l'estuaire, le bois de la forêt, le cotignac, et surtout le **vinaigre d'Orléans**, dont on charge les navires qui partent vers les mers d'Orient, car c'est la faiblesse de la penanggalan. Un conseil gouverne la cité, où l'École des Turcies a un droit de veto sur tout ce qui touche à l'eau, et où siège le maître de la guilde, **Agnan le Gabarrier**, un ancien convoyeur de gabarres.
 
 ## En Italie
 

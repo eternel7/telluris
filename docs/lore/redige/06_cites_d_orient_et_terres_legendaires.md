@@ -26,7 +26,7 @@ Le Nord paie le Sud d'une étrange monnaie : il lui offre ses aristocrates défu
 
 ### Jérusalem
 
-Jérusalem a reconnu **David** comme son roi, et la cité est devenue le centre politique et sacré des cités des collines qui la suivaient. **Salomon** lui a succédé, après l'œuvre des trois frères, et le Temple a été édifié autour du portail. Puis les cités voisines ont pris leurs distances, et Jérusalem est restée le cœur de celles qui lui demeuraient liées. Son portail le plus connu, l'« héritage de Salomon », mène à Aksoum ; il est ancien, coûteux et mal compris, et n'ouvre pas librement sur les capitales. La Porte des cèdres la relie aussi à Tyr, et le Château Saint-Ange de Rome débouche dans une commanderie du Temple.
+Jérusalem a reconnu **David** comme son roi, et la cité est devenue le centre politique et sacré des cités des collines qui la suivaient. **Salomon** lui a succédé, après l'œuvre des trois frères. Il ouvrit vers Aksoum, pour la reine de Saba, le portail que l'on nomme l'« héritage de Salomon », et fit édifier le Temple autour de lui. Puis les cités voisines ont pris leurs distances, et Jérusalem est restée le cœur de celles qui lui demeuraient liées. L'héritage de Salomon est ancien, coûteux et mal compris, et n'ouvre pas librement sur les capitales. La Porte des cèdres la relie aussi à Tyr, et le Château Saint-Ange de Rome débouche dans une commanderie du Temple.
 
 ### Tyr, la cité de la pourpre
 

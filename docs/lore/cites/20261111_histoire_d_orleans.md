@@ -52,7 +52,7 @@ Deux portails transversaux vivent encore, bâtis par les héritiers des frères 
 
 ## Orléans aujourd'hui
 
-La cité vit de la Loire. La **Communauté des marchands fréquentant la rivière de Loire** règle le fleuve ; les gabarres à faible tirant d'eau sortent de ses chantiers ; chevaux et haleurs les remontent à contre-courant sur les chemins de halage. On y trouve le sel remonté de l'estuaire, le bois de la forêt d'Orléans, la tonnellerie, le cotignac, et surtout le **vinaigre d'Orléans**, dont on charge les navires qui partent vers les mers de Mu, car c'est la faiblesse de la penanggalan. La grande place s'appelle le **Martroi**.
+La cité vit de la Loire. La **Communauté des marchands fréquentant la rivière de Loire** règle le fleuve ; les gabarres à faible tirant d'eau sortent de ses chantiers ; chevaux et haleurs les remontent à contre-courant sur les chemins de halage. On y trouve le sel remonté de l'estuaire, le bois de la forêt d'Orléans, la tonnellerie, le cotignac, et surtout le **vinaigre d'Orléans**, dont on charge les navires qui partent vers les mers d'Orient, car c'est la faiblesse de la penanggalan. La grande place s'appelle le **Martroi**.
 
 Un conseil gouverne la cité. L'École des Turcies y a un droit de veto sur tout ce qui touche à l'eau (fleuve et levées), et le maître de la guilde des aventuriers y siège : aujourd'hui **Agnan le Gabarrier**, un ancien convoyeur de gabarres, au Relais de la Loire. ?{Les autres sièges reviendraient aux négociants, aux Templiers et aux Paladins.}?
 
