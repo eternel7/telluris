@@ -337,15 +337,6 @@ def _focus_tete():
     return _char(focalisation={"type": "quete", "cible": "quete:q1"}, quetes_actives=[q])
 
 
-def test_especes_de_carcasse_source_espece_puis_nom():
-    assert foc.especes_de_carcasse("item:griffon_tete", _DOCS_GRIFFON.get) == [
-        "espece:griffon", "espece:griffon_tete"]
-    # Sans base, ou item sans `source_espece` : la règle du nom seule (comportement d'avant).
-    assert foc.especes_de_carcasse("item:griffon_tete") == ["espece:griffon_tete"]
-    assert foc.especes_de_carcasse("item:loup", {"item:loup": {"source_espece": "espece:loup"}}.get) == ["espece:loup"]
-    assert foc.especes_de_carcasse("item:loup", {}.get) == ["espece:loup"]
-
-
 def test_partie_animale_boost_et_poids_sur_l_espece_source():
     c = _focus_tete()
     lieu = {"rencontres": [{"espece": "espece:griffon", "zones": ["zone:d1@98"]}]}
@@ -356,9 +347,9 @@ def test_partie_animale_boost_et_poids_sur_l_espece_source():
     assert foc.boost_zone_event(c, lieu) is None
 
 
-def test_partie_animale_repli_sur_le_nom_si_source_absente_du_lieu():
-    # `source_espece` présente mais absente du lieu et du bestiaire : le nom prend le relais.
-    docs = {"item:loup": {"source_espece": "espece:inconnue"}}
+def test_partie_animale_repli_sur_le_nom_si_source_inexistante():
+    # `source_espece` qui n'existe pas en base : la règle du nom prend le relais.
+    docs = {"item:loup": {"source_espece": "espece:inconnue"}, "espece:loup": {"_id": "espece:loup"}}
     q = _quete(type_="collect", cible="item:loup")
     c = _char(focalisation={"type": "quete", "cible": "quete:q1"}, quetes_actives=[q])
     lieu = {"rencontres": [{"espece": "espece:loup", "zones": ["z1"]}]}

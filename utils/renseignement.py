@@ -17,6 +17,7 @@ import time
 from models import character_stats
 from utils.characters import lieu_label
 from utils.zones import zone_de_cle
+from utils.espece_source import espece_source
 
 REGLES_ID = "rules:renseignement"
 ITEM_NOTE_ID = "item:note_renseignement"
@@ -512,15 +513,12 @@ def _entrees(lieu: dict, champ: str, cle: str, cible: str) -> list:
 	return [e for e in (lieu.get(champ) or []) if e.get(cle) == cible]
 
 
-def _carcasse_vers_espece(item_id: str) -> str:
-	return "espece:" + item_id[len("item:"):] if item_id.startswith("item:") else ""
-
-
-def pistes_de(cible_id: str, sources: list, index: dict, donjons: list, boutiques: list) -> list:
+def pistes_de(cible_id: str, sources: list, index: dict, donjons: list, boutiques: list,
+			  get_doc_fn=None) -> list:
 	"""Toutes les pistes du monde pour cette cible, sans portée.
 	Une piste = {type, porteur (lieu mesuré), lieu, zone?, donjon?, cible}. `boutiques` = docs lieu
 	réduits portant `stock_vente`. Une matière sans récolte retombe sur l'espèce source (carcasse),
-	comme `guides.lieux_de_cible`."""
+	comme `guides.lieux_de_cible` (`espece_source`, lu via `get_doc_fn`)."""
 	pistes = []
 	especes, items = [], []
 	if cible_id.startswith("espece:"):
@@ -531,7 +529,7 @@ def pistes_de(cible_id: str, sources: list, index: dict, donjons: list, boutique
 		entrees = [e for i in items for e in _entrees(lieu, "ressources", "ressource", i)]
 		entrees += [e for eid in especes for e in _entrees(lieu, "rencontres", "espece", eid)]
 		if items and not entrees:
-			espece = _carcasse_vers_espece(items[0])
+			espece = espece_source(items[0], get_doc_fn)
 			entrees = _entrees(lieu, "rencontres", "espece", espece) if espece else []
 		for e in entrees:
 			zones = e.get("zones") or []
@@ -542,7 +540,7 @@ def pistes_de(cible_id: str, sources: list, index: dict, donjons: list, boutique
 			elif not zones and "lieu" in sources:
 				pistes.append({"type": "lieu", "porteur": lid, "lieu": lid, "cible": cible_id})
 	if "donjon" in sources:
-		cherche = set(especes) | {_carcasse_vers_espece(i) for i in items}
+		cherche = set(especes) | {e for e in (espece_source(i, get_doc_fn) for i in items) if e}
 		for d in donjons or []:
 			portail = d.get("portail")
 			for salle in d.get("battle_maps") or []:

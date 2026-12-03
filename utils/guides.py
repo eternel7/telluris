@@ -25,6 +25,7 @@ import time
 import uuid
 
 from utils import escorte
+from utils.espece_source import espece_source
 from utils import focalisation
 from utils import montures
 from utils import quetes
@@ -370,10 +371,10 @@ def laisser_partir(character: dict, guide: dict) -> tuple[bool, str]:
 
 # ── Ce que le guide sait ─────────────────────────────────────────────────────────
 
-def lieux_de_cible(obj: dict, index: dict, q: dict | None = None) -> list:
+def lieux_de_cible(obj: dict, index: dict, q: dict | None = None, get_doc_fn=None) -> list:
 	"""Lieux où une quête se joue. Chasse, visite, escorte le disent ; pour kill et collect on
 	cherche la cible dans les `rencontres`/`ressources`, mêmes champs que `boost_zone_event`,
-	repli carcasse → espèce compris."""
+	repli carcasse → espèce compris (`espece_source`, lu via `get_doc_fn`)."""
 	t, cible = obj.get("type"), obj.get("cible")
 	if t == "chasse":
 		return [obj["lieu"]] if obj.get("lieu") else []
@@ -392,20 +393,21 @@ def lieux_de_cible(obj: dict, index: dict, q: dict | None = None) -> list:
 				   if any(e.get("ressource") == cible for e in d.get("ressources") or [])]
 		if recolte:
 			return recolte
-		espece = focalisation._espece_de_carcasse(cible or "")
+		espece = espece_source(cible or "", get_doc_fn)
 		return [i for i, d in index.items()
 				if espece and any(e.get("espece") == espece for e in d.get("rencontres") or [])]
 	return []
 
 
-def piste_quete(q: dict, guide: dict, depuis: str, index: dict, graphe: dict, regles: dict) -> dict | None:
+def piste_quete(q: dict, guide: dict, depuis: str, index: dict, graphe: dict, regles: dict,
+				get_doc_fn=None) -> dict | None:
 	"""{lieu, distance} : le lieu le plus proche, connu de ce guide, joignable, où cette quête
 	se joue. Ex æquo : l'ordre d'id, pour que deux questions de suite donnent la même réponse."""
 	obj = (q or {}).get("objectif") or {}
 	if obj.get("type") not in OBJECTIFS_GUIDABLES:
 		return None
 	distances = focalisation.distances_depuis(graphe, depuis)
-	candidats = [(distances[lid], lid) for lid in lieux_de_cible(obj, index, q)
+	candidats = [(distances[lid], lid) for lid in lieux_de_cible(obj, index, q, get_doc_fn)
 				 if lid in distances and connait(guide, lid, index, regles)]
 	if not candidats:
 		return None
@@ -413,7 +415,8 @@ def piste_quete(q: dict, guide: dict, depuis: str, index: dict, graphe: dict, re
 	return {"lieu": lieu, "distance": distance}
 
 
-def sujets(character: dict, guide: dict, index: dict, graphe: dict, regles: dict) -> list:
+def sujets(character: dict, guide: dict, index: dict, graphe: dict, regles: dict,
+		   get_doc_fn=None) -> list:
 	"""Les quêtes actives sur lesquelles on peut l'interroger, avec ou sans piste : il doit
 	pouvoir répondre « ça, je ne connais pas » plutôt que de faire disparaître la quête."""
 	sortie = []
@@ -422,7 +425,7 @@ def sujets(character: dict, guide: dict, index: dict, graphe: dict, regles: dict
 			continue
 		if quetes.objectif_atteint(character, q):
 			continue
-		piste = piste_quete(q, guide, character.get("lieu"), index, graphe, regles)
+		piste = piste_quete(q, guide, character.get("lieu"), index, graphe, regles, get_doc_fn)
 		sortie.append({
 			"quete_id": q.get("id"),
 			"titre": q.get("titre", ""),

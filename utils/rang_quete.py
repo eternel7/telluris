@@ -4,7 +4,7 @@ Quêtes kill / collect / chasse : le rang est celui de la bête à affronter, me
 reste du jeu (`potentiel.potentiel_menace` → `potentiel.rang_de_potentiel`) :
 - kill, collect d'une matière animale : l'espèce sous le grade de RÉFÉRENCE
   (`potentiel.RANG_PROFIL_REFERENCE`, ce que l'espèce EST — même lecture que /admin/table) ;
-  collect : espèce de `focalisation.especes_de_carcasse` (`source_espece`, puis le nom) ;
+  collect : espèce de `espece_source.espece_source` (`source_espece`, puis le nom) ;
 - chasse : l'élite à son grade résolu (`objectif.profil`).
 Une collecte de ressource (aucune espèce) ou une cible illisible ⇒ None.
 
@@ -14,6 +14,7 @@ en dur. Un F STOCKÉ sur une quête kill / collect / chasse est donc tenu pour �
 Un rang écrit au-dessus de F garde le dernier mot.
 """
 
+from utils.espece_source import espece_source
 from utils.recrutement import RANGS
 
 TYPES_MENACE = ("kill", "collect", "chasse")
@@ -28,9 +29,7 @@ def rang_menace(objectif: dict | None, get_doc_fn) -> str | None:
 	from utils import potentiel, xp_monstre   # paresseux : potentiel → simulateur → combat
 	profil = potentiel.RANG_PROFIL_REFERENCE
 	if t == "collect":
-		from utils import focalisation   # paresseux : focalisation importe quetes
-		candidates = focalisation.especes_de_carcasse(cible, get_doc_fn)
-		espece = next((e for e in candidates if get_doc_fn(e)), None)
+		espece = espece_source(cible, get_doc_fn)
 	else:
 		espece = cible
 		if t == "chasse" and obj.get("profil"):

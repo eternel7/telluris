@@ -181,6 +181,8 @@ utils/
   slots_actions.py       # barre d'action de combat (pur) : entrées, invariante, migration à la lecture
   animations.py          # animations de combat (pur) : découpe d'une feuille, cascade de canaux, charge `vfx`
   quetes.py              # moteur de génération de quêtes (pur) + état joueur / progression / récompenses
+  espece_source.py       # SEUL passage matière → espèce (pur) : `source_espece`, puis le nom, 1ʳᵉ existante ; focus,
+                         #   rang de quête, guide, 🔎, banc 🧪 — jamais recopié (verrouillé par test_espece_source)
   rang_quete.py          # rang d'une quête kill/collect/chasse DÉDUIT de la menace de sa cible (pur) ; F stocké =
                          #   non renseigné à l'affichage (`rang_affiche`), rang écrit > F prioritaire
   transport.py           # quêtes de transport (pur) : cargaison, délai, géographie, courses authorées

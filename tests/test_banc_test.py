@@ -219,6 +219,8 @@ def _monde():
 		"lieu:tour": {"_id": "lieu:tour", "label": "La Tour"},
 		"lieu:boutique": {"_id": "lieu:boutique", "label": "La Boutique"},
 		"lieu:foret": {"_id": "lieu:foret", "label": "La Forêt"},
+		# L'espèce source d'une carcasse doit exister (`espece_source` le vérifie).
+		"espece:loup": {"_id": "espece:loup"},
 	}
 	return docs, docs.get, lambda sel: []
 

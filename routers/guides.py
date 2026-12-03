@@ -133,7 +133,7 @@ def dialogue(current_user: Annotated[dict, Depends(get_current_user)]):
 	guide = _guide(character)
 	regles = guides.regles_de(get_doc)
 	sujets = guides.sujets(character, guide, guides.index_lieux(find_docs, get_doc),
-						   focalisation.charger_graphe(find_docs), regles)
+						   focalisation.charger_graphe(find_docs), regles, get_doc)
 	return {"replique": guides.replique(guide, regles, "accueil"), "sujets": sujets, **_resync(character)}
 
 
@@ -154,7 +154,7 @@ def _cap_quete(character: dict, guide: dict, regles: dict, quete_id: str, index:
 	q = quetes.quete_active(character, quete_id)
 	if not q:
 		raise HTTPException(status_code=404, detail="Quête introuvable dans vos quêtes actives")
-	piste = guides.piste_quete(q, guide, character.get("lieu"), index, graphe, regles)
+	piste = guides.piste_quete(q, guide, character.get("lieu"), index, graphe, regles, get_doc)
 	if not piste:
 		return guides.replique(guide, regles, "inconnu", quete=q.get("titre", "")), []
 	nom = lieu_label(index.get(piste["lieu"]) or {}, piste["lieu"])
