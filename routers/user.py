@@ -574,7 +574,7 @@ def _evenement_de_zone(character: dict, lieu_doc: dict, pos: dict) -> tuple:
 	zone_defs = load_zone_defs_for_lieu(lieu_peuple, get_doc)
 	zone_event = resolve_zone_event(
 		pos["x"], pos["y"], lieu_peuple["zone_influences"], zone_defs,
-		boost=focalisation.boost_zone_event(character, lieu_peuple),
+		boost=focalisation.boost_zone_event(character, lieu_peuple, get_doc),
 		facteur_combat=_facteur_combat_bruit(character, lieu_doc))
 	return zone_event, lieu_peuple
 

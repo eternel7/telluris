@@ -322,3 +322,45 @@ def test_espece_weights_et_favori_recolte():
     assert foc.espece_weights_focus(c2) == {"espece:loup": cs.FOCUS_CIBLE_MULT}
     assert foc.favori_recolte(c2) == ("item:loup", cs.FOCUS_CIBLE_MULT)
     assert foc.favori_recolte(_char()) is None
+
+
+# ── Partie d'animal : espèce relue dans `source_espece` (item:griffon_tete → espece:griffon) ──
+
+_DOCS_GRIFFON = {
+    "item:griffon_tete": {"_id": "item:griffon_tete", "source_espece": "espece:griffon"},
+    "espece:griffon": {"_id": "espece:griffon"},
+}
+
+
+def _focus_tete():
+    q = _quete(type_="collect", cible="item:griffon_tete")
+    return _char(focalisation={"type": "quete", "cible": "quete:q1"}, quetes_actives=[q])
+
+
+def test_especes_de_carcasse_source_espece_puis_nom():
+    assert foc.especes_de_carcasse("item:griffon_tete", _DOCS_GRIFFON.get) == [
+        "espece:griffon", "espece:griffon_tete"]
+    # Sans base, ou item sans `source_espece` : la règle du nom seule (comportement d'avant).
+    assert foc.especes_de_carcasse("item:griffon_tete") == ["espece:griffon_tete"]
+    assert foc.especes_de_carcasse("item:loup", {"item:loup": {"source_espece": "espece:loup"}}.get) == ["espece:loup"]
+    assert foc.especes_de_carcasse("item:loup", {}.get) == ["espece:loup"]
+
+
+def test_partie_animale_boost_et_poids_sur_l_espece_source():
+    c = _focus_tete()
+    lieu = {"rencontres": [{"espece": "espece:griffon", "zones": ["zone:d1@98"]}]}
+    b = foc.boost_zone_event(c, lieu, _DOCS_GRIFFON.get)
+    assert b["type"] == "combat" and b["zones"] == {"zone:d1@98"}
+    assert foc.espece_weights_focus(c, _DOCS_GRIFFON.get) == {"espece:griffon": cs.FOCUS_CIBLE_MULT}
+    # Sans base : l'ancien repli par le nom, qui ne trouve rien ici.
+    assert foc.boost_zone_event(c, lieu) is None
+
+
+def test_partie_animale_repli_sur_le_nom_si_source_absente_du_lieu():
+    # `source_espece` présente mais absente du lieu et du bestiaire : le nom prend le relais.
+    docs = {"item:loup": {"source_espece": "espece:inconnue"}}
+    q = _quete(type_="collect", cible="item:loup")
+    c = _char(focalisation={"type": "quete", "cible": "quete:q1"}, quetes_actives=[q])
+    lieu = {"rencontres": [{"espece": "espece:loup", "zones": ["z1"]}]}
+    assert foc.boost_zone_event(c, lieu, docs.get)["zones"] == {"z1"}
+    assert foc.espece_weights_focus(c, docs.get) == {"espece:loup": cs.FOCUS_CIBLE_MULT}
