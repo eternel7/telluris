@@ -20,8 +20,8 @@ Les trois doivent s'accorder, sans jamais se fondre l'un dans l'autre. Ce cahier
 - **[Monde]** Les flux magiques baignent le monde **depuis les origines**, et les monstres rôdaient déjà quand les trois frères ont inventé les portails. On raconte Telluris, jamais en la comparant à l'histoire de la Terre.
 - **[Monde]** **Aucune guerre entre Anthropes.** Faire marcher une armée sur des terres hostiles, c'est perdre d'avance. Les rivalités sont commerciales, politiques, d'influence. L'adversaire est la faune, la flore, la magie, l'inconnu. Une cité menacée l'est par un **donjon qui déborde**, jamais par une autre cité. Une **armée de monstres** peut exister ; les mots de la guerre, dans un texte, visent les monstres.
 - **[Monde]** **Adapter plutôt qu'inventer.** Les mythes et les personnages réels ont existé sur Telluris, mais ils nous sont parvenus déformés par les siècles. On s'appuie sur eux. L'ordre réel des événements peut être inversé.
-- **[Monde]** Ni dates terrestres, ni électricité, ni christianisme dans l'histoire d'une cité. Les édifices gardent leur nom réel, mais leur fonction est tellurienne : un portail, une garnison. On compte par les **quatre ères** (antédiluvien, Âge des Remparts, Âge des Portails, Âge des Donjons).
-- **[Monde]** **La Lignée est secondaire.** On se distingue par la richesse, le rang, la fonction et la réputation. Il n'y a pas de racisme institutionnel, et la foule est mêlée par défaut.
+- **[Monde]** Ni dates terrestres, ni électricité, ni christianisme dans l'histoire d'une cité. Les édifices gardent leur nom réel, mais leur fonction est tellurienne : un portail, une garnison. On compte par les **quatre ères** (antédiluvien, Âge des Remparts, Âge des Portails, Âge des Donjons). Un jour de l'année sans millésime reste admis : Orléans fête Jeanne chaque 8 mai.
+- **[Monde]** **La Lignée est secondaire.** On se distingue par la richesse, le rang, la fonction et la réputation. Il n'y a pas de racisme institutionnel : aucune cité n'a de quartier réservé ni de loi propre à une Lignée, et la foule est mêlée par défaut.
 - **[Monde]** **Les mystères ne se résolvent jamais.** Les réponses restent provisoires, des personnages portent des théories contradictoires, et le joueur se fait sa propre idée. Même la vérité du monde, quand elle est décidée, reste cachée et disputée.
 
 ### Chaque chose a une raison d'être
@@ -55,7 +55,7 @@ Les trois doivent s'accorder, sans jamais se fondre l'un dans l'autre. Ce cahier
 
 Elles valent tant qu'une décision de l'Auteur ne les change pas. Une décision nouvelle **réécrit** la règle là où elle figure.
 
-- **[Monde]** Les points ouverts : la taxonomie des écoles de magie, les règles de stabilisation des portails, l'organisation politique de chaque cité (celle de Lutecia est fixée : un conseil des institutions présidé par un prévôt), le statut juridique des Lignées.
+- **[Monde]** Les points ouverts : la taxonomie des écoles de magie, les règles de stabilisation des portails, l'organisation politique de chaque cité (celle de Lutecia est fixée : un conseil des institutions présidé par un prévôt).
 - **[Monde]** Le **réseau des portails transversaux** : des liens s'ajoutent à mesure que des cités sont décrites, toujours avec une utilité qui justifie leur coût (voir [Le réseau des portails](../monde/20261120_reseau_des_portails.md)).
 - **[Monde]** Le **nombre de Lignées** : cinq aujourd'hui. La Lignée féline reste une proposition.
 

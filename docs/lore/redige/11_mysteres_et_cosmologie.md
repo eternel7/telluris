@@ -24,9 +24,9 @@ Leur fin reste ouverte. Les uns disent qu'ils se sont dispersés et que leurs le
 
 Sous Telluris et sous les mondes divins existe une mémoire qui n'est pas un monde de plus : elle retient la trace de tout ce qui existe, a existé ou aurait pu exister, jusqu'aux interventions venues d'ailleurs. Chaque culture l'a entrevue et nommée à sa façon : la **Tablette des destins** à Babylone, le **puits d'Urd** où les Nornes gravent les destins au pied d'Yggdrasil, le **Livre de Thot** en Égypte, les **Tables de Pierre** à Mu ; « Archives akashiques » est le nom savant que lui donnent quelques érudits. Elle garde des traces, pas une vérité : souvenirs incomplets, interprétations fausses, réalités qui n'ont pas eu lieu. Les Grigori l'ont entrevue ; Jésus l'a atteinte en joueur et y a compris que les dieux n'étaient pas l'origine dernière ; chaque Révélateur l'a lue selon sa culture. Elle porte des marques d'êtres venus d'ailleurs : observateurs ou auteurs du monde, nul ne le tranche.
 
-## Hārūt et Mārūt *(proposé, non tranché)*
+## Hārūt et Mārūt
 
-On raconte que deux anges sont venus à Babylone à l'époque de Salomon, après l'œuvre des trois frères. Ils auraient enseigné une magie dangereuse comme une épreuve : « Le sort n'est pas coupable. Celui qui le lance répond de son intention. » Les tablettes de Babylone auraient gardé une part de leur savoir. Qui les a envoyés reste une question ouverte.
+Au temps de Salomon, après l'œuvre des trois frères et bien avant la Vague, deux anges sont venus à Babylone : Hārūt et Mārūt. Les Nosferatu furent leurs élèves, et les tablettes de Babylone ont gardé une part de leur savoir. Qui les a envoyés reste une question ouverte. Ils auraient enseigné une magie dangereuse comme une épreuve : « Le sort n'est pas coupable. Celui qui le lance répond de son intention. » *(proposé, non tranché)*
 
 ## La vérité qu'on ne dit pas aux débutants
 

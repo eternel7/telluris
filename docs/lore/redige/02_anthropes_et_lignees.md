@@ -18,7 +18,7 @@ Les traits d'une Lignée sont des tendances, jamais des destins.
 
 ## La Lignée est secondaire
 
-Dans les Cités-États, on ne juge pas quelqu'un à sa Lignée. On le juge à sa richesse, à son rang, à sa fonction et à sa réputation. Une dame de haut rang peut être elfe ou naine, un prêtre peut être ogre, un paladin hobbit. Il n'existe ni quartier réservé, ni loi propre à une Lignée.
+Dans les Cités-États, on ne juge pas quelqu'un à sa Lignée. On le juge à sa richesse, à son rang, à sa fonction et à sa réputation. Une dame de haut rang peut être elfe ou naine, un prêtre peut être ogre, un paladin hobbit. Aucune cité n'a de quartier réservé ni de loi propre à une Lignée.
 
 Cette absence de séparation n'a rien d'un idéal proclamé. Elle vient d'une nécessité : derrière des remparts assiégés par les monstres, on survit ensemble ou l'on ne survit pas. Quand la bête frappe à la porte, personne ne demande de quelle Lignée est celui qui tient la lance à côté de soi.
 
@@ -26,7 +26,7 @@ C'est pourquoi la foule, dans les rues de Telluris, est toujours mêlée. Des og
 
 ## Ni peuples ni nations
 
-Les Lignées n'ont ni territoire, ni histoire, ni royaume qui leur soit propre. Ce qui fait l'identité des Anthropes, c'est leur cité et leur région : on est Lutécien, Vénitien ou Islandais avant d'être nain ou elfe. Chaque cité règle à sa façon ce que la loi dit, ou ne dit pas, des Lignées.
+Les Lignées n'ont ni territoire, ni histoire, ni royaume qui leur soit propre. Ce qui fait l'identité des Anthropes, c'est leur cité et leur région : on est Lutécien, Vénitien ou Islandais avant d'être nain ou elfe.
 
 ## Les peuples restés à l'écart
 
