@@ -15,6 +15,7 @@ from utils.characters import (
 )
 from utils import quetes
 from utils import focalisation
+from utils import rang_quete
 from utils import recrutement
 from utils import contenants
 from utils import escorte
@@ -53,7 +54,7 @@ def _offre_view(o: dict) -> dict:
 		"source": o.get("source", "genere"),
 		"titre": o.get("titre", "—"),
 		"description": o.get("description", ""),
-		"rang": o.get("rang", "F"),
+		"rang": rang_quete.rang_affiche(o, get_doc),
 		"objectif": obj,
 		"cible_nom": quetes._cible_nom(obj),
 		"recompenses": {
@@ -256,7 +257,7 @@ async def quetes_terminer(
 	termine.append({
 		"id": q.get("id"),
 		"titre": q.get("titre", "—"),
-		"rang": q.get("rang", "F"),
+		"rang": rang_quete.rang_affiche(q, get_doc),
 		"recompenses": q.get("recompenses", {}),
 		"giver": q.get("giver"),   # lu par acces.quete_reussie_cite
 		"termine_at": quetes.now_epoch(),

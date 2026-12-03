@@ -181,6 +181,8 @@ utils/
   slots_actions.py       # barre d'action de combat (pur) : entrées, invariante, migration à la lecture
   animations.py          # animations de combat (pur) : découpe d'une feuille, cascade de canaux, charge `vfx`
   quetes.py              # moteur de génération de quêtes (pur) + état joueur / progression / récompenses
+  rang_quete.py          # rang d'une quête kill/collect/chasse DÉDUIT de la menace de sa cible (pur) ; F stocké =
+                         #   non renseigné à l'affichage (`rang_affiche`), rang écrit > F prioritaire
   transport.py           # quêtes de transport (pur) : cargaison, délai, géographie, courses authorées
   accord_espece.py       # accord d'une espèce (pur) : article/contraction/pronom d'après `genre`, `pluriel`,
                          #   `nom_propre`, `h_aspire` du doc `espece:*` (posés par `dev/gen_genres_especes.py`) ;

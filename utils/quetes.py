@@ -23,6 +23,7 @@ from utils import accord_espece, bois, marche
 # `recrutement` n'importe que characters/consommables/montures, jamais quetes.
 from utils import recrutement
 from utils import xp_monstre
+from utils import rang_quete
 from utils import zones as zones_util
 
 
@@ -376,7 +377,7 @@ def _generer_chasse(guild_doc: dict, parent_doc: dict, cible, get_doc_fn=None) -
 			f"écume {lieu_nom}. La guilde met sa tête à prix : "
 			f"traquez-{accord_espece.pronom(espece_doc)} et abattez-{accord_espece.pronom(espece_doc)}."
 		),
-		"rang": "F",
+		"rang": rang_quete.rang_menace(objectif, get_doc_fn) or "F",
 		"objectif": objectif,
 		"recompenses": {"xp": xp, "cuivre": cuivre, "items": []},
 		"statut": "offerte",
@@ -435,7 +436,7 @@ def generer_quete(guild_doc: dict, parent_doc: dict, type_obj: str, cible, nivea
 		"lieu_parent": (parent_doc or {}).get("_id"),
 		"titre": titre,
 		"description": desc_tpl.format(q=quantite, nom=nom),
-		"rang": "F",
+		"rang": rang_quete.rang_menace({"type": type_obj, "cible": cible}, get_doc_fn) or "F",
 		"objectif": {"type": type_obj, "cible": cible, "quantite": quantite},
 		"recompenses": {"xp": xp, "cuivre": cuivre, "items": []},
 		"statut": "offerte",
@@ -801,7 +802,7 @@ def quete_detail(character: dict, q: dict, get_doc_fn=None) -> dict:
 		"id": q.get("id") or q.get("_id"),
 		"titre": q.get("titre", "—"),
 		"description": q.get("description", ""),
-		"rang": q.get("rang", "F"),
+		"rang": rang_quete.rang_affiche(q, get_doc),
 		"objectif": obj,
 		"progress": min(prog, qte) if qte else prog,
 		"quantite": qte,
