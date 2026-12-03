@@ -24,6 +24,7 @@ import models.character_stats as character_stats
 from utils.characters import lieu_label
 from utils.lieux import _DIR_BIT
 from utils.quetes import quete_active, objectif_atteint
+from utils.espece_source import espece_source
 
 
 # ── État ──────────────────────────────────────────────────────────────────────
@@ -311,18 +312,14 @@ def guidage(character: dict, lieu_doc: dict, find_docs_fn, get_doc_fn) -> dict |
 
 # ── Biais des tirages ─────────────────────────────────────────────────────────
 
-def _espece_de_carcasse(item_id: str) -> str:
-	"""item:<sub> → espece:<sub> (règle 1-pour-1 du loot, cf. _loot_item_id)."""
-	return "espece:" + item_id[len("item:"):] if item_id.startswith("item:") else ""
-
-
-def boost_zone_event(character: dict, lieu_doc: dict) -> dict | None:
+def boost_zone_event(character: dict, lieu_doc: dict, get_doc_fn=None) -> dict | None:
 	"""Boost à passer à resolve_zone_event si la cible du focus est présente dans le lieu.
 
 	{"type": "combat"|"ressource", "mult": FOCUS_EVENEMENT_MULT, "zones": {zone_def_ids}}
 	— `zones` = zone-defs où la cible figure ; resolve_zone_event n'applique le boost
 	que si l'une d'elles est active. Une quête collect de carcasse (aucune entrée
-	`ressources` ne la produit) booste les combats contre l'espèce source à la place.
+	`ressources` ne la produit) booste les combats contre l'espèce source à la place
+	(`espece_source.espece_source`, lu via `get_doc_fn`).
 	"""
 	eff = focalisation_effective(character)
 	if not eff:
@@ -333,7 +330,7 @@ def boost_zone_event(character: dict, lieu_doc: dict) -> dict | None:
 		# priorité à la récolte ; repli carcasse → combats contre l'espèce source
 		cibles = [
 			("ressources", "ressource", eff["item"], "ressource"),
-			("rencontres", "espece", _espece_de_carcasse(eff["item"]), "combat"),
+			("rencontres", "espece", espece_source(eff["item"], get_doc_fn), "combat"),
 		]
 	else:
 		return None
@@ -349,10 +346,10 @@ def boost_zone_event(character: dict, lieu_doc: dict) -> dict | None:
 	return None
 
 
-def espece_weights_focus(character: dict) -> dict | None:
+def espece_weights_focus(character: dict, get_doc_fn=None) -> dict | None:
 	"""{espece_id: FOCUS_CIBLE_MULT} pour le tirage d'espèces d'un combat, ou None.
 
-	Un focus collect de carcasse pondère l'espèce source (item:<sub> ↔ espece:<sub>) ;
+	Un focus collect de carcasse pondère l'espèce source (`espece_source.espece_source`) ;
 	une clé absente du pool est simplement sans effet (tirage uniforme inchangé).
 	"""
 	eff = focalisation_effective(character)
@@ -361,7 +358,7 @@ def espece_weights_focus(character: dict) -> dict | None:
 	if eff["mode"] == "kill":
 		return {eff["espece"]: character_stats.FOCUS_CIBLE_MULT}
 	if eff["mode"] == "collect":
-		espece = _espece_de_carcasse(eff["item"])
+		espece = espece_source(eff["item"], get_doc_fn)
 		if espece:
 			return {espece: character_stats.FOCUS_CIBLE_MULT}
 	return None

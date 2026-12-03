@@ -286,14 +286,14 @@ def _demarrer_combat(body: StartCombatRequest, current_user: dict):
     elif epreuve:
         monstres = instantiate_monsters(
             pool_especes, profils, nb_monstres, [], profil_weights=profil_weights,
-            espece_weights=focalisation.espece_weights_focus(character),
+            espece_weights=focalisation.espece_weights_focus(character, get_doc),
         )
     else:
         monstres = instantiate_groupes(
             pool_especes, profils, budget,
             lambda e, p: xp_monstre.potentiel_specimen(e["_id"], (p or {}).get("_id"), get_doc),
             profil_weights=profil_weights,
-            espece_weights=focalisation.espece_weights_focus(character),
+            espece_weights=focalisation.espece_weights_focus(character, get_doc),
             affinites=get_doc(composition_rencontre.DOC_ID),
             # Fourchette d'effectif (`espece.effectif`) : un spécimen de plus par paire — sauf
             # avec le bruit, qui place l'effectif dans la fourchette.

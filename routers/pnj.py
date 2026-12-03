@@ -555,7 +555,7 @@ def _resoudre_apport(character: dict, pnj_doc: dict, lieu_doc: dict, op: str,
 	lieu_id = (lieu_doc or {}).get("_id")
 
 	if op == "accepter":
-		q = apport.accepter(character, pnj_doc, lieu_id)
+		q = apport.accepter(character, pnj_doc, lieu_id, get_doc)
 		if not q:
 			raise HTTPException(status_code=422, detail="Rien à vous confier ici.")
 		if save_doc(character) is None:

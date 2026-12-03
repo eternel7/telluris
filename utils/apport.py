@@ -200,8 +200,9 @@ def placeholders(character: dict, pnj_doc: dict, lieu_id: str | None, nom_item_f
 	}
 
 
-def accepter(character: dict, pnj_doc: dict, lieu_id: str) -> dict | None:
-	"""Pose la quête dans `quetes_actives` (mute sans save). None si rien n'est offert."""
+def accepter(character: dict, pnj_doc: dict, lieu_id: str, get_doc_fn=None) -> dict | None:
+	"""Pose la quête dans `quetes_actives` (mute sans save). None si rien n'est offert.
+	Sans `rang` écrit, celui de la menace de la pièce demandée (`rang_quete`, via `get_doc_fn`)."""
 	spec = offre_spec(pnj_doc)
 	if not spec or not etat(character, pnj_doc, lieu_id)["apport_offert"]:
 		return None
@@ -214,6 +215,9 @@ def accepter(character: dict, pnj_doc: dict, lieu_id: str) -> dict | None:
 		"recompenses": spec["recompenses"],
 		**({"rang": spec["rang"]} if spec.get("rang") else {}),
 	})
+	if not spec.get("rang") and get_doc_fn:
+		from utils import rang_quete   # paresseux, comme partout vers potentiel
+		q["rang"] = rang_quete.rang_affiche(q, get_doc_fn)
 	if spec.get("localisation"):
 		# Hors de `objectif` : une collecte n'a pas de lieu de remise ailleurs que chez le donneur.
 		# Copie PROFONDE : le snapshot ne partage rien avec l'offre du doc PNJ.

@@ -27,6 +27,7 @@
 
 import copy
 
+from utils.espece_source import espece_source
 from utils import journal
 from utils import quetes
 from utils import zones as zones_util
@@ -194,8 +195,8 @@ def _ou_vit_la_cible(obj: dict, giver_doc: dict, get_doc_fn, find_docs_fn) -> tu
 		connexions = find_docs_fn({"type": "connection", "nodes": {"$elemMatch": {"lieu": parent_id}}}) or []
 		candidats += quetes.pays_relies(parent, connexions, get_doc_fn)
 	cible = obj.get("cible") or ""
-	especes = {cible} if obj.get("type") == "kill" else (
-		{"espece:" + cible[len("item:"):]} if cible.startswith("item:") else set())
+	source = espece_source(cible, get_doc_fn) if obj.get("type") != "kill" else None
+	especes = {cible} if obj.get("type") == "kill" else ({source} if source else set())
 	for lieu in candidats:
 		for r in lieu.get("rencontres") or []:
 			if r.get("espece") in especes:

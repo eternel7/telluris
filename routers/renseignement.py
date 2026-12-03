@@ -220,7 +220,7 @@ def _cible_de_quete(q: dict, index: dict) -> str | None:
 		return obj.get("cible")
 	if obj.get("type") in rens.OBJECTIFS_LIEU:
 		from utils import guides
-		lieux = guides.lieux_de_cible(obj, index, q)
+		lieux = guides.lieux_de_cible(obj, index, q, get_doc)
 		return lieux[0] if lieux else None
 	return None
 
@@ -356,7 +356,7 @@ def _pistes_pour(cibles: list, m: dict, ctx: dict, donjons: list, boutiques: lis
 				 exclure: set | None = None) -> list:
 	toutes = []
 	for cid in cibles:
-		for p in rens.pistes_de(cid, m["sources"], ctx["index"], donjons, boutiques):
+		for p in rens.pistes_de(cid, m["sources"], ctx["index"], donjons, boutiques, get_doc):
 			if exclure and (p["cible"], p["lieu"]) in exclure:
 				continue
 			toutes.append(p)
@@ -584,21 +584,21 @@ def _chercher_guilde(character: dict, ctx: dict, app: dict, body: dict) -> dict:
 	# ── Pistes ───────────────────────────────────────────────────────────────────
 	speciales = rens.pistes_speciales(cible_id, index, donjons)
 	brutes = speciales if speciales is not None else rens.pistes_de(
-		cible_id, list(rens.SOURCES), index, donjons, monde["boutiques"])
+		cible_id, list(rens.SOURCES), index, donjons, monde["boutiques"], get_doc)
 	tout = rens.a_portee(brutes, distances, portee_lieux=len(index) + 1)
 	pistes_pays = [p for p in tout if rens.dans_pays(p, coin["pays"], index)]
 	coin_seul = mode in rens.MODES_COIN
 	seuil_v, sans_jet = app["seuil"], False
 	if recrue:
 		pistes_dangers = [p for cid in sujets["dangers"]
-						  for p in rens.a_portee(rens.pistes_de(cid, ["lieu", "zone"], index, donjons, []),
+						  for p in rens.a_portee(rens.pistes_de(cid, ["lieu", "zone"], index, donjons, [], get_doc),
 												 distances, portee_lieux=len(index) + 1)
 						  if rens.dans_pays(p, coin["pays"], index)]
 		vus = rens.affrontes(pnj.get("_id"), pistes_dangers, _rang_pnj(app), _rang)
 		metier = rens.methode_de_vocation(pnj.get("voc"), rens.methodes_de(ctx["regles"])[0])
 		pistes_metier = []
 		if metier and speciales is None and rens.cible_ok(metier, cible_id, _doc_cible(cible_id), _rang):
-			pistes_metier = rens.a_portee(rens.pistes_de(cible_id, metier["sources"], index, donjons, monde["boutiques"]),
+			pistes_metier = rens.a_portee(rens.pistes_de(cible_id, metier["sources"], index, donjons, monde["boutiques"], get_doc),
 										  distances, portee_max=metier["portee_max"])
 			if coin_seul:
 				pistes_metier = [p for p in pistes_metier if rens.dans_pays(p, coin["pays"], index)]
@@ -610,7 +610,7 @@ def _chercher_guilde(character: dict, ctx: dict, app: dict, body: dict) -> dict:
 	fausses = []
 	if speciales is None:
 		fausses = [p for cid in sujets["dangers"] + sujets["ressources"] if cid != cible_id
-				   for p in rens.a_portee(rens.pistes_de(cid, ["lieu", "zone"], index, donjons, []), distances)]
+				   for p in rens.a_portee(rens.pistes_de(cid, ["lieu", "zone"], index, donjons, [], get_doc), distances)]
 	rand = _hasard()
 	res = rens.resoudre(m, seuil_v, pistes, rand=rand, fausses=fausses, sans_jet=sans_jet)
 	niveau = res["niveau"]
