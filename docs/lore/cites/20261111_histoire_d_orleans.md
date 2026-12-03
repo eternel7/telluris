@@ -18,9 +18,9 @@ Une paladine arrive alors, **sortie de nulle part**. Jeanne brise une à une les
 
 Jeanne parlait de ses voix (Michel, Catherine, Marguerite) ; nul ne sait ce qu'elles étaient. Nul ne sait non plus d'où elle venait. Selon les uns, c'était une bergère d'un village des marches ; selon d'autres, une envoyée de ses voix ; d'autres encore la disent venue d'un portail. Elle est **repartie comme elle était venue**, et personne ne sait ni où ni comment.
 
-Elle a laissé deux héritages. Le premier est un sort. Le Rayon de lumière s'apprenait déjà dans les livres ; Jeanne savait le faire évoluer en **Lance de lumière**, et cela, aucun livre ne l'enseigne : depuis elle, la Lance se transmet de maître à élève. Elle l'a apprise aux Paladins de Lutecia ; Montmartre en a fait l'arme ultime contre les monstres volants.
+Elle a laissé deux héritages. Le premier est un sort. Le Rayon de lumière s'apprenait déjà dans les livres ; Jeanne savait le faire évoluer en **Lance de lumière**, et cela, aucun livre ne l'enseigne : depuis elle, la Lance se transmet de maître à élève. Elle l'a apprise aux Paladins de Lutècia ; Montmartre en a fait l'arme ultime contre les monstres volants.
 
-Le second héritage est une alliance. Jeanne a fait voir à Lutecia que les voies d'Orléans (le fleuve, les portails) servaient la capitale tant que les deux cités restaient en bons termes, et Orléans trouvait en Lutecia des Architectes capables de tenir ses portails. De là est né un **pacte perpétuel** : Lutecia fournit les Architectes, Orléans ouvre ses voies. Il n'y a ni duc ni lien dynastique entre elles, seulement une parole tenue depuis des siècles. Aucun portail ne relie pourtant les deux cités : on va de l'une à l'autre par la route et par la Loire, sous escorte paladine.
+Le second héritage est une alliance. Jeanne a fait voir à Lutècia que les voies d'Orléans (le fleuve, les portails) servaient la capitale tant que les deux cités restaient en bons termes, et Orléans trouvait en Lutècia des Architectes capables de tenir ses portails. De là est né un **pacte perpétuel** : Lutècia fournit les Architectes, Orléans ouvre ses voies. Il n'y a ni duc ni lien dynastique entre elles, seulement une parole tenue depuis des siècles. Aucun portail ne relie pourtant les deux cités : on va de l'une à l'autre par la route et par la Loire, sous escorte paladine.
 
 Jeanne vient juste après la Vague, au temps d'Arthur, un siècle avant Charlemagne.
 
@@ -45,9 +45,9 @@ Les deux cités de l'eau sont restées sœurs : l'**École des Turcies** d'Orlé
 
 ## Les portails d'aujourd'hui
 
-Deux portails transversaux vivent encore, bâtis par les héritiers des frères et entretenus depuis Jeanne par les Architectes de Lutecia. Leur usage est réservé aux aventuriers de rang A, comme le reste du monde :
+Deux portails transversaux vivent encore, bâtis par les héritiers des frères et entretenus depuis Jeanne par les Architectes de Lutècia. Leur usage est réservé aux aventuriers de rang A, comme le reste du monde :
 
-- au **port du Châtelet**, sur les quais, une arche capricieuse mène à **Lyon** : le vieux portage de la Loire au Rhône. Maîtresse Ermengarde des Arches, Architecte de Lutecia en résidence, l'entretient ;
+- au **port du Châtelet**, sur les quais, une arche capricieuse mène à **Lyon** : le vieux portage de la Loire au Rhône. Maîtresse Ermengarde des Arches, Architecte de Lutècia en résidence, l'entretient ;
 - à la **porte de Bourgogne**, une arche calme mène à **Notre-Dame de Bruges** : les draps de Flandre y passent contre le grain et le vin.
 
 ## Orléans aujourd'hui
@@ -64,6 +64,6 @@ Un conseil gouverne la cité. L'École des Turcies y a un droit de veto sur tout
 
 - **Source :** séance Claude Code du 11/11/2026, sur une proposition de ChatGPT apportée par l'Auteur.
 - **Créée :** 11/11/2026
-- **Statut :** **arbitré** le 11/11/2026 par le questionnaire interactif : l'arbitrage **fait foi** et l'emporte sur les propositions de ChatGPT (le portail vers Lutecia, le duc et Clovis y sont écartés).
+- **Statut :** **arbitré** le 11/11/2026 par le questionnaire interactif : l'arbitrage **fait foi** et l'emporte sur les propositions de ChatGPT (le portail vers Lutècia, le duc et Clovis y sont écartés).
 - **Au dump (08/11)** : `lieu:orleans` (ville, parent `lieu:france`, carte `orleans_start_city.png`, quatre sorties vers la France), la guilde **Le Relais de la Loire** (comptoir, réception, bureau ouvert au rang D d'Orléans), sa réceptionniste **Perrine Boucher** (naine, « tient les connaissements du fleuve au grain de sel près ») et son maître **Agnan le Gabarrier** (ogre, ancien convoyeur de gabarres). **Aucun portail, aucun PNJ d'histoire, aucun monument.** Au dump encore : `sort:rayon_de_lumiere` (« On l'enseigne dans les livres ; les paladins des tours de guet savent qu'il n'en est que l'ébauche ») et `sort:lance_de_lumiere` (« Aucun livre ne l'enseigne : un maître le transmet »).
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20261111_histoire_d_orleans.md`.

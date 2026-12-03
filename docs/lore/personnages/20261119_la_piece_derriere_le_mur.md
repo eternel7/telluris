@@ -6,7 +6,7 @@ Après Jumièges, Aélis de Montfaucon vit aux Archives des Seuils. Aélis ne se
 
 **Maître Villard de Honnecourt**, le nain maître d'œuvre de la Cour des Arches, sait plier l'espace. Ses copies obéissent à deux règles : rien de vivant dedans, et jamais un de ces objets dans un autre. Or Villard a perdu une boîte qui ne peut pas se perdre. Il l'avait rapportée de l'endroit où il a parachevé sa formation, et cet endroit est **Mu** ; mais cela, il ne le dit jamais. Au rang C, Mu n'est jamais nommée.
 
-L'aventurier entre dans l'histoire par l'une de quatre portes, toutes ouvertes une fois Jumièges réussie : Aélis aux Archives des Seuils, Villard lui-même, la réception de la Guilde de Lutecia ou Maëlys. La réception et Maëlys renvoient simplement vers Villard.
+L'aventurier entre dans l'histoire par l'une de quatre portes, toutes ouvertes une fois Jumièges réussie : Aélis aux Archives des Seuils, Villard lui-même, la réception de la Guilde de Lutècia ou Maëlys. La réception et Maëlys renvoient simplement vers Villard.
 
 ?{Aélis l'annonce ainsi : « Maître Villard ne dort plus depuis trois nuits. Il ne dira pas pourquoi à un apprenti. À vous, peut-être. » Villard, lui : « Vous êtes de ceux qui ont ramené Aélis vivante. J'ai perdu quelque chose qui ne peut pas se perdre. » Et Maëlys ajoute : « Si vous voyez une porte rouge là-dedans, vous me le direz. »}?
 

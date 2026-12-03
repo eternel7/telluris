@@ -116,7 +116,7 @@ Par exemple, je vois actuellement des extraits de conversations comme :
 - *Créer trois revirements émotionnels*
 - *Écrire dialogues de Milo*
 - *Progression des lieux de guilde*
-- *Idées de quêtes à Lutecia*
+- *Idées de quêtes à Lutècia*
 - *Étoffer l'intrigue des catacombes*
 - *Prompt système magie poids porté*
 

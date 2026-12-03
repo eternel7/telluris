@@ -24,7 +24,7 @@ Ce n'est pas une épreuve de rang, mais la quatrième escorte de **Bouchard de C
 
 Sur la route du nord, des **loups** harcèlent les flancs du convoi et des **corneilles** tournent au-dessus. Ils ne cherchent pas à tuer : ils rabattent le convoi hors de la grande route, vers un vieux chemin envahi de ronces, le **Chemin du Saint**. Au coude du chemin, parmi les ruines d'une borne, attend le **serpent de Marcel**, un être unique. Les loups restent à la lisière : ils attendent les restes.
 
-Le Relais est un monastère-relais fortifié, bâti autour d'une basilique qui abrite le tombeau de Denis ; c'était une auberge-relais bien avant les monothéismes. **Frère Hilduin**, le portier, un elfe si vieux que sa peau semble de parchemin, croit que la bête du Chemin est celle qui a décapité Denis. Deux légendes se contredisent. Dans l'une, **Denis**, paladin de la Butte à l'Âge des Remparts, marcha vers le nord, sa tête entre les mains, et la bête le suivit sans jamais le rattraper, jusqu'à s'arrêter là où il tomba. Dans l'autre, **Marcel**, un vieil homme au bâton, fit sortir un serpent de Lutecia et le perdit de vue ; dans les faubourgs, on dit encore « emmené par Marcel » de ce qui a disparu *(proposé, non tranché)*. Ce n'est peut-être pas la même bête.
+Le Relais est un monastère-relais fortifié, bâti autour d'une basilique qui abrite le tombeau de Denis ; c'était une auberge-relais bien avant les monothéismes. **Frère Hilduin**, le portier, un elfe si vieux que sa peau semble de parchemin, croit que la bête du Chemin est celle qui a décapité Denis. Deux légendes se contredisent. Dans l'une, **Denis**, paladin de la Butte à l'Âge des Remparts, marcha vers le nord, sa tête entre les mains, et la bête le suivit sans jamais le rattraper, jusqu'à s'arrêter là où il tomba. Dans l'autre, **Marcel**, un vieil homme au bâton, fit sortir un serpent de Lutècia et le perdit de vue ; dans les faubourgs, on dit encore « emmené par Marcel » de ce qui a disparu *(proposé, non tranché)*. Ce n'est peut-être pas la même bête.
 
 De retour à Montmartre, Bouchard a fait demander aux Templiers : pas un donjon à deux lieues. La bête était là avant la route, peut-être avant les murs ; on a fait un coude pour l'éviter, puis on a oublié pourquoi. C'est la vérité du monde, et personne ne peut la prouver. Au Sacré-Cœur, **Dame Geneviève**, elle, n'y croit pas. Et pourquoi les loups rabattent-ils maintenant, personne ne le sait.
 
@@ -36,9 +36,9 @@ L'enquête mène à une cave aux cinq arches, où l'ordre de passage compte plus
 
 La boîte n'est pas un contenant : des vivants l'habitent, ce que Villard interdit à ses copies. C'est toute l'anomalie. Un contenant mal plié qui aurait appris à garder des vivants, selon Villard ; un portail à une seule ouverture replié sur lui-même, selon Aélis ; ou une maison plus ancienne que la boîte, qui n'en serait que la porte, selon le Púca *(proposé, non tranché)*.
 
-## Les épreuves des rangs B et A de Lutecia
+## Les épreuves des rangs B et A de Lutècia
 
-Pour monter au rang B, puis au rang A, il faut faire ses preuves auprès de **Maëlys de Valombre**. Elle ne propose pas une épreuve mais plusieurs, et l'aventurier en choisit une à la fois. Les chasses mènent à travers la France, jamais dans Lutecia.
+Pour monter au rang B, puis au rang A, il faut faire ses preuves auprès de **Maëlys de Valombre**. Elle ne propose pas une épreuve mais plusieurs, et l'aventurier en choisit une à la fois. Les chasses mènent à travers la France, jamais dans Lutècia.
 
 **Vers le rang B.**
 
@@ -65,4 +65,4 @@ Quand l'aventurier passe la nuit chez soi, le calme de la maison s'installe : le
 
 ---
 
-Sources : [L'enquête du Morvan](../personnages/20261014_enquete_du_morvan.md) · [L'enquête d'Escolives](../personnages/20261013_enquete_d_escolives.md) · [La route de Saint-Denis](../personnages/20261108_la_route_de_saint_denis.md) · [Deux histoires d'Aélis](../personnages/20260916_ecrire_deux_histoires_d_aelis.md) · [La pièce derrière le mur](../personnages/20261119_la_piece_derriere_le_mur.md) · [Missions des rangs B et A à Lutecia](../personnages/20261025_missions_rang_b_a_lutecia.md) · [Introspection nocturne](../personnages/20261005_ajouter_introspection_nocturne.md)
+Sources : [L'enquête du Morvan](../personnages/20261014_enquete_du_morvan.md) · [L'enquête d'Escolives](../personnages/20261013_enquete_d_escolives.md) · [La route de Saint-Denis](../personnages/20261108_la_route_de_saint_denis.md) · [Deux histoires d'Aélis](../personnages/20260916_ecrire_deux_histoires_d_aelis.md) · [La pièce derrière le mur](../personnages/20261119_la_piece_derriere_le_mur.md) · [Missions des rangs B et A à Lutècia](../personnages/20261025_missions_rang_b_a_lutecia.md) · [Introspection nocturne](../personnages/20261005_ajouter_introspection_nocturne.md)

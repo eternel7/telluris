@@ -30,7 +30,7 @@ Copier ces reliques est un **art d'Architecte**, aussi rare et coûteux que celu
 | **Urne intérieure** | 300 kg | 200 000 cuivres |
 | **Coffre de retrait** | 1 000 kg | 750 000 cuivres |
 
-Une copie peut dépasser une relique, et c'est voulu : une relique vaut par sa légèreté et sa légende, pas par son volume. On les achète à prix fixe, sans condition de rang, à Lutecia et dans les cités qui entretiennent un portail transversal, auprès d'un Architecte de l'Institut. À Lutecia, c'est **Maître Villard de Honnecourt**, un nain maître d'œuvre, à la Cour des Arches, aux côtés d'Aélis.
+Une copie peut dépasser une relique, et c'est voulu : une relique vaut par sa légèreté et sa légende, pas par son volume. On les achète à prix fixe, sans condition de rang, à Lutècia et dans les cités qui entretiennent un portail transversal, auprès d'un Architecte de l'Institut. À Lutècia, c'est **Maître Villard de Honnecourt**, un nain maître d'œuvre, à la Cour des Arches, aux côtés d'Aélis.
 
 Villard vend aussi deux **sacs à dos taillés dans un monstre**, à condition qu'on lui laisse un morceau de la bête : le **Sac de Grendel**, fait d'une aile de dragon comme la poche immense du monstre de *Beowulf* (deux cents kilos, dix pièces d'or), et le **Havresac de mimique**, taillé dans la carcasse du coffre qui mord, plus vaste dedans que dehors (cent cinquante kilos, huit pièces d'or). Il cite le havresac de Frère Lustig et la besace du soldat qui enferma la Mort, sans trancher : était-ce l'œuvre d'un Architecte, ou d'un saint ?
 

@@ -1,16 +1,16 @@
-# Maëlys — maîtresse de la Guilde de Lutecia
+# Maëlys — maîtresse de la Guilde de Lutècia
 
-La maîtresse de la Guilde de Lutecia s'appelle **Maëlys de Valombre**. Valombre est le hameau dont elle vient : sa naissance est modeste, et ce nom de lieu n'est pas un titre.
+La maîtresse de la Guilde de Lutècia s'appelle **Maëlys de Valombre**. Valombre est le hameau dont elle vient : sa naissance est modeste, et ce nom de lieu n'est pas un titre.
 
 ## Le portrait
 
-C'est une naine de taille modeste, solidement bâtie, aux épaules larges et à la démarche assurée, d'une cinquantaine d'années en apparence. Ses cheveux auburn, striés de gris, sont attachés en une tresse courte pour ne jamais gêner ses mouvements ; comme toutes les naines, elle n'a pas de barbe. Ses yeux gris clair semblent peser chaque parole. Une fine cicatrice part de sa tempe gauche et disparaît dans sa chevelure ; elle ne la cache pas, mais ne raconte jamais comment elle l'a obtenue. Elle porte une veste de cuir sombre renforcée aux épaules, une chemise de lin de bonne facture et une broche d'argent en forme de **porte ouverte**, l'emblème de la Guilde de Lutecia. Elle garde une vieille épée courte, par habitude plus que par envie : elle préfère ne jamais avoir à dégainer.
+C'est une naine de taille modeste, solidement bâtie, aux épaules larges et à la démarche assurée, d'une cinquantaine d'années en apparence. Ses cheveux auburn, striés de gris, sont attachés en une tresse courte pour ne jamais gêner ses mouvements ; comme toutes les naines, elle n'a pas de barbe. Ses yeux gris clair semblent peser chaque parole. Une fine cicatrice part de sa tempe gauche et disparaît dans sa chevelure ; elle ne la cache pas, mais ne raconte jamais comment elle l'a obtenue. Elle porte une veste de cuir sombre renforcée aux épaules, une chemise de lin de bonne facture et une broche d'argent en forme de **porte ouverte**, l'emblème de la Guilde de Lutècia. Elle garde une vieille épée courte, par habitude plus que par envie : elle préfère ne jamais avoir à dégainer.
 
 ## Son histoire
 
 Maëlys a commencé comme aventurière, dans de petites expéditions qui rapportaient plus de blessures que de richesses. Elle y a appris trois choses : un monstre n'est pas toujours le pire danger d'une expédition ; une mauvaise information tue plus sûrement qu'une mauvaise arme ; et le meilleur aventurier n'est pas celui qui revient avec le plus de trésors, mais celui qui ramène son groupe vivant. Elle a perdu des compagnons dans un donjon dont les relevés étaient faux. Elle n'en parle presque jamais, mais garde les rapports de cette mission dans une armoire fermée à clé.
 
-Elle a quitté l'exploration pour vérifier les contrats, puis organiser les groupes, puis diriger la maison. Elle est devenue maîtresse de guilde quand son prédécesseur a disparu : un **vieil elfe** qui avait tenu le bureau plus longtemps que quiconque ne s'en souvient. Il était parti enquêter sur un portail hors de Lutecia dont la couleur avait changé sans raison. Ce changement, tout le monde l'a constaté ; ce que Maëlys garde pour elle, c'est ce qu'il cherchait, et les notes qu'il a laissées. Officiellement, il est porté disparu. Maëlys ne croit pas qu'il soit mort. On ne prononce plus son nom au Grand Relais, mais son portrait n'a jamais été décroché.
+Elle a quitté l'exploration pour vérifier les contrats, puis organiser les groupes, puis diriger la maison. Elle est devenue maîtresse de guilde quand son prédécesseur a disparu : un **vieil elfe** qui avait tenu le bureau plus longtemps que quiconque ne s'en souvient. Il était parti enquêter sur un portail hors de Lutècia dont la couleur avait changé sans raison. Ce changement, tout le monde l'a constaté ; ce que Maëlys garde pour elle, c'est ce qu'il cherchait, et les notes qu'il a laissées. Officiellement, il est porté disparu. Maëlys ne croit pas qu'il soit mort. On ne prononce plus son nom au Grand Relais, mais son portrait n'a jamais été décroché.
 
 ## Son caractère
 
@@ -40,5 +40,5 @@ Ni Maëlys ni l'aventurier n'apprendront ce que sont ces lieux. Sont-ils identiq
 
 - **Source :** texte fourni par l'Auteur (session Claude Code du 11/10/2026), prompt du portrait ; ajouté au lore à sa demande.
 - **Créée :** 11/10/2026
-- **Statut :** décision de l'Auteur. Maëlys **remplace le « vieux elfe »** que la séance du 13/09 ([création de la guilde](../systemes/20260913_creation_de_la_guilde_aventuriers.md)) donnait pour maître de guilde de Lutecia ; le nom proposé alors, « Aldebrand de Montfaucon », est abandonné. En jeu : `pnj:maelys`, dans `lieu:le_grand_relais_des_frontieres_bureau_du_maitre` (`jsons/maelys_maitresse_de_guilde_a_importer.json`).
+- **Statut :** décision de l'Auteur. Maëlys **remplace le « vieux elfe »** que la séance du 13/09 ([création de la guilde](../systemes/20260913_creation_de_la_guilde_aventuriers.md)) donnait pour maître de guilde de Lutècia ; le nom proposé alors, « Aldebrand de Montfaucon », est abandonné. En jeu : `pnj:maelys`, dans `lieu:le_grand_relais_des_frontieres_bureau_du_maitre` (`jsons/maelys_maitresse_de_guilde_a_importer.json`).
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20261011_maelys_maitresse_de_guilde.md`.

@@ -16,7 +16,7 @@ Sous le dôme, tous les temples sont des pyramides à degrés couronnées de sol
 
 ### L'Institut des Architectes de Mu
 
-C'est le lieu d'**Ana Hereheretue**, de Rawiri Tane (archives), de Mahina Rehu (langues) et de Mere Tapuni (restauration). C'est là qu'Aélis vient achever sa formation, et c'est le but du voyage des Architectes de Lutecia. À l'arrivée, l'aventurier n'entre que dans les **salles extérieures**, invité de l'Institut. Le reste s'ouvre avec la confiance d'Ana, et c'est aussi l'Institut qui fait connaître les cartographes, la linguiste et l'archiviste. Ses bassins de corail sont tapu (rāhui) pour qui n'est pas Architecte.
+C'est le lieu d'**Ana Hereheretue**, de Rawiri Tane (archives), de Mahina Rehu (langues) et de Mere Tapuni (restauration). C'est là qu'Aélis vient achever sa formation, et c'est le but du voyage des Architectes de Lutècia. À l'arrivée, l'aventurier n'entre que dans les **salles extérieures**, invité de l'Institut. Le reste s'ouvre avec la confiance d'Ana, et c'est aussi l'Institut qui fait connaître les cartographes, la linguiste et l'archiviste. Ses bassins de corail sont tapu (rāhui) pour qui n'est pas Architecte.
 
 ### Le Conseil et les Templiers de Mu
 
@@ -146,7 +146,7 @@ Les fiches portent d'abord les PNJ déjà écrits, puis les nouveaux, tous propo
 
 ### Liens avec les quêtes existantes
 
-- **Une confiance qui se mérite** : Hemo revendait des branches de corail vivant à des marchands de Lutecia. ?{Selon l'issue, les Cristalliers (Te Awhina, Rongo) peuvent se plaindre au Conseil, ou proposer à Hemo de travailler pour eux.}?
+- **Une confiance qui se mérite** : Hemo revendait des branches de corail vivant à des marchands de Lutècia. ?{Selon l'issue, les Cristalliers (Te Awhina, Rongo) peuvent se plaindre au Conseil, ou proposer à Hemo de travailler pour eux.}?
 - **Les eaux sans poissons** : ?{Marama détecte le trouble du mana avant la naturaliste Ngaire Koroneho ; Rūrū Aperahama est le premier à dire que le poisson ne revient pas.}?
 - **Le marchand qui vend le passé** : ?{Aroha Tāwhiri peut mettre aux enchères les pièces restituées.}?
 - **Les cartographes** : ?{Aria ou Marama savent que les instruments des cartographes réagissent aux variations du mana.}?

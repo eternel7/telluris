@@ -52,7 +52,7 @@ Théories contradictoires portées par les Templiers, aucune tranchée : le frè
 
 ### 3. En jeu
 - Liens `portail` chapelle ↔ temple : ils entrent d'office au **tableau des seuils de Notre-Dame** (`utils/portails.py`) — la chapelle d'Aix et les cinq temples deviennent des points d'arrivée.
-- Barrière **rang A de Lutecia** sur chaque temple (forme d'ad-Deir et de la Khazneh) ; aucune sur la chapelle, dont la gardienne parle à tous.
+- Barrière **rang A de Lutècia** sur chaque temple (forme d'ad-Deir et de la Khazneh) ; aucune sur la chapelle, dont la gardienne parle à tous.
 - Lien `temple` vers la ville d'arrivée : Sydney (falaises à l'entrée de la baie), Tokyo (la pagode au nord-est du château), Teotihuacan (la Ciudadela), Abou Simbel (petite porte au pied de la falaise, à gauche du Grand Temple).
 - ⚠️ **Pichao n'existe pas au dump** : son temple n'a que la porte (cul-de-sac) jusqu'à la création de la cité.
 - ⚠️ Tokyo et Teotihuacan n'ont **aucun autre lien** : la porte d'Aix en est le seul accès.
@@ -60,7 +60,7 @@ Théories contradictoires portées par les Templiers, aucune tranchée : le frè
 ### 3 bis. Tableau fixe (Auteur, 25/10)
 > Le but est de reprendre le tableau de Notre-Dame, mais sans que ça tourne. C'est-à-dire que là, les destinations sont fixes et n'ont pas d'expiration.
 
-- La **gardienne des cinq portes** tient le tableau (rang A de Lutecia) : les cinq portes, toujours ouvertes, sans gemme ni cristal. Plus aucun bouton de porte dans la chapelle ; le retour depuis chaque temple reste un bouton.
+- La **gardienne des cinq portes** tient le tableau (rang A de Lutècia) : les cinq portes, toujours ouvertes, sans gemme ni cristal. Plus aucun bouton de porte dans la chapelle ; le retour depuis chaque temple reste un bouton.
 
 ### 4. Prompts d'image
 Lieux : `templates/resources/towns/`, paysage 16:9. Portraits : `templates/resources/pnj/`, paysage 16:9, aucun nom dans le prompt.
@@ -126,7 +126,7 @@ Réalise l'image d'un portrait illustré d'un personnage de fantasy médiévale,
 ```
 
 ### 5. Lieux propices à de nouveaux portails
-« Alimenté » au sens du jeu : **tout lien `portail` nourrit le tableau des seuils de Notre-Dame** (`utils/portails.py`) — chaque porte créée ajoute deux points d'arrivée possibles depuis Lutecia. Avant cette séance, le tableau n'en avait que quatre (Khazneh, Alexandrie, ad-Deir, Bucarest). Côté coût : une porte **d'un frère** ne consomme rien, une porte **d'héritier** demande des cristaux (Auteur, 11/10) — sources en jeu : mine d'Auxerre, catacombes de Lutecia et puits de Chartres (jaunes), trésor de Petra (violet).
+« Alimenté » au sens du jeu : **tout lien `portail` nourrit le tableau des seuils de Notre-Dame** (`utils/portails.py`) — chaque porte créée ajoute deux points d'arrivée possibles depuis Lutècia. Avant cette séance, le tableau n'en avait que quatre (Khazneh, Alexandrie, ad-Deir, Bucarest). Côté coût : une porte **d'un frère** ne consomme rien, une porte **d'héritier** demande des cristaux (Auteur, 11/10) — sources en jeu : mine d'Auxerre, catacombes de Lutècia et puits de Chartres (jaunes), trésor de Petra (violet).
 
 Classés du plus prêt au moins prêt (✍️ = portail déjà décidé par l'Auteur ; 🗺 = les deux bouts existent au dump avec une carte) :
 

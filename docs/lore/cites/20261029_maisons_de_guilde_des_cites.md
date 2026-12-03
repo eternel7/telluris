@@ -1,6 +1,6 @@
 # Maisons de guilde des cités — le temple des trois frères à Sydney, les deux villes d'Abou Simbel
 
-Chaque cité où l'on vient chercher fortune a sa maison de guilde, avec sa façade, sa réception, son comptoir et le bureau de son maître, à l'image du Bastion de l'Yonne d'Auxerre et du Grand Relais des Frontières de Lutecia. Deux décisions sont nées en cherchant les nôtres.
+Chaque cité où l'on vient chercher fortune a sa maison de guilde, avec sa façade, sa réception, son comptoir et le bureau de son maître, à l'image du Bastion de l'Yonne d'Auxerre et du Grand Relais des Frontières de Lutècia. Deux décisions sont nées en cherchant les nôtres.
 
 ## Le temple des trois frères, à Sydney
 

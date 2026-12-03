@@ -4,7 +4,7 @@
 
 Tout commence modestement, par une fuite : la famine, un pillage, des monstres ou une catastrophe chassent le personnage de son village. Le refuge, ce sont les remparts d'une ville moyenne, **Auxerre**. La Guilde des Aventuriers y ouvre ses portes, avec un seul objectif : survivre, et faire reconnaître sa vocation.
 
-Puis la route s'allonge. Survie, compétence, réputation, richesse, exploration, renommée, influence. D'Auxerre, la route mène à la capitale, **Lutecia**. La France d'abord, au fil des escortes qui partent de Montmartre. Le reste du monde ensuite, quand le rang A lui ouvre les portes de Notre-Dame.
+Puis la route s'allonge. Survie, compétence, réputation, richesse, exploration, renommée, influence. D'Auxerre, la route mène à la capitale, **Lutècia**. La France d'abord, au fil des escortes qui partent de Montmartre. Le reste du monde ensuite, quand le rang A lui ouvre les portes de Notre-Dame.
 
 ## Auxerre : les premiers pas
 
@@ -12,9 +12,9 @@ Au **Bastion de l'Yonne**, le nain **Borin Barbe-de-Jais** accueille les nouveau
 
 La dernière mission d'Auxerre est celle des **bûcherons disparus**. Partis trop loin dans les forêts denses, ils ne sont pas revenus. L'aventurier les retrouve cachés dans une grotte, assiégés par trois loups géants trop gros pour en franchir l'entrée. Avec eux se trouve une jeune femme, **Aélis de Montfaucon**, une Architecte qui tentait de rejoindre Auxerre pour étudier les cristaux.
 
-La mission s'achève par le voyage vers Lutecia, avec la dernière livraison de cristaux, sous l'escorte des Paladins : la paladine elfe **Dame Éléonore de Rochefort**, qui commande les convois, et son second, le hobbit **Frère Martin de Clairvaux**.
+La mission s'achève par le voyage vers Lutècia, avec la dernière livraison de cristaux, sous l'escorte des Paladins : la paladine elfe **Dame Éléonore de Rochefort**, qui commande les convois, et son second, le hobbit **Frère Martin de Clairvaux**.
 
-## Lutecia : la capitale
+## Lutècia : la capitale
 
 Au **Grand Relais des Frontières**, c'est **Éléonore de Vaugirard** qui accueille les aventuriers. La maîtresse de la guilde, **Maëlys de Valombre**, est une naine d'âge mûr, ancienne aventurière, une fine cicatrice à la tempe dont elle ne parle jamais. Elle a succédé à un vieil elfe sans nom, porté disparu alors qu'il enquêtait en secret sur un portail hors de la ville. L'aventurier la rencontre à son bureau au rang D, sur la recommandation de Gautier de Valcroix.
 
@@ -32,16 +32,16 @@ Telluris n'épargne pas ceux que l'on aime, et leurs morts sont banales.
 
 ## La trame, de rang en rang
 
-- **Rang D — Les rats de la crypte.** Dans les catacombes de Lutecia, des ouvriers disparaissent. Une crypte a été rouverte, et l'on y trouve un objet frappé du symbole d'un portail ancien.
+- **Rang D — Les rats de la crypte.** Dans les catacombes de Lutècia, des ouvriers disparaissent. Une crypte a été rouverte, et l'on y trouve un objet frappé du symbole d'un portail ancien.
 - **Rang C — La route de Saint-Denis.** Sur la route du nord, aux côtés d'un paladin du Sacré-Cœur, l'aventurier comprend que les monstres sont plus anciens que les donjons.
-- **Rang B — La porte qui ne devait pas s'ouvrir.** Les Templiers de l'Enclos du Temple tiennent le donjon des catacombes de Lutecia, et l'extraction des cristaux jaunes le transforme.
+- **Rang B — La porte qui ne devait pas s'ouvrir.** Les Templiers de l'Enclos du Temple tiennent le donjon des catacombes de Lutècia, et l'extraction des cristaux jaunes le transforme.
 - **Rang A — Le serpent sous la cité.** Notre-Dame ouvre enfin ses portes. À Mu, l'aventurier rencontre **Échidna**, et c'est d'elle seule qu'on peut apprendre la vérité du sacrifice de Mu. Le choix est là : la combattre, ou lui parler. « Vous appelez monstres mes enfants. » Qui lui parle entend sa demande, être réunie à Cerbère : au bout de cette voie, un passage bref, tenu avec les Architectes de Mu, laisse Cerbère la rejoindre, et la porte reste close. Qui la combat ne la tue pas, car elle est immortelle : vaincue, elle s'enfuit et l'on ne la retrouve plus ; elle ne défend plus Mu, et à terme les créatures des grands fonds se font plus pressantes autour de la bulle, sans que la cité comprenne pourquoi. Dans les deux cas, on apprend que les dieux jouent avec les Lignées, et commence une série de donjons contre les dieux eux-mêmes.
 - **Rang A — L'Hekla.** Une copie du relevé des seuils « demeure » tenu à Mu mène, par Notre-Dame et Reykjavik, au gouffre de l'Hekla, gardé par une forteresse templière. Derrière, l'Enfer de Lucifer est habité : une prison, pas une demeure. Pourquoi certains partent-ils quand d'autres restent ? Et qui les y a jetés ?
 - **Rang S — Le Paradis.** Par Rome, l'aventurier franchit la porte de Saint-Pierre. Les anges lui répondent d'une façon ambiguë : « Vos dieux vous ont menti. » Est-ce vrai ?
 - **Rang S — Yggdrasil.** Plus tard, dans une cité nordique, l'arbre-monde ouvre sur Asgard, Midgard, Jötunheim et Hel. Les mondes précèdent-ils les récits qu'on en fait ?
 - **Rang S+ — Celui qui était avant.** Hors de toute mythologie, quatre hypothèses, et le jeu ne tranche pas.
 
-À partir du rang A, les quêtes quittent Lutecia et se font le miroir des mythologies. Chacune répond à une question, et en ouvre deux. Les quêtes et les enquêtes du chemin sont racontées dans [Quêtes et enquêtes](22_quetes_et_enquetes.md).
+À partir du rang A, les quêtes quittent Lutècia et se font le miroir des mythologies. Chacune répond à une question, et en ouvre deux. Les quêtes et les enquêtes du chemin sont racontées dans [Quêtes et enquêtes](22_quetes_et_enquetes.md).
 
 ## Le monde s'ouvre, rang après rang
 
@@ -53,4 +53,4 @@ Le jeu n'impose pas une seule fin. On peut devenir **maître d'une guilde** et l
 
 ---
 
-Sources : [Quêtes d'Auxerre à Lutecia](../personnages/20260821_quetes_d_auxerre_a_lutecia.md) · [Scénario mission Auxerre](../personnages/20260831_scenario_mission_auxerre.md) · [Deux histoires d'Aélis](../personnages/20260916_ecrire_deux_histoires_d_aelis.md) · [De Mu aux mondes divins](../cites/20261124_de_mu_aux_mondes_divins.md) · [Intrigue des catacombes](../personnages/20260924_etoffer_l_intrigue_des_catacombes.md) · [Revirements émotionnels](../personnages/20260925_creer_trois_revirements_emotionnels.md) · [Dialogues de Milo](../personnages/20261003_ecrire_dialogues_de_milo.md) · [Scénario d'Élise](../personnages/20261003_scenario_d_elise.md) · [Maëlys, maîtresse de guilde](../personnages/20261011_maelys_maitresse_de_guilde.md) · [Carthage](../cites/20261129_histoire_de_carthage.md) · [Contenants des légendes](../monde/20261102_sacs_des_legendes.md) · [Les reliques interdites](../monde/20261126_reliques_interdites.md) · [Document maître](../../Telluris_Document_Maitre.md)
+Sources : [Quêtes d'Auxerre à Lutècia](../personnages/20260821_quetes_d_auxerre_a_lutecia.md) · [Scénario mission Auxerre](../personnages/20260831_scenario_mission_auxerre.md) · [Deux histoires d'Aélis](../personnages/20260916_ecrire_deux_histoires_d_aelis.md) · [De Mu aux mondes divins](../cites/20261124_de_mu_aux_mondes_divins.md) · [Intrigue des catacombes](../personnages/20260924_etoffer_l_intrigue_des_catacombes.md) · [Revirements émotionnels](../personnages/20260925_creer_trois_revirements_emotionnels.md) · [Dialogues de Milo](../personnages/20261003_ecrire_dialogues_de_milo.md) · [Scénario d'Élise](../personnages/20261003_scenario_d_elise.md) · [Maëlys, maîtresse de guilde](../personnages/20261011_maelys_maitresse_de_guilde.md) · [Carthage](../cites/20261129_histoire_de_carthage.md) · [Contenants des légendes](../monde/20261102_sacs_des_legendes.md) · [Les reliques interdites](../monde/20261126_reliques_interdites.md) · [Document maître](../../Telluris_Document_Maitre.md)

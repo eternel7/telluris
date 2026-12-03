@@ -10,7 +10,7 @@ Les Paladins parcourent les routes entre les villes, les villages, les capitales
 
 Quand les portails sont apparus, certaines routes ont perdu de leur importance. Mais toutes les cités n'avaient pas de portail, et les Paladins ont gardé les tronçons qui reliaient encore les Anthropes. Après la Vague, quand des portails se sont altérés et que des liaisons ont disparu, les routes sont redevenues indispensables, et l'ordre a pris un nouvel essor.
 
-On connaît d'eux un sort de très haut niveau, la **Lance de lumière** : un trait qui file en ligne droite à la vitesse de la lumière et perce tout sur son passage. C'est l'arme des Paladins contre les monstres volants, perfectionnée sur la butte de **Montmartre**, au nord de Lutecia, où la basilique du Sacré-Cœur est devenue leur bastion de défense aérienne.
+On connaît d'eux un sort de très haut niveau, la **Lance de lumière** : un trait qui file en ligne droite à la vitesse de la lumière et perce tout sur son passage. C'est l'arme des Paladins contre les monstres volants, perfectionnée sur la butte de **Montmartre**, au nord de Lutècia, où la basilique du Sacré-Cœur est devenue leur bastion de défense aérienne.
 
 Chaque région a ses Paladins : les paladins maritimes logent à l'Arsenal de Venise, et ceux de Bruges tiennent l'Hôpital Saint-Jean.
 
@@ -28,13 +28,13 @@ Le grand maître de tout l'ordre est le **pape**, à Rome. Ce titre n'a aucun li
 
 Les **Architectes** forment une profession rare et prestigieuse. Ils créent les nouveaux portails, réparent les anciens, gèrent les cristaux de mana et cherchent à comprendre les techniques héritées des trois frères. Ils détiennent sans doute une part des connaissances les plus précieuses de Telluris.
 
-Lutecia les forme dans son **Institut des Architectes**, installé à la Cour des Arches. La ville n'a pas de grande école de magie, car le mana y est faible ; ses écoles sont des instituts d'architectes. Les meilleurs d'entre eux achèvent leur formation à **Mu**, ce continent englouti que l'on atteint par Notre-Dame. Ils en reviennent recherchés de toutes les cités, occupent de très hauts postes, et parlent peu de ce qu'ils ont vu.
+Lutècia les forme dans son **Institut des Architectes**, installé à la Cour des Arches. La ville n'a pas de grande école de magie, car le mana y est faible ; ses écoles sont des instituts d'architectes. Les meilleurs d'entre eux achèvent leur formation à **Mu**, ce continent englouti que l'on atteint par Notre-Dame. Ils en reviennent recherchés de toutes les cités, occupent de très hauts postes, et parlent peu de ce qu'ils ont vu.
 
 ## La Guilde des Aventuriers
 
 Après la Vague, l'exploration des donjons s'est organisée, et sont nées les **Guildes d'Aventuriers**. Pour qui n'est pas né noble, c'est le seul chemin légal vers la fortune. C'est aussi là que les Lignées se mêlent le plus.
 
-Chaque cité a sa maison de guilde : le **Bastion de l'Yonne** à Auxerre, le **Grand Relais des Frontières** à Lutecia, dont la devise est sculptée au-dessus de l'entrée : « Toute porte s'ouvre. Toute route a son prix. » À Orléans, c'est le **Relais de la Loire** ; à Abou Simbel, la maison de guilde se tient dans la ville extérieure, celle des vivants et des morts-vivants. Aucune guilde ne siège à Mu : on s'y intéresse du dehors.
+Chaque cité a sa maison de guilde : le **Bastion de l'Yonne** à Auxerre, le **Grand Relais des Frontières** à Lutècia, dont la devise est sculptée au-dessus de l'entrée : « Toute porte s'ouvre. Toute route a son prix. » À Orléans, c'est le **Relais de la Loire** ; à Abou Simbel, la maison de guilde se tient dans la ville extérieure, celle des vivants et des morts-vivants. Aucune guilde ne siège à Mu : on s'y intéresse du dehors.
 
 On y fait reconnaître sa vocation, puis l'on gravit les rangs, chacun marqué d'un métal :
 

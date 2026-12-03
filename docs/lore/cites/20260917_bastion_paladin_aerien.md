@@ -1,6 +1,6 @@
 # Bastion paladin aérien
 
-Sur les hauteurs du nord de Lutecia, la basilique du Sacré-Cœur n'a de sanctuaire que l'apparence : c'est un **bastion des Paladins**. Ils y tiennent le ciel de la capitale et s'y entraînent sans relâche à la défense contre les monstres volants, à côté de l'observatoire de Montmartre où se perfectionne la Lance de lumière.
+Sur les hauteurs du nord de Lutècia, la basilique du Sacré-Cœur n'a de sanctuaire que l'apparence : c'est un **bastion des Paladins**. Ils y tiennent le ciel de la capitale et s'y entraînent sans relâche à la défense contre les monstres volants, à côté de l'observatoire de Montmartre où se perfectionne la Lance de lumière.
 
 ?{Terrasses, plateformes et postes de guet couvrent la butte. On y exerce la détection, l'interception, le tir depuis les remparts contre des cibles rapides (griffons sauvages, wyvernes, harpies, essaims) et la protection des quartiers exposés.}?
 
@@ -10,7 +10,7 @@ Le Sacré-Cœur est aussi le point de départ des **missions d'escorte** : les P
 
 ?{Marchands, érudits et messagers, pèlerins, familles qui quittent la capitale, représentants de cités étrangères : tous peuvent demander une escorte. Sur les longues distances, le voyage se fait par étapes, d'une cité, d'un monastère fortifié ou d'une auberge-relais à l'autre, où une autre escorte prend le relais.}?
 
-?{Autour de Lutecia, le partage des rôles se lit ainsi : le Sacré-Cœur et ses Paladins gardent le ciel et les routes, les Templiers gardent les portes et leurs débordements, la Guilde explore ce qui se trouve au-delà. « Les Aventuriers affrontent l'inconnu ; les Paladins rendent le voyage possible. »}?
+?{Autour de Lutècia, le partage des rôles se lit ainsi : le Sacré-Cœur et ses Paladins gardent le ciel et les routes, les Templiers gardent les portes et leurs débordements, la Guilde explore ce qui se trouve au-delà. « Les Aventuriers affrontent l'inconnu ; les Paladins rendent le voyage possible. »}?
 
 ## 🗂 Échanges de travail
 

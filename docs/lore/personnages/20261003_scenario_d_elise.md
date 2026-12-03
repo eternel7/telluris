@@ -1,6 +1,6 @@
 # Scénario d’Élise
 
-**Élise** est herboriste au **Coq de Lutèce**, une auberge des faubourgs de Lutecia. C'est une naine. Elle n'est ni aventurière ni paladine, et n'a rien d'exceptionnel ; c'est justement ce qui la rend attachante : elle représente une vie normale dans un monde qui ne l'est pas.
+**Élise** est herboriste au **Coq de Lutèce**, une auberge des faubourgs de Lutècia. C'est une naine. Elle n'est ni aventurière ni paladine, et n'a rien d'exceptionnel ; c'est justement ce qui la rend attachante : elle représente une vie normale dans un monde qui ne l'est pas.
 
 ## Quatre visites
 

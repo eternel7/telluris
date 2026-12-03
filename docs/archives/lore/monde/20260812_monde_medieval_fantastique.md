@@ -30,7 +30,7 @@ Les **Paladins** protègent les routes entre les cités ; ce sont des guerriers 
 
 ## Le chemin de l'aventurier
 
-Tout personnage commence par fuir son petit village (pillage, famine, monstres) pour devenir aventurier et faire reconnaître sa vocation. Il trouve refuge derrière les remparts d'une ville moyenne, **Auxerre**, et rejoint sa guilde pour prouver sa valeur. Puis il gagne la Capitale, **Lutecia**, pour participer à l'effort du monde contre les monstres qui rôdent aux limites des cartes et au fond des plus grands donjons. Il tente d'abord de survivre, puis grandit, se fait un nom, et cherche enfin à endiguer l'essor des monstres.
+Tout personnage commence par fuir son petit village (pillage, famine, monstres) pour devenir aventurier et faire reconnaître sa vocation. Il trouve refuge derrière les remparts d'une ville moyenne, **Auxerre**, et rejoint sa guilde pour prouver sa valeur. Puis il gagne la Capitale, **Lutècia**, pour participer à l'effort du monde contre les monstres qui rôdent aux limites des cartes et au fond des plus grands donjons. Il tente d'abord de survivre, puis grandit, se fait un nom, et cherche enfin à endiguer l'essor des monstres.
 
 Trois fins l'attendent : devenir **maître d'une guilde**, découvrir **le pot aux roses** sur l'origine des monstres, ou devenir **une armée à soi tout seul**.
 

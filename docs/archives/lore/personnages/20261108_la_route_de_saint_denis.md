@@ -18,7 +18,7 @@ Le Relais est un monastère-relais fortifié sur la route du nord, bâti autour 
 
 ?{**Denis** était un paladin de la Butte, à l'Âge des Remparts, avant les portails. Une bête le décapita sur la Butte ; il marcha vers le nord, sa tête entre les mains, et la bête le suivit sans jamais le rattraper. Là où il tomba, elle s'arrêta. On bâtit une auberge-relais sur sa tombe, et la grande route abandonna le vieux chemin, parce qu'il faisait un coude que personne ne savait expliquer.}?
 
-?{**Marcel** était un vieil homme au bâton, ni évêque ni prêtre, qui fit sortir un serpent de Lutecia et le perdit de vue. Dans les faubourgs, on dit encore « emmené par Marcel » de ce qui a disparu sans qu'on sache où.}?
+?{**Marcel** était un vieil homme au bâton, ni évêque ni prêtre, qui fit sortir un serpent de Lutècia et le perdit de vue. Dans les faubourgs, on dit encore « emmené par Marcel » de ce qui a disparu sans qu'on sache où.}?
 
 Selon le premier récit, la bête s'est arrêtée derrière Denis ; selon le second, Marcel l'y a conduite bien plus tard. Ce n'est peut-être pas la même bête. Ce n'est jamais tranché.
 
@@ -40,7 +40,7 @@ De retour à Montmartre, Bouchard a fait demander aux Templiers : pas un donjon 
 |---|---|
 | Rang C, route du nord, un paladin, « les monstres existaient déjà avant les donjons » | trame retenue (Auteur, 24/09 : « On va garder ta dernière version » ; D–B de la première version) |
 | **Vérité du monde** : les monstres précèdent les portails ; les trois frères les ont inventés dans un monde où les monstres rendaient déjà les routes mortelles | Auteur, 24/09 (`20260924_etoffer_l_intrigue_des_catacombes.md`) |
-| L'épreuve du rang C à Lutecia, c'est **Jumièges** (Maëlys) : Saint-Denis n'est donc **pas une épreuve de rang**, c'est une escorte | Auteur, 11/10 (`20261011_maelys_maitresse_de_guilde.md`) |
+| L'épreuve du rang C à Lutècia, c'est **Jumièges** (Maëlys) : Saint-Denis n'est donc **pas une épreuve de rang**, c'est une escorte | Auteur, 11/10 (`20261011_maelys_maitresse_de_guilde.md`) |
 | Bouchard de Clignancourt (nain, paladin des routes, Montmartre) a une chaîne d'escortes **en jeu** : *Le convoi de Chartres* → *Les pèlerins de Reims* (rang E) → *La route silencieuse* (rang D). Elle se termine sur : « Maintenant, j'ai des convois que je ne confie pas à n'importe qui. » | dump du 08/11 (`pnj:bouchard_de_clignancourt*`) |
 | Paladins antérieurs aux portails ; auberges-relais avant les monothéismes, beaucoup devenues **monastères-relais** depuis | Auteur, 21/08 et 11/10 |
 | Pas de référence au christianisme dans une histoire : les édifices gardent leur nom réel, leur **fonction** est tellurienne | règle d'écriture de l'Auteur |
@@ -50,7 +50,7 @@ De retour à Montmartre, Bouchard a fait demander aux Templiers : pas un donjon 
 | # | Point | Décision |
 |---|---|---|
 | 1 | Donneur | **Bouchard de Clignancourt, quatrième escorte de sa chaîne** (`pnj:bouchard_de_clignancourt_saint_denis`, après *La route silencieuse*) |
-| 2 | Garde de rang | **`rang_min` C à Lutecia** (après E pour Reims, D pour la route silencieuse) |
+| 2 | Garde de rang | **`rang_min` C à Lutècia** (après E pour Reims, D pour la route silencieuse) |
 | 3 | Destination | **le Relais de Saint-Denis**, lieu neuf : monastère-relais fortifié sur la route du nord, autour de la **basilique** (nom réel ; fonction : relais, et le tombeau de Denis), ancienne auberge-relais d'avant les monothéismes |
 | 4 | La bête | **le serpent de Marcel** (le dragon de Paris), **être unique**, `espece:` neuve |
 | 5 | Ceux qui rabattent | **loups et corneilles** (`espece:loup`, `espece:corneille_noire`, déjà en jeu) : ils harcèlent les flancs du convoi sans le tuer et le poussent vers le vieux chemin |
@@ -67,7 +67,7 @@ De retour à Montmartre, Bouchard a fait demander aux Templiers : pas un donjon 
 
 **Marcel et le serpent** (le dragon de saint Marcel, légende parisienne du Vᵉ siècle).
 - Sur la Terre : un serpent monstrueux hante le tombeau d'une femme, aux portes de Paris. L'évêque Marcel le frappe de sa crosse, lui passe son étole au cou et l'emmène hors de la ville. Le serpent disparaît. **Il n'est pas tué**, et la légende ne dit pas où il est allé.
-- **Sur Telluris (proposé)** : Marcel est un vieil homme au **bâton** (ni évêque ni prêtre) qui fait sortir le serpent de Lutecia et le perd de vue. Dans les faubourgs, on dit « emmené par Marcel » de ce qui a disparu sans qu'on sache où.
+- **Sur Telluris (proposé)** : Marcel est un vieil homme au **bâton** (ni évêque ni prêtre) qui fait sortir le serpent de Lutècia et le perd de vue. Dans les faubourgs, on dit « emmené par Marcel » de ce qui a disparu sans qu'on sache où.
 
 Les deux récits **se contredisent** sur le Chemin : selon le premier, la bête s'y est arrêtée derrière Denis ; selon le second, Marcel l'y a conduite bien plus tard. Ce n'est peut-être pas la même bête. **Ce n'est jamais tranché.**
 

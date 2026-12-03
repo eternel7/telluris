@@ -4,7 +4,7 @@ Mu fut, à l'Âge des Portails, un nœud du réseau : des savoirs venus de très
 
 Atlantis, comme Mu, eut ses remparts avant que Gilgamesh n'élève ceux d'Uruk. Mais aucune cité ne la cite en exemple : pour le reste du monde, c'est Gilgamesh qui ouvre l'Âge des Remparts. Elle naquit du peuplement du monde de l'Ouest par les Lignées, et non d'une conquête. La mer l'a toujours menacée, comme elle menace toutes les côtes de Telluris ; mais depuis peu, les monstres marins s'acharnent sur l'île, plus nombreux et plus audacieux.
 
-À Auxerre, le temple est le plus grand monument de la ville. Les Templiers y gardent le portail de la mine ; les Paladins y entreposent les marchandises et en font partir les convois vers Lutecia.
+À Auxerre, le temple est le plus grand monument de la ville. Les Templiers y gardent le portail de la mine ; les Paladins y entreposent les marchandises et en font partir les convois vers Lutècia.
 
 En Islande, le gouffre de l'Hekla s'ouvre sous le volcan, au sud de l'île, loin d'Akureyri. Ce sont pourtant les Templiers d'Akureyri qui en gardent l'accès.
 
@@ -14,7 +14,7 @@ Sur le Nil, la lignée de Néfertiti remonte aux temps d'avant le Déluge ; mais
 
 La nuit du carrosse, où naquirent les dragons de sang, eut lieu après la Vague, dans l'une des auberges-relais que les monothéismes n'avaient pas changées en monastères, autour de la naissance de Dracula. Vlad II, son père, en fut.
 
-Qui part de Lutecia par Notre-Dame ne revient pas par elle : on n'y arrive presque jamais, et seul Mu y mène. On rentre par le réseau des portails jusqu'à Orléans, Bruges ou Aix, puis par la route ou la Loire, sous escorte paladine.
+Qui part de Lutècia par Notre-Dame ne revient pas par elle : on n'y arrive presque jamais, et seul Mu y mène. On rentre par le réseau des portails jusqu'à Orléans, Bruges ou Aix, puis par la route ou la Loire, sous escorte paladine.
 
 Dans toutes les maisons de guilde, capitales comprises, le bureau du maître s'ouvre au rang D. Les guildes des capitales délivrent les rangs jusqu'au S+.
 
@@ -33,7 +33,7 @@ Les Anthropes sont de cinq Lignées. ?{Les Félins seraient une sixième Lignée
 - **Source :** séance Claude Code du 24/11/2026. Demande de l'Auteur : « Revois l'ensemble du lore validé et passe par des questionnaires interactifs pour lever les contradictions. »
 - **Créée :** 24/11/2026
 - **Statut :** **arbitrage par deux questionnaires, puis deux autres en seconde passe, et un dernier pour août et septembre** (§ ✍️ ci-dessous), qui **fait foi** (niveau 2).
-- **Reporté dans :** `redige/01`, `redige/03`, `redige/05` ; les récits de [Mu](../cites/20261011_histoire_de_mu_chatgpt.md), d'[Atlantis](../cites/20261012_histoire_d_atlantis.md), d'[Auxerre](../personnages/20260821_quetes_d_auxerre_a_lutecia.md), d'[Akureyri](../cites/20260820_decrire_akureyri_fortifiee.md), de [Constantinople](../cites/20260824_decrit_constantinople_telluris.md) et de [Cordoue](../cites/20260824_decrire_l_histoire_de_cordoue.md) ; seconde passe : `redige/01`, `redige/05`, [Lutecia](../cites/20260820_decrire_l_histoire_de_lutecia.md), [maisons de guilde](../cites/20261029_maisons_de_guilde_des_cites.md), [portes d'Aix](../cites/20261025_portails_d_aix_la_chapelle.md), [réseau des portails](20261120_reseau_des_portails.md), `chronologie.json` (`lamia_reine`, `dragons_de_sang`) ; `entites.json` (Akureyri) ; la compétence `telluris-lore`.
+- **Reporté dans :** `redige/01`, `redige/03`, `redige/05` ; les récits de [Mu](../cites/20261011_histoire_de_mu_chatgpt.md), d'[Atlantis](../cites/20261012_histoire_d_atlantis.md), d'[Auxerre](../personnages/20260821_quetes_d_auxerre_a_lutecia.md), d'[Akureyri](../cites/20260820_decrire_akureyri_fortifiee.md), de [Constantinople](../cites/20260824_decrit_constantinople_telluris.md) et de [Cordoue](../cites/20260824_decrire_l_histoire_de_cordoue.md) ; seconde passe : `redige/01`, `redige/05`, [Lutècia](../cites/20260820_decrire_l_histoire_de_lutecia.md), [maisons de guilde](../cites/20261029_maisons_de_guilde_des_cites.md), [portes d'Aix](../cites/20261025_portails_d_aix_la_chapelle.md), [réseau des portails](20261120_reseau_des_portails.md), `chronologie.json` (`lamia_reine`, `dragons_de_sang`) ; `entites.json` (Akureyri) ; la compétence `telluris-lore`.
 
 ---
 
@@ -77,16 +77,16 @@ Récits relus : toutes les séances d'octobre et de novembre de `cites/`, `perso
 9. **Bureau du maître** : rang D à la séance Maëlys contre rang S+ dans les capitales → **rang D partout**.
 10. **Vlad II et Dracula** : nuit du carrosse « avant les monothéismes » contre Dracula mortel après la Vague → **nuit du carrosse après la Vague**, dans une auberge-relais restée telle.
 11. **Néfertiti et Lamia** : question des Grigori (Âge des Remparts) contre une quête antédiluvienne → **lignée avant le Déluge, quête après** ; Lamia et Néfertiti à l'Âge des Remparts.
-12. **Revenir à Lutecia** : on n'arrive presque jamais à Notre-Dame → **par le réseau, puis la route** (voyage asymétrique).
+12. **Revenir à Lutècia** : on n'arrive presque jamais à Notre-Dame → **par le réseau, puis la route** (voyage asymétrique).
 13. **Porte de Sydney vers Melbourne** : temple blanc (proposé) contre « on ne sait s'il garde un portail » (29/10) → **au Sanctuaire de Baiame** ; le temple blanc reste un mémorial.
 
 ---
 
 ## 🤖 Claude Code — troisième passe : août et septembre (24/11/2026)
 
-Récits relus : toutes les séances d'août et de septembre de `cites/`, `monde/` et `personnages/` (Alexandrie, Babylone, Akureyri, Lutecia, Reykjavik, Rome, Abou Simbel, Gênes, Venise, Bruges, Aix, Cordoue, Constantinople, Bastion paladin, la séance fondatrice, les deux frises, portail des profondeurs, chronologie des cités, système de portails, monothéisme, Auxerre, bûcherons, Aélis, catacombes, idées de quêtes, revirements).
+Récits relus : toutes les séances d'août et de septembre de `cites/`, `monde/` et `personnages/` (Alexandrie, Babylone, Akureyri, Lutècia, Reykjavik, Rome, Abou Simbel, Gênes, Venise, Bruges, Aix, Cordoue, Constantinople, Bastion paladin, la séance fondatrice, les deux frises, portail des profondeurs, chronologie des cités, système de portails, monothéisme, Auxerre, bûcherons, Aélis, catacombes, idées de quêtes, revirements).
 
-**Corrigé sans question** : le récit de Lutecia disait encore que Notre-Dame « peut relier n'importe quel lieu du monde connu pour un prix dérisoire » ; il est aligné sur la décision de l'Auteur du 25/10 (un cristal jaune par passage, vers les lieux reliés par un portail).
+**Corrigé sans question** : le récit de Lutècia disait encore que Notre-Dame « peut relier n'importe quel lieu du monde connu pour un prix dérisoire » ; il est aligné sur la décision de l'Auteur du 25/10 (un cristal jaune par passage, vers les lieux reliés par un portail).
 
 **Écarté comme non contradictoire** : la trame du 24/09 (rang C « La route de Saint-Denis ») et l'épreuve du rang C (Jumièges) ne se contredisent pas, puisque la trame donne la grande quête de chaque rang et Jumièges l'épreuve. Les remparts de Théodose « imprenables » renvoient aux assauts de monstres.
 

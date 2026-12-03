@@ -8,12 +8,12 @@ Que tel portail ait traversé la Vague sans devenir un donjon, c'est un fait. Po
 
 - 🌀 **l'œuvre d'un frère** : leur magie était plus intense, ou leur maîtrise plus innée, et leurs portes n'ont pas bougé ;
 - 🕯 **l'entretien continu** : la nuit de la Vague, des Architectes et des Templiers étaient au seuil, des cristaux jaunes sous la main ; les portes délaissées ont viré ;
-- 🪨 **le mana faible du lieu** : comme à Lutecia, un sol pauvre en mana (craie, tourbe, polders, marais) a amorti le choc ;
+- 🪨 **le mana faible du lieu** : comme à Lutècia, un sol pauvre en mana (craie, tourbe, polders, marais) a amorti le choc ;
 - 📜 **des concepteurs anciens** : les premiers héritiers, élèves directs d'un frère, étaient encore proches du savoir originel ; plus un portail est récent, plus le savoir qui l'a bâti était dégradé.
 
 ## Les artères des frères
 
-**Notre-Dame**, à Lutecia, et les **cinq portes de la Chapelle Palatine** d'Aix-la-Chapelle (Sydney, Tokyo, Teotihuacan, Pichao, Abou Simbel) sont l'œuvre des frères, et ont tenu grâce à elle ; le mana faible de Lutecia a fait le reste. ?{Certains Architectes pensent que Notre-Dame a pris à la Vague ce que les autres ont perdu, et que sa faculté de court-circuit en est née.}?
+**Notre-Dame**, à Lutècia, et les **cinq portes de la Chapelle Palatine** d'Aix-la-Chapelle (Sydney, Tokyo, Teotihuacan, Pichao, Abou Simbel) sont l'œuvre des frères, et ont tenu grâce à elle ; le mana faible de Lutècia a fait le reste. ?{Certains Architectes pensent que Notre-Dame a pris à la Vague ce que les autres ont perdu, et que sa faculté de court-circuit en est née.}?
 
 Entre **Sydney et Melbourne** s'ouvre le **premier portail des frères**. ?{Leur propre terre raconte qu'ils l'ont ouvert entre deux camps de leur peuple, avant de partir vers le reste du monde : un cercle de pierres sur la colline qui domine la baie de Melbourne.}? À Sydney, la porte s'ouvre au **Sanctuaire de Baiame**, comme celle d'Aix ; le temple blanc élevé à la gloire des frères reste un mémorial, dont nul ne sait s'il garde un portail. ?{À Melbourne, on dit que Bunjil, l'aigle qui façonna le pays, avait préparé la porte.}?
 
@@ -21,7 +21,7 @@ Entre **Sydney et Melbourne** s'ouvre le **premier portail des frères**. ?{Leur
 
 ## Le Nord
 
-**Reykjavik et Akureyri** sont reliées par la forteresse-portail des Templiers, active mais altérée. Elle n'a jamais été dégarnie, ce qui a sauvé le lien ; mais l'Islande est l'inverse de Lutecia, une terre au mana violent, et le portail a viré en partie. On le cite pour montrer que l'entretien seul ne suffit pas.
+**Reykjavik et Akureyri** sont reliées par la forteresse-portail des Templiers, active mais altérée. Elle n'a jamais été dégarnie, ce qui a sauvé le lien ; mais l'Islande est l'inverse de Lutècia, une terre au mana violent, et le portail a viré en partie. On le cite pour montrer que l'entretien seul ne suffit pas.
 
 La **Hallgrímskirkja** de Reykjavik mène à **Nidaros**, la cité des fjords d'où partirent les colons de l'Islande. ?{Le portail leur garde un chemin vers le continent sans la mer des serpents ; à Reykjavik, on murmure que le dragon empereur a soufflé sur le seuil la nuit de la Vague.}?
 
@@ -33,7 +33,7 @@ La **Hallgrímskirkja** de Reykjavik mène à **Nidaros**, la cité des fjords d
 
 Venise a trois portes : **Saint-Marc**, la diplomatique, vers **Constantinople** ; les **Frari**, la marchande, vers **Alexandrie** ; **San Zanipolo**, celle des voyageurs, vers **Bruges**. ?{Les ambassades quotidiennes, les Architectes de la République et les cristaux de l'Arsenal les ont gardées vivantes.}?
 
-À Constantinople, plus de la moitié des portes du **Grand Palais** ont viré. Restent celles qui mènent à **Kiev**, **Trébizonde** et **Antioche**. ?{Ce seraient parmi les plus anciennes, celles qui ont viré étant surtout les portes récentes des Architectes impériaux. Kiev fut fondée, dit-on, par trois frères et leur sœur ; certains y voient le souvenir déformé des trois frères aborigènes, et les Architectes de Lutecia en rient.}?
+À Constantinople, plus de la moitié des portes du **Grand Palais** ont viré. Restent celles qui mènent à **Kiev**, **Trébizonde** et **Antioche**. ?{Ce seraient parmi les plus anciennes, celles qui ont viré étant surtout les portes récentes des Architectes impériaux. Kiev fut fondée, dit-on, par trois frères et leur sœur ; certains y voient le souvenir déformé des trois frères aborigènes, et les Architectes de Lutècia en rient.}?
 
 À Gênes, **San Lorenzo**, la porte qui n'appartient à aucune famille, mène à **Caffa**, sur la mer Noire, où chacune des quatre familles tient sa loge. Une porte des **Fieschi** mène à **Lyon**, qu'Orléans rejoint aussi par le port du Châtelet. ?{La Banque de Saint-Georges avait ses réserves de cristaux dans la crypte de San Lorenzo la nuit de la Vague.}?
 
@@ -105,7 +105,7 @@ Portails canon **sans destination**, que cette séance complète : Saint-Marc, F
 |---|---|---|
 | 🌀 | **Œuvre d'un frère** | La magie des frères était plus intense ou leur maîtrise plus innée : leurs portes n'ont pas bougé (Notre-Dame, Chapelle Palatine). |
 | 🕯 | **Entretien continu** | La nuit de la Vague, des Architectes et des Templiers étaient au seuil, avec des cristaux jaunes sous la main. Les portes délaissées ont viré. |
-| 🪨 | **Mana faible du lieu** | Comme à Lutecia, un sol pauvre en mana (craie, tourbe, polders, marais) a amorti le choc. |
+| 🪨 | **Mana faible du lieu** | Comme à Lutècia, un sol pauvre en mana (craie, tourbe, polders, marais) a amorti le choc. |
 | 📜 | **Concepteurs anciens** | Les premiers héritiers, élèves directs d'un frère, étaient encore proches du savoir originel ; plus un portail est récent, plus son savoir est dégradé (science → artisanat → tradition). |
 
 **Deux sens, une porte à chaque bout (arbitré)** : un lien est ancré aux deux extrémités ; chaque cité possède et entretient **sa** porte. Cela double le coût, et c'est pourquoi un lien n'existe qu'entre deux cités qui en tirent chacune une utilité. Quand une seule des deux portes vire, le lien meurt des deux côtés (Akureyri en donne la version adoucie : altéré, pas mort).
@@ -116,9 +116,9 @@ Chaque fiche : **bouts** · **création** (bâtisseur, époque, utilité) · **s
 
 ### A. Les artères des frères
 
-**A1. Lutecia — Notre-Dame** *(canon)*
-- **Création** : œuvre d'un des frères, autour de laquelle une cité déjà ancienne a fini par prendre le nom de Lutecia.
-- **Survie** : 🌀 🪨 — canon : le mana faible de Lutecia a laissé le portail inchangé.
+**A1. Lutècia — Notre-Dame** *(canon)*
+- **Création** : œuvre d'un des frères, autour de laquelle une cité déjà ancienne a fini par prendre le nom de Lutècia.
+- **Survie** : 🌀 🪨 — canon : le mana faible de Lutècia a laissé le portail inchangé.
 - **Voix contraire** : certains Architectes pensent que Notre-Dame a **pris** à la Vague ce que les autres ont perdu, et que sa faculté de court-circuit en est née *(proposé)*.
 
 **A2. Aix-la-Chapelle ↔ Sydney, Tokyo, Teotihuacan, Pichao, Abou Simbel — Chapelle Palatine** *(canon)*
@@ -141,7 +141,7 @@ Chaque fiche : **bouts** · **création** (bâtisseur, époque, utilité) · **s
 
 **B1. Akureyri ↔ Reykjavik — forteresse-portail des Templiers** *(canon : actif mais altéré)*
 - **Création** : héritiers tardifs, pour relier les deux cités islandaises sans traverser des terres à dragons.
-- **Survie partielle** : 🕯 — la forteresse n'a jamais été dégarnie, ce qui a sauvé le lien ; mais l'Islande est l'inverse de Lutecia, une terre au **mana violent** (volcans, Hekla), et le portail a viré **en partie** : ses passages instables sont scellés. C'est l'exemple qu'on cite pour montrer que l'entretien seul ne suffit pas.
+- **Survie partielle** : 🕯 — la forteresse n'a jamais été dégarnie, ce qui a sauvé le lien ; mais l'Islande est l'inverse de Lutècia, une terre au **mana violent** (volcans, Hekla), et le portail a viré **en partie** : ses passages instables sont scellés. C'est l'exemple qu'on cite pour montrer que l'entretien seul ne suffit pas.
 - **Voix contraire** : la proximité de l'Hekla et de sa porte vers l'Enfer aurait tordu le seuil, entretien ou non.
 
 **B2. Reykjavik ↔ Nidaros — Hallgrímskirkja** *(nouveau)*
@@ -190,7 +190,7 @@ Chaque fiche : **bouts** · **création** (bâtisseur, époque, utilité) · **s
 
 **C6. Constantinople ↔ Kiev, Trébizonde, Antioche — portes saines du Grand Palais** *(nouveau)*
 - **Règle des portes du Grand Palais** *(proposé)* : les églises ont été bâties autour de seuils d'âges très différents ; celles qui ont viré sont surtout les **portes récentes** des Architectes impériaux. Les trois portes saines sont parmi les plus anciennes.
-- **Kiev** — **création** : la route des Varègues aux Grecs, fourrures et miel contre soie ; une **Sainte-Sophie** de Kiev enveloppe l'arrivée. **Survie** : 📜 🌀 (disputé) — la tradition de Kiev dit que la cité fut fondée par **trois frères**, Kyi, Chtchek et Khoryv, avec leur sœur Lybid ; certains y voient le souvenir déformé des trois frères aborigènes, et donc une œuvre de l'un d'eux. **Voix contraire** : les Architectes de Lutecia en rient — trois frères fondateurs, il y en a partout.
+- **Kiev** — **création** : la route des Varègues aux Grecs, fourrures et miel contre soie ; une **Sainte-Sophie** de Kiev enveloppe l'arrivée. **Survie** : 📜 🌀 (disputé) — la tradition de Kiev dit que la cité fut fondée par **trois frères**, Kyi, Chtchek et Khoryv, avec leur sœur Lybid ; certains y voient le souvenir déformé des trois frères aborigènes, et donc une œuvre de l'un d'eux. **Voix contraire** : les Architectes de Lutècia en rient — trois frères fondateurs, il y en a partout.
 - **Trébizonde** — **création** : débouché sur la mer Noire de la soie de Perse et de l'or de Colchide. **Survie** : 🕯 — les caravaniers payaient des Architectes jour et nuit. **Voix contraire** : on dit que la **Toison d'or**, revenue en Colchide, rayonne sur toute la côte.
 - **Antioche** — **création** : la grande cité d'Orient, porte de la Syrie et des routes de Babylone. **Survie** : 📜 — seuil des premiers héritiers, plus vieux que l'église qui l'abrite. **Voix contraire** : les prêtres du bois de **Daphné**, voué à Apollon, revendiquent la protection.
 
@@ -262,7 +262,7 @@ Fiches courtes ; seuls le nom et le lien sont arbitrés, le reste est **proposé
 |---|---|---|---|
 | **Nidaros** (Trondheim) | Reykjavik | cité des fjords d'où partirent les colons d'Islande ; ports à baleiniers, poisson séché | *Landnámabók*, estuaire de la Nidelva |
 | **Novgorod** (déjà citée) | Bruges | Kontor de la Hanse, fourrures et cire ; pouvoir caché des lamies (canon) ; le marchand-joueur de gusli **Sadko** et le **Roi des mers** en récit | bylines de Sadko |
-| **Athènes** | Rome | cité de l'Acropole et des écoles ; Platon y enseigna (sa caverne est citée dans le lore) ; ses récits d'Atlantis font rire Lutecia | concours d'Athéna et de Poséidon |
+| **Athènes** | Rome | cité de l'Acropole et des écoles ; Platon y enseigna (sa caverne est citée dans le lore) ; ses récits d'Atlantis font rire Lutècia | concours d'Athéna et de Poséidon |
 | **Caffa** | Gênes | comptoir génois de Crimée, loges des quatre familles, débouché de la steppe | **Tauride** d'Iphigénie |
 | **Kiev** | Constantinople | cité des collines du Dniepr, route des Varègues ; Sainte-Sophie de Kiev | Kyi, Chtchek, Khoryv et Lybid |
 | **Trébizonde** | Constantinople | port de la soie et de l'or de Colchide | Toison d'or, Argonautes |
@@ -289,7 +289,7 @@ Compléments aux cités en jeu sans histoire :
 
 | Cité | Portes transversales | Facteur dominant |
 |---|---|---|
-| Lutecia | Notre-Dame (court-circuit, arrivée de Mu seule) | 🌀 🪨 |
+| Lutècia | Notre-Dame (court-circuit, arrivée de Mu seule) | 🌀 🪨 |
 | Aix-la-Chapelle | 5 de la Chapelle Palatine + 4 carolingiennes | 🌀 / post-Vague |
 | Rome | Sainte-Sophie, Panthéon, Saint-Ange (+ Saint-Pierre, naturel) | 📜 🕯 |
 | Constantinople | Sainte-Sophie, Grand Palais → Venise, Kiev, Trébizonde, Antioche | 📜 🕯 |

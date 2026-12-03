@@ -386,7 +386,7 @@ réelle de Lucifer.
 
 ### Aélis de Montfaucon
 
-Architecte de Lutecia, déjà rencontrée à Mu.
+Architecte de Lutècia, déjà rencontrée à Mu.
 
 Pour l'arc de l'Hekla, Aélis accompagne l'aventurier jusqu'à la
 forteresse, mais **ne franchit pas le portail**.

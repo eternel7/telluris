@@ -4,7 +4,7 @@ Sur la route de l'aventurier, il y aura des deuils : la mort d'un ami parmi les 
 
 ## Pourquoi pas la paladine
 
-On a d'abord pensé à **Dame Éléonore de Rochefort**, la paladine qui a escorté l'aventurier d'Auxerre à Notre-Dame. Mais elle se prête mal à un lien émotionnel : elle reste tout entière à sa mission, sécuriser les convois entre Auxerre et Lutecia. Son comparse hobbit, Frère Martin, n'en offrait guère davantage. ?{On aurait pu la faire passer de la mission à la confiance : elle confie à l'aventurier la garde d'un passage pendant son sommeil, lui demande son avis sur la route, lui promet de lui présenter son unité à son retour, puis meurt en défendant une caravane, et Frère Martin raconte ses derniers instants.}?
+On a d'abord pensé à **Dame Éléonore de Rochefort**, la paladine qui a escorté l'aventurier d'Auxerre à Notre-Dame. Mais elle se prête mal à un lien émotionnel : elle reste tout entière à sa mission, sécuriser les convois entre Auxerre et Lutècia. Son comparse hobbit, Frère Martin, n'en offrait guère davantage. ?{On aurait pu la faire passer de la mission à la confiance : elle confie à l'aventurier la garde d'un passage pendant son sommeil, lui demande son avis sur la route, lui promet de lui présenter son unité à son retour, puis meurt en défendant une caravane, et Frère Martin raconte ses derniers instants.}?
 
 ## Deux arcs retenus
 
@@ -12,7 +12,7 @@ Deux nouveaux personnages porteront ces deuils, chacun par un chemin différent.
 
 **Milo, l'attachement par la complicité.** Un jeune hobbit, aide-cartographe d'une compagnie de voyageurs à Auxerre, qui rêve de dresser la carte complète de la région. À chaque retour de mission, l'aventurier lui raconte ce qu'il a vu, et ensemble ils complètent la carte. Puis une escorte banale tourne mal, et Milo meurt en voulant récupérer sa carte. Une région y reste vierge. ([Les dialogues de Milo](20261003_ecrire_dialogues_de_milo.md).)
 
-**Élise, l'attachement par la vie quotidienne.** Une herboriste naine, au Coq de Lutèce, dans les faubourgs de Lutecia. Elle n'est ni aventurière ni paladine : elle soigne. Elle finit par reconnaître l'aventurier, par connaître ses habitudes, par s'intéresser à la personne plus qu'au héros en devenir. Puis elle part chercher des herbes dans une forêt qu'elle connaît depuis des années, et ne revient pas. ([Le scénario d'Élise](20261003_scenario_d_elise.md).)
+**Élise, l'attachement par la vie quotidienne.** Une herboriste naine, au Coq de Lutèce, dans les faubourgs de Lutècia. Elle n'est ni aventurière ni paladine : elle soigne. Elle finit par reconnaître l'aventurier, par connaître ses habitudes, par s'intéresser à la personne plus qu'au héros en devenir. Puis elle part chercher des herbes dans une forêt qu'elle connaît depuis des années, et ne revient pas. ([Le scénario d'Élise](20261003_scenario_d_elise.md).)
 
 Dans les deux cas, la mort est **banale**. Ni héroïsme, ni monstre exceptionnel : c'est ce qui la rend vraie.
 
@@ -26,7 +26,7 @@ Dans les deux cas, la mort est **banale**. Ni héroïsme, ni monstre exceptionne
 
 ## ✍️ Auteur — 25/09/2026
 
-Je souhaiterais introduire des évènements traumatique dans ce qui peut arriver au personnage principal. Par exemple faire face à la mort d'un PNJ amical. La chef paladin que l'on a accompagné d'Auxerre à notre dame par exemple. Mais le lien émotionnel me semble difficile à développer. Elle est focus sur sa mission de sécurisation des transports entre Auxerre et Lutecia. Son comparse hobbit est une autre possibilité.
+Je souhaiterais introduire des évènements traumatique dans ce qui peut arriver au personnage principal. Par exemple faire face à la mort d'un PNJ amical. La chef paladin que l'on a accompagné d'Auxerre à notre dame par exemple. Mais le lien émotionnel me semble difficile à développer. Elle est focus sur sa mission de sécurisation des transports entre Auxerre et Lutècia. Son comparse hobbit est une autre possibilité.
 
 Décrit moi trois exemples permettant d'introduire ce revirement émotionnel. Dont au moins 2 à partir de nouveaux intervenants que tu dois me décrire et expliquer la manière dont le personnage principal vient à se lier à eux.
 
@@ -42,7 +42,7 @@ Voici trois approches, dont deux avec de nouveaux intervenants.
 
 La cheffe paladin que l’aventurier accompagne d’Auxerre à Notre-Dame fonctionne, mais je modifierais légèrement son rôle.
 
-Elle reste très concentrée sur sa mission : **sécuriser la liaison Auxerre–Lutecia**. Elle n'est pas particulièrement disponible émotionnellement. Justement, cela peut rendre la relation plus intéressante.
+Elle reste très concentrée sur sa mission : **sécuriser la liaison Auxerre–Lutècia**. Elle n'est pas particulièrement disponible émotionnellement. Justement, cela peut rendre la relation plus intéressante.
 
 Au cours du voyage, elle commence toutefois à considérer l’aventurier comme quelqu’un de fiable.
 
@@ -156,7 +156,7 @@ C'est intéressant parce que le traumatisme change alors la motivation du person
 
 Une troisième possibilité serait volontairement beaucoup moins héroïque.
 
-Le personnage rencontre **Élise**, une jeune guérisseuse travaillant dans une auberge-relais située sur la route d'Auxerre à Lutecia.
+Le personnage rencontre **Élise**, une jeune guérisseuse travaillant dans une auberge-relais située sur la route d'Auxerre à Lutècia.
 
 Elle n'est ni aventurière ni paladin.
 
@@ -256,7 +256,7 @@ Je partirais sur une mort très sobre : **Élise ne meurt pas en héroïne**. El
 
 ### Scénario d’Élise
 
-Élise est une guérisseuse employée dans une auberge-relais située sur une route fréquentée entre Auxerre et Lutecia. Le héros la rencontre progressivement au fil de ses passages.
+Élise est une guérisseuse employée dans une auberge-relais située sur une route fréquentée entre Auxerre et Lutècia. Le héros la rencontre progressivement au fil de ses passages.
 
 Elle n’est pas particulièrement exceptionnelle. C’est justement ce qui la rend attachante : elle représente **une vie normale dans un monde qui ne l’est pas**.
 

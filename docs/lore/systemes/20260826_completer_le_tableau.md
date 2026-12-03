@@ -50,7 +50,7 @@ Portails à destination(s) non précisée(s)
 Cité
 Lieu du portail
 Statut / notes
-Lutecia
+Lutècia
 Notre-Dame
 Portail ancien des Frères Aborigènes ; stable grâce au faible mana ; « capitale du passage »
 Cordoue
@@ -100,7 +100,7 @@ Voici le **tableau complété à partir des données canoniques du fichier joint
 
 | Cité d'origine | Destination | Lieu du portail | Nature | Statut / notes |
 |---|---|---|---|---|
-| **Lutecia** | **Destination inconnue** | Notre-Dame | Destination non précisée | Portail ancien des Frères Aborigènes ; stable grâce au faible mana de Lutecia. |
+| **Lutècia** | **Destination inconnue** | Notre-Dame | Destination non précisée | Portail ancien des Frères Aborigènes ; stable grâce au faible mana de Lutècia. |
 | **Cordoue** | **Autres cités du réseau** | La Mezquita — **Nœud des Mille Portails** | Destination non précisée | Arcades vers d'autres cités du réseau ; activation conditionnelle : cristaux de mana et intervention d'un maître architecte. |
 | **Cordoue** | **Donjon de Cordoue** | La Mezquita — arcades scellées | Passage devenu Donjon | Donjon né de la Vague de Mana. |
 | **Reykjavik** | **Destination inconnue / reste du monde** | Hallgrímskirkja | Destination non précisée | Portail majeur vers le reste du monde ; gardé par les Templiers. |
@@ -124,6 +124,6 @@ Voici le **tableau complété à partir des données canoniques du fichier joint
 - Le **réseau carolingien** constitue une catégorie distincte des cinq Portes anciennes.
 - **Cordoue possède deux entrées distinctes** : le Nœud des Mille Portails encore utilisable sous conditions, et les arcades devenues le Donjon de Cordoue.
 - **Constantinople possède également deux ensembles distincts** : la grande liaison stable vers Rome depuis Sainte-Sophie et les passages dégradés du Grand Palais.
-- Le fichier ne nomme **pas explicitement les destinations précises** de Lutecia, Bruges, Gênes, Jérusalem, Venise, Reykjavik ou Mu ; les compléter par des noms de cités serait donc une extrapolation au-delà du réseau canonique fourni.
+- Le fichier ne nomme **pas explicitement les destinations précises** de Lutècia, Bruges, Gênes, Jérusalem, Venise, Reykjavik ou Mu ; les compléter par des noms de cités serait donc une extrapolation au-delà du réseau canonique fourni.
 
 ---

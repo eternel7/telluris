@@ -43,7 +43,7 @@ Il existe ainsi deux modèles principaux :
 - **le portail simple**, reliant A à B ;
 - **le réseau portuaire**, où plusieurs portails distincts permettent de voyager entre plusieurs cités.
 
-Par exemple, un voyageur entrant dans le portail de Lutecia destiné à Londres ne peut pas décider au dernier moment d'aller à Constantinople. Il doit utiliser un autre portail.
+Par exemple, un voyageur entrant dans le portail de Lutècia destiné à Londres ne peut pas décider au dernier moment d'aller à Constantinople. Il doit utiliser un autre portail.
 
 Cela donne immédiatement une importance stratégique aux cités qui possèdent de nombreux portails :
 

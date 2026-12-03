@@ -117,7 +117,7 @@ Leur technique utilise notamment une **bolas**, dont la rotation permet de dépl
 
 Ils parcourent le monde et construisent progressivement un réseau reliant différents lieux de Telluris.
 
-Le **portail de Notre-Dame**, à Lutecia, est l'un des vestiges les mieux préservés de leur œuvre : intact grâce au faible mana de la cité, c'est un portail **programmable** qui relie n'importe quel lieu du monde connu — Mu compris (cf. § 16).
+Le **portail de Notre-Dame**, à Lutècia, est l'un des vestiges les mieux préservés de leur œuvre : intact grâce au faible mana de la cité, c'est un portail **programmable** qui relie n'importe quel lieu du monde connu — Mu compris (cf. § 16).
 
 Les premiers portails sont :
 
@@ -470,9 +470,9 @@ Profession rare et prestigieuse chargée de :
 
 Ils détiennent probablement une partie des connaissances les plus précieuses de Telluris.
 
-**Lutecia et Mu.** Lutecia n'a pas de grandes écoles de magie (la magie y est faible) : ses écoles sont des **instituts d'architectes**, qui forment aux portails. Leur formation est **parachevée à Mu** : la cité y envoie ses Architectes les plus prometteurs, par le **portail programmable de Notre-Dame**, vestige préservé de l'un des trois frères aborigènes. Ils y apprennent des techniques de stabilisation oubliées et des manipulations du mana que Lutecia ne maîtrise pas encore, et reviennent très recherchés pour réparer les portails anciens, résoudre les anomalies et concevoir des passages d'une stabilité exceptionnelle.
+**Lutècia et Mu.** Lutècia n'a pas de grandes écoles de magie (la magie y est faible) : ses écoles sont des **instituts d'architectes**, qui forment aux portails. Leur formation est **parachevée à Mu** : la cité y envoie ses Architectes les plus prometteurs, par le **portail programmable de Notre-Dame**, vestige préservé de l'un des trois frères aborigènes. Ils y apprennent des techniques de stabilisation oubliées et des manipulations du mana que Lutècia ne maîtrise pas encore, et reviennent très recherchés pour réparer les portails anciens, résoudre les anomalies et concevoir des passages d'une stabilité exceptionnelle.
 
-Mu ne transmet pas tout : les enseignements les plus avancés sont réservés à ceux que ses maîtres jugent dignes. Certains Architectes reviennent transformés, d'autres ne reviennent jamais. Mu est le gardien d'un savoir ancien dont Lutecia dépend pour sa suprématie dans l'art des portails.
+Mu ne transmet pas tout : les enseignements les plus avancés sont réservés à ceux que ses maîtres jugent dignes. Certains Architectes reviennent transformés, d'autres ne reviennent jamais. Mu est le gardien d'un savoir ancien dont Lutècia dépend pour sa suprématie dans l'art des portails.
 
 ---
 

@@ -30,7 +30,7 @@ Copier ces reliques est un **art d'Architecte**, aussi rare et coûteux que celu
 | **Urne intérieure** | 300 kg | 200 000 cuivres |
 | **Coffre de retrait** | 1 000 kg | 750 000 cuivres |
 
-Une copie peut dépasser une relique, et c'est voulu : une relique vaut par sa légèreté et sa légende, pas par son volume. On les achète à prix fixe, sans condition de rang, à Lutecia et dans les cités qui entretiennent un portail transversal, auprès d'un Architecte de l'Institut. À Lutecia, c'est **Maître Villard de Honnecourt**, un nain maître d'œuvre, à la Cour des Arches, aux côtés d'Aélis.
+Une copie peut dépasser une relique, et c'est voulu : une relique vaut par sa légèreté et sa légende, pas par son volume. On les achète à prix fixe, sans condition de rang, à Lutècia et dans les cités qui entretiennent un portail transversal, auprès d'un Architecte de l'Institut. À Lutècia, c'est **Maître Villard de Honnecourt**, un nain maître d'œuvre, à la Cour des Arches, aux côtés d'Aélis.
 
 Villard vend aussi deux **sacs à dos taillés dans un monstre**, à condition qu'on lui laisse un morceau de la bête : le **Sac de Grendel**, fait d'une aile de dragon comme la poche immense du monstre de *Beowulf* (deux cents kilos, dix pièces d'or), et le **Havresac de mimique**, taillé dans la carcasse du coffre qui mord, plus vaste dedans que dehors (cent cinquante kilos, huit pièces d'or). Il cite le havresac de Frère Lustig et la besace du soldat qui enferma la Mort, sans trancher : était-ce l'œuvre d'un Architecte, ou d'un saint ?
 
@@ -225,7 +225,7 @@ Réponses de l'Auteur ; elles **font foi** et complètent le premier arbitrage.
 23. **Copie au-dessus d'une relique** : le Coffre de retrait (1 000 kg) dépasse le Sac de Manannán et égale celui de Rhiannon — **« c'est voulu »** : une relique vaut par sa légèreté et sa légende, pas par son volume.
 24. **Poids propre** : **celui de l'objet ordinaire** qu'il imite — sac 0,5 kg, carquois 1 kg, pot 3 kg, urne 8 kg, coffre 20 kg, coquille 0,1 kg (valeurs proposées par Claude Code dans la question, retenues avec l'option).
 25. **Prix des copies** : Besace profonde **10 000 cuivres** · Urne intérieure **40 000** · Coffre de retrait **150 000**. — **Révisé (Auteur, 08/11) : ×5**, soit **50 000** · **200 000** · **750 000**.
-26. **Vendeurs** : **Lutecia** (institut des Architectes) **et les cités qui entretiennent un portail transversal** (Rome, Constantinople, Petra…).
+26. **Vendeurs** : **Lutècia** (institut des Architectes) **et les cités qui entretiennent un portail transversal** (Rome, Constantinople, Petra…).
 27. **Rang des copies** : **aucun** — « Pourquoi il devrait y avoir des limites de rang ? Le prix et le fait d'arriver à tel endroit qui en propose est déjà amplement suffisant. »
 28. **Carquois d'Arjuna** (unicité, lieu) : **plus tard**, quand Muziris ou l'Inde seront décrites.
 29. **Pot d'Anansi** : **plusieurs pots**, et non une relique unique.
@@ -250,12 +250,12 @@ Réponses de l'Auteur ; elles **font foi** et complètent le premier arbitrage.
 | **Gourde de Li Tieguai** | objet | 200 kg | 1 kg | — | à trancher |
 | **Kibisis de Persée** | objet | 100 kg | 0,5 kg | — | à trancher |
 
-Copies : vendues à **Lutecia** et dans les **cités à portail transversal**, **sans condition de rang**. Règles communes : **inventaire séparé**, le contenu ne pèse rien pour le porteur, **limite propre** à chaque contenant ; **aucun être vivant** ; **aucun contenant magique dans un autre**. Récit seulement : Manannán lui-même, le piège de Rhiannon, le grenier céleste dogon, Igbá Odù, nkisi, Skíðblaðnir.
+Copies : vendues à **Lutècia** et dans les **cités à portail transversal**, **sans condition de rang**. Règles communes : **inventaire séparé**, le contenu ne pèse rien pour le porteur, **limite propre** à chaque contenant ; **aucun être vivant** ; **aucun contenant magique dans un autre**. Récit seulement : Manannán lui-même, le piège de Rhiannon, le grenier céleste dogon, Igbá Odù, nkisi, Skíðblaðnir.
 
 ## Points encore ouverts
 
 - **Cinq nouveaux objets** : contenance et poids arbitrés (02/11, « selon leur légende », `../../conception_contenants.md`) ; **pas uniques** (Auteur, 08/11) ; restent lieu et rang.
-- **Reliques** : **une par personnage** ; copies vendues **à prix fixe par un PNJ Architecte de l'institut** (Auteur, 02/11) — à Lutecia, **à la Cour des Arches, avec Aélis** (Auteur, 08/11) : Maître Villard de Honnecourt.
+- **Reliques** : **une par personnage** ; copies vendues **à prix fixe par un PNJ Architecte de l'institut** (Auteur, 02/11) — à Lutècia, **à la Cour des Arches, avec Aélis** (Auteur, 08/11) : Maître Villard de Honnecourt.
 - **Carquois d'Arjuna** : unicité, lieu, rang — quand Muziris ou l'Inde seront décrites.
 - **Pots d'Anansi** : « plusieurs pots » mais obtention au rang S dans les zones blanches (point 20) — à confirmer.
 - **Treize Trésors** : séance Camelot à venir.

@@ -1,21 +1,21 @@
 # De Mu aux mondes divins
 
-Chaque passage de rang, du D au S+, a sa grande quête. Jusqu'au rang B, elles restent à Lutecia et en France. À partir du rang A, elles quittent Lutecia pour Mu, puis pour les mondes que les mythes ont nommés, et servent à faire **miroir des mythologies** plutôt qu'à parler des portails et de leurs malfaçons. Chaque mythologie répond à une question et en ouvre deux, et aucune réponse n'est définitive.
+Chaque passage de rang, du D au S+, a sa grande quête. Jusqu'au rang B, elles restent à Lutècia et en France. À partir du rang A, elles quittent Lutècia pour Mu, puis pour les mondes que les mythes ont nommés, et servent à faire **miroir des mythologies** plutôt qu'à parler des portails et de leurs malfaçons. Chaque mythologie répond à une question et en ouvre deux, et aucune réponse n'est définitive.
 
 ## La trame des rangs
 
 | Rang | Quête | Où |
 |---|---|---|
-| D | **Les rats de la crypte** | les catacombes de Lutecia |
+| D | **Les rats de la crypte** | les catacombes de Lutècia |
 | C | **La route de Saint-Denis** | la route du nord |
-| B | **La porte qui ne devait pas s'ouvrir** | un temple templier près de Lutecia |
+| B | **La porte qui ne devait pas s'ouvrir** | un temple templier près de Lutècia |
 | A | **Le serpent sous la cité** | Mu |
 | A | **L'Hekla** | Akureyri, puis l'Enfer de Lucifer |
 | S | **Rome, vers le Paradis** | Rome |
 | S | **Yggdrasil** | une cité du Nord |
 | S+ | **Celui qui était avant** | hors de toute mythologie |
 
-**Les rats de la crypte.** Des ouvriers chargés de consolider les souterrains ne reviennent pas. On croit à une infestation de rats géants. On découvre une crypte dont certaines portes ont été rouvertes récemment et, au fond, un objet portant le symbole d'un portail ancien ([Quêtes d'Auxerre à Lutecia](../personnages/20260821_quetes_d_auxerre_a_lutecia.md)).
+**Les rats de la crypte.** Des ouvriers chargés de consolider les souterrains ne reviennent pas. On croit à une infestation de rats géants. On découvre une crypte dont certaines portes ont été rouvertes récemment et, au fond, un objet portant le symbole d'un portail ancien ([Quêtes d'Auxerre à Lutècia](../personnages/20260821_quetes_d_auxerre_a_lutecia.md)).
 
 **La route de Saint-Denis.** Une escorte de Bouchard de Clignancourt, où des loups rabattent un convoi vers une bête plus vieille que la route : les monstres précèdent les donjons ([La route de Saint-Denis](../personnages/20261108_la_route_de_saint_denis.md)).
 
@@ -84,7 +84,7 @@ Au bout de la route, l'aventurier peut découvrir que dieux et aventuriers sont 
 - **Source :** document « De Mu aux mondes divins — l'ensemble des quêtes envisagées », synthèse du 24/11/2026 (Claude Code) enrichie par l'Auteur d'un complément issu de ses questionnaires (architecture de l'arc, sept quêtes facultatives développées), remis à Claude Code le 24/11/2026. Il est conservé ci-dessous, mis à jour des décisions prises depuis ; l'original est archivé dans `docs/archives/lore/cites/20261124_de_mu_aux_mondes_divins_source.md`.
 - **Créée :** 24/11/2026
 - **Statut :** **adoptée par l'Auteur**, qui l'a remise à intégrer au lore. Elle a d'abord été relue contre le canon. Cinq points ont été soumis à l'Auteur par questionnaire (deux appels, 24/11), et le récit ci-dessus applique ses réponses. Le reste est reporté tel quel.
-- **Trame des rangs :** tirée de la séance ChatGPT « Idées de quêtes à Lutecia » (24/09/2026), archivée dans `docs/archives/lore/personnages/20260924_idees_de_quetes_a_lutecia.md` ; les quêtes D, C et B ont leurs propres séances : [Quêtes d'Auxerre à Lutecia](../personnages/20260821_quetes_d_auxerre_a_lutecia.md), [La route de Saint-Denis](../personnages/20261108_la_route_de_saint_denis.md), [Les épreuves des rangs B et A](../personnages/20261025_missions_rang_b_a_lutecia.md).
+- **Trame des rangs :** tirée de la séance ChatGPT « Idées de quêtes à Lutècia » (24/09/2026), archivée dans `docs/archives/lore/personnages/20260924_idees_de_quetes_a_lutecia.md` ; les quêtes D, C et B ont leurs propres séances : [Quêtes d'Auxerre à Lutècia](../personnages/20260821_quetes_d_auxerre_a_lutecia.md), [La route de Saint-Denis](../personnages/20261108_la_route_de_saint_denis.md), [Les épreuves des rangs B et A](../personnages/20261025_missions_rang_b_a_lutecia.md).
 - **Met à jour :** [Mu — les quêtes du séjour avec Aélis](20261120_quetes_de_mu_avec_aelis.md) et [Mu — vivre sous la mer](20261122_description_de_mu.md) (architecture de l'arc) ; s'appuie sur [Mu — la colère contre les dieux](20261124_mu_colere_contre_les_dieux.md).
 
 ## Relecture et arbitrage de l'Auteur (24/11/2026)
@@ -114,7 +114,7 @@ Au bout de la route, l'aventurier peut découvrir que dieux et aventuriers sont 
 
 | Rang | Étape | Lieu | Statut |
 |---|---|---|---|
-| A | Arrivée à Mu avec Aélis | Lutecia → Notre-Dame → Mu | ✅ |
+| A | Arrivée à Mu avec Aélis | Lutècia → Notre-Dame → Mu | ✅ |
 | A | Phase I --- Gagner sa place (3 quêtes) | Mu-la-Centrale, lisière de la bulle | ✅ structure · 💭 détail |
 | A | Phase II --- Descendre (enquête modulaire) | réseau d'eau et galeries sous la cité | ✅ structure · 💭 détail |
 | A | Phase III --- Échidna (2-3 quêtes) : parler **ou** combattre | la porte scellée sous Mu | ✅ |
@@ -135,7 +135,7 @@ prochaine cible.
 
 ## 0. L'arrivée à Mu ✅
 
--   **Déclencheur** : à Lutecia, on offre à **Aélis** d'achever sa
+-   **Déclencheur** : à Lutècia, on offre à **Aélis** d'achever sa
     formation auprès des grands Architectes de Mu ; elle veut que
     l'aventurier l'accompagne.
 -   **Rang A** : Notre-Dame « ouvre enfin ses portes » ; le prix du

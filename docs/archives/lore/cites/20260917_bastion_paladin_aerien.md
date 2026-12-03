@@ -1,6 +1,6 @@
 # Bastion paladin aérien
 
-Sur les hauteurs du nord de Lutecia, la basilique du Sacré-Cœur n'a de sanctuaire que l'apparence : c'est un **bastion des Paladins**. Ils y tiennent le ciel de la capitale et s'y entraînent sans relâche à la défense contre les monstres volants, à côté de l'observatoire de Montmartre où se perfectionne la Lance de lumière.
+Sur les hauteurs du nord de Lutècia, la basilique du Sacré-Cœur n'a de sanctuaire que l'apparence : c'est un **bastion des Paladins**. Ils y tiennent le ciel de la capitale et s'y entraînent sans relâche à la défense contre les monstres volants, à côté de l'observatoire de Montmartre où se perfectionne la Lance de lumière.
 
 ?{Terrasses, plateformes et postes de guet couvrent la butte. On y exerce la détection, l'interception, le tir depuis les remparts contre des cibles rapides (griffons sauvages, wyvernes, harpies, essaims) et la protection des quartiers exposés.}?
 
@@ -10,7 +10,7 @@ Le Sacré-Cœur est aussi le point de départ des **missions d'escorte** : les P
 
 ?{Marchands, érudits et messagers, pèlerins, familles qui quittent la capitale, représentants de cités étrangères : tous peuvent demander une escorte. Sur les longues distances, le voyage se fait par étapes, d'une cité, d'un monastère fortifié ou d'une auberge-relais à l'autre, où une autre escorte prend le relais.}?
 
-?{Autour de Lutecia, le partage des rôles se lit ainsi : le Sacré-Cœur et ses Paladins gardent le ciel et les routes, les Templiers gardent les portes et leurs débordements, la Guilde explore ce qui se trouve au-delà. « Les Aventuriers affrontent l'inconnu ; les Paladins rendent le voyage possible. »}?
+?{Autour de Lutècia, le partage des rôles se lit ainsi : le Sacré-Cœur et ses Paladins gardent le ciel et les routes, les Templiers gardent les portes et leurs débordements, la Guilde explore ce qui se trouve au-delà. « Les Aventuriers affrontent l'inconnu ; les Paladins rendent le voyage possible. »}?
 
 ## 🗂 Échanges de travail
 
@@ -22,25 +22,25 @@ Le Sacré-Cœur est aussi le point de départ des **missions d'escorte** : les P
 
 ## ✍️ Auteur — 17/09/2026
 
-La basilique du sacré coeur, au nord de Lutecia, est un bastion paladins. Ils s'y entraîne à la défense anti aérienne et son la protection contre les monstres volant de Lutecia. Ils proposent des missions d'escorte pour mener des gens de la capitale dans des lieux éloigné de France.
+La basilique du sacré coeur, au nord de Lutècia, est un bastion paladins. Ils s'y entraîne à la défense anti aérienne et son la protection contre les monstres volant de Lutècia. Ils proposent des missions d'escorte pour mener des gens de la capitale dans des lieux éloigné de France.
 
 ---
 
 ## 🤖 ChatGPT — 17/09/2026
 
-Oui. Cela donne à la **basilique du Sacré-Cœur de Lutecia** une fonction assez différente de celle de Notre-Dame : elle peut être le principal bastion paladin du nord de la capitale, avec une spécialisation très nette dans la **menace aérienne** et les **expéditions lointaines**.
+Oui. Cela donne à la **basilique du Sacré-Cœur de Lutècia** une fonction assez différente de celle de Notre-Dame : elle peut être le principal bastion paladin du nord de la capitale, avec une spécialisation très nette dans la **menace aérienne** et les **expéditions lointaines**.
 
 Je l'intégrerais ainsi au canon de Telluris :
 
 ### Basilique du Sacré-Cœur
 
-Construite sur les hauteurs au nord de Lutecia, la basilique du Sacré-Cœur domine une large partie de la cité et de ses environs. Sous son apparence de sanctuaire monumental se trouve l'un des principaux **bastions des Paladins de Lutecia**.
+Construite sur les hauteurs au nord de Lutècia, la basilique du Sacré-Cœur domine une large partie de la cité et de ses environs. Sous son apparence de sanctuaire monumental se trouve l'un des principaux **bastions des Paladins de Lutècia**.
 
 La position élevée du site en fait un emplacement idéal pour surveiller le ciel. Les Paladins qui y sont stationnés sont particulièrement entraînés à combattre les **créatures volantes** : griffons sauvages, wyvernes, harpies, essaims monstrueux et autres prédateurs susceptibles de franchir les défenses de la cité par les airs.
 
 Le bastion dispose de **terrasses, plateformes et postes de guet** permettant aux paladins et aux magiciens de surveiller les approches aériennes. Les exercices sont fréquents : détection des créatures, interception, tir depuis les remparts, combat contre des cibles rapides et protection des quartiers de la capitale lors d'une attaque.
 
-Cette spécialisation donne aux Paladins du Sacré-Cœur une réputation particulière. Ils ne sont pas simplement les gardiens des voyageurs : ils constituent également **la principale force de défense aérienne de Lutecia**.
+Cette spécialisation donne aux Paladins du Sacré-Cœur une réputation particulière. Ils ne sont pas simplement les gardiens des voyageurs : ils constituent également **la principale force de défense aérienne de Lutècia**.
 
 ### Le départ des escortes
 
@@ -53,7 +53,7 @@ Ces missions peuvent concerner :
 - des marchands transportant des marchandises précieuses ;
 - des érudits ou messagers ;
 - des pèlerins ;
-- des familles quittant Lutecia ;
+- des familles quittant Lutècia ;
 - des représentants de cités étrangères ;
 - des expéditions scientifiques ou religieuses ;
 - des personnes devant rejoindre une cité très éloignée.
@@ -64,7 +64,7 @@ Pour les très longues distances, l'escorte peut devenir une véritable mission 
 
 ### Une relation intéressante avec les Templiers
 
-Cela permet aussi de créer une distinction très lisible autour de Lutecia :
+Cela permet aussi de créer une distinction très lisible autour de Lutècia :
 
 **Sacré-Cœur — Paladins**  
 → protège **le ciel et les routes**.
@@ -75,7 +75,7 @@ Cela permet aussi de créer une distinction très lisible autour de Lutecia :
 **Guilde des Aventuriers**  
 → explore **ce qui se trouve au-delà des frontières connues**.
 
-Ainsi, un personnage qui veut quitter Lutecia pour rejoindre une région éloignée peut très naturellement commencer par **prendre une mission auprès du Sacré-Cœur**, plutôt que de passer directement par la Guilde des Aventuriers.
+Ainsi, un personnage qui veut quitter Lutècia pour rejoindre une région éloignée peut très naturellement commencer par **prendre une mission auprès du Sacré-Cœur**, plutôt que de passer directement par la Guilde des Aventuriers.
 
 Cela fait également du Sacré-Cœur un lieu particulièrement intéressant pour les quêtes : **défense aérienne, escortes, patrouilles routières, sauvetage de voyageurs et missions dans les régions éloignées de France**.
 

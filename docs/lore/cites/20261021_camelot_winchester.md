@@ -12,7 +12,7 @@ Certaines nuits, la **Chasse sauvage** de Gwyn ap Nudd en sort : ses chiens d'An
 
 Les chevaliers de la Table ronde ne sont pas des Templiers. Un Templier garde un **portail enfermé** : à Rome, une grotte toujours au même endroit, autour de laquelle on a bâti Saint-Pierre pour la cacher, en contrôler l'accès et se défendre de ce qui pourrait en sortir. Autour de Camelot, les portails surgissent et s'éteignent ; on ne bâtit rien autour, on chasse ce qui en sort. Ce ne sont pas non plus des Paladins, puisqu'ils ne gardent pas les routes. Les chevaliers errants en sont pourtant proches : ils chassent les monstres et ne cherchent pas les portails, car il y a bien assez de monstres à abattre sur Telluris.
 
-La Table ronde est donc un **troisième ordre**, chargé d'intervenir partout où un donjon déborde. Elle **gouverne Camelot** ; elle sert aussi de table d'arbitrage aux cités de l'île ; et la Guilde de Londres en revendique l'héritage, ce qui fait rire Lutecia. Les trois ordres vivent côte à côte sur l'île : les Paladins sur les routes, les Templiers aux portes, la Table ronde là où un donjon déborde. Leurs rivalités se règlent en tournois, jamais à la guerre.
+La Table ronde est donc un **troisième ordre**, chargé d'intervenir partout où un donjon déborde. Elle **gouverne Camelot** ; elle sert aussi de table d'arbitrage aux cités de l'île ; et la Guilde de Londres en revendique l'héritage, ce qui fait rire Lutècia. Les trois ordres vivent côte à côte sur l'île : les Paladins sur les routes, les Templiers aux portes, la Table ronde là où un donjon déborde. Leurs rivalités se règlent en tournois, jamais à la guerre.
 
 ## Les douze débordements
 

@@ -1,6 +1,6 @@
 # Étoffer l'intrigue des catacombes
 
-Sous Lutecia, les catacombes sont un donjon où l'on chasse les goules et les squelettes. Ce n'est pas là que s'ouvre la question de l'origine des monstres : leur monde est ainsi depuis longtemps.
+Sous Lutècia, les catacombes sont un donjon où l'on chasse les goules et les squelettes. Ce n'est pas là que s'ouvre la question de l'origine des monstres : leur monde est ainsi depuis longtemps.
 
 ## La France d'abord, le monde ensuite
 
@@ -24,7 +24,7 @@ Personne ne connaît le fin mot de l'histoire. Des personnages tentent de répon
 
 ## ✍️ Auteur — 24/09/2026
 
-J'ai créé le donjon des catacombes de Lutecia. L'utilisateur peut y pourchasser des goules et des squelettes. Rien de particulier encore. Comment mener le personnage/le joueur à se poser des questions sur le pourquoi des monstres. Leur monde est ainsi depuis longtemps. À la place d'enclencher ce pan de l'intrigue principale, je pense plutôt permettre au personnage de parcourir d'abord la France (escorte depuis Montmartre) puis le monde après validation du rang A. À partir du rang A, Notre-Dame lui ouvre ses portes. Pour chaque cristaux de mana jaune un voyage est possible. Les cristaux de mana jaune se trouve au fond des catacombes. Étoffe l'histoire et propose d'autres options sans les développer.
+J'ai créé le donjon des catacombes de Lutècia. L'utilisateur peut y pourchasser des goules et des squelettes. Rien de particulier encore. Comment mener le personnage/le joueur à se poser des questions sur le pourquoi des monstres. Leur monde est ainsi depuis longtemps. À la place d'enclencher ce pan de l'intrigue principale, je pense plutôt permettre au personnage de parcourir d'abord la France (escorte depuis Montmartre) puis le monde après validation du rang A. À partir du rang A, Notre-Dame lui ouvre ses portes. Pour chaque cristaux de mana jaune un voyage est possible. Les cristaux de mana jaune se trouve au fond des catacombes. Étoffe l'histoire et propose d'autres options sans les développer.
 
 ---
 
@@ -94,11 +94,11 @@ C'est une bonne manière de faire monter progressivement l'échelle du jeu.
 
 # Le parcours que je proposerais
 
-### 1. Lutecia : survivre
+### 1. Lutècia : survivre
 
 Le personnage commence avec une connaissance très locale du monde.
 
-Il connaît Lutecia, ses quartiers, ses commerces, éventuellement quelques villages alentour.
+Il connaît Lutècia, ses quartiers, ses commerces, éventuellement quelques villages alentour.
 
 Les Catacombes constituent sa première véritable frontière.
 
@@ -121,7 +121,7 @@ Cela change complètement son échelle géographique.
 
 Il découvre que :
 
-> **Lutecia n'est pas le monde.**
+> **Lutècia n'est pas le monde.**
 
 Les Paladins lui permettent de sortir de la capitale relativement tôt, mais les déplacements restent dangereux.
 
@@ -178,7 +178,7 @@ Avant A :
 
 À A :
 
-> **« Tu es suffisamment reconnu pour que Lutecia te considère comme capable de voyager au-delà. »**
+> **« Tu es suffisamment reconnu pour que Lutècia te considère comme capable de voyager au-delà. »**
 
 Et c'est là que **Notre-Dame** peut entrer en scène.
 
@@ -361,7 +361,7 @@ Sans les développer, voici plusieurs alternatives ou compléments possibles :
 
 7. **Les Catacombes ne sont pas la seule source de cristaux jaunes** : elles constituent simplement la première source accessible au joueur.
 
-8. **Les cristaux jaunes sont particulièrement concentrés dans les anciens réseaux souterrains de Lutecia.**
+8. **Les cristaux jaunes sont particulièrement concentrés dans les anciens réseaux souterrains de Lutècia.**
 
 9. **Les monstres ne sont pas systématiquement liés aux donjons** : certains existaient avant eux.
 
@@ -385,7 +385,7 @@ Sans les développer, voici plusieurs alternatives ou compléments possibles :
 
 19. **Notre-Dame ne connaît pas l'origine des cristaux jaunes**, mais connaît leur fonctionnement.
 
-20. **Le premier véritable indice cosmologique ne se trouve pas dans les Catacombes**, mais dans un autre pays : le joueur doit lui-même faire le rapprochement avec Lutecia.
+20. **Le premier véritable indice cosmologique ne se trouve pas dans les Catacombes**, mais dans un autre pays : le joueur doit lui-même faire le rapprochement avec Lutècia.
 
 À mon sens, cette dernière approche est particulièrement compatible avec ton ambition : **les Catacombes peuvent être le point de départ mécanique du voyage sans être le point de départ narratif de la vérité sur Telluris.** Le joueur découvre d'abord le monde, puis, parce qu'il a vu suffisamment de choses, commence à remarquer que le monde ne correspond pas entièrement à ce qu'on lui en a toujours dit.
 

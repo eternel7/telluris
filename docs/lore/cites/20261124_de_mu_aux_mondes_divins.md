@@ -1,21 +1,21 @@
 # De Mu aux mondes divins
 
-Chaque passage de rang, du D au S+, a sa grande quête. Jusqu'au rang B, elles restent à Lutecia et en France. À partir du rang A, elles quittent Lutecia pour Mu, puis pour les mondes que les mythes ont nommés, et servent à faire **miroir des mythologies** plutôt qu'à parler des portails et de leurs malfaçons. Chaque mythologie répond à une question et en ouvre deux, et aucune réponse n'est définitive.
+Chaque passage de rang, du D au S+, a sa grande quête. Jusqu'au rang B, elles restent à Lutècia et en France. À partir du rang A, elles quittent Lutècia pour Mu, puis pour les mondes que les mythes ont nommés, et servent à faire **miroir des mythologies** plutôt qu'à parler des portails et de leurs malfaçons. Chaque mythologie répond à une question et en ouvre deux, et aucune réponse n'est définitive.
 
 ## La trame des rangs
 
 | Rang | Quête | Où |
 |---|---|---|
-| D | **Les rats de la crypte** | les catacombes de Lutecia |
+| D | **Les rats de la crypte** | les catacombes de Lutècia |
 | C | **La route de Saint-Denis** | la route du nord |
-| B | **La porte qui ne devait pas s'ouvrir** | l'Enclos du Temple, à Lutecia, et le donjon des catacombes |
+| B | **La porte qui ne devait pas s'ouvrir** | l'Enclos du Temple, à Lutècia, et le donjon des catacombes |
 | A | **Le serpent sous la cité** | Mu |
 | A | **L'Hekla** | Reykjavik, la forteresse du volcan, puis l'Enfer de Lucifer |
 | S | **Rome, vers le Paradis** | Rome |
 | S | **Yggdrasil** | une cité du Nord |
 | S+ | **Celui qui était avant** | hors de toute mythologie |
 
-**Les rats de la crypte.** Des ouvriers chargés de consolider les souterrains ne reviennent pas. On croit à une infestation de rats géants. On découvre une crypte dont certaines portes ont été rouvertes récemment et, au fond, un objet portant le symbole d'un portail ancien ([Quêtes d'Auxerre à Lutecia](../personnages/20260821_quetes_d_auxerre_a_lutecia.md)).
+**Les rats de la crypte.** Des ouvriers chargés de consolider les souterrains ne reviennent pas. On croit à une infestation de rats géants. On découvre une crypte dont certaines portes ont été rouvertes récemment et, au fond, un objet portant le symbole d'un portail ancien ([Quêtes d'Auxerre à Lutècia](../personnages/20260821_quetes_d_auxerre_a_lutecia.md)).
 
 **La route de Saint-Denis.** Une escorte de Bouchard de Clignancourt, où des loups rabattent un convoi vers une bête plus vieille que la route : les monstres précèdent les donjons ([La route de Saint-Denis](../personnages/20261108_la_route_de_saint_denis.md)).
 
@@ -43,7 +43,7 @@ Suivent « **Un service qui ne peut attendre** », une urgence sans éclat qu'on
 
 **Une confiance qui se mérite.** ?{Quand le service est rendu, Aélis présente l'aventurier à Ana Hereheretue, Architecte de l'Institut de Mu sous qui elle travaille. Dans les bassins où l'Institut fait croître le corail de mana abyssal, Ana a posé un **rāhui**, l'interdit polynésien qui ferme un lieu de récolte le temps qu'il se refasse : le bassin est **tapu** pour qui n'est pas Architecte. Or des branches vivantes disparaissent. Elle veut savoir qui, sans que les Templiers de Mu s'en mêlent et sans que la rumeur coure. Deux consignes : ne jamais entrer dans le bassin, et ne parler de l'affaire à personne, pas même à Aélis. « Je ne vous demande pas d'être fort. Je vous demande de ne pas entrer, et de vous taire. Ici, c'est plus rare. »}?
 
-?{Déroulé : un corail vivant ne quitte Mu que dans une vasque d'eau des abysses, et les vasques se soufflent à l'atelier de Koro Hapai, près du marché. L'atelier suffit, sans entrer dans le bassin : trois places vides sur l'étagère, une commande de trois vasques « pour l'Institut » sans le sceau de l'Institut, un brin de corail encore vivant au fond d'un seau. Koro, honnête, remet son registre. Ana y reconnaît l'écriture de Hemo, son apprenti, qui revendait les branches à des marchands venus de Lutecia, déjà repartis par Notre-Dame : moins on parle de Mu, plus les guildes s'y intéressent.}?
+?{Déroulé : un corail vivant ne quitte Mu que dans une vasque d'eau des abysses, et les vasques se soufflent à l'atelier de Koro Hapai, près du marché. L'atelier suffit, sans entrer dans le bassin : trois places vides sur l'étagère, une commande de trois vasques « pour l'Institut » sans le sceau de l'Institut, un brin de corail encore vivant au fond d'un seau. Koro, honnête, remet son registre. Ana y reconnaît l'écriture de Hemo, son apprenti, qui revendait les branches à des marchands venus de Lutècia, déjà repartis par Notre-Dame : moins on parle de Mu, plus les guildes s'y intéressent.}?
 
 ?{Le secret est éprouvé quatre fois, sans que rien ne s'en trouve fermé : Moana demande au fare si l'Institut perd des branches ; Kahu Rehua offre un rabais contre un mot ; Hemi Taurua veut savoir ce que l'aventurier fait si souvent près des bassins ; Aélis, enfin, se vexe un peu qu'on ne lui dise rien, puis comprend.}?
 
@@ -146,7 +146,7 @@ Au bout de la route, l'aventurier peut découvrir que dieux et aventuriers sont 
 
 ## 🗂 Échanges de travail
 
-- **Sources :** séance ChatGPT « Quêtes de Mu avec Aélis » et séance « Description de Mu » (arbitrées par l'Auteur le 22/11/2026) ; questionnaires de l'Auteur sur la colère contre les dieux (24/11/2026) ; document « De Mu aux mondes divins » enrichi par l'Auteur et relu contre le canon (24/11/2026) ; trame des rangs tirée de la séance ChatGPT « Idées de quêtes à Lutecia » (24/09/2026). Les quêtes D, C et B ont leurs propres séances : [Quêtes d'Auxerre à Lutecia](../personnages/20260821_quetes_d_auxerre_a_lutecia.md), [La route de Saint-Denis](../personnages/20261108_la_route_de_saint_denis.md), [Les épreuves des rangs B et A](../personnages/20261025_missions_rang_b_a_lutecia.md).
+- **Sources :** séance ChatGPT « Quêtes de Mu avec Aélis » et séance « Description de Mu » (arbitrées par l'Auteur le 22/11/2026) ; questionnaires de l'Auteur sur la colère contre les dieux (24/11/2026) ; document « De Mu aux mondes divins » enrichi par l'Auteur et relu contre le canon (24/11/2026) ; trame des rangs tirée de la séance ChatGPT « Idées de quêtes à Lutècia » (24/09/2026). Les quêtes D, C et B ont leurs propres séances : [Quêtes d'Auxerre à Lutècia](../personnages/20260821_quetes_d_auxerre_a_lutecia.md), [La route de Saint-Denis](../personnages/20261108_la_route_de_saint_denis.md), [Les épreuves des rangs B et A](../personnages/20261025_missions_rang_b_a_lutecia.md).
 - **Quêtes de confiance :** « Un service qui ne peut attendre » et « Une confiance qui se mérite » développées en propositions le 26/11/2026, puis réécrites le même jour d'après leur version jouable.
 - **En jeu :** les douze quêtes du séjour (trois de confiance, la descente, Échidna par la parole ou le combat, les sept affaires) et la copie partielle du relevé des seuils, générées par `dev/gen_quetes_de_mu.py` le 26/11/2026. Ce que le jeu ajoute au récit arbitré (noms des PNJ secondaires, lieux, énigmes, déroulés) est noté en proposition « Dans le jeu » sous chaque partie ; le chant, les enfants et les cartographes y gardent la seule conclusion du récit. Prompts des images à livrer : `docs/archives/lore/cites/20261126_prompts_quetes_de_mu.md`.
 - **Créée :** 24/11/2026 · **fusionnée** le même jour avec « Mu — les quêtes du séjour avec Aélis » et « Mu — la colère contre les dieux ».

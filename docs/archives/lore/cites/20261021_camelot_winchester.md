@@ -12,7 +12,7 @@ Certaines nuits, la **Chasse sauvage** de Gwyn ap Nudd en sort : ses chiens d'An
 
 Les chevaliers de la Table ronde ne sont pas des Templiers. Un Templier garde un **portail enfermé** : à Rome, une grotte toujours au même endroit, autour de laquelle on a bâti Saint-Pierre pour la cacher, en contrôler l'accès et se défendre de ce qui pourrait en sortir. Autour de Camelot, les portails surgissent et s'éteignent ; on ne bâtit rien autour, on chasse ce qui en sort. Ce ne sont pas non plus des Paladins, puisqu'ils ne gardent pas les routes. Les chevaliers errants en sont pourtant proches : ils chassent les monstres et ne cherchent pas les portails, car il y a bien assez de monstres à abattre sur Telluris.
 
-La Table ronde est donc un **troisième ordre**, chargé d'intervenir partout où un donjon déborde. Elle **gouverne Camelot** ; elle sert aussi de table d'arbitrage aux cités de l'île ; et la Guilde de Londres en revendique l'héritage, ce qui fait rire Lutecia. Les trois ordres vivent côte à côte sur l'île : les Paladins sur les routes, les Templiers aux portes, la Table ronde là où un donjon déborde. Leurs rivalités se règlent en tournois, jamais à la guerre.
+La Table ronde est donc un **troisième ordre**, chargé d'intervenir partout où un donjon déborde. Elle **gouverne Camelot** ; elle sert aussi de table d'arbitrage aux cités de l'île ; et la Guilde de Londres en revendique l'héritage, ce qui fait rire Lutècia. Les trois ordres vivent côte à côte sur l'île : les Paladins sur les routes, les Templiers aux portes, la Table ronde là où un donjon déborde. Leurs rivalités se règlent en tournois, jamais à la guerre.
 
 ## Les douze débordements
 
@@ -64,7 +64,7 @@ Est-ce que Winchester doit s'appeler Winchester ou Camelot? Perso, j'aime bien C
 
 ## 🤖 Claude Code
 
-Garder **Camelot**. C'est la tradition anglaise elle-même (Malory : « Camelot, that is Winchester »), et c'est la règle de Telluris, qui préfère Lutecia à Paris et Rhemi à Reims.
+Garder **Camelot**. C'est la tradition anglaise elle-même (Malory : « Camelot, that is Winchester »), et c'est la règle de Telluris, qui préfère Lutècia à Paris et Rhemi à Reims.
 
 ## ✍️ Auteur
 
@@ -99,7 +99,7 @@ La différence par rapport à Rome, c'est que il y avait une grotte au fond de l
 3. **La Table ronde** est à la fois :
    - un **ordre vivant**, celui des chevaliers de la Table ronde ;
    - la **table d'arbitrage** des cités de l'île, où cet ordre siège ;
-   - un héritage que la **Guilde de Londres revendique**. C'est une théorie de PNJ, et Lutecia en rit.
+   - un héritage que la **Guilde de Londres revendique**. C'est une théorie de PNJ, et Lutècia en rit.
 4. **Merlin** : des **théories concurrentes**, jamais tranchées. Pour certains c'est un **Architecte**. Pour d'autres c'est le **fils d'une mortelle et d'un incube**, un être venu d'un autre monde, d'où ses prophéties.
 5. **Arthur** est blessé à Camlann et emporté à **Avalon**. Mort ou endormi, nul ne le sait. « Le roi qui reviendra » reste une croyance.
 6. **Accès tôt**, par la traversée de **Douvres**. Camelot fait partie de l'échelle proche du joueur, avant le rang A.
@@ -154,7 +154,7 @@ La différence par rapport à Rome, c'est que il y avait une grotte au fond de l
 - **Tournois** : les cités de l'île s'y mesurent en joutes. C'est une rivalité d'influence et de prestige, **jamais une guerre**.
 - **Winchester**, bourg né à côté, abrite les faubourgs et le marché.
 - **Caerleon, Cadbury et Tintagel** se disent chacune le « vrai » Camelot.
-- **La Guilde de Londres** se dit héritière de la Table ronde. Les chevaliers ne la contredisent pas tout à fait, et Lutecia en rit.
+- **La Guilde de Londres** se dit héritière de la Table ronde. Les chevaliers ne la contredisent pas tout à fait, et Lutècia en rit.
 
 ## 4. Autour de Camelot
 

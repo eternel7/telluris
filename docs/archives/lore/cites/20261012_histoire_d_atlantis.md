@@ -6,7 +6,7 @@ Au-delà de Gibraltar, une île d'anneaux d'eau et de terre se tient à l'écart
 
 Atlantis est l'une des **premières cités** que les Lignées ont fondées lors du peuplement du monde de l'Ouest. Comme Mu, elle eut ses remparts avant que Gilgamesh n'ouvre l'Âge des Remparts, mais aucune cité ne la cite en exemple. Ses habitants croient que **Poséidon a tracé les anneaux** de leur île, et que **la mer est le seul chemin**. Des familles se réclament d'Atlas et des dix rois ; ce sont des légendes, que chacune revendique pour elle.
 
-Le volcan et les montagnes des anneaux donnent l'**orichalque**. Il fut la première puissance d'Atlantis et sa première monnaie d'échange avec le reste du monde. **Tous ses remparts sont d'orichalque.** Les Atlantes ne laissent personne venir le chercher : ils l'apportent eux-mêmes, par leurs navires, à Cordoue, Bruges, Gênes, Venise, et jusqu'à Lutecia en remontant la Seine. Les insignes du rang S de la Guilde, ceux d'Orichalque, viennent tous de leurs cales. Au centre de l'île se dresse le **temple de Poséidon**.
+Le volcan et les montagnes des anneaux donnent l'**orichalque**. Il fut la première puissance d'Atlantis et sa première monnaie d'échange avec le reste du monde. **Tous ses remparts sont d'orichalque.** Les Atlantes ne laissent personne venir le chercher : ils l'apportent eux-mêmes, par leurs navires, à Cordoue, Bruges, Gênes, Venise, et jusqu'à Lutècia en remontant la Seine. Les insignes du rang S de la Guilde, ceux d'Orichalque, viennent tous de leurs cales. Au centre de l'île se dresse le **temple de Poséidon**.
 
 ## Le refus
 
@@ -24,7 +24,7 @@ Sans portail, Atlantis n'avait rien que la Vague pût pervertir : elle n'a **auc
 
 La seule présence étrangère tolérée est la **guilde du port extérieur**, installée au premier anneau. Sa mission principale est de sécuriser les remparts extérieurs. L'aventurier y va **par la mer, dès le rang A**, jamais par un portail. Qui gouverne vraiment Atlantis, nul ne le dit.
 
-Sur le continent, les récits mêlent Atlantis et Mu : on raconte qu'« Atlantis a sombré ». À Lutecia et dans les ports qui commercent avec l'île, on en rit. Atlantis n'a jamais fait la guerre à personne.
+Sur le continent, les récits mêlent Atlantis et Mu : on raconte qu'« Atlantis a sombré ». À Lutècia et dans les ports qui commercent avec l'île, on en rit. Atlantis n'a jamais fait la guerre à personne.
 
 ## 🗂 Échanges de travail
 
@@ -53,7 +53,7 @@ J'imagine que l'on peut considérer que dernièrement, les monstres marins ont e
 
 Je retiens l'orichalque comme première source de puissance et d'échange avec l'extérieur.
 
-Ok pour les récits déformé et mélangé entre Atlantis et Mu. Lutecia et les ports en contact avec Atlantis en ris.
+Ok pour les récits déformé et mélangé entre Atlantis et Mu. Lutècia et les ports en contact avec Atlantis en ris.
 
 Pas de guerre.
 
@@ -101,7 +101,7 @@ Le dirigeant dont le nom a été raillé de l'histoire a tenté d'ouvrir la vill
 7. **Aucun donjon de portail** : sans portail, la Vague n'en a perverti aucun.
 8. **Cétô** : les monstres marins attaquent Atlantis depuis peu ; un **prêtre de Poséidon, chaman surpuissant** (**Évenor**), a dompté **Cétô**, une femelle, qui protège sa progéniture et la cité. L'enceinte extérieure souffre malgré tout. Sa parenté avec **Échidna** : **rumeur d'érudits**.
 9. **La guilde du port extérieur** : seule présence étrangère tolérée, au premier anneau ; mission principale, **sécuriser les remparts extérieurs** ; l'aventurier y va **par la mer, dès le rang A**, jamais par portail.
-10. **Les récits** mélangent Atlantis et Mu (« Atlantis a sombré ») ; Lutecia et les ports qui commercent avec Atlantis **en rient**.
+10. **Les récits** mélangent Atlantis et Mu (« Atlantis a sombré ») ; Lutècia et les ports qui commercent avec Atlantis **en rient**.
 11. **Gouvernement** : laissé **ouvert**.
 12. **Mu (correction)** : son sort n'est connu de personne au dehors, et Mu a oublié les vraies raisons de son engloutissement : **ses dirigeants d'alors les ont cachées** à la population, en invoquant la **tectonique des plaques et ses volcans**. La piste « l'isolement d'Atlantis, leçon tirée de Mu » est **rejetée**.
 
@@ -146,9 +146,9 @@ Pour la tenir, une **guilde d'aventuriers** a élu domicile dans le **port exté
 ## 3. Atlantis aujourd'hui
 
 - **La cité** : des anneaux de remparts d'orichalque autour de terres, de montagnes et d'un volcan ; deux anneaux intérieurs intacts ; un port intérieur à dômes bleus, ouvert sur la mer par des arches ; au centre, la citadelle et le **temple de Poséidon**. L'enceinte extérieure, d'orichalque elle aussi, tombe en ruine sous l'océan.
-- **Le commerce** : les navires atlantes, escortés, livrent l'orichalque à **Cordoue**, **Bruges**, **Gênes** et **Venise**, et remontent la Seine jusqu'à **Lutecia**. Les **insignes d'Orichalque** du rang S de la Guilde viennent tous de leurs cales.
+- **Le commerce** : les navires atlantes, escortés, livrent l'orichalque à **Cordoue**, **Bruges**, **Gênes** et **Venise**, et remontent la Seine jusqu'à **Lutècia**. Les **insignes d'Orichalque** du rang S de la Guilde viennent tous de leurs cales.
 - **Le gouvernement** : non tranché.
-- **Les récits** : ailleurs, on raconte qu'« Atlantis a sombré » — le sort de Mu, attaché au seul nom connu d'une grande île de l'Ouest. À Lutecia et dans les ports qui voient chaque saison les navires atlantes, on en rit.
+- **Les récits** : ailleurs, on raconte qu'« Atlantis a sombré » — le sort de Mu, attaché au seul nom connu d'une grande île de l'Ouest. À Lutècia et dans les ports qui voient chaque saison les navires atlantes, on en rit.
 - **Cétô et Échidna** : quelques érudits rappellent que Cétô, chez les Grecs, est la mère d'Échidna. Simple rumeur.
 - **Pour l'aventurier** : il entend d'abord la légende, croise ensuite l'orichalque et les marins atlantes dans les ports, et peut gagner Atlantis **par la mer, dès le rang A**, comme membre de la guilde du port extérieur. Jamais par portail.
 
