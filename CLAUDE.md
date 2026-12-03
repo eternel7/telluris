@@ -12,7 +12,7 @@ Telluris est un RPG médiéval-fantastique jouable en navigateur. Backend FastAP
 docker compose up
 ```
 
-FastAPI sur `http://localhost:8000`, CouchDB sur `http://localhost:5984`. Le compose installe les dépendances Python au démarrage du conteneur (pas d'image pré-construite).
+FastAPI sur `http://localhost:8000`, CouchDB sur `http://localhost:5984`. Le compose installe les dépendances Python au démarrage du conteneur (pas d'image pré-construite) — dont `piper-tts` et `ffmpeg` (audio du lore ; voix française téléchargée au premier ▶ Lire).
 
 `.env` — ⚠️ **`SECRET_KEY` et `COUCHDB_PASSWORD` obligatoires** : FastAPI refuse de démarrer sans eux (les replis de `db/config.py` sont publics). CORS : seule l'origine `APP_BASE_URL` est admise (aucune sans elle). Courriel sortant (réinitialisation du mot de passe) : `SMTP_HOST` · `SMTP_PORT` · `SMTP_USER` · `SMTP_PASSWORD` · `SMTP_FROM` · `SMTP_SSL` · `SMTP_STARTTLS`, et `APP_BASE_URL` (origine des liens envoyés — à défaut l'en-tête `Host`, que le client choisit). Sans `SMTP_HOST`, le lien de réinitialisation est écrit dans le journal du serveur au lieu d'être posté. `GITHUB_TOKEN` (contenu + pull requests en écriture) : PR du dump ouverte depuis `/admin/exports` — sans lui, push avec les identifiants git du conteneur et lien « compare » à ouvrir à la main.
 
@@ -131,6 +131,8 @@ utils/
                          #   ÉCRITES À LA MAIN (docs/lore/entites.json : liens croisés, thèmes, illustrations,
                          #   encyclopédie, carte par lat/lon), parcours guidé (docs/lore/parcours.json), quoi de neuf
   lore_livre.py          # le lore en livre (pur) : sélection, EPUB 3 stdlib (zipfile), page imprimable → PDF
+  lore_audio.py          # ▶ Lire du lore en VRAI audio (Piper local + ffmpeg) : tronçons générés en fond, cache disque
+                         #   par contenu (`.cache/lore_audio/`) ; un <audio> continue écran verrouillé, repli speechSynthesis
   grimoires.py           # grimoires manquants (pur) : grimoire UNIQUE + recette de scriptorium par sort ;
                          #   règle de couverture partagée par dev/gen_grimoires.py et l'alerte de /admin
   competences.py         # compétences de vocation (pur) : passives permanentes, AURAS (passive + zone :

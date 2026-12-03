@@ -309,6 +309,8 @@
 		.lecteur button.principal { border-color: var(--accent); color: var(--accent); }
 		.lecteur button:disabled { opacity: 0.4; cursor: default; }
 		.lecteur label { display: inline-flex; align-items: center; gap: 6px; }
+		.lecteur-etat { color: var(--muted); }
+		.lecteur-etat:empty { display: none; }
 		.lecteur[hidden], .lecteur [hidden] { display: none; }
 		.lecteur select {
 			min-height: var(--tap); max-width: 220px; background: var(--bg); color: var(--text);
@@ -435,6 +437,7 @@
 		</nav>
 		<div class="ecoute" id="ecoute" hidden role="region" aria-label="Écoute du lore">
 			<div class="quoi" id="ecoute-quoi" aria-live="polite"></div>
+			<span class="lecteur-etat" id="ecoute-etat" aria-live="polite"></span>
 			<button type="button" id="ecoute-pause">⏸ Pause</button>
 			<button type="button" id="ecoute-suivante">⏭ Page suivante</button>
 			<button type="button" id="ecoute-stop">⏹ Arrêter</button>
@@ -484,6 +487,7 @@
 					<label>Voix <select id="voix" aria-label="Voix de lecture"></select></label>
 					<label>Vitesse <input type="range" id="vitesse" min="0.7" max="1.5" step="0.1" value="1" aria-label="Vitesse de lecture"> <span id="vitesse-val">1.0</span></label>
 					<label id="auteur-seul-lab" hidden><input type="checkbox" id="auteur-seul"> Auteur seulement</label>
+					<span class="lecteur-etat" id="lecteur-etat" aria-live="polite"></span>
 				</div>
 				<div class="lecteur" id="canon-barre" hidden>
 					<label><input type="checkbox" id="canon-dabord"> Canon d'abord : les propositions (🤖) repliées sous l'Auteur</label>
@@ -503,6 +507,48 @@
 	// ── Fonctions pures (dev/test_lecture_lore_client.js, dev/test_lore_client.js) ──
 
 	// `lectureNettoyer` et `lectureDecouper` vivent dans scripts/lecture.js (partagé avec les livres de /play).
+
+	/** Audio serveur (utils/lore_audio.py) : Piper présent ? voix proposées. */
+	const AUDIO_LORE = {{ (audio_lore or {})|tojson }};
+
+	/** Où commence le bloc `bloc` dans l'audio : {troncon, t} — `t` null si ce tronçon n'est pas
+	 *  encore généré ; null hors du plan. `etat` = bloc d'état du serveur ({plan, troncons}). */
+	function loreAudioPosition(etat, bloc) {
+		if (!etat || !Array.isArray(etat.plan)) return null;
+		for (let k = 0; k < etat.plan.length; k++) {
+			const a = etat.plan[k][0], b = etat.plan[k][1];
+			if (bloc >= a && bloc < b) {
+				const tr = etat.troncons && etat.troncons[k];
+				return { troncon: k, t: tr ? tr.debuts[bloc - a] : null };
+			}
+		}
+		return null;
+	}
+
+	/** Bloc entendu à l'instant `t` du tronçon `k` (le surlignage suit le son). */
+	function loreAudioBlocA(etat, k, t) {
+		const tr = etat.troncons[k];
+		let j = 0;
+		for (let i = 0; i < tr.debuts.length; i++) if (tr.debuts[i] <= t + 0.05) j = i;
+		return etat.plan[k][0] + j;
+	}
+
+	/** Un court silence WAV en data URI : joué DANS le clic, il « déverrouille » l'élément audio
+	 *  (iOS refuse un play() lancé après un fetch, hors du geste de l'utilisateur). */
+	function loreSilenceWav(ms, rate) {
+		rate = rate || 8000;
+		const n = Math.round(rate * (ms || 100) / 1000), taille = 44 + n * 2;
+		const v = new DataView(new ArrayBuffer(taille));
+		const ascii = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+		ascii(0, 'RIFF'); v.setUint32(4, taille - 8, true); ascii(8, 'WAVE');
+		ascii(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+		v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+		ascii(36, 'data'); v.setUint32(40, n * 2, true);
+		let bin = '';
+		const octets = new Uint8Array(v.buffer);
+		for (let i = 0; i < octets.length; i++) bin += String.fromCharCode(octets[i]);
+		return 'data:audio/wav;base64,' + btoa(bin);
+	}
 
 	/** Indices des blocs à lire. `blocs` = [{h2: bool, auteur: bool}] dans l'ordre du texte.
 	 *  « Auteur seulement » : tout ce qui suit un h2 de l'Auteur, jusqu'au h2 suivant. */
@@ -822,17 +868,81 @@
 			ecouteEtendue(fichiers, etapes);
 		}
 
-		/** 🎧 Écouter plusieurs pages à la suite, depuis l'index : chaque page est relue par
-		 *  fetch puis prononcée ici (une navigation perdrait l'autorisation de parler). */
+		/** 🎧 Écouter plusieurs pages à la suite, depuis l'index : chaque page est relue par fetch
+		 *  puis lue ici (une navigation perdrait l'autorisation de jouer du son). AUDIO SERVEUR
+		 *  d'abord (continue écran verrouillé) : dès qu'une page est prête, la suivante est préparée,
+		 *  pour s'enchaîner sans requête à la fin ; sinon la voix du navigateur. */
 		function ecouteEtendue(fichiers, etapes) {
 			const synth = window.speechSynthesis;
+			const synthOk = !!synth && typeof SpeechSynthesisUtterance !== 'undefined';
+			let modeAudio = !!AUDIO_LORE.disponible && typeof Audio !== 'undefined';
 			const boutons = document.querySelectorAll('[data-ecouter]');
-			if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { for (const b of boutons) b.hidden = true; return; }
+			if (!synthOk && !modeAudio) { for (const b of boutons) b.hidden = true; return; }
 			const barre = document.getElementById('ecoute');
 			const quoi = document.getElementById('ecoute-quoi');
+			const pause = document.getElementById('ecoute-pause');
 			const titres = {};
 			for (const f of fichiers) titres[f.cle] = f.a.querySelector('.t').textContent;
-			let liste = [], pos = -1, morceaux = [], k = 0, jeton = 0;
+			let liste = [], pos = -1, morceaux = [], k = 0, jeton = 0, prepare = null;
+			let pref = {};
+			try { pref = JSON.parse(localStorage.getItem('telluris.lore_lecture.v1') || '{}') || {}; } catch (e) { pref = {}; }
+			const voixAudio = (AUDIO_LORE.voix || []).some(v => v.cle === pref.voix_audio) ? pref.voix_audio : AUDIO_LORE.defaut;
+
+			const afficher = () => {
+				const cle = liste[pos];
+				quoi.innerHTML = '';
+				quoi.append(`🎧 ${pos + 1} / ${liste.length} · `);
+				const s = document.createElement('strong'); s.textContent = titres[cle] || cle; quoi.append(s);
+				const l = loreLu(); l.lu = l.lu || {}; l.lu[cle] = maintenant(); loreLuEcrire(l);
+			};
+			/** Blocs à lire d'une page (titre en tête), nettoyés, sans vide. */
+			const textesDe = async cle => {
+				const r = await fetch(urlLore(cle));
+				const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+				const c = doc.getElementById('corps');
+				const blocs = c ? Array.from(c.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,tr')).filter(e => !e.closest('pre')).map(loreTexteBloc) : [];
+				return [titres[cle] || ''].concat(blocs).map(lectureNettoyer).filter(Boolean);
+			};
+
+			// ── Audio serveur ──
+			const preparerSuivante = async j => {
+				const p = pos + 1;
+				if (p >= liste.length || (prepare && prepare.pos === p)) return;
+				try {
+					const textes = await textesDe(liste[p]);
+					if (j !== jeton) return;
+					let e = await lecteur.demander(textes, voixAudio, true);
+					prepare = e ? { pos: p, etat: e } : null;
+					// Attendre que son premier tronçon existe : c'est lui qui s'enchaîne à la fin.
+					while (e && j === jeton && e.etat === 'en_cours' && !e.troncons[0]) {
+						await new Promise(r => setTimeout(r, 3000));
+						const r = await fetch('/admin/lore/audio/etat/' + e.cle);
+						if (!r.ok) break;
+						e = await r.json();
+						if (prepare && prepare.pos === p) prepare.etat = e;
+					}
+				} catch (e) { /* la page suivante se préparera à son tour */ }
+			};
+			const lecteur = modeAudio ? lecteurAudioLore({
+				onEtat: t => { document.getElementById('ecoute-etat').textContent = t || ''; },
+				onFin: () => pageSuivante(),
+				onEchec: () => { modeAudio = false; lecteur.arreter(); if (synthOk) { pos--; pageSuivante(); } else arreter(); },
+				onPret: () => preparerSuivante(jeton),
+				piste: sens => { if (sens < 0) pos = Math.max(-1, pos - 2); pageSuivante(); },
+				suivant: () => {
+					if (!prepare || prepare.pos !== pos + 1 || !prepare.etat.troncons[0]) return null;
+					const e = prepare.etat;
+					prepare = null;
+					pos++;
+					afficher();
+					return { etat: e, titre: titres[liste[pos]] || liste[pos] };
+				},
+			}) : null;
+			if (lecteur) for (const ev of ['play', 'pause']) lecteur.audio.addEventListener(ev, () => {
+				pause.textContent = lecteur.enPause() ? '▶ Reprendre' : '⏸ Pause';
+			});
+
+			// ── Voix du navigateur ──
 			const dire = j => {
 				if (j !== jeton) return;
 				if (k >= morceaux.length) { pageSuivante(); return; }
@@ -844,30 +954,35 @@
 			};
 			const pageSuivante = async () => {
 				const j = ++jeton;
-				synth.cancel();
+				if (synthOk) synth.cancel();
 				pos++;
 				if (pos >= liste.length) { arreter(); return; }
+				afficher();
 				const cle = liste[pos];
-				quoi.innerHTML = '';
-				quoi.append(`🎧 ${pos + 1} / ${liste.length} · `);
-				const s = document.createElement('strong'); s.textContent = titres[cle] || cle; quoi.append(s);
 				try {
-					const r = await fetch(urlLore(cle));
-					const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
-					const c = doc.getElementById('corps');
-					const textes = c ? Array.from(c.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,tr')).filter(e => !e.closest('pre')).map(loreTexteBloc) : [];
+					const textes = await textesDe(cle);
 					if (j !== jeton) return;
-					morceaux = [titres[cle] || ''].concat(...textes.map(t => lectureDecouper(lectureNettoyer(t), 200))).filter(Boolean);
+					if (modeAudio) {
+						const ok = await lecteur.lire(textes, voixAudio, 0, titres[cle] || cle);
+						if (ok || j !== jeton) return;
+						modeAudio = false;  // Piper absent : la voix du navigateur pour la suite
+						if (!synthOk) { arreter(); return; }
+					}
+					morceaux = textes.flatMap(t => lectureDecouper(t, 200));
 					k = 0;
-					const l = loreLu(); l.lu = l.lu || {}; l.lu[cle] = maintenant(); loreLuEcrire(l);
 					dire(j);
 				} catch (e) { if (j === jeton) pageSuivante(); }
 			};
-			const arreter = () => { jeton++; synth.cancel(); barre.hidden = true; };
+			const arreter = () => {
+				jeton++; prepare = null;
+				if (synthOk) synth.cancel();
+				if (lecteur) lecteur.arreter();
+				barre.hidden = true;
+			};
 			document.getElementById('ecoute-stop').addEventListener('click', arreter);
-			document.getElementById('ecoute-suivante').addEventListener('click', pageSuivante);
-			const pause = document.getElementById('ecoute-pause');
+			document.getElementById('ecoute-suivante').addEventListener('click', () => { prepare = null; pageSuivante(); });
 			pause.addEventListener('click', () => {
+				if (modeAudio) { lecteur.basculer(); return; }
 				if (synth.paused) synth.resume(); else synth.pause();
 				pause.textContent = synth.paused ? '▶ Reprendre' : '⏸ Pause';
 			});
@@ -878,11 +993,144 @@
 						? etapes.map(li => li.dataset.etape)
 						: Array.from(document.querySelectorAll(`#${quel} a.fichier:not([hidden])`)).map(a => a.dataset.cle);
 					if (!liste.length) return;
-					pos = -1; barre.hidden = false; pause.textContent = '⏸ Pause';
+					if (lecteur && modeAudio) lecteur.deverrouiller();  // dans le geste (iOS)
+					pos = -1; prepare = null; barre.hidden = false; pause.textContent = '⏸ Pause';
 					pageSuivante();
 				});
 			}
-			window.addEventListener('pagehide', () => synth.cancel());
+			window.addEventListener('pagehide', () => { if (synthOk) synth.cancel(); if (lecteur) lecteur.arreter(); });
+		}
+
+		/** Lecteur AUDIO du lore : un <audio> joue les tronçons générés par Piper (utils/lore_audio.py).
+		 *  Contrairement à speechSynthesis, il continue écran verrouillé ou appli en fond ; Media Session
+		 *  met ⏯ ⏮ ⏭ sur l'écran verrouillé. Les blocs sont les indices de `textes`.
+		 *  o = { titre, onBloc(p), onFin(), onEtat(txt), onEchec(msg), onPret(), piste(sens), suivant() }
+		 *  `suivant()` (écoute de plusieurs pages) : état prêt de la page suivante, enchaînée SANS
+		 *  attendre dans l'`ended` — un fetch à ce moment-là, écran verrouillé, couperait le son. */
+		function lecteurAudioLore(o) {
+			const audio = new Audio();
+			audio.preload = 'auto';
+			const SILENCE = loreSilenceWav();
+			const ms = 'mediaSession' in navigator ? navigator.mediaSession : null;
+			let etat = null, n = -1, bloc = -1, attente = null, jeton = 0, vitesse = 1, titre = o.titre || 'Lore';
+			const url = nom => '/admin/lore/audio/fichier/' + encodeURIComponent(nom);
+			const etatTxt = t => o.onEtat && o.onEtat(t);
+
+			const placer = (k, t) => {
+				const tr = etat.troncons[k], src = url(tr.url);
+				n = k; attente = null;
+				const memeSource = audio.src.endsWith(src);
+				if (!memeSource) audio.src = src;
+				audio.defaultPlaybackRate = audio.playbackRate = vitesse;
+				const caler = () => { try { audio.currentTime = t; } catch (e) { /* source pas prête */ } };
+				if (memeSource && audio.readyState >= 1) caler(); else audio.addEventListener('loadedmetadata', caler, { once: true });
+				audio.play().catch(() => {});
+			};
+			const aller = p => {
+				const pos = loreAudioPosition(etat, p);
+				if (!pos) return false;
+				bloc = p;
+				o.onBloc && o.onBloc(p);
+				if (pos.t === null) { attente = p; audio.pause(); etatTxt('⏳ Préparation de l’audio…'); return true; }
+				placer(pos.troncon, pos.t);
+				return true;
+			};
+			const sonder = async j => {
+				let echecs = 0;
+				while (j === jeton && etat && etat.etat === 'en_cours') {
+					await new Promise(r => setTimeout(r, 1500));
+					if (j !== jeton) return;
+					try {
+						const r = await fetch('/admin/lore/audio/etat/' + etat.cle);
+						if (!r.ok) throw new Error(r.status);
+						const e = await r.json();
+						if (j !== jeton) return;
+						etat = e; echecs = 0;
+					} catch (e) { if (++echecs >= 5) break; continue; }
+					if (attente !== null) aller(attente);
+				}
+				if (j !== jeton || !etat) return;
+				if (etat.etat === 'pret') { o.onPret && o.onPret(); return; }
+				o.onEchec && o.onEchec(etat.erreur || 'génération interrompue');
+			};
+			const brancher = (e, p, j) => {
+				etat = e; n = -1; bloc = -1;
+				if (ms && typeof MediaMetadata !== 'undefined') ms.metadata = new MediaMetadata({ title: titre, artist: 'Lore de Telluris' });
+				aller(p || 0);
+				if (etat.etat === 'en_cours') sonder(j); else if (etat.etat === 'pret') o.onPret && o.onPret();
+			};
+
+			audio.addEventListener('timeupdate', () => {
+				if (!etat || n < 0 || !etat.troncons[n]) return;
+				const b = loreAudioBlocA(etat, n, audio.currentTime);
+				if (b !== bloc) { bloc = b; o.onBloc && o.onBloc(b); }
+			});
+			audio.addEventListener('playing', () => etatTxt(''));
+			audio.addEventListener('ended', () => {
+				if (!etat || n < 0) return;
+				if (n + 1 < etat.plan.length) {
+					if (etat.troncons[n + 1]) placer(n + 1, 0);
+					else { attente = etat.plan[n + 1][0]; etatTxt('⏳ Préparation de l’audio…'); }
+					return;
+				}
+				const s = o.suivant && o.suivant();
+				if (s && s.etat && s.etat.troncons && s.etat.troncons[0]) {
+					titre = s.titre || titre;
+					brancher(s.etat, 0, ++jeton);
+					return;
+				}
+				o.onFin && o.onFin();
+			});
+			audio.addEventListener('error', () => {
+				if (etat && n >= 0 && audio.src && !audio.src.startsWith('data:')) o.onEchec && o.onEchec('lecture audio impossible');
+			});
+			if (ms) {
+				const h = (a, f) => { try { ms.setActionHandler(a, f); } catch (e) { /* action non gérée */ } };
+				h('play', () => audio.play().catch(() => {}));
+				h('pause', () => audio.pause());
+				h('stop', () => o.onFin && o.onFin());
+				h('seekbackward', () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
+				h('seekforward', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); });
+				h('previoustrack', () => o.piste ? o.piste(-1) : aller(Math.max(0, bloc - 1)));
+				h('nexttrack', () => o.piste ? o.piste(1) : aller(bloc + 1));
+			}
+
+			return {
+				/** À appeler DANS le clic, avant tout fetch. */
+				deverrouiller() { if (audio.paused) { audio.src = SILENCE; audio.play().catch(() => {}); } },
+				/** POST des blocs → état (ou null si l'audio serveur est indisponible). */
+				async demander(textes, voix, prefetch) {
+					try {
+						const r = await fetch('/admin/lore/audio', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+							body: JSON.stringify({ textes, voix, prefetch: !!prefetch }) });
+						if (!r.ok) return null;
+						const e = await r.json();
+						return e && e.etat !== 'erreur' && e.etat !== 'abandonne' ? e : null;
+					} catch (e) { return null; }
+				},
+				/** Lit `textes` depuis le bloc `p`. Faux (et rien ne joue) si l'audio serveur manque. */
+				async lire(textes, voix, p, titreLu) {
+					const j = ++jeton;
+					if (titreLu) titre = titreLu;
+					etatTxt('⏳ Préparation de l’audio…');
+					const e = await this.demander(textes, voix);
+					if (j !== jeton) return true;
+					if (!e) { etatTxt(''); return false; }
+					brancher(e, p, j);
+					return true;
+				},
+				aller,
+				arreter() {
+					jeton++; etat = null; n = -1; attente = null;
+					audio.pause(); audio.removeAttribute('src'); audio.load();
+					etatTxt('');
+					if (ms) { ms.metadata = null; try { ms.playbackState = 'none'; } catch (e) { /* ancien navigateur */ } }
+				},
+				basculer() { if (attente !== null) return; if (audio.paused) audio.play().catch(() => {}); else audio.pause(); },
+				enPause: () => audio.paused && attente === null,
+				vitesse(v) { vitesse = v; audio.defaultPlaybackRate = audio.playbackRate = v; },
+				audio,
+			};
 		}
 
 		// ═══════════════════════════ LECTURE ═══════════════════════════
@@ -1043,12 +1291,16 @@
 			}
 		}
 
-		/** Barre ▶ / ⏸ / ⏹ : un énoncé à la fois, enchaînés sur `onend` ; le bloc lu est surligné,
-		 *  un clic sur un bloc pendant la lecture reprend de là. Les passages repliés ne sont pas lus. */
+		/** Barre ▶ / ⏸ / ⏹. AUDIO SERVEUR d'abord (Piper, `lecteurAudioLore`) : le son continue écran
+		 *  verrouillé ; sinon (Piper absent, échec) la voix du navigateur, un énoncé à la fois enchaînés
+		 *  sur `onend`. Le bloc lu est surligné, un clic sur un bloc pendant la lecture reprend de là.
+		 *  Les passages repliés ne sont pas lus. */
 		function lecteurVocal(corps) {
 			const synth = window.speechSynthesis;
+			const synthOk = !!synth && typeof SpeechSynthesisUtterance !== 'undefined';
 			const barre = document.getElementById('lecteur');
-			if (!synth || typeof SpeechSynthesisUtterance === 'undefined' || !barre) return;
+			let modeAudio = !!AUDIO_LORE.disponible && typeof Audio !== 'undefined';
+			if ((!synthOk && !modeAudio) || !barre) return;
 			barre.hidden = false;
 			const $ = id => document.getElementById(id);
 			const PREF = 'telluris.lore_lecture.v1';
@@ -1063,32 +1315,58 @@
 			$('vitesse').value = pref.vitesse || 1;
 			$('vitesse-val').textContent = Number($('vitesse').value).toFixed(1);
 
+			// Voix : celles de Piper en mode audio (`pref.voix_audio`), sinon celles du navigateur
+			// (`pref.voix`, relue aussi par les livres de /play — jamais écrasée par une voix Piper).
 			const voixSel = $('voix');
 			let voix = [];
 			const remplirVoix = () => {
-				voix = synth.getVoices().filter(v => /^fr/i.test(v.lang));
 				voixSel.textContent = '';
+				if (modeAudio) {
+					for (const v of AUDIO_LORE.voix || []) voixSel.appendChild(new Option(v.libelle, v.cle));
+					voixSel.value = (AUDIO_LORE.voix || []).some(v => v.cle === pref.voix_audio) ? pref.voix_audio : AUDIO_LORE.defaut;
+					return;
+				}
+				voix = synthOk ? synth.getVoices().filter(v => /^fr/i.test(v.lang)) : [];
 				voixSel.appendChild(new Option('par défaut', ''));
 				for (const v of voix) voixSel.appendChild(new Option(v.name + (v.localService ? '' : ' ☁'), v.name));
 				voixSel.value = voix.some(v => v.name === pref.voix) ? pref.voix : '';
 			};
 			remplirVoix();
-			synth.addEventListener && synth.addEventListener('voiceschanged', remplirVoix);
+			if (synthOk && synth.addEventListener) synth.addEventListener('voiceschanged', () => { if (!modeAudio) remplirVoix(); });
 
 			let file = [], pos = 0, morceaux = [], k = 0, actif = false, jeton = 0, courant = null;
 			const marquer = e => {
+				if (courant === e) return;
 				if (courant) courant.classList.remove('en-lecture');
 				courant = e;
 				if (e) { e.classList.add('en-lecture'); e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
 			};
+			const etatTxt = t => { $('lecteur-etat').textContent = t || ''; };
 			const boutons = () => {
 				$('pause-btn').disabled = $('stop-btn').disabled = !actif;
-				$('pause-btn').textContent = synth.paused ? '▶ Reprendre' : '⏸ Pause';
+				const enPause = modeAudio ? (lecteur && lecteur.enPause()) : (synthOk && synth.paused);
+				$('pause-btn').textContent = actif && enPause ? '▶ Reprendre' : '⏸ Pause';
 				corps.classList.toggle('lecture-active', actif);
 			};
+
+			// ── Audio serveur ──
+			let blocsAudio = [];  // indice dans `textes` → indice dans `elements`
+			const lecteur = modeAudio ? lecteurAudioLore({
+				titre: document.title,
+				onBloc: p => marquer(elements[blocsAudio[p]] || null),
+				onFin: () => arreter(),
+				onEtat: etatTxt,
+				// Piper en panne (voix introuvable, ffmpeg…) : la voix du navigateur reprend là où on en était.
+				onEchec: () => versSynth(Math.max(0, courant ? elements.indexOf(courant) : 0)),
+			}) : null;
+			if (lecteur) {
+				for (const ev of ['play', 'pause', 'playing']) lecteur.audio.addEventListener(ev, boutons);
+			}
+
 			const arreter = () => {
 				jeton++; actif = false;
-				synth.cancel();
+				if (synthOk) synth.cancel();
+				if (lecteur && modeAudio) lecteur.arreter();  // passé au navigateur : déjà arrêté par versSynth
 				marquer(null);
 				boutons();
 			};
@@ -1110,36 +1388,78 @@
 				u.onerror = ev => { if (ev.error !== 'interrupted' && ev.error !== 'canceled') dire(j); };
 				synth.speak(u);
 			};
-			const lireDepuis = indexElement => {
-				arreter();
+			const selection = () => {
 				const blocs = elements.map(e => ({ h2: e.tagName === 'H2', auteur: e.classList.contains('auteur') }));
-				file = lectureSelection(blocs, $('auteur-seul').checked)
-					.filter(i => i >= indexElement && !elements[i].closest('.repli-chatgpt[hidden]') && !elements[i].closest('details.echanges:not([open])'));
+				return lectureSelection(blocs, $('auteur-seul').checked)
+					.filter(i => !elements[i].closest('.repli-chatgpt[hidden]') && !elements[i].closest('details.echanges:not([open])'));
+			};
+			const lireDepuis = indexElement => {
+				if (modeAudio) {
+					// La sélection ENTIÈRE part au serveur (même plan, donc même cache, quel que soit le
+					// point de départ) ; on se place ensuite sur le bloc demandé.
+					if (synthOk) synth.cancel();
+					const textes = [];
+					blocsAudio = [];
+					for (const i of selection()) {
+						const t = lectureNettoyer(loreTexteBloc(elements[i]));
+						if (t) { textes.push(t); blocsAudio.push(i); }
+					}
+					let p = blocsAudio.findIndex(i => i >= indexElement);
+					if (!textes.length || p < 0) { arreter(); return; }
+					actif = true;
+					boutons();
+					lecteur.vitesse(Number($('vitesse').value) || 1);
+					lecteur.lire(textes, voixSel.value, p).then(ok => { if (!ok && actif && modeAudio) versSynth(indexElement); });
+					return;
+				}
+				arreter();
+				file = selection().filter(i => i >= indexElement);
 				pos = 0; morceaux = []; k = 0; actif = true;
 				boutons();
 				dire(jeton);
 			};
+			const versSynth = indexElement => {
+				lecteur.arreter();
+				modeAudio = false;
+				remplirVoix();
+				if (!synthOk) { arreter(); etatTxt('Audio indisponible'); return; }
+				lireDepuis(indexElement);
+				etatTxt('Voix du navigateur (audio serveur indisponible)');
+			};
 
-			$('lire-btn').addEventListener('click', () => lireDepuis(0));
+			$('lire-btn').addEventListener('click', () => {
+				if (lecteur && modeAudio) lecteur.deverrouiller();  // dans le geste (iOS)
+				lireDepuis(0);
+			});
 			$('stop-btn').addEventListener('click', arreter);
 			$('pause-btn').addEventListener('click', () => {
-				if (synth.paused) synth.resume(); else synth.pause();
+				if (modeAudio) lecteur.basculer();
+				else if (synth.paused) synth.resume(); else synth.pause();
 				boutons();
 			});
 			$('vitesse').addEventListener('input', e => {
 				$('vitesse-val').textContent = Number(e.target.value).toFixed(1);
 				pref.vitesse = Number(e.target.value); sauver();
+				if (lecteur) lecteur.vitesse(pref.vitesse);  // l'audio change de vitesse en cours de lecture
 			});
-			voixSel.addEventListener('change', () => { pref.voix = voixSel.value; sauver(); });
+			voixSel.addEventListener('change', () => {
+				if (modeAudio) pref.voix_audio = voixSel.value; else pref.voix = voixSel.value;
+				sauver();
+			});
 			$('auteur-seul').addEventListener('change', e => { pref.auteur = e.target.checked; sauver(); });
 			corps.addEventListener('click', e => {
 				if (!actif || e.target.closest('a, button')) return;
 				const bloc = e.target.closest('h1,h2,h3,h4,h5,h6,p,li,tr');
 				const i = elements.indexOf(bloc);
-				if (i >= 0) lireDepuis(i);
+				if (i < 0) return;
+				if (modeAudio) {
+					const p = blocsAudio.indexOf(i);
+					if (p >= 0 && lecteur.aller(p)) return;  // même plan : on se place, sans requête
+				}
+				lireDepuis(i);
 			});
-			window.addEventListener('pagehide', () => synth.cancel());
-			synth.cancel();  // un énoncé resté d'une page précédente
+			window.addEventListener('pagehide', () => { if (synthOk) synth.cancel(); if (lecteur) lecteur.arreter(); });
+			if (synthOk) synth.cancel();  // un énoncé resté d'une page précédente
 		}
 	})();
 	</script>
