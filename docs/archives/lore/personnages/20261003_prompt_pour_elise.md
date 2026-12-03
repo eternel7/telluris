@@ -1,6 +1,6 @@
 # Prompt pour Élise
 
-Cette séance reprend le scénario et les quatre dialogues d'**Élise**, l'herboriste du Coq de Lutèce, tels que l'Auteur les a écrits, pour en tirer l'image de la guérisseuse dans son auberge des faubourgs de Lutecia. Son histoire est racontée dans [le scénario d'Élise](20261003_scenario_d_elise.md) : quatre visites, une amitié née de la vie de tous les jours, et une mort banale, partie chercher des herbes dans une forêt qu'elle connaissait depuis des années.
+Cette séance reprend le scénario et les quatre dialogues d'**Élise**, l'herboriste du Coq de Lutèce, tels que l'Auteur les a écrits, pour en tirer l'image de la guérisseuse dans son auberge des faubourgs de Lutècia. Son histoire est racontée dans [le scénario d'Élise](20261003_scenario_d_elise.md) : quatre visites, une amitié née de la vie de tous les jours, et une mort banale, partie chercher des herbes dans une forêt qu'elle connaissait depuis des années.
 
 Le jeu a fait d'Élise une **naine**, et placé son auberge au **Coq de Lutèce**, dans les faubourgs, et non sur la route d'Auxerre.
 
@@ -20,9 +20,9 @@ Je partirais sur une mort très sobre : Élise ne meurt pas en héroïne. Elle p
  
 ### Scénario d’Élise
  
-Élise est une guérisseuse employée dans une auberge-relais située **à l’extérieur de Lutecia, dans ses faubourgs**, sur une route fréquentée par les voyageurs entrant ou sortant de la capitale.
+Élise est une guérisseuse employée dans une auberge-relais située **à l’extérieur de Lutècia, dans ses faubourgs**, sur une route fréquentée par les voyageurs entrant ou sortant de la capitale.
  
-L’auberge se trouve suffisamment proche de Lutecia pour que ses habitants profitent de la proximité de la cité, mais suffisamment éloignée de ses murailles pour rester exposée aux dangers des territoires sauvages. La forêt voisine commence au-delà des zones habitées et constitue l’endroit où Élise va régulièrement chercher les plantes médicinales dont elle a besoin.
+L’auberge se trouve suffisamment proche de Lutècia pour que ses habitants profitent de la proximité de la cité, mais suffisamment éloignée de ses murailles pour rester exposée aux dangers des territoires sauvages. La forêt voisine commence au-delà des zones habitées et constitue l’endroit où Élise va régulièrement chercher les plantes médicinales dont elle a besoin.
  
 Le héros la rencontre progressivement au fil de ses passages.
  
@@ -240,7 +240,7 @@ Le « À tout à l'heure » d'Élise n'était pas une promesse narrative au joue
  
 C'est ce caractère banal qui peut rendre sa disparition particulièrement forte.
  
-L'auberge est située aux portes de Lutecia, mais cela ne change rien à ce qui est arrivé.
+L'auberge est située aux portes de Lutècia, mais cela ne change rien à ce qui est arrivé.
  
 Élise n'était pas partie affronter un donjon.
  
@@ -258,10 +258,10 @@ Fait un texte pour un prompt permettant de générer l'image d'Elise, herboriste
 
 ## 🤖 ChatGPT — 03/10/2026
 
-Voici un prompt directement utilisable pour générer l’image, en gardant Élise comme une **naine guérisseuse ordinaire**, chaleureuse et familière, plutôt qu’une héroïne guerrière. Le cadre doit aussi rappeler l’auberge-relais aux abords de Lutecia.
+Voici un prompt directement utilisable pour générer l’image, en gardant Élise comme une **naine guérisseuse ordinaire**, chaleureuse et familière, plutôt qu’une héroïne guerrière. Le cadre doit aussi rappeler l’auberge-relais aux abords de Lutècia.
 
 :::writing{variant="standard" id="58321" title="Prompt — Élise soigne un aventurier ogre"}
-Illustration fantasy médiévale réaliste, dans l'univers de Telluris. Intérieur chaleureux d'une auberge-relais fortifiée située dans les faubourgs de Lutecia, à proximité des murailles de la cité mais déjà exposée aux dangers des territoires sauvages.
+Illustration fantasy médiévale réaliste, dans l'univers de Telluris. Intérieur chaleureux d'une auberge-relais fortifiée située dans les faubourgs de Lutècia, à proximité des murailles de la cité mais déjà exposée aux dangers des territoires sauvages.
 
 Au premier plan, Élise, une guérisseuse naine d'âge adulte, prend soin d'un aventurier ogre blessé. Élise est une naine au physique robuste et naturel, de petite taille, avec une longue chevelure brune légèrement ondulée, attachée simplement pour ne pas la gêner dans son travail. Son visage est doux, expressif et rassurant, avec quelques traits marqués par une vie passée à soigner les voyageurs. Elle porte des vêtements simples de guérisseuse : tunique en tissu naturel, tablier de travail, ceinture contenant de petites fioles et des sachets d'herbes médicinales. Aucun équipement militaire, aucune armure, aucune apparence de combattante.
 

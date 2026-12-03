@@ -43,7 +43,7 @@ La Crue et le refuge des djinns relèvent du rang A, le trésor du rang S, les c
 
 Un conseil de six institutions gouverne la cité : la maison héritière des Arétas, les marchands, les gardiens des sources, le Collège des Architectes, les Templiers et les artisans. Les **gardiens des sources** ont un **droit de veto** sur tout ce qui touche à l'eau. Ils sont les frères d'école de l'École des Turcies d'Orléans, avec qui ils échangent encore des maîtres.
 
-La guilde, **le Caravansérail des Seuils**, occupe les coursives d'un ancien caravansérail à cour intérieure : elle est née des escortes de caravanes. Sa maîtresse, **Shaqilath la Caravanière**, est une ogresse, ancienne cheffe d'escorte ; elle porte le nom des reines nabatéennes sans en descendre, et on l'en taquine. Au comptoir, **Zaydu**, un hobbit fils de gardien des sources, sert de l'eau à tout arrivant. Il faut s'inscrire à Petra, mais Zaydu reconnaît le rang de Lutecia. On y vient par Notre-Dame, au rang A.
+La guilde, **le Caravansérail des Seuils**, occupe les coursives d'un ancien caravansérail à cour intérieure : elle est née des escortes de caravanes. Sa maîtresse, **Shaqilath la Caravanière**, est une ogresse, ancienne cheffe d'escorte ; elle porte le nom des reines nabatéennes sans en descendre, et on l'en taquine. Au comptoir, **Zaydu**, un hobbit fils de gardien des sources, sert de l'eau à tout arrivant. Il faut s'inscrire à Petra, mais Zaydu reconnaît le rang de Lutècia. On y vient par Notre-Dame, au rang A.
 
 ## 🗂 Échanges de travail
 
@@ -374,14 +374,14 @@ J'ai pushé sur main les images. Indique moi s'il en manque alors répète moi l
 
 - `battle_maps/donjon_djinns.jpg` (perspective) : on le garde. Réceptionniste : **Zaydu**. Temples : **un Templier par temple**. Hors de la ville : le Levant avec Petra seule, et les portails transversaux (Muziris attendra sa cité).
 - Mandats : « Il faut faire sauter la contrainte de "un seule mandat". Shaqilath mandate pour les 4 avec pour chaque donjon des rangs minimum différents A, S, S+. »
-- Rang : « L'inscription à Petra est nécessaire mais le réceptionniste reconnait le rang de Lutecia. »
+- Rang : « L'inscription à Petra est nécessaire mais le réceptionniste reconnait le rang de Lutècia. »
 - Trésor : « Encens et myrrhe. Des résines précieuses, la richesse de Petra, à créer comme item et à inclure dans le json s'il n'exite pas. », or et bourse, cristal de mana. Pièges des djinns : nombreux et retors.
 
 ## 9. Le contenu en jeu (`dev/gen_petra.py` → `jsons/petra_a_importer.json`, 24/10/2026)
 
 - **Moteur** : `services.commission.donjons` (liste ; `donjon` seul reste lu) — le bureau ne propose que les donjons dont le personnage franchit les barrières `rang_min` (`donjon.offre_commission_parmi`) ; `services.don.rang_reconnu` — l'inscription recopie le rang d'une autre cité, sans jamais rétrograder (`chasse.reconnaitre_rang`).
 - **Rangs** : crue et djinns **A**, trésor **S**, cités anéanties **S+** (lecture de « A, S, S+ » sur quatre donjons). Grades des monstres : crue 4-5, djinns 5-6, trésor 5-6, cités 6.
-- **Lieux** : `lieu:levant` (grille du profil pays), `lieu:petra` (grille relevée à la main : dedans, deux pans de dehors, canaux), portes du Siq et du sud, Caravansérail des Seuils (coursives, comptoir de Zaydu, bureau de Shaqilath au rang A de Petra), Khazneh → Alexandrie et ad-Deir → Bucarest (rang A de **Lutecia**), Qasr al-Bint sans connexion, quatre temples, six salles.
+- **Lieux** : `lieu:levant` (grille du profil pays), `lieu:petra` (grille relevée à la main : dedans, deux pans de dehors, canaux), portes du Siq et du sud, Caravansérail des Seuils (coursives, comptoir de Zaydu, bureau de Shaqilath au rang A de Petra), Khazneh → Alexandrie et ad-Deir → Bucarest (rang A de **Lutècia**), Qasr al-Bint sans connexion, quatre temples, six salles.
 - **Templiers** : Natiru (nain, l'Urne), Abd-Obodas (humain, la Soie), Wa'ilu (ogre, le Corinthien), Aslah (ogre, le Palais) — portraits **réemployés** des gardes de temple existants.
 - **Objets** : `item:myrrhe`, `item:cristal_de_mana_violet` (l'encens existait : `item:Encens`). **Espèces** : nasnas, géant de ʿĀd, Qudar, nuée de scarabées, scorpion géant (+ carcasses et découpe).
 - ⚠️ **À valider en jeu** : les grilles de la cité et des six salles (première passe relevée à l'œil), les cases des connexions.

@@ -1,14 +1,14 @@
-# Idées de quêtes à Lutecia
+# Idées de quêtes à Lutècia
 
-Chaque passage de rang, du D au S+, a sa grande quête. Jusqu'au rang B, elles restent à Lutecia et en France ; à partir du rang A, elles quittent Lutecia, pour Mu ou ailleurs, et servent à faire **miroir des mythologies** du monde plutôt qu'à parler des portails et de leurs malfaçons. Et toujours, les réponses restent non définitives.
+Chaque passage de rang, du D au S+, a sa grande quête. Jusqu'au rang B, elles restent à Lutècia et en France ; à partir du rang A, elles quittent Lutècia, pour Mu ou ailleurs, et servent à faire **miroir des mythologies** du monde plutôt qu'à parler des portails et de leurs malfaçons. Et toujours, les réponses restent non définitives.
 
 ## La trame
 
 | Rang | Quête | Où |
 |---|---|---|
-| D | **Les rats de la crypte** | les catacombes de Lutecia |
+| D | **Les rats de la crypte** | les catacombes de Lutècia |
 | C | **La route de Saint-Denis** | la route du nord |
-| B | **La porte qui ne devait pas s'ouvrir** | un temple templier près de Lutecia |
+| B | **La porte qui ne devait pas s'ouvrir** | un temple templier près de Lutècia |
 | A | **Le serpent sous la cité** | Mu |
 | A+ | **Rome, vers le Paradis** | Rome |
 | S | **Yggdrasil** | une cité du Nord |
@@ -42,19 +42,19 @@ Au bout de la route, l'aventurier peut découvrir que dieux et aventuriers sont 
 
 ## ✍️ Auteur — 24/09/2026
 
-Donne moi des idées de quêtes à Lutecia. Une par passage de rang à partir de D jusqu'à S+.
+Donne moi des idées de quêtes à Lutècia. Une par passage de rang à partir de D jusqu'à S+.
 
 ---
 
 ## 🤖 ChatGPT — 24/09/2026
 
-Je partirais sur **7 quêtes de passage de rang**, de D à S+, avec une montée en puissance qui reste locale à Lutecia au début, puis révèle progressivement les enjeux des portails, des Templiers, des Architectes et du grand mystère.
+Je partirais sur **7 quêtes de passage de rang**, de D à S+, avec une montée en puissance qui reste locale à Lutècia au début, puis révèle progressivement les enjeux des portails, des Templiers, des Architectes et du grand mystère.
 
 L'idée serait que **chaque passage de rang soit une véritable aventure**, pas simplement une mission plus difficile.
 
 ### D — « Les rats de la crypte »
 
-**Lieu :** anciennes catacombes sous Lutecia  
+**Lieu :** anciennes catacombes sous Lutècia  
 **Donneur :** Guilde des Aventuriers
 
 Des ouvriers chargés de consolider une partie des souterrains ne reviennent pas. La Guilde demande à quelques aventuriers de vérifier les lieux.
@@ -67,7 +67,7 @@ Au départ, cela semble être une simple infestation de rats géants. En descend
 - explorer la crypte ;
 - rapporter un objet ancien trouvé au fond.
 
-**Révélation :** l'objet porte un symbole identique à celui présent sur une très vieille infrastructure de portail de Lutecia.
+**Révélation :** l'objet porte un symbole identique à celui présent sur une très vieille infrastructure de portail de Lutècia.
 
 **Épreuve du rang D :** première vraie mission où l'aventurier doit prendre des décisions sans supervision directe.
 
@@ -75,7 +75,7 @@ Au départ, cela semble être une simple infestation de rats géants. En descend
 
 ### C — « La route de Saint-Denis »
 
-**Lieu :** route au nord de Lutecia  
+**Lieu :** route au nord de Lutècia  
 **Interlocuteur :** un Paladin du Sacré-Cœur
 
 Un convoi doit rejoindre un relais situé hors des murs. Plusieurs convois précédents ont été attaqués.
@@ -98,7 +98,7 @@ Le groupe découvre une ancienne route secondaire envahie par la végétation, d
 
 ### B — « La porte qui ne devait pas s'ouvrir »
 
-**Lieu :** un temple templier aux abords de Lutecia
+**Lieu :** un temple templier aux abords de Lutècia
 
 Un portail ancien présente des fluctuations anormales. Les Templiers demandent l'aide de la Guilde parce qu'ils ont besoin d'aventuriers capables d'entrer dans le portail pour identifier la cause du problème.
 
@@ -120,9 +120,9 @@ Le groupe découvre que l'un des aventuriers disparus a volontairement manipulé
 
 ---
 
-### A — « Les dessous de Lutecia »
+### A — « Les dessous de Lutècia »
 
-**Lieu :** réseau souterrain de Lutecia
+**Lieu :** réseau souterrain de Lutècia
 
 Plusieurs personnes disparaissent dans différents quartiers de la capitale. La Guilde soupçonne une bande criminelle.
 
@@ -130,7 +130,7 @@ L'enquête conduit progressivement à un réseau clandestin installé dans les a
 
 Mais les criminels ne sont pas responsables de toutes les disparitions.
 
-Ils ont découvert quelque chose sous Lutecia :
+Ils ont découvert quelque chose sous Lutècia :
 
 > **une ancienne structure de portail antérieure aux installations actuelles.**
 
@@ -149,7 +149,7 @@ Cette quête peut introduire **Aélis de Montfaucon** comme interlocutrice secon
 
 ### A+ — « Le portail noir »
 
-**Lieu :** un temple templier de Lutecia
+**Lieu :** un temple templier de Lutècia
 
 Un portail ancien devient progressivement noir.
 
@@ -179,9 +179,9 @@ Cette quête marque le passage entre **aventures locales** et **mystère cosmolo
 
 ---
 
-### S — « La nuit où Lutecia faillit tomber »
+### S — « La nuit où Lutècia faillit tomber »
 
-**Lieu :** toute Lutecia
+**Lieu :** toute Lutècia
 
 Plusieurs portails de la région deviennent instables simultanément.
 
@@ -204,7 +204,7 @@ Le joueur doit participer à plusieurs opérations successives :
 3. empêcher un débordement ;
 4. rejoindre un second portail ;
 5. traverser temporairement un donjon ;
-6. revenir à Lutecia ;
+6. revenir à Lutècia ;
 7. affronter la créature responsable de l'anomalie.
 
 Mais le véritable enjeu apparaît à la fin.
@@ -213,13 +213,13 @@ Les différents portails n'étaient pas indépendants.
 
 Ils formaient temporairement **une seule structure gigantesque**.
 
-Quelqu'un ou quelque chose semble avoir essayé de transformer le réseau de Lutecia en un portail unique.
+Quelqu'un ou quelque chose semble avoir essayé de transformer le réseau de Lutècia en un portail unique.
 
 ---
 
 ### S+ — « Au-delà de la porte »
 
-**Lieu :** un portail secret sous Lutecia
+**Lieu :** un portail secret sous Lutècia
 
 Cette quête ne devrait pas être simplement « le plus gros monstre du jeu ».
 
@@ -276,9 +276,9 @@ Elle devient une nouvelle question :
 | **D** | Les rats de la crypte | Découverte des souterrains et premières anomalies |
 | **C** | La route de Saint-Denis | Découverte du rôle des Paladins et des monstres naturels |
 | **B** | La porte qui ne devait pas s'ouvrir | Compréhension du danger des donjons |
-| **A** | Les dessous de Lutecia | Introduction des anciennes infrastructures de portail |
+| **A** | Les dessous de Lutècia | Introduction des anciennes infrastructures de portail |
 | **A+** | Le portail noir | Première véritable anomalie inexplicable |
-| **S** | La nuit où Lutecia faillit tomber | Crise majeure impliquant toute la cité |
+| **S** | La nuit où Lutècia faillit tomber | Crise majeure impliquant toute la cité |
 | **S+** | Au-delà de la porte | Première preuve concrète de la réalité méta de Telluris |
 
 Je trouve surtout intéressant que **S+ ne résolve rien**. À ce stade, le joueur doit avoir suffisamment d'éléments pour commencer à construire sa propre théorie, tandis que des personnages comme Aélis peuvent proposer des interprétations différentes. Cela correspond bien au principe que le mystère doit rester une enquête plutôt qu'une exposition directe.
@@ -287,13 +287,13 @@ Je trouve surtout intéressant que **S+ ne résolve rien**. À ce stade, le joue
 
 ## ✍️ Auteur — 24/09/2026
 
-J'aimerais des quêtes moins centrées sur Lutecia à partir du rang A. Il est probable que l'aventurier parte à Mu ou ailleurs. Le but reste de parler/ faire miroir des mythologies du monde plus que de parler uniquement de portail et de leurs malfaçons.
+J'aimerais des quêtes moins centrées sur Lutècia à partir du rang A. Il est probable que l'aventurier parte à Mu ou ailleurs. Le but reste de parler/ faire miroir des mythologies du monde plus que de parler uniquement de portail et de leurs malfaçons.
 
 ---
 
 ## 🤖 ChatGPT — 24/09/2026
 
-Oui. À partir du **rang A**, je déplacerais progressivement le centre de gravité : l'aventurier n'est plus seulement un agent de la Guilde de Lutecia. Il devient un personnage suffisamment reconnu pour recevoir des missions internationales, et les quêtes servent alors à **faire vivre les mythologies terrestres dans Telluris**, sans forcément révéler immédiatement leur réalité cosmologique.
+Oui. À partir du **rang A**, je déplacerais progressivement le centre de gravité : l'aventurier n'est plus seulement un agent de la Guilde de Lutècia. Il devient un personnage suffisamment reconnu pour recevoir des missions internationales, et les quêtes servent alors à **faire vivre les mythologies terrestres dans Telluris**, sans forcément révéler immédiatement leur réalité cosmologique.
 
 Je conserverais aussi une progression où le portail est simplement un **moyen d'accès** à l'aventure, et non son sujet principal.
 
@@ -301,7 +301,7 @@ Je conserverais aussi une progression où le portail est simplement un **moyen d
 
 **Destination : Mu / région d'Asie orientale**
 
-Une expédition archéologique a découvert les vestiges d'une civilisation extrêmement ancienne. Elle demande à la Guilde de Lutecia un aventurier de haut rang pour escorter ses membres.
+Une expédition archéologique a découvert les vestiges d'une civilisation extrêmement ancienne. Elle demande à la Guilde de Lutècia un aventurier de haut rang pour escorter ses membres.
 
 Sur place, les habitants racontent une légende concernant un ancien roi qui aurait tenté de rejoindre les dieux après avoir construit une cité gigantesque.
 
@@ -434,7 +434,7 @@ Cela ouvre sur la possibilité que les mythologies rencontrées précédemment s
 
 | Rang | Destination | Mythologie / thème | Échelle |
 |---|---|---|---|
-| **D** | Lutecia | Catacombes, folklore local | Quartier |
+| **D** | Lutècia | Catacombes, folklore local | Quartier |
 | **C** | France | Chevalerie, saints, monstres des routes | Région |
 | **B** | France / frontière | Folklore et légendes | Nationale |
 | **A** | **Mu** | Civilisation perdue, dragons, rois divins | Continentale |

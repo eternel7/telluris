@@ -55,7 +55,7 @@ Les trois doivent s'accorder, sans jamais se fondre l'un dans l'autre. Ce cahier
 
 Elles valent tant qu'une décision de l'Auteur ne les change pas. Une décision nouvelle **réécrit** la règle là où elle figure.
 
-- **[Monde]** Les points ouverts : la taxonomie des écoles de magie, les règles de stabilisation des portails, l'organisation politique de chaque cité (celle de Lutecia est fixée : un conseil des institutions présidé par un prévôt).
+- **[Monde]** Les points ouverts : la taxonomie des écoles de magie, les règles de stabilisation des portails, l'organisation politique de chaque cité (celle de Lutècia est fixée : un conseil des institutions présidé par un prévôt).
 - **[Monde]** Le **réseau des portails transversaux** : des liens s'ajoutent à mesure que des cités sont décrites, toujours avec une utilité qui justifie leur coût (voir [Le réseau des portails](../monde/20261120_reseau_des_portails.md)).
 - **[Monde]** Le **nombre de Lignées** : cinq aujourd'hui. La Lignée féline reste une proposition.
 
@@ -75,7 +75,7 @@ Une quête doit mener plus loin qu'elle-même : vers une cité, un ordre, un év
 
 ### Des chaînes de découverte
 
-La trame de Telluris en est une : Auxerre puis la Guilde, Lutecia, Notre-Dame et son cristal jaune, Mu, Échidna, la colère contre les dieux, le relevé des seuils d'Uanna, l'Hekla, Rome et le Paradis, et au rang S+ des fragments des Archives akashiques. Les reliques interdites suivent le même mouvement : réunies, elles recomposent un savoir en morceaux.
+La trame de Telluris en est une : Auxerre puis la Guilde, Lutècia, Notre-Dame et son cristal jaune, Mu, Échidna, la colère contre les dieux, le relevé des seuils d'Uanna, l'Hekla, Rome et le Paradis, et au rang S+ des fragments des Archives akashiques. Les reliques interdites suivent le même mouvement : réunies, elles recomposent un savoir en morceaux.
 
 ### Du contenu qui se renouvelle
 

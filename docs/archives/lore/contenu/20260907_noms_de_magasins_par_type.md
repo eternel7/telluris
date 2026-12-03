@@ -8,7 +8,7 @@
 
 ## ✍️ Auteur — 07/09/2026
 
-Donne moi une liste de nom de magasin (4 par types)  si l'on est à Paris/Lutecia pour les types de magasin suivants : 
+Donne moi une liste de nom de magasin (4 par types)  si l'on est à Paris/Lutècia pour les types de magasin suivants : 
 apothicairerie
 
 armurerie
@@ -115,7 +115,7 @@ tissage
 
 ## 🤖 ChatGPT — 07/09/2026
 
-Voici une proposition de **4 noms par type**, conçus pour une Paris/Lutecia de Telluris. J’ai privilégié des noms qui évoquent **Lutèce, la Seine, les quartiers, les monuments, les métiers médiévaux et l’identité française**, sans simplement reprendre des noms de commerces modernes.
+Voici une proposition de **4 noms par type**, conçus pour une Paris/Lutècia de Telluris. J’ai privilégié des noms qui évoquent **Lutèce, la Seine, les quartiers, les monuments, les métiers médiévaux et l’identité française**, sans simplement reprendre des noms de commerces modernes.
 
 | Type | Noms proposés |
 |---|---|
@@ -173,7 +173,7 @@ Voici une proposition de **4 noms par type**, conçus pour une Paris/Lutecia de 
 
 ### Quelques noms particulièrement adaptés à des bâtiments emblématiques
 
-Pour donner une identité plus forte aux établissements importants de Lutecia, je retiendrais notamment :
+Pour donner une identité plus forte aux établissements importants de Lutècia, je retiendrais notamment :
 
 - **Le Coq de Lutèce** — auberge
 - **Le Grand Fournil de Lutèce** — grande boulangerie

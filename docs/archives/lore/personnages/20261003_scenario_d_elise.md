@@ -1,6 +1,6 @@
 # Scénario d’Élise
 
-**Élise** est herboriste au **Coq de Lutèce**, une auberge des faubourgs de Lutecia. C'est une naine. Elle n'est ni aventurière ni paladine, et n'a rien d'exceptionnel ; c'est justement ce qui la rend attachante : elle représente une vie normale dans un monde qui ne l'est pas.
+**Élise** est herboriste au **Coq de Lutèce**, une auberge des faubourgs de Lutècia. C'est une naine. Elle n'est ni aventurière ni paladine, et n'a rien d'exceptionnel ; c'est justement ce qui la rend attachante : elle représente une vie normale dans un monde qui ne l'est pas.
 
 ## Quatre visites
 
@@ -36,7 +36,7 @@ On organise des recherches. On retrouve son panier et quelques herbes près d'un
 
 Scénario d’Élise
 
-Élise est une guérisseuse employée dans une auberge-relais située sur une route fréquentée entre Auxerre et Lutecia. Le héros la rencontre progressivement au fil de ses passages.
+Élise est une guérisseuse employée dans une auberge-relais située sur une route fréquentée entre Auxerre et Lutècia. Le héros la rencontre progressivement au fil de ses passages.
 
 Elle n’est pas particulièrement exceptionnelle. C’est justement ce qui la rend attachante : elle représente une vie normale dans un monde qui ne l’est pas.
 
@@ -250,19 +250,19 @@ Le « À tout à l'heure » d'Élise n'était pas une promesse narrative au joue
 
 C'est ce caractère banal qui, à mon sens, peut rendre sa disparition particulièrement forte."
 
-Situé l'auberge a l'extérieur de Lutecia dans ses faubourgs.
+Situé l'auberge a l'extérieur de Lutècia dans ses faubourgs.
 
 ---
 
 ## 🤖 ChatGPT — 03/10/2026
 
-Oui. Pour rester cohérent avec la géographie de **Telluris**, je déplacerais l’auberge dans les **faubourgs de Lutecia**, sur l'un des axes routiers sortant de la cité. Cela renforce aussi le rôle d’Élise : elle appartient à cette population vivant entre la sécurité des remparts et les dangers du territoire sauvage.
+Oui. Pour rester cohérent avec la géographie de **Telluris**, je déplacerais l’auberge dans les **faubourgs de Lutècia**, sur l'un des axes routiers sortant de la cité. Cela renforce aussi le rôle d’Élise : elle appartient à cette population vivant entre la sécurité des remparts et les dangers du territoire sauvage.
 
 Le scénario peut être formulé ainsi :
 
 ### L’auberge d’Élise
 
-L’auberge est située **à l’extérieur des murailles de Lutecia**, dans ses faubourgs, sur une route fréquentée par les voyageurs, marchands, messagers et aventuriers entrant ou sortant de la capitale.
+L’auberge est située **à l’extérieur des murailles de Lutècia**, dans ses faubourgs, sur une route fréquentée par les voyageurs, marchands, messagers et aventuriers entrant ou sortant de la capitale.
 
 Elle constitue une étape relativement sûre sans être réellement protégée par les remparts. La présence régulière de voyageurs et de patrouilles rend le secteur plus sûr que la forêt environnante, mais **quelques minutes de marche suffisent pour retrouver la nature sauvage**.
 
@@ -270,11 +270,11 @@ Elle constitue une étape relativement sûre sans être réellement protégée p
 
 Cela donne davantage de sens à sa mort : **elle ne commet pas une imprudence exceptionnelle**. Elle fait quelque chose qu'elle a probablement fait des dizaines de fois auparavant.
 
-Et c'est précisément parce que l'auberge se trouve aux portes de Lutecia que le joueur peut avoir tendance à considérer l'endroit comme presque sûr.
+Et c'est précisément parce que l'auberge se trouve aux portes de Lutècia que le joueur peut avoir tendance à considérer l'endroit comme presque sûr.
 
 Or, dans Telluris :
 
-> **Être proche de Lutecia ne signifie pas être à l'abri.**
+> **Être proche de Lutècia ne signifie pas être à l'abri.**
 
 ### La dernière rencontre
 
@@ -326,7 +326,7 @@ Il n'y a pas besoin d'en faire une grande quête épique. L'événement peut mê
 
 Cela s'inscrit particulièrement bien dans le principe général de Telluris établi dans le document : les remparts constituent les frontières de la civilisation et, au-delà, même les espaces familiers restent dangereux.
 
-L'intérêt dramatique est alors que le joueur ne perd pas une « grande héroïne ». Il perd **une personne ordinaire qu'il pensait retrouver à chaque passage à Lutecia**.
+L'intérêt dramatique est alors que le joueur ne perd pas une « grande héroïne ». Il perd **une personne ordinaire qu'il pensait retrouver à chaque passage à Lutècia**.
 
 Et surtout, il ne peut pas transformer sa mort en victoire.
 
@@ -344,7 +344,7 @@ Cela peut devenir l'un des premiers événements qui apprend au joueur que, dans
 
 Scénario d’Élise
 
-Élise est une guérisseuse employée dans une auberge-relais située sur une route fréquentée entre Auxerre et Lutecia. Le héros la rencontre progressivement au fil de ses passages.
+Élise est une guérisseuse employée dans une auberge-relais située sur une route fréquentée entre Auxerre et Lutècia. Le héros la rencontre progressivement au fil de ses passages.
 
 Elle n’est pas particulièrement exceptionnelle. C’est justement ce qui la rend attachante : elle représente une vie normale dans un monde qui ne l’est pas.
 
@@ -558,13 +558,13 @@ Le « À tout à l'heure » d'Élise n'était pas une promesse narrative au joue
 
 C'est ce caractère banal qui, à mon sens, peut rendre sa disparition particulièrement forte."
 
-Situé l'auberge a l'extérieur de Lutecia dans ses faubourgs et réécrie le texte et les 4 dialogues au plus proche du texte fourni
+Situé l'auberge a l'extérieur de Lutècia dans ses faubourgs et réécrie le texte et les 4 dialogues au plus proche du texte fourni
 
 ---
 
 ## 🤖 ChatGPT — 03/10/2026
 
-Je conserve au maximum la structure, le ton et les quatre dialogues de ton texte, en modifiant principalement le contexte géographique : **l’auberge-relais se trouve désormais à l’extérieur de Lutecia, dans ses faubourgs**, sur une route fréquentée à proximité de la cité.
+Je conserve au maximum la structure, le ton et les quatre dialogues de ton texte, en modifiant principalement le contexte géographique : **l’auberge-relais se trouve désormais à l’extérieur de Lutècia, dans ses faubourgs**, sur une route fréquentée à proximité de la cité.
 
 :::writing{variant="document" id="58321" title="Scénario d'Élise"}
 ## Scénario d’Élise
@@ -573,9 +573,9 @@ Je partirais sur une mort très sobre : Élise ne meurt pas en héroïne. Elle p
 
 ### Scénario d’Élise
 
-Élise est une guérisseuse employée dans une auberge-relais située **à l’extérieur de Lutecia, dans ses faubourgs**, sur une route fréquentée par les voyageurs entrant ou sortant de la capitale.
+Élise est une guérisseuse employée dans une auberge-relais située **à l’extérieur de Lutècia, dans ses faubourgs**, sur une route fréquentée par les voyageurs entrant ou sortant de la capitale.
 
-L’auberge se trouve suffisamment proche de Lutecia pour que ses habitants profitent de la proximité de la cité, mais suffisamment éloignée de ses murailles pour rester exposée aux dangers des territoires sauvages. La forêt voisine commence au-delà des zones habitées et constitue l’endroit où Élise va régulièrement chercher les plantes médicinales dont elle a besoin.
+L’auberge se trouve suffisamment proche de Lutècia pour que ses habitants profitent de la proximité de la cité, mais suffisamment éloignée de ses murailles pour rester exposée aux dangers des territoires sauvages. La forêt voisine commence au-delà des zones habitées et constitue l’endroit où Élise va régulièrement chercher les plantes médicinales dont elle a besoin.
 
 Le héros la rencontre progressivement au fil de ses passages.
 
@@ -791,7 +791,7 @@ Le « À tout à l'heure » d'Élise n'était pas une promesse narrative au joue
 
 C'est ce caractère banal qui peut rendre sa disparition particulièrement forte.
 
-L'auberge est située aux portes de Lutecia, mais cela ne change rien à ce qui est arrivé.
+L'auberge est située aux portes de Lutècia, mais cela ne change rien à ce qui est arrivé.
 
 Élise n'était pas partie affronter un donjon.
 

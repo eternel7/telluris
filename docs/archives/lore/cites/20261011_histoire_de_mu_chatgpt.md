@@ -38,7 +38,7 @@ Plusieurs structures de Mu sont devenues des donjons. ?{Certains ouvrent sur des
 
 Mu-la-Centrale est habitée. ?{Elle vit des cristaux tirés de ses propres territoires dangereux et de quelques échanges secrets avec la surface.}? Sa ressource propre est le **corail de mana abyssal**, qui pousse près du portail enseveli : un cran au-dessus du cristal jaune, il ne s'use pas tant qu'il vit, et ne vit guère hors de Mu. Elle reste une cité isolée, où l'étranger rencontre la méfiance, le rejet ou la curiosité selon à qui il s'adresse. La vie sous la bulle et le séjour de l'aventurier sont racontés dans [Mu — vivre sous la mer](20261122_description_de_mu.md) et [les quêtes du séjour avec Aélis](20261120_quetes_de_mu_avec_aelis.md). Ses Templiers surveillent des passages qui ouvrent « au-delà de toute carte » ; ses Paladins tiennent des routes qui ne sont plus terrestres (tunnels, galeries, cavernes) entre les anciens quartiers. Ses maîtres en savent plus que quiconque dans le monde, mais bien moins que leurs prédécesseurs.
 
-On ne va à Mu que par **Notre-Dame**, en un seul seuil, avec un cristal jaune. Les archives de Mu forment les meilleurs Architectes de Lutecia : il y a **ceux qui reviennent** et **ceux qui restent**, par vocation. « On n'en sort pas » n'est qu'une façon de parler. Moins on parle de Mu, plus les guildes s'y intéressent ; le prix du voyage n'est connu qu'à partir du rang A.
+On ne va à Mu que par **Notre-Dame**, en un seul seuil, avec un cristal jaune. Les archives de Mu forment les meilleurs Architectes de Lutècia : il y a **ceux qui reviennent** et **ceux qui restent**, par vocation. « On n'en sort pas » n'est qu'une façon de parler. Moins on parle de Mu, plus les guildes s'y intéressent ; le prix du voyage n'est connu qu'à partir du rang A.
 
 ## 🗂 Échanges de travail
 
@@ -402,21 +402,21 @@ Parfois, elle existe seulement pour rappeler à ceux qui la gardent que quelque 
 
 ## 🤖 ChatGPT
 
-Oui. Cela donne à Lutecia un rôle essentiel dans l'histoire contemporaine de Mu : elle n'est pas seulement une cité qui connaît son existence, mais l'un des rares centres du monde capables d'entretenir une relation savante et institutionnelle avec la cité engloutie.
+Oui. Cela donne à Lutècia un rôle essentiel dans l'histoire contemporaine de Mu : elle n'est pas seulement une cité qui connaît son existence, mais l'un des rares centres du monde capables d'entretenir une relation savante et institutionnelle avec la cité engloutie.
 
 J'intégrerais donc cette continuité ainsi :
 
-### Lutecia et le chemin de Mu
+### Lutècia et le chemin de Mu
 
-La porte naturelle protégée par Notre-Dame de Lutecia constitue l'un des chemins connus permettant d'atteindre Mu.
+La porte naturelle protégée par Notre-Dame de Lutècia constitue l'un des chemins connus permettant d'atteindre Mu.
 
 Il ne s'agit pas d'un passage ordinaire. La destination finale dépend de structures, de relais et de connaissances dont la maîtrise relève de l'étude architecturale autant que de la navigation à travers les frontières. Traverser la porte de Notre-Dame ne signifie donc pas nécessairement apparaître immédiatement dans la cité engloutie : elle ouvre l'accès à la route de Mu, ensemble de passages et de seuils qui conduit, pour ceux qui possèdent les connaissances nécessaires, jusqu'à la cité sous-marine.
 
-Cette relation explique une particularité de la formation des grands Architectes de Lutecia.
+Cette relation explique une particularité de la formation des grands Architectes de Lutècia.
 
 ### Les archives de Mu
 
-L'étude des archives de Mu représente traditionnellement l'aboutissement de la formation des Architectes les plus prometteurs de Lutecia.
+L'étude des archives de Mu représente traditionnellement l'aboutissement de la formation des Architectes les plus prometteurs de Lutècia.
 
 Après avoir appris l'entretien des portes existantes, les principes de stabilisation, l'histoire des anciennes constructions et les méthodes nécessaires à la création de nouveaux passages, les apprentis jugés capables de poursuivre leur formation sont autorisés à emprunter la route de Notre-Dame.
 
@@ -432,11 +432,11 @@ Les étudiants découvrent que les Architectes de Mu ont conservé des connaissa
 
 ### Deux destins après Mu
 
-Après l'étude des archives, les Architectes de Lutecia suivent généralement deux chemins.
+Après l'étude des archives, les Architectes de Lutècia suivent généralement deux chemins.
 
 #### Les Architectes de retour
 
-Les premiers reviennent à Lutecia, puis repartent parfois vers d'autres grandes cités.
+Les premiers reviennent à Lutècia, puis repartent parfois vers d'autres grandes cités.
 
 La formation reçue à Mu leur donne un prestige considérable. Certains prennent la direction des Architectes d'une grande Cité-État et deviennent responsables de son réseau de portails, de ses portes naturelles ou de ses projets de construction.
 
@@ -464,21 +464,21 @@ Elle devient une vocation.
 
 ### Une relation ancienne entre deux cités
 
-Cette relation fait de Lutecia l'une des grandes portes intellectuelles de Mu vers le reste de Telluris.
+Cette relation fait de Lutècia l'une des grandes portes intellectuelles de Mu vers le reste de Telluris.
 
 Mu conserve.
 
-Lutecia transmet.
+Lutècia transmet.
 
 Mu possède les profondeurs du savoir ancien.
 
-Lutecia forme ceux qui pourront adapter ce savoir aux réalités des grandes cités de la surface.
+Lutècia forme ceux qui pourront adapter ce savoir aux réalités des grandes cités de la surface.
 
 La porte de Notre-Dame est donc bien davantage qu'un accès géographique. Elle constitue un lien entre deux traditions architecturales : celle de la grande cité fortifiée qui organise et entretient les routes du monde, et celle de la cité engloutie qui conserve la mémoire des architectures disparues.
 
 Dans les milieux d'Architectes, on dit ainsi qu'un grand maître connaît les portes de sa cité.
 
-Un Architecte formé à Lutecia connaît les routes qui relient les cités.
+Un Architecte formé à Lutècia connaît les routes qui relient les cités.
 
 Mais celui qui revient de Mu sait que les portes ont elles aussi une mémoire.
 
@@ -487,11 +487,11 @@ Mais celui qui revient de Mu sait que les portes ont elles aussi une mémoire.
 Évaluation contre le canon (frise fusionnée § 5 et § 4.1, Mu du 10/10, SKILL telluris-lore). Huit contradictions soumises à l'Auteur :
 
 1. **Date de l'engloutissement** : canon = Mu antédiluvienne, catastrophe inconnue, théorie « engloutie au Déluge » ; ChatGPT = Mu entre dans l'Âge des Portails et sombre à la Vague. (a) garder le canon, ChatGPT devient une tradition de Mu ; (b) adopter ChatGPT.
-2. **Sens de la transmission** : canon = magie de Mu antérieure aux frères, Lutecia dépend de Mu ; ChatGPT = Mu reçoit les portails de l'extérieur.
+2. **Sens de la transmission** : canon = magie de Mu antérieure aux frères, Lutècia dépend de Mu ; ChatGPT = Mu reçoit les portails de l'extérieur.
 3. **Notre-Dame** : canon = œuvre d'un frère, programmable, cristal jaune ; ChatGPT = « porte naturelle » et « route » de plusieurs seuils.
 4. **Cristaux avant la Vague** : canon = portails sans cristaux avant la Vague ; ChatGPT = ancrages réclamant « davantage de cristaux » pendant le lent dérèglement.
 5. **Remparts et Paladins avant Gilgamesh** : Mu antédiluvienne a déjà murailles et Paladins.
-6. **Qui connaît Mu** : canon = grands Architectes et Templiers de Notre-Dame ; ChatGPT = « grandes Guildes », aventurier ordinaire, Lutecia qui « transmet ».
+6. **Qui connaît Mu** : canon = grands Architectes et Templiers de Notre-Dame ; ChatGPT = « grandes Guildes », aventurier ordinaire, Lutècia qui « transmet ».
 7. **Savoir des maîtres de Mu** : « dépasse » le savoir actuel vs « ne comprennent plus entièrement ».
 8. **Catastrophe presque expliquée** (sacrifice volontaire, porte sous Mu).
 
@@ -509,7 +509,7 @@ Pour tes questions :
 
 5- Mu est en avance sur son temps.vson histoire méconnu n'est pas cité en référence par mes autres cités.
 
-6- moins on parle d'une destination, plus les guildes d'aventuriers s'y intéressent. Le prix du voyage depuis Lutecia est connu des aventuriers de rang A et plus.
+6- moins on parle d'une destination, plus les guildes d'aventuriers s'y intéressent. Le prix du voyage depuis Lutècia est connu des aventuriers de rang A et plus.
 
 7- les maîtres de Mu en savent plus que tout le monde, mais bien moins que leurs prédécesseurs.
 
@@ -532,7 +532,7 @@ Explicite la problématique Ra-Mu et Empereur.
 3. **Notre-Dame** : œuvre d'un des frères, le lore existant est conservé (programmable, cristal **jaune** vers Mu). La « porte naturelle » de ChatGPT est **rejetée**. **Route en un seul seuil** : on passe Notre-Dame, on est à Mu — pas de chaîne de relais.
 4. **Cristaux** : les portails créés par les **héritiers** des trois frères demandent des cristaux ; les portails **originaux**, rarement (corrige « avant la Vague, sans cristaux » : la règle tient pour les portails des frères, pas pour ceux de leurs héritiers).
 5. **Mu en avance sur son temps** : ses murailles, ses gardiens des routes et ses institutions précèdent l'Âge des Remparts. Son histoire, méconnue, **n'est citée en référence par aucune autre cité** : Gilgamesh reste celui qui ouvre l'Âge des Remparts pour le reste du monde.
-6. **Les guildes** : moins on parle d'une destination, plus les guildes d'aventuriers s'y intéressent. Le **prix du voyage depuis Lutecia** est connu des aventuriers de **rang A et plus**.
+6. **Les guildes** : moins on parle d'une destination, plus les guildes d'aventuriers s'y intéressent. Le **prix du voyage depuis Lutècia** est connu des aventuriers de **rang A et plus**.
 7. **Les maîtres de Mu** en savent plus que tout le monde, mais **bien moins que leurs prédécesseurs**.
 8. **La vérité** (vérité du monde, inconnue de quasiment tous) : **Mu a sauvé Telluris en sacrifiant un continent pour fermer un portail naturel dont la voracité menaçait le monde.** Aujourd'hui, même pour les habitants de Mu, ce n'est qu'**une hypothèse parmi tant d'autres**.
 9. **Noms nouveaux** : intégrés, désambiguïsés au besoin (§ 2).

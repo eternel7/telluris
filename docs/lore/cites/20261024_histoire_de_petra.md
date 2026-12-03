@@ -43,7 +43,7 @@ La Crue et le refuge des djinns relèvent du rang A, le trésor du rang S, les c
 
 Un conseil de six institutions gouverne la cité : la maison héritière des Arétas, les marchands, les gardiens des sources, le Collège des Architectes, les Templiers et les artisans. Les **gardiens des sources** ont un **droit de veto** sur tout ce qui touche à l'eau. Ils sont les frères d'école de l'École des Turcies d'Orléans, avec qui ils échangent encore des maîtres.
 
-La guilde, **le Caravansérail des Seuils**, occupe les coursives d'un ancien caravansérail à cour intérieure : elle est née des escortes de caravanes. Sa maîtresse, **Shaqilath la Caravanière**, est une ogresse, ancienne cheffe d'escorte ; elle porte le nom des reines nabatéennes sans en descendre, et on l'en taquine. Au comptoir, **Zaydu**, un hobbit fils de gardien des sources, sert de l'eau à tout arrivant. Il faut s'inscrire à Petra, mais Zaydu reconnaît le rang de Lutecia. On y vient par Notre-Dame, au rang A.
+La guilde, **le Caravansérail des Seuils**, occupe les coursives d'un ancien caravansérail à cour intérieure : elle est née des escortes de caravanes. Sa maîtresse, **Shaqilath la Caravanière**, est une ogresse, ancienne cheffe d'escorte ; elle porte le nom des reines nabatéennes sans en descendre, et on l'en taquine. Au comptoir, **Zaydu**, un hobbit fils de gardien des sources, sert de l'eau à tout arrivant. Il faut s'inscrire à Petra, mais Zaydu reconnaît le rang de Lutècia. On y vient par Notre-Dame, au rang A.
 
 ## 🗂 Échanges de travail
 

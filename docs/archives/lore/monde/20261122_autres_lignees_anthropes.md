@@ -512,7 +512,7 @@ Aujourd'hui :
 - On trouve des Félins dans toutes les grandes Cités-États.
 - Ils sont présents dans toutes les catégories sociales et toutes les professions.
 - Ils ont des ascendances, des langues, des religions et des traditions très diverses.
-- Un Félin de Lutecia n'a pas nécessairement davantage de points communs culturels avec un Félin de Kyoto qu'avec un Humain de Kyoto.
+- Un Félin de Lutècia n'a pas nécessairement davantage de points communs culturels avec un Félin de Kyoto qu'avec un Humain de Kyoto.
 
 Le Japon resterait une région importante dans leur histoire, mais ne serait plus leur territoire culturel exclusif.
 
@@ -648,7 +648,7 @@ Cela permet de conserver une place importante au folklore japonais sans imposer 
 
 Par exemple, les légendes japonaises des Bakeneko et des Nekomata pourraient être nées de rencontres avec des Félins, de phénomènes magiques et de déformations successives de faits historiques.
 
-Mais un Félin né à Lutecia pourrait avoir une éducation, une religion, une langue et des traditions entièrement locales. Il pourrait même ignorer les légendes japonaises qui concernent ses ancêtres.
+Mais un Félin né à Lutècia pourrait avoir une éducation, une religion, une langue et des traditions entièrement locales. Il pourrait même ignorer les légendes japonaises qui concernent ses ancêtres.
 
 C'est essentiel : **les Félins ne sont pas les représentants d'une culture japonaise exportée dans Telluris.**
 
@@ -658,7 +658,7 @@ Je proposerais de ne pas leur donner une organisation sociale particulière.
 
 Un Félin peut être :
 - Un noble d'Orléans.
-- Un artisan de Lutecia.
+- Un artisan de Lutècia.
 - Un aventurier originaire de Mu.
 - Un marchand de Constantinople.
 - Un paladin ou un Templier.

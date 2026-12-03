@@ -27,7 +27,7 @@ Le jeu a depuis tranché certaines Lignées autrement que ces fiches. Ce qui fai
 
 ## ✍️ Auteur — 31/08/2026
 
-Rédige le prompt pour Claude.ai pour créer un json importable dans le jeu qui mettra en place la mission pour retrouver les bûcherons à Auxerre. C'est la mission qui fini par le voyage vers Lutecia avec une escorte paladin pour y amené la dernière livraison de cristal de mana et la jeune architecte humaine Aélis de Montfaucon retrouvée avec les bûcherons. Décrit le scenario de la mission et nomme les personnages impliqués. Gautier de Valcroix, le maitre de la guilde d'aventurier d'Auxerre (humain mâle) demande la réalisation de cette mission au personnage. Borin Barbe-de-Jais, réceptionniste de la guilde (nain mâle), informe le personnage que le maitre de la guilde le cherche pour une mission importante. 
+Rédige le prompt pour Claude.ai pour créer un json importable dans le jeu qui mettra en place la mission pour retrouver les bûcherons à Auxerre. C'est la mission qui fini par le voyage vers Lutècia avec une escorte paladin pour y amené la dernière livraison de cristal de mana et la jeune architecte humaine Aélis de Montfaucon retrouvée avec les bûcherons. Décrit le scenario de la mission et nomme les personnages impliqués. Gautier de Valcroix, le maitre de la guilde d'aventurier d'Auxerre (humain mâle) demande la réalisation de cette mission au personnage. Borin Barbe-de-Jais, réceptionniste de la guilde (nain mâle), informe le personnage que le maitre de la guilde le cherche pour une mission importante. 
 La jeune architecte tentait de rejoindre Auxerre pour étudier les cristaux de mana et on la retrouve cacher dans une grotte avec les trois bucherons. L'entrée de la grotte est bloqué par trois Loups Géant qui n'arrivent pas à se fauffiler dans l'entrée et rôdent à faible distance.
 Décrit les bûcherons et la jeune architecte ainsi que les paladins que l'on rencontre dans Auxerre. Cette description doit répondre à la forme suivante :
 Nom : Borin Barbe-de-Jais
@@ -87,9 +87,9 @@ Auxerre est une cité importante de la région. La Guilde des aventuriers est in
 
 Les routes entre les cités sont dangereuses et les voyageurs peuvent rencontrer des monstres. Les cristaux de mana sont des ressources rares et précieuses utilisées notamment pour alimenter certaines technologies et recherches magiques.
 
-**Lutecia**, ancienne Paris, est un important centre de connaissances et de recherches. La cité entretient notamment des recherches avancées autour du mana, de la magie et de l'architecture.
+**Lutècia**, ancienne Paris, est un important centre de connaissances et de recherches. La cité entretient notamment des recherches avancées autour du mana, de la magie et de l'architecture.
 
-La mission à créer constitue une étape importante de l'histoire du personnage et doit servir de transition vers une future aventure à Lutecia.
+La mission à créer constitue une étape importante de l'histoire du personnage et doit servir de transition vers une future aventure à Lutècia.
 
 ---
 
@@ -243,7 +243,7 @@ Fonction : jeune architecte et chercheuse spécialisée dans l'étude des crista
 Race : humaine  
 Sexe : féminin  
 Lieu initial : grotte forestière au nord-ouest d'Auxerre  
-Destination : Auxerre puis Lutecia  
+Destination : Auxerre puis Lutècia  
 Rôle : personnage retrouvé avec les bûcherons et élément central de la suite de l'histoire.
 
 ## Histoire
@@ -402,7 +402,7 @@ Ils ont découvert Aélis peu avant ou au cours de leur fuite.
 
 Aélis doit expliquer qu'elle voyageait vers Auxerre pour étudier les cristaux de mana.
 
-Elle révèle qu'elle possède des documents et des connaissances qui pourraient intéresser les chercheurs d'Auxerre et de Lutecia.
+Elle révèle qu'elle possède des documents et des connaissances qui pourraient intéresser les chercheurs d'Auxerre et de Lutècia.
 
 Elle ne doit pas révéler immédiatement toute son importance.
 
@@ -469,17 +469,17 @@ Il apprend qu'elle est venue pour étudier les cristaux de mana.
 
 La mission doit alors évoluer.
 
-La Guilde possède une **dernière livraison de cristaux de mana destinée à Lutecia**.
+La Guilde possède une **dernière livraison de cristaux de mana destinée à Lutècia**.
 
 Cette livraison doit être escortée jusqu'à la cité.
 
 La présence d'Aélis change la nature de la mission.
 
-Elle doit maintenant se rendre à Lutecia pour poursuivre ses recherches et rencontrer les personnes susceptibles de l'aider dans ses travaux.
+Elle doit maintenant se rendre à Lutècia pour poursuivre ses recherches et rencontrer les personnes susceptibles de l'aider dans ses travaux.
 
 Gautier décide donc de proposer au personnage une nouvelle étape :
 
-**escorter Aélis et la dernière livraison de cristaux de mana jusqu'à Lutecia.**
+**escorter Aélis et la dernière livraison de cristaux de mana jusqu'à Lutècia.**
 
 Cette partie doit être intégrée à la fin de la mission comme une transition narrative vers une prochaine mission ou un nouveau chapitre.
 
@@ -489,17 +489,17 @@ Cette partie doit être intégrée à la fin de la mission comme une transition 
 
 Créer au moins deux paladins chargés d'accompagner le convoi.
 
-Ils sont présents à Auxerre lorsque la décision du voyage vers Lutecia est prise.
+Ils sont présents à Auxerre lorsque la décision du voyage vers Lutècia est prise.
 
 Créer les personnages suivants :
 
 ## Dame Éléonore de Rochefort
 
 Nom : Dame Éléonore de Rochefort  
-Fonction : paladine, commandante de l'escorte vers Lutecia  
+Fonction : paladine, commandante de l'escorte vers Lutècia  
 Race : humaine  
 Sexe : féminin  
-Lieu : Auxerre, Bastion de l'Yonne puis route vers Lutecia  
+Lieu : Auxerre, Bastion de l'Yonne puis route vers Lutècia  
 Rôle : commandante de l'escorte.
 
 Description physique :
@@ -518,7 +518,7 @@ Nom : Frère Martin de Clairvaux
 Fonction : paladin et protecteur de l'escorte  
 Race : humain  
 Sexe : masculin  
-Lieu : Auxerre, Bastion de l'Yonne puis route vers Lutecia  
+Lieu : Auxerre, Bastion de l'Yonne puis route vers Lutècia  
 Rôle : second de l'escorte.
 
 Description physique :
@@ -541,7 +541,7 @@ Créer une scène entre :
 - Frère Martin de Clairvaux ;
 - le personnage joueur.
 
-Gautier explique que les cristaux doivent parvenir à Lutecia.
+Gautier explique que les cristaux doivent parvenir à Lutècia.
 
 Aélis explique pourquoi elle souhaite les accompagner.
 
@@ -565,7 +565,7 @@ Gautier peut dire notamment, dans une formulation naturelle :
 
 Puis il explique :
 
-"Il reste une dernière livraison de cristaux destinée à Lutecia. Elle doit partir maintenant. Aélis doit également rejoindre cette cité. Vous l'avez retrouvée, vous connaissez déjà les circonstances de sa disparition. Je préfère donc vous confier la suite."
+"Il reste une dernière livraison de cristaux destinée à Lutècia. Elle doit partir maintenant. Aélis doit également rejoindre cette cité. Vous l'avez retrouvée, vous connaissez déjà les circonstances de sa disparition. Je préfère donc vous confier la suite."
 
 Éléonore confirme qu'elle prendra la tête de l'escorte.
 
@@ -573,7 +573,7 @@ Aélis remercie le personnage pour son aide.
 
 Le personnage reçoit alors l'objectif :
 
-**Escorter Aélis de Montfaucon et la dernière livraison de cristaux de mana jusqu'à Lutecia.**
+**Escorter Aélis de Montfaucon et la dernière livraison de cristaux de mana jusqu'à Lutècia.**
 
 Cette nouvelle destination doit constituer la conclusion de la mission actuelle et le point de départ logique de la prochaine aventure.
 
@@ -597,7 +597,7 @@ Le scénario doit respecter les principes suivants :
 - Gautier est expérimenté et pragmatique ;
 - Borin est efficace et direct ;
 - la découverte d'Aélis doit donner l'impression d'être une conséquence inattendue de la mission initiale ;
-- la transition vers Lutecia doit être claire et logique.
+- la transition vers Lutècia doit être claire et logique.
 
 ---
 
@@ -631,12 +631,12 @@ Le JSON doit contenir, lorsque le schéma le permet :
 22. le retour à Auxerre ;
 23. la remise de la mission d'escorte ;
 24. la dernière livraison de cristaux de mana ;
-25. la destination Lutecia ;
+25. la destination Lutècia ;
 26. toutes les références nécessaires entre les différents objets.
 
-La mission doit se terminer narrativement au moment où **le personnage, Aélis de Montfaucon, Dame Éléonore de Rochefort, Frère Martin de Clairvaux et la dernière livraison de cristaux de mana sont prêts à quitter Auxerre pour prendre la route de Lutecia**.
+La mission doit se terminer narrativement au moment où **le personnage, Aélis de Montfaucon, Dame Éléonore de Rochefort, Frère Martin de Clairvaux et la dernière livraison de cristaux de mana sont prêts à quitter Auxerre pour prendre la route de Lutècia**.
 
-La suite du voyage vers Lutecia pourra être traitée comme une mission distincte.
+La suite du voyage vers Lutècia pourra être traitée comme une mission distincte.
 :::
 
 Ce prompt est volontairement formulé pour que Claude **s'appuie sur ton modèle JSON existant plutôt que d'inventer sa propre structure**. Si tu lui fournis en même temps un ou deux JSON de missions déjà fonctionnelles de ton jeu, il pourra normalement reproduire beaucoup plus fidèlement le format d'import.

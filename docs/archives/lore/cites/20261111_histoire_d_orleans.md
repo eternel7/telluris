@@ -18,9 +18,9 @@ Une paladine arrive alors, **sortie de nulle part**. Jeanne brise une à une les
 
 Jeanne parlait de ses voix (Michel, Catherine, Marguerite) ; nul ne sait ce qu'elles étaient. Nul ne sait non plus d'où elle venait. Selon les uns, c'était une bergère d'un village des marches ; selon d'autres, une envoyée de ses voix ; d'autres encore la disent venue d'un portail. Elle est **repartie comme elle était venue**, et personne ne sait ni où ni comment.
 
-Elle a laissé deux héritages. Le premier est un sort. Le Rayon de lumière s'apprenait déjà dans les livres ; Jeanne savait le faire évoluer en **Lance de lumière**, et cela, aucun livre ne l'enseigne : depuis elle, la Lance se transmet de maître à élève. Elle l'a apprise aux Paladins de Lutecia ; Montmartre en a fait l'arme ultime contre les monstres volants.
+Elle a laissé deux héritages. Le premier est un sort. Le Rayon de lumière s'apprenait déjà dans les livres ; Jeanne savait le faire évoluer en **Lance de lumière**, et cela, aucun livre ne l'enseigne : depuis elle, la Lance se transmet de maître à élève. Elle l'a apprise aux Paladins de Lutècia ; Montmartre en a fait l'arme ultime contre les monstres volants.
 
-Le second héritage est une alliance. Jeanne a fait voir à Lutecia que les voies d'Orléans (le fleuve, les portails) servaient la capitale tant que les deux cités restaient en bons termes, et Orléans trouvait en Lutecia des Architectes capables de tenir ses portails. De là est né un **pacte perpétuel** : Lutecia fournit les Architectes, Orléans ouvre ses voies. Il n'y a ni duc ni lien dynastique entre elles, seulement une parole tenue depuis des siècles. Aucun portail ne relie pourtant les deux cités : on va de l'une à l'autre par la route et par la Loire, sous escorte paladine.
+Le second héritage est une alliance. Jeanne a fait voir à Lutècia que les voies d'Orléans (le fleuve, les portails) servaient la capitale tant que les deux cités restaient en bons termes, et Orléans trouvait en Lutècia des Architectes capables de tenir ses portails. De là est né un **pacte perpétuel** : Lutècia fournit les Architectes, Orléans ouvre ses voies. Il n'y a ni duc ni lien dynastique entre elles, seulement une parole tenue depuis des siècles. Aucun portail ne relie pourtant les deux cités : on va de l'une à l'autre par la route et par la Loire, sous escorte paladine.
 
 Jeanne vient juste après la Vague, au temps d'Arthur, un siècle avant Charlemagne.
 
@@ -45,9 +45,9 @@ Les deux cités de l'eau sont restées sœurs : l'**École des Turcies** d'Orlé
 
 ## Les portails d'aujourd'hui
 
-Deux portails transversaux vivent encore, bâtis par les héritiers des frères et entretenus depuis Jeanne par les Architectes de Lutecia. Leur usage est réservé aux aventuriers de rang A, comme le reste du monde :
+Deux portails transversaux vivent encore, bâtis par les héritiers des frères et entretenus depuis Jeanne par les Architectes de Lutècia. Leur usage est réservé aux aventuriers de rang A, comme le reste du monde :
 
-- au **port du Châtelet**, sur les quais, une arche capricieuse mène à **Lyon** : le vieux portage de la Loire au Rhône. Maîtresse Ermengarde des Arches, Architecte de Lutecia en résidence, l'entretient ;
+- au **port du Châtelet**, sur les quais, une arche capricieuse mène à **Lyon** : le vieux portage de la Loire au Rhône. Maîtresse Ermengarde des Arches, Architecte de Lutècia en résidence, l'entretient ;
 - à la **porte de Bourgogne**, une arche calme mène à **Notre-Dame de Bruges** : les draps de Flandre y passent contre le grain et le vin.
 
 ## Orléans aujourd'hui
@@ -64,7 +64,7 @@ Un conseil gouverne la cité. L'École des Turcies y a un droit de veto sur tout
 
 - **Source :** séance Claude Code du 11/11/2026, sur une proposition de ChatGPT apportée par l'Auteur.
 - **Créée :** 11/11/2026
-- **Statut :** **arbitré** le 11/11/2026 par le questionnaire interactif : la section « ✍️ Auteur — réponses au questionnaire interactif » **fait foi** et l'emporte sur les propositions des § 3 à 6 (le portail vers Lutecia, le duc et Clovis y sont écartés).
+- **Statut :** **arbitré** le 11/11/2026 par le questionnaire interactif : la section « ✍️ Auteur — réponses au questionnaire interactif » **fait foi** et l'emporte sur les propositions des § 3 à 6 (le portail vers Lutècia, le duc et Clovis y sont écartés).
 - **Au dump (08/11)** : `lieu:orleans` (ville, parent `lieu:france`, carte `orleans_start_city.png`, quatre sorties vers la France), la guilde **Le Relais de la Loire** (comptoir, réception, bureau ouvert au rang D d'Orléans), sa réceptionniste **Perrine Boucher** (naine, « tient les connaissements du fleuve au grain de sel près ») et son maître **Agnan le Gabarrier** (ogre, ancien convoyeur de gabarres). **Aucun portail, aucun PNJ d'histoire, aucun monument.** Au dump encore : `sort:rayon_de_lumiere` (« On l'enseigne dans les livres ; les paladins des tours de guet savent qu'il n'en est que l'ébauche ») et `sort:lance_de_lumiere` (« Aucun livre ne l'enseigne : un maître le transmet »).
 
 ---
@@ -73,7 +73,7 @@ Un conseil gouverne la cité. L'École des Turcies y a un droit de veto sur tout
 
 Réalisons une séance de lore pour parfaire Orléans. Voici l'échange réalisé avec chat GPT : [texte résumé au § 1]
 
-Pour moi Jeanne d'Arc est une paladinne sortie de nulle part ayant sauvé Orléans de vagues successives d'attaques de monstres terrestres, volants et aquatiques. Elle a uni Lutecia à Orléans d'une manière définitive. Elle a apporté à Lutecia la maîtrise de l'évolution du rayon de lumière, protection anti aérienne ultime. Et a permis à Lutecia de comprendre que les voies de transport additionnelles d'Orléans étaient à son bénéfice s'ils restaient en bon terme. Orléans avait en Lutecia un pourvoyeur d'architectes des portails compétant pour maintenir ses portails.
+Pour moi Jeanne d'Arc est une paladinne sortie de nulle part ayant sauvé Orléans de vagues successives d'attaques de monstres terrestres, volants et aquatiques. Elle a uni Lutècia à Orléans d'une manière définitive. Elle a apporté à Lutècia la maîtrise de l'évolution du rayon de lumière, protection anti aérienne ultime. Et a permis à Lutècia de comprendre que les voies de transport additionnelles d'Orléans étaient à son bénéfice s'ils restaient en bon terme. Orléans avait en Lutècia un pourvoyeur d'architectes des portails compétant pour maintenir ses portails.
 
 Met sous forme de questionnaire toutes tes demandes de précisions et tes propositions. Citue dans la chronologie tellurienne, Jeanne d'Arc et la construction de la cathédrale. Propose la liste des portails d'Orléans et leur état et utilité actuelle. Un lien avec Pétra, autre cité hydraulique, me semble intéressant.
 
@@ -87,10 +87,10 @@ Met sous forme de questionnaire toutes tes demandes de précisions et tes propos
 4. Cité fortifiée des marchands et des évêques ; cathédrale **Sainte-Croix** ; Clovis, royauté franque, Jeanne d'Arc.
 5. **Portails** : Orléans devient le carrefour des réseaux terrestres et dimensionnels ; la Vague rend certains portails donjons, d'autres exigent des Architectes ; Orléans « réapprend à compter sur son fleuve ».
 6. **Aujourd'hui** : deux rives, ponts fortifiés, entrepôts, halles fluviales, chantiers navals (faible tirant d'eau), maisons de bateliers, négociants, assureurs, changeurs. Fleuve plus sûr que la route mais courants, bancs de sable mouvants, créatures aquatiques, dragons attirés par le bétail et les cargaisons odorantes.
-7. **Spécialités** : corporation des bateliers (pilotes, constructeurs, transporteurs, guides, récupérateurs d'épaves, pêcheurs) ; ponts habités (boutiques, péages, chapelles) ; denrées (céréales, vins, poissons, sel, conserves, bois ; tonnellerie ; provisions des auberges-relais et des expéditions) ; **école des Architectes des eaux** (fondations immergées, crues, matériaux résistant à l'humidité et au mana), complémentaire de l'institut de Lutecia.
+7. **Spécialités** : corporation des bateliers (pilotes, constructeurs, transporteurs, guides, récupérateurs d'épaves, pêcheurs) ; ponts habités (boutiques, péages, chapelles) ; denrées (céréales, vins, poissons, sel, conserves, bois ; tonnellerie ; provisions des auberges-relais et des expéditions) ; **école des Architectes des eaux** (fondations immergées, crues, matériaux résistant à l'humidité et au mana), complémentaire de l'institut de Lutècia.
 8. **Pas de guerre** : sécurité par l'intérêt commun ; remparts, gardes, Paladins (routes), Templiers (portails dangereux).
 9. **Religion** : Sainte-Croix « centre de la vie religieuse chrétienne locale » ; Jeanne en figure de coopération plus que de combat.
-10. Devise : « Le fleuve nous relie, le commerce nous unit. » Orléans maîtrise la circulation des richesses comme Lutecia celle des lieux.
+10. Devise : « Le fleuve nous relie, le commerce nous unit. » Orléans maîtrise la circulation des richesses comme Lutècia celle des lieux.
 
 ## 2. Ce qui heurte les règles de l'Auteur (retraits proposés)
 
@@ -101,7 +101,7 @@ Met sous forme de questionnaire toutes tes demandes de précisions et tes propos
 | Clovis, royauté franque | adapter, mais rien ne le relie à Orléans dans le lore | retirer d'Orléans (Q 1.5) |
 | Jeanne « pas une héroïne militaire », « guerre de Cent Ans » | aucune guerre ; **Auteur : paladine contre des vagues de monstres** | le message de l'Auteur remplace la version de ChatGPT |
 | « réseaux dimensionnels » | un portail transversal relie des lieux de Telluris | « réseau des portails » |
-| « Lutèce » | graphie de l'Auteur : **Lutecia** | Lutecia |
+| « Lutèce » | graphie de l'Auteur : **Lutècia** | Lutècia |
 
 ## 3. Propositions de Claude Code — l'histoire
 
@@ -110,15 +110,15 @@ Ancrages réels (rappel, pas des faits du monde) : **Cenabum/Genabum**, *emporiu
 1. **Genabum** (proposé) — à l'**Âge des Remparts**, un comptoir de bateliers carnutes au coude de la Loire, là où le fleuve passe au plus près de la Seine et de la Beauce. Les sages carnutes arbitrent à **Chartres** ; Genabum est leur port. La Loire est une route.
 2. **Aurelianum** (proposé) — à l'**Âge des Portails**, un nom savant donné par les bâtisseurs des quais et des premières turcies ; les vieilles familles disent encore Genabum (comme Raqmu à Petra). Des **héritiers des frères** y ouvrent un ou deux portails transversaux de commerce (§ 4) ; Orléans les paie en cristaux.
 3. **La Vague** (proposé) — certains portails d'Orléans changent de couleur. Ceux qui y entrent ne reviennent pas ; quelques années plus tard, ces portails **débordent**, chacun à sa manière : bêtes de la forêt, nuées du ciel, créatures du fleuve. Orléans « réapprend à compter sur son fleuve » (ChatGPT, gardé).
-4. **Jeanne** (Auteur ; détails proposés) — une paladine **sortie de nulle part** brise les **vagues successives** de monstres **terrestres, volants et aquatiques**. Elle reprend un à un les **foyers de débordement** autour de la ville — les « bastilles » des récits — et le dernier, aux **Tourelles** du vieux pont, le jour que la ville fête encore. Elle maîtrise ce qu'aucun livre n'enseigne : faire **évoluer le Rayon de lumière** en **Lance de lumière** (sort au dump : le Rayon « n'en est que l'ébauche »). Elle transmet cette maîtrise aux Paladins de **Lutecia**, d'où **Montmartre** et sa défense aérienne. Elle fait voir à Lutecia que les voies d'Orléans (fleuve et portails) la servent tant que les deux cités s'entendent ; Lutecia lui doit sa Lance, Orléans lui doit ses Architectes : **l'union devient définitive**.
-5. **Après Jeanne** (proposé) — Templiers aux foyers devenus temples ; **cathédrale Sainte-Croix** relevée (Q 2.4) ; Architectes de Lutecia attitrés aux portails d'Orléans ; fête du **8 mai** ; mémoire de Jeanne dans les chants des Paladins (ce que dit déjà la séance de Lutecia du 20/08 : « Son nom est surtout associé aux traditions chevaleresques et aux récits des Paladins »).
+4. **Jeanne** (Auteur ; détails proposés) — une paladine **sortie de nulle part** brise les **vagues successives** de monstres **terrestres, volants et aquatiques**. Elle reprend un à un les **foyers de débordement** autour de la ville — les « bastilles » des récits — et le dernier, aux **Tourelles** du vieux pont, le jour que la ville fête encore. Elle maîtrise ce qu'aucun livre n'enseigne : faire **évoluer le Rayon de lumière** en **Lance de lumière** (sort au dump : le Rayon « n'en est que l'ébauche »). Elle transmet cette maîtrise aux Paladins de **Lutècia**, d'où **Montmartre** et sa défense aérienne. Elle fait voir à Lutècia que les voies d'Orléans (fleuve et portails) la servent tant que les deux cités s'entendent ; Lutècia lui doit sa Lance, Orléans lui doit ses Architectes : **l'union devient définitive**.
+5. **Après Jeanne** (proposé) — Templiers aux foyers devenus temples ; **cathédrale Sainte-Croix** relevée (Q 2.4) ; Architectes de Lutècia attitrés aux portails d'Orléans ; fête du **8 mai** ; mémoire de Jeanne dans les chants des Paladins (ce que dit déjà la séance de Lutècia du 20/08 : « Son nom est surtout associé aux traditions chevaleresques et aux récits des Paladins »).
 
 ### Où placer Jeanne et la cathédrale dans la chronologie
 
 | Option | Jeanne | Arguments | Contre |
 |---|---|---|---|
-| **A (recommandée)** | **juste après la Vague** (≈ 780-680 ans), du temps d'Arthur, un siècle avant Charlemagne | les vagues de monstres sont les **premiers débordements** des portails devenus donjons (comme les douze batailles d'Arthur) ; c'est justement quand les portails d'Orléans commencent à faillir qu'il lui faut des Architectes de Lutecia ; Montmartre hérite de sa Lance depuis des siècles | deux héros des premiers donjons au même moment, de part et d'autre de la Manche |
-| B | un ou deux siècles après Charlemagne (≈ 550-400 ans) | les donjons mal entretenus débordent quand l'élan des premiers temps retombe ; plus proche de l'ordre réel | les portails d'Orléans auraient tenu des siècles sans Lutecia |
+| **A (recommandée)** | **juste après la Vague** (≈ 780-680 ans), du temps d'Arthur, un siècle avant Charlemagne | les vagues de monstres sont les **premiers débordements** des portails devenus donjons (comme les douze batailles d'Arthur) ; c'est justement quand les portails d'Orléans commencent à faillir qu'il lui faut des Architectes de Lutècia ; Montmartre hérite de sa Lance depuis des siècles | deux héros des premiers donjons au même moment, de part et d'autre de la Manche |
+| B | un ou deux siècles après Charlemagne (≈ 550-400 ans) | les donjons mal entretenus débordent quand l'élan des premiers temps retombe ; plus proche de l'ordre réel | les portails d'Orléans auraient tenu des siècles sans Lutècia |
 | C | ordre réel, tard (≈ 200-100 ans), après Marco Polo | mémoire encore vive, fêtes johanniques récentes | la Lance de Montmartre serait jeune, alors que les séances la donnent pour une tradition |
 
 **Cathédrale Sainte-Croix** : selon l'option, **relevée dans le siècle qui suit Jeanne** (A : ≈ 700-600 ans), sur la fonction choisie en Q 2.4. **Reporté dans `docs/lore/chronologie.json`** (option A, autorité de la date : proposition) : `jeanne_arc`, `cathedrale_sainte_croix`, et `cite_orleans` (Genabum, Âge des Remparts). Une autre réponse se reporte au JSON.
@@ -129,9 +129,9 @@ Règles : aucune cité n'a forcément de portail ; un **transversal** est une cr
 
 | # | Seuil à Orléans | Type | Destination | État actuel | Utilité |
 |---|---|---|---|---|---|
-| 1 | **Porte Bannier** (porte nord, vers la Beauce) | transversal (héritiers des frères) | **Lutecia**, à la **porte d'Orléans** (nom réel d'une porte de Paris) | **actif**, entretenu par des Architectes de l'institut de Lutecia en résidence, sous le pacte de Jeanne | le fleuve vers la capitale : vins, sel, poisson, bois, provisions ; les Architectes dans l'autre sens ; ce que Notre-Dame, trop chère et réservée, ne transporte pas |
+| 1 | **Porte Bannier** (porte nord, vers la Beauce) | transversal (héritiers des frères) | **Lutècia**, à la **porte d'Orléans** (nom réel d'une porte de Paris) | **actif**, entretenu par des Architectes de l'institut de Lutècia en résidence, sous le pacte de Jeanne | le fleuve vers la capitale : vins, sel, poisson, bois, provisions ; les Architectes dans l'autre sens ; ce que Notre-Dame, trop chère et réservée, ne transporte pas |
 | 2 | **Port du Châtelet** (quais, rive droite) | transversal | **Lyon** (La Maison des Deux Fleuves, au dump des maisons de guilde) | **actif mais capricieux** : la couleur vire avec les crues, il faut des **cristaux jaunes** pour le tenir | le vieux portage Loire → Rhône : la Méditerranée sans la mer à monstres |
-| 3 | **Porte de Bourgogne** (porte est) | transversal | **Bruges** (Notre-Dame de Bruges, portail commercial qui a résisté à la Vague) | **éteint** depuis la Vague ; arche intacte, étudiée, que Lutecia promet de rallumer | draps de Flandre contre grain et vin ; une promesse qui entretient l'alliance |
+| 3 | **Porte de Bourgogne** (porte est) | transversal | **Bruges** (Notre-Dame de Bruges, portail commercial qui a résisté à la Vague) | **éteint** depuis la Vague ; arche intacte, étudiée, que Lutècia promet de rallumer | draps de Flandre contre grain et vin ; une promesse qui entretient l'alliance |
 | 4 | **Les Tourelles** (fort du vieux pont) | **donjon** | **la Crue** — le même monde que le tombeau de l'Urne à Petra (§ 5) | temple-forteresse **sur le pont**, Templiers ; réinfestation à chaque crue de la Loire | le foyer aquatique des vagues de Jeanne ; commissions d'éradication ; poissons et créatures d'eau, matières d'alchimie |
 | 5 | **Saint-Loup** (à l'est, lisière de la forêt d'Orléans) | **donjon** | une forêt sans fin | temple-forteresse ; donjon de **chasse** (bêtes) | le foyer terrestre ; bois, peaux, gibier rare |
 | 6 | **Saint-Jean-le-Blanc** (rive gauche) | **donjon** | un ciel ouvert, des falaises de nuées | temple-forteresse **et** bastion paladin (tours de guet) ; donjon le plus dangereux | le foyer volant ; les Paladins y entraînent la Lance au-dessus de la Loire |
@@ -149,8 +149,8 @@ Petra (Auteur, 24/10) : « au moins quatre autres [portails] qui sont devenus de
 ## 6. Propositions de Claude Code — Orléans aujourd'hui
 
 - **Corporation des bateliers** : la **Communauté des marchands fréquentant la rivière de Loire** (nom réel) ; Agnan le Gabarrier en sort.
-- **École des Architectes des eaux** : noms possibles — *École des Turcies*, *Collège des Levées*, *Maison des Eaux* ; liée à l'institut de Lutecia (portails au bord de l'eau) et aux gardiens des sources de Petra.
-- **Gouvernement** : un **duc d'Orléans**, cadet de la maison qui gouverne Lutecia (union dynastique née du pacte), avec un conseil (Communauté de la Loire, négociants, école des eaux, Templiers, Paladins).
+- **École des Architectes des eaux** : noms possibles — *École des Turcies*, *Collège des Levées*, *Maison des Eaux* ; liée à l'institut de Lutècia (portails au bord de l'eau) et aux gardiens des sources de Petra.
+- **Gouvernement** : un **duc d'Orléans**, cadet de la maison qui gouverne Lutècia (union dynastique née du pacte), avec un conseil (Communauté de la Loire, négociants, école des eaux, Templiers, Paladins).
 - **Productions** : grain (avec la Beauce de Chartres), vin, poisson de Loire, sel remonté de l'estuaire, bois de la forêt d'Orléans, tonnellerie, **vinaigre d'Orléans** (la faiblesse du penanggalan : on en charge les navires vers les mers de Mu), **cotignac**.
 - **Figures** : **Dunois**, **La Hire**, **Xaintrailles**, compagnons de Jeanne ; **Gilles de Rais**, compagnon devenu Barbe-Bleue (nécromancien ?) ; **Charles d'Orléans**, prince-poète perdu vingt-cinq ans dans un donjon et revenu.
 - **Devise** : « Le fleuve nous relie, le commerce nous unit. » (ChatGPT).
@@ -166,7 +166,7 @@ Répondre par le numéro et la lettre (« 1.1 A ») ; la première option est la
 - **1.2 Devise** — A. « Le fleuve nous relie, le commerce nous unit. » · B. « Qui tient le fleuve tient la paix. » · C. Pas de devise.
 - **1.3 Retraits du § 2** — A. Tous validés · B. Sauf certains (préciser).
 - **1.4 Genabum** — A. Comptoir carnute de l'**Âge des Remparts**, port des sages de Chartres · B. Même chose sans lien avec Chartres · C. Né à l'Âge des Portails, autour de ses portails.
-- **1.5 Clovis** — A. Retiré d'Orléans (il reste dans la mémoire de Lutecia) · B. Gardé : une assemblée des cités qu'il réunit à Orléans (écho du concile de 511).
+- **1.5 Clovis** — A. Retiré d'Orléans (il reste dans la mémoire de Lutècia) · B. Gardé : une assemblée des cités qu'il réunit à Orléans (écho du concile de 511).
 - **1.6 Aurelianum** — A. Nom savant de l'Âge des Portails ; les vieilles familles disent Genabum · B. Retiré · C. Lié à un bâtisseur (préciser).
 - **1.7 Les vagues de monstres** viennent de… A. **Trois portails d'Orléans devenus donjons** qui débordent (forêt, ciel, fleuve — § 4, n° 4 à 6) · B. D'ailleurs (Sologne, marais, dragons natifs) · C. Les deux : les donjons pour la terre et l'eau, des dragons pour le ciel.
 
@@ -175,20 +175,20 @@ Répondre par le numéro et la lettre (« 1.1 A ») ; la première option est la
 - **2.1 Date de Jeanne** (tableau du § 3) — A. Juste après la Vague, du temps d'Arthur (**reporté au JSON**) · B. Après Charlemagne · C. Ordre réel, tard.
 - **2.2 « Sortie de nulle part »** — A. **Mystère ouvert** : théories contradictoires de PNJ (bergère d'un village des marches, envoyée de ses voix, venue d'un portail) · B. **Vérité méta, secrète** : une **joueuse**, comme Jésus — jamais dite tôt · C. Origine inconnue, sans théorie.
 - **2.3 Les voix** (Michel, Catherine, Marguerite) — A. Gardées, nature ouverte (anges, flux, autre chose) · B. Retirées.
-- **2.4 Fonction de Sainte-Croix** (nom réel, fonction tellurienne) — A. **Bastion paladin** relevé après Jeanne : tours de guet et de tir de la Lance au-dessus de la Loire, sa mémoire, sans portail · B. Bâtie autour du **portail transversal vers Lutecia** (le n° 1 passerait de la porte Bannier à la cathédrale) · C. **Temple-forteresse** autour d'un des donjons de Jeanne.
+- **2.4 Fonction de Sainte-Croix** (nom réel, fonction tellurienne) — A. **Bastion paladin** relevé après Jeanne : tours de guet et de tir de la Lance au-dessus de la Loire, sa mémoire, sans portail · B. Bâtie autour du **portail transversal vers Lutècia** (le n° 1 passerait de la porte Bannier à la cathédrale) · C. **Temple-forteresse** autour d'un des donjons de Jeanne.
 - **2.5 Date de la cathédrale** — A. Relevée dans le siècle qui suit Jeanne (**reporté au JSON**) · B. Commencée **avant** Jeanne, qui la défend, achevée après · C. Très tardive, des siècles après.
 - **2.6 L'évolution du Rayon** — A. Le Rayon de lumière existait (livres) ; Jeanne apporte son **évolution en Lance**, transmise de maître à élève depuis (cohérent avec les deux sorts du dump) · B. Elle apporte la Lance entière, sans Rayon avant elle · C. Elle apporte une **méthode** qui fait grandir le Rayon avec la foi du paladin.
 - **2.7 Fin de Jeanne** (sobre) — A. **Repartie comme elle est venue** : nul ne sait où ni comment · B. Morte simplement, une mort banale, loin de toute bataille · C. Un procès dans une autre cité (rivalité politique, sans guerre), un bûcher.
 - **2.8 Les Tourelles et le 8 mai** — A. Garder : le dernier foyer aux Tourelles du vieux pont, et une **fête du 8 mai** en jeu (ambiance, rumeurs) · B. Garder les Tourelles, sans fête · C. Retirer.
 - **2.9 Compagnons de Jeanne** — cocher : Dunois · La Hire · Xaintrailles · **Gilles de Rais devenu Barbe-Bleue** (sa chute après elle) · aucun.
-- **2.10 L'union Lutecia–Orléans** — A. **Pacte perpétuel** : Lutecia fournit les Architectes, Orléans le passage de ses voies ; un **duc d'Orléans** cadet de la maison de Lutecia · B. Pacte sans lien dynastique · C. Orléans sous la souveraineté de Lutecia, autonome.
+- **2.10 L'union Lutècia–Orléans** — A. **Pacte perpétuel** : Lutècia fournit les Architectes, Orléans le passage de ses voies ; un **duc d'Orléans** cadet de la maison de Lutècia · B. Pacte sans lien dynastique · C. Orléans sous la souveraineté de Lutècia, autonome.
 
 ### Questionnaire n° 3 — les portails (§ 4)
 
-- **3.1 Transversaux** — garder lesquels ? n° 1 Lutecia (porte Bannier ↔ porte d'Orléans) · n° 2 Lyon (port du Châtelet, capricieux) · n° 3 Bruges (porte de Bourgogne, éteint) · autre destination (préciser).
-- **3.2 Bâtisseurs** — A. **Héritiers des frères** à l'Âge des Portails, entretenus par Lutecia depuis Jeanne · B. Un frère lui-même pour le n° 1 · C. Architectes de Lutecia après Jeanne.
+- **3.1 Transversaux** — garder lesquels ? n° 1 Lutècia (porte Bannier ↔ porte d'Orléans) · n° 2 Lyon (port du Châtelet, capricieux) · n° 3 Bruges (porte de Bourgogne, éteint) · autre destination (préciser).
+- **3.2 Bâtisseurs** — A. **Héritiers des frères** à l'Âge des Portails, entretenus par Lutècia depuis Jeanne · B. Un frère lui-même pour le n° 1 · C. Architectes de Lutècia après Jeanne.
 - **3.3 Donjons** — A. Les trois foyers de Jeanne (Tourelles = Crue, Saint-Loup = forêt, Saint-Jean-le-Blanc = ciel) · B. Deux seulement (préciser) · C. Un seul, les Tourelles.
-- **3.4 Accès du joueur** au transversal de Lutecia — A. **Dès le rang C** (les escortes de la France d'abord, le portail ensuite) · B. Dès le rang D · C. Marchandises seulement, jamais le joueur · D. Rang A, comme le reste du monde.
+- **3.4 Accès du joueur** au transversal de Lutècia — A. **Dès le rang C** (les escortes de la France d'abord, le portail ensuite) · B. Dès le rang D · C. Marchandises seulement, jamais le joueur · D. Rang A, comme le reste du monde.
 - **3.5 Rangs des donjons d'Orléans** — A. Échelonnés du rang C au rang B (Saint-Loup, Tourelles, puis Saint-Jean-le-Blanc) · B. Rang B et plus · C. À fixer plus tard.
 
 ### Questionnaire n° 4 — le lien avec Petra (§ 5)
@@ -225,7 +225,7 @@ Les cinq questionnaires reposés en huit formulaires. **Ces réponses font foi**
 - Ce donjon ouvre sur **la Croix** : un **carrefour de chemins qui ne mènent nulle part**, labyrinthe de routes — écho du nom et d'une cité des passages.
 
 **Portails**
-- **Transversaux** (bâtis par les **héritiers des frères**, entretenus par les Architectes de Lutecia depuis Jeanne) : **Lyon** (port du Châtelet ; Loire vers Rhône) et **Bruges** (porte de Bourgogne ↔ Notre-Dame de Bruges ; **actif** : draps de Flandre contre grain et vin). **Pas de transversal vers Lutecia** : les deux cités restent reliées par la route et par la Loire, sous escorte paladine.
+- **Transversaux** (bâtis par les **héritiers des frères**, entretenus par les Architectes de Lutècia depuis Jeanne) : **Lyon** (port du Châtelet ; Loire vers Rhône) et **Bruges** (porte de Bourgogne ↔ Notre-Dame de Bruges ; **actif** : draps de Flandre contre grain et vin). **Pas de transversal vers Lutècia** : les deux cités restent reliées par la route et par la Loire, sous escorte paladine.
 - Accès du joueur aux transversaux : **rang A**, comme le reste du monde.
 - **Donjons** : les **quatre** — Saint-Loup (forêt), les Tourelles (la Crue), Saint-Jean-le-Blanc (ciel), Sainte-Croix (la Croix) — **échelonnés du rang D au rang B** : Saint-Loup D, Tourelles C, Saint-Jean-le-Blanc B, Sainte-Croix B.
 
@@ -236,7 +236,7 @@ Les cinq questionnaires reposés en huit formulaires. **Ces réponses font foi**
 
 **Orléans aujourd'hui**
 - **Identité** : cité de négociants, bateliers, passeurs ; devise « **Le fleuve nous relie, le commerce nous unit.** »
-- **Union avec Lutecia** : **pacte perpétuel sans lien dynastique** — Lutecia fournit les Architectes, Orléans ouvre ses voies. **Pas de duc.**
+- **Union avec Lutècia** : **pacte perpétuel sans lien dynastique** — Lutècia fournit les Architectes, Orléans ouvre ses voies. **Pas de duc.**
 - **Gouvernement** : un **conseil**, avec **droit de veto de l'École des Turcies** sur l'eau (fleuve, levées) ; le **maître de la guilde des aventuriers** y siège (aujourd'hui Agnan le Gabarrier, du Relais de la Loire).
 - **Corporation** : la **Communauté des marchands fréquentant la rivière de Loire**. **École** : l'**École des Turcies**.
 - **Spécialités** : **vinaigre d'Orléans** (faiblesse du penanggalan ; on en charge les navires vers les mers de Mu), **cotignac**, **sel** remonté de l'estuaire, **bois** de la forêt d'Orléans, **tonnellerie**, **chantiers navals** à faible tirant d'eau.
@@ -249,10 +249,10 @@ Les cinq questionnaires reposés en huit formulaires. **Ces réponses font foi**
 Même marche qu'à Petra : prompts d'abord, puis, les images livrées, un générateur `dev/gen_orleans.py` → **un seul** `jsons/orleans_a_importer.json`. Les cases des battlemaps et les cases des connexions se relèvent sur les images.
 
 **Prévu au générateur** (rien n'est encore écrit) :
-- Sur `lieu:orleans` (88 × 48, carte `orleans_start_city.png`, qui dessine déjà la cathédrale et le pont fortifié) : **Sainte-Croix** (temple, la cathédrale du centre), **les Tourelles** (temple, le fort du pont et le bourg de la rive gauche), **Saint-Jean-le-Blanc** (temple, rive gauche, à l'est du bourg), **Saint-Loup** (temple, dehors à l'est, lisière de la forêt), **port du Châtelet** (quais de la rive droite, transversal → Lyon, rang A de Lutecia), **porte de Bourgogne** (porte est, transversal → Bruges, rang A de Lutecia).
+- Sur `lieu:orleans` (88 × 48, carte `orleans_start_city.png`, qui dessine déjà la cathédrale et le pont fortifié) : **Sainte-Croix** (temple, la cathédrale du centre), **les Tourelles** (temple, le fort du pont et le bourg de la rive gauche), **Saint-Jean-le-Blanc** (temple, rive gauche, à l'est du bourg), **Saint-Loup** (temple, dehors à l'est, lisière de la forêt), **port du Châtelet** (quais de la rive droite, transversal → Lyon, rang A de Lutècia), **porte de Bourgogne** (porte est, transversal → Bruges, rang A de Lutècia).
 - Un **temple** (`temple_portail`) et une **salle** (`battle_map`) par donjon, `rang_min` D / C / B / B ; un Templier à chaque porte (portraits réemployés des gardes de temple, comme à Petra) ; **Agnan le Gabarrier** mandate les quatre donjons (`services.commission.donjons`).
 - Monstres **du bestiaire existant** : forêt — `loup_geant`, `grand_sanglier`, `araignee_geante`, `homme_arbre` ; Crue — `marid`, `ondin`, `naiade`, `serpent_geant` ; ciel — `harpie`, `wyvern`, `griffon`, `gargouille` ; la Croix — `doppleganger`, `revenant`, `spectre`, `demon_mineur`.
-- PNJ : **Charles d'Orléans** (humain, noble, poète ; aux quais), une **Architecte de Lutecia en résidence** au port du Châtelet (naine).
+- PNJ : **Charles d'Orléans** (humain, noble, poète ; aux quais), une **Architecte de Lutècia en résidence** au port du Châtelet (naine).
 - Ambiances et rumeurs : la fête du 8 mai, les théories sur Jeanne, Gilles de Rais, la traversée de la Crue.
 
 ### 9.1 Lieux — `templates/resources/towns/` (paysage 16:9)
@@ -327,7 +327,7 @@ Réalise l'image d'une carte de combat de jeu de rôle tactique, vue strictement
 Réalise l'image du portrait illustré d'un personnage de fantasy médiévale, format paysage large. Un humain d'une soixantaine d'années, mince, au visage fin et pâle, aux cheveux gris mi-longs, aux yeux clairs un peu absents, noble d'une vieille famille d'une cité fluviale, poète revenu après de longues années perdu dans un autre monde. Il se tient légèrement décalé du centre, sur un quai de pierre, et regarde droit vers le spectateur avec une douceur mélancolique ; il tient contre lui une liasse de feuillets pliés, sans texte lisible, et une plume. Tenue noble démodée et usée : houppelande de velours bleu passé aux manches larges, col de fourrure élimé, bagues trop grandes pour ses doigts, ourlet du manteau taché de limon séché. Décor de part et d'autre : un grand fleuve large et sableux, un vieux pont de pierre fortifié, des gabarres à voile carrée amarrées. Des ogres, des nains, des hobbits, des elfes et des humains vaquent à leur occupation, chacun différent par l'âge, la carrure, les cheveux et la tenue. Illustration de fantasy médiévale semi-réaliste, dans le style d'un RPG narratif 2D haut de gamme : peinture numérique détaillée, lumière naturelle chaude, palette chaude et terreuse relevée de touches de couleurs vives, proportions crédibles ; pas une photographie. Image entièrement dépourvue d'écriture : aucun nom, aucune lettre, aucune signature, aucun monogramme, aucun filigrane, aucune enseigne lisible.
 ```
 
-`architecte_nain_f_orleans01.jpg` — l'Architecte de Lutecia en résidence :
+`architecte_nain_f_orleans01.jpg` — l'Architecte de Lutècia en résidence :
 
 ```
 Réalise l'image du portrait illustré d'un personnage de fantasy médiévale, format paysage large. Une naine d'âge mûr, nettement plus petite qu'un humain, aux proportions de naine, sans barbe, aux bras forts, aux cheveux roux tressés et relevés sous un foulard, au regard concentré, architecte des portails venue d'une grande capitale pour entretenir un passage ancien dans une cité fluviale. Elle se tient légèrement décalée du centre et regarde droit vers le spectateur avec l'assurance d'une maîtresse d'œuvre ; elle lui présente un cristal jaune serti dans une monture de bronze. Tenue de travail usée et crédible : tablier de cuir aux nombreuses poches, compas et règle de bronze à la ceinture, manches retroussées, lunettes de verre relevées sur le front. Décor de part et d'autre : une halle portuaire de pierre et de charpente, une grande arche ancienne aux motifs gravés, des échafaudages, des tonneaux et des ballots sur les quais. Des ogres, des nains, des hobbits, des elfes et des humains vaquent à leur occupation, chacun différent par l'âge, la carrure, les cheveux et la tenue. Illustration de fantasy médiévale semi-réaliste, dans le style d'un RPG narratif 2D haut de gamme : peinture numérique détaillée, lumière naturelle chaude, palette chaude et terreuse relevée de touches de couleurs vives, proportions crédibles ; pas une photographie. Image entièrement dépourvue d'écriture : aucun nom, aucune lettre, aucune signature, aucun monogramme, aucun filigrane, aucune enseigne lisible.
@@ -339,9 +339,9 @@ Les douze images livrées, enregistrées sous les noms du § 9 (1376 × 768).
 
 ## 10. Le contenu en jeu (`dev/gen_orleans.py` → `jsons/orleans_a_importer.json`, 11/11/2026)
 
-- **Lieux** : quatre temples `lieu:orleans_temple_{saint_loup,tourelles,saint_jean_le_blanc,sainte_croix}` et leurs salles `lieu:orleans_donjon_{foret,crue,ciel,croix}` ; `lieu:orleans_chatelet` → Lyon et `lieu:orleans_bourgogne` → Bruges (rang A de Lutecia). `lieu:orleans` n'est **pas réécrit** : connexions posées sur des cases praticables de sa grille (parvis de la cathédrale, bout sud du pont, rive gauche, lisière est, porte du pont, porte est).
+- **Lieux** : quatre temples `lieu:orleans_temple_{saint_loup,tourelles,saint_jean_le_blanc,sainte_croix}` et leurs salles `lieu:orleans_donjon_{foret,crue,ciel,croix}` ; `lieu:orleans_chatelet` → Lyon et `lieu:orleans_bourgogne` → Bruges (rang A de Lutècia). `lieu:orleans` n'est **pas réécrit** : connexions posées sur des cases praticables de sa grille (parvis de la cathédrale, bout sud du pont, rive gauche, lisière est, porte du pont, porte est).
 - **Donjons** : Saint-Loup (rang D, grades 2-3 : loup géant, grand sanglier, araignée géante, homme-arbre), Tourelles (C, 3-4, réinfesté à chaque crue : marid, ondin, naïade, serpent géant), Saint-Jean-le-Blanc (B, 4-5 : harpie, wyvern, griffon, gargouille), Sainte-Croix (B, 4-5 : doppelgänger, revenant, spectre, démon mineur). Chaque salle donne une cible de commission pour chacune de ses espèces (vérifié contre les profils du dump).
-- **PNJ** : Templiers **Florent d'Illiers** (nain, Saint-Loup), **Raoul de Gaucourt** (humain, Tourelles), **Archambaud de Villars** (ogre, Saint-Jean-le-Blanc), **Jamet du Tillay** (ogre, Sainte-Croix) — noms d'Orléanais du siège réel, portraits réemployés des gardes de temple ; **Charles d'Orléans** aux Tourelles (présence 70 %, cite son rondeau « Le temps a laissié son manteau ») ; **Maîtresse Ermengarde des Arches** (naine, Architecte de Lutecia) au port du Châtelet.
+- **PNJ** : Templiers **Florent d'Illiers** (nain, Saint-Loup), **Raoul de Gaucourt** (humain, Tourelles), **Archambaud de Villars** (ogre, Saint-Jean-le-Blanc), **Jamet du Tillay** (ogre, Sainte-Croix) — noms d'Orléanais du siège réel, portraits réemployés des gardes de temple ; **Charles d'Orléans** aux Tourelles (présence 70 %, cite son rondeau « Le temps a laissié son manteau ») ; **Maîtresse Ermengarde des Arches** (naine, Architecte de Lutècia) au port du Châtelet.
 - **Docs relus et complétés** : **Agnan le Gabarrier** mandate les quatre donjons (+ répliques sur les temples et sur Jeanne) ; **Natiru** (Petra) dit que le seuil de l'Urne menait à Orléans avant la Vague.
 - **Cartes de combat** : quadrillage dessiné relevé à l'œil (la Croix et la Crue 60 × 33, le ciel et la forêt 30 × 17) — ⚠️ première passe **à valider en jeu**.
 - Remarques sur les images : des **ogres verts** (Architecte, port du Châtelet) ; « N » / « NORD » sur les roses des vents ; croix rouges sur les surcots des Templiers de Saint-Loup.

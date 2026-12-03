@@ -8,7 +8,7 @@
 
 ## ✍️ Auteur — 13/09/2026
 
-nomme moi le batiment de la guilde d'aventurier de Lutecia, décrit moi son ou sa réceptionniste (en la ou le nommant - prénom nom race sexe), nomme de même le maitre de guilde qui est un vieux elfe. J'ai a ma disposition un portrait du maitre de guilde. Voici la description de ce portrait :
+nomme moi le batiment de la guilde d'aventurier de Lutècia, décrit moi son ou sa réceptionniste (en la ou le nommant - prénom nom race sexe), nomme de même le maitre de guilde qui est un vieux elfe. J'ai a ma disposition un portrait du maitre de guilde. Voici la description de ce portrait :
 
 **Physionomie & Visage**
 
@@ -71,13 +71,13 @@ nomme moi le batiment de la guilde d'aventurier de Lutecia, décrit moi son ou s
 
 ## 🤖 ChatGPT — 13/09/2026
 
-Pour Lutecia, je partirais sur une guilde qui soit à la hauteur d'une capitale : ancienne, prestigieuse, mais avec une façade très pragmatique. Le maître de guilde peut avoir cette allure de patriarche inquiétant sans être nécessairement malveillant — quelqu'un qui a accumulé assez d'expérience pour ne plus avoir besoin d'élever la voix.
+Pour Lutècia, je partirais sur une guilde qui soit à la hauteur d'une capitale : ancienne, prestigieuse, mais avec une façade très pragmatique. Le maître de guilde peut avoir cette allure de patriarche inquiétant sans être nécessairement malveillant — quelqu'un qui a accumulé assez d'expérience pour ne plus avoir besoin d'élever la voix.
 
-### La Guilde des Aventuriers de Lutecia
+### La Guilde des Aventuriers de Lutècia
 
 **Nom du bâtiment : _Le Grand Relais des Frontières_**
 
-Le nom officiel est **Maison de la Guilde des Aventuriers de Lutecia**, mais tout le monde l'appelle **le Grand Relais**.
+Le nom officiel est **Maison de la Guilde des Aventuriers de Lutècia**, mais tout le monde l'appelle **le Grand Relais**.
 
 Le bâtiment est installé non loin des grandes voies menant aux portes de la cité. Il ressemble davantage à une **forteresse administrative** qu'à une simple auberge : vaste façade de pierre, cours intérieure permettant de faire entrer les montures et les chariots, salles d'entraînement, bureaux, salle des contrats, infirmerie et grandes salles communes.
 
@@ -130,7 +130,7 @@ Elle est suffisamment proche du maître de guilde pour être l'une des rares per
 - **Lignée :** Elfe
 - **Sexe :** Masculin
 - **Âge :** environ 370 ans
-- **Fonction :** Maître de la Guilde des Aventuriers de Lutecia
+- **Fonction :** Maître de la Guilde des Aventuriers de Lutècia
 
 Aldebrand correspond très bien au portrait que tu possèdes.
 
@@ -188,7 +188,7 @@ Pour Aldebrand, cette phrase a toujours précédé une tombe.
 
 ---
 
-## Sa réputation à Lutecia
+## Sa réputation à Lutècia
 
 Les habitants lui donnent plusieurs surnoms.
 
@@ -200,13 +200,13 @@ Les vétérans disent parfois :
 
 **« Le Renard d'Argent »**
 
-Mais certains commerçants et nobles de Lutecia utilisent un surnom plus inquiétant :
+Mais certains commerçants et nobles de Lutècia utilisent un surnom plus inquiétant :
 
 **« Le Patriarche »**
 
 Personne ne sait exactement comment il a acquis cette réputation.
 
-Certains prétendent qu'Aldebrand connaît les familles marchandes de Lutecia depuis plusieurs générations. D'autres affirment qu'il possède des dossiers sur presque tous les aventuriers importants de la cité.
+Certains prétendent qu'Aldebrand connaît les familles marchandes de Lutècia depuis plusieurs générations. D'autres affirment qu'il possède des dossiers sur presque tous les aventuriers importants de la cité.
 
 La vérité est probablement moins spectaculaire :
 

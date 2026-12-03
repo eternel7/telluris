@@ -1,6 +1,6 @@
 # Décrire l’histoire de Cordoue
 
-Cordoue, capitale d'Al-Andalus, est la plus grande métropole de l'Occident latin, et la première par le savoir : près de cinq cent mille habitants, quand Lutecia ou Londres n'en comptent que quelques dizaines de milliers. C'est un phare du savoir et une mégapole-bastion, à la fois sacrée et arcanique, au cœur du réseau des portails.
+Cordoue, capitale d'Al-Andalus, est la plus grande métropole de l'Occident latin, et la première par le savoir : près de cinq cent mille habitants, quand Lutècia ou Londres n'en comptent que quelques dizaines de milliers. C'est un phare du savoir et une mégapole-bastion, à la fois sacrée et arcanique, au cœur du réseau des portails.
 
 ## De Corduba à Al-Andalus
 
@@ -45,7 +45,7 @@ Fait référence à des personnages mythiques de l'histoire terrestre et n'inven
 Ne compare pas l'histoire de la Terre à celle de Telluris. Décrit celle de Telluris où depuis les origines, les flux magiques baignent le monde et les monstres rôdent.
 Ne fait pas référence au christianisme ni a des dates de la Terre ni à l'électricité. 
 
-Sous le califat omeyyade, Cordoue est la plus grande métropole d'Occident, comptant près de 500 000 habitants alors que Lutecia ou Londres n'en regroupent que quelques dizaines de milliers.
+Sous le califat omeyyade, Cordoue est la plus grande métropole d'Occident, comptant près de 500 000 habitants alors que Lutècia ou Londres n'en regroupent que quelques dizaines de milliers.
 
 Phare intellectuel et scientifique
 Savoir et philosophie : Sa grande bibliothèque rassemble plus de 400 000 volumes. Des figures majeures y ont marqué la pensée universelle : Averroès (Ibn Rushd), commentateur d'Aristote ayant influencé la philosophie, et Maïmonide, grand philosophe et médecin juif.
@@ -225,7 +225,7 @@ Sous la dynastie omeyyade, Cordoue devint la capitale incontestée de cet ensemb
 
 Sa population approcha alors les **cinq cent mille habitants**.
 
-Lutecia et Londres, malgré leur importance, ne regroupaient chacune que quelques dizaines de milliers d'âmes.
+Lutècia et Londres, malgré leur importance, ne regroupaient chacune que quelques dizaines de milliers d'âmes.
 
 Cette différence n'était pas seulement une question de richesse.
 

@@ -18,7 +18,7 @@ Le Relais est un monastère-relais fortifié sur la route du nord, bâti autour 
 
 ?{**Denis** était un paladin de la Butte, à l'Âge des Remparts, avant les portails. Une bête le décapita sur la Butte ; il marcha vers le nord, sa tête entre les mains, et la bête le suivit sans jamais le rattraper. Là où il tomba, elle s'arrêta. On bâtit une auberge-relais sur sa tombe, et la grande route abandonna le vieux chemin, parce qu'il faisait un coude que personne ne savait expliquer.}?
 
-?{**Marcel** était un vieil homme au bâton, ni évêque ni prêtre, qui fit sortir un serpent de Lutecia et le perdit de vue. Dans les faubourgs, on dit encore « emmené par Marcel » de ce qui a disparu sans qu'on sache où.}?
+?{**Marcel** était un vieil homme au bâton, ni évêque ni prêtre, qui fit sortir un serpent de Lutècia et le perdit de vue. Dans les faubourgs, on dit encore « emmené par Marcel » de ce qui a disparu sans qu'on sache où.}?
 
 Selon le premier récit, la bête s'est arrêtée derrière Denis ; selon le second, Marcel l'y a conduite bien plus tard. Ce n'est peut-être pas la même bête. Ce n'est jamais tranché.
 

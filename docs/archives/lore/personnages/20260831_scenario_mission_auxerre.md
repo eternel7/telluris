@@ -1,6 +1,6 @@
 # Scénario mission Auxerre
 
-« Les bûcherons disparus » est la dernière mission de l'aventurier à Auxerre, celle qui le mène à Lutecia.
+« Les bûcherons disparus » est la dernière mission de l'aventurier à Auxerre, celle qui le mène à Lutècia.
 
 ## La mission
 
@@ -10,9 +10,9 @@ On les retrouve vivants, cachés dans une **grotte** dont l'entrée est trop ét
 
 ?{Partie seule pour arriver plus vite, elle s'était perdue en forêt et était tombée sur le chantier des bûcherons, qui lui avaient proposé de l'accompagner jusqu'à la route ; c'est là qu'ils avaient croisé les loups. Elle travaille sur les propriétés des cristaux dans la structure des bâtiments, et ceux d'Auxerre, d'une grande pureté, l'intéressent plus que tous ceux qu'elle a étudiés : son carnet est plein de plans de bâtiments bâtis autour d'un cristal.}?
 
-## Le départ pour Lutecia
+## Le départ pour Lutècia
 
-La mission s'achève sur le **voyage vers Lutecia**, sous escorte paladine, avec la **dernière livraison de cristaux** de mana et Aélis. La paladine **Dame Éléonore de Rochefort**, une elfe qui commande les convois de cristaux d'Auxerre, mène l'escorte avec son second, **Frère Martin de Clairvaux**, un hobbit. À Lutecia, Dame Éléonore attend ensuite ses ordres sur le parvis de Notre-Dame, et l'Institut des Architectes réclame Aélis dès le premier soir.
+La mission s'achève sur le **voyage vers Lutècia**, sous escorte paladine, avec la **dernière livraison de cristaux** de mana et Aélis. La paladine **Dame Éléonore de Rochefort**, une elfe qui commande les convois de cristaux d'Auxerre, mène l'escorte avec son second, **Frère Martin de Clairvaux**, un hobbit. À Lutècia, Dame Éléonore attend ensuite ses ordres sur le parvis de Notre-Dame, et l'Institut des Architectes réclame Aélis dès le premier soir.
 
 Les trois bûcherons sont **Armand Renaud**, un humain, **Étienne Morel**, un nain, et **Matthieu Perrin**, un ogre.
 
@@ -26,14 +26,14 @@ Les trois bûcherons sont **Armand Renaud**, un humain, **Étienne Morel**, un n
 
 ## ✍️ Auteur — 31/08/2026
 
-Rédige le scénario et les différents dialogues entre les personnages de  la mission pour retrouver les bûcherons à Auxerre. C'est la mission qui fini par le voyage vers Lutecia avec une escorte paladin pour y amené la dernière livraison de cristal de mana et la jeune architecte humaine Aélis de Montfaucon retrouvée avec les bûcherons. Décrit le scenario de la mission et nomme les personnages impliqués. Gautier de Valcroix, le maitre de la guilde d'aventurier d'Auxerre (humain mâle) demande la réalisation de cette mission au personnage. Borin Barbe-de-Jais, réceptionniste de la guilde (nain mâle), informe le personnage que le maitre de la guilde le cherche pour une mission importante.  
+Rédige le scénario et les différents dialogues entre les personnages de  la mission pour retrouver les bûcherons à Auxerre. C'est la mission qui fini par le voyage vers Lutècia avec une escorte paladin pour y amené la dernière livraison de cristal de mana et la jeune architecte humaine Aélis de Montfaucon retrouvée avec les bûcherons. Décrit le scenario de la mission et nomme les personnages impliqués. Gautier de Valcroix, le maitre de la guilde d'aventurier d'Auxerre (humain mâle) demande la réalisation de cette mission au personnage. Borin Barbe-de-Jais, réceptionniste de la guilde (nain mâle), informe le personnage que le maitre de la guilde le cherche pour une mission importante.  
 La jeune architecte tentait de rejoindre Auxerre pour étudier les cristaux de mana et on la retrouve cacher dans une grotte avec les trois bucherons. L'entrée de la grotte est bloqué par trois Loups Géant qui n'arrivent pas à se fauffiler dans l'entrée et rôdent à faible distance.
 
 ---
 
 ## 🤖 ChatGPT — 31/08/2026
 
-Voici une version structurée comme une **quête complète de RPG**, avec les étapes, les objectifs, les personnages et les dialogues. J’ai conservé le rôle central d’Auxerre comme point de départ et préparé la conclusion qui ouvre naturellement sur le voyage vers Lutecia.
+Voici une version structurée comme une **quête complète de RPG**, avec les étapes, les objectifs, les personnages et les dialogues. J’ai conservé le rôle central d’Auxerre comme point de départ et préparé la conclusion qui ouvre naturellement sur le voyage vers Lutècia.
 
 # Mission — Les bûcherons disparus
 
@@ -44,7 +44,7 @@ Mission de recherche, exploration et escorte
 **Auxerre — Guilde des aventuriers, « Le Bastion de l’Yonne »**
 
 ### Destination
-Une zone forestière située au nord-ouest d’Auxerre, sur l'ancienne route menant vers Lutecia.
+Une zone forestière située au nord-ouest d’Auxerre, sur l'ancienne route menant vers Lutècia.
 
 ### Personnages principaux
 
@@ -482,13 +482,13 @@ Gautier ouvre un registre.
 
 **Gautier :**
 
-> « Auxerre doit encore envoyer une dernière livraison de cristaux de mana à Lutecia. »
+> « Auxerre doit encore envoyer une dernière livraison de cristaux de mana à Lutècia. »
 
 Aélis relève immédiatement la tête.
 
 **Aélis :**
 
-> « Lutecia ? »
+> « Lutècia ? »
 
 **Gautier :**
 
@@ -508,7 +508,7 @@ Il referme le registre.
 
 **Gautier :**
 
-> « Les cristaux sont trop précieux pour être laissés sans protection. Et nous avons maintenant une personne supplémentaire qui doit se rendre à Lutecia. »
+> « Les cristaux sont trop précieux pour être laissés sans protection. Et nous avons maintenant une personne supplémentaire qui doit se rendre à Lutècia. »
 
 Aélis intervient.
 
@@ -522,7 +522,7 @@ Aélis intervient.
 
 Il regarde le personnage.
 
-> « Tu accompagneras la livraison jusqu'à Lutecia. »
+> « Tu accompagneras la livraison jusqu'à Lutècia. »
 
 **Personnage :**
 
@@ -546,7 +546,7 @@ Deux paladins entrent, suivis d'un troisième homme portant les couleurs de leur
 
 Il désigne les hommes.
 
-> « Leur mission sera de protéger les cristaux et Mademoiselle de Montfaucon jusqu'à Lutecia. »
+> « Leur mission sera de protéger les cristaux et Mademoiselle de Montfaucon jusqu'à Lutècia. »
 
 Puis il revient vers le personnage.
 
@@ -560,7 +560,7 @@ Aélis sourit légèrement.
 
 **Gautier :**
 
-> « Ou au pire. Cela dépendra de ce que nous trouverons sur la route de Lutecia. »
+> « Ou au pire. Cela dépendra de ce que nous trouverons sur la route de Lutècia. »
 
 ---
 
@@ -584,7 +584,7 @@ Elle tient toujours son carnet contre elle.
 
 Elle regarde en direction des portes de la cité.
 
-> « Et ensuite Lutecia. »
+> « Et ensuite Lutècia. »
 
 Un paladin passe derrière eux et vérifie les sangles de son équipement.
 
@@ -610,18 +610,18 @@ Puis elle ajoute, avec un léger sourire :
 
 ### Nouvelle mission
 
-**La dernière livraison vers Lutecia**
+**La dernière livraison vers Lutècia**
 
-> Accompagner la dernière livraison de cristaux de mana d'Auxerre jusqu'à Lutecia sous la protection d'une escorte de paladins.
+> Accompagner la dernière livraison de cristaux de mana d'Auxerre jusqu'à Lutècia sous la protection d'une escorte de paladins.
 
 **Objectifs :**
 1. Rejoindre le convoi.
 2. Protéger les cristaux de mana.
 3. Accompagner Aélis de Montfaucon.
-4. Voyager jusqu'à Lutecia.
+4. Voyager jusqu'à Lutècia.
 5. Remettre la livraison à son destinataire.
 6. Permettre à Aélis de commencer ses recherches sur les cristaux de mana.
 
-Cette mission permet ainsi de faire de la quête des **bûcherons disparus** un véritable **pont narratif entre l'arc d'Auxerre et l'arc de Lutecia**, tout en introduisant Aélis comme personnage récurrent et en donnant une raison concrète au groupe de prendre la route vers la cité.
+Cette mission permet ainsi de faire de la quête des **bûcherons disparus** un véritable **pont narratif entre l'arc d'Auxerre et l'arc de Lutècia**, tout en introduisant Aélis comme personnage récurrent et en donnant une raison concrète au groupe de prendre la route vers la cité.
 
 ---

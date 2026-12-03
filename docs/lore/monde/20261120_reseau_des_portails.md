@@ -14,12 +14,12 @@ Que tel portail ait traversé la Vague sans devenir un donjon, c'est un fait. Po
 
 - 🌀 **l'œuvre d'un frère** : leur magie était plus intense, ou leur maîtrise plus innée, et leurs portes n'ont pas bougé ;
 - 🕯 **l'entretien continu** : la nuit de la Vague, des Architectes et des Templiers étaient au seuil, des cristaux jaunes sous la main ; les portes délaissées ont viré ;
-- 🪨 **le mana faible du lieu** : comme à Lutecia, un sol pauvre en mana (craie, tourbe, polders, marais) a amorti le choc ;
+- 🪨 **le mana faible du lieu** : comme à Lutècia, un sol pauvre en mana (craie, tourbe, polders, marais) a amorti le choc ;
 - 📜 **des concepteurs anciens** : les premiers héritiers, élèves directs d'un frère, étaient encore proches du savoir originel ; plus un portail est récent, plus le savoir qui l'a bâti était dégradé.
 
 ## Les artères des frères
 
-**Notre-Dame**, à Lutecia, et les **cinq portes de la Chapelle Palatine** d'Aix-la-Chapelle (Sydney, Tokyo, Teotihuacan, Pichao, Abou Simbel) sont l'œuvre des frères, et ont tenu grâce à elle ; le mana faible de Lutecia a fait le reste. ?{Certains Architectes pensent que Notre-Dame a pris à la Vague ce que les autres ont perdu, et que sa faculté de court-circuit en est née.}?
+**Notre-Dame**, à Lutècia, et les **cinq portes de la Chapelle Palatine** d'Aix-la-Chapelle (Sydney, Tokyo, Teotihuacan, Pichao, Abou Simbel) sont l'œuvre des frères, et ont tenu grâce à elle ; le mana faible de Lutècia a fait le reste. ?{Certains Architectes pensent que Notre-Dame a pris à la Vague ce que les autres ont perdu, et que sa faculté de court-circuit en est née.}?
 
 Entre **Sydney et Melbourne** s'ouvre le **premier portail des frères**. ?{Leur propre terre raconte qu'ils l'ont ouvert entre deux camps de leur peuple, avant de partir vers le reste du monde : un cercle de pierres sur la colline qui domine la baie de Melbourne.}? À Sydney, la porte s'ouvre au **Sanctuaire de Baiame**, comme celle d'Aix ; le temple blanc élevé à la gloire des frères reste un mémorial, dont nul ne sait s'il garde un portail. ?{À Melbourne, on dit que Bunjil, l'aigle qui façonna le pays, avait préparé la porte.}?
 
@@ -27,7 +27,7 @@ Entre **Sydney et Melbourne** s'ouvre le **premier portail des frères**. ?{Leur
 
 ## Le Nord
 
-**Reykjavik et Akureyri** sont reliées par la forteresse-portail des Templiers, active mais altérée. Elle n'a jamais été dégarnie, ce qui a sauvé le lien ; mais l'Islande est l'inverse de Lutecia, une terre au mana violent, et le portail a viré en partie. On le cite pour montrer que l'entretien seul ne suffit pas.
+**Reykjavik et Akureyri** sont reliées par la forteresse-portail des Templiers, active mais altérée. Elle n'a jamais été dégarnie, ce qui a sauvé le lien ; mais l'Islande est l'inverse de Lutècia, une terre au mana violent, et le portail a viré en partie. On le cite pour montrer que l'entretien seul ne suffit pas.
 
 La **Hallgrímskirkja** de Reykjavik mène à **Nidaros**, la cité des fjords d'où partirent les colons de l'Islande. ?{Le portail leur garde un chemin vers le continent sans la mer des serpents ; à Reykjavik, on murmure que le dragon empereur a soufflé sur le seuil la nuit de la Vague.}?
 
@@ -39,7 +39,7 @@ La **Hallgrímskirkja** de Reykjavik mène à **Nidaros**, la cité des fjords d
 
 Venise a trois portes : **Saint-Marc**, la diplomatique, vers **Constantinople** ; les **Frari**, la marchande, vers **Alexandrie** ; **San Zanipolo**, celle des voyageurs, vers **Bruges**. ?{Les ambassades quotidiennes, les Architectes de la République et les cristaux de l'Arsenal les ont gardées vivantes.}?
 
-À Constantinople, plus de la moitié des portes du **Grand Palais** ont viré. Restent celles qui mènent à **Kiev**, **Trébizonde** et **Antioche**. ?{Ce seraient parmi les plus anciennes, celles qui ont viré étant surtout les portes récentes des Architectes impériaux. Kiev fut fondée, dit-on, par trois frères et leur sœur ; certains y voient le souvenir déformé des trois frères aborigènes, et les Architectes de Lutecia en rient.}?
+À Constantinople, plus de la moitié des portes du **Grand Palais** ont viré. Restent celles qui mènent à **Kiev**, **Trébizonde** et **Antioche**. ?{Ce seraient parmi les plus anciennes, celles qui ont viré étant surtout les portes récentes des Architectes impériaux. Kiev fut fondée, dit-on, par trois frères et leur sœur ; certains y voient le souvenir déformé des trois frères aborigènes, et les Architectes de Lutècia en rient.}?
 
 À Gênes, **San Lorenzo**, la porte qui n'appartient à aucune famille, mène à **Caffa**, sur la mer Noire, où chacune des quatre familles tient sa loge. Une porte des **Fieschi** mène à **Lyon**, qu'Orléans rejoint aussi par le port du Châtelet. ?{La Banque de Saint-Georges avait ses réserves de cristaux dans la crypte de San Lorenzo la nuit de la Vague.}?
 

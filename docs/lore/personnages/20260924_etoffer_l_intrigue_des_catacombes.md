@@ -1,6 +1,6 @@
 # Étoffer l'intrigue des catacombes
 
-Sous Lutecia, les catacombes sont un donjon où l'on chasse les goules et les squelettes. Ce n'est pas là que s'ouvre la question de l'origine des monstres : leur monde est ainsi depuis longtemps.
+Sous Lutècia, les catacombes sont un donjon où l'on chasse les goules et les squelettes. Ce n'est pas là que s'ouvre la question de l'origine des monstres : leur monde est ainsi depuis longtemps.
 
 ## La France d'abord, le monde ensuite
 

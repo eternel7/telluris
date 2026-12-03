@@ -212,18 +212,18 @@ Les joueurs prennent des responsabilités dans ces institutions. Une Guilde de j
 
 Un dirigeant oriente les ressources, les décisions et les institutions, mais il **n'obtient aucun avantage de combat** : ni invincibilité, ni équipement inaccessible aux autres.
 
-## 11. La boucle, et un exemple à Lutecia
+## 11. La boucle, et un exemple à Lutècia
 
 Le système tourne en boucle : les **relations** ouvrent les **réseaux et les institutions** ; ceux-ci permettent de peser sur les **décisions** ; les décisions **transforment le monde**, ce qui modifie à son tour les relations et crée de nouvelles occasions de jeu.
 
-Une ascension possible à Lutecia, ni obligatoire ni linéaire :
+Une ascension possible à Lutècia, ni obligatoire ni linéaire :
 
 1. **Le héros local** : missions importantes, habitants sauvés, réputation auprès de la Guilde. Un officier Templier commence à s'intéresser à lui.
 2. **Le personnage connu** : il rencontre le maître de Guilde, un marchand, le commandant Templier et un représentant du souverain, qui lui proposent chacun des missions différentes.
 3. **Le personnage incontournable** : il découvre qu'une compagnie marchande exploite un portail illégalement. Il peut dénoncer l'affaire, y participer, ou négocier un accord entre les parties.
-4. **L'intermédiaire** : les factions sollicitent son intervention, il siège à certaines réunions et prend part aux décisions sur les portails de Lutecia.
+4. **L'intermédiaire** : les factions sollicitent son intervention, il siège à certaines réunions et prend part aux décisions sur les portails de Lutècia.
 5. **Le personnage influent** : relations, richesse, alliés et reconnaissance suffisent pour briguer une fonction (conseiller, représentant de Guilde, responsable d'une institution).
-6. **Le détenteur du pouvoir** : il prend la tête d'une institution et siège pour elle au conseil des institutions qui gouverne Lutecia, sous la présidence du prévôt.
+6. **Le détenteur du pouvoir** : il prend la tête d'une institution et siège pour elle au conseil des institutions qui gouverne Lutècia, sous la présidence du prévôt.
 
 Un autre joueur peut atteindre le même poids en finançant des expéditions, en tenant le commerce des cristaux ou en dirigeant une organisation clandestine.
 
@@ -237,7 +237,7 @@ Arbitrées le 01/12/2026 par quatre questionnaires.
 | **Jusqu'où monte un joueur dans une Cité-État décrite ?** | Jusqu'à la tête d'une **institution** (conseiller, maître de Guilde, administrateur d'un portail…), **jamais jusqu'à celle de la cité** : le dirigeant reste un PNJ. Un joueur ne dirige que ce qui est à lui : une implantation, une Guilde de joueurs. |
 | **Coup de force intérieur ?** | **Exclu.** On renverse un détenteur de fonction par la **destitution légale** : procédures, scandale, perte de ses soutiens. |
 | **Comment avancent les PNJ ?** | Par une **horloge politique par cité**, rattrapée paresseusement au passage d'un joueur (comme l'implantation) : un agenda de décisions qui mûrissent avec le temps. |
-| **Régime de Lutecia** (premier terrain politique) | Un **conseil des institutions** : la Guilde, les Architectes, les Templiers, les Paladins, les marchands, et un **prévôt** sacré à Rhemi qui le préside. |
+| **Régime de Lutècia** (premier terrain politique) | Un **conseil des institutions** : la Guilde, les Architectes, les Templiers, les Paladins, les marchands, et un **prévôt** sacré à Rhemi qui le préside. |
 | **Raccords avec l'existant** | **Relations de lieu** → Commerce et cercle local ; **rang de Guilde** → milieu Guilde et Légitimité ; **🔎 renseignement** (informateurs, notes) → Information ; **propriétés, ateliers, implantation** (associés, soutiens) → Richesse et Réseau ; **compagnie, compagnons, compagnons-joueurs** → Force. |
 
 Ces règles sont reportées dans [Les règles du jeu et de la technique](20261202_regles_du_jeu.md).
@@ -251,7 +251,7 @@ Des valeurs de départ, en temps réel (le jeu n'a qu'une horloge). Le cahier de
 | Grandeur | Valeur |
 |---|---|
 | Validité d'une décision collective | **30 jours** |
-| Contre-décision avant le terme | **Majorité du conseil** : plus de la moitié des sièges ; à Lutecia, 3 institutions sur 5, et le prévôt départage. Les sièges tenus par des PNJ votent selon leurs intérêts. |
+| Contre-décision avant le terme | **Majorité du conseil** : plus de la moitié des sièges ; à Lutècia, 3 institutions sur 5, et le prévôt départage. Les sièges tenus par des PNJ votent selon leurs intérêts. |
 | Mandat d'un joueur à la tête d'une institution | **60 jours, renouvelable une fois** : 120 jours d'affilée au plus |
 | Horloge politique d'une cité | **Une décision de PNJ par semaine**, rattrapée au passage d'un joueur, avec un plafond de **4 décisions** (un mois) pour une cité longtemps sans visiteur : au-delà, le temps écoulé ne mûrit plus rien |
 

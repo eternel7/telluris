@@ -1,6 +1,6 @@
-# Les épreuves des rangs B et A de Lutecia
+# Les épreuves des rangs B et A de Lutècia
 
-Pour passer du rang C au rang B, puis du rang B au rang A, l'aventurier de Lutecia doit faire ses preuves auprès de **Maëlys de Valombre**, la maîtresse de la Guilde. Elle ne propose pas une épreuve, mais **plusieurs** à chaque montée, et l'aventurier choisit ; il n'en tient qu'une à la fois. Les chasses mènent sur la carte de France, jamais dans Lutecia, et l'on en rapporte la tête d'une bête croisée en chemin.
+Pour passer du rang C au rang B, puis du rang B au rang A, l'aventurier de Lutècia doit faire ses preuves auprès de **Maëlys de Valombre**, la maîtresse de la Guilde. Elle ne propose pas une épreuve, mais **plusieurs** à chaque montée, et l'aventurier choisit ; il n'en tient qu'une à la fois. Les chasses mènent sur la carte de France, jamais dans Lutècia, et l'on en rapporte la tête d'une bête croisée en chemin.
 
 ## Vers le rang B
 
@@ -17,7 +17,7 @@ Pour passer du rang C au rang B, puis du rang B au rang A, l'aventurier de Lutec
 - **L'Ampoule du Sacre.** Il faut escorter le gardien de l'Ampoule et deux paladins de Rhemi jusqu'à la Chapelle Palatine d'Aix. ?{Aix, où plus de trente rois ont été couronnés, a demandé l'Ampoule pour un couronnement ; à l'ouverture du coffret, les cinq portes de la Chapelle ont brillé ensemble. L'huile a-t-elle reconnu les portes, ou les portes l'huile ?}?
 - **La délégation palatine.** La Cour des Arches envoie un maître Architecte et son élève à l'Hôtel de Ville d'Aix, pour comprendre comment tiennent les portes de Charlemagne. ?{« Bien faites », dit le maître. « Tenues de l'autre côté aussi », note l'élève ; le maître barre la phrase, et la Cour la recopie.}?
 
-?{Les protégés portent des noms : Hugues Vaucelle, l'Architecte de la Porte de Mars ; Gervais de Sillery, le gardien de l'Ampoule, avec les paladins Aude de Cormicy et Baudouin de Verzy ; Anselme Gerbier et Clémence d'Orval, les Architectes de la délégation. La Chapelle Palatine serait tenue par une Templière, et l'Enclos du Temple serait la maison des Templiers de Lutecia, gardiens des catacombes et de l'extraction des cristaux jaunes.}?
+?{Les protégés portent des noms : Hugues Vaucelle, l'Architecte de la Porte de Mars ; Gervais de Sillery, le gardien de l'Ampoule, avec les paladins Aude de Cormicy et Baudouin de Verzy ; Anselme Gerbier et Clémence d'Orval, les Architectes de la délégation. La Chapelle Palatine serait tenue par une Templière, et l'Enclos du Temple serait la maison des Templiers de Lutècia, gardiens des catacombes et de l'extraction des cristaux jaunes.}?
 
 ## 🗂 Échanges de travail
 

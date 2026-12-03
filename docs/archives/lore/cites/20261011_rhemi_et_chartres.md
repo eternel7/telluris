@@ -24,7 +24,7 @@ Le puits est un **portail horizontal** : on y entre en descendant. À la Vague, 
 
 Après Charlemagne naît l'**école de Chartres**, avec sa devise : *des nains juchés sur des épaules de géants*. Telluris la prend au pied de la lettre : des nains sur des épaules d'ogres. L'école forme des lettrés, pas des magiciens.
 
-Aujourd'hui, le **bleu de Chartres** colore encore ses vitraux, un verre teinté de poudre de cristal dont le secret s'est perdu. Les **deux flèches** servent de vigies. La **Beauce** nourrit Lutecia par la porte de Lutecia, en convois de grain escortés. Des pèlerins de toutes croyances parcourent le labyrinthe, et les tanneurs travaillent dans la Basse-Ville, au bord de l'Eure.
+Aujourd'hui, le **bleu de Chartres** colore encore ses vitraux, un verre teinté de poudre de cristal dont le secret s'est perdu. Les **deux flèches** servent de vigies. La **Beauce** nourrit Lutècia par la porte de Lutècia, en convois de grain escortés. Des pèlerins de toutes croyances parcourent le labyrinthe, et les tanneurs travaillent dans la Basse-Ville, au bord de l'Eure.
 
 ## 🗂 Échanges de travail
 
@@ -83,8 +83,8 @@ Pistes de quêtes : escorter l'Ampoule ; enquêter sur la Porte de Mars.
 | Âge des Portails | **Dédale**, ou l'un de ses disciples, trace le **labyrinthe** autour du puits : une tentative de portail par le chemin plutôt que par la bolas. Les Architectes y voient une figure d'école ; des pèlerins disent être arrivés « ailleurs ». | le labyrinthe de la nef |
 | Âge des Donjons | **Le puits est un portail horizontal** : on y entre en descendant. À la Vague, il change de couleur et ouvre sur un labyrinthe habité par un **Minotaure**. Les premiers qui y descendent, **les Forts**, n'en reviennent pas. Les Templiers s'installent dans la crypte, et la cathédrale devient leur temple. | la plaque du Minotaure au centre du labyrinthe ; le puits des Saints-Forts |
 | Âge des Donjons — **avènement** | Après Charlemagne naît l'**école de Chartres**. Sa devise : « **des nains juchés sur des épaules de géants** », que Telluris prend à la lettre, avec des nains sur des épaules d'ogres. Elle forme des **lettrés**, pas des magiciens. | l'école de Chartres, Bernard de Chartres |
-| Ère actuelle | Le **bleu de Chartres** est un verre teinté de poudre de cristal dont le secret s'est perdu. Les **deux flèches** servent de vigies. La **Beauce** nourrit Lutecia par la Porte de Lutecia, en convois de grain escortés. Les pèlerins de toutes croyances parcourent le labyrinthe. Les tanneurs travaillent dans la Basse-Ville, au bord de l'Eure. | le bleu de Chartres, les deux clochers, la Beauce, le pèlerinage depuis Paris |
+| Ère actuelle | Le **bleu de Chartres** est un verre teinté de poudre de cristal dont le secret s'est perdu. Les **deux flèches** servent de vigies. La **Beauce** nourrit Lutècia par la Porte de Lutècia, en convois de grain escortés. Les pèlerins de toutes croyances parcourent le labyrinthe. Les tanneurs travaillent dans la Basse-Ville, au bord de l'Eure. | le bleu de Chartres, les deux clochers, la Beauce, le pèlerinage depuis Paris |
 
-Pistes de quêtes : transporter du grain vers Lutecia ; accompagner des pèlerins ; retrouver le secret du bleu.
+Pistes de quêtes : transporter du grain vers Lutècia ; accompagner des pèlerins ; retrouver le secret du bleu.
 
 **Écartés volontairement** : le Voile de la Vierge, et le baptême de Clovis comme tel (seule l'onction du Sacre est gardée), qui renvoient au christianisme ; **Thésée** (§ 1.3).

@@ -1,12 +1,12 @@
-# La Cour des Arches — Institut des Architectes de Lutecia
+# La Cour des Arches — Institut des Architectes de Lutècia
 
-L'**Institut des Architectes de Lutecia** occupe l'ancien ensemble des Invalides, près de la Seine. On dit simplement **la Cour des Arches** : c'est le nom de sa grande cour intérieure, et par extension celui de tout l'ensemble. « Retrouve-moi à la Cour des Arches », disent les Architectes.
+L'**Institut des Architectes de Lutècia** occupe l'ancien ensemble des Invalides, près de la Seine. On dit simplement **la Cour des Arches** : c'est le nom de sa grande cour intérieure, et par extension celui de tout l'ensemble. « Retrouve-moi à la Cour des Arches », disent les Architectes.
 
 L'Institut n'est ni une caserne ni un temple. C'est une institution savante, et son poids politique vient du savoir qu'elle garde : elle enseigne, préserve et partage la connaissance des portails, accueille les Architectes itinérants, met en relation maîtres et apprentis et centralise ce que l'on rapporte des donjons. Elle complète les grandes institutions du monde : les Paladins tiennent les routes, les Templiers gardent les portes, les Architectes entretiennent les passages, et la Guilde des Aventuriers profite de tout cela.
 
 ## Les quatre parties
 
-- **L'Esplanade des Architectes**, qui précède le bâtiment, reçoit les délégations des autres Cités-États, les convois de matériaux et les rassemblements officiels ; sa perspective vers la Seine en fait l'une des grandes entrées de Lutecia.
+- **L'Esplanade des Architectes**, qui précède le bâtiment, reçoit les délégations des autres Cités-États, les convois de matériaux et les rassemblements officiels ; sa perspective vers la Seine en fait l'une des grandes entrées de Lutècia.
 - **La Cour des Arches** est le cœur de l'Institut. Les Architectes y présentent leurs travaux, y débattent des anomalies des portails et y forment leurs apprentis, entre tables de travail et instruments de mesure.
 - **Les Archives des Seuils** conservent relevés, plans anciens, descriptions de donjons et traités. Bien des documents sont incomplets, et il faut comparer plusieurs copies pour retrouver une méthode oubliée. Elles ne s'ouvrent à l'aventurier qu'après Jumièges.
 - **Les Ateliers de Convergence** servent à étudier les cristaux de mana, à fabriquer les instruments et à mener des expériences sur des portails réduits ; on n'expérimente sur un portail actif que sous des règles strictes.

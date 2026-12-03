@@ -35,7 +35,7 @@ Avant Gilgamesh, presque personne ne bâtit de murailles. Seules **Mu** et **Atl
 Les « cités » de ce temps, que les récits tardifs nomment ainsi, ne sont guère que des bourgs. **Eridu**, Jérusalem, Babylone, Chartres existent déjà, mais elles sont fragiles et n'ont rien de grand. Elles tiennent pour trois raisons.
 
 - **Les refuges naturels.** Marais, îles, falaises, bras d'eau : la bête les franchit mal. Eridu s'élève sur les roseaux des marais de l'Abzu.
-- **Le mana faible.** Sur certaines terres pauvres en mana, comme la craie de Rhemi ou le sol de Lutecia, les monstres se font rares.
+- **Le mana faible.** Sur certaines terres pauvres en mana, comme la craie de Rhemi ou le sol de Lutècia, les monstres se font rares.
 - **Les lieux consacrés.** Des sages tiennent un sanctuaire par leur magie. Quand ils meurent, la protection meurt avec eux. L'arbitrage des sages carnutes à Chartres en garde un écho.
 
 Savoir lire le mana et les allées de la bête pour choisir un site sûr était tout un art. Les remparts l'ont rendu inutile, et il s'est perdu. Aucun bourg ne fait la guerre à un autre : les monstres rendent toute campagne impossible.
@@ -70,7 +70,7 @@ Tout autre récit d'un désastre de cette ampleur peut s'y joindre.
 
 Leur nature reste inconnue. On parle d'inondations, de séismes, d'éruptions, de dérèglements du climat ; de phénomènes magiques ; de catastrophes que des peuples auraient provoquées eux-mêmes. Certains Architectes affirment que le Déluge fut déjà une vague de mana, dont la Grande Vague ne serait que la seconde ; d'autres le nient. Babylone, de son côté, confond le Déluge et la Vague.
 
-Mu n'a sombré dans aucun de ces déluges : elle ne s'enfoncera qu'à la Vague. **Atlantis** les traverse aussi. L'« Atlantide engloutie » dont parlent les ports n'est qu'un mélange de son histoire et de celle de Mu. Lutecia en rit, et les marins aussi.
+Mu n'a sombré dans aucun de ces déluges : elle ne s'enfoncera qu'à la Vague. **Atlantis** les traverse aussi. L'« Atlantide engloutie » dont parlent les ports n'est qu'un mélange de son histoire et de celle de Mu. Lutècia en rit, et les marins aussi.
 
 Beaucoup de peuples survivent : ils se déplacent, se regroupent et fondent ailleurs. Après les Déluges, Gilgamesh élève les remparts d'Uruk, et s'ouvre l'Âge des Remparts.
 

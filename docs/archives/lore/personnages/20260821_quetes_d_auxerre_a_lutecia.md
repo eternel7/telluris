@@ -1,4 +1,4 @@
-# Quêtes d’Auxerre à Lutecia
+# Quêtes d’Auxerre à Lutècia
 
 L'aventurier commence sa vie à **Auxerre**, une ville moyenne derrière ses remparts.
 
@@ -6,17 +6,17 @@ L'aventurier commence sa vie à **Auxerre**, une ville moyenne derrière ses rem
 
 Ses premières missions se déroulent à l'intérieur des murs : porter des marchandises d'une boutique à l'autre. Puis il ose franchir les remparts, sans jamais trop s'en éloigner. Ses premières proies sont des écureuils agressifs, puis des renards, des cerfs, des sangliers, des loups, des sangliers géants, et enfin des gobelins. Devenu le chasseur de la guilde, il aide à retrouver les enfants égarés des commerçants.
 
-Un jour, le maître de la guilde demande à le voir, et l'envoie dans le **portail du temple d'Auxerre**. Ce donjon est une **mine** de cristaux et de minéraux rares, qui se réinitialise périodiquement ; à chaque fois, il faut la nettoyer de ses araignées géantes, de ses rats géants et de ses gobelins chamanes. Le temple est le plus grand monument de la ville : les Templiers y gardent le portail, et les Paladins y entreposent les marchandises et organisent les départs groupés vers Lutecia. Auxerre n'a pas de portail transversal.
+Un jour, le maître de la guilde demande à le voir, et l'envoie dans le **portail du temple d'Auxerre**. Ce donjon est une **mine** de cristaux et de minéraux rares, qui se réinitialise périodiquement ; à chaque fois, il faut la nettoyer de ses araignées géantes, de ses rats géants et de ses gobelins chamanes. Le temple est le plus grand monument de la ville : les Templiers y gardent le portail, et les Paladins y entreposent les marchandises et organisent les départs groupés vers Lutècia. Auxerre n'a pas de portail transversal.
 
 ## La dernière quête d'Auxerre
 
-Le maître de la guilde confie alors à l'aventurier une dernière mission propre à Auxerre : retrouver des **bûcherons** partis trop loin dans les forêts denses de la région. Elle s'achève sur le départ pour Lutecia, avec une escorte paladine, la dernière livraison de cristaux et une jeune Architecte retrouvée en chemin, Aélis de Montfaucon ([le scénario](20260831_scenario_mission_auxerre.md)).
+Le maître de la guilde confie alors à l'aventurier une dernière mission propre à Auxerre : retrouver des **bûcherons** partis trop loin dans les forêts denses de la région. Elle s'achève sur le départ pour Lutècia, avec une escorte paladine, la dernière livraison de cristaux et une jeune Architecte retrouvée en chemin, Aélis de Montfaucon ([le scénario](20260831_scenario_mission_auxerre.md)).
 
-## Ce qui attend à Lutecia
+## Ce qui attend à Lutècia
 
-À Lutecia, Notre-Dame relie toutes les cités qui ont un portail transversal, mais elle ne s'ouvrira qu'au rang A. Sous la ville, les anciennes carrières abritent des êtres dangereux : des **gargouilles éveillées**, statues de calcaire animées par une magie résiduelle qui attendent immobiles le long des piliers ; des **goules** attirées par les ossuaires ; le **Matagot**, un grand chat noir aveugle qui attire mineurs et aventuriers vers les effondrements ; un **basilic de calcaire** qui pétrifie d'un regard dans les cavités où l'air se raréfie ; et les **Gardiens de la Voie**, petites créatures des roches expertes en pièges, qui défendent leurs territoires.
+À Lutècia, Notre-Dame relie toutes les cités qui ont un portail transversal, mais elle ne s'ouvrira qu'au rang A. Sous la ville, les anciennes carrières abritent des êtres dangereux : des **gargouilles éveillées**, statues de calcaire animées par une magie résiduelle qui attendent immobiles le long des piliers ; des **goules** attirées par les ossuaires ; le **Matagot**, un grand chat noir aveugle qui attire mineurs et aventuriers vers les effondrements ; un **basilic de calcaire** qui pétrifie d'un regard dans les cavités où l'air se raréfie ; et les **Gardiens de la Voie**, petites créatures des roches expertes en pièges, qui défendent leurs territoires.
 
-?{Le voyage pourrait mettre à l'épreuve la protection du convoi, et une fois à Lutecia, l'aventurier découvrirait le choc de l'échelle avant d'enchaîner les quêtes : le chasseur étranger, les portes de Notre-Dame, les carrières qui bougent, le Matagot aveugle, le regard du basilic, et enfin les Gardiens de la Voie, qui révéleraient une autre civilisation souterraine.}? La trame retenue pour Lutecia commence au rang D avec « Les rats de la crypte », dans les catacombes.
+?{Le voyage pourrait mettre à l'épreuve la protection du convoi, et une fois à Lutècia, l'aventurier découvrirait le choc de l'échelle avant d'enchaîner les quêtes : le chasseur étranger, les portes de Notre-Dame, les carrières qui bougent, le Matagot aveugle, le regard du basilic, et enfin les Gardiens de la Voie, qui révéleraient une autre civilisation souterraine.}? La trame retenue pour Lutècia commence au rang D avec « Les rats de la crypte », dans les catacombes.
 
 ## 🗂 Échanges de travail
 
@@ -28,14 +28,14 @@ Le maître de la guilde confie alors à l'aventurier une dernière mission propr
 
 ## ✍️ Auteur — 21/08/2026
 
-Un personnage a commencé sa vie d'aventuriers à Auxerre. Il a débuté par des missions à l'intérieur des murs. Des transports de marchandises entre magasins. Puis il a osé franchir les remparts sans jamais trop s'en éloigner. Ses premières proies furent des écureuils agressifs, puis des renards, des cerfs, des sangliers, des loups, des sangliers géants et des gobelins. Devenu le chasseur de la guilde, il aide à retrouver les enfants égarés des commerçants de la ville. Le maître de la guilde demanda à le voir et lui donna pour mission de pénétrer dans le portail du temple d'Auxerre. Ce donjon est une mine de cristaux et minéraux rares. De manière périodique, elle est réinitialiser. À chaque renouvellement les aventuriers pénètrent en premiers et "nettoyent" la mine. Araignées géantes, rats géants, gobelins chamaniques deviennent des nouvelles cibles. Il apprend l'existence des portails et des cristaux de mana. Auxerre n'a pas de portail transversal. Les livraisons de cristaux pour Lutecia sont réalisées par la voie terrestre sous la protection des Paladins. Le monument le plus grand d'Auxerre est leur temple. Ils stockent les marchandises et organisent les départs groupés pour Lutecia.
+Un personnage a commencé sa vie d'aventuriers à Auxerre. Il a débuté par des missions à l'intérieur des murs. Des transports de marchandises entre magasins. Puis il a osé franchir les remparts sans jamais trop s'en éloigner. Ses premières proies furent des écureuils agressifs, puis des renards, des cerfs, des sangliers, des loups, des sangliers géants et des gobelins. Devenu le chasseur de la guilde, il aide à retrouver les enfants égarés des commerçants de la ville. Le maître de la guilde demanda à le voir et lui donna pour mission de pénétrer dans le portail du temple d'Auxerre. Ce donjon est une mine de cristaux et minéraux rares. De manière périodique, elle est réinitialiser. À chaque renouvellement les aventuriers pénètrent en premiers et "nettoyent" la mine. Araignées géantes, rats géants, gobelins chamaniques deviennent des nouvelles cibles. Il apprend l'existence des portails et des cristaux de mana. Auxerre n'a pas de portail transversal. Les livraisons de cristaux pour Lutècia sont réalisées par la voie terrestre sous la protection des Paladins. Le monument le plus grand d'Auxerre est leur temple. Ils stockent les marchandises et organisent les départs groupés pour Lutècia.
 Le maître de la guilde donne une dernière quête propre à Auxerre au personnage, récupérer des bûcherons ayant pénétrés trop profondément les forêts denses proches d'Auxerre.
 
 Quelle mission amènera le personnage à quitter Auxerre pour rejoindre Paris ?
-Quelles quêtes pourra-t-il et devra-t-il accomplir à Lutecia ?
+Quelles quêtes pourra-t-il et devra-t-il accomplir à Lutècia ?
 
-Utilise les informations sur Lutecia disponible dans le projet. Lutecia accède par Notre-Dame à toutes les cités munient d'un portail transversal.
-Les sous-sol de Lutecia sont principalement d'anciennes carrières. Aujourd'hui elles hébergent des êtres dangereux :
+Utilise les informations sur Lutècia disponible dans le projet. Lutècia accède par Notre-Dame à toutes les cités munient d'un portail transversal.
+Les sous-sol de Lutècia sont principalement d'anciennes carrières. Aujourd'hui elles hébergent des êtres dangereux :
 
 Gargouilles éveillées : Anciennes statues de calcaire taillées dans ces mêmes carrières, animées par une magie résiduelle. Elles restent immobiles le long des piliers avant d'attaquer.
 
@@ -67,25 +67,25 @@ Là, il découvre la véritable menace : **un groupe de gobelins organise les cr
 
 Le personnage parvient à sauver les hommes.
 
-Mais parmi eux se trouve une personne qui change la nature de l'histoire : **un jeune apprenti architecte de Lutecia**, disparu depuis plusieurs semaines.
+Mais parmi eux se trouve une personne qui change la nature de l'histoire : **un jeune apprenti architecte de Lutècia**, disparu depuis plusieurs semaines.
 
 ### Pourquoi se trouvait-il là ?
 
-L'apprenti accompagnait une caravane de Paladins et de marchands entre Lutecia et Auxerre. Il avait remarqué, dans la région, des anomalies de mana liées à d'anciens travaux souterrains et avait quitté le convoi pour les étudier. Capturé avec les bûcherons, il a compris que les gobelins cherchaient eux aussi quelque chose.
+L'apprenti accompagnait une caravane de Paladins et de marchands entre Lutècia et Auxerre. Il avait remarqué, dans la région, des anomalies de mana liées à d'anciens travaux souterrains et avait quitté le convoi pour les étudier. Capturé avec les bûcherons, il a compris que les gobelins cherchaient eux aussi quelque chose.
 
 Sous la forêt existe **une ancienne galerie naturelle contenant des traces de minerais imprégnés de mana**.
 
 Pas un portail.
 
-Mais quelque chose d'assez important pour attirer les Architectes de Lutecia.
+Mais quelque chose d'assez important pour attirer les Architectes de Lutècia.
 
-L'apprenti possède alors une proposition pour le personnage : venir à Lutecia comme **éclaireur et chasseur associé à une mission d'exploration**.
+L'apprenti possède alors une proposition pour le personnage : venir à Lutècia comme **éclaireur et chasseur associé à une mission d'exploration**.
 
 Le maître de la guilde d'Auxerre intervient.
 
-Il considère que son chasseur a dépassé le cadre de la petite cité. Il lui donne une recommandation destinée à une guilde de Lutecia et lui confie une dernière responsabilité :
+Il considère que son chasseur a dépassé le cadre de la petite cité. Il lui donne une recommandation destinée à une guilde de Lutècia et lui confie une dernière responsabilité :
 
-> escorter les survivants jusqu'au prochain départ du convoi de cristaux vers Lutecia.
+> escorter les survivants jusqu'au prochain départ du convoi de cristaux vers Lutècia.
 
 Ainsi, le personnage quitte Auxerre **par la route**, sous la protection des Paladins.
 
@@ -93,7 +93,7 @@ C'est un départ important : il ne franchit pas encore un portail. Il découvre 
 
 ---
 
-# 2. La route vers Lutecia : sa première véritable aventure hors d'Auxerre
+# 2. La route vers Lutècia : sa première véritable aventure hors d'Auxerre
 
 Le voyage devient lui-même une série de quêtes.
 
@@ -106,7 +106,7 @@ Jusqu'alors, ses sorties restaient liées à Auxerre. Cette fois, il découvre :
 - les zones où les monstres empêchent pratiquement toute circulation ;
 - la valeur réelle des cristaux extraits du donjon d'Auxerre.
 
-Le personnage comprend surtout une chose : **Auxerre est riche parce qu'elle produit ce que Lutecia consomme**.
+Le personnage comprend surtout une chose : **Auxerre est riche parce qu'elle produit ce que Lutècia consomme**.
 
 Il peut participer à :
 
@@ -123,9 +123,9 @@ Cette dernière quête est particulièrement importante : il découvre que le ma
 
 ---
 
-# 3. Son arrivée à Lutecia : le choc de l'échelle
+# 3. Son arrivée à Lutècia : le choc de l'échelle
 
-Lutecia doit produire une impression radicalement différente d'Auxerre.
+Lutècia doit produire une impression radicalement différente d'Auxerre.
 
 Auxerre est une cité où le personnage commence à connaître :
 
@@ -135,7 +135,7 @@ Auxerre est une cité où le personnage commence à connaître :
 - les alentours ;
 - les monstres locaux.
 
-Lutecia est trop vaste pour cela.
+Lutècia est trop vaste pour cela.
 
 Il découvre une cité où convergent :
 
@@ -157,7 +157,7 @@ Mais Notre-Dame est autre chose.
 
 C'est une **porte vers le monde entier**.
 
-Lutecia accède depuis Notre-Dame à toutes les cités disposant d'un portail transversal. Pour la première fois, le personnage comprend concrètement que l'on peut entrer dans une cité et ressortir, presque immédiatement, dans une autre partie de Telluris.
+Lutècia accède depuis Notre-Dame à toutes les cités disposant d'un portail transversal. Pour la première fois, le personnage comprend concrètement que l'on peut entrer dans une cité et ressortir, presque immédiatement, dans une autre partie de Telluris.
 
 Le monde devient soudain beaucoup plus grand.
 
@@ -165,19 +165,19 @@ Et paradoxalement plus accessible.
 
 ---
 
-# 4. Les premières quêtes qu'il peut accomplir à Lutecia
+# 4. Les premières quêtes qu'il peut accomplir à Lutècia
 
-Sa progression à Lutecia devrait reprendre ses compétences d'Auxerre tout en les mettant à une échelle supérieure.
+Sa progression à Lutècia devrait reprendre ses compétences d'Auxerre tout en les mettant à une échelle supérieure.
 
 ## **Quête : Le chasseur étranger**
 
-La guilde de Lutecia ne lui accorde pas immédiatement sa confiance.
+La guilde de Lutècia ne lui accorde pas immédiatement sa confiance.
 
 Il arrive avec une recommandation d'une petite cité provinciale et une expérience principalement constituée de chasse et de sauvetage.
 
 On lui demande donc de prouver ses capacités.
 
-Il doit retrouver plusieurs personnes disparues dans les marges de Lutecia :
+Il doit retrouver plusieurs personnes disparues dans les marges de Lutècia :
 
 - un enfant ayant suivi un animal jusque dans une zone abandonnée ;
 - un apprenti disparu près d'une ancienne entrée de carrière ;
@@ -206,7 +206,7 @@ Son rôle est de :
 
 Il découvre alors que **Notre-Dame est un lieu où le danger peut venir de l'autre côté du monde**.
 
-Un problème apparu à Rome, Alexandrie, Jérusalem ou dans une autre Cité-État peut, théoriquement, atteindre Lutecia par le réseau.
+Un problème apparu à Rome, Alexandrie, Jérusalem ou dans une autre Cité-État peut, théoriquement, atteindre Lutècia par le réseau.
 
 Cette quête le met directement en contact avec les Templiers et les Architectes.
 
@@ -218,11 +218,11 @@ Il comprend mieux la différence entre les ordres :
 
 ---
 
-# 5. La grande branche de quêtes des carrières de Lutecia
+# 5. La grande branche de quêtes des carrières de Lutècia
 
 C'est probablement là que son profil de chasseur devient véritablement utile.
 
-Les sous-sols de Lutecia ne sont pas un donjon unique comme la mine d'Auxerre.
+Les sous-sols de Lutècia ne sont pas un donjon unique comme la mine d'Auxerre.
 
 Ce sont **des territoires souterrains fragmentés**, composés d'anciennes carrières, de galeries abandonnées, de catacombes et de zones oubliées.
 
@@ -234,7 +234,7 @@ Des ouvriers et prospecteurs disparaissent dans une ancienne carrière que l'on 
 
 Le personnage entre avec un petit groupe d'aventuriers.
 
-Il découvre progressivement les dangers propres aux profondeurs de Lutecia.
+Il découvre progressivement les dangers propres aux profondeurs de Lutècia.
 
 ### **Les Gargouilles éveillées**
 
@@ -251,7 +251,7 @@ C'est une excellente quête pour son instinct de chasseur.
 
 À Auxerre, il apprenait à suivre les traces.
 
-À Lutecia, il doit apprendre à **suivre l'absence de traces**.
+À Lutècia, il doit apprendre à **suivre l'absence de traces**.
 
 ---
 
@@ -328,7 +328,7 @@ Il doit :
 - combattre dans un espace où l'air lui-même devient un problème ;
 - protéger ses compagnons.
 
-C'est une quête qui peut lui donner une véritable réputation à Lutecia.
+C'est une quête qui peut lui donner une véritable réputation à Lutècia.
 
 ---
 
@@ -367,7 +367,7 @@ C'est une évolution importante.
 
 À Auxerre, il résolvait les problèmes par la chasse.
 
-À Lutecia, il commence à comprendre que **toute créature hostile ne doit pas nécessairement être exterminée**.
+À Lutècia, il commence à comprendre que **toute créature hostile ne doit pas nécessairement être exterminée**.
 
 Il peut découvrir que les Gardiens extraient eux-mêmes certains minéraux et connaissent des galeries inconnues des humains.
 
@@ -392,15 +392,15 @@ La dernière quête d'Auxerre.
 Elle lui permet de quitter la cité avec une véritable raison narrative.
 
 ### 2. **Le Convoi de Mana**
-Voyage terrestre vers Lutecia sous protection paladine.
+Voyage terrestre vers Lutècia sous protection paladine.
 
 Il découvre l'importance stratégique des cristaux.
 
 ### 3. **La Recommandation d'Auxerre**
-Il doit se présenter à la guilde de Lutecia et prouver sa valeur.
+Il doit se présenter à la guilde de Lutècia et prouver sa valeur.
 
 ### 4. **Les Portes de Notre-Dame**
-Il découvre le réseau des portails transversaux et comprend que Lutecia est un carrefour mondial.
+Il découvre le réseau des portails transversaux et comprend que Lutècia est un carrefour mondial.
 
 ### 5. **Les Carrières qui bougent**
 Première expédition souterraine.
@@ -416,23 +416,23 @@ La quête finale des carrières, qui force le personnage à choisir comment trai
 
 ---
 
-# 8. Ce que Lutecia apporte à sa progression
+# 8. Ce que Lutècia apporte à sa progression
 
 Auxerre lui apprend à devenir **aventurier**.
 
-Lutecia lui apprend à devenir **quelqu'un d'important dans le monde des aventuriers**.
+Lutècia lui apprend à devenir **quelqu'un d'important dans le monde des aventuriers**.
 
 Sa progression peut suivre cette logique :
 
-> **Messager → Chasseur local → Sauveur → Aventurier de donjon → Escorte de convoi → Éclaireur de métropole → Chasseur des profondeurs → Aventurier reconnu de Lutecia**
+> **Messager → Chasseur local → Sauveur → Aventurier de donjon → Escorte de convoi → Éclaireur de métropole → Chasseur des profondeurs → Aventurier reconnu de Lutècia**
 
-Mais Lutecia doit surtout lui ouvrir une possibilité qu'Auxerre ne pouvait pas lui offrir.
+Mais Lutècia doit surtout lui ouvrir une possibilité qu'Auxerre ne pouvait pas lui offrir.
 
 Après avoir prouvé sa valeur dans les carrières, la guilde peut lui proposer sa première mission **hors de son territoire d'origine sans voyage terrestre**.
 
 Le personnage se retrouve alors devant un portail de Notre-Dame.
 
-Derrière lui : les carrières de Lutecia et la route qu'il a parcourue depuis Auxerre.
+Derrière lui : les carrières de Lutècia et la route qu'il a parcourue depuis Auxerre.
 
 Devant lui : Rome, Alexandrie, Jérusalem, Abou Simbel, Reykjavik, Akureyri ou toute autre Cité-État reliée au réseau.
 

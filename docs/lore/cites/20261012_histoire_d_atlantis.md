@@ -6,7 +6,7 @@ Au-delà de Gibraltar, une île d'anneaux d'eau et de terre se tient à l'écart
 
 Atlantis est l'une des **premières cités** que les Lignées ont fondées lors du peuplement du monde de l'Ouest. Comme Mu, elle eut ses remparts avant que Gilgamesh n'ouvre l'Âge des Remparts, mais aucune cité ne la cite en exemple. Ses habitants croient que **Poséidon a tracé les anneaux** de leur île, et que **la mer est le seul chemin**. Des familles se réclament d'Atlas et des dix rois ; ce sont des légendes, que chacune revendique pour elle.
 
-Le volcan et les montagnes des anneaux donnent l'**orichalque**. Il fut la première puissance d'Atlantis et sa première monnaie d'échange avec le reste du monde. **Tous ses remparts sont d'orichalque.** Les Atlantes ne laissent personne venir le chercher : ils l'apportent eux-mêmes, par leurs navires, à Cordoue, Bruges, Gênes, Venise, et jusqu'à Lutecia en remontant la Seine. Les insignes du rang S de la Guilde, ceux d'Orichalque, viennent tous de leurs cales. Au centre de l'île se dresse le **temple de Poséidon**.
+Le volcan et les montagnes des anneaux donnent l'**orichalque**. Il fut la première puissance d'Atlantis et sa première monnaie d'échange avec le reste du monde. **Tous ses remparts sont d'orichalque.** Les Atlantes ne laissent personne venir le chercher : ils l'apportent eux-mêmes, par leurs navires, à Cordoue, Bruges, Gênes, Venise, et jusqu'à Lutècia en remontant la Seine. Les insignes du rang S de la Guilde, ceux d'Orichalque, viennent tous de leurs cales. Au centre de l'île se dresse le **temple de Poséidon**.
 
 ## Le refus
 
@@ -24,7 +24,7 @@ Sans portail, Atlantis n'avait rien que la Vague pût pervertir : elle n'a **auc
 
 La seule présence étrangère tolérée est la **guilde du port extérieur**, installée au premier anneau. Sa mission principale est de sécuriser les remparts extérieurs. L'aventurier y va **par la mer, dès le rang A**, jamais par un portail. Qui gouverne vraiment Atlantis, nul ne le dit.
 
-Sur le continent, les récits mêlent Atlantis et Mu : on raconte qu'« Atlantis a sombré ». À Lutecia et dans les ports qui commercent avec l'île, on en rit. Atlantis n'a jamais fait la guerre à personne.
+Sur le continent, les récits mêlent Atlantis et Mu : on raconte qu'« Atlantis a sombré ». À Lutècia et dans les ports qui commercent avec l'île, on en rit. Atlantis n'a jamais fait la guerre à personne.
 
 ## 🗂 Échanges de travail
 

@@ -1,6 +1,6 @@
 # Écrire deux histoires d’Aélis
 
-Aélis de Montfaucon a été ramenée à Lutecia par l'aventurier qui l'a tirée d'une grotte, près d'Auxerre. Deux moments lient ensuite leurs chemins.
+Aélis de Montfaucon a été ramenée à Lutècia par l'aventurier qui l'a tirée d'une grotte, près d'Auxerre. Deux moments lient ensuite leurs chemins.
 
 ## Les retrouvailles à l'Institut
 
@@ -12,7 +12,7 @@ Leur lien n'a rien d'ambigu. L'aventurier peut être une femme, et ce qui compte
 
 ## La proposition de Mu
 
-Plus tard, quand ils auront partagé quelques aventures à Lutecia, on offrira à Aélis d'approfondir sa formation à **Mu**. Elle voudra que l'aventurier l'accompagne. C'est le rang A de son arc, après « La pièce derrière le mur » (rang C) et « Les vestiges du premier passage » (rang B).
+Plus tard, quand ils auront partagé quelques aventures à Lutècia, on offrira à Aélis d'approfondir sa formation à **Mu**. Elle voudra que l'aventurier l'accompagne. C'est le rang A de son arc, après « La pièce derrière le mur » (rang C) et « Les vestiges du premier passage » (rang B).
 
 ## 🗂 Échanges de travail
 
@@ -24,8 +24,8 @@ Plus tard, quand ils auront partagé quelques aventures à Lutecia, on offrira �
 
 ## ✍️ Auteur — 16/09/2026
 
-Aélis de Montfaucon a été ramené à Lutecia. Raconte moi 2 histoires liant Aélis au personnage, aventurier d'Auxerre l'ayant retrouver dans la grotte à Auxerre et l'ayant accompagné à Lutecia. La première histoire se passe à leur rencontre à l'institut des architectes de Lutecia. C'est la première fois qu'ils se revoient. 
-La seconde histoire est plus tard alors qu'ils ont partagé quelques aventures sur Lutecia. Aélis s'est vu offerte l'opportunité d'approfondir sa formation à Mu. Elle souhaite que vous l'accompagner.
+Aélis de Montfaucon a été ramené à Lutècia. Raconte moi 2 histoires liant Aélis au personnage, aventurier d'Auxerre l'ayant retrouver dans la grotte à Auxerre et l'ayant accompagné à Lutècia. La première histoire se passe à leur rencontre à l'institut des architectes de Lutècia. C'est la première fois qu'ils se revoient. 
+La seconde histoire est plus tard alors qu'ils ont partagé quelques aventures sur Lutècia. Aélis s'est vu offerte l'opportunité d'approfondir sa formation à Mu. Elle souhaite que vous l'accompagner.
 
 ---
 
@@ -35,13 +35,13 @@ Voici deux récits qui peuvent servir de **scènes importantes dans la relation 
 
 ### I — Les portes de l’Institut
 
-Quelques semaines s’étaient écoulées depuis le retour à Lutecia.
+Quelques semaines s’étaient écoulées depuis le retour à Lutècia.
 
 L’aventurier avait eu d'autres affaires à régler. La Guilde, les récompenses de la mission d’Auxerre, les rapports aux Templiers, les premières excursions autour de la cité… La vie avait repris son rythme habituel.
 
 Aélis, elle, avait disparu dans les murs de l'**Institut des Architectes**.
 
-Il savait qu'elle y avait été conduite dès son arrivée à Lutecia. On lui avait parlé d'évaluation, de formation, de connaissances à récupérer. Rien de très étonnant pour une jeune Architecte retrouvée seule après avoir survécu dans une grotte au milieu des bûcherons disparus.
+Il savait qu'elle y avait été conduite dès son arrivée à Lutècia. On lui avait parlé d'évaluation, de formation, de connaissances à récupérer. Rien de très étonnant pour une jeune Architecte retrouvée seule après avoir survécu dans une grotte au milieu des bûcherons disparus.
 
 Il ne s'attendait simplement pas à la revoir si vite.
 
@@ -155,7 +155,7 @@ L'aventurier resta quelques secondes immobile.
 
 À Auxerre, il avait sauvé une Architecte.
 
-À Lutecia, il venait de retrouver **Aélis**.
+À Lutècia, il venait de retrouver **Aélis**.
 
 Et ce n'était manifestement pas la même chose.
 
@@ -167,7 +167,7 @@ Les mois suivants avaient changé leur relation.
 
 Aélis n'était plus simplement la jeune Architecte qu'il avait escortée depuis Auxerre.
 
-Elle était devenue une présence régulière dans ses aventures à Lutecia.
+Elle était devenue une présence régulière dans ses aventures à Lutècia.
 
 Elle l'avait aidé à comprendre certains portails.
 
@@ -187,7 +187,7 @@ Et, surtout, ils avaient commencé à se faire confiance.
 
 Un soir, Aélis lui demanda de venir la retrouver sur une terrasse de l'Institut.
 
-Lutecia s'étendait devant eux.
+Lutècia s'étendait devant eux.
 
 Les lumières des quartiers s'allumaient progressivement tandis que le soleil disparaissait derrière les toits de la cité.
 
@@ -221,7 +221,7 @@ Un lieu où étaient conservées des traditions anciennes.
 
 Des techniques.
 
-Des fragments de savoir que Lutecia ne possédait peut-être plus.
+Des fragments de savoir que Lutècia ne possédait peut-être plus.
 
 — Combien de temps ?
 
@@ -249,7 +249,7 @@ Elle chercha ses mots.
 
 Un léger sourire apparut sur son visage.
 
-— Et je connais suffisamment bien les aventuriers pour savoir que vous trouverez probablement une manière de vous ennuyer si vous restez à Lutecia.
+— Et je connais suffisamment bien les aventuriers pour savoir que vous trouverez probablement une manière de vous ennuyer si vous restez à Lutècia.
 
 Il sourit à son tour.
 
@@ -279,7 +279,7 @@ Puis, après un instant :
 
 La phrase resta suspendue entre eux.
 
-L'aventurier regarda les lumières de Lutecia.
+L'aventurier regarda les lumières de Lutècia.
 
 Il repensa à la grotte.
 
@@ -331,7 +331,7 @@ Je proposerais donc les deux épisodes ainsi.
 
 ## I — La mission de l'Institut
 
-Quelques semaines après son retour à Lutecia, l'aventurier reçut un message de l'Institut des Architectes.
+Quelques semaines après son retour à Lutècia, l'aventurier reçut un message de l'Institut des Architectes.
 
 Il ne s'attendait pas à y retrouver Aélis.
 
@@ -357,7 +357,7 @@ Elle se tourna vers les documents.
 
 L'aventurier s'approcha.
 
-Sur la table se trouvait une carte de Lutecia et de ses environs, accompagnée de plusieurs schémas de portail.
+Sur la table se trouvait une carte de Lutècia et de ses environs, accompagnée de plusieurs schémas de portail.
 
 — Nous avons un problème, expliqua Aélis.
 
@@ -467,7 +467,7 @@ Peu à peu, ils découvrirent que le portail n'était pas simplement instable : 
 
 La mission prit alors une tout autre importance.
 
-Ils durent retrouver l'origine des traces, identifier ce qui traversait le portail et rapporter à Lutecia un fragment permettant aux Architectes d'étudier l'anomalie.
+Ils durent retrouver l'origine des traces, identifier ce qui traversait le portail et rapporter à Lutècia un fragment permettant aux Architectes d'étudier l'anomalie.
 
 Lorsqu'ils revinrent, Aélis remit elle-même le rapport à ses maîtres.
 
@@ -551,7 +551,7 @@ Il savait ce que cela signifiait de franchir un portail sans savoir ce qui atten
 
 Il savait reconnaître les choses qu'un Architecte pouvait manquer parce qu'il les cherchait avec des instruments plutôt qu'avec ses yeux.
 
-— À Auxerre, vous m'avez ramenée à Lutecia.
+— À Auxerre, vous m'avez ramenée à Lutècia.
 
 Elle sourit légèrement.
 
@@ -591,7 +591,7 @@ Et cette fois, l'aventurier comprit.
 
 À Auxerre, ils s'étaient rencontrés parce qu'il avait retrouvé Aélis.
 
-À Lutecia, ils avaient commencé à travailler ensemble.
+À Lutècia, ils avaient commencé à travailler ensemble.
 
 **À Mu, ils allaient devenir chacun pour l'autre une manière différente de comprendre les portails.**
 

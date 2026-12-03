@@ -43,22 +43,22 @@ Dans Telluris, Mu pourrait être liée à une civilisation ayant maîtrisé une 
 ---
 
 ## ✍️ Auteur
-Lutecia est en lien avec Mu et lui envoie ses plus prometteurs architectes pour parfaire leurs savoirs et savoir-faire.
+Lutècia est en lien avec Mu et lui envoie ses plus prometteurs architectes pour parfaire leurs savoirs et savoir-faire.
 
 ---
 
 ## 🤖 ChatGPT
-### Mu et Lutecia — Le perfectionnement des Architectes
+### Mu et Lutècia — Le perfectionnement des Architectes
 
-Lutecia entretient un lien privilégié avec **Mu**, une civilisation ancienne dont les connaissances magiques dépassent encore celles des peuples actuels. Grâce à des contacts établis par un réseau de portails particulièrement rare, la cité envoie régulièrement ses Architectes les plus prometteurs auprès des maîtres de Mu.
+Lutècia entretient un lien privilégié avec **Mu**, une civilisation ancienne dont les connaissances magiques dépassent encore celles des peuples actuels. Grâce à des contacts établis par un réseau de portails particulièrement rare, la cité envoie régulièrement ses Architectes les plus prometteurs auprès des maîtres de Mu.
 
-Ces séjours constituent l'aboutissement de leur formation : les apprentis y approfondissent leur compréhension des portails, apprennent des techniques de stabilisation oubliées et découvrent des méthodes de manipulation du mana que les écoles de Lutecia ne maîtrisent pas encore.
+Ces séjours constituent l'aboutissement de leur formation : les apprentis y approfondissent leur compréhension des portails, apprennent des techniques de stabilisation oubliées et découvrent des méthodes de manipulation du mana que les écoles de Lutècia ne maîtrisent pas encore.
 
-**Cette relation fait de Lutecia un centre majeur du savoir architectural de Telluris.** Ses Architectes jouissent d'un prestige considérable, et ceux qui reviennent de Mu sont particulièrement recherchés pour réparer les portails anciens, résoudre les anomalies et concevoir des passages d'une stabilité exceptionnelle.
+**Cette relation fait de Lutècia un centre majeur du savoir architectural de Telluris.** Ses Architectes jouissent d'un prestige considérable, et ceux qui reviennent de Mu sont particulièrement recherchés pour réparer les portails anciens, résoudre les anomalies et concevoir des passages d'une stabilité exceptionnelle.
 
 Toutefois, Mu ne transmet pas librement l'intégralité de ses connaissances. Les enseignements les plus avancés demeurent réservés à ceux que ses maîtres jugent dignes de les recevoir. Certains Architectes reviennent transformés par leur séjour ; d'autres ne reviennent jamais.
 
-*Mu n'est donc pas simplement une école supérieure : c'est le gardien d'un savoir ancien dont Lutecia dépend pour maintenir sa suprématie dans l'art des portails.*
+*Mu n'est donc pas simplement une école supérieure : c'est le gardien d'un savoir ancien dont Lutècia dépend pour maintenir sa suprématie dans l'art des portails.*
 
 ---
 
@@ -74,7 +74,7 @@ Je ne peux pas lire directement le contenu de la conversation partagée à parti
 
 J'ai tenté de l'ouvrir, mais le contenu de la discussion ne m'est pas accessible à travers ce lien ici.
 
-Si tu colles son contenu, ou si tu téléverses une exportation de la conversation, je pourrai reprendre précisément les éléments établis sur Mu : ses particularités, ses liens avec Lutecia, Aélis, Échidna et Cerbère, sans inventer de raccords.
+Si tu colles son contenu, ou si tu téléverses une exportation de la conversation, je pourrai reprendre précisément les éléments établis sur Mu : ses particularités, ses liens avec Lutècia, Aélis, Échidna et Cerbère, sans inventer de raccords.
 
 Je préfère m'appuyer sur ce qui a réellement été décidé dans cet échange plutôt que de te refaire une description générique de Mu.
 
@@ -147,7 +147,7 @@ Je construirais une petite documentation centrale avec cette organisation :
 **01 — Bible du monde**
 *Géographie, Anthropes, magie, cosmologie, histoire générale.*
 **02 — Cités-États**
-*Lutecia, Mu, Petra, Bruges, Orléans, Abou Simbel, etc.*
+*Lutècia, Mu, Petra, Bruges, Orléans, Abou Simbel, etc.*
 **03 — Personnages**
 *Aélis, Maître Villard, maîtres de guildes et personnages historiques.*
 **04 — Quêtes et scénarios**
@@ -186,7 +186,7 @@ Tu télécharges cette archive et tu me la transmets ici.
 
 Je pourrai alors :
 - Parcourir les conversations relatives à Telluris.
-- Retrouver les discussions sur Mu, Lutecia, Aélis, Échidna et Cerbère.
+- Retrouver les discussions sur Mu, Lutècia, Aélis, Échidna et Cerbère.
 - Identifier les décisions et corrections successives.
 - Regrouper les informations par thème.
 - Produire une documentation cohérente et téléchargeable.

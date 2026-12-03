@@ -75,7 +75,7 @@ Décisions de l'Auteur, après lecture de la première version de cette fusion :
 5. **Mu.**
 	- Mu est placée **avant les trois frères**.
 	- Aujourd'hui, c'est un **continent englouti**.
-		- À Lutecia, seuls les **grands Architectes** et les **Templiers de Notre-Dame** le connaissent.
+		- À Lutècia, seuls les **grands Architectes** et les **Templiers de Notre-Dame** le connaissent.
 		- Ailleurs, **tous les Architectes** le connaissent : c'est avant tout une **image révérée**, un lieu auquel les Architectes **vouent un culte**.
 	- Les Architectes formés à Mu sont ensuite **répartis de par le monde**, à des **postes très élevés** des Cités-États.
 	- Ils parlent peu de ce qu'ils y ont vu, ni même de l'existence de Mu. Ce n'est **pas un interdit**, c'est un secret parce que **ça ne s'explique pas**. C'est du même ordre que les **Révélateurs** et la **caverne de Platon**.
@@ -86,9 +86,9 @@ Décisions de l'Auteur, après lecture de la première version de cette fusion :
 	- « Le royaume se divise » devient « les **cités avoisinantes diminuent leurs relations** ».
 	- Le terme « royaume » est à réduire au profit de « **Cité-État** » (proposition au § 6).
 8. **Hārūt et Mārūt.** La découverte des portails est **antérieure à Salomon** : ce sont toujours les trois frères qui ont apporté au monde la connaissance des portails (correction au § 7).
-9. **Lutecia.**
+9. **Lutècia.**
 	- Elle naît autour du portail d'un des frères, mais il y avait **déjà une cité**.
-	- Elle **prend son nom de Lutecia en dernier**.
+	- Elle **prend son nom de Lutècia en dernier**.
 	- Le mot « fondée » ne convient pas : à remplacer (proposition au § 5).
 10. **Cités et Vague.** Quasiment toutes les villes ont dû exister **avant la Vague**, ce qui repose la question de sa date. **Rome** est ajoutée à la chronologie des cités.
 11. **Néfertiti** reste **volontairement** antérieure aux pyramides.
@@ -116,7 +116,7 @@ Décisions de l'Auteur, après lecture de la première version de cette fusion :
 21. **Charlemagne** : **un siècle après la Vague**.
 22. **Cristaux et voyages par Notre-Dame.** La gemme **violette** alimente le passage ; le cristal **jaune** le stabilise vers les destinations lointaines. Les deux citations (20/08 et 24/09) décrivent **deux voyages différents** : **jaune pour Mu, violet pour le reste du monde**.
 23. **Grigori** : proposition du § 9 **validée**.
-24. **Romulus** : proposition du § 10 **validée**. L'inversion avec l'ordre réel n'est pas gênante : « **toute inversion ou toute divergence par rapport à la réalité de notre histoire n'est pas gênante** ». Lutecia montre déjà des monuments très tardifs dans notre histoire.
+24. **Romulus** : proposition du § 10 **validée**. L'inversion avec l'ordre réel n'est pas gênante : « **toute inversion ou toute divergence par rapport à la réalité de notre histoire n'est pas gênante** ». Lutècia montre déjà des monuments très tardifs dans notre histoire.
 25. **Avènement** (retenu) : le moment où le lieu **prend son essor** et est **connu des autres Cités-États**. **Établissement** : le site **prend racine** et ne bouge plus ; avant, il peut y avoir des établissements temporaires, des passages, des nomades qui y vivent selon les saisons.
 
 ### ✍️ Auteur — 11/10/2026 (cinquième arbitrage)
@@ -168,7 +168,7 @@ Pour mémoire, la frise ChatGPT du **19/08** (💬19) suit l'Auteur : sa ligne �
 
 > Ils parcourent le monde et construisent progressivement un réseau reliant différents lieux de Telluris.
 >
-> Le **portail de Notre-Dame**, à Lutecia, est l'un des vestiges les mieux préservés de leur œuvre : intact grâce au faible mana de la cité, c'est un portail **programmable** qui relie n'importe quel lieu du monde connu — Mu compris (cf. § 16).
+> Le **portail de Notre-Dame**, à Lutècia, est l'un des vestiges les mieux préservés de leur œuvre : intact grâce au faible mana de la cité, c'est un portail **programmable** qui relie n'importe quel lieu du monde connu — Mu compris (cf. § 16).
 >
 > Les premiers portails sont :
 >
@@ -272,7 +272,7 @@ Les âges reprennent l'ordre de la frise du 21/08. Ils sont regroupés dans les 
 
 | # | Âge | Telluris | Figures et cités | Sources |
 |---|---|---|---|---|
-| **IV** | **Les Trois Frères** | Trois frères aborigènes **apportent au monde** le portail transversal, dont une **bolas** déplace la destination. Ces portails sont stables, relient **seulement** des lieux de Telluris et fonctionnent **sans cristaux**. On bâtit monuments et temples **autour** des portails. | **Notre-Dame** : Lutecia naît autour de ce portail, dans une cité **qui existe déjà**. **Chapelle Palatine** d'Aix : 5 portes à destination fixe (Sydney, Tokyo, Teotihuacan, Machu Picchu, Abou Simbel). **Sainte-Sophie ↔ Rome**, « stable depuis des millénaires », bien avant l'édifice de Justinien. | ✍️ 12/08 · ✍️ 19/08 · ✍️ 20/08 · ✍️ 24/08 · ✍️ 11/10 |
+| **IV** | **Les Trois Frères** | Trois frères aborigènes **apportent au monde** le portail transversal, dont une **bolas** déplace la destination. Ces portails sont stables, relient **seulement** des lieux de Telluris et fonctionnent **sans cristaux**. On bâtit monuments et temples **autour** des portails. | **Notre-Dame** : Lutècia naît autour de ce portail, dans une cité **qui existe déjà**. **Chapelle Palatine** d'Aix : 5 portes à destination fixe (Sydney, Tokyo, Teotihuacan, Machu Picchu, Abou Simbel). **Sainte-Sophie ↔ Rome**, « stable depuis des millénaires », bien avant l'édifice de Justinien. | ✍️ 12/08 · ✍️ 19/08 · ✍️ 20/08 · ✍️ 24/08 · ✍️ 11/10 |
 | **V** | **Le Premier Âge des Portails** | Le réseau des portes s'étend. Toutes les cités n'ont pas de portail : les Paladins **gardent les tronçons restants**. Le savoir se transmet aux **Architectes**. Les Templiers gardent les portails ouverts dans leurs remparts. | Panthéon (plus ancien que Saint-Ange). | ✍️ 21/08 · ✍️ 20/08 · ✍️ 11/10 |
 | **VI** | **L'Âge des Grandes Cités** | Les cités situées aux nœuds du réseau deviennent des centres de commerce et de savoir. | **Salomon** vit après les trois frères : l'« héritage de Salomon » est le portail de Jérusalem, ancien et mal compris. David reconnu roi par Jérusalem (§ 6). **Hārūt et Mārūt** à Babylone (💬, corrigé au § 7). | ✍️ 19/08 · ✍️ 26/08 · ✍️ 11/10 · 💬 |
 | **VII** | **L'Âge des Savoirs** | Les Architectes tentent de reproduire l'œuvre des frères, et le savoir glisse : **science → artisanat → tradition**. Les portails des **héritiers** demandent des cristaux, ceux des frères rarement (✍️ 11/10, [histoire de Mu](../cites/20261011_histoire_de_mu_chatgpt.md) § 1). La maîtrise ancienne, peut-être plus innée, ou portée par une magie plus intense, s'étiole. | **Dédale**, Architecte des passages et des labyrinthes (💬21) ; le labyrinthe de **Chartres** (✍️ 11/10). La **Porte de Mars** de Rhemi, portail mort-né (✍️ 11/10). Des écoles rivales se disputent l'héritage des frères (💬21). | ✍️ 19/08 · ✍️ 11/10 · 📘 § 5 · 💬21 |
@@ -282,7 +282,7 @@ Les âges reprennent l'ordre de la frise du 21/08. Ils sont regroupés dans les 
 
 | # | Âge | Telluris | Figures et cités | Sources |
 |---|---|---|---|---|
-| **IX** | **La Grande Vague de mana** | Une vague d'origine inconnue balaie Telluris. Les portails mal créés ou mal entretenus **changent de couleur**. | Lutecia est presque épargnée (mana faible). La Chapelle Palatine reste intacte, comme la **Notre-Dame de Bruges**. Au Grand Palais de Constantinople, **plus de la moitié** des portails deviennent des donjons. Le portail Akureyri ↔ Reykjavik est altéré. **Rhemi**, sans portail, est épargnée ; le puits de **Chartres**, portail horizontal, ouvre sur le Minotaure (✍️ 11/10). | ✍️ 19/08 · ✍️ 20/08 · ✍️ 23-24/08 · ✍️ 26/08 |
+| **IX** | **La Grande Vague de mana** | Une vague d'origine inconnue balaie Telluris. Les portails mal créés ou mal entretenus **changent de couleur**. | Lutècia est presque épargnée (mana faible). La Chapelle Palatine reste intacte, comme la **Notre-Dame de Bruges**. Au Grand Palais de Constantinople, **plus de la moitié** des portails deviennent des donjons. Le portail Akureyri ↔ Reykjavik est altéré. **Rhemi**, sans portail, est épargnée ; le puits de **Chartres**, portail horizontal, ouvre sur le Minotaure (✍️ 11/10). | ✍️ 19/08 · ✍️ 20/08 · ✍️ 23-24/08 · ✍️ 26/08 |
 | **X** | **La Naissance des Donjons** | Les premiers voyageurs entrent dans les portails transformés : un champ de céréales, une forêt… ou un autre monde. Certains donjons mènent à des mines de cristaux, et l'on en trouve dans les carcasses. Les cristaux deviennent ce qui permet aux Architectes de tenir les portails : le **violet** apporte la **puissance pure de mana**, le **jaune** **stabilise les effets des portails**. | **Orphée**, **Ulysse** : précurseurs légendaires des aventuriers (💬21). | ✍️ 19/08 · ✍️ 11/10 · 💬21 |
 | **XI** | **L'Âge des Temples** | Templiers et Paladins « **se développent à cette époque** ». Les Templiers se **recentrent sur les temples** : ils **protègent** les portails pervertis (donjons) et **gèrent** les portails de déplacement qui fonctionnent encore. Les Paladins **rouvrent les routes**. Les temples deviennent des forteresses-portails (garde extérieure, garde intérieure, muraille, chaires). | Le **pape**, grand maître des Templiers, garde Saint-Pierre. Le temple-mine d'**Auxerre**. | ✍️ 19/08 · ✍️ 11/10 · ✍️ 12/08 · 📘 § 11-14 |
 | **XII** | **Le renouveau carolingien** — *un siècle après la Vague* | Les cités germaniques reconstruisent un réseau de portails et se portent secours. | **Charlemagne** fait d'Aix la tête du réseau carolingien. Les portails de l'Hôtel de Ville, postérieurs à la Vague, ne mènent à aucun donjon. | ✍️ 24/08 |
@@ -295,7 +295,7 @@ L'« Âge du Grand Mystère » de 💬21 n'est **pas repris** : il décrit la qu
 
 | Qui | Ce qu'il sait de Mu |
 |---|---|
-| **Grands Architectes** et **Templiers de Notre-Dame** (Lutecia) | Mu existe : c'est un continent englouti sous la mer, que l'on atteint par Notre-Dame. |
+| **Grands Architectes** et **Templiers de Notre-Dame** (Lutècia) | Mu existe : c'est un continent englouti sous la mer, que l'on atteint par Notre-Dame. |
 | **Tous les Architectes**, ailleurs | Mu est une **image révérée**, le lieu d'un **culte** propre à leur métier. |
 | **Architectes formés à Mu** | Ils occupent de **très hauts postes** dans les Cités-États et parlent peu de Mu. Ce n'est pas un interdit : **cela ne s'explique pas**, comme pour les Révélateurs ou la caverne de Platon. « On n'en sort pas » : ils ne savent pas où se trouve Mu. |
 | Le reste de Telluris | Une légende incertaine, absente ou douteuse dans les archives (✍️ 10/10). |
@@ -304,7 +304,7 @@ L'« Âge du Grand Mystère » de 💬21 n'est **pas repris** : il décrit la qu
 
 ## 5. Chronologie des cités (révisée)
 
-Le mot « fondée » est remplacé par **deux moments**, ce qui règle le cas de Lutecia (§ 1.9) :
+Le mot « fondée » est remplacé par **deux moments**, ce qui règle le cas de Lutècia (§ 1.9) :
 - **Établissement** (✍️ 11/10) : le site **prend racine** et ne change plus d'emplacement. Avant, il peut déjà y avoir des établissements temporaires, des passages, des nomades qui y vivent selon les saisons.
 - **Avènement** (✍️ 11/10) : la cité **prend son essor**, son nom et son rang de **Cité-État**, et elle est **connue des autres Cités-États**.
 
@@ -328,7 +328,7 @@ Les cités sont **classées par avènement** ; l'ordre à l'intérieur d'une mê
 | 12 | **Auxerre** | avant la Vague | après la Vague | ✍️ Temple-mine bâti sur un portail devenu donjon. |
 | 12 bis | **Rhemi** | Âge des Remparts | après la Vague | ✍️ Les Rèmes ; la Porte de Mars, portail mort-né ; l'Ampoule et le Sacre ; épargnée par la Vague, sacre des héritiers de Charlemagne ([Rhemi et Chartres](../cites/20261011_rhemi_et_chartres.md)). |
 | 12 ter | **Chartres** | Âge des Remparts | après la Vague | ✍️ Lieu consacré des Carnutes, labyrinthe, puits-portail du Minotaure ; avènement avec son école, après Charlemagne ([Rhemi et Chartres](../cites/20261011_rhemi_et_chartres.md)). |
-| 13 | **Lutecia** | avant la Vague, au plus tard à l'époque des frères | après la Vague, **en dernier** | ✍️ Naît autour de Notre-Dame dans une cité qui existe déjà et prend son nom en dernier (11/10). 🔧 Son avènement suivrait la Vague : intact quand tant d'autres s'altèrent, Notre-Dame devient la « capitale du passage ». |
+| 13 | **Lutècia** | avant la Vague, au plus tard à l'époque des frères | après la Vague, **en dernier** | ✍️ Naît autour de Notre-Dame dans une cité qui existe déjà et prend son nom en dernier (11/10). 🔧 Son avènement suivrait la Vague : intact quand tant d'autres s'altèrent, Notre-Dame devient la « capitale du passage ». |
 
 Absentes, faute de séance qui les date : Alexandrie, Babylone.
 

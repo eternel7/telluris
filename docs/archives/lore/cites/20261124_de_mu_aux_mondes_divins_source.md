@@ -13,7 +13,7 @@
   -----------------------------------------------------------------------
   Rang              Étape             Lieu              Statut
   ----------------- ----------------- ----------------- -----------------
-  A                 Arrivée à Mu avec Lutecia →         ✅
+  A                 Arrivée à Mu avec Lutècia →         ✅
                     Aélis             Notre-Dame → Mu   
 
   A                 Phase I ---       Mu-la-Centrale,   ✅ structure · 💭
@@ -60,7 +60,7 @@ prochaine cible.
 
 ## 0. L'arrivée à Mu ✅
 
--   **Déclencheur** : à Lutecia, on offre à **Aélis** d'achever sa
+-   **Déclencheur** : à Lutècia, on offre à **Aélis** d'achever sa
     formation auprès des grands Architectes de Mu ; elle veut que
     l'aventurier l'accompagne.
 -   **Rang A** : Notre-Dame « ouvre enfin ses portes » ; le prix du

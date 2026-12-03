@@ -40,7 +40,7 @@ Les portails originaux des frères se passent presque toujours de cristaux ; ceu
 
 ## Les cités : établissement et avènement
 
-Presque toutes les cités existaient avant la Vague. Une cité ne se « fonde » pas d'un coup : elle a son **établissement**, le jour où le site prend racine et ne bouge plus (avant, ce n'étaient que campements, passages, nomades saisonniers), puis son **avènement**, quand elle prend son essor, son nom et son rang de Cité-État, et devient connue des autres. **Lutecia** n'a pas été fondée : elle est née autour du portail d'un frère, dans une cité qui existait déjà, et elle a pris son nom en dernier. Après la Vague, en Angleterre, Arthur fonde Camelot, et sur la Loire, Jeanne brise les vagues de monstres d'Orléans, un siècle avant Charlemagne.
+Presque toutes les cités existaient avant la Vague. Une cité ne se « fonde » pas d'un coup : elle a son **établissement**, le jour où le site prend racine et ne bouge plus (avant, ce n'étaient que campements, passages, nomades saisonniers), puis son **avènement**, quand elle prend son essor, son nom et son rang de Cité-État, et devient connue des autres. **Lutècia** n'a pas été fondée : elle est née autour du portail d'un frère, dans une cité qui existait déjà, et elle a pris son nom en dernier. Après la Vague, en Angleterre, Arthur fonde Camelot, et sur la Loire, Jeanne brise les vagues de monstres d'Orléans, un siècle avant Charlemagne.
 
 ## 🗂 Échanges de travail
 

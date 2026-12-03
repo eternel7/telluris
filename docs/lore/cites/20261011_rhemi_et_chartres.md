@@ -24,7 +24,7 @@ Le puits est un **portail horizontal** : on y entre en descendant. À la Vague, 
 
 Après Charlemagne naît l'**école de Chartres**, avec sa devise : *des nains juchés sur des épaules de géants*. Telluris la prend au pied de la lettre : des nains sur des épaules d'ogres. L'école forme des lettrés, pas des magiciens.
 
-Aujourd'hui, le **bleu de Chartres** colore encore ses vitraux, un verre teinté de poudre de cristal dont le secret s'est perdu. Les **deux flèches** servent de vigies. La **Beauce** nourrit Lutecia par la porte de Lutecia, en convois de grain escortés. Des pèlerins de toutes croyances parcourent le labyrinthe, et les tanneurs travaillent dans la Basse-Ville, au bord de l'Eure.
+Aujourd'hui, le **bleu de Chartres** colore encore ses vitraux, un verre teinté de poudre de cristal dont le secret s'est perdu. Les **deux flèches** servent de vigies. La **Beauce** nourrit Lutècia par la porte de Lutècia, en convois de grain escortés. Des pèlerins de toutes croyances parcourent le labyrinthe, et les tanneurs travaillent dans la Basse-Ville, au bord de l'Eure.
 
 ## 🗂 Échanges de travail
 
