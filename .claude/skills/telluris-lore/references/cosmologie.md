@@ -64,8 +64,7 @@ Séance `docs/lore/monde/20261125_archives_akashiques.md`.
 	- les premiers à soupçonner une structure cachée du monde ; **observateurs**, pas créateurs de portails ;
 	- disparus en se dispersant ; leurs observations sont devenues mythes et religions ;
 	- chaîne : Grigori → philosophes → religions → Révélateurs (Jésus) → « Qui a créé ceux qui nous ont créés ? ».
-- **Hārūt et Mārūt** (10/09) :
-	- deux anges venus à **Babylone** au temps de **Salomon** ;
+- **Hārūt et Mārūt** (10/09) — leur **venue à Babylone au temps de Salomon** et les Nosferatu pour élèves sont **canon** (Auteur, 03/12 ; récit de `cites/20260819_histoire_de_babylone.md`) ; reste proposé :
 	- ils enseignent une magie dangereuse comme une **épreuve** (« Nous ne sommes qu'une épreuve. Ne renonce pas à ta sagesse. ») ;
 	- origine des écoles de magie et de la responsabilité du lanceur ;
 	- question laissée ouverte : qui les a envoyés ?

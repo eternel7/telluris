@@ -632,12 +632,12 @@
 			"id": "harut_marut",
 			"titre": "Hārūt et Mārūt à Babylone",
 			"titre_court": "Hārūt et Mārūt",
-			"resume": "Deux anges enseignent à Babylone une magie dangereuse comme une épreuve : « Nous ne sommes qu'une épreuve. » Leurs tablettes éclaireront les Architectes quand le savoir des frères se dégradera.",
-			"quand": {"moment": {"ere": "portails", "entre": [2800, 2400]}, "autorite": "proposition", "note": "À l'époque de Salomon."},
-			"couche": "histoire", "categorie": "mythe", "autorite": "proposition", "visibilite": "public",
+			"resume": "Deux anges viennent à Babylone au temps de Salomon, et les Nosferatu sont leurs élèves. Leurs tablettes éclaireront les Architectes quand le savoir des frères se dégradera. Qu'ils aient enseigné leur magie comme une épreuve reste une proposition.",
+			"quand": {"moment": {"ere": "portails", "entre": [2800, 2400]}, "autorite": "proposition", "note": "Au temps de Salomon (Auteur, 03/12) ; ordre de grandeur repris de son élément."},
+			"couche": "histoire", "categorie": "mythe", "autorite": "auteur", "visibilite": "public",
 			"origine": ["mesopotamie"],
 			"tags": {"peuples": ["babyloniens", "anges_demons"], "lieux": ["babylone"], "themes": ["mythes", "savoir"]},
-			"sources": [{"fichier": "cites/20260819_histoire_de_babylone.md", "date": "2026-09-10", "citation": "C'est également l'époque de Salomon.", "archive": "cites/20260819_histoire_de_babylone.md"}, {"fichier": "monde/20261011_frise_chronologique_fusionnee.md", "date": "2026-10-11", "citation": "La découverte des portails est antérieure à Salomon", "archive": "monde/20261011_frise_chronologique_fusionnee.md"}],
+			"sources": [{"fichier": "cites/20260819_histoire_de_babylone.md", "date": "2026-12-03", "citation": "deux anges vinrent à Babylone"}, {"fichier": "cites/20260819_histoire_de_babylone.md", "date": "2026-09-10", "citation": "C'est également l'époque de Salomon.", "archive": "cites/20260819_histoire_de_babylone.md"}, {"fichier": "monde/20261011_frise_chronologique_fusionnee.md", "date": "2026-10-11", "citation": "La découverte des portails est antérieure à Salomon", "archive": "monde/20261011_frise_chronologique_fusionnee.md"}],
 			"apres": ["trois_freres"]
 		},
 		{
@@ -1022,23 +1022,23 @@
 			"id": "cite_jerusalem",
 			"titre": "Jérusalem",
 			"resume": "Cité ancienne avant les frères, centre des cités de Judée sous David et Salomon ; portail ancien, coûteux, mal compris.",
-			"quand": {"de": {"ere": "antediluvien", "rang": "premiers_ages"}, "a": {"ere": "donjons", "ouvert": true}, "autorite": "proposition"},
+			"quand": {"de": {"ere": "antediluvien", "rang": "premiers_ages"}, "a": {"ere": "donjons", "ouvert": true}, "autorite": "auteur", "note": "Bourg d'avant le Déluge (Auteur, 02/12)."},
 			"jalons": [{"libelle": "avènement", "borne": {"ere": "portails", "entre": [2850, 2450]}}],
 			"couche": "histoire", "categorie": "cite", "autorite": "synthese", "visibilite": "public",
 			"origine": ["levant"],
 			"tags": {"peuples": ["hebreux"], "lieux": ["jerusalem"], "themes": ["monotheisme"]},
-			"sources": [{"fichier": "monde/20261011_frise_chronologique_fusionnee.md", "date": "2026-08-19", "citation": "Jérusalem existe déjà comme cité ancienne", "archive": "monde/20260819_frise_chronologique_de_telluris.md"}]
+			"sources": [{"fichier": "monde/20261011_frise_chronologique_fusionnee.md", "date": "2026-08-19", "citation": "Jérusalem existe déjà comme cité ancienne", "archive": "monde/20260819_frise_chronologique_de_telluris.md"}, {"fichier": "monde/20261202_l_ere_antediluvienne.md", "date": "2026-12-02", "citation": "Jérusalem, Babylone, Chartres existent déjà"}]
 		},
 		{
 			"id": "cite_babylone",
 			"titre": "Babylone, la Porte des Dieux",
 			"titre_court": "Babylone",
 			"resume": "Cité ancienne et savante au bord de l'Euphrate, sous la protection de Marduk : l'Etemenanki, ses jardins suspendus, ses tablettes, les lois d'Hammurabi. La Tour de Babel, donjon vivant, s'y élève à part.",
-			"quand": {"de": {"ere": "antediluvien", "rang": "premiers_ages"}, "a": {"ere": "donjons", "ouvert": true}, "autorite": "proposition"},
+			"quand": {"de": {"ere": "antediluvien", "rang": "premiers_ages"}, "a": {"ere": "donjons", "ouvert": true}, "autorite": "auteur", "note": "Bourg d'avant le Déluge (Auteur, 02/12)."},
 			"couche": "histoire", "categorie": "cite", "autorite": "auteur", "visibilite": "public",
 			"origine": ["mesopotamie"],
 			"tags": {"peuples": ["babyloniens"], "lieux": ["babylone"], "themes": ["savoir"]},
-			"sources": [{"fichier": "cites/20260819_histoire_de_babylone.md", "date": "2026-08-19", "citation": "Babylone — La Porte des Dieux", "archive": "cites/20260819_histoire_de_babylone.md"}]
+			"sources": [{"fichier": "cites/20260819_histoire_de_babylone.md", "date": "2026-08-19", "citation": "Babylone — La Porte des Dieux", "archive": "cites/20260819_histoire_de_babylone.md"}, {"fichier": "monde/20261202_l_ere_antediluvienne.md", "date": "2026-12-02", "citation": "Jérusalem, Babylone, Chartres existent déjà"}]
 		},
 		{
 			"id": "cite_constantinople",

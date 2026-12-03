@@ -735,7 +735,6 @@ Cette section est volontairement réservée aux éléments qui nécessitent enco
 ## 26.4 Sociétés
 
 - Organisation politique détaillée des différentes Cités-États.
-- Statut juridique des cinq Lignées.
 - Relations exactes entre institutions civiles, religieuses et militaires.
 - Organisation complète des Guildes.
 

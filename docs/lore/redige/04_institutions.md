@@ -20,7 +20,7 @@ Les **Templiers** sont nés eux aussi à l'Âge des Remparts. À l'origine, ils 
 
 Dès cette époque, un groupe spécialisé veillait sur un lieu à part : la grotte de la butte du Tibre, où s'ouvre le portail sans origine qui deviendra Saint-Pierre. Ce groupe y était avant Rome, et il y était encore quand Jésus est venu.
 
-Après la Vague, l'ordre s'est recentré sur les **temples**. Il protège les portails pervertis, devenus donjons, et gère les portails de déplacement qui fonctionnent encore. Sur Telluris, un temple n'est pas d'abord un lieu de culte : c'est une **forteresse bâtie autour d'un portail**. Garde extérieure, garde intérieure, muraille qui encercle la porte, et au-dessus, des **chaires** d'où les magiciens peuvent agir si le donjon déborde. On y contrôle l'accès, on y enregistre les explorateurs et l'on y compte les ressources qui sortent.
+Après la Vague, l'ordre s'est recentré sur les **temples**. Il protège les portails pervertis, devenus donjons, et gère les portails transversaux qui fonctionnent encore. Sur Telluris, un temple n'est pas d'abord un lieu de culte : c'est une **forteresse bâtie autour d'un portail**. Garde extérieure, garde intérieure, muraille qui encercle la porte, et au-dessus, des **chaires** d'où les magiciens peuvent agir si le donjon déborde. On y contrôle l'accès, on y enregistre les explorateurs et l'on y compte les ressources qui sortent.
 
 Le grand maître de tout l'ordre est le **pape**, à Rome. Ce titre n'a aucun lien avec le monothéisme. Il garde un portail capable d'ébranler les religions, et seuls les plus hauts dignitaires savent ce qu'ils en font.
 

@@ -6,7 +6,7 @@
 
 Sur Telluris, la magie n'est jamais gratuite. Chaque sort consomme quelque chose de réel : une boule de feu brûle du **soufre**, et sans soufre, pas de boule de feu. La puissance d'un magicien est donc aussi un choix économique : ce qu'il peut lancer dépend de ce qu'il peut payer et porter.
 
-Elle a d'autres limites encore. Un sort que l'on maintient se paie à chaque instant, jusqu'à l'épuisement. Les sorts les plus puissants demandent un long temps d'incantation. Et la magie des portails échappe aux magiciens : aucun sort ne transporte d'une cité à une autre ; le plus qu'un magicien puisse faire est un saut d'une enjambée sur le champ de bataille.
+Elle a d'autres limites encore. Un sort que l'on maintient se paie à chaque instant, jusqu'à l'épuisement. Les sorts les plus puissants demandent un long temps d'incantation. Et la magie des portails échappe aux magiciens : aucun sort ne transporte d'un lieu à un autre ; le plus qu'un magicien puisse faire est un saut d'une enjambée sur le champ de bataille.
 
 La magie s'apprend dans des **écoles** : sainte, élémentaire, de bataille, illusoire, de la nature, de la démonologie, de la nécromancie. Les érudits ne s'accordent pas sur leur classement.
 
@@ -24,7 +24,7 @@ On n'y va pas toujours seul. On peut recruter des compagnons, les engager pour u
 
 ## Les auberges
 
-Dans chaque cité, les auberges sont les lieux où l'on se retrouve. On y prend une table, on y échange les nouvelles, on lit le tableau d'information, et l'on y passe la nuit. Chacune a son caractère : à Lutecia, l'auberge de la Grève, celle de la Seine, des Écoles, des Halles, du Palais, du Petit-Pont, et le **Coq de Lutèce**, dans les faubourgs.
+Dans chaque cité, les auberges sont les lieux où l'on se retrouve. On y prend une table, on y échange les nouvelles, on lit le tableau d'information, et l'on y passe la nuit. Chacune a son caractère : à Lutecia, l'auberge de la Grève, celle de la Seine, de la Cité, du Parvis, des Écoles, des Halles, du Palais, du Petit-Pont, le Lion d'Or, et le **Coq de Lutèce**, dans les faubourgs.
 
 ## Une demeure à soi
 

@@ -56,7 +56,7 @@ En France, le **loup-garou** est un anthrope maudit que la **pleine lune** chang
 
 En Bretagne, on conte l'histoire de **Bisclavret**, un chevalier qui devenait loup et cachait ses vêtements pour pouvoir les retrouver. Privé d'eux, il reste loup. On dit qu'un seigneur breton garde à sa cour un loup doux et loyal, sans savoir qui il est.
 
-Quant à la **Bête du Gévaudan**, personne n'a jamais su si c'était un loup-garou, un loup géant ou une autre bête *(proposé, non tranché)*.
+Quant à la **Bête du Gévaudan**, personne n'a jamais su si c'était un loup-garou, un loup géant ou une autre bête.
 
 ## Les loups-garous et les vampires
 

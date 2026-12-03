@@ -8,7 +8,7 @@ Un vampire peut être de n'importe quelle Lignée : un Strigoï ogre, une lamie 
 
 Vlad était le prince d'une cité-État. Un **balaur**, le dragon-serpent à plusieurs têtes, sorti d'un donjon qui avait débordé, ravageait les terres agricoles autour de ses remparts. Vlad avait l'habitude d'**empaler** les monstres abattus en lisière de ses terres, pour signaler aux autres que la lisière était tenue. Le balaur fut celui qu'il ne parvint pas à empaler.
 
-Il partit le combattre au dehors. Pendant son absence, un faux message annonça sa mort. À son retour, sa femme se jeta devant lui de la plus haute tour de son donjon. Vlad renia toutes ses croyances et **maudit les dieux**. Les dieux le punirent par le vampirisme. Depuis, il empale aussi des Anthropes.
+Il partit le combattre au dehors. Pendant son absence, un faux message annonça sa mort. À son retour, sa femme se jeta devant lui de la plus haute tour de son château. Vlad renia toutes ses croyances et **maudit les dieux**. Les dieux le punirent par le vampirisme. Depuis, il empale aussi des Anthropes.
 
 Ses héritiers sont des séducteurs d'apparence toute anthrope, souvent masculins, aussi habiles à l'épée qu'en magie. On range parmi eux **Lord Ruthven**, qui circule dans la haute société sans éveiller le moindre soupçon. Le soleil les **brûle**. Ils doivent dormir dans la **terre natale** de leur cité.
 
@@ -20,7 +20,7 @@ Le traître avait fui, difforme. Depuis, il déforme chaque cadavre qu'il relèv
 
 ## Les Nosferatu
 
-Ce sont les élèves de **Hārūt et Mārūt**, à Babylone. Chauves, livides, laids, ils ne peuvent passer pour des Anthropes, mais leur magie est d'un niveau que peu de vivants atteignent. Le soleil les **consume**, et **toute lumière** les blesse, y compris celle de la magie Sainte.
+Ce sont les élèves de **Hārūt et Mārūt**, à Babylone. Chauves, livides, laids, ils ne peuvent passer pour des Anthropes, mais leur magie est d'un niveau que peu de vivants atteignent. Le soleil les **consume**, et **toute lumière** les blesse, y compris celle de la magie sainte.
 
 ## Les dragons de sang
 
@@ -28,7 +28,7 @@ Un soir, dans une **auberge-relais** gardée par des paladins, un carrosse aux r
 
 Le plus pieux d'entre eux la combattit par sa foi et par les armes. Il tomba, puis se releva. À mesure que le combat durait, d'autres se relevèrent : le sang de la lamie, répandu sur leurs cadavres encore frais, avait contaminé leurs corps. Leur **foi** leur épargna la plupart de ses travers. À la fin, tous étaient tombés au moins une fois, et la lamie comme son cocher étaient morts. Le nom de ce paladin et le lieu de l'auberge restent inconnus.
 
-Ces paladins appartenaient à l'**Ordre du Dragon**. **Vlad II**, le père de Dracula, en était ; il est aujourd'hui un dragon de sang immortel. Les dragons de sang restent souvent empathiques, bons au sens où l'on dit d'un homme qu'il est humain. Ceux qui gardent la foi ne craignent pas le soleil. Ceux qui l'ont perdue sont devenus les **Chevaliers du Sang** et les **Seigneurs du Sang** ; le soleil ne leur cause qu'une simple gêne. Il y a aujourd'hui autant de déchus que de fidèles. Tous sont affaiblis par le **parjure**.
+Ces paladins appartenaient à l'**Ordre du Dragon**. **Vlad II**, le père de Dracula, en était ; il est aujourd'hui un dragon de sang immortel. Les dragons de sang restent souvent empathiques, bons au sens où l'on dit de quelqu'un qu'il a du cœur. Ceux qui gardent la foi ne craignent pas le soleil. Ceux qui l'ont perdue sont devenus les **Chevaliers du Sang** et les **Seigneurs du Sang** ; le soleil ne leur cause qu'une simple gêne. Il y a aujourd'hui autant de déchus que de fidèles. Tous sont affaiblis par le **parjure**.
 
 ## Les lamies
 
@@ -36,7 +36,7 @@ Dans une cité proche de la Mésopotamie, la reine **Lamia** voulait l'immortali
 
 Son mari la trahit tôt et la fit **emmurer vivante**. C'est pendant ce long emmurement que Néfertiti trouva une autre méthode pour devenir immortelle ; Néfertiti n'est pas vampire, et sa cour n'en compte aucun. Qui a libéré Lamia, et quand, nul ne le sait.
 
-Les lamies fuirent la Mésopotamie vers le nord et trouvèrent refuge à **Novgorod**, d'où elles se sont répandues dans le monde. La cité paraît ordinaire. La reine y règne pourtant **dans l'ombre**, et le peuple ne parle de ses filles que sous le nom d'***upir***, comme d'une vieille superstition. Par réaction à la trahison de son mari, la reine a d'abord transformé des femmes d'une grande beauté et de haut rang. Les lamies restent avant tout féminines. Les rares lamies masculins, d'une beauté anthrope frappante, sont tolérés sans jamais être au premier rang : esclaves, servants, parfois amants.
+Les lamies fuirent la Mésopotamie vers le nord et trouvèrent refuge à **Novgorod**, d'où elles se sont répandues dans le monde. La cité paraît ordinaire. La reine y règne pourtant **dans l'ombre**, et le peuple ne parle de ses filles que sous le nom d'***upir***, comme d'une vieille superstition. Par réaction à la trahison de son mari, la reine a d'abord transformé des femmes d'une grande beauté et de haut rang. Les lamies restent avant tout féminines. Les rares lamies mâles, d'une beauté anthrope frappante, sont tolérés sans jamais être au premier rang : esclaves, servants, parfois amants.
 
 La comtesse **Báthory**, qui se baignait dans le sang, était une lamie, comme **Carmilla**. Dans les Highlands, les **baobhan sith** sont des lamies parties vers l'ouest : elles dansent avec les chasseurs avant de boire leur sang. En Irlande, la **Dearg Due** fut vendue par son père à un chef cruel qui l'enferma ; elle se laissa mourir. Une lamie de passage, dont nul ne sait le nom, la releva, et la Dearg Due but le sang de son mari, puis celui de son père. Depuis, elle séduit des hommes avant de les vider. Contre toutes, le **fer** et les **chevaux** protègent.
 

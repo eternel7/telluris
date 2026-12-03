@@ -8,7 +8,7 @@ Chaque passage de rang, du D au S+, a sa grande quête. Jusqu'au rang B, elles r
 |---|---|---|
 | D | **Les rats de la crypte** | les catacombes de Lutecia |
 | C | **La route de Saint-Denis** | la route du nord |
-| B | **La porte qui ne devait pas s'ouvrir** | un temple templier près de Lutecia |
+| B | **La porte qui ne devait pas s'ouvrir** | l'Enclos du Temple, à Lutecia, et le donjon des catacombes |
 | A | **Le serpent sous la cité** | Mu |
 | A | **L'Hekla** | Reykjavik, la forteresse du volcan, puis l'Enfer de Lucifer |
 | S | **Rome, vers le Paradis** | Rome |

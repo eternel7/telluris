@@ -1,6 +1,6 @@
 # La Lignée féline et les peuples isolés
 
-Après des millénaires, une population anthropique n'a que deux destins : soit elle s'est mêlée aux autres et vit partout, soit elle est restée si différente qu'elle vit isolée, dans un lieu reculé ou derrière un donjon. Les peuples qu'évoquent les Nāgas, les tengu ou garuda, Cernunnos, les ours sacrés des Aïnous, les selkies ou les cynocéphales relèvent du second destin : ?{des peuplades locales, des civilisations isolées ou des créatures de donjon, jamais des Lignées jouables}?.
+Après des millénaires, une population anthropique n'a que deux destins : soit elle s'est mêlée aux autres et vit partout, soit elle est restée si différente qu'elle vit isolée, dans un lieu reculé ou derrière un donjon. Les peuples qu'évoquent les Naga, les tengu ou garuda, Cernunnos, les ours sacrés des Aïnous, les selkies ou les cynocéphales relèvent du second destin : ?{des peuplades locales, des civilisations isolées ou des créatures de donjon, jamais des Lignées jouables}?.
 
 ?{Les Félins, eux, seraient une Lignée reconnue mais moins répandue, née dans l'archipel qui correspond au Japon puis dispersée : plus nombreux en certaines régions, présents dans toutes les Cités-États, sans culture, langue ni religion qui leur soit propre.}? ?{Toute nouvelle Lignée jouable devrait remplir quatre conditions : ancienneté, dispersion, intégration, différenciation.}?
 

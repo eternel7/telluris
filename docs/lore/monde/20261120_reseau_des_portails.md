@@ -51,7 +51,7 @@ Venise a trois portes : **Saint-Marc**, la diplomatique, vers **Constantinople**
 
 Les trois portes de **Petra** (la Khazneh vers Alexandrie, ad-Deir vers Bucarest, le Qasr al-Bint vers Muziris) ont tenu parce que les gardiens et les Architectes ont tout réparé très vite ; ?{les quatre qui ont viré dormaient dans des tombeaux royaux rarement visités.}? Bucarest n'a pas d'autre lien.
 
-**Aksoum** a deux portes : l'**héritage de Salomon** vers Jérusalem, bâti pour la reine de Saba, et la route de **Muziris**. Muziris, carrefour du poivre sur la côte de Malabar, a une troisième porte, vers **Pékin**, et Pékin une seconde, vers **Tokyo**, qui la rattache au réseau d'Aix. Teotihuacan reste au bout de sa seule porte.
+**Aksoum** a deux portes : l'**héritage de Salomon** vers Jérusalem, bâti pour la reine de Saba et autour duquel Salomon fit édifier le Temple, et la route de **Muziris**. Muziris, carrefour du poivre sur la côte de Malabar, a une troisième porte, vers **Pékin**, et Pékin une seconde, vers **Tokyo**, qui la rattache au réseau d'Aix. Teotihuacan reste au bout de sa seule porte.
 
 ## Le réseau carolingien
 
