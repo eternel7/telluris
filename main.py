@@ -5,7 +5,7 @@ import logging
 from typing import Annotated
 from fastapi import FastAPI, Request, Depends, HTTPException, Response, Body, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse, StreamingResponse, FileResponse
 from fastapi.templating import Jinja2Templates
 from jinja2 import pass_context
 from jinja2.utils import htmlsafe_json_dumps
@@ -96,7 +96,7 @@ from utils import serveur as serveur_util
 from utils import grimoires as grimoires_util
 from utils import catalogue_capacites
 from utils import lore as lore_util
-from utils import lore_outils, lore_livre
+from utils import lore_outils, lore_livre, lore_audio
 from utils import chronologie as chronologie_util
 from utils import simulateur as simulateur_util
 from utils import potentiel as potentiel_util
@@ -2236,7 +2236,8 @@ def admin_lore(request: Request, current_user: Annotated[User, Depends(get_curre
 		context={"title": "Lore de Telluris", "groupes": lore_util.grouper(entrees),
 				 "types": donnees["types"], "parcours": lore_outils.parcours(entrees),
 				 "nouveautes": lore_outils.quoi_de_neuf(entrees),
-				 "selections": lore_livre.selections_disponibles(entrees)}
+				 "selections": lore_livre.selections_disponibles(entrees),
+				 "audio_lore": lore_audio.options_client(lore_audio.piper_disponible())}
 	)
 
 
@@ -2310,6 +2311,42 @@ def admin_lore_livre_epub(current_user: Annotated[User, Depends(get_current_user
 					headers={"Content-Disposition": f'attachment; filename="{lore_livre.nom_fichier(selection)}"'})
 
 
+@app.post("/admin/lore/audio")
+def admin_lore_audio(body: dict, current_user: Annotated[User, Depends(get_current_user)]):
+	"""Lance (ou retrouve en cache) l'audio Piper des blocs envoyés → état des tronçons
+	(utils/lore_audio.py). 503 sans Piper : le client garde la voix du navigateur."""
+	_exiger_admin_api(current_user)
+	if not lore_audio.piper_disponible():
+		raise HTTPException(status_code=503, detail="Piper absent du conteneur")
+	try:
+		return lore_audio.GENERATEUR.demander(body.get("textes"), body.get("voix") or lore_audio.VOIX_DEFAUT,
+											  prefetch=bool(body.get("prefetch")))
+	except ValueError as e:
+		raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/admin/lore/audio/etat/{cle_plan}")
+def admin_lore_audio_etat(cle_plan: str, current_user: Annotated[User, Depends(get_current_user)]):
+	"""État d'un plan déjà demandé (sondé par le client tant qu'il est `en_cours`).
+	⚠️ Routes audio déclarées AVANT `/admin/lore/{cle:path}`, qui les capterait."""
+	_exiger_admin_api(current_user)
+	etat = lore_audio.GENERATEUR.etat(cle_plan)
+	if etat is None:
+		raise HTTPException(status_code=404, detail="Plan inconnu")
+	return etat
+
+
+@app.get("/admin/lore/audio/fichier/{nom}")
+def admin_lore_audio_fichier(nom: str, current_user: Annotated[User, Depends(get_current_user)]):
+	"""Un tronçon audio (nom = empreinte de son contenu : immuable, cache long)."""
+	_exiger_admin_api(current_user)
+	chemin = lore_audio.GENERATEUR.chemin(nom)
+	if chemin is None:
+		raise HTTPException(status_code=404, detail="Audio inconnu")
+	return FileResponse(chemin, media_type="audio/mpeg" if nom.endswith(".mp3") else "audio/wav",
+						headers={"Cache-Control": "private, max-age=31536000, immutable"})
+
+
 @app.get("/admin/lore/chronologie", response_class=HTMLResponse)
 def admin_lore_chronologie(request: Request, current_user: Annotated[User, Depends(get_current_user)]):
 	"""Frise SVG du lore (docs/lore/chronologie.json, utils/chronologie.py). ⚠️ Déclarée AVANT
@@ -2352,6 +2389,7 @@ def admin_lore_fichier(cle: str, request: Request, current_user: Annotated[User,
 				 "corps": lore_outils.lier_entites(corps, donnees, entree["cle"]),
 				 "illustrations": lore_outils.illustrations(compte, donnees, cle_courante=entree["cle"]),
 				 "etape": lore_outils.position_parcours(parcours, entree["cle"]),
+				 "audio_lore": lore_audio.options_client(lore_audio.piper_disponible()),
 				 "precedent": voisins[k - 1] if k > 0 else None,
 				 "suivant": voisins[k + 1] if k + 1 < len(voisins) else None}
 	)

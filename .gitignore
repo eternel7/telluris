@@ -27,3 +27,6 @@ node_modules/
 
 # Claude Code : réglages personnels (permissions locales), jamais partagés.
 .claude/settings.local.json
+
+# Lecture audio du lore (utils/lore_audio.py) : voix Piper téléchargées + tronçons générés.
+/.cache/

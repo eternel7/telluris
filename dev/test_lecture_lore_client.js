@@ -11,8 +11,11 @@
 //
 // MÉTHODE : extraction par nom (accolades équilibrées), `runInThisContext`.
 //
-// HORS DE PORTÉE (à vérifier à l'écran, CLAUDE.md §15) : `speechSynthesis` lui-même, les voix,
-// le surlignage du bloc lu, la reprise au clic.
+// Audio serveur (utils/lore_audio.py) : position d'un bloc dans les tronçons, bloc entendu à un
+// instant (le surlignage suit le son), silence de déverrouillage.
+//
+// HORS DE PORTÉE (à vérifier à l'écran, CLAUDE.md §15) : `speechSynthesis` et `<audio>` eux-mêmes,
+// les voix, la lecture écran verrouillé, Media Session.
 
 const path = require('path');
 const assert = require('assert');
@@ -37,7 +40,8 @@ function extraire(nom) {
 	throw new Error('accolades déséquilibrées dans ' + nom);
 }
 
-const FONCTIONS = ['lectureNettoyer', 'lectureDecouper', 'lectureSelection', 'loreEtatGroupe'];
+const FONCTIONS = ['lectureNettoyer', 'lectureDecouper', 'lectureSelection', 'loreEtatGroupe',
+	'loreAudioPosition', 'loreAudioBlocA', 'loreSilenceWav'];
 vm.runInThisContext(FONCTIONS.map(extraire).join('\n') + '\nglobalThis.F = {' + FONCTIONS.join(',') + '};');
 
 let echecs = 0, n = 0;
@@ -100,6 +104,41 @@ t('accordéon : en recherche, groupe non vide OUVERT même fermé, groupe vide c
 	assert.deepStrictEqual(F.loreEtatGroupe(2, true, true), { cache: false, ouvert: true });
 	assert.deepStrictEqual(F.loreEtatGroupe(2, true, false), { cache: false, ouvert: true });
 	assert.deepStrictEqual(F.loreEtatGroupe(0, true, false), { cache: true, ouvert: false });
+});
+
+// Plan de 3 tronçons : blocs [0,2) [2,5) [5,6) ; le 3ᵉ n'est pas encore généré.
+const ETAT = { plan: [[0, 2], [2, 5], [5, 6]], troncons: [
+	{ url: 'a.mp3', debuts: [0, 3.2], duree: 6 },
+	{ url: 'b.mp3', debuts: [0, 10, 25.5], duree: 40 },
+	null,
+] };
+
+t('audio : position d\'un bloc = tronçon + instant ; t null si pas encore généré ; null hors plan', () => {
+	assert.deepStrictEqual(F.loreAudioPosition(ETAT, 0), { troncon: 0, t: 0 });
+	assert.deepStrictEqual(F.loreAudioPosition(ETAT, 1), { troncon: 0, t: 3.2 });
+	assert.deepStrictEqual(F.loreAudioPosition(ETAT, 4), { troncon: 1, t: 25.5 });
+	assert.deepStrictEqual(F.loreAudioPosition(ETAT, 5), { troncon: 2, t: null });
+	assert.strictEqual(F.loreAudioPosition(ETAT, 6), null);
+	assert.strictEqual(F.loreAudioPosition(null, 0), null);
+});
+
+t('audio : bloc entendu à un instant (indices globaux, petite avance tolérée)', () => {
+	assert.strictEqual(F.loreAudioBlocA(ETAT, 0, 0), 0);
+	assert.strictEqual(F.loreAudioBlocA(ETAT, 0, 3.17), 1);
+	assert.strictEqual(F.loreAudioBlocA(ETAT, 1, 9.9), 2);
+	assert.strictEqual(F.loreAudioBlocA(ETAT, 1, 10), 3);
+	assert.strictEqual(F.loreAudioBlocA(ETAT, 1, 39), 4);
+});
+
+t('audio : silence de déverrouillage = WAV valide (en-tête RIFF, taille cohérente)', () => {
+	const uri = F.loreSilenceWav(100, 8000);
+	assert.ok(uri.startsWith('data:audio/wav;base64,'));
+	const o = Buffer.from(uri.split(',')[1], 'base64');
+	assert.strictEqual(o.toString('ascii', 0, 4), 'RIFF');
+	assert.strictEqual(o.toString('ascii', 8, 12), 'WAVE');
+	assert.strictEqual(o.readUInt32LE(24), 8000);
+	assert.strictEqual(o.readUInt32LE(40), 800 * 2);
+	assert.strictEqual(o.length, 44 + 1600);
 });
 
 console.log(`\n${n - echecs} / ${n} tests passés`);
