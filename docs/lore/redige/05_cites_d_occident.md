@@ -90,7 +90,7 @@ Deux portails transversaux la relient au monde : le **Panthéon**, le plus ancie
 
 ### Venise, la Sérénissime
 
-Venise est une république stable : un **Doge** élu à vie, un Grand Conseil, et le redouté **Conseil des Dix**. Elle règne sur la Méditerranée orientale et détient tout le savoir sur les mœurs des monstres marins.
+Venise est une république stable : un **Doge** élu à vie, un Grand Conseil, et le redouté **Conseil des Dix**. Elle domine le commerce de la Méditerranée orientale et détient tout le savoir sur les mœurs des monstres marins.
 
 Son **Arsenal** produit une galère complète en quelques heures, grâce au travail à la chaîne, aux magiciens élémentaires et à des spécialistes dont on ne dit rien. Les paladins maritimes y résident. Au sud de la lagune, des protections magiques retiennent les monstres et les flux erratiques de l'Adriatique.
 

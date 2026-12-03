@@ -30,7 +30,7 @@ Les Lignées n'ont ni territoire, ni histoire, ni royaume qui leur soit propre. 
 
 ## Les peuples restés à l'écart
 
-Après des millénaires, une population anthrope n'a que deux destins : soit elle s'est mêlée aux autres et vit partout, soit elle est restée si différente qu'elle vit à l'écart, dans un lieu reculé ou derrière un donjon. Les peuples qu'évoquent les Nāgas, les tengu ou les garuda, Cernunnos, les ours sacrés des Aïnous, les selkies ou les cynocéphales relèvent du second destin. Ce ne sont pas des Lignées ; ce seraient des peuplades locales, des civilisations isolées ou des créatures de donjon *(proposé, non tranché)*.
+Après des millénaires, une population anthrope n'a que deux destins : soit elle s'est mêlée aux autres et vit partout, soit elle est restée si différente qu'elle vit à l'écart, dans un lieu reculé ou derrière un donjon. Les peuples qu'évoquent les Naga, les tengu ou les garuda, Cernunnos, les ours sacrés des Aïnous, les selkies ou les cynocéphales relèvent du second destin. Ce ne sont pas des Lignées ; ce seraient des peuplades locales, des civilisations isolées ou des créatures de donjon *(proposé, non tranché)*.
 
 On parle parfois d'une sixième Lignée, les **Félins** : un même sang différencié très anciennement, d'apparence anthrope mais avec des oreilles et une queue de chat et des yeux félins, nés dans l'archipel qui correspond au Japon puis dispersés dans toutes les cités *(proposé, non tranché ; le monde compte cinq Lignées)*. Les **bakeneko** et les **nekomata**, eux, existent bel et bien : ce sont des créatures surnaturelles, et leurs légendes se sont mêlées à celles des Félins.
 

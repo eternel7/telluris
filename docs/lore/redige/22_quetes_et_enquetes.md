@@ -20,13 +20,13 @@ Dans la crypte de la nécropole attendent **trois Strigoï** : les morts que le 
 
 ## Rang C — La route de Saint-Denis
 
-Ce n'est pas une épreuve de rang, mais la quatrième escorte de **Bouchard de Clignancourt**, le paladin nain des routes de Montmartre, après le convoi de Chartres, les pèlerins de Reims et la route silencieuse. Trois convois partis pour le **Relais de Saint-Denis** sont arrivés avec des blessés et des chariots griffés, mais sans un seul mort, et c'est ce qui l'inquiète.
+Ce n'est pas une épreuve de rang, mais la quatrième escorte de **Bouchard de Clignancourt**, le paladin nain des routes de Montmartre, après le convoi de Chartres, les pèlerins de Rhemi et la route silencieuse. Trois convois partis pour le **Relais de Saint-Denis** sont arrivés avec des blessés et des chariots griffés, mais sans un seul mort, et c'est ce qui l'inquiète.
 
 Sur la route du nord, des **loups** harcèlent les flancs du convoi et des **corneilles** tournent au-dessus. Ils ne cherchent pas à tuer : ils rabattent le convoi hors de la grande route, vers un vieux chemin envahi de ronces, le **Chemin du Saint**. Au coude du chemin, parmi les ruines d'une borne, attend le **serpent de Marcel**, un être unique. Les loups restent à la lisière : ils attendent les restes.
 
 Le Relais est un monastère-relais fortifié, bâti autour d'une basilique qui abrite le tombeau de Denis ; c'était une auberge-relais bien avant les monothéismes. **Frère Hilduin**, le portier, un elfe si vieux que sa peau semble de parchemin, croit que la bête du Chemin est celle qui a décapité Denis. Deux légendes se contredisent. Dans l'une, **Denis**, paladin de la Butte à l'Âge des Remparts, marcha vers le nord, sa tête entre les mains, et la bête le suivit sans jamais le rattraper, jusqu'à s'arrêter là où il tomba. Dans l'autre, **Marcel**, un vieil homme au bâton, fit sortir un serpent de Lutecia et le perdit de vue ; dans les faubourgs, on dit encore « emmené par Marcel » de ce qui a disparu *(proposé, non tranché)*. Ce n'est peut-être pas la même bête.
 
-De retour à Montmartre, Bouchard a fait demander aux Templiers : pas un donjon à deux lieues. La bête était là avant la route, peut-être avant les murs ; on a fait un coude pour l'éviter, puis on a oublié pourquoi. C'est la vérité du monde, et personne ne peut la prouver. Au Sacré-Cœur, **Dame Geneviève** n'y croit pas davantage. Et pourquoi les loups rabattent-ils maintenant, personne ne le sait.
+De retour à Montmartre, Bouchard a fait demander aux Templiers : pas un donjon à deux lieues. La bête était là avant la route, peut-être avant les murs ; on a fait un coude pour l'éviter, puis on a oublié pourquoi. C'est la vérité du monde, et personne ne peut la prouver. Au Sacré-Cœur, **Dame Geneviève**, elle, n'y croit pas. Et pourquoi les loups rabattent-ils maintenant, personne ne le sait.
 
 ## Rang C — La pièce derrière le mur
 
@@ -38,7 +38,7 @@ La boîte n'est pas un contenant : des vivants l'habitent, ce que Villard interd
 
 ## Les épreuves des rangs B et A de Lutecia
 
-Pour monter au rang B, puis au rang A, il faut faire ses preuves auprès de **Maëlys de Valombre**. Elle ne propose pas une épreuve mais plusieurs, et l'aventurier en choisit une à la fois. Les chasses mènent sur la carte de France, jamais dans Lutecia.
+Pour monter au rang B, puis au rang A, il faut faire ses preuves auprès de **Maëlys de Valombre**. Elle ne propose pas une épreuve mais plusieurs, et l'aventurier en choisit une à la fois. Les chasses mènent à travers la France, jamais dans Lutecia.
 
 **Vers le rang B.**
 
