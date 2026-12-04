@@ -520,13 +520,17 @@ def donjon(cle, nom, description):
 							 "niveau_min": nmin, "niveau_max": nmax}]}
 
 
-def lien(a, pos_a, label_a, b, label_b, pos_b=(0, 0), type_="chemin", bouton_a=None, slug=None):
+def lien(a, pos_a, bouton_en_a, b, bouton_en_b, pos_b=(0, 0), type_="chemin", bouton_a=None, slug=None):
+	"""`bouton_en_a` = le texte du bouton qu'on LIT debout en `a` (case `pos_a`), qui mène à `b`.
+	⚠️ Le jeu affiche le label du nœud DESTINATION (`lieux.passages_carte`, play_town) : ce texte est donc
+	écrit sur le nœud de `b`, et `bouton_en_b` sur celui de `a`. Les arguments se lisent depuis où l'on se
+	tient ; seule cette fonction fait l'échange (libellés posés à l'envers le 29/11, corrigés le 04/12)."""
 	s = lambda x: x.split(":", 1)[1]  # noqa: E731
-	na = {"lieu": a, "pos": list(pos_a), "label": label_a}
+	na = {"lieu": a, "pos": list(pos_a), "label": bouton_en_b}
 	if bouton_a is not None:
 		na["bouton"] = bouton_a
 	return {"_id": f"link:{slug or s(b) + '_to_' + s(a)}", "type": "connection",
-			"nodes": [na, {"lieu": b, "pos": list(pos_b), "label": label_b}],
+			"nodes": [na, {"lieu": b, "pos": list(pos_b), "label": bouton_en_a}],
 			"metadata": {"type": type_, "status": "ouvert"}}
 
 
@@ -645,9 +649,9 @@ def surface(par_id):
 		lien(REYKJAVIK, POS_HALLGRIM, "Entrer à la Hallgrímskirkja", HALLGRIM, "Sortir dans la ville"),
 		lien(REYKJAVIK, POS_COMMANDERIE, "Entrer à la commanderie des Templiers", COMMANDERIE, "Ressortir dans la ville"),
 		lien(ISLANDE, POS_FORTERESSE, "Monter à la forteresse de l'Hekla", FORTERESSE, "Redescendre du volcan"),
-		lien(FORTERESSE, (0, 0), "Ressortir de la cour", COUR, "Entrer dans la cour"),
-		lien(COUR, (0, 0), "Remonter dans la cour", CELLULES, "Descendre aux cellules"),
-		lien(COUR, (0, 0), "Remonter dans la cour", SEUIL, "Passer la porte de fer"),
+		lien(FORTERESSE, (0, 0), "Entrer dans la cour", COUR, "Ressortir de la cour"),
+		lien(COUR, (0, 0), "Descendre aux cellules", CELLULES, "Remonter dans la cour"),
+		lien(COUR, (0, 0), "Passer la porte de fer", SEUIL, "Remonter dans la cour"),
 		lien(ISLANDE, POS_CAVITE, "Entrer dans la cavité", CAVITE, "Ressortir sur la route du volcan", pos_b=PORTES[CAVITE]),
 	]
 	return [nidaros, hallgrim, commanderie, forteresse, cour, cellules, seuil, cavite] + liens
@@ -1357,14 +1361,14 @@ def les_salles_et_donjons():
 def liens_de_l_enfer():
 	P = PORTES
 	return [
-		lien(SEUIL, (0, 0), "Remonter au seuil", HAUT_ENFER, "Descendre dans le gouffre"),
-		lien(HAUT_ENFER, (0, 0), "Remonter l'escalier", ACHERON, "Descendre à la rive de l'Achéron", pos_b=P[ACHERON]["entree"]),
+		lien(SEUIL, (0, 0), "Descendre dans le gouffre", HAUT_ENFER, "Remonter au seuil"),
+		lien(HAUT_ENFER, (0, 0), "Descendre à la rive de l'Achéron", ACHERON, "Remonter l'escalier", pos_b=P[ACHERON]["entree"]),
 		lien(ACHERON, P[ACHERON]["barque"], "Monter dans la barque", CORNICHES, "Revenir à la barque", pos_b=P[CORNICHES]["entree"]),
 		lien(CORNICHES, P[CORNICHES]["escalier"], "Descendre l'escalier de la falaise", FANGE, "Remonter vers les corniches",
 			 pos_b=P[FANGE]["entree"]),
 		lien(FANGE, P[FANGE]["festin"], "Entrer dans la salle du festin", FESTIN, "Ressortir dans la fange", pos_b=P[FESTIN]["entree"]),
 		lien(FESTIN, P[FESTIN]["porte"], "Passer la porte du fond", PORTE_FESTIN, "Revenir dans la salle du festin"),
-		lien(PORTE_FESTIN, (0, 0), "Remonter vers la porte du festin", ARENE, "Descendre la pente", pos_b=P[ARENE]["entree"]),
+		lien(PORTE_FESTIN, (0, 0), "Descendre la pente", ARENE, "Remonter vers la porte du festin", pos_b=P[ARENE]["entree"]),
 		lien(ARENE, P[ARENE]["pente"], "Descendre vers les eaux noires", PASSERELLES, "Remonter vers l'arène",
 			 pos_b=P[PASSERELLES]["entree"]),
 		lien(PASSERELLES, P[PASSERELLES]["barque"], "Prendre la barque de Phlégyas", PORTES_DITE, "Revenir à l'embarcadère",
@@ -1373,7 +1377,7 @@ def liens_de_l_enfer():
 			 pos_b=P[TOMBEAUX]["entree"]),
 		lien(TOMBEAUX, P[TOMBEAUX]["tour"], "Monter à la tour", TOUR, "Redescendre au champ des tombeaux", pos_b=P[TOUR]["entree"]),
 		lien(TOMBEAUX, P[TOMBEAUX]["porte"], "Passer la porte de fer", PORTE_TOMBEAUX, "Revenir au champ des tombeaux"),
-		lien(PORTE_TOMBEAUX, (0, 0), "Remonter vers la porte des tombeaux", PHLEGETHON, "Descendre vers le fleuve de sang",
+		lien(PORTE_TOMBEAUX, (0, 0), "Descendre vers le fleuve de sang", PHLEGETHON, "Remonter vers la porte des tombeaux",
 			 pos_b=P[PHLEGETHON]["entree"]),
 		lien(PHLEGETHON, P[PHLEGETHON]["foret"], "Entrer dans la forêt", FORET, "Revenir au fleuve", pos_b=P[FORET]["entree"]),
 		lien(FORET, P[FORET]["desert"], "Sortir vers le désert", DESERT, "Revenir dans la forêt", pos_b=P[DESERT]["entree"]),
@@ -1383,10 +1387,10 @@ def liens_de_l_enfer():
 		lien(SERPENTS, P[SERPENTS]["ponts"], "Passer aux ponts des flammes", PONTS, "Revenir à la fosse des serpents",
 			 pos_b=P[PONTS]["entree"]),
 		lien(PONTS, P[PONTS]["puits"], "Aller vers le puits", PUITS_GEANTS, "Revenir aux ponts"),
-		lien(PUITS_GEANTS, (0, 0), "Remonter vers les géants", BORD_PUITS, "S'approcher du bord", pos_b=P[BORD_PUITS]["entree"]),
+		lien(PUITS_GEANTS, (0, 0), "S'approcher du bord", BORD_PUITS, "Remonter vers les géants", pos_b=P[BORD_PUITS]["entree"]),
 		lien(BORD_PUITS, P[BORD_PUITS]["cocyte"], "Descendre dans le puits", COCYTE, "Remonter vers le bord du puits"),
 		# L'issue dans la glace : SENS UNIQUE, du dedans (aucun départ depuis le seuil).
-		lien(SEUIL, (0, 0), "L'issue dans la glace", COCYTE, "Prendre l'issue dans la glace", bouton_a=False,
+		lien(SEUIL, (0, 0), "Prendre l'issue dans la glace", COCYTE, "L'issue dans la glace", bouton_a=False,
 			 slug="coeur_du_cocyte_to_seuil_de_l_hekla_issue"),
 	]
 
