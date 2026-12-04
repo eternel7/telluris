@@ -960,7 +960,6 @@ décisions.**
 | À arbitrer | Complément § 4.7 | « Vérité dangereuse » sur les Révélateurs | Vérité de haut rang ; ne pas la livrer tôt | Réservée à la trame de haut rang |
 | Mineur | Complément § 4.4 | « grand maître des Paladins » par cité | L'ordre est transversal (les routes entre cités) ; à Rome, le grand maître des Templiers est le pape | « Paladin en chef de la cité », proposé |
 | Mineur | Complément § 4.1 | « Prix de la paix » | Le mot suppose une guerre | « Le prix du passage » |
-| Mineur | Séance | « Lutècia » | Graphie de l'Auteur : **Lutecia** | Corrigé dans la séance (le cahier des règles garde « Lutècia » : à harmoniser) |
 | Mineur | Séance § 12 | Deux titres « Reste ouvert » | Doublon | Un seul |
 
 ### Ce qui fait double emploi
@@ -995,7 +994,7 @@ décisions.**
 | Diplomatie | **Décision collective** : votée par chaque cité selon son régime, 30 jours, renversable à la majorité. |
 | Guilde du joueur | **Chez elle seulement** : la Guilde de son implantation, jamais une seconde Guilde dans une Cité-État. |
 | Cercle des Guildes | **Rencontre entre cités** pour garder la tradition, sans pouvoir de commander. |
-| Graphie | **Lutecia** dans le cahier des règles et les règles du jeu. |
+| Graphie | **Lutècia** partout (graphie retenue le 03/12/2026, lore et jeu ; le questionnaire l'avait d'abord présentée à tort comme « Lutecia »). |
 | Principes du complément | **Tous retenus** : une Guilde par cité ; maître de Guilde ≠ dirigeant ; régime propre à chaque cité ; neuf archétypes, pas un conseil obligatoire. |
 | Le savoir des trois frères | **Fragments seulement**, jamais la technique entière. |
 | Paliers des nouveaux milieux | **Retenus** : portails visiteur → autorisé → consulté → administrateur ; clandestin inconnu → client → obligé → initié. |

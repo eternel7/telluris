@@ -40,7 +40,7 @@ Des modèles de conception, ni exhaustifs ni exclusifs :
 | **Gouvernement religieux** | Une institution spirituelle tellurienne gouverne, directement ou non |
 | **Gouvernance mixte** | Plusieurs modèles combinés ; un dirigeant officiel peut être bridé par un conseil ou une institution incontournable |
 
-Exemples déjà décidés : **Lutecia** = conseil des institutions présidé par un prévôt (§ 14) ; **Camelot** = la Table ronde ; **Aksoum** = une reine ; **Tyr** = roi, grand prêtre et teinturiers ; **Carthage** = suffètes, Cent-Quatre et amiral.
+Exemples déjà décidés : **Lutècia** = conseil des institutions présidé par un prévôt (§ 14) ; **Camelot** = la Table ronde ; **Aksoum** = une reine ; **Tyr** = roi, grand prêtre et teinturiers ; **Carthage** = suffètes, Cent-Quatre et amiral.
 
 ### 2.3 Les conseils
 
@@ -50,7 +50,7 @@ Une ville peut exclure des groupes de la décision (les non-propriétaires, les 
 
 ### 2.4 La place de la Guilde dans les institutions
 
-La Guilde est reconnue et généralement incontournable, mais pas automatiquement municipale. Selon la ville, le maître de Guilde siège au conseil (Lutecia), y a une voix consultative, est convoqué pour les questions de donjons, négocie directement avec le dirigeant, se fait représenter, ou n'a aucun statut et construit son influence par ses relations. **La Guilde peut être influente sans être souveraine.**
+La Guilde est reconnue et généralement incontournable, mais pas automatiquement municipale. Selon la ville, le maître de Guilde siège au conseil (Lutècia), y a une voix consultative, est convoqué pour les questions de donjons, négocie directement avec le dirigeant, se fait représenter, ou n'a aucun statut et construit son influence par ses relations. **La Guilde peut être influente sans être souveraine.**
 
 ## 3. La Guilde des Aventuriers dans sa cité
 
@@ -225,7 +225,7 @@ Les archétypes ne forment pas neuf chaînes de quêtes indépendantes : leur in
 - **Une disparition** — une personne disparaît après avoir découvert une irrégularité dans l'exploitation d'un portail : la pègre connaît ses derniers déplacements, le marchand a financé son voyage, la Guilde a fourni son escorte, les Templiers contrôlent le portail, l'Architecte connaît une anomalie, le dirigeant veut éviter le scandale, le chef religieux y lit un signe, le chef de la garde soupçonne un réseau qui revend des cristaux à une maison étrangère, les Paladins savent qu'un convoi a évité les routes. Elle a peut-être disparu volontairement.
 - **Crise de gouvernance** autour d'un portail stratégique — stabilité, autonomie des aventuriers, contrôle renforcé, moratoire technique, continuité du commerce, défense, surcharge des routes si le portail ferme, principes du culte ; la pègre profite des désaccords.
 - **Crise de succession** — le dirigeant disparaît ou perd sa légitimité ; chaque institution soutient son candidat ; la pègre finance plusieurs candidats. Le joueur peut devenir soutien décisif, médiateur, faiseur de roi, ou défendre une régence, un partage des pouvoirs, une réforme du conseil — jamais régner lui-même.
-- **Un portail trop rentable** (Lutecia) — le maître de Guilde en veut le contrôle, les Templiers refusent, le marchand finance en secret ses partisans, le dirigeant en dépend financièrement, le chef religieux tient à enfermer une menace du donjon.
+- **Un portail trop rentable** (Lutècia) — le maître de Guilde en veut le contrôle, les Templiers refusent, le marchand finance en secret ses partisans, le dirigeant en dépend financièrement, le chef religieux tient à enfermer une menace du donjon.
 
 ### 10.4 La pègre
 
@@ -271,7 +271,7 @@ Les joueurs prennent des responsabilités dans ces institutions et négocient av
 
 Pour chaque cité, à remplir dans sa séance : mode de gouvernement ; source de légitimité ; institutions représentées ; groupes exclus ou sous-représentés (jamais une Lignée) ; intérêts économiques ; poids de la Guilde ; statut des Templiers, Paladins et Architectes ; dépendances aux portails et aux routes ; conflits politiques ; succession ou remplacement des dirigeants.
 
-### Une ascension à Lutecia
+### Une ascension à Lutècia
 
 1. **Héros local** : missions, habitants sauvés, réputation à la Guilde ; un officier Templier s'intéresse à lui.
 2. **Personnage connu** : maître de Guilde, marchand, commandant Templier et représentant du prévôt lui confient chacun des missions.
@@ -298,7 +298,7 @@ Arbitrées le 01/12/2026 par quatre questionnaires, et le 04/12/2026 par quatre 
 | **Diplomatie** (04/12) | Une entente entre cités est une décision collective, votée par chaque cité selon son régime. |
 | **Trames réservées** (04/12) | Le *savoir des trois frères* ne livre que des fragments ; l'*expérience interdite* (portail vers un lieu inconnu de Telluris) attend une trame de l'Auteur. |
 | **Comment avancent les PNJ ?** | Par une **horloge politique par cité**, rattrapée paresseusement au passage d'un joueur. |
-| **Régime de Lutecia** | Un **conseil des institutions** : la Guilde, les Architectes, les Templiers, les Paladins, les marchands, présidé par un **prévôt** sacré à Rhemi. |
+| **Régime de Lutècia** | Un **conseil des institutions** : la Guilde, les Architectes, les Templiers, les Paladins, les marchands, présidé par un **prévôt** sacré à Rhemi. |
 | **Raccords avec l'existant** | **Relations de lieu** → Commerce et cercle local ; **rang de Guilde** → milieu des aventuriers et Légitimité ; **🔎 renseignement** → Information ; **propriétés, ateliers, implantation** → Richesse et Réseau ; **compagnie, compagnons, compagnons-joueurs** → Force. |
 
 Ces règles sont reportées dans [Les règles du jeu et de la technique](20261202_regles_du_jeu.md).
@@ -310,7 +310,7 @@ En temps réel (le jeu n'a qu'une horloge). Le jeu en cours fera foi une fois le
 | Grandeur | Valeur |
 |---|---|
 | Validité d'une décision collective | **30 jours** |
-| Contre-décision avant le terme | **Majorité du conseil** : plus de la moitié des sièges ; à Lutecia, 3 institutions sur 5, le prévôt départage. Les sièges PNJ votent selon leurs intérêts. |
+| Contre-décision avant le terme | **Majorité du conseil** : plus de la moitié des sièges ; à Lutècia, 3 institutions sur 5, le prévôt départage. Les sièges PNJ votent selon leurs intérêts. |
 | Mandat d'un joueur à la tête d'une institution | **60 jours, renouvelable une fois** : 120 jours d'affilée au plus |
 | Horloge politique d'une cité | **Une décision de PNJ par semaine**, rattrapée au passage d'un joueur, **4 au plus** pour une cité longtemps sans visiteur |
 
