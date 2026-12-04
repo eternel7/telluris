@@ -998,3 +998,26 @@ décisions.**
 | Principes du complément | **Tous retenus** : une Guilde par cité ; maître de Guilde ≠ dirigeant ; régime propre à chaque cité ; neuf archétypes, pas un conseil obligatoire. |
 | Le savoir des trois frères | **Fragments seulement**, jamais la technique entière. |
 | Paliers des nouveaux milieux | **Retenus** : portails visiteur → autorisé → consulté → administrateur ; clandestin inconnu → client → obligé → initié. |
+
+---
+
+## 5. Points restants — arbitrage de l'Auteur (04/12/2026, quatre questionnaires)
+
+| Question | Réponse |
+|---|---|
+| Sommet de l'ordre des Paladins | **Chapitre général** des commandeurs, dans une auberge-relais à l'écart des cités ; grand maître itinérant élu, sans siège dans aucune ville. |
+| Auxerre | **Conseil de la mine** : comte héréditaire bridé par échevins, Templiers, Paladins et maître de Guilde. |
+| Rome | **Sénat et papauté**, deux pouvoirs qui se surveillent. |
+| Reykjavik | Gouverneur **élu par l'Althing** ; Akureyri a son propre thing. |
+| Gênes | **Doge élu pour deux ans**, faible ; la Banque de Saint-Georges gouverne l'argent. |
+| Bruges | **Échevins et métiers** ; le Kontor négocie sans voter. |
+| Aix-la-Chapelle | **Dynastie carolingienne**, sacrée à Rhemi ; le réseau suit par tradition. |
+| Constantinople | **Basileus et factions** de l'Hippodrome, qui peuvent le renverser. |
+| Cordoue | **Émir et hadjib**, vizirs, savants consultés. |
+| Alexandrie | **Conseil du Musée**, épistate élu. |
+| Babylone | **Roi renouvelé par l'Akitu** ; lois d'Hammurabi. |
+| Jérusalem | **Roi et Temple**, conseil d'anciens. |
+| Rhemi | **Gardiens de l'Ampoule** et conseil d'échevins. |
+| Chartres | **Chapitre des maîtres**, terrain neutre. |
+| Atlantis | **Dix rois au temple** de Poséidon (Critias). |
+| Aksoum | **Reine et conseil**, titre transmis par les femmes. |

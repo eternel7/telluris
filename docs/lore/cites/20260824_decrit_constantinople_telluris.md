@@ -28,9 +28,14 @@ Sous la ville, la **Citerne Basilique**, un immense réservoir soutenu par trois
 
 Côté mer, la **Corne d'Or** se ferme par une gigantesque chaîne de fer météoritique, à laquelle pend une nasse de filin d'acier qui arrête monstres et navires. Les Byzantins manient le **feu grégeois**, une arme navale incendiaire dont la formule est un secret d'État ; les mages de bataille et les élémentalistes y voient un moyen de frapper les esprits pour un faible coût en mana.
 
+## Le gouvernement de Constantinople
+
+Le basileus de Constantinople a des pouvoirs immenses et un trône fragile. On l'acclame à l'Hippodrome, où les Bleus et les Verts font aussi la valeur des coursiers ; quand la colère monte, les mêmes factions soulèvent la ville et peuvent le renverser. Le Sénat n'est plus qu'un ornement ; une administration savante gouverne au quotidien et garde le secret du feu grégeois.
+
 ## 🗂 Échanges de travail
 
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a8bf1ce-b008-83eb-a13a-5fbac84c5d02)
 - **Créée :** 24/08/2026 · **mise à jour :** 24/08/2026
 - **Messages :** 2
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260824_decrit_constantinople_telluris.md`.
+- **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).

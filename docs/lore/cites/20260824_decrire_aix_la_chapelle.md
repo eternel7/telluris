@@ -45,6 +45,10 @@ Sous son impulsion naît aussi un second réseau : un portail par cité sœur du
 
 Aix est l'un des grands pèlerinages de l'Occident, grâce à ses reliques insignes. Des **nécromants** ont attesté que la plupart sont authentiques, et la cité ne se contente pas de les protéger : elle s'en sert.
 
+## Le gouvernement d'Aix
+
+Les héritiers de Charlemagne règnent sur Aix : sacrés à Rhemi, couronnés dans la chapelle Palatine. Les cités carolingiennes du réseau suivent la dynastie par tradition plus que par obligation, et c'est elle qui coordonne le secours mutuel quand un donjon déborde chez l'une d'elles.
+
 ## 🗂 Échanges de travail
 
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a8c69b8-2028-83eb-9909-9d42b096db0a)
@@ -52,3 +56,4 @@ Aix est l'un des grands pèlerinages de l'Occident, grâce à ses reliques insig
 - **Messages :** 2
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260824_decrire_aix_la_chapelle.md`.
 - **Fusion (24/11/2026) :** reprend « Les cinq portes d'Aix-la-Chapelle » (25/10/2026), archivée dans `docs/archives/lore/cites/20261025_portails_d_aix_la_chapelle.md`.
+- **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).

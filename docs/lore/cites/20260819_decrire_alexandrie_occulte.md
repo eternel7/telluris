@@ -26,9 +26,14 @@ Néfertiti est une **morte-vivante**, pas une vampire, et sa cour ne compte aucu
 
 Alexandrie n'avait pas de portail propre. Elle échange avec le Sud son savoir sur les portails. Depuis, la Khazneh de Petra débouche au **Sérapéum**, qui reçoit le savoir, l'encens et les savoir-faire hydrauliques des Nabatéens, et la porte des Frari, à Venise, y mène aussi.
 
+## Le gouvernement d'Alexandrie
+
+Alexandrie est gouvernée par ses savants : les maîtres du Musée et de la Grande Bibliothèque élisent un épistate qui préside leur conseil. Les familles qui offrent leurs défunts au Sud y pèsent plus qu'elles ne l'avouent, car le Nil se négocie à Abou Simbel.
+
 ## 🗂 Échanges de travail
 
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a8615c2-b718-83eb-9c5c-24251aafcdce)
 - **Créée :** 19/08/2026 · **mise à jour :** 30/11/2026 (Alexandre fondateur, Âge des Portails ; Grande Bibliothèque ; Hypatie : Auteur)
 - **Messages :** 2
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260819_decrire_alexandrie_occulte.md`.
+- **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).

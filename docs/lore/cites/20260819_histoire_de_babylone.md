@@ -22,9 +22,14 @@ Les **Nosferatu**, mages chauves et laids qu'on ne peut prendre pour des Anthrop
 
 Après la Grande Vague, Babylone reçut des êtres sortis du golfe, les **apkallu**, des fragments de savoir sur l'espace, le mana et les ancrages. Avec l'or de **Nemrod**, une école de savants en tira un édifice plus vaste dedans que dehors, qui s'éveilla il y a environ cinq siècles en donjon vertical : la **Tour de Babel**, que Babylone garde sans la commander ([la Tour de Babel](20261123_tour_de_babel.md)).
 
+## Le gouvernement de Babylone
+
+Le roi de Babylone hérite de son trône, mais le remet en jeu chaque année : à l'Akitu, le grand prêtre de Marduk lui ôte ses insignes et ne les lui rend que s'il a bien gouverné. Les lois d'Hammurabi, gravées dans la pierre, le lient comme elles lient ses sujets.
+
 ## 🗂 Échanges de travail
 
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a8608e7-e174-83eb-9eeb-6bab35974fec)
 - **Créée :** 19/08/2026 · **mise à jour :** 23/11/2026 (arbitrage de l'Auteur, en fin de page)
 - **Messages :** 4
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260819_histoire_de_babylone.md`.
+- **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).

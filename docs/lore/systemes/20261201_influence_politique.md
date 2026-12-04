@@ -40,7 +40,35 @@ Des modèles de conception, ni exhaustifs ni exclusifs :
 | **Gouvernement religieux** | Une institution spirituelle tellurienne gouverne, directement ou non |
 | **Gouvernance mixte** | Plusieurs modèles combinés ; un dirigeant officiel peut être bridé par un conseil ou une institution incontournable |
 
-Exemples déjà décidés : **Lutècia** = conseil des institutions présidé par un prévôt (§ 14) ; **Camelot** = la Table ronde ; **Aksoum** = une reine ; **Tyr** = roi, grand prêtre et teinturiers ; **Carthage** = suffètes, Cent-Quatre et amiral.
+Régimes décidés (le détail est dans la séance de chaque cité) :
+
+| Cité | Régime | Modèle |
+|---|---|---|
+| **Lutècia** | Conseil des institutions (Guilde, Architectes, Templiers, Paladins, marchands), présidé par un prévôt sacré à Rhemi | Conseil représentatif |
+| **Auxerre** | Comte héréditaire bridé par un conseil : échevins, Templiers de la mine, Paladins des convois, maître de Guilde | Mixte — la « cité minière » |
+| **Rhemi** | Collège des gardiens de l'Ampoule (sacre les dirigeants voisins) et conseil d'échevins | Mixte |
+| **Chartres** | Chapitre des maîtres de l'école et des sages arbitres, avec Templiers du puits et marchands de grain | Conseil représentatif |
+| **Orléans** | Conseil, veto de l'École des Turcies sur l'eau, maître de Guilde au conseil | Conseil représentatif |
+| **Rome** | Sénat aristocratique (ville, Panthéon) face à la papauté (Saint-Pierre, Château Saint-Ange) | Mixte |
+| **Venise** | Doge élu à vie, Grand Conseil, Conseil des Dix | Oligarchique |
+| **Gênes** | Doge élu pour deux ans, faible ; la Banque de Saint-Georges des quatre familles | Marchand |
+| **Bruges** | Échevins et métiers ; le Kontor négocie sans voter | Représentatif et marchand |
+| **Aix-la-Chapelle** | Dynastie carolingienne, sacrée à Rhemi ; le réseau des cités sœurs la suit par tradition | Princier |
+| **Reykjavik** | Gouverneur élu par l'Althing (et manipulé en secret par le dragon empereur) | Représentatif |
+| **Akureyri** | Son propre thing | Représentatif |
+| **Camelot** | La Table ronde | Mixte |
+| **Constantinople** | Basileus acclamé — et renversable — par les factions de l'Hippodrome ; Sénat d'apparat | Princier |
+| **Cordoue** | Émir à Madinat al-Zahra, gouvernement du hadjib et des vizirs, savants consultés sur les portails | Princier |
+| **Alexandrie** | Conseil des maîtres du Musée et de la Bibliothèque, présidé par un épistate élu | Oligarchie savante |
+| **Abou Simbel** | Néfertiti | Princier |
+| **Jérusalem** | Roi héritier de David aux pouvoirs réduits, gardiens du Temple, conseil d'anciens | Mixte |
+| **Tyr** | Roi héréditaire, grand prêtre de Melqart, conseil des teinturiers | Mixte |
+| **Carthage** | Deux suffètes, Conseil des anciens, Cent-Quatre ; vrai pouvoir à l'amiral du Cothon | Mixte |
+| **Petra** | Conseil à six institutions, veto des gardiens des sources | Conseil représentatif |
+| **Babylone** | Roi héréditaire dont l'Akitu renouvelle chaque année la légitimité ; lois d'Hammurabi | Princier, borné par le rite |
+| **Aksoum** | La reine (titre transmis par les femmes) et son conseil : haras royal, marchands d'Adulis, Templiers | Princier |
+| **Atlantis** | Dix rois, un par lignée des anneaux, réunis au temple de Poséidon ; sortie sur l'aval du temple | Mixte |
+| **Mu** | Assemblées arbitrées par le Ra-Mu | Conseil |
 
 ### 2.3 Les conseils
 
@@ -91,7 +119,7 @@ Neuf **archétypes** pour bâtir les personnages importants d'une cité, **pas u
 | **Chef de la garde** | Remparts, battues contre la faune, réponse aux débordements | Défense, discipline, prestige | Subordonné au dirigeant, ou autorité de fait en situation exceptionnelle (un donjon qui déborde) |
 | **Chef de la pègre** | Réseaux clandestins | Argent, information, protection | Influent dans certains quartiers, presque inconnu des institutions ; jamais d'office un dirigeant occulte |
 
-- L'ordre des Paladins tient les routes **entre** les cités : chaque cité a son **commandeur**, chef des relais et des escortes locales. ?{Le sommet de l'ordre (un grand maître unique ? où ?) reste à fixer.}?
+- L'ordre des Paladins tient les routes **entre** les cités : chaque cité a son **commandeur**, chef des relais et des escortes locales. Les commandeurs se réunissent en **chapitre général**, dans une auberge-relais à l'écart des cités, et élisent un **grand maître itinérant**, sans siège dans aucune ville : l'ordre des routes n'appartient à aucune cité.
 
 ### 4.1 Situations par personnalité
 
@@ -293,7 +321,7 @@ Arbitrées le 01/12/2026 par quatre questionnaires, et le 04/12/2026 par quatre 
 | **Renverser un détenteur de fonction ?** | Le joueur n'use que de la **destitution légale** : procédures, scandale, perte de soutiens ; jamais de coup de force. |
 | **Soulèvements** (04/12) | Aucune guerre ne déplace d'armée, mais des **soulèvements et des révolutions** peuvent éclater **à l'intérieur des remparts**. Ce sont des événements du monde (horloge politique) : une révolution peut renverser un dirigeant PNJ ; le joueur peut l'aider, la freiner ou arbitrer, jamais en sortir dirigeant. |
 | **La Guilde dans sa cité** (04/12) | **Une seule Guilde reconnue par cité** ; le **maître de Guilde dirige les aventuriers, pas la ville** ; il se désigne selon la règle de sa cité. Les Guildes partagent une **tradition commune** sans autorité centrale ; le Cercle des Guildes réunit des maîtres de plusieurs cités pour la garder. La guilde du joueur ne vaut que dans son implantation. |
-| **Gouvernance** (04/12) | **Chaque cité a son régime**. Les **neuf personnalités** sont des archétypes, pas un conseil obligatoire. Les Paladins ont un **commandeur** par cité. |
+| **Gouvernance** (04/12) | **Chaque cité a son régime**. Les **neuf personnalités** sont des archétypes, pas un conseil obligatoire. Les Paladins ont un **commandeur** par cité ; un **chapitre général** des commandeurs élit un grand maître itinérant. Le **régime de chaque cité décrite** est fixé (tableau du § 2.2). |
 | **Relation et reconnaissance** (04/12) | Six opinions en moteur, une **étape** affichée (inconnu → connu → interlocuteur → allié ou rival). Sept milieux, dont les **institutions des portails** et le **milieu clandestin**, qui ouvre les services de la pègre. |
 | **Diplomatie** (04/12) | Une entente entre cités est une décision collective, votée par chaque cité selon son régime. |
 | **Trames réservées** (04/12) | Le *savoir des trois frères* ne livre que des fragments ; l'*expérience interdite* (portail vers un lieu inconnu de Telluris) attend une trame de l'Auteur. |
@@ -316,7 +344,8 @@ En temps réel (le jeu n'a qu'une horloge). Le jeu en cours fera foi une fois le
 
 ### Reste ouvert
 
-- ?{Le régime des autres Cités-États, à fixer cité par cité dans leurs séances (fiche du § 13).}?
+- ?{Le régime des cités encore à décrire (Sydney, Tokyo, Teotihuacan, Novgorod, Riga…), à fixer dans leur séance avec la fiche du § 13.}?
+- ?{La fiche politique complète (§ 13) de chaque cité décrite : seuls le régime et ses institutions sont fixés.}?
 
 ---
 

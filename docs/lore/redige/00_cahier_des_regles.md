@@ -55,7 +55,7 @@ Les trois doivent s'accorder, sans jamais se fondre l'un dans l'autre. Ce cahier
 
 Elles valent tant qu'une décision de l'Auteur ne les change pas. Une décision nouvelle **réécrit** la règle là où elle figure.
 
-- **[Monde]** Les points ouverts : la taxonomie des écoles de magie, les règles de stabilisation des portails, l'organisation politique de chaque cité : chacune a son régime (celui de Lutècia est fixé : un conseil des institutions présidé par un prévôt). Partout, **une seule Guilde des Aventuriers reconnue** par cité, dont le maître dirige les aventuriers et non la ville ; les Guildes des cités partagent une tradition commune (mêmes rangs) sans autorité centrale.
+- **[Monde]** Les points ouverts : la taxonomie des écoles de magie, les règles de stabilisation des portails, l'organisation politique des cités encore à décrire : chacune a son régime, et celui de chaque cité décrite est fixé (voir [L'influence politique](../systemes/20261201_influence_politique.md)). Partout, **une seule Guilde des Aventuriers reconnue** par cité, dont le maître dirige les aventuriers et non la ville ; les Guildes des cités partagent une tradition commune (mêmes rangs) sans autorité centrale.
 - **[Monde]** Le **réseau des portails transversaux** : des liens s'ajoutent à mesure que des cités sont décrites, toujours avec une utilité qui justifie leur coût (voir [Le réseau des portails](../monde/20261120_reseau_des_portails.md)).
 - **[Monde]** Le **nombre de Lignées** : cinq aujourd'hui. La Lignée féline reste une proposition.
 

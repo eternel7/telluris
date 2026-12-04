@@ -14,6 +14,8 @@ On connaît d'eux un sort de très haut niveau, la **Lance de lumière** : un tr
 
 Chaque région a ses Paladins : les paladins maritimes logent à l'Arsenal de Venise, et ceux de Bruges tiennent l'Hôpital Saint-Jean.
 
+Chaque cité a son commandeur des Paladins. Les commandeurs se réunissent en chapitre général, dans une auberge-relais à l'écart des cités, et y élisent un grand maître itinérant, sans siège dans aucune ville : l'ordre des routes n'appartient à aucune cité.
+
 ## Les Templiers, gardiens des portes
 
 Les **Templiers** sont nés eux aussi à l'Âge des Remparts. À l'origine, ils gardaient les remparts et ce qu'ils enferment : le Paladin dehors, le Templier dedans.

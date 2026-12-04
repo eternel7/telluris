@@ -28,6 +28,8 @@ Le portail du temple mène à un **donjon-mine** de cristaux et de minéraux rar
 
 La guilde d'Auxerre se nomme le **Bastion de l'Yonne**. Son maître est **Gautier de Valcroix**, et c'est le nain **Borin Barbe-de-Jais** qui accueille les nouveaux venus.
 
+Auxerre a un comte, mais il ne gouverne pas seul. Le conseil de la ville réunit les échevins, les Templiers du temple de la mine, les Paladins qui mènent les convois vers Lutècia et le maître de la Guilde, Gautier de Valcroix : sans les aventuriers qui nettoient la mine à chaque réinitialisation, il n'y aurait ni cristaux ni convois, et le comte le sait. Son titre se transmet ; ses pouvoirs se négocient au conseil.
+
 ### Rhemi, la cité du Sacre
 
 Rhemi n'est pas une capitale, et elle n'a jamais eu de portail. C'est pourtant là que l'on reconnaît ceux qui gouvernent.
@@ -42,6 +44,8 @@ N'ayant aucun portail à pervertir, Rhemi traverse la Vague sans dommage. Elle d
 
 Aujourd'hui, les crayères gardent le vin et les cristaux à l'abri du mana. Le « vin du diable » des Coteaux fait éclater ses fûts. Et sur la façade de la cathédrale, l'**Ange au Sourire** serait, selon certains, le portrait d'un Grigori.
 
+Rhemi ne règne sur personne : elle reconnaît. Le collège des gardiens de l'Ampoule sacre les dirigeants des cités voisines, le prévôt de Lutècia comme les héritiers de Charlemagne, et partage la cité avec un conseil d'échevins où siègent crayeurs et vignerons.
+
 ### Chartres, le labyrinthe, l'école et le grenier
 
 Chartres non plus n'est pas une capitale. Elle juge et elle enseigne.
@@ -55,6 +59,8 @@ Le puits lui-même est un **portail horizontal** : on y entre en descendant. À 
 Après Charlemagne naît l'**école de Chartres**, dont la devise veut que ses élèves soient « des nains juchés sur des épaules de géants ». Telluris la prend à la lettre : on la représente par des nains sur des épaules d'ogres. L'école forme des lettrés, pas des magiciens.
 
 Aujourd'hui, le **bleu de Chartres**, un verre teinté de poudre de cristal, a perdu son secret. Ses deux flèches servent de vigies. La **Beauce** nourrit Lutècia, et les convois de grain partent sous escorte par la porte de Lutècia. Les pèlerins de toutes croyances parcourent le labyrinthe, et les tanneurs travaillent dans la Basse-Ville, au bord de l'Eure.
+
+Chartres est gouvernée par le chapitre de ses maîtres, maîtres de l'école et sages arbitres, auxquels se joignent les Templiers du puits et les marchands de grain de la Beauce. La cité reste un terrain neutre, où la parole tient lieu d'armes.
 
 ### Orléans, la cité du fleuve et des passages
 
@@ -88,6 +94,8 @@ C'est que Rome a deux visages. La pieuse, celle du pape et de Saint-Pierre. Et l
 
 Deux portails transversaux la relient au monde : le **Panthéon**, le plus ancien, aux mains des institutions romaines, et le **Château Saint-Ange**, que la papauté a ouvert pour s'affranchir d'une aristocratie déclinante. Rome est aussi reliée à Constantinople par Sainte-Sophie.
 
+Rome a deux maîtres qui se surveillent. Le Sénat, où siège une aristocratie ivre de son passé, tient la ville, ses jeux et le portail du Panthéon. La papauté tient Saint-Pierre et le Château Saint-Ange, bâti justement pour ne plus dépendre de cette aristocratie. Aucun des deux ne commande à l'autre : tout ce qui touche aux portails se négocie entre eux.
+
 ### Venise, la Sérénissime
 
 Venise est une république stable : un **Doge** élu à vie, un Grand Conseil, et le redouté **Conseil des Dix**. Elle domine le commerce de la Méditerranée orientale et détient tout le savoir sur les mœurs des monstres marins.
@@ -104,6 +112,8 @@ La **Banque de Saint-Georges** est née du commerce des cristaux. Au Palazzo San
 
 La rivalité avec Venise est purement commerciale, et elle est rude : le Conseil des Dix a souvent nui à Gênes, et des personnes clés sont passées à Venise après des « rencontres inopinées ». Jamais pourtant les deux cités n'en sont venues aux mains.
 
+Gênes élit un doge pour deux ans, et le choisit faible. Le vrai pouvoir loge dans la Banque de Saint-Georges, née du commerce des cristaux, dont les Doria, les Fieschi, les Spinola et les Grimaldi se partagent les parts. Seul le portail de San Lorenzo échappe aux familles : les Templiers le tiennent.
+
 ## Au nord
 
 ### Bruges, la Venise du Nord
@@ -112,17 +122,23 @@ Le chenal du **Zwin** est piégé, protégé et balisé par la magie, et seuls l
 
 Du haut du **Beffroi**, les cloches sonnent l'alerte contre les attaques aériennes. La **Notre-Dame de Bruges** abrite un portail commercial qui a résisté à la Vague. Les Paladins tiennent l'Hôpital Saint-Jean, et le **Béguinage** réunit un ordre commun aux Templiers et aux Paladins : les sœurs du Calvaire, qui soignent, et les sœurs de Bataille, qui combattent. On passe de l'un à l'autre sans qu'on vous pose de question.
 
+Bruges est gouvernée par ses échevins, et les métiers y ont conquis leurs sièges : drapiers, tanneurs de cuirs monstrueux, navigateurs du Zwin. Le Kontor de la Hanse est une puissance étrangère tolérée : il négocie, il prête, il ne vote pas.
+
 ### Aix-la-Chapelle, le cœur carolingien
 
 Un siècle après la Vague, **Charlemagne** fit d'Aix sa résidence et la tête d'un réseau de cités germaniques qui se portent secours. Plus de trente rois y ont été couronnés, et l'on vient de loin pour ses thermes sulfurés et ses reliques, dont des nécromants ont validé la plupart.
 
 La **Chapelle Palatine** abrite cinq portails en pentagramme, l'œuvre d'un des frères, restés intacts après la Vague. Les portails de l'**Hôtel de Ville**, plus récents, relient les cités sœurs ; aucun ne mène à un donjon. La tour Granus guette le ciel.
 
+Les héritiers de Charlemagne règnent sur Aix : sacrés à Rhemi, couronnés dans la chapelle Palatine. Les cités carolingiennes du réseau suivent la dynastie par tradition plus que par obligation, et c'est elle qui coordonne le secours mutuel quand un donjon déborde chez l'une d'elles.
+
 ### Reykjavik et Akureyri, l'Islande des dragons
 
 L'Islande regorge de dragons et de grands monstres volants. Reykjavik est guidée en secret par un **dragon empereur**, plus ancien que les premiers Anthropes. Il souffle des prémonitions aux gouverneurs dans leurs rêves et arrange leurs rencontres. Ses motifs sont inconnus, mais il agit toujours au profit des Islandais. Le maître de la guilde est en contact constant avec lui. La **Hallgrímskirkja** abrite le portail vers le reste du monde, qui mène à Nidaros, sur le continent ; elle est partagée entre les Templiers et les Paladins. Les Templiers de Reykjavik gardent aussi, depuis une forteresse bâtie sous le volcan, le gouffre de l'**Hekla**, au sud de l'île : le pendant de Saint-Pierre, une porte vers l'**Enfer de Lucifer**, l'ancien ange de lumière.
 
 **Akureyri**, cité fortifiée, commerce avec Reykjavik par un portail que la Vague a altéré.
+
+Le gouverneur de Reykjavik est élu par l'Althing, l'assemblée des libres de l'île, qui vote aussi les lois. Nul ne sait que les élus font parfois les mêmes rêves avant de voter. Akureyri tient son propre thing, plus petit que l'Althing de Reykjavik : ses habitants y choisissent ceux qui la gouvernent.
 
 ### Camelot, la cité de la Table ronde
 

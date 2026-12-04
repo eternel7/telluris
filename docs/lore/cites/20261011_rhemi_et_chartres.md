@@ -26,9 +26,18 @@ Après Charlemagne naît l'**école de Chartres**, avec sa devise : *des nains j
 
 Aujourd'hui, le **bleu de Chartres** colore encore ses vitraux, un verre teinté de poudre de cristal dont le secret s'est perdu. Les **deux flèches** servent de vigies. La **Beauce** nourrit Lutècia par la porte de Lutècia, en convois de grain escortés. Des pèlerins de toutes croyances parcourent le labyrinthe, et les tanneurs travaillent dans la Basse-Ville, au bord de l'Eure.
 
+## Le gouvernement de Rhemi
+
+Rhemi ne règne sur personne : elle reconnaît. Le collège des gardiens de l'Ampoule sacre les dirigeants des cités voisines, le prévôt de Lutècia comme les héritiers de Charlemagne, et partage la cité avec un conseil d'échevins où siègent crayeurs et vignerons.
+
+## Le gouvernement de Chartres
+
+Chartres est gouvernée par le chapitre de ses maîtres, maîtres de l'école et sages arbitres, auxquels se joignent les Templiers du puits et les marchands de grain de la Beauce. La cité reste un terrain neutre, où la parole tient lieu d'armes.
+
 ## 🗂 Échanges de travail
 
 - **Source :** séance Claude Code du 11/10/2026. L'Auteur demande une chronologie et des particularités pour Rhemi (Reims) et Chartres, deux villes déjà créées en jeu (`lieu:rhemi`, `lieu:chartres`), qui ne sont pas des capitales. Claude Code propose ; l'Auteur arbitre.
 - **Créée :** 11/10/2026
 - **Statut :** propositions de Claude Code **adoptées par l'Auteur**, aux deux corrections près. Les ères sont celles du découpage en quatre adopté le même jour ([frise fusionnée](../monde/20261011_frise_chronologique_fusionnee.md) § 1, septième arbitrage).
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20261011_rhemi_et_chartres.md`.
+- **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).

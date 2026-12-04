@@ -16,6 +16,10 @@ Le gouffre de l'Hekla, loin au sud, n'est pas son affaire : ce sont les Templier
 
 ?{Depuis la Vague, des **donjons septentrionaux** ont surgi autour de la ville, des paysages glacés qui n'appartiennent à aucun lieu connu et recèlent des cristaux : Akureyri est devenue une base d'expédition vers les terres inconnues du Nord. Les Paladins y tiennent les routes vers les fermes isolées, et ses Templiers passent pour les plus prudents du monde.}?
 
+## Le gouvernement d'Akureyri
+
+Akureyri tient son propre thing, plus petit que l'Althing de Reykjavik : ses habitants y choisissent ceux qui la gouvernent.
+
 ## 🗂 Échanges de travail
 
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a8764e0-20d8-83ed-8a89-ae2cf6be9400)
@@ -23,3 +27,4 @@ Le gouffre de l'Hekla, loin au sud, n'est pas son affaire : ce sont les Templier
 - **Messages :** 2
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260820_decrire_akureyri_fortifiee.md`, avec l'arbitrage de l'arc de l'Hekla.
 - **Fusion (24/11/2026) :** reprend « Portail des profondeurs » (21/08/2026), archivée dans `docs/archives/lore/monde/20260821_portail_des_profondeurs.md`.
+- **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).
