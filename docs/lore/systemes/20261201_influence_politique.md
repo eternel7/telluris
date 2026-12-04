@@ -1,260 +1,327 @@
-# L'influence politique — proposition de système
+# L'influence politique — gouvernance des Cités-États, Guilde, pègre et diplomatie
 
-- **Rédigé le :** 01/12/2026, d'après une note de conception fournie par l'Auteur (« Système politique et progression par l'influence »), dédoublonnée et réordonnée.
-- **Statut :** **proposition**, rien n'est en jeu. Les chiffres de départ sont au § 12, comme les autres arbitrages de l'Auteur sont au § 12 ; ils priment sur le reste du texte.
-- **Adaptations au canon** (`redige/00_cahier_des_regles.md`) : la note parlait de guerres entre cités, de conquête et d'armées. Sur Telluris il n'y a **aucune guerre entre Anthropes**. Ici, les rivalités entre cités sont commerciales et d'influence, et la « force » désigne ce qui affronte les monstres et les donjons qui débordent.
+- **Rédigé le :** 01/12/2026, d'après une note de conception de l'Auteur (« Système politique et progression par l'influence ») ; **complété le 04/12/2026** par un second document de l'Auteur (« Gouvernance des Cités-États et rôle des personnalités influentes »), fusionné ici.
+- **Statut :** **proposition**, rien n'est en jeu. Les décisions de l'Auteur (01/12 et 04/12/2026) sont au § 14 et priment sur le reste du texte. Ce qui n'est pas tranché s'écrit en `?{…}?`.
+- **Adaptations au canon** (`redige/00_cahier_des_regles.md`) : les deux notes parlaient par endroits de guerres, de campagnes militaires, de frontières à tenir contre une « puissance extérieure » et de conquête. Sur Telluris il n'y a **aucune guerre entre Anthropes** : les rivalités entre cités sont commerciales et d'influence, et la « force » désigne ce qui affronte les monstres et les donjons qui débordent. Le « chef militaire » est devenu le **chef de la garde**. Toute mention du christianisme est retirée (le chef religieux sert un culte tellurien).
 
-En une phrase : **la politique est un système de relations et d'intérêts contradictoires, où le joueur devient peu à peu quelqu'un dont les autres doivent tenir compte.** Ce n'est pas une suite de quêtes de faction qui donnent des points. La question qui compte n'est pas « qui est le plus puissant ? » mais **« qui a besoin de qui, qui doit quoi à qui, qui sait quoi, et qui peut empêcher qui d'atteindre ses objectifs ? »**
+En une phrase : **la politique est un système de relations et d'intérêts contradictoires, où le joueur devient peu à peu quelqu'un dont les autres doivent tenir compte.** La question qui compte n'est pas « qui est le plus puissant ? » mais **« qui a besoin de qui, qui doit quoi à qui, qui sait quoi, et qui peut empêcher qui d'atteindre ses objectifs ? »**
+
+**Formule du système** : *la Guilde des Aventuriers est une puissance parmi les autres, pas le gouvernement naturel de la ville. Le maître de Guilde dirige les aventuriers ; le dirigeant ou le conseil gouverne la Cité-État selon ses propres institutions. Le pouvoir d'une cité naît des relations, des dépendances et des conflits entre ses acteurs.*
 
 ---
 
 ## 1. Principes
 
-- **Transversal** : la politique traverse toute la progression de l'aventurier, au même titre que le combat, l'économie ou l'exploration. Elle suit la courbe générale de Telluris : **survie → réputation → richesse → influence → pouvoir**.
-- **Trois dimensions** :
-  - **relationnelle** : connaître les personnages influents, gagner leur confiance, négocier, aider ou manipuler ;
-  - **institutionnelle** : obtenir des fonctions, peser sur des organisations et des décisions ;
-  - **territoriale** : peser sur le destin des Cités-États, leurs ententes, leur économie, leurs routes, leurs portails.
-- **Sans titre obligatoire** : un aventurier célèbre peut peser plus lourd qu'un petit noble sans aucune fonction officielle.
-- **Le combat ne donne pas le pouvoir** : le niveau de combat n'ouvre aucune porte politique à lui seul, et le pouvoir politique ne donne aucun avantage de combat (§ 10).
-- **Facultatif** : refuser la politique ne pénalise pas la progression d'aventurier.
-- **Le monde est plus grand que le joueur** : les PNJ font de la politique sans lui. Il peut infléchir le cours des choses, mais il n'est pas indispensable au fonctionnement d'une cité.
+- **Transversal** : la politique traverse toute la progression de l'aventurier, comme le combat, l'économie ou l'exploration : **survie → réputation → richesse → influence → pouvoir**.
+- **Trois dimensions** : **relationnelle** (connaître les personnages influents, gagner leur confiance, négocier), **institutionnelle** (obtenir des fonctions, peser sur des décisions), **territoriale** (peser sur le destin des cités : ententes, économie, routes, portails).
+- **Sans titre obligatoire** : un aventurier célèbre peut peser plus lourd qu'un petit noble sans fonction.
+- **Le combat ne donne pas le pouvoir**, et le pouvoir ne donne aucun avantage de combat (§ 12).
+- **Facultatif** : un aventurier peut privilégier l'exploration et le combat sans être pénalisé.
+- **Le monde est plus grand que le joueur** : les PNJ font de la politique sans lui (§ 11).
+- **Pas de hiérarchie politique identique partout** : le joueur apprend les institutions propres à chaque ville et qui y détient réellement le pouvoir.
 
-## 2. Les personnages influents
+## 2. La gouvernance des Cités-États
 
-Chaque Cité-État a son jeu de personnalités politiques. Ce ne sont pas des donneurs de quêtes : chacune a des intérêts, des alliances, des rivalités et des objectifs qui lui sont propres.
+### 2.1 Pas de constitution universelle
 
-| Personnage | Pouvoir principal | Intérêts possibles |
-|---|---|---|
-| Souverain ou dirigeant | Décision politique | Stabilité, légitimité |
-| Maître de Guilde | Aventuriers, ressources humaines | Richesse, autonomie |
-| Commandant des Templiers | Garde des portails de donjon | Sécurité, autorité |
-| Grand maître des Paladins | Réseau routier | Protection, influence morale |
-| Architecte en chef | Réseau des portails transversaux | Contrôle du savoir |
-| Grand marchand | Commerce, capitaux | Monopoles, profits |
-| Chef religieux | Influence spirituelle | Fidèles, légitimité |
-| Chef de la garde | Défense des remparts, battues contre la faune | Sécurité, prestige |
-| Chef de la pègre | Réseaux clandestins | Argent, contrôle |
+Chaque cité a son propre mode de gouvernement, qui dépend de son histoire, de sa géographie, de ses ressources, de sa dépendance aux portails, de son exposition aux monstres, de ses institutions anciennes et de la répartition de ses richesses. Un port, une cité minière, une place forte face à un donjon et une ville bâtie autour d'un portail n'ont pas les mêmes priorités.
 
-Le « chef militaire » de la note est devenu le **chef de la garde** : ses forces défendent la cité contre ce qui déborde des donjons et contre la faune, jamais contre une autre cité.
+### 2.2 Modèles de gouvernement
 
-### 2.1 Une relation à plusieurs dimensions
+Des modèles de conception, ni exhaustifs ni exclusifs :
 
-Pas de jauge d'affection unique. Chaque personnage influent porte sur le joueur six opinions **indépendantes** :
+| Modèle | Qui décide |
+|---|---|
+| **Conseil représentatif** | Représentants des quartiers, métiers, institutions |
+| **Conseil oligarchique** | Quelques familles ou grandes fortunes |
+| **Gouvernement princier** | Un dirigeant (prince, roi, reine…), limité par conseillers et institutions — Vlad était prince d'une cité-État |
+| **Gouvernement marchand** | Grandes maisons et corporations |
+| **Gouvernement de garnison** | Une cité exposée à un donjon ou à la faune concentre l'autorité sur sa défense |
+| **Gouvernement religieux** | Une institution spirituelle tellurienne gouverne, directement ou non |
+| **Gouvernance mixte** | Plusieurs modèles combinés ; un dirigeant officiel peut être bridé par un conseil ou une institution incontournable |
+
+Exemples déjà décidés : **Lutecia** = conseil des institutions présidé par un prévôt (§ 14) ; **Camelot** = la Table ronde ; **Aksoum** = une reine ; **Tyr** = roi, grand prêtre et teinturiers ; **Carthage** = suffètes, Cent-Quatre et amiral.
+
+### 2.3 Les conseils
+
+Un conseil reflète sa ville : quartiers, grandes familles, marchands, corporations, propriétaires, garde, cultes, Templiers, Architectes, responsables des infrastructures… Aucune catégorie n'est obligatoire. Un siège donne une capacité de proposition, de négociation ou de blocage selon les règles locales, jamais toute l'autorité dans son domaine.
+
+Une ville peut exclure des groupes de la décision (les non-propriétaires, les étrangers, une corporation) — **jamais une Lignée** : aucune cité n'a de loi propre à une Lignée.
+
+### 2.4 La place de la Guilde dans les institutions
+
+La Guilde est reconnue et généralement incontournable, mais pas automatiquement municipale. Selon la ville, le maître de Guilde siège au conseil (Lutecia), y a une voix consultative, est convoqué pour les questions de donjons, négocie directement avec le dirigeant, se fait représenter, ou n'a aucun statut et construit son influence par ses relations. **La Guilde peut être influente sans être souveraine.**
+
+## 3. La Guilde des Aventuriers dans sa cité
+
+### 3.1 Une institution locale unique
+
+Une ville a normalement **une seule Guilde des Aventuriers reconnue**. Tous les aventuriers n'en sont pas membres et elle ne contrôle pas chaque exploration : aventuriers indépendants, compagnies privées, expéditions d'une maison marchande, unités de la garde ou réseaux clandestins peuvent la concurrencer sur certaines activités **sans être des Guildes**.
+
+- **Une tradition commune** relie les Guildes des cités : mêmes rangs (Cuivre → Adamantite), mêmes usages, rangs reconnus d'une cité à l'autre. Aucune autorité centrale : chaque Guilde reste autonome.
+- **La guilde du joueur** (voie de colonisation) est la Guilde de **son implantation**, jamais une seconde Guilde dans une Cité-État ; elle suit la tradition commune.
+
+### 3.2 Le maître de Guilde
+
+**Le maître de Guilde dirige les aventuriers de sa ville, pas sa ville.** Ses tâches : admission et suivi des aventuriers, registres et réputations, réception et répartition des contrats, récompenses, locaux et finances, discipline et différends, représentation auprès des autorités, coordination avec les Templiers (accès aux portails de donjon), les Architectes (questions techniques) et les Paladins (routes, escortes), gestion des crises. Il ne commande ni Templiers, ni Paladins, ni Architectes, ni garde : il négocie.
+
+### 3.3 Sources et limites de son pouvoir
+
+- **Forces** : il rassemble les aventuriers compétents, facilite les contrats, garde l'information sur les donjons, fournit combattants et spécialistes en crise, envoie des gens là où la garde ne va pas.
+- **Dépendances** : autorisations des autorités, accès réglementé par les Templiers, stabilité des passages par les Architectes, approvisionnement par les marchands, routes par les Paladins.
+- **Fragilités** : mauvaise réputation, contrats mal gérés, pertes lourdes, conflits internes.
+
+### 3.4 Les rivalités internes
+
+La rivalité se joue **dans** la Guilde unique et dans ses rapports aux autres pouvoirs : prudents (sécurité, formation) contre ambitieux (plus de droits sur les donjons), vétérans en quête d'autonomie, partisans de contrats professionnalisés, membres qui réclament une meilleure redistribution, anciens qui défendent les traditions, nouveaux qui contestent les privilèges.
+
+## 4. Les neuf personnalités influentes
+
+Neuf **archétypes** pour bâtir les personnages importants d'une cité, **pas un conseil obligatoire** : une fonction peut être officielle ici, privée là, absente ailleurs. Aucun n'est un simple donneur de quêtes.
+
+| Personnalité | Pouvoir principal | Intérêts | Poids politique selon la cité |
+|---|---|---|---|
+| **Souverain ou dirigeant** (prince, prévôt, gouverneur, président de conseil…) | Décision, exécutif | Stabilité, légitimité, continuité | Pas forcément le plus puissant : bridé par conseil, institutions, fortunes |
+| **Maître de Guilde** | Aventuriers | Protection des aventuriers, contrats, autonomie, reconnaissance | Conseiller écouté ici, professionnel surveillé là |
+| **Commandant des Templiers** | Garde des portails de donjon | Sécurité, contrôle des accès, prévention des débordements | Majeur si la ville vit d'un portail, sinon autorité spécialisée |
+| **Commandeur des Paladins de la cité** | Routes, relais, soins | Protection des voyageurs, liaisons terrestres | Sans fonction politique obligée : confiance des voyageurs, réseau de relais |
+| **Architecte en chef** | Portails transversaux | Savoir, recherche, techniques anciennes | Incontournable sans siège dans une cité dépendante des passages |
+| **Grand marchand** | Commerce, capitaux | Monopoles, profits, approvisionnement | Membre du conseil, financier extérieur, ou vrai détenteur de l'influence économique |
+| **Chef religieux** (culte tellurien, plusieurs traditions possibles) | Influence spirituelle | Fidèles, doctrine, lieux sacrés | Gouverne, siège ou n'a qu'une autorité morale |
+| **Chef de la garde** | Remparts, battues contre la faune, réponse aux débordements | Défense, discipline, prestige | Subordonné au dirigeant, ou autorité de fait en situation exceptionnelle (un donjon qui déborde) |
+| **Chef de la pègre** | Réseaux clandestins | Argent, information, protection | Influent dans certains quartiers, presque inconnu des institutions ; jamais d'office un dirigeant occulte |
+
+- L'ordre des Paladins tient les routes **entre** les cités : chaque cité a son **commandeur**, chef des relais et des escortes locales. ?{Le sommet de l'ordre (un grand maître unique ? où ?) reste à fixer.}?
+
+### 4.1 Situations par personnalité
+
+Des amorces, à tenir pour propositions de quêtes :
+
+- **Dirigeant** — *succession contestée* (un testament retrouvé, à remettre, cacher ou révéler) ; *le prix du passage* (une cité voisine menace de fermer un portail transversal stratégique ; une maison marchande a provoqué la crise pour un monopole) ; *sauver la face* (régler en secret une catastrophe, ou révéler les responsabilités).
+- **Maître de Guilde** — *crise de confiance* (répartition des récompenses contestée) ; *contrat impossible* (un donjon riche en cristaux : accès avec les Templiers, financement avec les marchands, étude avec les Architectes) ; *autonomie* (le conseil veut contrôler les contrats) ; *succession* (le joueur candidat, soutien ou rempart).
+- **Templiers** — *portail interdit* (accès fermé après une anomalie, des aventuriers y entrent pour les cristaux) ; *débordement* (défendre le temple, évacuer, fermer ou stabiliser) ; *conflit de compétence* (le conseil veut exploiter un portail jugé instable).
+- **Paladins** — *route oubliée* (relais dégradés, créatures installées) ; *paladin dévoyé* (il rançonne les voyageurs pour financer un hospice) ; *crise sanitaire* (épidémie des voyageurs, remèdes, cristaux, escortes).
+- **Architectes** — *défaut volontaire* (un atelier sabote ses portails pour vendre des réparations) ; *le savoir des trois frères* (des fragments d'inscription, contradictoires, sur la technique originelle — jamais la technique entière, le mystère reste ouvert) ; *expérience interdite* (un Architecte veut ouvrir un portail vers un lieu inconnu de Telluris : réservée à une trame que l'Auteur décidera, rien ne s'écrit avant).
+- **Grand marchand** — *monopole des cristaux* ; *convoi disparu* (détournement par un concurrent ou un réseau) ; *financer une expédition* contre un donjon ou une faune en échange de droits d'exploitation.
+- **Chef religieux** — *faux prophète* (des révélations inexplicablement exactes) ; *relique disputée* (garde partagée possible) ; *vérité dangereuse* (des textes anciens sur les mondes extérieurs, tenus cachés — ce qui touche aux Révélateurs reste réservé à la trame de haut rang).
+- **Chef de la garde** — *lisière abandonnée* (les créatures attaquent une zone périphérique, le conseil refuse des renforts ; l'exploitation d'une ressource a provoqué le problème) ; *officier ambitieux* (il conteste la stratégie face à un donjon) ; *battue à tout prix* (une expédition pour reprendre aux monstres un territoire riche, sur des renseignements incomplets qui sacrifient un hameau).
+- **Pègre** — *dette ancienne* (récupérer un objet compromettant) ; *guerre de territoire* entre deux réseaux (trêve, commanditaires, confrontation) ; *secrets du pouvoir* (le gouvernement utilise lui-même des réseaux clandestins contre ses opposants).
+
+### 4.2 Fiche d'une personnalité majeure
+
+Chacune a : un pouvoir réel, institutionnel ou informel ; des intérêts personnels et institutionnels ; des objectifs à court, moyen et long terme ; des relations avec plusieurs acteurs ; des secrets ; des services à demander et à rendre ; des limites et lignes rouges ; une évolution sans le joueur ; une possibilité de succession, de disgrâce ou de disparition.
+
+## 5. La relation à une personnalité
+
+Pas de jauge d'affection unique. Chaque personnalité porte sur le joueur six opinions **indépendantes** :
 
 | Dimension | Question |
 |---|---|
 | **Confiance** | Le joueur tient-il parole ? |
-| **Respect** | Reconnaît-il ses compétences et ses réalisations ? |
+| **Respect** | Reconnaît-il ses compétences ? |
 | **Dépendance** | A-t-il besoin de ses services ? |
 | **Crainte** | Le voit-il comme une menace ? |
 | **Dette** | Le joueur lui a-t-il rendu un service important ? |
 | **Intérêt** | Leurs objectifs sont-ils compatibles ? |
 
-Cela produit des relations nuancées : un commandant qui déteste le joueur mais respecte sa valeur au combat et a besoin de lui ; un marchand qui lui fait confiance sans le respecter ; un souverain qui le craint et veut pourtant le garder près de lui.
+Ce que le joueur en voit, c'est une **étape** : **inconnu** (interactions ordinaires) → **connu** (missions sensibles) → **interlocuteur** (négocier, être consulté) → **allié ou rival** (il pèse sur ses décisions, ou elle cherche à le contenir). Les étapes ne sont pas linéaires : allié du maître de Guilde, rival du marchand, interlocuteur prudent des Templiers.
 
-## 3. Les ressources du pouvoir
+Les six opinions sont le **moteur** ; le joueur voit l'**étape** qui s'en déduit, avec quelques indices.
 
-Pas une seule caractéristique « Influence ». Six ressources, **qui ne se remplacent pas les unes les autres** :
+## 6. Les ressources du pouvoir
+
+Six ressources **qui ne se remplacent pas** :
 
 | Ressource | Ce qu'elle permet | Comment on l'acquiert |
 |---|---|---|
 | **Légitimité** | Que sa parole compte | Titres, accomplissements, services rendus |
-| **Richesse** | Financer des projets, acheter des soutiens, entretenir un réseau | Commerce, ateliers, expéditions |
-| **Force** | Peser par des combattants : compagnons, compagnie, mercenaires, réputation de combattant | Recrutement, hauts faits |
-| **Information** | Connaître des secrets, détenir des preuves, comprendre les intentions | Renseignement, informateurs, cercles (§ 6) |
-| **Réseau** | Disposer d'obligés et d'alliés prêts à intervenir | Faveurs, dettes (§ 7) |
-| **Autorité** | Donner des ordres, signer, nommer, trancher | Une fonction (§ 5) |
+| **Richesse** | Financer, acheter des soutiens, entretenir un réseau | Commerce, ateliers, expéditions |
+| **Force** | Peser par des combattants contre les monstres | Compagnons, compagnie, hauts faits |
+| **Information** | Secrets, preuves, intentions | Renseignement, informateurs, cercles |
+| **Réseau** | Obligés et alliés | Faveurs, dettes |
+| **Autorité** | Ordonner, signer, nommer, trancher | Une fonction |
 
-C'est cette **asymétrie** qui fait le jeu politique : un homme très riche peut manquer de légitimité, un héros populaire d'autorité, un maître de Guilde disposer d'une grande force sans titre de noblesse.
+Un homme très riche peut manquer de légitimité, un héros populaire d'autorité, un maître de Guilde disposer d'une grande force sans titre.
 
-## 4. La reconnaissance par milieu — le poids politique
+## 7. La reconnaissance par milieu
 
-Le poids politique d'un joueur n'est pas une statistique qu'on achète ou qu'on accumule en répétant des quêtes. C'est sa **reconnaissance effective**, tenue **milieu par milieu** :
+Le poids politique est une **reconnaissance effective**, tenue milieu par milieu ; un acte peut l'améliorer dans l'un et la détériorer dans l'autre.
 
-| Milieu | Paliers de reconnaissance |
+| Milieu | Paliers |
 |---|---|
-| Guilde | Aventurier connu → officier → maître |
-| Noblesse | Étranger → protégé → courtisan → conseiller |
+| Aventuriers (Guilde) | Aventurier connu → officier → maître |
+| Autorités civiles et noblesse | Étranger → protégé → courtisan → conseiller |
 | Commerce | Client → associé → investisseur → partenaire |
-| Garde et ordres | Combattant → officier → commandant |
-| Religion | Fidèle → bienfaiteur → protecteur → dignitaire |
-| Politique | Inconnu → notable → interlocuteur → décideur |
+| Garde | Combattant → officier → commandant |
+| Cultes | Fidèle → bienfaiteur → protecteur → dignitaire |
+| Institutions des portails (Templiers, Architectes) | Visiteur → autorisé → consulté → administrateur |
+| Milieu clandestin | Inconnu → client → obligé → initié |
 
-Un joueur peut être très influent dans le commerce et parfaitement inconnu du monde religieux. Chaque personnage a ainsi une identité politique qui lui est propre.
+Les trois couches s'articulent : les **relations** sont tenues par personnage, les **ressources** appartiennent au joueur, la **reconnaissance** se lit par milieu.
 
-Les trois couches s'articulent : les **relations** (§ 2.1) sont tenues par personnage, les **ressources** (§ 3) appartiennent au joueur, la **reconnaissance** se lit par milieu.
+## 8. Fonctions et voies d'ascension
 
-## 5. Les fonctions et les voies d'ascension
+### 8.1 Trois degrés
 
-### 5.1 Trois degrés d'implication
-
-| Degré | Ce que le joueur peut faire ou devenir |
+| Degré | Exemples |
 |---|---|
-| **Participer** | Assister à des réunions, donner son avis, voter dans certaines assemblées, prendre part à des négociations, recevoir des missions confidentielles |
-| **Exercer une responsabilité** (pouvoirs limités mais réels) | Représentant d'une Guilde, responsable d'un quartier, conseiller d'un dirigeant, ambassadeur, officier de la garde ou d'un ordre, administrateur d'un portail, membre d'un conseil marchand |
-| **Détenir le pouvoir** (ses décisions modifient le monde) | Maître d'une grande Guilde, chef d'une faction, responsable d'une institution majeure ; dirigeant de **sa propre** implantation ou Guilde de joueurs. Le dirigeant d'une Cité-État reste un PNJ (§ 12). |
+| **Participer** | Assister à des réunions, donner son avis, voter dans certaines assemblées, négocier, missions confidentielles |
+| **Exercer une responsabilité** | Officier de Guilde, responsable de contrats, représentant auprès des autorités, responsable d'un quartier, conseiller, ambassadeur, officier de la garde ou d'un ordre, administrateur d'un portail, membre d'un conseil marchand |
+| **Détenir le pouvoir** | Maître de Guilde, tête d'une institution majeure ; dirigeant de **sa propre** implantation ou guilde. Le dirigeant d'une Cité-État reste un PNJ (§ 14). |
 
-### 5.2 Comment on obtient une fonction
+### 8.2 Comment on obtient une fonction
 
-Toutes les fonctions ne se désignent pas de la même façon, et c'est ce qui distingue les régimes des cités :
+Nomination (par un dirigeant ou selon l'institution) ; élection par les membres ; vote d'un conseil ; succession ; **destitution légale** de son détenteur (procédures, scandale, perte de ses soutiens). Ni conquête ni coup de force (§ 14).
 
-- **nomination** par un dirigeant ou selon des critères propres à l'institution (un commandant Templier) ;
-- **élection** par les membres d'une organisation (un maître de Guilde) ;
-- **vote** d'un conseil ;
-- **succession** (un souverain qui hérite) ;
-- **destitution légale** : on fait tomber un détenteur de fonction par les procédures, le scandale ou la perte de ses soutiens. La note parlait de conquête et de coup d'État : **ni l'un ni l'autre** n'existe sur Telluris (§ 12).
+Le **maître de Guilde** se désigne selon la règle de **sa cité** (élection par les membres, successeur choisi, nomination par le conseil…), écrite dans sa fiche politique (§ 13).
 
-### 5.3 Les voies, qui se combinent
+### 8.3 Les voies, qui se combinent
 
 | Voie | Sommet possible |
 |---|---|
-| Politique | Conseiller, ministre, dirigeant |
+| Guilde | Responsable de contrats → recruteur → officier → représentant → adjoint → maître de Guilde |
+| Politique | Conseiller, tête d'une institution qui siège au conseil |
 | Garde et ordres | Commandant de la garde ou d'un ordre |
 | Économique | Prince marchand, banquier influent |
-| Religieuse | Haute fonction religieuse |
-| Guilde | Maître d'une Guilde majeure |
-| Clandestine | Maître d'une organisation secrète |
-| Diplomatique | Ambassadeur, médiateur entre cités |
+| Religieuse | Dignitaire d'un culte |
+| Clandestine | Maître d'un réseau |
+| Portails | Spécialiste incontournable, administrateur d'un portail |
+| Diplomatique | Ambassadeur, médiateur entre cités, intermédiaire entre institutions |
 
-Il n'y a pas de progression unique. Quelques chemins possibles :
+Exemples : un aventurier devient maître de Guilde puis s'appuie sur son organisation pour entrer au conseil ; un marchand finance les défenses contre un donjon qui déborde et devient indispensable au dirigeant ; un ancien paladin devient une figure morale capable de faire tomber un dirigeant sans aucune troupe. Le personnage peut aussi peser beaucoup sans fonction officielle.
 
-- un aventurier devient maître de Guilde, puis s'appuie sur son organisation pour obtenir une fonction politique ;
-- un marchand finance les défenses de la cité contre un donjon qui déborde et devient indispensable au souverain ;
-- un ancien paladin devient une figure morale capable de faire tomber un dirigeant sans disposer d'aucune troupe.
+### 8.4 La même fonction, des villes différentes
 
-Les figures qui en sortent sont très diverses : l'aventurier légendaire mais politiquement insignifiant, le marchand très influent incapable de combattre, le conseiller dont le pouvoir ne repose que sur ses relations, le conspirateur qui dirige plusieurs institutions dans l'ombre, le souverain qui n'est pas le meilleur combattant.
+Le maître de Guilde d'une cité minière est un partenaire indispensable du conseil (les aventuriers tiennent les galeries-donjons) ; dans une cité marchande, un responsable professionnel parmi d'autres ; dans une place forte face à un donjon, il obéit à des règles strictes et reste surveillé.
 
-## 6. Les cercles d'influence
-
-On accède aux réseaux de pouvoir par cercles. L'accès dépend des relations, des fonctions et de la reconnaissance du joueur. Certains cercles sont officiels, d'autres secrets.
+## 9. Les cercles d'influence
 
 | Cercle | Membres | Sujets |
 |---|---|---|
 | Cercle local | Notables, marchands, responsables de quartier | Problèmes de la cité |
-| Cercle des Guildes | Maîtres de Guilde | Aventuriers, ressources, donjons |
-| Cercle de la sûreté | Templiers, Paladins, chef de la garde | Sécurité, défense, donjons qui débordent |
+| Cercle des Guildes | Les maîtres de Guilde de plusieurs cités, réunis pour garder la tradition commune, sans pouvoir de commander | Rangs, usages, donjons |
+| Cercle de la sûreté | Templiers, Paladins, chef de la garde | Défense, donjons qui débordent |
 | Cercle économique | Grands marchands, banquiers | Commerce, cristaux |
 | Conseil souverain | Dirigeant et conseillers | Politique générale |
 | Cercle des Ombres *(secret)* | Informateurs, conspirateurs, puissances clandestines | Secrets, manipulations |
 
-**Chaque cercle sait ce que les autres ignorent.** Le joueur devient ainsi l'intermédiaire entre plusieurs réseaux : il peut découvrir qu'une décision économique cache une opération de sûreté, ou qu'une rivalité commerciale est attisée par une faction religieuse. L'exploration et les quêtes y gagnent en profondeur.
+**Chaque cercle sait ce que les autres ignorent** : le joueur devient l'intermédiaire entre réseaux, découvre qu'une décision économique cache une opération de sûreté, ou qu'une rivalité commerciale est attisée par un culte.
 
-## 7. Intrigues et compromis
+## 10. Intrigues, décisions et crises
 
-La politique ne se limite pas aux assemblées officielles :
+### 10.1 Mécanismes
 
-| Mécanisme | Effet |
-|---|---|
-| **Faveur** | Un personnage demande un service et promet son soutien pour une décision à venir. |
-| **Dette** | Un personnage doit quelque chose au joueur, et peut être contraint de l'aider même quand leurs intérêts divergent. |
-| **Chantage** | Une information compromettante se révèle, se vend, sert à négocier, ou se garde. |
-| **Alliance** | Deux personnages soutiennent mutuellement leurs objectifs. |
-| **Trahison** | Un allié change de camp si ses intérêts évoluent ou si le joueur ne tient pas ses engagements. |
-| **Rivalité** | Deux personnages s'opposent sur une question tout en s'entendant bien personnellement. |
-| **Liens familiaux** | Dans certaines sociétés, un mariage ouvre des portes, sans jamais être une condition du pouvoir. |
+**Faveur** (un service contre un soutien futur) · **dette** (contraint d'aider même contre ses intérêts) · **chantage** (une information qui se révèle, se vend, se garde) · **alliance** · **trahison** (un allié change de camp si ses intérêts évoluent ou si le joueur manque à sa parole) · **rivalité** (opposés sur une question, bons amis par ailleurs) · **liens familiaux** (un mariage ouvre des portes, jamais une condition du pouvoir).
 
-Ces mécanismes donnent une raison de s'intéresser aux personnages pour eux-mêmes, et pas seulement pour leurs récompenses.
+### 10.2 Des décisions qui font des perdants
 
-## 8. Des décisions concrètes, qui font des perdants
+Une décision a des **conséquences visibles** et fait des gagnants et des perdants : ouvrir une route dangereuse (les marchands gagnent, les attaques augmentent) ; gérer un portail (fermer, renforcer le temple, laisser entrer plus d'aventuriers) ; attribuer les droits sur un donjon (Guilde, Templiers, dirigeant, compagnie privée) ; s'entendre entre cités (mettre en commun ressources, défenses et portails ; une troisième y voit une menace commerciale) ; faire face à un **soulèvement** (taxes, famine, mauvaise gestion) : soutenir le pouvoir, les insurgés, ou tenter une médiation.
 
-Des personnages qui discutent ne suffisent pas : une décision a des **conséquences visibles en jeu**, et elle fait **des gagnants et des perdants**. Une politique où tout le monde est satisfait n'est pas une politique.
+### 10.3 Crises qui croisent les neuf personnalités
 
-| Décision | Enjeu |
-|---|---|
-| **Ouvrir une route commerciale** dangereuse | Les marchands y gagnent, mais les attaques de monstres augmentent. |
-| **Gérer un portail** | Le fermer s'il est instable, renforcer son temple, ou laisser entrer davantage d'aventuriers ? |
-| **Exploiter un donjon** | À qui reviennent les droits : la Guilde, les Templiers, le souverain, une compagnie privée ? |
-| **S'entendre entre cités** | Deux cités mettent en commun leurs ressources, leurs forces de défense et leurs réseaux de portails ; une troisième y voit une menace commerciale. |
-| **Faire face à une révolte populaire** | Taxes, famine ou mauvaise gestion font éclater la colère. Le joueur soutient le pouvoir, les insurgés, ou tente une médiation. |
+Les archétypes ne forment pas neuf chaînes de quêtes indépendantes : leur intérêt naît quand leurs intérêts s'opposent autour d'un même événement, et une décision satisfait l'un en inquiétant plusieurs autres.
 
-### Exemple : un portail trop rentable
+- **Un portail riche en cristaux** — le dirigeant veut taxer ; le maître de Guilde, des conditions d'exploration acceptables ; les Templiers, limiter l'accès tant que le portail n'est pas sûr ; les Paladins, des moyens pour les routes d'approvisionnement ; l'Architecte, étudier cristaux et portail ; le marchand, un droit d'achat privilégié ; le chef religieux, examiner les phénomènes ; le chef de la garde, des renforts si le donjon déborde ; la pègre, un marché clandestin.
+- **Une disparition** — une personne disparaît après avoir découvert une irrégularité dans l'exploitation d'un portail : la pègre connaît ses derniers déplacements, le marchand a financé son voyage, la Guilde a fourni son escorte, les Templiers contrôlent le portail, l'Architecte connaît une anomalie, le dirigeant veut éviter le scandale, le chef religieux y lit un signe, le chef de la garde soupçonne un réseau qui revend des cristaux à une maison étrangère, les Paladins savent qu'un convoi a évité les routes. Elle a peut-être disparu volontairement.
+- **Crise de gouvernance** autour d'un portail stratégique — stabilité, autonomie des aventuriers, contrôle renforcé, moratoire technique, continuité du commerce, défense, surcharge des routes si le portail ferme, principes du culte ; la pègre profite des désaccords.
+- **Crise de succession** — le dirigeant disparaît ou perd sa légitimité ; chaque institution soutient son candidat ; la pègre finance plusieurs candidats. Le joueur peut devenir soutien décisif, médiateur, faiseur de roi, ou défendre une régence, un partage des pouvoirs, une réforme du conseil — jamais régner lui-même.
+- **Un portail trop rentable** (Lutecia) — le maître de Guilde en veut le contrôle, les Templiers refusent, le marchand finance en secret ses partisans, le dirigeant en dépend financièrement, le chef religieux tient à enfermer une menace du donjon.
 
-- Le maître de Guilde veut en obtenir le contrôle.
-- Le commandant des Templiers refuse : le portail est trop dangereux.
-- Le grand marchand finance en secret une faction favorable à son ouverture.
-- Le souverain hésite : il dépend financièrement de ce portail.
-- Le chef religieux tient à enfermer une menace que contiendrait le donjon.
+### 10.4 La pègre
 
-Le joueur peut soutenir un camp, proposer un compromis, révéler une trahison, fournir des preuves, financer une opération, ou laisser faire.
+Sa force : l'information, la corruption, les services qu'elle rend ou empêche. Elle a des quartiers, des receleurs, des informateurs dans plusieurs institutions ; elle propose des contrats illégaux et concurrence la Guilde sans en être une. Le **Cercle des Ombres** est son point de contact avec le reste du pouvoir.
 
-## 9. Un monde persistant
+La **reconnaissance du milieu clandestin** (§ 7) ouvre ses services : receleurs et informateurs du 🔎 renseignement, contrats illégaux ; le vol au coffre d'une propriété sans gardien est son œuvre.
 
-La politique tient sur deux étages.
+### 10.5 La diplomatie entre cités
 
-### 9.1 La politique des PNJ, permanente
+Ni guerre, ni conquête : des ententes, des pressions commerciales, des menaces de fermer un portail transversal, des routes que l'une entretient et l'autre emprunte, des accords sur les cristaux, des médiations. Ambassadeur et médiateur sont des fonctions ; Gênes et Venise rivalisent « sans jamais en venir aux mains officiellement ».
 
-Les PNJ poursuivent leurs objectifs et prennent des décisions même quand aucun joueur n'est connecté. Chaque cité a son **horloge politique**, rattrapée au passage d'un joueur (§ 12) :
+Une **entente entre cités** est une décision collective (§ 14) : chaque cité concernée la vote selon son régime, elle vaut 30 jours et se renverse à la majorité ; ambassadeurs et médiateurs la préparent.
 
-- un souverain prépare une alliance ou veut asseoir une taxe ;
-- un marchand cherche à monopoliser le commerce des cristaux ;
-- un maître de Guilde tente de recruter les meilleurs aventuriers ;
-- un commandant Templier réclame davantage de moyens ;
-- une faction religieuse veut faire interdire l'accès à un donjon.
+## 11. Un monde persistant
 
-Leurs relations évoluent avec les événements du monde.
+### 11.1 La politique des PNJ, permanente
 
-### 9.2 La politique des joueurs
+Chaque cité a son **horloge politique**, rattrapée au passage d'un joueur (§ 14) : un dirigeant prépare une entente ou veut asseoir une taxe ; un marchand vise le monopole des cristaux ; un maître de Guilde recrute ; un commandant Templier réclame des moyens ; un culte veut faire interdire un donjon. Conseils, dirigeants et institutions poursuivent leurs objectifs en l'absence de tout joueur.
 
-Les joueurs prennent des responsabilités dans ces institutions. Une Guilde de joueurs a un maître, des officiers, un trésorier, des recruteurs et des représentants diplomatiques. Ils négocient avec les institutions tenues par des PNJ ou par d'autres joueurs. Il y a donc deux niveaux de politique : celui du monde et celui des organisations de joueurs.
+### 11.2 La politique des joueurs
 
-## 10. Garde-fous
+Les joueurs prennent des responsabilités dans ces institutions et négocient avec celles que tiennent des PNJ ou d'autres joueurs. Leur propre guilde (voie de colonisation) a un maître, des officiers, un trésorier, des recruteurs, des représentants.
+
+## 12. Garde-fous
 
 | Risque | Parade |
 |---|---|
-| Les plus anciens monopolisent le pouvoir | Mandats limités, conditions de renouvellement |
-| Les dirigeants deviennent intouchables | Contre-pouvoirs, procédures de destitution |
+| Confondre influence et souveraineté | Une personnalité peut être incontournable sans gouverner |
+| Uniformiser les cités | Gouvernance propre à chaque histoire |
+| Faire des neuf archétypes un conseil obligatoire | Fonctions absentes ou marginales admises |
+| Concurrence artificielle entre Guildes | Une Guilde par cité ; la rivalité est interne ou vient d'acteurs extérieurs |
+| Une Guilde toute-puissante | Elle dépend des infrastructures, autorisations et sécurité tenues par d'autres |
+| Les plus anciens monopolisent le pouvoir | Mandats limités |
+| Les dirigeants deviennent intouchables | Contre-pouvoirs, destitution légale |
 | Les joueurs occasionnels sont exclus | Fonctions consultatives, influence indirecte |
-| Une Guilde domine toute une cité | Pouvoirs répartis entre institutions |
-| Une décision pénalise tous les joueurs | Décisions réversibles ou compensées |
+| Une décision pénalise tous les joueurs | Décisions réversibles |
 | Les absences paralysent une institution | Délégation, suppléants |
-| Les conflits deviennent personnels | Procédures, arbitrage, règles de succession |
+| Les conflits deviennent personnels | Procédures, arbitrage, succession |
+| La politique devient obligatoire | Exploration et combat suffisent à progresser |
+| Le niveau de combat mesure le pouvoir | Un piètre combattant peut être un négociateur ou un financier redoutable ; un dirigeant n'a aucun avantage de combat |
 
-Un dirigeant oriente les ressources, les décisions et les institutions, mais il **n'obtient aucun avantage de combat** : ni invincibilité, ni équipement inaccessible aux autres.
+## 13. Fiche politique d'une Cité-État
 
-## 11. La boucle, et un exemple à Lutècia
+Pour chaque cité, à remplir dans sa séance : mode de gouvernement ; source de légitimité ; institutions représentées ; groupes exclus ou sous-représentés (jamais une Lignée) ; intérêts économiques ; poids de la Guilde ; statut des Templiers, Paladins et Architectes ; dépendances aux portails et aux routes ; conflits politiques ; succession ou remplacement des dirigeants.
 
-Le système tourne en boucle : les **relations** ouvrent les **réseaux et les institutions** ; ceux-ci permettent de peser sur les **décisions** ; les décisions **transforment le monde**, ce qui modifie à son tour les relations et crée de nouvelles occasions de jeu.
+### Une ascension à Lutecia
 
-Une ascension possible à Lutècia, ni obligatoire ni linéaire :
+1. **Héros local** : missions, habitants sauvés, réputation à la Guilde ; un officier Templier s'intéresse à lui.
+2. **Personnage connu** : maître de Guilde, marchand, commandant Templier et représentant du prévôt lui confient chacun des missions.
+3. **Incontournable** : il découvre qu'une compagnie marchande exploite un portail illégalement — dénoncer, participer, négocier.
+4. **Intermédiaire** : les institutions sollicitent son intervention ; il siège à certaines réunions sur les portails.
+5. **Influent** : il brigue une fonction (conseiller, représentant de Guilde, responsable d'une institution).
+6. **Détenteur du pouvoir** : il prend la tête d'une institution et siège pour elle au conseil des institutions, sous la présidence du prévôt.
 
-1. **Le héros local** : missions importantes, habitants sauvés, réputation auprès de la Guilde. Un officier Templier commence à s'intéresser à lui.
-2. **Le personnage connu** : il rencontre le maître de Guilde, un marchand, le commandant Templier et un représentant du souverain, qui lui proposent chacun des missions différentes.
-3. **Le personnage incontournable** : il découvre qu'une compagnie marchande exploite un portail illégalement. Il peut dénoncer l'affaire, y participer, ou négocier un accord entre les parties.
-4. **L'intermédiaire** : les factions sollicitent son intervention, il siège à certaines réunions et prend part aux décisions sur les portails de Lutècia.
-5. **Le personnage influent** : relations, richesse, alliés et reconnaissance suffisent pour briguer une fonction (conseiller, représentant de Guilde, responsable d'une institution).
-6. **Le détenteur du pouvoir** : il prend la tête d'une institution et siège pour elle au conseil des institutions qui gouverne Lutècia, sous la présidence du prévôt.
+Un autre joueur atteint le même poids en finançant des expéditions, en tenant le commerce des cristaux ou en dirigeant un réseau clandestin.
 
-Un autre joueur peut atteindre le même poids en finançant des expéditions, en tenant le commerce des cristaux ou en dirigeant une organisation clandestine.
+## 14. Décisions de l'Auteur
 
-## 12. Décisions de l'Auteur
-
-Arbitrées le 01/12/2026 par quatre questionnaires.
+Arbitrées le 01/12/2026 par quatre questionnaires, et le 04/12/2026 par quatre autres (lignes datées).
 
 | Question | Décision |
 |---|---|
-| **Pour qui vaut une décision ?** | Pour **tous les joueurs**, mais elle reste **réversible**. Elle a une **durée de validité** (un mandat), et une contre-décision qui réunit assez de soutiens peut la renverser plus tôt. Aucune ne ferme un contenu pour toujours. |
-| **Jusqu'où monte un joueur dans une Cité-État décrite ?** | Jusqu'à la tête d'une **institution** (conseiller, maître de Guilde, administrateur d'un portail…), **jamais jusqu'à celle de la cité** : le dirigeant reste un PNJ. Un joueur ne dirige que ce qui est à lui : une implantation, une Guilde de joueurs. |
-| **Coup de force intérieur ?** | **Exclu.** On renverse un détenteur de fonction par la **destitution légale** : procédures, scandale, perte de ses soutiens. |
-| **Comment avancent les PNJ ?** | Par une **horloge politique par cité**, rattrapée paresseusement au passage d'un joueur (comme l'implantation) : un agenda de décisions qui mûrissent avec le temps. |
-| **Régime de Lutècia** (premier terrain politique) | Un **conseil des institutions** : la Guilde, les Architectes, les Templiers, les Paladins, les marchands, et un **prévôt** sacré à Rhemi qui le préside. |
-| **Raccords avec l'existant** | **Relations de lieu** → Commerce et cercle local ; **rang de Guilde** → milieu Guilde et Légitimité ; **🔎 renseignement** (informateurs, notes) → Information ; **propriétés, ateliers, implantation** (associés, soutiens) → Richesse et Réseau ; **compagnie, compagnons, compagnons-joueurs** → Force. |
+| **Pour qui vaut une décision ?** | Pour **tous les joueurs**, mais **réversible** : une **durée de validité** (un mandat), et une contre-décision qui réunit assez de soutiens peut la renverser plus tôt. Aucune ne ferme un contenu pour toujours. |
+| **Jusqu'où monte un joueur dans une Cité-État décrite ?** | Jusqu'à la tête d'une **institution** (conseiller, maître de Guilde, administrateur d'un portail…), **jamais de la cité** : le dirigeant reste un PNJ. Un joueur ne dirige que ce qui est à lui : une implantation, sa guilde. |
+| **Renverser un détenteur de fonction ?** | Le joueur n'use que de la **destitution légale** : procédures, scandale, perte de soutiens ; jamais de coup de force. |
+| **Soulèvements** (04/12) | Aucune guerre ne déplace d'armée, mais des **soulèvements et des révolutions** peuvent éclater **à l'intérieur des remparts**. Ce sont des événements du monde (horloge politique) : une révolution peut renverser un dirigeant PNJ ; le joueur peut l'aider, la freiner ou arbitrer, jamais en sortir dirigeant. |
+| **La Guilde dans sa cité** (04/12) | **Une seule Guilde reconnue par cité** ; le **maître de Guilde dirige les aventuriers, pas la ville** ; il se désigne selon la règle de sa cité. Les Guildes partagent une **tradition commune** sans autorité centrale ; le Cercle des Guildes réunit des maîtres de plusieurs cités pour la garder. La guilde du joueur ne vaut que dans son implantation. |
+| **Gouvernance** (04/12) | **Chaque cité a son régime**. Les **neuf personnalités** sont des archétypes, pas un conseil obligatoire. Les Paladins ont un **commandeur** par cité. |
+| **Relation et reconnaissance** (04/12) | Six opinions en moteur, une **étape** affichée (inconnu → connu → interlocuteur → allié ou rival). Sept milieux, dont les **institutions des portails** et le **milieu clandestin**, qui ouvre les services de la pègre. |
+| **Diplomatie** (04/12) | Une entente entre cités est une décision collective, votée par chaque cité selon son régime. |
+| **Trames réservées** (04/12) | Le *savoir des trois frères* ne livre que des fragments ; l'*expérience interdite* (portail vers un lieu inconnu de Telluris) attend une trame de l'Auteur. |
+| **Comment avancent les PNJ ?** | Par une **horloge politique par cité**, rattrapée paresseusement au passage d'un joueur. |
+| **Régime de Lutecia** | Un **conseil des institutions** : la Guilde, les Architectes, les Templiers, les Paladins, les marchands, présidé par un **prévôt** sacré à Rhemi. |
+| **Raccords avec l'existant** | **Relations de lieu** → Commerce et cercle local ; **rang de Guilde** → milieu des aventuriers et Légitimité ; **🔎 renseignement** → Information ; **propriétés, ateliers, implantation** → Richesse et Réseau ; **compagnie, compagnons, compagnons-joueurs** → Force. |
 
 Ces règles sont reportées dans [Les règles du jeu et de la technique](20261202_regles_du_jeu.md).
 
-### Reste ouvert
-
 ### Les chiffres de départ
 
-Des valeurs de départ, en temps réel (le jeu n'a qu'une horloge). Le cahier des règles ne recopie aucun chiffre ; c'est le jeu en cours qui fera foi une fois le système en place.
+En temps réel (le jeu n'a qu'une horloge). Le jeu en cours fera foi une fois le système en place.
 
 | Grandeur | Valeur |
 |---|---|
 | Validité d'une décision collective | **30 jours** |
-| Contre-décision avant le terme | **Majorité du conseil** : plus de la moitié des sièges ; à Lutècia, 3 institutions sur 5, et le prévôt départage. Les sièges tenus par des PNJ votent selon leurs intérêts. |
+| Contre-décision avant le terme | **Majorité du conseil** : plus de la moitié des sièges ; à Lutecia, 3 institutions sur 5, le prévôt départage. Les sièges PNJ votent selon leurs intérêts. |
 | Mandat d'un joueur à la tête d'une institution | **60 jours, renouvelable une fois** : 120 jours d'affilée au plus |
-| Horloge politique d'une cité | **Une décision de PNJ par semaine**, rattrapée au passage d'un joueur, avec un plafond de **4 décisions** (un mois) pour une cité longtemps sans visiteur : au-delà, le temps écoulé ne mûrit plus rien |
+| Horloge politique d'une cité | **Une décision de PNJ par semaine**, rattrapée au passage d'un joueur, **4 au plus** pour une cité longtemps sans visiteur |
 
 ### Reste ouvert
 
-- ?{Le régime des autres Cités-États, à fixer cité par cité dans leurs séances.}?
+- ?{Le régime des autres Cités-États, à fixer cité par cité dans leurs séances (fiche du § 13).}?
+
+---
+
+## 🗂 Échanges de travail
+
+- **Sources :** note « Système politique et progression par l'influence » (01/12/2026) ; complément « Gouvernance des Cités-États et rôle des personnalités influentes » (04/12/2026), tous deux de l'Auteur.
+- **Statut :** proposition ; décisions au § 14.
+- **Séance complète :** archivée (état du 01/12, complément brut, critique) dans `docs/archives/lore/systemes/20261201_influence_politique.md`.
