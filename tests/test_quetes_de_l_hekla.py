@@ -13,6 +13,7 @@ import re
 import pytest
 
 from utils import acces, combat_arrivee, lieux, lint_dialogues, pnj, portails
+from tests.libelles_liens import libelles_inverses
 from tests.vue_generee import VueGeneree
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -129,6 +130,22 @@ def test_nidaros_n_est_pas_un_cul_de_sac():
 	liens = [d for d in DOCS.values() if d.get("type") == "connection" and d["metadata"]["type"] == "portail"]
 	bouts = {frozenset(n["lieu"] for n in d["nodes"]) for d in liens}
 	assert frozenset({G.HALLGRIM, G.NIDAROS}) in bouts and frozenset({G.BRUGES, G.NIDAROS}) in bouts
+
+
+def test_chaque_bouton_mene_ou_il_le_dit():
+	"""Le label d'un nœud est le bouton lu à l'AUTRE bout : à Bruges, « L'arche vers Nidaros » (posée sur le
+	nœud de Nidaros), jamais « L'arche vers Bruges »."""
+	liens = [d for d in DOCS.values() if d.get("type") == "connection"]
+	assert liens and libelles_inverses(liens, {**BASE, **DOCS}) == []
+	arche = DOCS["link:nidaros_to_bruges"]
+	lu_a_bruges = next(n for n in arche["nodes"] if n["lieu"] != G.BRUGES)["label"]
+	assert "Nidaros" in lu_a_bruges
+
+
+def test_le_controle_des_libelles_voit_une_arche_inversee():
+	arche = dict(DOCS["link:nidaros_to_bruges"])
+	arche["nodes"] = [dict(n, label=m["label"]) for n, m in zip(arche["nodes"], arche["nodes"][::-1])]
+	assert libelles_inverses([arche], {**BASE, **DOCS})
 
 
 def test_la_forteresse_s_ouvre_a_la_copie_ou_a_l_epreuve():

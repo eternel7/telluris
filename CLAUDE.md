@@ -404,6 +404,8 @@ Règles qui valent **partout** ; les compétences ne répètent que ce qui leur 
 
 **11. Import et écriture de contenu.** Docs de contenu dans `jsons/*_a_importer.json`, chargés par la carte d'import de `/admin`. ⚠️ **`admin_import_bulk` et `PUT /admin/doc` font un PUT COMPLET, jamais un merge, et ne refusent rien** (`_rev` réattaché depuis la base) : un `_id` réutilisé écrase en silence, une clé absente disparaît. D'où les générateurs `dev/gen_*.py`, qui relisent le **dump** et n'injectent que le champ ajouté (régénération **idempotente**), et les formulaires d'admin qui fusionnent le doc **relu**. ⚠️ Avant de livrer un générateur : aucune collision d'`_id`, rejeu contre un export récent.
 
+**11 bis. Label d'un nœud de connexion = le bouton lu à l'AUTRE bout** (le jeu affiche le label du nœud destination) : à Bruges, « L'arche vers Nidaros » se pose sur le nœud de **Nidaros**. Erreur répétée (25/10, 04/12) : tout test de générateur qui pose des liens appelle `tests/libelles_liens.libelles_inverses`. Détail : `telluris-editeur-carte`.
+
 **12. Écriture de fichiers — jamais de heredoc shell.** Toujours Write/Edit : l'échappement casse sur l'Unicode, les tabulations et les apostrophes. ⚠️ **Fins de ligne MIXTES selon le fichier** (pas de `.gitattributes`) : ne jamais normaliser CRLF↔LF au passage d'une édition.
 
 **13. Discipline de périmètre.** Implémenter exactement ce qui est demandé : pas de repli, de nouvel opérateur de condition, ni de lecture défensive depuis un autre type de doc sans demande explicite. Un mécanisme jugé nécessaire se propose et attend une réponse.
