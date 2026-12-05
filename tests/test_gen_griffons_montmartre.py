@@ -50,6 +50,14 @@ def _portes_lutecia(base):
 			and any(m.get("lieu") == "lieu:lutecia" for m in d["nodes"])]
 
 
+def _sans_griffon(lieu):
+	"""Le lieu SANS l'apport du générateur : le dump peut déjà le contenir (importé le 03/12)."""
+	lieu = copy.deepcopy(lieu)
+	p = lieu["zone_influences"][g.index_placement(lieu)]
+	p["rencontres"] = [r for r in p.get("rencontres") or [] if r != g.GRIFFON]
+	return lieu
+
+
 def test_griffon_au_nord_des_connexions_de_lutecia(base, france):
 	portes = _portes_lutecia(base)
 	y_haut = min(y for _, y in portes)
@@ -57,7 +65,7 @@ def test_griffon_au_nord_des_connexions_de_lutecia(base, france):
 	assert nord
 	for x, y in nord:
 		assert g.GRIFFON in _pool(base, france, x, y)
-		assert g.GRIFFON not in _pool(base, base[g.LIEU_ID], x, y)
+		assert g.GRIFFON not in _pool(base, _sans_griffon(base[g.LIEU_ID]), x, y)
 
 
 def test_seul_ce_placement_recoit_le_griffon(base, france):

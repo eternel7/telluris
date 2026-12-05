@@ -299,7 +299,9 @@ def test_la_carte_de_la_bete_part_de_lutecia(monkeypatch):
 	carte = detail["carte"]
 	assert carte["position"] == GEN.LOCALISATION_BETE["position"]
 	assert carte["image"] == DUMP[GEN.FRANCE]["image"] and carte["image_route"]
-	assert carte["direction_texte"] == "Au sud-est de la capitale Lutecia", carte
+	# Ancre RELUE sur le label de la cité dans le dump (« Lutecia » est devenue « Lutècia » le 03/12).
+	assert carte["direction_texte"] == "Au sud-est " + quetes._ancre_de(DUMP[GEN.LUTECIA]), carte
+	assert carte["direction_texte"].startswith("Au sud-est de la capitale Lut"), carte
 	monkeypatch.setitem(focalisation._graphe_cache, "graphe", None)
 
 
