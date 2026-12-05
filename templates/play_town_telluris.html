@@ -656,6 +656,40 @@
 		#groupe-panel .sh-inv-box { max-height: none; flex: 1 1 auto; min-height: 0; }
 		@media (max-width: 720px) { #groupe-panel .grp-inv-wrap { grid-template-rows: repeat(2, minmax(0, 1fr)); } }
 		.sell-prix { font-weight: bold; color: var(--accent-color); white-space: nowrap; }
+		/* ── Retour d'une transaction (sellItem / buyItem) ── */
+		#sell-panel .sh-inv-item { position: relative; }
+		.sh-inv-item.tx-encours { background: rgba(255,255,255,0.06); }
+		.sh-inv-item.tx-ok { background: rgba(90,170,90,0.14); }
+		.tx-tampon {
+			position: absolute; right: 8px; top: 50%; transform: translateY(-50%) rotate(-6deg);
+			padding: 1px 8px; border: 2px solid #6fbf6f; border-radius: 6px;
+			color: #8fd88f; font-weight: bold; font-size: .85rem; letter-spacing: .03em;
+			background: rgba(20,28,20,0.95); pointer-events: none;
+			animation: tx-tampon .25s ease-out;
+		}
+		@keyframes tx-tampon { from { opacity: 0; transform: translateY(-50%) rotate(-6deg) scale(1.6); } }
+		.tx-fantome { overflow: hidden; opacity: .75; transition: height .35s ease, opacity .35s ease, padding .35s ease, margin .35s ease; }
+		.tx-fantome.tx-replie { height: 0 !important; padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0; opacity: 0; }
+		.sh-inv-item.tx-secousse { animation: tx-secousse .4s; background: rgba(224,74,74,0.14); }
+		@keyframes tx-secousse { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+		.tx-raison { list-style: none; color: #e07a7a; font-size: .85rem; padding: 2px 10px 6px; }
+		.sh-drop-btn.sh-btn-off { opacity: .5; cursor: not-allowed; }
+		.tx-lourd { margin-right: 4px; cursor: help; }
+		#purse { position: relative; }
+		.purse-delta {
+			position: absolute; right: 0; top: -4px; font-weight: bold; white-space: nowrap;
+			pointer-events: none; animation: purse-envol 1.4s ease-out forwards;
+		}
+		.purse-delta.gain  { color: #8fd88f; }
+		.purse-delta.perte { color: #e07a7a; }
+		@keyframes purse-envol { 0% { opacity: 0; transform: translateY(6px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px); } }
+		.sh-finance.bourse-eclat { animation: bourse-eclat .5s ease-out; }
+		@keyframes bourse-eclat { 30% { transform: scale(1.12); filter: brightness(1.5); } }
+		@media (prefers-reduced-motion: reduce) {
+			.tx-tampon, .sh-inv-item.tx-secousse, .sh-finance.bourse-eclat { animation: none; }
+			.purse-delta { animation-duration: .01s; animation-delay: 1.2s; }
+			.tx-fantome { transition: none; }
+		}
 		.sell-empty { opacity: .7; padding: 12px 0; }
 		.q-desc { display: block; white-space: normal; color: var(--text-card-color, #aaa); font-size: .85rem; margin: 2px 0; }
 		.sell-relation {
@@ -9023,12 +9057,74 @@ function _fideliteSuffixe(data) {
 	return (f && f.gain) ? ' · 🤝 fidélité +1 (relation ' + f.relation + ')' : '';
 }
 
-function updatePurse(purse) {
+// Dernière bourse connue : sert d'« avant » au delta d'une transaction et au pré-grisage
+// d'« Acheter ». Semée par Jinja comme les #amt-* (le panneau s'ouvre avant `quotes`).
+let _bourse = { or: {{ character.get("or",0) | int }}, argent: {{ character.get("argent",0) | int }}, cuivre: {{ character.get("cuivre",0) | int }} };
+let _bourseAnim = 0;   // jeton : une nouvelle transaction coupe le défilement de la précédente
+
+// `{anime:true}` (achat / vente) : les chiffres du panneau marchand DÉFILENT jusqu'à leur
+// nouvelle valeur et un delta « +3 ar » / « −1 or » s'envole de la bourse. Sans l'option
+// (quêtes, ouverture du panneau…) : écriture sèche, comme avant.
+function updatePurse(purse, opts) {
 	if (!purse) return;
+	const avant = _bourse;
+	_bourse = { or: +(purse.or || 0), argent: +(purse.argent || 0), cuivre: +(purse.cuivre || 0) };
 	const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-	set('amt-or', purse.or);       set('sell-amt-or', purse.or);
-	set('amt-argent', purse.argent); set('sell-amt-argent', purse.argent);
-	set('amt-cuivre', purse.cuivre); set('sell-amt-cuivre', purse.cuivre);
+	set('amt-or', purse.or);
+	set('amt-argent', purse.argent);
+	set('amt-cuivre', purse.cuivre);
+	const anime = opts && opts.anime && _sellPanelOuvert();
+	if (!anime) {
+		set('sell-amt-or', purse.or); set('sell-amt-argent', purse.argent); set('sell-amt-cuivre', purse.cuivre);
+		return;
+	}
+	_bourseDefiler(avant, _bourse);
+	const d = _bourseDeltaTexte(avant, _bourse);
+	if (d.sens) _bourseEnvol(d);
+}
+
+// Delta d'une transaction, en texte de prix (pur, testé par test_transaction_client) :
+// sens null quand rien n'a bougé.
+function _bourseDeltaTexte(avant, apres) {
+	const delta = _purseEnCuivre(apres) - _purseEnCuivre(avant);
+	if (!delta) return { sens: null, texte: '' };
+	return { sens: delta > 0 ? 'gain' : 'perte', texte: (delta > 0 ? '+' : '−') + _prixTexte(Math.abs(delta)) };
+}
+
+function _bourseDefiler(avant, apres) {
+	const jeton = ++_bourseAnim;
+	const champs = ['or', 'argent', 'cuivre'];
+	const reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const t0 = performance.now(), duree = reduit ? 0 : 450;
+	champs.forEach(c => {
+		const el = document.getElementById('sell-amt-' + c);
+		if (el && avant[c] !== apres[c]) {
+			const pastille = el.closest('.sh-finance');
+			if (pastille) { pastille.classList.remove('bourse-eclat'); void pastille.offsetWidth; pastille.classList.add('bourse-eclat'); }
+		}
+	});
+	const pas = t => {
+		if (jeton !== _bourseAnim) return;   // une transaction plus récente a repris la main
+		const k = duree ? Math.min(1, (t - t0) / duree) : 1;
+		champs.forEach(c => {
+			const el = document.getElementById('sell-amt-' + c);
+			if (el) el.textContent = Math.round(avant[c] + (apres[c] - avant[c]) * k);
+		});
+		if (k < 1) requestAnimationFrame(pas);
+	};
+	requestAnimationFrame(pas);
+}
+
+function _bourseEnvol(d) {
+	const hote = document.getElementById('purse');
+	if (!hote) return;
+	const el = document.createElement('span');
+	el.className = 'purse-delta ' + d.sens;
+	el.textContent = d.texte;
+	hote.appendChild(el);
+	const retirer = () => el.remove();
+	el.addEventListener('animationend', retirer);
+	setTimeout(retirer, 2000);   // filet : pas d'animation (mouvement réduit) ⇒ pas d'animationend
 }
 
 // État relation/blocage du marchand courant. `blocDeadline` = horloge client absolue
@@ -9954,7 +10050,7 @@ function renderSellList(data) {
 	list.innerHTML = ordre.map(idx => {
 		const v = vendables[idx];
 		const owner = (v.compagnon_id || v.contenant) ? `<span class="sell-owner" title="${v.contenant ? 'Rangé dans' : 'Objet de'} ${escapeHtml(v.porteur_nom)}">${v.porteur_icon || '👤'} ${escapeHtml(v.porteur_nom)}</span>` : '';
-		return `<li class="sh-inv-item">
+		return `<li class="sh-inv-item" data-tx="${escapeHtml(_txCleVente(v.index, v.item_id, v.compagnon_id, v.contenant ? v.contenant.index : null))}">
 		<span class="sh-inv-open" onclick="openMarchandDetail('vente',${idx})" title="Voir la fiche">${v.icon || '📦'}</span>
 		<span class="sh-inv-name sh-inv-open" onclick="openMarchandDetail('vente',${idx})" title="Voir la fiche">${v.nom || '—'}${owner}</span>
 		<span class="sh-inv-poids">${(+v.poids).toFixed(1)} kg</span>
@@ -9987,15 +10083,23 @@ function renderBuyList(data) {
 		if (scrollEl) scrollEl.classList.remove('scrollable');
 		return;
 	}
+	const bourse = _purseEnCuivre(_bourse), charge = _currentCharge();
 	list.innerHTML = ordre.map(idx => {
 		const v = achetables[idx];
-		return `<li class="sh-inv-item">
+		const g = _txGardeAchat(v, bourse, charge, _chargeMax);
+		// Bourse trop légère : bouton « éteint » mais CLIQUABLE (aria-disabled, pas `disabled`) —
+		// un bouton désactivé n'a ni clic ni info-bulle sur mobile ; le clic dit la raison sur la ligne.
+		const btn = g.manque
+			? `<button class="sh-drop-btn sh-btn-off" aria-disabled="true" onclick="buyItem('${v.item_id}',this)" title="${escapeHtml(g.manque)}">Acheter</button>`
+			: `<button class="sh-drop-btn" onclick="buyItem('${v.item_id}',this)" title="Acheter">Acheter</button>`;
+		const lourd = g.lourd ? `<span class="tx-lourd" title="${escapeHtml(g.lourd)}">⚖️</span>` : '';
+		return `<li class="sh-inv-item" data-item="${escapeHtml(v.item_id)}">
 		<span class="sh-inv-open" onclick="openMarchandDetail('achat',${idx})" title="Voir la fiche">${v.icon || '📦'}</span>
 		<span class="sh-inv-name sh-inv-open" onclick="openMarchandDetail('achat',${idx})" title="Voir la fiche">${v.nom || '—'} ×${v.qty}</span>
-		<span class="sh-inv-poids">${(+v.poids).toFixed(1)} kg</span>
+		<span class="sh-inv-poids">${lourd}${(+v.poids).toFixed(1)} kg</span>
 		<span class="sell-prix">${v.negocie ? '🤝 ' : ''}${formatPrix(v.prix)}</span>
 		<span class="sh-inv-actions">
-			<button class="sh-drop-btn" onclick="buyItem('${v.item_id}',this)" title="Acheter">Acheter</button>
+			${btn}
 			${marchBtn(null, v.item_id, 'achat')}
 		</span>
 	</li>`;
@@ -10127,8 +10231,130 @@ function closeSellPanel() {
 	window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// ── Retour d'une transaction (achat / vente) ──────────────────────────────────
+// Le clic répond TOUT DE SUITE sur la ligne (« … », surlignage) ; au succès la ligne garde sa
+// place le temps d'un tampon « Vendu ✓ » / « Acquis ✓ » puis se replie, pendant que la liste
+// est redessinée dessous à défilement constant — rien ne saute. Un refus secoue la ligne et
+// écrit sa raison juste dessous. Le serveur reste seul juge : le pré-grisage d'« Acheter » et
+// la pastille ⚖️ ne sont qu'un aperçu (bourse et charge connues du client).
+
+// Adresse d'une ligne de vente : l'index seul ne suffit pas (sac d'un compagnon, contenant).
+function _txCleVente(index, itemId, compagnonId, ctnIndex) {
+	return [index, itemId, compagnonId || '', (ctnIndex === null || ctnIndex === undefined) ? '' : ctnIndex].join('|');
+}
+
+// Aperçu des refus d'achat probables (pur, testé par test_transaction_client).
+// `manque` : la bourse ne suffit pas (le bouton s'éteint) ; `lourd` : le porteur dépasserait
+// sa charge (pastille ⚖️ seulement — le poids d'un exemplaire est tiré à l'achat).
+function _txGardeAchat(v, bourseCuivre, charge, chargeMax) {
+	const g = { manque: '', lourd: '' };
+	const prix = _purseEnCuivre(v.prix);
+	if (prix > bourseCuivre) g.manque = 'Bourse insuffisante : il manque ' + _prixTexte(prix - bourseCuivre);
+	const apres = (+charge || 0) + (+v.poids || 0);
+	if (chargeMax > 0 && apres > chargeMax + 1e-6)
+		g.lourd = `Trop lourd à porter : ${apres.toFixed(1)} / ${chargeMax} kg une fois acheté`;
+	return g;
+}
+
+// « Acheté : Épée courte (−3 ar) · 🎒 12.3 / 40 kg · reste 2 en rayon » (pur, testé).
+function _txToastAchat(data, itemId) {
+	const a = data && data.achete;
+	if (!a) return '';
+	const parts = ['Acheté : ' + a.nom + ' (−' + formatPrix(a.prix) + ')'];
+	if (typeof data.charge === 'number' && data.charge_max) parts.push('🎒 ' + data.charge.toFixed(1) + ' / ' + data.charge_max + ' kg');
+	const reste = +(((data.achetables || []).find(e => e.item_id === itemId) || {}).qty || 0);
+	parts.push(reste ? 'reste ' + reste + ' en rayon' : 'plus rien en rayon');
+	return parts.join(' · ') + _fideliteSuffixe(data);
+}
+
+// « Vendu : Hache (+2 ar) · porté par Milo » (pur, testé) — `vendable` = la ligne AVANT la vente.
+function _txToastVente(data, vendable) {
+	const v = data && data.vendu;
+	if (!v) return '';
+	let qui = '';
+	if (vendable && vendable.porteur_nom && (vendable.compagnon_id || vendable.contenant))
+		qui = (vendable.contenant ? ' · tiré de ' : ' · porté par ') + vendable.porteur_nom;
+	return 'Vendu : ' + v.nom + ' (+' + formatPrix(v.prix) + ')' + qui + _fideliteSuffixe(data);
+}
+
+// La ligne d'origine si elle est encore affichée, sinon sa remplaçante (une autre
+// transaction a pu redessiner la liste pendant l'aller-retour).
+function _txVivant(li, trouver) { return (li && li.isConnected) ? li : trouver(); }
+
+function _txLigneEnCours(li, btn) {
+	if (li) li.classList.add('tx-encours');
+	if (btn) { btn.disabled = true; btn.dataset.libelle = btn.textContent; btn.textContent = '…'; }
+}
+
+function _txLigneErreur(li, btn, raison) {
+	raison = adoucirConflit(raison);
+	if (btn) { btn.disabled = false; if (btn.dataset.libelle) btn.textContent = btn.dataset.libelle; }
+	if (!li) { showToast(raison); return; }
+	li.classList.remove('tx-encours', 'tx-secousse');
+	void li.offsetWidth;   // relance l'animation si la ligne tremblait déjà
+	li.classList.add('tx-secousse');
+	let msg = li.nextElementSibling;
+	if (!msg || !msg.classList.contains('tx-raison')) {
+		msg = document.createElement('li');
+		msg.className = 'tx-raison';
+		li.after(msg);
+	}
+	msg.textContent = raison;
+	clearTimeout(msg._t);
+	msg._t = setTimeout(() => { msg.remove(); li.classList.remove('tx-secousse'); }, 4000);
+}
+
+// Les deux listes redessinées sans perdre leur position de défilement.
+function _txRedessiner(data) {
+	const ids = ['sell-scroll', 'buy-scroll'];
+	const hauts = ids.map(id => { const el = document.getElementById(id); return el ? el.scrollTop : 0; });
+	renderSellList(data);
+	renderBuyList(data);
+	ids.forEach((id, i) => { const el = document.getElementById(id); if (el) el.scrollTop = hauts[i]; });
+}
+
+// Tampon de succès. L'objet est encore en rayon (pile achetée) : la ligne redessinée est
+// tamponnée sur place. Sinon un FANTÔME inerte de l'ancienne ligne est remis à sa position,
+// tamponné, puis replié en douceur — c'est lui qui évite le saut de la liste.
+function _txTampon(listId, ancienLi, pos, attr, cle, texte) {
+	const list = document.getElementById(listId);
+	if (!list) return;
+	const tampon = () => { const t = document.createElement('span'); t.className = 'tx-tampon'; t.textContent = texte; return t; };
+	const vivant = list.querySelector(`li[${attr}="${CSS.escape(cle)}"]`);
+	if (vivant) {
+		const t = tampon();
+		vivant.classList.add('tx-ok');
+		vivant.appendChild(t);
+		setTimeout(() => { t.remove(); vivant.classList.remove('tx-ok'); }, 1200);
+		return;
+	}
+	if (!ancienLi || pos < 0) return;
+	const fantome = ancienLi.cloneNode(true);
+	fantome.removeAttribute(attr);
+	fantome.classList.remove('tx-encours');
+	fantome.classList.add('tx-ok', 'tx-fantome');
+	fantome.setAttribute('aria-hidden', 'true');
+	fantome.querySelectorAll('[onclick]').forEach(e => e.removeAttribute('onclick'));
+	fantome.querySelectorAll('button').forEach(b => { b.disabled = true; });
+	fantome.appendChild(tampon());
+	list.insertBefore(fantome, list.children[pos] || null);
+	setTimeout(() => {
+		fantome.style.height = fantome.offsetHeight + 'px';
+		void fantome.offsetHeight;
+		fantome.classList.add('tx-replie');
+		setTimeout(() => fantome.remove(), 400);
+	}, 900);
+}
+
 async function sellItem(index, itemId, compagnonId, btn, ctn) {
-	if (btn) btn.disabled = true;  // anti double-clic pendant le fetch
+	const cle = _txCleVente(index, itemId, compagnonId, ctn ? ctn.index_contenant : null);
+	const trouver = () => document.querySelector(`#sell-list li[data-tx="${CSS.escape(cle)}"]`);
+	const li = (btn && btn.closest('li')) || trouver();   // fiche d'objet : pas de bouton
+	if (li && li.classList.contains('tx-encours')) return;   // anti double-clic
+	btn = btn || (li && li.querySelector('.sh-drop-btn'));
+	const vendable = (MARCHAND.vendables || []).find(v =>
+		_txCleVente(v.index, v.item_id, v.compagnon_id, v.contenant ? v.contenant.index : null) === cle);
+	_txLigneEnCours(li, btn);
 	try {
 		const body = _ctnBody({index, item_id: itemId}, ctn);
 		if (compagnonId) body.compagnon_id = compagnonId;
@@ -10137,35 +10363,60 @@ async function sellItem(index, itemId, compagnonId, btn, ctn) {
 			body: JSON.stringify(body)
 		});
 		const data = await res.json();
-		// Réactivé sur erreur SEULEMENT : le succès reconstruit la liste, donc le bouton.
-		if (!res.ok) { showToast('Erreur : ' + data.detail); if (btn) btn.disabled = false; return; }
+		if (!res.ok) {
+			_txLigneErreur(_txVivant(li, trouver), btn, typeof data.detail === 'string' ? data.detail : 'Vente refusée.');
+			return;
+		}
+		const list = document.getElementById('sell-list');
+		const ligne = _txVivant(li, trouver);
+		const pos = (ligne && list) ? Array.prototype.indexOf.call(list.children, ligne) : -1;
 		_applyInventoryPayload(data);
 		setMarchandState(data);
-		updatePurse(data.purse);
-		renderSellList(data);
-		renderBuyList(data);
+		updatePurse(data.purse, {anime: true});
+		_txRedessiner(data);
 		_appliquerFiche(data.fiche);   // grimoire cédé : « 📖 Apprendre » suit
-		if (data.vendu) showToast('Vendu : ' + data.vendu.nom + ' (' + formatPrix(data.vendu.prix) + ')' + _fideliteSuffixe(data));
-	} catch(err) { console.error('Erreur vente', err); if (btn) btn.disabled = false; }
+		_txTampon('sell-list', ligne, pos, 'data-tx', cle, 'Vendu ✓');
+		const msg = _txToastVente(data, vendable);
+		if (msg) showToast(msg);
+	} catch(err) {
+		console.error('Erreur vente', err);
+		_txLigneErreur(_txVivant(li, trouver), btn, 'Le marchand ne répond pas.');
+	}
 }
 
 async function buyItem(itemId, btn) {
-	if (btn) btn.disabled = true;  // anti double-clic pendant le fetch
+	const trouver = () => document.querySelector(`#buy-list li[data-item="${CSS.escape(itemId)}"]`);
+	const li = (btn && btn.closest('li')) || trouver();
+	if (li && li.classList.contains('tx-encours')) return;
+	btn = btn || (li && li.querySelector('.sh-drop-btn'));
+	// Bourse trop légère (aperçu) : la raison sur la ligne, sans aller-retour.
+	if (btn && btn.getAttribute('aria-disabled') === 'true') { _txLigneErreur(li, null, btn.title); return; }
+	_txLigneEnCours(li, btn);
 	try {
 		const res  = await fetch('api/buy_item', {
 			method: 'POST', headers: {'Content-Type': 'application/json'},
 			body: JSON.stringify({item_id: itemId})
 		});
 		const data = await res.json();
-		if (!res.ok) { showToast('Erreur : ' + data.detail); if (btn) btn.disabled = false; return; }
+		if (!res.ok) {
+			_txLigneErreur(_txVivant(li, trouver), btn, typeof data.detail === 'string' ? data.detail : 'Achat refusé.');
+			return;
+		}
+		const list = document.getElementById('buy-list');
+		const ligne = _txVivant(li, trouver);
+		const pos = (ligne && list) ? Array.prototype.indexOf.call(list.children, ligne) : -1;
 		_applyInventoryPayload(data);
 		setMarchandState(data);
-		updatePurse(data.purse);
-		renderSellList(data);
-		renderBuyList(data);
+		updatePurse(data.purse, {anime: true});
+		_txRedessiner(data);
 		_appliquerFiche(data.fiche);   // grimoire acheté : « 📖 Apprendre » suit
-		if (data.achete) showToast('Acheté : ' + data.achete.nom + ' (' + formatPrix(data.achete.prix) + ')' + _fideliteSuffixe(data));
-	} catch(err) { console.error('Erreur achat', err); if (btn) btn.disabled = false; }
+		_txTampon('buy-list', ligne, pos, 'data-item', itemId, 'Acquis ✓');
+		const msg = _txToastAchat(data, itemId);
+		if (msg) showToast(msg);
+	} catch(err) {
+		console.error('Erreur achat', err);
+		_txLigneErreur(_txVivant(li, trouver), btn, 'Le marchand ne répond pas.');
+	}
 }
 
 // ── Commande auprès d'un artisan ──────────────────────────────────────────────
