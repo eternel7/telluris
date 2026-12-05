@@ -295,11 +295,18 @@ def main(items: dict = None, recettes: dict = None, sortie: str = None, modifs: 
 		pass
 	ap = argparse.ArgumentParser()
 	ap.add_argument("--dump", default=None)
+	ap.add_argument("--source", action="append", default=[],
+					help="lot PAS ENCORE importé (ex. les boutiques d'une cité) : ses docs entrent dans la "
+						 "vue du moteur, à la place de ceux du dump, sans jamais être émis")
 	args = ap.parse_args()
 	chemin = args.dump or dernier_dump()
 	print("source : %s" % os.path.relpath(chemin, RACINE))
 	docs = [d for d in json.load(open(chemin, encoding="utf-8"))["docs"]
 			if isinstance(d, dict) and d.get("_id")]
+	for src in args.source:
+		lot_source = {d["_id"]: d for d in json.load(open(src, encoding="utf-8")) if isinstance(d, dict) and d.get("_id")}
+		docs = [d for d in docs if d["_id"] not in lot_source] + list(lot_source.values())
+		print("vue : + %d doc(s) de %s (non émis)" % (len(lot_source), os.path.relpath(src, RACINE)))
 	index = {d["_id"]: d for d in docs}
 
 	marche = brancher_moteur(docs)

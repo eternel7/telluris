@@ -81,7 +81,8 @@ COUR = "lieu:cour_de_la_forteresse_de_l_hekla"
 CELLULES = "lieu:cellules_de_la_forteresse_de_l_hekla"
 SEUIL = "lieu:seuil_de_l_hekla"
 CAVITE = "lieu:cavite_du_malebranche"
-# Cases relues sur les grilles du dump du 27/11 (vérifiées par `_portes_praticables`).
+# Cases relues sur les grilles du dump du 27/11 : première pose seulement — une porte en base garde sa case
+# (`garder_portes_de_la_base`), vérifiée par `controler_portes`.
 POS_HALLGRIM, POS_COMMANDERIE = (55, 24), (37, 28)        # Reykjavik
 POS_FORTERESSE, POS_CAVITE = (41, 38), (37, 37)           # Islande (le volcan au sud, la cavité sur sa route)
 POS_BRUGES_VOISIN = (44, 26)                               # porte d'Orléans à Bruges : le portail de Nidaros à côté
@@ -1446,7 +1447,22 @@ def generer(par_id, rangs_fn=None):
 								 lucifer()]
 			 + les_gardiens() + les_detenus() + les_lieux_de_l_enfer() + les_salles_et_donjons() + liens_de_l_enfer()
 			 + objets())
-	return M.docs_monstres(par_id, rangs_fn) + relus + garder_grilles_de_la_base(neufs, par_id)
+	return M.docs_monstres(par_id, rangs_fn) + relus + garder_grilles_de_la_base(garder_portes_de_la_base(neufs, par_id), par_id)
+
+
+def garder_portes_de_la_base(docs, par_id):
+	"""Une porte déjà en base fait foi : sa case se déplace dans l'éditeur (05/12 : Hallgrímskirkja [55, 24] →
+	[54, 25], commanderie [37, 28] → [50, 28]). Chaque nœud d'une connexion déjà en base reprend la `pos` du nœud
+	de même lieu ; les `POS_*` ne servent qu'à la première pose."""
+	for d in docs:
+		base = par_id.get(d["_id"])
+		if d.get("type") != "connection" or not base:
+			continue
+		pos_base = {n.get("lieu"): n.get("pos") for n in base.get("nodes") or [] if n.get("pos") is not None}
+		for n in d["nodes"]:
+			if n["lieu"] in pos_base:
+				n["pos"] = list(pos_base[n["lieu"]])
+	return docs
 
 
 def garder_grilles_de_la_base(docs, par_id):

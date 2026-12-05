@@ -76,6 +76,17 @@ def test_le_generateur_ne_produit_aucune_faute():
 	assert G.controler_portes(docs, BASE) == []
 
 
+def test_une_porte_deplacee_dans_l_editeur_garde_sa_case():
+	"""La case d'une porte déjà en base fait foi : `POS_*` ne sert qu'à la première pose."""
+	neuf = G.lien(G.REYKJAVIK, G.POS_HALLGRIM, "Entrer", G.HALLGRIM, "Sortir")
+	base = {neuf["_id"]: {**neuf, "nodes": [{**neuf["nodes"][0], "pos": [12, 34]}, neuf["nodes"][1]]}}
+	G.garder_portes_de_la_base([neuf], base)
+	assert [n["pos"] for n in neuf["nodes"]] == [[12, 34], [0, 0]]
+	inedit = G.lien(G.REYKJAVIK, (7, 8), "Entrer", "lieu:ailleurs", "Sortir")
+	G.garder_portes_de_la_base([inedit], base)
+	assert inedit["nodes"][0]["pos"] == [7, 8]
+
+
 def test_aucun_dialogue_ne_porte_d_erreur_ni_d_avertissement():
 	for d in DOCS.values():
 		assert not lint_dialogues.analyser_doc(d), d["_id"]
