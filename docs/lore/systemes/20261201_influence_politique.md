@@ -479,6 +479,46 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Conflit** : jusqu'où traiter avec le royaume mort-vivant — les familles qui lui offrent leurs défunts contre les maîtres qui s'en méfient.
 - **Succession** : l'épistate est élu par les maîtres, pour un temps fixé.
 
+#### Abou Simbel
+
+- **Légitimité** : Néfertiti, immortelle, reine depuis toujours aux yeux de son peuple.
+- **Exclus** : les vivants de la ville extérieure servent et commercent, mais ne siègent jamais à la cour ; la ville souterraine n'admet que les morts-vivants.
+- **Guilde** : un comptoir toléré dans la ville extérieure, pour les vivants.
+- **Ordres** : un Templier au Petit Temple, à la porte d'Aix (Nakhtmin, mort-vivant) ; ni Paladins ni Architectes du Nord.
+- **Dépendances** : aucune — c'est le Nord qui dépend d'elle par le barrage d'Assouan.
+- **Conflit** : la cour se divise sur l'ouverture aux vivants — commerce et défunts offerts par le Nord, ou repli sur la ville souterraine.
+- **Succession** : aucune ; on ne succède pas à une immortelle.
+
+#### Jérusalem
+
+- **Légitimité** : la lignée de David, reconnue roi par la cité, et le Temple de Salomon.
+- **Exclus** : les pèlerins de passage, nombreux, sans voix.
+- **Guilde** : modeste ; escortes des pèlerins et des caravanes.
+- **Ordres** : les gardiens du Temple (portail de Salomon vers Aksoum) ; la commanderie templière au bout du portail de Saint-Ange (Rome) ; Paladins des routes du Levant.
+- **Dépendances** : la Porte des cèdres vers Tyr ; le portail vers Aksoum, coûteux et mal compris.
+- **Conflit** : le roi et les gardiens du Temple se disputent l'accès au portail de Salomon ; le conseil d'anciens arbitre.
+- **Succession** : héréditaire dans la lignée de David, confirmée par le conseil d'anciens.
+
+#### Tyr
+
+- **Légitimité** : Melqart, qui fixa les roches ambrosiennes, et la pourpre qui fait sa richesse.
+- **Exclus** : les pêcheurs de murex, sans siège au conseil des teinturiers qui vit de leur travail.
+- **Guilde** : moyenne ; plongées au récif de pourpre avec les Templiers.
+- **Ordres** : Templiers plongeurs du récif de pourpre ; Architectes de la Porte des cèdres et du portail de Carthage ; Paladins des routes du Levant.
+- **Dépendances** : le récif de pourpre ; Carthage et Jérusalem par ses portails.
+- **Conflit** : depuis Pygmalion, le roi est borné ; le grand prêtre et les teinturiers se disputent ce qu'il lui reste.
+- **Succession** : roi héréditaire ; grand prêtre choisi par le temple de Melqart.
+
+#### Carthage
+
+- **Légitimité** : la peau de bœuf d'Élissa, et la passe de Sicile que tient le Cothon.
+- **Exclus** : les marins et rameurs du port, sans voix au Conseil des anciens.
+- **Guilde** : moyenne ; le donjon du tophet est aux Templiers, Byrsa aux aventuriers autorisés.
+- **Ordres** : Templiers du tophet (donjon de Baal Hammon) ; Architectes de la Porte du grain vers Rome et du portail de Tyr ; paladins maritimes du Cothon.
+- **Dépendances** : la mer ; Rome, qui mange le grain de la Porte du grain.
+- **Conflit** : l'amiral du Cothon tient le vrai pouvoir, que les suffètes et les Cent-Quatre veulent brider ; un amiral échoué finit devant les Cent-Quatre.
+- **Succession** : deux suffètes élus chaque année ; l'amiral nommé par le Conseil des anciens.
+
 ### Une ascension à Lutècia
 
 1. **Héros local** : missions, habitants sauvés, réputation à la Guilde ; un officier Templier s'intéresse à lui.
