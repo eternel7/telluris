@@ -35,6 +35,7 @@ from utils.characters import (
 	credit_character, carried_weight, charge_max_of, grant_xp, liberer_pour_deux_mains,
 )
 from utils.consommables import caracts_avec_buffs, effet_en_cours
+from utils import contenants
 from utils import montures
 from utils import mercenaires
 
@@ -71,10 +72,11 @@ def carte_valable_dans(cite_carte: str | None, cite: str | None, get_doc_fn) -> 
 
 
 def porte_carte_valable(character: dict, cite: str | None, get_doc_fn) -> bool:
-	"""Le PRINCIPAL porte-t-il, dans son sac, une carte d'aventurier qui vaut à `cite` ?"""
+	"""Le GROUPE possède-t-il une carte d'aventurier qui vaut à `cite` (`refs_du_groupe` :
+	sacs, équipement, contenants, compagnons, montures) ?"""
 	return any(item_ref_id(ref) == CARTE_AVENTURIER_ITEM_ID
 			   and carte_valable_dans(item_ref_lieu(ref), cite, get_doc_fn)
-			   for ref in (character or {}).get("inventaire") or [])
+			   for ref in refs_du_groupe(character, get_doc_fn))
 
 # Slots d'équipement d'un personnage (miroir exact d'add_character, routers/user.py).
 SLOTS_PERSONNAGE = [
@@ -922,6 +924,17 @@ def porteurs_effectifs(character: dict, get_doc_fn=None) -> list:
 	range les montures en fin de liste."""
 	return (groupe_effectif(character, get_doc_fn)
 			+ montures.montures_effectives(character, get_doc_fn))
+
+
+def refs_du_groupe(character: dict, get_doc_fn=None) -> list:
+	"""Tout ce que POSSÈDE le groupe : le principal puis ses porteurs (`porteurs_effectifs`),
+	chacun avec son équipement porté et le contenu de ses contenants
+	(`contenants.refs_possedees`). SOURCE UNIQUE des contrôles de possession — porte `item`
+	(`acces`), don `unique` (`pnj.don_deja_recu`), carte de guilde (`porte_carte_valable`).
+	Un personnage sans groupe ni monture ne lit aucun doc."""
+	porteurs = porteurs_effectifs(character, get_doc_fn) \
+		if (character or {}).get("groupe") or (character or {}).get("montures") else []
+	return list(contenants.refs_possedees([character] + porteurs))
 
 
 # ── Inventaire du groupe : transfert d'objets ────────────────────────────────────

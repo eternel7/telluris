@@ -235,6 +235,28 @@ def prochaine_etape(graphe: dict, depuis: str, vers: str) -> dict | None:
 	}
 
 
+def chemin(graphe: dict, depuis: str, vers: str) -> list | None:
+	"""Plus court chemin (en nombre de liens) `depuis` → `vers`, les deux bouts compris ;
+	[depuis] sur place, None si injoignable. Voisins dans l'ordre du graphe, comme
+	`prochaine_etape`."""
+	if depuis == vers:
+		return [depuis]
+	prev: dict = {depuis: None}
+	file = deque([depuis])
+	while file and vers not in prev:
+		cur = file.popleft()
+		for arete in graphe.get(cur, []):
+			if arete["voisin"] not in prev:
+				prev[arete["voisin"]] = cur
+				file.append(arete["voisin"])
+	if vers not in prev:
+		return None
+	sortie = [vers]
+	while prev[sortie[-1]] is not None:
+		sortie.append(prev[sortie[-1]])
+	return sortie[::-1]
+
+
 def distances_depuis(graphe: dict, depuis: str) -> dict:
 	"""{lieu_id: nombre de liens} pour tout lieu joignable depuis `depuis` (lui-même à 0)."""
 	vus = {depuis: 0}

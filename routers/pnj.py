@@ -277,10 +277,8 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 			don_conf.get("unique") and don_conf.get("item")
 			and pnj.don_deja_recu(character, don_conf["item"], cite_don,
 								  item_ref_id, item_ref_lieu,
-								  # Porteurs lus seulement si le don le demande (la carte de
-								  # guilde, elle, ne compte que le sac du principal).
-								  recrutement.porteurs_effectifs(character, get_doc)
-								  if don_conf.get("unique_porteurs") else None))
+								  # TOUT le groupe, comme la porte et le tableau de recrues.
+								  recrutement.porteurs_effectifs(character, get_doc)))
 		# Carte PERDUE par un inscrit : le choix « j'ai perdu ma carte » remplace l'inscription.
 		# `{rang}` = celui du registre, que la nouvelle carte porte à l'identique.
 		flags["don_a_remplacer"] = pnj.don_a_remplacer(
@@ -979,7 +977,8 @@ def _aide_saisie_direction(pnj_doc: dict, lieu_doc: dict, noeud: dict | None) ->
 
 
 def _resoudre_direction(pnj_doc: dict, lieu_doc: dict, saisie) -> tuple[str | None, dict]:
-	"""Service `direction` : le PNJ cherche le lieu SAISI par le joueur parmi ceux de sa ville.
+	"""Service `direction` : le PNJ cherche le lieu SAISI par le joueur parmi ceux de sa ville,
+	puis, sur nom exact, hors de sa ville.
 	Dans l'ordre :
 	1. nom exact À LA LETTRE (casse ignorée) → `trouve`, avec la phrase d'orientation des
 	   courses ({direction} : « au sud-est d'ici, tout près de … ») ;
@@ -988,6 +987,9 @@ def _resoudre_direction(pnj_doc: dict, lieu_doc: dict, saisie) -> tuple[str | No
 	   `trouve` aussi, MÊME FORME que par le nom, pour le lieu de ce type le plus proche (`transport.plus_proche`) — AVANT le nom à
 	   article près : « fumoir » est le type, pas l'enseigne « Le Fumoir » ;
 	3. nom exact à article près → `trouve` ;
+	3 bis. lieu HORS de la ville nommé exactement (`transport.chercher_lieu_lointain`, saisie
+	   NON assistée : aucune aide, aucune suggestion) → `trouve`, {direction} =
+	   `transport.texte_lointain` (porte à prendre, étapes, région) ;
 	4. type à `TYPE_LEVENSHTEIN_MAX` au plus → `type_propose` ({type}) ; le « Oui » (`_type`,
 	   retiré par le router) rejoue la saisie avec le type exact → étape 2 ;
 	5. nom approchant → `proche` et ses {suggestions} ; sinon `inconnu`.
@@ -1006,6 +1008,14 @@ def _resoudre_direction(pnj_doc: dict, lieu_doc: dict, saisie) -> tuple[str | No
 		lieu_id, label = transport.plus_proche(lieu_doc, par_type[type_trouve["exact"]], find_docs)
 		indice = transport.indice_destination(lieu_doc, lieu_id, find_docs, get_doc)
 		return noeuds.get("trouve"), {"lieu": label, "direction": transport.texte_indice(indice)}
+	# Hors de la ville : nom EXACT seulement, ni aide ni suggestion (saisie non assistée) —
+	# avant les approximations de la ville : un nom juste l'emporte sur un type approchant.
+	index = transport.index_lieux_lointains(find_docs)
+	graphe = focalisation.charger_graphe(find_docs)
+	loin = transport.chercher_lieu_lointain(nom, lieu_doc, index, graphe)
+	if loin:
+		return noeuds.get("trouve"), {"lieu": loin[1],
+									  "direction": transport.texte_lointain(lieu_doc, loin[0], index, graphe)}
 	if type_trouve.get("proche"):
 		# `_type` n'est pas un placeholder : le router le retire pour bâtir le « Oui ».
 		return noeuds.get("type_propose"), {
@@ -1195,7 +1205,7 @@ async def pnj_dialogue_choix(
 		# ⚠️ Garde AUTORITATIVE du don `unique` : le flag `don_recu` ne fait que masquer le choix.
 		if don["unique"] and pnj.don_deja_recu(
 				character, don["item"], lieu_parent_don, item_ref_id, item_ref_lieu,
-				recrutement.porteurs_effectifs(character, get_doc) if don["unique_porteurs"] else None):
+				recrutement.porteurs_effectifs(character, get_doc)):
 			raise HTTPException(status_code=422, detail="Vous avez déjà reçu cet objet.")
 		item_doc = get_doc(don["item"])
 		if not item_doc:
