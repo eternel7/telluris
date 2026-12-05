@@ -439,6 +439,46 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Conflit** : rouvrir ou non ses passages scellés, pour ne plus dépendre de Reykjavik.
 - **Succession** : choisie par le thing.
 
+#### Camelot
+
+- **Légitimité** : l'héritage d'Arthur et les douze débordements qu'il a contenus.
+- **Exclus** : nul n'est exclu de la Table, mais on n'y entre que par ses hauts faits.
+- **Guilde** : rivale d'honneur des chevaliers errants ; la Guilde de Londres revendique la Table, et Lutècia en rit.
+- **Ordres** : trois ordres côte à côte — Paladins (routes), Templiers (portes enfermées), chevaliers de la Table (portails qui surgissent dehors).
+- **Dépendances** : Douvres et le passage de la Manche ; la Dame du Lac (licornes).
+- **Conflit** : la table d'arbitrage de l'île — Londres veut y peser autant que Camelot.
+- **Succession** : les chevaliers se cooptent ; l'arbitre de la Table est choisi parmi eux.
+
+#### Constantinople
+
+- **Légitimité** : l'acclamation de l'Hippodrome et la grandeur de la Reine des Villes.
+- **Exclus** : les marchands étrangers, cantonnés à leurs comptoirs de la Corne d'Or.
+- **Guilde** : surveillée ; le Grand Palais lui confie ses donjons d'église, nés à la Vague.
+- **Ordres** : Templiers du Grand Palais (plus de la moitié de ses portails sont des donjons) ; Architectes de Sainte-Sophie ; Paladins des routes d'Asie.
+- **Dépendances** : Sainte-Sophie vers Rome ; la mer et les migrations de monstres du Bosphore ; le grain.
+- **Conflit** : Bleus et Verts, qui font et défont les basileis ; le secret du feu grégeois, convoité par tous.
+- **Succession** : le basileus désigne un co-empereur, que l'Hippodrome doit acclamer.
+
+#### Cordoue
+
+- **Légitimité** : la dynastie de l'émir, et le savoir qui fait de Cordoue la première cité d'Occident.
+- **Exclus** : qui n'a ni savoir ni fortune n'approche pas Madinat al-Zahra.
+- **Guilde** : elle explore les donjons de Madinat al-Zahra sous le regard des Savants-Runiques.
+- **Ordres** : Templiers du Chœur-Donjon de la Mezquita ; maîtres des portails et mages à Madinat al-Zahra ; Paladins des routes d'al-Andalus.
+- **Dépendances** : les arches de la Mezquita vers les autres cités ; la brèche originelle qu'il faut tenir scellée.
+- **Conflit** : le hadjib gouverne au nom d'un émir qui pourrait vouloir régner lui-même.
+- **Succession** : l'émir désigne son héritier ; le hadjib reste, ou tombe.
+
+#### Alexandrie
+
+- **Légitimité** : le savoir du Musée et de la Grande Bibliothèque.
+- **Exclus** : qui n'est pas maître ; marins et artisans du port n'ont pas de voix.
+- **Guilde** : moyenne ; elle escorte les savants et traque la contrebande avec le Sud.
+- **Ordres** : peu de Templiers (pas de portail propre) ; Architectes savants, qui échangent leur savoir avec le Sud ; Paladins des routes du Delta.
+- **Dépendances** : le Nil, tenu par le barrage d'Assouan de Néfertiti ; le portail de Petra.
+- **Conflit** : jusqu'où traiter avec le royaume mort-vivant — les familles qui lui offrent leurs défunts contre les maîtres qui s'en méfient.
+- **Succession** : l'épistate est élu par les maîtres, pour un temps fixé.
+
 ### Une ascension à Lutècia
 
 1. **Héros local** : missions, habitants sauvés, réputation à la Guilde ; un officier Templier s'intéresse à lui.
