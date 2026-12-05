@@ -290,6 +290,21 @@ def test_competences_apprenables_filtre_vocation_niveau_et_connues(monkeypatch):
     assert set(ids) == {"competence:frappe", "competence:maitre_darmes"}
 
 
+def test_competences_apprenables_annoncent_l_arme_exigee():
+    # La liste « à apprendre » montre l'arme exigée (comparer AVANT l'achat), sans `arme_ok` :
+    # l'équipement du moment ne décide pas de l'apprentissage.
+    doc = {"_id": "competence:danse", "type": "competence", "nom": "Danse", "vocation": "assassin",
+           "niveau": 0, "mode": "active", "cible": "ennemi", "jet": "cc", "cout_pm": 3,
+           "arme": {"mode": "cac", "tags": ["tranchant"]}, "effets": {"degats": "1D4"}}
+    perso = {"voc": "assassin", "vocations_niveaux": {"assassin": 0}, "competences_connues": [],
+             "caracteristiques_current": {}}
+    [c] = competences_apprenables(perso, lambda _sel: [doc])
+    from utils import exigence_arme
+    assert c["arme_requise"] == exigence_arme.libelle(exigence_arme.normaliser_arme(doc["arme"])) != ""
+    assert "arme_ok" not in c
+    assert c["cout_pm"] == 3
+
+
 def test_competences_depart_par_vocation():
     depart = competences_depart_par_vocation(_find_docs)
     # Seulement le niveau 0, groupé par vocation.

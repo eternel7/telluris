@@ -87,6 +87,9 @@ test('exigence de caractéristique : neutre, ⛔ « inactive » si connue, ⛔ �
 	assert.ok(_exigenceLabel({ exigence_requise: 'x <b>' }).includes('x &lt;b&gt;'));
 	assert.ok(_compLigneDesc({ mode: 'passive', effets: {}, exigence_requise: 'Int 60', exigence_ok: false })
 		.includes('⛔ inactive : exige Int 60'));
+	// À apprendre (`apprise` faux) : « exige », jamais « inactive ».
+	const aApprendre = _compLigneDesc({ mode: 'passive', effets: {}, exigence_requise: 'Int 60', exigence_ok: false }, false);
+	assert.ok(aApprendre.includes('⛔ exige Int 60') && !aApprendre.includes('inactive'));
 });
 
 console.log(`✓ ${ok} tests capacites_texte`);
