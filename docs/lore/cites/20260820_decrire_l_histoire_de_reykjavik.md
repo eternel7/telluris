@@ -64,6 +64,10 @@ Aélis attend toujours. Elle n'a rien vu de l'Enfer et note les différences ent
 
 ?{Dans le jeu : la descente se fait en trois donjons à étages enchaînés (cercles I à III, IV à VI, VII et VIII), puis le Cocyte ; chacun s'ouvre une fois vaincu le gardien qui clôt le précédent. Un gardien par cercle, combats secondaires rares. Quatre détenus parlent sans rien prouver : un vieillard des Limbes qui se dit enfermé avant Lucifer, un prisonnier cornu qui jure que les geôliers pourraient partir, une femme couverte de cendres enfermée après la disparition de son dieu, un ancien serviteur aux ailes brisées pour qui Lucifer « n'a pas toujours été prisonnier ». Méduse menace à Dité sans être un second gardien ; des Centaures servent au septième cercle.}?
 
+## Le gouvernement de Reykjavik
+
+Le gouverneur de Reykjavik est élu par l'Althing, l'assemblée des libres de l'île, qui vote aussi les lois. Nul ne sait que les élus font parfois les mêmes rêves avant de voter.
+
 ## 🗂 Échanges de travail
 
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a8748b8-eff0-83eb-9d89-ee77aeb7da38)
@@ -71,3 +75,4 @@ Aélis attend toujours. Elle n'a rien vu de l'Enfer et note les différences ent
 - **Arbitrage de l'arc :** `docs/archives/lore/cites/20260820_decrire_akureyri_fortifiee.md`, § Arbitrage de l'Auteur — l'arc de l'Hekla.
 - **Messages :** 4
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260820_decrire_l_histoire_de_reykjavik.md`.
+- **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).

@@ -31,9 +31,14 @@ Outre Saint-Pierre, Rome a deux portails transversaux :
 
 Rome est aussi le bout de la grande artère de **Sainte-Sophie**, le portail millénaire qui la relie à Constantinople.
 
+## Le gouvernement de Rome
+
+Rome a deux maîtres qui se surveillent. Le Sénat, où siège une aristocratie ivre de son passé, tient la ville, ses jeux et le portail du Panthéon. La papauté tient Saint-Pierre et le Château Saint-Ange, bâti justement pour ne plus dépendre de cette aristocratie. Aucun des deux ne commande à l'autre : tout ce qui touche aux portails se négocie entre eux.
+
 ## 🗂 Échanges de travail
 
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a872b21-4c0c-83eb-8c06-ff07651270c6)
 - **Créée :** 20/08/2026 · **mise à jour :** 21/08/2026
 - **Messages :** 4
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260820_decrire_rome_dans_telluris.md`.
+- **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).

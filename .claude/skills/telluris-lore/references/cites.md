@@ -44,6 +44,7 @@ Devise (Auteur, 11/10) : **« Toute porte s'ouvre. Toute route a son prix. »**,
 - Progression du chasseur : écureuils agressifs → renards → cerfs → sangliers → loups → sangliers géants → gobelins.
 
 **En jeu** : temple de Saint-Eusèbe (Révérend Malakor, ogre prêtre) ; temple-portail de Saint-Austrelin ; Templiers Armand de Vaucremont, Florian Bouzereau, George Dourdan.
+- **Gouvernement** (Auteur, 04/12) : comte héréditaire bridé par un conseil (échevins, Templiers de la mine, Paladins des convois, maître de Guilde).
 
 ## Rhemi (Reims) — `lieu:rhemi` · [cites/20261011_rhemi_et_chartres.md]
 Peuplée en jeu ; quartiers lus sur les enseignes (`enseignes.TOPONYMES_PAR_LIEU`) : Sacre, Vesle, Coteaux, Porte de Mars, Chapitre, Crayères, Vieux Cloître.
@@ -54,6 +55,7 @@ Peuplée en jeu ; quartiers lus sur les enseignes (`enseignes.TOPONYMES_PAR_LIEU
 - **Fin de l'Âge des Portails** : une colombe apporte à **Remi** l'**Ampoule** (huile qui ne s'épuise pas) ; il oint un chef des Francs → **premier Sacre**, rite par lequel les cités voisines reconnaissent celui qui gouverne. Origine de l'Ampoule : théories contradictoires (portail ouvert un instant dans le ciel, don des Grigori, objet venu du Paradis par Saint-Pierre) — **jamais Jumièges** en exemple.
 - **Âge des Donjons — avènement** : sans portail, Rhemi est **épargnée par la Vague** ; refuge, le Sacre prend son poids ; les héritiers de Charlemagne y sont sacrés. Cathédrale bâtie **autour de l'Ampoule**, pas d'un portail.
 - **Aujourd'hui** : crayères qui gardent vin et cristaux à l'abri du mana ; « **vin du diable** » des Coteaux (fûts qui éclatent) ; l'**Ange au Sourire**, portrait d'un Grigori selon certains. Pistes : escorter l'Ampoule, enquêter sur la Porte de Mars.
+- **Gouvernement** (Auteur, 04/12) : collège des gardiens de l'Ampoule (sacre les dirigeants voisins, dont le prévôt de Lutècia) + conseil d'échevins des crayeurs et vignerons.
 
 ## Chartres — `lieu:chartres` · [cites/20261011_rhemi_et_chartres.md]
 Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tertre, Saint-André, Pont Bouju, Épars ; auberges *Aux Deux Flèches*, *La Halte des Pèlerins*, *Au Grenier de Beauce*, *Le Relais de l'Eure* ; porte de Lutecia.
@@ -65,6 +67,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - **Avènement**, après Charlemagne : l'**école de Chartres** — « **des nains juchés sur des épaules de géants** », à la lettre (nains sur des épaules d'ogres) ; elle forme des **lettrés**, pas des magiciens.
 - **Aujourd'hui** : le **bleu de Chartres**, verre teinté de poudre de cristal au secret perdu ; les **deux flèches** servent de vigies ; la **Beauce** nourrit Lutecia (convois de grain escortés par la porte de Lutecia) ; pèlerins de toutes croyances sur le labyrinthe ; tanneurs de la Basse-Ville au bord de l'Eure. Pistes : grain vers Lutecia, pèlerins, secret du bleu.
 - Écartés : le Voile de la Vierge et le baptême de Clovis comme tel (christianisme).
+- **Gouvernement** (Auteur, 04/12) : chapitre des maîtres de l'école et des sages arbitres, avec les Templiers du puits et les marchands de grain ; terrain neutre.
 
 ## Rome — `lieu:rome` · [cites/20260820_decrire_rome_dans_telluris.md], [cites/20260820_decrire_akureyri_fortifiee.md]
 **Auteur**
@@ -83,6 +86,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - **Château Saint-Ange** : portail transversal actif, géré par la papauté, créé pour s'affranchir d'une aristocratie déclinante.
 - **Panthéon** : second portail transversal, plus ancien, aux mains des institutions romaines.
 - **Constantinople ↔ Rome** par Sainte-Sophie.
+- **Gouvernement** (Auteur, 04/12) : Sénat aristocratique (ville, Panthéon) face à la papauté (Saint-Pierre, Château Saint-Ange) ; aucun ne commande à l'autre.
 
 ## Venise — [cites/20260822_decrire_venise_dans_telluris.md]
 **Auteur**
@@ -108,6 +112,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - **Palazzo San Giorgio** : **Marco Polo** y fut emprisonné, après que Gênes l'eut sauvé d'un dragon des mers. Ses pamphlets anti-génois l'y avaient mené, et il y dicta ses récits.
 - **Porta Soprana** (remparts de Barberousse) luit de magie défensive.
 - La **Lanterna** ressemble au phare d'Alexandrie, qui accuse les Génois d'espionnage.
+- **Gouvernement** (Auteur, 04/12) : doge élu pour deux ans, faible ; vrai pouvoir : la Banque de Saint-Georges, parts des quatre familles ; San Lorenzo aux Templiers.
 
 ## Bruges — [cites/20260823_decrire_bruges_telluris.md]
 **Auteur**
@@ -120,6 +125,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - **Hôpital Saint-Jean** tenu par les paladins.
 - **Notre-Dame de Bruges** : portail transverse **commercial**, qui a résisté à la Vague.
 - **Béguinage** : ordre commun aux Templiers et aux Paladins, scindé en **sœurs du Calvaire** (soigneuses) et **sœurs de Bataille** (combattantes). On passe d'un ordre à l'autre sans question.
+- **Gouvernement** (Auteur, 04/12) : échevins et métiers (drapiers, tanneurs, navigateurs du Zwin) ; le Kontor négocie sans voter.
 
 ## Aix-la-Chapelle — [cites/20260824_decrire_aix_la_chapelle.md]
 **Auteur**
@@ -135,6 +141,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - **Hôtel de Ville** : réseau de portails vers les cités sœurs, **postérieurs** à la Vague (Charlemagne, un siècle après). **Aucun** ne mène à un donjon : ce rôle revient aux autres cités germaniques.
 - **Granusturm** : défense aérienne. Double rempart, Ponttor et Marschiertor.
 - **En jeu (25/10, proposé, à arbitrer)** [cites/20260824_decrire_aix_la_chapelle.md] : un temple et un Templier à chaque sortie — Sanctuaire de Baiame (Barangaroo), Sensō-ji (Haji no Nakatomo), Serpent à plumes (Ocelotl), temple du Soleil de Pichao (Cusi Coyllur, sans cité : cul-de-sac), Petit Temple d'Abou Simbel (Nakhtmin, mort-vivant) ; rang A de Lutecia ; `dev/gen_portails_aix.py`.
+- **Gouvernement** (Auteur, 04/12) : dynastie carolingienne, sacrée à Rhemi, couronnée à la chapelle Palatine ; le réseau la suit par tradition, elle coordonne le secours mutuel.
 
 ## Reykjavik — `lieu:reykjavik` · [cites/20260820_decrire_l_histoire_de_reykjavik.md]
 **Auteur**
@@ -143,6 +150,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - Le responsable de la guilde est en contact constant avec lui, et il oriente les lignées islandaises « vers le bonheur ».
 - Mythes islandais de fondation réels, mais **déformés**.
 - **Hallgrímskirkja** : portail vers le reste du monde, bâtiment **partagé** par les Templiers (accès au monde) et les Paladins (voies terrestres de l'Islande).
+- **Gouvernement** (Auteur, 04/12) : gouverneur élu par l'Althing (lois votées par lui), manipulé en secret par le dragon.
 
 ## Akureyri — `lieu:akureyri` · [cites/20260820_decrire_akureyri_fortifiee.md], [cites/20260820_decrire_akureyri_fortifiee.md]
 **Auteur**
@@ -152,6 +160,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 **Tableau de l'Auteur (26/08)** : Akureyri → Reykjavik, forteresse-portail des Templiers, active mais altérée, passages instables scellés.
 
 **Proposé** : serres fortifiées, avant-poste du Nord, donjons septentrionaux — voir le fichier.
+- **Gouvernement** (Auteur, 04/12) : son propre thing.
 
 ## Camelot — [cites/20261021_camelot_winchester.md]
 **Auteur (21/10, trois questionnaires)**
@@ -183,6 +192,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - **Corne d'Or** fermée par une chaîne de fer **météoritique** et une nasse d'acier.
 - **Feu grégeois**, secret d'État, apprécié des mages pour son faible coût en mana.
 - Étude séculaire des **migrations de monstres marins** du Bosphore.
+- **Gouvernement** (Auteur, 04/12) : basileus acclamé à l'Hippodrome, renversable par les Bleus et les Verts ; Sénat d'apparat, administration savante.
 
 ## Cordoue — [cites/20260824_decrire_l_histoire_de_cordoue.md]
 **Auteur**
@@ -197,6 +207,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 	- portail vers les donjons les plus lucratifs.
 - **Guilde des Savants-Runiques** : grimoires, anatomie monstrueuse, fluides stabilisateurs de portails.
 - Eau bénite et alchimique dans les canaux. Pont romain fortifié.
+- **Gouvernement** (Auteur, 04/12) : émir à Madinat al-Zahra ; gouvernement du hadjib et des vizirs ; savants consultés sur les portails.
 
 ## Alexandrie — `lieu:alexandrie` · [cites/20260819_decrire_alexandrie_occulte.md]
 **Auteur**
@@ -208,6 +219,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - Le Nord **offre ses défunts aristocrates** (du Caire et d'Alexandrie) au Sud, contre la promesse de vie éternelle.
 - Tableau de l'Auteur : pas de portail propre décrit ; échange du savoir sur les portails avec le Sud.
 - **Alexandre de Macédoine** choisit le site à l'**Âge des Portails** (ne voit pas la cité achevée) ; le même bâtit la jetée de Tyr ; Petra s'y relie ensuite. **Grande Bibliothèque** (savants, copie des ouvrages lointains) ; **Hypatie**, bien plus tard, étudie astres et courants magiques (Auteur, 30/11). Propositions : Ératosthène, premiers traités des flux.
+- **Gouvernement** (Auteur, 04/12) : conseil des maîtres du Musée et de la Bibliothèque, épistate élu ; les familles qui offrent leurs défunts au Sud y pèsent.
 
 ## Abou Simbel / Égypte du Sud — [cites/20260821_decrire_abou_simbel_fantastique.md]
 **Auteur**
@@ -245,11 +257,13 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - Rien en jeu (aucun `lieu:babylone` au dump du 22/11).
 
 **Proposé** : Hārūt et Mārūt, deux anges venus au temps de **Salomon**, enseignant une magie dangereuse comme une épreuve (« Le sort n'est pas coupable. Celui qui le lance répond de son intention. »). Voir cosmologie. Inspirations de la tour (DanMachi, Gloutons & Dragons…) : séance.
+- **Gouvernement** (Auteur, 04/12) : roi héréditaire, insignes ôtés et rendus chaque année à l'Akitu par le grand prêtre de Marduk ; lois d'Hammurabi.
 
 ## Jérusalem — [monde/20261011_frise_chronologique_fusionnee.md]
 **Auteur** : **Salomon a vécu après les trois frères** et le début de l'ère des portails. David est **reconnu par Jérusalem comme son roi** (pas de prise) ; « le royaume se divise » → « les cités avoisinantes diminuent leurs relations » ; réduire « royaume » au profit de « Cité-État » (11/10). Colonne réécrite : `monde/20261011_frise_chronologique_fusionnee.md` § 6.
 
 **Tableau (26/08)** : « héritage de Salomon », portail ancien, coûteux, mal compris, pas un passage libre. Salomon a bâti le transversal **Aksoum ↔ Jérusalem** pour la reine de Saba (Auteur, 01/11), et le **Temple** autour de son bout de Jérusalem (Auteur, 03/12).
+- **Gouvernement** (Auteur, 04/12) : roi héritier de David aux pouvoirs réduits, gardiens du Temple, conseil d'anciens.
 
 ## Orléans — `lieu:orleans` · [cites/20261111_histoire_d_orleans.md]
 **Auteur** (11/11, message + questionnaire interactif)
@@ -271,7 +285,8 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - **Donjon** au **sanctuaire de la reine** (Sainte-Marie-de-Sion, Templiers) ; l'**Arche d'alliance** y est, gardée par un **être du donjon** unique. Deux **transversaux** : → **Jérusalem** (bâti par **Salomon**, pour la reine) ; → **Muziris** (Inde, à créer).
 - **Abou Simbel** : commerce prudent (Aksoum vend aux morts-vivants). **Pégases** : troupeaux sauvages des plateaux, dressage au haras royal.
 
-**Ouvert** : fonction de l'Arche, monde du donjon, bâtisseur du portail de Muziris, gouvernement, dates.
+**Ouvert** : fonction de l'Arche, monde du donjon, bâtisseur du portail de Muziris, dates.
+- **Gouvernement** (Auteur, 04/12) : la reine (titre par les femmes) et son conseil : haras royal, marchands d'Adulis, Templiers du sanctuaire.
 
 ## Petra — [cites/20261024_histoire_de_petra.md]
 **Auteur** (24/10, cinq questionnaires sur une histoire ChatGPT) — carte `towns/petra_city.jpg` ; pas de `lieu:petra` au dump.
@@ -320,7 +335,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 	- **Refus** de la visite d'un des frères (lequel : ouvert) — **premiers, et sûrement les seuls**. Aujourd'hui lu comme un **isolement volontaire**.
 	- **Dirigeant sans nom** (Âge des Portails) : tente d'**ouvrir la ville** → **épidémie** → **sacrifié à Poséidon**, nom **rayé**. Règles : aucun étranger au-delà du port extérieur, aucun portail sur l'île, aucune sortie sans l'aval du temple. Épidémie : **théories contradictoires** (dieu, navires étrangers, coïncidence exploitée par les prêtres).
 	- **Aucun donjon de portail.** Monstres marins à l'assaut depuis peu ; **Évenor**, prêtre de Poséidon et chaman surpuissant, a dompté **Cétô** (femelle), qui protège sa progéniture et la cité ; l'enceinte extérieure se délabre. Cétô mère d'Échidna = **rumeur d'érudits**. Cétô mère de **Méduse** (tuée par Persée) : **théories contradictoires** de PNJ, cause ou non des attaques marines (Auteur, 01/11 ; monde/20261101_licornes_et_pegase.md).
-	- **Guilde du port extérieur** : seule présence étrangère tolérée ; mission principale, **sécuriser les remparts extérieurs** ; l'aventurier y va **par la mer, dès le rang A**, jamais par portail. Gouvernement : **ouvert**. Pas de `lieu:*`.
+	- **Guilde du port extérieur** : seule présence étrangère tolérée ; mission principale, **sécuriser les remparts extérieurs** ; l'aventurier y va **par la mer, dès le rang A**, jamais par portail. Gouvernement (Auteur, 04/12) : **dix rois**, un par lignée des anneaux, réunis tous les cinq ou six ans au temple de Poséidon ; le dirigeant au nom rayé était l'un d'eux. Pas de `lieu:*`.
 	- **Récits mêlés** avec Mu (« Atlantis a sombré ») ; Lutecia et les ports en contact **en rient**. **Pas de guerre** (celle de Platon est écartée).
 - **Mu — l'oubli des causes** (Auteur, 12/10) [cites/20261012_histoire_d_atlantis.md § 1.12] : nul au dehors ne connaît le sort de Mu, et Mu a oublié les vraies raisons de son engloutissement — **ses dirigeants d'alors les ont cachées**, en invoquant la **tectonique des plaques et les volcans** du continent.
 - **Mu — vivre sous la mer** (Auteur, 22/11, cinq questionnaires) [cites/20261011_histoire_de_mu_chatgpt.md § Arbitrage] : fermeture du portail = cause de la **Vague** (vérité cachée, disputée) ; **corail de mana abyssal** au-dessus du cristal jaune, non consommé vivant, vasque hors de Mu ; accueil selon l'interlocuteur ; noms polynésiens, Sept Sages = apkallu.

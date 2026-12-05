@@ -10,11 +10,15 @@ C'est la plus grande et la plus riche cité du monde connu, à la jonction de l'
 
 Les remparts de Théodose sont ornés de basilics et de cockatrices pétrifiés par des archimages anciens. La **Corne d'Or** se ferme par une chaîne de fer météoritique. Le **feu grégeois** est un secret d'État, apprécié des mages pour son faible coût en mana. À l'**Hippodrome**, les Bleus et les Verts font la valeur des coursiers des routes, et l'on étudie depuis des siècles les migrations des monstres marins du Bosphore.
 
+Le basileus de Constantinople a des pouvoirs immenses et un trône fragile. On l'acclame à l'Hippodrome, où les Bleus et les Verts font aussi la valeur des coursiers ; quand la colère monte, les mêmes factions soulèvent la ville et peuvent le renverser. Le Sénat n'est plus qu'un ornement ; une administration savante gouverne au quotidien et garde le secret du feu grégeois.
+
 ### Cordoue, le Nœud des Mille Portails
 
 Capitale d'Al-Andalus, Cordoue est la plus grande métropole de l'Occident latin, la première par le savoir, avec une bibliothèque de quatre cent mille volumes. **Averroès**, Maïmonide et Al-Zahrawi y ont enseigné.
 
 Sa **Mezquita** est le « Nœud des Mille Portails » : ses arches bicolores résonnent vers d'autres cités, et son chœur central scelle une **brèche originelle**, un donjon abyssal qui descend sans fin. Hors des remparts, la citadelle de **Madinat al-Zahra** abrite les mages de guerre, première ligne contre les hordes sauvages, et les maîtres des portails. La Guilde des Savants-Runiques y étudie les grimoires, l'anatomie des monstres et les fluides qui stabilisent les portails.
+
+L'émir de Cordoue règne depuis Madinat al-Zahra, mais c'est son hadjib, le chambellan, qui gouverne, entouré de vizirs. Sur les portails, on consulte les savants de la Guilde des Savants-Runiques : dans la première cité du savoir, aucun vizir ne décide seul d'une arche de la Mezquita.
 
 ### Alexandrie et Abou Simbel, l'Égypte coupée en deux
 
@@ -24,9 +28,13 @@ Au sud règne un royaume **mort-vivant** immémorial, celui de **Néfertiti**. U
 
 Le Nord paie le Sud d'une étrange monnaie : il lui offre ses aristocrates défunts, contre la promesse de la vie éternelle. Entre les deux circulent aussi la contrebande et, dans les hautes sphères, le savoir et les objets magiques. Le **Grand Temple d'Abou Simbel** est une forteresse-nécropole taillée dans la falaise, gardée par des momies, des spectres de prêtres et des squelettes caparaçonnés d'or. Il est relié à Aix-la-Chapelle par la Chapelle Palatine. Abou Simbel est en vérité **deux villes** : l'extérieure, sur le Nil, derrière la grande porte, mêle vivants et morts-vivants ; la souterraine n'abrite que des morts-vivants.
 
+Alexandrie est gouvernée par ses savants : les maîtres du Musée et de la Grande Bibliothèque élisent un épistate qui préside leur conseil. Les familles qui offrent leurs défunts au Sud y pèsent plus qu'elles ne l'avouent, car le Nil se négocie à Abou Simbel.
+
 ### Jérusalem
 
 Jérusalem a reconnu **David** comme son roi, et la cité est devenue le centre politique et sacré des cités des collines qui la suivaient. **Salomon** lui a succédé, après l'œuvre des trois frères. Il ouvrit vers Aksoum, pour la reine de Saba, le portail que l'on nomme l'« héritage de Salomon », et fit édifier le Temple autour de lui. Puis les cités voisines ont pris leurs distances, et Jérusalem est restée le cœur de celles qui lui demeuraient liées. L'héritage de Salomon est ancien, coûteux et mal compris, et n'ouvre pas librement sur les capitales. La Porte des cèdres la relie aussi à Tyr, et le Château Saint-Ange de Rome débouche dans une commanderie du Temple.
+
+Un roi héritier de David règne encore, aux pouvoirs réduits depuis que les cités voisines se sont éloignées. Les gardiens du Temple, bâti autour du portail de Salomon, forment le second pouvoir, et un conseil d'anciens arbitre entre eux.
 
 ### Tyr, la cité de la pourpre
 
@@ -64,6 +72,8 @@ Babylone est née d'un village de roseaux au bord de l'Euphrate et s'est placée
 
 **La Tour de Babel** n'est pas l'Etemenanki, même si la surface confond les deux. Après la Vague, des êtres sortis du golfe enseignèrent à Babylone, à la manière de l'Oannès des vieux récits, ce que l'on savait de l'espace et du mana ; la cité les nomma **apkallu**, sans savoir d'où ils venaient, et, confondant plus tard le Déluge et la Vague, finit par les croire venus d'avant le Déluge, puis revenus. Un ou deux siècles plus tard, une école babylonienne, qui croisait ces fragments avec les tablettes de Hārūt et Mārūt, éleva avec l'or de **Nemrod**, le grand chasseur, un édifice plus vaste dedans que dehors, organisé en hauteur pour concentrer le mana. Il y a environ cinq siècles, l'édifice s'éveilla. Ses espaces se séparèrent en mondes distincts, ses savants cessèrent de se comprendre et se dispersèrent (les récits du dehors disent qu'un dieu confondit leurs langues), et les êtres du golfe ne reparurent plus. Bénédiction ou malédiction, nul ne le sait. La tour est aujourd'hui un **donjon vertical** : chaque étage, un monde et un nouveau monstre ; la difficulté croît avec la hauteur ; personne n'en a atteint le sommet. Tous les sept étages, un **point d'ancrage** permet de ressortir à Babylone puis de reprendre au même étage, sans jamais en sauter un ; on dit à Babylone qu'il y en a un par Sage, sans preuve. La garde de Babylone en tient le pied et la Guilde en gère les entrées, sans Templiers, car la tour n'est pas un portail. La tour accepte les aventuriers, elle ne leur obéit pas.
 
+Le roi de Babylone hérite de son trône, mais le remet en jeu chaque année : à l'Akitu, le grand prêtre de Marduk lui ôte ses insignes et ne les lui rend que s'il a bien gouverné. Les lois d'Hammurabi, gravées dans la pierre, le lient comme elles lient ses sujets.
+
 ### Petra, la cité des roches et des sources
 
 Petra, que ses vieilles familles appellent **Raqmu**, est une cité de grès enfermée dans un bassin du massif de Sharah : ses falaises sont son premier rempart, ses sources sa vie. Halte fortifiée de caravaniers nabatéens à l'Âge des Remparts, elle reçoit à l'Âge des Portails, sous les rois **Arétas** et **Obodas**, trois portails transversaux ouverts par des héritiers des frères ; **Arétas IV le Bâtisseur** sculpte autour d'eux la Khazneh, ad-Deir et le Qasr al-Bint. La Khazneh mène à **Alexandrie**, ad-Deir à **Bucarest**, le Qasr al-Bint à **Muziris**, sur la côte de l'Inde, pour le poivre et les épices.
@@ -75,6 +85,8 @@ Petra, que ses vieilles familles appellent **Raqmu**, est une cité de grès enf
 Aksoum, sur les hauts plateaux d'Éthiopie, est d'abord **la cité de la reine** : une seule lignée qui remonte à **Céphée et Cassiopée**, puis à **Andromède**, et bien plus tard à la **reine de Saba**. C'est aussi la cité des **pégases**, capturés en troupeaux sauvages et dressés au haras royal, une cité marchande par le port d'**Adulis**, et la cité des stèles.
 
 Son seul portail de donjon s'ouvre dans le **sanctuaire de la reine**, Sainte-Marie-de-Sion, gardé par les Templiers. Au sein du donjon repose l'**Arche d'alliance**, veillée par un être du donjon : on vient la consulter, on ne l'emporte pas, et nul ne sait à quoi elle sert. Deux portails transversaux relient Aksoum, l'un à **Jérusalem**, bâti par **Salomon** pour la reine, l'autre à **Muziris**. Avec **Abou Simbel**, Aksoum pratique un commerce prudent : elle vend aux morts-vivants de Néfertiti ce que les vivants refusent de leur vendre.
+
+La reine règne sur Aksoum, héritière de la lignée : le titre passe par les femmes. Un conseil la seconde, où siègent les maîtres du haras royal, les marchands d'Adulis et les Templiers du sanctuaire.
 
 ## Les terres légendaires
 
@@ -113,6 +125,8 @@ Atlantis est aussi ancienne que Mu, et elle existe encore. Au-delà des **Colonn
 **Ce qu'on en raconte.** Ailleurs, on dit qu'« Atlantis a sombré » : c'est le sort de Mu, attaché au seul nom connu d'une grande île de l'Ouest. À Lutècia et dans les ports qui voient chaque saison les navires atlantes, on en rit.
 
 *Ce qu'en disent les lettrés.* À Alexandrie, on lit encore Platon (*Timée*, *Critias*) : il décrit une île au-delà des Colonnes d'Héraclès, donnée à **Poséidon**, qui entoure de cercles de terre et d'eau la demeure de **Clito**, fille d'**Évenor**, un homme né de la terre. Leurs dix fils, l'aîné **Atlas** en tête, règnent sur l'île ; l'**orichalque** couvre les murailles ; le temple de Poséidon se dresse au centre. Chez lui, l'Atlantide sombre en un jour et une nuit. Les lettrés qui voient passer les navires atlantes en sourient : l'île n'a pas sombré, et la guerre que Platon lui prête n'a jamais eu lieu. Hésiode fait de **Cétô** une divinité marine, mère de monstres, et la mère probable d'**Échidna** ; quelques érudits le répètent, sans preuve.
+
+Dix rois gouvernent Atlantis, un par lignée des anneaux. Tous les cinq ou six ans, ils se réunissent au temple de Poséidon pour juger et faire les lois ; le temple seul autorise une sortie. Le dirigeant dont on a rayé le nom était l'un d'eux.
 
 ## Les cités au bout des portes
 

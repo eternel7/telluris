@@ -28,9 +28,14 @@ Pendant des siècles, les deux républiques se sont disputé le commerce sans ja
 
 La **Porta Soprana**, porte fortifiée des remparts de Barberousse, marque l'entrée est de la cité ; la magie défensive qui l'imprègne la fait luire de lumières arcaniques. La **Lanterna**, le phare de Gênes, est l'un des plus anciens encore en service ; il ressemble tant à celui d'Alexandrie que les Alexandrins accusent les Génois d'avoir espionné leur merveille.
 
+## Le gouvernement de Gênes
+
+Gênes élit un doge pour deux ans, et le choisit faible. Le vrai pouvoir loge dans la Banque de Saint-Georges, née du commerce des cristaux, dont les Doria, les Fieschi, les Spinola et les Grimaldi se partagent les parts. Seul le portail de San Lorenzo échappe aux familles : les Templiers le tiennent.
+
 ## 🗂 Échanges de travail
 
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a8a013f-5090-83eb-8fbe-f5fce7635abc)
 - **Créée :** 22/08/2026 · **mise à jour :** 22/08/2026
 - **Messages :** 2
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260822_decrire_l_histoire_de_genes.md`.
+- **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).

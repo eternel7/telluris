@@ -26,9 +26,14 @@ Hors des remparts, la cité palatiale qu'**Abd al-Rahman III** fit bâtir est de
 
 Les canaux et les hammams de Cordoue ne charrient pas que de l'eau douce : une **eau bénite et chargée de sels alchimiques** y repousse les créatures qui s'infiltrent par le sous-sol. Sur le Guadalquivir, devenu un fleuve infesté de créatures, le **Pont Romain** est une chaussée fortifiée, truffée de pièges et d'embrasures pour balistes arcaniques ; il mène à la tour de la Calahorra. L'**Alcázar** garde de remarquables jardins.
 
+## Le gouvernement de Cordoue
+
+L'émir de Cordoue règne depuis Madinat al-Zahra, mais c'est son hadjib, le chambellan, qui gouverne, entouré de vizirs. Sur les portails, on consulte les savants de la Guilde des Savants-Runiques : dans la première cité du savoir, aucun vizir ne décide seul d'une arche de la Mezquita.
+
 ## 🗂 Échanges de travail
 
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a8c30fd-b974-83eb-ab0a-4080d4d7d820)
 - **Créée :** 24/08/2026 · **mise à jour :** 26/08/2026
 - **Messages :** 2
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260824_decrire_l_histoire_de_cordoue.md`.
+- **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).

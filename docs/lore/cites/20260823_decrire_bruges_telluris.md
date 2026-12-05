@@ -30,9 +30,14 @@ L'**église Notre-Dame**, flanquée d'une haute tour de brique, garde le patrimo
 
 Le **Béguinage** abrite une communauté de femmes célibataires ou veuves qui mènent une vie autonome, au sein d'un ordre commun aux Templiers et aux Paladins. Elles se partagent en deux : les **sœurs du Calvaire**, soigneuses d'exception, et les **sœurs de Bataille**, combattantes hors pair. Étrangement, on passe de l'une à l'autre sans que personne ne pose de question.
 
+## Le gouvernement de Bruges
+
+Bruges est gouvernée par ses échevins, et les métiers y ont conquis leurs sièges : drapiers, tanneurs de cuirs monstrueux, navigateurs du Zwin. Le Kontor de la Hanse est une puissance étrangère tolérée : il négocie, il prête, il ne vote pas.
+
 ## 🗂 Échanges de travail
 
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a8ae563-473c-83eb-a02f-d7920b95f627)
 - **Créée :** 23/08/2026 · **mise à jour :** 23/08/2026
 - **Messages :** 2
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260823_decrire_bruges_telluris.md`.
+- **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).

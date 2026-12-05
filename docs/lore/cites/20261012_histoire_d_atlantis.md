@@ -26,9 +26,14 @@ La seule présence étrangère tolérée est la **guilde du port extérieur**, i
 
 Sur le continent, les récits mêlent Atlantis et Mu : on raconte qu'« Atlantis a sombré ». À Lutècia et dans les ports qui commercent avec l'île, on en rit. Atlantis n'a jamais fait la guerre à personne.
 
+## Le gouvernement d'Atlantis
+
+Dix rois gouvernent Atlantis, un par lignée des anneaux. Tous les cinq ou six ans, ils se réunissent au temple de Poséidon pour juger et faire les lois ; le temple seul autorise une sortie. Le dirigeant dont on a rayé le nom était l'un d'eux.
+
 ## 🗂 Échanges de travail
 
 - **Source :** séance Claude Code des 11 et 12/10/2026. L'Auteur fournit l'image d'Atlantis (`templates/resources/towns/atlantis_capital.jpg`), demande une description, retient des pistes, apporte ses propres décisions, puis valide en mode plan une histoire et un état actuel proposés par Claude Code.
 - **Créée :** 12/10/2026
 - **Statut :** **adoptée par l'Auteur**. Pas de `lieu:*` correspondant au dump. Les ères sont celles du découpage en quatre ([frise fusionnée](../monde/20261011_frise_chronologique_fusionnee.md) § 1).
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20261012_histoire_d_atlantis.md`.
+- **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).
