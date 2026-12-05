@@ -1830,6 +1830,20 @@
     ]
   },
   {
+    "_id": "item:ghul_des_sables",
+    "type": "item",
+    "nom": "Ossements de Ghûl des Sables",
+    "icon": "🦴",
+    "rarete": "commun",
+    "categorie": "composant",
+    "slots": [],
+    "poids": 7.5,
+    "description": "Dépouille de Ghûl des Sables récupérée à l'issue du combat.",
+    "source_espece": "espece:ghul_des_sables",
+    "loot_defaut": true,
+    "sous_categorie": "ossements"
+  },
+  {
     "_id": "item:hircocerf",
     "type": "item",
     "nom": "Carcasse d'Hircocerf",
@@ -2090,6 +2104,34 @@
     "description": "Dépouille d'Ichneumon récupérée à l'issue du combat.",
     "source_espece": "espece:ichneumon",
     "loot_defaut": true
+  },
+  {
+    "_id": "item:ifrit",
+    "type": "item",
+    "nom": "Débris d'Ifrit",
+    "icon": "🪨",
+    "rarete": "commun",
+    "categorie": "composant",
+    "slots": [],
+    "poids": 13.0,
+    "description": "Dépouille d'Ifrit récupérée à l'issue du combat.",
+    "source_espece": "espece:ifrit",
+    "loot_defaut": true,
+    "sous_categorie": "debris_anime"
+  },
+  {
+    "_id": "item:jann",
+    "type": "item",
+    "nom": "Résidu spectral de Djinn des Ruines",
+    "icon": "👻",
+    "rarete": "commun",
+    "categorie": "composant",
+    "slots": [],
+    "poids": 4.5,
+    "description": "Dépouille de Djinn des Ruines récupérée à l'issue du combat.",
+    "source_espece": "espece:jann",
+    "loot_defaut": true,
+    "sous_categorie": "residu_spectral"
   },
   {
     "_id": "item:leucrocotta",
@@ -2382,6 +2424,20 @@
         1
       ]
     ]
+  },
+  {
+    "_id": "item:marid",
+    "type": "item",
+    "nom": "Débris de Marid",
+    "icon": "🪨",
+    "rarete": "commun",
+    "categorie": "composant",
+    "slots": [],
+    "poids": 12.0,
+    "description": "Dépouille de Marid récupérée à l'issue du combat.",
+    "source_espece": "espece:marid",
+    "loot_defaut": true,
+    "sous_categorie": "debris_anime"
   },
   {
     "_id": "item:monoceros",
@@ -3768,5 +3824,19 @@
         1
       ]
     ]
+  },
+  {
+    "_id": "item:silat",
+    "type": "item",
+    "nom": "Résidu spectral de Si'lat",
+    "icon": "👻",
+    "rarete": "commun",
+    "categorie": "composant",
+    "slots": [],
+    "poids": 6.5,
+    "description": "Dépouille de Si'lat récupérée à l'issue du combat.",
+    "source_espece": "espece:silat",
+    "loot_defaut": true,
+    "sous_categorie": "residu_spectral"
   }
 ]

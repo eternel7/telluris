@@ -66,6 +66,31 @@ BUTINS = {
 }
 
 
+# Butins créés à la volée par `combat._build_loot_item` (« Restes de Ifrit ») : renommés selon
+# leur `sous_categorie`, repris du dump (PUT complet : les autres clés restent).
+A_RENOMMER = ("ghul_des_sables", "ifrit", "jann", "marid", "silat")
+TITRE_PAR_SC = {"ossements": ("Ossements", "🦴"), "residu_spectral": ("Résidu spectral", "👻"),
+				"debris_anime": ("Débris", "🪨")}
+
+
+def renommes(par_id: dict) -> list:
+	"""Docs `item:` d'`A_RENOMMER` au libellé de leur famille ; déjà à jour ⇒ écarté."""
+	sortie = []
+	for slug in A_RENOMMER:
+		item, espece = par_id.get(f"item:{slug}"), par_id.get(f"espece:{slug}")
+		if not item or not espece or item.get("sous_categorie") not in TITRE_PAR_SC:
+			continue
+		titre, icon = TITRE_PAR_SC[item["sous_categorie"]]
+		nom = nom_court(espece, slug)
+		de = parties.de_ou_d(nom)
+		neuf = {k: v for k, v in item.items() if k != "_rev"}
+		neuf.update({"nom": f"{titre} {de}{nom}", "icon": icon,
+					 "description": f"Dépouille {de}{nom} récupérée à l'issue du combat."})
+		if any(neuf[k] != item.get(k) for k in ("nom", "icon", "description")):
+			sortie.append(neuf)
+	return sortie
+
+
 def nom_court(espece: dict, slug: str) -> str:
 	"""« Ammit, la Dévoreuse » → « Ammit » : l'épithète ne se répète pas sur chaque morceau."""
 	return (espece.get("nom") or slug).split(",")[0].strip()
@@ -109,6 +134,7 @@ def construire(dump_docs: list, especes_neuves: list) -> tuple[list, list]:
 	collisions = [d["_id"] for d in sortie if d["_id"] in par_id and not d.get("portion_de")
 				  and d["_id"] not in {n["_id"] for n in neufs}]
 	avert += [f"collision : {c}" for c in collisions]
+	sortie += renommes(par_id)
 	return sorted(sortie, key=lambda d: d["_id"]), avert
 
 
