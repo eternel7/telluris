@@ -344,6 +344,12 @@ TABLE = {
 	"lion_des_enfers": ("1x2", "ellipse"),
 	"louve_maigre": None,
 	"chienne_noire": None,
+	# Islande (dev/gen_monstres_islande.py, 05/12).
+	"phoque_demoniaque": ("1x2", "ellipse"),
+	# Passages scellés du portail d'Akureyri (dev/gen_portail_akureyri.py, 05/12).
+	"hrimthurs": ("2x2", "rectangle"),
+	"fils_de_muspell": ("2x2", "rectangle"),
+	"salamandre_de_braise": ("1x2", "ellipse"),
 }
 
 

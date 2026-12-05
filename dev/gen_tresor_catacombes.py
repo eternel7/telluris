@@ -36,9 +36,7 @@ CRISTAL = {
 	"nom": "Cristal de mana jaune",
 	"icon": "💛",
 	"description": "Éclat de mana couleur de miel, tiède au creux de la main. Les Architectes "
-				   "disent qu'il tient un seuil ouvert quand le portail voudrait se refermer ; "
-				   "aucun n'explique pourquoi on le trouve au fond des catacombes, et pas "
-				   "ailleurs.",
+				   "disent qu'il tient un seuil ouvert quand le portail voudrait se refermer.",
 	"categorie": "composant",
 	"sous_categorie": "cristal",
 	"rarete": "tres_rare",

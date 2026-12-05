@@ -1,0 +1,51 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/erb9bcc9x1pt3si5bj845545nznb1n0m78hp",
+		"batches/or1nmuk1lbnm1s9chmac7mqa7px6yqapu8az",
+		"batches/6my5s4j03vue38h4nc8rmmm5e8ctg272b3i9",
+		"batches/sysa98954887iurtvwqijs8pp7qww9dhpxh4"
+	],
+	"images": {
+		"phoque_demoniaque": "phoque_demoniaque_transparent.webp",
+		"tertre": "tertre_de_karr01.jpg",
+		"sol_lande": "islande_lande_de_mousse01.jpg",
+		"sol_lave": "islande_champ_de_lave01.jpg",
+		"sol_glacier": "islande_front_du_glacier01.jpg",
+		"sol_greve": "islande_greve_du_fjord01.jpg",
+		"cairn": "cairn_du_glacier01.jpg",
+		"thorir": "berger_nain_m_reykjavik01.jpg",
+		"volva": "volva_elfe_f_akureyri01.jpg",
+		"gudridr": "chanteuse_humaine_f_reykjavik01.jpg",
+		"bardr": "pecheur_hobbit_m_akureyri01.jpg",
+		"ketill": "ulfhedinn_ogre_m_cairn_du_glacier01.jpg",
+		"thordis": "intendante_naine_f_reykjavik01.jpg",
+		"fort_akureyri": "forteresse_portail_d_akureyri01.jpg",
+		"fort_reykjavik": "porte_du_nord_de_reykjavik01.jpg",
+		"templier_ormr": "templier_ogre_m_forteresse_d_akureyri01.jpg",
+		"templier_steinunn": "templier_elfe_f_porte_du_nord01.jpg",
+		"salle_brume": "niflheim_brume01.jpg",
+		"salle_source": "niflheim_source01.jpg",
+		"salle_cendres": "muspell_cendres01.jpg",
+		"salle_brasier": "muspell_brasier01.jpg",
+		"hrimthurs": "hrimthurs_transparent01.webp",
+		"muspell": "fils_de_muspell_transparent01.webp",
+		"salamandre": "salamandre_de_braise_transparent01.webp"
+	},
+	"echecs": [],
+	"remplacees": [
+		{
+			"cle": "hrimthurs",
+			"fichier": "hrimthurs_transparent.webp"
+		},
+		{
+			"cle": "muspell",
+			"fichier": "fils_de_muspell_transparent.webp"
+		},
+		{
+			"cle": "salamandre",
+			"fichier": "salamandre_de_braise_transparent.webp"
+		}
+	]
+}

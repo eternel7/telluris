@@ -4,7 +4,7 @@ Au fond du fjord d'Eyjafjörður, là où les montagnes d'Islande descendent pre
 
 ## La forteresse-portail
 
-Akureyri est reliée à Reykjavik par une **forteresse-portail des Templiers**. Le portail est toujours actif, mais la Vague l'a altéré : certains de ses passages, devenus instables, ont été scellés.
+Akureyri est reliée à Reykjavik par une **forteresse-portail des Templiers**. Le portail est toujours actif, mais la Vague l'a altéré : certains de ses passages, devenus instables, ont été scellés. Il reste une arche, dans la cour de la forteresse, qui mène à la **porte du Nord** de Reykjavik. Au fond de la cour, une seconde arche a été murée de dalles scellées au plomb, et le givre ne quitte jamais ses joints : le passage a viré la nuit de la Vague et ouvre désormais sur une plaine de glace noire noyée de brume, puis sur une source plus froide que la glace. Les Architectes disent qu'il s'est égaré en route ; la völva Þorbjörg dit **Niflheim**, le monde de brume des chants. Ce qui en sort frappe parfois au mur : des draugar, des loups, et un **hrímþurs**, un géant de givre. Le Templier **Ormr Stórólfsson**, un ogre dont on dit qu'il porta un bœuf sur ses épaules enfant, garde le sceau, et ne l'ouvre que sur un mandat de la Halle des Fumées de Reykjavik.
 
 Le gouffre de l'Hekla, loin au sud, n'est pas son affaire : ce sont les Templiers de Reykjavik qui le gardent ([Reykjavik](20260820_decrire_l_histoire_de_reykjavik.md)). Sæmundr, l'élémentaliste qui sert à la forteresse du volcan, est natif d'Akureyri, et il en garde le nom.
 
@@ -27,4 +27,5 @@ Akureyri tient son propre thing, plus petit que l'Althing de Reykjavik : ses hab
 - **Messages :** 2
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260820_decrire_akureyri_fortifiee.md`, avec l'arbitrage de l'arc de l'Hekla.
 - **Fusion (24/11/2026) :** reprend « Portail des profondeurs » (21/08/2026), archivée dans `docs/archives/lore/monde/20260821_portail_des_profondeurs.md`.
+- **Passages scellés du portail :** arbitrés le 05/12/2026 (arche active vers la porte du Nord ; deux passages virés en portails de donjon, glace côté Akureyri, feu côté Reykjavik ; mandat de Hallveig).
 - **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).

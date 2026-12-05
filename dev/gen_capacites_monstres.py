@@ -481,6 +481,21 @@ for _tag, _especes in {
 }.items():
 	for _e in _especes:
 		IA.setdefault(_e, []).append(_tag)
+# Islande (dev/gen_monstres_islande.py, 05/12) : le phoque démoniaque frappe et replonge.
+for _tag, _especes in {
+	"ia_hit_and_run": ["phoque_demoniaque"],
+	# Passages scellés du portail d'Akureyri (dev/gen_portail_akureyri.py, 05/12).
+	"ia_berserker": ["hrimthurs", "fils_de_muspell"],
+	"ia_meute": ["salamandre_de_braise"],
+}.items():
+	for _e in _especes:
+		IA.setdefault(_e, []).append(_tag)
+for _c, _especes in {
+	"souffle_de_givre": ["hrimthurs"],
+	"embrasement": ["fils_de_muspell", "salamandre_de_braise"],
+}.items():
+	for _e in _especes:
+		ATTRIBUTION.setdefault(_e, []).append(_c)
 
 
 def doc_competence(suffixe: str) -> dict:

@@ -20,7 +20,7 @@ Sur le Tertre, bien avant toute cité, il y avait un puits et une grotte où se 
 
 À l'Âge des Portails, **Dédale** ou l'un de ses disciples trace le **labyrinthe** autour du puits : une tentative de portail par le chemin plutôt que par la bolas. Les Architectes en font une figure d'école ; des pèlerins disent être arrivés « ailleurs ».
 
-Le puits est un **portail horizontal** : on y entre en descendant. À la Vague, il change de couleur et ouvre sur un labyrinthe habité par un **Minotaure**. Les premiers qui y descendent, **les Forts**, n'en reviennent pas. Les Templiers s'installent dans la crypte, et la cathédrale devient leur temple. Aucun Thésée n'est jamais venu. Le coffre du puits est l'un des deux gisements connus de cristaux jaunes.
+Le puits est un **portail horizontal** : on y entre en descendant. À la Vague, il change de couleur et ouvre sur un labyrinthe habité par un **Minotaure**. Les premiers qui y descendent, **les Forts**, n'en reviennent pas. Les Templiers s'installent dans la crypte, et la cathédrale devient leur temple. Aucun Thésée n'est jamais venu. Le coffre du puits est l'un des gisements de cristaux jaunes.
 
 Après Charlemagne naît l'**école de Chartres**, avec sa devise : *des nains juchés sur des épaules de géants*. Telluris la prend au pied de la lettre : des nains sur des épaules d'ogres. L'école forme des lettrés, pas des magiciens.
 

@@ -133,6 +133,9 @@ PROFIL_PAR_ESPECE: dict[str, str] = {
 	"mapinguari":      "humanoide",
 	"camazotz":        "humanoide_aile",
 	"jorogumo":        "arachnide",
+	# Passages scellés du portail d'Akureyri (dev/gen_portail_akureyri.py, 05/12) : géants sans kit.
+	"hrimthurs":       "humanoide",
+	"fils_de_muspell": "humanoide",
 }
 
 
