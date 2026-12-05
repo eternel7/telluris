@@ -28,7 +28,7 @@ Un soir, dans une **auberge-relais** gardée par des paladins, un carrosse aux r
 
 Le plus pieux d'entre eux la combattit par sa foi et par les armes. Il tomba, puis se releva. À mesure que le combat durait, d'autres se relevèrent : le sang de la lamie, répandu sur leurs cadavres encore frais, avait contaminé leurs corps. Leur **foi** leur épargna la plupart de ses travers. À la fin, tous étaient tombés au moins une fois, et la lamie comme son cocher étaient morts. Le nom de ce paladin et le lieu de l'auberge restent inconnus.
 
-Ces paladins appartenaient à l'**Ordre du Dragon**. **Vlad II**, le père de Dracula, en était ; il est aujourd'hui un dragon de sang immortel. Les dragons de sang restent souvent empathiques, bons au sens où l'on dit de quelqu'un qu'il a du cœur. Ceux qui gardent la foi ne craignent pas le soleil. Ceux qui l'ont perdue sont devenus les **Chevaliers du Sang** et les **Seigneurs du Sang** ; le soleil ne leur cause qu'une simple gêne. Il y a aujourd'hui autant de déchus que de fidèles. Tous sont affaiblis par le **parjure**.
+Ces paladins appartenaient à l'**Ordre du Dragon**. **Vlad II**, le père de Dracula, en était ; il est aujourd'hui un dragon de sang immortel. Les dragons de sang restent souvent empathiques, bons au sens où l'on dit de quelqu'un qu'il a du cœur. On en a vu partager leur feu avec des voyageurs égarés et repartir avant l'aube sans rien demander, pas même une goutte de sang. Ceux qui gardent la foi ne craignent pas le soleil. Ceux qui l'ont perdue sont devenus les **Chevaliers du Sang** et les **Seigneurs du Sang** ; le soleil ne leur cause qu'une simple gêne. Il y a aujourd'hui autant de déchus que de fidèles. Tous sont affaiblis par le **parjure**.
 
 ## Les lamies
 
@@ -52,7 +52,7 @@ La **lamie** est le vampire de la reine Lamia. La **lamia** est une femme-serpen
 
 La **penanggalan** est une tête de femme qui vole la nuit en traînant ses viscères. Les morts de **Mu** sont rendus à la mer. Ceux qui ne trouvent pas le chemin du royaume de **Tangaroa**, dieu de la mer et père des poissons, reviennent sous cette forme, dévorés par les poissons. Le jour, la penanggalan passe pour une femme ordinaire. Si l'aube la surprend loin de son corps, elle ne peut plus le rejoindre et meurt. Les **épines** l'accrochent, le **vinaigre** la brûle.
 
-Le **draugr**, dans les terres du Nord, n'est pas un vampire mais un mort-vivant : il boit la force des vivants, pas leur sang. Grettir terrassa Glámr, mais en garda la peur du noir jusqu'à la fin de ses jours.
+Le **draugr**, dans les terres du Nord, n'est pas un vampire mais un mort-vivant : il boit la force des vivants, pas leur sang. Grettir terrassa Glámr, mais ne put plus jamais, jusqu'à la fin de ses jours, rester seul dans le noir.
 
 ---
 

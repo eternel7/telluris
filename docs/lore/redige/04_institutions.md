@@ -28,9 +28,9 @@ Le grand maître de tout l'ordre est le **pape**, à Rome. Ce titre n'a aucun li
 
 ## Les Architectes, maîtres des passages
 
-Les **Architectes** forment une profession rare et prestigieuse. Ils créent les nouveaux portails, réparent les anciens, gèrent les cristaux de mana et cherchent à comprendre les techniques héritées des trois frères. Ils détiennent sans doute une part des connaissances les plus précieuses de Telluris.
+Les **Architectes** sont peu nombreux, et chaque cité se les dispute. Ils créent les nouveaux portails, réparent les anciens, gèrent les cristaux de mana et cherchent à comprendre les techniques héritées des trois frères. Ils détiennent sans doute une part des connaissances les plus précieuses de Telluris.
 
-Lutècia les forme dans son **Institut des Architectes**, installé à la Cour des Arches. La ville n'a pas de grande école de magie, car le mana y est faible ; ses écoles sont des instituts d'architectes. Les meilleurs d'entre eux achèvent leur formation à **Mu**, ce continent englouti que l'on atteint par Notre-Dame. Ils en reviennent recherchés de toutes les cités, occupent de très hauts postes, et parlent peu de ce qu'ils ont vu.
+Lutècia les forme dans son **Institut des Architectes**, installé à la Cour des Arches. La ville n'a pas de grande école de magie, car le mana y est faible ; ses écoles sont des instituts d'architectes. Les meilleurs d'entre eux achèvent leur formation à **Mu**, ce continent englouti que l'on atteint par Notre-Dame. Ils en reviennent pour occuper de très hauts postes, et parlent peu de ce qu'ils ont vu.
 
 ## La Guilde des Aventuriers
 

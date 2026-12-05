@@ -16,6 +16,8 @@ Les contrôles d'ancrage Telluris renvoient au cahier des règles (`docs/lore/re
 - Titres, listes et paragraphes cohérents ; mise en forme stable (niveaux de titres, listes homogènes).
 - **Ancrage Telluris** : séance de `monde/`, `cites/`, `personnages/` = **récit d'abord**, puis `## 🗂 Échanges de travail` réduit à son en-tête ; récit sans « l'Auteur dit… », sans date de décision ; proposition en `?{…}?` sur une seule ligne ; aucune trace de décision remplacée (ligne barrée, « remplace la décision du… »).
 - **Ancrage Telluris** : le joueur au **neutre**, adressé en « vous » ; aucun accord masculin forcé.
+- **Ancrage Telluris** : **montrer plutôt que dire** (dialogue, ambiance, description, récit) : émotion et atmosphère portées par les sens, les gestes, les actes, un détail précis, pas par l'adjectif qui les nomme ; aucun ressenti dicté au joueur ; sans objet pour tableaux, fiches, `systemes/`, textes d'interface et objectif de quête (règle complète : telluris-lore § Règles d'écriture).
+- **Ancrage Telluris** : **dialogue** — chaque réplique a un but, une voix propre au PNJ (fonction, rang, cité ; aucun cliché de Lignée), émotion devinée et non annoncée, sous-texte, aucun exposé (« comme vous le savez… »), savoir à la mesure de la place du PNJ (règle complète : telluris-lore § Règles d'écriture).
 
 ### 2. Terminologie
 - Un concept garde **le même nom et le même sens** dans tout le document et avec le corpus.

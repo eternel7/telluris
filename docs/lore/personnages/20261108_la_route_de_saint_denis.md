@@ -4,7 +4,7 @@ Sur Telluris, les monstres **précèdent les portails** : quand les trois frère
 
 ## Trois convois sans un mort
 
-Trois convois partis pour le **Relais de Saint-Denis** sont arrivés avec des blessés et des chariots griffés, mais sans un seul mort, et c'est ce qui inquiète Bouchard. ?{« Une bête qui attaque, elle tue ou elle mange. Celles-là poussaient. Elles faisaient sortir les chariots de la route, toujours au même coude. »}?
+Trois convois partis pour le **Relais de Saint-Denis** sont arrivés avec des blessés et des chariots griffés, mais sans un seul mort, et c'est ce qui inquiète Bouchard. Il a marqué les trois attaques d'une croix au crayon sur sa carte, serrées au même coude, et y revient sans cesse : pas un mort. ?{« Une bête qui attaque, elle tue ou elle mange. Celles-là poussaient. Elles faisaient sortir les chariots de la route, toujours au même coude. »}?
 
 Sur la route du nord, des **loups** harcèlent les flancs du convoi et des **corneilles** tournent au-dessus. Ils ne cherchent pas à tuer : ils rabattent le convoi hors de la grande route, vers un vieux chemin envahi de ronces, **le Chemin du Saint**. Au coude du chemin, parmi les ruines d'une borne et d'un muret de pierres sèches, attend le **serpent de Marcel**, un être unique, qu'il faut combattre. Les loups restent à la lisière : ils attendent les restes. ?{Sur la Terre aussi, loups et corbeaux chassent ensemble.}?
 

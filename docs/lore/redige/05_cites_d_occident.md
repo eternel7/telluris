@@ -94,11 +94,11 @@ C'est que Rome a deux visages. La pieuse, celle du pape et de Saint-Pierre. Et l
 
 Deux portails transversaux la relient au monde : le **Panthéon**, le plus ancien, aux mains des institutions romaines, et le **Château Saint-Ange**, que la papauté a ouvert pour s'affranchir d'une aristocratie déclinante. Rome est aussi reliée à Constantinople par Sainte-Sophie.
 
-Rome a deux maîtres qui se surveillent. Le Sénat, où siège une aristocratie ivre de son passé, tient la ville, ses jeux et le portail du Panthéon. La papauté tient Saint-Pierre et le Château Saint-Ange, bâti justement pour ne plus dépendre de cette aristocratie. Aucun des deux ne commande à l'autre : tout ce qui touche aux portails se négocie entre eux.
+Rome a deux maîtres qui se surveillent. Le Sénat, où siège l'aristocratie des jeux et des orgies, tient la ville, ses jeux et le portail du Panthéon. La papauté tient Saint-Pierre et le Château Saint-Ange, bâti justement pour ne plus dépendre de cette aristocratie. Aucun des deux ne commande à l'autre : tout ce qui touche aux portails se négocie entre eux.
 
 ### Venise, la Sérénissime
 
-Venise est une république stable : un **Doge** élu à vie, un Grand Conseil, et le redouté **Conseil des Dix**. Elle domine le commerce de la Méditerranée orientale et détient tout le savoir sur les mœurs des monstres marins.
+Venise est une république stable : un **Doge** élu à vie, un Grand Conseil, et le **Conseil des Dix**, dont on ne prononce le nom qu'à voix basse. Elle domine le commerce de la Méditerranée orientale et détient tout le savoir sur les mœurs des monstres marins.
 
 Son **Arsenal** produit une galère complète en quelques heures, grâce au travail à la chaîne, aux magiciens élémentaires et à des spécialistes dont on ne dit rien. Les paladins maritimes y résident. Au sud de la lagune, des protections magiques retiennent les monstres et les flux erratiques de l'Adriatique.
 

@@ -20,7 +20,7 @@ Dans la crypte de la nécropole attendent **trois Strigoï** : les morts que le 
 
 ## Rang C — La route de Saint-Denis
 
-Ce n'est pas une épreuve de rang, mais la quatrième escorte de **Bouchard de Clignancourt**, le paladin nain des routes de Montmartre, après le convoi de Chartres, les pèlerins de Rhemi et la route silencieuse. Trois convois partis pour le **Relais de Saint-Denis** sont arrivés avec des blessés et des chariots griffés, mais sans un seul mort, et c'est ce qui l'inquiète.
+Ce n'est pas une épreuve de rang, mais la quatrième escorte de **Bouchard de Clignancourt**, le paladin nain des routes de Montmartre, après le convoi de Chartres, les pèlerins de Rhemi et la route silencieuse. Trois convois partis pour le **Relais de Saint-Denis** sont arrivés avec des blessés et des chariots griffés, mais sans un seul mort, et c'est ce qui l'inquiète. Il a marqué les trois attaques d'une croix au crayon sur sa carte, serrées au même coude, et y revient sans cesse : pas un mort.
 
 Sur la route du nord, des **loups** harcèlent les flancs du convoi et des **corneilles** tournent au-dessus. Ils ne cherchent pas à tuer : ils rabattent le convoi hors de la grande route, vers un vieux chemin envahi de ronces, le **Chemin du Saint**. Au coude du chemin, parmi les ruines d'une borne, attend le **serpent de Marcel**, un être unique. Les loups restent à la lisière : ils attendent les restes.
 
