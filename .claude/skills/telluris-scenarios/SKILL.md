@@ -37,6 +37,7 @@ Mécanique en jeu (conditions, trois états AVANT/PENDANT/APRÈS, donjons, escor
 
 ### Structure dramatique
 Sept phases, guide et non gabarit : situation initiale → déclencheur → investigation/préparation → complications → point culminant → résolution → épilogue (évolution + ouverture). Une enquête peut s'ouvrir sur une révélation ; une exploration peut primer sur le conflit.
+- **Structures** par échelle (quête : sept points · donjon : Fichtean · arc : voyage du héros · compagnon : Story Circle ; Freytag, trois actes, Save the Cat) : [references/structures.md](references/structures.md).
 - **Accroches** (déclencheurs : lettre, disparition, phénomènes, cargaison, faction, rumeur, dilemme, menace, allié, lieu dans le besoin, découverte, lien personnel) : [references/accroches.md](references/accroches.md).
 
 - **Complication** : née de la situation et des personnages, jamais plaquée (le monstre protège un village, le commanditaire est la cause, la victime a organisé sa disparition, l'objet nuit à son porteur, la menace en cache une pire, le problème vient d'une décision légitime).
