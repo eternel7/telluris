@@ -399,6 +399,46 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Conflit** : les quatre familles se disputent les parts de la Banque et le doge ; Venise attise leurs querelles.
 - **Succession** : doge élu tous les deux ans par les familles, qui le choisissent faible.
 
+#### Bruges
+
+- **Légitimité** : les métiers et la Bourse ; la ville vit de la draperie et du Zwin.
+- **Exclus** : les compagnons et valets des métiers, sans voix aux élections des échevins.
+- **Guilde** : forte auprès des tanneurs : les cuirs monstrueux viennent de ses chasses.
+- **Ordres** : Paladins de l'Hôpital Saint-Jean ; Béguinage commun aux Templiers et aux Paladins ; Architectes au portail commercial de Notre-Dame de Bruges.
+- **Dépendances** : laine d'Angleterre ; le Kontor, et Novgorod au bout du portail ; le chenal du Zwin, qui s'ensable.
+- **Conflit** : le Kontor de la Hanse veut des privilèges que les métiers refusent ; le Zwin s'ensable et nul ne veut payer le déblaiement.
+- **Succession** : échevins élus chaque année, métiers compris.
+
+#### Aix-la-Chapelle
+
+- **Légitimité** : le sang de Charlemagne, le Sacre de Rhemi et le couronnement à la chapelle Palatine.
+- **Exclus** : les cités sœurs n'ont pas de voix dans la succession, seulement dans le secours mutuel.
+- **Guilde** : forte ; elle envoie les aventuriers d'une cité sœur à l'autre quand un donjon déborde.
+- **Ordres** : Templiers aux cinq portes de la chapelle Palatine (vers Sydney, Tokyo, Teotihuacan, Pichao, Abou Simbel) ; Paladins des routes carolingiennes ; Architectes de l'Hôtel de Ville.
+- **Dépendances** : les cités sœurs, qui tiennent les donjons qu'Aix n'a pas.
+- **Conflit** : les branches de la dynastie se disputent la couronne ; les cités sœurs hésitent à suivre un roi faible.
+- **Succession** : héréditaire, à condition du Sacre — Rhemi peut le refuser.
+
+#### Reykjavik
+
+- **Légitimité** : l'Althing, qui élit et fait la loi (et le dragon, que nul ne connaît).
+- **Exclus** : les étrangers de passage, sans voix à l'Althing.
+- **Guilde** : centrale — son responsable est en contact constant avec le dragon ; les Ulfheðnar chassent pour la cité.
+- **Ordres** : Templiers de la Hallgrímskirkja (accès au monde) et de la forteresse de l'Hekla ; Paladins des voies de l'île, au même bâtiment.
+- **Dépendances** : le portail de la Hallgrímskirkja ; le commerce avec Akureyri.
+- **Conflit** : l'Hekla — le garder fermé ou laisser y descendre, et à quel prix pour l'île.
+- **Succession** : gouverneur élu par l'Althing.
+
+#### Akureyri
+
+- **Légitimité** : son thing, et son indépendance face à Reykjavik.
+- **Exclus** : les étrangers de passage.
+- **Guilde** : modeste ; chasses du Nord, Ulfheðnar à son service.
+- **Ordres** : Templiers de sa forteresse-portail (passages instables scellés) ; Paladins des routes de l'île.
+- **Dépendances** : Reykjavik, seule porte vers le monde.
+- **Conflit** : rouvrir ou non ses passages scellés, pour ne plus dépendre de Reykjavik.
+- **Succession** : choisie par le thing.
+
 ### Une ascension à Lutècia
 
 1. **Héros local** : missions, habitants sauvés, réputation à la Guilde ; un officier Templier s'intéresse à lui.
