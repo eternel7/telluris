@@ -519,6 +519,46 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Conflit** : l'amiral du Cothon tient le vrai pouvoir, que les suffètes et les Cent-Quatre veulent brider ; un amiral échoué finit devant les Cent-Quatre.
 - **Succession** : deux suffètes élus chaque année ; l'amiral nommé par le Conseil des anciens.
 
+#### Petra
+
+- **Légitimité** : l'eau — qui tient les sources tient la cité.
+- **Exclus** : les caravaniers de passage, sans siège au conseil.
+- **Guilde** : forte ; le Caravansérail des Seuils (Shaqilath la Caravanière) mandate les quatre donjons des tombeaux royaux.
+- **Ordres** : Templiers aux tombeaux-donjons ; Architectes des trois portails (Alexandrie, Bucarest, Muziris) ; Paladins des pistes du désert.
+- **Dépendances** : les sources et leurs gardiens ; les caravanes de l'encens.
+- **Conflit** : le veto des gardiens des sources bloque tout ce qui boit trop d'eau — nouvelles caravanes, nouveaux ateliers.
+- **Succession** : chacune des six institutions désigne son siège selon ses usages.
+
+#### Babylone
+
+- **Légitimité** : Marduk, l'Akitu de chaque année et les lois d'Hammurabi.
+- **Exclus** : nul n'est hors la loi d'Hammurabi, mais seuls les scribes et les grandes maisons approchent le roi.
+- **Guilde** : forte ; elle garde avec la cité les entrées de la Tour de Babel.
+- **Ordres** : aucun Templier à la Tour (ce n'est pas un portail) ; astrologues d'Etemenanki ; Paladins des routes du fleuve.
+- **Dépendances** : l'Euphrate ; l'économie de la Tour (artisans, marchands, chercheurs).
+- **Conflit** : la Tour — la cité veut en tirer richesse et savoir, le clergé de Marduk craint un nouvel éveil.
+- **Succession** : héréditaire, mais le grand prêtre peut refuser de rendre les insignes à l'Akitu.
+
+#### Aksoum
+
+- **Légitimité** : la lignée des reines, de Cassiopée à la reine de Saba.
+- **Exclus** : les vivants qui commercent avec Abou Simbel ne siègent pas au conseil.
+- **Guilde** : moyenne ; captures de pégases sauvages sur les plateaux.
+- **Ordres** : Templiers du sanctuaire (le donjon de l'Arche) ; Architectes des portails vers Jérusalem et Muziris ; Paladins des pistes des plateaux.
+- **Dépendances** : le port d'Adulis ; le haras royal ; les précautions du commerce avec Abou Simbel.
+- **Conflit** : vendre ou non aux morts-vivants ce que les vivants refusent ; l'Arche, que tous voudraient consulter.
+- **Succession** : la fille aînée de la reine ; à défaut, la parente la plus proche par les femmes.
+
+#### Atlantis
+
+- **Légitimité** : Poséidon, qui traça les anneaux, et l'orichalque des remparts.
+- **Exclus** : tout étranger, arrêté au port extérieur.
+- **Guilde** : seule présence étrangère tolérée, au port extérieur ; elle sécurise les remparts extérieurs.
+- **Ordres** : ni Templiers, ni Architectes (aucun portail) ; le temple de Poséidon et Évenor, qui tient Cétô.
+- **Dépendances** : la mer, seul chemin ; Cétô, qui protège la cité.
+- **Conflit** : rester fermée, comme depuis le dirigeant sacrifié, ou s'ouvrir un peu face aux attaques marines qui empirent.
+- **Succession** : chaque lignée des anneaux donne son roi ; le temple le confirme.
+
 ### Une ascension à Lutècia
 
 1. **Héros local** : missions, habitants sauvés, réputation à la Guilde ; un officier Templier s'intéresse à lui.
