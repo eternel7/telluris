@@ -54,7 +54,7 @@ Dans les campagnes de **Riga**, en Livonie, des loups-garous se disent **Chiens 
 
 En France, le **loup-garou** est un anthrope maudit que la **pleine lune** change en bête : il doit alors **courir le garou**, sept villages avant l'aube. La malédiction frappe une faute cachée, ou naît d'un pacte avec un sorcier. Appelé par son nom, ou blessé jusqu'à ce que coulent trois gouttes de sang, il redevient anthrope.
 
-En Bretagne, on conte l'histoire de **Bisclavret**, un chevalier qui devenait loup et cachait ses vêtements pour pouvoir les retrouver. Privé d'eux, il reste loup. On dit qu'un seigneur breton garde à sa cour un loup doux et loyal, sans savoir qui il est.
+En Bretagne, on conte l'histoire de **Bisclavret**, un chevalier qui devenait loup et cachait ses vêtements pour pouvoir les retrouver. Privé d'eux, il reste loup. On dit qu'un seigneur breton garde à sa cour un loup qui lui a baisé l'étrier et ne le quitte plus, sans savoir qui il est.
 
 Quant à la **Bête du Gévaudan**, personne n'a jamais su si c'était un loup-garou, un loup géant ou une autre bête.
 

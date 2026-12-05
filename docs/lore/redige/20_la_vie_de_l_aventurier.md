@@ -24,7 +24,7 @@ On n'y va pas toujours seul. On peut recruter des compagnons, les engager pour u
 
 ## Les auberges
 
-Dans chaque cité, les auberges sont les lieux où l'on se retrouve. On y prend une table, on y échange les nouvelles, on lit le tableau d'information, et l'on y passe la nuit. Chacune a son caractère : à Lutècia, l'auberge de la Grève, celle de la Seine, de la Cité, du Parvis, des Écoles, des Halles, du Palais, du Petit-Pont, le Lion d'Or, et le **Coq de Lutèce**, dans les faubourgs.
+Dans chaque cité, les auberges sont les lieux où l'on se retrouve. On y prend une table, on y échange les nouvelles, on lit le tableau d'information, et l'on y passe la nuit. À Lutècia, on a le choix : l'auberge de la Grève, celle de la Seine, de la Cité, du Parvis, des Écoles, des Halles, du Palais, du Petit-Pont, le Lion d'Or, et le **Coq de Lutèce**, dans les faubourgs.
 
 ## Une demeure à soi
 
