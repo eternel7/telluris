@@ -359,6 +359,46 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Conflit** : les marchands de la Beauce veulent vendre plus cher à Lutècia ; les maîtres veulent garder la cité neutre.
 - **Succession** : le chapitre se coopte parmi les maîtres de l'école.
 
+#### Orléans
+
+- **Légitimité** : le fleuve, et le pacte perpétuel conclu par Jeanne avec Lutècia.
+- **Exclus** : les gens des îles et des grèves, que chaque crue déplace, n'ont pas de siège.
+- **Guilde** : siège au conseil (le Relais de la Loire, Agnan le Gabarrier) ; les donjons des anciens portails vivent d'elle.
+- **Ordres** : Templiers des temples-donjons ; Paladins faibles (le fleuve est la route) ; Architectes fournis par Lutècia.
+- **Dépendances** : les Architectes de Lutècia ; ses portails vers Lyon et Bruges.
+- **Conflit** : l'École des Turcies oppose son veto à tout ouvrage qui gêne l'eau, contre les négociants qui veulent quais et digues.
+- **Succession** : conseillers élus par les corps de métier ; le veto des Turcies se transmet de maître à élève.
+
+#### Rome
+
+- **Légitimité** : le Sénat, par l'ancienneté et les jeux ; la papauté, par Saint-Pierre et son secret.
+- **Exclus** : la plèbe, qu'on nourrit et divertit au Colisée sans lui donner de voix.
+- **Guilde** : tolérée ; elle fournit les monstres du Colisée, et le Sénat l'en remercie mieux que la papauté.
+- **Ordres** : le pape est grand maître des Templiers ; Paladins discrets ; Architectes au service des deux pouvoirs (Panthéon, Saint-Ange).
+- **Dépendances** : les portails vers Athènes, Jérusalem et Constantinople ; la faune capturée pour les jeux.
+- **Conflit** : qui tient les portails transversaux, et ce qu'on fait vraiment de Saint-Pierre — quiconque le révèle s'embrase.
+- **Succession** : sénateurs par naissance ; le pape élu par les hauts dignitaires du Temple.
+
+#### Venise
+
+- **Légitimité** : la stabilité de la Sérénissime et le Livre d'or des familles du Grand Conseil.
+- **Exclus** : qui n'est pas inscrit au Livre d'or, si riche soit-il ; les citoyens tiennent l'administration sans gouverner.
+- **Guilde** : surveillée par le Conseil des Dix, qui la sait utile et dangereuse.
+- **Ordres** : Paladins maritimes de l'Arsenal, très forts ; Templiers aux temples à portail ; Architectes des liens vers Constantinople, Alexandrie et Bruges.
+- **Dépendances** : la mer, et ses portails marchands.
+- **Conflit** : le Conseil des Dix agit dans l'ombre (contre Gênes, contre les ambitieux) et inquiète le Grand Conseil.
+- **Succession** : doge élu à vie par un scrutin d'une extrême complexité, fait pour qu'aucune famille ne l'emporte.
+
+#### Gênes
+
+- **Légitimité** : l'argent ; la Banque de Saint-Georges, née des cristaux.
+- **Exclus** : qui n'a pas de parts dans la Banque.
+- **Guilde** : faible ; chaque famille finance ses propres expéditions dans ses temples à portail, et la Guilde n'y est qu'un acteur parmi d'autres.
+- **Ordres** : Templiers de San Lorenzo, seul portail hors des familles ; Paladins peu nombreux ; Architectes employés par les familles.
+- **Dépendances** : le comptoir de Caffa ; la porte Fieschi vers Lyon.
+- **Conflit** : les quatre familles se disputent les parts de la Banque et le doge ; Venise attise leurs querelles.
+- **Succession** : doge élu tous les deux ans par les familles, qui le choisissent faible.
+
 ### Une ascension à Lutècia
 
 1. **Héros local** : missions, habitants sauvés, réputation à la Guilde ; un officier Templier s'intéresse à lui.
