@@ -35,3 +35,10 @@ Principes retenus pour la proposition (tous à arbitrer) :
 - **Ancrage dans les cités existantes** : Athènes (Panthéon), Rome, Abou Simbel (Néfertiti), Nidaros → Uppsala (proposée comme « cité du Nord » d'Yggdrasil), Muziris, Tokyo → Ise, Pékin, Teotihuacan, Irlande depuis Camelot ou Bruges ; Bathala dans les zones blanches.
 - **Rang S** pour le joueur, avec le Paradis et Yggdrasil ; avant, rumeurs et portes closes.
 - **Règle narrative du 24/09** : chaque monde répond à une question et en pose deux.
+
+## ✍️ Auteur — 05/12/2026 (questionnaire)
+
+- Principe des portes : **naturelles et endormies**.
+- Zeus et Jupiter : **un monde, deux portes**.
+- Brahman et Ometeotl : **sans porte**.
+- Cité du Nord d'Yggdrasil : **Uppsala**.

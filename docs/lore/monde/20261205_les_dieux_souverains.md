@@ -25,11 +25,11 @@ Certains portails, pourtant, s'ouvrent sur des mondes que ces mythes ont nommés
 
 Ces mondes, les dieux qu'ils abritent ne sont pas forcément ceux que décrivent les hymnes. Les anges du Paradis ne sont pas tous de doux agneaux ; rien ne dit que les Olympiens soient meilleurs. Chaque mythologie répond à une question et en pose deux.
 
-## Les portes proposées
+## Les portes
 
-?{Toutes les portes ci-dessous sont des portails naturels, d'âge inconnu, autour desquels un peuple a bâti son sanctuaire ; aucune n'a été créée par les frères ou par un Architecte.}?
+Toutes ces portes sont des portails naturels, d'âge inconnu, autour desquels un peuple a bâti son sanctuaire ; aucune n'a été créée par les frères ou par un Architecte.
 
-?{**Une porte endormie.** La plupart ne s'ouvrent qu'à un moment que le rite a fini par fixer : un lever de soleil, un solstice, un sacrifice, une reconstruction. Entre deux ouvertures, la pierre est froide ; les prêtres croient l'ouvrir par le rite, les Architectes pensent que le rite s'est réglé sur la porte.}?
+Ce sont des **portes endormies**. Elles ne s'ouvrent qu'à un moment que le rite a fini par fixer : un lever de soleil, un solstice, un sacrifice, une reconstruction. Entre deux ouvertures, la pierre est froide sous la main ; les prêtres croient l'ouvrir par le rite, les Architectes pensent que le rite s'est réglé sur la porte. ?{Le moment propre à chaque porte, décrit ci-dessous, reste à trancher.}?
 
 ?{**Une garde.** Templiers là où l'ordre est présent ; ailleurs, l'ordre propre au peuple, nommé par analogie (gardiens-jaguars à Teotihuacan, prêtres-gardiens à Ise ou au Temple du Ciel), comme les « Templiers » de Mu.}?
 
@@ -43,9 +43,9 @@ Ces mondes, les dieux qu'ils abritent ne sont pas forcément ceux que décrivent
 
 ### Jupiter — la même cour sous un autre nom ?
 
-?{**La porte du Capitole** : sous le temple de Jupiter Capitolin, à **Rome**, une salle fermée que les Templiers de la cité gardent sans en parler, distincte de Saint-Pierre et de la grotte de la Louve. Elle mène au **même monde que l'Olympe** — une deuxième porte vers un même autre monde, comme le permet le canon.}?
+Sous le temple de Jupiter Capitolin, à **Rome**, une porte mène au **même monde que l'Olympe** : deux portes, un seul autre monde. ?{C'est une salle fermée que les Templiers de la cité gardent sans en parler, distincte de Saint-Pierre et de la grotte de la Louve.}?
 
-?{**Le débat** : les prêtres romains affirment que Jupiter est Zeus ; les Grecs, que Rome a volé leur roi. Ceux qui ont franchi les deux portes rapportent une même cour et deux récits incompatibles de ce qu'on leur y a dit. Jamais tranché.}?
+Les prêtres romains affirment que Jupiter est Zeus ; les Grecs, que Rome a volé leur roi. Ceux qui ont franchi les deux portes rapportent une même cour et deux récits qui ne se recousent pas. Nul ne tranche.
 
 ### Râ — la barque et la Douat
 
@@ -55,13 +55,13 @@ Ces mondes, les dieux qu'ils abritent ne sont pas forcément ceux que décrivent
 
 ### Odin — la cité du Nord d'Yggdrasil
 
-?{**La porte d'Uppsala** : la « cité du Nord » dont les portails mènent à Yggdrasil (séance [De Mu aux mondes divins](../cites/20261124_de_mu_aux_mondes_divins.md)) serait **Uppsala** : son temple d'or, son arbre toujours vert que nul ne sait nommer, et le puits à son pied où l'on noie les offrandes. On y vient de **Nidaros**, que la Hallgrímskirkja relie à Reykjavik. Chaque branche de l'arbre est une porte, et chacune un donjon.}?
+La « cité du Nord » dont les portails mènent à Yggdrasil (séance [De Mu aux mondes divins](../cites/20261124_de_mu_aux_mondes_divins.md)) est **Uppsala** : son temple d'or, son arbre toujours vert dont nul ne sait l'essence, et le puits à son pied où l'on noie les offrandes. ?{On y vient de **Nidaros**, que la Hallgrímskirkja relie à Reykjavik. Chaque branche de l'arbre est une porte, et chacune un donjon.}?
 
 ?{**Ce qu'elle répond** : Odin a payé son savoir d'un œil et de neuf nuits pendu à l'arbre ; le puits d'Urd, où les Nornes gravent les destins, est l'un des noms des Archives akashiques. Elle pose deux questions : les dieux savent-ils qu'ils sont écrits eux aussi ? et qui a planté l'arbre ?}?
 
 ### Brahman — la porte qui n'existe pas
 
-?{**Aucune porte** ne mène à Brahman : il n'est pas un monde. À **Muziris**, les brahmanes enseignent qu'il est ce qui demeure quand tous les mondes s'effacent. Les portes indiennes mènent aux séjours des visages de Brahman : le **mont Kailash**, dans les zones blanches, séjour de Shiva, où les pèlerins tournent autour de la montagne sans jamais la gravir.}?
+**Aucune porte** ne mène à Brahman : il n'est pas un monde. On n'atteint que les séjours de ses visages. ?{À **Muziris**, les brahmanes enseignent qu'il est ce qui demeure quand tous les mondes s'effacent. Le séjour accessible serait le **mont Kailash**, dans les zones blanches, séjour de Shiva, où les pèlerins tournent autour de la montagne sans jamais la gravir.}?
 
 ?{**Ce qu'elle répond** : c'est la croyance la plus proche de « Celui qui était avant » et des Archives akashiques — leur nom savant, *ākāśa*, vient de ces mêmes écoles. Elle pose deux questions : si tout est Brahman, les joueurs le sont-ils aussi ? et pourquoi les dieux auraient-ils besoin d'être vénérés ?}?
 
@@ -79,7 +79,7 @@ Ces mondes, les dieux qu'ils abritent ne sont pas forcément ceux que décrivent
 
 ### Ometeotl — la Cité des dieux
 
-?{**Aucune porte vers l'Omeyocan** : comme Brahman, Ometeotl est un principe, pas un hôte. À **Teotihuacan**, reliée à Aix, la **grotte sous la pyramide du Soleil** ouvre sur les cieux inférieurs où les dieux, selon les récits, se sont jetés dans le feu pour faire naître le Cinquième Soleil ; les gardiens-jaguars et les gardiens-aigles en tiennent l'entrée.}?
+**Aucune porte** ne mène à l'Omeyocan : comme Brahman, Ometeotl est un principe, pas un hôte ; on n'atteint que des cieux plus bas. ?{À **Teotihuacan**, reliée à Aix, la **grotte sous la pyramide du Soleil** ouvre sur les cieux inférieurs où les dieux, selon les récits, se sont jetés dans le feu pour faire naître le Cinquième Soleil ; les gardiens-jaguars et les gardiens-aigles en tiennent l'entrée.}?
 
 ?{**Ce qu'elle répond** : les dieux se seraient sacrifiés pour que le monde tienne, comme les Sept Sages de Mu sont devenus les ancrages de la bulle. Elle pose deux questions : le Cinquième Soleil s'éteindra-t-il ? et qui, avant les dieux, a voulu qu'il y ait un monde ?}?
 
@@ -105,5 +105,6 @@ Ces mondes, les dieux qu'ils abritent ne sont pas forcément ceux que décrivent
 
 - **Source :** demande de l'Auteur (une planche des dix dieux souverains des mythologies du monde), propositions d'intégration rédigées pour arbitrage.
 - **Créée :** 05/12/2026
-- **Statut :** liste des souverains = mythes réels (croyances) ; toutes les portes, leurs lieux et leurs rites = **propositions** à trancher.
+- **Arbitrage :** un questionnaire (05/12/2026) — portes naturelles et endormies ; Zeus et Jupiter, un monde et deux portes ; Brahman et Ometeotl sans porte ; Uppsala, cité du Nord d'Yggdrasil.
+- **Reste proposé :** le moment d'ouverture et le lieu exact de chaque porte, sa garde, le rang d'accès, ce que chaque monde répond.
 - **Séance complète :** archivée dans `docs/archives/lore/monde/20261205_les_dieux_souverains.md`.

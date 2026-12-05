@@ -12,6 +12,14 @@ Sources principales : [monde/20260812_monde_medieval_fantastique.md] (séance fo
 	- L'**Enfer chrétien** abrite la cohorte de démons menée par **Lucifer**, l'ancien Ange de lumière.
 	- Accès en jeu : Paradis par **Saint-Pierre** (Rome), Enfer par le **gouffre de l'Hekla** (Islande).
 
+### Dieux souverains (Auteur, 05/12, questionnaire)
+Séance `docs/lore/monde/20261205_les_dieux_souverains.md` (Zeus, Râ, Odin, Brahman, Amaterasu, Empereur de Jade, Ometeotl, Dagda, Jupiter, Bathala).
+- Portes vers les mondes divins = **portes naturelles et endormies** : jamais créées, ouvertes à un rite ou un astre (moment propre à chaque porte : proposé).
+- **Zeus et Jupiter** : un seul monde (Olympe), deux portes (mont Olympe, Capitole) ; même dieu ou non = débat jamais tranché.
+- **Brahman et Ometeotl** : principes **sans porte** ; seuls les séjours de leurs visages s'atteignent.
+- **Uppsala** = la cité du Nord des portails d'Yggdrasil.
+- Proposé : les autres portes (Abou Simbel, Kailash, Ise, Temple du Ciel / mont Tai, grotte de Teotihuacan, Brú na Bóinne, mont Banahaw), garde, rang S, ce que chaque monde répond.
+
 ### Mythologies
 - **Ambition** : couvrir potentiellement **toutes** les mythologies de la Terre, non pas visibles partout mais en adaptant chaque région à sa culture. Séparées **géographiquement** faute de l'être temporellement.
 - **Périmètre de l'Auteur** : il ne fera « sûrement que les mythologies de l'Europe de l'Ouest ». Le système reste ouvert pour que d'autres répliquent le fil rouge dans leur culture. Certaines choses ne seront qu'effleurées.

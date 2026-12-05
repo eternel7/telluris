@@ -134,7 +134,7 @@ Le siège d'**Uanna**, celui des Sages qui veille sur les seuils naturels, tient
 
 **Rome, vers le Paradis.** Au rang S, le portail de Saint-Pierre ouvre sur un monde divin. ?{Les habitants de Telluris ne savent même pas si c'est vraiment le Paradis : ils l'appellent ainsi faute d'un autre mot. Beauté surnaturelle, êtres semblables à des anges, gardiens, paysages impossibles, peut-être une cité céleste. Les anges répondent de façon ambiguë : « Nous servons celui qui nous a donné notre existence », « Votre monde n'est pas notre monde », « Vos dieux vous ont menti. » Est-ce vrai ? Ces êtres semblent pourtant protéger sincèrement leur monde. À Rome, les Templiers veulent tenir l'expédition, les autorités religieuses veulent l'empêcher, la Guilde veut savoir.}?
 
-**Yggdrasil.** Au rang S encore. ?{Une cité du Nord, dont les portails mènent à un lieu qu'on appelle Yggdrasil, sans savoir si c'est un arbre, un monde, un portail gigantesque ou l'image de tout autre chose. Chaque branche ouvre un monde : Asgard, Midgard, Jötunheim, Hel. Les mondes précèdent-ils les récits qu'on en fait ? Ici, les versions se contredisent : les monstres ont été créés par les dieux, disait Échidna ; ils viennent de la corruption du monde, dit-on à Rome ; les géants existaient avant les dieux, dit le Nord.}?
+**Yggdrasil.** Au rang S encore. Les portails d'**Uppsala**, la cité du Nord (séance [Les dieux souverains](../monde/20261205_les_dieux_souverains.md)), mènent à Yggdrasil. ?{On ignore ce qu'est Yggdrasil : un arbre, un monde, un portail gigantesque ou l'image de tout autre chose. Chaque branche ouvre un monde : Asgard, Midgard, Jötunheim, Hel. Les mondes précèdent-ils les récits qu'on en fait ? Ici, les versions se contredisent : les monstres ont été créés par les dieux, disait Échidna ; ils viennent de la corruption du monde, dit-on à Rome ; les géants existaient avant les dieux, dit le Nord.}?
 
 **Celui qui était avant.** Au rang S+. ?{L'aventurier a assez voyagé pour voir que toutes les mythologies décrivent des structures semblables : un monde des mortels, des mondes divins, des êtres primordiaux, des passages entre les mondes, des destructions et des renaissances. Il cherche l'origine commune de ces récits, dans un lieu qui ne ressemble à aucune. Quatre hypothèses restent côte à côte : Échidna disait vrai ; les dieux sont eux-mêmes des victimes ; les mythologies sont des traductions d'une même chose ; Échidna ment. Le jeu n'en tranche aucune.}?
 
@@ -142,7 +142,7 @@ Le siège d'**Uanna**, celui des Sages qui veille sur les seuils naturels, tient
 
 Au bout de la route, l'aventurier peut découvrir que dieux et aventuriers sont les marionnettes des joueurs ; mais le jeu ne le lui apprend pas tôt.
 
-?{Restent à écrire : le prix et les suites du passage de Cerbère ; le contenu jouable de l'Hekla, du Paradis, d'Yggdrasil et de « Celui qui était avant » ; la cité du Nord d'Yggdrasil.}?
+?{Restent à écrire : le prix et les suites du passage de Cerbère ; le contenu jouable de l'Hekla, du Paradis, d'Yggdrasil et de « Celui qui était avant ».}?
 
 ## 🗂 Échanges de travail
 
