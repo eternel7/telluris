@@ -224,7 +224,9 @@ ITEMS = {
 		"Pierre de soleil", "☀️", "peu_commun", 0.1,
 		"Losange de spath taillé, tenu dans un étui de cuir. Levé vers un ciel couvert, il "
 		"s'assombrit ou s'éclaire selon l'endroit où se cache le soleil : les pilotes de la baie "
-		"ne prennent pas la mer sans lui."),
+		"ne prennent pas la mer sans lui, et les navires qui en ont un à bord rentrent plus souvent "
+		"que les autres."
+	) | {"tags": ["navigation"]},   # traversée : rencontres × TRAVERSEE_NAVIGATION_FACTEUR (05/12)
 
 	# ── Tabletterie ───────────────────────────────────────────────────────────
 	"Jeu_de_tafl": _outil(

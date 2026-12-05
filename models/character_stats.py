@@ -734,6 +734,12 @@ MERCENAIRE_CLAUSE_LONGUEUR_MAX: int = 120
 # PAS_MS : cadence du navire en mer, en millisecondes entre deux cases — le client attend
 #   ce délai après chaque pas avant de demander le suivant (pur confort de lecture).
 TRAVERSEE_PAS_MS: int = 900
+# NAVIGATION_TAG / NAVIGATION_FACTEUR : un membre du groupe (principal, compagnon ou monture, sac ou
+#   équipement — `expedition.porteur_avec_tag`) porte un objet de ce tag (la Pierre de soleil de
+#   Reykjavik) ⇒ la chance de rencontre de CHAQUE case de traversée est multipliée par le facteur
+#   (Auteur, 05/12/2026 : divisée par deux). Plancher 0, plafond 1 : un objet n'ajoute jamais de danger.
+TRAVERSEE_NAVIGATION_TAG: str = "navigation"
+TRAVERSEE_NAVIGATION_FACTEUR: float = 0.5
 
 # --- Déplacement au clic de /play (mode ⚙️ « Déplacement au clic », scripts/deplacement.js) ---
 # PORTEE_MAX : nombre maximal de pas d'un trajet déclenché par un clic sur la carte ; au-delà
@@ -1300,6 +1306,8 @@ def current_world_variables() -> dict:
 		"SECOURS_NB_MAX": SECOURS_NB_MAX,
 		"AUBERGE_NUIT_COUT_CUIVRE": AUBERGE_NUIT_COUT_CUIVRE,
 		"TRAVERSEE_PAS_MS": TRAVERSEE_PAS_MS,
+		"TRAVERSEE_NAVIGATION_TAG": TRAVERSEE_NAVIGATION_TAG,
+		"TRAVERSEE_NAVIGATION_FACTEUR": TRAVERSEE_NAVIGATION_FACTEUR,
 		"CLIC_PORTEE_MAX": CLIC_PORTEE_MAX,
 		"PORTAIL_FENETRE_MINUTES": PORTAIL_FENETRE_MINUTES,
 		"PORTAIL_SEUILS_OUVERTS": PORTAIL_SEUILS_OUVERTS,
@@ -1427,6 +1435,7 @@ def load_world_variables() -> dict:
 	global SECOURS_PROBA, SECOURS_XP, SECOURS_DELAI_H, SECOURS_PV_DEPART
 	global SECOURS_FENETRE_H, SECOURS_NB_MIN, SECOURS_NB_MAX
 	global AUBERGE_NUIT_COUT_CUIVRE, AUBERGE_NUIT_PASSES_ATELIER, TRAVERSEE_PAS_MS, CLIC_PORTEE_MAX
+	global TRAVERSEE_NAVIGATION_TAG, TRAVERSEE_NAVIGATION_FACTEUR
 	global PORTAIL_FENETRE_MINUTES, PORTAIL_SEUILS_OUVERTS
 	global MAREE_PERIODE_S, MAREE_FENETRE_S, MAREE_REFERENCE_EPOCH
 	global AUBERGE_MESSAGE_DUREE_SECONDES, AUBERGE_TABLE_MESSAGES_MAX
@@ -1743,6 +1752,8 @@ def load_world_variables() -> dict:
 	# Plancher à 150 ms : en dessous, l'animation de caméra (`--map-anim`) n'a plus le temps
 	# de montrer la case avant la suivante.
 	TRAVERSEE_PAS_MS = max(150, int(v.get("TRAVERSEE_PAS_MS", TRAVERSEE_PAS_MS)))
+	TRAVERSEE_NAVIGATION_TAG = str(v.get("TRAVERSEE_NAVIGATION_TAG", TRAVERSEE_NAVIGATION_TAG))
+	TRAVERSEE_NAVIGATION_FACTEUR = min(1.0, max(0.0, float(v.get("TRAVERSEE_NAVIGATION_FACTEUR", TRAVERSEE_NAVIGATION_FACTEUR))))
 	CLIC_PORTEE_MAX = max(0, int(v.get("CLIC_PORTEE_MAX", CLIC_PORTEE_MAX)))   # 0 = toute la carte
 	PORTAIL_FENETRE_MINUTES = max(1, int(v.get("PORTAIL_FENETRE_MINUTES", PORTAIL_FENETRE_MINUTES)))
 	PORTAIL_SEUILS_OUVERTS = max(1, int(v.get("PORTAIL_SEUILS_OUVERTS", PORTAIL_SEUILS_OUVERTS)))

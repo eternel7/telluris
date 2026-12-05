@@ -1,0 +1,17 @@
+[
+	{
+		"_id": "item:Pierre_de_soleil",
+		"type": "item",
+		"nom": "Pierre de soleil",
+		"icon": "☀️",
+		"description": "Losange de spath taillé, tenu dans un étui de cuir. Levé vers un ciel couvert, il s'assombrit ou s'éclaire selon l'endroit où se cache le soleil : les pilotes de la baie ne prennent pas la mer sans lui, et les navires qui en ont un à bord rentrent plus souvent que les autres.",
+		"rarete": "peu_commun",
+		"categorie": "outil",
+		"sous_categorie": "",
+		"slots": [],
+		"tags": [
+			"navigation"
+		],
+		"poids": 0.1
+	}
+]

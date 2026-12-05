@@ -72,6 +72,21 @@ def test_la_probabilite_est_celle_du_segment_pas_du_zone_def():
 	assert ev["zones_actives_ids"] == ["zone:haute_mer"]
 
 
+def test_un_objet_de_navigation_divise_la_chance_de_rencontre():
+	"""Pierre de soleil (Auteur, 05/12) : segment à 0.2, facteur 0.5 ⇒ un tirage à 0.15 ne déclenche plus rien."""
+	assert traversee.evenement_etape(ROUTE, 0, ZONES, rand_fn=lambda: 0.15) is not None
+	assert traversee.evenement_etape(ROUTE, 0, ZONES, rand_fn=lambda: 0.15, facteur=0.5) is None
+	ev = traversee.evenement_etape(ROUTE, 0, ZONES, rand_fn=lambda: 0.05, facteur=0.5)
+	assert ev["intensite"] == pytest.approx(0.1)
+
+
+def test_facteur_de_navigation_borne_et_seulement_si_porte():
+	assert traversee.facteur_navigation(False, 0.5) == 1.0
+	assert traversee.facteur_navigation(True, 0.5) == 0.5
+	assert traversee.facteur_navigation(True, 3) == 1.0      # un objet n'ajoute jamais de danger
+	assert traversee.facteur_navigation(True, -1) == 0.0
+
+
 def test_sans_zone_connue_aucune_rencontre():
 	assert traversee.evenement_etape(ROUTE, 0, {}, rand_fn=lambda: 0.0) is None
 

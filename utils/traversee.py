@@ -104,22 +104,30 @@ def lieu_en_mer(carte_doc: dict | None, route: dict, etape: int) -> dict:
 	return lieu
 
 
-def evenement_etape(route: dict, etape: int, zone_defs: dict, rand_fn=random.random) -> dict | None:
+def evenement_etape(route: dict, etape: int, zone_defs: dict, rand_fn=random.random,
+					facteur: float = 1.0) -> dict | None:
 	"""Tirage d'une rencontre à `etape`. La probabilité est l'`intensite` du SEGMENT (la
-	route règle son danger), pas l'`intensite_max` du zone-def, faite pour l'exploration."""
+	route règle son danger), pas l'`intensite_max` du zone-def, faite pour l'exploration ;
+	`facteur` la multiplie (objet de navigation porté par le groupe, `facteur_navigation`)."""
 	seg = segment_a(route, etape)
 	if not seg or not seg.get("zone"):
 		return None
 	zone_def = (zone_defs or {}).get(seg["zone"])
 	if not zone_def:
 		return None
-	zone_def = dict(zone_def, intensite_max=float(seg.get("intensite", 0) or 0))
+	zone_def = dict(zone_def, intensite_max=float(seg.get("intensite", 0) or 0) * max(0.0, min(1.0, facteur)))
 	cases = cases_du_chemin(route.get("chemin"))
 	if not cases:
 		return None
 	x, y = cases[min(max(0, etape), len(cases) - 1)]
 	return zones_util.resolve_zone_event(
 		x, y, [_placement(seg["zone"], x, y)], {seg["zone"]: zone_def}, rand_fn=rand_fn)
+
+
+def facteur_navigation(porte_objet: bool, facteur: float) -> float:
+	"""Multiplicateur de la chance de rencontre : `facteur` (borné à [0, 1]) si le groupe porte un
+	objet de navigation, sinon 1."""
+	return max(0.0, min(1.0, float(facteur))) if porte_objet else 1.0
 
 
 def zones_de_route(route: dict) -> set:

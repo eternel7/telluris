@@ -16,6 +16,8 @@ from models import character_stats
 from utils.auth import get_current_user
 from utils.characters import get_selected_character, lieu_label, marquer_joue
 from utils import consommables
+from utils import expedition
+from utils import recrutement
 from utils import quetes
 from utils import transport
 from utils import traversee
@@ -66,7 +68,13 @@ def traversee_avancer(current_user: Annotated[dict, Depends(get_current_user)]):
 
 	etat = character["traversee"]
 	zone_defs = {z: get_doc(z) for z in traversee.zones_de_route(route)}
-	zone_event = traversee.evenement_etape(route, etat["etape"], {k: v for k, v in zone_defs.items() if v})
+	# Pierre de soleil (tag `TRAVERSEE_NAVIGATION_TAG`) portée par UN membre du groupe, montures comprises.
+	facteur = traversee.facteur_navigation(
+		expedition.porteur_avec_tag(get_doc, [character, *recrutement.porteurs_effectifs(character, get_doc)],
+									character_stats.TRAVERSEE_NAVIGATION_TAG),
+		character_stats.TRAVERSEE_NAVIGATION_FACTEUR)
+	zone_event = traversee.evenement_etape(route, etat["etape"], {k: v for k, v in zone_defs.items() if v},
+										  facteur=facteur)
 	# Courses de transport échues (expiration paresseuse : pas de tick de fond).
 	transports_echoues = transport.traiter_expirations(
 		character, quetes.now_epoch(), get_doc, save_doc)
