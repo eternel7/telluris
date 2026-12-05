@@ -1,7 +1,16 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/r5wmxywj71dwkzamj2fsitwgmeksyd361grn",
-	"lots": [],
-	"images": {},
+	"batch": null,
+	"lots": [
+		"batches/r5wmxywj71dwkzamj2fsitwgmeksyd361grn"
+	],
+	"images": {
+		"portail_nef": "portail_hallgrimskirkja01.jpg",
+		"portail_portes": "portail_hallgrimskirkja02.jpg",
+		"pnj_thorkell": "gouverneur_nain_m_reykjavik01.jpg",
+		"pnj_snorri": "diseur_de_loi_hobbit_m_reykjavik01.jpg",
+		"pnj_gunnarr": "commandeur_humain_m_reykjavik01.jpg",
+		"pnj_egill": "ulfhednar_ogre_m_reykjavik01.jpg"
+	},
 	"echecs": []
 }
