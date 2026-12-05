@@ -37,6 +37,7 @@ Mécanique en jeu (conditions, trois états AVANT/PENDANT/APRÈS, donjons, escor
 
 ### Structure dramatique
 Sept phases, guide et non gabarit : situation initiale → déclencheur → investigation/préparation → complications → point culminant → résolution → épilogue (évolution + ouverture). Une enquête peut s'ouvrir sur une révélation ; une exploration peut primer sur le conflit.
+- **Accroches** (déclencheurs : lettre, disparition, phénomènes, cargaison, faction, rumeur, dilemme, menace, allié, lieu dans le besoin, découverte, lien personnel) : [references/accroches.md](references/accroches.md).
 
 - **Complication** : née de la situation et des personnages, jamais plaquée (le monstre protège un village, le commanditaire est la cause, la victime a organisé sa disparition, l'objet nuit à son porteur, la menace en cache une pire, le problème vient d'une décision légitime).
 - **Conflit** identifiable, pas forcément un antagoniste : deux personnages, individu/institution, communauté/milieu, civilisation/menace, croyance/réalité, deux intérêts légitimes.
@@ -68,6 +69,7 @@ Sept phases, guide et non gabarit : situation initiale → déclencheur → inve
 - **Témoins qui varient** : chaque PNJ apporte un indice ou une théorie **différente** (fossoyeur contre guérisseuse), jamais deux fois la même chose.
 - **Recontextualiser** plutôt qu'ajouter : la créature maléfique protège un mécanisme, le dieu a des limites, la catastrophe était un sacrifice, l'artefact religieux est une technique — sans invalider arbitrairement l'acquis.
 - **Doute après** : au moins un PNJ garde une théorie contraire.
+- **Retournements** (dix classiques + retournement de rang, fausse menace extérieure, mythe adapté ; garde-fous et terrains mystère / quête / politique) : [references/retournements.md](references/retournements.md).
 - **Cercles de la trame cosmologique**, préparés longtemps à l'avance : phénomènes inexpliqués → anomalies du monde → incohérences des récits → traces d'interventions divines → limites des dieux → Révélateurs → nature extérieure de Telluris → concepteurs et joueurs.
 
 
