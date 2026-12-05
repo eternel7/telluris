@@ -609,6 +609,46 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Conflit** : le prince invité veut plus de pouvoir, le vetché menace de le renvoyer ; les familles des upir arbitrent sans se montrer.
 - **Succession** : posadnik élu par le vetché ; prince invité et révocable.
 
+#### Bucarest
+
+- **Légitimité** : les lignées princières, et le choix des boyards.
+- **Exclus** : les paysans des plaines, hors les murs, sans voix au conseil.
+- **Guilde** : forte ; les terres hors les murs sont hantées (cour de Dracula, balaurs sortis d'un donjon qui déborde).
+- **Ordres** : Paladins de l'Ordre du Dragon, dont certains sont devenus dragons de sang ; Templiers aux donjons ; Architectes du portail d'ad-Deir vers Petra.
+- **Dépendances** : le portail de Petra, seule porte vers le Sud ; les cols des Carpates.
+- **Conflit** : le souvenir de Vlad — les boyards craignent tout prince trop fort, et l'on soupçonne certains de traiter avec la cour du château.
+- **Succession** : voïvode élu par les boyards parmi les lignées princières, révocable par eux.
+
+#### Athènes
+
+- **Légitimité** : la citoyenneté, et Athéna qui veille sur l'Acropole.
+- **Exclus** : les métèques, marchands étrangers installés, qui paient l'impôt sans voter — jamais selon la Lignée.
+- **Guilde** : moyenne ; son maître parle à l'Ecclésia comme tout citoyen.
+- **Ordres** : Templiers à l'Acropole ; Architectes du portail vers Rome (Panthéon) ; Paladins des routes de l'Attique.
+- **Dépendances** : le port du Pirée ; le portail vers Rome ; le grain importé.
+- **Conflit** : l'ostracisme — chaque année, l'assemblée peut exiler un citoyen jugé trop puissant.
+- **Succession** : magistrats tirés au sort ou élus pour un an ; aucun chef à vie.
+
+#### Caffa
+
+- **Légitimité** : la charte de Gênes, et le commerce de la mer Noire.
+- **Exclus** : les gens des steppes, qui commercent à ses portes sans y résider.
+- **Guilde** : un comptoir modeste ; escortes vers les steppes.
+- **Ordres** : Templiers au bout du portail de San Lorenzo ; Paladins des pistes des steppes.
+- **Dépendances** : Gênes et son portail ; les caravanes venues de l'Est.
+- **Conflit** : les marchands de Caffa veulent élire leur propre consul plutôt que d'en recevoir un de Gênes chaque année.
+- **Succession** : consul envoyé par Gênes pour un an.
+
+#### Muziris
+
+- **Légitimité** : le roi Chera, et les chartes royales qui fondent les guildes marchandes.
+- **Exclus** : les marins de passage, sans charte.
+- **Guilde** : forte auprès des guildes marchandes, qui l'emploient pour les forêts et les côtes.
+- **Ordres** : Architectes des portails vers Petra et Aksoum ; Templiers aux donjons ; Paladins des routes des épices.
+- **Dépendances** : le poivre et les épices ; la mousson ; ses deux portails.
+- **Conflit** : les guildes marchandes veulent des chartes plus larges sur les portails ; le roi refuse de leur céder davantage.
+- **Succession** : héréditaire ; chartes renouvelées à chaque règne.
+
 ### Une ascension à Lutècia
 
 1. **Héros local** : missions, habitants sauvés, réputation à la Guilde ; un officier Templier s'intéresse à lui.
