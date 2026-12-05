@@ -676,6 +676,18 @@ def test_don_deja_recu_lit_les_porteurs_seulement_s_ils_sont_fournis():
                              [{"inventaire": []}]) is False
 
 
+def test_don_deja_recu_lit_contenants_et_equipement():
+    """Un exemplaire rangé dans un contenant, porté, ou dans le contenant d'un porteur compte."""
+    from utils.characters import item_ref_id, item_ref_lieu
+    copie = "item:copie"
+    dans_besace = {"inventaire": [{"item": "item:besace", "contenu": [{"item": copie}]}]}
+    assert pnj.don_deja_recu(dans_besace, copie, None, item_ref_id, item_ref_lieu) is True
+    porte = {"inventaire": [], "slots": {"cou": {"item": copie}, "tete": None}}
+    assert pnj.don_deja_recu(porte, copie, None, item_ref_id, item_ref_lieu) is True
+    assert pnj.don_deja_recu({"inventaire": []}, copie, None, item_ref_id, item_ref_lieu,
+                             [dans_besace]) is True
+
+
 def test_don_effectif_rend_unique_porteurs():
     doc = {"services": {"don": {"item": "item:x", "unique": True, "unique_porteurs": True}}}
     assert pnj.don_effectif(doc, {})["unique_porteurs"] is True

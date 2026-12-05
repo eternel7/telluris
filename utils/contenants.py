@@ -51,6 +51,25 @@ def contenu(ref) -> list:
 	return []
 
 
+def refs_possedees(sacs: list):
+	"""Chaque référence POSSÉDÉE par ces porteurs : sac, équipement porté (`slots`), et le
+	contenu de tout contenant (porté ou dans le sac), marée comprise — posséder n'est pas
+	sortir. SOURCE UNIQUE des contrôles de possession (porte `item`, don `unique`, carte de
+	guilde), via `recrutement.refs_du_groupe`. Le sol n'en est pas. Un slot hérité qui tient
+	le doc item entier compte par son `_id`."""
+	for sac in sacs or []:
+		sac = sac or {}
+		portes = []
+		for v in (sac.get("slots") or {}).values():
+			if isinstance(v, dict) and "item" not in v and v.get("_id"):
+				v = v["_id"]
+			if v:
+				portes.append(v)
+		for ref in list(sac.get("inventaire") or []) + portes:
+			yield ref
+			yield from contenu(ref)
+
+
 def est_vide(ref) -> bool:
 	return not contenu(ref)
 

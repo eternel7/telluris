@@ -98,7 +98,7 @@ def get_doc(doc_id):
 	return DOCS.get(doc_id)
 
 
-def find_docs(selector):
+def find_docs(selector, fields=None, limit=None):
 	if selector.get("type") == "connection":
 		return list(CONNECTIONS)
 	if selector.get("type") == "lieu":
@@ -1355,3 +1355,86 @@ def test_items_recompense_donneur_sans_lieu_parent():
 	assert transport.items_recompense(
 		[{"item": "item:carte", "lieu_parent": "auto"}], {},
 	) == [{"item": "item:carte"}]
+
+
+# ── Demander son chemin vers un lieu HORS de la ville (saisie non assistée) ──────
+# Bourgade a une porte de rempart plein NORD (sa porte dans la grille) qui débouche sur le
+# pays ; Reykjavík, autre cité du pays, tient une forge. Une carte de combat homonyme ne
+# s'indique jamais.
+
+def _monde_lointain():
+	pays = {"_id": "lieu:islande", "type": "lieu", "categorie": "pays", "label": "Islande"}
+	porte = {"_id": "lieu:porte_nord", "type": "lieu", "categorie": "Porte de rempart",
+			 "label": "Porte nord", "lieu_parent": "lieu:ville"}
+	rey = {"_id": "lieu:reykjavik", "type": "lieu", "categorie": "ville", "label": "Reykjavík",
+		   "lieu_parent": "lieu:islande"}
+	forge = {"_id": "lieu:forge_rey", "type": "lieu", "categorie": "forge", "label": "La Forge",
+			 "lieu_parent": "lieu:reykjavik"}
+	arene = {"_id": "lieu:arene", "type": "lieu", "categorie": "battle_map", "label": "Hekla",
+			 "lieu_parent": "lieu:islande"}
+	docs = dict(DOCS, **{d["_id"]: d for d in (pays, porte, rey, forge, arene)})
+	liens = CONNECTIONS + [
+		{"_id": "link:pn", "type": "connection",
+		 "nodes": [{"lieu": "lieu:ville", "pos": [20, 0]}, {"lieu": "lieu:porte_nord", "pos": [0, 0]}]},
+		{"_id": "link:pi", "type": "connection",
+		 "nodes": [{"lieu": "lieu:porte_nord", "pos": [0, 0]}, {"lieu": "lieu:islande", "pos": [5, 5]}]},
+		{"_id": "link:ir", "type": "connection",
+		 "nodes": [{"lieu": "lieu:islande", "pos": [9, 9]}, {"lieu": "lieu:reykjavik", "pos": [0, 0]}]},
+		{"_id": "link:rf", "type": "connection",
+		 "nodes": [{"lieu": "lieu:reykjavik", "pos": [3, 3]}, {"lieu": "lieu:forge_rey", "pos": [0, 0]}]},
+	]
+
+	def fd(selector, fields=None, limit=None):
+		if selector.get("type") == "connection":
+			return list(liens)
+		parent = selector.get("lieu_parent")
+		return [d for d in docs.values() if d.get("type") == selector.get("type")
+				and (parent is None or d.get("lieu_parent") == parent)]
+	return docs, fd
+
+
+def test_lieu_lointain_trouve_sur_nom_exact_seulement():
+	"""Accents, casse et article ignorés, ou l'id sans préfixe ; ni suggestion ni lieu de la
+	ville, ni carte de combat."""
+	docs, fd = _monde_lointain()
+	index = transport.index_lieux_lointains(fd)
+	graphe = focalisation.charger_graphe(fd)
+	assert transport.chercher_lieu_lointain("reykjavik", BOUCHERIE, index, graphe) == ("lieu:reykjavik", "Reykjavík")
+	assert transport.chercher_lieu_lointain("forge", BOUCHERIE, index, graphe) == ("lieu:forge_rey", "La Forge")
+	assert transport.chercher_lieu_lointain("forge_rey", BOUCHERIE, index, graphe) == ("lieu:forge_rey", "La Forge")
+	assert transport.chercher_lieu_lointain("Reykjavi", BOUCHERIE, index, graphe) is None
+	assert transport.chercher_lieu_lointain("Le Saloir", BOUCHERIE, index, graphe) is None
+	assert transport.chercher_lieu_lointain("Hekla", BOUCHERIE, index, graphe) is None
+
+
+def test_texte_lointain_porte_etapes_region():
+	docs, fd = _monde_lointain()
+	index = transport.index_lieux_lointains(fd)
+	graphe = focalisation.charger_graphe(fd)
+	# boucherie → ville → porte → islande → reykjavik → forge : 5 étapes, porte plein nord.
+	assert transport.texte_lointain(BOUCHERIE, "lieu:forge_rey", index, graphe) == \
+		"loin d'ici, à 5 étapes de route, vers Reykjavík : prenez la porte au nord d'ici"
+	assert transport.texte_lointain(BOUCHERIE, "lieu:reykjavik", index, graphe) == \
+		"loin d'ici, à 4 étapes de route, vers Islande : prenez la porte au nord d'ici"
+	sans_lien = {k: v for k, v in graphe.items() if k != "lieu:porte_nord"}
+	sans_lien["lieu:ville"] = [a for a in graphe["lieu:ville"] if a["voisin"] != "lieu:porte_nord"]
+	assert transport.texte_lointain(BOUCHERIE, "lieu:reykjavik", index, sans_lien) == \
+		"loin d'ici, vers Islande, mais je ne saurais pas vous dire par où passer"
+
+
+def test_resoudre_direction_hors_de_la_ville_sans_aide(monkeypatch):
+	"""Le service répond `trouve` pour un lieu lointain nommé exactement ; l'aide à la saisie
+	(datalist) reste celle de la ville."""
+	from routers import pnj as rp
+	docs, fd = _monde_lointain()
+	monkeypatch.setattr(rp, "get_doc", docs.get)
+	monkeypatch.setattr(rp, "find_docs", fd)
+	doc = {"_id": "pnj:marchand_boucherie", "services": {"direction": {"noeuds": {
+		"trouve": "n_trouve", "proche": "n_proche", "inconnu": "n_inconnu"}}}}
+	suivant, dits = rp._resoudre_direction(doc, BOUCHERIE, "La Forge")
+	assert suivant == "n_trouve" and dits["lieu"] == "La Forge"
+	assert dits["direction"].startswith("loin d'ici, à 5 étapes")
+	aide = transport.aide_saisie_direction(BOUCHERIE, fd)
+	assert "La Forge" not in aide and "Reykjavík" not in aide
+	suivant, _ = rp._resoudre_direction(doc, BOUCHERIE, "Forg")
+	assert suivant == "n_inconnu"

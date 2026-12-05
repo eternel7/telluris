@@ -22,7 +22,9 @@
 #     le donjon en boucle jusqu'à ce qu'il aille enfin rendre compte. C'est le filtre qui
 #     ferme la boucle, et il doit être explicite (l'absence = comportement historique).
 #   - item: {item, lieu_parent?} — miroir de recrutement.acces_autorise (carte
-#     d'aventurier de guilde) : item_ref_id(ref) == item, et si lieu_parent est fourni,
+#     d'aventurier de guilde) : une référence POSSÉDÉE par le groupe (sac, équipement,
+#     contenants, compagnons, montures : `recrutement.refs_du_groupe`) a
+#     item_ref_id(ref) == item, et si lieu_parent est fourni,
 #     item_ref_lieu(ref) == lieu_parent (porte verrouillée à clef).
 #   - rang_min: {cite, rang} — le rang de guilde du perso dans CETTE cité
 #     (character["rangs_guilde"][cite], absent ⇒ le premier de l'échelle) atteint au moins
@@ -67,7 +69,7 @@ from utils.characters import item_ref_id, item_ref_lieu, victoire_acquise
 # L'échelle des rangs de guilde est lue à sa SOURCE (jamais recopiée : elle est passée de
 # 7 à 8 crans une fois déjà). `utils.recrutement` la définit ; `utils.chasse` fait le même
 # import — on ne passe pas par lui, qui tirerait zones + quetes dans ce module minimal.
-from utils.recrutement import RANGS
+from utils.recrutement import RANGS, refs_du_groupe
 # Condition `passages` : le prédicat vit dans `utils/pnj` (module minimal : random +
 # character_stats), qui le partage avec les choix de dialogue — aucun cycle.
 from utils.pnj import PASSAGES_CLES, passages_ok
@@ -231,12 +233,14 @@ def _condition_combat_gagne(character: dict, filtre: dict) -> bool:
 	return victoire_acquise(character, lieu_id) is attendu
 
 
-def _condition_item(character: dict, filtre: dict) -> bool:
+def _condition_item(character: dict, filtre: dict, get_doc_fn=None) -> bool:
+	"""Le GROUPE possède-t-il l'objet ? Sac, équipement porté, contenants, compagnons,
+	montures (`recrutement.refs_du_groupe`) — jamais le sol."""
 	item_id = (filtre or {}).get("item")
 	if not item_id:
 		return False
 	lieu_parent = filtre.get("lieu_parent")
-	for ref in (character or {}).get("inventaire", []):
+	for ref in refs_du_groupe(character, get_doc_fn):
 		if item_ref_id(ref) != item_id:
 			continue
 		if lieu_parent and item_ref_lieu(ref) != lieu_parent:
@@ -445,7 +449,7 @@ def _clause_remplie(character: dict, condition, get_doc_fn) -> bool:
 	if cle == "quete_reussie_cite":
 		return _condition_quete_reussie_cite(character, filtre or {}, get_doc_fn)
 	if cle == "item":
-		return _condition_item(character, filtre or {})
+		return _condition_item(character, filtre or {}, get_doc_fn)
 	if cle == "rang_min":
 		return _condition_rang_min(character, filtre or {})
 	if cle == "combat_gagne":

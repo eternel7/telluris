@@ -517,6 +517,89 @@ def aide_saisie_direction(giver_doc: dict, find_docs_fn) -> list:
 	return types + [n for n in noms if n not in types]
 
 
+# ── Un lieu HORS de la ville (service `direction`, saisie NON assistée) ──────────
+# Aucun `<datalist>` ni suggestion : le joueur doit connaître le nom. Trouvé seulement sur
+# nom EXACT (`cle_type` : casse, accents, article ignorés) ou sur l'id du lieu sans son
+# préfixe (« lutecia »). Le marchand ne donne pas de direction cardinale à cette échelle :
+# la porte à prendre pour quitter la ville, le nombre d'étapes et la région.
+
+CHAMPS_LIEU_LOINTAIN = ["_id", "label", "nom", "lieu_parent", "categorie"]
+# Jamais une destination qu'on indique : une carte de combat n'est qu'une arène.
+CATEGORIES_NON_INDIQUEES = ("battle_map",)
+
+
+def _ancetres(lieu_id: str, index: dict) -> list:
+	"""Le lieu puis ses ancêtres présents dans l'index (borné contre un cycle de données)."""
+	sortie, vus = [], set()
+	while lieu_id and lieu_id not in vus and lieu_id in index:
+		vus.add(lieu_id)
+		sortie.append(index[lieu_id])
+		lieu_id = index[lieu_id].get("lieu_parent")
+	return sortie
+
+
+def _cite_id(lieu_id: str, index: dict) -> str | None:
+	return next((d["_id"] for d in _ancetres(lieu_id, index) if d.get("categorie") == "ville"), None)
+
+
+def index_lieux_lointains(find_docs_fn) -> dict:
+	"""{lieu_id: doc réduit} — les docs `lieu:*` complets portent leurs grilles."""
+	docs = find_docs_fn({"type": "lieu"}, fields=CHAMPS_LIEU_LOINTAIN) or []
+	return {d["_id"]: d for d in docs if d.get("_id")}
+
+
+def chercher_lieu_lointain(nom: str, giver_doc: dict, index: dict, graphe: dict) -> tuple | None:
+	"""(lieu_id, libellé) du lieu HORS de la ville du donneur nommé EXACTEMENT `nom`, sinon
+	None. Hors de la ville = d'une autre cité (ancêtre `ville`) ; donneur sans cité : hors de
+	son `lieu_parent` (le vivier de `lieux_nommes`). Plusieurs homonymes : le plus proche
+	par le graphe, injoignable en dernier, puis l'ordre d'id (réponse stable)."""
+	cle = cle_type(nom)
+	if not cle:
+		return None
+	giver_id = (giver_doc or {}).get("_id")
+	cite = _cite_id(giver_id, index)
+	parent = (giver_doc or {}).get("lieu_parent")
+	exacts = []
+	for lid, d in index.items():
+		if lid == giver_id or d.get("categorie") in CATEGORIES_NON_INDIQUEES:
+			continue
+		if (_cite_id(lid, index) == cite) if cite else (d.get("lieu_parent") == parent):
+			continue
+		if cle in (cle_type(lieu_label(d, lid)), cle_type(lid.split(":", 1)[-1])):
+			exacts.append(lid)
+	if not exacts:
+		return None
+	distances = focalisation.distances_depuis(graphe, giver_id)
+	lid = min(exacts, key=lambda i: (i not in distances, distances.get(i, 0), i))
+	return lid, lieu_label(index[lid], lid)
+
+
+def texte_lointain(giver_doc: dict, dest_id: str, index: dict, graphe: dict) -> str:
+	"""Phrase d'orientation ({direction}) vers un lieu hors de la ville : « loin d'ici, à 9
+	étapes de route, vers Islande : prenez la porte au nord d'ici ». La porte = dernier lieu
+	de la cité du donneur sur le plus court chemin, situé par sa porte dans la grille de la
+	cité ; aucune si l'on quitte la cité sans porte de rempart, ou sans cité."""
+	giver_id = (giver_doc or {}).get("_id")
+	zone = next((d for d in _ancetres(dest_id, index)[1:] if d.get("categorie") == "ville"), None) \
+		or next((d for d in _ancetres(dest_id, index)[1:] if d.get("categorie") == "pays"), None)
+	vers = f", vers {lieu_label(zone, zone['_id'])}" if zone else ""
+	trajet = focalisation.chemin(graphe, giver_id, dest_id)
+	if not trajet:
+		return f"loin d'ici{vers}, mais je ne saurais pas vous dire par où passer"
+	texte = f"loin d'ici, à {len(trajet) - 1} étapes de route{vers}"
+	cite = _cite_id(giver_id, index)
+	porte = None
+	if cite:
+		dans_cite = [i for i in trajet if i != cite and i != giver_id
+					 and (index.get(i) or {}).get("lieu_parent") == cite]
+		portes = portes_du_parent(graphe, cite)
+		if dans_cite and dans_cite[-1] in portes:
+			depuis = porte_effective(graphe, portes, giver_id)
+			cap = direction_cardinale(depuis, portes[dans_cite[-1]]) if depuis else None
+			porte = f"prenez la porte {groupe_direction(cap)} d'ici" if cap else "prenez la porte toute proche"
+	return f"{texte} : {porte}" if porte else texte
+
+
 # ---------------------------------------------------------------------------
 # Génération de l'offre
 # ---------------------------------------------------------------------------

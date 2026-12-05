@@ -185,6 +185,62 @@ def test_item_avec_lieu_parent():
 # rang_min — porte de prestige (rang de guilde, par cité)
 # ---------------------------------------------------------------------------
 
+def _groupe_porteur(compagnon_inv=(), monture_inv=(), compagnon_slots=None):
+	"""Un principal avec un compagnon et une monture RÉSOLUS par un get_doc local."""
+	docs = {
+		"aventurier:a": {"_id": "aventurier:a", "statut": "embauche", "embauche_par": "character:1",
+						 "inventaire": list(compagnon_inv), "slots": compagnon_slots or {}},
+		"monture:m": {"_id": "monture:m", "statut": "acquise", "acquise_par": "character:1",
+					  "inventaire": list(monture_inv)},
+	}
+	return _character(groupe=["aventurier:a"], montures=["monture:m"]), docs.get
+
+
+@pytest.mark.parametrize("cas", ["sac", "contenant", "equipe", "compagnon", "contenant_compagnon",
+								 "equipe_compagnon", "monture", "contenant_monture"])
+def test_item_possede_par_tout_le_groupe(cas):
+	"""Toute possession du groupe ouvre la porte : sac, équipement, contenant, compagnon,
+	monture, et leurs combinaisons (`recrutement.refs_du_groupe`)."""
+	cle = {"item": "item:cle", "lieu_parent": "lieu:mu"}
+	sac = {"item": "item:besace", "contenu": [cle]}
+	lieu = _lieu_garde([{"item": {"item": "item:cle", "lieu_parent": "lieu:mu"}}])
+	comp, mont, slots_c = [], [], None
+	character, gd = _groupe_porteur()
+	if cas == "sac":
+		character["inventaire"] = [cle]
+	elif cas == "contenant":
+		character["inventaire"] = [sac]
+	elif cas == "equipe":
+		character["slots"] = {"cou": cle, "tete": None}
+	elif cas == "compagnon":
+		comp = [cle]
+	elif cas == "contenant_compagnon":
+		comp = [sac]
+	elif cas == "equipe_compagnon":
+		slots_c = {"cou": {"_id": "item:cle", "lieu_parent": "lieu:mu"}}
+		lieu = _lieu_garde([{"item": {"item": "item:cle"}}])  # slot hérité : doc entier, sans lieu
+	elif cas == "monture":
+		mont = [cle]
+	elif cas == "contenant_monture":
+		mont = [sac]
+	if comp or mont or slots_c:
+		c2, gd = _groupe_porteur(comp, mont, slots_c)
+		c2["inventaire"], c2["slots"] = character["inventaire"], character.get("slots")
+		character = c2
+	assert acces.conditions_remplies(character, lieu, gd)[0]
+
+
+def test_item_hors_du_groupe_ne_compte_pas():
+	"""Le sol, un compagnon congédié ou une monture d'un autre n'ouvrent rien."""
+	cle = {"item": "item:cle"}
+	lieu = _lieu_garde([{"item": {"item": "item:cle"}}])
+	character, gd = _groupe_porteur([cle], [cle])
+	docs = {"aventurier:a": {**gd("aventurier:a"), "statut": "libre"},
+			"monture:m": {**gd("monture:m"), "acquise_par": "character:2"}}
+	character["objets_au_sol"] = [cle]
+	assert not acces.conditions_remplies(character, lieu, docs.get)[0]
+
+
 def _lieu_rang(rang="D", cite="lieu:auxerre"):
 	return _lieu_garde([{"rang_min": {"cite": cite, "rang": rang}}])
 

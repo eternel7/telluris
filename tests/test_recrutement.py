@@ -272,6 +272,18 @@ def test_acces_autorise_exige_la_carte_de_la_cite(monde):
 	assert recrutement.acces_autorise(perso(), GUILDE)[0] is False
 
 
+def test_la_carte_vaut_portee_par_tout_le_groupe(monde):
+	"""La carte rangée dans un contenant, ou dans le sac d'une monture, ouvre le tableau
+	(`refs_du_groupe`, même source que la porte `item` et le don `unique`)."""
+	carte = {"item": "item:carte_aventurier", "poids": 0.1, "lieu_parent": "lieu:ville"}
+	dans_besace = perso(inventaire=[{"item": "item:besace", "contenu": [carte]}])
+	assert recrutement.acces_autorise(dans_besace, GUILDE)[0] is True
+	mont = {"_id": "monture:m", "statut": "acquise", "acquise_par": "character:u_1",
+			"inventaire": [carte]}
+	c = perso(montures=["monture:m"])
+	assert recrutement.acces_autorise(c, GUILDE, {"monture:m": mont}.get)[0] is True
+
+
 def test_la_carte_d_une_capitale_vaut_sous_le_meme_lieu_parent():
 	"""Auteur, 11/11 : la carte d'une CAPITALE est reconnue dans les cités de même `lieu_parent`
 	— pas ailleurs ; une cité ordinaire ne voit pas la sienne reconnue hors de chez elle ; une
