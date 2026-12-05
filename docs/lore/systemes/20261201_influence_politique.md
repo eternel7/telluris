@@ -70,6 +70,22 @@ Régimes décidés (le détail est dans la séance de chaque cité) :
 | **Atlantis** | Dix rois, un par lignée des anneaux, réunis au temple de Poséidon ; sortie sur l'aval du temple | Mixte |
 | **Mu** | Assemblées arbitrées par le Ra-Mu | Conseil |
 
+Cités encore à décrire, dont le régime est déjà fixé (leur séance le reprendra) :
+
+| Cité | Régime | Modèle |
+|---|---|---|
+| **Londres** | Lord-maire élu chaque année par les corporations ; siège à la table d'arbitrage de Camelot sans lui obéir | Marchand |
+| **Lyon** | Consulat : douze consuls élus par les marchands et les métiers ; foires et banque | Marchand |
+| **Riga** | Conseil de bourgmestres issus des marchands de la Hanse ; campagnes à leurs coutumes, Chiens des dieux tolérés | Marchand |
+| **Novgorod** | Vetché (assemblée) qui élit un posadnik et invite un prince révocable ; la reine des lamies tient en secret les familles qui comptent | Représentatif |
+| **Bucarest** | Prince (voïvode) élu par le conseil des boyards parmi les lignées princières ; on y tait que Vlad fut l'un d'eux | Princier |
+| **Athènes** | Assemblée des citoyens (Ecclésia), Conseil des cinq-cents tiré au sort, Aréopage qui juge — citoyenneté sans distinction de Lignée | Représentatif |
+| **Caffa** | Consul envoyé par Gênes pour un an, bordé par un conseil des marchands ; dépendance commerciale, pas une conquête | Marchand |
+| **Muziris** | Roi Chera ; les guildes marchandes tiennent le port et ses portails par chartes royales | Mixte |
+| **Tokyo** | Empereur sacré sans pouvoir ; un shogun gouverne en son nom, au titre de la défense contre les yōkai et les donjons | Garnison |
+| **Teotihuacan** | Aucun roi : conseil des lignages et des quartiers, où siègent gardiens-jaguars et gardiens-aigles | Conseil collectif |
+| **Sydney** | Conseil des anciens, gardiens des récits et du savoir des trois frères, qui décide par consensus | Conseil |
+
 ### 2.3 Les conseils
 
 Un conseil reflète sa ville : quartiers, grandes familles, marchands, corporations, propriétaires, garde, cultes, Templiers, Architectes, responsables des infrastructures… Aucune catégorie n'est obligatoire. Un siège donne une capacité de proposition, de négociation ou de blocage selon les règles locales, jamais toute l'autorité dans son domaine.
@@ -299,6 +315,50 @@ Les joueurs prennent des responsabilités dans ces institutions et négocient av
 
 Pour chaque cité, à remplir dans sa séance : mode de gouvernement ; source de légitimité ; institutions représentées ; groupes exclus ou sous-représentés (jamais une Lignée) ; intérêts économiques ; poids de la Guilde ; statut des Templiers, Paladins et Architectes ; dépendances aux portails et aux routes ; conflits politiques ; succession ou remplacement des dirigeants.
 
+### Fiches politiques des cités
+
+Arbitrées le 04/12/2026, par lots de quatre cités.
+
+#### Lutècia
+
+- **Légitimité** : le portail de Notre-Dame, et le sacre du prévôt à Rhemi.
+- **Exclus** : qui n'appartient à aucune institution (artisans, petit peuple) n'a pas de siège, seulement le cercle local.
+- **Guilde** : un des cinq sièges du conseil ; le Grand Relais des Frontières, Maëlys de Valombre.
+- **Ordres** : les Templiers de Notre-Dame (Aénor de Sully), les Paladins de Montmartre et les Architectes de la Cour des Arches siègent tous.
+- **Dépendances** : cristaux jaunes (catacombes, Auxerre) ; grain de la Beauce ; voies d'Orléans contre ses Architectes.
+- **Conflit** : les cristaux jaunes de Notre-Dame — la Guilde veut des passages pour ses rangs A, les Templiers les rationnent, les marchands veulent ouvrir le commerce.
+- **Succession** : le prévôt est élu par le conseil pour sept ans, puis sacré à Rhemi.
+
+#### Auxerre
+
+- **Légitimité** : la lignée comtale, et la mine qui fait vivre la ville.
+- **Exclus** : bûcherons et charbonniers des forêts, hors les murs, sans voix au conseil.
+- **Guilde** : poids fort — sans le Bastion de l'Yonne (Gautier de Valcroix), la mine ne se nettoie pas.
+- **Ordres** : Templiers au portail de la mine ; Paladins à l'entrepôt et aux convois ; aucun Architecte (pas de portail transversal).
+- **Dépendances** : Lutècia achète les cristaux et en fixe le prix ; la route des convois.
+- **Conflit** : le partage du produit de la mine — taxe du comte, parts des aventuriers, rythme d'accès des Templiers, prix des acheteurs de Lutècia.
+- **Succession** : le comte hérite ; le conseil doit le reconnaître.
+
+#### Rhemi
+
+- **Légitimité** : l'Ampoule et le Sacre, qui font des autres cités ses obligées.
+- **Exclus** : les vignerons des Coteaux, hors les murs.
+- **Guilde** : modeste (ni portail ni donjon) ; escortes de l'Ampoule et des convois de vin.
+- **Ordres** : aucun Templier ; Paladins forts (carrefour vers Aix et Bruges) ; quelques Architectes étudient la Porte de Mars.
+- **Dépendances** : elle vit de sa neutralité ; toute cité qui veut un dirigeant reconnu passe par elle.
+- **Conflit** : sacrer ou non un dirigeant contesté (un prévôt soupçonné, deux héritiers carolingiens rivaux) engage Rhemi.
+- **Succession** : les gardiens de l'Ampoule se cooptent ; les échevins sont élus.
+
+#### Chartres
+
+- **Légitimité** : l'arbitrage des sages depuis l'Âge des Remparts.
+- **Exclus** : les tanneurs de la Basse-Ville, sans siège au chapitre.
+- **Guilde** : moyenne ; le labyrinthe du Minotaure est aux Templiers, qui y laissent entrer les groupes autorisés.
+- **Ordres** : Templiers du puits au chapitre ; Paladins aux convois de grain ; Architectes en visite d'étude.
+- **Dépendances** : Lutècia mange son grain, sans la gouverner.
+- **Conflit** : les marchands de la Beauce veulent vendre plus cher à Lutècia ; les maîtres veulent garder la cité neutre.
+- **Succession** : le chapitre se coopte parmi les maîtres de l'école.
+
 ### Une ascension à Lutècia
 
 1. **Héros local** : missions, habitants sauvés, réputation à la Guilde ; un officier Templier s'intéresse à lui.
@@ -344,7 +404,7 @@ En temps réel (le jeu n'a qu'une horloge). Le jeu en cours fera foi une fois le
 
 ### Reste ouvert
 
-- ?{Le régime des cités encore à décrire (Sydney, Tokyo, Teotihuacan, Novgorod, Riga…), à fixer dans leur séance avec la fiche du § 13.}?
+- ?{Le régime des cités qui n'ont encore ni séance ni régime, à fixer dans leur séance avec la fiche du § 13.}?
 - ?{La fiche politique complète (§ 13) de chaque cité décrite : seuls le régime et ses institutions sont fixés.}?
 
 ---
