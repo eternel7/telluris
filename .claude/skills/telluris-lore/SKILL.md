@@ -196,7 +196,7 @@ Arbitrage de l'Auteur (26/11, trois questionnaires) — `docs/lore/monde/2026112
 - ~~Auberge d'Élise~~ : tranché — le dump la place au **Coq de Lutèce**, dans les **faubourgs** de Lutecia (et pas sur la route d'Auxerre).
 - **Origine des Paladins** : nés après la Vague (19/08) vs **antérieurs aux portails** (21/08) — retenir le 21/08.
 - ~~Atlantis~~ : tranché — antédiluvienne, **existe encore** ; l'isolement « choisi » vient du **refus d'un des frères** puis du **dirigeant sacrifié** (Auteur, 11 et 12/10).
-- Points ouverts listés par l'Auteur ou le document maître : nature de la Vague, origine ultime des monstres, limites des Révélateurs, sens de « finir le jeu », règles de stabilisation des portails, taxonomie des écoles de magie, régime des cités encore à décrire (celui de chaque cité décrite est fixé, Auteur 04/12 : tableau de `docs/lore/systemes/20261201_influence_politique.md` § 2.2, régime aussi des onze cités à décrire ; **fiche politique** de chaque cité décrite au § 13 — légitimité, exclus, Guilde, ordres, dépendances, conflit, succession — à relire avant tout texte politique sur une cité).
+- Points ouverts listés par l'Auteur ou le document maître : nature de la Vague, origine ultime des monstres, limites des Révélateurs, sens de « finir le jeu », règles de stabilisation des portails, taxonomie des écoles de magie, régime des cités encore à décrire (celui de chaque cité décrite est fixé, Auteur 04/12 : tableau de `docs/lore/systemes/20261201_influence_politique.md` § 2.2, régime aussi des onze cités à décrire ; **fiche politique** de chaque cité, décrite ou à décrire (36), au § 13 — légitimité, exclus, Guilde, ordres, dépendances, conflit, succession — à relire avant tout texte politique sur une cité).
 
 
 ### Méthode pour un texte neuf

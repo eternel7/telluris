@@ -649,6 +649,36 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Conflit** : les guildes marchandes veulent des chartes plus larges sur les portails ; le roi refuse de leur céder davantage.
 - **Succession** : héréditaire ; chartes renouvelées à chaque règne.
 
+#### Tokyo
+
+- **Légitimité** : l'empereur sacré, au nom duquel gouverne le shogun, et la défense contre les yōkai.
+- **Exclus** : marchands et artisans, riches mais sans rang ; seules les maisons guerrières (contre les monstres) approchent le shogun.
+- **Guilde** : surveillée ; le shogunat préfère ses propres chasseurs, mais l'embauche pour les donjons.
+- **Ordres** : Templiers au Sensō-ji, à la porte d'Aix ; gardiens des sanctuaires ; Paladins des routes du Tōkaidō.
+- **Dépendances** : la porte d'Aix, seul lien avec l'Occident ; les yōkai qu'il faut contenir.
+- **Conflit** : la cour impériale veut reprendre le pouvoir réel ; le shogun le justifie par la menace des yōkai.
+- **Succession** : empereur héréditaire ; shogun nommé par l'empereur, en fait choisi par les grandes maisons.
+
+#### Teotihuacan
+
+- **Légitimité** : les pyramides du Soleil et de la Lune, et l'accord des lignages.
+- **Exclus** : les voyageurs venus par la porte d'Aix, sans voix au conseil.
+- **Guilde** : un comptoir au bout de la porte d'Aix ; les gardiens-jaguars ne la laissent pas entrer seule en forêt.
+- **Ordres** : un Templier au temple du Serpent à plumes, à la porte d'Aix ; gardiens-jaguars (forêt) et gardiens-aigles (ciel), pendant local des Paladins.
+- **Dépendances** : la forêt ; aucune autre porte que celle d'Aix (cul-de-sac du réseau).
+- **Conflit** : les nahuals du Palais des Jaguars veulent peser plus que les autres lignages.
+- **Succession** : chaque lignage et chaque quartier désigne ses représentants ; aucun roi.
+
+#### Sydney
+
+- **Légitimité** : les récits du Temps du Rêve, et la mémoire des trois frères.
+- **Exclus** : nul n'est exclu de la parole ; on ne décide qu'au consensus des anciens.
+- **Guilde** : modeste ; escortes dans le bush et sur la baie.
+- **Ordres** : Templiers au Sanctuaire de Baiame, où arrivent les portes d'Aix et de Melbourne ; gardiens du temple blanc, mémorial des frères.
+- **Dépendances** : les portes d'Aix et de Melbourne ; la baie.
+- **Conflit** : les visiteurs d'Occident veulent étudier les traces des frères ; les anciens refusent d'en livrer le savoir.
+- **Succession** : on devient ancien par l'âge et la connaissance des récits, jamais par élection.
+
 ### Une ascension à Lutècia
 
 1. **Héros local** : missions, habitants sauvés, réputation à la Guilde ; un officier Templier s'intéresse à lui.
@@ -672,7 +702,7 @@ Arbitrées le 01/12/2026 par quatre questionnaires, et le 04/12/2026 par quatre 
 | **Soulèvements** (04/12) | Aucune guerre ne déplace d'armée, mais des **soulèvements et des révolutions** peuvent éclater **à l'intérieur des remparts**. Ce sont des événements du monde (horloge politique) : une révolution peut renverser un dirigeant PNJ ; le joueur peut l'aider, la freiner ou arbitrer, jamais en sortir dirigeant. |
 | **La Guilde dans sa cité** (04/12) | **Une seule Guilde reconnue par cité** ; le **maître de Guilde dirige les aventuriers, pas la ville** ; il se désigne selon la règle de sa cité. Les Guildes partagent une **tradition commune** sans autorité centrale ; le Cercle des Guildes réunit des maîtres de plusieurs cités pour la garder. La guilde du joueur ne vaut que dans son implantation. |
 | **Gouvernance** (04/12) | **Chaque cité a son régime**. Les **neuf personnalités** sont des archétypes, pas un conseil obligatoire. Les Paladins ont un **commandeur** par cité ; un **chapitre général** des commandeurs élit un grand maître itinérant. Le **régime de chaque cité décrite** est fixé (tableau du § 2.2). |
-| **Fiches politiques** (04-05/12) | Les fiches des 25 cités décrites sont **retenues** telles que rédigées au § 13. |
+| **Fiches politiques** (04-05/12) | Les fiches des 25 cités décrites et des 11 cités à décrire sont **retenues** telles que rédigées au § 13 ; la séance d'une cité à décrire part de sa fiche. |
 | **Relation et reconnaissance** (04/12) | Six opinions en moteur, une **étape** affichée (inconnu → connu → interlocuteur → allié ou rival). Sept milieux, dont les **institutions des portails** et le **milieu clandestin**, qui ouvre les services de la pègre. |
 | **Diplomatie** (04/12) | Une entente entre cités est une décision collective, votée par chaque cité selon son régime. |
 | **Trames réservées** (04/12) | Le *savoir des trois frères* ne livre que des fragments ; l'*expérience interdite* (portail vers un lieu inconnu de Telluris) attend une trame de l'Auteur. |
@@ -696,7 +726,6 @@ En temps réel (le jeu n'a qu'une horloge). Le jeu en cours fera foi une fois le
 ### Reste ouvert
 
 - ?{Le régime des cités qui n'ont encore ni séance ni régime, à fixer dans leur séance avec la fiche du § 13.}?
-- ?{La fiche politique des onze cités encore à décrire (Londres, Lyon, Riga, Novgorod, Bucarest, Athènes, Caffa, Muziris, Tokyo, Teotihuacan, Sydney), à écrire avec leur séance.}?
 
 ---
 
