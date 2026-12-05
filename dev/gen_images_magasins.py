@@ -315,7 +315,75 @@ QUARTIERS_EN = {
 		"des Gabarres": "on a quay where flat-bottomed river barges with square sails are loaded and unloaded",
 		"des Gabarriers": "near the boatyards on the Loire, river barges being built on the bank",
 	},
+	# Carte towns/reykjavík_capital.webp : port au nord, étang à l'est, la tour au centre, l'Esja en face.
+	"lieu:reykjavik": {
+		"de la Baie": ("on the waterfront of a wide northern bay, fishing boats and longships drawn up on black "
+					   "volcanic shingle, snow-capped mountains across the grey water"),
+		"des Fumées": ("in a lane where plumes of white steam rise from hot vents between the houses, the air "
+					   "hazy and warm, wet black cobbles"),
+		"du Port": ("by the harbour, wooden jetties, stacked barrels of salt fish, wooden racks hung with drying "
+					"cod, moored longships"),
+		"de l'Étang": ("beside the town pond, calm grey water with eider ducks and swans, the houses reflected in "
+					   "it"),
+		"des Sources": ("near the steaming hot pools where townsfolk bathe and wash, stone-edged basins wreathed in "
+						"vapour"),
+		"de la Tour": ("on the hill at the foot of the great watchtower of the city, a very tall stepped spire of "
+					   "grey basalt columns rising above the roofs, with no religious symbol"),
+		"d'Arnarhóll": "at the foot of a grassy green knoll overlooking the harbour, eagles circling above",
+		"d'Örfirisey": ("on the small island of the outer harbour joined to the town by a causeway, fish sheds "
+						"and boathouses"),
+		"de l'Esja": ("in a street on the edge of the town facing the bay, the long flat-topped mountain across "
+					  "the water filling the background"),
+		"des Laveuses": ("on the road leading out to the hot springs, townsfolk carrying baskets of laundry, a "
+						 "plume of steam at the end of the street"),
+	},
 }
+
+# Architecture d'une cité dont les maisons ne sont PAS de pierre et colombages (Auteur, 05/12 : façades
+# islandaises à Reykjavik). Cité absente ⇒ `ARCHITECTURE_DEFAUT`, le gabarit d'avant mot pour mot.
+ARCHITECTURE_DEFAUT = {
+	"maison": "built of stone and timber framing",
+	"mur": "stone and timber",
+	"auberge": "a tall stone and timber-framed building with bare facade beams",
+	"style": "Every building is medieval, stone and timber-framed; nothing modern.",
+	"local": "",
+}
+ARCHITECTURE_EN = {
+	"lieu:reykjavik": {
+		"maison": ("built of dark grey basalt stone and black tarred timber, with carved wooden gable boards "
+				   "and a steep roof covered with thick green turf"),
+		"mur": "dark basalt stone and black tarred timber",
+		"auberge": ("a long, tall building of dark basalt stone and black tarred timber with a steep roof of "
+					"thick green turf, carved gable boards and bare facade beams"),
+		"style": ("Every building is medieval and northern: dark basalt stone, black tarred timber and steep "
+				  "roofs of thick green turf; no timber framing with white plaster, no roof tiles; nothing modern."),
+		"local": ("Like every house of this northern city, it is built of dark basalt stone and black tarred "
+				  "timber under steep roofs of thick green turf. "),
+		# Mêmes libellés que `ETATS_MAISON` (le filtre des états dépréciatifs les lit).
+		"etats": [
+			("neuve", "The house is recent and well kept: freshly tarred black timbers, a new roof of bright green turf."),
+			("vieille", "The house is old and weathered: worn steps, sagging gables, the turf roof shaggy with long grass."),
+			("fleurie", "Wildflowers bloom in the turf roof and along the foot of the wall."),
+			("lierre", "Grey and orange lichen covers the basalt of a whole side of the facade."),
+			("travaux", "The roof is being re-turfed: a ladder against the wall, squares of fresh turf stacked by "
+						"the door, planks waiting."),
+			("prospère", "The house looks prosperous: gable boards carved with intertwined beasts and painted, "
+						 "a polished brass door knocker."),
+			("modeste", "The house is modest and patched: mended shutters, a plank nailed over a crack, the turf "
+						"roof patched in places."),
+		],
+	},
+}
+
+
+def architecture(cite):
+	"""PURE. Bloc d'architecture de `cite` (repli : le gabarit pierre et colombages)."""
+	return {**ARCHITECTURE_DEFAUT, **ARCHITECTURE_EN.get(cite, {})}
+
+
+def style_en(cite):
+	"""PURE. `STYLE` dont la phrase d'architecture suit la cité."""
+	return STYLE.replace(ARCHITECTURE_DEFAUT["style"], architecture(cite)["style"])
 
 # Lignée : (homme, femme, repère d'échelle) — repère reconnaissable, jamais une règle de corps.
 LIGNEES_EN = {
@@ -479,11 +547,13 @@ def tirage_axe(axe, options, cle):
 	return random.Random(zlib.crc32(f"{axe}|{cle}".encode())).choice(options)
 
 
-def variete_facade(cle, categorie=None):
+def variete_facade(cle, categorie=None, cite=None):
 	"""PURE. Point de vue, scène de rue, état de la maison, densité — dans cet ordre, en une phrase.
-	Grand magasin ou grand atelier (`CATEGORIES_GRANDES`) : aucun état dépréciatif."""
-	etats = ([e for e in ETATS_MAISON if e[0] not in ETATS_DEPRECIATIFS] if categorie in CATEGORIES_GRANDES
-			 else ETATS_MAISON)
+	Grand magasin ou grand atelier (`CATEGORIES_GRANDES`) : aucun état dépréciatif. États de la maison
+	propres à la cité s'il y en a (`ARCHITECTURE_EN[cite]["etats"]`)."""
+	tous = architecture(cite).get("etats") or ETATS_MAISON
+	etats = ([e for e in tous if e[0] not in ETATS_DEPRECIATIFS] if categorie in CATEGORIES_GRANDES
+			 else tous)
 	return " ".join(tirage_axe(axe, opts, cle)[1] for axe, opts in
 					(("vue", POINTS_DE_VUE), ("scene", SCENES_RUE), ("etat", etats))) \
 		+ " " + animation_rue(cle)[1]
@@ -583,7 +653,8 @@ def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variant
 				   "shopkeeper's chest, the furniture and tools are made for humans and look large "
 				   "next to the shopkeeper, and any human customer at the window is twice as tall.")
 	echelle = " " + echelle_scene(race) + echelle.lstrip()
-	rue = variete_facade(lid or label, categorie)
+	rue = variete_facade(lid or label, categorie, cite)
+	archi = architecture(cite)
 	# Grande maison : un grand bâtiment (`BATIMENT_GRANDE_MAISON`), pas la maison-boutique d'un
 	# seul comptoir — mêmes garde-fous de tenancier, d'écriture, de foule et de style.
 	if categorie in BATIMENT_GRANDE_MAISON:
@@ -592,7 +663,7 @@ def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variant
 				f"Do not reuse the background of image 1. Show this shopkeeper at work at the main entrance "
 				f"of a medieval fantasy {boutique} {situation}, busy with the trade, absorbed in the task, "
 				f"not looking at the camera, not posing, not presenting anything to the viewer. "
-				f"The building is {BATIMENT_GRANDE_MAISON[categorie]}. It is one large permanent building, "
+				f"The building is {BATIMENT_GRANDE_MAISON[categorie]}. {archi['local']}It is one large permanent building, "
 				f"much bigger than an ordinary shop, and fills about 80% of the image, seen from the street "
 				f"at a slight angle so that its full size reads at once. The shopkeeper stands in the "
 				f"middle ground at a counter or table just inside the main entrance, clearly visible and "
@@ -601,7 +672,7 @@ def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variant
 				f"The goods of the house are displayed and handled everywhere through its open doors and "
 				f"arches, and are immediately recognizable — for instance {marchandises}, or any other "
 				f"goods of the trade you find more telling. {LIBERTE}"
-				f"{echelle} {rue} {FOULE} {STYLE}")
+				f"{echelle} {rue} {FOULE} {style_en(cite)}")
 	# Le portrait le montre face à nous, souriant, qui vend ; la boutique le montre AU TRAVAIL :
 	# lot du 09/10, la pose du portrait était recopiée (consigne de l'auteur).
 	return (f"The person shown in image 1 is the shopkeeper: keep exactly the same face, hair, facial hair, "
@@ -611,7 +682,7 @@ def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variant
 			f"busy with the trade, absorbed in the task, not looking at the camera, not posing, not "
 			# « open front and market stall » donnait de toutes petites échoppes (lot de Chartres, 10/10).
 			f"presenting anything to the viewer. The shop is a solid, permanent town house of two or "
-			f"three storeys, built of stone and timber framing, with its own walls, roof and upper "
+			f"three storeys, {archi['maison']}, with its own walls, roof and upper "
 			f"floors — never a market stall, booth, tent, cart or makeshift lean-to. It fills about 80% "
 			# Lot des caves (10/10) : la vue de trois-quarts donnait encore des maisons d'angle ouvertes
 			# sur deux rues, une banne sur chaque pan — vue de face, pans latéraux murés.
@@ -619,7 +690,7 @@ def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variant
 			f"corner building with two street sides. The side walls of the house are closed masonry with "
 			f"no opening, no counter and no awning; at most ONE awning, over the single shop window. "
 			# Lot de Lutecia (10/10) : boutiques ouvertes sur deux pans de mur (consigne de l'auteur).
-			f"Its street wall stays a real wall of stone and timber with a door and ONE shop window "
+			f"Its street wall stays a real wall of {archi['mur']} with a door and ONE shop window "
 			f"whose wooden shutter is folded down to serve as the sales counter; the shopkeeper works "
 			f"behind that window or just inside the open door. Never two open walls, never a corner "
 			f"shop open on two sides, never a front entirely open onto the street. "
@@ -628,7 +699,7 @@ def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variant
 			f"The goods are displayed on shelves, racks and counters seen through the window and the "
 			f"door, and on the shutter counter, and are immediately recognizable — for instance "
 			f"{marchandises}, or any other goods of the trade you find more telling. {LIBERTE}"
-			f"{echelle} {rue} {FOULE} {STYLE}")
+			f"{echelle} {rue} {FOULE} {style_en(cite)}")
 
 
 # Lieux HORS LES MURS : leur décor remplace la rue de la cité (consigne de l'auteur, 10/10 :
@@ -661,11 +732,11 @@ def prompt_auberge(cite, cite_nom, quartier, lid=None):
 	return (f"The front of a large medieval fantasy {cadre}. The inn "
 			# Pas d'enseigne : « a hanging sign showing only a painted emblem » → faux texte peint ; sans
 			# enseigne, il l'a écrit sur un bandeau de façade (essais du 09/10).
-			f"fills about 80% of the image, seen from the street in a three-quarter view: a tall stone and "
-			f"timber-framed building with bare facade beams — no hanging sign, no signboard, no name board "
+			f"fills about 80% of the image, seen from the street in a three-quarter view: "
+			f"{architecture(cite)['auberge']} — no hanging sign, no signboard, no name board "
 			f"or plaque above the door —, wide open door and "
 			f"windows revealing a warm firelit common room with long tables, travelers eating and drinking, "
-			f"barrels and benches outside the door, a stable yard to one side. {variete_facade(lid or quartier or cite)} {FOULE} {STYLE}")
+			f"barrels and benches outside the door, a stable yard to one side. {variete_facade(lid or quartier or cite, None, cite)} {FOULE} {style_en(cite)}")
 
 
 # ══ Lot ═══════════════════════════════════════════════════════════════════════════

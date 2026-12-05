@@ -398,6 +398,13 @@ TOPONYMES_PAR_LIEU = {
 		"de la Porte Bannier", "de la Porte de Bourgogne", "des Turcies", "des Quais", "du Vieux Pont",
 		"de Genabum",
 	],
+	# Lore : docs/lore/cites/20260820_decrire_l_histoire_de_reykjavik.md (la baie des fumées) ; lieux
+	# réels de Reykjavik : Tjörnin (l'Étang), Laugardalur (les Sources), Laugavegur (le chemin des
+	# Laveuses), Skólavörðuholt (la colline de la Tour), Arnarhóll, Örfirisey, l'Esja en face.
+	"lieu:reykjavik": [
+		"de la Baie", "des Fumées", "du Port", "de l'Étang", "des Sources", "de la Tour",
+		"d'Arnarhóll", "d'Örfirisey", "de l'Esja", "des Laveuses",
+	],
 }
 
 TOPONYMES_DEFAUT = [

@@ -419,6 +419,19 @@ PORTRAIT = {
 		("une tresse de lin teinte", "robe de travail, rubans aux poignets", "tresses colorées, métiers à galons, bobines"),
 		("un lasso de cuir et de chanvre", "veste de voyage, bottes", "lassos, cordes de bât, sacs de jute empilés"),
 	]),
+	# Grand atelier de Reykjavik (Auteur, 05/12 : le soufre des solfatares) ; variantes valables partout.
+	"grand_laboratoire_alchimique": ("dirige un grand laboratoire alchimique", [
+		("un pain de soufre jaune raffiné", "tablier de cuir roussi, gants épais, masque de toile au cou", "cuves où fond le soufre, moules à pains jaunes, commis qui pèsent"),
+		("une fiole de liqueur ambrée scellée à la cire", "robe de maître brodée de motifs géométriques", "rangées d'alambics de cuivre, serpentins, vapeurs colorées"),
+		("un creuset incandescent tenu à la pince", "tablier brûlé, lunettes de protection relevées", "batterie de fourneaux d'athanor, soufflets, braises"),
+		("un sac de poudre jaune vif ouvert", "blouse tachée de jaune, foulard sur la bouche", "sacs de poudre empilés, tamis, balances à fléau"),
+		("un cristal de sel teinté dans une coupelle", "habit sombre, loupe pendue au cou", "étagères de bocaux de sels et de minerais, cristallisoirs"),
+		("une cornue de verre où bouillonne un liquide vert", "manches retroussées, avant-bras marqués de petites brûlures", "verrerie complexe, bulles, élèves penchés sur les paillasses"),
+		("une boîte de composants de sorts triés", "tenue soignée de maître d'entrepôt, registre à la main", "casiers de composants étiquetés de signes, commis qui emballent"),
+		("une pierre ponce grise et un éclat d'obsidienne", "veste de voyage poussiéreuse, bottes ferrées", "caisses de minerais volcaniques, paniers de pierres, cartes de gisements sans écriture"),
+		("une fiole qui luit doucement", "robe longue, cheveux tirés, gants fins", "chambre de distillation obscure, flammes bleues, sabliers"),
+		("un grand mortier de pierre et son pilon", "tablier épais, bras puissants", "meules qui broient le minerai, poussière jaune en suspension"),
+	]),
 	"maison_des_conserves": ("dirige une maison des conserves", [
 		("un pot de grès scellé à la cire", "tablier blanc, manches roulées", "étagères de pots scellés, jarres de saumure, commis qui étiquettent de signes"),
 		("un jambon salé", "tablier de cuir, coiffe de toile", "jambons pendus aux poutres, bacs de sel, saloir de pierre"),
@@ -866,6 +879,18 @@ FACADE = {
 		"dyed braids, ribbon looms, bobbins",
 		"lassos, pack ropes, stacked jute sacks",
 	]),
+	"grand_laboratoire_alchimique": ("great alchemical laboratory and sulphur refinery", [
+		"vats of molten sulphur, moulds of bright yellow sulphur loaves, clerks weighing them",
+		"rows of copper alembics and coiled condensers, coloured vapours",
+		"a battery of athanor furnaces, bellows, glowing crucibles",
+		"stacked sacks of bright yellow powder, sieves, beam scales",
+		"shelves of jars of salts and ores, crystallising dishes",
+		"intricate glassware bubbling on long workbenches, apprentices at work",
+		"pigeonholes of sorted spell components, clerks packing crates",
+		"crates of volcanic ores, pumice and obsidian, baskets of stones",
+		"a dim distilling chamber, blue flames, hourglasses",
+		"grinding millstones crushing ore, a haze of yellow dust",
+	]),
 	"maison_des_conserves": ("great house of preserved provisions", [
 		"shelves of wax-sealed stoneware jars, brine jars",
 		"salted hams hanging from the beams, salt tubs",
@@ -912,6 +937,10 @@ BATIMENT_GRANDE_MAISON = {
 		"a very long, low ropewalk building of stone and timber, many times longer than a house, "
 		"stretching far into the distance, with a row of wide doors open along its length onto long "
 		"hemp cables stretched on trestles, and a tall warehouse gable with a hoist beam at the near end"),
+	"grand_laboratoire_alchimique": (
+		"a large fortified workshop of thick stone walls, much bigger than the houses around, with several "
+		"tall chimneys and vents breathing white and yellowish smoke, wide arched doorways open onto glowing "
+		"furnaces and copper stills, and carts loaded with sacks of yellow sulphur in front"),
 	"maison_des_conserves": (
 		"a large stone warehouse of three or four storeys with a steep roof, hoist beams and pulleys "
 		"above stacked loading doors, and a wide ground floor of broad arches open onto barrels, sealed "

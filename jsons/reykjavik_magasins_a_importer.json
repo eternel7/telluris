@@ -1,0 +1,1054 @@
+[
+	{
+		"_id": "lieu:la_fumee_de_tourbe_du_port",
+		"type": "lieu",
+		"label": "La Fumée de Tourbe du Port",
+		"image": "fumoir_europe01.png",
+		"categorie": "fumoir",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_fumoir",
+				"portrait": "marchand_nain_m_fumoir.png",
+				"nom": "Ran Cœur-d'Acier"
+			}
+		]
+	},
+	{
+		"_id": "link:fumoir01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					38,
+					21
+				]
+			},
+			{
+				"lieu": "lieu:la_fumee_de_tourbe_du_port",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "fumoir",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_morue_seche_d_orfirisey",
+		"type": "lieu",
+		"label": "La Morue Sèche d'Örfirisey",
+		"image": "salaison_europe01.png",
+		"categorie": "salaison",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_salaison",
+				"portrait": "marchand_ogre_m_salaison01.jpg",
+				"nom": "Gor Croque-Pierre"
+			}
+		]
+	},
+	{
+		"_id": "link:salaison01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					29,
+					20
+				]
+			},
+			{
+				"lieu": "lieu:la_morue_seche_d_orfirisey",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "salaison",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_haussiere_de_la_baie",
+		"type": "lieu",
+		"label": "La Haussière de la Baie",
+		"image": "corderie_europe01.png",
+		"categorie": "corderie",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_corderie",
+				"portrait": "marchand_humain_m_corderie02.jpg",
+				"nom": "Chayton Hoffmann"
+			}
+		]
+	},
+	{
+		"_id": "link:corderie01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					32,
+					21
+				]
+			},
+			{
+				"lieu": "lieu:la_haussiere_de_la_baie",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "corderie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_comptoir_de_l_esja",
+		"type": "lieu",
+		"label": "Le Comptoir de l'Esja",
+		"image": "negoce_europe01.jpg",
+		"categorie": "negociant",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_negociant",
+				"portrait": "marchand_hobbit_m_negociant01.jpg",
+				"nom": "Tolman Fouilleterre"
+			}
+		]
+	},
+	{
+		"_id": "link:negociant01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					52,
+					19
+				]
+			},
+			{
+				"lieu": "lieu:le_comptoir_de_l_esja",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "negociant",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_panse_de_mouton_d_arnarholl",
+		"type": "lieu",
+		"label": "La Panse de Mouton d'Arnarhóll",
+		"image": "boucherie_europe01.png",
+		"categorie": "boucherie",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boucherie",
+				"portrait": "marchand_hobbit_f_boucherie03.jpg",
+				"nom": "Karine Petit-Pas"
+			}
+		]
+	},
+	{
+		"_id": "link:boucherie01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					44,
+					21
+				]
+			},
+			{
+				"lieu": "lieu:la_panse_de_mouton_d_arnarholl",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "boucherie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_peaux_de_phoque_du_port",
+		"type": "lieu",
+		"label": "Les Peaux de Phoque du Port",
+		"image": "tannerie_europe01.png",
+		"categorie": "tannerie",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_tannerie",
+				"portrait": "marchand_elfe_f_tannerie01.jpg",
+				"nom": "Yan Rondevalle"
+			}
+		]
+	},
+	{
+		"_id": "link:tannerie01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					38,
+					19
+				]
+			},
+			{
+				"lieu": "lieu:les_peaux_de_phoque_du_port",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "tannerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_laine_brute_des_laveuses",
+		"type": "lieu",
+		"label": "La Laine Brute des Laveuses",
+		"image": "tissage_europe01.png",
+		"categorie": "tissage",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_tissage",
+				"portrait": "marchand_nain_f_tisserie.png",
+				"nom": "Ingrid Lourde-Hache"
+			}
+		]
+	},
+	{
+		"_id": "link:tissage01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					64,
+					32
+				]
+			},
+			{
+				"lieu": "lieu:la_laine_brute_des_laveuses",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "tissage",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_duvet_d_eider_de_l_etang",
+		"type": "lieu",
+		"label": "Le Duvet d'Eider de l'Étang",
+		"image": "plumasserie_europe01.png",
+		"categorie": "plumasserie",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_plumasserie",
+				"portrait": "marchand_ogre_m_plumasserie01.jpg",
+				"nom": "Þór Avale-Tout"
+			}
+		]
+	},
+	{
+		"_id": "link:plumasserie01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					64,
+					26
+				]
+			},
+			{
+				"lieu": "lieu:le_duvet_d_eider_de_l_etang",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "plumasserie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_haras_des_laveuses",
+		"type": "lieu",
+		"label": "Le Haras des Laveuses",
+		"image": "etable_europe01.png",
+		"categorie": "etable",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_etable",
+				"portrait": "marchand_ogre_f_etable01.jpg",
+				"nom": "Nicole Croque-Pierre"
+			}
+		]
+	},
+	{
+		"_id": "link:etable01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					63,
+					34
+				]
+			},
+			{
+				"lieu": "lieu:le_haras_des_laveuses",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "etable",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_pain_des_sources",
+		"type": "lieu",
+		"label": "Le Pain des Sources",
+		"image": "boulangerie_europe01.jpg",
+		"categorie": "boulangerie",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boulangerie",
+				"portrait": "marchand_elfe_f_boulangerie06.jpg",
+				"nom": "Yolande Ventelame"
+			}
+		]
+	},
+	{
+		"_id": "link:boulangerie01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					59,
+					34
+				]
+			},
+			{
+				"lieu": "lieu:le_pain_des_sources",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "boulangerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_bain_fumant_des_sources",
+		"type": "lieu",
+		"label": "Le Bain Fumant des Sources",
+		"image": "savonnerie_europe01.png",
+		"categorie": "savonnerie",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_savonnerie",
+				"portrait": "marchand_humain_f_savonnerie04.jpg",
+				"nom": "Bernadette Yamamoto"
+			}
+		]
+	},
+	{
+		"_id": "link:savonnerie01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					57,
+					34
+				]
+			},
+			{
+				"lieu": "lieu:le_bain_fumant_des_sources",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "savonnerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_serre_chaude_des_fumees",
+		"type": "lieu",
+		"label": "La Serre Chaude des Fumées",
+		"image": "jardinier_europe01.png",
+		"categorie": "jardinier",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_jardinier",
+				"portrait": "marchand_hobbit_f_jardinier02.jpg",
+				"nom": "Isabelle Bonpré"
+			}
+		]
+	},
+	{
+		"_id": "link:jardinier01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					50,
+					34
+				]
+			},
+			{
+				"lieu": "lieu:la_serre_chaude_des_fumees",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "jardinier",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_creuset_jaune_des_fumees",
+		"type": "lieu",
+		"label": "Le Creuset Jaune des Fumées",
+		"image": "cabinet_alchimie_europe01.png",
+		"categorie": "laboratoire_d_alchimie",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_laboratoire_d_alchimie",
+				"portrait": "marchand_humain_m_laboratoire_d_alchimie.png",
+				"nom": "Tomás Mwangi"
+			}
+		]
+	},
+	{
+		"_id": "link:laboratoire_d_alchimie01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					47,
+					33
+				]
+			},
+			{
+				"lieu": "lieu:le_creuset_jaune_des_fumees",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "laboratoire_d_alchimie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_lichen_de_la_tour",
+		"type": "lieu",
+		"label": "Le Lichen de la Tour",
+		"image": "apothicairerie_europe01.png",
+		"categorie": "apothicairerie",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_apothicairerie",
+				"portrait": "marchand_elfe_f_apothicairerie04.jpg",
+				"nom": "Lithrielle Sombrefrêne"
+			}
+		]
+	},
+	{
+		"_id": "link:apothicairerie01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					51,
+					26
+				]
+			},
+			{
+				"lieu": "lieu:le_lichen_de_la_tour",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "apothicairerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:l_enclume_de_la_tour",
+		"type": "lieu",
+		"label": "L'Enclume de la Tour",
+		"image": "armurerie_europe01.jpg",
+		"categorie": "armurerie",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_armurerie",
+				"portrait": "marchand_nain_m_armurerie.png",
+				"nom": "Roland Fouille-Filons"
+			}
+		]
+	},
+	{
+		"_id": "link:armurerie01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					51,
+					24
+				]
+			},
+			{
+				"lieu": "lieu:l_enclume_de_la_tour",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "armurerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_fleche_d_arnarholl",
+		"type": "lieu",
+		"label": "La Flèche d'Arnarhóll",
+		"image": "archerie_europe01.png",
+		"categorie": "fletcher",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_fletcher",
+				"portrait": "marchand_hobbit_m_archerie.png",
+				"nom": "Podo Pied-Léger"
+			}
+		]
+	},
+	{
+		"_id": "link:fletcher01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					46,
+					23
+				]
+			},
+			{
+				"lieu": "lieu:la_fleche_d_arnarholl",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "fletcher",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_trophee_de_chasse_de_l_esja",
+		"type": "lieu",
+		"label": "Le Trophée de Chasse de l'Esja",
+		"image": "taxidermie_europe01.png",
+		"categorie": "taxidermie",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_taxidermie",
+				"portrait": "marchand_elfe_f_taxidermie01.jpg",
+				"nom": "Bianca Astrebrillant"
+			}
+		]
+	},
+	{
+		"_id": "link:taxidermie01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					52,
+					21
+				]
+			},
+			{
+				"lieu": "lieu:le_trophee_de_chasse_de_l_esja",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "taxidermie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_corne_a_hydromel_du_port",
+		"type": "lieu",
+		"label": "La Corne à Hydromel du Port",
+		"image": "cave_europe_auxerre01.jpg",
+		"categorie": "cave",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cave",
+				"portrait": "marchand_ogre_m_cave02.jpg",
+				"nom": "Einar Grande-Faim"
+			}
+		]
+	},
+	{
+		"_id": "link:cave01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					41,
+					22
+				]
+			},
+			{
+				"lieu": "lieu:la_corne_a_hydromel_du_port",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cave",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_marmite_des_pecheurs_de_la_baie",
+		"type": "lieu",
+		"label": "La Marmite des Pêcheurs de la Baie",
+		"image": "cuisine_europe01.jpg",
+		"categorie": "cuisine",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cuisine",
+				"portrait": "marchand_humain_f_cuisine.png",
+				"nom": "Jocelyne de Vaudreuil"
+			}
+		]
+	},
+	{
+		"_id": "link:cuisine01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					34,
+					22
+				]
+			},
+			{
+				"lieu": "lieu:la_marmite_des_pecheurs_de_la_baie",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cuisine",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_pierre_de_soleil_de_l_etang",
+		"type": "lieu",
+		"label": "La Pierre de Soleil de l'Étang",
+		"image": "bijouterie_europe01.png",
+		"categorie": "bijouterie",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_bijouterie",
+				"portrait": "marchand_elfe_f_bijouterie01.png",
+				"nom": "Ariane Lunevoile"
+			}
+		]
+	},
+	{
+		"_id": "link:bijouterie01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					62,
+					27
+				]
+			},
+			{
+				"lieu": "lieu:la_pierre_de_soleil_de_l_etang",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "bijouterie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:l_ivoire_de_morse_d_orfirisey",
+		"type": "lieu",
+		"label": "L'Ivoire de Morse d'Örfirisey",
+		"image": "tabletterie_europe01.png",
+		"categorie": "tabletterie",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_tabletterie",
+				"portrait": "marchand_hobbit_f_tabletterie02.jpg",
+				"nom": "Pâquerette Basse-Vallée"
+			}
+		]
+	},
+	{
+		"_id": "link:tabletterie01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					34,
+					24
+				]
+			},
+			{
+				"lieu": "lieu:l_ivoire_de_morse_d_orfirisey",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "tabletterie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_velin_des_sagas_de_la_tour",
+		"type": "lieu",
+		"label": "Le Vélin des Sagas de la Tour",
+		"image": "scriptorium_europe01.png",
+		"categorie": "scriptorium",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_scriptorium",
+				"portrait": "marchand_humain_m_scriptorium07.jpg",
+				"nom": "Kato Dumont"
+			}
+		]
+	},
+	{
+		"_id": "link:scriptorium01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					53,
+					26
+				]
+			},
+			{
+				"lieu": "lieu:le_velin_des_sagas_de_la_tour",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "scriptorium",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_grande_soufriere_des_fumees",
+		"type": "lieu",
+		"label": "La Grande Soufrière des Fumées",
+		"image": "grand_laboratoire_alchimique_europe01.jpg",
+		"categorie": "grand_laboratoire_alchimique",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grand_laboratoire_alchimique",
+				"portrait": "marchand_elfe_m_grand_laboratoire_alchimique01.jpg",
+				"nom": "Aelthir Cielazur"
+			}
+		]
+	},
+	{
+		"_id": "link:grand_laboratoire_alchimique01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					50,
+					30
+				]
+			},
+			{
+				"lieu": "lieu:la_grande_soufriere_des_fumees",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grand_laboratoire_alchimique",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_sechoirs_d_orfirisey",
+		"type": "lieu",
+		"label": "Les Séchoirs d'Örfirisey",
+		"image": "maison_des_conserves_europe01.jpg",
+		"categorie": "maison_des_conserves",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_maison_des_conserves",
+				"portrait": "marchand_hobbit_f_maison_des_conserves02.jpg",
+				"nom": "Menthe Souscolline"
+			}
+		]
+	},
+	{
+		"_id": "link:maison_des_conserves01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					35,
+					20
+				]
+			},
+			{
+				"lieu": "lieu:les_sechoirs_d_orfirisey",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "maison_des_conserves",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_halte_des_fumees",
+		"type": "lieu",
+		"label": "La Halte des Fumées",
+		"image": "auberge_europe02.png",
+		"categorie": "auberge",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": []
+	},
+	{
+		"_id": "link:auberge01_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					46,
+					31
+				]
+			},
+			{
+				"lieu": "lieu:la_halte_des_fumees",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "auberge",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:au_long_navire_de_la_baie",
+		"type": "lieu",
+		"label": "Au Long Navire de la Baie",
+		"image": "auberge_europe05.png",
+		"categorie": "auberge",
+		"lieu_parent": "lieu:reykjavik",
+		"stock_matieres": {},
+		"stock_vente": []
+	},
+	{
+		"_id": "link:auberge02_to_reykjavik",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:reykjavik",
+				"pos": [
+					36,
+					24
+				]
+			},
+			{
+				"lieu": "lieu:au_long_navire_de_la_baie",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "auberge",
+			"status": "ouvert"
+		}
+	}
+]

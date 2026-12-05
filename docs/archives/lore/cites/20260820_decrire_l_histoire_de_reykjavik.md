@@ -707,3 +707,13 @@ Plus haut encore, dans le ciel de Reykjavik, passent les créatures qui rappelle
 :::
 
 ---
+
+## ✍️ Auteur — 05/12/2026 (questionnaire, images de Reykjavik)
+
+Figures influentes de la cité, retenues parmi trois propositions chacune (Claude) :
+
+- **Gouverneur** élu par l'Althing : **Þorkell máni**, nain, petit-fils d'Ingólfur (écartés : Þorsteinn Ingólfsson, humain ; Guðrún Ósvífursdóttir, ogresse).
+- **Diseur de la loi** (lögsögumaður) : **Snorri Sturluson**, hobbit, auteur de l'*Edda* déjà en jeu (écartés : Úlfljótr, humain ; Skapti Þóroddsson, elfe).
+- **Commandeur des Templiers de la Hallgrímskirkja** : **Gunnarr Hámundarson**, humain, le gardien qui ne franchit jamais la porte (écartés : Bergþóra, naine ; Gunnarr en ogre).
+- **Chef des Ulfheðnar** : **Egill Skallagrímsson**, ogre, petit-fils de Kveldúlfr d'Akureyri (écartés : Skalla-Grímr, ogre ; Hervör, humaine).
+- **Peuplement** : 22 boutiques et deux grands ateliers « qui collent avec l'histoire de Reykjavik » : **grand laboratoire alchimique** (soufre des solfatares) et **maison des conserves** (morue séchée, ravitaillement de l'Hekla) ; façades d'architecture islandaise.

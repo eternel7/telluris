@@ -30,7 +30,7 @@ def test_chaque_lignee_du_portrait_a_sa_traduction():
 
 def test_chaque_toponyme_de_reims_a_son_decor():
 	# Relu dans enseignes : un toponyme ajouté sans décor casserait ce test, pas le lot.
-	for cite in ("lieu:rhemi", "lieu:chartres", "lieu:auxerre"):
+	for cite in ("lieu:rhemi", "lieu:chartres", "lieu:auxerre", "lieu:reykjavik"):
 		assert set(QUARTIERS_EN[cite]) == set(TOPONYMES_PAR_LIEU[cite]), cite
 	# Orléans : enseignes authorées (dev/gen_orleans_magasins.py) ⇒ des décors EN PLUS des toponymes.
 	assert set(TOPONYMES_PAR_LIEU["lieu:orleans"]) <= set(QUARTIERS_EN["lieu:orleans"])
@@ -531,3 +531,23 @@ def test_grand_magasin_jamais_deprecie():
 	assert any(ph in variete_facade(f"lieu:{i}", "boucherie") for i in range(60) for ph in mauvaises)
 	assert not any(ph in prompt_magasin("grandes_halles_alimentaires", "hobbit", "M", [], "lieu:orleans",
 										"Orléans", "X", 0, "lieu:les_halles_du_martroi") for ph in mauvaises)
+
+
+def test_architecture_islandaise_a_reykjavik_seulement():
+	"""Auteur (05/12) : façades de Reykjavik en basalte, bois goudronné et toits de tourbe — jamais
+	de colombages ni de tuiles ; les autres cités gardent le gabarit pierre et colombages mot pour mot."""
+	from dev.gen_images_magasins import ARCHITECTURE_DEFAUT, ARCHITECTURE_EN, ETATS_DEPRECIATIFS, ETATS_MAISON
+	isl = ARCHITECTURE_EN["lieu:reykjavik"]
+	assert {lib for lib, _ in isl["etats"]} == {lib for lib, _ in ETATS_MAISON}   # filtre des états dépréciatifs
+	assert ETATS_DEPRECIATIFS <= {lib for lib, _ in isl["etats"]}
+	for cat, lid in (("fumoir", "lieu:a"), ("maison_des_conserves", "lieu:b")):
+		p = prompt_magasin(cat, "nain", "F", [], "lieu:reykjavik", "Reykjavík", "X du Port", 0, lid)
+		assert "turf" in p and ARCHITECTURE_DEFAUT["style"] not in p, cat
+		assert QUARTIERS_EN["lieu:reykjavik"]["du Port"] in p
+		assert ARCHITECTURE_DEFAUT["maison"] not in p and "new roof tiles" not in p and "whitewash" not in p, cat
+	auberge = prompt_auberge("lieu:reykjavik", "Reykjavík", "de la Baie", "lieu:c")
+	assert isl["auberge"] in auberge and ARCHITECTURE_DEFAUT["auberge"] not in auberge
+	ailleurs = prompt_magasin("fumoir", "nain", "F", [], "lieu:orleans", "Orléans", "X", 0, "lieu:a")
+	assert ARCHITECTURE_DEFAUT["maison"] in ailleurs and ARCHITECTURE_DEFAUT["style"] in ailleurs
+	assert "turf" not in ailleurs
+	assert ARCHITECTURE_DEFAUT["auberge"] in prompt_auberge("lieu:orleans", "Orléans", None, "lieu:c")

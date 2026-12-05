@@ -68,6 +68,16 @@ Aélis attend toujours. Elle n'a rien vu de l'Enfer et note les différences ent
 
 Le gouverneur de Reykjavik est élu par l'Althing, l'assemblée des libres de l'île, qui vote aussi les lois. Nul ne sait que les élus font parfois les mêmes rêves avant de voter.
 
+Le gouverneur d'aujourd'hui est **Þorkell máni**, un nain, petit-fils d'Ingólfur. L'Althing ne l'a pas élu pour son sang, et il le sait : avant de trancher, il se tourne vers la baie et laisse passer un long silence, comme s'il attendait qu'on lui souffle la réponse.
+
+La loi de l'île ne s'écrit pas. Chaque été, le **diseur de la loi** la récite de mémoire devant l'Althing, un tiers à chaque session, et celui qui l'interrompt pour une erreur a le droit de le faire. C'est **Snorri Sturluson**, un hobbit, celui-là même dont on lit l'*Edda* jusqu'à Lutècia. Debout sur un rocher pour qu'on le voie, il ne s'est trompé qu'une fois, et on le lui rappelle encore.
+
+Sous les voûtes de la Hallgrímskirkja, les Templiers qui gardent l'arche vers Nidaros obéissent à **Gunnarr Hámundarson**, un humain qui ne l'a jamais franchie. Quand un voyageur s'en étonne, il montre la colline par la meurtrière : « Elle est belle. Je n'ai besoin d'aucun autre pays. »
+
+Les **Ulfheðnar** qui chassent pour la cité suivent **Egill Skallagrímsson**, un ogre massif au crâne épais, petit-fils de Kveldúlfr d'Akureyri. Il compose des vers sur chaque bête qu'il abat ; ceux qui ont ri de sa tête une fois l'ont entendu chanter la leur.
+
+Ce que Reykjavik vend au monde par la Hallgrímskirkja vient de son sol et de sa mer : le **soufre** des solfatares, raffiné dans le grand laboratoire de la cité, et la **morue séchée** des grandes maisons de conserves, qui nourrit aussi la forteresse de l'Hekla.
+
 ## 🗂 Échanges de travail
 
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a8748b8-eff0-83eb-9d89-ee77aeb7da38)
@@ -75,4 +85,5 @@ Le gouverneur de Reykjavik est élu par l'Althing, l'assemblée des libres de l'
 - **Arbitrage de l'arc :** `docs/archives/lore/cites/20260820_decrire_akureyri_fortifiee.md`, § Arbitrage de l'Auteur — l'arc de l'Hekla.
 - **Messages :** 4
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260820_decrire_l_histoire_de_reykjavik.md`.
+- **Figures de la cité :** arbitrées le 05/12/2026 (gouverneur, diseur de la loi, commandeur de la Hallgrímskirkja, chef des Ulfheðnar ; soufre et morue séchée pour les grands ateliers), questionnaire reporté dans l'archive.
 - **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).
