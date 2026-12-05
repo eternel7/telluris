@@ -569,6 +569,46 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Conflit** : que faire des étrangers venus par Notre-Dame — les accueillir pour leur savoir, ou garder le secret de Mu.
 - **Succession** : les sièges des Sept Sages se transmettent par titre ; le Ra-Mu est choisi par les assemblées.
 
+#### Londres
+
+- **Légitimité** : les franchises de la City, que ses corporations défendent depuis toujours.
+- **Exclus** : qui n'est pas « freeman » d'une corporation n'élit pas le lord-maire.
+- **Guilde** : forte et fière ; elle se dit héritière de la Table ronde, ce qui irrite Camelot et fait rire Lutècia.
+- **Ordres** : Templiers au Temple de Londres ; Paladins des routes vers Douvres et Camelot ; Architectes rares.
+- **Dépendances** : la Tamise et son port ; Douvres et le passage de la Manche ; la laine vendue à Bruges.
+- **Conflit** : sa place à la table d'arbitrage de l'île — elle veut y peser autant que Camelot.
+- **Succession** : lord-maire élu chaque année par les corporations.
+
+#### Lyon
+
+- **Légitimité** : le confluent du Rhône et de la Saône, et ses foires.
+- **Exclus** : les ouvriers des ateliers de soie, sans voix au consulat.
+- **Guilde** : moyenne ; escortes des marchands des foires sur les deux fleuves.
+- **Ordres** : Templiers au sanctuaire de Fourvière ; Architectes des portails vers Gênes (porte Fieschi) et Orléans (Châtelet) ; Paladins des routes du Rhône.
+- **Dépendances** : ses deux portails ; les banquiers de Gênes, qui financent les foires.
+- **Conflit** : les banquiers génois veulent des privilèges aux foires ; les marchands lyonnais refusent de leur céder la cité.
+- **Succession** : douze consuls élus chaque année par les marchands et les métiers.
+
+#### Riga
+
+- **Légitimité** : la Hanse, et le port de la Daugava.
+- **Exclus** : les gens des campagnes de Livonie, qui gardent leurs coutumes et n'ont pas de siège.
+- **Guilde** : modeste ; elle traite avec les campagnes plus qu'avec les marchands.
+- **Ordres** : Paladins des routes de Livonie ; Templiers peu nombreux ; aucun Architecte (le portail naturel des Chiens des dieux n'est à personne).
+- **Dépendances** : le commerce hanséate ; la paix avec les campagnes, que protègent les Chiens des dieux.
+- **Conflit** : le conseil veut maîtriser le portail naturel des trois nuits ; les campagnes et les Chiens des dieux s'y opposent.
+- **Succession** : bourgmestres élus par le conseil parmi les marchands.
+
+#### Novgorod
+
+- **Légitimité** : le vetché, que la cloche convoque ; la reine des lamies, que nul ne nomme.
+- **Exclus** : les marchands du Kontor, étrangers sans voix au vetché.
+- **Guilde** : surveillée ; certaines familles lui confient des chasses de nuit qu'elles ne veulent pas expliquer.
+- **Ordres** : Templiers au portail de Notre-Dame de Bruges ; Paladins des routes du Nord.
+- **Dépendances** : le portail vers Bruges ; les fourrures et la cire du Nord.
+- **Conflit** : le prince invité veut plus de pouvoir, le vetché menace de le renvoyer ; les familles des upir arbitrent sans se montrer.
+- **Succession** : posadnik élu par le vetché ; prince invité et révocable.
+
 ### Une ascension à Lutècia
 
 1. **Héros local** : missions, habitants sauvés, réputation à la Guilde ; un officier Templier s'intéresse à lui.
