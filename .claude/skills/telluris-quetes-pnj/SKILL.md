@@ -20,6 +20,7 @@ Référence : `dev/gen_enquete_escolives.py`, `dev/gen_enquete_morvan.py` (const
 **Dialogues**
 - **Accueil neutre** : le texte du nœud d'accueil s'affiche dans les trois états, il ne révèle jamais l'intrigue. Ce qui concerne la quête va dans la première réponse filtrée.
 - **Le joueur au neutre** (Auteur, 16/10) : aucun accord masculin forcé (« en un seul morceau », jamais « entier » ; « le sac plus léger », jamais « plus léger ») ; narration et libellés d'action au **« vous »** ; un PNJ qui tutoie (Borin, Milo, Élise, Malakor, Jacotte) s'y tient partout. Verrouillé par `tests/test_correctifs_dialogues.py`.
+- **Écrire une réplique** : règles « Dialogues » et « Montrer plutôt que dire » de telluris-lore § Règles d'écriture (but, voix propre, sous-texte, aucun exposé).
 - **Ce que le PNJ suppose du passé** : une réplique qui dit « je crois que vous la connaissez » ou « on m'a recommandé » se conditionne sur la quête qui l'a rendue vraie (`quete_reussie`), avec une variante pour qui ne l'a pas faite (Aélis à la Cour, Maëlys).
 - **Badges ! / ?** : ils dérivent des conditions des choix visibles (`pnj.marque_noeud`). Avant la quête, aucun PNJ tiers n'en porte qui la trahirait ; le vérifier sur le nœud de départ.
 - **Souvenir chez le donneur** : toujours une réplique APRÈS (`escolives_souvenir`, `morvan_souvenir`).
