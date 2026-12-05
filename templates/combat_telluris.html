@@ -1526,14 +1526,38 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 	border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;
 }
 .end-btn:hover { background: #aa1122; }
-/* « Tout laisser au sol » : geste secondaire, ocre comme le 🫳 de ligne (rien n'est détruit). */
-.end-btn-sol {
-	display: block; margin: 10px auto 0; padding: 6px 14px; background: transparent;
-	color: #c9a24a; border: 1px solid rgba(201,162,74,0.45); border-radius: 6px;
-	font-size: 13px; cursor: pointer;
+/* « ⇈ Tout le butin vers… » : raccourci de RÉPARTITION, encadré en pointillés sous la liste —
+   mêmes pastilles que les lignes, en plus grand (le nom est dans l'infobulle). Un clic REMPLIT les lignes (rien
+   n'est envoyé : on valide par « Récupérer ») ; le survol montre l'aperçu sur chaque ligne. */
+.loot-tout {
+	border: 1px dashed rgba(201,162,74,0.5); border-radius: 8px;
+	padding: 6px 8px 8px; margin: -6px 0 14px; background: rgba(201,162,74,0.04);
 }
-.end-btn-sol:hover { background: rgba(201,162,74,0.12); }
-.end-btn-sol:disabled { opacity: 0.4; cursor: not-allowed; }
+.loot-tout-titre { font-size: 12px; color: #c9a24a; text-align: center; margin-bottom: 6px; }
+.loot-tout-titre .ltt-kg { color: #9a8a66; }
+.loot-tout-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
+.loot-tout-dest {
+	display: flex; align-items: center; justify-content: center;
+	background: none; border: none; padding: 0; cursor: pointer; font: inherit;
+}
+.loot-tout-dest .loot-benef-btn { width: 36px; height: 36px; pointer-events: none; }
+.loot-tout-dest .loot-benef-btn.loot-benef-ctn, .loot-tout-dest .loot-benef-none { font-size: 18px; }
+.loot-tout-dest:hover .loot-benef-btn { border-color: rgba(205,163,73,0.7); }
+.loot-tout-dest.selected .loot-benef-btn { border-color: #cda349; box-shadow: 0 0 6px rgba(205,163,73,0.55); }
+.loot-tout-dest.disabled { opacity: 0.28; cursor: not-allowed; }
+/* Badge « n/N » : tout ne tient pas — ce qui dépasse ira au sol. */
+.loot-tout-dest .ltd-badge {
+	position: absolute; top: -4px; right: -12px; padding: 0 4px; border-radius: 7px;
+	font-size: 9px; line-height: 13px; color: #1a1a20; background: #e0902f; pointer-events: none;
+}
+.loot-tout-dest .ltd-pastille { position: relative; display: block; }
+.loot-tout-note { font-size: 11px; color: #e0902f; text-align: center; margin-top: 6px; }
+.loot-tout-note:empty { display: none; }
+/* Aperçu au survol d'une destination : la pastille qui serait choisie, sur chaque ligne. */
+.loot-benef-btn.apercu-tout { border-color: rgba(205,163,73,0.85); border-style: dashed; }
+/* Clic : les lignes basculent en cascade, de haut en bas. */
+@keyframes loot-cascade { 0% { background: rgba(205,163,73,0.28); } 100% { background: transparent; } }
+.loot-item.cascade { animation: loot-cascade .45s ease-out both; }
 
 </style>
 	{% include "part-defilement.html" %}
@@ -1819,6 +1843,8 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 		<div class="loot-section" id="loot-section" style="display:none">
 			<div class="loot-title">🎒 Butin — choisissez qui emporte quoi</div>
 			<div class="loot-list" id="loot-list"></div>
+			<!-- Raccourci : remplit TOUTES les lignes vers une destination (rien n'est envoyé). -->
+			<div class="loot-tout" id="loot-tout"></div>
 			<div class="loot-hint" id="loot-hint">Ce qui n'est attribué à personne reste au sol : découpable
 				sur place (🪓), perdu au premier pas.</div>
 			<div class="loot-charges" id="loot-charges"></div>
@@ -1826,9 +1852,6 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 		</div>
 
 		<button class="end-btn" id="end-btn" onclick="leaveCombat()">Retour à la carte</button>
-		<!-- Raccourci : tout le butin à personne, puis le même envoi que « Récupérer ». -->
-		<button type="button" class="end-btn-sol" id="end-btn-sol" style="display:none"
-			onclick="toutLaisserAuSol()">🫳 Tout laisser au sol</button>
 	</div>
 </div>
 
@@ -5250,7 +5273,6 @@ function showButinEtage(passageId, dispo) {
 	const btn = document.getElementById('end-btn');
 	btn.textContent = 'Répartir et continuer';
 	btn.disabled = false;
-	_afficherToutLaisser(true, 'Tout laisser à cet étage');
 	document.getElementById('end-close').style.display = '';
 	document.getElementById('end-overlay').classList.add('visible');
 }
@@ -5304,38 +5326,122 @@ function showEndOverlay(status, xp) {
 		buildLootList(dispo);
 		recomputeCharge();
 		btn.textContent = 'Récupérer et continuer';
-		_afficherToutLaisser(true, 'Tout laisser au sol');
 	} else {
 		section.style.display = 'none';
 		btn.textContent = 'Retour à la carte';
-		_afficherToutLaisser(false);
 	}
 	document.getElementById('end-overlay').classList.add('visible');
 }
 
-// Bouton « 🫳 Tout laisser au sol / à cet étage » : visible avec la section butin seulement.
-function _afficherToutLaisser(visible, libelle) {
-	const b = document.getElementById('end-btn-sol');
-	if (!b) return;
-	b.style.display = visible ? '' : 'none';
-	b.disabled = false;
-	if (libelle) b.textContent = `🫳 ${libelle}`;
+// « Tout vers une destination » — ce qui TIENT, dans l'ordre des lignes ; le reste au sol.
+// Tout le butin quittant ses attributions précédentes, seule compte la charge de DÉPART
+// (`base`) du destinataire. `inconnu` (marée basse d'un contenant) : tout passe, le serveur
+// tranche — même parti pris que le grisé des lignes. Renvoie un booléen par ligne.
+function planTout(poids, base, max, inconnu) {
+	let cumul = 0;
+	return poids.map(p => {
+		if (inconnu || (base || 0) + cumul + p <= (max || 0) + 1e-6) { cumul += p; return true; }
+		return false;
+	});
 }
 
-// Attribue TOUTES les lignes à personne puis envoie la répartition comme « Récupérer » :
-// le serveur verse au sol (ou laisse à l'étage) ce que personne n'emporte — aucun chemin neuf.
-async function toutLaisserAuSol() {
-	lootRows().forEach(row => {
-		row.dataset.benef = '';
-		row.dataset.ctn = '';
-		row.dataset.ctnItem = '';
+// Plan d'une destination (clé `lootCle`) : pour chaque ligne, la clé qu'elle recevrait ('' = sol).
+function lootPlanTout(cle) {
+	const rows = lootRows();
+	if (!cle) return rows.map(() => '');
+	const g = lootJauge(cle);
+	return planTout(rows.map(r => parseFloat(r.dataset.poids) || 0), g.base, g.max, g.inconnu)
+		.map(ok => ok ? cle : '');
+}
+
+// Barre « ⇈ Tout le butin vers… » : une destination par membre, contenant, puis le sol —
+// les MÊMES pastilles que les lignes, en grand ; le nom est dans l'infobulle (`title`).
+function buildLootTout(membres, ctns) {
+	const cont = document.getElementById('loot-tout');
+	if (!cont) return;
+	const rows = lootRows();
+	const total = rows.reduce((s, r) => s + (parseFloat(r.dataset.poids) || 0), 0);
+	const etage = lootEtagePassage !== null;
+	const dest = (benef, ctn, ctnItem, pastille, titre) => {
+		const cle = lootCle(benef, ctn);
+		const n = lootPlanTout(cle).filter(Boolean).length;
+		const partiel = cle && n < rows.length;
+		const badge = partiel && n > 0 ? `<span class="ltd-badge">${n}/${rows.length}</span>` : '';
+		const t = partiel
+			? (n ? `${titre} — ${n} objet(s) sur ${rows.length} ; le reste ${etage ? 'à cet étage' : 'au sol'}`
+				 : `${titre} — rien ne tient`)
+			: titre;
+		return `<button type="button" class="loot-tout-dest${cle && !n ? ' disabled' : ''}" data-benef="${benef}"
+			data-ctn="${ctn}" data-ctn-item="${_lootEsc(ctnItem)}" title="${_lootEsc(t)}">
+			<span class="ltd-pastille">${pastille}${badge}</span></button>`;
+	};
+	const portrait = j => portraitStyle(j.id)
+		? `<span class="loot-benef-btn" data-jid="${j.id}"><span class="lb-portrait"></span></span>`
+		: `<span class="loot-benef-btn"><span class="lb-portrait">${_lootEsc((j.nom || '?').charAt(0).toUpperCase())}</span></span>`;
+	cont.innerHTML = `<div class="loot-tout-titre">⇈ Tout le butin vers… <span class="ltt-kg">(${total.toFixed(1)} kg)</span></div>
+		<div class="loot-tout-btns">
+			${membres.map(j => dest(j.character_id, '', '', portrait(j), `Tout à ${j.nom || '?'}`)).join('')}
+			${ctns.map(c => dest(c.character_id, String(c.index), c.item_id || '',
+				`<span class="loot-benef-btn loot-benef-ctn">${_lootEsc(c.icon || '👜')}</span>`,
+				`Tout dans ${c.nom || 'le contenant'} (porté par ${c.porteur_nom || '?'})`)).join('')}
+			${dest('', '', '', '<span class="loot-benef-btn loot-benef-none">🫳</span>',
+				etage ? 'Tout laisser à cet étage' : 'Tout laisser au sol')}
+		</div>
+		<div class="loot-tout-note" id="loot-tout-note"></div>`;
+	cont.querySelectorAll('.loot-benef-btn[data-jid]').forEach(el => {
+		const st = portraitStyle(el.dataset.jid);
+		const p = el.querySelector('.lb-portrait');
+		if (st && p) applyPortraitTo(p, st);
+	});
+	cont.querySelectorAll('.loot-tout-dest').forEach(btn => {
+		const cle = lootCle(btn.dataset.benef, btn.dataset.ctn);
+		btn.addEventListener('mouseenter', () => _apercuTout(lootPlanTout(cle)));
+		btn.addEventListener('mouseleave', () => _apercuTout(null));
+		btn.addEventListener('click', () => {
+			if (btn.classList.contains('disabled')) return;
+			appliquerTout(btn.dataset.benef, btn.dataset.ctn, btn.dataset.ctnItem || '');
+		});
+	});
+}
+
+// Aperçu : sur chaque ligne, pointillés sur la pastille que le plan choisirait (null = efface).
+function _apercuTout(plan) {
+	lootRows().forEach((row, i) => {
+		row.querySelectorAll('.loot-benef-btn').forEach(b => {
+			b.classList.toggle('apercu-tout', !!plan && lootCle(b.dataset.benef, b.dataset.ctn) === plan[i]);
+		});
+	});
+}
+
+// Remplit les lignes selon le plan — RIEN n'est envoyé : on valide par « Récupérer ».
+function appliquerTout(benef, ctn, ctnItem) {
+	const plan = lootPlanTout(lootCle(benef, ctn));
+	lootRows().forEach((row, i) => {
+		const ok = !!plan[i];
+		row.dataset.benef = ok ? benef : '';
+		row.dataset.ctn = ok ? ctn : '';
+		row.dataset.ctnItem = ok ? ctnItem : '';
+		row.classList.remove('cascade');
+		void row.offsetWidth;                       // relance l'animation à chaque clic
+		row.style.animationDelay = `${i * 45}ms`;
+		row.classList.add('cascade');
 	});
 	recomputeCharge();
-	const b = document.getElementById('end-btn-sol');
-	if (b) b.disabled = true;
-	await leaveCombat();
-	// Échec (réseau, conflit, passage refusé) : on reste sur l'overlay, le bouton se rouvre.
-	if (b) b.disabled = false;
+	const reste = plan.filter(k => !k).length;
+	const note = document.getElementById('loot-tout-note');
+	if (note) note.textContent = benef && reste
+		? `${reste} objet(s) ne tiennent pas : ${lootEtagePassage !== null ? 'laissés à cet étage' : 'laissés au sol'}.`
+		: '';
+}
+
+// Destination de la barre surlignée quand la répartition courante est EXACTEMENT son plan.
+function majLootTout() {
+	const rows = lootRows();
+	const cur = rows.map(r => lootCle(r.dataset.benef, r.dataset.ctn));
+	document.querySelectorAll('#loot-tout .loot-tout-dest').forEach(btn => {
+		const plan = lootPlanTout(lootCle(btn.dataset.benef, btn.dataset.ctn));
+		btn.classList.toggle('selected', rows.length > 0 && plan.every((k, i) => k === cur[i]));
+	});
 }
 
 // Membres du combat = bénéficiaires possibles du butin (principal en tête). Un compagnon
@@ -5411,10 +5517,13 @@ function buildLootList(dispo) {
 				row.dataset.benef = btn.dataset.benef;
 				row.dataset.ctn = btn.dataset.ctn || '';
 				row.dataset.ctnItem = btn.dataset.ctnItem || '';
+				const note = document.getElementById('loot-tout-note');
+				if (note) note.textContent = '';
 				recomputeCharge();
 			});
 		});
 	});
+	buildLootTout(membres, ctns);
 	recomputeCharge();
 }
 
@@ -5458,6 +5567,7 @@ function recomputeCharge() {
 		});
 	});
 	renderLootCharges(par);
+	majLootTout();
 }
 
 function renderLootCharges(par) {
