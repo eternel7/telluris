@@ -1021,3 +1021,12 @@ décisions.**
 | Chartres | **Chapitre des maîtres**, terrain neutre. |
 | Atlantis | **Dix rois au temple** de Poséidon (Critias). |
 | Aksoum | **Reine et conseil**, titre transmis par les femmes. |
+
+---
+
+## 6. Cités à décrire et fiches politiques — arbitrage de l'Auteur (04-05/12/2026, dix questionnaires)
+
+- **Régimes des cités à décrire**, tous retenus tels que proposés : Novgorod (vetché et prince invité), Teotihuacan (gouvernement collectif), Tokyo (shogun au nom de l'empereur), Sydney (conseil des anciens), Bucarest (prince élu par les boyards), Riga (conseil marchand hanséate), Athènes (assemblée et conseil), Muziris (roi et guildes marchandes), Lyon (consulat marchand), Caffa (consul de Gênes), Londres (lord-maire et guildes).
+- **Méthode des fiches** : Claude propose, l'Auteur valide par lots de quatre cités.
+- **Fiches retenues sans correction**, sept lots : Lutècia, Auxerre, Rhemi, Chartres · Orléans, Rome, Venise, Gênes · Bruges, Aix-la-Chapelle, Reykjavik, Akureyri · Camelot, Constantinople, Cordoue, Alexandrie · Abou Simbel, Jérusalem, Tyr, Carthage · Petra, Babylone, Aksoum, Atlantis · Mu. Une retouche de forme pour Gênes (la Guilde « acteur parmi d'autres » et non « compagnie », pour rester dans la règle de la Guilde unique).
+- **Cités à décrire** : leur fiche s'écrira avec leur séance.

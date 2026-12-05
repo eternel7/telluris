@@ -313,7 +313,7 @@ Les joueurs prennent des responsabilités dans ces institutions et négocient av
 
 ## 13. Fiche politique d'une Cité-État
 
-Pour chaque cité, à remplir dans sa séance : mode de gouvernement ; source de légitimité ; institutions représentées ; groupes exclus ou sous-représentés (jamais une Lignée) ; intérêts économiques ; poids de la Guilde ; statut des Templiers, Paladins et Architectes ; dépendances aux portails et aux routes ; conflits politiques ; succession ou remplacement des dirigeants.
+Pour chaque cité (fiches ci-dessous ; une cité nouvelle reçoit la sienne avec sa séance) : mode de gouvernement ; source de légitimité ; institutions représentées ; groupes exclus ou sous-représentés (jamais une Lignée) ; intérêts économiques ; poids de la Guilde ; statut des Templiers, Paladins et Architectes ; dépendances aux portails et aux routes ; conflits politiques ; succession ou remplacement des dirigeants.
 
 ### Fiches politiques des cités
 
@@ -559,6 +559,16 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Conflit** : rester fermée, comme depuis le dirigeant sacrifié, ou s'ouvrir un peu face aux attaques marines qui empirent.
 - **Succession** : chaque lignée des anneaux donne son roi ; le temple le confirme.
 
+#### Mu
+
+- **Légitimité** : les Sept Sages et les Tables de Pierre ; le Ra-Mu arbitre les assemblées.
+- **Exclus** : l'étranger, accueilli selon son interlocuteur (méfiance, rejet ou curiosité), n'y siège jamais.
+- **Guilde** : aucune Guilde à Mu ; les Architectes de Lutècia y parachèvent leur formation.
+- **Ordres** : ses propres « Paladins » et « Templiers », ordres de Mu sans lien avec ceux du monde.
+- **Dépendances** : le dôme doré ; le corail de mana abyssal ; Échidna, qui garde la cité contre les monstres des fonds.
+- **Conflit** : que faire des étrangers venus par Notre-Dame — les accueillir pour leur savoir, ou garder le secret de Mu.
+- **Succession** : les sièges des Sept Sages se transmettent par titre ; le Ra-Mu est choisi par les assemblées.
+
 ### Une ascension à Lutècia
 
 1. **Héros local** : missions, habitants sauvés, réputation à la Guilde ; un officier Templier s'intéresse à lui.
@@ -582,6 +592,7 @@ Arbitrées le 01/12/2026 par quatre questionnaires, et le 04/12/2026 par quatre 
 | **Soulèvements** (04/12) | Aucune guerre ne déplace d'armée, mais des **soulèvements et des révolutions** peuvent éclater **à l'intérieur des remparts**. Ce sont des événements du monde (horloge politique) : une révolution peut renverser un dirigeant PNJ ; le joueur peut l'aider, la freiner ou arbitrer, jamais en sortir dirigeant. |
 | **La Guilde dans sa cité** (04/12) | **Une seule Guilde reconnue par cité** ; le **maître de Guilde dirige les aventuriers, pas la ville** ; il se désigne selon la règle de sa cité. Les Guildes partagent une **tradition commune** sans autorité centrale ; le Cercle des Guildes réunit des maîtres de plusieurs cités pour la garder. La guilde du joueur ne vaut que dans son implantation. |
 | **Gouvernance** (04/12) | **Chaque cité a son régime**. Les **neuf personnalités** sont des archétypes, pas un conseil obligatoire. Les Paladins ont un **commandeur** par cité ; un **chapitre général** des commandeurs élit un grand maître itinérant. Le **régime de chaque cité décrite** est fixé (tableau du § 2.2). |
+| **Fiches politiques** (04-05/12) | Les fiches des 25 cités décrites sont **retenues** telles que rédigées au § 13. |
 | **Relation et reconnaissance** (04/12) | Six opinions en moteur, une **étape** affichée (inconnu → connu → interlocuteur → allié ou rival). Sept milieux, dont les **institutions des portails** et le **milieu clandestin**, qui ouvre les services de la pègre. |
 | **Diplomatie** (04/12) | Une entente entre cités est une décision collective, votée par chaque cité selon son régime. |
 | **Trames réservées** (04/12) | Le *savoir des trois frères* ne livre que des fragments ; l'*expérience interdite* (portail vers un lieu inconnu de Telluris) attend une trame de l'Auteur. |
@@ -605,7 +616,7 @@ En temps réel (le jeu n'a qu'une horloge). Le jeu en cours fera foi une fois le
 ### Reste ouvert
 
 - ?{Le régime des cités qui n'ont encore ni séance ni régime, à fixer dans leur séance avec la fiche du § 13.}?
-- ?{La fiche politique complète (§ 13) de chaque cité décrite : seuls le régime et ses institutions sont fixés.}?
+- ?{La fiche politique des onze cités encore à décrire (Londres, Lyon, Riga, Novgorod, Bucarest, Athènes, Caffa, Muziris, Tokyo, Teotihuacan, Sydney), à écrire avec leur séance.}?
 
 ---
 
