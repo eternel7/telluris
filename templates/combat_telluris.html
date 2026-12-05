@@ -1527,7 +1527,7 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 }
 .end-btn:hover { background: #aa1122; }
 /* « ⇈ Tout le butin vers… » : raccourci de RÉPARTITION, encadré en pointillés sous la liste —
-   mêmes pastilles que les lignes, en plus grand et nommées. Un clic REMPLIT les lignes (rien
+   mêmes pastilles que les lignes, en plus grand (le nom est dans l'infobulle). Un clic REMPLIT les lignes (rien
    n'est envoyé : on valide par « Récupérer ») ; le survol montre l'aperçu sur chaque ligne. */
 .loot-tout {
 	border: 1px dashed rgba(201,162,74,0.5); border-radius: 8px;
@@ -1537,16 +1537,11 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 .loot-tout-titre .ltt-kg { color: #9a8a66; }
 .loot-tout-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
 .loot-tout-dest {
-	display: flex; flex-direction: column; align-items: center; gap: 3px;
-	width: 58px; background: none; border: none; padding: 0; cursor: pointer; font: inherit;
+	display: flex; align-items: center; justify-content: center;
+	background: none; border: none; padding: 0; cursor: pointer; font: inherit;
 }
 .loot-tout-dest .loot-benef-btn { width: 36px; height: 36px; pointer-events: none; }
 .loot-tout-dest .loot-benef-btn.loot-benef-ctn, .loot-tout-dest .loot-benef-none { font-size: 18px; }
-.loot-tout-dest .ltd-nom {
-	font-size: 10px; color: #9a8a66; max-width: 100%;
-	white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.loot-tout-dest:hover .ltd-nom, .loot-tout-dest.selected .ltd-nom { color: var(--gold2); }
 .loot-tout-dest:hover .loot-benef-btn { border-color: rgba(205,163,73,0.7); }
 .loot-tout-dest.selected .loot-benef-btn { border-color: #cda349; box-shadow: 0 0 6px rgba(205,163,73,0.55); }
 .loot-tout-dest.disabled { opacity: 0.28; cursor: not-allowed; }
@@ -5360,14 +5355,14 @@ function lootPlanTout(cle) {
 }
 
 // Barre « ⇈ Tout le butin vers… » : une destination par membre, contenant, puis le sol —
-// les MÊMES pastilles que les lignes, en grand et nommées.
+// les MÊMES pastilles que les lignes, en grand ; le nom est dans l'infobulle (`title`).
 function buildLootTout(membres, ctns) {
 	const cont = document.getElementById('loot-tout');
 	if (!cont) return;
 	const rows = lootRows();
 	const total = rows.reduce((s, r) => s + (parseFloat(r.dataset.poids) || 0), 0);
 	const etage = lootEtagePassage !== null;
-	const dest = (benef, ctn, ctnItem, pastille, nom, titre) => {
+	const dest = (benef, ctn, ctnItem, pastille, titre) => {
 		const cle = lootCle(benef, ctn);
 		const n = lootPlanTout(cle).filter(Boolean).length;
 		const partiel = cle && n < rows.length;
@@ -5378,20 +5373,19 @@ function buildLootTout(membres, ctns) {
 			: titre;
 		return `<button type="button" class="loot-tout-dest${cle && !n ? ' disabled' : ''}" data-benef="${benef}"
 			data-ctn="${ctn}" data-ctn-item="${_lootEsc(ctnItem)}" title="${_lootEsc(t)}">
-			<span class="ltd-pastille">${pastille}${badge}</span>
-			<span class="ltd-nom">${_lootEsc(nom)}</span></button>`;
+			<span class="ltd-pastille">${pastille}${badge}</span></button>`;
 	};
 	const portrait = j => portraitStyle(j.id)
 		? `<span class="loot-benef-btn" data-jid="${j.id}"><span class="lb-portrait"></span></span>`
 		: `<span class="loot-benef-btn"><span class="lb-portrait">${_lootEsc((j.nom || '?').charAt(0).toUpperCase())}</span></span>`;
 	cont.innerHTML = `<div class="loot-tout-titre">⇈ Tout le butin vers… <span class="ltt-kg">(${total.toFixed(1)} kg)</span></div>
 		<div class="loot-tout-btns">
-			${membres.map(j => dest(j.character_id, '', '', portrait(j), j.nom || '?', `Tout à ${j.nom || '?'}`)).join('')}
+			${membres.map(j => dest(j.character_id, '', '', portrait(j), `Tout à ${j.nom || '?'}`)).join('')}
 			${ctns.map(c => dest(c.character_id, String(c.index), c.item_id || '',
 				`<span class="loot-benef-btn loot-benef-ctn">${_lootEsc(c.icon || '👜')}</span>`,
-				c.nom || 'Contenant', `Tout dans ${c.nom || 'le contenant'} (porté par ${c.porteur_nom || '?'})`)).join('')}
+				`Tout dans ${c.nom || 'le contenant'} (porté par ${c.porteur_nom || '?'})`)).join('')}
 			${dest('', '', '', '<span class="loot-benef-btn loot-benef-none">🫳</span>',
-				etage ? "À l'étage" : 'Au sol', etage ? 'Tout laisser à cet étage' : 'Tout laisser au sol')}
+				etage ? 'Tout laisser à cet étage' : 'Tout laisser au sol')}
 		</div>
 		<div class="loot-tout-note" id="loot-tout-note"></div>`;
 	cont.querySelectorAll('.loot-benef-btn[data-jid]').forEach(el => {
