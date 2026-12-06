@@ -733,10 +733,9 @@ def auditer(docs: list, meta: dict, ville: str | None = None) -> None:
 		"""Le lieu par lequel cette recette peut être cuite, ou None si aucun ne le peut.
 		⚠️ Lit `lieux` À L'APPEL : restreint à la ville quand `--ville` est donné."""
 		cat = r.get("lieu_categorie")
-		portee = r.get("lieu_portee")
 		candidats = [L for L in sorted(lieux, key=lambda d: d.get("_id") or "")
 					 if cat in marche.categories_incluses(L.get("categorie") or "")
-					 and (not portee or portee in marche.portees_lieu(L))]
+					 and marche.portee_recette_ok(r, L)]
 		return candidats[0] if candidats else None
 
 	# ── Périmètre d'une VILLE (`--ville`, outil de /admin/lieux) ────────────────────────
@@ -823,7 +822,7 @@ def auditer(docs: list, meta: dict, ville: str | None = None) -> None:
 			blocages.setdefault(MOTIF_DEPECAGE, []).append(r)
 		elif lieu_id is None:
 			motif = (f"aucun lieu de catégorie « {cat} »" if not r.get("lieu_portee")
-					 else f"aucun atelier « {cat} » sous la portée {r['lieu_portee']}")
+					 else f"aucun atelier « {cat} » sous la portée {', '.join(marche.portees_recette(r))}")
 			blocages.setdefault(motif, []).append(r)
 		elif produit not in items_par_id:
 			blocages.setdefault("produit sans doc item (ligne invisible en rayon)", []).append(r)

@@ -1,0 +1,6945 @@
+[
+	{
+		"_id": "item:Aikuchi",
+		"type": "item",
+		"nom": "Aikuchi",
+		"icon": "🔪",
+		"rarete": "commun",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 0.25,
+		"tags": [
+			"cac",
+			"tranchant",
+			"legere"
+		],
+		"portee": 1,
+		"description": "Poignard sans garde, la fusée affleurant le fourreau. Il se porte au plus près du corps et ne se voit qu'une fois tiré.",
+		"bonus_degats": 1,
+		"bonus_degats_dice": 4,
+		"bonus_cc": 6,
+		"bonus_initiative": 3,
+		"bonus": {
+			"Ag": 2
+		}
+	},
+	{
+		"_id": "recette:armurerie_aikuchi",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		],
+		"objet_final": "Aikuchi",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Bidenhander",
+		"type": "item",
+		"nom": "Bidenhänder",
+		"icon": "🗡️",
+		"rarete": "rare",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 4.8,
+		"tags": [
+			"cac",
+			"tranchant",
+			"lourde"
+		],
+		"portee": 1,
+		"description": "Le plus grand des espadons : lame flamboyante au talon, crochets larges comme une main, fusée longue d'un avant-bras. Ceux qui la portent marchent en tête et sont payés double ; ceux qui la soulèvent sans l'avoir apprise se blessent avant l'ennemi.",
+		"restriction": {
+			"F": 27
+		},
+		"bonus_degats": 7,
+		"bonus_degats_dice": 12,
+		"bonus_malus_depl": -1,
+		"deux_mains": true
+	},
+	{
+		"_id": "recette:armurerie_bidenhander",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		],
+		"objet_final": "Bidenhander",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 5
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Chisa_katana",
+		"type": "item",
+		"nom": "Chisa katana",
+		"icon": "🌸",
+		"rarete": "peu_commun",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite"
+		],
+		"poids": 0.9,
+		"tags": [
+			"cac",
+			"tranchant"
+		],
+		"portee": 1,
+		"description": "Petit katana pour qui n'a pas la place d'un grand : sous les plafonds bas, dans les couloirs d'une maison, il sort et frappe avant que la longue lame ait quitté le fourreau.",
+		"restriction": {
+			"F": 12,
+			"Ag": 16
+		},
+		"bonus_degats": 2,
+		"bonus_degats_dice": 8,
+		"bonus_cc": 4,
+		"bonus_initiative": 2
+	},
+	{
+		"_id": "recette:armurerie_chisa_katana",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		],
+		"objet_final": "Chisa_katana",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Epee_a_sept_branches",
+		"type": "item",
+		"nom": "Épée à sept branches",
+		"icon": "🌳",
+		"rarete": "rare",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite"
+		],
+		"poids": 1.5,
+		"tags": [
+			"cac",
+			"tranchant"
+		],
+		"portee": 1,
+		"description": "Lame de cérémonie hérissée de six branches alternées autour de la pointe, incrustée d'or. On l'offre entre maisons alliées, et elle se garde au temple ; on ne l'a jamais vue tirée dans un combat.",
+		"restriction": {
+			"Cha": 18
+		},
+		"bonus_degats": 2,
+		"bonus_degats_dice": 6,
+		"bonus": {
+			"Cha": 3
+		}
+	},
+	{
+		"_id": "recette:armurerie_epee_a_sept_branches",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo",
+			"lieu:mandchourie_coree"
+		],
+		"objet_final": "Epee_a_sept_branches",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Epee_d_apparat",
+		"type": "item",
+		"nom": "Épée d'apparat",
+		"icon": "👑",
+		"rarete": "rare",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 5.5,
+		"tags": [
+			"cac",
+			"tranchant",
+			"lourde"
+		],
+		"portee": 1,
+		"description": "Immense épée de cortège, garde dorée et fourreau de velours, portée droite devant un souverain ou un maître de cité. Elle n'a jamais été faite pour le combat ; qui la voit passer se range pourtant.",
+		"restriction": {
+			"F": 22
+		},
+		"bonus_degats": 3,
+		"bonus_degats_dice": 8,
+		"bonus_malus_depl": -1,
+		"bonus": {
+			"Cha": 4
+		},
+		"deux_mains": true
+	},
+	{
+		"_id": "recette:armurerie_epee_d_apparat",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		],
+		"objet_final": "Epee_d_apparat",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 4
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Epee_de_bourreau",
+		"type": "item",
+		"nom": "Épée de bourreau",
+		"icon": "⚖️",
+		"rarete": "peu_commun",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 2.8,
+		"tags": [
+			"cac",
+			"tranchant",
+			"lourde"
+		],
+		"portee": 1,
+		"description": "Lame large et lourde au bout arrondi, sans pointe : elle ne sert qu'à un seul coup, porté juste. Une sentence est gravée sur le plat ; le bourreau la nettoie lui-même et ne la prête à personne.",
+		"restriction": {
+			"F": 20
+		},
+		"bonus_degats": 6,
+		"bonus_degats_dice": 8,
+		"bonus_cd": 3,
+		"bonus_cc": -2,
+		"deux_mains": true
+	},
+	{
+		"_id": "recette:armurerie_epee_de_bourreau",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		],
+		"objet_final": "Epee_de_bourreau",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Flamberge",
+		"type": "item",
+		"nom": "Flamberge",
+		"icon": "🔥",
+		"rarete": "rare",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 3.0,
+		"tags": [
+			"cac",
+			"tranchant",
+			"lourde"
+		],
+		"portee": 1,
+		"description": "Épée à deux mains dont la lame ondule comme une flamme. Les ondulations font vibrer le fer adverse à la parade, et les plaies qu'elle ouvre se referment mal.",
+		"restriction": {
+			"F": 20,
+			"Ag": 13
+		},
+		"bonus_degats": 5,
+		"bonus_degats_dice": 10,
+		"bonus_cd": 2,
+		"bonus_malus_depl": -1,
+		"deux_mains": true
+	},
+	{
+		"_id": "recette:armurerie_flamberge",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		],
+		"objet_final": "Flamberge",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Hamidashi",
+		"type": "item",
+		"nom": "Hamidashi",
+		"icon": "🔪",
+		"rarete": "commun",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 0.25,
+		"tags": [
+			"cac",
+			"tranchant",
+			"legere"
+		],
+		"portee": 1,
+		"description": "Poignard à garde minuscule, qui ne dépasse pas la fusée : rien n'accroche quand on le tire de la manche.",
+		"bonus_degats": 1,
+		"bonus_degats_dice": 4,
+		"bonus_cc": 5,
+		"bonus_initiative": 4,
+		"bonus": {
+			"Ag": 2
+		}
+	},
+	{
+		"_id": "recette:armurerie_hamidashi",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		],
+		"objet_final": "Hamidashi",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Kaiken",
+		"type": "item",
+		"nom": "Kaiken",
+		"icon": "🔪",
+		"rarete": "commun",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 0.15,
+		"tags": [
+			"cac",
+			"tranchant",
+			"legere"
+		],
+		"portee": 1,
+		"description": "Dague de poche gardée dans un pli de vêtement ou dans une manche, pour la défense de celui qu'on croit désarmé.",
+		"bonus_degats": 1,
+		"bonus_degats_dice": 3,
+		"bonus_cc": 5,
+		"bonus_initiative": 4,
+		"bonus": {
+			"Ag": 1
+		}
+	},
+	{
+		"_id": "recette:armurerie_kaiken",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		],
+		"objet_final": "Kaiken",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Kogatana",
+		"type": "item",
+		"nom": "Kogatana",
+		"icon": "🔪",
+		"rarete": "commun",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 0.1,
+		"tags": [
+			"cac",
+			"tranchant",
+			"legere"
+		],
+		"portee": 1,
+		"description": "Petit couteau logé dans le fourreau d'un sabre. Il taille, il tranche une corde, et au besoin il se lance.",
+		"bonus_degats_dice": 3,
+		"bonus_cc": 3,
+		"bonus_initiative": 2
+	},
+	{
+		"_id": "recette:armurerie_kogatana",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		],
+		"objet_final": "Kogatana",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Montante",
+		"type": "item",
+		"nom": "Montante",
+		"icon": "🗡️",
+		"rarete": "peu_commun",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 3.2,
+		"tags": [
+			"cac",
+			"tranchant",
+			"lourde"
+		],
+		"portee": 1,
+		"description": "Longue épée des maîtres d'armes du sud de la péninsule, maniée en grands moulinets qui tiennent à distance toute une ruelle. On l'enseigne aux gardes qui escortent les cortèges, pour ouvrir la foule plutôt que la frapper.",
+		"restriction": {
+			"F": 20,
+			"Ag": 15
+		},
+		"bonus_degats": 4,
+		"bonus_degats_dice": 10,
+		"bonus_initiative": 1,
+		"bonus_cc": 1,
+		"deux_mains": true
+	},
+	{
+		"_id": "recette:armurerie_montante",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		],
+		"objet_final": "Montante",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Nagamaki",
+		"type": "item",
+		"nom": "Nagamaki",
+		"icon": "🎌",
+		"rarete": "peu_commun",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 2.2,
+		"tags": [
+			"cac",
+			"tranchant"
+		],
+		"portee": 1,
+		"description": "Sabre à la fusée aussi longue que la lame, tenue à deux mains écartées : un levier qui donne au coup la force d'une arme d'hast sans en avoir l'encombrement.",
+		"restriction": {
+			"F": 16,
+			"Ag": 16
+		},
+		"bonus_degats": 4,
+		"bonus_degats_dice": 8,
+		"bonus_cc": 2,
+		"deux_mains": true
+	},
+	{
+		"_id": "recette:armurerie_nagamaki",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		],
+		"objet_final": "Nagamaki",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Tachi",
+		"type": "item",
+		"nom": "Tachi",
+		"icon": "🏇",
+		"rarete": "peu_commun",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite"
+		],
+		"poids": 1.3,
+		"tags": [
+			"cac",
+			"tranchant"
+		],
+		"portee": 1,
+		"description": "Ancêtre du katana, plus long et plus courbe, porté tranchant vers le bas et pendu à la ceinture : on le tire d'un seul geste du haut d'une selle.",
+		"restriction": {
+			"F": 15,
+			"Ag": 16
+		},
+		"bonus_degats": 3,
+		"bonus_degats_dice": 8,
+		"bonus_cc": 3,
+		"bonus_initiative": 1
+	},
+	{
+		"_id": "recette:armurerie_tachi",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		],
+		"objet_final": "Tachi",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Tanto",
+		"type": "item",
+		"nom": "Tantō",
+		"icon": "🔪",
+		"rarete": "commun",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 0.3,
+		"tags": [
+			"cac",
+			"tranchant",
+			"legere"
+		],
+		"portee": 1,
+		"description": "Couteau droit à un tranchant, glissé dans la ceinture : il sert à tout, du repas au dernier recours.",
+		"bonus_degats": 1,
+		"bonus_degats_dice": 4,
+		"bonus_cc": 6,
+		"bonus_initiative": 3,
+		"bonus": {
+			"Ag": 2
+		}
+	},
+	{
+		"_id": "recette:armurerie_tanto",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		],
+		"objet_final": "Tanto",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Yoroi_doshi",
+		"type": "item",
+		"nom": "Yoroi-dōshi",
+		"icon": "🗡️",
+		"rarete": "peu_commun",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 0.4,
+		"tags": [
+			"cac",
+			"tranchant",
+			"legere"
+		],
+		"portee": 1,
+		"description": "« Perce-armure » : lame épaisse à la pointe renforcée, glissée entre deux plaques au corps à corps. Porté à droite, pour se tirer de la main gauche quand l'autre est prise.",
+		"restriction": {
+			"F": 12
+		},
+		"bonus_degats": 2,
+		"bonus_degats_dice": 4,
+		"bonus_cc": 4,
+		"bonus_cd": 2
+	},
+	{
+		"_id": "recette:armurerie_yoroi_doshi",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		],
+		"objet_final": "Yoroi_doshi",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Zhanmadao",
+		"type": "item",
+		"nom": "Zhanmadao",
+		"icon": "🐎",
+		"rarete": "peu_commun",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 3.2,
+		"tags": [
+			"cac",
+			"tranchant",
+			"lourde"
+		],
+		"portee": 1,
+		"description": "« Sabre qui fauche les chevaux » : lame longue et large, fusée aussi longue que la lame. Les fantassins des empires de l'Est l'opposent aux charges, en rang, le tranchant à hauteur des jarrets.",
+		"restriction": {
+			"F": 22
+		},
+		"bonus_degats": 5,
+		"bonus_degats_dice": 10,
+		"bonus_cc": 1,
+		"bonus_malus_depl": -1,
+		"deux_mains": true
+	},
+	{
+		"_id": "recette:armurerie_zhanmadao",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:chine_du_nord",
+			"lieu:chine_du_sud",
+			"lieu:pekin"
+		],
+		"objet_final": "Zhanmadao",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "item:Zweihander",
+		"type": "item",
+		"nom": "Zweihänder",
+		"icon": "🗡️",
+		"rarete": "peu_commun",
+		"categorie": "arme",
+		"sous_categorie": "",
+		"slots": [
+			"main_droite",
+			"main_gauche"
+		],
+		"poids": 4.0,
+		"tags": [
+			"cac",
+			"tranchant",
+			"lourde"
+		],
+		"portee": 1,
+		"description": "Grande épée des lansquenets, plus haute qu'un homme : un talon de lame gainé de cuir pour la reprendre à pleine main, deux crochets de parade au-dessus de la garde. Elle ouvre une brèche dans un mur de piques.",
+		"restriction": {
+			"F": 24
+		},
+		"bonus_degats": 6,
+		"bonus_degats_dice": 10,
+		"bonus_malus_depl": -1,
+		"deux_mains": true
+	},
+	{
+		"_id": "recette:armurerie_zweihander",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		],
+		"objet_final": "Zweihander",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 4
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		]
+	},
+	{
+		"_id": "recette:arme_angon",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Angon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_arbalete",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Arbalete",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_arbalete_de_poing",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Arbalete_de_poing",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_arbalete_legere",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Arbalete_legere",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_arbalete_lourde",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Arbalete_lourde",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_atelier_d_empennage_arc_du_grand_atelier",
+		"type": "recette",
+		"lieu_categorie": "grand_atelier_d_empennage",
+		"objet_final": "Arc_du_grand_atelier",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:Arc_long",
+				"quantite": 1
+			},
+			{
+				"item": "item:cordes_d_arc",
+				"quantite": 1
+			},
+			{
+				"item": "item:parure",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_arc_long",
+		"type": "recette",
+		"lieu_categorie": "fletcher",
+		"objet_final": "Arc_long",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cordes_d_arc",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_arc_long_empenneur",
+		"type": "recette",
+		"lieu_categorie": "atelier_de_l_empenneur",
+		"objet_final": "Arc_long",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cordes_d_arc",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_armure_a_bandes",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Armure_a_bandes",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 4
+			},
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_armure_annelee",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Armure_annelee",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "peaux",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_armure_cuir_runee",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Armure_cuir_runee",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "peaux",
+				"quantite": 4
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_armure_de_bataille",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Armure_de_bataille",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 5
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_armure_de_plates",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Armure_de_plates",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 4
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_armure_de_plates_en_bronze",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Armure_de_plates_en_bronze",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "bronze",
+				"quantite": 5
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_armure_plates_surcoat",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Armure_plates_surcoat",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 4
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_atlatl",
+		"type": "recette",
+		"lieu_categorie": "fletcher",
+		"objet_final": "Atlatl",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:anahuac",
+			"lieu:pays_maya",
+			"lieu:teotihuacan"
+		]
+	},
+	{
+		"_id": "recette:add2e_attrape_coquin",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Attrape_coquin",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_bardiche",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Bardiche",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_bassinet",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Bassinet",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_baudrier_de_l_arsenal",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Baudrier_de_l_arsenal",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:harnais",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_bec_de_corbin",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Bec_de_corbin",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:bouclier_bocle",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Bocle",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_boomerang_de_chasse",
+		"type": "recette",
+		"lieu_categorie": "fletcher",
+		"objet_final": "Boomerang_de_chasse",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "branche",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:australie"
+		]
+	},
+	{
+		"_id": "recette:arme_boomerang_de_chasse_empenneur",
+		"type": "recette",
+		"lieu_categorie": "atelier_de_l_empenneur",
+		"objet_final": "Boomerang_de_chasse",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "branche",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:australie"
+		]
+	},
+	{
+		"_id": "recette:armure_bottes_de_fer",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Bottes_de_fer",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_bottes_de_plates",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Bottes_de_plates",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:bouclier_cerf_volant",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Bouclier_cerf_volant",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "hampe",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:bouclier_chauffe",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Bouclier_chauffe",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armurerie_bouclier_de_croupon",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Bouclier_de_croupon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:Croupon_epais",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:bouclier_normand",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Bouclier_normand",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "hampe",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_bouclier_ordre",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Bouclier_ordre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_bouclier_sacre",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Bouclier_sacre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_brigandine",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Brigandine",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "peaux",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_buzdygan",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Buzdygan",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_cabillot",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Cabillot",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_calotte_cuir_rune",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Calotte_cuir_rune",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:epauliere_camail_de_mailles",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Camail_de_mailles",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_casque_cornu",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Casque_cornu",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:minotaure_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_casse_tete_polynesien",
+		"type": "recette",
+		"lieu_categorie": "tabletterie",
+		"objet_final": "Casse_tete_polynesien",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "petit_rondin",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"item": "item:Seve_de_chene",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:oceanie",
+			"lieu:aotearoa",
+			"lieu:nouvelle_guinee_melanesie"
+		]
+	},
+	{
+		"_id": "recette:arme_cestus",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Cestus",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "cuir",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "plomb",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_cestus_de_jet",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Cestus_de_jet",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_chakram",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Chakram",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:deccan_lanka",
+			"lieu:gange_himalaya",
+			"lieu:indus_cachemire"
+		]
+	},
+	{
+		"_id": "recette:add2e_chat_a_neuf_queues",
+		"type": "recette",
+		"lieu_categorie": "maroquinerie",
+		"objet_final": "Chat_a_neuf_queues",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "peaux",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "plomb",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_claymore",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Claymore",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_clibanion",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Clibanion",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:anatolie",
+			"lieu:balkans"
+		]
+	},
+	{
+		"_id": "recette:add2e_corseque",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Corseque",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_cotte_de_mailles",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Cotte_de_mailles",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 4
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_cotte_mailles_benie",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Cotte_mailles_benie",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 4
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_couteau_de_jet_africain",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Couteau_de_jet_africain",
+		"quantite_produite": 2,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:afrique",
+			"lieu:senegambie",
+			"lieu:cote_de_guinee",
+			"lieu:lac_tchad",
+			"lieu:bassin_du_congo",
+			"lieu:angola",
+			"lieu:zambeze",
+			"lieu:grands_lacs",
+			"lieu:nubie",
+			"lieu:abyssinie"
+		]
+	},
+	{
+		"_id": "recette:add2e_coutelas",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Coutelas",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_da_dao",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Da_dao",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:chine_du_nord",
+			"lieu:chine_du_sud",
+			"lieu:pekin"
+		]
+	},
+	{
+		"_id": "recette:arme_dague_de_parade",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Dague_de_parade",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_dague_de_scene",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Dague_de_scene",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "bronze",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_daikyu",
+		"type": "recette",
+		"lieu_categorie": "fletcher",
+		"objet_final": "Daikyu",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cordes_d_arc",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:add2e_daikyu_atelier_de_l_empenneur",
+		"type": "recette",
+		"lieu_categorie": "atelier_de_l_empenneur",
+		"objet_final": "Daikyu",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cordes_d_arc",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:add2e_doloire",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Doloire",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_drusus",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Drusus",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:bouclier_ecu",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Ecu",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:bouclier_ecu_de_joute",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Ecu_de_joute",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "hampe",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:epauliere_epaulieres_acier_gravees",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epaulieres_acier_gravees",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:epauliere_epaulieres_benies",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epaulieres_benies",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:epauliere_epaulieres_de_bronze",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epaulieres_de_bronze",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "bronze",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:epauliere_epaulieres_de_fer",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epaulieres_de_fer",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:epauliere_epaulieres_de_plates",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epaulieres_de_plates",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_epee_a_deux_mains",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epee_a_deux_mains",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_epee_argent",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epee_argent",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "argent",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_epee_batarde",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epee_batarde",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_epee_courte",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epee_courte",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_epee_courte_rune",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epee_courte_rune",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_epee_large",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epee_large",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_epee_longue",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epee_longue",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_epee_longue_ordre",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epee_longue_ordre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_epee_une_main_benie",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Epee_une_main_benie",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_esponton",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Esponton",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_estoc",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Estoc",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_falarique",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Falarique",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "poix",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_fauchard_crochet",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Fauchard_crochet",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_faucharde",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Faucharde",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_fauchon",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Fauchon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_fleau_arme",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Fleau_arme",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_fleau_asiatique",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Fleau_asiatique",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo",
+			"lieu:chine_du_nord",
+			"lieu:chine_du_sud",
+			"lieu:pekin"
+		]
+	},
+	{
+		"_id": "recette:arme_fleau_monte",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Fleau_monte",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_fourche_de_guerre",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Fourche_de_guerre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_fourche_fauchard",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Fourche_fauchard",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_francisque",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Francisque",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_gantelets_acier",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Gantelets_acier",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_gantelets_de_plates",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Gantelets_de_plates",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_gants_runiques",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Gants_runiques",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_gladius",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Gladius",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_glaive",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Glaive",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_glaive_guisarme",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Glaive_guisarme",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_grand_heaume",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Grand_heaume",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_guisarme",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Guisarme",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_guisarme_vouge",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Guisarme_vouge",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_hache_a_deux_mains",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Hache_a_deux_mains",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_hache_apparat_amerindienne",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Hache_apparat_amerindienne",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "bronze",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "plumes",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:amerique_du_nord",
+			"lieu:grandes_plaines",
+			"lieu:grands_lacs_americains",
+			"lieu:appalaches_floride",
+			"lieu:cote_nord_ouest",
+			"lieu:baie_d_hudson_labrador",
+			"lieu:californie_grand_bassin"
+		]
+	},
+	{
+		"_id": "recette:arme_hache_de_guerre",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Hache_de_guerre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_hachette_scandinave",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Hachette_scandinave",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_hallebarde",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Hallebarde",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_harnois_complet",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Harnois_complet",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 6
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_harnois_du_grand_arsenal",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Harnois_du_grand_arsenal",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:harnais",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "acier",
+				"quantite": 4
+			},
+			{
+				"item": "item:armure_de_cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_heaume_de_fer",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Heaume_de_fer",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_heaume_de_plates",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Heaume_de_plates",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_heaume_ouvert_grave",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Heaume_ouvert_grave",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_hunga_munga",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Hunga_munga",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:afrique",
+			"lieu:senegambie",
+			"lieu:cote_de_guinee",
+			"lieu:lac_tchad",
+			"lieu:bassin_du_congo",
+			"lieu:angola",
+			"lieu:zambeze",
+			"lieu:grands_lacs",
+			"lieu:nubie",
+			"lieu:abyssinie"
+		]
+	},
+	{
+		"_id": "recette:armure_jambieres_de_plates",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Jambières_de_plates",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_javelot_ethiopien",
+		"type": "recette",
+		"lieu_categorie": "fletcher",
+		"objet_final": "Javelot_ethiopien",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:abyssinie"
+		]
+	},
+	{
+		"_id": "recette:arme_javelot_ethiopien_empenneur",
+		"type": "recette",
+		"lieu_categorie": "atelier_de_l_empenneur",
+		"objet_final": "Javelot_ethiopien",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:abyssinie"
+		]
+	},
+	{
+		"_id": "recette:arme_javelot_polynesien",
+		"type": "recette",
+		"lieu_categorie": "fletcher",
+		"objet_final": "Javelot_polynesien",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:oceanie",
+			"lieu:aotearoa",
+			"lieu:nouvelle_guinee_melanesie"
+		]
+	},
+	{
+		"_id": "recette:arme_javelot_polynesien_empenneur",
+		"type": "recette",
+		"lieu_categorie": "atelier_de_l_empenneur",
+		"objet_final": "Javelot_polynesien",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:oceanie",
+			"lieu:aotearoa",
+			"lieu:nouvelle_guinee_melanesie"
+		]
+	},
+	{
+		"_id": "recette:arme_ji",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Ji",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:chine_du_nord",
+			"lieu:chine_du_sud",
+			"lieu:pekin"
+		]
+	},
+	{
+		"_id": "recette:arme_jian",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Jian",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:chine_du_nord",
+			"lieu:chine_du_sud",
+			"lieu:pekin"
+		]
+	},
+	{
+		"_id": "recette:add2e_jitte",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Jitte",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:add2e_kama",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Kama",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:arme_kanabo",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Kanabo",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "petit_rondin",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:arme_katana",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Katana",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier_plisse",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"item": "item:Seve_de_chene",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:add2e_katar",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Katar",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:deccan_lanka",
+			"lieu:gange_himalaya",
+			"lieu:indus_cachemire"
+		]
+	},
+	{
+		"_id": "recette:arme_kestros",
+		"type": "recette",
+		"lieu_categorie": "fletcher",
+		"objet_final": "Kestros",
+		"quantite_produite": 2,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "bronze",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_kestros_empenneur",
+		"type": "recette",
+		"lieu_categorie": "atelier_de_l_empenneur",
+		"objet_final": "Kestros",
+		"quantite_produite": 2,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "bronze",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_khopesh",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Khopesh",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "bronze",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:egypte",
+			"lieu:nubie"
+		]
+	},
+	{
+		"_id": "recette:arme_kpinga",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Kpinga",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:afrique",
+			"lieu:senegambie",
+			"lieu:cote_de_guinee",
+			"lieu:lac_tchad",
+			"lieu:bassin_du_congo",
+			"lieu:angola",
+			"lieu:zambeze",
+			"lieu:grands_lacs",
+			"lieu:nubie",
+			"lieu:abyssinie"
+		]
+	},
+	{
+		"_id": "recette:add2e_kukri",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Kukri",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:gange_himalaya"
+		]
+	},
+	{
+		"_id": "recette:arme_kunai",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Kunai",
+		"quantite_produite": 2,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:add2e_kusarigama",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Kusarigama",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:add2e_lance_de_cavalerie_legere",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Lance_de_cavalerie_legere",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_lance_de_cavalerie_lourde",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Lance_de_cavalerie_lourde",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 3
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_lance_de_cavalerie_moyenne",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Lance_de_cavalerie_moyenne",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_lance_de_joute",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Lance_de_joute",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "hampe",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_lance_longue",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Lance_longue",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_macuahuitl",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Macuahuitl",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "poix",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:anahuac",
+			"lieu:pays_maya",
+			"lieu:teotihuacan"
+		]
+	},
+	{
+		"_id": "recette:add2e_maillet_de_guerre",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Maillet_de_guerre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_mambele",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Mambele",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:afrique",
+			"lieu:senegambie",
+			"lieu:cote_de_guinee",
+			"lieu:lac_tchad",
+			"lieu:bassin_du_congo",
+			"lieu:angola",
+			"lieu:zambeze",
+			"lieu:grands_lacs",
+			"lieu:nubie",
+			"lieu:abyssinie"
+		]
+	},
+	{
+		"_id": "recette:epauliere_mantelet_de_mailles",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Mantelet_de_mailles",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_marteau_de_guerre",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Marteau_de_guerre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_marteau_de_lucerne",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Marteau_de_lucerne",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_martinet",
+		"type": "recette",
+		"lieu_categorie": "maroquinerie",
+		"objet_final": "Martinet",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "peaux",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "plomb",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_masse_a_brides",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Masse_a_brides",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_masse_benie",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Masse_benie",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_masse_cannelee_perse",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Masse_cannelee_perse",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:perse"
+		]
+	},
+	{
+		"_id": "recette:add2e_masse_de_cavalier",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Masse_de_cavalier",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_masse_de_fantassin",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Masse_de_fantassin",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armure_mocassins",
+		"type": "recette",
+		"lieu_categorie": "cordonnerie",
+		"objet_final": "Mocassins",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:amerique_du_nord",
+			"lieu:grandes_plaines",
+			"lieu:grands_lacs_americains",
+			"lieu:appalaches_floride",
+			"lieu:cote_nord_ouest",
+			"lieu:baie_d_hudson_labrador",
+			"lieu:californie_grand_bassin"
+		]
+	},
+	{
+		"_id": "recette:arme_morgenstern",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Morgenstern",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_naginata",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Naginata",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"item": "item:Seve_de_chene",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:add2e_no_dachi",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "No_dachi",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:arme_nzappa_zap",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Nzappa_zap",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "argent",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:afrique",
+			"lieu:senegambie",
+			"lieu:cote_de_guinee",
+			"lieu:lac_tchad",
+			"lieu:bassin_du_congo",
+			"lieu:angola",
+			"lieu:zambeze",
+			"lieu:grands_lacs",
+			"lieu:nubie",
+			"lieu:abyssinie"
+		]
+	},
+	{
+		"_id": "recette:arme_omukuba",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Omukuba",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "plumes",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:afrique",
+			"lieu:senegambie",
+			"lieu:cote_de_guinee",
+			"lieu:lac_tchad",
+			"lieu:bassin_du_congo",
+			"lieu:angola",
+			"lieu:zambeze",
+			"lieu:grands_lacs",
+			"lieu:nubie",
+			"lieu:abyssinie"
+		]
+	},
+	{
+		"_id": "recette:add2e_partisane",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Partisane",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_pata_a_hampe",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Pata_a_hampe",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:deccan_lanka",
+			"lieu:gange_himalaya",
+			"lieu:indus_cachemire"
+		]
+	},
+	{
+		"_id": "recette:bouclier_pavois",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Pavois",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "hampe",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:bouclier_pelta",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Pelta",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "peaux",
+				"quantite": 3
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_pic_de_cavalier",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Pic_de_cavalier",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_pic_de_fantassin",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Pic_de_fantassin",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_pilum",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Pilum",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_pique",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Pique",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_plumbata",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Plumbata",
+		"quantite_produite": 3,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "plomb",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_poincon_de_jet",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Poincon_de_jet",
+		"quantite_produite": 3,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_rapiere",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Rapiere",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:bouclier_rondache",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Rondache",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:epauliere_rondelles_d_epaule",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Rondelles_d_epaule",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_rungu",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Rungu",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "petit_rondin",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:afrique",
+			"lieu:senegambie",
+			"lieu:cote_de_guinee",
+			"lieu:lac_tchad",
+			"lieu:bassin_du_congo",
+			"lieu:angola",
+			"lieu:zambeze",
+			"lieu:grands_lacs",
+			"lieu:nubie",
+			"lieu:abyssinie"
+		]
+	},
+	{
+		"_id": "recette:arme_sagaris",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Sagaris",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:steppe_pontique",
+			"lieu:steppe_kazakhe",
+			"lieu:perse",
+			"lieu:anatolie"
+		]
+	},
+	{
+		"_id": "recette:add2e_sai",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Sai",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:arme_sarisse",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Sarisse",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_schiavona",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Schiavona",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:arme_sheitan",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Sheitan",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "crins",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:afrique",
+			"lieu:senegambie",
+			"lieu:cote_de_guinee",
+			"lieu:lac_tchad",
+			"lieu:bassin_du_congo",
+			"lieu:angola",
+			"lieu:zambeze",
+			"lieu:grands_lacs",
+			"lieu:nubie",
+			"lieu:abyssinie"
+		]
+	},
+	{
+		"_id": "recette:arme_shuriken",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Shuriken",
+		"quantite_produite": 5,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:arme_talwar",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Talwar",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:deccan_lanka",
+			"lieu:gange_himalaya",
+			"lieu:indus_cachemire"
+		]
+	},
+	{
+		"_id": "recette:bouclier_targe",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Targe",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:armurerie_targe_a_enarmes",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Targe_a_enarmes",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"item": "item:Cuir_bouilli",
+				"quantite": 2
+			},
+			{
+				"item": "item:Courroie_poissee",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_tetsubo",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Tetsubo",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "manche",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:arme_tomahawk",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Tomahawk",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:amerique_du_nord",
+			"lieu:grandes_plaines",
+			"lieu:grands_lacs_americains",
+			"lieu:appalaches_floride",
+			"lieu:cote_nord_ouest",
+			"lieu:baie_d_hudson_labrador",
+			"lieu:californie_grand_bassin"
+		]
+	},
+	{
+		"_id": "recette:armure_vetements_totemiques",
+		"type": "recette",
+		"lieu_categorie": "maroquinerie",
+		"objet_final": "Vetements_totémiques",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "peaux",
+				"quantite": 3
+			}
+		],
+		"lieu_portee": [
+			"lieu:amerique_du_nord",
+			"lieu:grandes_plaines",
+			"lieu:grands_lacs_americains",
+			"lieu:appalaches_floride",
+			"lieu:cote_nord_ouest",
+			"lieu:baie_d_hudson_labrador",
+			"lieu:californie_grand_bassin"
+		]
+	},
+	{
+		"_id": "recette:add2e_vouge",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Vouge",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "fer",
+				"quantite": 3
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:islande",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:add2e_wakizashi",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Wakizashi",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "manche",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "peaux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	},
+	{
+		"_id": "recette:arme_woludo",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Woludo",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "crins",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:afrique",
+			"lieu:senegambie",
+			"lieu:cote_de_guinee",
+			"lieu:lac_tchad",
+			"lieu:bassin_du_congo",
+			"lieu:angola",
+			"lieu:zambeze",
+			"lieu:grands_lacs",
+			"lieu:nubie",
+			"lieu:abyssinie"
+		]
+	},
+	{
+		"_id": "recette:arme_yari",
+		"type": "recette",
+		"lieu_categorie": "armurerie",
+		"objet_final": "Yari",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"sous_categorie": "acier_plisse",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:japon",
+			"lieu:tokyo"
+		]
+	}
+]
