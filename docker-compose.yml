@@ -1,6 +1,10 @@
 services:
   fastapi:
-    build: .
+    build:
+      context: .
+      # Réseau du NAS pendant le build : sur Synology, le réseau de build par défaut
+      # n'atteint pas deb.debian.org (DNS), apt-get update reste bloqué.
+      network: host
     env_file:
       - .env
     container_name: fastapi-server
