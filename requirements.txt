@@ -1,0 +1,17 @@
+# Dépendances Python de Telluris — installées par docker-compose.yml au démarrage du conteneur.
+# Versions FIGÉES : sans elles, chaque redémarrage prend la dernière version publiée et une
+# rupture en amont (ex. `Image.getdata` retiré en Pillow 14) casse l'app sans qu'on ait rien changé.
+# Monter une version : la changer ici, relancer `python -m pytest tests/` et les harnais Node,
+# puis recréer le conteneur.
+fastapi==0.165.2
+uvicorn==0.54.0
+Jinja2==3.1.6
+couchdb2==1.13.0
+bcrypt==5.1.0
+pyjwt[crypto]==2.15.0
+authlib==1.9.11
+httpx==0.29.0
+itsdangerous==2.2.0
+Pillow==13.0.0
+pytest==9.1.1
+piper-tts==1.9.0

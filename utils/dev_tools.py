@@ -998,7 +998,7 @@ CATALOGUE = [
 		"ecrit": "Lecture seule.",
 		"description": "Logique Python PURE : stats, combat, marché/recettes, consommables, "
 			"sorts, quêtes, escortes… Aucune dépendance base (db/config tolère l'absence de "
-			"CouchDB à l'import). `pytest` est dans le pip install du docker-compose : "
+			"CouchDB à l'import). `pytest` est dans requirements.txt (installé par le docker-compose) : "
 			"l'entrée tourne depuis cette page.",
 	},
 	{
