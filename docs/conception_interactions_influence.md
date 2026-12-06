@@ -1,0 +1,197 @@
+# Interactions d'influence — missions automatiques auprès des personnalités d'une cité
+
+**Statut** : conception arbitrée le 06/12/2026 (§ 8), test à Lutècia.
+**Canon** : `docs/lore/systemes/20261201_influence_politique.md` (six opinions, étapes, sept milieux, horloge politique, aucune guerre, aucun coup de force, le joueur ne dirige jamais une cité décrite).
+
+## 1. Principe
+
+Le modèle est le tableau de la Guilde : des offres **générées depuis l'état du monde**, périmées paresseusement, acceptées puis rendues. La différence est dans la récompense, qui touche d'abord **la relation à une personnalité**, et non surtout l'XP ou l'argent.
+
+- **Donneur** : une des neuf personnalités de la cité. On ne lui parle pas directement : on passe par son **antichambre** (secrétaire, intendant, sergent, sacristain, lieutenant de la pègre).
+- **Générateur** : chaque offre est une **mécanique déjà en jeu** (transport, escorte, collecte, chasse, secours, 🔎 renseignement, énigme, marchandage, vol au coffre, pièges) habillée par le **motif** de la personnalité. Aucune mécanique de jeu nouvelle pour la plupart des offres.
+- **Accès** : l'**étape** de la relation (inconnu → connu → interlocuteur → allié/rival) choisit ce qui est proposé ; le **palier du milieu** (§ 7 du canon) ouvre la pègre et les cercles.
+- **Contrepartie** : presque chaque offre a un **perdant** désigné, une autre personnalité dont une opinion baisse. C'est ce qui fait de l'automatique une politique, et pas une jauge à remplir.
+
+## 2. Ce que touche une interaction
+
+| Couche | Ce qui bouge | Exemple |
+|---|---|---|
+| **Opinions** (moteur, par personnalité) | Confiance · Respect · Dépendance · Crainte · Dette · Intérêt | Escorte réussie : Confiance +, Respect + |
+| **Étape** (affichée) | Déduite des opinions | Connu → interlocuteur |
+| **Milieu** (reconnaissance) | Un palier dans un des sept milieux | Commerce : client → associé |
+| **Ressource** du joueur | Légitimité, Richesse, Information, Réseau | Une preuve gardée = Information |
+| **Perdant** | Opinion d'une autre personnalité en baisse | Le marchand voit son convoi saisi : Intérêt − |
+| **Cité** | Un poids sur la **prochaine décision** de l'horloge politique (canon : une par semaine) | Soutien aux Templiers sur le rationnement des cristaux |
+
+Légende ci-dessous : `+` léger, `++` net, `+++` fort ; `−` pour une baisse. Les chiffres viendront du jeu en cours.
+
+## 3. Catalogue par personnalité
+
+Colonnes : **mécanique** réutilisée · **impact** sur le donneur · **perdant** possible · **étape** minimale.
+
+### 3.1 Dirigeant (prince, prévôt, gouverneur…)
+
+| Interaction | Mécanique | Impact | Perdant | Étape |
+|---|---|---|---|---|
+| Porter un pli scellé à une cité voisine | transport (cargaison unique, délai) | Confiance + | — | inconnu |
+| Escorter un émissaire jusqu'à une ville liée | escorte | Confiance +, Respect + | — | connu |
+| Prendre le pouls d'un quartier avant une taxe | 🔎 renseignement sur un lieu | Dépendance +, Information | — | connu |
+| Régler une affaire sans bruit (un débordement à étouffer) | chasse discrète + délai court | Dette ++ | Chef religieux ou garde : Intérêt − (on leur a caché l'affaire) | interlocuteur |
+| Retrouver un document de succession | énigme de déduction ou collecte d'un document unique | Dette +++ ; **choix au rendu** (§ 4) | selon à qui on le remet | interlocuteur |
+| Être consulté sur la décision de la semaine | dialogue à choix, compte comme un soutien | Intérêt ± selon l'avis | celui dont on contrarie l'intérêt | interlocuteur |
+
+### 3.2 Maître de Guilde
+
+| Interaction | Mécanique | Impact | Perdant | Étape |
+|---|---|---|---|---|
+| Rapatrier un groupe en péril | secours | Respect ++ | — | inconnu |
+| Trancher une répartition de butin contestée | dialogue à choix entre deux aventuriers PNJ | Confiance + ou Crainte + | l'aventurier débouté | connu |
+| Vérifier qu'un contrat du conseil est tenable | 🔎 sur le donjon visé | Dépendance + | Dirigeant : Intérêt − si l'on conclut contre lui | connu |
+| Ouvrir l'accès d'un donjon disputé | commission d'éradication + transport d'autorisation chez les Templiers | Dette ++, milieu Aventuriers + | Templiers : Intérêt − | interlocuteur |
+| Recruter pour la Guilde | amener une recrue (recrutement) jusqu'au relais | Dépendance + | — | connu |
+
+### 3.3 Commandant des Templiers
+
+| Interaction | Mécanique | Impact | Perdant | Étape |
+|---|---|---|---|---|
+| Patrouille au pied du temple | combat de zone autour du portail (kill) | Respect + | — | inconnu |
+| Rapporter des échantillons d'une anomalie | collecte en donjon | Dépendance +, milieu Portails + | — | connu |
+| Débusquer des aventuriers entrés sans droit | 🔎 + visite d'un lieu ; **choix** : les livrer ou les avertir | Confiance ++ ou Dette de la Guilde + | Maître de Guilde (si livrés) ou Templiers (si avertis) | connu |
+| Tenir le temple pendant un débordement | combat d'arrivée à un lieu (bloc `combat_arrivee`) | Respect +++ | — | interlocuteur |
+| Témoigner au conseil pour un moratoire | soutien à la décision de la semaine | Intérêt ++ | Grand marchand, Maître de Guilde : Intérêt − | interlocuteur |
+
+### 3.4 Commandeur des Paladins
+
+| Interaction | Mécanique | Impact | Perdant | Étape |
+|---|---|---|---|---|
+| Nettoyer un relais abandonné | kill sur un lieu de route | Respect + | — | inconnu |
+| Convoyer des remèdes vers un hameau | transport (vivres, délai court) | Confiance ++, milieu Cultes + | — | inconnu |
+| Escorter des pèlerins | escorte | Confiance + | — | connu |
+| Enquêter sur un paladin qui rançonne | 🔎 puis dialogue ; **choix** : dénoncer, couvrir, le pousser à rendre | Confiance ++ ou Dette + | les voyageurs (couvrir) ou l'ordre (dénoncer en public) | interlocuteur |
+
+### 3.5 Architecte en chef
+
+| Interaction | Mécanique | Impact | Perdant | Étape |
+|---|---|---|---|---|
+| Rapporter des cristaux d'un portail | collecte | Dépendance + | — | inconnu |
+| Relever une inscription ancienne | visite d'un lieu + énigme (fragments, jamais le savoir entier) | Respect ++, milieu Portails + | — | connu |
+| Démasquer un atelier qui sabote ses portails | 🔎 + énigme de déduction | Dette ++ | Grand marchand qui le finance : Crainte + / Intérêt − | interlocuteur |
+
+### 3.6 Grand marchand
+
+| Interaction | Mécanique | Impact | Perdant | Étape |
+|---|---|---|---|---|
+| Livrer une cargaison urgente | transport (course authorée ou générée) | Confiance +, Commerce + | — | inconnu |
+| Retrouver un convoi disparu | 🔎 + chasse sur la route | Dette ++ | le concurrent ou le réseau qui l'a pris | connu |
+| Racheter un stock avant un rival | marchandage en boutique (acheter X au-dessous d'un prix) | Intérêt + | autre maison marchande : Intérêt − | connu |
+| Financer une expédition | verser une somme ; rendement en droits d'achat (prix) | Dépendance +, Richesse | — | interlocuteur |
+| Fournir ses ateliers | approvisionner un atelier de propriété du joueur vers ses boutiques | Commerce ++ | — | interlocuteur |
+
+### 3.7 Chef religieux
+
+| Interaction | Mécanique | Impact | Perdant | Étape |
+|---|---|---|---|---|
+| Rapporter une relique d'un donjon | collecte d'un objet unique | Respect +, Cultes + | — | connu |
+| Escorter une procession | escorte | Confiance + | — | inconnu |
+| Éprouver un faux prophète | énigme de déduction (ses « révélations exactes ») ; **choix** : démasquer ou laisser | Confiance ++ ou Intérêt − | — | interlocuteur |
+| Garde partagée d'une relique | transport entre deux sanctuaires, choix du gardien | Dette + | l'autre sanctuaire | interlocuteur |
+
+### 3.8 Chef de la garde
+
+| Interaction | Mécanique | Impact | Perdant | Étape |
+|---|---|---|---|---|
+| Battue en lisière | kill sur la zone d'influence d'un lieu périphérique | Respect + | — | inconnu |
+| Ramener des éclaireurs | secours | Confiance + | — | inconnu |
+| Poser des pièges sur une brèche | pose de pièges (`pose_piege`) | Dépendance + | — | connu |
+| Vérifier les renseignements d'une battue | 🔎 ; **choix** : rapporter la vérité (hameau sacrifié) ou se taire | Confiance ++ ou Dette de l'officier ambitieux + | officier ou dirigeant | interlocuteur |
+
+### 3.9 Pègre (milieu clandestin : inconnu → client → obligé → initié)
+
+| Interaction | Mécanique | Impact | Perdant | Palier |
+|---|---|---|---|---|
+| Écouler un objet par un receleur | vente au négociant du milieu (prix bas, sans question) | Clandestin + | — | inconnu |
+| Porter un paquet sans l'ouvrir | transport (cargaison opaque, délai) ; ouvrir = parole rompue | Confiance + ; ouvert : Confiance −−, Information | — | client |
+| Acheter une information | 🔎 par l'informateur du milieu | — (service) | — | client |
+| Récupérer un objet compromettant | collecte / vol au coffre d'une **propriété sans gardien** (vol déjà en jeu) ; **choix** : le rendre, le garder, le vendre | Dette ++ | la personnalité compromise : Crainte + si gardé | obligé |
+| Contrebande par la mer | traversée maritime avec cargaison interdite | Clandestin ++, Richesse | Templiers ou garde : Confiance − s'ils l'apprennent | obligé |
+| Trêve entre deux réseaux | dialogue + transport d'un gage entre deux chefs | Respect ++ des deux | le réseau qui y perd | initié |
+| Montrer qu'on tient un quartier | intimidation par dialogue (Force du groupe comptée) | Crainte ++ | — | initié |
+| Entrer au Cercle des Ombres | cumul : obligé de deux personnalités + une preuve détenue | accès au cercle | — | initié |
+
+Ce que la pègre ne propose jamais : tuer une personnalité, renverser un dirigeant, déclencher un soulèvement. Ce sont des événements de l'horloge, que le joueur ne commande pas.
+
+## 4. Le choix au rendu, ressort principal
+
+Une offre automatique devient politique quand le **résultat peut aller à quelqu'un d'autre** que le commanditaire. Une preuve, un document, une information, un fugitif :
+
+| Le joueur… | Effet |
+|---|---|
+| le **remet** au commanditaire | Confiance ++ du commanditaire |
+| le **remet à un autre** | Dette ++ du destinataire ; commanditaire : Confiance −− (**trahison**, qui se sait) |
+| le **vend** à la pègre | Richesse, Clandestin + ; le concerné : Crainte + |
+| le **garde** | Information (un levier de **chantage** utilisable une fois dans une négociation) ; commanditaire : Confiance − (mission non rendue) |
+| le **détruit** | rien ne se sait ; Dette + de la personne protégée |
+
+⚠️ Mécanique nouvelle : aujourd'hui une quête se rend au seul donneur. Il faudrait une **liste de destinataires possibles** par offre.
+
+## 5. Ce que débloque chaque étape
+
+| Étape | Débloque |
+|---|---|
+| **Inconnu** | Offres publiques, celles de l'antichambre (transport, escorte, battue) |
+| **Connu** | Offres sensibles, à choix au rendu ; les prix de ses boutiques (raccord avec la relation de lieu) |
+| **Interlocuteur** | Être **consulté** sur la décision de la semaine (l'avis compte comme un soutien) ; demander une **faveur** (un laissez-passer, une remise, un renseignement) |
+| **Allié** | Il vote dans le sens du joueur une fois par décision ; il **soutient une candidature** à une fonction |
+| **Rival** | Offres fermées ; il fait monter les prix, retarde les autorisations, finance des offres **contre** le joueur chez les autres |
+
+Une **faveur demandée** consomme de la Dette ; une offre refusée ou abandonnée coûte de la Confiance (comme le renoncement actuel à une quête de Guilde).
+
+## 6. Rythme et garde-fous
+
+- **Pas de farm** : aucun plafond d'offres, mais un **rendement décroissant** pour la même sorte d'offre auprès de la même personnalité ; l'Intérêt ne monte jamais par la répétition, seulement par les choix.
+- **Les opinions ne retombent jamais** sans contact : ce qui est acquis reste acquis, seuls les actes du joueur les font bouger.
+- **Une interaction a presque toujours un perdant** : servir tout le monde n'est pas possible longtemps.
+- **Aucun avantage de combat** : rien de ce qui précède ne donne équipement, stats ou PV (canon § 12).
+- **Facultatif** : refuser la politique ne bloque aucune progression d'aventurier.
+- **Canon** : pas de guerre, pas de coup de force, le joueur ne dirige jamais une cité décrite ; la pègre ne gouverne pas en secret.
+
+## 7. Raccords techniques (pour plus tard)
+
+- **Générateur** : modèle de `utils/quetes.py` (`remplir_tableau`, `purger_offres_perimees`) ; donneur = doc de personnalité au lieu d'un doc de Guilde ; types d'objectif existants (`kill`, `collect`, `chasse`, transport, escorte, secours, visite).
+- **Nouveau** : doc de personnalité (6 opinions par personnage joueur), destinataires au rendu (§ 4), poids sur la décision de la semaine, palier de milieu.
+- **Relations de lieu** : restent le marchandage et le cercle local ; une personnalité peut déléguer sa cote à son lieu (comme `relation_lieu`).
+
+## 8. Décisions de l'Auteur (06/12/2026)
+
+| Question | Décision |
+|---|---|
+| **Cité de test** | **Lutècia** |
+| **Antichambre** | **Un PNJ intermédiaire par personnalité**, dans un lieu existant de la cité ; offres tirées à l'entrée (comme `pnj_present`) |
+| **Visibilité** | **L'étape + un ou deux indices** (« Il vous doit une faveur », « Elle se méfie de vous ») ; les six opinions restent cachées |
+| **Choix au rendu** (§ 4) | Réservé aux **offres sensibles** (étape « connu » et au-delà) qui produisent une preuve, un document ou une information ; les offres publiques se rendent au donneur |
+| **Pègre de Lutècia** | **La Cour des Miracles** : on adapte le mythe parisien, un quartier où les faux infirmes « guérissent » le soir ; un chef et ses receleurs ; lieu à créer |
+| **Premier lot** | **Tout le conseil + la pègre** : le prévôt, la Guilde (Maëlys de Valombre), les Templiers (Aénor de Sully), les Paladins de Montmartre, les Architectes de la Cour des Arches, les marchands, la Cour des Miracles, soit **sept intermédiaires** |
+| **Chantage** | **Contre les PNJ seulement**, utilisable une fois contre la personnalité compromise (Crainte +, Confiance −−) |
+| **Cadence** | **Sans plafond**, rendement décroissant pour la même sorte d'offre |
+| **Usure** | **Jamais** : les opinions ne retombent pas sans contact |
+
+### Les intermédiaires de Lutècia (06/12/2026)
+
+| Siège | Intermédiaire | Lieu |
+|---|---|---|
+| Prévôt | ?{Étienne Boileau, hobbit, clerc de la prévôté, garde du registre des métiers}? | **Maison aux Piliers**, place de Grève (lieu neuf, siège du conseil) |
+| Guilde | **Éléonore de Vaugirard** (existante) | Grand Relais des Frontières |
+| Templiers | **Florian Bouzereau** (existant) | Notre-Dame |
+| Paladins | ?{Thibaut de Clichy, nain, chancelier du commandeur}? | Montmartre |
+| Architectes | ?{Pierre de Montreuil, elfe, greffier de la Cour}? | La Cour des Arches |
+| Marchands | ?{Perrenelle Marcel, ogresse, facteur de la **Hanse de l'eau**}? | Maison de négoce de la Grève |
+| Pègre | ?{Ragot, humain, archisuppôt}? ; le chef, **le Grand Coësre**, n'est jamais nommé ni vu | **Cour des Miracles** (lieu neuf) |
+
+Images : `dev/gen_images_influence_lutecia.py` (5 portraits, 3 images de lieu). Présences et dialogues de présentation : `dev/gen_intermediaires_lutecia.py` → `jsons/intermediaires_lutecia_a_importer.json` (portes proposées : Maison aux Piliers (41,8), Cour des Miracles (48,13)).
+
+Dialogues : chaque intermédiaire a son intérêt et un secret ; le **conflit des cristaux jaunes** reçoit cinq lectures différentes (la Hanse veut les vendre au grand jour, l'Institut les ménager, les Paladins faire payer l'escorte, le clerc compte les voix et les promesses, la pègre colporte une rumeur que rien ne confirme) ; ils se citent l'un l'autre (Ragot prête au clerc un second registre, peut-être inventé) ; une réplique de **mémoire** par PNJ, conditionnée sur un acte réel (rang de guilde à Lutècia, convoi de Saint-Denis, Jumièges, Mu).
+
+### Reste ouvert
+
+- ?{La place des deux lieux neufs dans la grille de Lutècia : la Maison aux Piliers près de la Seine, la Cour des Miracles au nord des Halles.}?
+- ?{La table des montants (`+`, `++`, `+++`) et les seuils d'étape.}?

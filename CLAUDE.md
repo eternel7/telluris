@@ -346,7 +346,7 @@ templates/
   resources/sounds/      # sonothèque À PLAT (mount /sounds, URL par `urlSon`) sauf `taverne/` (musiques tirées au hasard) ; détail : telluris-social-ui § Sons
   resources/             # assets statiques (characters, towns, maps, monsters, icons, pnj, sounds)
 dev/
-  gen_*.py               # générateurs de contenu → jsons/*_a_importer.json (catalogue : telluris-admin-tools)
+  gen_*.py               # générateurs de contenu → jsons/*_a_importer.json (catalogue : docs/catalogue_contenu.md)
   lint_dialogues.py · export_bestiaire.py · gen_grille_image.py
   retires/               # scripts à ne plus lancer (historique), hors de /admin/dev-tools : retires/README.md
   calibrer_grille_image.py

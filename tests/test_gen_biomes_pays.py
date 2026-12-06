@@ -2,8 +2,10 @@
 import importlib.util
 import os
 
-import numpy as np
 import pytest
+
+# numpy : dépendance du seul générateur, absente de requirements.txt (image) et souvent du Python local.
+np = pytest.importorskip("numpy")
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _spec = importlib.util.spec_from_file_location("gen_biomes_pays", os.path.join(RACINE, "dev", "gen_biomes_pays.py"))

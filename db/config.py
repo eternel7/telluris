@@ -44,9 +44,15 @@ try:
 	# index, idx-tables (["type"]) ferait lire à CouchDB TOUS les messages du monde à chaque
 	# rafraîchissement. Même faute, même remède que les cinq index ci-dessus.
 	db.put_index(fields=["type", "lieu"], name="idx-tables-by-lieu", ddoc="design_tables")
-except Exception:
+except Exception as exc:
 	# CouchDB injoignable (ex. pytest en local, hors conteneur) : l'import doit
 	# rester possible pour les tests purs ; les helpers ci-dessous renvoient None.
+	# ⚠️ Journalisé : sans trace, un pare-feu entre conteneurs (06/12) passait pour une base
+	# vide (« Invalid credentials », aucun doc). Jamais DB_URL : il porte le mot de passe.
+	logging.getLogger("telluris.db").error(
+		"CouchDB injoignable au démarrage (%s:%s, base %r, utilisateur %r) : %s: %s — "
+		"toute lecture renverra None jusqu'au redémarrage de FastAPI.",
+		DB_HOST, DB_PORT, DB_NAME, DB_USER, type(exc).__name__, exc)
 	server = None
 	db = None
 

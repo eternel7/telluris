@@ -110,7 +110,7 @@ La seule escorte **GÉNÉRÉE**, et le premier canal qui la rende répétable.
 - **Une quête par enfant**, id bâti sur le lieu du **MAGASIN** (jamais le donneur) : les deux canaux (parent, guilde) partagent l'id et ne permettent pas de ramener deux fois le même enfant.
 - Rendez-vous **dérivé** des zones dangereuses de la carte de la cité (`modificateurs.danger > 0`), sans donnée à écrire par boutique.
 - Deux portes : relation minimale du tenancier, ou tirage au comptoir. +1 de réputation des deux côtés quand donneur et destination diffèrent.
-- Contenu : `dev/retires/gen_escorte_marchands.py`, `dev/gen_progeniture.py`, `dev/retires/gen_escorte_guilde.py`, `jsons/escorte_aline_varnepierre_a_importer.json`. ⚠️ Aline Varnepierre est dans les DEUX canaux et partage le même id — renommer le lieu ou corriger son prénom ferait diverger les ids **en silence** : `gen_progeniture.py` et cet import se retouchent ensemble.
+- ⚠️ L'id d'une escorte de progéniture tient au lieu ET au prénom : un enfant présent dans les deux canaux (boutique, comptoir) diverge **en silence** si l'un des deux bouge — ses docs se retouchent ensemble. Cas écrits : `docs/catalogue_contenu.md` § Escortes de progéniture.
 
 #### SECOURS — aventuriers en péril (`utils/secours.py`)
 4ᵉ source GÉNÉRÉE de la famille escorte : le comptoir confie le sauvetage de 2-3 aventuriers autour de la cité ou dans un donjon proche. Spec synthétisée à la forme de `services.escorte.offre`, puis `generer_escorte_authoree` inchangé.
@@ -141,25 +141,34 @@ Verrouillé par `tests/test_secours.py`.
 - Condition `rang_min` = `{cite, rang}`, rang de guilde DANS une cité — le MÊME comparateur fail-closed que la barrière de lieu (`acces.rang_min_satisfait`, import paresseux dans `pnj.condition_ok`) ; contexte `rangs_guilde` ; linter `fautes_rang_min`. Verrouillé par `tests/test_condition_rang_min.py`.
 - Endpoints **stateless** `GET /api/pnj/dialogue` et `POST /api/pnj/dialogue/choix`, logique pure `utils/pnj.py`. UI `#pnj-panel`, portraits par le mount `/pnj`.
 
-#### Milo, apprenti cartographe — un PNJ narratif à scènes
-Contenu : `jsons/pnj_milo_cartographe_a_importer.json` (`pnj:milo_cartographe`, `lieu:auberge_de_la_tour_de_l_horloge` à Auxerre, `lieu:restes_du_convoi_de_lutecia` + son lien vers la carte de France en (47,15)). Pas de service : quatre scènes linéaires, une réplique de Milo = un nœud, une réplique de l'aventurier = l'unique choix.
-- **Aucun drapeau « scène vue »** : chaque scène s'ouvre sur la chaîne de quêtes d'Auxerre, dans l'accueil, la plus récente en tête, les précédentes restent rejouables — S1 libre · S2 `quete:transport_borin_premiere_mission` réussie · S3 `quete:escorte_bucherons_d_auxerre` réussie · S4 la veille du départ : bûcherons réussis, convoi ni accepté ni réussi.
-- Milo quitte l'auberge dès que le convoi est en route (« Je viens avec vous » ; présence `quete_active … attendu:false` + `quete_reussie … attendu:false`) (sa mort est narrative : il n'est PAS protégé du convoi). Les restes du convoi apparaissent alors sur la route, et disparaissent dès la première quête rendue à Lutecia (`quete_reussie_cite`).
-- ⚠️ Renommer ou supprimer l'une de ces trois quêtes masque ses scènes **en silence** (fail-closed, aucun symptôme hors du linter, qui ne vérifie pas que l'id existe).
-- Images : portrait `pnj/cartographe_Milo_hobbit_m.jpg`, présence `towns/pnj_cartographe_Milo_hobbit_m_auberge_de_la_tour_de_l_horloge.jpg` (entrée `pnj[].image`, prime tant que Milo est présent), salle sans lui `towns/auberge_de_la_tour_de_l_horloge.jpg` (`image` du lieu), `towns/restes_du_convoi_de_lutecia.jpg`.
+### Leçons tirées du contenu écrit
+Le détail de chaque quête écrite (ids, fichiers, pièges propres) : **`docs/catalogue_contenu.md`** — à relire avant de retoucher un contenu existant. Ici, ce qu'il a appris et qui vaut pour tout contenu neuf.
 
-Verrouillé par `tests/test_pnj.py`, `tests/test_quete_reussie.py`, `tests/test_quete_active.py`, `tests/test_indicateurs.py`, `tests/test_guillemets_insecables.py`.
+**Générateurs**
+- **Delta seul, toujours depuis le dump** : un générateur qui réécrit un PNJ ou un lieu DE ZÉRO (depuis son fichier source ou un dump figé) efface en silence les retouches faites depuis, en base ou par un autre générateur. Relire le doc du dump, n'y changer que son champ, et noter dans l'en-tête quel générateur ne doit plus être rejoué.
+- **Le générateur refuse** ce qui casserait en jeu sans symptôme : énigme insoluble (`valider_enigme`), prérequis circulaires, erreur du linter, collision d'`_id`, `quete:*` cité qui n'est l'offre de personne.
+- **Une valeur écrite à plusieurs endroits** (bornes de `passages` dans les choix ET les présences, quantité écrite en toutes lettres dans un nœud) se tire d'une seule constante du générateur.
 
-#### Épreuve du rang C de Lutecia — le portail de Jumièges
-Contenu : `dev/retires/gen_quete_rang_c_jumieges.py` (retiré) → **un seul** fichier d'import `jsons/quete_rang_c_abbaye_de_jumieges_a_importer.json` (docs neufs ET retouchés, recopiés dans `maelys_…` / `cour_des_arches_…`). 100 % donnée.
-- Chaîne : Maëlys (bureau, rang D) confie `quete:rang_c_lettre_a_l_institut` (transport `retour`, `rang_guilde: "C"` — c'est LUI qui promeut) → Aélis la reçoit à la Cour des Arches (destinataire NON marchand : `livre`/`incomplet`) et offre `quete:escorte_aelis_abbaye_de_jumieges` → voix d'Aélis devant `lieu:abbaye_de_jumieges` (France (37,11)), service `acces` (« Veuillez rester dehors… ») → combat de la nef SANS Aélis (`proteges_restent_dehors`, `donjon:abbaye_de_jumieges`, 3 démons mineurs, grade 4-5) → dépose aux Archives des Seuils → `rapporter` chez Maëlys.
-- ⚠️ Le `rapporter` exige AUSSI `quete_reussie` de l'escorte : renommer l'escorte bloque le rang C en silence (verrouillé : `test_les_ids_de_quete_sont_ceux_des_offres`).
-- ⚠️ Destination = `lieu:les_archives_des_seuils`, fermées par `combat_gagne` de la nef : impossible de déposer Aélis sans Jumièges. Une seule Aélis présente à la fois (Cour → abbaye → Archives), présences filtrées par `cible` (les barrières n'ont pas de filtre `id`).
-- Image d'Aélis devant l'Institut = **portrait** de l'entrée `pnj` de la Cour, pas `image` : la Cour garde son image sans elle.
-- **Sans l'arc d'Auxerre** : départ `cour` → `retrouvailles_*` (convoi réussi) ou `inconnu_*` (première rencontre) ; `lettre_lue`, `mission_acceptee` neutres ; Maëlys `rang_c_propose_inconnu`. Aélis n'est pas à la Cour pendant l'arc (bûcherons en cours ou réussis, convoi pas encore arrivé : deux `ou`). Contenu : `dev/gen_correctifs_dialogues.py` → `jsons/correctifs_dialogues_a_importer.json`, qui relit le dump — ⚠️ réimporter un ancien fichier de ces PNJ (jumièges, morvan, bûcherons, convoi, ports, marchands, Élise, Milo, Bouchard) effacerait ces correctifs.
-- Linter : le rôle de DONNEUR de transport n'est exigé que d'une `offre` écrite ou d'un `pnj:marchand_*` ; déclarer `livre` exige `incomplet`.
+**Ids et conditions — tout est fail-closed**
+- Renommer une quête masque **en silence** tout choix, présence ou barrière qui la nomme, et bloque toute quête qui exige sa réussite. Le linter ne vérifie pas que l'id existe : un test le fait (`test_les_ids_de_quete_sont_ceux_des_offres`, modèle).
+- Barrières, présences et `conditions` d'énigme parlent le vocabulaire `acces`, où `quete_active` ne connaît pas `id` (sous-filtre ignoré, donc PERMISSIF) : y écrire `types` + `cible`.
+- Un dict de condition ne porte qu'**une** `quete_reussie`, et un `ou` ne contient pas de ET : pour une seconde, `passages {lieu, max: 0}` ou deux `ou` liés par le ET implicite.
+- Un transport écrit sans `duree` expire en **une heure** réelle.
 
-Verrouillé par `tests/test_quete_rang_c_jumieges.py`.
+**Présences et scènes**
+- **Un seul exemplaire d'un PNJ à la fois** : quand un même personnage existe en plusieurs docs (un par étape d'une chaîne, un par lieu), chaque variante porte `quete_reussie … attendu:false` de sa propre quête, et la suivante recopie les scènes d'après.
+- **Scènes sans drapeau « vu »** : une scène s'ouvre sur l'état de la chaîne de quêtes, la plus récente en tête, les précédentes restent rejouables.
+- **Image d'un PNJ devant un lieu** = portrait (ou `image`) de son ENTRÉE `pnj`, jamais l'`image` du lieu, qui resterait après son départ.
+
+**Offres**
+- **Un donneur par quête** quand l'ordre compte : une liste `offres` se tire au hasard parmi les éligibles, sans voir les prérequis écrits dans le dialogue.
+
+**Lieux, salles, cartes**
+- Une salle classique ne s'ouvre **que** par le service `acces` d'un PNJ ; une chaîne de gardiens = lieux explorables + gardien posté (`cases`) qui ouvre sa salle. Un donjon à étages ne note aucune victoire : jamais pour une chaîne dont chaque victoire ouvre la suite.
+- Le chemin vers un lieu gardé ne passe **jamais** par les étages d'un donjon : `passages_de_l_etage` ne consulte aucune barrière.
+- Rôle d'un boss porté par son **kit** (tags, compétences), pas par un profil : le profil est tiré au hasard.
+- Carte de combat dont l'image porte un quadrillage dessiné : la rogner pour qu'il tombe sur la grille, et verrouiller les dimensions. Grille relevée à l'œil ou portes posées « sur la case praticable la plus proche » = PROVISOIRE, à recaler dans l'éditeur, et le dire.
+- Mesurer le potentiel d'une espèce hors base exige de rediriger TOUS les `get_doc` vers le dump, sinon l'équipement des humanoïdes vaut 0.
 
 #### PLUSIEURS offres par service — `offres` (utils/offres.py)
 `services.transport` / `escorte` / `apport` acceptent `offres: [{offre, noeuds}]` à côté de la forme seule (relue telle quelle). Le moteur ne voit jamais qu'**une** offre par service : `offres.vue_pnj` rend une copie du doc réduite au bloc retenu — appliquée dans `/play` (avant tout tirage d'offre et tout badge) et dans `routers/pnj._pnj_du_lieu`.
@@ -171,106 +180,14 @@ Verrouillé par `tests/test_quete_rang_c_jumieges.py`.
 
 Verrouillé par `tests/test_offres_multiples.py`.
 
-#### Épreuves des rangs B et A de Lutecia — Maëlys, neuf missions
-Contenu : `dev/gen_missions_rang_b_a_lutecia.py` → **un seul** `jsons/missions_rang_b_a_lutecia_a_importer.json` (Maëlys et `lieu:france` relus du dump + docs neufs). Scénario et arbitrages : `docs/lore/personnages/20261025_missions_rang_b_a_lutecia.md`.
-- Rang B (cran C) : apport tête de **Gargouille** (ajoutée aux `rencontres` de France, `zone:riviere`) · transport `retour` pli à l'**Hôtel de Ville d'Aix** · escorte d'Hugues Vaucelle à la **Porte de Mars** (Rhemi) · transport `retour` à l'**Enclos du Temple**, suivi d'une **descente dans les catacombes existantes** : le commandeur confie l'apport `quete:cristal_de_l_ossuaire` (le cristal jaune du coffre garanti de l'ossuaire, `lieu:catacombes0003` — SEULE source du cristal en jeu, verrouillé), et le `rapporter` de Maëlys exige sa réussite (modèle Jumièges). Rang A (cran B) : apports têtes du **Géant du Mont-Saint-Michel**, de la **Bête du Gévaudan**, du **Minotaure** (donjon `donjon:puits_de_chartres`, 2 Minotaures grade 4-5 ; puits ouvert à tout rang B ou plus de Lutecia, mission ou non — Auteur 25/10, `dev/gen_suite_missions_rang_b_a_lutecia.py`) · escortes de l'**Ampoule** (rendez-vous Auberge du Sacre → Chapelle Palatine) et de la **délégation** (→ Hôtel de Ville d'Aix).
-- **La Bête située** (Auteur, 11/11) : Maëlys la place dans les monts du Gévaudan, `lieu:france` (55,32) = centre d'un placement `zone:tres_dangereuse` (3×3 dedans, verrouillé), choix « Où la chercher ? » (`a_bete_carte`, AVANT seulement) + carte 🗺️ ; dans le 3×3, la Bête et 3 `espece:loup`, rien d'autre. Delta : `dev/gen_carte_bete_gevaudan.py` → `jsons/carte_bete_gevaudan_a_importer.json` (offre + nœuds `a_bete_*`, le reste relu du dump).
-- Calibrage (Auteur, 25/10) : planchers de potentiel = simple référence pour les trophées au hasard ; le puits compense par l'effectif (verrouillé : un Minotaure seul < plancher A ≤ deux). ⚠️ Mesurer un potentiel hors base exige de rediriger TOUS les `get_doc` vers le dump, sinon l'équipement des humanoïdes vaut 0.
-- Portes posées sur la case praticable la plus proche d'une cible (`CIBLES_PORTES`), à recaler dans l'éditeur ; grille du labyrinthe PROVISOIRE (enceinte + sol) à recalculer sur l'image définitive.
-- ⚠️ `gen_quete_rang_c_jumieges.py` (retiré) refusait de tourner si Maëlys porte des `offres` au dump : il repart de son fichier source et les effacerait.
-
-Verrouillé par `tests/test_missions_rang_b_a_lutecia.py`.
-
-#### Les morts d'Escolives — enquête du rang D, premier vampire
-Contenu : `dev/gen_enquete_escolives.py` → **un seul** `jsons/enquete_escolives_a_importer.json` (bestiaire de `gen_vampires.docs_vampires` + Gautier relu du dump + 7 docs neufs). 100 % donnée. Scénario et arbitrages : `docs/lore/personnages/20261013_enquete_d_escolives.md`.
-- Gautier (bureau d'Auxerre, déjà rang D) offre ET reçoit une quête d'**apport** unique : `item:strigoi` (carcasse au butin de tout Strigoï abattu) → `lieu:escolives` (France (50,21)) → Gaspard le fossoyeur ouvre `lieu:crypte_de_la_necropole_d_escolives` (service `acces`, salle de `donjon:crypte_d_escolives`).
-- Barrière : `quete_active {types:[collect], cible:item:strigoi, objectif_atteint:false}` + `combat_gagne` faux (pas de filtre `id` dans les barrières).
-- ⚠️ **Salle à espèce UNIQUE** (3 Strigoï) : `instantiate_monsters` tire chaque monstre au hasard dans `especes` — un second type pourrait évincer le Strigoï et rendre la preuve introuvable.
-- **Villageois des deux enquêtes** (Escolives, Dun-les-Places) : l'enquête ne se dit que quête EN COURS (`quete_active`), AVANT un simple bonjour (`quete_active` ET `quete_reussie` à `attendu:false`), APRÈS ce qui a changé (`quete_reussie`, ou `acces_libere` pour les gardiens). Delta : `dev/gen_dialogues_villageois_enquetes.py` → `jsons/dialogues_villageois_enquetes_a_importer.json`. Verrouillé par `test_les_villageois_ne_parlent_de_l_enquete_que_quete_en_cours` (×2).
-- ⚠️ `gen_mission_bucherons.py` / `gen_acces_donjon.py` (retirés, `dev/retires/`) réécrivaient Gautier depuis des dumps FIGÉS : importer leur sortie effacerait la quête.
-
-Verrouillé par `tests/test_enquete_escolives.py`.
-
-#### La bête de Dun-les-Places — enquête du rang E, premier lycanthrope
-Contenu : `dev/gen_enquete_morvan.py` → **un seul** `jsons/enquete_morvan_a_importer.json` (Borin relu du dump + 7 docs neufs). Scénario et arbitrages : `docs/lore/personnages/20261014_enquete_du_morvan.md`.
-- Borin (comptoir du Bastion) offre ET reçoit une quête d'**apport** unique, choix d'offre sous `rang_min {cite: lieu:auxerre, rang: E}` : `item:loup_garou_tete` (portion de la carcasse, débitée à la lame — la carcasse trop lourde tombe au sol) → `lieu:dun_les_places` (France (52,22)) → la meneuse Jacotte ouvre `lieu:clairiere_du_charbonnier` (service `acces`, salle de `donjon:clairiere_du_charbonnier`, UN loup-garou).
-- Barrière : `quete_active {types:[collect], cible:item:loup_garou_tete, objectif_atteint:false}` **sans** `combat_gagne` (à la différence d'Escolives) : une tête perdue au sol ne bloque pas la quête, la clairière se rouvre jusqu'à la remise.
-- Le charbonnier disparaît une fois la clairière gagnée (présence `combat_gagne … attendu:false`) ; le nom de la bête n'est jamais dit.
-- **Chemin du village** : Borin (hors `apport_en_cours`), Milo et Malakor l'indiquent à Auxerre (sud-est, sources de l'Yonne, lisière du Morvan) — géographie seule, les trois états : `dev/gen_direction_dun_les_places.py`, verrouillé par `tests/test_direction_dun_les_places.py`.
-- Clairière : image rognée à 1376×746 pour que son quadrillage dessiné tombe sur 40 × 20 cases (verrouillé).
-
-Verrouillé par `tests/test_enquete_morvan.py`.
-
-#### La route de Saint-Denis — escorte du rang C, 4ᵉ de Bouchard
-Contenu : `dev/gen_route_saint_denis.py` → **un seul** `jsons/route_saint_denis_a_importer.json` (`lieu:montmartre` et Geneviève relus du dump + docs neufs). Scénario et arbitrage : `docs/lore/personnages/20261108_la_route_de_saint_denis.md`.
-- Chaîne de Bouchard à Montmartre = **une variante par quête**, présences `quete_reussie` : la variante de la route silencieuse porte désormais `quete_reussie … attendu:false` de sa propre quête, et la variante Saint-Denis **recopie** ses scènes d'après (rapport, suite, passé) — un seul Bouchard à chaque étape (verrouillé).
-- Escorte sans `rencontre` (départ de Montmartre) vers `lieu:relais_de_saint_denis`, **fermé par `combat_gagne` du coude** (modèle Archives des Seuils) : on n'y dépose le convoi qu'après le serpent. Le coude est ouvert par la voix de Perrine (service `acces`), protégés DANS la salle, un seul `espece:serpent_de_marcel` (grades 2-3, potentiel verrouillé entre les planchers C et B).
-- Coude : image rognée à 1376×733 pour que son quadrillage dessiné tombe sur 30 × 16 cases (`GRILLE_COUDE`, verrouillé).
-
-Verrouillé par `tests/test_route_saint_denis.py`.
-
-#### La pièce derrière le mur — escorte du rang C, première quête d'Aélis après Jumièges
-Contenu : `dev/retires/gen_piece_derriere_le_mur.py` (retiré après les vestiges) → **un seul** `jsons/piece_derriere_le_mur_a_importer.json` (Villard, Aélis des Archives, Maëlys, Éléonore et `lieu:les_archives_des_seuils` RELUS du dump + docs neufs). Scénario et arbitrages : `docs/lore/personnages/20261119_la_piece_derriere_le_mur.md`.
-- Escorte `quete:piece_derriere_le_mur` offerte par Aélis (Archives) ET Villard (Cour des Arches), Jumièges réussie ; dépose au `lieu:seuil_de_la_boite`, gardé par l'énigme de sortie ; Besace profonde en récompense (`items`).
-- Sept énigmes chaînées (`prerequis`) : réserve → meuble → arches → Púca (dialogue) → maison de l'enfant (dialogue) → plan impossible → sortie (`combat_gagne` de `lieu:chambre_du_sac`). Lieux gardés par `enigme_resolue`.
-- Salle à **composition fixe** : Homme au sac ×1 + Nopperabō ×3 ; Aélis reste dehors (`proteges_restent_dehors`).
-- Le générateur refuse une énigme insoluble, des prérequis circulaires et toute erreur du linter.
-
-#### Les vestiges du premier passage — escorte du rang B, deuxième quête d'Aélis
-Contenu : `dev/gen_vestiges_premier_passage.py` → **un seul** `jsons/vestiges_premier_passage_a_importer.json` (Aélis des Archives, le commandeur de l'Enclos, `lieu:les_archives_des_seuils` RELUS du dump + docs neufs). Scénario et arbitrages : même séance que la pièce, § Troisième arbitrage.
-- Escorte `quete:vestiges_du_premier_passage` offerte par Aélis seule (pièce réussie, `rang_min` B de Lutecia). Son escorte est une liste **`offres`** (pièce + vestiges) ; le choix de la pièce porte `offre`. `gen_piece_derriere_le_mur.py`, qui réécrivait l'offre seule, est retiré (`dev/retires/`).
-- Chemin : `lieu:enclos_du_temple` → `lieu:galerie_du_commandeur` (gardien = le commandeur, service `acces`, laissez-passer) — **jamais** par les étages des catacombes : `donjon.passages_de_l_etage` ne consulte aucune barrière.
-- Énigmes : gravures (association, renvoie aux lieux de la boîte) → anneaux (crans) → `lieu:antichambre_de_l_arche` (sans gardien : escorte ET anneaux revérifiés à chaque pas, porte refermée après la quête) → arche éteinte (réseau) → `lieu:salle_de_l_arche_eteinte` (Aélis DANS la salle, 3 `espece:penanggalan` en composition fixe, grille 20 × 14 lue sur l'image) → serrure du retour (placement, `combat_gagne`) → dépose à `lieu:devant_la_porte_refermee`.
-
-Verrouillé par `tests/test_vestiges_premier_passage.py`.
-
-#### Partir pour Mu — escorte du rang A, troisième quête d'Aélis
-Contenu : `dev/gen_partir_pour_mu.py` → **un seul** `jsons/partir_pour_mu_a_importer.json` (Aélis des Archives, Maëlys, Aénor, `lieu:les_archives_des_seuils` RELUS du dump + docs neufs). Arbitrage : même séance que la pièce, § Quatrième arbitrage ; contenu livré § 7 quater.
-- Escorte `quete:partir_pour_mu`, 3ᵉ entrée des `offres` d'Aélis (vestiges réussis, `rang_min` A). **Maëlys renvoie aux Archives** sans tenir l'offre : son AVANT se ferme par `passages {lieu: seuil_de_mu, max: 0}` (un dict de condition ne porte qu'une `quete_reussie`).
-- Destination `lieu:seuil_de_mu` (sous-lieu de `lieu:mu`), barrière `ou` [escorte en cours, quête réussie]. Porte de l'ancrage `link:seuil_de_mu_to_notre_dame_portail`, `bouton: false` des deux côtés : aller par Aénor (§ Portail), retour par Hemi Taurua (tableau fixe), un cristal chacun. Aucun combat.
-- Mu sous la mer, aucune route : Kahu Rehua (marché du Dôme, `vente`) vend le cristal jaune (proposé). Aélis : voix d'escortée `pnj:aelis_de_montfaucon_vers_mu`, puis au fare des Marées (`pnj:aelis_de_montfaucon_mu`, APRÈS) ; absente des Archives pendant et après.
-
-Verrouillé par `tests/test_partir_pour_mu.py`.
-
-⚠️ `gen_partir_pour_mu.py` réécrit DE ZÉRO le fare, le marché, Moana, Kahu, Hemi et l'Aélis de Mu : le rejouer après l'import des quêtes de Mu effacerait leurs ajouts (même piège que Jumièges).
-
-#### Les quêtes de Mu — les douze du séjour (rang A)
-Contenu : `dev/gen_quetes_de_mu.py` (+ espèces `dev/gen_monstres_mu.py` : Naga, murène géante, Échidna) → **un seul** `jsons/quetes_de_mu_a_importer.json`. Récit : `docs/lore/cites/20261124_de_mu_aux_mondes_divins.md`.
-- **Un donneur par quête** : un `offres` à plusieurs entrées se tire au hasard parmi les éligibles sans voir les prérequis du dialogue (verrouillé). Gagner sa place : eaux troubles (apport, Rangi, 3 Naga) → service (escorte de Tama, Moana ; sas = faille gagnée + pièce de Kahu) → confiance (apport, Ana). Descente : escorte d'Aélis (fare → réseau ancien, vannes → chambre du sceau) ; la déduction du scellement ouvre l'antre.
-- **Indice vers la descente** (`INDICES_DESCENTE`, choix `indice_descente`) : Ana, Moana, Rangi, Hemi renvoient à Aélis au fare, confiance réussie → première entrée au réseau (`passages max 0` tient lieu de second `quete_reussie`). Delta seul : `dev/gen_indices_descente_mu.py` (4 PNJ relus du dump — le générateur complet diverge du dump depuis les retouches en base, 29/11).
-- **Fin de la parole DEVANT LA PORTE** (Auteur, 29/11, § 5 bis `fin_de_la_parole`) : transport de l'écaille vers `lieu:chambre_du_sceau` (`duree` 30 j : un transport écrit sans `duree` expire en 1 h) → Ana, à l'Institut, offre l'escorte `quete:ana_jusqu_a_la_porte` (voix d'escortée, déposée à l'arrivée ; absente de l'Institut le temps de l'escorte et du passage : deux `ou` liés par le ET, pas de ET dans un `ou`) → à la porte (présences : transport en cours, Ana en plus escorte réussie) : énigme `reseau` `enigme:passage_de_cerbere` → défense (`lieu:combat_devant_la_porte_scellee`, 2 Naga + 1 murène, ouverte par Ana `acces`, carte PROVISOIRE de l'antre) → « Poser l'écaille » (`transport_a_livrer` + `acces_libere`) = quatre nœuds du passage, quête réussie → Échidna remet le relevé. Hemi, Aélis au fare : répliques APRÈS. Musiques de lieu (`musique` du doc) : antre, chambre. Delta : `dev/gen_fin_mere_des_serpents.py` (`--personnage <id>` : remet un personnage juste après la parole, pour tester). Verrouillé par `test_quetes_de_mu.py` § La fin de la parole.
-- **Le siège d'Uanna** (`quete:le_siege_d_uanna`, transport, simple dialogue) : Tūwhare Ihimaera (Conseil) confie une pierre de séance une fois `enigme:scellement_de_la_porte` résolue (commun aux deux voies d'Échidna) → siège ouvert `ou` [transport en cours, réussie] → Atareta Pōtiki, lectrice (`livre`). Delta : `dev/gen_siege_d_uanna.py` (Tūwhare et le siège relus du dump). ⚠️ `gen_mu_temples_marche.py` réécrit le siège de zéro. Verrouillé par `tests/test_siege_d_uanna.py`.
-- **Échidna, choix définitif** : parole = transport de son écaille vers la porte (ci-dessus) ; combat = salle (grade 5-6), fermée dès la parole engagée, Échidna absente après la victoire (`combat_gagne`), Aélis la remplace. Copie partielle du relevé = `don` unique (Échidna ou Aélis), sous-catégorie `releve_des_seuils` **invendable** (`marche.SOUS_CATEGORIES_INVENDABLES`).
-- **Sept affaires** (apports ; cartographes, gardien, nom après la confiance) : donneur en ville → lieu ouvert `ou` [apport en cours, réussi] → énigme → `don` de la preuve par le PNJ du lieu (modèle Jacotte) → remise, trois issues **parlées** (aucun état).
-- ⚠️ Barrières, présences ET `conditions` d'énigme = vocabulaire `acces` : `quete_active` n'y connaît pas `id` (sous-filtre ignoré, donc PERMISSIF) → `types` + `cible` (verrouillé sur tous les docs).
-- Cartes de combat de l'Auteur, grilles 30 × 17 **relevées à l'œil** (`CARTES_COMBAT`, la lecture automatique ne les suit pas ; eau profonde de la faille à 0 : on se bat sur les rebords). Images des monstres : variantes tirées au sort (`murene_geante_transparent01.webp`, utils/images_monstres).
-
-Verrouillé par `tests/test_quetes_de_mu.py`.
-
-#### L'Hekla — l'arc de rang A après Mu
-Contenu : `dev/gen_quetes_de_l_hekla.py` (+ espèces `dev/gen_monstres_hekla.py`, images `dev/gen_images_hekla.py`) → **un seul** `jsons/quetes_de_l_hekla_a_importer.json`. Conception : `docs/plan_hekla.md`, `docs/hekla_neuf_cercles.md`.
-- **Chemin** : Aélis de Mu (scellement compris) donne rendez-vous ; Notre-Dame tire Hallgrímskirkja, Nidaros ou Bruges (liens portail Hallgrímskirkja ↔ Nidaros ↔ Bruges, Nidaros = son seul portail) ; forteresse (Islande (41,38)) ouverte à la copie du relevé **ou** à l'épreuve.
-- **Épreuve** : deux apports EXCLUSIFS (`libre_de_l_autre`), un donneur chacun — chasse (Gizurr : déduction des traces au bouton 🔍 de l'Islande, puis cavité à `combat_arrivee`, Malebranche `ia_fuyard_30`) · ruse (Sæmundr : déduction du registre aux cellules, aveu = `don` du démon). Seuil ouvert par `ou` des deux.
-- ⚠️ **Une salle classique ne s'ouvre QUE par le service `acces` d'un PNJ** (un par salle) : chaque espace des cercles est un LIEU EXPLORABLE (carte + grille) à `combat_arrivee` pour les geôliers secondaires, le gardien y est un PNJ POSTÉ (`cases`) qui ouvre sa salle gardée (même carte) ; `combat_gagne` ouvre le passage suivant pour toujours. Un donjon à étages ne note aucune victoire : jamais pour une chaîne de gardiens.
-- **Furies** = trois espèces, rôle porté par le KIT (le profil est tiré au hasard ; les profils universels restent compatibles) : Tisiphone sans tag `magique`/`distance`, Mégère `magie_demonologie_5` sans suffixe, Alecto `distance` + crachat de feu.
-- **Registre des entrées** : condition de dialogue `intro_raison` (`None` = aucune raison inscrite). Descente = apport d'Aélis, 800 XP (600 + 200, une seule quête), preuve = givre remis par Lucifer ; issue du Cocyte à sens unique (`bouton: false` côté seuil).
-- Grilles des 17 cartes relevées à l'œil (une composante gardée par `_principale`), à retoucher dans l'éditeur.
-
-Verrouillé par `tests/test_quetes_de_l_hekla.py`.
+#### Poser un PNJ dans un lieu qui en a déjà un
+- **Ajouter sa présence en FIN de liste** du lieu relu : `pnj[0]` est le tenancier pour le transport, la direction, les images de façade et le nom tiré par `appliquer` ; un PNJ inséré en tête le remplace en silence.
+- **Mémoire du joueur** : une réplique qui suppose un acte passé se conditionne sur lui (`quete_reussie`, `rang_min` dans la cité) et n'existe pas pour un inconnu. Le générateur vérifie que chaque `quete:*` cité est une offre écrite du dump (`services.<x>.offre` ou `.offres[]`) : un id faux ne s'affiche jamais, sans aucun symptôme.
+- **Un rang dans une réplique** : ne pas nommer le palier (« platine ») sous une condition `rang_min`, qui laisse passer tous les rangs supérieurs.
 
 #### Passages dans un lieu — condition `passages`
 - `character["passages"] = {lieu_id: n}` : nombre d'ENTRÉES, compté par `pnj.poser_pnj_present` **avant** le tirage (le passage en cours compte déjà). Même sémantique que le tirage : refresh = 0, ressortir/rentrer = +1, connexion interne = 0. Champ absent ⇒ 0 (un perso compte à partir de sa prochaine entrée).
 - Condition `{"passages": {lieu, min?, max?}}`, bornes **incluses**, au moins une — **dans les deux vocabulaires** (présence `pnj[].conditions` / bloc `acces`, et `condition` d'un choix). UN prédicat : `pnj.passages_ok` (importé par `acces`). Fail-closed : `lieu` absent, borne non entière, aucune borne, sous-clé inconnue. Linter : `lint_dialogues.fautes_passages` (+ `min > max`) ; éditeur de lieux : sous-filtres `min`/`max` de genre `entier`.
-
-#### Élise, herboriste naine — scènes au fil des passages
-Contenu : `jsons/pnj_elise_herboriste_a_importer.json` (`pnj:elise_herboriste`, `pnj:aubergiste_du_coq_de_lutece`, `lieu:le_coq_de_lutece` — auberge en bas à droite de Lutecia, porte (80,40)).
-- Scènes par passage au Coq : S1 au 1ᵉʳ seulement (une première rencontre ne se rejoue pas) · S2 répétée du 2ᵉ au 6ᵉ (`min 2, max 6`) · S3 dès le 7ᵉ (`min 7`, rattrapable au 8ᵉ) · S4 au 8ᵉ. La plus récente **en tête**, libellés tous distincts (verrouillé). Élise présente tant que `passages ≤ 8` ; l'aubergiste dès 9 — « partie hier matin » au 9ᵉ, panier et corps retrouvés à partir du 10ᵉ. ⚠️ Ces bornes sont écrites en six endroits du JSON (choix d'Élise, de l'aubergiste, conditions de présence du lieu) : les décaler ensemble.
-- Service `soin` gratuit (`cout_cuivre: 0`, ½ PV), en fin de S1 et depuis l'accueil. Le nœud `depart` (fin de S4) arme `delai_min` 1 j → `noeud_attente: table_vide` : elle n'est plus là si l'on rouvre le dialogue pendant ce passage.
-- L'aubergiste est une ELFE (texte au féminin, « L'aubergiste »/« L'elfe » en narration pour ne pas confondre avec le « Elle » d'Élise). Images : portraits `pnj/herboriste_Elise_naine_f.jpg`, `pnj/aubergiste_Coq_de_Lutece_elfe_f.jpg` (recadrés 464×580 des scènes), présences `towns/pnj_herboriste_Elise_naine_f_le_coq_de_lutece.jpg`, `towns/pnj_aubergiste_Coq_de_Lutece_elfe_f_le_coq_de_lutece.jpg`.
-
-- **Quête d'apport « Trois plantes pour Élise »** (`quete:plantes_d_elise`, 3 × `item:Fleur_de_souci` — déjà récoltable à Lutecia, zone `collines` au nord-est —, 40 XP, unique) : proposée en fin de S3 et depuis l'accueil dès le 7ᵉ passage (`apport_offert` ET `passages min 7`). Remise à Élise, ou à l'aubergiste après sa disparition (« Elle les attendait. »). ⚠️ « trois » est écrit en toutes lettres dans `apport_accepte` et `apport_remis` : changer `quantite`, c'est retoucher ces deux nœuds. ⚠️ Retirer le souci des `ressources` de `lieu:lutecia` rendrait la quête infaisable (verrouillé contre le dernier dump par `test_contenu_elise_et_aubergiste_partagent_la_quete`).
-
-Verrouillé par `tests/test_passages.py`, `tests/test_apport.py`.
 
 #### Quête d'APPORT confiée par un PNJ — service `apport`
 « Rapporte-moi N × cet objet. » Logique pure `utils/apport.py`, router `_resoudre_apport`. Distincte de l'épreuve d'apport de RANG (`services.rang.apport`, guilde seulement).
@@ -427,7 +344,7 @@ Une zone porte son propre contenu ; un lieu qui la pose le reçoit, en plus de s
 - 🔎 : une piste de placement porte le nom de sa zone (`zone_de_cle`).
 - Édition : `/admin/zones` (défauts, usage, doc zone, régions, aperçu lecture seule `apercu_lieu` — provenance défaut/lieu/placement, exclu barré, `doublon` = défaut qui recopie une entrée du lieu) ; éditeur de carte (contenu du placement sous ses grades, exclusions au bas des panneaux Rencontres/Ressources → `PUT /api/lieu/{id}/exclusions`). API `routers/zones.py` `/api/zones-admin/*` : fusion sur le doc relu, création refusée sur un `_id` pris, suppression refusée pour une zone posée.
 - **Une zone par BIOME, jamais par lieu** (Auteur, 16/11) : nom et `_id` génériques, sans référence à une région ou un lieu réels ; un milieu différent (forêt sèche vs feuillus tempérés) = une zone neuve, pas un filtre `regions` (gardé en réserve pour un endémique isolé, plus écrit par aucun amorçage). Catalogue : `docs/zones_biomes_proposition.md`. Révision (Auteur, 15/11, `dev/gen_defauts_zones_biomes.py`) : défauts = faune + monstres COMMUNS (humanoïdes, morts-vivants, esprits ordinaires) — jamais légendaire, boss, nommé, ange ni démon ; filtre `regions` sur la faune TYPÉE d'une zone partagée par plusieurs continents. Zones de cité, habitables et calques de danger restent sans défaut.
-- Amorçage : `dev/gen_defauts_zones.py`, puis `dev/gen_zones_biomes.py`, puis `dev/gen_defauts_zones_biomes.py` (cf. `telluris-admin-tools`).
+- Amorçage : `dev/gen_defauts_zones.py`, puis `dev/gen_zones_biomes.py`, puis `dev/gen_defauts_zones_biomes.py` (cf. `docs/catalogue_contenu.md` § Générateurs).
 
 
 ### Découpe du bois

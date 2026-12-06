@@ -65,7 +65,7 @@ Une image de LIEU différente quand Ana est là (comme Milo à l'auberge) : clé
 - ❌ **Changer un id** (`ANA_PORTE`, `E_PASSAGE`, `COMBAT_PORTE`, `Q_ESCORTE_ANA`, `Q_PAROLE`) : les conditions sont fail-closed, le choix disparaît sans erreur.
 - ❌ **Écrire `quete_active: {id: …}` dans une présence / un `acces` / une énigme** : ce vocabulaire ne connaît que `types` + `cible` (sous-filtre `id` ignoré = PERMISSIF). Les dialogues, eux, acceptent `id`.
 - ❌ **Ajouter un ET dans un `ou`** : une clause = un dict d'UNE clé ; voir `ANA_A_L_INSTITUT` (De Morgan).
-- ❌ **Rejouer `gen_quetes_de_mu.py` en pensant que c'est sans risque** : il réécrit DE ZÉRO plusieurs PNJ (cf. `telluris-quetes-pnj` § Les quêtes de Mu) ; pour la porte, préférer le delta `gen_fin_mere_des_serpents.py`.
+- ❌ **Rejouer `gen_quetes_de_mu.py` en pensant que c'est sans risque** : il réécrit DE ZÉRO plusieurs PNJ (cf. `docs/catalogue_contenu.md` § Les quêtes de Mu) ; pour la porte, préférer le delta `gen_fin_mere_des_serpents.py`.
 - ❌ **Réintroduire `intro_musique` / `taverne_musique` / `lieu_musique`** dans `main.py` ou le template : un seul `page_musique`, choisi par `utils/musique.py`.
 - ⚠️ La carte de combat de la porte est **PROVISOIRE** (celle de l'antre) : `IMAGE_COMBAT_PORTE` + `grille_antre` dans `CARTES_COMBAT`. La remplacer = changer les deux, puis relancer le test de grille d'un seul tenant.
 
@@ -79,4 +79,4 @@ node dev/check_js.js
 ```
 Échec connu, sans rapport : `test_missions_rang_b_a_lutecia.py::test_le_cristal_jaune_ne_vient_que_des_coffres_de_donjon` (le dump du 29/11 contient une nouvelle source de cristal jaune, `lieu:siege_d_enmebulugga_de_mu`).
 
-Doc des systèmes : compétences `telluris-quetes-pnj` (§ Les quêtes de Mu, puce « Fin de la parole DEVANT LA PORTE ») et `telluris-social-ui` (§ Sons, musique de la page).
+Doc des systèmes : `docs/catalogue_contenu.md` (§ Les quêtes de Mu, puce « Fin de la parole DEVANT LA PORTE »), compétence `telluris-social-ui` (§ Sons, musique de la page).

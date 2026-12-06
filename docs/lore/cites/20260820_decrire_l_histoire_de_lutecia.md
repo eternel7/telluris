@@ -26,6 +26,16 @@ Sous Lutècia s'étendent d'anciennes carrières et les catacombes. On y chasse 
 
 La guilde des aventuriers de Lutècia, **le Grand Relais des Frontières**, se dresse sur la grande voie des portes ([Maëlys, maîtresse de guilde](../personnages/20261011_maelys_maitresse_de_guilde.md)). Éléonore de Vaugirard tient la réception ; la maîtresse de guilde est **Maëlys de Valombre**, une naine qui a succédé à un vieil elfe porté disparu.
 
+## Le conseil et la Cour des Miracles
+
+Le conseil des institutions siège à la **Maison aux Piliers**, sur la place de Grève, là où la place descend en pente douce jusqu'au sable du fleuve. Sous sa galerie de piliers trapus, les solliciteurs attendent sur des bancs de chêne qu'un clerc les appelle ; ils ne voient presque jamais le prévôt, mais ils voient le registre. ?{Le clerc s'appelle Étienne Boileau, un hobbit qui tient aussi le registre des métiers.}?
+
+Les marchands parlent au conseil par la **Hanse de l'eau**, la vieille compagnie des bateliers et des négociants du fleuve, dont la nef d'argent se porte à l'épaule. ?{Son facteur, Perrenelle Marcel, reçoit à la Maison de négoce de la Grève, une taille de bois à la main.}?
+
+Au nord des Halles, au bout d'une ruelle qui tourne deux fois sur elle-même, s'ouvre la **Cour des Miracles**. Le jour, il en sort des aveugles, des estropiés et des plaies qui suintent sous les bandages ; le soir, sous les feux, les aveugles comptent leurs pièces et les béquilles s'empilent en tas. On y parle à des cagoux et à des archisuppôts, d'anciens écoliers qui enseignent l'argot. Au-dessus d'eux règne le **Grand Coësre** : personne ne prononce son nom, et ceux qui disent l'avoir vu ne décrivent pas le même homme. ?{L'archisuppôt qui reçoit les étrangers se fait appeler Ragot.}?
+
+?{Les Paladins de Montmartre reçoivent par Thibaut de Clichy, un nain, chancelier du commandeur ; la Cour des Arches par son greffier, Pierre de Montreuil, un elfe.}?
+
 ## Les noms de la mémoire
 
 ?{Plusieurs grands noms appartiennent à la mémoire de la cité sans l'avoir fondée : Jules César, observateur des peuples de la Gaule du Nord, dont les descriptions sont encore lues par les cartographes ; Charlemagne, dont l'époque a structuré les routes et les relais qui mènent à Lutècia.}? Clovis reste dans la mémoire de Lutècia, pas dans celle d'Orléans. Jeanne, elle, vit dans les chants des Paladins.
@@ -33,6 +43,6 @@ La guilde des aventuriers de Lutècia, **le Grand Relais des Frontières**, se d
 ## 🗂 Échanges de travail
 
 - **Source :** [conversation ChatGPT](https://chatgpt.com/g/g-p-6a836af71c6c8191a84e3d2ec701c896/c/6a86ad81-d268-83eb-8da7-b4b4d3999784)
-- **Créée :** 20/08/2026 · **mise à jour :** 13/09/2026
+- **Créée :** 20/08/2026 · **mise à jour :** 06/12/2026 (conseil, Hanse de l'eau, Cour des Miracles : questionnaire de l'Auteur ; noms des intermédiaires proposés)
 - **Messages :** 2
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20260820_decrire_l_histoire_de_lutecia.md`.

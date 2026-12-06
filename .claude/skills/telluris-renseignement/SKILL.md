@@ -77,8 +77,8 @@ Spécification validée par l'Auteur (13-14/11/2026), implémentée. Module pur 
 - **Bornes de rang** (`borne_rang`, AVANT tout paiement ; sujet grisé avec la raison, ni débit ni délai) : rang de l'interlocuteur ≥ grade du sujet (recrue : `rang_de_niveau`, dérivé de `QUETE_RANG_NIVEAU_ENTREE` ; réceptionniste : aucune) ET rang du joueur ≥ grade − 1, rang = meilleur de CETTE guilde et de la capitale du pays (`rang_joueur_guilde`). Grade = l'espèce, ou la pire du donjon ; matière et lieu : aucun.
 - **Savoir d'une recrue** (`savoir_recrue`, le meilleur gagne) : `affrontes` (2-3 espèces du pays de grade ≤ le sien, graine = son id, rien de stocké) ⇒ exact sans jet ; sinon pistes du pays (origine = cité de la guilde) ⇒ jet + `RENS_RECRUE_ORIGINE_BONUS` ; sinon méthode de sa vocation ⇒ jet ; sinon rien.
 - **Pourboire** (`cout_recrue`) = `RENS_RECRUE_POURBOIRE` × `RENS_COUT_MULT[niveau]` × (1 + niveau de la recrue / 10) ; `+RENS_RECRUE_AFFINITE` (`recrutement.ajuster_affinite`). Aucune XP au joueur (le jet est celui de la recrue).
-- **Contenu** : `dev/gen_renseignement_guilde.py` → `jsons/renseignement_guilde_a_importer.json` (règles + les 26 PNJ de comptoir, doc RELU fusionné : service, choix au nœud de départ, nœud `renseignement_ouvre` ; lint sans erreur). Lint : `NOEUDS_REQUIS["renseignement"] = {"ouvre"}`.
-- ⚠️ Un pays sans `rencontres`/`ressources` (Angleterre au dump du 13/11) ⇒ aucun sujet « du coin » : lacune de contenu, pas de repli.
+- **PNJ de comptoir** : le service se pose sur le doc RELU et fusionné (service, choix au nœud de départ, nœud `renseignement_ouvre`) ; lint : `NOEUDS_REQUIS["renseignement"] = {"ouvre"}`. Lot écrit : `docs/catalogue_contenu.md` § Renseignement.
+- ⚠️ Un pays sans `rencontres`/`ressources` ⇒ aucun sujet « du coin » : lacune de contenu, pas de repli.
 - Verrouillé par `tests/test_renseignement.py` § Salle commune et `tests/test_renseignement_endpoints.py` (fixture `guilde`).
 
 ## Variables de monde

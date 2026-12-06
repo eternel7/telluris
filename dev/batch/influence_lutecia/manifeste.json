@@ -1,0 +1,19 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/dblwflsg5yymxq8hipan5bpvcnmxuonkbmnj",
+		"batches/3f20zq2u2bmsbp6hcy6p60ammd2xedipc2ni"
+	],
+	"images": {
+		"clerc_hobbit_m_maison_aux_piliers01": "clerc_hobbit_m_maison_aux_piliers01.webp",
+		"facteur_ogre_f_hanse_de_l_eau01": "facteur_ogre_f_hanse_de_l_eau01.webp",
+		"chancelier_nain_m_montmartre01": "chancelier_nain_m_montmartre01.webp",
+		"greffier_elfe_m_cour_des_arches01": "greffier_elfe_m_cour_des_arches01.webp",
+		"maison_aux_piliers_lutecia01": "maison_aux_piliers_lutecia01.webp",
+		"cour_des_miracles_lutecia01": "cour_des_miracles_lutecia01.webp",
+		"cour_des_miracles_lutecia02": "cour_des_miracles_lutecia02.webp",
+		"archisuppot_humain_m_cour_des_miracles01": "archisuppot_humain_m_cour_des_miracles01.webp"
+	},
+	"echecs": []
+}

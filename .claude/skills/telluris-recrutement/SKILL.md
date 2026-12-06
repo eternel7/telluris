@@ -6,7 +6,7 @@ description: Recruitment, group combat and companions — expedition's pooled gr
 ### Capacités mises en commun par l'expédition (`utils/expedition.py`)
 Ce que le groupe sait faire **ensemble**, et non ce que chacun sait faire seul : `membres` (principal en tête, **jamais de monture** — cf. Conventions §7), `porteur_avec_tag` (sac + slots, tout membre), `meilleur_negociateur` (Cha **buffé**, seuil d'affinité pour qu'un compagnon prenne la parole). Chaîne d'import acyclique `bois → expedition → recrutement`. Couvert par `tests/test_expedition.py` et `tests/test_marchandage_groupe.py`.
 
-Contenu : `jsons/competences_allie_a_importer.json` — compétences actives `cible:"allie"`, niveau 1 et non 0 (absentes du choix de création).
+Compétences actives `cible:"allie"` : niveau 1, jamais 0 (le niveau 0 est l'offre de la création).
 
 
 ### Recrutement d'aventuriers & combat de groupe
