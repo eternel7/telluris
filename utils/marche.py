@@ -385,13 +385,14 @@ def _get_marche_map() -> dict:
 			if est_sur_commande(r):
 				continue
 			cat = r.get("lieu_categorie")
-			scope = r.get("lieu_portee")
-			cible = (portee.setdefault(scope, {"besoins": {}, "produits": {}})
-					 if scope else {"besoins": besoins, "produits": produits})
+			scopes = portees_recette(r)
+			cibles = ([portee.setdefault(s, {"besoins": {}, "produits": {}}) for s in scopes]
+					  if scopes else [{"besoins": besoins, "produits": produits}])
 			outputs.add(r.get("objet_final"))
 			if cat:
-				cible["produits"].setdefault(cat, set()).add(
-					objet_final_item_id(r.get("objet_final", "")))
+				for cible in cibles:
+					cible["produits"].setdefault(cat, set()).add(
+						objet_final_item_id(r.get("objet_final", "")))
 			# ⚠️ Recette à trophée : son produit seulement — aucun de ses intrants n'est un
 			# besoin de la catégorie ni une feuille (cf. `est_recette_trophee`).
 			if est_recette_trophee(r):
@@ -401,7 +402,8 @@ def _get_marche_map() -> dict:
 					continue
 				inputs_all.add(cle)
 				if cat:
-					cible["besoins"].setdefault(cat, set()).add(cle)
+					for cible in cibles:
+						cible["besoins"].setdefault(cat, set()).add(cle)
 		# Une clé item-ref est « produite » si une recette a cet item pour objet_final.
 		outputs_ids = {objet_final_item_id(o) for o in outputs if o}
 		feuilles = {k for k in inputs_all
@@ -523,6 +525,25 @@ def cles_consommees() -> set:
 # objet sans recette locale retomberait sur son prix poids/rareté au lieu du coût propagé —
 # soit « acheter là où c'est produit, revendre là où ça ne l'est pas », exactement la machine
 # à or que `tests/test_appro_comptoir.py::test_aucun_arbitrage_…` verrouille.
+
+def portees_recette(recette: dict) -> tuple:
+	"""Les portées d'une recette : `lieu_portee` est un id de lieu OU une LISTE d'ids (une
+	arme du Japon : `["lieu:japon", "lieu:tokyo"]` — les pays n'ont pas de parent commun).
+	La recette se cuit sous AU MOINS UNE d'elles. Absent / vide ⇒ `()` = portée mondiale."""
+	brut = (recette or {}).get("lieu_portee")
+	if not brut:
+		return ()
+	if isinstance(brut, str):
+		return (brut,)
+	return tuple(dict.fromkeys(s for s in brut if isinstance(s, str) and s))
+
+
+def portee_recette_ok(recette: dict, lieu_doc: dict) -> bool:
+	"""Vrai si la recette peut se cuire sous ce lieu : mondiale, ou l'une de ses portées est
+	dans la chaîne d'ancêtres du lieu."""
+	scopes = portees_recette(recette)
+	return not scopes or bool(set(scopes) & set(portees_lieu(lieu_doc)))
+
 
 def portees_lieu(lieu_doc: dict, get_doc_fn=None) -> tuple:
 	"""Le lieu lui-même PUIS ses ancêtres `lieu_parent`, du plus proche au plus lointain —
@@ -672,9 +693,9 @@ def recettes_trophee_lieu(lieu_doc: dict) -> list:
 	out = []
 	for cat in categories_incluses(categorie):
 		for r in (_recettes_trophee or {}).get(cat, []):
-			if r.get("lieu_portee"):
+			if portees_recette(r):
 				scopes = scopes if scopes is not None else set(portees_lieu(lieu_doc))
-				if r["lieu_portee"] not in scopes:
+				if not scopes & set(portees_recette(r)):
 					continue
 			out.append(r)
 	return out
@@ -1467,9 +1488,10 @@ def lieu_recettes(lieu_categorie: str) -> list:
 			# ⚠️ Une recette PORTÉE sort de l'index par catégorie : sinon elle serait cuite
 			# par toutes les boutiques du métier, ce que la portée sert précisément à éviter.
 			# Elle n'est servie que par `recettes_lieu`, qui connaît le lieu.
-			scope = r.get("lieu_portee")
-			if scope:
-				portees.setdefault(scope, {}).setdefault(cat, []).append(r)
+			scopes = portees_recette(r)
+			if scopes:
+				for scope in scopes:
+					portees.setdefault(scope, {}).setdefault(cat, []).append(r)
 			else:
 				index.setdefault(cat, []).append(r)
 		# ⚠️ Sentinelle (`_recettes_par_lieu`) publiée EN DERNIER, cf. `_get_marche_map`.

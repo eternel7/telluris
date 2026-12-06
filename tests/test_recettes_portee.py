@@ -245,3 +245,33 @@ def test_le_prix_ne_depend_PAS_du_lieu(monde):
 	dehors = marche.params_vente_lieu(FOURNIL_B, croissant, "item:Croissant")
 	assert dedans[1] == cout and dedans[0] < dedans[1]
 	assert dehors[1] > dedans[1]
+
+
+# ── Portée en LISTE : une recette sous plusieurs lieux sans parent commun ───────
+
+TARTE = {"_id": "recette:tarte", "type": "recette", "lieu_categorie": "boulangerie",
+		 "lieu_portee": ["lieu:auxerre", "lieu:ailleurs"], "objet_final": "Tarte",
+		 "quantite_produite": 1, "matieres_premieres": [{"item": "item:Pomme", "quantite": 2}]}
+
+
+def test_portees_recette_normalise_chaine_liste_et_absence():
+	assert marche.portees_recette(PAIN) == ()
+	assert marche.portees_recette(QUICHE) == ("lieu:auxerre",)
+	assert marche.portees_recette({"lieu_portee": ["lieu:a", "", "lieu:a", "lieu:b"]}) == ("lieu:a", "lieu:b")
+	assert marche.portees_recette({"lieu_portee": []}) == ()
+
+
+def test_une_portee_en_liste_se_cuit_sous_chacun_de_ses_lieux(monde, monkeypatch):
+	monkeypatch.setattr(marche, "_all_recettes", lambda: [PAIN, TARTE])
+	marche.reset_prix_cache()
+	assert TARTE not in marche.lieu_recettes("boulangerie")
+	for fournil in (FOURNIL_A, FOURNIL_B):
+		ids = [r["_id"] for r in marche.recettes_lieu(fournil)]
+		assert ids.count("recette:tarte") == 1
+		assert "item:Tarte" in marche.produits_lieu(fournil)
+		assert "item:Pomme" in marche.besoins_lieu(fournil)
+		assert marche.portee_recette_ok(TARTE, fournil)
+	hors = {"_id": "lieu:fournil_c", "type": "lieu", "categorie": "boulangerie"}
+	assert "recette:tarte" not in [r["_id"] for r in marche.recettes_lieu(hors)]
+	assert not marche.portee_recette_ok(TARTE, hors)
+	assert marche.portee_recette_ok(PAIN, hors)

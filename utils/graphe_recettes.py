@@ -87,7 +87,7 @@ def construire_graphe(recettes: list, items: list) -> dict:
 				"kind": "recette",
 				"recette": rid,
 				"lieu_categorie": r.get("lieu_categorie") or "",
-				"lieu_portee": r.get("lieu_portee") or "",
+				"lieu_portee": ", ".join(marche.portees_recette(r)),
 				"quantite": quantite,
 				"quantite_produite": int(r.get("quantite_produite", 1) or 1),
 				"sur_commande": marche.est_sur_commande(r),
