@@ -987,12 +987,14 @@ def _resoudre_direction(pnj_doc: dict, lieu_doc: dict, saisie) -> tuple[str | No
 	   `trouve` aussi, MÊME FORME que par le nom, pour le lieu de ce type le plus proche (`transport.plus_proche`) — AVANT le nom à
 	   article près : « fumoir » est le type, pas l'enseigne « Le Fumoir » ;
 	3. nom exact à article près → `trouve` ;
-	3 bis. lieu HORS de la ville nommé exactement (`transport.chercher_lieu_lointain`, saisie
-	   NON assistée : aucune aide, aucune suggestion) → `trouve`, {direction} =
-	   `transport.texte_lointain` (porte à prendre, étapes, région) ;
+	3 bis. lieu HORS de la ville nommé exactement (`transport.chercher_lieu_lointain`, aucune
+	   aide à la saisie) → `trouve`, {direction} = `transport.texte_lointain` (distance, région
+	   hors du pays, cap sur la carte, sortie de la cité) ;
 	4. type à `TYPE_LEVENSHTEIN_MAX` au plus → `type_propose` ({type}) ; le « Oui » (`_type`,
 	   retiré par le router) rejoue la saisie avec le type exact → étape 2 ;
-	5. nom approchant → `proche` et ses {suggestions} ; sinon `inconnu`.
+	5. nom approchant dans la ville, sinon lieu lointain approchant
+	   (`transport.approcher_lieu_lointain` : mot du nom, faute de frappe) → `proche` et ses
+	   {suggestions} ; sinon `inconnu`.
 	{recherche} = la saisie assainie, rendue au joueur en `textContent` seulement."""
 	noeuds = ((pnj_doc.get("services") or {}).get("direction") or {}).get("noeuds") or {}
 	nom = transport.nettoyer_recherche_lieu(saisie)
@@ -1021,9 +1023,12 @@ def _resoudre_direction(pnj_doc: dict, lieu_doc: dict, saisie) -> tuple[str | No
 		return noeuds.get("type_propose"), {
 			"recherche": nom, "type": transport.libelle_type_joueur(type_trouve["proche"]),
 			"_type": type_trouve["proche"]}
-	if trouve.get("suggestions"):
-		noms = trouve["suggestions"]
-		liste = noms[0] if len(noms) == 1 else ", ".join(noms[:-1]) + " ou " + noms[-1]
+	# Sinon, un lieu lointain approchant (« Hekla » → la forteresse de l'Hekla) : sa réplique
+	# rejoue le nom exact, qui aboutit à l'étape 3 bis.
+	noms = trouve.get("suggestions") or transport.approcher_lieu_lointain(nom, lieu_doc, index, graphe)
+	if noms:
+		dits_noms = [transport.article_minuscule(n) for n in noms]
+		liste = dits_noms[0] if len(noms) == 1 else ", ".join(dits_noms[:-1]) + " ou " + dits_noms[-1]
 		# `_noms` n'est pas un placeholder : le router le retire pour bâtir les répliques.
 		return noeuds.get("proche"), {"recherche": nom, "suggestions": liste, "_noms": noms}
 	return noeuds.get("inconnu"), {"recherche": nom}

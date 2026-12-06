@@ -333,7 +333,8 @@ def test_resoudre_direction_reprend_la_phrase_des_courses(monkeypatch):
 	suivant, dits = rp._resoudre_direction(doc, BOUCHERIE, "Le Salloir")
 	assert suivant == "n_proche"
 	assert dits["recherche"] == "Le Salloir"
-	assert dits["suggestions"].startswith("Le Saloir")
+	# Dit au fil de la phrase (article en minuscule) ; la réplique rejoue le nom exact.
+	assert dits["suggestions"].startswith("le Saloir")
 	assert dits["_noms"][0] == "Le Saloir"
 
 	suivant, dits = rp._resoudre_direction(doc, BOUCHERIE, "Qwxz")
@@ -354,7 +355,7 @@ def test_suggestion_cliquable_rejoue_la_saisie_et_trouve_le_lieu(monkeypatch):
 	c = choix[0]
 	assert c["id"] == "chercher" and not c["saisie"] and not c["action"]
 	assert c["rejouer"] == {"noeud": "n_demande", "saisie": "Le Saloir"}
-	assert "Le Saloir" in c["label"]
+	assert c["label"] == "Oui, le Saloir."
 	suivant, dits = rp._resoudre_direction(doc, BOUCHERIE, c["rejouer"]["saisie"])
 	assert suivant == "n_trouve" and dits["lieu"] == "Le Saloir"
 
@@ -1407,19 +1408,80 @@ def test_lieu_lointain_trouve_sur_nom_exact_seulement():
 	assert transport.chercher_lieu_lointain("Hekla", BOUCHERIE, index, graphe) is None
 
 
-def test_texte_lointain_porte_etapes_region():
+def test_texte_lointain_distance_region_cap_sortie():
 	docs, fd = _monde_lointain()
 	index = transport.index_lieux_lointains(fd)
 	graphe = focalisation.charger_graphe(fd)
-	# boucherie → ville → porte → islande → reykjavik → forge : 5 étapes, porte plein nord.
+	# boucherie → ville → porte → islande → reykjavik → forge : 5 liens (« loin »), porte plein
+	# nord ; sur l'Islande, on entre en (5, 5) et l'on repart vers Reykjavík en (9, 9) : sud-est.
+	# Bourgade n'a pas de pays : la région est dite.
 	assert transport.texte_lointain(BOUCHERIE, "lieu:forge_rey", index, graphe) == \
-		"loin d'ici, à 5 étapes de route, vers Reykjavík : prenez la porte au nord d'ici"
+		"loin d'ici, du côté de Reykjavík, au sud-est de Bourgade : " \
+		"prenez la porte au nord d'ici, puis tirez vers le sud-est"
 	assert transport.texte_lointain(BOUCHERIE, "lieu:reykjavik", index, graphe) == \
-		"loin d'ici, à 4 étapes de route, vers Islande : prenez la porte au nord d'ici"
+		"loin d'ici, au pays d'Islande, au sud-est de Bourgade : " \
+		"prenez la porte au nord d'ici, puis tirez vers le sud-est"
 	sans_lien = {k: v for k, v in graphe.items() if k != "lieu:porte_nord"}
 	sans_lien["lieu:ville"] = [a for a in graphe["lieu:ville"] if a["voisin"] != "lieu:porte_nord"]
 	assert transport.texte_lointain(BOUCHERIE, "lieu:reykjavik", index, sans_lien) == \
-		"loin d'ici, vers Islande, mais je ne saurais pas vous dire par où passer"
+		"loin d'ici, au pays d'Islande, mais je ne saurais pas vous dire par où passer"
+
+
+def test_texte_lointain_meme_pays_sortie_sans_porte_la_mieux_placee():
+	"""Cas de Reykjavík → forteresse de l'Hekla : même pays (aucune région), la cité sort
+	directement sur le pays par TROIS liens ; on retient celui qui débouche au plus près du
+	départ vers la destination (l'est), pas le premier venu."""
+	pays = {"_id": "lieu:islande", "type": "lieu", "categorie": "pays", "label": "Islande"}
+	rey = {"_id": "lieu:rey", "type": "lieu", "categorie": "ville", "label": "Reykjavík",
+		   "lieu_parent": "lieu:islande"}
+	comptoir = {"_id": "lieu:comptoir", "type": "lieu", "categorie": "negociant",
+				"label": "Le Comptoir", "lieu_parent": "lieu:rey"}
+	fort = {"_id": "lieu:fort", "type": "lieu", "categorie": "forteresse",
+			"label": "La forteresse de l'Hekla", "lieu_parent": "lieu:islande"}
+	index = {d["_id"]: d for d in (pays, rey, comptoir, fort)}
+
+	def lien(lid, a, pa, b, pb):
+		return {"_id": lid, "type": "connection",
+				"nodes": [{"lieu": a, "pos": pa}, {"lieu": b, "pos": pb}]}
+	liens = [
+		lien("link:c", "lieu:rey", [52, 19], "lieu:comptoir", [0, 0]),
+		lien("link:sud", "lieu:rey", [34, 46], "lieu:islande", [31, 36]),
+		lien("link:est", "lieu:rey", [85, 24], "lieu:islande", [32, 35]),
+		lien("link:fort", "lieu:islande", [41, 38], "lieu:fort", [0, 0]),
+	]
+	focalisation.reset_graphe_cache()
+	graphe = focalisation.charger_graphe(lambda sel, **_k: liens)
+	focalisation.reset_graphe_cache()
+	# comptoir → rey → islande → fort : 3 liens, « pas très loin ».
+	assert transport.texte_lointain(comptoir, "lieu:fort", index, graphe) == \
+		"pas très loin d'ici, à l'est de Reykjavík : sortez de la ville par l'est, puis tirez vers l'est"
+
+
+def test_distance_qualitative_paliers():
+	for plafond, texte in transport.DISTANCE_PALIERS:
+		assert transport.distance_qualitative(plafond) == texte
+	dernier = transport.DISTANCE_PALIERS[-1][0]
+	assert transport.distance_qualitative(dernier + 1) == transport.DISTANCE_AU_DELA
+
+
+def test_lieu_lointain_approche_par_mot_et_faute_de_frappe():
+	"""Un mot du nom, ou une faute de frappe, propose le lieu le plus HAUT (pas ses salles) ;
+	jamais de ressemblance sur le nom entier, ni de lieu de la ville, ni d'arène."""
+	docs, fd = _monde_lointain()
+	fort = {"_id": "lieu:forteresse_de_l_hekla", "type": "lieu", "categorie": "forteresse",
+			"label": "La forteresse de l'Hekla", "lieu_parent": "lieu:islande"}
+	cour = {"_id": "lieu:cour_hekla", "type": "lieu", "categorie": "chemin",
+			"label": "La cour de l'Hekla", "lieu_parent": "lieu:forteresse_de_l_hekla"}
+	index = dict(transport.index_lieux_lointains(fd), **{d["_id"]: d for d in (fort, cour)})
+	graphe = focalisation.charger_graphe(fd)
+	approche = lambda nom: transport.approcher_lieu_lointain(nom, BOUCHERIE, index, graphe)
+	assert approche("Hekla") == ["La forteresse de l'Hekla"]   # l'arène « Hekla » : jamais
+	assert approche("Hecla") == ["La forteresse de l'Hekla"]
+	assert approche("forteresse d'Hekla") == ["La forteresse de l'Hekla"]
+	assert approche("Reykjavic") == ["Reykjavík"]
+	assert approche("Saloir") == []                            # lieu de la ville
+	assert approche("Hk") == []                                # trop court
+	assert approche("Petra") == []
 
 
 def test_resoudre_direction_hors_de_la_ville_sans_aide(monkeypatch):
@@ -1433,8 +1495,13 @@ def test_resoudre_direction_hors_de_la_ville_sans_aide(monkeypatch):
 		"trouve": "n_trouve", "proche": "n_proche", "inconnu": "n_inconnu"}}}}
 	suivant, dits = rp._resoudre_direction(doc, BOUCHERIE, "La Forge")
 	assert suivant == "n_trouve" and dits["lieu"] == "La Forge"
-	assert dits["direction"].startswith("loin d'ici, à 5 étapes")
+	assert dits["direction"].startswith("loin d'ici, du côté de Reykjavík")
 	aide = transport.aide_saisie_direction(BOUCHERIE, fd)
 	assert "La Forge" not in aide and "Reykjavík" not in aide
-	suivant, _ = rp._resoudre_direction(doc, BOUCHERIE, "Forg")
+	suivant, _ = rp._resoudre_direction(doc, BOUCHERIE, "Qwxz")
 	assert suivant == "n_inconnu"
+	# Un mot du nom d'un lieu lointain : « Vous voulez dire … ? », et la réplique aboutit.
+	suivant, dits = rp._resoudre_direction(doc, BOUCHERIE, "Reykjavic")
+	assert suivant == "n_proche" and dits["_noms"] == ["Reykjavík"]
+	suivant, dits = rp._resoudre_direction(doc, BOUCHERIE, dits["_noms"][0])
+	assert suivant == "n_trouve" and dits["lieu"] == "Reykjavík"
