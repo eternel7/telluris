@@ -22,8 +22,8 @@ sur un partage réseau (NAS), le dossier a pu être créé par un autre compte q
 tourner git sur l'hôte, et `fetch` échouait alors sur `.git/FETCH_HEAD: Permission denied`.
 
 ⚠️ **REDÉMARRAGE = RE-EXEC DU PROCESS** (`os.execv` sur `sys.argv`) : uvicorn repart dans le
-même conteneur, sans repasser par l'apt-get + pip du compose. Une NOUVELLE dépendance pip
-exige donc toujours de recréer le conteneur. Suppose un uvicorn à process unique, sans
+même conteneur, avec l'image déjà construite. Une NOUVELLE dépendance pip
+exige donc toujours de reconstruire l'image (`docker compose up -d --build`). Suppose un uvicorn à process unique, sans
 `--reload` ni `--workers` (le compose actuel).
 """
 
