@@ -316,6 +316,9 @@ def liens():
 			lien(f"link:{b['id'].split(':')[1]}_to_{fort.split(':')[1]}", b["id"], b["passages"][1], None,
 				 fort, (0, 0), "Repasser le sceau", "passage"),
 		]
+		# Retour du dernier étage : à SENS UNIQUE (`bouton: false` côté forteresse). Sinon, vu de la forteresse,
+		# ce lien mène tout droit à la salle 2 sans passer le sceau (tests/retours_donjon.py).
+		docs[-1]["nodes"][1]["bouton"] = False
 	return docs
 
 

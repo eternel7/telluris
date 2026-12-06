@@ -13,6 +13,7 @@ import pytest
 
 from models import character_stats
 from tests.libelles_liens import libelles_inverses
+from tests.retours_donjon import entrees_derobees
 from tests.vue_generee import VueGeneree
 from utils import acces, donjon, pnj
 
@@ -61,6 +62,11 @@ def test_aucune_faute_de_generateur():
 def test_libelles_des_liens_a_l_endroit():
 	liens = [d for d in DOCS.values() if d.get("type") == "connection"]
 	assert liens and libelles_inverses(liens, MONDE) == []
+
+
+def test_aucune_entree_derobee_vers_la_salle_2():
+	liens = [d for d in DOCS.values() if d.get("type") == "connection"]
+	assert liens and entrees_derobees(liens, MONDE) == []
 
 
 def test_les_deux_forteresses_sont_reliees_par_un_portail():
