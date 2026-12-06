@@ -323,11 +323,11 @@ def eau_de_l_image(chemin, cols, rows):
 	mer et lacs), une chaîne de « 0 »/« 1 » par rangée ; None si l'image est illisible. Pillow
 	importé ici seulement : le reste du module reste pur."""
 	from PIL import Image
-	from utils import grille_image
+	from utils import grille_image, image_bords
 	try:
 		with Image.open(chemin) as img:
 			petite = img.convert("RGB").resize((int(cols), int(rows)), Image.BOX)
-			couleurs = list(petite.getdata())
+			couleurs = image_bords._a_plat(petite)   # repli Pillow 12 (getdata retiré en Pillow 14)
 	except OSError:
 		return None
 	masque = grille_image.masque_eau(couleurs, cols, rows, profil="pays")

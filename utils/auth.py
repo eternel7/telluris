@@ -1,6 +1,6 @@
 from fastapi import Request
 import jwt
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from db.config import get_doc, save_doc, delete_doc, find_docs, SECRET_KEY, ALGORITHM
 from utils import session
 
@@ -10,7 +10,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = session.ACCES_MINUTES
 
 def create_access_token(data: dict):
 	to_encode = data.copy()
-	maintenant = datetime.utcnow()
+	maintenant = datetime.now(timezone.utc)
 	expire = maintenant + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
 	to_encode.update({"exp": expire, "iat": maintenant})
 	encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
