@@ -871,3 +871,55 @@ def test_composition_ignore_une_espece_non_listee_et_borne_l_effectif():
 	assert donjon.composition_de(_salle_composee({"espece:boss": 0}), "lieu:chambre") is None
 	sans = {"_id": "donjon:x", "battle_maps": [{"lieu": "lieu:chambre", "especes": ["espece:boss"]}]}
 	assert donjon.composition_de(sans, "lieu:chambre") is None   # comportement d'avant
+
+
+# --- Élite de la commission imposée (salle gardée ET chaque étage d'un donjon à étages) ---
+
+def _snapshot_factice(espece_doc, profil_doc, idx):
+	return {"id": f"neuf_{idx}", "espece_id": espece_doc["_id"], "profil": profil_doc["_id"],
+			"pos": {"x": 0, "y": 0}}
+
+
+def _commission(progress=0):
+	return {"id": "quete:c1", "source": "commission", "type": "quete", "progress": progress,
+			"narration": "Dans le noir…",
+			"objectif": {"type": "chasse", "cible": "espece:araignee_geante",
+						 "lieu": "lieu:mine", "profil": "profil:seigneur", "quantite": 1}}
+
+
+def _fournee():
+	return [{"id": "monstre_0", "espece_id": "espece:gobelin", "pos": {"x": 1, "y": 1}},
+			{"id": "monstre_1", "espece_id": "espece:araignee_geante", "pos": {"x": 2, "y": 3}},
+			{"id": "monstre_2", "espece_id": "espece:araignee_geante", "pos": {"x": 3, "y": 3}}]
+
+
+def test_elite_commission_promeut_le_premier_monstre_de_l_espece():
+	"""Régression : les étages (Les cendres de Muspell) n'imposaient jamais l'élite — on tuait
+	les salamandres une à une sans que la commission ne bouge."""
+	monstres = _fournee()
+	q = donjon.imposer_elite_commission(
+		_character(quetes_actives=[_commission()]), monstres, "lieu:mine",
+		[GOBELIN, ARAIGNEE], get_doc, _snapshot_factice)
+	assert q["id"] == "quete:c1"
+	assert [m.get("quete_chasse") for m in monstres] == [None, "quete:c1", None]
+	elite = monstres[1]
+	assert elite["id"] == "monstre_1" and elite["pos"] == {"x": 2, "y": 3}
+	assert elite["profil"] == "profil:seigneur"
+
+
+def test_elite_commission_tombe_sur_le_premier_monstre_si_l_espece_manque():
+	monstres = [m for m in _fournee() if m["espece_id"] == "espece:gobelin"]
+	donjon.imposer_elite_commission(
+		_character(quetes_actives=[_commission()]), monstres, "lieu:mine",
+		[GOBELIN, ARAIGNEE], get_doc, _snapshot_factice)
+	assert monstres[0]["quete_chasse"] == "quete:c1"
+
+
+def test_elite_commission_rien_ailleurs_ni_une_fois_accomplie():
+	for perso, lieu in ((_character(quetes_actives=[_commission()]), "lieu:autre"),
+						(_character(quetes_actives=[_commission(progress=1)]), "lieu:mine"),
+						(_character(), "lieu:mine")):
+		monstres = _fournee()
+		assert donjon.imposer_elite_commission(
+			perso, monstres, lieu, [GOBELIN, ARAIGNEE], get_doc, _snapshot_factice) is None
+		assert not any(m.get("quete_chasse") for m in monstres)

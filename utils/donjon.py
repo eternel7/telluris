@@ -552,6 +552,35 @@ def commission_active_pour_lieu(character: dict, lieu_id: str) -> dict | None:
 	return None
 
 
+def imposer_elite_commission(character: dict, monstres: list, lieu_id: str,
+							 pool_especes: list, get_doc_fn, snapshot_fn) -> dict | None:
+	"""Impose l'élite de la commission qui vise CETTE salle sur le premier monstre de son
+	espèce — à défaut sur le premier tout court : sans elle, le joueur nettoierait la salle
+	sans jamais pouvoir compléter sa commission. Mute `monstres` ; renvoie la commission servie
+	(None sinon). Partagé par la salle gardée (`routers/pnj.py`) et CHAQUE étage d'un donjon à
+	étages (entrée et changement d'étage) — oublié aux étages, la cible n'y surgissait jamais.
+
+	Une commission déjà accomplie (élite tombée, pas encore rapportée) ne réclame plus rien.
+	`snapshot_fn` = `combat.build_monster_snapshot`, injecté (module pur)."""
+	q = commission_active_pour_lieu(character, lieu_id)
+	if not q or not monstres or chasse.chasse_accomplie(q):
+		return None
+	obj = q.get("objectif") or {}
+	espece_doc = next((e for e in pool_especes or [] if e.get("_id") == obj.get("cible")), None)
+	profil_doc = get_doc_fn(obj.get("profil")) if obj.get("profil") else None
+	if not espece_doc or not profil_doc:
+		return None
+	idx = next(
+		(i for i, m in enumerate(monstres) if m.get("espece_id") == obj.get("cible")), 0)
+	ancien = monstres[idx]
+	elite = snapshot_fn(espece_doc, profil_doc, idx)
+	elite["id"] = ancien["id"]
+	elite["pos"] = ancien.get("pos", elite.get("pos"))
+	elite["quete_chasse"] = q.get("id") or q.get("_id")
+	monstres[idx] = elite
+	return q
+
+
 def commission_a_rapporter(character: dict) -> dict | None:
 	"""La commission dont l'élite est tombée (`progress >= quantite`) mais qui n'a pas encore
 	été soldée au bureau. La progression vient de `quetes.maj_progress_chasse`, générique."""

@@ -36,7 +36,7 @@ from utils.marche import (
 from utils.lieux import get_lieu_links, get_lieu_directions, est_cite_de_depart, connexions_du_lieu, noeud_destination, lieu_est_ville_image
 from utils import donjon
 from utils import tresor as tresor_util
-from utils.combat import instantiate_monsters, instantiate_rencontre, create_combat_doc, resolve_first_turns, finalize_combat
+from utils.combat import instantiate_monsters, instantiate_rencontre, create_combat_doc, resolve_first_turns, finalize_combat, build_monster_snapshot
 from utils import combat_arrivee
 from utils.zones import resolve_zone_event, load_zone_defs_for_lieu, resolve_recolte, peupler_lieu
 from utils import quetes
@@ -650,6 +650,10 @@ def _ouvrir_donjon_a_etages(character: dict, donjon_doc: dict, lieu_doc: dict,
 	profils = find_docs({"type": "profil"}) or []
 	monstres = donjon.monstres_de_salle(
 		donjon_doc, lieu_doc["_id"], profils, len(compagnons), get_doc, instantiate_monsters)
+	commission = donjon.imposer_elite_commission(
+		character, monstres, lieu_doc["_id"],
+		donjon.especes_de_salle(donjon_doc, lieu_doc["_id"], get_doc),
+		get_doc, build_monster_snapshot)
 	tresor = tresor_util.preparer_tresor(
 		donjon_doc, lieu_doc["_id"], profils, len(compagnons), get_doc, instantiate_monsters)
 	passages = donjon.passages_de_l_etage(
@@ -665,6 +669,8 @@ def _ouvrir_donjon_a_etages(character: dict, donjon_doc: dict, lieu_doc: dict,
 		etages={"donjon": donjon_doc["_id"], "etage": lieu_doc["_id"],
 				"passages": passages, "archives": []},
 		furtivite_groupe=bonus, tresor=tresor)
+	if commission and commission.get("narration"):
+		combat_doc["chasse_narration"] = commission["narration"]
 	resolve_first_turns(combat_doc)
 	if combat_doc["status"] != "active":
 		finalize_combat(combat_doc)

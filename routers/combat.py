@@ -596,6 +596,13 @@ def _passer_a_l_etage(combat_doc: dict, passage: dict) -> None:
     profils = find_docs({"type": "profil"}) or []
     monstres = donjon.monstres_de_salle(
         donjon_doc, lieu_doc["_id"], profils, nb_compagnons, get_doc, instantiate_monsters)
+    # Élite de la commission qui vise CET étage (même règle qu'à l'entrée et qu'en salle gardée).
+    principal_doc = get_doc(principal)
+    if principal_doc:
+        donjon.imposer_elite_commission(
+            principal_doc, monstres, lieu_doc["_id"],
+            donjon.especes_de_salle(donjon_doc, lieu_doc["_id"], get_doc),
+            get_doc, build_monster_snapshot)
     # Trésor tiré à la PREMIÈRE entrée de l'expédition seulement (le moteur garde le coffre).
     tresor = None
     if lieu_doc["_id"] not in (combat_doc["etages"].get("tresors") or {}):
@@ -610,7 +617,6 @@ def _passer_a_l_etage(combat_doc: dict, passage: dict) -> None:
     # SECOURS : des aventuriers attendus à CET étage y sont retrouvés et entrent dans le combat
     # AVANT le changement d'étage, qui les place et recompose l'initiative. Character d'abord
     # (autoritatif, 409), docs `protege:*` ensuite.
-    principal_doc = get_doc(principal)
     retrouves = (escorte.rencontres_en_combat(principal_doc, lieu_doc["_id"], get_doc)
                  if principal_doc else [])
     if retrouves:

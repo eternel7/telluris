@@ -1957,24 +1957,9 @@ def _declencher_combat_donjon(character: dict, lieu_garde: dict) -> str | None:
 	# L'élite mandatée, imposée sur le premier monstre de son espèce — et à défaut sur le
 	# premier tout court : sans elle le joueur nettoierait la salle sans jamais pouvoir
 	# compléter sa commission (le combat est à usage unique, il n'y a pas de seconde chance).
-	q = donjon.commission_active_pour_lieu(character, lieu_garde["_id"])
-	narration = None
-	if q:
-		obj = q.get("objectif") or {}
-		espece_doc = next((e for e in pool_especes if e["_id"] == obj.get("cible")), None)
-		profil_doc = get_doc(obj.get("profil")) if obj.get("profil") else None
-		if espece_doc and profil_doc:
-			idx = next(
-				(i for i, m in enumerate(monstres) if m.get("espece_id") == obj.get("cible")),
-				0,
-			)
-			ancien = monstres[idx]
-			elite = build_monster_snapshot(espece_doc, profil_doc, idx)
-			elite["id"] = ancien["id"]
-			elite["pos"] = ancien.get("pos", elite["pos"])
-			elite["quete_chasse"] = q.get("id") or q.get("_id")
-			monstres[idx] = elite
-			narration = q.get("narration")
+	q = donjon.imposer_elite_commission(
+		character, monstres, lieu_garde["_id"], pool_especes, get_doc, build_monster_snapshot)
+	narration = q.get("narration") if q else None
 
 	combat_doc = create_combat_doc(
 		character, monstres, list(lieu_garde.get("tags") or []),
