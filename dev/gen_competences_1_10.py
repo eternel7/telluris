@@ -51,6 +51,7 @@ sys.path.insert(0, RACINE)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import check_competences_doc as check  # noqa: E402
+from utils import cout_pm  # noqa: E402
 import gen_etats_mentaux  # noqa: E402
 import gen_ambidextre  # noqa: E402
 
@@ -92,45 +93,8 @@ def _valeur_budget(v):
 LONGUEUR_CONE = {"cone_griffe": 2, "cone_tueur_demon": 2, "cone_souffle_feu": 3,
 				 "cone_decharge": 3, "cone_folie": 4}
 
-# ── Échelle par niveau (index = niveau − 1) ──────────────────────────────────────────
-ECHELLE = {
-	"pm":           [10, 12, 15, 18, 21, 25, 29, 33, 37, 40],
-	"des":          ["1D8+3", "2D6+3", "2D8+3", "2D8+5", "3D8+4", "3D8+6", "3D10+7",
-					 "4D10+6", "4D10+9", "5D10+12"],
-	# frappe qui se paie en PV, ou s'arme plusieurs tours : un cran au-dessus
-	"des_fort":     ["2D6+4", "2D8+4", "3D6+6", "3D8+5", "3D8+8", "4D8+6", "4D10+6",
-					 "4D10+10", "5D10+10", "6D10+12"],
-	# décote de zone : petite −25 %, moyenne −40 %, large −50 %
-	"des_petite":   ["1D6+2", "1D8+3", "2D6+3", "2D6+5", "2D8+5", "3D6+6", "3D8+5",
-					 "3D8+8", "3D10+8", "4D10+8"],
-	"des_moyenne":  ["1D6+1", "1D6+3", "1D8+4", "2D6+3", "2D6+5", "2D8+4", "2D8+6",
-					 "3D8+4", "3D8+6", "3D10+6"],
-	"des_large":    ["1D4+1", "1D6+2", "1D8+2", "1D8+4", "2D6+3", "2D6+5", "2D8+4",
-					 "2D8+6", "3D8+4", "3D8+7"],
-	# dés d'une frappe qui porte surtout une entrave ou un poison
-	"des_entrave":  ["1D4", "1D6", "1D6+1", "1D8", "1D8+2", "2D6+2", "2D6+4", "2D8+2",
-					 "2D8+4", "3D8+2"],
-	"siphon":       ["1D6", "1D6+1", "1D8+1", "2D6", "2D6+1", "2D6+2", "2D8", "2D8+1",
-					 "2D8+2", "3D8"],
-	"buff":         [8, 9, 10, 12, 13, 14, 16, 17, 18, 20],
-	"malus":        [6, 7, 8, 9, 10, 12, 13, 14, 15, 16],
-	"duree":        [3, 3, 3, 3, 4, 4, 4, 4, 5, 5],
-	"poison":       [3, 3, 4, 4, 5, 5, 6, 6, 7, 8],
-	"poison_pm":    [2, 2, 3, 3, 3, 4, 4, 4, 5, 5],
-	"soin":         [16, 18, 20, 23, 26, 30, 34, 38, 42, 45],
-	"regen":        [2, 2, 2, 3, 3, 3, 4, 4, 5, 5],
-	"pm_allie":     [8, 10, 12, 14, 16, 18, 20, 22, 24, 26],
-	"posture_pm":   [6, 7, 8, 9, 10, 12, 13, 15, 16, 18],
-	"posture_tour": [2, 2, 3, 3, 3, 4, 4, 5, 5, 6],
-	"drain":        [25, 25, 30, 30, 30, 35, 35, 35, 40, 40],
-	"saut":         [2, 2, 3, 3, 3, 4, 4, 4, 5, 5],
-	"cout_pv":      [4, 5, 6, 7, 8, 9, 10, 12, 13, 15],
-	"esquive":      [6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-	# passives neuves : petites, elles s'additionnent toutes
-	"p_pts":        [2, 2, 3, 3, 3, 4, 4, 4, 5, 5],
-	"p_esquive":    [3, 3, 4, 4, 5, 5, 6, 6, 7, 8],
-	"p_furtivite":  [4, 5, 6, 7, 8, 9, 10, 11, 12, 14],
-}
+# ── Échelle par niveau : source COMMUNE avec l'évaluateur du coût en PM (utils/cout_pm.py) ──
+ECHELLE = cout_pm.ECHELLE
 
 # Profil par vocation : `martial` ⇒ `sensibilite_charge: 0` sur les actives (la technique
 # d'un martial ne dépend pas de ce qu'il porte), `jet`/`portee` par défaut d'une frappe,
@@ -189,38 +153,9 @@ def _zone_lanceur(forme, **dims):
 	return z
 
 
-# ── Barème des PM d'une active (Auteur, 06/12/2026) ───────────────────────────────────
-# cout_pm = ECHELLE["pm"][n] × coefficient de l'archétype. La décote des dés d'une zone ne
-# suffit pas : aucune zone ne touche les alliés (hors `tir_ami`), chaque cible de plus est un
-# gain pur, et les dés de l'ARME s'ajoutent sur chacune. Zone offensive selon sa TAILLE :
-# petite (rectangle 1×3, cercle r1, cône 2) · moyenne (carré r1, cercle r2, cône 3) ·
-# large (carré r2, cercle r3+, cône 4). `posture` garde son échelle propre (`posture_pm`).
-COEF_PM = {"rituel": 1.3, "drain": 1.15, "sang": 0.8, "cri": 1.3, "soin_zone": 1.3}
-COEF_PM_ZONE = {"petite": 1.2, "moyenne": 1.35, "large": 1.5}
-
-
-def taille_zone(zone):
-	"""`petite` / `moyenne` / `large` d'une zone OFFENSIVE du lot — None sans zone."""
-	if not zone:
-		return None
-	forme = zone.get("forme")
-	if forme == "rectangle":
-		return "petite" if zone.get("longueur", 1) * zone.get("largeur", 1) <= 3 else "moyenne"
-	if forme == "cone":
-		return {2: "petite", 3: "moyenne"}.get(zone.get("longueur"), "large")
-	rayon = zone.get("rayon", 1)
-	if forme == "carre":
-		return "moyenne" if rayon <= 1 else "large"
-	return {1: "petite", 2: "moyenne"}.get(rayon, "large")   # cercle
-
-
-def coef_pm(archetype, champs):
-	"""Coefficient du barème pour les champs construits d'une active (1.0 par défaut)."""
-	if archetype in COEF_PM:
-		return COEF_PM[archetype]
-	if champs.get("cible") == "ennemi" and champs.get("zone"):
-		return COEF_PM_ZONE[taille_zone(champs["zone"])]
-	return 1.0
+# ── Barème des PM d'une active (Auteur, 06/12/2026) : utils/cout_pm.py ─────────────────
+COEF_PM, COEF_PM_ZONE = cout_pm.COEF_PM, cout_pm.COEF_PM_ZONE
+taille_zone, coef_pm = cout_pm.taille_zone, cout_pm.coef_pm
 
 
 def construire_effets(entree, voc):

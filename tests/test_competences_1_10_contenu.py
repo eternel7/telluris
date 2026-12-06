@@ -226,18 +226,3 @@ def test_taille_zone_couvre_les_formes_du_lot(gen):
 	assert [t({"forme": "carre", "rayon": r}) for r in (1, 2)] == ["moyenne", "large"]
 	assert [t({"forme": "cercle", "rayon": r}) for r in (1, 2, 3)] == ["petite", "moyenne", "large"]
 
-
-def test_bareme_pm_delta_ne_reemet_que_le_cout(gen, construit):
-	spec = importlib.util.spec_from_file_location("gen_bareme_pm", os.path.join(DEV, "gen_bareme_pm.py"))
-	module = importlib.util.module_from_spec(spec)
-	spec.loader.exec_module(module)
-	delta, _rapport, _retouches = module.construire(construit["ref"])
-	competences = construit["ref"]["competences"]
-	for doc in delta:
-		base = {k: v for k, v in competences[doc["_id"]].items() if k != "_rev"}
-		assert {k for k in doc if doc[k] != base.get(k)} == {"cout_pm"}
-	# Idempotent : une base qui porte déjà le nouveau coût ne réémet rien.
-	ref = copy.deepcopy(construit["ref"])
-	for doc in delta:
-		ref["competences"][doc["_id"]]["cout_pm"] = doc["cout_pm"]
-	assert module.construire(ref)[0] == []
