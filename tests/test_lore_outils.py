@@ -142,6 +142,52 @@ def test_encyclopedie_et_carte(tmp_path):
 	assert 0 <= x <= 100 and 0 <= y <= 100
 
 
+_ENTITES_LIGNES = (
+	'{\r\n'
+	'\t"types": {"cite": "Cités"},\r\n'
+	'\t"entites": [\r\n'
+	'\t\t{"id": "rome", "nom": "Rome", "type": "cite", "lat": 41.9, "lon": 12.5},\r\n'
+	'\t\t{"id": "lutecia", "nom": "Lutècia", "type": "cite", "lat": 48.86, "lon": 2.35, "carte": [1, 2]},\r\n'
+	'\t\t{"id": "mu", "nom": "Mu", "type": "monde"}\r\n'
+	'\t],\r\n'
+	'\t"portails": [["rome", "lutecia"]]\r\n'
+	'}\r\n'
+)
+
+
+def test_ecrire_positions_pose_carte_sans_toucher_lat_lon_ni_le_reste(tmp_path):
+	fichier = tmp_path / "lore" / "entites.json"
+	fichier.parent.mkdir()
+	fichier.write_bytes(_ENTITES_LIGNES.encode("utf-8"))
+	assert lo.ecrire_positions({"rome": [50.123, 25], "lutecia": [10, 20.5]}, tmp_path) == 2
+	texte = fichier.read_bytes().decode("utf-8")
+	par_id = {e["id"]: e for e in json.loads(texte)["entites"]}
+	assert par_id["rome"]["carte"] == [50.12, 25.0] and par_id["rome"]["lat"] == 41.9
+	assert par_id["lutecia"]["carte"] == [10.0, 20.5] and par_id["lutecia"]["lon"] == 2.35   # remplacée
+	assert texte.count('"carte"') == 2 and texte.count("\r\n") == _ENTITES_LIGNES.count("\r\n")
+	attendu = _ENTITES_LIGNES.splitlines()
+	for avant, apres in zip(attendu, texte.splitlines()):
+		assert avant == apres or '"id": "rome"' in avant or '"id": "lutecia"' in avant
+	assert {c["id"]: (c["x"], c["y"]) for c in lo.carte(tmp_path)["cites"]}["rome"] == (50.12, 25.0)
+
+
+@pytest.mark.parametrize("positions", [
+	{"mu": [1, 1]},               # pas une cité de la carte
+	{"inconnue": [1, 1]},
+	{"rome": [101, 5]},           # hors de la carte
+	{"rome": [5]},
+	{"rome": [True, 5]},
+	{},
+])
+def test_ecrire_positions_refuse_sans_rien_ecrire(tmp_path, positions):
+	fichier = tmp_path / "lore" / "entites.json"
+	fichier.parent.mkdir()
+	fichier.write_bytes(_ENTITES_LIGNES.encode("utf-8"))
+	with pytest.raises(ValueError):
+		lo.ecrire_positions(dict(positions, lutecia=[3, 4]) if positions else positions, tmp_path)
+	assert fichier.read_bytes() == _ENTITES_LIGNES.encode("utf-8")
+
+
 def test_livre_xhtml_et_epub(tmp_path):
 	docs = _corpus(tmp_path)
 	entrees = lore.lister(docs)

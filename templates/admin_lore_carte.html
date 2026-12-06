@@ -41,6 +41,19 @@
 		.bulle p { font-family: var(--police-lecture); color: var(--lecture); line-height: 1.45; margin: 4px 0 8px; }
 		.bulle .liens { color: var(--muted); font-size: 0.74rem; margin-bottom: 6px; }
 		.bulle .fermer { position: absolute; top: 4px; right: 4px; background: var(--panel); }
+		/* Mode écriture des positions (🔓) : les points se glissent, la bulle ne s'ouvre plus. */
+		.leg-or { color: #c8a84b; }
+		.leg-rouge { color: #d0533f; }
+		.edition { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+		#edition-etat { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch; }
+		.icone-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+		.edition .action { border-color: var(--border); color: var(--text); }
+		.edition .action:disabled { opacity: 0.45; cursor: default; }
+		#edition-etat.ok { color: #7fc97f; }
+		#edition-etat.err { color: #e07a6a; }
+		.carte.ecriture .cite { cursor: grab; touch-action: none; }
+		.carte.ecriture .cite.prise { cursor: grabbing; z-index: 3; }
+		.carte.ecriture .cite.deplacee { box-shadow: 0 0 0 2px #000, 0 0 0 4px #ff6b3d; }
 		.liste { margin-top: 14px; columns: 4 200px; font-size: 0.8rem; }
 		.liste a { display: block; padding: 3px 0; break-inside: avoid; text-decoration: none; }
 	</style>
@@ -54,8 +67,8 @@
 	</header>
 	<main class="main">
 		<div class="barre">
-			<span>{{ carte.cites|length }} cités · {{ carte.liens|length }} liens de portails transversaux</span>
-			<label><input type="checkbox" id="voir-portails" checked> Réseau des portails</label>
+			<span title="{{ carte.cites|length }} cités · {{ carte.liens|length }} liens de portails transversaux">{{ carte.cites|length }} cités · {{ carte.liens|length }} liens</span>
+			<label><input type="checkbox" id="voir-portails" checked> Portails</label>
 			<label><input type="checkbox" id="voir-noms" checked> Noms</label>
 			<span role="group" aria-label="Zoom">
 				<button type="button" class="icone-btn" data-zoom="-1" aria-label="Dézoomer">−</button>
@@ -63,7 +76,15 @@
 				<button type="button" class="icone-btn" data-zoom="1" aria-label="Zoomer">+</button>
 				<button type="button" class="icone-btn" data-europe>🔍 Europe</button>
 			</span>
-			<span>● or : cité à portail · ● rouge : sans portail transversal</span>
+			<span><span class="leg-or">● à portail</span> · <span class="leg-rouge">● sans portail</span></span>
+			<span class="edition">
+				<span id="edition-etat" aria-live="polite"></span>
+				<button type="button" class="icone-btn action" id="edition-annuler" hidden disabled title="Annuler les déplacements" aria-label="Annuler les déplacements">↶</button>
+				<button type="button" class="icone-btn action" id="edition-enregistrer" hidden disabled title="Enregistrer les positions" aria-label="Enregistrer les positions">💾</button>
+				<button type="button" class="icone-btn" id="verrou" aria-pressed="false"
+					aria-label="Déplacer les cités"
+					title="Prendre la carte en écriture : déplacer les cités (champ « carte » de entites.json, lat/lon inchangés)">🔒</button>
+			</span>
 		</div>
 		<div class="defile">
 			<div class="carte" id="carte">
@@ -91,6 +112,7 @@
 		const bulle = document.getElementById('bulle');
 		const lignes = Array.from(carte.querySelectorAll('line'));
 		let ouverte = null;
+		let ecriture = false;   // mode 🔓 : déplacement des cités (plus bas)
 		const fermer = () => {
 			bulle.hidden = true;
 			if (ouverte) { ouverte.setAttribute('aria-expanded', 'false'); ouverte = null; }
@@ -132,30 +154,152 @@
 			bulle.style.top = top + 'px';
 		};
 		carte.addEventListener('click', e => {
+			if (ecriture) return;   // en écriture, un point se glisse : pas de bulle
 			const btn = e.target.closest('.cite');
 			if (btn) { if (btn === ouverte) fermer(); else ouvrir(btn); }
 			else if (!bulle.contains(e.target)) fermer();
 		});
 		document.addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); });
-		// Zoom (×1 à ×4) : la carte s'élargit dans son cadre défilant ; le centre visé reste en vue.
+		// Réglages de la barre (portails, noms, zoom et zone visée) retenus d'une visite à l'autre.
+		const REGLAGES_LS = 'telluris.lore_carte.v1';
+		const lireReglages = () => { try { return JSON.parse(localStorage.getItem(REGLAGES_LS) || '{}') || {}; } catch (e) { return {}; } };
+		const reglages = lireReglages();
+		const retenir = () => { try { localStorage.setItem(REGLAGES_LS, JSON.stringify(reglages)); } catch (e) { /* mode privé */ } };
+		// Zoom (×1 à ×10) : la carte s'élargit dans son cadre défilant ; le centre visé reste en vue.
 		const defile = carte.parentElement;
 		let zoom = 1;
+		const centre = () => [(defile.scrollLeft + defile.clientWidth / 2) / carte.clientWidth,
+							  (defile.scrollTop + defile.clientHeight / 2) / carte.clientHeight];
 		const zoomer = (z, cx, cy) => {
 			const ancien = zoom;
-			zoom = Math.max(1, Math.min(4, z));
-			const fx = cx !== undefined ? cx : (defile.scrollLeft + defile.clientWidth / 2) / carte.clientWidth;
-			const fy = cy !== undefined ? cy : (defile.scrollTop + defile.clientHeight / 2) / carte.clientHeight;
+			zoom = Math.max(1, Math.min(10, z));
+			const [fx0, fy0] = centre();
+			const fx = cx !== undefined ? cx : fx0, fy = cy !== undefined ? cy : fy0;
 			carte.style.setProperty('--zoom', zoom);
 			document.getElementById('zoom-val').textContent = Math.round(zoom * 100) + ' %';
 			defile.style.maxHeight = zoom > 1 ? '80vh' : '';
 			defile.scrollLeft = fx * carte.clientWidth - defile.clientWidth / 2;
 			defile.scrollTop = fy * carte.clientHeight - defile.clientHeight / 2;
 			if (ancien !== zoom) fermer();
+			reglages.zoom = zoom;
+			[reglages.cx, reglages.cy] = centre();
+			retenir();
 		};
 		for (const b of document.querySelectorAll('[data-zoom]')) b.addEventListener('click', () => zoomer(zoom + Number(b.dataset.zoom)));
 		document.querySelector('[data-europe]').addEventListener('click', () => zoomer(3.5, 0.52, 0.25));
-		document.getElementById('voir-portails').addEventListener('change', e => carte.classList.toggle('sans-portails', !e.target.checked));
-		document.getElementById('voir-noms').addEventListener('change', e => carte.classList.toggle('sans-noms', !e.target.checked));
+		let scrollMinuteur = null;
+		defile.addEventListener('scroll', () => {
+			clearTimeout(scrollMinuteur);
+			scrollMinuteur = setTimeout(() => { [reglages.cx, reglages.cy] = centre(); retenir(); }, 250);
+		});
+		const cases = { 'voir-portails': 'sans-portails', 'voir-noms': 'sans-noms' };
+		for (const [id, classe] of Object.entries(cases)) {
+			const cb = document.getElementById(id);
+			if (typeof reglages[id] === 'boolean') cb.checked = reglages[id];
+			carte.classList.toggle(classe, !cb.checked);
+			cb.addEventListener('change', () => {
+				carte.classList.toggle(classe, !cb.checked);
+				reglages[id] = cb.checked;
+				retenir();
+			});
+		}
+		if (typeof reglages.zoom === 'number' && reglages.zoom > 1) {
+			zoomer(reglages.zoom, typeof reglages.cx === 'number' ? reglages.cx : undefined,
+				   typeof reglages.cy === 'number' ? reglages.cy : undefined);
+		}
+
+		// ── Écriture des positions (🔒 → 🔓) : PUT /admin/lore/carte/positions ──────────
+		// Pose le champ `carte` [x %, y %] des cités déplacées dans entites.json ; lat/lon
+		// (la géolocalisation) ne changent pas.
+		const verrou = document.getElementById('verrou');
+		const btnEnr = document.getElementById('edition-enregistrer');
+		const btnAnn = document.getElementById('edition-annuler');
+		const etat = document.getElementById('edition-etat');
+		const boutons = {};
+		for (const b of carte.querySelectorAll('.cite')) boutons[b.dataset.id] = b;
+		const modifs = {};   // id → [x, y] non enregistrés
+		const nbModifs = () => Object.keys(modifs).length;
+		function ecrireEtat(msg, kind) { etat.textContent = etat.title = msg; etat.className = kind || ''; }
+		function majBoutons() {
+			const n = nbModifs();
+			btnEnr.disabled = btnAnn.disabled = !n;
+			btnEnr.textContent = n ? `💾 ${n}` : '💾';
+		}
+		function poser(id, x, y) {
+			const c = cites[id];
+			c.x = x; c.y = y;
+			boutons[id].style.left = x + '%';
+			boutons[id].style.top = y + '%';
+			for (const l of lignes) {
+				if (l.dataset.a === id) { l.setAttribute('x1', x); l.setAttribute('y1', y); }
+				if (l.dataset.b === id) { l.setAttribute('x2', x); l.setAttribute('y2', y); }
+			}
+		}
+		const origine = {};
+		for (const id in cites) origine[id] = [cites[id].x, cites[id].y];
+		function annuler() {
+			for (const id in modifs) { poser(id, ...origine[id]); boutons[id].classList.remove('deplacee'); delete modifs[id]; }
+			majBoutons();
+		}
+		function basculer(on) {
+			ecriture = on;
+			fermer();
+			carte.classList.toggle('ecriture', on);
+			verrou.setAttribute('aria-pressed', on ? 'true' : 'false');
+			verrou.textContent = on ? '🔓' : '🔒';
+			btnEnr.hidden = btnAnn.hidden = !on;
+			ecrireEtat(on ? 'Glissez les cités' : '');
+			majBoutons();
+		}
+		verrou.addEventListener('click', () => {
+			if (ecriture && nbModifs() && !confirm(`Abandonner ${nbModifs()} déplacement(s) non enregistré(s) ?`)) return;
+			if (ecriture) annuler();
+			basculer(!ecriture);
+		});
+		btnAnn.addEventListener('click', annuler);
+		btnEnr.addEventListener('click', async () => {
+			btnEnr.disabled = btnAnn.disabled = true;
+			ecrireEtat('Enregistrement…');
+			try {
+				const r = await fetch('/admin/lore/carte/positions', {
+					method: 'PUT', headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ positions: modifs }),
+				});
+				const d = await r.json().catch(() => ({}));
+				if (!r.ok) throw new Error(d.detail || r.status);
+				for (const id in modifs) { origine[id] = modifs[id]; boutons[id].classList.remove('deplacee'); delete modifs[id]; }
+				ecrireEtat(`✓ ${d.enregistrees} enregistrée(s)`, 'ok');
+			} catch (err) {
+				ecrireEtat('Échec : ' + err.message, 'err');
+			}
+			majBoutons();
+		});
+		window.addEventListener('beforeunload', e => { if (nbModifs()) { e.preventDefault(); e.returnValue = ''; } });
+		// Glisser (souris, doigt, stylet) : position en % du cadre de la carte, bornée à 0–100.
+		let prise = null;
+		carte.addEventListener('pointerdown', e => {
+			const btn = ecriture && e.target.closest('.cite');
+			if (!btn) return;
+			e.preventDefault();
+			prise = btn;
+			btn.classList.add('prise');
+			btn.setPointerCapture(e.pointerId);
+		});
+		carte.addEventListener('pointermove', e => {
+			if (!prise) return;
+			const r = carte.getBoundingClientRect();
+			const borne = v => Math.round(Math.max(0, Math.min(100, v)) * 100) / 100;
+			const x = borne((e.clientX - r.left) / r.width * 100);
+			const y = borne((e.clientY - r.top) / r.height * 100);
+			const id = prise.dataset.id;
+			poser(id, x, y);
+			modifs[id] = [x, y];
+			prise.classList.add('deplacee');
+			majBoutons();
+		});
+		const lacher = () => { if (prise) { prise.classList.remove('prise'); prise = null; } };
+		carte.addEventListener('pointerup', lacher);
+		carte.addEventListener('pointercancel', lacher);
 	})();
 	</script>
 </body>

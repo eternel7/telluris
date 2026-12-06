@@ -2284,6 +2284,21 @@ def admin_lore_carte(request: Request, current_user: Annotated[User, Depends(get
 	)
 
 
+@app.put("/admin/lore/carte/positions")
+def admin_lore_carte_positions(current_user: Annotated[User, Depends(get_current_user)],
+							   payload: dict = Body(...)):
+	"""Positions des cités ADAPTÉES à la carte peinte : champ `carte` [x %, y %] de
+	docs/lore/entites.json ({positions: {id: [x, y]}}) ; lat/lon inchangés."""
+	_require_admin_api(current_user)
+	try:
+		n = lore_outils.ecrire_positions(payload.get("positions"))
+	except ValueError as e:
+		raise HTTPException(status_code=422, detail=str(e))
+	except OSError as e:
+		raise HTTPException(status_code=500, detail=f"Écriture de entites.json impossible : {e}")
+	return {"enregistrees": n, "carte": lore_outils.carte()}
+
+
 def _lore_livre(selection: str):
 	entrees = lore_outils.enrichir(lore_util.lister())
 	pages = lore_livre.selection(selection, entrees, lore_outils.parcours(entrees))

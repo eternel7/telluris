@@ -25,12 +25,14 @@ MOTS_PAR_MINUTE = 230  # vitesse de lecture silencieuse courante d'un adulte (fr
 LONGUEUR_EXTRAIT = 90   # caractères de contexte de part et d'autre d'un résultat
 
 # Carte du monde de /admin/lore/carte : `templates/resources/maps/world.webp` (1408 × 768),
-# peinte, proche d'une projection équirectangulaire. Constantes CALIBRÉES à l'œil sur
-# Paris (690, 190) et Sydney (1225, 555), vérifiées sur Tokyo, Teotihuacan et Le Caire.
+# peinte, proche d'une projection équirectangulaire. Échelles KX/KY calibrées à l'œil sur
+# Paris et Sydney (vérifiées sur Tokyo, Teotihuacan et Le Caire) ; origines X0/Y0 RECALÉES le
+# 06/12/2026 sur la médiane des 29 cités placées à la main sur la page (Europe, Proche-Orient) :
+# −2,5 px en x, +26,4 px en y. Le champ `carte` d'une entité reste prioritaire.
 CARTE_IMAGE = "world.webp"
 CARTE_L, CARTE_H = 1408, 768
-CARTE_X0, CARTE_KX = 682.0, 3.6     # x = X0 + KX × longitude
-CARTE_Y0, CARTE_KY = 405.6, -4.41   # y = Y0 + KY × latitude
+CARTE_X0, CARTE_KX = 679.5, 3.6     # x = X0 + KX × longitude
+CARTE_Y0, CARTE_KY = 432.0, -4.41   # y = Y0 + KY × latitude
 
 _cache = {}
 
@@ -374,3 +376,48 @@ def carte(racine: Path = lore.RACINE) -> dict:
 	for c in cites.values():
 		c["portails"] = sum(1 for l in liens if c["id"] in l[4:])
 	return {"image": CARTE_IMAGE, "cites": list(cites.values()), "liens": liens}
+
+
+_CHAMP_CARTE = re.compile(r',\s*"carte"\s*:\s*\[[^\]]*\]')
+
+
+def ecrire_positions(positions: dict, racine: Path = lore.RACINE) -> int:
+	"""Pose le champ `carte` [x %, y %] des cités de `positions` ({id: [x, y]}) dans
+	entites.json — `lat`/`lon` (la géolocalisation) restent intacts. Édition LIGNE À LIGNE
+	(une entité par ligne, fichier écrit à la main) : le reste du fichier, ses fins de ligne
+	comprises, ne bouge pas. Tout ou rien : ValueError (id inconnu, valeur hors de la carte,
+	ligne introuvable) ⇒ rien n'est écrit. Renvoie le nombre de cités posées."""
+	if not isinstance(positions, dict) or not positions:
+		raise ValueError("Aucune position à enregistrer.")
+	fichier = racine / FICHIER_ENTITES
+	texte = fichier.read_bytes().decode("utf-8")
+	par_id = {e["id"]: e for e in json.loads(texte).get("entites", [])}
+	voulu = {}
+	for cid, xy in positions.items():
+		e = par_id.get(cid)
+		if not e or e.get("type") != "cite" or "lat" not in e or "lon" not in e:
+			raise ValueError(f"Cité inconnue de la carte : {cid}")
+		if (not isinstance(xy, (list, tuple)) or len(xy) != 2
+				or not all(isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 100 for v in xy)):
+			raise ValueError(f"Position hors de la carte pour {cid}.")
+		voulu[cid] = [round(float(xy[0]), 2), round(float(xy[1]), 2)]
+	lignes = texte.splitlines(keepends=True)
+	for cid, xy in voulu.items():
+		marque = '"id": ' + json.dumps(cid, ensure_ascii=False) + ","
+		idx = [i for i, l in enumerate(lignes) if marque in l]
+		if len(idx) != 1:
+			raise ValueError(f"Ligne de {cid} introuvable ou ambiguë dans entites.json.")
+		i = idx[0]
+		corps = lignes[i].rstrip("\r\n")
+		fin = lignes[i][len(corps):]
+		m = re.match(r"^(.*)\}(,?)\s*$", _CHAMP_CARTE.sub("", corps))
+		if not m:
+			raise ValueError(f"Ligne de {cid} illisible dans entites.json.")
+		lignes[i] = f'{m.group(1)}, "carte": [{xy[0]}, {xy[1]}]}}{m.group(2)}{fin}'
+	nouveau = "".join(lignes)
+	relu = {e["id"]: e for e in json.loads(nouveau).get("entites", [])}  # le fichier reste du JSON
+	if relu.keys() != par_id.keys() or any(relu[c].get("carte") != xy for c, xy in voulu.items()):
+		raise ValueError("Écriture incohérente : entites.json laissé intact.")
+	fichier.write_bytes(nouveau.encode("utf-8"))
+	vider_cache()
+	return len(voulu)

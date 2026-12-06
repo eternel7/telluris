@@ -2,7 +2,7 @@
 # Banc de quête 🧪 — routes d'administration (logique : utils/banc_test.py, aperçu des
 # dialogues : utils/apercu_dialogue.py).
 #
-#   /api/banc/personnages, /cloner, /instantane, /restaurer, /jouer : gestion des personnages
+#   /api/banc/personnages, /cloner, /instantane, /restaurer, /supprimer, /jouer : gestion des personnages
 #     de test depuis /admin (un administrateur, ses PROPRES personnages).
 #   /api/banc/etat, /aller, /avancer, /horloge, /condition, /victoire : raccourcis du panneau 🧪
 #     de /play et du bouton 🏆 de /combat — SOUS LA GARDE `banc_test.actif` (admin ET
@@ -16,7 +16,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Body, Depends, HTTPException
 
-from db.config import find_docs, get_doc, save_doc
+from db.config import delete_doc, find_docs, get_doc, save_doc
 from routers.user import _effets_arrivee
 from utils import apercu_dialogue
 from utils import banc_test
@@ -127,7 +127,14 @@ def banc_restaurer(current_user: Annotated[dict, Depends(get_current_user)], bod
 	return {"personnages": _personnages(current_user)}
 
 
-@banc_router.post("/api/banc/jouer")
+@banc_router.post("/api/banc/supprimer")
+def banc_supprimer(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
+	"""Efface un personnage de test (jamais un vrai : `test_requis`). Les docs créés par lui
+	(combats, protégés, biens) restent en base, comme pour Restaurer."""
+	c = _perso_admin(current_user, body, test_requis=True)
+	delete_doc(c)
+	return {"personnages": _personnages(current_user)}
+
 def banc_jouer(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
 	c = _perso_admin(current_user, body, test_requis=True)
 	user = get_doc(current_user["_id"])

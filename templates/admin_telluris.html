@@ -180,6 +180,24 @@
 		.banc-nom { flex: 1 1 200px; overflow-wrap: anywhere; }
 		.banc-nom .k { color: var(--muted); font-size: 0.72rem; }
 		.banc-ligne .btn { padding: 6px 11px; font-size: 0.75rem; }
+		/* Menu d'actions rapides ⋮ d'une carte (aligné à droite). */
+		.ligne-menu { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+		.menu-rapide { position: relative; margin-left: auto; }
+		.menu-rapide-btn { padding: 10px 14px; font-size: 1rem; line-height: 1; }
+		.menu-rapide-liste {
+			position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; min-width: 280px;
+			background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+			box-shadow: 0 6px 20px rgba(0,0,0,0.5); padding: 4px;
+		}
+		.menu-rapide-liste button, .menu-rapide-liste a {
+			display: block; width: 100%; text-align: left; padding: 9px 12px; border: none; border-radius: 4px;
+			background: none; color: var(--text); font-family: inherit; font-size: 0.8rem; cursor: pointer;
+			text-decoration: none;
+		}
+		.menu-rapide-liste button:hover:not(:disabled), .menu-rapide-liste a:hover { background: rgba(200,168,75,0.12); color: var(--accent); }
+		.menu-rapide-liste button:disabled { opacity: 0.5; cursor: wait; }
+		.pr-status { white-space: pre-wrap; word-break: break-word; }
+		.pr-status a { color: var(--accent); }
 
 		/* Téléphone : gouttières de 16px, boutons pleine largeur et hauts de 44px (cible tactile). */
 		@media (max-width: 560px) {
@@ -242,8 +260,16 @@
 			<div class="card-desc">
 				Édition des grilles de déplacement, navigation, zones d'influence et rencontres.
 			</div>
-			<a class="dl-btn" href="/admin/editor">→ Ouvrir l'éditeur de cartes</a>
-			<a class="dl-btn" href="/admin/cartes-monde" style="margin-left: 10px">→ Superposition du monde</a>
+			<div class="ligne-menu">
+				<a class="dl-btn" href="/admin/editor">→ Ouvrir l'éditeur de cartes</a>
+				<div class="menu-rapide">
+					<button class="dl-btn menu-rapide-btn" type="button" title="Actions rapides"
+						aria-label="Actions rapides" aria-haspopup="menu" aria-expanded="false">⋮</button>
+					<div class="menu-rapide-liste" role="menu" hidden>
+						<a role="menuitem" href="/admin/cartes-monde">🌍 Superposition du monde</a>
+					</div>
+				</div>
+			</div>
 		</div>
 		<div class="card">
 			<div class="card-title">🗺️ Zones d'influence</div>
@@ -291,7 +317,17 @@
 			<div class="card-desc">
 				Téléchargement du bestiaire (.xlsx) et du dump JSON complet de la base.
 			</div>
-			<a class="dl-btn" href="/admin/exports">→ Ouvrir les exports</a>
+			<div class="ligne-menu">
+				<a class="dl-btn" href="/admin/exports">→ Ouvrir les exports</a>
+				<div class="menu-rapide">
+					<button class="dl-btn menu-rapide-btn" type="button" title="Actions rapides"
+						aria-label="Actions rapides" aria-haspopup="menu" aria-expanded="false">⋮</button>
+					<div class="menu-rapide-liste" role="menu" hidden>
+						<button type="button" role="menuitem" id="dump-pr-btn">⇪ Committer le dump + ouvrir la PR</button>
+					</div>
+				</div>
+			</div>
+			<div class="status pr-status" id="dump-pr-status"></div>
 		</div>
 		<!-- ── Autres outils d'administration ─────────────────────────────── -->
 		<div class="section-label">Autres outils</div>
@@ -329,6 +365,7 @@
 				<code>/combat</code> gagne le combat. Chaque raccourci est noté au carnet 📖.
 				<strong>Restaurer</strong> remet le clone dans l'état de son instantané — les docs
 				créés entre-temps (combats, protégés, biens achetés) restent en base.
+				<strong>Supprimer</strong> efface le clone lui-même (mêmes docs annexes conservés).
 			</div>
 			<div id="banc-liste" class="banc-liste">…</div>
 			<div class="status" id="banc-status"></div>
@@ -993,6 +1030,7 @@ function bancRendre(persos) {
 			? `<button class="btn" data-banc="jouer" data-id="${id}">▶ Jouer</button>`
 			+ `<button class="btn secondary" data-banc="instantane" data-id="${id}">📸 Instantané</button>`
 			+ `<button class="btn danger" data-banc="restaurer" data-id="${id}"${p.instantane ? '' : ' disabled'}>↺ Restaurer</button>`
+			+ `<button class="btn danger" data-banc="supprimer" data-id="${id}">🗑 Supprimer</button>`
 			: `<button class="btn secondary" data-banc="cloner" data-id="${id}">🧪 Cloner en test</button>`;
 		return `<div class="banc-ligne"><div class="banc-nom">${escapeHtml(p.nom)}<br>${etiquette}</div>${actions}</div>`;
 	}).join('');
@@ -1013,6 +1051,7 @@ async function bancCharger() {
 const BANC_CONFIRMER = {
 	instantane: 'Remplacer l\'instantané par l\'état actuel de ce personnage ?',
 	restaurer: 'Remettre ce personnage dans l\'état de son instantané ?',
+	supprimer: 'Supprimer définitivement ce personnage de test ?',
 };
 bancListe.addEventListener('click', async e => {
 	const b = e.target.closest('button[data-banc]');
@@ -1031,10 +1070,67 @@ bancListe.addEventListener('click', async e => {
 		if (d.url) { window.location.href = d.url; return; }
 		bancRendre(d.personnages || []);
 		setStatusOn(bancStatus, { cloner: '✓ Clone de test créé.', instantane: '✓ Instantané pris.',
-			restaurer: '✓ Personnage restauré.' }[action] || '✓', 'ok');
+			restaurer: '✓ Personnage restauré.', supprimer: '✓ Personnage de test supprimé.' }[action] || '✓', 'ok');
 	} catch (err) {
 		setStatusOn(bancStatus, 'Échec : ' + err.message, 'err');
 		b.disabled = false;
+	}
+});
+
+// ── Menus d'actions rapides ⋮ (.menu-rapide : bouton + liste) ───────────────
+// Un seul ouvert à la fois ; clic ailleurs, Échap ou choix d'une entrée = fermer.
+function menusRapidesFermer(sauf) {
+	document.querySelectorAll('.menu-rapide').forEach(m => {
+		if (m === sauf) return;
+		m.querySelector('.menu-rapide-liste').hidden = true;
+		m.querySelector('.menu-rapide-btn').setAttribute('aria-expanded', 'false');
+	});
+}
+document.querySelectorAll('.menu-rapide').forEach(m => {
+	const btn = m.querySelector('.menu-rapide-btn');
+	const liste = m.querySelector('.menu-rapide-liste');
+	btn.addEventListener('click', e => {
+		e.stopPropagation();
+		menusRapidesFermer(m);
+		liste.hidden = !liste.hidden;
+		btn.setAttribute('aria-expanded', liste.hidden ? 'false' : 'true');
+	});
+});
+document.addEventListener('click', e => { if (!e.target.closest('.menu-rapide-liste')) menusRapidesFermer(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menusRapidesFermer(); });
+
+// Carte Exports : committer le dump (POST /admin/exports/dump-pr).
+
+function _lienPr(parent, url, texte) {
+	const a = document.createElement('a');
+	a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = texte;
+	parent.appendChild(a);
+}
+document.getElementById('dump-pr-btn').addEventListener('click', async () => {
+	menusRapidesFermer();
+	if (!confirm('Générer un dump, le committer sur une nouvelle branche et ouvrir une PR vers main ?')) return;
+	const btn = document.getElementById('dump-pr-btn');
+	const st = document.getElementById('dump-pr-status');
+	btn.disabled = true;
+	st.className = 'status pr-status';
+	st.textContent = 'Dump, commit et push en cours…';
+	try {
+		const r = await fetch('/admin/exports/dump-pr', { method: 'POST' });
+		const d = await r.json().catch(() => ({}));
+		if (!r.ok) { st.className = 'status pr-status err'; st.textContent = 'Refusé : ' + (d.detail || r.status); return; }
+		st.className = 'status pr-status ok';
+		st.textContent = '✓ ' + d.fichier + ' (' + d.doc_count + ' docs) commité en ' + d.commit
+			+ ' sur « ' + d.branche + ' » (base main ' + d.base + '), poussé.\n';
+		if (d.pr_url) { _lienPr(st, d.pr_url, '→ Pull request ouverte'); }
+		else {
+			st.appendChild(document.createTextNode('⚠ PR non créée : ' + d.pr_erreur + '\n'));
+			if (d.compare_url) _lienPr(st, d.compare_url, '→ Ouvrir la PR sur GitHub');
+		}
+	} catch (e) {
+		st.className = 'status pr-status err';
+		st.textContent = 'Erreur réseau : ' + e.message;
+	} finally {
+		btn.disabled = false;
 	}
 });
 
