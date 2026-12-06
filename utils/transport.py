@@ -303,6 +303,15 @@ def chercher_parmi(nom: str, candidats: list) -> dict:
 	return {"suggestions": [par_cle[p] for p in proches]} if proches else {}
 
 
+def article_minuscule(nom: str) -> str:
+	"""Nom dit au fil d'une phrase : article de tête en minuscule (« la forteresse de
+	l'Hekla », « l'Étal ») ; un nom sans article reste tel quel (« Reykjavík »)."""
+	for art in ("Les ", "Le ", "La ", "L'", "L’"):
+		if nom.startswith(art) and len(nom) > len(art):
+			return art.lower() + nom[len(art):]
+	return nom
+
+
 def choix_suggestions(noms: list, noeud_id: str, choix_id: str) -> list:
 	"""Une réplique cliquable du joueur par nom suggéré, au format des choix de
 	`pnj.noeud_client`. `rejouer` = le choix de saisie qui a mené ici (`noeud_id`/`choix_id`)
@@ -310,7 +319,7 @@ def choix_suggestions(noms: list, noeud_id: str, choix_id: str) -> list:
 	choix et la recherche aboutit sur `trouve`. Aucun contenu à écrire dans les dialogues."""
 	return [{
 		"id": choix_id,
-		"label": f"Oui, {nom}.",
+		"label": f"Oui, {article_minuscule(nom)}.",
 		"action": False,
 		"marque": None,
 		"saisie": False,
@@ -574,30 +583,192 @@ def chercher_lieu_lointain(nom: str, giver_doc: dict, index: dict, graphe: dict)
 	return lid, lieu_label(index[lid], lid)
 
 
-def texte_lointain(giver_doc: dict, dest_id: str, index: dict, graphe: dict) -> str:
-	"""Phrase d'orientation ({direction}) vers un lieu hors de la ville : « loin d'ici, à 9
-	étapes de route, vers Islande : prenez la porte au nord d'ici ». La porte = dernier lieu
-	de la cité du donneur sur le plus court chemin, situé par sa porte dans la grille de la
-	cité ; aucune si l'on quitte la cité sans porte de rempart, ou sans cité."""
+def _mots_proches(mot: str, cible: str) -> bool:
+	"""Un mot saisi désigne-t-il ce mot du nom ? Égal, ou à une faute de frappe près dès 4
+	lettres (deux dès 8) : « hecla » = « hekla », « ekla » = « hekla »."""
+	if mot == cible:
+		return True
+	if len(mot) < 4:
+		return False
+	return levenshtein(mot, cible) <= (2 if len(mot) >= 8 else 1)
+
+
+def approcher_lieu_lointain(nom: str, giver_doc: dict, index: dict, graphe: dict) -> list:
+	"""Libellés (au plus SUGGESTIONS_MAX) des lieux HORS de la ville que `nom` désigne sans les
+	nommer exactement — « Vous ne voulez pas plutôt dire … ? ». Vivier de
+	`chercher_lieu_lointain`. Un lieu approche si CHAQUE mot saisi est un mot de son nom (ou de
+	son id), à une faute de frappe près (`_mots_proches`) — jamais sur le nom entier : « Hekla »
+	n'est pas « Petra ». Seul le lieu le plus HAUT est proposé : « Hekla » donne la
+	forteresse, pas ses cellules ni sa cour. Mots exacts d'abord, puis le plus proche par le
+	graphe (injoignable en dernier), puis le libellé."""
+	cle = cle_type(nom)
+	if len(cle) < 3:
+		return []
+	mots = cle.split()
 	giver_id = (giver_doc or {}).get("_id")
-	zone = next((d for d in _ancetres(dest_id, index)[1:] if d.get("categorie") == "ville"), None) \
-		or next((d for d in _ancetres(dest_id, index)[1:] if d.get("categorie") == "pays"), None)
-	vers = f", vers {lieu_label(zone, zone['_id'])}" if zone else ""
+	cite = _cite_id(giver_id, index)
+	parent = (giver_doc or {}).get("lieu_parent")
+	scores = {}
+	for lid, d in index.items():
+		if lid == giver_id or d.get("categorie") in CATEGORIES_NON_INDIQUEES:
+			continue
+		if (_cite_id(lid, index) == cite) if cite else (d.get("lieu_parent") == parent):
+			continue
+		meilleur = None
+		for cle_lieu in (cle_type(lieu_label(d, lid)), cle_type(lid.split(":", 1)[-1])):
+			mots_lieu = cle_lieu.split()
+			if all(m in mots_lieu for m in mots):
+				score = 0
+			elif all(any(_mots_proches(m, c) for c in mots_lieu) for m in mots):
+				score = 1
+			else:
+				continue
+			meilleur = score if meilleur is None else min(meilleur, score)
+		if meilleur is not None:
+			scores[lid] = meilleur
+	# Le plus haut seulement : un lieu dont un ancêtre approche aussi s'efface derrière lui.
+	hauts = [lid for lid in scores
+			 if not any(a["_id"] in scores for a in _ancetres(lid, index)[1:])]
+	distances = focalisation.distances_depuis(graphe, giver_id)
+	hauts.sort(key=lambda i: (scores[i], i not in distances, distances.get(i, 0),
+							  lieu_label(index[i], i).casefold()))
+	noms = []
+	for lid in hauts:
+		label = lieu_label(index[lid], lid)
+		if label not in noms:
+			noms.append(label)
+	return noms[:SUGGESTIONS_MAX]
+
+
+# Distance dite par le marchand, selon le nombre de liens du plus court chemin (pièces et
+# rues comprises : un chiffre n'aurait pas de sens pour le joueur). Au-delà du dernier
+# palier : `DISTANCE_AU_DELA`.
+DISTANCE_PALIERS = [(3, "pas très loin d'ici"), (6, "loin d'ici")]
+DISTANCE_AU_DELA = "très loin d'ici"
+
+
+def distance_qualitative(etapes: int) -> str:
+	for plafond, texte in DISTANCE_PALIERS:
+		if etapes <= plafond:
+			return texte
+	return DISTANCE_AU_DELA
+
+
+def _de(nom: str) -> str:
+	"""« de Reykjavík », « d'Auxerre » (élision devant voyelle ou h)."""
+	initiale = unicodedata.normalize("NFD", nom[:1].casefold())[:1]
+	return f"d'{nom}" if initiale in "aeiouyh" else f"de {nom}"
+
+
+def _le(direction: str) -> str:
+	"""« l'est », « le nord-ouest »."""
+	return f"l'{direction}" if direction[0] in "eo" else f"le {direction}"
+
+
+def vers_direction(direction: str) -> str:
+	"""« vers l'est », « vers le nord-ouest »."""
+	return f"vers {_le(direction)}"
+
+
+def _pays_id(lieu_id: str, index: dict) -> str | None:
+	return next((d["_id"] for d in _ancetres(lieu_id, index) if d.get("categorie") == "pays"), None)
+
+
+def _porte_arete(graphe: dict, de: str, vers: str, link_id: str | None = None) -> tuple | None:
+	"""Case, dans la grille de `de`, du lien qui mène à `vers` (ce lien-là si `link_id`)."""
+	return next((a["porte"] for a in (graphe or {}).get(de, [])
+				 if a.get("voisin") == vers and (link_id is None or a.get("link_id") == link_id)), None)
+
+
+def _d2(a: tuple, b: tuple) -> int:
+	return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
+
+
+def _sortie_de_cite(graphe: dict, cite: str, depuis: tuple | None, trajet: list, j: int) -> str | None:
+	"""Lien par lequel quitter la cité (`trajet[j]`) vers `trajet[j + 1]` quand il y en a
+	plusieurs (Reykjavík a trois sorties sur l'Islande) : celui qui débouche, sur la carte
+	suivante, au plus près de la case d'où l'on repart vers la destination ; puis le plus
+	proche de la porte du donneur."""
+	suivant = trajet[j + 1]
+	aretes = [a for a in (graphe or {}).get(cite, []) if a.get("voisin") == suivant]
+	if not aretes:
+		return None
+	repart = _porte_arete(graphe, suivant, trajet[j + 2]) if j + 2 < len(trajet) else None
+
+	def cle(a):
+		arrivee = _porte_arete(graphe, suivant, cite, a.get("link_id"))
+		return (_d2(arrivee, repart) if (arrivee and repart) else 0,
+				_d2(a["porte"], depuis) if depuis else 0, str(a.get("link_id")))
+	return min(aretes, key=cle).get("link_id")
+
+
+def texte_lointain(giver_doc: dict, dest_id: str, index: dict, graphe: dict) -> str:
+	"""Phrase d'orientation ({direction}) vers un lieu hors de la ville : « pas très loin
+	d'ici, à l'est de Reykjavík : sortez de la ville par le sud-ouest, puis tirez vers l'est ».
+	- distance : `distance_qualitative` du plus court chemin ;
+	- région (« du côté de … », cité de la destination sinon son pays) : seulement si la
+	  destination n'est pas dans le pays du donneur ;
+	- cap : sur la PREMIÈRE carte ouverte traversée après la cité (un pays de préférence), de
+	  la case par laquelle on y entre à celle par laquelle on en sort vers la destination ;
+	- sortie : dans la grille de la cité, de la porte du donneur à la case par laquelle le
+	  chemin quitte la cité (« prenez la porte … » si c'est une porte, enfant de la cité).
+	Sans cité, ni sortie ni nom de cité (« à l'est d'ici »)."""
+	giver_id = (giver_doc or {}).get("_id")
+	region = ""
+	pays_dest = _pays_id(dest_id, index)
+	if pays_dest != _pays_id(giver_id, index):
+		ville = next((d for d in _ancetres(dest_id, index)[1:] if d.get("categorie") == "ville"), None)
+		pays = index.get(pays_dest) if pays_dest else None
+		# « au pays de » : aucun article à choisir (« en Islande », « au Danemark »).
+		if ville:
+			region = f", du côté {_de(lieu_label(ville, ville['_id']))}"
+		elif pays:
+			region = f", au pays {_de(lieu_label(pays, pays['_id']))}"
 	trajet = focalisation.chemin(graphe, giver_id, dest_id)
 	if not trajet:
-		return f"loin d'ici{vers}, mais je ne saurais pas vous dire par où passer"
-	texte = f"loin d'ici, à {len(trajet) - 1} étapes de route{vers}"
+		return f"loin d'ici{region}, mais je ne saurais pas vous dire par où passer"
+	texte = f"{distance_qualitative(len(trajet) - 1)}{region}"
+
 	cite = _cite_id(giver_id, index)
-	porte = None
-	if cite:
-		dans_cite = [i for i in trajet if i != cite and i != giver_id
-					 and (index.get(i) or {}).get("lieu_parent") == cite]
+	dans_cite = lambda i: i == cite or (index.get(i) or {}).get("lieu_parent") == cite
+	# Dernier lieu du chemin encore dans la cité (la cité elle-même ou l'un de ses enfants).
+	j = max((k for k, i in enumerate(trajet) if cite and dans_cite(i)), default=None)
+	sortie = lien_sortie = None
+	if cite and j is not None and j + 1 < len(trajet):
 		portes = portes_du_parent(graphe, cite)
-		if dans_cite and dans_cite[-1] in portes:
-			depuis = porte_effective(graphe, portes, giver_id)
-			cap = direction_cardinale(depuis, portes[dans_cite[-1]]) if depuis else None
-			porte = f"prenez la porte {groupe_direction(cap)} d'ici" if cap else "prenez la porte toute proche"
-	return f"{texte} : {porte}" if porte else texte
+		depuis = porte_effective(graphe, portes, giver_id)
+		est_porte = trajet[j] != cite
+		if est_porte:
+			case = portes.get(trajet[j])
+		else:
+			lien_sortie = _sortie_de_cite(graphe, cite, depuis, trajet, j)
+			case = _porte_arete(graphe, cite, trajet[j + 1], lien_sortie)
+		cap_sortie = direction_cardinale(depuis, case) if (depuis and case) else None
+		if est_porte:
+			sortie = f"prenez la porte {groupe_direction(cap_sortie)} d'ici" if cap_sortie \
+				else "prenez la porte toute proche"
+		elif cap_sortie:
+			sortie = f"sortez de la ville par {_le(cap_sortie)}"
+
+	# Cap sur la première carte traversée hors de la cité (un pays de préférence).
+	debut = (j + 1) if j is not None else 1
+	cartes = [k for k in range(max(debut, 1), len(trajet) - 1)]
+	cartes.sort(key=lambda k: (0 if (index.get(trajet[k]) or {}).get("categorie") == "pays" else 1, k))
+	cap = None
+	for k in cartes:
+		# Entrée sur cette carte par le lien de sortie retenu, s'il y débouche.
+		entree = _porte_arete(graphe, trajet[k], trajet[k - 1], lien_sortie if k == j + 1 else None) \
+			or _porte_arete(graphe, trajet[k], trajet[k - 1])
+		vers = _porte_arete(graphe, trajet[k], trajet[k + 1])
+		cap = direction_cardinale(entree, vers) if (entree and vers) else None
+		if cap:
+			break
+	if cap:
+		origine = _de(lieu_label(index[cite], cite)) if cite in index else "d'ici"
+		texte += f", {groupe_direction(cap)} {origine}"
+	if sortie:
+		texte += f" : {sortie}" + (f", puis tirez {vers_direction(cap)}" if cap else "")
+	return texte
 
 
 # ---------------------------------------------------------------------------
