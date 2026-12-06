@@ -194,3 +194,50 @@ def test_la_doc_affiche_la_base_sauf_remplacement_en_attente(gen):
 	assert gen._vue_doc(genere, ref, set()) == ({k: v for k, v in base.items() if k != "_rev"}, True)
 	assert gen._vue_doc(genere, ref, {"competence:x"}) == (genere, False)
 	assert gen._vue_doc(genere, {"competences": {}}, set()) == (genere, False)
+
+
+# ── Barème des PM (Auteur, 06/12/2026) ────────────────────────────────────────────
+
+def _entree(gen, archetype, niveau=7, **options):
+	return {"niveau": niveau, "nom": "X", "icon": "", "archetype": archetype, "theme": "lame",
+			"description": "", "mode": "active", "options": options}
+
+
+def test_bareme_pm_frappe_reference_zone_selon_sa_taille(gen):
+	base = gen.ECHELLE["pm"][7 - 1]
+	pm = lambda arch, **o: gen.construire_effets(_entree(gen, arch, **o), "assassin")["cout_pm"]
+	assert pm("frappe") == base
+	assert pm("entrave") == pm("poison") == base
+	assert pm("zone_rect") == round(base * gen.COEF_PM_ZONE["petite"])
+	assert pm("zone_carre", rayon=1) == round(base * gen.COEF_PM_ZONE["moyenne"])
+	# Danse des dagues (assassin, niv 7, carré r2) : la plus large, la plus chère.
+	assert pm("zone_carre", rayon=2) == round(base * gen.COEF_PM_ZONE["large"]) > pm("frappe")
+	for arch in ("rituel", "drain", "sang", "cri", "soin_zone"):
+		assert pm(arch) == round(base * gen.COEF_PM[arch]), arch
+	# `posture` garde son échelle propre.
+	assert pm("posture") == gen.ECHELLE["posture_pm"][7 - 1]
+
+
+def test_taille_zone_couvre_les_formes_du_lot(gen):
+	t = gen.taille_zone
+	assert t(None) is None
+	assert t({"forme": "rectangle", "longueur": 1, "largeur": 3}) == "petite"
+	assert [t({"forme": "cone", "longueur": n}) for n in (2, 3, 4)] == ["petite", "moyenne", "large"]
+	assert [t({"forme": "carre", "rayon": r}) for r in (1, 2)] == ["moyenne", "large"]
+	assert [t({"forme": "cercle", "rayon": r}) for r in (1, 2, 3)] == ["petite", "moyenne", "large"]
+
+
+def test_bareme_pm_delta_ne_reemet_que_le_cout(gen, construit):
+	spec = importlib.util.spec_from_file_location("gen_bareme_pm", os.path.join(DEV, "gen_bareme_pm.py"))
+	module = importlib.util.module_from_spec(spec)
+	spec.loader.exec_module(module)
+	delta, _rapport, _retouches = module.construire(construit["ref"])
+	competences = construit["ref"]["competences"]
+	for doc in delta:
+		base = {k: v for k, v in competences[doc["_id"]].items() if k != "_rev"}
+		assert {k for k in doc if doc[k] != base.get(k)} == {"cout_pm"}
+	# Idempotent : une base qui porte déjà le nouveau coût ne réémet rien.
+	ref = copy.deepcopy(construit["ref"])
+	for doc in delta:
+		ref["competences"][doc["_id"]]["cout_pm"] = doc["cout_pm"]
+	assert module.construire(ref)[0] == []

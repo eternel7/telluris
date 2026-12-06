@@ -21,7 +21,8 @@ VALEURS — jamais écrites dans les données : une échelle par niveau (ECHELLE
 la grille de calibrage de docs/competences_vocations_3_6_10.md, donne PM, dés, buffs, durées.
 L'archétype d'une entrée dit seulement quelle FORME elle prend (frappe, zone, entrave, poison,
 posture…). Les entrées neuves des paliers 3, 6 et 10 restent ~15 % sous l'active « signature »
-déjà en place ; la zone se paie par la décote (−25 / −40 / −50 %).
+déjà en place ; la zone se paie par la décote (−25 / −40 / −50 %) ET par le barème des PM
+(`COEF_PM`, `COEF_PM_ZONE` : ×1,2 / ×1,35 / ×1,5 selon sa taille).
 
 ANIMATION + SON — chaque active pointe vers un `animation:capa_<thème>` du dump (créés par
 dev/gen_animations_capacites.py) dont le `son` n'est pas vide ; un CÔNE porte `(impact muet,
@@ -188,8 +189,51 @@ def _zone_lanceur(forme, **dims):
 	return z
 
 
+# ── Barème des PM d'une active (Auteur, 06/12/2026) ───────────────────────────────────
+# cout_pm = ECHELLE["pm"][n] × coefficient de l'archétype. La décote des dés d'une zone ne
+# suffit pas : aucune zone ne touche les alliés (hors `tir_ami`), chaque cible de plus est un
+# gain pur, et les dés de l'ARME s'ajoutent sur chacune. Zone offensive selon sa TAILLE :
+# petite (rectangle 1×3, cercle r1, cône 2) · moyenne (carré r1, cercle r2, cône 3) ·
+# large (carré r2, cercle r3+, cône 4). `posture` garde son échelle propre (`posture_pm`).
+COEF_PM = {"rituel": 1.3, "drain": 1.15, "sang": 0.8, "cri": 1.3, "soin_zone": 1.3}
+COEF_PM_ZONE = {"petite": 1.2, "moyenne": 1.35, "large": 1.5}
+
+
+def taille_zone(zone):
+	"""`petite` / `moyenne` / `large` d'une zone OFFENSIVE du lot — None sans zone."""
+	if not zone:
+		return None
+	forme = zone.get("forme")
+	if forme == "rectangle":
+		return "petite" if zone.get("longueur", 1) * zone.get("largeur", 1) <= 3 else "moyenne"
+	if forme == "cone":
+		return {2: "petite", 3: "moyenne"}.get(zone.get("longueur"), "large")
+	rayon = zone.get("rayon", 1)
+	if forme == "carre":
+		return "moyenne" if rayon <= 1 else "large"
+	return {1: "petite", 2: "moyenne"}.get(rayon, "large")   # cercle
+
+
+def coef_pm(archetype, champs):
+	"""Coefficient du barème pour les champs construits d'une active (1.0 par défaut)."""
+	if archetype in COEF_PM:
+		return COEF_PM[archetype]
+	if champs.get("cible") == "ennemi" and champs.get("zone"):
+		return COEF_PM_ZONE[taille_zone(champs["zone"])]
+	return 1.0
+
+
 def construire_effets(entree, voc):
-	"""Champs de jeu d'une entrée (cible, jet, portée, zone, coûts, effets) — ou ValueError."""
+	"""Champs de jeu d'une entrée (cible, jet, portée, zone, coûts, effets) — ou ValueError.
+	Le `cout_pm` d'une active suit le barème (`coef_pm`), sauf `libre` et `posture`."""
+	champs = _champs_effets(entree, voc)
+	arch = entree["archetype"]
+	if "cout_pm" in champs and arch not in ("libre", "posture"):
+		champs["cout_pm"] = round(champs["cout_pm"] * coef_pm(arch, champs))
+	return champs
+
+
+def _champs_effets(entree, voc):
 	n, o, prof = entree["niveau"], entree["options"], PROFILS[voc]
 	arch = entree["archetype"]
 	# ── libre : champs écrits par la donnée (cf. competences_1_10.L) ───────────────
@@ -215,8 +259,7 @@ def construire_effets(entree, voc):
 		doc["effets"]["cout_pv"] = _e("cout_pv", n)
 		return doc
 	if arch == "rituel":
-		doc = _offensive(n, prof, o, _e("des_fort", n))
-		doc["cout_pm"] = round(_e("pm", n) * 1.3)
+		doc = _offensive(n, prof, o, _e("des_fort", n))   # PM ×1,3 : COEF_PM
 		doc["incantation"] = 2 if n < 6 else 3
 		return doc
 	if arch == "zone_rect":

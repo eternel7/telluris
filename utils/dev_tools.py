@@ -684,6 +684,20 @@ CATALOGUE = [
 			"nom ou `_id` déjà pris) ; une compétence déjà en base n'est pas réémise.",
 	},
 	{
+		"id": "gen_bareme_pm",
+		"label": "💧 Barème des PM des actives 1 → 10 (compétences déjà en base)",
+		# `dump_frais` : le doc émis est le doc RELU de la base (PUT complet).
+		"argv_fn": lambda v, f: _py("gen_bareme_pm.py", "--dump", f["dump"]),
+		"dump_frais": True,
+		"sortie": "jsons/bareme_pm_competences_a_importer.json",
+		"ecrit": "Régénère un dump, écrit jsons/bareme_pm_competences_a_importer.json. "
+			"Rien en base avant 📥 Importer.",
+		"description": "Applique aux actives déjà importées du lot 1 → 10 le barème des PM de "
+			"gen_competences_1_10 (zone ×1,2 / ×1,35 / ×1,5 selon sa taille, cri et soin de "
+			"zone ×1,3, drain ×1,15, sang ×0,8, rituel ×1,3). Seul `cout_pm` change ; un coût "
+			"retouché en base est laissé et signalé ; tout appliqué ⇒ aucun fichier.",
+	},
+	{
 		"id": "gen_competences_caracteristiques",
 		"label": "🧮 Compétences 1 → 10 à formules de caractéristiques",
 		# `dump_frais` : le doc émis est le doc RELU de la base (PUT complet) — sur un dump
