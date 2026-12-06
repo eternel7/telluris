@@ -2,6 +2,7 @@ import os
 import re
 import json
 import logging
+from contextlib import asynccontextmanager
 from typing import Annotated
 from fastapi import FastAPI, Request, Depends, HTTPException, Response, Body, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -111,7 +112,15 @@ from utils.grille_image import CATEGORIE_PAYS
 from models import character_stats
 from models.character_stats import compute_derived_stats, BaseStats, compute_stat_cap, compute_character_level, xp_seuil_niveau, load_world_variables
 
-app = FastAPI()
+@asynccontextmanager
+async def _cycle_de_vie(_app):
+	"""Démarrage (remplace `@app.on_event("startup")`, déprécié) : secrets d'abord, puis variables de monde."""
+	_exiger_secrets()
+	_charger_variables_monde()
+	yield
+
+
+app = FastAPI(lifespan=_cycle_de_vie)
 
 logger = logging.getLogger("telluris")
 if not logger.handlers:
@@ -130,7 +139,6 @@ logger.propagate = False
 _TYPES_PRIX = {"recette", "item", "lieu"}
 
 
-@app.on_event("startup")
 def _exiger_secrets() -> None:
 	"""Refus de démarrer sans secrets. Les replis de `db/config.py` sont PUBLICS (dans le dépôt) :
 	avec la `SECRET_KEY` par défaut, n'importe qui forge le cookie d'accès d'un admin."""
@@ -140,7 +148,6 @@ def _exiger_secrets() -> None:
 						   + ", ".join(manquants))
 
 
-@app.on_event("startup")
 def _charger_variables_monde() -> None:
 	"""Charge les variables de monde (rules:world_variables) au démarrage.
 	Fallback silencieux sur les valeurs par défaut du module si la DB/doc manque."""
@@ -618,7 +625,7 @@ def admin_export_by_type(
 	# Exclut les user:* (données sensibles ; seul le dump complet les garde, pour restaurer).
 	docs = [d for d in (find_docs({"type": t}) or [])
 			if not str(d.get("_id", "")).startswith("user:")]
-	now = datetime.datetime.utcnow()
+	now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 	payload = {
 		"db": "telluris",
 		"type": t,

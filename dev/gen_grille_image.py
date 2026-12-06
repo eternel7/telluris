@@ -262,7 +262,7 @@ def base_cite(chemin: str, cols: int, rows: int, enceinte=None) -> dict:
 	grille_sc = sous_cases_image(chemin)
 	with Image.open(chemin) as img:
 		img = img.convert("RGB")
-		masques = grille_matieres.masques_pixels(list(img.getdata()), img.width, img.height)
+		masques = grille_matieres.masques_pixels(_pixels(img), img.width, img.height)
 	return {"cells": p["cells"], "rues": p["rapport"]["rues"], "cadre": cadre,
 		"lecture": grille_matieres.lecture(grille_sc, cols, rows), "sous_cases": grille_sc,
 		"masques": masques}
@@ -275,7 +275,7 @@ def sous_cases_image(chemin: str):
 	with Image.open(chemin) as img:
 		img = img.convert("RGB")
 		k = grille_matieres.REGLES_MATIERES["sous_case"]
-		return grille_matieres.sous_cases(list(img.getdata()), img.width, img.height, k)
+		return grille_matieres.sous_cases(_pixels(img), img.width, img.height, k)
 
 
 def proposer_pour_image(chemin: str, cols: int, rows: int, doc_lieu=None, options=frozenset(),
