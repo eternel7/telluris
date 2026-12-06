@@ -86,6 +86,14 @@ def rapport_md(lignes, dump):
 		borne_txt = " ⚠ borné" if l in borne else ""
 		out.append(f"| {l['famille']} | {l['niveau']} | {l['nom']} | {l['forme']} | {l['avant']} | "
 				   f"{l['apres']} | ×{l['rapport']:.2f}{borne_txt} |")
+	# Gros écarts : la borne porte sur le rapport au STANDARD du niveau, pas sur l'ancien coût
+	# (posé à la main) — Auteur, 06/12/2026 : le barème fait foi, la liste sert à relire.
+	ecarts = [l for l in change if l["avant"] and not 0.5 <= l["apres"] / l["avant"] <= 2]
+	out += ["", f"## Gros écarts avec l'ancien coût (hors ×0,5 / ×2) : {len(ecarts)}", "",
+			"| Famille | Niv. | Capacité | Forme | Avant | Après | Écart |", "|---|---|---|---|---|---|---|"]
+	for l in sorted(ecarts, key=lambda l: l["apres"] / l["avant"]):
+		out.append(f"| {l['famille']} | {l['niveau']} | {l['nom']} | {l['forme']} | {l['avant']} | "
+				   f"{l['apres']} | ×{l['apres'] / l['avant']:.2f} |")
 	out += ["", "## Coûts gardés (non évaluables)", "", "| Famille | Niv. | Capacité | PM | Pourquoi |",
 			"|---|---|---|---|---|"]
 	for l in sorted(garde, key=lambda l: (l["famille"], l["niveau"], l["nom"])):

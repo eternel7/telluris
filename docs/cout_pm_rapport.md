@@ -458,6 +458,30 @@ Dump : `telluris-dump-20261205-205920.json`. Barème : `utils/cout_pm.py`.
 | sort | 10 | Rayon de lumière | rituel | 55 | 56 | ×0.86 |
 | sort | 10 | Égide de la porte | esquive_soi | 70 | 75 | ×1.50 |
 
+## Gros écarts avec l'ancien coût (hors ×0,5 / ×2) : 19
+
+| Famille | Niv. | Capacité | Forme | Avant | Après | Écart |
+|---|---|---|---|---|---|---|
+| competence | 9 | Bulle temporelle | buff_allie | 48 | 19 | ×0.40 |
+| sort | 5 | Pacte de puissance | buff_allie | 54 | 22 | ×0.41 |
+| sort | 3 | Projectile savant | frappe | 19 | 9 | ×0.47 |
+| competence | 6 | Lecture à voix haute | pm_allie | 25 | 12 | ×0.48 |
+| sort | 0 | Écailles du servant | esquive_soi | 9 | 19 | ×2.11 |
+| sort | 0 | Œil de la chouette | esquive_soi | 9 | 19 | ×2.11 |
+| sort | 1 | Baiser du vampire | drain | 11 | 24 | ×2.18 |
+| sort | 0 | Sommeil pesant | entrave | 9 | 20 | ×2.22 |
+| sort | 0 | Éclat rocheux | entrave | 8 | 18 | ×2.25 |
+| sort | 0 | Force partagée | buff_allie | 8 | 18 | ×2.25 |
+| sort | 0 | Main de venin | entrave | 8 | 18 | ×2.25 |
+| sort | 2 | Feu grégeois | poison | 14 | 34 | ×2.43 |
+| sort | 0 | Regard glacial | entrave | 8 | 20 | ×2.50 |
+| sort | 2 | Rappel à la muraille | saut | 12 | 30 | ×2.50 |
+| sort | 1 | Éclair siphonnant | siphon | 9 | 24 | ×2.67 |
+| sort | 0 | Malédiction mineure | entrave | 7 | 20 | ×2.86 |
+| sort | 0 | Toucher dévitalisant | entrave | 7 | 20 | ×2.86 |
+| sort | 1 | Pas de Traverse | saut | 7 | 25 | ×3.57 |
+| sort | 1 | Pacte de sang | buff_soi | 2 | 16 | ×8.00 |
+
 ## Coûts gardés (non évaluables)
 
 | Famille | Niv. | Capacité | PM | Pourquoi |
