@@ -1,0 +1,56 @@
+[
+	{
+		"_id": "lieu:l_ecorcherie_du_seuil",
+		"type": "lieu",
+		"label": "L'Écorcherie du Seuil",
+		"image": "boucherie_europe_hekla01.webp",
+		"categorie": "boucherie",
+		"lieu_parent": "lieu:reykjavik",
+		"texte": "Sous un auvent de basalte pendent des crochets de fer. Le billot est creusé d'une rigole où l'on fait passer l'eau du puits deux fois par jour. Sur une étagère, à l'écart des couteaux, une boîte de plomb fermée à clé.",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boucherie",
+				"portrait": "marchand_elfe_f_boucherie01.webp",
+				"nom": "Álfrún Hallsdóttir"
+			}
+		]
+	},
+	{
+		"_id": "lieu:le_comptoir_de_la_porte_de_fer",
+		"type": "lieu",
+		"label": "Le Comptoir de la Porte de Fer",
+		"image": "negoce_europe_hekla01.webp",
+		"categorie": "negociant",
+		"lieu_parent": "lieu:reykjavik",
+		"texte": "Une balance de changeur sur un comptoir de basalte, un registre ouvert lesté d'une pierre ponce. Des caisses clouées attendent la charrette de Reykjavik ; sur l'une d'elles repose une griffe noire, longue comme un avant-bras.",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_negociant",
+				"portrait": "marchand_ogre_m_negociant01.webp",
+				"nom": "Kolbeinn Arason"
+			}
+		]
+	},
+	{
+		"_id": "link:cour_de_la_forteresse_de_l_hekla_to_l_ecorcherie_du_seuil",
+		"type": "connection",
+		"nodes": [
+			{"lieu": "lieu:cour_de_la_forteresse_de_l_hekla", "pos": [0, 0], "label": "Retourner dans la cour"},
+			{"lieu": "lieu:l_ecorcherie_du_seuil", "pos": [0, 0]}
+		],
+		"metadata": {"type": "boucherie", "status": "ouvert"}
+	},
+	{
+		"_id": "link:cour_de_la_forteresse_de_l_hekla_to_le_comptoir_de_la_porte_de_fer",
+		"type": "connection",
+		"nodes": [
+			{"lieu": "lieu:cour_de_la_forteresse_de_l_hekla", "pos": [0, 0], "label": "Retourner dans la cour"},
+			{"lieu": "lieu:le_comptoir_de_la_porte_de_fer", "pos": [0, 0]}
+		],
+		"metadata": {"type": "negociant", "status": "ouvert"}
+	}
+]
