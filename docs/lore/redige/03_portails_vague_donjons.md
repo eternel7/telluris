@@ -43,7 +43,7 @@ Les portails transversaux qui ont survécu relient les cités en un réseau. Cha
 - **La mer Rouge, l'Inde et l'Extrême-Orient.** Petra a trois portes, vers **Alexandrie**, **Bucarest** et **Muziris**. Aksoum en a deux, l'héritage de Salomon vers **Jérusalem** et la route de **Muziris**. Muziris, carrefour du poivre sur la côte de Malabar, a une troisième porte, vers **Pékin**, et Pékin une seconde, vers **Tokyo**, qui la rattache au réseau d'Aix. Tyr relie Carthage et Jérusalem, par la porte de la réconciliation et par la Porte des cèdres.
 - **Le réseau carolingien.** Un siècle après la Vague, Charlemagne relie Aix à **Cologne**, **Mayence**, **Trèves** et **Ratisbonne** par les portes de l'Hôtel de Ville. Aucune ne mène à un donjon : la preuve qu'un savoir dégradé peut encore bâtir, pourvu que l'entretien soit sans faille *(proposé, non tranché)*.
 
-Bien des cités n'ont **aucun** portail transversal : Auxerre, Rhemi, Chartres, Camelot, Atlantis. Teotihuacan, Pichao et Abou Simbel ne sont reliées qu'à Aix, Bucarest qu'à Petra, Mu qu'à Notre-Dame.
+Bien des cités n'ont **aucun** portail transversal : Auxerre, Rhemi, Chartres, Camelot, Atlantis. Teotihuacan, Pichao et Abou Simbel ne sont reliées qu'à Aix, Bucarest qu'à Petra. Mu, elle, ne l'est qu'à Notre-Dame : son dernier portail débouche sous les voûtes de la cathédrale, et Notre-Dame sait en retour aller à Mu. Le monde l'ignore ; à Lutècia, seuls les grands Architectes et les Templiers de Notre-Dame connaissent ce passage.
 
 ## Les donjons
 

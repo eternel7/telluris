@@ -148,6 +148,7 @@ def _charger_entites(fichier: Path):
 		"entites": entites,
 		"par_id": {e["id"]: e for e in entites},
 		"portails": data.get("portails", []),
+		"portails_secrets": data.get("portails_secrets", []),
 		"motif": _motif(entites),
 	}
 
@@ -156,7 +157,7 @@ _charger_entites.__name__ = "entites"
 
 
 def charger_entites(racine: Path = lore.RACINE) -> dict:
-	vide = {"types": {}, "entites": [], "par_id": {}, "portails": [], "motif": None}
+	vide = {"types": {}, "entites": [], "par_id": {}, "portails": [], "portails_secrets": [], "motif": None}
 	return _lire_cache(racine / FICHIER_ENTITES, _charger_entites) or vide
 
 
@@ -360,7 +361,8 @@ def projeter(lat: float, lon: float) -> tuple:
 
 
 def carte(racine: Path = lore.RACINE) -> dict:
-	"""{cites: [{id, nom, x, y, url, resume, image}], liens: [[xa, ya, xb, yb, ida, idb]]}."""
+	"""{cites: [{id, nom, x, y, url, resume, image}], liens: [[xa, ya, xb, yb, ida, idb, secret]]}.
+	`secret` : lien de `portails_secrets`, vrai mais ignoré du monde (Lutècia ↔ Mu)."""
 	donnees = charger_entites(racine)
 	cites = {}
 	for e in donnees["entites"]:
@@ -370,9 +372,10 @@ def carte(racine: Path = lore.RACINE) -> dict:
 			cites[e["id"]] = {"id": e["id"], "nom": e["nom"], "x": x, "y": y, "url": url_entite(e),
 							  "resume": e.get("resume", ""), "image": e.get("image", "")}
 	liens = []
-	for a, b in donnees["portails"]:
-		if a in cites and b in cites:
-			liens.append([cites[a]["x"], cites[a]["y"], cites[b]["x"], cites[b]["y"], a, b])
+	for paires, secret in ((donnees["portails"], False), (donnees.get("portails_secrets", []), True)):
+		for a, b in paires:
+			if a in cites and b in cites:
+				liens.append([cites[a]["x"], cites[a]["y"], cites[b]["x"], cites[b]["y"], a, b, secret])
 	for c in cites.values():
 		c["portails"] = sum(1 for l in liens if c["id"] in l[4:])
 	return {"image": CARTE_IMAGE, "cites": list(cites.values()), "liens": liens}

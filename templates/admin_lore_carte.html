@@ -17,6 +17,7 @@
 		.carte > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 		.carte svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 		.carte svg line { stroke: #f4d27a; stroke-width: 2; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; opacity: 0.9; filter: drop-shadow(0 0 2px #000); }
+		.carte svg line.secret { stroke: #b48cff; stroke-dasharray: 2 5; opacity: 0.75; }
 		.carte svg line.vif { stroke: #ff6b3d; stroke-width: 3; stroke-dasharray: none; opacity: 1; }
 		.carte.sans-portails svg { display: none; }
 		.cite {
@@ -90,7 +91,7 @@
 			<div class="carte" id="carte">
 				<img src="{{ url_for('maps', path=carte.image) }}" alt="Carte du monde de Telluris">
 				<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-					{% for l in carte.liens %}<line x1="{{ l[0] }}" y1="{{ l[1] }}" x2="{{ l[2] }}" y2="{{ l[3] }}" data-a="{{ l[4] }}" data-b="{{ l[5] }}"/>{% endfor %}
+					{% for l in carte.liens %}<line{{ ' class="secret" data-secret="1"'|safe if l[6] }} x1="{{ l[0] }}" y1="{{ l[1] }}" x2="{{ l[2] }}" y2="{{ l[3] }}" data-a="{{ l[4] }}" data-b="{{ l[5] }}"/>{% endfor %}
 				</svg>
 				{% for c in carte.cites %}
 				<button type="button" class="cite{{ ' portail' if c.portails }}" style="left:{{ c.x }}%;top:{{ c.y }}%" data-id="{{ c.id }}" aria-expanded="false" aria-label="{{ c.nom }}"><span class="nom">{{ c.nom }}</span></button>
@@ -123,11 +124,11 @@
 			const c = cites[btn.dataset.id];
 			ouverte = btn;
 			btn.setAttribute('aria-expanded', 'true');
-			const voisins = [];
+			const voisins = [], secrets = [];
 			for (const l of lignes) {
 				const lie = l.dataset.a === c.id || l.dataset.b === c.id;
 				l.classList.toggle('vif', lie);
-				if (lie) voisins.push(cites[l.dataset.a === c.id ? l.dataset.b : l.dataset.a].nom);
+				if (lie) (l.dataset.secret ? secrets : voisins).push(cites[l.dataset.a === c.id ? l.dataset.b : l.dataset.a].nom);
 			}
 			// Contenu en DOM (textContent) : rien de la donnée ne passe par innerHTML.
 			bulle.textContent = '';
@@ -142,6 +143,8 @@
 			const v = document.createElement('div'); v.className = 'liens';
 			v.textContent = voisins.length ? '🌀 Portails vers : ' + voisins.join(', ') : 'Aucun portail transversal connu.';
 			corps.append(v);
+			// Lien vrai mais ignoré du monde (`portails_secrets` de entites.json).
+			if (secrets.length) { const s = document.createElement('div'); s.className = 'liens'; s.textContent = '🤫 Lien secret, ignoré du monde : ' + secrets.join(', '); corps.append(s); }
 			const a = document.createElement('a'); a.href = c.url; a.textContent = 'Lire la page →'; corps.append(a);
 			bulle.append(corps);
 			bulle.hidden = false;

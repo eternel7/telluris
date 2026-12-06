@@ -21,6 +21,8 @@ Que tel portail ait traversé la Vague sans devenir un donjon, c'est un fait. Po
 
 **Notre-Dame**, à Lutècia, et les **cinq portes de la Chapelle Palatine** d'Aix-la-Chapelle (Sydney, Tokyo, Teotihuacan, Pichao, Abou Simbel) sont l'œuvre des frères, et ont tenu grâce à elle ; le mana faible de Lutècia a fait le reste. ?{Certains Architectes pensent que Notre-Dame a pris à la Vague ce que les autres ont perdu, et que sa faculté de court-circuit en est née.}?
 
+Un lien manque à toutes les listes du réseau. **Mu** garde un portail, le seul de ses liens à avoir survécu au continent, et il débouche sous les voûtes de **Notre-Dame** ; Notre-Dame, en retour, sait aller à Mu, contre un cristal jaune posé sur l'autel. Le monde n'en sait rien : pour presque tout Telluris, Mu n'est qu'une légende, et à Lutècia seuls les grands Architectes et les Templiers de Notre-Dame connaissent ce passage. C'est la seule porte par laquelle on arrive à Notre-Dame.
+
 Entre **Sydney et Melbourne** s'ouvre le **premier portail des frères**. ?{Leur propre terre raconte qu'ils l'ont ouvert entre deux camps de leur peuple, avant de partir vers le reste du monde : un cercle de pierres sur la colline qui domine la baie de Melbourne.}? À Sydney, la porte s'ouvre au **Sanctuaire de Baiame**, comme celle d'Aix ; le temple blanc élevé à la gloire des frères reste un mémorial, dont nul ne sait s'il garde un portail. ?{À Melbourne, on dit que Bunjil, l'aigle qui façonna le pays, avait préparé la porte.}?
 
 **Sainte-Sophie** relie Constantinople et Rome depuis des millénaires. ?{Un frère ou ses tout premiers élèves l'ont bâtie ; il y a toujours eu des Templiers à chaque bout. D'autres disent que la porte naturelle de Saint-Pierre, toute proche, l'a tenue pendant la Vague.}?
@@ -59,7 +61,7 @@ Un siècle après la Vague, Charlemagne relie Aix-la-Chapelle à **Cologne**, **
 
 ## Les cités sans porte
 
-Auxerre, Rhemi, Chartres, Camelot et Atlantis n'ont **aucun portail transversal**. Teotihuacan, Pichao et Abou Simbel ne sont reliées qu'à Aix ; Bucarest qu'à Petra ; Mu qu'à Notre-Dame. Pour le joueur, tout ce réseau s'ouvre au **rang A**.
+Auxerre, Rhemi, Chartres, Camelot et Atlantis n'ont **aucun portail transversal**. Teotihuacan, Pichao et Abou Simbel ne sont reliées qu'à Aix ; Bucarest qu'à Petra ; Mu qu'à Notre-Dame, par un passage que le monde ignore. Pour le joueur, tout ce réseau s'ouvre au **rang A**.
 
 ## 🗂 Échanges de travail
 

@@ -138,6 +138,23 @@ def test_encyclopedie_et_carte(tmp_path):
 	c = lo.carte(docs)
 	assert {x["id"] for x in c["cites"]} == {"rome", "lutecia"}   # Mu n'a pas de coordonnées
 	assert len(c["liens"]) == 1                                     # lien vers une cité inconnue écarté
+	assert c["liens"][0][6] is False                                # lien connu du monde
+
+
+def test_carte_trace_a_part_les_portails_secrets(tmp_path):
+	docs = _corpus(tmp_path, entites={
+		"types": {"cite": "Cités"},
+		"entites": [
+			{"id": "lutecia", "nom": "Lutecia", "type": "cite", "lat": 48.86, "lon": 2.35},
+			{"id": "mu", "nom": "Mu", "type": "cite", "lat": 5.0, "lon": -160.0},
+			{"id": "rome", "nom": "Rome", "type": "cite", "lat": 41.9, "lon": 12.5},
+		],
+		"portails": [["rome", "lutecia"]],
+		"portails_secrets": [["lutecia", "mu"], ["mu", "inconnue"]],
+	})
+	liens = {(l[4], l[5]): l[6] for l in lo.carte(docs)["liens"]}
+	assert liens == {("rome", "lutecia"): False, ("lutecia", "mu"): True}
+	assert {c["id"]: c["portails"] for c in lo.carte(docs)["cites"]}["mu"] == 1
 	x, y = lo.projeter(48.86, 2.35)
 	assert 0 <= x <= 100 and 0 <= y <= 100
 
@@ -222,7 +239,7 @@ def test_vrai_corpus_entites_parcours_et_epub():
 		if e.get("image"):
 			dossier, _, nom = e["image"].partition("/")
 			assert (lore.RACINE.parent / "templates" / "resources" / dossier / nom).is_file(), e["image"]
-	for a, b in data["portails"]:
+	for a, b in data["portails"] + data.get("portails_secrets", []):
 		assert a in ids and b in ids, (a, b)
 	parcours = json.loads((lore.RACINE / lo.FICHIER_PARCOURS).read_text(encoding="utf-8"))
 	for et in parcours["etapes"]:
