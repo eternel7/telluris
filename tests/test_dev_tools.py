@@ -53,6 +53,37 @@ def test_forme_des_entrees():
 			assert isinstance(o.get("argv"), list), o["id"]
 
 
+def test_purge_des_branches_simulation_puis_application_confirmee():
+	"""Le lanceur n'a pas de stdin : la simulation ne pose pas la question (`--compter`),
+	l'application la saute (`--oui`) et c'est la page qui confirme (`danger`)."""
+	simu, appli = _outil("purger_branches_simulation"), _outil("purger_branches_appliquer")
+	assert simu["argv"][-1] == "--compter" and not simu.get("danger")
+	assert appli["argv"][-1] == "--oui" and appli.get("danger") is True
+
+
+def test_chaque_route_du_lanceur_exige_un_admin_du_jeu():
+	"""Toute route `/admin/dev-tools*` de main.py vérifie le compte joueur connecté et admin
+	(`current_user["admin"] == 1`) — lu dans le source, importer main ouvrirait CouchDB."""
+	import ast
+	racine = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+	with open(os.path.join(racine, "main.py"), encoding="utf-8") as f:
+		source = f.read()
+	gardes = ("_require_admin_page(", "_require_admin_api(", 'current_user["admin"] != 1')
+	routes = []
+	for noeud in ast.walk(ast.parse(source)):
+		if not isinstance(noeud, ast.FunctionDef):
+			continue
+		for deco in noeud.decorator_list:
+			if (isinstance(deco, ast.Call) and deco.args
+					and isinstance(deco.args[0], ast.Constant)
+					and str(deco.args[0].value).startswith("/admin/dev-tools")):
+				routes.append(noeud.name)
+				corps = ast.get_source_segment(source, noeud)
+				assert "Depends(get_current_user)" in corps, noeud.name
+				assert any(g in corps for g in gardes), noeud.name
+	assert len(routes) >= 5, routes  # page, lancer, sortie, log, arreter
+
+
 def _scripts_du_catalogue():
 	"""(id, chemin relatif) de chaque script lancé par le catalogue — `argv_fn` appelée sur des
 	valeurs factices (elle ne fait que bâtir une liste)."""

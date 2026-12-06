@@ -146,7 +146,7 @@ def spec_a_ecrire(outil: dict, valeurs: dict):
 # ── Catalogue ────────────────────────────────────────────────────────────────
 # `ecrit` = ce que l'outil produit, affiché sous le sélecteur : un admin doit savoir AVANT
 # de lancer si le geste est en lecture seule, s'il écrit un fichier, ou s'il touche la base.
-# `danger` = confirmation exigée côté client (et seul cas qui écrit en base).
+# `danger` = confirmation exigée côté client (geste irréversible : base, branches GitHub).
 CATALOGUE = [
 	{
 		"id": "lint_dialogues",
@@ -868,6 +868,28 @@ CATALOGUE = [
 		"danger": True,
 		"description": "Supprime les connexions listées par la simulation. Fail-closed : si "
 			"l'existence des lieux ne peut pas être lue, rien n'est supprimé.",
+	},
+	{
+		"id": "purger_branches_simulation",
+		"label": "🌿 Branches git de plus de 7 jours — SIMULATION",
+		# `--compter` : `Popen` ne branche aucun stdin, la question du CLI n'aurait pas de réponse.
+		"argv": _py("purger_branches.py", "--compter"),
+		"ecrit": "Lecture seule (rafraîchit les références d'origin : git fetch --prune).",
+		"description": "Compte et liste les branches dont le dernier commit a plus de 7 jours, "
+			"sur origin et dans le clone du serveur. Épargnées : branche courante, main, "
+			"master, branche par défaut d'origin et toute branche portant une pull request "
+			"OUVERTE (API GitHub, GITHUB_TOKEN ; API muette ⇒ arrêt sans rien faire).",
+	},
+	{
+		"id": "purger_branches_appliquer",
+		"label": "🌿 Branches git de plus de 7 jours — APPLIQUER (supprime sur GitHub)",
+		"argv": _py("purger_branches.py", "--oui"),
+		"ecrit": "⚠️ SUPPRIME des branches sur origin (GitHub) et dans le clone du serveur. "
+			"Irréversible.",
+		"danger": True,
+		"description": "Supprime les branches listées par la simulation (git push --delete, "
+			"puis git branch -D). Mêmes branches épargnées ; si les pull requests ouvertes ne "
+			"peuvent pas être lues, rien n'est supprimé.",
 	},
 	{
 		"id": "audit_economy",
