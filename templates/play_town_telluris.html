@@ -14982,6 +14982,10 @@ async function choisirPnj(choixId, extra) {
 		// Fiche (XP, niveau, points, « 📖 Apprendre ») : servie dès qu'un service a bougé le
 		// personnage — course, rang, apport, don.
 		_appliquerFiche(data.fiche);
+		// Onglet 📜 : redessiné dès que la réponse porte les quêtes, QUEL QUE SOIT le service
+		// (course, rang, escorte, commission, apport). Le faire service par service oubliait
+		// l'épreuve de rang et l'escorte : la quête acceptée n'apparaissait qu'au rechargement.
+		if ('fiche_actives' in data) renderFicheQuetes(data);
 		if (data.don) {
 			const q = data.don.quantite > 1 ? ' ×' + data.don.quantite : '';
 			showToast((data.don.icon || '🎁') + ' ' + data.don.nom + q + (data.don.gratuit ? ' — offert' : ''));
@@ -15014,7 +15018,6 @@ async function choisirPnj(choixId, extra) {
 				if (data.transport.niveau_up) showToast('⭐ Niveau supérieur !');
 			}
 			if (data.inventaire_payload) _applyInventoryPayload(data.inventaire_payload);
-			renderFicheQuetes(data);
 		}
 		if (data.rang) {
 			if (data.rang.accepte) showToast('🎯 Épreuve de rang acceptée : ' + data.rang.accepte);
@@ -15051,7 +15054,6 @@ async function choisirPnj(choixId, extra) {
 					+ (data.commission.niveau_up ? ' — ⭐ Niveau supérieur !' : '')
 					+ _xpCompagnieSuffixe(data.commission.xp_compagnie));
 			}
-			renderFicheQuetes(data);
 		}
 		// Quête d'APPORT (`services.apport`) : prise, remise partielle, remise complète.
 		if (data.apport) {
@@ -15065,7 +15067,6 @@ async function choisirPnj(choixId, extra) {
 					+ _xpCompagnieSuffixe(data.apport.xp_compagnie));
 			}
 			if (data.inventaire_payload) _applyInventoryPayload(data.inventaire_payload);
-			renderFicheQuetes(data);
 		}
 		// Marques « ! »/« ? » : le serveur les recalcule sur le contexte D'APRÈS l'action.
 		// Indispensable — accepter une course doit faire disparaître le « ! » du 🗣 et poser
