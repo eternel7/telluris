@@ -684,6 +684,21 @@ CATALOGUE = [
 			"nom ou `_id` déjà pris) ; une compétence déjà en base n'est pas réémise.",
 	},
 	{
+		"id": "gen_cout_pm",
+		"label": "💧 Coût en PM de toutes les capacités actives (compétences + sorts)",
+		# `dump_frais` : le doc émis est le doc RELU de la base (PUT complet).
+		"argv_fn": lambda v, f: _py("gen_cout_pm.py", "--dump", f["dump"]),
+		"dump_frais": True,
+		"sortie": "jsons/cout_pm_competences_sorts_a_importer.json",
+		"ecrit": "Régénère un dump, écrit jsons/cout_pm_competences_sorts_a_importer.json et "
+			"docs/cout_pm_rapport.md. Rien en base avant 📥 Importer.",
+		"description": "Recalcule le `cout_pm` de toutes les compétences actives et de tous les "
+			"sorts par l'évaluateur commun utils/cout_pm.py : base du niveau × coef de forme "
+			"(zone, rituel, drain, sang, cri, soin de zone) × prime de famille (sort ×1,25) × "
+			"rapport des montants au standard (borné ×0,5 / ×2). Une capacité non évaluable "
+			"(invocation, contrôle, maintenue) garde son coût ; tout est réémis.",
+	},
+	{
 		"id": "gen_competences_caracteristiques",
 		"label": "🧮 Compétences 1 → 10 à formules de caractéristiques",
 		# `dump_frais` : le doc émis est le doc RELU de la base (PUT complet) — sur un dump

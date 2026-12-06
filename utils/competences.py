@@ -511,6 +511,9 @@ def competences_apprenables(character: dict, find_docs, rules_vocations=None) ->
 		# `exigence_ok` faux ⇒ bouton grisé ; `apprendre_competence` refait le test.
 		comp["exigence_requise"] = exigence_caract.libelle(comp["exigences"])
 		comp["exigence_ok"] = exigence_remplie(character, comp, apprise=False)
+		# Arme exigée, ANNONCÉE seulement (pas d'`arme_ok`) : l'équipement porté au moment
+		# de l'achat ne dit rien de celui du combat — l'apprentissage n'en dépend pas.
+		comp["arme_requise"] = exigence_arme.libelle(comp.get("arme"))
 		out.append(comp)
 	out.sort(key=lambda c: (c["niveau"], c["nom"]))
 	return out

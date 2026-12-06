@@ -8832,11 +8832,14 @@ function _renderCompetencesApprenables(list) {
 		// compétence reste listée (objectif visible), mais ne s'apprend pas.
 		const ok = _attributePoints >= c.cout_points && c.exigence_ok !== false;
 		const tag = c.mode === 'passive' ? '🛡 Passive' : '⚡ Active';
+		// Même ligne que la compétence connue (PM, portée, zone, arme exigée) : c'est AVANT
+		// l'achat que le joueur compare deux compétences du même niveau.
+		const pm = c.cout_pm ? `<span class="sh-sort-pm">${_pmLabel(c)}</span>` : '';
 		return `<div class="sh-skill">
 			<span class="sh-skill-icon">${c.icon || '⚡'}</span>
 			<div class="sh-skill-info">
-				<div class="sh-skill-name">${c.nom}<span class="sh-skill-lvl">${tag}</span></div>
-				<div class="sh-skill-desc">Niv. ${c.niveau} · ${_sortEffetsLabel(c.effets)}${_compJetLabel(c)}${_conditionLabel(c)}${_exigenceLabel(c, false)}</div>
+				<div class="sh-skill-name">${c.nom}${pm}<span class="sh-skill-lvl">${tag}</span></div>
+				<div class="sh-skill-desc"${_compArmeTitre(c)}>Niv. ${c.niveau} · ${_compLigneDesc(c, false)}${_compJetLabel(c)}</div>
 			</div>
 			<div class="sh-inv-actions">
 				<button type="button" class="sh-drop-btn" onclick="apprendreCompetence('${c.id}', this)" ${ok ? '' : 'disabled'}>Apprendre (${c.cout_points} pts)</button>

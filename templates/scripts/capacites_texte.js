@@ -232,11 +232,12 @@ function _exigenceLabel(c, apprise = true) {
 	}
 	return ` · <span title="Caractéristiques brutes exigées">📐 exige ${txt}</span>`;
 }
-// Ligne d'effets d'une compétence connue, sous sa description.
-function _compLigneDesc(c) {
+// Ligne d'effets d'une compétence, sous sa description : connue (onglet ⚡) ou à
+// apprendre (`apprise` faux : l'exigence de caract se dit « exige », pas « inactive »).
+function _compLigneDesc(c, apprise = true) {
 	let portee = '';
 	if (c.mode === 'active' && c.cible === 'ennemi') portee = ` · portée ${c.portee}`;
 	else if (c.mode === 'active' && c.cible === 'allie') portee = ' · 🤝 sur un allié';
 	return `${_sortEffetsLabel(c.effets, _compArme(c) ? '+' : '')}${_sortTempsLabel(c)}${portee}${_zoneLabel(c)}${_conditionLabel(c)}`
-		+ _armeLabel(c) + _exigenceLabel(c) + _accordeLabel(c);
+		+ _armeLabel(c) + _exigenceLabel(c, apprise) + _accordeLabel(c);
 }

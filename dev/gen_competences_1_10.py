@@ -21,7 +21,8 @@ VALEURS — jamais écrites dans les données : une échelle par niveau (ECHELLE
 la grille de calibrage de docs/competences_vocations_3_6_10.md, donne PM, dés, buffs, durées.
 L'archétype d'une entrée dit seulement quelle FORME elle prend (frappe, zone, entrave, poison,
 posture…). Les entrées neuves des paliers 3, 6 et 10 restent ~15 % sous l'active « signature »
-déjà en place ; la zone se paie par la décote (−25 / −40 / −50 %).
+déjà en place ; la zone se paie par la décote (−25 / −40 / −50 %) ET par le barème des PM
+(`COEF_PM`, `COEF_PM_ZONE` : ×1,2 / ×1,35 / ×1,5 selon sa taille).
 
 ANIMATION + SON — chaque active pointe vers un `animation:capa_<thème>` du dump (créés par
 dev/gen_animations_capacites.py) dont le `son` n'est pas vide ; un CÔNE porte `(impact muet,
@@ -50,6 +51,7 @@ sys.path.insert(0, RACINE)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import check_competences_doc as check  # noqa: E402
+from utils import cout_pm  # noqa: E402
 import gen_etats_mentaux  # noqa: E402
 import gen_ambidextre  # noqa: E402
 
@@ -91,45 +93,8 @@ def _valeur_budget(v):
 LONGUEUR_CONE = {"cone_griffe": 2, "cone_tueur_demon": 2, "cone_souffle_feu": 3,
 				 "cone_decharge": 3, "cone_folie": 4}
 
-# ── Échelle par niveau (index = niveau − 1) ──────────────────────────────────────────
-ECHELLE = {
-	"pm":           [10, 12, 15, 18, 21, 25, 29, 33, 37, 40],
-	"des":          ["1D8+3", "2D6+3", "2D8+3", "2D8+5", "3D8+4", "3D8+6", "3D10+7",
-					 "4D10+6", "4D10+9", "5D10+12"],
-	# frappe qui se paie en PV, ou s'arme plusieurs tours : un cran au-dessus
-	"des_fort":     ["2D6+4", "2D8+4", "3D6+6", "3D8+5", "3D8+8", "4D8+6", "4D10+6",
-					 "4D10+10", "5D10+10", "6D10+12"],
-	# décote de zone : petite −25 %, moyenne −40 %, large −50 %
-	"des_petite":   ["1D6+2", "1D8+3", "2D6+3", "2D6+5", "2D8+5", "3D6+6", "3D8+5",
-					 "3D8+8", "3D10+8", "4D10+8"],
-	"des_moyenne":  ["1D6+1", "1D6+3", "1D8+4", "2D6+3", "2D6+5", "2D8+4", "2D8+6",
-					 "3D8+4", "3D8+6", "3D10+6"],
-	"des_large":    ["1D4+1", "1D6+2", "1D8+2", "1D8+4", "2D6+3", "2D6+5", "2D8+4",
-					 "2D8+6", "3D8+4", "3D8+7"],
-	# dés d'une frappe qui porte surtout une entrave ou un poison
-	"des_entrave":  ["1D4", "1D6", "1D6+1", "1D8", "1D8+2", "2D6+2", "2D6+4", "2D8+2",
-					 "2D8+4", "3D8+2"],
-	"siphon":       ["1D6", "1D6+1", "1D8+1", "2D6", "2D6+1", "2D6+2", "2D8", "2D8+1",
-					 "2D8+2", "3D8"],
-	"buff":         [8, 9, 10, 12, 13, 14, 16, 17, 18, 20],
-	"malus":        [6, 7, 8, 9, 10, 12, 13, 14, 15, 16],
-	"duree":        [3, 3, 3, 3, 4, 4, 4, 4, 5, 5],
-	"poison":       [3, 3, 4, 4, 5, 5, 6, 6, 7, 8],
-	"poison_pm":    [2, 2, 3, 3, 3, 4, 4, 4, 5, 5],
-	"soin":         [16, 18, 20, 23, 26, 30, 34, 38, 42, 45],
-	"regen":        [2, 2, 2, 3, 3, 3, 4, 4, 5, 5],
-	"pm_allie":     [8, 10, 12, 14, 16, 18, 20, 22, 24, 26],
-	"posture_pm":   [6, 7, 8, 9, 10, 12, 13, 15, 16, 18],
-	"posture_tour": [2, 2, 3, 3, 3, 4, 4, 5, 5, 6],
-	"drain":        [25, 25, 30, 30, 30, 35, 35, 35, 40, 40],
-	"saut":         [2, 2, 3, 3, 3, 4, 4, 4, 5, 5],
-	"cout_pv":      [4, 5, 6, 7, 8, 9, 10, 12, 13, 15],
-	"esquive":      [6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-	# passives neuves : petites, elles s'additionnent toutes
-	"p_pts":        [2, 2, 3, 3, 3, 4, 4, 4, 5, 5],
-	"p_esquive":    [3, 3, 4, 4, 5, 5, 6, 6, 7, 8],
-	"p_furtivite":  [4, 5, 6, 7, 8, 9, 10, 11, 12, 14],
-}
+# ── Échelle par niveau : source COMMUNE avec l'évaluateur du coût en PM (utils/cout_pm.py) ──
+ECHELLE = cout_pm.ECHELLE
 
 # Profil par vocation : `martial` ⇒ `sensibilite_charge: 0` sur les actives (la technique
 # d'un martial ne dépend pas de ce qu'il porte), `jet`/`portee` par défaut d'une frappe,
@@ -188,8 +153,22 @@ def _zone_lanceur(forme, **dims):
 	return z
 
 
+# ── Barème des PM d'une active (Auteur, 06/12/2026) : utils/cout_pm.py ─────────────────
+COEF_PM, COEF_PM_ZONE = cout_pm.COEF_PM, cout_pm.COEF_PM_ZONE
+taille_zone, coef_pm = cout_pm.taille_zone, cout_pm.coef_pm
+
+
 def construire_effets(entree, voc):
-	"""Champs de jeu d'une entrée (cible, jet, portée, zone, coûts, effets) — ou ValueError."""
+	"""Champs de jeu d'une entrée (cible, jet, portée, zone, coûts, effets) — ou ValueError.
+	Le `cout_pm` d'une active suit le barème (`coef_pm`), sauf `libre` et `posture`."""
+	champs = _champs_effets(entree, voc)
+	arch = entree["archetype"]
+	if "cout_pm" in champs and arch not in ("libre", "posture"):
+		champs["cout_pm"] = round(champs["cout_pm"] * coef_pm(arch, champs))
+	return champs
+
+
+def _champs_effets(entree, voc):
 	n, o, prof = entree["niveau"], entree["options"], PROFILS[voc]
 	arch = entree["archetype"]
 	# ── libre : champs écrits par la donnée (cf. competences_1_10.L) ───────────────
@@ -215,8 +194,7 @@ def construire_effets(entree, voc):
 		doc["effets"]["cout_pv"] = _e("cout_pv", n)
 		return doc
 	if arch == "rituel":
-		doc = _offensive(n, prof, o, _e("des_fort", n))
-		doc["cout_pm"] = round(_e("pm", n) * 1.3)
+		doc = _offensive(n, prof, o, _e("des_fort", n))   # PM ×1,3 : COEF_PM
 		doc["incantation"] = 2 if n < 6 else 3
 		return doc
 	if arch == "zone_rect":

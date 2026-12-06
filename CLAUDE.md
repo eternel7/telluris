@@ -139,6 +139,9 @@ utils/
                          #   tout le groupe hors combat, positionnelle en combat), actives, apprentissage ;
                          #   MÊME contrat que les sorts (incantation/maintien, saut, cout_pv,
                          #   lien_vie, zones, drain) — cf. combat._lancer_capacite
+  cout_pm.py             # coût en PM d'une active (pur), COMMUN compétences + sorts : base du niveau × coef de forme ×
+                         #   prime de famille × moyenne des rapports montant / standard (`ECHELLE`, source aussi de
+                         #   dev/gen_competences_1_10), bornée ; non évaluable ⇒ None (coût gardé)
   charge_magie.py        # charge portée → canalisation (pur) : ratio, courbe, paliers,
                          #   sensibilité d'un sort, aide à la canalisation ; DEUX charges —
                          #   la PHYSIQUE (`charge_max_of`) reste brute, seule la MAGIQUE bouge
