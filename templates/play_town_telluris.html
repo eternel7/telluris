@@ -12,8 +12,8 @@
 {# ★ Points d'attribut de la fiche : dans la ligne PV/PM de l'identité (carte de la fiche en
    portrait — paramètre `points` de la macro de carte —, colonne gauche en paysage), visibles
    au-dessus de TOUS les onglets — ils sont la bourse commune des caracts, de la vocation,
-   des sorts, des écoles et des compétences. Pas d'id (deux exemplaires) : `_syncPoints` les
-   retrouve par `data-points`. #}
+   des sorts, des écoles et des compétences ; RÉPÉTÉS à droite de « XP totale » (onglet Stats).
+   Pas d'id (plusieurs exemplaires) : `_syncPoints` les retrouve par `data-points`. #}
 {% macro points_fiche(pts) %}<span class="sh-card-points pts-dispo{% if pts <= 0 %} is-vide{% endif %}" title="Points d'attribut à répartir (caractéristiques, vocation, sorts, écoles, compétences)">★ <span data-points>{{ pts }}</span></span>{% endmacro %}
 <!DOCTYPE html>
 <html lang="fr">
@@ -2511,6 +2511,7 @@
 							     donc ce bloc est entièrement re-rendu côté client par _renderXp(). -->
 							<div class="sh-xp-header">
 								<span>XP totale : <strong id="sh-xp-total" style="color:var(--accent-color)">{{ xp_total }}</strong></span>
+								{{ points_fiche(attribute_points) }}
 							</div>
 							<div class="val-niveau">
 								<span><span id="sh-race-label">{{character["race"]}}</span> Niv. : <strong id="sh-race-niveau" class="race-niveau niveau-nb">{{ niveau }}</strong></span>
