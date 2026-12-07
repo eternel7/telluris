@@ -297,15 +297,20 @@ def test_chaque_raison_du_depart_a_son_cercle(pid, choix_id, raison):
 	assert choix_id not in _visibles(pid, raison=autre)
 
 
-@pytest.mark.parametrize("pid,parent,cid,seuils,_label,_reponse", G.REPLIQUES_CARACTERISTIQUES)
-def test_une_replique_de_caracteristique_ne_s_ouvre_qu_au_seuil(pid, parent, cid, seuils, _label, _reponse):
+@pytest.mark.parametrize("pid,parent,cid,seuils,_label,_reponse,en_plus", G.REPLIQUES_CARACTERISTIQUES)
+def test_une_replique_de_caracteristique_ne_s_ouvre_qu_au_seuil(pid, parent, cid, seuils, _label, _reponse, en_plus):
 	"""Demandes du 07/12 : `caract_min` sur la caract BRUTE (toutes les stats exigées à la fois), marque des
-	seules stats exigées, retour à l'accueil, rien de mécanique."""
-	def vue(caracts):
-		ctx = {"caracts_brutes": caracts, "flags": {}, "passages": {}}
+	seules stats exigées, retour à l'accueil, rien de mécanique. La condition en plus (`passages`) se teste
+	satisfaite, puis absente."""
+	passages = {en_plus["passages"]["lieu"]: en_plus["passages"]["min"]} if "passages" in en_plus else {}
+
+	def vue(caracts, passages=passages):
+		ctx = {"caracts_brutes": caracts, "flags": {}, "passages": passages}
 		return {c["id"]: c for c in pnj.noeud_client(DOCS[pid], parent, ctx)["choix"]}
 	for stat in seuils:
 		assert cid not in vue(dict(seuils, **{stat: seuils[stat] - 1})), stat
+	if passages:
+		assert cid not in vue(dict(seuils), passages={})
 	ouvert = vue(dict(seuils))
 	assert sorted(ouvert[cid]["caract"]) == sorted(seuils)
 	assert all(c["caract"] == [] for i, c in ouvert.items() if i != cid)
@@ -318,6 +323,13 @@ def test_une_ou_deux_repliques_par_stat_et_un_seul_palier_combine():
 	seules = [next(iter(r[3])) for r in G.REPLIQUES_CARACTERISTIQUES if len(r[3]) == 1]
 	assert all(1 <= seules.count(s) <= 2 for s in ("Vol", "Cha"))
 	assert len([r for r in G.REPLIQUES_CARACTERISTIQUES if len(r[3]) > 1]) == 1
+
+
+def test_le_registre_n_est_suppose_qu_apres_minos():
+	"""Contrôle qualité du 07/12 (C2) : c'est Minos qui révèle le registre ; le vieillard des Limbes, au premier
+	seuil, n'en parle qu'à qui est passé par son espace."""
+	vieillard = next(r for r in G.REPLIQUES_CARACTERISTIQUES if r[2] == "int_nom")
+	assert vieillard[6]["passages"]["lieu"] == G.GARDIENS["minos"][1]
 
 
 def test_les_repliques_d_intelligence_ne_se_doublent_pas_au_rejeu():

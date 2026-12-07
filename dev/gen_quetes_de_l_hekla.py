@@ -1241,46 +1241,60 @@ def lucifer():
 # le mystère reste entier. Une ou deux par stat (Auteur), un seul palier combiné, chez Lucifer.
 # Seuils : caracts mentales standard des races 20-40, maximum 60-90 (`rules:races`, dump du 06/12).
 # Source UNIQUE, lue par `generer` ET par dev/gen_hekla_caracteristiques.py (delta sur les docs du dump).
-# (pnj, nœud où la réplique s'ouvre, id, {stat: seuil}, libellé, réponse) — la réponse ramène à l'accueil.
+# (pnj, nœud où la réplique s'ouvre, id, {stat: seuil}, libellé, réponse, condition en plus) — la réponse ramène
+# à l'accueil ; la condition en plus s'ajoute à `caract_min` dans le même dict (ET implicite).
+# Contrôle qualité du 07/12 (telluris-lore-quality-control) : joueur au neutre, aucune piste neuve validée par
+# Lucifer, le registre supposé seulement après Minos, la Volonté passe par un geste.
 # ---------------------------------------------------------------------------------------------
 REPLIQUES_CARACTERISTIQUES = (
+	# Après Minos seulement : c'est lui qui révèle que la prison tient registre.
 	(VIEILLARD, "juge", "int_nom", {"Int": 40},
 	 "« Si personne ne vous a jugé, qui a écrit votre nom ? »",
 	 "Il vous regarde longtemps. « Mon nom ? » Ses lèvres bougent sans un son. « Je ne savais pas qu'on "
-	 "l'avait écrit. »"),
+	 "l'avait écrit. »",
+	 {"passages": {"lieu": CORNICHES, "min": 1}}),
 	(GARDIENS["malacoda"][2], "pont", "int_escorte", {"Int": 40},
-	 "« Si le pont était solide, vous n'auriez pas besoin de nous escorter. »",
-	 "Son sourire reste en place ; ses yeux, non. « Les voyageurs qui réfléchissent tombent de plus haut. »"),
+	 "« Un pont qui tient n'a pas besoin d'escorte. »",
+	 "Son sourire reste en place ; ses yeux, non. « Les voyageurs qui réfléchissent tombent de plus haut. »",
+	 {}),
 	(LUCIFER, "liberer", "int_chaines", {"Int": 45},
 	 "« Si ces chaînes ne retiennent pas votre corps, que retiennent-elles ? »",
-	 "« Vous écoutez. C'est rare, en bas. » Il ne répond pas à la question."),
+	 "« Vous écoutez. C'est rare, en bas. » Il ne répond pas à la question.",
+	 {}),
+	# Réponse NEUTRE (arbitrage du 07/12) : il renvoie la question au joueur, il ne la valide pas.
 	(LUCIFER, "jette", "int_nom_garde", {"Int": 55},
 	 "« Ils ont conservé votre nom. Il était donc à quelqu'un d'autre, avant ? »",
-	 "Le givre cesse un instant de tomber de ses ailes. « Vous posez la question que mes geôliers n'ont jamais "
-	 "posée. » Puis, plus bas : « Remontez. »"),
-	# Palier combiné, le seul : voir (Int) et oser le dire en face (Vol).
+	 "Il penche la tête, comme pour vous voir sous un autre angle. « Vous aussi, on vous a donné le vôtre. » "
+	 "Il n'en dit pas plus.",
+	 {}),
+	# Palier combiné, le seul : voir (Int) et oser regarder de près (Vol).
 	(LUCIFER, "maitre", "int_vol_rouille", {"Int": 50, "Vol": 45},
-	 "« Je les regarde. Elles sont rouillées du côté de la glace, pas du vôtre. »",
-	 "Pour la première fois, il sourit. « Vous êtes le premier à regarder de ce côté-là. » Le vent de ses ailes "
-	 "reprend. Il n'ajoute rien."),
-	# Volonté : tenir devant la peur. Le combat s'ouvre ensuite comme d'habitude.
+	 "(Regarder les chaînes de près.)",
+	 "La rouille ronge les maillons du côté de la glace ; du sien, le fer est net. Pour la première fois, il "
+	 "sourit. « Personne n'avait regardé de ce côté-là. » Le vent de ses ailes reprend. Il n'ajoute rien.",
+	 {}),
+	# Volonté : tenir devant la peur, par un geste. Le combat s'ouvre ensuite comme d'habitude.
 	(GARDIENS["furies"][2], "accueil", "vol_regard", {"Vol": 40},
-	 "« Appelez-la. Je ne lèverai pas les yeux. »",
-	 "Mégère abaisse son doigt griffu, une seconde à peine. Les trois sœurs se regardent. Puis Tisiphone fait "
-	 "claquer son fouet, et le cri reprend, plus fort."),
+	 "(Fermer les yeux et écouter les ailes.)",
+	 "Les yeux fermés, vous entendez trois battements d'ailes distincts : un lourd, un sec, un qui hésite. Le cri "
+	 "s'interrompt une seconde. Puis le fouet claque, et l'appel reprend, plus fort.",
+	 {}),
 	(GARDIENS["antee"][2], "accueil", "vol_decider", {"Vol": 45},
-	 "« Les vivants descendent quand ils l'ont décidé. »",
+	 "(Soutenir son regard sans reculer.)",
 	 "Il vous dévisage longtemps. La glace craque sous ses pieds, mais il ne bouge pas. « Ceux qui décident ne "
-	 "remontent pas toujours. »"),
+	 "remontent pas toujours. »",
+	 {}),
 	# Charisme : un détenu en donne un peu plus, jamais une explication.
 	(ENCHAINE, "lucifer", "cha_montrer", {"Cha": 40},
 	 "« Je ne vous demande pas de parler. Seulement de me montrer. »",
-	 "Il hésite. Puis, sans un mot, il tourne la tête vers le fond du puits, là où le froid monte, et la garde "
-	 "tournée un long moment."),
+	 "Il hésite. Puis, sans un mot, il déploie à demi ce qui reste de ses ailes, assez pour que vous voyiez la "
+	 "brisure : nette, au même endroit des deux côtés. Il les replie.",
+	 {}),
 	(CORNU, "geoliers", "cha_pour_qui", {"Cha": 45},
 	 "« Mais vous, vous le savez. Pour qui restent-ils ? »",
 	 "Il vous regarde de biais, longtemps. « Tu le sais déjà. » Il ferme les yeux. « Tu ne veux pas le savoir. "
-	 "C'est différent. »"),
+	 "C'est différent. »",
+	 {}),
 )
 
 
@@ -1289,7 +1303,7 @@ def ajouter_repliques_caracteristiques(doc):
 	combat d'un gardien, sinon avant le dernier choix du nœud (le retour), nœud de réponse. IDEMPOTENT : un choix ou
 	un nœud déjà là est remplacé, jamais doublé. Renvoie le doc."""
 	noeuds = ((doc.get("dialogue") or {}).get("noeuds") or {})
-	for pid, parent, cid, seuils, label, reponse in REPLIQUES_CARACTERISTIQUES:
+	for pid, parent, cid, seuils, label, reponse, en_plus in REPLIQUES_CARACTERISTIQUES:
 		if doc.get("_id") != pid:
 			continue
 		if parent not in noeuds:
@@ -1300,7 +1314,8 @@ def ajouter_repliques_caracteristiques(doc):
 		# Avant le combat d'un gardien (sinon on le lance sans voir la réplique), sinon avant le retour.
 		ids = [c.get("id") for c in liste]
 		rang = ids.index("combattre") if "combattre" in ids else max(0, len(liste) - 1)
-		liste.insert(rang, choix(cid, label, cid, condition={"caract_min": dict(seuils)}))
+		condition = {"caract_min": dict(seuils), **{k: dict(v) for k, v in en_plus.items()}}
+		liste.insert(rang, choix(cid, label, cid, condition=condition))
 		noeuds[parent]["choix"] = liste
 		noeuds[cid] = noeud(reponse, choix("ok", "Revenir.", "accueil"))
 	return doc

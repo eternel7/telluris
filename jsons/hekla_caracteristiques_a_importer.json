@@ -49,6 +49,10 @@
               "condition": {
                 "caract_min": {
                   "Int": 40
+                },
+                "passages": {
+                  "lieu": "lieu:corniches_du_vent",
+                  "min": 1
                 }
               }
             },
@@ -134,7 +138,7 @@
           "choix": [
             {
               "id": "int_escorte",
-              "label": "« Si le pont était solide, vous n'auriez pas besoin de nous escorter. »",
+              "label": "« Un pont qui tient n'a pas besoin d'escorte. »",
               "next": "int_escorte",
               "condition": {
                 "caract_min": {
@@ -383,7 +387,7 @@
           "choix": [
             {
               "id": "int_vol_rouille",
-              "label": "« Je les regarde. Elles sont rouillées du côté de la glace, pas du vôtre. »",
+              "label": "(Regarder les chaînes de près.)",
               "next": "int_vol_rouille",
               "condition": {
                 "caract_min": {
@@ -430,7 +434,7 @@
           ]
         },
         "int_nom_garde": {
-          "texte": "Le givre cesse un instant de tomber de ses ailes. « Vous posez la question que mes geôliers n'ont jamais posée. » Puis, plus bas : « Remontez. »",
+          "texte": "Il penche la tête, comme pour vous voir sous un autre angle. « Vous aussi, on vous a donné le vôtre. » Il n'en dit pas plus.",
           "choix": [
             {
               "id": "ok",
@@ -440,7 +444,7 @@
           ]
         },
         "int_vol_rouille": {
-          "texte": "Pour la première fois, il sourit. « Vous êtes le premier à regarder de ce côté-là. » Le vent de ses ailes reprend. Il n'ajoute rien.",
+          "texte": "La rouille ronge les maillons du côté de la glace ; du sien, le fer est net. Pour la première fois, il sourit. « Personne n'avait regardé de ce côté-là. » Le vent de ses ailes reprend. Il n'ajoute rien.",
           "choix": [
             {
               "id": "ok",
@@ -482,7 +486,7 @@
           "choix": [
             {
               "id": "vol_regard",
-              "label": "« Appelez-la. Je ne lèverai pas les yeux. »",
+              "label": "(Fermer les yeux et écouter les ailes.)",
               "next": "vol_regard",
               "condition": {
                 "caract_min": {
@@ -529,7 +533,7 @@
           ]
         },
         "vol_regard": {
-          "texte": "Mégère abaisse son doigt griffu, une seconde à peine. Les trois sœurs se regardent. Puis Tisiphone fait claquer son fouet, et le cri reprend, plus fort.",
+          "texte": "Les yeux fermés, vous entendez trois battements d'ailes distincts : un lourd, un sec, un qui hésite. Le cri s'interrompt une seconde. Puis le fouet claque, et l'appel reprend, plus fort.",
           "choix": [
             {
               "id": "ok",
@@ -566,7 +570,7 @@
           "choix": [
             {
               "id": "vol_decider",
-              "label": "« Les vivants descendent quand ils l'ont décidé. »",
+              "label": "(Soutenir son regard sans reculer.)",
               "next": "vol_decider",
               "condition": {
                 "caract_min": {
@@ -696,7 +700,7 @@
           ]
         },
         "cha_montrer": {
-          "texte": "Il hésite. Puis, sans un mot, il tourne la tête vers le fond du puits, là où le froid monte, et la garde tournée un long moment.",
+          "texte": "Il hésite. Puis, sans un mot, il déploie à demi ce qui reste de ses ailes, assez pour que vous voyiez la brisure : nette, au même endroit des deux côtés. Il les replie.",
           "choix": [
             {
               "id": "ok",
