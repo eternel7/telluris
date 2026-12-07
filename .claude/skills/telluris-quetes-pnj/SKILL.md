@@ -1,12 +1,24 @@
 ---
 name: telluris-quetes-pnj
-description: Quests, NPCs, dungeons and access gates — guild board and quest engine, transport/hunt/escort quests (incl. generated progeny escorts), NPC dialogue trees and services, the dialogue linter and the /admin/dialogues editor for authored quest offers, gated place access (acces blocks, laissez-passer), dungeons and eradication commissions, resource gathering and zone events, woodcutting, and the intro narrative (utils/quetes.py, transport.py, chasse.py, escorte.py, donjon.py, acces.py, pnj.py, lint_dialogues.py, bois.py, intro.py, routers/quetes.py, routers/pnj.py, jsons/pnj-*.json). Load whenever a request touches a quest, a PNJ or its dialogue JSON, a guard or locked door, a dungeon, table_evenements, harvesting or wood — including French requests such as « écris une quête », « écris un dialogue », « quête de transport », « escorte », « un garde bloque l'accès », « laissez-passer », « donjon », « le choix ne s'affiche pas ».
+description: Quests, NPCs, dungeons and access gates — guild board and quest engine, transport/hunt/escort quests (incl. generated progeny escorts), NPC dialogue trees and services, the dialogue linter and the /admin/dialogues editor for authored quest offers, gated place access (acces blocks, laissez-passer), dungeons and eradication commissions, resource gathering and zone events, woodcutting, and the intro narrative (utils/quetes.py, transport.py, chasse.py, escorte.py, donjon.py, acces.py, pnj.py, lint_dialogues.py, bois.py, intro.py, routers/quetes.py, routers/pnj.py, jsons/pnj-*.json). Load whenever a request touches a quest, a PNJ or its dialogue JSON, a guard or locked door, a dungeon, table_evenements, harvesting or wood — including French requests such as « écris une quête », « écris un dialogue », « quête de transport », « escorte », « un garde bloque l'accès », « laissez-passer », « donjon », « le choix ne s'affiche pas ». Writing a quest or a dialogue also requires telluris-scenarios (design method), telluris-lore (dialogue and writing rules) and telluris-lore-quality-control (review) — load them together.
 ---
 
 Quêtes, PNJ, barrières d'accès et donjons — la mécanique en jeu ; la conception narrative (intention, structure, choix, indices, arcs, fiche de scénario) est dans **telluris-scenarios**. Tout ce contenu (docs `pnj:*`, blocs `acces`, `donjon:*`) part par `import-bulk`, un PUT complet (CLAUDE.md §11) ; valeurs à jour dans le dump, docs PNJ exportés dans `jsons/pnj-*.json`.
 
 
 ### Écrire une quête — AVANT · PENDANT · APRÈS (règle de l'Auteur, 15/10)
+
+**Compétences à charger, dans l'ordre** — une quête écrite à la main en exige trois en plus de celle-ci :
+
+| Étape | Compétence | Ce qu'on y prend |
+|---|---|---|
+| 1. Concevoir | **telluris-scenarios** | cadrage (phase A) **avant** tout détail, puis développement (phase B) ; sept phases, PNJ et fonctions, choix proportionnés, indices, échec conçu, grille qualité, fiche `references/fiche_scenario.md` |
+| 2. Écrire les répliques | **telluris-lore** § Règles d'écriture | **Dialogues** (but de chaque réplique, une voix par PNJ, sous-texte, pas d'exposé, répliques du joueur courtes) · **Montrer plutôt que dire** · canon (cités, institutions, rang de la trame) |
+| 3. Brancher en jeu | cette compétence | trois états ci-dessous · § PNJ de lieu (arbre, services) · § Leçons tirées du contenu écrit · § Contrôle des dialogues (linter) · § Éditeur `/admin/dialogues` · § Banc 🧪 |
+| 4. Relire | **telluris-lore-quality-control** | huit contrôles, gravité, rapport — avant de livrer le générateur |
+
+Une demande « écris une quête » ou « écris un dialogue » ne saute aucune étape : un dialogue seul passe par 2 → 3 → 4.
+
 Toute quête écrite à la main, et **chaque PNJ qu'elle touche** (donneur, receveur, témoins, gardiens), se pense dans **trois états**. Un PNJ qui récite l'enquête avant qu'on la lui ait confiée trahit l'intrigue ; un PNJ qui l'a oubliée après efface ce qu'a fait le joueur.
 
 | État | Condition de choix | Ce que dit le PNJ |
