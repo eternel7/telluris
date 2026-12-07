@@ -138,8 +138,8 @@ PORTRAITS = {
 	FEMME_TOMBEAU: "femme_du_tombeau_dite01.webp",
 	CORNU: "prisonnier_cornu_malebolge01.webp",
 	ENCHAINE: "gardien_enchaine_malebolge01.webp",
-	MILO_LIMBES: "cartographe_Milo_hobbit_m.jpg",          # le portrait de son vivant, faute d'une ombre peinte
-	ELISE_LIMBES: "herboriste_Elise_naine_f.jpg",
+	MILO_LIMBES: "ombre_de_milo_limbes01.webp",
+	ELISE_LIMBES: "ombre_d_elise_limbes01.webp",
 }
 
 IMG = {

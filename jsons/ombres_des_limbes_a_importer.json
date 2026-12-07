@@ -4,7 +4,7 @@
     "type": "pnj",
     "nom": "Milo",
     "race": "hobbit",
-    "portrait": "cartographe_Milo_hobbit_m.jpg",
+    "portrait": "ombre_de_milo_limbes01.webp",
     "description": "Une ombre des Limbes : un jeune hobbit gris, un parchemin vierge sur les genoux.",
     "dialogue": {
       "noeud_depart": "accueil",
@@ -88,7 +88,7 @@
     "type": "pnj",
     "nom": "Élise",
     "race": "nain",
-    "portrait": "herboriste_Elise_naine_f.jpg",
+    "portrait": "ombre_d_elise_limbes01.webp",
     "description": "Une ombre des Limbes : une naine grise qui trie des herbes invisibles.",
     "dialogue": {
       "noeud_depart": "accueil",
@@ -187,7 +187,7 @@
       {
         "character": "pnj:ombre_de_milo",
         "nom": "Milo",
-        "portrait": "cartographe_Milo_hobbit_m.jpg",
+        "portrait": "ombre_de_milo_limbes01.webp",
         "probabilite": 1,
         "conditions": [
           {
@@ -201,7 +201,7 @@
       {
         "character": "pnj:ombre_d_elise",
         "nom": "Élise",
-        "portrait": "herboriste_Elise_naine_f.jpg",
+        "portrait": "ombre_d_elise_limbes01.webp",
         "probabilite": 1,
         "conditions": [
           {
