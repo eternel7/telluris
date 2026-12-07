@@ -58,7 +58,9 @@
 		"lieu_porte_des_tombeaux": "porte_des_tombeaux02.webp",
 		"lieu_puits_des_geants": "puits_des_geants01.webp",
 		"lieu_cocyte": "coeur_du_cocyte02.webp",
-		"pnj_lucifer": "lucifer_cocyte03.webp"
+		"pnj_lucifer": "lucifer_cocyte03.webp",
+		"pnj_ombre_de_milo": "ombre_de_milo_limbes01.webp",
+		"pnj_ombre_d_elise": "ombre_d_elise_limbes01.webp"
 	},
 	"echecs": [
 		{

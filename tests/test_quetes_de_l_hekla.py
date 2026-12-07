@@ -363,6 +363,37 @@ def test_aelis_compare_selon_la_voie_suivie_a_mu():
 RESSOURCES = os.path.join(RACINE, "templates", "resources")
 
 
+def _presents_au_haut_enfer(perso):
+	return {e["character"] for e in DOCS[G.HAUT_ENFER]["pnj"] if _ok(perso, e.get("conditions") or [])}
+
+
+def test_milo_et_elise_ne_sont_aux_limbes_que_morts():
+	"""Demande du 07/12 : Milo dès le convoi réussi (il n'est plus à l'auberge d'Auxerre), Élise dès que
+	l'aubergiste du Coq a dit sa mort (le passage qui ouvre « Des nouvelles d'Élise ? »)."""
+	ombres = {G.MILO_LIMBES, G.ELISE_LIMBES}
+	vivants = _presents_au_haut_enfer(_perso())
+	assert not ombres & vivants and G.VIEILLARD in vivants
+	assert ombres & _presents_au_haut_enfer(_perso(reussies=[G.CONVOI_LUTECIA])) == {G.MILO_LIMBES}
+	disparue = {**_perso(), "passages": {G.COQ_DE_LUTECE: G.ELISE_MORTE_APRES - 1}}
+	morte = {**_perso(), "passages": {G.COQ_DE_LUTECE: G.ELISE_MORTE_APRES}}
+	assert G.ELISE_LIMBES not in _presents_au_haut_enfer(disparue)
+	assert G.ELISE_LIMBES in _presents_au_haut_enfer(morte)
+
+
+def test_la_mort_d_elise_est_celle_que_dit_l_aubergiste():
+	"""Le seuil se relit dans le dump : le choix « Des nouvelles d'Élise ? » de l'aubergiste du Coq."""
+	aubergiste = BASE["pnj:aubergiste_du_coq_de_lutece"]["dialogue"]["noeuds"]["accueil"]["choix"]
+	nouvelles = next(c for c in aubergiste if c["id"] == "retrouvee")
+	assert nouvelles["condition"]["passages"] == {"lieu": G.COQ_DE_LUTECE, "min": G.ELISE_MORTE_APRES}
+
+
+def test_les_ombres_ne_touchent_pas_aux_pnj_vivants():
+	assert "pnj:milo_cartographe" not in DOCS and "pnj:elise_herboriste" not in DOCS
+	for pid in (G.MILO_LIMBES, G.ELISE_LIMBES):
+		noeuds = DOCS[pid]["dialogue"]["noeuds"]
+		assert noeuds["partir"]["choix"] == [{"id": "fin", "label": "(S'éloigner.)", "next": "fin"}]
+
+
 def test_toutes_les_images_sont_presentes():
 	for d in DOCS.values():
 		if d.get("type") == "lieu" and d["_id"] not in BASE:

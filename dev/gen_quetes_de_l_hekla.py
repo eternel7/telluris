@@ -115,6 +115,14 @@ VIEILLARD = "pnj:vieillard_des_limbes"
 FEMME_TOMBEAU = "pnj:femme_du_tombeau"
 CORNU = "pnj:prisonnier_cornu"
 ENCHAINE = "pnj:gardien_enchaine"
+# Les deux deuils (Milo à Auxerre, Élise au Coq de Lutèce) : ombres des Limbes, SEULEMENT s'ils sont morts
+# (demande du 07/12/2026). Docs PROPRES aux Limbes : `pnj:milo_cartographe` / `pnj:elise_herboriste` gardent
+# leurs dialogues de vivants. Ombres qui se souviennent mal ; vraies âmes ou reflet du registre : jamais tranché.
+MILO_LIMBES = "pnj:ombre_de_milo"
+ELISE_LIMBES = "pnj:ombre_d_elise"
+CONVOI_LUTECIA = "quete:escorte_convoi_de_lutecia"     # Milo part avec le convoi, et n'en revient pas
+COQ_DE_LUTECE = "lieu:le_coq_de_lutece"
+ELISE_MORTE_APRES = 10                                 # passage où l'aubergiste dit « on l'a trouvée plus loin »
 
 # ── Énigmes ──
 E_TRACES = "enigme:traces_du_malebranche"
@@ -130,6 +138,8 @@ PORTRAITS = {
 	FEMME_TOMBEAU: "femme_du_tombeau_dite01.webp",
 	CORNU: "prisonnier_cornu_malebolge01.webp",
 	ENCHAINE: "gardien_enchaine_malebolge01.webp",
+	MILO_LIMBES: "ombre_de_milo_limbes01.webp",
+	ELISE_LIMBES: "ombre_d_elise_limbes01.webp",
 }
 
 IMG = {
@@ -1179,6 +1189,66 @@ def les_detenus():
 	return [vieillard, femme, cornu, enchaine]
 
 
+# Conditions de présence : la mort telle que le jeu la pose déjà (Milo absent dès le convoi réussi,
+# `lieu:auberge_de_la_tour_de_l_horloge` ; Élise annoncée morte par l'aubergiste du Coq au 10ᵉ passage).
+OMBRES_CONDITIONS = {
+	MILO_LIMBES: [{"quete_reussie": {"id": CONVOI_LUTECIA}}],
+	ELISE_LIMBES: [{"passages": {"lieu": COQ_DE_LUTECE, "min": ELISE_MORTE_APRES}}],
+}
+
+
+def _adieu(doc, cle):
+	"""La réplique `cle` clôt la rencontre au lieu de revenir à l'accueil."""
+	doc["dialogue"]["noeuds"][cle]["choix"] = [choix("fin", "(S'éloigner.)", "fin")]
+	return doc
+
+
+def les_ombres_des_limbes():
+	"""Milo tutoie et le joueur le tutoie ; Élise tutoie et le joueur la vouvoie (comme de leur vivant).
+	Ils ne savent ni qu'ils sont morts ni depuis quand ; rien n'explique la mort d'Élise."""
+	milo = temoin(MILO_LIMBES, "Milo", "hobbit", "Une ombre des Limbes : un jeune hobbit gris, un parchemin vierge "
+		"sur les genoux.", "cartographe",
+		"Un peu à l'écart des autres ombres, un hobbit gris est assis en tailleur, un parchemin déroulé sur les "
+		"genoux. Il y trace du doigt des lignes qui ne laissent aucune trace, recommence, efface d'un revers de "
+		"main. Il lève la tête à votre approche. « Toi ! Tu reviens d'où ? »",
+		[("carte", "« Qu'est-ce que tu dessines ? »", None,
+		  "« La région. Toute la région. » Il tapote le parchemin, où rien n'apparaît. « Il manque un coin, là, au "
+		  "nord. Je ne me rappelle plus ce qu'il y avait derrière la colline. » Il fronce les sourcils. « Tu y es "
+		  "allé, toi ? Tu devais me le raconter en premier. »"),
+		 ("raconter", "(Lui raconter ce que vous avez vu depuis.)", None,
+		  "Il écoute, la tête penchée, le doigt suspendu au-dessus du parchemin. Il ne trace rien. Quand vous vous "
+		  "taisez, il hoche la tête. « C'est bien. C'est très bien. » Puis, plus bas : « Je n'arrive pas à le "
+		  "garder. Ça s'en va dès que tu as fini. »"),
+		 ("ici", "« Milo… tu sais où tu es ? »", None,
+		  "« À l'auberge. » Il regarde autour de lui : la plaine grise, les ombres assises. Il cligne des yeux. "
+		  "« Non. Pas à l'auberge. » Un long silence. « On attendait la caravane. Après, je ne sais plus. J'avais "
+		  "la carte dans les bras. » Il serre le parchemin vide contre lui. « Je l'ai encore. Tu vois ? »"),
+		 ("partir", "« Je dois descendre plus bas. »", None,
+		  "« Plus bas ? » Il s'est déjà repenché sur sa carte. « Alors regarde bien autour de toi. Et tu me "
+		  "racontes. En premier. »")])
+	elise = temoin(ELISE_LIMBES, "Élise", "nain", "Une ombre des Limbes : une naine grise qui trie des herbes "
+		"invisibles.", "herboriste",
+		"Assise sur une pierre plate, une naine grise trie des herbes que vous ne voyez pas. Ses mains vont et "
+		"viennent sur ses genoux, nouent des bottes invisibles, les posent à côté d'elle. Elle lève les yeux et "
+		"vous détaille des pieds à la tête, comme on vérifie un pansement. « Toi. Tu boites, ou c'est moi qui me "
+		"fais des idées ? »",
+		[("herbes", "« Qu'est-ce que vous triez ? »", None,
+		  "« De la camomille. Du souci. » Elle tend une main vide, paume ouverte, comme pour vous montrer une fleur. "
+		  "« Rien ne pousse, ici. Alors je trie ce que j'avais dans mon panier. » Elle regarde sa main un moment. "
+		  "« Il était plein, pourtant. »"),
+		 ("foret", "« Que s'est-il passé, dans la forêt ? »", None,
+		  "Ses mains s'arrêtent. « Quelle forêt ? » Elle cherche, les sourcils froncés, puis reprend son tri, plus "
+		  "vite. « Je connais toutes les forêts autour du Coq. Je ne me perds pas. » Un temps. « Je devais rentrer "
+		  "avant la soupe. »"),
+		 ("soin", "« Vous soignez encore ? »", None,
+		  "« Ici ? » Un petit rire sec. « Personne ne saigne. Personne ne guérit non plus. » Elle vous attrape le "
+		  "poignet, retourne votre bras, cherche une écorchure. Ses doigts ne pèsent rien. « Toi, au moins, tu as "
+		  "encore des bleus. Garde-les. »"),
+		 ("partir", "« Je dois continuer. »", None,
+		  "« Va. » Elle ne lève pas les yeux de ses herbes. « À tout à l'heure. »")])
+	return [_adieu(milo, "partir"), _adieu(elise, "partir")]
+
+
 def lucifer():
 	q = Q_DESCENTE
 	questions = [
@@ -1325,7 +1395,11 @@ def les_lieux_de_l_enfer():
 	haut = lieu(HAUT_ENFER, "Le Haut-Enfer",
 		"Un escalier immense descend vers une plaine grise sous une lumière sans source. Au loin, un fleuve noir "
 		"et un château à sept murs que personne n'habite. Des ombres assises ne lèvent pas les yeux.",
-		pnj=[present(VIEILLARD, "Le vieillard des Limbes", "Un vieillard gris assis sur une pierre, qui attend.")])
+		pnj=[present(VIEILLARD, "Le vieillard des Limbes", "Un vieillard gris assis sur une pierre, qui attend."),
+			 present(MILO_LIMBES, "Milo", "Un jeune hobbit gris, un parchemin vierge sur les genoux.",
+					 OMBRES_CONDITIONS[MILO_LIMBES]),
+			 present(ELISE_LIMBES, "Élise", "Une naine grise qui trie des herbes que vous ne voyez pas.",
+					 OMBRES_CONDITIONS[ELISE_LIMBES])])
 	festin = lieu(PORTE_FESTIN, "La porte du festin",
 		"Au fond de la salle du festin, une porte de pierre ouverte sur une pente vers des eaux noires. Autour de "
 		"l'encadrement, des pierres très anciennes luisent faiblement : une structure faite pour tenir debout le "
@@ -1532,7 +1606,7 @@ def generer(par_id, rangs_fn=None):
 	relus = [aelis_mu(par_id[AELIS_MU])]
 	neufs = (surface(par_id) + [gizurr(), saemundr(), demon_captif(), enigme_demon(), enigme_traces(), aelis_hekla(),
 								 lucifer()]
-			 + les_gardiens() + les_detenus() + les_lieux_de_l_enfer() + les_salles_et_donjons() + liens_de_l_enfer()
+			 + les_gardiens() + les_detenus() + les_ombres_des_limbes() + les_lieux_de_l_enfer() + les_salles_et_donjons() + liens_de_l_enfer()
 			 + objets())
 	for d in neufs:
 		if d.get("type") == "pnj":

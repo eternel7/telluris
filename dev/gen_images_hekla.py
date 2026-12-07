@@ -364,12 +364,36 @@ ENTREES = [
 		"aux chevilles, le visage fier et fermé, les yeux baissés puis relevés vers le spectateur avec défi. Il est "
 		"agenouillé, légèrement décalé du centre. Aucun halo, aucun symbole religieux. Décor : une paroi de pierre "
 		"grise où sont scellés des anneaux de fer, une fosse sombre derrière lui.")),
+	# Les deux deuils aux Limbes (07/12/2026) : le portrait de leur vivant joint en RÉFÉRENCE (`REFERENCES`),
+	# pour garder le visage ; l'ombre est grise, mais le personnage reste reconnaissable.
+	("pnj_ombre_de_milo", "portrait", "ombre_de_milo_limbes", "L'ombre de Milo", _portrait(
+		"d'un personnage de fantasy médiévale, format paysage large 16:9, d'après le portrait joint, dont il garde "
+		"le visage, la coiffure et la tenue. Le même jeune hobbit aux cheveux bouclés en bataille, au nez retroussé "
+		"et aux oreilles pointues, mais devenu une ombre : la peau, les cheveux et les vêtements gris comme de la "
+		"cendre, sans aucune couleur, la silhouette à peine plus pâle que le décor. Il est assis en tailleur sur le "
+		"sol, légèrement décalé du centre, un grand parchemin déroulé sur les genoux, entièrement vierge ; il y trace "
+		"une ligne du bout du doigt, sans plume, et lève vers le spectateur un sourire hésitant, comme s'il "
+		"reconnaissait quelqu'un sans retrouver son nom. Tenue : une chemise à lacets et un gilet de cuir, gris. "
+		"Décor : une plaine grise sous une lumière sans source, des ombres assises au loin qui ne lèvent pas les "
+		"yeux.")),
+	("pnj_ombre_d_elise", "portrait", "ombre_d_elise_limbes", "L'ombre d'Élise", _portrait(
+		"d'un personnage de fantasy médiévale, format paysage large 16:9, d'après le portrait joint, dont elle garde "
+		"le visage, la coiffure et la tenue. La même naine robuste aux longs cheveux ondulés tressés de part et "
+		"d'autre, mais devenue une ombre : la peau, les cheveux et les vêtements gris comme de la cendre, sans aucune "
+		"couleur, la silhouette à peine plus pâle que le décor. Elle est assise sur une pierre plate, légèrement "
+		"décalée du centre, les mains ouvertes sur les genoux comme si elle nouait une botte d'herbes, mais ses "
+		"mains sont vides ; à côté d'elle, un panier d'osier vide. Elle lève vers le spectateur un regard attentif "
+		"de soignante, qui cherche une blessure. Tenue : une robe de toile et un tablier de cuir à poches, gris, "
+		"les fioles de sa ceinture vides et ternes. Décor : une plaine grise sous une lumière sans source, des "
+		"ombres assises au loin qui ne lèvent pas les yeux.")),
 ]
 
 
 # Image jointe à la requête (prompts_images § 0.5 : pour REPRODUIRE ce sujet, jamais pour un style), chemin
 # relatif à templates/resources/.
-REFERENCES = {"pnj_lucifer": "towns/coeur_du_cocyte02.jpg"}
+REFERENCES = {"pnj_lucifer": "towns/coeur_du_cocyte02.jpg",
+			  "pnj_ombre_de_milo": "pnj/cartographe_Milo_hobbit_m.jpg",
+			  "pnj_ombre_d_elise": "pnj/herboriste_Elise_naine_f.jpg"}
 
 
 def entrees():
