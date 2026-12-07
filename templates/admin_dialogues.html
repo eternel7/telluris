@@ -813,6 +813,7 @@ function _apEtat(saisies) {
 		rangs_guilde: rangs,
 		relations: nombres(s.relations),
 		passages: nombres(s.passages),
+		caracts: nombres(s.caracts),
 		intro_raison: s.intro || null,
 	};
 }
@@ -842,7 +843,7 @@ function apercuSaisies() {
 	};
 	const intro = $('ap-intro');
 	return { coches, rangs: lire('[data-ap-rang]'), relations: lire('[data-ap-rel]'),
-		passages: lire('[data-ap-pass]'), intro: intro ? intro.value : '' };
+		passages: lire('[data-ap-pass]'), caracts: lire('[data-ap-car]'), intro: intro ? intro.value : '' };
 }
 
 function apercuRendreConditions(inv) {
@@ -877,6 +878,10 @@ function apercuRendreConditions(inv) {
 		blocs.push('<h4>Passages</h4>' + inv.passages.map(l =>
 			`<label>${e(l)} <input type="number" min="0" step="1" data-ap-pass data-cle="${e(l)}"></label>`).join(''));
 	}
+	if ((inv.caract_min || []).length) {
+		blocs.push('<h4>Caractéristiques (brutes)</h4>' + inv.caract_min.map(s =>
+			`<label>${e(s)} <input type="number" min="0" step="1" data-ap-car data-cle="${e(s)}"></label>`).join(''));
+	}
 	if ((inv.intro_raison || []).length) {
 		blocs.push('<h4>Raison d\'intro</h4><label><select id="ap-intro"><option value="">—</option>'
 			+ inv.intro_raison.map(r => `<option value="${e(r)}">${e(r)}</option>`).join('') + '</select></label>');
@@ -902,7 +907,7 @@ function apercuRendreNoeud(data) {
 		if (c.hooks.length) meta.push('hook ' + c.hooks.join(', '));
 		meta.push('→ ' + (c.next || VOCAB.fin));
 		return `<button type="button" class="apercu-c${c.visible ? '' : ' masque'}" data-i="${i}">`
-			+ `${c.marque ? e(c.marque) + ' ' : ''}${e(c.label || c.id)}<span class="meta">${e(meta.join(' · '))}</span></button>`;
+			+ `${c.marque ? e(c.marque) + ' ' : ''}${(c.caract || []).length ? '[' + e(c.caract.join(' · ')) + '] ' : ''}${e(c.label || c.id)}<span class="meta">${e(meta.join(' · '))}</span></button>`;
 	}).join('') || '<span class="hint">Aucun choix : le joueur reste bloqué.</span>';
 }
 

@@ -18,6 +18,7 @@ import re
 from models import character_stats
 
 from utils import acces
+from utils import exigence_caract
 from utils.pnj import PASSAGES_CLES
 from utils import pnj as pnj_util
 from utils import apport as apport_util
@@ -74,7 +75,7 @@ PLACEHOLDERS_CONNUS = {
 # clé de trop laisserait passer une vraie faute.
 CONDITIONS_STRUCTUREES = {
 	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
-	"offre", "commission_donjon", "enigme_resolue"}
+	"offre", "commission_donjon", "enigme_resolue", "caract_min"}
 
 # Les conditions qui NOMMENT une quête. ⚠️ Miroir de `utils.pnj.CONDITIONS_QUETE` : elles
 # partagent la forme `{id, attendu}` et le même prédicat côté moteur, donc le même contrôle.
@@ -110,6 +111,22 @@ def fautes_passages(filtre) -> list:
 	if "min" in bornes and "max" in bornes and bornes["min"] > bornes["max"]:
 		fautes.append("`min` > `max`")
 	return fautes
+
+
+def fautes_caract_min(filtre) -> list:
+	"""Ce qui rend une condition `caract_min` FAUSSE POUR TOUJOURS (cf. `pnj.caract_min_ok`,
+	fail-closed), en clair — vide si elle est bien formée."""
+	if not isinstance(filtre, dict) or not filtre:
+		return ["doit être un objet non vide `{\"Int\": 45}`"]
+	fautes = []
+	for stat, seuil in filtre.items():
+		if stat not in exigence_caract.STATS:
+			fautes.append(f"stat `{stat}` inconnue (l'une de {', '.join(exigence_caract.STATS)})")
+		if isinstance(seuil, bool) or not isinstance(seuil, int) or seuil <= 0:
+			fautes.append(f"seuil de `{stat}` : un entier > 0 attendu, reçu {seuil!r}")
+	return fautes
+
+
 def fautes_rang_min(filtre) -> list:
 	"""Ce qui rend une condition `rang_min` FAUSSE POUR TOUJOURS (cf.
 	`acces.rang_min_satisfait`, fail-closed), en clair — vide si elle est bien formée."""
@@ -583,6 +600,12 @@ def analyser_doc(doc: dict) -> list:
 					erreur(f"choix `{cid}` : `commission_donjon` doit être un id de donjon "
 						   f"(`donjon:...`), reçu {did!r} — fail-closed, le choix ne "
 						   f"s'affichera JAMAIS.", nid)
+
+			# `caract_min` : seuil de caractéristique brute, fail-closed (`pnj.caract_min_ok`).
+			if "caract_min" in conditions:
+				for faute in fautes_caract_min((choix.get("condition") or {}).get("caract_min")):
+					erreur(f"choix `{cid}` : `caract_min` {faute} — fail-closed, le choix "
+						   f"ne s'affichera JAMAIS.", nid)
 
 			# `rang_min` : même comparateur fail-closed que la barrière de lieu.
 			if "rang_min" in conditions:

@@ -1234,6 +1234,93 @@ def lucifer():
 						  "noeuds": {"fait": "donne", "sans_fonds": "donne", "trop_charge": "trop_lourd"}}})
 
 
+# ---------------------------------------------------------------------------------------------
+# Répliques de caractéristique (demandes du 07/12) : condition `caract_min` sur la caract BRUTE, marque
+# « [Int] » / « [Vol] » / « [Cha] » dérivée par le moteur. Int : voir UNE contradiction de plus ; Vol : tenir
+# devant la peur ; Cha : obtenir un geste de plus d'un détenu. Jamais une réponse, jamais rien de mécanique :
+# le mystère reste entier. Une ou deux par stat (Auteur), un seul palier combiné, chez Lucifer.
+# Seuils : caracts mentales standard des races 20-40, maximum 60-90 (`rules:races`, dump du 06/12).
+# Source UNIQUE, lue par `generer` ET par dev/gen_hekla_caracteristiques.py (delta sur les docs du dump).
+# (pnj, nœud où la réplique s'ouvre, id, {stat: seuil}, libellé, réponse, condition en plus) — la réponse ramène
+# à l'accueil ; la condition en plus s'ajoute à `caract_min` dans le même dict (ET implicite).
+# Contrôle qualité du 07/12 (telluris-lore-quality-control) : joueur au neutre, aucune piste neuve validée par
+# Lucifer, le registre supposé seulement après Minos, la Volonté passe par un geste.
+# ---------------------------------------------------------------------------------------------
+REPLIQUES_CARACTERISTIQUES = (
+	# Après Minos seulement : c'est lui qui révèle que la prison tient registre.
+	(VIEILLARD, "juge", "int_nom", {"Int": 40},
+	 "« Si personne ne vous a jugé, qui a écrit votre nom ? »",
+	 "Il vous regarde longtemps. « Mon nom ? » Ses lèvres bougent sans un son. « Je ne savais pas qu'on "
+	 "l'avait écrit. »",
+	 {"passages": {"lieu": CORNICHES, "min": 1}}),
+	(GARDIENS["malacoda"][2], "pont", "int_escorte", {"Int": 40},
+	 "« Un pont qui tient n'a pas besoin d'escorte. »",
+	 "Son sourire reste en place ; ses yeux, non. « Les voyageurs qui réfléchissent tombent de plus haut. »",
+	 {}),
+	(LUCIFER, "liberer", "int_chaines", {"Int": 45},
+	 "« Si ces chaînes ne retiennent pas votre corps, que retiennent-elles ? »",
+	 "« Vous écoutez. C'est rare, en bas. » Il ne répond pas à la question.",
+	 {}),
+	# Réponse NEUTRE (arbitrage du 07/12) : il renvoie la question au joueur, il ne la valide pas.
+	(LUCIFER, "jette", "int_nom_garde", {"Int": 55},
+	 "« Ils ont conservé votre nom. Il était donc à quelqu'un d'autre, avant ? »",
+	 "Il penche la tête, comme pour vous voir sous un autre angle. « Vous aussi, on vous a donné le vôtre. » "
+	 "Il n'en dit pas plus.",
+	 {}),
+	# Palier combiné, le seul : voir (Int) et oser regarder de près (Vol).
+	(LUCIFER, "maitre", "int_vol_rouille", {"Int": 50, "Vol": 45},
+	 "(Regarder les chaînes de près.)",
+	 "La rouille ronge les maillons du côté de la glace ; du sien, le fer est net. Pour la première fois, il "
+	 "sourit. « Personne n'avait regardé de ce côté-là. » Le vent de ses ailes reprend. Il n'ajoute rien.",
+	 {}),
+	# Volonté : tenir devant la peur, par un geste. Le combat s'ouvre ensuite comme d'habitude.
+	(GARDIENS["furies"][2], "accueil", "vol_regard", {"Vol": 40},
+	 "(Fermer les yeux et écouter les ailes.)",
+	 "Les yeux fermés, vous entendez trois battements d'ailes distincts : un lourd, un sec, un qui hésite. Le cri "
+	 "s'interrompt une seconde. Puis le fouet claque, et l'appel reprend, plus fort.",
+	 {}),
+	(GARDIENS["antee"][2], "accueil", "vol_decider", {"Vol": 45},
+	 "(Soutenir son regard sans reculer.)",
+	 "Il vous dévisage longtemps. La glace craque sous ses pieds, mais il ne bouge pas. « Ceux qui décident ne "
+	 "remontent pas toujours. »",
+	 {}),
+	# Charisme : un détenu en donne un peu plus, jamais une explication.
+	(ENCHAINE, "lucifer", "cha_montrer", {"Cha": 40},
+	 "« Je ne vous demande pas de parler. Seulement de me montrer. »",
+	 "Il hésite. Puis, sans un mot, il déploie à demi ce qui reste de ses ailes, assez pour que vous voyiez la "
+	 "brisure : nette, au même endroit des deux côtés. Il les replie.",
+	 {}),
+	(CORNU, "geoliers", "cha_pour_qui", {"Cha": 45},
+	 "« Mais vous, vous le savez. Pour qui restent-ils ? »",
+	 "Il vous regarde de biais, longtemps. « Tu le sais déjà. » Il ferme les yeux. « Tu ne veux pas le savoir. "
+	 "C'est différent. »",
+	 {}),
+)
+
+
+def ajouter_repliques_caracteristiques(doc):
+	"""Pose sur `doc` (un `pnj:*`, muté) les répliques de caractéristique qui le concernent : choix avant le
+	combat d'un gardien, sinon avant le dernier choix du nœud (le retour), nœud de réponse. IDEMPOTENT : un choix ou
+	un nœud déjà là est remplacé, jamais doublé. Renvoie le doc."""
+	noeuds = ((doc.get("dialogue") or {}).get("noeuds") or {})
+	for pid, parent, cid, seuils, label, reponse, en_plus in REPLIQUES_CARACTERISTIQUES:
+		if doc.get("_id") != pid:
+			continue
+		if parent not in noeuds:
+			sys.exit(f"ERREUR : {pid} n'a pas de nœud `{parent}`")
+		liste = [c for c in noeuds[parent].get("choix") or [] if c.get("id") != cid]
+		if cid in noeuds and noeuds[cid].get("choix", [{}])[0].get("next") != "accueil":
+			sys.exit(f"ERREUR : {pid} a déjà un nœud `{cid}` qui n'est pas une réplique de caractéristique")
+		# Avant le combat d'un gardien (sinon on le lance sans voir la réplique), sinon avant le retour.
+		ids = [c.get("id") for c in liste]
+		rang = ids.index("combattre") if "combattre" in ids else max(0, len(liste) - 1)
+		condition = {"caract_min": dict(seuils), **{k: dict(v) for k, v in en_plus.items()}}
+		liste.insert(rang, choix(cid, label, cid, condition=condition))
+		noeuds[parent]["choix"] = liste
+		noeuds[cid] = noeud(reponse, choix("ok", "Revenir.", "accueil"))
+	return doc
+
+
 def les_lieux_de_l_enfer():
 	haut = lieu(HAUT_ENFER, "Le Haut-Enfer",
 		"Un escalier immense descend vers une plaine grise sous une lumière sans source. Au loin, un fleuve noir "
@@ -1447,6 +1534,9 @@ def generer(par_id, rangs_fn=None):
 								 lucifer()]
 			 + les_gardiens() + les_detenus() + les_lieux_de_l_enfer() + les_salles_et_donjons() + liens_de_l_enfer()
 			 + objets())
+	for d in neufs:
+		if d.get("type") == "pnj":
+			ajouter_repliques_caracteristiques(d)
 	return M.docs_monstres(par_id, rangs_fn) + relus + garder_grilles_de_la_base(garder_portes_de_la_base(neufs, par_id), par_id)
 
 
