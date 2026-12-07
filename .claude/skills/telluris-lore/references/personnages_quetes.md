@@ -52,6 +52,7 @@ L'Auteur veut des événements **traumatiques** : la mort d'un PNJ amical.
 		- L'**aubergiste** l'annonce. Aucun monstre exceptionnel, aucune explication : « Elle était simplement partie chercher des herbes. »
 		- Le dernier dialogue est **volontairement anodin** (« À tout à l'heure. »).
 		- Les quatre dialogues de référence sont dans les messages de l'Auteur ([personnages/20261003_scenario_d_elise.md]).
+	- **Après la mort** (Auteur, 07/12) : tous deux reparaissent aux **Limbes** de l'Hekla, s'ils sont morts — ombres qui se souviennent mal, sans savoir qu'elles sont mortes ; vraies âmes ou reflet du registre, jamais tranché ; la mort d'Élise reste inexpliquée (`docs/plan_hekla.md` § 8).
 
 ## Trame des quêtes par rang — [cites/20261124_de_mu_aux_mondes_divins.md], [personnages/20260924_etoffer_l_intrigue_des_catacombes.md]
 **Auteur** :

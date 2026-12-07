@@ -125,6 +125,8 @@ Le moteur fait de toute la descente d'un donjon à étages **un seul combat**, q
 - **La femme du tombeau** : couverte de cendres, enfermée après la disparition de son dieu. Morte, condamnée, ou en attente ? Elle ne sait pas.
 - **Le gardien enchaîné** : en armure, ailes brisées, ancien serviteur puni pour désobéissance. Pour lui, Lucifer « n'a pas toujours été prisonnier », et il refuse d'en dire plus.
 
+- **Les deux deuils, aux Limbes** (07/12/2026), seulement s'ils sont morts : **Milo** (convoi de Lutecia réussi) et **Élise** (mort annoncée par l'aubergiste du Coq, 10ᵉ passage). Ombres qui se souviennent mal : Milo trace une carte qui ne garde rien et attend qu'on lui raconte « en premier » ; Élise trie les herbes d'un panier vide et ne se souvient d'aucune forêt. Ni l'un ni l'autre ne sait qu'il est mort. Vraies âmes ou reflet du registre : jamais tranché. Docs propres (`pnj:ombre_de_milo`, `pnj:ombre_d_elise`), dialogue seul.
+
 Ces rencontres ne doivent jamais former une chronologie cohérente.
 
 ## 8 bis. Le registre des entrées : les origines du personnage

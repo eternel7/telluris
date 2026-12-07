@@ -29,7 +29,7 @@ Proposition arbitrée le 28/11/2026, préalable à `dev/gen_quetes_de_l_hekla.py
 ### I · Les Limbes (compact, un étage)
 - **Décor** : une plaine grise sous une lumière sans source, et un château à sept murs que personne n'habite. On y entre par l'**Achéron**, un fleuve noir.
 - **Faute déformée** : chez Dante, les Limbes gardent les non-baptisés. Ici, ils gardent « **ceux qui n'avaient pas de juge** » : ni peine ni faute, seulement l'attente.
-- **Détenus (dialogue)** : le **vieillard des Limbes** (§ 8 du plan) et des ombres qui ne lèvent pas les yeux.
+- **Détenus (dialogue)** : le **vieillard des Limbes** (§ 8 du plan), des ombres qui ne lèvent pas les yeux, et, s'ils sont morts, les ombres de **Milo** et d'**Élise** (§ 8 du plan).
 - **Terrain** : la rive est praticable ; l'Achéron est de l'eau profonde (terrain 5), qu'on ne franchit qu'avec la barque.
 - **Gardien : Charon.** Il refuse le passage aux vivants (« Ce n'est pas ta barque »). Il se bat depuis sa barque, la rame comme une arme. Vaincu, il ne meurt pas : il se rassoit et rame.
 - **Transition** : la barque mène sur l'autre rive, à la descente vers le 2ᵉ cercle.
