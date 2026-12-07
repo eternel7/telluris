@@ -297,6 +297,26 @@ def test_chaque_raison_du_depart_a_son_cercle(pid, choix_id, raison):
 	assert choix_id not in _visibles(pid, raison=autre)
 
 
+@pytest.mark.parametrize("pid,parent,cid,seuil,_label,_reponse", G.REPLIQUES_INTELLIGENCE)
+def test_une_replique_d_intelligence_ne_s_ouvre_qu_au_seuil(pid, parent, cid, seuil, _label, _reponse):
+	"""Demande du 07/12 : `caract_min` sur l'Int BRUTE, marque « [Int] », retour à l'accueil, rien d'autre."""
+	def vue(intel):
+		ctx = {"caracts_brutes": {"Int": intel}, "flags": {}, "passages": {}}
+		return {c["id"]: c for c in pnj.noeud_client(DOCS[pid], parent, ctx)["choix"]}
+	assert cid not in vue(seuil - 1)
+	ouvert = vue(seuil)
+	assert ouvert[cid]["caract"] == ["Int"]
+	assert all(c["caract"] == [] for i, c in ouvert.items() if i != cid)
+	assert DOCS[pid]["dialogue"]["noeuds"][cid]["choix"][0]["next"] == "accueil"
+
+
+def test_les_repliques_d_intelligence_ne_se_doublent_pas_au_rejeu():
+	import copy
+	for pid in {r[0] for r in G.REPLIQUES_INTELLIGENCE}:
+		doc = copy.deepcopy(DOCS[pid])
+		assert G.ajouter_repliques_intelligence(copy.deepcopy(doc)) == doc
+
+
 def test_lucifer_remet_le_givre_pendant_la_descente_seulement():
 	assert "givre" in _visibles(G.LUCIFER, actives=[G.Q_DESCENTE], flags={"don_recu": False})
 	assert "givre" not in _visibles(G.LUCIFER, flags={"don_recu": False})

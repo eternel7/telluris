@@ -988,6 +988,8 @@
 		.loc-marque.neuf { background: var(--accent-color); color: #1a1508; }
 		/* « ? » — une quête en cours attend une remise : contour seul, plus discret. */
 		.loc-marque.rendu { background: transparent; color: var(--accent-color); }
+		/* « [Int] » — réplique ouverte par une caractéristique (condition `caract_min`). */
+		.pnj-caract { margin-right: 6px; color: var(--accent-color); font-weight: bold; font-size: 0.9em; }
 		.sh-derived-row {
 			display: flex;
 			justify-content: space-between;
@@ -4540,6 +4542,13 @@
 	function _marquePastille(m) {
 		if (m !== '!' && m !== '?') return '';
 		return `<span class="loc-marque ${m === '!' ? 'neuf' : 'rendu'}">${m}</span>`;
+	}
+	// Marque « [Int] » d'un choix de dialogue ouvert par une condition `caract_min` : `stats` =
+	// clés DÉRIVÉES de la condition par le serveur (`pnj.stats_de_condition`), jamais les seuils.
+	// Échappées par principe, bien qu'elles viennent d'une liste fermée.
+	function _marqueCaract(stats) {
+		if (!Array.isArray(stats) || !stats.length) return '';
+		return `<span class="pnj-caract">[${stats.map(s => escapeHtml(String(s))).join(' · ')}]</span>`;
 	}
 	// Badge du bouton 🗣 de l'interlocuteur COURANT, réécrit sans toucher au reste du libellé.
 	// ⚠️ Les présences sont cumulables : il y a un bouton par PNJ présent, et c'est celui de
@@ -14877,8 +14886,8 @@ function renderPnjNoeud(noeud) {
 		: c.ferme
 		// Choix qui ne fait que clore (`ferme`, utils/pnj.choix_ferme) : aucune requête — le PNJ a
 		// pu partir entre-temps (une escorte acceptée l'emmène), le POST tomberait en 404.
-		? `<li><button class="sub-loc-btn" onclick="closePnjPanel()">${_marquePastille(c.marque)}${c.label}</button></li>`
-		: `<li><button class="sub-loc-btn" onclick="choisirPnj('${c.id}')">${_marquePastille(c.marque)}${c.action ? '✨ ' : ''}${c.label}</button></li>`
+		? `<li><button class="sub-loc-btn" onclick="closePnjPanel()">${_marquePastille(c.marque)}${_marqueCaract(c.caract)}${c.label}</button></li>`
+		: `<li><button class="sub-loc-btn" onclick="choisirPnj('${c.id}')">${_marquePastille(c.marque)}${c.action ? '✨ ' : ''}${_marqueCaract(c.caract)}${c.label}</button></li>`
 	).join('') || '<li><button class="sub-loc-btn" onclick="closePnjPanel()">✕ Prendre congé</button></li>';
 	if (typeof noeud.seuils_dans_s === 'number') _pnjSeuilsEcheance = recu + noeud.seuils_dans_s * 1000;
 	if (_pnjSeuilsEcheance !== null || liste.querySelector('button[data-echeance]')) {

@@ -1,0 +1,449 @@
+[
+  {
+    "_id": "pnj:vieillard_des_limbes",
+    "type": "pnj",
+    "nom": "Le vieillard des Limbes",
+    "race": "humain",
+    "portrait": "vieillard_des_limbes01.webp",
+    "description": "Un détenu des Limbes, sans âge.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un vieillard d'une maigreur extrême, assis sur une pierre, la peau grise comme de la cendre. Il lève les yeux vers vous avec une curiosité lente.",
+          "choix": [
+            {
+              "id": "qui",
+              "label": "« Depuis quand êtes-vous ici ? »",
+              "next": "qui"
+            },
+            {
+              "id": "juge",
+              "label": "« Qui vous a jugé ? »",
+              "next": "juge"
+            },
+            {
+              "id": "fin",
+              "label": "(S'éloigner.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "qui": {
+          "texte": "« Avant lui. Avant l'ange dans la glace. » Il réfléchit. « J'ai oublié mon crime. J'ai oublié l'époque. Les gardiens, eux, ont toujours été là. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "juge": {
+          "texte": "« Personne. C'est pour ça que je suis ici. Ceux qui n'avaient pas de juge. » Il sourit. « On attend. On ne sait pas quoi. »",
+          "choix": [
+            {
+              "id": "int_nom",
+              "label": "« Si personne ne vous a jugé, qui a écrit votre nom ? »",
+              "next": "int_nom",
+              "condition": {
+                "caract_min": {
+                  "Int": 40
+                }
+              }
+            },
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "int_nom": {
+          "texte": "Il vous regarde longtemps. « Mon nom ? » Ses lèvres bougent sans un son. « Je ne savais pas qu'on l'avait écrit. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "lettre"
+  },
+  {
+    "_id": "pnj:malacoda",
+    "type": "pnj",
+    "nom": "Malacoda",
+    "race": "demon",
+    "portrait": "malacoda_hekla01.webp",
+    "description": "Le chef des Malebranche, au huitième cercle.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Sur la plateforme entre les deux ponts, un démon noir plus grand que les autres, ailes repliées, harpon à la main. Il s'incline avec une politesse parfaite. « Des voyageurs ! Le pont de la sixième fosse est intact, je vous assure. Prenez-le. Mes garçons vous escorteront. »",
+          "choix": [
+            {
+              "id": "pont",
+              "label": "« Quel pont ? »",
+              "next": "pont"
+            },
+            {
+              "id": "combattre",
+              "label": "« Votre pont n'existe plus. »",
+              "condition": {
+                "acces_ouvrable": true
+              },
+              "action": {
+                "service": "acces",
+                "op": "passer"
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Reculer.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "ouvre": {
+          "texte": "Son sourire ne bouge pas. « Quel dommage. » Les Malebranche sortent de la poix autour de vous.",
+          "choix": [
+            {
+              "id": "arme",
+              "label": "Lever votre arme.",
+              "next": "fin"
+            }
+          ]
+        },
+        "refus": {
+          "texte": "Le passage est derrière vous.",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "pont": {
+          "texte": "« Celui-là, là-bas. » Il désigne un pont effondré dont il ne reste que les piles. « Parfaitement solide. » Il ment avec un plaisir visible.",
+          "choix": [
+            {
+              "id": "int_escorte",
+              "label": "« Si le pont était solide, vous n'auriez pas besoin de nous escorter. »",
+              "next": "int_escorte",
+              "condition": {
+                "caract_min": {
+                  "Int": 40
+                }
+              }
+            },
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "int_escorte": {
+          "texte": "Son sourire reste en place ; ses yeux, non. « Les voyageurs qui réfléchissent tombent de plus haut. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "monstre",
+    "services": {
+      "acces": {
+        "lieu": "lieu:combat_de_malacoda",
+        "noeuds": {
+          "ouvre": "ouvre",
+          "refus": "refus"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:lucifer",
+    "type": "pnj",
+    "nom": "Lucifer",
+    "race": "ange",
+    "portrait": "lucifer_cocyte03.webp",
+    "description": "L'ancien ange de lumière, captif dans la glace du Cocyte, au fond de l'Enfer sous l'Hekla. On ne le combat pas : on lui parle.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Au centre du lac gelé, un être colossal pris dans la glace jusqu'aux hanches, les bras croisés, des chaînes rouillées tendues de toutes parts. Ses ailes immenses sont couvertes de givre ; le vent glacé vient d'elles. Il vous regarde venir, calme, presque immobile. Il n'y a rien à combattre ici.",
+          "choix": [
+            {
+              "id": "qui",
+              "label": "« Qui êtes-vous ? »",
+              "next": "qui"
+            },
+            {
+              "id": "emprisonne",
+              "label": "« Qui vous a emprisonné ? »",
+              "next": "emprisonne"
+            },
+            {
+              "id": "geoliers",
+              "label": "« Pourquoi les geôliers vous servent-ils ? »",
+              "next": "geoliers"
+            },
+            {
+              "id": "prisonniers",
+              "label": "« Pourquoi les prisonniers sont-ils ici ? »",
+              "next": "prisonniers"
+            },
+            {
+              "id": "maitre",
+              "label": "« Êtes-vous le maître de l'Enfer ? »",
+              "next": "maitre"
+            },
+            {
+              "id": "liberer",
+              "label": "« Pourquoi ne vous libérez-vous pas ? »",
+              "next": "liberer"
+            },
+            {
+              "id": "jette",
+              "label": "« Qui jette ? »",
+              "next": "jette"
+            },
+            {
+              "id": "secret",
+              "label": "(Écouter.)",
+              "next": "secret",
+              "condition": {
+                "intro_raison": "secret"
+              }
+            },
+            {
+              "id": "givre",
+              "label": "« Je dois rapporter quelque chose d'ici. »",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:la_descente_de_l_hekla"
+                },
+                "don_recu": false
+              },
+              "action": {
+                "service": "don"
+              }
+            },
+            {
+              "id": "sortie",
+              "label": "« Comment repartir ? »",
+              "next": "sortie"
+            },
+            {
+              "id": "fin",
+              "label": "(Se taire.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "jette": {
+          "texte": "« Ceux qui étaient avant. » Il ne dit pas avant quoi. « Ils ont conservé mon nom. Ils ont conservé mon trône. Ils ont conservé mes geôliers. Mais rien de tout cela ne leur appartient davantage qu'à moi. » Il penche la tête. « Et toi, qui t'a jeté sur la route ? »",
+          "choix": [
+            {
+              "id": "int_nom_garde",
+              "label": "« Ils ont conservé votre nom. Il était donc à quelqu'un d'autre, avant ? »",
+              "next": "int_nom_garde",
+              "condition": {
+                "caract_min": {
+                  "Int": 55
+                }
+              }
+            },
+            {
+              "id": "ok",
+              "label": "(Ne rien répondre.)",
+              "next": "accueil"
+            }
+          ]
+        },
+        "secret": {
+          "texte": "Il vous tutoie, avec la voix de la route, au tout début. « Tu as refusé de le dire. Même à toi ? » Il attend. Rien ne vous oblige à répondre.",
+          "choix": [
+            {
+              "id": "taire",
+              "label": "(Se taire encore.)",
+              "next": "secret_tu"
+            },
+            {
+              "id": "dire",
+              "label": "« Je ne m'en souviens plus. »",
+              "next": "secret_oubli"
+            }
+          ]
+        },
+        "secret_tu": {
+          "texte": "« Ce qu'on tait, on finit par l'oublier. » Il ferme les yeux.",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "secret_oubli": {
+          "texte": "« Voilà. » Il n'ajoute rien.",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "donne": {
+          "texte": "Il souffle. Un éclat de glace se détache de ses chaînes et roule jusqu'à vos pieds, froid comme rien ne l'est là-haut. « Il ne fondra pas. Montrez-le à qui vous attend. Elle ne saura pas le mesurer. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Le ramasser.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "trop_lourd": {
+          "texte": "« Vous portez trop de choses d'en haut. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "sortie": {
+          "texte": "Derrière lui, la glace s'ouvre sur une issue qui remonte droit vers le haut. « Vous êtes venu par la porte qu'ils ont construite. Vous pouvez repartir par celle qu'ils ont oubliée. » Elle ne s'ouvre que du dedans, pour qui lui a parlé et n'est pas détenu.",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "qui": {
+          "texte": "« Celui dont ils ont conservé le nom. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "emprisonne": {
+          "texte": "« Ceux qui ont décidé que je devais l'être. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "geoliers": {
+          "texte": "« Ils servent ce qu'ils croient être leur devoir. Ne confondez pas fidélité et liberté. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "prisonniers": {
+          "texte": "« Parce que quelqu'un a jugé qu'ils devaient y rester. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "maitre": {
+          "texte": "« Le maître ? Regardez donc mes chaînes. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "liberer": {
+          "texte": "« Vous croyez que ces chaînes retiennent mon corps ? »",
+          "choix": [
+            {
+              "id": "int_chaines",
+              "label": "« Si ces chaînes ne retiennent pas votre corps, que retiennent-elles ? »",
+              "next": "int_chaines",
+              "condition": {
+                "caract_min": {
+                  "Int": 45
+                }
+              }
+            },
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "int_chaines": {
+          "texte": "« Vous écoutez. C'est rare, en bas. » Il ne répond pas à la question.",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "int_nom_garde": {
+          "texte": "Le givre cesse un instant de tomber de ses ailes. « Vous posez la question que mes geôliers n'ont jamais posée. » Puis, plus bas : « Remontez. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "mage",
+    "services": {
+      "don": {
+        "item": "item:eclat_de_givre_du_cocyte",
+        "quantite": 1,
+        "cout_cuivre": 0,
+        "unique": true,
+        "unique_porteurs": true,
+        "noeuds": {
+          "fait": "donne",
+          "sans_fonds": "donne",
+          "trop_charge": "trop_lourd"
+        }
+      }
+    }
+  }
+]

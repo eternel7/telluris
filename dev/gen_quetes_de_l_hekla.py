@@ -1234,6 +1234,48 @@ def lucifer():
 						  "noeuds": {"fait": "donne", "sans_fonds": "donne", "trop_charge": "trop_lourd"}}})
 
 
+# ---------------------------------------------------------------------------------------------
+# Répliques d'intelligence (demande du 07/12) : condition `caract_min` sur l'Int BRUTE, marque « [Int] »
+# dérivée par le moteur. Une intelligence élevée voit UNE contradiction de plus, jamais une réponse : le
+# mystère reste entier. Seuils : Int standard des races 20-40, maximum 60-90 (`rules:races`, dump du 06/12).
+# Source UNIQUE, lue par `generer` ET par dev/gen_hekla_intelligence.py (delta sur les docs du dump).
+# (pnj, nœud où la réplique s'ouvre, id, seuil d'Int, libellé, réponse) — la réponse ramène à l'accueil.
+# ---------------------------------------------------------------------------------------------
+REPLIQUES_INTELLIGENCE = (
+	(VIEILLARD, "juge", "int_nom", 40,
+	 "« Si personne ne vous a jugé, qui a écrit votre nom ? »",
+	 "Il vous regarde longtemps. « Mon nom ? » Ses lèvres bougent sans un son. « Je ne savais pas qu'on "
+	 "l'avait écrit. »"),
+	(GARDIENS["malacoda"][2], "pont", "int_escorte", 40,
+	 "« Si le pont était solide, vous n'auriez pas besoin de nous escorter. »",
+	 "Son sourire reste en place ; ses yeux, non. « Les voyageurs qui réfléchissent tombent de plus haut. »"),
+	(LUCIFER, "liberer", "int_chaines", 45,
+	 "« Si ces chaînes ne retiennent pas votre corps, que retiennent-elles ? »",
+	 "« Vous écoutez. C'est rare, en bas. » Il ne répond pas à la question."),
+	(LUCIFER, "jette", "int_nom_garde", 55,
+	 "« Ils ont conservé votre nom. Il était donc à quelqu'un d'autre, avant ? »",
+	 "Le givre cesse un instant de tomber de ses ailes. « Vous posez la question que mes geôliers n'ont jamais "
+	 "posée. » Puis, plus bas : « Remontez. »"),
+)
+
+
+def ajouter_repliques_intelligence(doc):
+	"""Pose sur `doc` (un `pnj:*`, muté) les répliques d'intelligence qui le concernent : choix avant le dernier
+	choix du nœud (le retour), nœud de réponse. IDEMPOTENT : un choix ou un nœud déjà là est remplacé, jamais
+	doublé. Renvoie le doc."""
+	noeuds = ((doc.get("dialogue") or {}).get("noeuds") or {})
+	for pid, parent, cid, seuil, label, reponse in REPLIQUES_INTELLIGENCE:
+		if doc.get("_id") != pid:
+			continue
+		if parent not in noeuds:
+			sys.exit(f"ERREUR : {pid} n'a pas de nœud `{parent}`")
+		liste = [c for c in noeuds[parent].get("choix") or [] if c.get("id") != cid]
+		liste.insert(max(0, len(liste) - 1), choix(cid, label, cid, condition={"caract_min": {"Int": seuil}}))
+		noeuds[parent]["choix"] = liste
+		noeuds[cid] = noeud(reponse, choix("ok", "Revenir.", "accueil"))
+	return doc
+
+
 def les_lieux_de_l_enfer():
 	haut = lieu(HAUT_ENFER, "Le Haut-Enfer",
 		"Un escalier immense descend vers une plaine grise sous une lumière sans source. Au loin, un fleuve noir "
@@ -1447,6 +1489,9 @@ def generer(par_id, rangs_fn=None):
 								 lucifer()]
 			 + les_gardiens() + les_detenus() + les_lieux_de_l_enfer() + les_salles_et_donjons() + liens_de_l_enfer()
 			 + objets())
+	for d in neufs:
+		if d.get("type") == "pnj":
+			ajouter_repliques_intelligence(d)
 	return M.docs_monstres(par_id, rangs_fn) + relus + garder_grilles_de_la_base(garder_portes_de_la_base(neufs, par_id), par_id)
 
 

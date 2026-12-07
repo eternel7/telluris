@@ -18,7 +18,9 @@
 #   Chaque choix = {id, label, next?, action:{"service":"soin"}?, condition?}. Les choix
 #   sont FILTRÉS côté serveur par condition (le client n'adresse que des choix visibles,
 #   par `choix_id`). Conditions v1 : {"relation_min": {"lieux":[...], "seuil": n}} (OU
-#   logique sur les lieux) et {"intro_raison": "<id>"}.
+#   logique sur les lieux) et {"intro_raison": "<id>"}. {"caract_min": {"Int": 45}} = seuil
+#   de caractéristique BRUTE (`caract_min_ok`), annoncé au joueur par la marque « [Int] »
+#   du choix (`stats_de_condition`).
 #   `delai_min` (secondes, sur un NŒUD) ferme le dialogue de ce PNJ le temps voulu, et
 #   `noeud_attente` (sur la RACINE) est ce qu'il répond entre-temps — cf. section
 #   « Délai de réouverture ».
@@ -81,6 +83,7 @@ import random
 from models import character_stats
 # Condition `enigme_resolue` : module PUR sans import, il ne tire rien dans ce module minimal.
 from utils import enigmes
+from utils import exigence_caract
 
 
 # ---------------------------------------------------------------------------
@@ -452,6 +455,9 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 		# Lu par la condition `enigme_resolue` : énigmes résolues, sur le doc personnage (aucune
 		# lecture DB), cf. utils/enigmes.py.
 		"enigmes_resolues": enigmes.resolues(character),
+		# Lu par la condition `caract_min` : caractéristiques BRUTES (convention 3 — un buff
+		# n'ouvre jamais une réplique).
+		"caracts_brutes": dict((character or {}).get("caracteristiques_current") or {}),
 	}
 
 
@@ -461,7 +467,48 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 # linter serait signalée comme flag inconnu, et l'inverse ferait passer une faute en silence.
 CONDITIONS_STRUCTUREES = frozenset({
 	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
-	"offre", "commission_donjon", "enigme_resolue"})
+	"offre", "commission_donjon", "enigme_resolue", "caract_min"})
+
+
+def _seuils_caract(filtre) -> dict | None:
+	"""`{stat: seuil}` d'une condition `caract_min` bien formée, None sinon : objet non vide,
+	chaque clé dans `exigence_caract.STATS`, chaque seuil un entier > 0 (jamais un booléen)."""
+	if not isinstance(filtre, dict) or not filtre:
+		return None
+	for stat, seuil in filtre.items():
+		if stat not in exigence_caract.STATS or isinstance(seuil, bool) \
+				or not isinstance(seuil, int) or seuil <= 0:
+			return None
+	return filtre
+
+
+def caract_min_ok(filtre, caracts_brutes) -> bool:
+	"""Condition `caract_min` = `{stat: seuil}`, ET logique, bornes INCLUSES, sur les caracts
+	BRUTES (`caracteristiques_current`). ⚠️ FAIL-CLOSED : un filtre mal formé (stat inconnue,
+	seuil non entier ou ≤ 0, objet vide) masque le choix — le linter le signale
+	(`lint_dialogues.fautes_caract_min`)."""
+	seuils = _seuils_caract(filtre)
+	if seuils is None:
+		return False
+	caracts_brutes = caracts_brutes or {}
+	for stat, seuil in seuils.items():
+		try:
+			valeur = int(caracts_brutes.get(stat, 0) or 0)
+		except (TypeError, ValueError):
+			return False
+		if valeur < seuil:
+			return False
+	return True
+
+
+def stats_de_condition(condition: dict | None) -> list:
+	"""Stats d'une condition `caract_min` bien formée, dans l'ordre de `exigence_caract.STATS`
+	— la marque « [Int] » du choix, DÉRIVÉE de la condition comme les pastilles « ! » / « ? »
+	(aucune donnée à écrire, la marque ne peut pas mentir). Vide sinon."""
+	seuils = _seuils_caract((condition or {}).get("caract_min"))
+	if seuils is None:
+		return []
+	return [s for s in exigence_caract.STATS if s in seuils]
 
 # Les deux conditions qui nomment une QUÊTE : même forme `{id, attendu}`, même sémantique
 # fail-closed, seul l'ensemble consulté change — d'où UN prédicat partagé plutôt que deux
@@ -556,6 +603,8 @@ def condition_ok(condition: dict | None, contexte: dict) -> bool:
 		# fail-closed que les quêtes nommées : un seul vocabulaire de négation.
 		if not _quete_nommee_ok(condition["enigme_resolue"], contexte.get("enigmes_resolues")):
 			return False
+	if "caract_min" in condition and not caract_min_ok(condition["caract_min"], contexte.get("caracts_brutes")):
+		return False
 	flags = contexte.get("flags") or {}
 	for cle, attendu in condition.items():
 		if cle in CONDITIONS_STRUCTUREES:
@@ -735,6 +784,9 @@ def noeud_client(pnj_doc: dict, noeud_id: str, contexte: dict, soin: dict | None
 			"action": bool(choix.get("action")),
 			# Verdict de la condition, jamais la condition elle-même (on n'expose pas l'arbre).
 			"marque": marque_de_condition(choix.get("condition")),
+			# Stats d'une condition `caract_min` (« [Int] » devant le libellé) : seules les clés,
+			# jamais les seuils.
+			"caract": stats_de_condition(choix.get("condition")),
 			# Choix à SAISIE LIBRE : le client affiche un champ texte et envoie sa valeur en
 			# `saisie` avec le `choix_id`.
 			"saisie": bool(choix.get("saisie")),

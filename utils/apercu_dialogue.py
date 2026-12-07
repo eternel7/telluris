@@ -36,7 +36,7 @@ def inventaire_conditions(pnj_doc: dict) -> dict:
 	"""Ce que les conditions de cet arbre testent — de quoi bâtir les cases de l'aperçu."""
 	inv = {"flags": [], "quete_reussie": [], "quete_active": [], "enigme_resolue": [],
 		   "rang_min": [], "relation_min": [], "intro_raison": [], "passages": [],
-		   "offre": [], "commission_donjon": []}
+		   "offre": [], "commission_donjon": [], "caract_min": []}
 	for cond in _conditions(pnj_doc):
 		for cle, val in cond.items():
 			if cle in _IDS:
@@ -52,10 +52,13 @@ def inventaire_conditions(pnj_doc: dict) -> dict:
 				_ajouter(inv["passages"], val.get("lieu"))
 			elif cle in ("offre", "commission_donjon"):
 				_ajouter(inv[cle], val if isinstance(val, str) else None)
+			elif cle == "caract_min" and isinstance(val, dict):
+				for stat in val:
+					_ajouter(inv["caract_min"], stat if isinstance(stat, str) else None)
 			elif cle not in pnj.CONDITIONS_STRUCTUREES:
 				_ajouter(inv["flags"], cle)
 	for cle in ("flags", "quete_reussie", "quete_active", "enigme_resolue", "relation_min",
-				"intro_raison", "passages", "offre", "commission_donjon"):
+				"intro_raison", "passages", "offre", "commission_donjon", "caract_min"):
 		inv[cle].sort(key=str)
 	return inv
 
@@ -64,7 +67,8 @@ def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 	"""Le contexte de `condition_ok` pour l'état coché. `etat` :
 	`{flags: [..], quetes_reussies: [..], quetes_actives: [..], enigmes_resolues: [..],
 	rangs_guilde: {cite: rang}, relations: {lieu: n}, intro_raison: str, passages: {lieu: n},
-	offres_retenues: [..], donjons_commission: [..], prenom: str}` — tout est facultatif."""
+	offres_retenues: [..], donjons_commission: [..], caracts: {stat: n}, prenom: str}` — tout
+	est facultatif."""
 	# ⚠️ `etat` vient du client : chaque champ est RELU à sa forme (dict de nombres, liste de
 	# textes), un champ d'une autre forme vaut vide — jamais une erreur 500.
 	etat = etat if isinstance(etat, dict) else {}
@@ -88,6 +92,7 @@ def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 		"passages": {k: int(v) for k, v in table("passages", entier).items()},
 		"rangs_guilde": table("rangs_guilde", lambda x: isinstance(x, str)),
 		"enigmes": {e: {"resolue": True} for e in textes("enigmes_resolues")},
+		"caracteristiques_current": {k: int(v) for k, v in table("caracts", entier).items()},
 	}
 	relations = {k: int(v) for k, v in table("relations", entier).items()}
 	doc = dict(pnj_doc or {})
@@ -118,6 +123,7 @@ def noeud_apercu(pnj_doc: dict, noeud_id: str, contexte: dict) -> dict | None:
 			"label": labels[cid]["label"] if visible else str(c.get("label") or ""),
 			"visible": visible,
 			"marque": pnj.marque_de_condition(c.get("condition")),
+			"caract": pnj.stats_de_condition(c.get("condition")),
 			"condition": c.get("condition") or None,
 			"next": c.get("next") or None,
 			"action": c.get("action") or None,
