@@ -1235,42 +1235,72 @@ def lucifer():
 
 
 # ---------------------------------------------------------------------------------------------
-# Répliques d'intelligence (demande du 07/12) : condition `caract_min` sur l'Int BRUTE, marque « [Int] »
-# dérivée par le moteur. Une intelligence élevée voit UNE contradiction de plus, jamais une réponse : le
-# mystère reste entier. Seuils : Int standard des races 20-40, maximum 60-90 (`rules:races`, dump du 06/12).
-# Source UNIQUE, lue par `generer` ET par dev/gen_hekla_intelligence.py (delta sur les docs du dump).
-# (pnj, nœud où la réplique s'ouvre, id, seuil d'Int, libellé, réponse) — la réponse ramène à l'accueil.
+# Répliques de caractéristique (demandes du 07/12) : condition `caract_min` sur la caract BRUTE, marque
+# « [Int] » / « [Vol] » / « [Cha] » dérivée par le moteur. Int : voir UNE contradiction de plus ; Vol : tenir
+# devant la peur ; Cha : obtenir un geste de plus d'un détenu. Jamais une réponse, jamais rien de mécanique :
+# le mystère reste entier. Une ou deux par stat (Auteur), un seul palier combiné, chez Lucifer.
+# Seuils : caracts mentales standard des races 20-40, maximum 60-90 (`rules:races`, dump du 06/12).
+# Source UNIQUE, lue par `generer` ET par dev/gen_hekla_caracteristiques.py (delta sur les docs du dump).
+# (pnj, nœud où la réplique s'ouvre, id, {stat: seuil}, libellé, réponse) — la réponse ramène à l'accueil.
 # ---------------------------------------------------------------------------------------------
-REPLIQUES_INTELLIGENCE = (
-	(VIEILLARD, "juge", "int_nom", 40,
+REPLIQUES_CARACTERISTIQUES = (
+	(VIEILLARD, "juge", "int_nom", {"Int": 40},
 	 "« Si personne ne vous a jugé, qui a écrit votre nom ? »",
 	 "Il vous regarde longtemps. « Mon nom ? » Ses lèvres bougent sans un son. « Je ne savais pas qu'on "
 	 "l'avait écrit. »"),
-	(GARDIENS["malacoda"][2], "pont", "int_escorte", 40,
+	(GARDIENS["malacoda"][2], "pont", "int_escorte", {"Int": 40},
 	 "« Si le pont était solide, vous n'auriez pas besoin de nous escorter. »",
 	 "Son sourire reste en place ; ses yeux, non. « Les voyageurs qui réfléchissent tombent de plus haut. »"),
-	(LUCIFER, "liberer", "int_chaines", 45,
+	(LUCIFER, "liberer", "int_chaines", {"Int": 45},
 	 "« Si ces chaînes ne retiennent pas votre corps, que retiennent-elles ? »",
 	 "« Vous écoutez. C'est rare, en bas. » Il ne répond pas à la question."),
-	(LUCIFER, "jette", "int_nom_garde", 55,
+	(LUCIFER, "jette", "int_nom_garde", {"Int": 55},
 	 "« Ils ont conservé votre nom. Il était donc à quelqu'un d'autre, avant ? »",
 	 "Le givre cesse un instant de tomber de ses ailes. « Vous posez la question que mes geôliers n'ont jamais "
 	 "posée. » Puis, plus bas : « Remontez. »"),
+	# Palier combiné, le seul : voir (Int) et oser le dire en face (Vol).
+	(LUCIFER, "maitre", "int_vol_rouille", {"Int": 50, "Vol": 45},
+	 "« Je les regarde. Elles sont rouillées du côté de la glace, pas du vôtre. »",
+	 "Pour la première fois, il sourit. « Vous êtes le premier à regarder de ce côté-là. » Le vent de ses ailes "
+	 "reprend. Il n'ajoute rien."),
+	# Volonté : tenir devant la peur. Le combat s'ouvre ensuite comme d'habitude.
+	(GARDIENS["furies"][2], "accueil", "vol_regard", {"Vol": 40},
+	 "« Appelez-la. Je ne lèverai pas les yeux. »",
+	 "Mégère abaisse son doigt griffu, une seconde à peine. Les trois sœurs se regardent. Puis Tisiphone fait "
+	 "claquer son fouet, et le cri reprend, plus fort."),
+	(GARDIENS["antee"][2], "accueil", "vol_decider", {"Vol": 45},
+	 "« Les vivants descendent quand ils l'ont décidé. »",
+	 "Il vous dévisage longtemps. La glace craque sous ses pieds, mais il ne bouge pas. « Ceux qui décident ne "
+	 "remontent pas toujours. »"),
+	# Charisme : un détenu en donne un peu plus, jamais une explication.
+	(ENCHAINE, "lucifer", "cha_montrer", {"Cha": 40},
+	 "« Je ne vous demande pas de parler. Seulement de me montrer. »",
+	 "Il hésite. Puis, sans un mot, il tourne la tête vers le fond du puits, là où le froid monte, et la garde "
+	 "tournée un long moment."),
+	(CORNU, "geoliers", "cha_pour_qui", {"Cha": 45},
+	 "« Mais vous, vous le savez. Pour qui restent-ils ? »",
+	 "Il vous regarde de biais, longtemps. « Tu le sais déjà. » Il ferme les yeux. « Tu ne veux pas le savoir. "
+	 "C'est différent. »"),
 )
 
 
-def ajouter_repliques_intelligence(doc):
-	"""Pose sur `doc` (un `pnj:*`, muté) les répliques d'intelligence qui le concernent : choix avant le dernier
-	choix du nœud (le retour), nœud de réponse. IDEMPOTENT : un choix ou un nœud déjà là est remplacé, jamais
-	doublé. Renvoie le doc."""
+def ajouter_repliques_caracteristiques(doc):
+	"""Pose sur `doc` (un `pnj:*`, muté) les répliques de caractéristique qui le concernent : choix avant le
+	combat d'un gardien, sinon avant le dernier choix du nœud (le retour), nœud de réponse. IDEMPOTENT : un choix ou
+	un nœud déjà là est remplacé, jamais doublé. Renvoie le doc."""
 	noeuds = ((doc.get("dialogue") or {}).get("noeuds") or {})
-	for pid, parent, cid, seuil, label, reponse in REPLIQUES_INTELLIGENCE:
+	for pid, parent, cid, seuils, label, reponse in REPLIQUES_CARACTERISTIQUES:
 		if doc.get("_id") != pid:
 			continue
 		if parent not in noeuds:
 			sys.exit(f"ERREUR : {pid} n'a pas de nœud `{parent}`")
 		liste = [c for c in noeuds[parent].get("choix") or [] if c.get("id") != cid]
-		liste.insert(max(0, len(liste) - 1), choix(cid, label, cid, condition={"caract_min": {"Int": seuil}}))
+		if cid in noeuds and noeuds[cid].get("choix", [{}])[0].get("next") != "accueil":
+			sys.exit(f"ERREUR : {pid} a déjà un nœud `{cid}` qui n'est pas une réplique de caractéristique")
+		# Avant le combat d'un gardien (sinon on le lance sans voir la réplique), sinon avant le retour.
+		ids = [c.get("id") for c in liste]
+		rang = ids.index("combattre") if "combattre" in ids else max(0, len(liste) - 1)
+		liste.insert(rang, choix(cid, label, cid, condition={"caract_min": dict(seuils)}))
 		noeuds[parent]["choix"] = liste
 		noeuds[cid] = noeud(reponse, choix("ok", "Revenir.", "accueil"))
 	return doc
@@ -1491,7 +1521,7 @@ def generer(par_id, rangs_fn=None):
 			 + objets())
 	for d in neufs:
 		if d.get("type") == "pnj":
-			ajouter_repliques_intelligence(d)
+			ajouter_repliques_caracteristiques(d)
 	return M.docs_monstres(par_id, rangs_fn) + relus + garder_grilles_de_la_base(garder_portes_de_la_base(neufs, par_id), par_id)
 
 

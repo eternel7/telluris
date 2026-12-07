@@ -1,16 +1,17 @@
 #!/usr/bin/env python
-# dev/gen_hekla_intelligence.py
-# Répliques d'intelligence de la descente de l'Hekla (demande du 07/12/2026) : quatre choix ouverts par la
-# condition `caract_min` (Int BRUTE), marqués « [Int] » par le moteur — le vieillard des Limbes, Malacoda,
-# Lucifer (deux paliers).
+# dev/gen_hekla_caracteristiques.py
+# Répliques de caractéristique de la descente de l'Hekla (demandes du 07/12/2026) : choix ouverts par la
+# condition `caract_min` (caract BRUTE), marqués « [Int] » / « [Vol] » / « [Cha] » par le moteur —
+# Intelligence (vieillard des Limbes, Malacoda, Lucifer), Volonté (Furies, Antée), Charisme (gardien enchaîné,
+# prisonnier cornu), un palier combiné Int · Vol (Lucifer).
 #
 # DELTA seul (CLAUDE.md §11, §18) : relit les docs `pnj:*` du DUMP le plus récent et n'y pose que ces
-# répliques (choix + nœud de réponse). Textes et seuils : `gen_quetes_de_l_hekla.REPLIQUES_INTELLIGENCE`,
+# répliques (choix + nœud de réponse). Textes et seuils : `gen_quetes_de_l_hekla.REPLIQUES_CARACTERISTIQUES`,
 # source unique, que `gen_quetes_de_l_hekla.generer` applique aussi — rejouer l'un ou l'autre ne les efface pas.
 # Idempotent : un doc déjà à jour ne sort pas. Refuse toute erreur du linter de dialogues.
 #
-# Usage : python dev/gen_hekla_intelligence.py [jsons/telluris-dump-….json]
-#   → jsons/hekla_intelligence_a_importer.json
+# Usage : python dev/gen_hekla_caracteristiques.py [jsons/telluris-dump-….json]
+#   → jsons/hekla_caracteristiques_a_importer.json
 
 import copy
 import importlib.util
@@ -34,21 +35,21 @@ def _charger(nom):
 
 H = _charger("gen_quetes_de_l_hekla")
 
-SORTIE = os.path.join(RACINE, "jsons", "hekla_intelligence_a_importer.json")
+SORTIE = os.path.join(RACINE, "jsons", "hekla_caracteristiques_a_importer.json")
 
 
 def generer(par_id):
-	"""Docs `pnj:*` du dump retouchés (copies, sans `_rev`), dans l'ordre de `REPLIQUES_INTELLIGENCE` ;
+	"""Docs `pnj:*` du dump retouchés (copies, sans `_rev`), dans l'ordre de `REPLIQUES_CARACTERISTIQUES` ;
 	seulement ceux que les répliques changent."""
 	sortie, vus = [], set()
-	for pid, *_r in H.REPLIQUES_INTELLIGENCE:
+	for pid, *_r in H.REPLIQUES_CARACTERISTIQUES:
 		if pid in vus:
 			continue
 		vus.add(pid)
 		if pid not in par_id:
 			sys.exit(f"ERREUR : {pid} absent du dump")
 		base = H.sans_rev(par_id[pid])
-		doc = H.ajouter_repliques_intelligence(copy.deepcopy(base))
+		doc = H.ajouter_repliques_caracteristiques(copy.deepcopy(base))
 		if doc != base:
 			sortie.append(doc)
 	return sortie

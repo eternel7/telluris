@@ -382,6 +382,17 @@
           "texte": "« Le maître ? Regardez donc mes chaînes. »",
           "choix": [
             {
+              "id": "int_vol_rouille",
+              "label": "« Je les regarde. Elles sont rouillées du côté de la glace, pas du vôtre. »",
+              "next": "int_vol_rouille",
+              "condition": {
+                "caract_min": {
+                  "Int": 50,
+                  "Vol": 45
+                }
+              }
+            },
+            {
               "id": "ok",
               "label": "Revenir.",
               "next": "accueil"
@@ -427,6 +438,16 @@
               "next": "accueil"
             }
           ]
+        },
+        "int_vol_rouille": {
+          "texte": "Pour la première fois, il sourit. « Vous êtes le premier à regarder de ce côté-là. » Le vent de ses ailes reprend. Il n'ajoute rien.",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
         }
       }
     },
@@ -445,5 +466,321 @@
         }
       }
     }
+  },
+  {
+    "_id": "pnj:les_furies",
+    "type": "pnj",
+    "nom": "Les Furies",
+    "race": "demon",
+    "portrait": "furies_hekla01.webp",
+    "description": "Alecto, Mégère et Tisiphone, en haut d'une tour de Dité.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Sur la plateforme de la tour, trois femmes ailées à la chevelure de serpents. Tisiphone, devant, déroule un fouet. Mégère pointe un doigt griffu. Alecto lève une torche. Ensemble, elles crient un nom vers la cité : Méduse. Détournez les yeux.",
+          "choix": [
+            {
+              "id": "vol_regard",
+              "label": "« Appelez-la. Je ne lèverai pas les yeux. »",
+              "next": "vol_regard",
+              "condition": {
+                "caract_min": {
+                  "Vol": 40
+                }
+              }
+            },
+            {
+              "id": "combattre",
+              "label": "Garder les yeux baissés, et avancer.",
+              "condition": {
+                "acces_ouvrable": true
+              },
+              "action": {
+                "service": "acces",
+                "op": "passer"
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Reculer.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "ouvre": {
+          "texte": "Elles fondent sur vous toutes les trois. Quelque part en dessous, une chose qu'il ne faut pas regarder attend qu'on lève la tête.",
+          "choix": [
+            {
+              "id": "arme",
+              "label": "Lever votre arme.",
+              "next": "fin"
+            }
+          ]
+        },
+        "refus": {
+          "texte": "Le passage est derrière vous.",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "vol_regard": {
+          "texte": "Mégère abaisse son doigt griffu, une seconde à peine. Les trois sœurs se regardent. Puis Tisiphone fait claquer son fouet, et le cri reprend, plus fort.",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "monstre",
+    "services": {
+      "acces": {
+        "lieu": "lieu:combat_des_furies",
+        "noeuds": {
+          "ouvre": "ouvre",
+          "refus": "refus"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:antee",
+    "type": "pnj",
+    "nom": "Antée",
+    "race": "geant",
+    "portrait": "antee_hekla01.webp",
+    "description": "Le seul géant non enchaîné, au bord du puits du neuvième cercle.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Au bord du puits, un géant immense, torse nu, la barbe prise de glace, les pieds plantés dans la roche. Autour de lui, ses frères sont enchaînés. Pas lui. « Les vivants ne descendent pas. »",
+          "choix": [
+            {
+              "id": "vol_decider",
+              "label": "« Les vivants descendent quand ils l'ont décidé. »",
+              "next": "vol_decider",
+              "condition": {
+                "caract_min": {
+                  "Vol": 45
+                }
+              }
+            },
+            {
+              "id": "combattre",
+              "label": "« Je descendrai. »",
+              "condition": {
+                "acces_ouvrable": true
+              },
+              "action": {
+                "service": "acces",
+                "op": "passer"
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Reculer.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "ouvre": {
+          "texte": "Il serre les poings, et la glace craque sous ses pieds.",
+          "choix": [
+            {
+              "id": "arme",
+              "label": "Lever votre arme.",
+              "next": "fin"
+            }
+          ]
+        },
+        "refus": {
+          "texte": "Le passage est derrière vous.",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "vol_decider": {
+          "texte": "Il vous dévisage longtemps. La glace craque sous ses pieds, mais il ne bouge pas. « Ceux qui décident ne remontent pas toujours. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "monstre",
+    "services": {
+      "acces": {
+        "lieu": "lieu:combat_d_antee",
+        "noeuds": {
+          "ouvre": "ouvre",
+          "refus": "refus"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:gardien_enchaine",
+    "type": "pnj",
+    "nom": "Le gardien enchaîné",
+    "race": "humain",
+    "portrait": "gardien_enchaine_malebolge01.webp",
+    "description": "Un ancien serviteur puni, aux ailes brisées.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un ancien gardien en armure ternie, agenouillé, les ailes brisées pendant dans son dos, enchaîné aux poignets. Il vous regarde avec défi.",
+          "choix": [
+            {
+              "id": "qui",
+              "label": "« Qui vous a enchaîné ? »",
+              "next": "qui"
+            },
+            {
+              "id": "lucifer",
+              "label": "« Lucifer est-il prisonnier ? »",
+              "next": "lucifer"
+            },
+            {
+              "id": "fin",
+              "label": "(S'éloigner.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "qui": {
+          "texte": "« J'ai désobéi. » Il ne dit pas à qui. « On punit ici aussi ceux qui gardent. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "lucifer": {
+          "texte": "Il se tait longtemps. « Il n'a pas toujours été prisonnier. » Il détourne les yeux. « Je n'en dirai pas plus. »",
+          "choix": [
+            {
+              "id": "cha_montrer",
+              "label": "« Je ne vous demande pas de parler. Seulement de me montrer. »",
+              "next": "cha_montrer",
+              "condition": {
+                "caract_min": {
+                  "Cha": 40
+                }
+              }
+            },
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "cha_montrer": {
+          "texte": "Il hésite. Puis, sans un mot, il tourne la tête vers le fond du puits, là où le froid monte, et la garde tournée un long moment.",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "guerrier"
+  },
+  {
+    "_id": "pnj:prisonnier_cornu",
+    "type": "pnj",
+    "nom": "Le prisonnier cornu",
+    "race": "humain",
+    "portrait": "prisonnier_cornu_malebolge01.webp",
+    "description": "Un détenu de Malebolge, aux cornes brisées.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un prisonnier aux deux cornes de bélier brisées, un collier de fer au cou, adossé à la pierre. Il vous regarde avec un demi-sourire.",
+          "choix": [
+            {
+              "id": "geoliers",
+              "label": "« Les geôliers vous laissent parler ? »",
+              "next": "geoliers"
+            },
+            {
+              "id": "lui",
+              "label": "« Et Lucifer ? »",
+              "next": "lui"
+            },
+            {
+              "id": "fin",
+              "label": "(S'éloigner.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "geoliers": {
+          "texte": "« Ils sont libres de partir, tu sais. » Il rit. « Rien ne les retient. Ils restent par dévotion. Pas par obligation. Demande-leur pour qui. Ils ne te le diront pas. »",
+          "choix": [
+            {
+              "id": "cha_pour_qui",
+              "label": "« Mais vous, vous le savez. Pour qui restent-ils ? »",
+              "next": "cha_pour_qui",
+              "condition": {
+                "caract_min": {
+                  "Cha": 45
+                }
+              }
+            },
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "lui": {
+          "texte": "« Leur maître. Leur prisonnier. Les deux. » Il hausse les épaules. « Ne me demande pas comment c'est possible. Je suis enchaîné, pas instruit. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "cha_pour_qui": {
+          "texte": "Il vous regarde de biais, longtemps. « Tu le sais déjà. » Il ferme les yeux. « Tu ne veux pas le savoir. C'est différent. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "voleur"
   }
 ]

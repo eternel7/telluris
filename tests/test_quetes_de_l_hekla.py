@@ -297,24 +297,34 @@ def test_chaque_raison_du_depart_a_son_cercle(pid, choix_id, raison):
 	assert choix_id not in _visibles(pid, raison=autre)
 
 
-@pytest.mark.parametrize("pid,parent,cid,seuil,_label,_reponse", G.REPLIQUES_INTELLIGENCE)
-def test_une_replique_d_intelligence_ne_s_ouvre_qu_au_seuil(pid, parent, cid, seuil, _label, _reponse):
-	"""Demande du 07/12 : `caract_min` sur l'Int BRUTE, marque « [Int] », retour à l'accueil, rien d'autre."""
-	def vue(intel):
-		ctx = {"caracts_brutes": {"Int": intel}, "flags": {}, "passages": {}}
+@pytest.mark.parametrize("pid,parent,cid,seuils,_label,_reponse", G.REPLIQUES_CARACTERISTIQUES)
+def test_une_replique_de_caracteristique_ne_s_ouvre_qu_au_seuil(pid, parent, cid, seuils, _label, _reponse):
+	"""Demandes du 07/12 : `caract_min` sur la caract BRUTE (toutes les stats exigées à la fois), marque des
+	seules stats exigées, retour à l'accueil, rien de mécanique."""
+	def vue(caracts):
+		ctx = {"caracts_brutes": caracts, "flags": {}, "passages": {}}
 		return {c["id"]: c for c in pnj.noeud_client(DOCS[pid], parent, ctx)["choix"]}
-	assert cid not in vue(seuil - 1)
-	ouvert = vue(seuil)
-	assert ouvert[cid]["caract"] == ["Int"]
+	for stat in seuils:
+		assert cid not in vue(dict(seuils, **{stat: seuils[stat] - 1})), stat
+	ouvert = vue(dict(seuils))
+	assert sorted(ouvert[cid]["caract"]) == sorted(seuils)
 	assert all(c["caract"] == [] for i, c in ouvert.items() if i != cid)
-	assert DOCS[pid]["dialogue"]["noeuds"][cid]["choix"][0]["next"] == "accueil"
+	suite = DOCS[pid]["dialogue"]["noeuds"][cid]["choix"]
+	assert [(c["next"], c.get("action")) for c in suite] == [("accueil", None)]
+
+
+def test_une_ou_deux_repliques_par_stat_et_un_seul_palier_combine():
+	"""Dosage arbitré par l'Auteur (07/12) : Vol et Cha, une ou deux chacune ; un seul palier à deux stats."""
+	seules = [next(iter(r[3])) for r in G.REPLIQUES_CARACTERISTIQUES if len(r[3]) == 1]
+	assert all(1 <= seules.count(s) <= 2 for s in ("Vol", "Cha"))
+	assert len([r for r in G.REPLIQUES_CARACTERISTIQUES if len(r[3]) > 1]) == 1
 
 
 def test_les_repliques_d_intelligence_ne_se_doublent_pas_au_rejeu():
 	import copy
-	for pid in {r[0] for r in G.REPLIQUES_INTELLIGENCE}:
+	for pid in {r[0] for r in G.REPLIQUES_CARACTERISTIQUES}:
 		doc = copy.deepcopy(DOCS[pid])
-		assert G.ajouter_repliques_intelligence(copy.deepcopy(doc)) == doc
+		assert G.ajouter_repliques_caracteristiques(copy.deepcopy(doc)) == doc
 
 
 def test_lucifer_remet_le_givre_pendant_la_descente_seulement():
