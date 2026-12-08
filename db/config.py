@@ -96,10 +96,7 @@ _CACHEABLE_PREFIXES = ("item:", "espece:", "profil:", "recette:", "sort:",
 					   "enigme:",
 					   # `georef:anatolie`… : repères géographiques d'une carte (utils/superposition_monde),
 					   # écrits par /admin/cartes-monde (save_doc invalide), lus par cette page seule.
-					   "georef:",
-					   # `personnalite:prevot_de_lutecia`… : personnalités d'influence (utils/influence.py),
-					   # contenu jamais muté en jeu (les opinions vivent sur le personnage).
-					   "personnalite:")
+					   "georef:")
 # ⚠️ Les docs d'ÉTAT (lieu:, character:, user:, relation:…) n'en sont PAS : le cache de contenu
 # rend une copie de SURFACE, or leurs mutations sont IMBRIQUÉES (`stock_vente[i]["qty"]`,
 # `stock_matieres[cle]`) — `buy_item` ou `tick_atelier` empoisonneraient le mémo.

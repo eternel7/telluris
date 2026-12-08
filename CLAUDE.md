@@ -174,9 +174,9 @@ utils/
                          #   association, placement, réseau), état sur `character.enigmes` (résolue pour toujours), échec sans
                          #   perte, condition `enigme_resolue` (dialogue + accès), aucun indice système : commentaires des escortés
                          #   et compagnons ; ⚠️ `vue_client` SEUL filtre de la solution ; `valider_enigme` / `cycles_prerequis`
-  influence.py           # influence politique (pur) : six opinions CACHÉES sur `character.influence[personnalite:*]`, étape
+  influence.py           # influence politique (pur) : six opinions CACHÉES sur `character.influence[pnj:*]`, étape
                          #   et rival DÉRIVÉS, deux indices, rendement décroissant par offre, aucune usure ; offres écrites du doc
-                         #   `personnalite:*` tirées par passage ; réussite par `quetes.appliquer_recompenses` (donneur + perdant)
+                         #   bloc `influence` d'un `pnj:*` (la personnalité) tirées par passage ; réussite par `quetes.appliquer_recompenses` (donneur + perdant)
   transmission.py        # transmettre un objet (pur) : source et cible ∈ sol / sac d'un porteur / contenant porté ;
                          #   refus (charge, place, marée, même tas) ⇒ rien ne bouge ; réf du contenant visé figée avant retrait
   sacs_groupe.py         # sacs du groupe d'un panneau de rangement à deux colonnes (pur) : porteurs, contenants,

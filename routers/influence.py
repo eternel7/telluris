@@ -3,7 +3,7 @@
 # montre l'étape et un ou deux indices, propose les offres tirées à l'entrée, en confie une, et reçoit le
 # rapport des quêtes `kill` / `collect` / `visite`. Une course de `transport` se solde chez son destinataire
 # (chemin ordinaire du transport) ; l'abandon passe par `/api/quetes/abandonner` (Confiance −).
-# Ouvert par un choix de dialogue `"influence": "personnalite:…"` (hook comme `enigme`) ; RIEN n'est accordé
+# Personnalité = doc `pnj:*` à bloc `influence`. Ouvert par un choix de dialogue `"influence": "pnj:…"` (hook comme `enigme`) ; RIEN n'est accordé
 # par le choix : chaque requête revérifie le lieu et la présence de l'intermédiaire.
 
 from typing import Annotated
@@ -26,13 +26,14 @@ def _perso_et_personnalite(current_user: dict, pid) -> tuple:
 	character = get_selected_character(current_user)
 	if not character:
 		raise HTTPException(status_code=404, detail="Personnage introuvable")
-	perso = get_doc(pid) if influence.est_personnalite(pid) else None
-	if not perso or perso.get("type") != "personnalite":
+	perso = get_doc(pid) if influence.id_personnalite(pid) else None
+	if not influence.est_personnalite(perso):
 		raise HTTPException(status_code=404, detail="Personne ne reçoit à ce nom.")
-	if character.get("lieu") != perso.get("lieu"):
+	b = influence.bloc_perso(perso)
+	if character.get("lieu") != b.get("antichambre"):
 		raise HTTPException(status_code=403, detail="Son antichambre n'est pas ici.")
 	try:
-		_pnj_du_lieu(character, perso.get("intermediaire"))
+		_pnj_du_lieu(character, b.get("intermediaire"))
 	except HTTPException:
 		raise HTTPException(status_code=403, detail="Personne ne vous reçoit en ce moment.")
 	return character, perso
@@ -51,7 +52,8 @@ def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 	if cles is None:
 		tirage = (character.get("influence_offres") or {}).get(pid) or {}
 		cles = tirage.get("cles") or []
-	interm = get_doc(perso.get("intermediaire")) or {}
+	b = influence.bloc_perso(perso)
+	interm = get_doc(b.get("intermediaire")) or {}
 	fiche_actives, fiche_terminees = quetes.fiche_details(character)
 	ids = {q.get("id") for q in influence.quetes_de(character, pid)}
 	en_cours = []
@@ -63,7 +65,7 @@ def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 		d["rendable_ici"] = (q.get("objectif") or {}).get("type") in influence.RENDUES_ICI
 		en_cours.append(d)
 	return {
-		"personnalite": {"id": pid, "nom": perso.get("nom"), "siege": perso.get("siege")},
+		"personnalite": {"id": pid, "nom": perso.get("nom"), "siege": b.get("siege")},
 		"intermediaire": {"nom": interm.get("nom"), "portrait": interm.get("portrait")},
 		"etape": et,
 		"etape_libelle": influence.LIBELLES_ETAPE.get(et, et),
@@ -100,7 +102,7 @@ async def influence_accepter(current_user: Annotated[dict, Depends(get_current_u
 	bloc = influence.bloc_influence(perso, tpl)
 	reponse = {}
 	if tpl["objectif"]["type"] == "transport":
-		lieu_doc = get_doc(perso.get("lieu"))
+		lieu_doc = get_doc(influence.bloc_perso(perso).get("antichambre"))
 		offre = transport.generer_transport_authore(
 			influence.spec_transport(perso, tpl), lieu_doc, find_docs, get_doc) if lieu_doc else None
 		if not offre:
@@ -159,7 +161,8 @@ async def influence_rendre(current_user: Annotated[dict, Depends(get_current_use
 			"titre": q.get("titre", "—"),
 			"rang": rang_quete.rang_affiche(q, get_doc),
 			"recompenses": q.get("recompenses", {}),
-			"giver": q.get("giver"),   # lu par acces.quete_reussie_cite (la personnalité porte `lieu_parent`)
+			"giver": q.get("giver"),
+			"cite": (q.get("influence") or {}).get("cite"),   # lu par acces.quete_reussie_cite (un PNJ n'a pas de lieu)
 			"termine_at": quetes.now_epoch(),
 		})
 	elif not reponse.get("depose"):

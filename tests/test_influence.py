@@ -11,10 +11,10 @@ import pytest
 from fastapi import HTTPException
 
 from models import character_stats as cs
-from utils import acces, indicateurs, influence, lint_dialogues, pnj, quetes
+from utils import acces, indicateurs, influence, lint_dialogues, pnj, quetes, transport
 
-PID = "personnalite:prevot_test"
-RIVALE = "personnalite:hanse_test"
+PID = "pnj:prevot_test"
+RIVALE = "pnj:hanse_test"
 ANTICHAMBRE = "lieu:antichambre_test"
 INTERM = "pnj:huissier_test"
 
@@ -35,11 +35,12 @@ def _offre(cle, type_="kill", etape_min=None, impacts=None, perdant=None, **obj)
 	return tpl
 
 
-PERSO = {"_id": PID, "type": "personnalite", "nom": "Le prévôt", "siege": "La maison",
-		 "cite": "lieu:cite_test", "lieu_parent": "lieu:cite_test", "lieu": ANTICHAMBRE, "intermediaire": INTERM,
+# Une personnalité = un doc PNJ à bloc `influence` (Auteur, 08/12/2026).
+PERSO = {"_id": PID, "type": "pnj", "nom": "Le prévôt", "influence": {
+		 "siege": "La maison", "cite": "lieu:cite_test", "antichambre": ANTICHAMBRE, "intermediaire": INTERM,
 		 "offres": [_offre("loups"), _offre("herbes", "collect"), _offre("halles", "visite"),
 					_offre("discret", etape_min="connu", impacts={"dette": "++"},
-						   perdant={"personnalite": RIVALE, "impacts": {"interet": "-"}})]}
+						   perdant={"personnalite": RIVALE, "impacts": {"interet": "-"}})]}}
 
 
 def _perso_avec(**op):
@@ -106,7 +107,7 @@ def test_les_baisses_ne_decroissent_pas_et_tout_est_borne():
 
 
 def test_reussite_par_le_chokepoint_donneur_puis_perdant():
-	tpl = PERSO["offres"][3]
+	tpl = PERSO["influence"]["offres"][3]
 	q = {"id": "quete:x", "recompenses": {"xp": 0, "cuivre": 0},
 		 "influence": influence.bloc_influence(PERSO, tpl)}
 	c = {"xp": 0, "niveau": 1, "inventaire": []}
@@ -137,8 +138,12 @@ def test_les_offres_du_fixture_sont_jouables_et_les_fautes_detectees():
 	assert influence.fautes_offre(_offre("x", cible="lieu:pas_une_espece"))
 	assert influence.fautes_offre(_offre("x", impacts={"amour": "+"}))
 	assert influence.fautes_offre(_offre("x", perdant={"personnalite": "lieu:x", "impacts": {"interet": "-"}}))
-	soi = dict(PERSO, offres=[_offre("x", perdant={"personnalite": PID, "impacts": {"interet": "-"}})])
+	soi = dict(PERSO, influence=dict(PERSO["influence"],
+									 offres=[_offre("x", perdant={"personnalite": PID, "impacts": {"interet": "-"}})]))
 	assert any("elle-même" in f for f in influence.fautes_personnalite(soi))
+	assert influence.fautes_personnalite({"_id": PID, "type": "pnj", "nom": "x"}) == ["bloc `influence` absent"]
+	# Un PNJ ordinaire n'est pas une personnalité : ses quêtes gardent le chemin des lieux.
+	assert not influence.est_personnalite({"_id": "pnj:x", "type": "pnj"})
 
 
 def test_tirage_stable_par_passage_et_retire_au_suivant(monkeypatch):
@@ -162,28 +167,35 @@ def test_etape_requise_rival_et_quete_en_cours_filtrent():
 
 
 def test_vue_offre_ne_montre_ni_impacts_ni_perdant():
-	v = influence.vue_offre(PERSO["offres"][3])
+	v = influence.vue_offre(PERSO["influence"]["offres"][3])
 	assert "impacts" not in v and "perdant" not in v and v["sensible"] is True
 
 
 def test_quete_construite_au_format_du_moteur():
-	q = influence.construire_quete(PERSO, PERSO["offres"][2], uid="abc")
+	q = influence.construire_quete(PERSO, PERSO["influence"]["offres"][2], uid="abc")
 	assert q["_id"] == "quete:influence_prevot_test_halles_abc" and q["giver"] == PID
 	assert q["objectif"] == {"type": "visite", "cible": "lieu:halles_test", "quantite": 1}
 
 
 def test_marque_sur_l_antichambre_et_cite_comptee(monkeypatch):
 	monkeypatch.setattr(cs, "INDICATEURS_ACTIFS", True)
-	q = quetes.snapshot_quete(influence.construire_quete(PERSO, PERSO["offres"][0], uid="m"))
-	q["influence"] = influence.bloc_influence(PERSO, PERSO["offres"][0])
+	tpl = PERSO["influence"]["offres"][0]
+	q = quetes.snapshot_quete(influence.construire_quete(PERSO, tpl, uid="m"))
+	q["influence"] = influence.bloc_influence(PERSO, tpl)
 	q["progress"] = 2
 	c = {"quetes_actives": [q]}
 	assert quetes.objectif_atteint(c, q)
 	marques = indicateurs.marques_lieux(c)
 	assert marques.get(ANTICHAMBRE) == "?" and PID not in marques
-	c = {"quetes_terminees": [{"id": "quete:x", "giver": PID}]}
+	# Un PNJ n'a pas de lieu à remonter : la cité est figée au bloc et archivée (antichambre ET course).
+	assert q["influence"]["cite"] == "lieu:cite_test"
+	c = {"quetes_actives": [dict(q, objectif={"type": "transport"})]}
+	transport.archiver(c, c["quetes_actives"][0], False, 0)
+	assert c["quetes_terminees"][-1]["cite"] == "lieu:cite_test"
 	docs = {PID: PERSO}
 	assert acces._condition_quete_reussie_cite(c, {"cite": "lieu:cite_test"}, docs.get)
+	assert not acces._condition_quete_reussie_cite({"quetes_terminees": [{"id": "q", "giver": PID}]},
+												   {"cite": "lieu:cite_test"}, docs.get)
 
 
 # ── Hook de dialogue ─────────────────────────────────────────────────────────────
@@ -197,7 +209,7 @@ def _pnj_doc(influence_val):
 def test_hook_influence_lint_et_choix_non_ferme():
 	assert not [t for t in lint_dialogues.analyser_doc(_pnj_doc(PID)) if t["niveau"] == "erreur"
 				and "influence" in t["message"]]
-	assert [t for t in lint_dialogues.analyser_doc(_pnj_doc("lieu:x")) if "influence" in t["message"]]
+	assert [t for t in lint_dialogues.analyser_doc(_pnj_doc("personnalite:x")) if "influence" in t["message"]]
 	assert not pnj.choix_ferme({"next": "fin", "influence": PID})
 
 
@@ -271,7 +283,7 @@ def test_antichambre_accepter_puis_rendre_une_visite(monde):
 	rep = asyncio.run(ri.influence_rendre({"id": "u_1"}, {"personnalite": PID, "quete_id": q["id"]}))
 	assert rep["termine"]["titre"] == q["titre"]
 	assert influence.opinions(c, PID)["confiance"] == cs.INFLUENCE_MONTANT_1
-	assert c["quetes_terminees"][-1]["giver"] == PID
+	assert c["quetes_terminees"][-1]["giver"] == PID and c["quetes_terminees"][-1]["cite"] == "lieu:cite_test"
 	assert not [a for a in c["quetes_actives"] if a.get("giver") == PID]
 
 

@@ -43,7 +43,7 @@ def test_chaque_personnalite_est_jouable():
 
 
 def test_aucune_erreur_de_linter_ni_scene_coupee():
-	interms = {DOCS[p]["intermediaire"] for p in PIDS}
+	interms = {DOCS[p]["influence"]["intermediaire"] for p in PIDS}
 	for i in interms:
 		assert not [t for t in lint_dialogues.analyser_doc(DOCS[i]) if t["niveau"] == "erreur"], i
 	monde = dict(BASE, **dict(DOCS))
@@ -54,7 +54,7 @@ def test_l_intermediaire_ouvre_l_antichambre_de_sa_personnalite_des_l_accueil():
 	contexte = {"quetes_actives": set(), "quetes_reussies": set(), "enigmes_resolues": set(),
 				"passages": {}, "flags": {}, "rangs_guilde": {}}
 	for pid in PIDS:
-		doc = DOCS[DOCS[pid]["intermediaire"]]
+		doc = DOCS[DOCS[pid]["influence"]["intermediaire"]]
 		depart = doc["dialogue"]["noeud_depart"]
 		visibles = {c["id"] for c in pnj._choix_visibles(doc, depart, contexte)}
 		assert "antichambre" in visibles, pid
@@ -62,6 +62,17 @@ def test_l_intermediaire_ouvre_l_antichambre_de_sa_personnalite_des_l_accueil():
 		assert choix["influence"] == pid
 		# Le départ reste le dernier choix de l'accueil.
 		assert doc["dialogue"]["noeuds"][depart]["choix"][-1]["id"] != "antichambre"
+
+
+def test_une_seule_identite_par_personne():
+	# Maëlys et Aénor existent : seul leur bloc `influence` est ajouté ; les autres sont des PNJ neufs sans lieu.
+	for pid in (G.GUILDE, G.TEMPLIERS):
+		assert pid in BASE
+		assert {k: v for k, v in DOCS[pid].items() if k != "influence"} == G.sans_rev(BASE[pid])
+	assert not [i for i in dict(DOCS) if i.startswith("personnalite:")]
+	presents = {p.get("character") for L in BASE.values() if L.get("type") == "lieu" for p in L.get("pnj") or []}
+	for pid in set(PIDS) - set(BASE):
+		assert pid not in presents and "dialogue" not in DOCS[pid]
 
 
 def test_regeneration_idempotente():

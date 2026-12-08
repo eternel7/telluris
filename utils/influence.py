@@ -2,7 +2,9 @@
 # Interactions d'influence auprès des personnalités d'une cité (docs/conception_interactions_influence.md).
 # Logique PURE : aucune DB, mute sans sauver (l'endpoint persiste), hasard injecté (`rand_fn`).
 #
-# Une PERSONNALITÉ (doc `personnalite:<slug>`, contenu) porte sur chaque personnage six OPINIONS
+# Une PERSONNALITÉ = un doc `pnj:*` qui porte un bloc `influence` (siège, cité, antichambre, intermédiaire,
+# offres) — une seule identité par personne (Auteur, 08/12/2026) ; celle qu'on ne rencontre jamais (le Grand
+# Coësre) est un `pnj:*` présent dans aucun lieu. Elle porte sur chaque personnage six OPINIONS
 # indépendantes, cachées : confiance · respect · dépendance · crainte · dette · intérêt. Le joueur n'en
 # voit que l'ÉTAPE qui s'en déduit (inconnu → connu → interlocuteur → allié, ou rival) et un ou deux
 # INDICES (« On vous doit un service. »).
@@ -11,7 +13,7 @@
 # {cle_offre: n}}` — champ absent ⇒ tout à 0, aucune migration. Elles ne retombent JAMAIS sans contact
 # (aucun tick, décision de l'Auteur du 06/12/2026) : seuls les actes du joueur les font bouger.
 #
-# Offres : écrites sur le doc de la personnalité (`offres: [{cle, titre, description, etape_min, objectif,
+# Offres : écrites dans le bloc `influence` du PNJ (`offres: [{cle, titre, description, etape_min, objectif,
 # impacts, perdant?, recompenses?}]`), tirées À L'ENTRÉE dans l'antichambre (même sémantique que
 # `pnj_present` : un rechargement ne re-tire rien, ressortir et rentrer re-tire) et confiées par
 # l'intermédiaire. Chaque offre est une mécanique DÉJÀ en jeu : `kill`, `collect`, `visite` (quête
@@ -42,7 +44,7 @@ MECANIQUES = ("kill", "collect", "visite", "transport")
 # Mécaniques RENDUES à l'antichambre (la course de transport se solde chez son destinataire).
 RENDUES_ICI = ("kill", "collect", "visite")
 
-PREFIXE = "personnalite:"
+PREFIXE = "pnj:"
 
 # Indices (textes d'interface : clarté d'abord). Une opinion n'en donne un qu'à partir de
 # INFLUENCE_INDICE_SEUIL en valeur absolue ; les deux plus marquées seulement.
@@ -61,11 +63,20 @@ _INDICES = {
 
 # ── Lecture des opinions ─────────────────────────────────────────────────────────
 
-def est_personnalite(doc_or_id) -> bool:
-	"""Un doc (ou un id) de personnalité ? Sert de garde aux lecteurs de `giver` qui attendent un lieu."""
-	if isinstance(doc_or_id, dict):
-		return doc_or_id.get("type") == "personnalite" or str(doc_or_id.get("_id", "")).startswith(PREFIXE)
-	return isinstance(doc_or_id, str) and doc_or_id.startswith(PREFIXE)
+def est_personnalite(doc) -> bool:
+	"""Un doc PNJ qui porte un bloc `influence` ? Sert de garde aux lecteurs de `giver` qui attendent un lieu."""
+	return isinstance(doc, dict) and str(doc.get("_id", "")).startswith(PREFIXE) and isinstance(doc.get("influence"), dict)
+
+
+def id_personnalite(v) -> bool:
+	"""Forme d'un id de personnalité (`pnj:…`) — contrôle de forme seul, le bloc se vérifie sur le doc."""
+	return isinstance(v, str) and v.startswith(PREFIXE) and len(v) > len(PREFIXE)
+
+
+def bloc_perso(doc: dict) -> dict:
+	"""Le bloc `influence` d'une personnalité (vide sinon)."""
+	b = (doc or {}).get("influence")
+	return b if isinstance(b, dict) else {}
 
 
 def _bloc(character: dict, pid: str, creer: bool = False) -> dict:
@@ -200,7 +211,7 @@ def appliquer_reussite(character: dict, q: dict) -> dict | None:
 	donneur (réduits par la répétition), puis sur le perdant éventuel. None si la quête n'en est pas une.
 	→ {personnalite, etape_avant, etape, perdant?: {personnalite, etape}}."""
 	bloc = (q or {}).get("influence")
-	if not isinstance(bloc, dict) or not est_personnalite(bloc.get("personnalite")):
+	if not isinstance(bloc, dict) or not id_personnalite(bloc.get("personnalite")):
 		return None
 	pid, sorte = bloc["personnalite"], str(bloc.get("sorte") or "")
 	avant = etape_de(character, pid)
@@ -210,7 +221,7 @@ def appliquer_reussite(character: dict, q: dict) -> dict | None:
 		sortes[sorte] = repetitions(character, pid, sorte) + 1
 	out = {"personnalite": pid, "nom": bloc.get("nom"), "etape_avant": avant, "etape": etape_de(character, pid)}
 	perdant = bloc.get("perdant")
-	if isinstance(perdant, dict) and est_personnalite(perdant.get("personnalite")) \
+	if isinstance(perdant, dict) and id_personnalite(perdant.get("personnalite")) \
 			and perdant["personnalite"] != pid:
 		appliquer(character, perdant["personnalite"], perdant.get("impacts") or {})
 		out["perdant"] = {"personnalite": perdant["personnalite"],
@@ -245,7 +256,7 @@ def fautes_offre(tpl) -> list:
 	if not impacts_valides(tpl.get("impacts")):
 		fautes.append(f"{cle} : `impacts` illisibles")
 	perdant = tpl.get("perdant")
-	if perdant is not None and not (isinstance(perdant, dict) and est_personnalite(perdant.get("personnalite"))
+	if perdant is not None and not (isinstance(perdant, dict) and id_personnalite(perdant.get("personnalite"))
 									and impacts_valides(perdant.get("impacts"))):
 		fautes.append(f"{cle} : `perdant` illisible")
 	obj = tpl.get("objectif")
@@ -274,20 +285,25 @@ def fautes_offre(tpl) -> list:
 
 
 def fautes_personnalite(doc: dict) -> list:
-	"""Fautes d'un doc personnalité : identité, ancrage et chaque offre ; deux offres de même `cle` aussi."""
+	"""Fautes d'une personnalité (doc PNJ + bloc `influence`) : identité, ancrage et chaque offre ; deux offres
+	de même `cle` aussi."""
 	fautes = []
-	if not est_personnalite(doc) or doc.get("type") != "personnalite":
-		fautes.append("`_id` personnalite:… et `type: personnalite` exigés")
-	for champ, prefixe in (("lieu", "lieu:"), ("intermediaire", "pnj:"), ("cite", "lieu:"), ("lieu_parent", "lieu:")):
-		if not str(doc.get(champ, "")).startswith(prefixe):
-			fautes.append(f"`{champ}` doit commencer par {prefixe}")
-	if not doc.get("nom"):
-		fautes.append("`nom` manquant")
-	cles = [t.get("cle") for t in doc.get("offres") or [] if isinstance(t, dict)]
+	if not str((doc or {}).get("_id", "")).startswith(PREFIXE) or doc.get("type") != "pnj" or not doc.get("nom"):
+		return ["`_id` pnj:…, `type: pnj` et `nom` exigés"]
+	b = doc.get("influence")
+	if not isinstance(b, dict):
+		return ["bloc `influence` absent"]
+	for champ, prefixe in (("antichambre", "lieu:"), ("intermediaire", "pnj:"), ("cite", "lieu:")):
+		if not str(b.get(champ, "")).startswith(prefixe):
+			fautes.append(f"`influence.{champ}` doit commencer par {prefixe}")
+	if b.get("intermediaire") == doc.get("_id"):
+		fautes.append("l'intermédiaire ne peut être la personnalité elle-même")
+	offres = b.get("offres") or []
+	cles = [t.get("cle") for t in offres if isinstance(t, dict)]
 	fautes += [f"`cle` en double : {c}" for c in sorted({c for c in cles if cles.count(c) > 1})]
-	for tpl in doc.get("offres") or []:
+	for tpl in offres:
 		fautes += fautes_offre(tpl)
-	for tpl in doc.get("offres") or []:
+	for tpl in offres:
 		if isinstance(tpl, dict) and ((tpl.get("perdant") or {}).get("personnalite") == doc.get("_id")):
 			fautes.append(f"{tpl.get('cle')} : le perdant ne peut être la personnalité elle-même")
 	return fautes
@@ -306,7 +322,7 @@ def offres_eligibles(perso_doc: dict, character: dict) -> list:
 	"""Offres écrites jouables, ouvertes par l'étape, sans quête de la même offre en cours. Rival ⇒ aucune."""
 	pid = perso_doc.get("_id")
 	et = etape_de(character, pid)
-	return [tpl for tpl in perso_doc.get("offres") or []
+	return [tpl for tpl in bloc_perso(perso_doc).get("offres") or []
 			if not fautes_offre(tpl) and etape_atteinte(et, tpl.get("etape_min", "inconnu"))
 			and not quete_en_cours(character, pid, tpl["cle"])]
 
@@ -320,7 +336,7 @@ def passage_courant(character: dict, lieu_id: str) -> int:
 def offres_tirees(character: dict, perso_doc: dict, rand_fn=random.random) -> tuple:
 	"""Les clés d'offres tirées pour CE passage dans l'antichambre ; tire si le passage a changé.
 	Mute `character["influence_offres"]`. → (cles, a_sauver)."""
-	pid, lieu = perso_doc.get("_id"), perso_doc.get("lieu")
+	pid, lieu = perso_doc.get("_id"), bloc_perso(perso_doc).get("antichambre")
 	passage = passage_courant(character, lieu)
 	tous = character.get("influence_offres")
 	if not isinstance(tous, dict):
@@ -354,7 +370,8 @@ def retirer_tiree(character: dict, pid: str, cle: str) -> None:
 def bloc_influence(perso_doc: dict, tpl: dict) -> dict:
 	"""Bloc FIGÉ à l'acceptation sur la quête : ce que sa réussite fera bouger, chez qui."""
 	bloc = {"personnalite": perso_doc.get("_id"), "nom": perso_doc.get("nom"), "sorte": tpl["cle"],
-			"lieu": perso_doc.get("lieu"), "impacts": dict(tpl["impacts"])}
+			"lieu": bloc_perso(perso_doc).get("antichambre"), "cite": bloc_perso(perso_doc).get("cite"),
+			"impacts": dict(tpl["impacts"])}
 	if tpl.get("perdant"):
 		bloc["perdant"] = {"personnalite": tpl["perdant"]["personnalite"],
 						   "impacts": dict(tpl["perdant"]["impacts"])}

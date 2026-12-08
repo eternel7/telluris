@@ -1,5 +1,5 @@
 // templates/scripts/influence.js — antichambre d'une personnalité d'influence (/play).
-// Ouverte par un choix de dialogue `"influence": "personnalite:…"` (hook comme `enigme`) ; le SERVEUR
+// Ouverte par un choix de dialogue `"influence": "pnj:…"` (hook comme `enigme`) ; le SERVEUR
 // tranche tout (routers/influence.py) : présence de l'intermédiaire, étape, offres, rapport.
 // Le joueur voit l'ÉTAPE et un ou deux indices, jamais les six opinions.
 // Fonctions de rendu PURES (`influenceHtml`, `_infEsc`), verrouillées par dev/test_influence_client.js.

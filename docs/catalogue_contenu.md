@@ -129,7 +129,7 @@ Contenu : `dev/gen_intermediaires_lutecia.py` → **un seul** `jsons/intermediai
 Verrouillé par `tests/test_intermediaires_lutecia.py`.
 
 ### Personnalités d'influence de Lutècia — offres de l'antichambre
-Contenu : `dev/gen_influence_lutecia.py` → `jsons/influence_lutecia_a_importer.json` (delta seul : sept `personnalite:*` + les sept intermédiaires RELUS du dump, réplique `antichambre` ajoutée avant le départ de l'accueil ; idempotent). Moteur : telluris-quetes-pnj § Influence politique.
+Contenu : `dev/gen_influence_lutecia.py` → `jsons/influence_lutecia_a_importer.json` (delta seul : bloc `influence` sur `pnj:maelys` et `pnj:aenor_de_sully` relus, cinq `pnj:*` neufs présents dans aucun lieu, les sept intermédiaires RELUS du dump avec leur réplique `antichambre` avant le départ de l'accueil, et la porte de la Maison aux Piliers déplacée ; idempotent). Moteur : telluris-quetes-pnj § Influence politique.
 - Prévôt (Maison aux Piliers), Maëlys de Valombre (Grand Relais), Aénor de Sully (Notre-Dame), commandeur de Montmartre, Architecte en chef (Cour des Arches), Hanse de l'eau (négoce de la Grève), Grand Coësre (Cour des Miracles) : deux ou trois offres chacun, une à l'étape « connu » avec un `perdant`.
 - Refus du générateur : fautes d'offre, cible absente du dump, visite d'un lieu gardé (`acces`), destination de transport sans négociant, erreur de linter.
 

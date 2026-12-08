@@ -1,11 +1,15 @@
 # Influence de Lutècia — personnalités et antichambres (demande du 08/12/2026), delta seul.
 #
 # Moteur : utils/influence.py, routers/influence.py (docs/conception_interactions_influence.md). Ici :
-#   • sept docs `personnalite:*` NEUFS (le conseil de Lutècia + la pègre), chacun avec ses offres écrites
+#   • sept personnalités = un bloc `influence` sur leur doc `pnj:*` (Auteur, 08/12/2026 : une seule identité
+#     par personne) — Maëlys de Valombre et Aénor de Sully RELUES du dump, cinq `pnj:*` NEUFS présents dans
+#     aucun lieu (le prévôt, le commandeur, l'Architecte en chef, la Hanse, le Grand Coësre) ; offres écrites
 #     (mécaniques déjà en jeu : kill, collect, visite, transport) et leurs impacts sur les six opinions ;
 #   • les sept intermédiaires RELUS du dump (dev/gen_intermediaires_lutecia.py, Éléonore de Vaugirard,
 #     Florian Bouzereau) : une réplique ajoutée à l'accueil, juste avant le départ, qui ouvre l'antichambre
-#     (hook `influence`), et son nœud de réponse. Rien d'autre ne change dans leur doc.
+#     (hook `influence`), et son nœud de réponse. Rien d'autre ne change dans leur doc ;
+#   • la porte de la Maison aux Piliers déplacée sur la place de Grève (connexion de
+#     dev/gen_intermediaires_lutecia.py, ressortie si elle diffère du dump : un seul fichier, CLAUDE.md §18).
 #
 # Noms des personnalités : leur fonction quand le lore ne les nomme pas (le prévôt, le commandeur, l'Architecte
 # en chef) ; Maëlys de Valombre et Aénor de Sully existent ; le Grand Coësre n'est jamais nommé ni vu.
@@ -57,13 +61,13 @@ def transport(destination, cargaison, duree):
 	return {"type": "transport", "destination": destination, "cargaison": cargaison, "duree": duree}
 
 
-PREVOT = "personnalite:prevot_de_lutecia"
-GUILDE = "personnalite:maelys_de_valombre"
-TEMPLIERS = "personnalite:aenor_de_sully"
-PALADINS = "personnalite:commandeur_de_montmartre"
-ARCHITECTES = "personnalite:architecte_en_chef_de_la_cour_des_arches"
-MARCHANDS = "personnalite:hanse_de_l_eau"
-PEGRE = "personnalite:grand_coesre"
+PREVOT = "pnj:prevot_de_lutecia"
+GUILDE = "pnj:maelys"                  # existant
+TEMPLIERS = "pnj:aenor_de_sully"        # existant
+PALADINS = "pnj:commandeur_de_montmartre"
+ARCHITECTES = "pnj:architecte_en_chef_de_la_cour_des_arches"
+MARCHANDS = "pnj:hanse_de_l_eau"
+PEGRE = "pnj:grand_coesre"
 
 # (id, nom, siège, lieu de l'antichambre, intermédiaire, réplique du joueur, réponse de l'intermédiaire, offres)
 PERSONNALITES = [
@@ -180,9 +184,26 @@ PERSONNALITES = [
 ]
 
 
-def doc_personnalite(pid, nom, siege, lieu, interm, offres):
-	return {"_id": pid, "type": "personnalite", "nom": nom, "siege": siege, "cite": LUTECIA,
-			"lieu_parent": LUTECIA, "lieu": lieu, "intermediaire": interm, "offres": offres}
+def doc_personnalite(par_id, pid, nom, siege, lieu, interm, offres):
+	"""Le doc PNJ RELU (ou neuf, présent dans aucun lieu) + son bloc `influence` : seul champ écrit."""
+	existant = par_id.get(pid)
+	if existant and existant.get("type") != "pnj":
+		raise SystemExit(f"collision d'_id : {pid} existe déjà en base (type {existant.get('type')!r})")
+	doc = json.loads(json.dumps(sans_rev(existant))) if existant else {"_id": pid, "type": "pnj", "nom": nom}
+	doc["influence"] = {"siege": siege, "cite": LUTECIA, "antichambre": lieu, "intermediaire": interm,
+						"offres": offres}
+	return doc
+
+
+def porte_maison_aux_piliers(par_id):
+	"""La connexion déplacée de dev/gen_intermediaires_lutecia.py, si elle diffère du dump."""
+	import importlib.util
+	chemin = os.path.join(RACINE, "dev", "gen_intermediaires_lutecia.py")
+	spec = importlib.util.spec_from_file_location("gen_intermediaires_lutecia", chemin)
+	gi = importlib.util.module_from_spec(spec)
+	spec.loader.exec_module(gi)
+	lien = gi._lien("link:maison_aux_piliers_to_lutecia", gi.MAISON, gi.POS_MAISON, "hotel_de_ville")
+	return [] if sans_rev(par_id.get(lien["_id"]) or {}) == lien else [lien]
 
 
 def sans_rev(doc):
@@ -219,12 +240,13 @@ def verifier(par_id, docs_personnalites):
 	fautes = []
 	for doc in docs_personnalites:
 		fautes += [f"{doc['_id']} : {f}" for f in influence.fautes_personnalite(doc)]
-		lieu = par_id.get(doc["lieu"])
+		b = doc["influence"]
+		lieu = par_id.get(b["antichambre"])
 		if not lieu:
-			fautes.append(f"{doc['_id']} : lieu {doc['lieu']} absent du dump")
-		elif doc["intermediaire"] not in [p.get("character") for p in lieu.get("pnj") or []]:
-			fautes.append(f"{doc['_id']} : {doc['intermediaire']} n'est pas posté à {doc['lieu']}")
-		for tpl in doc["offres"]:
+			fautes.append(f"{doc['_id']} : lieu {b['antichambre']} absent du dump")
+		elif b["intermediaire"] not in [p.get("character") for p in lieu.get("pnj") or []]:
+			fautes.append(f"{doc['_id']} : {b['intermediaire']} n'est pas posté à {b['antichambre']}")
+		for tpl in b["offres"]:
 			obj = tpl["objectif"]
 			ids = [obj.get("cible"), obj.get("destination")] + [c["item"] for c in obj.get("cargaison") or []]
 			for i in filter(None, ids):
@@ -243,9 +265,7 @@ def generer(par_id):
 	personnalites, sortie = [], []
 	for pid, nom, siege, lieu, interm, replique, reponse, offres in PERSONNALITES:
 		existant = par_id.get(pid)
-		if existant and existant.get("type") != "personnalite":
-			raise SystemExit(f"collision d'_id : {pid} existe déjà en base (type {existant.get('type')!r})")
-		doc = doc_personnalite(pid, nom, siege, lieu, interm, offres)
+		doc = doc_personnalite(par_id, pid, nom, siege, lieu, interm, offres)
 		personnalites.append(doc)
 		if not existant or sans_rev(existant) != doc:
 			sortie.append(doc)
@@ -258,9 +278,11 @@ def generer(par_id):
 	pnjs = [d for d in sortie if d.get("type") == "pnj"]
 	analyse = lint_dialogues.analyser({"docs": pnjs}) if pnjs else {}
 	fautes += [f"linter : {t}" for t in analyse.get("trouvailles", []) if t.get("niveau") == "erreur"]
+	ids = [d["_id"] for d in sortie]
+	fautes += [f"doc écrit deux fois : {i}" for i in sorted({i for i in ids if ids.count(i) > 1})]
 	if fautes:
 		raise SystemExit("Refusé :\n  " + "\n  ".join(map(str, fautes)))
-	return sortie
+	return sortie + porte_maison_aux_piliers(par_id)
 
 
 def main():

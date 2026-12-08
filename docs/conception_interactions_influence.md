@@ -212,7 +212,7 @@ Raccords techniques (à construire) :
 - **Qui rend le premier** : le rendu écrit `issue` sur le doc `dispute:*` ; CouchDB arbitre par `_rev` (le second reçoit un 409 relu ⇒ « devancé »). Rattrapage **paresseux** : l'affaire tombée est constatée au passage du perdant (`/play`, antichambre), jamais par un tick.
 - **Rival PNJ** : `rival_pnj_at = accepte_at + 24 h`, puis échéance fixe ; vérifié au passage, comme une expiration de course.
 - **Accords** : proposés et acceptés à une table de taverne (`utils/auberge`), écrits sur le doc `dispute:*` ; une promesse de faveur va au carnet des deux joueurs.
-- **Offre écrite** : `dispute: {rivale: personnalite:…, cle_rivale}` sur une offre du doc `personnalite:*` ; les deux offres partagent l'objectif.
+- **Offre écrite** : `dispute: {rivale: pnj:…, cle_rivale}` sur une offre du bloc `influence` ; les deux offres partagent l'objectif.
 
 ### Reste ouvert
 

@@ -30,7 +30,7 @@ const PIEGE = '<img src=x onerror=alert(1)>';
 
 function payload(extra) {
 	return Object.assign({
-		personnalite: { id: 'personnalite:prevot_de_lutecia', nom: 'Le prévôt de Lutècia' },
+		personnalite: { id: 'pnj:prevot_de_lutecia', nom: 'Le prévôt de Lutècia' },
 		intermediaire: { nom: 'Étienne Boileau' },
 		etape: 'connu', etape_libelle: 'Connu',
 		indices: ['On vous doit un service.'],
