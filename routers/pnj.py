@@ -1358,6 +1358,10 @@ async def pnj_dialogue_choix(
 	# accordé ici : `routers/enigmes` revérifie lieu, prérequis et conditions à l'ouverture.
 	if isinstance(choix.get("enigme"), str) and choix["enigme"].startswith("enigme:"):
 		reponse["enigme"] = choix["enigme"]
+	# Hook d'INFLUENCE : `"influence": "personnalite:xxx"` → le client ouvre l'antichambre. Rien n'est
+	# accordé ici : `routers/influence` revérifie lieu et présence de l'intermédiaire à chaque requête.
+	if isinstance(choix.get("influence"), str) and choix["influence"].startswith("personnalite:"):
+		reponse["influence"] = choix["influence"]
 	# Effets de bord du nœud qu'on s'apprête à rendre : sa récompense de relation, la levée
 	# qu'il déclare, et son délai de réouverture. Le moteur ne connaît aucune « fin » (cf.
 	# utils/pnj) : tout cela s'arme au RENDU du nœud qui le porte.

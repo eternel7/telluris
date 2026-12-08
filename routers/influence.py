@@ -1,0 +1,186 @@
+# routers/influence.py
+# Antichambre d'une personnalité d'influence (utils/influence.py) : l'intermédiaire, présent dans son lieu,
+# montre l'étape et un ou deux indices, propose les offres tirées à l'entrée, en confie une, et reçoit le
+# rapport des quêtes `kill` / `collect` / `visite`. Une course de `transport` se solde chez son destinataire
+# (chemin ordinaire du transport) ; l'abandon passe par `/api/quetes/abandonner` (Confiance −).
+# Ouvert par un choix de dialogue `"influence": "personnalite:…"` (hook comme `enigme`) ; RIEN n'est accordé
+# par le choix : chaque requête revérifie le lieu et la présence de l'intermédiaire.
+
+from typing import Annotated
+
+from fastapi import APIRouter, Body, Depends, HTTPException
+
+from db.config import find_docs, get_doc, save_doc
+from routers.pnj import _inventory_payload, _pnj_du_lieu
+from utils import contenants, focalisation, indicateurs, influence, quetes, rang_quete, recrutement, transport
+from utils.auth import get_current_user
+from utils.characters import carried_weight, charge_max_of, cuivre_to_purse, get_selected_character, money_to_cuivre
+from utils import fiche as fiche_util
+
+influence_router = APIRouter()
+
+
+def _perso_et_personnalite(current_user: dict, pid) -> tuple:
+	"""(personnage, doc personnalité) — 404 sans personnage ou personnalité, 403 hors de l'antichambre
+	ou en l'absence de l'intermédiaire (présence repassée comme pour tout dialogue)."""
+	character = get_selected_character(current_user)
+	if not character:
+		raise HTTPException(status_code=404, detail="Personnage introuvable")
+	perso = get_doc(pid) if influence.est_personnalite(pid) else None
+	if not perso or perso.get("type") != "personnalite":
+		raise HTTPException(status_code=404, detail="Personne ne reçoit à ce nom.")
+	if character.get("lieu") != perso.get("lieu"):
+		raise HTTPException(status_code=403, detail="Son antichambre n'est pas ici.")
+	try:
+		_pnj_du_lieu(character, perso.get("intermediaire"))
+	except HTTPException:
+		raise HTTPException(status_code=403, detail="Personne ne vous reçoit en ce moment.")
+	return character, perso
+
+
+def _nom_cible(cible_id: str) -> str:
+	doc = get_doc(cible_id) if cible_id else None
+	return (doc or {}).get("label") or (doc or {}).get("nom") or str(cible_id).split(":", 1)[-1].replace("_", " ")
+
+
+def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
+	"""Vue de l'antichambre + resync de la fiche (Conventions §10)."""
+	pid = perso["_id"]
+	op = influence.opinions(character, pid)
+	et = influence.etape(op)
+	if cles is None:
+		tirage = (character.get("influence_offres") or {}).get(pid) or {}
+		cles = tirage.get("cles") or []
+	interm = get_doc(perso.get("intermediaire")) or {}
+	fiche_actives, fiche_terminees = quetes.fiche_details(character)
+	ids = {q.get("id") for q in influence.quetes_de(character, pid)}
+	en_cours = []
+	for d in fiche_actives:
+		if d.get("id") not in ids:
+			continue
+		q = quetes.quete_active(character, d["id"]) or {}
+		d = dict(d)
+		d["rendable_ici"] = (q.get("objectif") or {}).get("type") in influence.RENDUES_ICI
+		en_cours.append(d)
+	return {
+		"personnalite": {"id": pid, "nom": perso.get("nom"), "siege": perso.get("siege")},
+		"intermediaire": {"nom": interm.get("nom"), "portrait": interm.get("portrait")},
+		"etape": et,
+		"etape_libelle": influence.LIBELLES_ETAPE.get(et, et),
+		"indices": influence.indices(op),
+		"fermee": et == influence.RIVAL,
+		"offres": [influence.vue_offre(t, _nom_cible) for t in influence.offres_proposees(character, perso, cles)],
+		"en_cours": en_cours,
+		"fiche_actives": fiche_actives,
+		"fiche_terminees": fiche_terminees,
+		"purse": cuivre_to_purse(money_to_cuivre(character)),
+		"focalisation": focalisation.payload_client(character, get_doc),
+		"lieux_marques": indicateurs.marques_lieux(character),
+		"fiche": fiche_util.fiche_resync(character, get_doc, find_docs),
+	}
+
+
+@influence_router.get("/influence")
+async def influence_antichambre(current_user: Annotated[dict, Depends(get_current_user)], personnalite: str = ""):
+	character, perso = _perso_et_personnalite(current_user, personnalite)
+	cles, tire = influence.offres_tirees(character, perso)
+	if tire and save_doc(character) is None:
+		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+	return _payload(character, perso, cles)
+
+
+@influence_router.post("/influence/accepter")
+async def influence_accepter(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
+	character, perso = _perso_et_personnalite(current_user, body.get("personnalite"))
+	pid, cle = perso["_id"], body.get("cle")
+	cles, _ = influence.offres_tirees(character, perso)
+	tpl = next((t for t in influence.offres_proposees(character, perso, cles) if t["cle"] == cle), None)
+	if not tpl:
+		raise HTTPException(status_code=404, detail="Cette affaire n'est plus proposée.")
+	bloc = influence.bloc_influence(perso, tpl)
+	reponse = {}
+	if tpl["objectif"]["type"] == "transport":
+		lieu_doc = get_doc(perso.get("lieu"))
+		offre = transport.generer_transport_authore(
+			influence.spec_transport(perso, tpl), lieu_doc, find_docs, get_doc) if lieu_doc else None
+		if not offre:
+			raise HTTPException(status_code=422, detail="La cargaison n'est pas prête.")
+		poids = transport.poids_cargaison(offre.get("cargaison") or [])
+		if carried_weight(character) + poids > charge_max_of(character):
+			raise HTTPException(status_code=409, detail="Vous êtes trop chargé pour prendre ce pli.")
+		offre["giver"] = pid
+		# `accepter_transport` vide l'offre de course du lieu : celle d'un tenancier voisin n'a rien à y voir.
+		offre_du_lieu = character.get("transport_offert")
+		snapshot = transport.accepter_transport(character, offre)
+		character["transport_offert"] = offre_du_lieu
+		reponse["inventaire_payload"] = _inventory_payload(character)
+	else:
+		snapshot = quetes.snapshot_quete(influence.construire_quete(perso, tpl))
+		character.setdefault("quetes_actives", []).append(snapshot)
+	snapshot["influence"] = bloc
+	influence.retirer_tiree(character, pid, cle)
+	if save_doc(character) is None:
+		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+	reponse.update(_payload(character, perso))
+	reponse["accepte"] = {"titre": snapshot.get("titre")}
+	return reponse
+
+
+@influence_router.post("/influence/rendre")
+async def influence_rendre(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
+	"""Rapport d'une quête `kill` / `collect` / `visite` : une collecte dépose d'abord ce que porte le
+	groupe (remise partielle permise) ; objectif atteint ⇒ récompenses, opinions, archivage."""
+	character, perso = _perso_et_personnalite(current_user, body.get("personnalite"))
+	q = quetes.quete_active(character, body.get("quete_id"))
+	if not q or q.get("giver") != perso["_id"]:
+		raise HTTPException(status_code=404, detail="Aucune affaire de ce nom en cours ici.")
+	if (q.get("objectif") or {}).get("type") not in influence.RENDUES_ICI:
+		raise HTTPException(status_code=422, detail="Cette affaire se règle ailleurs.")
+	reponse = {}
+	touches = []
+	if q["objectif"]["type"] == "collect" and not quetes.objectif_atteint(character, q):
+		sacs = contenants.avec_contenants(
+			[character] + recrutement.porteurs_effectifs(character, get_doc), get_doc, quetes.now_epoch())
+		n, touches = quetes.deposer_collect(character, q, sacs[1:])
+		contenants.reporter(sacs)
+		touches = contenants.porteurs_reels(touches, exclure=character)
+		reponse["depose"] = n
+		reponse["inventaire_payload"] = _inventory_payload(character)
+	recap = None
+	groupe = []
+	if quetes.objectif_atteint(character, q):
+		# Mêmes dicts pour la récompense et la sauvegarde (un seul dict par doc, cf. routers/quetes).
+		groupe = recrutement.groupe_effectif(character, get_doc)
+		recap = quetes.appliquer_recompenses(character, q, compagnons=groupe)
+		focalisation.effacer_si_quete(character, q.get("id"))
+		character["quetes_actives"] = [a for a in character.get("quetes_actives", []) if a.get("id") != q.get("id")]
+		character.setdefault("quetes_terminees", []).append({
+			"id": q.get("id"),
+			"titre": q.get("titre", "—"),
+			"rang": rang_quete.rang_affiche(q, get_doc),
+			"recompenses": q.get("recompenses", {}),
+			"giver": q.get("giver"),   # lu par acces.quete_reussie_cite (la personnalité porte `lieu_parent`)
+			"termine_at": quetes.now_epoch(),
+		})
+	elif not reponse.get("depose"):
+		raise HTTPException(status_code=422, detail="L'affaire n'est pas encore réglée.")
+	focalisation.effacer_si_objectif_atteint(character)
+	if save_doc(character) is None:
+		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+	# Annexes APRÈS le save autoritatif : sacs des porteurs vidés, XP de la compagnie.
+	for p in touches:
+		save_doc(p)
+	for av in groupe:
+		save_doc(av)
+	reponse.update(_payload(character, perso))
+	if recap:
+		inf = recap.get("influence") or {}
+		reponse["termine"] = {
+			"titre": q.get("titre", "—"),
+			"xp": recap["xp"].get("xp_gain", 0),
+			"niveau_up": recap["xp"].get("niveau_up", False),
+			"recompenses": q.get("recompenses", {}),
+			"etape_avant": influence.LIBELLES_ETAPE.get(inf.get("etape_avant"), inf.get("etape_avant")),
+			"etape": influence.LIBELLES_ETAPE.get(inf.get("etape"), inf.get("etape")),
+		}
+	return reponse

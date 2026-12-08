@@ -961,7 +961,11 @@ def appliquer_recompenses(character: dict, q: dict, compagnons: list | None = No
 	if rec.get("rang_guilde"):
 		from utils.chasse import inscrire
 		rang = inscrire(character, rec["rang_guilde"], get_doc_fn or get_doc)
-	return {"xp": xp_info, "purse": purse, "compagnie": compagnie, "rang": rang}
+	# Quête d'INFLUENCE (bloc `influence` figé à l'acceptation) : ses opinions bougent ICI, quel que
+	# soit le chemin du turn-in (antichambre, livraison chez le destinataire d'une course). Pur, sans DB.
+	from utils.influence import appliquer_reussite
+	influence = appliquer_reussite(character, q)
+	return {"xp": xp_info, "purse": purse, "compagnie": compagnie, "rang": rang, "influence": influence}
 
 
 # ── Renoncement : la maison du donneur encaisse d'un bloc ────────────────────────
@@ -1008,7 +1012,15 @@ def sanctionner_renoncement(character: dict, giver_doc: dict, get_doc_fn, save_d
 	QUETE_TRANSPORT_RELATION_DELTA de réputation chez le donneur ET chez tous les lieux de sa
 	maison : lâcher la mission du comptoir fâche aussi la réception. Les docs `relation` sont
 	ANNEXES (hors character) → persistés ici, un par DOC relation. Renvoie
-	{lieu_id: nouvelle_valeur}."""
+	{lieu_id: nouvelle_valeur}.
+
+	Donneur PERSONNALITÉ (quête d'influence) : aucune maison, aucun doc relation — la parole non tenue
+	coûte de la Confiance chez elle (`influence.renoncer`, mute le personnage, que l'appelant sauve).
+	Renvoie alors {} : aucune cote de lieu n'a bougé."""
+	from utils import influence
+	if influence.est_personnalite(giver_doc):
+		influence.renoncer(character, giver_doc.get("_id"))
+		return {}
 	delta = -int(character_stats.QUETE_TRANSPORT_RELATION_DELTA)
 	valeurs = {}
 	# ⚠️ Dédup par DOC RELATION et non par id de lieu : deux lieux d'une maison peuvent
@@ -1073,6 +1085,11 @@ def recompenser_donneur(character: dict, giver_doc: dict, get_doc_fn, save_doc_f
 	progéniture remercie la guilde ET le magasin) passe par `recompenser_lieux`, dont ceci
 	n'est que le cas à un lieu. Renvoie la nouvelle valeur, `None` sans donneur."""
 	if not giver_doc:
+		return None
+	# Une PERSONNALITÉ n'a pas de cote de lieu : sa réussite a déjà fait bouger ses opinions
+	# (`appliquer_recompenses`). Import paresseux, comme partout dans ce module.
+	from utils.influence import est_personnalite
+	if est_personnalite(giver_doc):
 		return None
 	valeurs = recompenser_lieux(character, [giver_doc], get_doc_fn, save_doc_fn)
 	return valeurs.get(giver_doc.get("_id"))

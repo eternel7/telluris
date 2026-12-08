@@ -128,6 +128,13 @@ Contenu : `dev/gen_intermediaires_lutecia.py` → **un seul** `jsons/intermediai
 
 Verrouillé par `tests/test_intermediaires_lutecia.py`.
 
+### Personnalités d'influence de Lutècia — offres de l'antichambre
+Contenu : `dev/gen_influence_lutecia.py` → `jsons/influence_lutecia_a_importer.json` (delta seul : sept `personnalite:*` + les sept intermédiaires RELUS du dump, réplique `antichambre` ajoutée avant le départ de l'accueil ; idempotent). Moteur : telluris-quetes-pnj § Influence politique.
+- Prévôt (Maison aux Piliers), Maëlys de Valombre (Grand Relais), Aénor de Sully (Notre-Dame), commandeur de Montmartre, Architecte en chef (Cour des Arches), Hanse de l'eau (négoce de la Grève), Grand Coësre (Cour des Miracles) : deux ou trois offres chacun, une à l'étape « connu » avec un `perdant`.
+- Refus du générateur : fautes d'offre, cible absente du dump, visite d'un lieu gardé (`acces`), destination de transport sans négociant, erreur de linter.
+
+Verrouillé par `tests/test_influence_lutecia.py`.
+
 ### Escortes de progéniture
 - Contenu : `dev/retires/gen_escorte_marchands.py`, `dev/gen_progeniture.py`, `dev/retires/gen_escorte_guilde.py`, `jsons/escorte_aline_varnepierre_a_importer.json`. ⚠️ Aline Varnepierre est dans les DEUX canaux et partage le même id — renommer le lieu ou corriger son prénom ferait diverger les ids **en silence** : `gen_progeniture.py` et cet import se retouchent ensemble.
 

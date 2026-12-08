@@ -1,6 +1,6 @@
 # Interactions d'influence — missions automatiques auprès des personnalités d'une cité
 
-**Statut** : conception arbitrée le 06/12/2026 (§ 8), test à Lutècia.
+**Statut** : conception arbitrée le 06/12/2026 (§ 8), test à Lutècia. Moteur en jeu le 08/12/2026 (offres kill / collect / visite / transport, antichambre, opinions) : telluris-quetes-pnj § Influence politique ; restent le choix au rendu (§ 4), l'horloge politique et les faveurs (§ 5).
 **Canon** : `docs/lore/systemes/20261201_influence_politique.md` (six opinions, étapes, sept milieux, horloge politique, aucune guerre, aucun coup de force, le joueur ne dirige jamais une cité décrite).
 
 ## 1. Principe
@@ -194,4 +194,4 @@ Dialogues : chaque intermédiaire a son intérêt et un secret ; le **conflit de
 ### Reste ouvert
 
 - ?{La place des deux lieux neufs dans la grille de Lutècia : la Maison aux Piliers près de la Seine, la Cour des Miracles au nord des Halles.}?
-- ?{La table des montants (`+`, `++`, `+++`) et les seuils d'étape.}?
+- ?{La table des montants et des seuils, proposée en variables de monde : `+` 1, `++` 3, `+++` 6 ; décroissance 0,5 par réussite de la même offre ; borne ±30 ; connu 4, interlocuteur 12, allié 25 ; rival à −5 ; indice dès 3 ; trois offres par passage.}?

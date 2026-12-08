@@ -708,6 +708,28 @@ SECOURS_FENETRE_H: int = 24
 SECOURS_NB_MIN: int = 2
 SECOURS_NB_MAX: int = 3
 
+# ── Influence politique (utils/influence.py, docs/conception_interactions_influence.md) ──────────
+# Six opinions cachées par personnalité et par personnage ; le joueur voit l'ÉTAPE qui s'en déduit.
+# MONTANT_1/2/3 : valeur de `+` / `++` / `+++` (et de leurs négatifs) dans les impacts d'une offre.
+# DECROISSANCE : la n-ième réussite de la même offre ne rapporte que DECROISSANCE ** n de ses hausses
+#   (l'Intérêt, lui, ne monte qu'à la première) ; les baisses tombent entières.
+# BORNE : chaque opinion reste dans [-BORNE, +BORNE].
+# SEUIL_* : rapport (somme des opinions hors crainte) qui ouvre chaque étape ; RIVAL = rapport, confiance
+#   ou intérêt au plus à ce seuil (une trahison suffit).
+# INDICE_SEUIL : valeur absolue à partir de laquelle une opinion donne un indice visible (deux au plus).
+# OFFRES_MAX : offres tirées à chaque entrée dans l'antichambre.
+INFLUENCE_MONTANT_1: float = 1
+INFLUENCE_MONTANT_2: float = 3
+INFLUENCE_MONTANT_3: float = 6
+INFLUENCE_DECROISSANCE: float = 0.5
+INFLUENCE_BORNE: float = 30
+INFLUENCE_SEUIL_CONNU: float = 4
+INFLUENCE_SEUIL_INTERLOCUTEUR: float = 12
+INFLUENCE_SEUIL_ALLIE: float = 25
+INFLUENCE_SEUIL_RIVAL: float = -5
+INFLUENCE_INDICE_SEUIL: float = 3
+INFLUENCE_OFFRES_MAX: int = 3
+
 # ── Tavernes (tables, tableau d'information, nuit) ───────────────────────────────
 # Une auberge (`categorie: "auberge"` ou tag `taverne`) offre trois choses : des TABLES
 # où les joueurs se parlent, un TABLEAU d'information où l'on épingle une annonce, et la
@@ -1304,6 +1326,17 @@ def current_world_variables() -> dict:
 		"SECOURS_FENETRE_H": SECOURS_FENETRE_H,
 		"SECOURS_NB_MIN": SECOURS_NB_MIN,
 		"SECOURS_NB_MAX": SECOURS_NB_MAX,
+		"INFLUENCE_MONTANT_1": INFLUENCE_MONTANT_1,
+		"INFLUENCE_MONTANT_2": INFLUENCE_MONTANT_2,
+		"INFLUENCE_MONTANT_3": INFLUENCE_MONTANT_3,
+		"INFLUENCE_DECROISSANCE": INFLUENCE_DECROISSANCE,
+		"INFLUENCE_BORNE": INFLUENCE_BORNE,
+		"INFLUENCE_SEUIL_CONNU": INFLUENCE_SEUIL_CONNU,
+		"INFLUENCE_SEUIL_INTERLOCUTEUR": INFLUENCE_SEUIL_INTERLOCUTEUR,
+		"INFLUENCE_SEUIL_ALLIE": INFLUENCE_SEUIL_ALLIE,
+		"INFLUENCE_SEUIL_RIVAL": INFLUENCE_SEUIL_RIVAL,
+		"INFLUENCE_INDICE_SEUIL": INFLUENCE_INDICE_SEUIL,
+		"INFLUENCE_OFFRES_MAX": INFLUENCE_OFFRES_MAX,
 		"AUBERGE_NUIT_COUT_CUIVRE": AUBERGE_NUIT_COUT_CUIVRE,
 		"TRAVERSEE_PAS_MS": TRAVERSEE_PAS_MS,
 		"TRAVERSEE_NAVIGATION_TAG": TRAVERSEE_NAVIGATION_TAG,
@@ -1434,6 +1467,8 @@ def load_world_variables() -> dict:
 	global ESCORTE_GUILDE_PROBA, ESCORTE_PROGENITURE_XP
 	global SECOURS_PROBA, SECOURS_XP, SECOURS_DELAI_H, SECOURS_PV_DEPART
 	global SECOURS_FENETRE_H, SECOURS_NB_MIN, SECOURS_NB_MAX
+	global INFLUENCE_MONTANT_1, INFLUENCE_MONTANT_2, INFLUENCE_MONTANT_3, INFLUENCE_DECROISSANCE, INFLUENCE_BORNE, INFLUENCE_SEUIL_CONNU
+	global INFLUENCE_SEUIL_INTERLOCUTEUR, INFLUENCE_SEUIL_ALLIE, INFLUENCE_SEUIL_RIVAL, INFLUENCE_INDICE_SEUIL, INFLUENCE_OFFRES_MAX
 	global AUBERGE_NUIT_COUT_CUIVRE, AUBERGE_NUIT_PASSES_ATELIER, TRAVERSEE_PAS_MS, CLIC_PORTEE_MAX
 	global TRAVERSEE_NAVIGATION_TAG, TRAVERSEE_NAVIGATION_FACTEUR
 	global PORTAIL_FENETRE_MINUTES, PORTAIL_SEUILS_OUVERTS
@@ -1748,6 +1783,17 @@ def load_world_variables() -> dict:
 	SECOURS_FENETRE_H = max(1, int(v.get("SECOURS_FENETRE_H", SECOURS_FENETRE_H)))
 	SECOURS_NB_MIN = max(1, int(v.get("SECOURS_NB_MIN", SECOURS_NB_MIN)))
 	SECOURS_NB_MAX = max(SECOURS_NB_MIN, int(v.get("SECOURS_NB_MAX", SECOURS_NB_MAX)))
+	INFLUENCE_MONTANT_1 = float(v.get("INFLUENCE_MONTANT_1", INFLUENCE_MONTANT_1))
+	INFLUENCE_MONTANT_2 = float(v.get("INFLUENCE_MONTANT_2", INFLUENCE_MONTANT_2))
+	INFLUENCE_MONTANT_3 = float(v.get("INFLUENCE_MONTANT_3", INFLUENCE_MONTANT_3))
+	INFLUENCE_DECROISSANCE = min(1.0, max(0.0, float(v.get("INFLUENCE_DECROISSANCE", INFLUENCE_DECROISSANCE))))
+	INFLUENCE_BORNE = max(1.0, float(v.get("INFLUENCE_BORNE", INFLUENCE_BORNE)))
+	INFLUENCE_SEUIL_CONNU = float(v.get("INFLUENCE_SEUIL_CONNU", INFLUENCE_SEUIL_CONNU))
+	INFLUENCE_SEUIL_INTERLOCUTEUR = float(v.get("INFLUENCE_SEUIL_INTERLOCUTEUR", INFLUENCE_SEUIL_INTERLOCUTEUR))
+	INFLUENCE_SEUIL_ALLIE = float(v.get("INFLUENCE_SEUIL_ALLIE", INFLUENCE_SEUIL_ALLIE))
+	INFLUENCE_SEUIL_RIVAL = float(v.get("INFLUENCE_SEUIL_RIVAL", INFLUENCE_SEUIL_RIVAL))
+	INFLUENCE_INDICE_SEUIL = float(v.get("INFLUENCE_INDICE_SEUIL", INFLUENCE_INDICE_SEUIL))
+	INFLUENCE_OFFRES_MAX = max(0, int(v.get("INFLUENCE_OFFRES_MAX", INFLUENCE_OFFRES_MAX)))
 	AUBERGE_NUIT_COUT_CUIVRE = max(0, int(v.get("AUBERGE_NUIT_COUT_CUIVRE", AUBERGE_NUIT_COUT_CUIVRE)))
 	# Plancher à 150 ms : en dessous, l'animation de caméra (`--map-anim`) n'a plus le temps
 	# de montrer la case avant la suivante.

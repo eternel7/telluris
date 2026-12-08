@@ -68,6 +68,9 @@ def marques_lieux(character: dict) -> dict:
 		obj = q.get("objectif") or {}
 		type_ = obj.get("type")
 		giver = q.get("giver")
+		# Quête d'INFLUENCE : son donneur est une personnalité, pas un lieu — elle se rend dans
+		# l'antichambre de son intermédiaire (figée au bloc `influence`).
+		giver = ((q.get("influence") or {}).get("lieu")) or giver
 		if type_ == "transport":
 			# Les deux étapes sont exclusives par construction : `transport_a_livrer` exclut
 			# les courses déjà livrées, `retour_attendu` n'accepte qu'elles.
