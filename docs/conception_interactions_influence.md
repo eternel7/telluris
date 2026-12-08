@@ -188,10 +188,9 @@ Une **faveur demandée** consomme de la Dette ; une offre refusée ou abandonné
 | Marchands | ?{Perrenelle Marcel, ogresse, facteur de la **Hanse de l'eau**}? | Maison de négoce de la Grève |
 | Pègre | ?{Ragot, humain, archisuppôt}? ; le chef, **le Grand Coësre**, n'est jamais nommé ni vu | **Cour des Miracles** (lieu neuf) |
 
-Images : `dev/gen_images_influence_lutecia.py` (5 portraits, 3 images de lieu). Présences et dialogues de présentation : `dev/gen_intermediaires_lutecia.py` → `jsons/intermediaires_lutecia_a_importer.json` (portes proposées : Maison aux Piliers (41,8), Cour des Miracles (48,13)).
+Images : `dev/gen_images_influence_lutecia.py` (5 portraits, 3 images de lieu). Présences et dialogues de présentation : `dev/gen_intermediaires_lutecia.py` → `jsons/intermediaires_lutecia_a_importer.json` (portes : Maison aux Piliers (46,24), sur le quai de la rive droite face à Notre-Dame — la place de Grève ; Cour des Miracles (48,13), au nord des Halles ; Auteur, 08/12).
 
 Dialogues : chaque intermédiaire a son intérêt et un secret ; le **conflit des cristaux jaunes** reçoit cinq lectures différentes (la Hanse veut les vendre au grand jour, l'Institut les ménager, les Paladins faire payer l'escorte, le clerc compte les voix et les promesses, la pègre colporte une rumeur que rien ne confirme) ; ils se citent l'un l'autre (Ragot prête au clerc un second registre, peut-être inventé) ; une réplique de **mémoire** par PNJ, conditionnée sur un acte réel (rang de guilde à Lutècia, convoi de Saint-Denis, Jumièges, Mu).
 
 ### Reste ouvert
 
-- ?{La place des deux lieux neufs dans la grille de Lutècia : la Maison aux Piliers près de la Seine, la Cour des Miracles au nord des Halles.}?

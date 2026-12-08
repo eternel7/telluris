@@ -1,0 +1,28 @@
+{
+ "docs": [
+  {
+   "_id": "link:maison_aux_piliers_to_lutecia",
+   "type": "connection",
+   "nodes": [
+    {
+     "lieu": "lieu:lutecia",
+     "pos": [
+      46,
+      24
+     ]
+    },
+    {
+     "lieu": "lieu:maison_aux_piliers",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "metadata": {
+    "type": "hotel_de_ville",
+    "status": "ouvert"
+   }
+  }
+ ]
+}

@@ -53,8 +53,8 @@ MONTREUIL = "pnj:pierre_de_montreuil"
 RAGOT = "pnj:ragot_archisuppot"
 
 # Cases des portes dans la grille de Lutècia (valeur 1 comme toutes les portes, aucune porte dans le 3×3).
-POS_MAISON = [41, 8]   # à deux cases de la Maison de négoce de la Grève (39, 8)
-POS_COUR = [48, 13]    # au nord des Grandes Halles (48, 17)
+POS_MAISON = [46, 24]  # quai de la rive droite, face à Notre-Dame : la place de Grève (Auteur, 08/12)
+POS_COUR = [48, 13]    # au nord des Grandes Halles (48, 17) — validé (Auteur, 08/12)
 
 PORTRAITS = {
 	BOILEAU: "clerc_hobbit_m_maison_aux_piliers01.webp",

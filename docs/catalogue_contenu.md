@@ -123,7 +123,7 @@ Verrouillé par `tests/test_passages.py`, `tests/test_apport.py`.
 
 ### Intermédiaires d'influence de Lutècia — premier lot
 Contenu : `dev/gen_intermediaires_lutecia.py` → **un seul** `jsons/intermediaires_lutecia_a_importer.json` (Montmartre, Cour des Arches, Maison de négoce de la Grève RELUS du dump, présence ajoutée en fin de liste). Conception : `docs/conception_interactions_influence.md` § 8.
-- Lieux neufs `lieu:maison_aux_piliers` (`hotel_de_ville`, Étienne Boileau, clerc du prévôt) et `lieu:cour_des_miracles` (deux images tirées au sort, Ragot l'archisuppôt) ; portes proposées (41,8) et (48,13). Guilde et Templiers = Éléonore et Florian, inchangés.
+- Lieux neufs `lieu:maison_aux_piliers` (`hotel_de_ville`, Étienne Boileau, clerc du prévôt) et `lieu:cour_des_miracles` (deux images tirées au sort, Ragot l'archisuppôt) ; portes (46,24), quai de la rive droite face à Notre-Dame, et (48,13), au nord des Halles (Auteur, 08/12). Guilde et Templiers = Éléonore et Florian, inchangés.
 - Dialogues de présentation seuls (le moteur d'offres viendra) ; répliques de mémoire sur `rang_min` Lutècia ou `quete_reussie` (Saint-Denis, Jumièges, Mu), ids contrôlés contre les offres du dump (`offres_ecrites`).
 
 Verrouillé par `tests/test_intermediaires_lutecia.py`.
