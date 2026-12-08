@@ -717,3 +717,15 @@ Figures influentes de la cité, retenues parmi trois propositions chacune (Claud
 - **Commandeur des Templiers de la Hallgrímskirkja** : **Gunnarr Hámundarson**, humain, le gardien qui ne franchit jamais la porte (écartés : Bergþóra, naine ; Gunnarr en ogre).
 - **Chef des Ulfheðnar** : **Egill Skallagrímsson**, ogre, petit-fils de Kveldúlfr d'Akureyri (écartés : Skalla-Grímr, ogre ; Hervör, humaine).
 - **Peuplement** : 22 boutiques et deux grands ateliers « qui collent avec l'histoire de Reykjavik » : **grand laboratoire alchimique** (soufre des solfatares) et **maison des conserves** (morue séchée, ravitaillement de l'Hekla) ; façades d'architecture islandaise.
+
+---
+
+## ✍️ Auteur — 08/12/2026 (questionnaire, intrigues politiques de Reykjavik)
+
+Personnalités influentes de la cité, retenues sur proposition (Claude), quatre questions :
+
+- **Sièges** : les **dix** — gouverneur, Althing (diseur de la loi), Guilde, Templiers, Paladins, Architecte en chef, grand marchand, goði du hof, Ulfheðnar, pègre (écartés : huit sièges sans pègre ni hof ; les cinq sièges canon seuls).
+- **Paladins** : **Auðr**, déjà en jeu, devient la **commandeure** ; un chancelier neuf tient son antichambre (écarté : Auðr intermédiaire d'un commandeur jamais vu).
+- **Pègre** : **les deux mêlés** — les proscrits de l'Althing (útlagar, skóggangr) des champs de lave sont les passeurs d'une contrebande de cristaux jaunes échappés au registre de Þórdís (écartés : la contrebande seule ; les proscrits seuls).
+- **Images** : **toutes** les personnalités ont leur portrait (écartés : comme Lutècia, aucun ; les seules figures canon). Lot plafonné à 25 images ; la marge sert aux portraits des personnalités de Lutècia qui n'en avaient pas.
+- **Délégation** : lore, intermédiaires, offres et images faits « en totale indépendance », corrections à voir ensuite ; noms neufs proposés par Claude (Ari Þorgilsson, Þorfinnr Karlsefni, Þorgeirr, le Fort ; intermédiaires Hallgerðr, Njáll, Erpr, Oddi, Bjarni Herjólfsson, Steinvör, Arinbjörn, Glaumr). L'autre négociant de l'île est **au fort de l'Hekla** (Comptoir de la Porte de Fer) : destinataire de la course de morue des Templiers.

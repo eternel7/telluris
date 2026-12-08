@@ -34,7 +34,10 @@ function _infObjectif(o) {
 function influenceHtml(data) {
 	if (!data || !data.personnalite) return '';
 	const p = data.personnalite, interm = data.intermediaire || {};
-	let h = `<h3>${_infEsc(p.nom)}</h3>`;
+	let h = p.portrait
+		? `<img class="inf-portrait" src="/pnj/${encodeURIComponent(p.portrait)}" alt="">`
+		: '';
+	h += `<h3>${_infEsc(p.nom)}</h3>`;
 	if (interm.nom) h += `<p class="inf-interm">Reçu par ${_infEsc(interm.nom)}</p>`;
 	h += `<p class="inf-etape inf-etape-${_infEsc(data.etape)}">Étape : <strong>${_infEsc(data.etape_libelle)}</strong></p>`;
 	if (Array.isArray(data.indices) && data.indices.length) {
@@ -80,6 +83,8 @@ const _INF_CSS = `
 	background: #2a2418; color: #eadfc8; border: 1px solid #6b5a3a; border-radius: 12px;
 	padding: 1.1rem 1.2rem; box-shadow: 0 10px 40px rgba(0,0,0,.6); font-family: inherit; }
 #influence-overlay h3 { margin: 0 2rem .2rem 0; color: #e2c58a; }
+.inf-portrait { display: block; width: calc(100% - 2rem); aspect-ratio: 16 / 7; object-fit: cover;
+	object-position: center 30%; border-radius: 8px; margin: 0 0 .6rem; border: 1px solid #4d4130; }
 #influence-overlay h4 { margin: .9rem 0 .35rem; font-size: .9rem; color: #c8a96e; }
 .inf-fermer { position: absolute; top: .5rem; right: .6rem; background: none; border: 0; color: #eadfc8;
 	font-size: 1.3rem; cursor: pointer; }

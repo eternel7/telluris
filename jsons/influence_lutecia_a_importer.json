@@ -4,6 +4,9 @@
    "_id": "pnj:prevot_de_lutecia",
    "type": "pnj",
    "nom": "Le prévôt de Lutècia",
+   "race": "humain",
+   "portrait": "prevot_humain_m_lutecia01.webp",
+   "description": "Prévôt de Lutècia, sacré à Rhemi : il préside le conseil des institutions et départage ses votes.",
    "influence": {
     "siege": "Prévôté",
     "cite": "lieu:lutecia",
@@ -3401,6 +3404,9 @@
    "_id": "pnj:commandeur_de_montmartre",
    "type": "pnj",
    "nom": "Le commandeur de Montmartre",
+   "race": "ogre",
+   "portrait": "commandeur_ogre_m_montmartre01.webp",
+   "description": "Commandeur des Paladins de Montmartre, presque toujours sur les routes ; son chancelier tient son sceau.",
    "influence": {
     "siege": "Paladins de Montmartre",
     "cite": "lieu:lutecia",
@@ -3606,6 +3612,9 @@
    "_id": "pnj:architecte_en_chef_de_la_cour_des_arches",
    "type": "pnj",
    "nom": "L'Architecte en chef de la Cour des Arches",
+   "race": "hobbit",
+   "portrait": "architecte_en_chef_hobbit_f_cour_des_arches01.webp",
+   "description": "Architecte en chef de la Cour des Arches : elle parle pour l'Institut au conseil de Lutècia.",
    "influence": {
     "siege": "Architectes de la Cour des Arches",
     "cite": "lieu:lutecia",
@@ -3816,6 +3825,9 @@
    "_id": "pnj:hanse_de_l_eau",
    "type": "pnj",
    "nom": "La Hanse de l'eau",
+   "race": "elfe",
+   "portrait": "maitre_hanse_elfe_m_lutecia01.webp",
+   "description": "Maître de la Hanse de l'eau, la compagnie des bateliers et des négociants du fleuve, qui siège au conseil pour les marchands.",
    "influence": {
     "siege": "Marchands",
     "cite": "lieu:lutecia",

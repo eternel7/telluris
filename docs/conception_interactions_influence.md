@@ -192,6 +192,25 @@ Images : `dev/gen_images_influence_lutecia.py` (5 portraits, 3 images de lieu). 
 
 Dialogues : chaque intermédiaire a son intérêt et un secret ; le **conflit des cristaux jaunes** reçoit cinq lectures différentes (la Hanse veut les vendre au grand jour, l'Institut les ménager, les Paladins faire payer l'escorte, le clerc compte les voix et les promesses, la pègre colporte une rumeur que rien ne confirme) ; ils se citent l'un l'autre (Ragot prête au clerc un second registre, peut-être inventé) ; une réplique de **mémoire** par PNJ, conditionnée sur un acte réel (rang de guilde à Lutècia, convoi de Saint-Denis, Jumièges, Mu).
 
+### Les intermédiaires de Reykjavik (08/12/2026)
+
+Dix sièges (Auteur, 08/12/2026) ; noms neufs délégués, à revoir. Conflit commun : **l'Hekla** (fiche politique), lu différemment par chaque intermédiaire ; offres en opposition (cristal jaune : Templiers ↔ pègre ; cairn : gouverneur ↔ Guilde ; dragnard et Malebranche : Guilde, Templiers ↔ Ulfheðnar).
+
+| Siège | Personnalité | Intermédiaire | Lieu |
+|---|---|---|---|
+| Gouverneur | **Þorkell máni** | ?{Hallgerðr, humaine, intendante de la halle}? | **Halle d'Ingólfur** (lieu neuf, (43,26)) |
+| Althing | **Snorri Sturluson** | ?{Njáll, nain imberbe, conseiller de loi}? | Halle d'Ingólfur |
+| Guilde | **Hallveig Fródadóttir** | **Karli** (existant) | Halle des Fumées, comptoir |
+| Templiers | **Gunnarr Hámundarson** | **Þórdís Súrsdóttir** (existante) | Commanderie |
+| Paladins | **Auðr**, commandeure | ?{Erpr, hobbit, chancelier}? | Hallgrímskirkja |
+| Architectes | ?{Ari Þorgilsson, elfe}? | ?{Oddi « des étoiles », humain, greffier}? | Hallgrímskirkja |
+| Marchands | ?{Þorfinnr Karlsefni, hobbit}? | ?{Bjarni Herjólfsson, ogre, facteur}? | Comptoir de l'Esja |
+| Hof | ?{Þorgeirr, ogre, goði}? | ?{Steinvör, elfe, gyðja}? | **Hof des Sources** (lieu neuf, (52,30)) |
+| Ulfheðnar | **Egill Skallagrímsson** | ?{Arinbjörn, elfe, ulfheðinn}? | **Salle des Ulfheðnar** (lieu neuf, (63,33)) |
+| Pègre | ?{« le Fort », jamais vu}? | ?{Glaumr, hobbit, receleur}? | **Grottes du Hraun** (lieu neuf, hors murs, (72,33)) |
+
+Générateur : `dev/gen_influence_reykjavik.py` → `jsons/influence_reykjavik_a_importer.json` (un seul fichier : lieux, portes, intermédiaires, personnalités ; il reprend aussi les quatre personnalités neuves de Lutècia avec leur portrait). Images : `dev/gen_images_influence_reykjavik.py` (7 portraits de personnalités et 8 d'intermédiaires de Reykjavik, 4 portraits de personnalités de Lutècia, 5 images de lieu : 24). Le portrait de la personnalité s'affiche en tête de l'antichambre.
+
 ## 9. Affaires disputées — l'opposition entre joueurs (Auteur, 08/12/2026)
 
 Aucun combat entre joueurs, aucun coup de force (canon § 12 : les conflits passent par des procédures). Deux personnalités rivales veulent la **même** chose — une preuve, un pli, un témoin, un rapport — et chacune la confie à un aventurier.

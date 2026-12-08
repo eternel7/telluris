@@ -424,7 +424,8 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Légitimité** : l'Althing, qui élit et fait la loi (et le dragon, que nul ne connaît).
 - **Exclus** : les étrangers de passage, sans voix à l'Althing.
 - **Guilde** : centrale — son responsable est en contact constant avec le dragon ; les Ulfheðnar chassent pour la cité.
-- **Ordres** : Templiers de la Hallgrímskirkja (accès au monde) et de la forteresse de l'Hekla ; Paladins des voies de l'île, au même bâtiment.
+- **Ordres** : Templiers de la Hallgrímskirkja (accès au monde) et de la forteresse de l'Hekla ; Paladins des voies de l'île, au même bâtiment, sous leur commandeure **Auðr**.
+- **Pègre** : les proscrits de l'Althing, dans les tunnels de lave à l'est des remparts, passeurs d'éclats jaunes que le registre de la commanderie n'a pas comptés.
 - **Dépendances** : le portail de la Hallgrímskirkja ; le commerce avec Akureyri.
 - **Conflit** : l'Hekla — le garder fermé ou laisser y descendre, et à quel prix pour l'île.
 - **Succession** : gouverneur élu par l'Althing.
@@ -706,6 +707,7 @@ Arbitrées le 01/12/2026 par quatre questionnaires, et le 04/12/2026 par quatre 
 | **Relation et reconnaissance** (04/12) | Six opinions en moteur, une **étape** affichée (inconnu → connu → interlocuteur → allié ou rival). Sept milieux, dont les **institutions des portails** et le **milieu clandestin**, qui ouvre les services de la pègre. |
 | **Diplomatie** (04/12) | Une entente entre cités est une décision collective, votée par chaque cité selon son régime. |
 | **Trames réservées** (04/12) | Le *savoir des trois frères* ne livre que des fragments ; l'*expérience interdite* (portail vers un lieu inconnu de Telluris) attend une trame de l'Auteur. |
+| **Personnalités de Reykjavik** (08/12) | **Dix sièges** : gouverneur, Althing, Guilde, Templiers, Paladins (Auðr commandeure), Architecte en chef, grand marchand, goði du hof, Ulfheðnar, pègre (proscrits et contrebande de cristaux jaunes) ; un **portrait** par personnalité, sauf le chef de la pègre, jamais vu. Détail : séance de Reykjavik et `docs/conception_interactions_influence.md`. |
 | **Comment avancent les PNJ ?** | Par une **horloge politique par cité**, rattrapée paresseusement au passage d'un joueur. |
 | **Régime de Lutècia** | Un **conseil des institutions** : la Guilde, les Architectes, les Templiers, les Paladins, les marchands, présidé par un **prévôt** sacré à Rhemi. |
 | **Raccords avec l'existant** | **Relations de lieu** → Commerce et cercle local ; **rang de Guilde** → milieu des aventuriers et Légitimité ; **🔎 renseignement** → Information ; **propriétés, ateliers, implantation** → Richesse et Réseau ; **compagnie, compagnons, compagnons-joueurs** → Force. |

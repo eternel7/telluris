@@ -135,6 +135,14 @@ Contenu : `dev/gen_influence_lutecia.py` → `jsons/influence_lutecia_a_importer
 
 Verrouillé par `tests/test_influence_lutecia.py`.
 
+### Personnalités d'influence de Reykjavik — dix sièges
+Contenu : `dev/gen_influence_reykjavik.py` → **un seul** `jsons/influence_reykjavik_a_importer.json` (delta seul ; `--images-attendues` tant que le lot d'images n'est pas revenu). Décisions : séance de Reykjavik, `docs/conception_interactions_influence.md` § Les intermédiaires de Reykjavik.
+- Dix personnalités (Hallveig et Auðr RELUES, Auðr devient commandeure ; huit `pnj:*` neufs présents dans aucun lieu, portrait chacun sauf le Fort, jamais vu), huit intermédiaires neufs + Karli et Þórdís relus, trois offres chacune dont une « connu » avec un `perdant`.
+- Lieux neufs : Halle d'Ingólfur (43,26), Hof des Sources (52,30), Salle des Ulfheðnar (63,33), Grottes du Hraun hors murs (72,33) ; présences ajoutées en fin de liste à la Hallgrímskirkja et au Comptoir de l'Esja. Course des Templiers vers le Comptoir de la Porte de Fer (fort de l'Hekla, `acces`).
+- Reprend les quatre personnalités neuves de Lutècia avec Lignée et portrait (`gen_influence_lutecia.IDENTITES`). Images : `dev/gen_images_influence_reykjavik.py` (24, plafond 25).
+
+Verrouillé par `tests/test_influence_reykjavik.py`.
+
 ### Escortes de progéniture
 - Contenu : `dev/retires/gen_escorte_marchands.py`, `dev/gen_progeniture.py`, `dev/retires/gen_escorte_guilde.py`, `jsons/escorte_aline_varnepierre_a_importer.json`. ⚠️ Aline Varnepierre est dans les DEUX canaux et partage le même id — renommer le lieu ou corriger son prénom ferait diverger les ids **en silence** : `gen_progeniture.py` et cet import se retouchent ensemble.
 
