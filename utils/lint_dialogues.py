@@ -577,6 +577,12 @@ def analyser_doc(doc: dict) -> list:
 				erreur(f"choix `{cid}` : `enigme` doit être un id d'énigme (`enigme:...`), "
 					   f"reçu {eni!r} — le panneau ne s'ouvrirait jamais.", nid)
 
+			# Hook d'influence : `"influence": "pnj:xxx"` (PNJ à bloc `influence`) ouvre l'antichambre (routers/influence).
+			inf = choix.get("influence")
+			if inf is not None and not (isinstance(inf, str) and inf.startswith("pnj:")):
+				erreur(f"choix `{cid}` : `influence` doit être un id de personnalité (`pnj:...`), "
+					   f"reçu {inf!r} — l'antichambre ne s'ouvrirait jamais.", nid)
+
 			# `passages` : fail-closed côté moteur (`pnj.passages_ok`) — un filtre fautif
 			# cache le choix pour toujours, sans symptôme en jeu.
 			if "passages" in conditions:

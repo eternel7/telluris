@@ -758,7 +758,7 @@ def choix_ferme(choix: dict) -> bool:
 	"""Le choix ne fait que fermer le dialogue : aucune `action`, aucun hook (`deplacer`,
 	`enigme`, `saisie`, `rejouer`), et sa suite est `fin` ou absente. Le serveur n'y attache aucun
 	effet (`fin` n'est pas un nœud : rien à armer)."""
-	if any(choix.get(k) for k in ("action", "deplacer", "enigme", "saisie", "rejouer")):
+	if any(choix.get(k) for k in ("action", "deplacer", "enigme", "influence", "saisie", "rejouer")):
 		return False
 	return choix.get("next") in (None, "", "fin")
 

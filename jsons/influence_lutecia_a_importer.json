@@ -1,0 +1,4288 @@
+{
+ "docs": [
+  {
+   "_id": "pnj:prevot_de_lutecia",
+   "type": "pnj",
+   "nom": "Le prévôt de Lutècia",
+   "influence": {
+    "siege": "Prévôté",
+    "cite": "lieu:lutecia",
+    "antichambre": "lieu:maison_aux_piliers",
+    "intermediaire": "pnj:etienne_boileau",
+    "offres": [
+     {
+      "cle": "pli_pour_rhemi",
+      "titre": "Un pli pour Rhemi",
+      "description": "Une lettre de créance cachetée de cire verte, pour la Maison de négoce du Vieux Cloître. Boileau note l'heure de votre départ ; quelqu'un, là-bas, notera celle de votre arrivée.",
+      "etape_min": "inconnu",
+      "objectif": {
+       "type": "transport",
+       "destination": "lieu:la_maison_de_negoce_du_vieux_cloitre",
+       "cargaison": [
+        {
+         "item": "item:Lettre_de_creance",
+         "quantite": 1
+        }
+       ],
+       "duree": 259200
+      },
+      "impacts": {
+       "confiance": "+"
+      },
+      "recompenses": {
+       "xp": 30,
+       "cuivre": 30
+      }
+     },
+     {
+      "cle": "pouls_des_halles",
+      "titre": "Prendre le pouls des Halles",
+      "description": "Une taxe sur les étals se prépare. Le prévôt veut savoir comment les Grandes Halles la recevront avant que le crieur ne la lise. Allez-y, écoutez, revenez.",
+      "etape_min": "inconnu",
+      "objectif": {
+       "type": "visite",
+       "cible": "lieu:les_grandes_halles"
+      },
+      "impacts": {
+       "dependance": "+"
+      },
+      "recompenses": {
+       "xp": 10,
+       "cuivre": 10
+      }
+     },
+     {
+      "cle": "affaire_sans_bruit",
+      "titre": "Une affaire sans bruit",
+      "description": "Des gobelins rôdent dans les bois sous les remparts, plus nombreux qu'à l'ordinaire. Le prévôt voudrait que ce soit réglé avant que Notre-Dame n'en parle au conseil.",
+      "etape_min": "connu",
+      "objectif": {
+       "type": "kill",
+       "cible": "espece:gobelin",
+       "quantite": 5
+      },
+      "impacts": {
+       "dette": "++"
+      },
+      "recompenses": {
+       "xp": 60,
+       "cuivre": 50
+      },
+      "perdant": {
+       "personnalite": "pnj:aenor_de_sully",
+       "impacts": {
+        "interet": "-"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "_id": "pnj:etienne_boileau",
+   "type": "pnj",
+   "nom": "Étienne Boileau",
+   "race": "hobbit",
+   "vocation": "lettre",
+   "portrait": "clerc_hobbit_m_maison_aux_piliers01.webp",
+   "description": "Clerc de la prévôté, à la Maison aux Piliers. Un hobbit fluet en robe noire, des besicles de corne au bout du nez, l'index taché d'encre. Il tient le registre des métiers de Lutècia, et quelques autres choses qu'il ne nomme pas.",
+   "dialogue": {
+    "noeud_depart": "accueil",
+    "noeuds": {
+     "accueil": {
+      "texte": "Un hobbit en robe noire lève les yeux de son registre, trempe sa plume et attend. Derrière lui, sur les bancs de chêne, trois solliciteurs n'ont pas bougé depuis votre entrée. « Nom, cité, objet de la visite. Dans cet ordre. »",
+      "choix": [
+       {
+        "id": "connu",
+        "label": "« Mon nom est-il déjà dans ce registre ? »",
+        "next": "connu",
+        "condition": {
+         "rang_min": {
+          "cite": "lieu:lutecia",
+          "rang": "B"
+         }
+        }
+       },
+       {
+        "id": "prevot",
+        "label": "« Je voudrais voir le prévôt. »",
+        "next": "prevot"
+       },
+       {
+        "id": "conseil",
+        "label": "« Qui siège ici ? »",
+        "next": "conseil"
+       },
+       {
+        "id": "cristaux",
+        "label": "« On se dispute les cristaux jaunes, à ce qu'on dit. »",
+        "next": "cristaux"
+       },
+       {
+        "id": "antichambre",
+        "label": "« Le prévôt aurait-il une affaire à confier ? »",
+        "next": "antichambre",
+        "influence": "pnj:prevot_de_lutecia"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "connu": {
+      "texte": "Il tourne trois pages sans chercher, pose le doigt sur une ligne. « Le Grand Relais a votre nom à un rang qui fait parler. Les Halles disent que vous payez comptant. » Il lève les yeux par-dessus ses besicles. « Ici, personne n'a encore rien dit. Ça viendra, dans un sens ou dans l'autre. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "prevot": {
+      "texte": "Il pose la plume. « Tout le monde voudrait voir le prévôt. » Il tourne une page couverte de noms ; plusieurs sont barrés d'un trait net. « Le prévôt reçoit ceux dont le conseil parle. Le conseil parle de ceux qui lui ont rendu service. Revenez quand on parlera de vous. »",
+      "choix": [
+       {
+        "id": "attente",
+        "label": "« Et en attendant ? »",
+        "next": "attente"
+       },
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "attente": {
+      "texte": "« En attendant, je note. » Il écrit votre nom sans rien vous demander de plus, et souffle sur l'encre. « Ce qu'on fait pour la ville, ce qu'on fait contre elle. On passe d'une colonne à l'autre plus vite qu'on ne croit. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "conseil": {
+      "texte": "« Cinq sièges. » Il les compte sur ses doigts tachés d'encre. « La Guilde, les Architectes, les Templiers de Notre-Dame, les Paladins de Montmartre, la Hanse de l'eau. Le prévôt préside, et départage quand ils sont deux contre deux et que le cinquième boude. » Il ne sourit pas. « Ça arrive. »",
+      "choix": [
+       {
+        "id": "boude",
+        "label": "« Qui boude, d'habitude ? »",
+        "next": "boude"
+       },
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "boude": {
+      "texte": "La plume s'arrête au-dessus de l'encrier. « Un clerc qui répond à cette question ne reste pas clerc longtemps. » Il la trempe. « Demandez à la Hanse qui elle n'invite pas à dîner. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "cristaux": {
+      "texte": "« On se les dispute en séance, oui. » Il ouvre le registre à la fin, où les pages n'ont pas de colonnes. « Je ne dis pas qui a raison. Je note qui a voté quoi, et ce qu'on lui a promis la veille. La deuxième colonne est toujours plus longue que la première. »",
+      "choix": [
+       {
+        "id": "promis",
+        "label": "« Et qui promet quoi ? »",
+        "next": "promis"
+       },
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "promis": {
+      "texte": "Il referme le registre d'un coup sec, sans claquer. « Ça, c'est la page qu'on ne lit pas aux solliciteurs. » Il désigne les bancs d'un mouvement du menton. Aucun des trois n'a levé la tête.",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "antichambre": {
+      "texte": "Il trempe sa plume, sans hâte. « Le prévôt ne demande rien. Il constate que certaines choses seraient faites. » Il tourne le registre vers vous, un doigt posé sur une colonne de noms. « Ceux qui les font finissent ici. Dans un sens ou dans l'autre. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "_id": "pnj:maelys",
+   "type": "pnj",
+   "nom": "Maëlys de Valombre",
+   "race": "nain",
+   "vocation": "maitre_de_guilde",
+   "portrait": "maitresse_de_guilde_Maelys_naine_f.jpg",
+   "description": "Maîtresse de la Guilde des Aventuriers de Lutècia, au Grand Relais des Frontières. Une naine solidement bâtie, aux épaules larges et à la démarche assurée ; ses cheveux auburn, striés de quelques mèches grises, sont noués en une tresse courte qui ne gêne jamais ses mouvements. Ses yeux gris clair semblent peser chaque parole. Une fine cicatrice part de sa tempe gauche et disparaît dans sa chevelure : elle ne la cache pas, mais ne raconte jamais comment elle l'a obtenue. Veste de cuir sombre renforcée aux épaules, chemise de lin de belle facture et, sur la poitrine, la broche d'argent en forme de porte ouverte, emblème de la Guilde de Lutècia. À sa ceinture, une vieille épée courte qu'elle porte par habitude, et qu'elle préfère ne jamais avoir à dégainer. Ancienne aventurière sans naissance ni fortune — Valombre n'est que le nom du hameau dont elle vient —, elle a gravi la Guilde de la vérification des contrats jusqu'à sa direction, le jour où son prédécesseur, un vieil elfe, n'est pas revenu de l'enquête qu'il menait sur un portail.",
+   "dialogue": {
+    "noeud_depart": "accueil",
+    "noeuds": {
+     "accueil": {
+      "texte": "Le bureau sent la cire, le vélin et le cuir. Entre la grande table couverte de registres et le mur tapissé de cartes, une naine se tient debout, une main posée sur sa ceinture. Elle vous a vu franchir le seuil avant même que vous ayez fini de pousser la porte. Ses yeux gris clair vous détaillent un long moment, sans hâte. « {prenom}. Vaugirard m'a parlé de vous. Entrez — et fermez derrière vous. »",
+      "choix": [
+       {
+        "id": "auxerre",
+        "label": "« Je viens d'Auxerre. Gautier de Valcroix m'a recommandé. »",
+        "condition": {
+         "passages": {
+          "lieu": "lieu:le_grand_relais_des_frontieres_bureau_du_maitre",
+          "max": 1
+         },
+         "quete_reussie": {
+          "id": "quete:escorte_convoi_de_lutecia"
+         }
+        },
+        "next": "auxerre"
+       },
+       {
+        "id": "qui",
+        "label": "« C'est vous qui dirigez la Guilde ? »",
+        "next": "qui"
+       },
+       {
+        "id": "broche",
+        "label": "« Cette broche… une porte ? »",
+        "next": "broche"
+       },
+       {
+        "id": "cicatrice",
+        "label": "« Cette cicatrice, à la tempe… »",
+        "next": "cicatrice"
+       },
+       {
+        "id": "epee",
+        "label": "« Vous portez encore l'épée ? »",
+        "next": "epee"
+       },
+       {
+        "id": "rang_c_offre",
+        "label": "« On dit que l'épreuve du rang C, c'est vous qui la donnez. »",
+        "condition": {
+         "transport_offert": true,
+         "quete_reussie": {
+          "id": "quete:escorte_convoi_de_lutecia"
+         },
+         "offre": "quete:rang_c_lettre_a_l_institut"
+        },
+        "next": "rang_c_propose"
+       },
+       {
+        "id": "rang_c_offre_inconnu",
+        "label": "« On dit que l'épreuve du rang C, c'est vous qui la donnez. »",
+        "condition": {
+         "transport_offert": true,
+         "quete_reussie": {
+          "id": "quete:escorte_convoi_de_lutecia",
+          "attendu": false
+         },
+         "offre": "quete:rang_c_lettre_a_l_institut"
+        },
+        "next": "rang_c_propose_inconnu"
+       },
+       {
+        "id": "rang_c_relance",
+        "label": "« Au sujet de la lettre pour l'Institut… »",
+        "condition": {
+         "transport_en_cours": true,
+         "offre": "quete:rang_c_lettre_a_l_institut"
+        },
+        "next": "rang_c_relance"
+       },
+       {
+        "id": "rang_c_attente",
+        "label": "« La lettre est remise. »",
+        "condition": {
+         "transport_a_rapporter": true,
+         "quete_reussie": {
+          "id": "quete:escorte_aelis_abbaye_de_jumieges",
+          "attendu": false
+         },
+         "offre": "quete:rang_c_lettre_a_l_institut"
+        },
+        "next": "rang_c_pas_encore"
+       },
+       {
+        "id": "rang_c_rapport",
+        "label": "« L'architecte est rentrée à la Cour des Arches, saine et sauve. »",
+        "condition": {
+         "transport_a_rapporter": true,
+         "quete_reussie": {
+          "id": "quete:escorte_aelis_abbaye_de_jumieges"
+         },
+         "offre": "quete:rang_c_lettre_a_l_institut"
+        },
+        "action": {
+         "service": "transport",
+         "op": "rapporter"
+        }
+       },
+       {
+        "id": "rang_c_souvenir",
+        "label": "« Jumièges… »",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:rang_c_lettre_a_l_institut"
+         }
+        },
+        "next": "rang_c_souvenir"
+       },
+       {
+        "id": "b_gargouille_offre",
+        "label": "« Une épreuve pour le rang B ? On parle d'une gargouille. »",
+        "condition": {
+         "apport_offert": true,
+         "offre": "quete:rang_b_gargouille_de_la_seine"
+        },
+        "next": "b_gargouille_propose"
+       },
+       {
+        "id": "b_aix_offre",
+        "label": "« Une épreuve pour le rang B ? Un pli pour Aix, dit-on. »",
+        "condition": {
+         "transport_offert": true,
+         "offre": "quete:rang_b_pli_d_aix_la_chapelle"
+        },
+        "next": "b_aix_propose"
+       },
+       {
+        "id": "b_temple_offre",
+        "label": "« Une épreuve pour le rang B ? Il paraît que le Temple vous inquiète. »",
+        "condition": {
+         "transport_offert": true,
+         "offre": "quete:rang_b_porte_qui_ne_devait_pas_s_ouvrir"
+        },
+        "next": "b_temple_propose"
+       },
+       {
+        "id": "b_mars_offre",
+        "label": "« Une épreuve pour le rang B ? Quelqu'un à conduire à Rhemi ? »",
+        "condition": {
+         "escorte_offerte": true,
+         "offre": "quete:rang_b_porte_de_mars"
+        },
+        "next": "b_mars_propose"
+       },
+       {
+        "id": "a_geant_offre",
+        "label": "« Le rang A. Qu'attendez-vous de moi ? » (le géant de la baie)",
+        "condition": {
+         "apport_offert": true,
+         "offre": "quete:rang_a_geant_de_la_baie"
+        },
+        "next": "a_geant_propose"
+       },
+       {
+        "id": "a_bete_offre",
+        "label": "« Le rang A. Qu'attendez-vous de moi ? » (la Bête)",
+        "condition": {
+         "apport_offert": true,
+         "offre": "quete:rang_a_bete_du_gevaudan"
+        },
+        "next": "a_bete_propose"
+       },
+       {
+        "id": "a_minotaure_offre",
+        "label": "« Le rang A. Qu'attendez-vous de moi ? » (le puits de Chartres)",
+        "condition": {
+         "apport_offert": true,
+         "offre": "quete:rang_a_minotaure_de_chartres"
+        },
+        "next": "a_minotaure_propose"
+       },
+       {
+        "id": "a_ampoule_offre",
+        "label": "« Le rang A. Qu'attendez-vous de moi ? » (une escorte depuis Rhemi)",
+        "condition": {
+         "escorte_offerte": true,
+         "offre": "quete:rang_a_ampoule_du_sacre"
+        },
+        "next": "a_ampoule_propose"
+       },
+       {
+        "id": "a_delegation_offre",
+        "label": "« Le rang A. Qu'attendez-vous de moi ? » (une délégation pour Aix)",
+        "condition": {
+         "escorte_offerte": true,
+         "offre": "quete:rang_a_delegation_palatine"
+        },
+        "next": "a_delegation_propose"
+       },
+       {
+        "id": "b_gargouille_remise",
+        "label": "Poser la tête de la gargouille sur la table.",
+        "condition": {
+         "apport_possible": true,
+         "offre": "quete:rang_b_gargouille_de_la_seine"
+        },
+        "action": {
+         "service": "apport",
+         "op": "remettre"
+        }
+       },
+       {
+        "id": "b_gargouille_relance",
+        "label": "« Au sujet de l'épreuve… »",
+        "condition": {
+         "apport_en_cours": true,
+         "apport_possible": false,
+         "offre": "quete:rang_b_gargouille_de_la_seine"
+        },
+        "next": "b_gargouille_relance"
+       },
+       {
+        "id": "a_geant_remise",
+        "label": "Poser la tête du géant sur la table.",
+        "condition": {
+         "apport_possible": true,
+         "offre": "quete:rang_a_geant_de_la_baie"
+        },
+        "action": {
+         "service": "apport",
+         "op": "remettre"
+        }
+       },
+       {
+        "id": "a_geant_relance",
+        "label": "« Au sujet de l'épreuve… »",
+        "condition": {
+         "apport_en_cours": true,
+         "apport_possible": false,
+         "offre": "quete:rang_a_geant_de_la_baie"
+        },
+        "next": "a_geant_relance"
+       },
+       {
+        "id": "a_bete_remise",
+        "label": "Poser la tête de la Bête sur la table.",
+        "condition": {
+         "apport_possible": true,
+         "offre": "quete:rang_a_bete_du_gevaudan"
+        },
+        "action": {
+         "service": "apport",
+         "op": "remettre"
+        }
+       },
+       {
+        "id": "a_bete_relance",
+        "label": "« Au sujet de l'épreuve… »",
+        "condition": {
+         "apport_en_cours": true,
+         "apport_possible": false,
+         "offre": "quete:rang_a_bete_du_gevaudan"
+        },
+        "next": "a_bete_relance"
+       },
+       {
+        "id": "a_minotaure_remise",
+        "label": "Poser la tête du Minotaure sur la table.",
+        "condition": {
+         "apport_possible": true,
+         "offre": "quete:rang_a_minotaure_de_chartres"
+        },
+        "action": {
+         "service": "apport",
+         "op": "remettre"
+        }
+       },
+       {
+        "id": "a_minotaure_relance",
+        "label": "« Au sujet de l'épreuve… »",
+        "condition": {
+         "apport_en_cours": true,
+         "apport_possible": false,
+         "offre": "quete:rang_a_minotaure_de_chartres"
+        },
+        "next": "a_minotaure_relance"
+       },
+       {
+        "id": "b_aix_relance",
+        "label": "« Au sujet du pli… »",
+        "condition": {
+         "transport_en_cours": true,
+         "offre": "quete:rang_b_pli_d_aix_la_chapelle"
+        },
+        "next": "b_aix_relance"
+       },
+       {
+        "id": "b_aix_rapport",
+        "label": "« Le pli est remis. Voici la réponse. »",
+        "condition": {
+         "transport_a_rapporter": true,
+         "offre": "quete:rang_b_pli_d_aix_la_chapelle"
+        },
+        "action": {
+         "service": "transport",
+         "op": "rapporter"
+        }
+       },
+       {
+        "id": "b_temple_relance",
+        "label": "« Au sujet du pli… »",
+        "condition": {
+         "transport_en_cours": true,
+         "offre": "quete:rang_b_porte_qui_ne_devait_pas_s_ouvrir"
+        },
+        "next": "b_temple_relance"
+       },
+       {
+        "id": "b_temple_rapport",
+        "label": "« Le pli est remis. Voici la réponse. »",
+        "condition": {
+         "transport_a_rapporter": true,
+         "offre": "quete:rang_b_porte_qui_ne_devait_pas_s_ouvrir",
+         "quete_reussie": {
+          "id": "quete:cristal_de_l_ossuaire"
+         }
+        },
+        "action": {
+         "service": "transport",
+         "op": "rapporter"
+        }
+       },
+       {
+        "id": "b_temple_attente",
+        "label": "« Le pli est remis. »",
+        "condition": {
+         "transport_a_rapporter": true,
+         "offre": "quete:rang_b_porte_qui_ne_devait_pas_s_ouvrir",
+         "quete_reussie": {
+          "id": "quete:cristal_de_l_ossuaire",
+          "attendu": false
+         }
+        },
+        "next": "b_temple_pas_encore"
+       },
+       {
+        "id": "b_mars_relance",
+        "label": "« Au sujet de l'escorte… »",
+        "condition": {
+         "escorte_en_cours": true,
+         "offre": "quete:rang_b_porte_de_mars"
+        },
+        "next": "b_mars_relance"
+       },
+       {
+        "id": "a_ampoule_relance",
+        "label": "« Au sujet de l'escorte… »",
+        "condition": {
+         "escorte_en_cours": true,
+         "offre": "quete:rang_a_ampoule_du_sacre"
+        },
+        "next": "a_ampoule_relance"
+       },
+       {
+        "id": "a_delegation_relance",
+        "label": "« Au sujet de l'escorte… »",
+        "condition": {
+         "escorte_en_cours": true,
+         "offre": "quete:rang_a_delegation_palatine"
+        },
+        "next": "a_delegation_relance"
+       },
+       {
+        "id": "b_gargouille_souvenir",
+        "label": "« La gargouille… »",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:rang_b_gargouille_de_la_seine"
+         }
+        },
+        "next": "b_gargouille_souvenir"
+       },
+       {
+        "id": "b_aix_souvenir",
+        "label": "« La réponse d'Aix… »",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:rang_b_pli_d_aix_la_chapelle"
+         }
+        },
+        "next": "b_aix_souvenir"
+       },
+       {
+        "id": "b_temple_souvenir",
+        "label": "« La porte des catacombes… »",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:rang_b_porte_qui_ne_devait_pas_s_ouvrir"
+         }
+        },
+        "next": "b_temple_souvenir"
+       },
+       {
+        "id": "b_mars_souvenir",
+        "label": "« La Porte de Mars… »",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:rang_b_porte_de_mars"
+         }
+        },
+        "next": "b_mars_souvenir"
+       },
+       {
+        "id": "a_geant_souvenir",
+        "label": "« Le géant de la baie… »",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:rang_a_geant_de_la_baie"
+         }
+        },
+        "next": "a_geant_souvenir"
+       },
+       {
+        "id": "a_bete_souvenir",
+        "label": "« La Bête… »",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:rang_a_bete_du_gevaudan"
+         }
+        },
+        "next": "a_bete_souvenir"
+       },
+       {
+        "id": "a_minotaure_souvenir",
+        "label": "« Le puits de Chartres… »",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:rang_a_minotaure_de_chartres"
+         }
+        },
+        "next": "a_minotaure_souvenir"
+       },
+       {
+        "id": "a_ampoule_souvenir",
+        "label": "« L'Ampoule… »",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:rang_a_ampoule_du_sacre"
+         }
+        },
+        "next": "a_ampoule_souvenir"
+       },
+       {
+        "id": "a_delegation_souvenir",
+        "label": "« Les architectes d'Aix… »",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:rang_a_delegation_palatine"
+         }
+        },
+        "next": "a_delegation_souvenir"
+       },
+       {
+        "id": "piece_villard",
+        "label": "« Une affaire pour moi, maîtresse ? »",
+        "next": "piece_villard",
+        "condition": {
+         "quete_active": {
+          "id": "quete:piece_derriere_le_mur",
+          "attendu": false
+         },
+         "quete_reussie": {
+          "id": "quete:escorte_aelis_abbaye_de_jumieges"
+         }
+        }
+       },
+       {
+        "id": "piece_porte",
+        "label": "« Pas de porte rouge, dans la boîte. »",
+        "next": "piece_porte",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:piece_derriere_le_mur"
+         }
+        }
+       },
+       {
+        "id": "mu_offre",
+        "label": "« On parle de l'Institut, au Grand Relais. »",
+        "next": "mu_01",
+        "condition": {
+         "quete_active": {
+          "id": "quete:partir_pour_mu",
+          "attendu": false
+         },
+         "quete_reussie": {
+          "id": "quete:vestiges_du_premier_passage"
+         },
+         "rang_min": {
+          "cite": "lieu:lutecia",
+          "rang": "A"
+         },
+         "passages": {
+          "lieu": "lieu:seuil_de_mu",
+          "max": 0
+         }
+        }
+       },
+       {
+        "id": "mu_relance",
+        "label": "« Notre-Dame, alors. »",
+        "next": "mu_relance",
+        "condition": {
+         "quete_active": {
+          "id": "quete:partir_pour_mu"
+         }
+        }
+       },
+       {
+        "id": "mu_souvenir",
+        "label": "« Je reviens de Mu. »",
+        "next": "mu_souvenir",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:partir_pour_mu"
+         }
+        }
+       },
+       {
+        "id": "rien",
+        "label": "« Rien. Je voulais vous rencontrer. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "qui": {
+      "texte": "« Diriger. » Elle laisse le mot en suspens, comme pour en vérifier le poids. « Je ne commande personne, {prenom}. Je décide qui part, où, et avec qui. Ce qui arrive ensuite, ce sont les routes qui en décident. » Elle désigne le mur de cartes d'un mouvement du menton. « Mon métier, c'est que la route se trompe le moins souvent possible. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "broche": {
+      "texte": "Elle effleure l'argent du bout des doigts. « Une porte ouverte. Vous l'avez vue sculptée au-dessus de l'entrée : “Toute porte s'ouvre. Toute route a son prix.” » Un temps. « Les Templiers gardent les portes, les Architectes les entretiennent. Nous, nous les franchissons — et c'est nous qui payons le prix. Ils ne reviennent pas tous. Mais la porte, elle, reste ouverte pour ceux qui reviennent. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "cicatrice": {
+      "texte": "Elle ne détourne pas le visage, ne porte pas la main à sa tempe. Elle vous regarde, simplement, assez longtemps pour que la question vous paraisse de trop. « Une vieille histoire. » Puis, d'un ton égal : « Revenez me la demander le jour où vous en aurez une meilleure à me raconter. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "epee": {
+      "texte": "Sa main se pose sur la poignée usée, sans la serrer. « Par habitude. Elle a connu plus de routes que d'ennemis, et c'est très bien ainsi. » Elle retire sa main. « Une lame qu'on doit tirer, c'est une décision qu'on a prise trop tard. Si je fais bien mon travail, vous dégainerez moins souvent qu'on ne vous l'a promis à l'auberge. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "conge": {
+      "texte": "Elle hoche la tête, une fois. « Revenez quand vous aurez quelque chose à me dire, {prenom}. Pas avant, pas après. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "(Prendre congé.)",
+        "next": "fin"
+       }
+      ]
+     },
+     "auxerre": {
+      "texte": "Elle tire un pli du coin de la table, le cachet de cire du Bastion de l'Yonne déjà rompu. « Valcroix. Il m'écrit que vous savez tenir un engagement. » Elle repose la lettre. « Il recommande peu. C'est une bonne chose pour vous. Mais ici, une recommandation ne vaut rien tant que je ne vous ai pas vu revenir. » Elle ouvre le registre. « Votre rang dit que vous savez vous battre. Ce qui m'intéresse, c'est de savoir si vous serez encore capable de me donner votre nom quand vous reviendrez de votre première mission ici. »",
+      "choix": [
+       {
+        "id": "pourquoi",
+        "label": "« Vous ne me demandez pas pourquoi je fais ce métier ? »",
+        "next": "pourquoi"
+       },
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "pourquoi": {
+      "texte": "« Je pourrais. Mais les gens ont toujours une bonne raison de prendre des risques. La faim, l'argent, la vengeance, la curiosité… Parfois même l'ennui. » Elle trempe sa plume. « Les contrats qui partent de ce bureau ne sont pas ceux du tableau d'en bas. Lisez-les attentivement. Si vous avez une question, posez-la avant de partir, pas quand les choses commencent à vous dévorer. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "rang_c_propose": {
+      "texte": "Maëlys ne s'assied pas. Elle tire d'un casier un pli déjà scellé — la cire porte la porte ouverte de la Guilde — et le pose à plat sur la table, entre vous. « Le rang C, {prenom}, ne se gagne pas sur une bête abattue. Il se gagne le jour où je peux confier à quelqu'un la vie d'une personne qui ne sait pas se défendre, et le regarder partir sans compter les jours. » Elle tapote le pli du bout de l'index. « L'Institut des Architectes me demande une escorte. En Normandie, en aval de Rouen, dans les ruines de l'abbaye de Jumièges, un portail s'est ouvert. Personne ne l'a bâti. Ils envoient l'une des leurs l'examiner : Aélis de Montfaucon. Je crois que vous la connaissez. Portez-lui cette lettre à {destination}, faites ce qu'elle vous demandera, ramenez-la vivante. Ensuite seulement, revenez ici. »",
+      "choix": [
+       {
+        "id": "rang_c_infos",
+        "label": "« Que sait-on de ce portail ? »",
+        "next": "rang_c_infos"
+       },
+       {
+        "id": "rang_c_accepter",
+        "label": "« Donnez-moi cette lettre. »",
+        "action": {
+         "service": "transport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "rang_c_plus_tard",
+        "label": "« Pas aujourd'hui. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "rang_c_infos": {
+      "texte": "« Ce qu'en dit un berger, et ce qu'en devinent trois maîtres de la Cour qui ne l'ont pas vu. » Elle hausse une épaule. « De la lumière dans la nef, la nuit. Des choses qui bougent sur les dalles. Pour le reste, l'abbaye est sur une boucle de la Seine, deux tours encore debout : suivez le fleuve vers la mer, vous ne la manquerez pas. » Elle vous regarde droit dans les yeux. « Ce qui sort d'un portail que personne n'a bâti, je ne le sais pas. C'est précisément pour cela que je n'y envoie pas n'importe qui. Et ne traînez pas avec la lettre : l'Institut attend ma réponse avant de faire partir quelqu'un d'autre. »",
+      "choix": [
+       {
+        "id": "rang_c_accepter",
+        "label": "« Donnez-moi cette lettre. »",
+        "action": {
+         "service": "transport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "rang_c_plus_tard",
+        "label": "« Laissez-moi y réfléchir. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "rang_c_accepte": {
+      "texte": "Elle vous tend le pli. Il ne pèse rien ; elle le retient pourtant un instant avant de le lâcher. « {destination}. En main propre. » Puis, déjà retournée vers ses cartes : « Et, {prenom} — là-bas, c'est elle qui décide quand on s'approche. Vous, vous décidez quand on recule. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Compris. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "rang_c_trop_charge": {
+      "texte": "Maëlys regarde votre sac, puis vous. « Une lettre, {prenom}. Une seule. Si vous ne pouvez plus la glisser dans votre barda, vous ne pourrez pas non plus courir quand il le faudra. Allégez-vous. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Je reviens le sac plus léger. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "rang_c_relance": {
+      "texte": "« Le pli n'est pas arrivé. » Ce n'est pas une question. « {destination}. L'Institut n'enverra personne à Jumièges tant qu'il n'aura pas ma réponse — et le portail, lui, n'attend personne. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« J'y vais. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "rang_c_pas_encore": {
+      "texte": "Elle lève les yeux de ses registres. « Remise, oui. On me l'a fait savoir. » Un temps. « Je ne vous ai pas envoyé porter une lettre, {prenom}. Je vous ai envoyé ramener quelqu'un. Revenez quand l'architecte sera de retour à la Cour des Arches — pas avant. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Elle le sera. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "rang_c_rapporte": {
+      "texte": "Maëlys vous écoute sans vous interrompre : la Seine, les deux tours, la nef, ce qui est sorti du portail et la façon dont c'est tombé. Elle ne prend aucune note. Quand vous parlez de la lueur violette, d'aucune couleur qu'Aélis connaisse, sa main s'arrête un instant sur la couverture du registre. Quand vous vous taisez, elle l'ouvre, y trace une ligne, puis fait glisser vers vous {prime} pièces de cuivre. « Rang C. » Elle referme le registre. « L'Institut m'a écrit ce matin. Leur architecte est rentrée avec plus de questions qu'elle n'en avait en partant. Chez eux, c'est un compliment. » Un temps. « Chez moi aussi. » Puis, plus bas, les yeux sur le mur de cartes : « Celui qui tenait ce bureau avant moi est parti un matin voir un portail qui avait changé de couleur. Il n'est pas revenu. » Elle se tourne de nouveau vers vous. « Vous, vous êtes là. Continuez comme ça. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Merci, maîtresse. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "rang_c_souvenir": {
+      "texte": "« Jumièges. » Maëlys hoche la tête, une fois. « La Cour y a renvoyé des relevés. Le portail est toujours là, et personne ne sait encore vers où il ouvre. Ceux qui prétendent le savoir ne sont pas d'accord entre eux — ce qui, d'ordinaire, est bon signe : ils cherchent encore. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "rang_c_propose_inconnu": {
+      "texte": "Maëlys ne s'assied pas. Elle tire d'un casier un pli déjà scellé — la cire porte la porte ouverte de la Guilde — et le pose à plat sur la table, entre vous. « Le rang C, {prenom}, ne se gagne pas sur une bête abattue. Il se gagne le jour où je peux confier à quelqu'un la vie d'une personne qui ne sait pas se défendre, et le regarder partir sans compter les jours. » Elle tapote le pli du bout de l'index. « L'Institut des Architectes me demande une escorte. En Normandie, en aval de Rouen, dans les ruines de l'abbaye de Jumièges, un portail s'est ouvert. Personne ne l'a bâti. Ils envoient l'une des leurs l'examiner : Aélis de Montfaucon : une architecte qui ne sait pas se battre — et qui le sait, ce qui vaut mieux. Portez-lui cette lettre à {destination}, faites ce qu'elle vous demandera, ramenez-la vivante. Ensuite seulement, revenez ici. »",
+      "choix": [
+       {
+        "id": "rang_c_infos",
+        "label": "« Que sait-on de ce portail ? »",
+        "next": "rang_c_infos"
+       },
+       {
+        "id": "rang_c_accepter",
+        "label": "« Donnez-moi cette lettre. »",
+        "action": {
+         "service": "transport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "rang_c_plus_tard",
+        "label": "« Pas aujourd'hui. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "b_gargouille_propose": {
+      "texte": "Maëlys ouvre un registre ancien, relié de cuir noir, et le tourne vers vous. Sur la page, une gravure : une bête de pierre, ailes repliées, gueule ouverte sur une ville au bord d'un fleuve. « Rouen raconte qu'une gargouille ravageait ses quais, autrefois. On la brûla. Le corps brûla ; la tête et le cou, non. On les cloua au rempart pour qu'on s'en souvienne. » Elle referme le registre. « Il y en a d'autres. Le long de la Seine, de Lutècia à la mer, et sur d'autres rivières. Rapportez-moi une tête, {prenom}. Le rang B ne se gagne pas sur un loup. »",
+      "choix": [
+       {
+        "id": "infos",
+        "label": "« Comment la trouver ? »",
+        "next": "b_gargouille_infos"
+       },
+       {
+        "id": "accepter",
+        "label": "« Je vous la rapporte. »",
+        "action": {
+         "service": "apport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Pas aujourd'hui. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "b_gargouille_infos": {
+      "texte": "« On ne la trouve pas : on la croise. » Elle suit du doigt le tracé de la Seine sur la carte du mur. « Elle se tient immobile sur les berges, comme une pierre parmi les pierres. Ceux qui la cherchent passent devant sans la voir ; ceux qui ne la cherchent pas la réveillent. Marchez le long de l'eau, et regardez ce qui ne bouge pas. »",
+      "choix": [
+       {
+        "id": "accepter",
+        "label": "« Je vous la rapporte. »",
+        "action": {
+         "service": "apport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Laissez-moi y réfléchir. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "b_gargouille_accepte": {
+      "texte": "Maëlys trace une ligne dans son registre. « Une tête. Pas une aile, pas une griffe : je veux savoir que la bête ne se relèvera pas. » Elle lève les yeux. « Et ne la cherchez pas seule, si vous pouvez l'éviter. La pierre ne saigne pas. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Compris. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_gargouille_relance": {
+      "texte": "« La gargouille. » Maëlys ne lève pas les yeux. « Le long de l'eau, {prenom}. Ce qui ne bouge pas. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« J'y retourne. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_gargouille_partiel": {
+      "texte": "Maëlys regarde ce que vous avez posé, puis vous. « Ce n'est pas tout. Il reste {reste} pièce à rapporter. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Je reviens avec. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_gargouille_remis": {
+      "texte": "La tête de pierre frappe la table avec un bruit de dalle qu'on pose. Maëlys en fait le tour, du bout des doigts, sans la toucher tout à fait. « Rouen avait raison : elle ne brûle pas. » Elle ouvre son registre, y trace une ligne, puis fait glisser vers vous {prime} pièces de cuivre. « Rang B. » Un temps. « Faites-la porter aux Archives des Seuils. Les architectes voudront savoir de quelle pierre elle est faite, et pourquoi elle bougeait. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Merci, maîtresse. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_gargouille_souvenir": {
+      "texte": "« Les Archives ont gardé la tête. » Maëlys hausse une épaule. « Un architecte jure que c'est de la pierre, rien d'autre, animée par un portail qu'on n'a jamais trouvé. Un autre, qu'une gargouille est une bête qui finit en pierre comme nous finissons en os. Ils ne se parlent plus. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "b_aix_propose": {
+      "texte": "Maëlys pose devant vous un pli scellé, épais, à la cire de la porte ouverte. « Aix-la-Chapelle. Au-delà de la plaine, sur les routes que tiennent les cités carolingiennes. Leur Hôtel de Ville garde des portes vers les cités sœurs ; aucune ne mène ici. » Elle tapote le pli. « J'ai une question à poser à leur chancelier, et je ne la confierai ni à un portail, ni à un messager. Portez-la à {destination}, rapportez-moi sa réponse. C'est loin, {prenom}. C'est le but. »",
+      "choix": [
+       {
+        "id": "infos",
+        "label": "« Quelle question ? »",
+        "next": "b_aix_infos"
+       },
+       {
+        "id": "accepter",
+        "label": "« Donnez-moi ce pli. »",
+        "action": {
+         "service": "transport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Pas aujourd'hui. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "b_aix_infos": {
+      "texte": "Maëlys vous regarde un long moment. « Une question sur une porte. » Ce sera tout. Puis, parce que vous attendez encore : « Le chemin, en revanche, je peux vous le donner. Le nord-est, par la plaine européenne, la route d'Aix-la-Chapelle. Vous ne la manquerez pas : les Carolingiens entretiennent leurs routes mieux que nous. »",
+      "choix": [
+       {
+        "id": "accepter",
+        "label": "« Donnez-moi ce pli. »",
+        "action": {
+         "service": "transport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Laissez-moi y réfléchir. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "b_aix_accepte": {
+      "texte": "Elle vous tend le pli. « Au chancelier, en main propre. S'il l'ouvre devant vous, regardez son visage. » Puis, déjà retournée vers ses cartes : « C'est sa réponse que je veux. Son visage, c'est pour vous. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Compris. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_aix_trop_charge": {
+      "texte": "Maëlys regarde votre sac, puis vous. « Un pli, {prenom}. Il n'y a plus la place ? Allégez-vous d'abord. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Je reviens le sac plus léger. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_aix_relance": {
+      "texte": "« Aix-la-Chapelle attend toujours. » Ce n'est pas une question. « Le nord-est, par la plaine. Et le chancelier, en main propre. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« J'y vais. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_aix_rapporte": {
+      "texte": "Maëlys brise le sceau de la réponse et lit, debout, sans rien laisser paraître. Une fois. Deux fois. Elle plie la lettre en quatre et la range dans une poche intérieure de sa veste, pas dans un registre. « Il n'a rien vu. Aucune de leurs portes n'a changé de couleur. » Un temps. « C'est une bonne nouvelle. Je ne sais pas encore pourquoi elle ne me rassure pas. » Elle ouvre son registre, y trace une ligne, et fait glisser vers vous {prime} pièces de cuivre. « Rang B. Vous avez vu Aix. La plupart des membres de cette guilde mourront sans l'avoir vue. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Merci, maîtresse. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_aix_souvenir": {
+      "texte": "« Aix. » Maëlys effleure la poche de sa veste. « Le chancelier m'a écrit de nouveau. Une de leurs portes, la nuit, a pâli. Une seule fois, une heure, puis elle est redevenue comme avant. Leurs architectes disent que c'est l'hiver. » Elle ne dit pas ce qu'elle en pense.",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "b_temple_propose": {
+      "texte": "Maëlys garde la main sur le pli un instant avant de le poser. « L'Enclos du Temple. La maison des Templiers, ici, à Lutècia. Ce sont eux qui gardent ce qu'il y a sous nos pieds, les catacombes et leur donjon, et qui en remontent les cristaux jaunes. » Elle se tait. « Depuis trois mois, leur commandeur ne répond plus aux lettres de la Guilde que par des politesses. Quand un Templier devient poli, {prenom}, il se passe quelque chose au fond. Portez-lui ceci à {destination}. S'il vous envoie en bas, descendez : je ne veux pas sa réponse, je veux ce que vous aurez vu. »",
+      "choix": [
+       {
+        "id": "infos",
+        "label": "« Pourquoi moi ? »",
+        "next": "b_temple_infos"
+       },
+       {
+        "id": "accepter",
+        "label": "« Donnez-moi ce pli. »",
+        "action": {
+         "service": "transport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Pas aujourd'hui. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "b_temple_infos": {
+      "texte": "« Parce qu'on ne ment pas de la même façon à une lettre et à quelqu'un qui revient du fond. » Elle hausse une épaule. « Et parce que le rang B, c'est le jour où je peux vous envoyer chez des gens plus puissants que la Guilde, et savoir que vous en reviendrez avec ce que je cherche. »",
+      "choix": [
+       {
+        "id": "accepter",
+        "label": "« Donnez-moi ce pli. »",
+        "action": {
+         "service": "transport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Laissez-moi y réfléchir. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "b_temple_accepte": {
+      "texte": "Elle vous tend le pli. « Au commandeur. Et s'il vous envoie dans les catacombes, allez jusqu'au fond. Le rang B, c'est l'ossuaire, pas l'antichambre. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Compris. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_temple_trop_charge": {
+      "texte": "Maëlys regarde votre sac, puis vous. « Un pli, {prenom}. Allégez-vous d'abord. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Je reviens le sac plus léger. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_temple_relance": {
+      "texte": "« Le commandeur n'a pas eu ma lettre. » Elle ne lève pas les yeux. « L'Enclos du Temple, {prenom}. Ce n'est pas loin. C'est ce qui m'inquiète. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« J'y vais. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_temple_pas_encore": {
+      "texte": "Maëlys lève les yeux de ses registres. « Remis, oui. Le commandeur me l'a fait savoir. » Un temps. « Il me fait savoir aussi que son cristal n'est pas remonté de l'ossuaire. » Elle referme le registre. « Allez au fond, {prenom}, et rapportez-le-lui. Ensuite seulement, revenez ici. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« J'y vais. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_temple_rapporte": {
+      "texte": "Maëlys brise le sceau du commandeur, lit, puis vous écoute sans vous interrompre : les trois étages, ce qui rôdait, l'ossuaire, le coffre, la paroi ouverte et la porte qui n'était pas là, le symbole, la chaleur de la pierre. Quand vous parlez du symbole, elle prend une feuille et vous demande de le dessiner. Vous le faites. Elle le regarde longtemps, puis le glisse dans le registre, à une page qu'elle ne vous montre pas. « Rang B. » Elle fait glisser vers vous {prime} pièces de cuivre. « Ils continueront d'extraire. Ils n'ont pas le choix : sans cristaux jaunes, la moitié des portes de cette ville s'éteindrait. » Un temps. « Personne n'a le choix. C'est ce qui rend les portes si patientes. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Merci, maîtresse. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_temple_souvenir": {
+      "texte": "« La porte des catacombes est toujours fermée. » Maëlys referme un tiroir. « Le commandeur pense qu'elle a toujours été là, et qu'on l'a seulement découverte en creusant. Son second pense que c'est l'extraction qui la fait pousser, comme une racine vers l'eau. Chacun espère avoir raison. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "b_mars_propose": {
+      "texte": "« Rhemi a une porte qui ne s'est jamais ouverte. » Maëlys déroule sur la table un vieux relevé : une arche triple, sans rien derrière. « La Porte de Mars. Des architectes de Rome l'ont bâtie pour relier Rhemi à Rome. Elle ne s'est jamais allumée. Rhemi dit que la craie boit le mana. » Elle roule le relevé. « La Cour des Arches veut la mesurer à nouveau, et envoie l'un des siens : Hugues Vaucelle. Il attend ici même, dans l'antichambre. Conduisez-le à Rhemi, et déposez-le vivant au pied de l'arche. »",
+      "choix": [
+       {
+        "id": "infos",
+        "label": "« Pourquoi la mesurer, si elle n'a jamais marché ? »",
+        "next": "b_mars_infos"
+       },
+       {
+        "id": "accepter",
+        "label": "« Je l'y conduis. »",
+        "action": {
+         "service": "escorte",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Pas aujourd'hui. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "b_mars_infos": {
+      "texte": "« Parce que certains jurent qu'elle a marché une fois. » Maëlys hausse une épaule. « Une nuit, il y a longtemps, un garde aurait vu de la lumière sous l'arche. Personne ne l'a jamais revue. » Elle vous regarde. « Un portail qui ne marche pas n'intéresse personne. Un portail qui a marché une fois, et qu'on ne comprend pas, intéresse tout le monde. Y compris des gens que je préfère ne pas croiser sur la route de Rhemi. »",
+      "choix": [
+       {
+        "id": "accepter",
+        "label": "« Je l'y conduis. »",
+        "action": {
+         "service": "escorte",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Laissez-moi y réfléchir. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "b_mars_accepte": {
+      "texte": "Maëlys ouvre la porte de l'antichambre. Un humain maigre se lève d'un banc, un sac de craies de couleur à l'épaule et un niveau d'eau sous le bras. « Vaucelle. Voici qui vous conduira. » L'architecte vous serre la main, longtemps, en vous regardant comme on mesure un mur. « Parfait. Je marche lentement, je m'arrête souvent, et je ne sais pas me battre. Je vous préviens maintenant : cela évitera les déceptions. » Maëlys a déjà refermé la porte.",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« En route pour Rhemi. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_mars_relance": {
+      "texte": "« Vaucelle n'est pas encore à Rhemi. » Maëlys ne lève pas les yeux. « Il marche lentement, je sais. C'est vous qui comptez les jours, pas lui. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Nous y serons bientôt. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "b_mars_souvenir": {
+      "texte": "« Vaucelle est toujours à Rhemi. » Maëlys a presque un sourire. « Il m'a écrit. Trois pages de mesures et une seule ligne qui compte : la porte n'est pas morte. Elle attend. Le gardien de l'arche lui a répondu qu'une porte qui attend depuis des siècles, à Rhemi, on appelle ça une porte morte. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "a_geant_propose": {
+      "texte": "Maëlys déroule une carte de la côte ouest : une baie immense, un rocher au milieu des grèves. « Le Mont. Les pêcheurs de la baie disent qu'un géant y vit, qu'il est venu d'Ibérie et qu'il mange les gens du pays. Les vieilles chansons disent qu'Arthur l'a tué. » Elle pose le doigt sur la baie. « Il y a toujours un géant sur le Mont. Le même qui revient, ou un autre qui a pris sa place. Le rang A, {prenom}, c'est la tête de ce géant sur cette table. »",
+      "choix": [
+       {
+        "id": "infos",
+        "label": "« Que sait-on de lui ? »",
+        "next": "a_geant_infos"
+       },
+       {
+        "id": "accepter",
+        "label": "« Je vous la rapporte. »",
+        "action": {
+         "service": "apport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Pas aujourd'hui. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "a_geant_infos": {
+      "texte": "« Qu'il est plus grand que tout ce que vous avez abattu, et plus fort. Qu'il porte une massue de fer qu'un ogre ne soulèverait pas. Et qu'il ne quitte jamais la baie. » Elle vous regarde droit dans les yeux. « N'y allez pas sans compagnons. Ce n'est pas un conseil. »",
+      "choix": [
+       {
+        "id": "accepter",
+        "label": "« Je vous la rapporte. »",
+        "action": {
+         "service": "apport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Laissez-moi y réfléchir. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "a_geant_accepte": {
+      "texte": "Maëlys trace une ligne dans son registre. « La baie, à l'ouest. Les grèves se couvrent vite : surveillez la marée autant que le géant. » Un temps. « Et rapportez-moi aussi les compagnons que vous emmènerez. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Compris. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_geant_relance": {
+      "texte": "« La baie. » Maëlys ne lève pas les yeux. « Le géant ne viendra pas jusqu'ici, {prenom}. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« J'y retourne. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_geant_partiel": {
+      "texte": "« Il reste {reste} pièce à rapporter. » Maëlys n'a même pas regardé ce que vous avez posé.",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Je reviens avec. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_geant_remis": {
+      "texte": "Il faut deux employés du Grand Relais pour monter la tête jusqu'au bureau. Maëlys les congédie d'un geste, puis reste un long moment devant ce visage énorme, aux yeux fermés. « Arthur l'a tué, disent les chansons. » Elle ouvre son registre et y trace une ligne, lentement. « Rang A. » Elle fait glisser vers vous {prime} pièces de cuivre. « À partir d'aujourd'hui, la Guilde de Lutècia n'a plus grand-chose à vous apprendre sur la France. Le reste du monde, en revanche… » Elle ne finit pas sa phrase.",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Merci, maîtresse. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_geant_souvenir": {
+      "texte": "« Les pêcheurs de la baie m'ont fait porter un panier de poissons. » Maëlys désigne un coin du bureau, vide. « Je l'ai donné aux cuisines. Ils disent que le Mont est silencieux, maintenant. Ils disent aussi qu'il l'était, la dernière fois, avant qu'un autre revienne. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "a_bete_propose": {
+      "texte": "« La Bête. » Maëlys ne précise pas laquelle. Elle tire d'un casier une liasse de rapports, dont certains ont jauni. « Une bête rousse, une raie noire sur le dos, plus rapide qu'un cheval et plus rusée qu'un chasseur. On l'a vue dans le Gévaudan, au sud-ouest de Lyon, puis partout où la France est la plus dangereuse. Les battues reviennent bredouilles. » Elle repose la liasse. « Rapportez-moi sa tête, {prenom}. Le rang A est au bout. »",
+      "choix": [
+       {
+        "id": "carte",
+        "label": "« Où la chercher ? »",
+        "next": "a_bete_carte"
+       },
+       {
+        "id": "infos",
+        "label": "« Un loup-garou ? »",
+        "next": "a_bete_infos"
+       },
+       {
+        "id": "accepter",
+        "label": "« Je vous la rapporte. »",
+        "action": {
+         "service": "apport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Pas aujourd'hui. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "a_bete_infos": {
+      "texte": "« Peut-être. » Maëlys n'hésite pas. « Les uns disent qu'on court le garou dans le Gévaudan comme ailleurs. Les autres, que c'est une bête, une vraie, et qu'on cherche un homme sous la fourrure pour se rassurer : un homme, on peut le juger. » Elle hausse une épaule. « Je ne vous demande pas ce qu'elle est. Je vous demande sa tête. »",
+      "choix": [
+       {
+        "id": "accepter",
+        "label": "« Je vous la rapporte. »",
+        "action": {
+         "service": "apport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Laissez-moi y réfléchir. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "a_bete_accepte": {
+      "texte": "Maëlys trace une ligne dans son registre, puis plie la carte de France et vous la tend : un rond de charbon sur les monts du Gévaudan, au sud-ouest de Lyon. « C'est là que les battues l'ont perdue. Allez-y, et laissez-la vous trouver : elle viendra avec ses loups. Soyez sur vos gardes quand elle le fera. » Puis, sans lever les yeux : « Et si, une fois tombée, elle a un visage, je veux le savoir aussi. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Compris. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_bete_relance": {
+      "texte": "« La Bête court toujours. » Maëlys ne lève pas les yeux de ses rapports. « Le rond de charbon, {prenom} : les monts du Gévaudan, au sud du Massif central, à l'ouest du Rhône. Elle revient toujours là. Si elle n'y est pas, attendez : elle y sera. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« J'y retourne. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_bete_partiel": {
+      "texte": "« Il reste {reste} pièce à rapporter. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Je reviens avec. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_bete_remis": {
+      "texte": "La tête est celle d'une bête : un museau long, des crocs, une fourrure rousse et la raie noire. Rien d'autre. Maëlys la regarde longtemps, comme si elle attendait qu'elle change. Elle ne change pas. « Une bête. » Elle ouvre son registre et y trace une ligne. « Rang A. » Elle fait glisser vers vous {prime} pièces de cuivre. « On dira dans le Gévaudan que vous avez tué un loup, et que la vraie Bête court toujours. On le dit à chaque fois. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Merci, maîtresse. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_bete_souvenir": {
+      "texte": "« Le Gévaudan est calme. » Maëlys tourne une page. « Une rebouteuse du Gévaudan m'a écrit qu'elle a veillé la tête une nuit avant que les Archives la prennent, et qu'elle a saigné. Un archiviste m'a écrit qu'une tête ne saigne pas trois semaines après la mort. L'un des deux ment, ou se trompe. Je ne cherche pas à savoir lequel. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "a_minotaure_propose": {
+      "texte": "« Chartres. » Maëlys pose sur la table une lettre au sceau des Templiers. « Sous la cathédrale, dans la crypte, il y a un puits. On y entre en descendant, et l'on arrive dans un labyrinthe que personne n'a creusé. Depuis la Vague, un Minotaure l'habite. Les premiers qui sont descendus, on les appelle encore les Forts. Ils ne sont pas remontés. » Elle replie la lettre. « Les Templiers demandent qu'on descende. Je vous le demande. Rapportez-moi une tête, {prenom}. »",
+      "choix": [
+       {
+        "id": "infos",
+        "label": "« Et le héros de la légende ? Celui qui l'a tué ? »",
+        "next": "a_minotaure_infos"
+       },
+       {
+        "id": "accepter",
+        "label": "« Je descendrai. »",
+        "action": {
+         "service": "apport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Pas aujourd'hui. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "a_minotaure_infos": {
+      "texte": "« Personne ne l'a tué. » Maëlys ne sourit pas. « Ailleurs, on raconte qu'un héros est entré dans un labyrinthe avec un fil, et qu'il en est ressorti. À Chartres, on raconte seulement que les Forts sont entrés. » Elle vous tend la lettre. « Le Templier de la crypte vous attend. C'est lui qui ouvre le puits, et il ne l'ouvre qu'à ceux que la Guilde envoie. »",
+      "choix": [
+       {
+        "id": "accepter",
+        "label": "« Je descendrai. »",
+        "action": {
+         "service": "apport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Laissez-moi y réfléchir. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "a_minotaure_accepte": {
+      "texte": "Maëlys trace une ligne dans son registre. « La crypte de Chartres, le Templier, le puits. » Elle lève les yeux. « Emmenez du monde. Et si vous perdez la tête en remontant, le Templier vous laissera redescendre la chercher. Il me l'a promis. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Compris. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_minotaure_relance": {
+      "texte": "« Chartres attend. » Maëlys ne lève pas les yeux. « Le Templier de la crypte, {prenom}. Il ouvrira le puits. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« J'y vais. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_minotaure_partiel": {
+      "texte": "« Il reste {reste} pièce à rapporter. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Je reviens avec. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_minotaure_remis": {
+      "texte": "Maëlys écoute le récit de la descente : le puits, l'échelle, le labyrinthe, et les deux silhouettes cornues là où l'on n'en attendait qu'une. À ce mot, deux, sa plume s'arrête. Puis elle trace une ligne dans son registre. « Rang A. » Elle fait glisser vers vous {prime} pièces de cuivre. « Les Templiers vont devoir réécrire leurs registres. Un Minotaure, ils savaient le garder. Deux, ils ne savent pas d'où ils viennent. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Merci, maîtresse. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_minotaure_souvenir": {
+      "texte": "« Le puits de Chartres. » Maëlys secoue la tête. « Les Templiers ne s'accordent pas. Les uns disent que le second est un fils, et qu'il y en aura d'autres. Les autres, que le labyrinthe en refait un chaque fois qu'on en tue un, comme une porte rouvre ce qu'on y a fermé. Ils ont doublé la garde de la crypte. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "a_ampoule_propose": {
+      "texte": "« Rhemi garde une Ampoule dont l'huile ne s'épuise pas. On en oint ceux que les cités voisines reconnaissent pour gouverner : c'est le Sacre. » Maëlys pose devant vous une lettre aux armes d'Aix. « Aix-la-Chapelle va couronner quelqu'un, et demande l'Ampoule. Rhemi accepte de la prêter, sous escorte de deux de ses paladins, à condition que la Guilde de Lutècia en réponde. » Elle vous regarde. « La Guilde, c'est vous. Rendez-vous à l'Auberge du Sacre, à Rhemi ; conduisez-les jusqu'à la Chapelle Palatine d'Aix. »",
+      "choix": [
+       {
+        "id": "infos",
+        "label": "« D'où vient cette huile ? »",
+        "next": "a_ampoule_infos"
+       },
+       {
+        "id": "accepter",
+        "label": "« J'en réponds. »",
+        "action": {
+         "service": "escorte",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Pas aujourd'hui. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "a_ampoule_infos": {
+      "texte": "« Une colombe l'aurait apportée à Remi, le jour du premier Sacre. » Maëlys hausse une épaule. « Les uns disent qu'un portail s'est ouvert un instant dans le ciel. D'autres, que quelqu'un l'a donnée, et qu'on ne sait plus qui. D'autres encore, qu'elle vient de Rome, par la porte de Saint-Pierre. Ce que je sais, moi, c'est que tous ceux qui la convoitent ont la même certitude : elle vaut plus qu'une cité. »",
+      "choix": [
+       {
+        "id": "accepter",
+        "label": "« J'en réponds. »",
+        "action": {
+         "service": "escorte",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Laissez-moi y réfléchir. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "a_ampoule_accepte": {
+      "texte": "Maëlys trace une ligne dans son registre, puis une seconde, qu'elle souligne. « Le gardien s'appelle Gervais. Les deux paladins se défendront ; lui, non. S'il tombe, l'Ampoule tombe avec lui. » Elle referme le registre. « Rhemi, l'Auberge du Sacre. Ensuite Aix. Et pas de détour. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Compris. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_ampoule_relance": {
+      "texte": "« L'Ampoule n'est pas encore à Aix. » Maëlys ne lève pas les yeux. « Pas de détour, {prenom}. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Nous y serons bientôt. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_ampoule_souvenir": {
+      "texte": "« L'Ampoule est rentrée à Rhemi. » Maëlys referme une lettre. « Aix a couronné qui elle voulait couronner. On dit là-bas que l'huile a brillé d'une lumière qu'on n'avait jamais vue. À Rhemi, on dit qu'elle brille toujours ainsi, et qu'il faut seulement être là pour la voir. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "a_delegation_propose": {
+      "texte": "« L'Hôtel de Ville d'Aix tient des portes vers les cités sœurs. Charlemagne les a fait bâtir, un siècle après la Vague, et aucune ne mène à un donjon. » Maëlys pose devant vous un ordre de mission de la Cour des Arches. « La Cour veut comprendre comment on bâtit une porte qui tient depuis si longtemps. Elle envoie deux des siens : maître Gerbier et Clémence d'Orval. Ils attendent dans l'antichambre. Conduisez-les à l'Hôtel de Ville d'Aix, et déposez-les vivants. »",
+      "choix": [
+       {
+        "id": "infos",
+        "label": "« Pourquoi n'y vont-ils pas par une porte ? »",
+        "next": "a_delegation_infos"
+       },
+       {
+        "id": "accepter",
+        "label": "« Je les y conduis. »",
+        "action": {
+         "service": "escorte",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Pas aujourd'hui. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "a_delegation_infos": {
+      "texte": "« Parce qu'aucune porte d'Aix ne mène ici. » Maëlys a presque un sourire. « Et parce que celle de Notre-Dame ne s'ouvre pas pour deux architectes curieux. Pas encore. » Elle vous regarde. « Pour vous non plus, d'ailleurs. Pas encore. »",
+      "choix": [
+       {
+        "id": "accepter",
+        "label": "« Je les y conduis. »",
+        "action": {
+         "service": "escorte",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Laissez-moi y réfléchir. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "a_delegation_accepte": {
+      "texte": "Maëlys ouvre la porte de l'antichambre. Un nain trapu se lève en grommelant, une elfe très jeune derrière lui, un carnet déjà ouvert. « Maître Gerbier, Clémence d'Orval. Voici qui vous conduira. » Le nain vous toise. « J'ai compté : il y a quatre cent douze mille pas d'ici à Aix. » L'elfe, sans lever les yeux de son carnet : « Quatre cent onze. Il compte toujours le premier deux fois. » Maëlys a déjà refermé la porte.",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« En route pour Aix. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_delegation_relance": {
+      "texte": "« Gerbier et d'Orval ne sont pas encore à Aix. » Maëlys ne lève pas les yeux. « Ne les laissez pas compter les pas à voix haute. Ils attirent les bêtes. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "« Nous y serons bientôt. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "a_delegation_souvenir": {
+      "texte": "« La Cour a reçu le premier rapport de Gerbier. » Maëlys soupèse un cahier épais. « Il conclut que les portes d'Aix tiennent parce qu'elles ont été bâties par des gens qui savaient ce qu'ils faisaient. D'Orval a ajouté une note en marge : qu'elles tiennent peut-être parce que quelque chose, de l'autre côté, les tient aussi. Gerbier a barré la note. La Cour l'a recopiée. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Une autre question… »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "« Je ne vous retiens pas plus. »",
+        "next": "conge"
+       }
+      ]
+     },
+     "a_bete_carte": {
+      "texte": "Maëlys déplie sur la table une carte de France, usée aux plis. Son doigt descend de Lutècia, passe la Loire, contourne le Massif central par le sud et s'arrête sur des hauteurs, à l'ouest du Rhône, au sud-ouest de Lyon. « Le Gévaudan. Des landes, des bois de pins, des rochers. Trois battues l'ont perdue là, au même endroit, à des mois d'écart. Elle y revient. » Elle prend un bâton de charbon et trace un rond. « Elle ne chasse pas seule : chaque battue a compté des loups autour d'elle, trois au moins, qui se jettent sur les chiens pendant qu'elle choisit son homme. Le quatrième rapport la place la même nuit à l'autre bout de la France. Je ne l'ai pas cru. » Elle repousse la carte vers vous. « Elle est à vous si vous acceptez. »",
+      "choix": [
+       {
+        "id": "infos",
+        "label": "« Un loup-garou ? »",
+        "next": "a_bete_infos"
+       },
+       {
+        "id": "accepter",
+        "label": "« Je prends la carte. Je vous rapporte sa tête. »",
+        "action": {
+         "service": "apport",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "plus_tard",
+        "label": "« Laissez-moi y réfléchir. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "piece_villard": {
+      "texte": "Maëlys ne lève pas les yeux de son registre. « Pas d'épreuve, pas de rang au bout. Un service. » Elle tourne une page. « Villard de Honnecourt, à la Cour des Arches. Il m'a rendu service, autrefois. Il a perdu quelque chose et il le cherche avec cette architecte que vous avez ramenée de Jumièges. Allez le voir. » Puis, au moment où vous vous retournez : « Si vous voyez une porte rouge là-dedans, vous me le direz. »",
+      "choix": [
+       {
+        "id": "piece_rouge",
+        "label": "« Une porte rouge ? »",
+        "next": "piece_rouge"
+       },
+       {
+        "id": "piece_villard_fin",
+        "label": "« J'y vais. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "piece_rouge": {
+      "texte": "Elle lève enfin les yeux. Ils ne disent rien. « Une porte. Rouge. Vous me le direz. »",
+      "choix": [
+       {
+        "id": "piece_rouge_fin",
+        "label": "Prendre congé.",
+        "next": "fin"
+       }
+      ]
+     },
+     "piece_porte": {
+      "texte": "Maëlys repose sa plume. Un instant, la main posée sur la ceinture se détend. « Tant mieux. » Elle ne dit pas pour qui. « Ou tant pis. » Elle reprend sa plume.",
+      "choix": [
+       {
+        "id": "piece_porte_fin",
+        "label": "Revenir.",
+        "next": "accueil"
+       }
+      ]
+     },
+     "mu_01": {
+      "texte": "Maëlys repose sa plume. « On en parle parce que j'en parle. L'Institut m'a écrit : une de ses architectes est appelée ailleurs, et elle a demandé que la Guilde lui prête quelqu'un. Elle vous a nommé. » Elle ne sourit pas. « Aélis de Montfaucon. Elle vous attend aux Archives des Seuils. Où elle va, la lettre ne le dit pas. Moi, je le devine, et je préfère ne pas l'écrire. »",
+      "choix": [
+       {
+        "id": "mu_ou",
+        "label": "« Où ? »",
+        "next": "mu_02"
+       },
+       {
+        "id": "mu_ok",
+        "label": "« J'y vais. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "mu_02": {
+      "texte": "« Là où vont les Architectes quand ils ont fini d'apprendre ce qu'on enseigne ici. Ceux qui en reviennent ne le racontent pas. Ce n'est pas un interdit, disent-ils : ça ne s'explique pas. » Elle tapote la broche en forme de porte ouverte. « La Guilde n'y a pas de maison. Là-bas, vous ne serez pas aventurier de rang A : vous serez l'invité d'une architecte. »",
+      "choix": [
+       {
+        "id": "mu_ok2",
+        "label": "« Aux Archives, donc. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "mu_relance": {
+      "texte": "« Aénor de Sully tient le cercle, sous les voûtes. Elle ne fait pas crédit : un cristal jaune, ou rien. » Maëlys reprend sa plume. « Et ramenez-vous en un seul morceau. L'architecte aussi, si elle veut revenir. »",
+      "choix": [
+       {
+        "id": "mu_relance_fin",
+        "label": "Prendre congé.",
+        "next": "fin"
+       }
+      ]
+     },
+     "mu_souvenir": {
+      "texte": "Maëlys vous regarde un long moment, sans rien demander. « Mon prédécesseur cherchait des portes. Il n'en est pas revenu. Vous, si. » Elle range la lettre de l'Institut dans un tiroir qu'elle ferme à clé. « Je ne vous demanderai pas ce qu'il y a là-bas. Si un jour vous voulez le dire, vous saurez où me trouver. »",
+      "choix": [
+       {
+        "id": "mu_souvenir_fin",
+        "label": "Revenir.",
+        "next": "accueil"
+       }
+      ]
+     }
+    }
+   },
+   "services": {
+    "transport": {
+     "offres": [
+      {
+       "offre": {
+        "id": "quete:rang_c_lettre_a_l_institut",
+        "destination": "lieu:la_cour_des_arches",
+        "cargaison": [
+         {
+          "item": "item:lettre_de_mission_de_la_guilde",
+          "quantite": 1,
+          "poids": 0.05
+         }
+        ],
+        "duree": 172800,
+        "proba": 1,
+        "unique": true,
+        "retour": true,
+        "rang": "C",
+        "titre": "Rang C : le portail de Jumièges",
+        "description": "Maëlys, maîtresse de la Guilde, vous confie un pli scellé pour l'Institut des Architectes, à la Cour des Arches. L'architecte qui le recevra part pour les ruines de l'abbaye de Jumièges, en Normandie, où un portail s'est ouvert : escortez-la, ramenez-la vivante, puis revenez rendre compte au bureau de la maîtresse. Le rang C est au bout.",
+        "recompenses": {
+         "xp": 1200,
+         "cuivre": 3000,
+         "rang_guilde": "C"
+        }
+       },
+       "noeuds": {
+        "propose": "rang_c_propose",
+        "infos": "rang_c_infos",
+        "accepte": "rang_c_accepte",
+        "trop_charge": "rang_c_trop_charge",
+        "rapporte": "rang_c_rapporte"
+       }
+      },
+      {
+       "offre": {
+        "id": "quete:rang_b_pli_d_aix_la_chapelle",
+        "titre": "Rang B : le pli d'Aix-la-Chapelle",
+        "description": "Maëlys vous confie un pli scellé pour le chancelier de l'Hôtel de Ville d'Aix-la-Chapelle, au-delà de la plaine européenne. Remettez-le en main propre, puis revenez rendre compte au bureau de la maîtresse avec la réponse. Le rang B est au bout.",
+        "destination": "lieu:hotel_de_ville_d_aix_la_chapelle",
+        "cargaison": [
+         {
+          "item": "item:lettre_de_mission_de_la_guilde",
+          "quantite": 1,
+          "poids": 0.05
+         }
+        ],
+        "duree": 604800,
+        "proba": 1,
+        "unique": true,
+        "retour": true,
+        "rang": "B",
+        "recompenses": {
+         "xp": 1633,
+         "cuivre": 5000,
+         "rang_guilde": "B"
+        }
+       },
+       "noeuds": {
+        "accepte": "b_aix_accepte",
+        "trop_charge": "b_aix_trop_charge",
+        "rapporte": "b_aix_rapporte"
+       }
+      },
+      {
+       "offre": {
+        "id": "quete:rang_b_porte_qui_ne_devait_pas_s_ouvrir",
+        "titre": "Rang B : la porte qui ne devait pas s'ouvrir",
+        "description": "Maëlys vous confie un pli pour le commandeur de l'Enclos du Temple, la maison des Templiers de Lutècia. Elle veut savoir ce qui se passe au fond des catacombes. Remettez-le, écoutez ce qu'il dira, puis revenez rendre compte. Le rang B est au bout.",
+        "destination": "lieu:enclos_du_temple",
+        "cargaison": [
+         {
+          "item": "item:lettre_de_mission_de_la_guilde",
+          "quantite": 1,
+          "poids": 0.05
+         }
+        ],
+        "duree": 172800,
+        "proba": 1,
+        "unique": true,
+        "retour": true,
+        "rang": "B",
+        "recompenses": {
+         "xp": 1633,
+         "cuivre": 5000,
+         "rang_guilde": "B"
+        }
+       },
+       "noeuds": {
+        "accepte": "b_temple_accepte",
+        "trop_charge": "b_temple_trop_charge",
+        "rapporte": "b_temple_rapporte"
+       }
+      }
+     ]
+    },
+    "apport": {
+     "offres": [
+      {
+       "offre": {
+        "id": "quete:rang_b_gargouille_de_la_seine",
+        "titre": "Rang B : la Gargouille de la Seine",
+        "description": "Maëlys veut la tête d'une gargouille. Elles hantent les berges des rivières de France, et d'abord celles de la Seine, entre Lutècia et Rouen. Rapportez-la au bureau de la maîtresse : le rang B est au bout.",
+        "item": "item:gargouille_tete",
+        "quantite": 1,
+        "unique": true,
+        "rang": "B",
+        "recompenses": {
+         "xp": 1633,
+         "cuivre": 5000,
+         "rang_guilde": "B"
+        }
+       },
+       "noeuds": {
+        "accepte": "b_gargouille_accepte",
+        "remis": "b_gargouille_remis",
+        "partiel": "b_gargouille_partiel"
+       }
+      },
+      {
+       "offre": {
+        "id": "quete:rang_a_geant_de_la_baie",
+        "titre": "Rang A : le géant de la baie",
+        "description": "Maëlys veut la tête du géant qui hante la baie du Mont, à l'ouest de la Normandie, là où les grèves se couvrent et se découvrent. Rapportez-la au bureau de la maîtresse : le rang A est au bout.",
+        "item": "item:geant_du_mont_saint_michel_tete",
+        "quantite": 1,
+        "unique": true,
+        "rang": "A",
+        "recompenses": {
+         "xp": 2117,
+         "cuivre": 8000,
+         "rang_guilde": "A"
+        }
+       },
+       "noeuds": {
+        "accepte": "a_geant_accepte",
+        "remis": "a_geant_remis",
+        "partiel": "a_geant_partiel"
+       }
+      },
+      {
+       "offre": {
+        "id": "quete:rang_a_bete_du_gevaudan",
+        "titre": "Rang A : la Bête",
+        "description": "Maëlys veut la tête de la Bête. Les derniers rapports de la Guilde la situent dans les monts du Gévaudan, au sud du Massif central, à l'ouest du Rhône : la maîtresse a marqué l'endroit sur votre carte. Rapportez la tête à son bureau : le rang A est au bout.",
+        "item": "item:bete_du_gevaudan_tete",
+        "quantite": 1,
+        "unique": true,
+        "rang": "A",
+        "recompenses": {
+         "xp": 2117,
+         "cuivre": 8000,
+         "rang_guilde": "A"
+        },
+        "localisation": {
+         "lieu": "lieu:france",
+         "position": {
+          "x": 55,
+          "y": 32
+         },
+         "rencontre": {
+          "espece": "espece:bete_du_gevaudan",
+          "accompagnants": [
+           "espece:loup"
+          ],
+          "nb_accompagnants": 3
+         }
+        }
+       },
+       "noeuds": {
+        "accepte": "a_bete_accepte",
+        "remis": "a_bete_remis",
+        "partiel": "a_bete_partiel"
+       }
+      },
+      {
+       "offre": {
+        "id": "quete:rang_a_minotaure_de_chartres",
+        "titre": "Rang A : le puits de Chartres",
+        "description": "Les Templiers de Chartres demandent à la Guilde une descente dans le puits de la crypte, jusqu'au labyrinthe du Minotaure. Présentez-vous au Templier de la crypte, descendez, et rapportez une tête au bureau de la maîtresse : le rang A est au bout.",
+        "item": "item:minotaure_tete",
+        "quantite": 1,
+        "unique": true,
+        "rang": "A",
+        "recompenses": {
+         "xp": 2117,
+         "cuivre": 8000,
+         "rang_guilde": "A"
+        }
+       },
+       "noeuds": {
+        "accepte": "a_minotaure_accepte",
+        "remis": "a_minotaure_remis",
+        "partiel": "a_minotaure_partiel"
+       }
+      }
+     ]
+    },
+    "escorte": {
+     "offres": [
+      {
+       "offre": {
+        "id": "quete:rang_b_porte_de_mars",
+        "titre": "Rang B : la Porte de Mars",
+        "description": "La Cour des Arches envoie l'architecte Hugues Vaucelle relever la Porte de Mars, à Rhemi : un portail qui ne s'est jamais allumé. Conduisez-le jusqu'à la porte et déposez-le vivant. Il ne sait pas se battre. Le rang B est au bout.",
+        "destination": "lieu:porte_de_mars",
+        "proteges": [
+         {
+          "prenom": "Hugues",
+          "nom": "Vaucelle",
+          "race": "humain",
+          "sex": "M",
+          "image": "Set437-Magister Othmar Vey.jpg",
+          "description": "Architecte de la Cour des Arches, spécialiste des portails qui n'ont jamais fonctionné. Un sac de craies de couleur, un niveau d'eau, et la conviction qu'un échec bien mesuré vaut mieux qu'une réussite qu'on ne comprend pas. Il ne sait pas se battre."
+         }
+        ],
+        "unique": true,
+        "proba": 1,
+        "rang": "B",
+        "recompenses": {
+         "xp": 1633,
+         "cuivre": 5000,
+         "rang_guilde": "B"
+        }
+       },
+       "noeuds": {
+        "accepte": "b_mars_accepte"
+       }
+      },
+      {
+       "offre": {
+        "id": "quete:rang_a_ampoule_du_sacre",
+        "titre": "Rang A : l'Ampoule du Sacre",
+        "description": "Aix-la-Chapelle a demandé l'Ampoule du Sacre pour un couronnement. Retrouvez son gardien et ses deux paladins à l'Auberge du Sacre, à Rhemi, puis conduisez-les jusqu'à la Chapelle Palatine d'Aix. Le gardien ne sait pas se battre ; les paladins, si. Le rang A est au bout.",
+        "destination": "lieu:chapelle_palatine",
+        "proteges": [
+         {
+          "prenom": "Gervais",
+          "nom": "de Sillery",
+          "race": "hobbit",
+          "sex": "M",
+          "description": "Gardien de l'Ampoule du Sacre. Il porte contre sa poitrine un coffret de bois noir qu'il ne lâche jamais, même pour manger. Il ne sait pas se battre.",
+          "image": "gardien_hobbit_m_ampoule01.png"
+         },
+         {
+          "prenom": "Aude",
+          "nom": "de Cormicy",
+          "race": "elfe",
+          "sex": "F",
+          "description": "Paladine de Rhemi, escorte de l'Ampoule. Elle marche toujours à la gauche du gardien, l'épée au clair dès que la route se resserre.",
+          "se_defend": true,
+          "equipement": {
+           "torse": "item:Cotte_de_mailles",
+           "main_droite": "item:Epee_longue_ordre",
+           "main_gauche": "item:Bouclier_ordre"
+          },
+          "image": "paladin_elfe_f_rhemi01.png"
+         },
+         {
+          "prenom": "Baudouin",
+          "nom": "de Verzy",
+          "race": "ogre",
+          "sex": "M",
+          "description": "Paladin de Rhemi, escorte de l'Ampoule. Il parle peu et se place toujours entre le coffret et ce qui s'en approche.",
+          "se_defend": true,
+          "equipement": {
+           "torse": "item:Cotte_de_mailles",
+           "main_droite": "item:Epee_longue_ordre",
+           "main_gauche": "item:Bouclier_ordre"
+          },
+          "image": "paladin_ogre_m_rhemi01.png"
+         }
+        ],
+        "unique": true,
+        "proba": 1,
+        "rang": "A",
+        "recompenses": {
+         "xp": 2117,
+         "cuivre": 8000,
+         "rang_guilde": "A"
+        },
+        "rencontre": {
+         "lieu": "lieu:auberge_du_sacre"
+        }
+       },
+       "noeuds": {
+        "accepte": "a_ampoule_accepte"
+       }
+      },
+      {
+       "offre": {
+        "id": "quete:rang_a_delegation_palatine",
+        "titre": "Rang A : la délégation palatine",
+        "description": "La Cour des Arches envoie deux architectes étudier les portes des cités sœurs, à l'Hôtel de Ville d'Aix-la-Chapelle. Conduisez maître Gerbier et Clémence d'Orval jusqu'à l'Hôtel de Ville et déposez-les vivants. Ils ne savent pas se battre. Le rang A est au bout.",
+        "destination": "lieu:hotel_de_ville_d_aix_la_chapelle",
+        "proteges": [
+         {
+          "prenom": "Anselme",
+          "nom": "Gerbier",
+          "race": "nain",
+          "sex": "M",
+          "description": "Maître architecte de la Cour des Arches, envoyé à l'Hôtel de Ville d'Aix pour y étudier les portes des cités sœurs. Il compte ses pas et se plaint de chacun. Il ne sait pas se battre.",
+          "image": "architecte_nain_m_cour01.png"
+         },
+         {
+          "prenom": "Clémence",
+          "nom": "d'Orval",
+          "race": "elfe",
+          "sex": "F",
+          "description": "Jeune architecte de la Cour, seconde de maître Gerbier. Elle relève tout ce qu'elle voit, y compris ce que personne ne lui a demandé de relever. Elle ne sait pas se battre.",
+          "image": "architecte_elfe_f_cour01.png"
+         }
+        ],
+        "unique": true,
+        "proba": 1,
+        "rang": "A",
+        "recompenses": {
+         "xp": 2117,
+         "cuivre": 8000,
+         "rang_guilde": "A"
+        }
+       },
+       "noeuds": {
+        "accepte": "a_delegation_accepte"
+       }
+      }
+     ]
+    }
+   },
+   "influence": {
+    "siege": "Guilde des Aventuriers",
+    "cite": "lieu:lutecia",
+    "antichambre": "lieu:le_grand_relais_des_frontieres_comptoir",
+    "intermediaire": "pnj:eleonore_de_vaugirard",
+    "offres": [
+     {
+      "cle": "orcs_des_collines",
+      "titre": "Les orcs des collines",
+      "description": "Deux équipes de cuivre sont rentrées des collines avec moins de monde qu'au départ. La maîtresse veut qu'on y retourne, et qu'on en revienne.",
+      "etape_min": "inconnu",
+      "objectif": {
+       "type": "kill",
+       "cible": "espece:orc",
+       "quantite": 3
+      },
+      "impacts": {
+       "respect": "+"
+      },
+      "recompenses": {
+       "xp": 50,
+       "cuivre": 40
+      }
+     },
+     {
+      "cle": "herbes_pour_l_infirmerie",
+      "titre": "Des herbes pour l'infirmerie",
+      "description": "L'infirmerie du Relais manque d'herbes médicinales. Éléonore tient le compte des lits occupés ; il ne baisse pas.",
+      "etape_min": "inconnu",
+      "objectif": {
+       "type": "collect",
+       "cible": "item:Herbes_medicinales",
+       "quantite": 5
+      },
+      "impacts": {
+       "confiance": "+"
+      },
+      "recompenses": {
+       "xp": 20,
+       "cuivre": 25
+      }
+     },
+     {
+      "cle": "contrat_a_verifier",
+      "titre": "Un contrat à vérifier",
+      "description": "Le conseil voudrait faire passer des rangs de cuivre par les bois sous les remparts. La maîtresse veut savoir ce qui y tisse avant de signer. Si les bois sont ce qu'elle craint, le prévôt n'aimera pas ce qu'elle dira au conseil.",
+      "etape_min": "connu",
+      "objectif": {
+       "type": "kill",
+       "cible": "espece:araignee",
+       "quantite": 3
+      },
+      "impacts": {
+       "dependance": "++"
+      },
+      "recompenses": {
+       "xp": 50,
+       "cuivre": 40
+      },
+      "perdant": {
+       "personnalite": "pnj:prevot_de_lutecia",
+       "impacts": {
+        "interet": "-"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "_id": "pnj:eleonore_de_vaugirard",
+   "type": "pnj",
+   "nom": "Éléonore de Vaugirard",
+   "race": "humain",
+   "vocation": "receptionniste",
+   "portrait": "humain_f_receptioniste01.jpg",
+   "description": "Réceptionniste principale et secrétaire de la Guilde, au Grand Relais des Frontières. Un calme presque imperturbable, une tenue sobre aux couleurs de la Guilde et, au cou, le petit médaillon de sa charge : elle n'oublie ni un nom, ni une dette, ni un mensonge.",
+   "services": {
+    "don": {
+     "item": "item:carte_aventurier",
+     "quantite": 1,
+     "cout_cuivre": 0,
+     "lieu_parent": "auto",
+     "rang_guilde": "F",
+     "unique": true,
+     "noeuds": {
+      "fait": "inscription_faite",
+      "sans_fonds": "inscription_sans_fonds",
+      "trop_charge": "inscription_trop_charge",
+      "remplacement": "carte_remplacee"
+     }
+    },
+    "rang": {
+     "apport": {
+      "id": "quete:rang_c_grand_relais",
+      "titre": "Rang C : une dépouille de monstre",
+      "rang_vise": "C",
+      "items": [
+       "item:vouivre",
+       "item:tarasque",
+       "item:tarasque_tete",
+       "item:tarasque_corps",
+       "item:tarasque_patte",
+       "item:tarasque_queue"
+      ],
+      "recompenses": {
+       "xp": 150,
+       "cuivre": 3000
+      }
+     },
+     "noeuds": {
+      "propose": "rang_propose",
+      "accepte": "rang_accepte",
+      "rapporte": "rang_rapporte",
+      "apporte": "apport_recu"
+     }
+    },
+    "acces": {
+     "lieu": "lieu:le_grand_relais_des_frontieres_bureau_du_maitre",
+     "noeuds": {
+      "ouvre": "acces_ouvre",
+      "refus": "acces_refus",
+      "deja": "acces_deja"
+     }
+    },
+    "escorte": {
+     "secours": {
+      "cite": "lieu:lutecia"
+     },
+     "noeuds": {
+      "secours_accepte": "secours_acceptee",
+      "accepte": "secours_acceptee"
+     }
+    },
+    "renseignement": {
+     "noeuds": {
+      "ouvre": "renseignement_ouvre"
+     }
+    }
+   },
+   "dialogue": {
+    "noeud_depart": "accueil",
+    "noeuds": {
+     "accueil": {
+      "texte": "Derrière le long comptoir de chêne ciré, une jeune femme en veste bleu nuit bordée d'or lève les yeux d'un registre épais. Un petit médaillon brille à son cou. « Bienvenue au Grand Relais des Frontières, {prenom}. Éléonore de Vaugirard, secrétaire de la Guilde. » Sa voix est posée, comme si rien au monde ne pouvait la presser. « Que puis-je pour vous ? »",
+      "choix": [
+       {
+        "id": "inscription",
+        "label": "Je voudrais ma carte d'aventurier.",
+        "next": "inscription_propose",
+        "condition": {
+         "don_recu": false,
+         "don_a_remplacer": false
+        }
+       },
+       {
+        "id": "carte_perdue",
+        "label": "« J'ai… perdu ma carte d'aventurier. »",
+        "condition": {
+         "don_a_remplacer": true
+        },
+        "action": {
+         "service": "don"
+        }
+       },
+       {
+        "id": "rang_proposer",
+        "label": "Une épreuve pour monter en rang ?",
+        "next": "rang_propose",
+        "condition": {
+         "rang_offert": true
+        }
+       },
+       {
+        "id": "rang_rapporter",
+        "label": "C'est fait. Le {espece} de {lieu} ne fera plus de victimes.",
+        "action": {
+         "service": "rang",
+         "op": "rapporter"
+        },
+        "condition": {
+         "rang_a_rapporter": true
+        }
+       },
+       {
+        "id": "apport_question",
+        "label": "Que faut-il pour atteindre le rang {rang_vise} ?",
+        "next": "apport_propose",
+        "condition": {
+         "rang_apport_offert": true,
+         "rang_apport_possible": false
+        }
+       },
+       {
+        "id": "apport_remettre",
+        "label": "J'ai rapporté ce que vous demandiez.",
+        "action": {
+         "service": "rang",
+         "op": "apporter"
+        },
+        "condition": {
+         "rang_apport_possible": true
+        }
+       },
+       {
+        "id": "rang_sommet",
+        "label": "Reste-t-il une épreuve à ma mesure ?",
+        "next": "rang_sommet",
+        "condition": {
+         "rang_max": true,
+         "rang_apport_offert": false
+        }
+       },
+       {
+        "id": "acces_passer",
+        "label": "Je voudrais voir la maîtresse de la Guilde.",
+        "condition": {
+         "acces_ouvrable": true
+        },
+        "action": {
+         "service": "acces",
+         "op": "passer"
+        }
+       },
+       {
+        "id": "acces_deja",
+        "label": "Je remonte voir la maîtresse.",
+        "condition": {
+         "acces_ouvert": true
+        },
+        "next": "acces_deja"
+       },
+       {
+        "id": "acces_pourquoi",
+        "label": "Qui dirige la Guilde, ici ?",
+        "condition": {
+         "acces_refuse": true
+        },
+        "next": "acces_refus"
+       },
+       {
+        "id": "memoire",
+        "label": "On dit que vous n'oubliez rien.",
+        "next": "memoire"
+       },
+       {
+        "id": "secours_offre",
+        "label": "Des aventuriers à secourir ?",
+        "next": "secours_propose",
+        "condition": {
+         "secours_offert": true
+        }
+       },
+       {
+        "id": "secours_relance",
+        "label": "Au sujet de {protege}…",
+        "next": "secours_relance",
+        "condition": {
+         "secours_en_cours": true
+        }
+       },
+       {
+        "id": "rien",
+        "label": "Je ne faisais que passer.",
+        "next": "fin"
+       },
+       {
+        "id": "piece_institut",
+        "label": "« Rien de l'Institut, pour moi ? »",
+        "next": "piece_institut",
+        "condition": {
+         "quete_active": {
+          "id": "quete:piece_derriere_le_mur",
+          "attendu": false
+         },
+         "quete_reussie": {
+          "id": "quete:escorte_aelis_abbaye_de_jumieges"
+         }
+        }
+       },
+       {
+        "id": "antichambre",
+        "label": "« La maîtresse a-t-elle des affaires hors du tableau ? »",
+        "next": "antichambre",
+        "influence": "pnj:maelys"
+       },
+       {
+        "id": "renseignement",
+        "label": "« Que sait-on, à la Guilde, de ce que je cherche ? »",
+        "action": {
+         "service": "renseignement"
+        }
+       }
+      ]
+     },
+     "inscription_propose": {
+      "texte": "Éléonore trempe sa plume sans vous quitter des yeux. « Certaines guildes font porter des caisses à leurs recrues, pour voir si elles arrivent entières. Le Grand Relais n'a pas ce luxe : les routes de l'Est nous prennent assez de monde sans que j'en envoie d'autres sur les chemins pour un exercice. » Elle ouvre le registre à une page vierge. « Votre nom, votre lignée, ce que vous savez faire — et la vérité, de préférence. Je finis toujours par la connaître. Si votre nom est déjà dans ce registre, je vous referai la carte ; sinon, il entrera au premier échelon, celui d'où tout le monde est parti. »",
+      "choix": [
+       {
+        "id": "inscrire",
+        "label": "Inscrivez-moi.",
+        "action": {
+         "service": "don"
+        }
+       },
+       {
+        "id": "attendre",
+        "label": "Pas encore.",
+        "next": "accueil"
+       }
+      ]
+     },
+     "inscription_faite": {
+      "texte": "Quelques lignes d'une écriture nette, un coup de buvard, puis elle fait glisser vers vous une plaque de cuir frappée du blason de la Guilde. « Votre carte. Elle vous ouvre le tableau des contrats et la salle des recrues — ici, au Grand Relais, pas ailleurs. Perdez-la, et revenez me voir : je saurai que c'est bien vous. » Un sourire bref. « Bienvenue parmi nous, {prenom}. »",
+      "choix": [
+       {
+        "id": "merci",
+        "label": "Merci, Éléonore.",
+        "next": "fin"
+       },
+       {
+        "id": "retour",
+        "label": "Une autre question…",
+        "next": "accueil"
+       }
+      ]
+     },
+     "inscription_trop_charge": {
+      "texte": "« Vous ne pouvez même plus glisser une carte dans votre sac ? » Elle hausse à peine un sourcil. « Allégez-vous, {prenom}. Le registre vous attendra. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "Je reviens le sac plus léger.",
+        "next": "fin"
+       }
+      ]
+     },
+     "inscription_sans_fonds": {
+      "texte": "« L'inscription ne coûte rien, {prenom}. Si le registre vous réclame une pièce, c'est qu'on a changé les règles sans me prévenir — et cela n'arrive jamais. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "Je reviendrai.",
+        "next": "fin"
+       }
+      ]
+     },
+     "rang_propose": {
+      "texte": "Éléonore déplie une note d'éclaireur couverte de croquis. « Vous voulez monter en rang ? La Guilde ne récompense pas l'envie, elle récompense les faits. Nos éclaireurs signalent un {espece} hors du commun du côté de {lieu} : une bête énorme, couverte du sang de ses victimes. Abattez-la, puis revenez me le dire. Le rang {rang_vise} et {xp} points d'expérience vous attendent. » Elle marque un temps. « Inutile d'enjoliver le récit : je saurai si vous mentez. »",
+      "choix": [
+       {
+        "id": "rang_accepter",
+        "label": "Je m'en charge.",
+        "action": {
+         "service": "rang",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "rang_reflechir",
+        "label": "Laissez-moi y réfléchir.",
+        "next": "accueil"
+       }
+      ]
+     },
+     "rang_accepte": {
+      "texte": "« C'est inscrit. » Une ligne, une date, sans une rature. « {lieu}. Et revenez en vie, {prenom} : j'ai déjà trop de noms à rayer ce mois-ci. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "J'y vais.",
+        "next": "fin"
+       }
+      ]
+     },
+     "rang_rapporte": {
+      "texte": "Elle vous écoute jusqu'au bout sans vous interrompre, pose deux questions précises — le terrain, l'heure —, puis hoche lentement la tête. « Vous dites vrai. » Elle grave une marque nette sur votre carte. « Rang {rang}. La Guilde attendra davantage de vous, maintenant. Et moi aussi. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "Merci, Éléonore.",
+        "next": "fin"
+       }
+      ]
+     },
+     "rang_sommet": {
+      "texte": "« Une épreuve à votre mesure ? » Éléonore referme le registre, lentement, et pose la main à plat sur la couverture. « Rang {rang}. Adamantite. Il n'y a pas de page après celle-ci, {prenom} : la Guilde n'a plus rien à vous demander, ici ni ailleurs. » Elle vous regarde longtemps, comme le jour où vous avez posé la main sur ce comptoir pour la première fois. « Ce qui viendra maintenant, personne ne vous le confiera. Il faudra aller le chercher vous-même — et revenir me le raconter. Je l'écrirai. » Un léger sourire. « Ce sera la première fois. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "Ce fut un honneur.",
+        "next": "fin"
+       }
+      ]
+     },
+     "apport_propose": {
+      "texte": "Éléonore pose sa plume, ce qu'elle ne fait presque jamais. « Le rang {rang_vise}, {prenom}, ne se gagne plus dans nos bois. À ce rang-là, la Guilde vous envoie là où les autres ne reviennent pas. » Elle déroule une carte de France, fait courir son doigt le long des montagnes du sud, puis s'arrête sur les taches rouges semées à travers le pays. « Les vouivres nichent dans ces montagnes et rôdent dans les zones que la Guilde marque en rouge. La Tarasque, elle, ne quitte jamais ces zones rouges. Rapportez-moi la dépouille d'une vouivre, ou celle de la Tarasque — entière, ou ce que vous aurez pu en débiter : la tête, le corps, une patte, la queue. {xp} points d'expérience, {prime} pièces de cuivre, et votre nom sur la liste que je lis chaque soir à la maîtresse de la Guilde. »",
+      "choix": [
+       {
+        "id": "apport_infos",
+        "label": "Où chercher, exactement ?",
+        "next": "apport_infos"
+       },
+       {
+        "id": "partir",
+        "label": "J'y vais.",
+        "next": "fin"
+       },
+       {
+        "id": "retour",
+        "label": "Plus tard.",
+        "next": "accueil"
+       }
+      ]
+     },
+     "apport_infos": {
+      "texte": "« Pour une vouivre, les montagnes du sud : c'est au sud-ouest qu'on la croise le plus, mais les zones rouges en abritent aussi. Pour la Tarasque, les zones rouges seulement — on la signale surtout à l'est et au sud-est. » Elle tapote la carte, puis vous regarde droit dans les yeux. « Deux conseils. Une Tarasque entière pèse plus d'une tonne : débitez-la sur place et chargez une monture, personne ne vous demande de la porter sur votre dos. Et ne m'apportez pas une carcasse de wyverne en me jurant que c'est une vouivre. Je le verrai tout de suite — et je m'en souviendrai longtemps. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "Compris.",
+        "next": "fin"
+       },
+       {
+        "id": "retour",
+        "label": "Une autre question…",
+        "next": "accueil"
+       }
+      ]
+     },
+     "apport_recu": {
+      "texte": "Éléonore contourne le comptoir pour examiner longuement ce que vous avez rapporté — {objet} —, sans un mot. Puis elle revient à son registre. « Authentique. » La plume court. « Rang {rang}, {prenom}. Il y a trois ans, une compagnie entière est partie chercher ce que vous venez de poser devant moi. Deux en sont revenus. » Elle compte {prime} pièces de cuivre sur le chêne. « La maîtresse de la Guilde l'apprendra ce soir. De ma bouche. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "Merci, Éléonore.",
+        "next": "fin"
+       }
+      ]
+     },
+     "acces_ouvre": {
+      "texte": "Éléonore retrouve votre ligne dans le registre sans même la chercher, puis désigne l'escalier du fond. « Rang {rang}. Maëlys vous recevra. C'est en haut : {portail}. Frappez une fois, et allez droit au but — elle pèse chaque mot qu'on lui dit, et n'aime pas qu'on lui en fasse peser d'inutiles. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "Monter l'escalier.",
+        "next": "fin",
+        "deplacer": "lieu:le_grand_relais_des_frontieres_bureau_du_maitre"
+       }
+      ]
+     },
+     "acces_refus": {
+      "texte": "« Maëlys. » Elle ne lève même pas les yeux. « La maîtresse de la Guilde. Son bureau n'est pas ouvert aux recrues : il faut le rang D. Vous en êtes à {rang}. » Puis, plus doucement : « Je suis l'une des rares à pouvoir lui annoncer une mauvaise nouvelle sans trembler, {prenom}. Faites en sorte que la vôtre, le jour où vous monterez, soit une bonne. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "J'y travaille.",
+        "next": "fin"
+       }
+      ]
+     },
+     "acces_deja": {
+      "texte": "« Vous connaissez le chemin. » Un geste de la plume vers l'escalier du fond, sans quitter sa page. « Montez, {prenom}. »",
+      "choix": [
+       {
+        "id": "ok",
+        "label": "Monter l'escalier.",
+        "next": "fin",
+        "deplacer": "lieu:le_grand_relais_des_frontieres_bureau_du_maitre"
+       }
+      ]
+     },
+     "memoire": {
+      "texte": "« Je n'oublie rien : c'est mon métier. » Elle énumère, sans consulter le moindre papier. « Qui est inscrit, et pour quoi il est doué. Qui doit combien, et à qui. Quels contrats vous avez tenus, et lesquels vous avez rendus. Quels groupes sont dehors et depuis quand, quelles primes attendent encore qu'on les réclame, ce qui s'est passé dans chaque donjon qu'on nous a signalé. » Elle vous regarde enfin. « Et je reconnais sans peine quelqu'un qui arrange ce qu'il a vu en chemin. Cela vous évitera d'essayer. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "Retenez donc mon nom.",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "Au revoir.",
+        "next": "fin"
+       }
+      ]
+     },
+     "carte_remplacee": {
+      "texte": "Éléonore ne dit rien. Elle repose sa plume, croise les mains sur le registre et vous regarde jusqu'à ce que le silence devienne gênant. « Perdue. » Le mot sonne comme une ligne de plus dans le registre. « Je vous avais dit de revenir me voir si cela arrivait, {prenom}. Je n'avais pas dit que je l'espérais. » L'ombre d'un sourire, aussitôt rangée. Elle trace une carte neuve d'une écriture nette. « Rang {rang}, comme hier. Je n'ai rien oublié de vous. Tâchez de ne pas oublier celle-ci. »",
+      "choix": [
+       {
+        "id": "merci",
+        "label": "« Merci. Je ferai attention. »",
+        "next": "fin"
+       },
+       {
+        "id": "retour",
+        "label": "Une autre question…",
+        "next": "accueil"
+       }
+      ]
+     },
+     "secours_propose": {
+      "texte": "Un registre s'ouvre sur le comptoir, à une page encore fraîche d'encre. « Des aventuriers de la Guilde ne sont pas revenus : {protege}. Leur dernier signe de vie vient de là : {lieu_rencontre}. Blessés, d'après ce qu'on sait — mais ils tiennent encore une arme. »",
+      "choix": [
+       {
+        "id": "secours_details",
+        "label": "Qu'attend la Guilde ?",
+        "next": "secours_details"
+       },
+       {
+        "id": "secours_refuser",
+        "label": "Ce n'est pas pour moi.",
+        "next": "accueil"
+       }
+      ]
+     },
+     "secours_details": {
+      "texte": "« Qu'on les ramène ici, vivants : {destination}. La Guilde paie {xp} points d'expérience et {prime} pièces de cuivre, et elle se souvient de qui ne laisse pas les siens dehors. » Un doigt tapote la date en marge. « Ne traînez pas : passé quelques jours, il n'y aura plus personne à ramener. »",
+      "choix": [
+       {
+        "id": "secours_accepter",
+        "label": "J'y vais.",
+        "action": {
+         "service": "escorte",
+         "op": "accepter"
+        }
+       },
+       {
+        "id": "secours_refuser",
+        "label": "Laissez-moi y réfléchir.",
+        "next": "accueil"
+       }
+      ]
+     },
+     "secours_acceptee": {
+      "texte": "La plume court dans la marge. « C'est inscrit à votre nom, {prenom}. » Le registre se referme. « Ils sauront se défendre, mais ils ne courront plus : c'est à vous de les couvrir jusqu'au retour. Et si l'un d'eux tombe en chemin, la page reste ouverte pour rien. »",
+      "choix": [
+       {
+        "id": "partir",
+        "label": "Je pars sur-le-champ.",
+        "next": "fin"
+       },
+       {
+        "id": "retour",
+        "label": "Encore une chose…",
+        "next": "accueil"
+       }
+      ]
+     },
+     "secours_relance": {
+      "texte": "« Des nouvelles de {protege} ? » Le registre est rouvert à la même page. « Dernier signe de vie : {lieu_rencontre}. On les attend ici, et nulle part ailleurs : {destination}. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "J'y retourne.",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "Je m'en occupe.",
+        "next": "fin"
+       }
+      ]
+     },
+     "renseignement_ouvre": {
+      "texte": "Les registres de la Guilde s'ouvrent sur le comptoir, page après page de signalements griffonnés. « Voyons ce qui a été consigné. Dites-moi ce que vous cherchez. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "« Merci. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "piece_institut": {
+      "texte": "Éléonore fait courir son doigt dans le registre. « Une demande de l'Institut, déposée hier : un maître d'œuvre cherche quelqu'un de discret, déjà passé par un seuil. » Elle relève la tête. « Ce qui vous désigne assez. Maître Villard de Honnecourt, à la Cour des Arches. Il ne marchande pas, paraît-il ; il ne parle pas beaucoup non plus. »",
+      "choix": [
+       {
+        "id": "piece_institut_fin",
+        "label": "« Merci. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "antichambre": {
+      "texte": "Elle ouvre un second registre, plus mince, relié de bleu, et le tourne de façon que vous ne lisiez rien. « Certaines affaires ne vont pas au tableau. Elles passent par moi. » Une page tourne. « Et je note qui les termine. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "_id": "pnj:aenor_de_sully",
+   "type": "pnj",
+   "nom": "Aénor de Sully",
+   "race": "elfe",
+   "vocation": "magicien",
+   "portrait": "templier_elfe_f_magicienne_notre_dame01.jpg",
+   "description": "Commanderesse des Templiers de Notre-Dame. Elfe et magicienne, elle tient l'autel d'ancrage et sait sur quel seuil du monde il peut prendre pied, et pour combien de temps.",
+   "services": {
+    "portail": {
+     "ancrage": "lieu:notre_dame_portail",
+     "cout": {
+      "item": "item:cristal_de_mana_jaune",
+      "quantite": 1
+     },
+     "choix": "franchir",
+     "noeuds": {
+      "ouvert": "ouvert",
+      "ferme": "ferme",
+      "refus_cristal": "refus_cristal",
+      "refus_acces": "mu_refus"
+     }
+    }
+   },
+   "dialogue": {
+    "noeud_depart": "accueil",
+    "noeuds": {
+     "accueil": {
+      "texte": "Au pied de l'autel d'ancrage, une elfe en manteau blanc de Templière garde une main posée sur la roue de pierre, comme on sent battre un pouls. Elle ne se retourne qu'une fois la roue immobile. « Aénor de Sully. Je commande ceux qui gardent ce cercle. Vous êtes venu pour le seuil. »",
+      "choix": [
+       {
+        "id": "mu_pendant",
+        "label": "« L'Institut envoie Aélis de Montfaucon à Mu. »",
+        "next": "mu_pendant",
+        "condition": {
+         "quete_active": {
+          "id": "quete:partir_pour_mu"
+         }
+        }
+       },
+       {
+        "id": "mu_apres",
+        "label": "« Mu… »",
+        "next": "mu_apres",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:partir_pour_mu"
+         }
+        }
+       },
+       {
+        "id": "seuils",
+        "label": "« Où peut-on aller, en ce moment ? »",
+        "next": "seuils"
+       },
+       {
+        "id": "comment",
+        "label": "« Comment ce portail choisit-il où il mène ? »",
+        "next": "comment"
+       },
+       {
+        "id": "retour",
+        "label": "« Et pour revenir ? »",
+        "next": "retour"
+       },
+       {
+        "id": "fin",
+        "label": "(Prendre congé.)",
+        "next": "fin"
+       }
+      ]
+     },
+     "comment": {
+      "texte": "« Il ne choisit pas. Les portails du monde vont chacun d'un lieu à un autre, toujours le même. Celui-ci n'a pas d'autre bout. » Elle fait tourner la roue d'un cran. « La gemme violette tient l'ancrage ouvert. Quand quelqu'un, ailleurs, franchit son propre seuil, l'ancrage peut se glisser dans son passage et en prendre l'arrivée, le temps que ce seuil reste chaud. Le cristal jaune tient votre prise sur le passage d'un autre. Sans lui, vous n'arriveriez nulle part. »",
+      "choix": [
+       {
+        "id": "seuils",
+        "label": "« Montrez-moi les seuils. »",
+        "next": "seuils"
+       },
+       {
+        "id": "accueil",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "retour": {
+      "texte": "« Rien ne ramène ici. » Aénor le dit sans regret. « Presque personne n'arrive à Notre-Dame : un seul lieu y mène, et je ne vous dirai pas lequel. Vous rentrerez par les routes, ou par le portail que vous trouverez là-bas. Arrivé de l'autre côté, vous serez où arrivent ceux qui l'ont pris, et pas ailleurs. »",
+      "choix": [
+       {
+        "id": "seuils",
+        "label": "« Montrez-moi les seuils. »",
+        "next": "seuils"
+       },
+       {
+        "id": "accueil",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "seuils": {
+      "texte": "Aénor pose les deux mains sur la roue. Les runes s'allument une à une, puis s'éteignent, sauf quelques-unes. « Voilà ceux qu'on franchit ailleurs, en ce moment. Je peux vous y glisser encore {fermeture}. Ensuite viendront {seuils_suivants}. Le passage coûte un {cristal}, et il fond dans la roue. »",
+      "choix": [
+       {
+        "id": "franchir",
+        "label": "Franchir un seuil.",
+        "condition": {
+         "cristal_jaune_porte": true
+        },
+        "action": {
+         "service": "portail",
+         "op": "franchir"
+        }
+       },
+       {
+        "id": "sans_cristal",
+        "label": "« Je n'ai pas de cristal jaune. »",
+        "condition": {
+         "cristal_jaune_porte": false
+        },
+        "next": "refus_cristal"
+       },
+       {
+        "id": "attendre",
+        "label": "« J'attends les suivants. »",
+        "next": "seuils"
+       },
+       {
+        "id": "accueil",
+        "label": "« Pas maintenant. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "ouvert": {
+      "texte": "Le cristal jaune fond au creux de la roue. Une lumière jaune tient le vortex immobile le temps d'un pas. Vous arrivez à {destination}, là où arrivent ceux qui ont pris ce portail.",
+      "choix": [
+       {
+        "id": "fin",
+        "label": "Avancer.",
+        "next": "fin"
+       }
+      ]
+     },
+     "ferme": {
+      "texte": "« Trop tard. » La rune s'éteint sous la main d'Aénor. « Ce seuil s'est refroidi derrière les derniers qui l'ont pris. D'autres s'ouvrent. »",
+      "choix": [
+       {
+        "id": "seuils",
+        "label": "« Lesquels ? »",
+        "next": "seuils"
+       },
+       {
+        "id": "fin",
+        "label": "(Prendre congé.)",
+        "next": "fin"
+       }
+      ]
+     },
+     "refus_cristal": {
+      "texte": "« Sans cristal jaune, la roue ne tient rien, et vous non plus. » Aénor retire ses mains. « On en trouve tout au fond des catacombes, et, dit-on, dans le coffre du puits de Chartres. Revenez avec un cristal. »",
+      "choix": [
+       {
+        "id": "accueil",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "(Prendre congé.)",
+        "next": "fin"
+       }
+      ]
+     },
+     "mu_pendant": {
+      "texte": "Aénor quitte la roue des yeux pour la première fois. Elle regarde Aélis, la lettre au cachet de la coupole, puis vous. « Je vous ai dit qu'un seul lieu menait ici. » Elle pose la paume sur une rune que vous n'aviez pas vue s'allumer. « Celle-ci ne tourne pas avec les autres. Elle ne s'ouvre qu'à ceux qu'on attend de l'autre côté. Le prix ne change pas : un cristal jaune. »",
+      "choix": [
+       {
+        "id": "seuils",
+        "label": "« Montrez-moi les seuils. »",
+        "next": "seuils"
+       },
+       {
+        "id": "mu_retour",
+        "label": "« Et pour revenir de là-bas ? »",
+        "next": "mu_retour"
+       }
+      ]
+     },
+     "mu_retour": {
+      "texte": "« De ce côté-là aussi, quelqu'un tient une roue. Il vous demandera la même chose que moi. » Elle hausse à peine les épaules. « Ils ont de quoi payer, là-bas. Ils ne le donnent pas. »",
+      "choix": [
+       {
+        "id": "seuils",
+        "label": "« Montrez-moi les seuils. »",
+        "next": "seuils"
+       },
+       {
+        "id": "accueil",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "mu_apres": {
+      "texte": "« Ne le dites pas trop fort, sous ces voûtes. » Aénor fait tourner la roue d'un cran. « Les Templiers de Notre-Dame gardent ce nom depuis plus longtemps que je ne garde ce cercle. Vous êtes revenu par la rune qui ne tourne pas. Elle s'ouvrira encore pour vous, au même prix. »",
+      "choix": [
+       {
+        "id": "seuils",
+        "label": "« Montrez-moi les seuils. »",
+        "next": "seuils"
+       },
+       {
+        "id": "accueil",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       }
+      ]
+     },
+     "mu_refus": {
+      "texte": "La rune qui ne tourne pas s'est éteinte sous la main d'Aénor. « Pas pour vous, pas maintenant. »",
+      "choix": [
+       {
+        "id": "seuils",
+        "label": "« Les autres seuils ? »",
+        "next": "seuils"
+       },
+       {
+        "id": "fin",
+        "label": "(Prendre congé.)",
+        "next": "fin"
+       }
+      ]
+     }
+    }
+   },
+   "influence": {
+    "siege": "Templiers de Notre-Dame",
+    "cite": "lieu:lutecia",
+    "antichambre": "lieu:notre_dame",
+    "intermediaire": "pnj:templier_florian_bouzereau",
+    "offres": [
+     {
+      "cle": "gargouilles_du_fleuve",
+      "titre": "Patrouille sur le fleuve",
+      "description": "Des gargouilles nichent le long du fleuve, hors les murs, et remontent la nuit vers le parvis. Florian en a compté deux de trop cette semaine.",
+      "etape_min": "inconnu",
+      "objectif": {
+       "type": "kill",
+       "cible": "espece:gargouille",
+       "quantite": 2
+      },
+      "impacts": {
+       "respect": "+"
+      },
+      "recompenses": {
+       "xp": 60,
+       "cuivre": 40
+      }
+     },
+     {
+      "cle": "cristal_pour_l_autel",
+      "titre": "Un cristal pour l'autel",
+      "description": "Un cristal de mana jaune, remis à Notre-Dame plutôt que vendu. Les Templiers rationnent les passages ; chaque cristal qui leur revient en est un que la Hanse ne vendra pas.",
+      "etape_min": "connu",
+      "objectif": {
+       "type": "collect",
+       "cible": "item:cristal_de_mana_jaune",
+       "quantite": 1
+      },
+      "impacts": {
+       "dependance": "++",
+       "confiance": "+"
+      },
+      "recompenses": {
+       "xp": 80,
+       "cuivre": 0
+      },
+      "perdant": {
+       "personnalite": "pnj:hanse_de_l_eau",
+       "impacts": {
+        "interet": "-"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "_id": "pnj:templier_florian_bouzereau",
+   "type": "pnj",
+   "nom": "Florian Bouzereau",
+   "race": "ogre",
+   "vocation": "garde",
+   "portrait": "templier_ogre_m_garde_temple02.jpg",
+   "description": "Templier ogre de la garde de Notre-Dame. Il se tient devant les portes de la nef, là où le parvis cesse d'être à tout le monde, et ne laisse approcher le portail des Frères Aborigènes qu'aux aventuriers de rang A de la guilde de Lutècia.",
+   "services": {
+    "acces": {
+     "lieu": "lieu:notre_dame_portail",
+     "noeuds": {
+      "ouvre": "acces_ouvre",
+      "refus": "acces_refus",
+      "deja": "acces_deja"
+     }
+    }
+   },
+   "dialogue": {
+    "noeud_depart": "accueil",
+    "noeuds": {
+     "accueil": {
+      "texte": "Au sommet des marches, devant les grandes portes de la nef, {pnj} barre le passage de toute sa carrure d'ogre, une épée parcourue d'éclairs plantée à côté de lui comme une borne. Derrière lui, tout au fond, la lueur du portail tourne sans fin, et un bourdonnement grave fait vibrer les dalles jusque sous vos pieds. « Halte. Le parvis est à tout le monde. La nef, non. »",
+      "choix": [
+       {
+        "id": "passer",
+        "label": "« Laissez-moi passer. »",
+        "condition": {
+         "acces_ouvrable": true
+        },
+        "action": {
+         "service": "acces",
+         "op": "passer"
+        }
+       },
+       {
+        "id": "deja",
+        "label": "« C'est encore moi. »",
+        "condition": {
+         "acces_ouvert": true
+        },
+        "next": "acces_deja"
+       },
+       {
+        "id": "pourquoi",
+        "label": "« Qui a le droit d'entrer ? »",
+        "condition": {
+         "acces_refuse": true
+        },
+        "next": "acces_refus"
+       },
+       {
+        "id": "convoi",
+        "label": "« Les caisses d'Auxerre sont entrées. Pourquoi pas moi ? »",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:escorte_convoi_de_lutecia"
+         },
+         "acces_refuse": true
+        },
+        "next": "convoi"
+       },
+       {
+        "id": "bruit",
+        "label": "« Ce grondement, c'est le portail ? »",
+        "next": "bruit"
+       },
+       {
+        "id": "gemmes",
+        "label": "« De quoi se nourrit-il ? »",
+        "next": "gemmes"
+       },
+       {
+        "id": "architectes",
+        "label": "« Pourquoi tant d'architectes sur le parvis ? »",
+        "next": "architectes"
+       },
+       {
+        "id": "antichambre",
+        "label": "« Dame Aénor a-t-elle besoin de quelqu'un ? »",
+        "next": "antichambre",
+        "influence": "pnj:aenor_de_sully"
+       },
+       {
+        "id": "rien",
+        "label": "« Rien, je repars. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "acces_ouvre": {
+      "texte": "{pnj} prend votre carte d'aventurier, la retourne, suit d'un doigt énorme le sceau de la guilde de Lutècia et le rang inscrit en marge, puis vous la rend. Il s'écarte d'un pas, et le bourdonnement de la nef vous arrive d'un coup, plein, comme une porte qu'on ouvre sur une forge. « Passez. Ne touchez pas à l'autel, ne marchez pas dans les tracés des Architectes, et si l'arche change de couleur, reculez sans discuter. »",
+      "choix": [
+       {
+        "id": "fin",
+        "label": "Entrer dans la nef.",
+        "next": "fin",
+        "deplacer": "lieu:notre_dame_portail"
+       }
+      ]
+     },
+     "acces_refus": {
+      "texte": "« {portail}, ce n'est pas un passage de foire. » Il ne bouge pas d'un pouce. « Deux choses, et les deux ensemble : une carte de la guilde des aventuriers de Lutècia — pas celle d'Auxerre, pas celle d'ailleurs — et le rang A inscrit dessus. » Il désigne la lueur du fond d'un mouvement de menton. « Cette arche vous pose n'importe où dans le monde connu. La guilde de Lutècia répond de ceux qu'elle y envoie. Les autres, personne ne sait où ils finissent, ni ce qu'ils ramènent avec eux. »",
+      "choix": [
+       {
+        "id": "retour",
+        "label": "Revenir.",
+        "next": "accueil"
+       },
+       {
+        "id": "fin",
+        "label": "S'en aller.",
+        "next": "fin"
+       }
+      ]
+     },
+     "acces_deja": {
+      "texte": "« Vous, je vous connais. » {pnj} s'écarte avant que vous ayez sorti votre carte. « Passez, {prenom}. L'autel est chargé : les Architectes ont posé une gemme neuve ce matin. »",
+      "choix": [
+       {
+        "id": "fin",
+        "label": "Entrer dans la nef.",
+        "next": "fin",
+        "deplacer": "lieu:notre_dame_portail"
+       },
+       {
+        "id": "retour",
+        "label": "Revenir.",
+        "next": "accueil"
+       }
+      ]
+     },
+     "convoi": {
+      "texte": "Il a un grognement qui ressemble à un rire. « Les caisses d'Auxerre, je les ai fait porter jusqu'aux cryptes par mes propres templiers. Elles ne vont nulle part, les caisses : on les taille en gemmes, et l'autel les mange. » Il vous regarde de haut, ce qui ne lui demande aucun effort. « Vous, vous iriez quelque part. Dame Éléonore répond de vous sur la route de l'Yonne, et je la crois. Mais la route de l'Yonne n'est pas le monde. Revenez avec la carte de Lutècia et le rang A. »",
+      "choix": [
+       {
+        "id": "gemmes",
+        "label": "« On les taille en gemmes ? »",
+        "next": "gemmes"
+       },
+       {
+        "id": "retour",
+        "label": "Revenir.",
+        "next": "accueil"
+       }
+      ]
+     },
+     "bruit": {
+      "texte": "« Le portail. » Il le dit comme on nomme un voisin bruyant. « Il tourne jour et nuit. Le bourdonnement, c'est l'arche qui tient son ancrage. Le claquement sec, de temps en temps, c'est quelqu'un qui arrive d'un bout du monde. » Il tend l'oreille, et vous l'entendez aussi : un craquement bref, puis une odeur d'orage qui descend les marches. « Tenez, en voilà un. Le jour où ça se tait, on court tous. Ça ne s'est jamais tu. »",
+      "choix": [
+       {
+        "id": "gemmes",
+        "label": "« Et qu'est-ce qui le fait tourner ? »",
+        "next": "gemmes"
+       },
+       {
+        "id": "retour",
+        "label": "Revenir.",
+        "next": "accueil"
+       }
+      ]
+     },
+     "gemmes": {
+      "texte": "« Des pierres de mana. » Il lève un poing gros comme un melon. « Une gemme violette de deux cent cinquante grammes, pas plus lourde que ça, posée au cœur de l'autel, et l'arche vous ouvre un chemin jusqu'à l'autre bout du monde connu. Les portails que la grande vague a dérangés en avalent des caisses entières pour trois cités de distance, quand ils ne vous recrachent pas de travers. » Il frappe le pavé du talon. « Celui-ci, la vague ne l'a pas touché : il n'y a presque pas de mana par ici, et c'est justement ce qui l'a sauvé. Les pierres, on les fait venir de loin, et on les garde en bas, dans les cryptes. »",
+      "choix": [
+       {
+        "id": "architectes",
+        "label": "« Qui les pose, ces pierres ? »",
+        "next": "architectes"
+       },
+       {
+        "id": "retour",
+        "label": "Revenir.",
+        "next": "accueil"
+       }
+      ]
+     },
+     "architectes": {
+      "texte": "« L'Institut. » Il jette un regard vers un groupe en manteaux gris qui mesure une colonne du porche à la chaîne d'arpenteur. « Les Architectes ne sont à Lutècia que pour ce portail. Un des Frères Aborigènes l'a posé sur cette île avant qu'il y ait une cité autour, et personne depuis n'a su en bâtir un pareil. Alors ils viennent l'étudier : l'arche, les runes de l'autel, les ancrages. Ceux qui finissent par comprendre partent entretenir les portails des autres cités. » Il hausse les épaules, ce qui fait grincer ses plates. « Ceux qui ne comprennent pas restent ici et mesurent mes colonnes. »",
+      "choix": [
+       {
+        "id": "bruit",
+        "label": "« Et ce grondement, ils savent l'expliquer ? »",
+        "next": "bruit"
+       },
+       {
+        "id": "retour",
+        "label": "Revenir.",
+        "next": "accueil"
+       }
+      ]
+     },
+     "antichambre": {
+      "texte": "Il ne quitte pas les portes. « Dame Aénor ne reçoit pas. Elle fait savoir. » De sa ceinture, il tire un rouleau scellé de cire rouge et le soupèse. « Et c'est moi qui sais. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "_id": "pnj:commandeur_de_montmartre",
+   "type": "pnj",
+   "nom": "Le commandeur de Montmartre",
+   "influence": {
+    "siege": "Paladins de Montmartre",
+    "cite": "lieu:lutecia",
+    "antichambre": "lieu:montmartre",
+    "intermediaire": "pnj:thibaut_de_clichy",
+    "offres": [
+     {
+      "cle": "loups_du_relais",
+      "titre": "Les loups du relais",
+      "description": "Sur la grande route du nord, les loups tiennent les talus et les voyageurs ne passent plus. Le chancelier a cerclé le Relais de Saint-Denis en rouge sur sa carte.",
+      "etape_min": "inconnu",
+      "objectif": {
+       "type": "kill",
+       "cible": "espece:loup",
+       "quantite": 4
+      },
+      "impacts": {
+       "respect": "+"
+      },
+      "recompenses": {
+       "xp": 30,
+       "cuivre": 30
+      }
+     },
+     {
+      "cle": "remedes_pour_chartres",
+      "titre": "Des remèdes pour Chartres",
+      "description": "Trois remèdes pour les pèlerins qui attendent à Chartres. La Halle aux changes des Épars les fera porter.",
+      "etape_min": "inconnu",
+      "objectif": {
+       "type": "transport",
+       "destination": "lieu:la_halle_aux_changes_des_epars",
+       "cargaison": [
+        {
+         "item": "item:remede",
+         "quantite": 3
+        }
+       ],
+       "duree": 259200
+      },
+      "impacts": {
+       "confiance": "++"
+      },
+      "recompenses": {
+       "xp": 40,
+       "cuivre": 30
+      }
+     }
+    ]
+   }
+  },
+  {
+   "_id": "pnj:thibaut_de_clichy",
+   "type": "pnj",
+   "nom": "Thibaut de Clichy",
+   "race": "nain",
+   "vocation": "paladin",
+   "portrait": "chancelier_nain_m_montmartre01.webp",
+   "description": "Chancelier du commandeur des Paladins de Montmartre. Un nain à la barbe grise tressée en deux nattes cerclées de fer, tunique ivoire sur cotte de mailles. Il garde le sceau du commandeur quand celui-ci est sur les routes, c'est-à-dire presque toujours.",
+   "dialogue": {
+    "noeud_depart": "accueil",
+    "noeuds": {
+     "accueil": {
+      "texte": "Un nain en tunique ivoire roule une carte, la noue d'un cordon, la pose sur une pile d'autres. Par la fenêtre, une baliste pointe vers un ciel vide. « Le commandeur est sur les routes, comme d'habitude. Je tiens son sceau en attendant. »",
+      "choix": [
+       {
+        "id": "saint_denis",
+        "label": "« J'ai mené le convoi de Saint-Denis avec Bouchard. »",
+        "next": "saint_denis",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:escorte_montmartre_route_de_saint_denis"
+         }
+        }
+       },
+       {
+        "id": "role",
+        "label": "« Que faites-vous ici ? »",
+        "next": "role"
+       },
+       {
+        "id": "conseil",
+        "label": "« Et le conseil de la ville ? »",
+        "next": "conseil"
+       },
+       {
+        "id": "cristaux",
+        "label": "« Les cristaux jaunes passent par vos routes ? »",
+        "next": "cristaux"
+       },
+       {
+        "id": "antichambre",
+        "label": "« Le commandeur a-t-il besoin de bras ? »",
+        "next": "antichambre",
+        "influence": "pnj:commandeur_de_montmartre"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "saint_denis": {
+      "texte": "Il défait le cordon d'une carte, la déroule, pose le pouce sur un coude de la route du nord. Une croix fraîche à l'encre y est tracée. « Le coude. Bouchard a fait son rapport. » Il roule la carte. « Je l'ai porté au conseil. Ils ont voté une palissade. » Il ne dit pas si elle a été bâtie.",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "role": {
+      "texte": "« Je compte les relais qui tiennent et ceux qui ne tiennent plus. » Il tapote la pile de cartes. « Chaque convoi que nous escortons revient avec la liste de ce qui manque : une palissade, un puits, trois hommes. Je la porte au conseil. Le conseil la lit, en général. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "conseil": {
+      "texte": "« Nous y siégeons. Nous y votons peu. » Il gratte sa barbe tressée. « Les routes ne sont à personne : ni à Lutècia, ni à une autre cité. Alors quand la ville veut quelque chose de nous, elle demande. Et quand nous voulons quelque chose d'elle… » Il désigne les cartes empilées. « … nous attendons. »",
+      "choix": [
+       {
+        "id": "sceau",
+        "label": "« Et ce sceau ? »",
+        "next": "sceau"
+       },
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "sceau": {
+      "texte": "Il soulève le disque de bronze au bout de sa chaînette et le laisse retomber contre la tunique. « Il ouvre les relais, les écuries, les portes des monastères-relais. Il ferme aussi quelques bouches. » Il ne précise pas lesquelles.",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "cristaux": {
+      "texte": "« Ceux d'Auxerre, oui. Mine, entrepôt, route, porte du sud-est. » Il suit le trajet du doigt sur une carte sans la regarder. « Chaque convoi coûte trois paladins pendant dix jours. Le conseil se dispute le prix des cristaux ; personne ne parle de celui de l'escorte. » Il laisse retomber sa main. « Qu'ils les rationnent ou qu'ils les vendent, je veux seulement qu'on paie la route. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "antichambre": {
+      "texte": "Il dénoue le cordon d'une carte et l'étale, une pierre à chaque coin. « Les routes ne manquent jamais de travail. Les bras, si. » Son doigt suit un trait d'encre jusqu'à un relais cerclé de rouge.",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "_id": "pnj:architecte_en_chef_de_la_cour_des_arches",
+   "type": "pnj",
+   "nom": "L'Architecte en chef de la Cour des Arches",
+   "influence": {
+    "siege": "Architectes de la Cour des Arches",
+    "cite": "lieu:lutecia",
+    "antichambre": "lieu:la_cour_des_arches",
+    "intermediaire": "pnj:pierre_de_montreuil",
+    "offres": [
+     {
+      "cle": "pierre_des_carrieres",
+      "titre": "La pierre des carrières",
+      "description": "L'Institut taille une voûte d'essai. Il lui faut du calcaire de taille, et Maître Villard ne veut pas de celui des Halles.",
+      "etape_min": "inconnu",
+      "objectif": {
+       "type": "collect",
+       "cible": "item:calcaire",
+       "quantite": 4
+      },
+      "impacts": {
+       "dependance": "+"
+      },
+      "recompenses": {
+       "xp": 25,
+       "cuivre": 30
+      }
+     },
+     {
+      "cle": "cristal_pour_l_institut",
+      "titre": "Un cristal pour l'Institut",
+      "description": "Un cristal de mana jaune pour les mesures de l'Institut, plutôt que pour l'autel de Notre-Dame. Le greffier ne cache pas que les Templiers l'auraient voulu.",
+      "etape_min": "connu",
+      "objectif": {
+       "type": "collect",
+       "cible": "item:cristal_de_mana_jaune",
+       "quantite": 1
+      },
+      "impacts": {
+       "respect": "++"
+      },
+      "recompenses": {
+       "xp": 80,
+       "cuivre": 0
+      },
+      "perdant": {
+       "personnalite": "pnj:aenor_de_sully",
+       "impacts": {
+        "interet": "-"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "_id": "pnj:pierre_de_montreuil",
+   "type": "pnj",
+   "nom": "Pierre de Montreuil",
+   "race": "elfe",
+   "vocation": "lettre",
+   "portrait": "greffier_elfe_m_cour_des_arches01.webp",
+   "description": "Greffier de la Cour des Arches. Un elfe aux longs cheveux noirs noués sur la nuque, robe d'atelier gris ardoise tachée d'encre et de poussière de pierre. C'est lui qui porte au conseil de Lutècia les avis de l'Institut des Architectes.",
+   "dialogue": {
+    "noeud_depart": "accueil",
+    "noeuds": {
+     "accueil": {
+      "texte": "Un elfe en robe grise mesure au compas un plan de voûte, reporte la mesure, fronce les sourcils, recommence. « Si vous cherchez Maître Villard, il est à sa table. Si vous cherchez l'Institut, vous y êtes. Si vous cherchez le conseil, c'est moi qui y porte nos avis. »",
+      "choix": [
+       {
+        "id": "mu",
+        "label": "« J'ai accompagné Aélis jusqu'à Mu. »",
+        "next": "mu",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:partir_pour_mu"
+         }
+        }
+       },
+       {
+        "id": "jumieges",
+        "label": "« Vous avez lu les mesures de Jumièges ? »",
+        "next": "jumieges",
+        "condition": {
+         "quete_reussie": {
+          "id": "quete:escorte_aelis_abbaye_de_jumieges"
+         }
+        }
+       },
+       {
+        "id": "avis",
+        "label": "« Quels avis ? »",
+        "next": "avis"
+       },
+       {
+        "id": "cristaux",
+        "label": "« Que pensent les Architectes des cristaux jaunes ? »",
+        "next": "cristaux"
+       },
+       {
+        "id": "antichambre",
+        "label": "« L'Institut a-t-il besoin de quelqu'un ? »",
+        "next": "antichambre",
+        "influence": "pnj:architecte_en_chef_de_la_cour_des_arches"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "mu": {
+      "texte": "Le compas s'immobilise. « On me l'a dit. » Il reporte une mesure, très soigneusement, à côté de celle qu'il avait déjà prise. « J'ai demandé trois fois à parachever ma formation là-bas. Trois fois, on m'a répondu que les archives avaient besoin de moi. » Il souffle sur la poussière du plan. « Elles en ont besoin, c'est vrai. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "jumieges": {
+      "texte": "« Lues, recopiées, archivées. » Il tire un rouleau d'un casier sans chercher. « Elles ne s'accordent avec aucun portail que nous connaissons. Aélis y voit une porte ancienne. Maître Villard, une mauvaise lecture. » Il remet le rouleau à sa place. « Je les ai rangées entre les deux. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "avis": {
+      "texte": "« Sur les portails, surtout. » Il referme le compas d'un geste sec. « Le conseil vote sur des choses qu'il ne comprend pas. On les lui explique. Il vote quand même autre chose. » Il roule le plan. « Mon travail, c'est que la deuxième partie arrive moins souvent. »",
+      "choix": [
+       {
+        "id": "batir",
+        "label": "« Vous bâtissez, aussi ? »",
+        "next": "batir"
+       },
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "batir": {
+      "texte": "« Je dessine, je vérifie, j'archive. » D'un mouvement du menton, il montre les plans épinglés aux piliers. « On a beaucoup bâti dans cette ville, et presque rien de ce qui compte n'a été bâti par nous. » Il n'en dit pas davantage.",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "cristaux": {
+      "texte": "« Que Notre-Dame est l'œuvre d'un des frères, et que personne ici ne saurait la refaire. » Il ne lève pas les yeux. « La Hanse voudrait que le portail serve davantage, les Templiers qu'il serve moins, et nous qu'il serve longtemps. Chaque cristal brûlé pour un passage de confort, c'est un cristal qui manquera le jour où l'ancrage faiblira. » Un trait de plume. « S'il faiblit un jour. Nous n'en savons rien. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "antichambre": {
+      "texte": "Il pose son compas sans quitter la mesure des yeux. « L'Institut a des besoins. Il a aussi des préférences sur ceux qui les satisfont. » Il glisse vers vous une liste d'une écriture serrée.",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "_id": "pnj:hanse_de_l_eau",
+   "type": "pnj",
+   "nom": "La Hanse de l'eau",
+   "influence": {
+    "siege": "Marchands",
+    "cite": "lieu:lutecia",
+    "antichambre": "lieu:la_maison_de_negoce_de_la_greve",
+    "intermediaire": "pnj:perrenelle_marcel",
+    "offres": [
+     {
+      "cle": "sel_pour_orleans",
+      "titre": "Du sel pour Orléans",
+      "description": "Deux blocs de sel gemme attendus à la Maison de négoce des Gabarres. Perrenelle entaille la taille au départ ; les gabarriers l'entailleront à l'arrivée.",
+      "etape_min": "inconnu",
+      "objectif": {
+       "type": "transport",
+       "destination": "lieu:la_maison_de_negoce_des_gabarres",
+       "cargaison": [
+        {
+         "item": "item:Sel_gemme",
+         "quantite": 2
+        }
+       ],
+       "duree": 259200
+      },
+      "impacts": {
+       "confiance": "+"
+      },
+      "recompenses": {
+       "xp": 30,
+       "cuivre": 40
+      }
+     },
+     {
+      "cle": "avant_les_autres",
+      "titre": "Avant les autres",
+      "description": "Une maison rivale rachète toutes les truffes qui passent les portes. La Hanse veut les siennes avant.",
+      "etape_min": "connu",
+      "objectif": {
+       "type": "collect",
+       "cible": "item:Truffe",
+       "quantite": 3
+      },
+      "impacts": {
+       "interet": "+"
+      },
+      "recompenses": {
+       "xp": 40,
+       "cuivre": 60
+      }
+     }
+    ]
+   }
+  },
+  {
+   "_id": "pnj:perrenelle_marcel",
+   "type": "pnj",
+   "nom": "Perrenelle Marcel",
+   "race": "ogre",
+   "vocation": "marchand",
+   "portrait": "facteur_ogre_f_hanse_de_l_eau01.webp",
+   "description": "Facteur de la Hanse de l'eau, la compagnie des bateliers et des négociants du fleuve, qui parle pour les marchands au conseil de Lutècia. Une ogresse en drap bleu sombre, une nef d'argent à l'épaule, des tailles de bois entaillées à la ceinture.",
+   "dialogue": {
+    "noeud_depart": "accueil",
+    "noeuds": {
+     "accueil": {
+      "texte": "Une ogresse en drap bleu entaille une taille de bois au couteau, compte les entailles du pouce, puis vous regarde. « Vous vendez, vous achetez, ou vous venez pour la Hanse ? Le comptoir, c'est à côté. Moi, c'est le fleuve. »",
+      "choix": [
+       {
+        "id": "bateliers",
+        "label": "« On vous a parlé de moi ? »",
+        "next": "bateliers",
+        "condition": {
+         "rang_min": {
+          "cite": "lieu:lutecia",
+          "rang": "B"
+         }
+        }
+       },
+       {
+        "id": "hanse",
+        "label": "« Qu'est-ce que la Hanse ? »",
+        "next": "hanse"
+       },
+       {
+        "id": "siege",
+        "label": "« Vous siégez au conseil ? »",
+        "next": "siege"
+       },
+       {
+        "id": "cristaux",
+        "label": "« Et les cristaux jaunes ? »",
+        "next": "cristaux"
+       },
+       {
+        "id": "antichambre",
+        "label": "« La Hanse a-t-elle une affaire pour moi ? »",
+        "next": "antichambre",
+        "influence": "pnj:hanse_de_l_eau"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "bateliers": {
+      "texte": "Elle décroche une taille de sa ceinture, la tourne vers la lumière. Les entailles sont fraîches. « Les bateliers. Ils disent qu'avec vous, une cargaison arrive entière ou n'arrive pas, mais qu'on sait toujours pourquoi. » Elle raccroche la taille. « C'est plus rare que l'honnêteté. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "hanse": {
+      "texte": "« Les bateliers, les négociants du fleuve, et ceux qui leur prêtent. » Elle tapote la petite nef d'argent à son épaule. « Tout ce qui entre à Lutècia par l'eau passe sous nos yeux : le grain de la Beauce, le vin, la pierre. Le conseil nous garde un siège parce que, sans nous, il a faim au bout d'une semaine. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "siege": {
+      "texte": "« Pas moi. Le maître de la Hanse. » Elle hausse ses larges épaules. « Moi, je compte, je fais savoir, et je me souviens de qui a payé à l'heure. » Elle glisse la taille à sa ceinture, à côté de cinq autres. « Ça finit toujours par peser plus lourd qu'un siège. »",
+      "choix": [
+       {
+        "id": "tailles",
+        "label": "« Cinq tailles. Cinq comptes ? »",
+        "next": "tailles"
+       },
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "tailles": {
+      "texte": "Elle pose la main dessus, à plat. « Cinq sièges. » Un silence. Dehors, un débardeur jure en laissant tomber un tonneau sur la grève. « Chacun nous doit quelque chose. Certains le savent. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "cristaux": {
+      "texte": "Elle cesse de compter. « Les Templiers les rationnent, la Guilde en réclame pour ses rangs A, et nous, on voudrait seulement qu'ils se vendent comme le reste, au poids et au grand jour. » Elle reprend son couteau. « Tant qu'on les cache, d'autres les vendent dans le noir. Le jour où le conseil votera là-dessus, la Hanse se souviendra de ses amis. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "antichambre": {
+      "texte": "Elle entaille sa taille de bois d'un coup sec et souffle sur la coche. « La Hanse paie ce qu'elle doit, le jour dit, au denier près. » Elle range le couteau. « Et elle se souvient de qui l'a fait attendre. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "_id": "pnj:grand_coesre",
+   "type": "pnj",
+   "nom": "Le Grand Coësre",
+   "influence": {
+    "siege": "Cour des Miracles",
+    "cite": "lieu:lutecia",
+    "antichambre": "lieu:cour_des_miracles",
+    "intermediaire": "pnj:ragot_archisuppot",
+    "offres": [
+     {
+      "cle": "paquet_sans_questions",
+      "titre": "Un paquet sans questions",
+      "description": "Un paquet ficelé serré, pas plus lourd qu'une miche. Ragot ne dit pas ce qu'il contient. À la Pesée juste du Martroi, à Orléans, quelqu'un l'attend sans poser de questions non plus.",
+      "etape_min": "inconnu",
+      "objectif": {
+       "type": "transport",
+       "destination": "lieu:la_pesee_juste_du_martroi",
+       "cargaison": [
+        {
+         "item": "item:relique",
+         "quantite": 1
+        }
+       ],
+       "duree": 172800
+      },
+      "impacts": {
+       "confiance": "+"
+      },
+      "recompenses": {
+       "xp": 30,
+       "cuivre": 50
+      }
+     },
+     {
+      "cle": "pour_les_douleurs_de_la_cour",
+      "titre": "Pour les douleurs de la Cour",
+      "description": "Les infirmes de la Cour guérissent le soir ; certaines douleurs, elles, sont vraies. Ragot veut des capsules de pavot sans passer par un apothicaire. La prévôté n'aimerait pas l'apprendre.",
+      "etape_min": "connu",
+      "objectif": {
+       "type": "collect",
+       "cible": "item:Capsules_de_pavot",
+       "quantite": 3
+      },
+      "impacts": {
+       "dette": "++"
+      },
+      "recompenses": {
+       "xp": 40,
+       "cuivre": 50
+      },
+      "perdant": {
+       "personnalite": "pnj:prevot_de_lutecia",
+       "impacts": {
+        "interet": "-"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "_id": "pnj:ragot_archisuppot",
+   "type": "pnj",
+   "nom": "Ragot",
+   "race": "humain",
+   "vocation": "lettre",
+   "portrait": "archisuppot_humain_m_cour_des_miracles01.webp",
+   "description": "Archisuppôt de la Cour des Miracles : un ancien écolier de la Montagne, maigre, à qui manquent deux dents, qui enseigne l'argot aux gueux et reçoit les étrangers. Au-dessus de lui, le Grand Coësre, que personne ne nomme.",
+   "dialogue": {
+    "noeud_depart": "accueil",
+    "noeuds": {
+     "accueil": {
+      "texte": "Assis sur un tonneau, un homme maigre défait un bandage qui ne cachait rien et le roule avec soin. Ses yeux descendent jusqu'à votre bourse, s'y arrêtent, remontent. « Tiens. Quelqu'un qui n'est pas d'ici et qui entre quand même. Tu cherches ton chemin, ou tu cherches quelque chose ? »",
+      "choix": [
+       {
+        "id": "broche",
+        "label": "« Pourquoi tout le monde regarde ma carte de guilde ? »",
+        "next": "broche",
+        "condition": {
+         "rang_min": {
+          "cite": "lieu:lutecia",
+          "rang": "A"
+         }
+        }
+       },
+       {
+        "id": "coesre",
+        "label": "« Qui commande ici ? »",
+        "next": "coesre"
+       },
+       {
+        "id": "ecole",
+        "label": "« Vous enseignez quoi ? »",
+        "next": "ecole"
+       },
+       {
+        "id": "miracles",
+        "label": "« Ces infirmes… »",
+        "next": "miracles"
+       },
+       {
+        "id": "cristaux",
+        "label": "« On vend des cristaux jaunes, par ici ? »",
+        "next": "cristaux"
+       },
+       {
+        "id": "antichambre",
+        "label": "« Il y aurait du travail, pour le Grand Coësre ? »",
+        "next": "antichambre",
+        "influence": "pnj:grand_coesre"
+       },
+       {
+        "id": "partir",
+        "label": "« Je ne fais que passer. »",
+        "next": "passer"
+       }
+      ]
+     },
+     "broche": {
+      "texte": "« Du mythril. » Il siffle entre ses dents qui manquent. « Ici, on n'en voit qu'une fois l'an, et jamais au cou de quelqu'un qui marche tout seul. » Derrière vous, deux cagoux cessent de parler. « Garde-la sous ta chemise. Pas pour nous. Pour ceux qui passent la nuit à la Grève. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "coesre": {
+      "texte": "Il rit sans bruit. « Personne, si on te demande. » Il se penche. « Le Grand Coësre. Tu ne le verras pas. Moi, je l'ai vu trois fois, et les trois fois ce n'était pas le même. » Il se redresse. « Les cagoux font la loi dans la cour, les archisuppôts font l'école. Moi, je fais l'école. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "ecole": {
+      "texte": "« L'argot, pardi. » Il compte sur ses doigts : « le jobelin, le narquois, le blesche. Qui parle comme nous passe partout où nous passons. Qui ne parle pas… » Il désigne la ruelle tordue, derrière vous. « … retrouve rarement la sortie du premier coup. » Il lisse sa robe rapiécée. « J'étais écolier sur la Montagne. On m'y a appris le latin. Ici, l'argot rapporte davantage. »",
+      "choix": [
+       {
+        "id": "clerc",
+        "label": "« Et en ville, qui parle l'argot ? »",
+        "next": "clerc"
+       },
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "clerc": {
+      "texte": "« Plus de monde que tu ne crois. » Il tire un fil de son bandage, le casse. « Le petit clerc de la Maison aux Piliers, par exemple. Il tient deux registres, à ce qu'on raconte. Un pour le conseil, et un qu'il ne montre à personne. » Il hausse les épaules. « Ou bien c'est un cagou qui l'a inventé pour se rendre intéressant. Ici, on invente beaucoup. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "miracles": {
+      "texte": "Près du feu, un aveugle compte ses pièces une à une à la lueur des braises ; un estropié se lève, étire son dos, accroche sa béquille à un clou. Ragot hausse les épaules. « Les miracles. Tous les soirs. » Il sourit de toutes les dents qui lui restent. « Le jour, la ville paie pour ne pas les voir. Le soir, ils lui rendent ses yeux et ses jambes. Personne ne se plaint. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "cristaux": {
+      "texte": "Il regarde à droite, puis à gauche, puis éclate de rire. « Des jaunes ? Ici ? » Il baisse la voix. « Il en remonte des catacombes plus que les Templiers n'en comptent, à ce qu'on dit. Et pas tous par l'Enclos. » Il reprend son bandage. « Moi, j'en ai jamais vu un. Mais je connais trois cagoux qui jurent en avoir tenu. Ça fait trois histoires, et pas une qui se ressemble. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "passer": {
+      "texte": "« C'est ce qu'ils disent tous. » Il reprend son bandage là où il l'avait laissé.",
+      "choix": [
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     },
+     "antichambre": {
+      "texte": "Il remet le bandage en place, sur un bras qui n'a rien. « Le Grand Coësre, il cause pas aux étrangers. » Un sourire où manquent deux dents. « Moi, si. Pour lui. »",
+      "choix": [
+       {
+        "id": "autre",
+        "label": "« Autre chose. »",
+        "next": "accueil"
+       },
+       {
+        "id": "partir",
+        "label": "« Je repasserai. »",
+        "next": "fin"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "_id": "link:maison_aux_piliers_to_lutecia",
+   "type": "connection",
+   "nodes": [
+    {
+     "lieu": "lieu:lutecia",
+     "pos": [
+      46,
+      24
+     ]
+    },
+    {
+     "lieu": "lieu:maison_aux_piliers",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "metadata": {
+    "type": "hotel_de_ville",
+    "status": "ouvert"
+   }
+  }
+ ]
+}

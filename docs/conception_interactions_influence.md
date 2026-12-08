@@ -1,6 +1,6 @@
 # Interactions d'influence — missions automatiques auprès des personnalités d'une cité
 
-**Statut** : conception arbitrée le 06/12/2026 (§ 8), test à Lutècia.
+**Statut** : conception arbitrée le 06/12/2026 (§ 8), test à Lutècia. Moteur en jeu le 08/12/2026 (offres kill / collect / visite / transport, antichambre, opinions) : telluris-quetes-pnj § Influence politique ; restent le choix au rendu (§ 4), l'horloge politique et les faveurs (§ 5).
 **Canon** : `docs/lore/systemes/20261201_influence_politique.md` (six opinions, étapes, sept milieux, horloge politique, aucune guerre, aucun coup de force, le joueur ne dirige jamais une cité décrite).
 
 ## 1. Principe
@@ -174,6 +174,7 @@ Une **faveur demandée** consomme de la Dette ; une offre refusée ou abandonné
 | **Chantage** | **Contre les PNJ seulement**, utilisable une fois contre la personnalité compromise (Crainte +, Confiance −−) |
 | **Cadence** | **Sans plafond**, rendement décroissant pour la même sorte d'offre |
 | **Usure** | **Jamais** : les opinions ne retombent pas sans contact |
+| **Montants et seuils** (08/12) | `+` 1, `++` 3, `+++` 6 ; la même offre rapporte moitié moins à chaque réussite (les pertes jamais) ; chaque opinion bornée à ±30 ; connu 4, interlocuteur 12, allié 25 (somme hors Crainte) ; rival à −5 ; indice dès 3 ; trois offres par passage — variables de monde `INFLUENCE_*` |
 
 ### Les intermédiaires de Lutècia (06/12/2026)
 
@@ -187,11 +188,31 @@ Une **faveur demandée** consomme de la Dette ; une offre refusée ou abandonné
 | Marchands | ?{Perrenelle Marcel, ogresse, facteur de la **Hanse de l'eau**}? | Maison de négoce de la Grève |
 | Pègre | ?{Ragot, humain, archisuppôt}? ; le chef, **le Grand Coësre**, n'est jamais nommé ni vu | **Cour des Miracles** (lieu neuf) |
 
-Images : `dev/gen_images_influence_lutecia.py` (5 portraits, 3 images de lieu). Présences et dialogues de présentation : `dev/gen_intermediaires_lutecia.py` → `jsons/intermediaires_lutecia_a_importer.json` (portes proposées : Maison aux Piliers (41,8), Cour des Miracles (48,13)).
+Images : `dev/gen_images_influence_lutecia.py` (5 portraits, 3 images de lieu). Présences et dialogues de présentation : `dev/gen_intermediaires_lutecia.py` → `jsons/intermediaires_lutecia_a_importer.json` (portes : Maison aux Piliers (46,24), sur le quai de la rive droite face à Notre-Dame — la place de Grève ; Cour des Miracles (48,13), au nord des Halles ; Auteur, 08/12).
 
 Dialogues : chaque intermédiaire a son intérêt et un secret ; le **conflit des cristaux jaunes** reçoit cinq lectures différentes (la Hanse veut les vendre au grand jour, l'Institut les ménager, les Paladins faire payer l'escorte, le clerc compte les voix et les promesses, la pègre colporte une rumeur que rien ne confirme) ; ils se citent l'un l'autre (Ragot prête au clerc un second registre, peut-être inventé) ; une réplique de **mémoire** par PNJ, conditionnée sur un acte réel (rang de guilde à Lutècia, convoi de Saint-Denis, Jumièges, Mu).
 
+## 9. Affaires disputées — l'opposition entre joueurs (Auteur, 08/12/2026)
+
+Aucun combat entre joueurs, aucun coup de force (canon § 12 : les conflits passent par des procédures). Deux personnalités rivales veulent la **même** chose — une preuve, un pli, un témoin, un rapport — et chacune la confie à un aventurier.
+
+| Question | Décision |
+|---|---|
+| **Forme** | **Affaire disputée** : une offre à deux camps, un joueur par camp ; le premier qui rend l'emporte, l'affaire de l'autre tombe. Asynchrone. |
+| **Sans rival** | Passé **24 h** sans second joueur, un **aventurier PNJ** prend l'autre camp, avec un délai fixe : on peut perdre même seul. |
+| **Visibilité** | L'adversaire est **nommé dès l'acceptation** (« Perrin a pris l'affaire pour la Hanse »). |
+| **Perdant** | Affaire tombée = **Respect −** chez son commanditaire ; ni Confiance −, ni sanction d'abandon. |
+| **Entre les deux joueurs** | **Course** d'abord ; plus deux leviers : **négocier à une table de taverne** et **ralentir l'autre par la Cour des Miracles**. |
+| **Accords de taverne** | **Céder contre cuivre** (celui qui se retire ne perd pas de Respect) · **rendre ensemble** (chacun la moitié, Confiance − chez les deux personnalités, qui l'apprennent) · **promesse de faveur** (notée, jamais forcée : seule la réputation en pâtit). |
+| **La pègre** | Étape **connu** auprès du Grand Coësre + cuivre, **une fois par affaire** : délai du rival raccourci d'un quart ; il apprend qu'on l'a gêné, et par qui. |
+| **Premières paires** | **Hanse ↔ Architectes** (cristaux jaunes) · **Prévôt ↔ Grand Coësre** (un registre, un témoin) · **Guilde ↔ Templiers** (accès à un donjon riche en cristaux) · **Paladins ↔ Hanse** (prix de l'escorte des convois). |
+
+Raccords techniques (à construire) :
+- **Doc partagé `dispute:*`** (état, non du contenu) : offre, deux camps `{personnalite, joueur|pnj, accepte_at}`, `issue`. Le personnage garde son snapshot de quête ; le doc partagé seul tranche.
+- **Qui rend le premier** : le rendu écrit `issue` sur le doc `dispute:*` ; CouchDB arbitre par `_rev` (le second reçoit un 409 relu ⇒ « devancé »). Rattrapage **paresseux** : l'affaire tombée est constatée au passage du perdant (`/play`, antichambre), jamais par un tick.
+- **Rival PNJ** : `rival_pnj_at = accepte_at + 24 h`, puis échéance fixe ; vérifié au passage, comme une expiration de course.
+- **Accords** : proposés et acceptés à une table de taverne (`utils/auberge`), écrits sur le doc `dispute:*` ; une promesse de faveur va au carnet des deux joueurs.
+- **Offre écrite** : `dispute: {rivale: pnj:…, cle_rivale}` sur une offre du bloc `influence` ; les deux offres partagent l'objectif.
+
 ### Reste ouvert
 
-- ?{La place des deux lieux neufs dans la grille de Lutècia : la Maison aux Piliers près de la Seine, la Cour des Miracles au nord des Halles.}?
-- ?{La table des montants (`+`, `++`, `+++`) et les seuils d'étape.}?

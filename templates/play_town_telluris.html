@@ -4516,6 +4516,8 @@
 <script src="{{ script_url('transmettre.js') }}"></script>
 {# Panneau d'énigme (`ouvrirEnigme`), ouvert par un choix de dialogue `enigme` ; le serveur tranche. #}
 <script src="{{ script_url('enigmes.js') }}"></script>
+{# Antichambre d'une personnalité d'influence (`ouvrirInfluence`), ouverte par un choix de dialogue `influence`. #}
+<script src="{{ script_url('influence.js') }}"></script>
 {# Sons d'action (chokepoint `installerSonsApi`), coupe-son partagé avec le combat. #}
 <script src="{{ script_url('sons.js') }}"></script>
 {# Lecture à voix haute des livres (▶ Lire de la fiche d'objet), partagée avec /admin/lore. #}
@@ -15123,6 +15125,9 @@ async function choisirPnj(choixId, extra) {
 		// Hook d'énigme (`enigme` sur un choix) : le panneau s'ouvre PAR-DESSUS le dialogue ; le
 		// serveur revérifie lieu, prérequis et conditions à l'ouverture (routers/enigmes.py).
 		if (data.enigme) ouvrirEnigme(data.enigme);
+		// Hook d'influence (`influence` sur un choix) : l'antichambre s'ouvre par-dessus le dialogue ;
+		// le serveur revérifie lieu et présence de l'intermédiaire (routers/influence.py).
+		if (data.influence) ouvrirInfluence(data.influence);
 	} catch(err) { console.error('Erreur choix de dialogue', err); }
 }
 </script>

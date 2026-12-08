@@ -123,10 +123,17 @@ Verrouillé par `tests/test_passages.py`, `tests/test_apport.py`.
 
 ### Intermédiaires d'influence de Lutècia — premier lot
 Contenu : `dev/gen_intermediaires_lutecia.py` → **un seul** `jsons/intermediaires_lutecia_a_importer.json` (Montmartre, Cour des Arches, Maison de négoce de la Grève RELUS du dump, présence ajoutée en fin de liste). Conception : `docs/conception_interactions_influence.md` § 8.
-- Lieux neufs `lieu:maison_aux_piliers` (`hotel_de_ville`, Étienne Boileau, clerc du prévôt) et `lieu:cour_des_miracles` (deux images tirées au sort, Ragot l'archisuppôt) ; portes proposées (41,8) et (48,13). Guilde et Templiers = Éléonore et Florian, inchangés.
+- Lieux neufs `lieu:maison_aux_piliers` (`hotel_de_ville`, Étienne Boileau, clerc du prévôt) et `lieu:cour_des_miracles` (deux images tirées au sort, Ragot l'archisuppôt) ; portes (46,24), quai de la rive droite face à Notre-Dame, et (48,13), au nord des Halles (Auteur, 08/12). Guilde et Templiers = Éléonore et Florian, inchangés.
 - Dialogues de présentation seuls (le moteur d'offres viendra) ; répliques de mémoire sur `rang_min` Lutècia ou `quete_reussie` (Saint-Denis, Jumièges, Mu), ids contrôlés contre les offres du dump (`offres_ecrites`).
 
 Verrouillé par `tests/test_intermediaires_lutecia.py`.
+
+### Personnalités d'influence de Lutècia — offres de l'antichambre
+Contenu : `dev/gen_influence_lutecia.py` → `jsons/influence_lutecia_a_importer.json` (delta seul : bloc `influence` sur `pnj:maelys` et `pnj:aenor_de_sully` relus, cinq `pnj:*` neufs présents dans aucun lieu, les sept intermédiaires RELUS du dump avec leur réplique `antichambre` avant le départ de l'accueil, et la porte de la Maison aux Piliers déplacée ; idempotent). Moteur : telluris-quetes-pnj § Influence politique.
+- Prévôt (Maison aux Piliers), Maëlys de Valombre (Grand Relais), Aénor de Sully (Notre-Dame), commandeur de Montmartre, Architecte en chef (Cour des Arches), Hanse de l'eau (négoce de la Grève), Grand Coësre (Cour des Miracles) : deux ou trois offres chacun, une à l'étape « connu » avec un `perdant`.
+- Refus du générateur : fautes d'offre, cible absente du dump, visite d'un lieu gardé (`acces`), destination de transport sans négociant, erreur de linter.
+
+Verrouillé par `tests/test_influence_lutecia.py`.
 
 ### Escortes de progéniture
 - Contenu : `dev/retires/gen_escorte_marchands.py`, `dev/gen_progeniture.py`, `dev/retires/gen_escorte_guilde.py`, `jsons/escorte_aline_varnepierre_a_importer.json`. ⚠️ Aline Varnepierre est dans les DEUX canaux et partage le même id — renommer le lieu ou corriger son prénom ferait diverger les ids **en silence** : `gen_progeniture.py` et cet import se retouchent ensemble.

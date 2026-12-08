@@ -33,6 +33,7 @@ from routers.traversee import traversee_router, payload_play as traversee_payloa
 from routers.contenants import contenants_router
 from routers.transmission import transmission_router
 from routers.enigmes import enigmes_router
+from routers.influence import influence_router
 from routers.renseignement import renseignement_router
 from routers import renseignement as renseignement_routes
 from routers.animations import animations_router
@@ -273,6 +274,7 @@ app.include_router(bestiaire_router, prefix="/api")
 app.include_router(combat_router, prefix="/api")
 app.include_router(quetes_router, prefix="/api")
 app.include_router(pnj_router, prefix="/api")
+app.include_router(influence_router, prefix="/api")
 app.include_router(recrutement_router, prefix="/api")
 app.include_router(montures_router, prefix="/api")
 app.include_router(guides_router, prefix="/api")

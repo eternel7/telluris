@@ -1282,6 +1282,8 @@ def archiver(character: dict, q: dict, echec: bool, now: int) -> None:
 		"echec": bool(echec),
 		"recompenses": {} if echec else dict(q.get("recompenses", {})),
 		"giver": q.get("giver"),   # lu par acces.quete_reussie_cite
+		# Course d'INFLUENCE : le donneur est un PNJ (aucun lieu à remonter), la cité est figée au bloc.
+		**({"cite": q["influence"]["cite"]} if (q.get("influence") or {}).get("cite") else {}),
 		"termine_at": now,
 	})
 
