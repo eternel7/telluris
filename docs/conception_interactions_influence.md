@@ -174,6 +174,7 @@ Une **faveur demandée** consomme de la Dette ; une offre refusée ou abandonné
 | **Chantage** | **Contre les PNJ seulement**, utilisable une fois contre la personnalité compromise (Crainte +, Confiance −−) |
 | **Cadence** | **Sans plafond**, rendement décroissant pour la même sorte d'offre |
 | **Usure** | **Jamais** : les opinions ne retombent pas sans contact |
+| **Montants et seuils** (08/12) | `+` 1, `++` 3, `+++` 6 ; la même offre rapporte moitié moins à chaque réussite (les pertes jamais) ; chaque opinion bornée à ±30 ; connu 4, interlocuteur 12, allié 25 (somme hors Crainte) ; rival à −5 ; indice dès 3 ; trois offres par passage — variables de monde `INFLUENCE_*` |
 
 ### Les intermédiaires de Lutècia (06/12/2026)
 
@@ -194,4 +195,3 @@ Dialogues : chaque intermédiaire a son intérêt et un secret ; le **conflit de
 ### Reste ouvert
 
 - ?{La place des deux lieux neufs dans la grille de Lutècia : la Maison aux Piliers près de la Seine, la Cour des Miracles au nord des Halles.}?
-- ?{La table des montants et des seuils, proposée en variables de monde : `+` 1, `++` 3, `+++` 6 ; décroissance 0,5 par réussite de la même offre ; borne ±30 ; connu 4, interlocuteur 12, allié 25 ; rival à −5 ; indice dès 3 ; trois offres par passage.}?
