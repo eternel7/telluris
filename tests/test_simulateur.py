@@ -690,3 +690,70 @@ def test_monte_carlo_reproductible_par_seed():
 	assert r1["a"]["victoires"] == r2["a"]["victoires"]
 	assert r1["rounds"] == r2["rounds"]
 	assert r1["a"]["pv_restants_moyens"] == r2["a"]["pv_restants_moyens"]
+
+
+# ── Pur affaiblissement (malus, PM, états de tour) ───────────────────────────────────
+
+COMP_EFFROI = {"_id": "competence:monstre_effroi_test", "type": "competence", "nom": "Cri d'effroi",
+			   "vocation": "monstre", "mode": "active", "niveau": 1, "cout_pm": 0, "cible": "ennemi",
+			   "portee": 3, "jet": "magique", "recharge": 3, "effets": {"deroute": 1, "duree": 2}}
+COMP_SIPHON = {"_id": "competence:monstre_siphon_test", "type": "competence", "nom": "Siphon",
+			   "vocation": "monstre", "mode": "active", "niveau": 1, "cout_pm": 0, "cible": "ennemi",
+			   "portee": 3, "jet": "magique", "effets": {"degats_pm": "2D6"}}
+COMP_ENTRAVE = {"_id": "competence:monstre_entrave_test", "type": "competence", "nom": "Entrave",
+				"vocation": "monstre", "mode": "active", "niveau": 1, "cout_pm": 0, "cible": "ennemi",
+				"portee": 3, "jet": "magique", "effets": {"buffs": {"Ag": -30}, "duree": 3}}
+ESPECE_SIRENE = {"_id": "espece:sirene_test", "type": "espece", "nom": "Sirène",
+				 "base_attributes": _attrs(V=4, F=0, R=40, Ag=60, Vol=60, Int=60),
+				 "tags": ["monstre"], "competences": [COMP_EFFROI["_id"]]}
+DOCS_DEBUFF = dict(DOCS, **{d["_id"]: d for d in (COMP_EFFROI, COMP_SIPHON, COMP_ENTRAVE, ESPECE_SIRENE)})
+
+
+def _snap(spec, docs=DOCS_DEBUFF):
+	return simulateur.construire_belligerant(spec, docs.get)["fabrique"]()
+
+
+def test_une_capacite_de_pur_affaiblissement_est_une_option_jouable():
+	sirene = _snap({"type": "espece", "id": "espece:sirene_test"})
+	arsenal = {"sorts": [], "competences": [simulateur._resoudre_capacite(
+		simulateur.normaliser_competence(c), {}) for c in (COMP_EFFROI, COMP_SIPHON, COMP_ENTRAVE)]}
+	noms = [o["label"] for o in simulateur._options_jouables(sirene, arsenal, 2)]
+	assert {"Cri d'effroi", "Siphon", "Entrave"} <= set(noms)
+
+
+def test_score_bonus_d_effet_seulement_s_il_est_neuf():
+	sirene = _snap({"type": "espece", "id": "espece:sirene_test"})
+	rat = _snap({"type": "espece", "id": "espece:rat_test"})
+	comp = simulateur._resoudre_capacite(simulateur.normaliser_competence(COMP_ENTRAVE), {})
+	option = next(o for o in simulateur._options_jouables(sirene, {"competences": [comp]}, 2)
+				  if o["kind"] == "competence")
+	p = simulateur._seuil_de(sirene, rat, option) / 100.0
+	from utils import capacites_monstre
+	assert simulateur._score_option(sirene, rat, option) == pytest.approx(p * capacites_monstre.BONUS_EFFET)
+	rat["effets_actifs"] = [{"source_id": COMP_ENTRAVE["_id"], "duree": 2, "buffs": {"Ag": -30}}]
+	assert simulateur._score_option(sirene, rat, option) == 0
+
+
+def test_siphon_vide_les_pm_sans_toucher_aux_pv(jets_surs):
+	sirene = _snap({"type": "espece", "id": "espece:sirene_test"})
+	cible = _snap({"type": "espece", "id": "espece:sirene_test"})
+	cible["currentPM"] = cible["pm_max"] = 30
+	pv = cible["currentPV"]
+	comp = simulateur._resoudre_capacite(simulateur.normaliser_competence(COMP_SIPHON), {})
+	option = next(o for o in simulateur._options_jouables(sirene, {"competences": [comp]}, 2)
+				  if o["kind"] == "competence")
+	pseudo = {"tour": 1, "log": [], "etages": True, "joueurs": [], "status": "simulation"}
+	simulateur._executer_attaque(sirene, cible, option, {"pseudo": pseudo, "distance": 2})
+	assert cible["currentPM"] == 20 and cible["currentPV"] == pv   # roll_dice figé à 10
+
+
+def test_un_etat_de_tour_fait_perdre_le_tour(jets_surs, monkeypatch):
+	"""La Sirène (initiative 60) crie : le Rat, en déroute, passe son tour au round 1."""
+	monkeypatch.setattr(combat, "get_doc", DOCS_DEBUFF.get)
+	res = simulateur.simuler_duel({"type": "espece", "id": "espece:sirene_test"},
+								  {"type": "espece", "id": "espece:rat_test"},
+								  distance=2, passes=1, get_doc_fn=DOCS_DEBUFF.get, plafond_rounds=1)
+	assert any("Cri d'effroi" in l["texte"] for l in _frappes(res["journal"], "A"))
+	assert any(l["acteur"].startswith("[B]") and "effroi" in l["texte"] and "ne fait rien" in l["texte"]
+			   for l in res["journal"])
+	assert not _frappes(res["journal"], "B")

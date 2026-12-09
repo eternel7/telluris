@@ -2794,13 +2794,15 @@ def _effets_a_reverser(snap: dict) -> list:
 	Le reverser tel quel poserait sur le personnage un buff que plus rien ne prélève et que
 	plus rien ne fait tomber — permanent et gratuit, donc un exploit. Même raison pour une
 	AURA : elle n'existe que tant que son porteur est à côté. Un effet en TEMPS RÉEL suit
-	tant que son échéance n'est pas passée (`effet_en_cours`).
+	tant que son échéance n'est pas passée (`effet_en_cours`). Un ÉTAT MENTAL non plus (sommeil
+	posé sur un joueur par un boss) : il ne gouverne qu'un tour de combat.
 	"""
 	maintenant = now_epoch()
 	return [
 		{k: v for k, v in eff.items() if k not in ("pose_tour", "maintenu", "maintien")}
 		for eff in (snap or {}).get("effets_actifs") or []
 		if effet_en_cours(eff, maintenant) and not eff.get("maintenu") and not eff.get("aura")
+		and not any(eff.get(c) for c in ETATS_MENTAUX)
 	]
 
 
@@ -7233,8 +7235,9 @@ def _chasse_ou_erre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 # attirance (marche vers le lanceur sans frapper), déroute (fuit le lanceur ; acculé, se
 # bat). Les MODIFICATEURS jouent à leur site : silence (`_tenter_capacite_monstre`), mirage
 # (`_coup_sur`), oubli (cible de `_jouer_tour_monstre`). Sommeil et charme
-# rompent au premier dégât. Les monstres ne les lancent jamais
-# (`capacites_monstre.EFFETS_HORS_IA`) : aucun tour de joueur n'est sauté.
+# rompent au premier dégât. Les SORTS tirés d'un monstre n'en portent jamais
+# (`capacites_monstre.EFFETS_HORS_IA`) ; une compétence INNÉE peut en poser sur un joueur, qui
+# perd alors son tour (`_tour_perdu_joueur`).
 
 def _sans_esprit(acteur: dict) -> bool:
 	"""Espèce immunisée contre les états mentaux (tag `sans_esprit` du snapshot)."""
@@ -7307,6 +7310,34 @@ def _etat_mental(combat_doc: dict, monstre: dict) -> tuple:
 		if entree is not None:
 			return cle, entree
 	return None, None
+
+
+# Sur un JOUEUR, tout état de TOUR coûte le tour entier (Auteur, 09/12 : gros debuffs des boss).
+# Seules les compétences INNÉES d'un monstre peuvent en poser : les sorts tirés restent fermés
+# aux états (`capacites_monstre.EFFETS_HORS_IA`). Sommeil et charme se rompent au premier dégât
+# subi depuis la pose (`_blesse_depuis_pose`, lu au début de son tour).
+TEXTES_TOUR_PERDU = {
+	"sommeil": "💤 {nom} dort : son tour passe.",
+	"charme": "💗 {nom}, fasciné(e), laisse passer son tour.",
+	"petrification": "🗿 {nom}, pétrifié(e), ne peut rien faire ce tour-ci.",
+	"envoutement": "🌀 {nom}, envoûté(e), reste sans volonté ce tour-ci.",
+	"confusion": "😵 {nom}, confus(e), erre sans agir ce tour-ci.",
+	"attirance": "🧲 {nom}, attiré(e), oublie de combattre ce tour-ci.",
+	"deroute": "😱 {nom}, saisi(e) d'effroi, ne fait rien ce tour-ci.",
+}
+
+
+def _tour_perdu_joueur(combat_doc: dict, joueur: dict) -> bool:
+	"""Début du tour d'un joueur : un état de tour vivant le lui fait perdre (ligne de journal).
+	Faux sans état — y compris sommeil ou charme rompus par une blessure depuis la pose."""
+	etat, _entree = _etat_mental(combat_doc, joueur)
+	if etat is None:
+		return False
+	combat_doc.setdefault("log", []).append(_avec_etat({
+		"tour": combat_doc.get("tour", 0), "acteur": joueur.get("nom", "?"), "kind": "sys",
+		"texte": TEXTES_TOUR_PERDU.get(etat, "{nom} perd son tour.").format(nom=joueur.get("nom", "?")),
+	}, joueur))
+	return True
 
 
 def _tour_envoute(combat_doc: dict, monstre: dict, grid: dict, verbe: str = "envoûté") -> None:
@@ -8023,6 +8054,10 @@ def _resolve_until_player(combat_doc: dict, grid: dict, start_at_current: bool =
 				# Tombé en commençant son tour dans une zone persistante (Mur de feu) : il
 				# est à terre, son tour est sauté comme celui de tout joueur KO.
 				if joueur.get("currentPV", 0) <= 0:
+					_avancer_tour(combat_doc)
+					continue
+				# ÉTAT MENTAL posé par un monstre (compétence innée d'un boss) : tour perdu.
+				if _tour_perdu_joueur(combat_doc, joueur):
 					_avancer_tour(combat_doc)
 					continue
 				if joueur["actions_restantes"] <= 0:

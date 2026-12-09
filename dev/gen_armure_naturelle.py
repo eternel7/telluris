@@ -35,6 +35,9 @@ CHAMP = "armure_naturelle"
 BAREME = {"C": 1, "B": 2, "A": 3, "S": 4, "S+": 5}
 TAGS_CUIRASSE = ("draconique", "reptile", "construct", "geant", "elementaire")
 TAGS_SANS_CORPS = ("incorporel", "esprit")
+# EXCEPTIONS (Auteur, 09/12) : PA ajoutés au barème pour une espèce nommée. Les boss-bêtes de
+# l'Enfer de l'Hekla n'ont pas de kit à porter (`dev/gen_durcissement_hekla.py`).
+EXCEPTIONS = {"espece:plutus": 2, "espece:geryon": 2}
 
 
 def bonus_armure(rang: str, tags) -> int:
@@ -45,6 +48,11 @@ def bonus_armure(rang: str, tags) -> int:
 	tags = set(tags or [])
 	nature = (1 if tags & set(TAGS_CUIRASSE) else 0) - (1 if tags & set(TAGS_SANS_CORPS) else 0)
 	return max(0, base + nature)
+
+
+def armure_voulue(doc: dict, rang: str) -> int:
+	"""Barème du rang et de la nature, plus l'exception éventuelle de l'espèce."""
+	return bonus_armure(rang, doc.get("tags")) + EXCEPTIONS.get(doc.get("_id"), 0)
 
 
 def avec_armure(doc: dict, armure: int) -> dict:
@@ -63,7 +71,7 @@ def delta(especes: list, rangs: dict) -> list:
 		rang = rangs.get(doc["_id"])
 		if rang is None:
 			continue
-		voulu = bonus_armure(rang, doc.get("tags"))
+		voulu = armure_voulue(doc, rang)
 		actuel = doc.get(CHAMP)
 		if (voulu == 0 and CHAMP not in doc) or actuel == voulu:
 			continue

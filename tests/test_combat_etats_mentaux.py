@@ -342,3 +342,63 @@ def test_oubli_marche_sur_le_plus_lointain_et_epargne_le_voisin(monkeypatch):
 	_tour(doc, m, monkeypatch)
 	assert proche["currentPV"] == pv, "le voisin est oublié"
 	assert combat_mod._cheby(m, loin) < avant
+
+
+# ── Sur un JOUEUR (compétence innée d'un boss) ───────────────────────────────────
+
+def _poser_sur_joueur(doc, j, cle, duree=2):
+	"""Pose l'état comme le fait une compétence de monstre qui touche (même chokepoint)."""
+	combat_mod._appliquer_effet_sur_cible(doc, j, {"nom": f"Sort {cle}", "icon": "🎭", "id": f"competence:{cle}"},
+									   {cle: 1, "duree": duree}, doc["tour"], hostile=True)
+
+
+def _main_au_joueur_apres_le_monstre(doc):
+	"""Le monstre vient de jouer : la main repart vers le joueur (tour suivant)."""
+	doc["acteur_courant_index"] = len(doc["ordre_initiative"]) - 1
+	combat_mod._resolve_until_player(doc, doc["grid"], start_at_current=False)
+
+
+@pytest.mark.parametrize("cle", sorts_util.ETATS_TOUR)
+def test_joueur_sous_etat_de_tour_perd_son_tour(cle, monkeypatch):
+	j, m = joueur(), monstre(x=10, y=5)
+	doc = combat([j], [m])
+	_poser_sur_joueur(doc, j, cle, duree=3)
+	tours = []
+	monkeypatch.setattr(combat_mod, "_run_monster_turn",
+						lambda d, mo, g: (tours.append(d["tour"]), combat_mod._avancer_tour(d)))
+	_main_au_joueur_apres_le_monstre(doc)
+	assert tours, "le tour du joueur aurait dû être sauté, la main passant au monstre"
+	assert any(combat_mod.TEXTES_TOUR_PERDU[cle].format(nom=j["nom"]) == t for t in textes(doc))
+
+
+def test_joueur_sans_etat_garde_la_main():
+	j, m = joueur(), monstre(x=10, y=5)
+	doc = combat([j], [m])
+	_main_au_joueur_apres_le_monstre(doc)
+	assert doc["ordre_initiative"][doc["acteur_courant_index"]] == j["id"]
+
+
+def test_joueur_endormi_reveille_par_une_blessure_rejoue():
+	j, m = joueur(), monstre(x=10, y=5)
+	doc = combat([j], [m])
+	_poser_sur_joueur(doc, j, "sommeil", duree=3)
+	j["currentPV"] -= 5   # frappé après la pose
+	_main_au_joueur_apres_le_monstre(doc)
+	assert doc["ordre_initiative"][doc["acteur_courant_index"]] == j["id"]
+	assert not _entree(j, "sommeil")
+
+
+def test_les_sorts_tires_restent_fermes_aux_etats_mais_pas_les_competences_innees():
+	assert not capacites_monstre.sort_lancable_par_ia({"effets": {"sommeil": 1, "duree": 2}})
+	assert combat_mod._tour_perdu_joueur.__doc__
+
+
+def test_un_etat_mental_ne_suit_pas_le_joueur_hors_du_combat():
+	j = joueur()
+	doc = combat([j], [monstre(x=10, y=5)])
+	_poser_sur_joueur(doc, j, "sommeil", duree=3)
+	combat_mod._appliquer_effet_sur_cible(doc, j, {"nom": "Lenteur", "id": "competence:x"},
+										  {"buffs": {"Ag": -10}, "duree": 3}, doc["tour"])
+	reverses = combat_mod._effets_a_reverser(j)
+	assert not any(e.get("sommeil") for e in reverses)
+	assert any((e.get("buffs") or {}).get("Ag") == -10 for e in reverses)

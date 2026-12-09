@@ -10,17 +10,20 @@
 #
 # Ce que pose le lot (tables FIGÉES, calibrées au simulateur, jamais recalculées) :
 #   • BOSS (onze espèces uniques des donjons `combat_*` de l'Hekla) : Ag/R/F relevés selon le
-#     cercle, `armure_naturelle`, une compétence ACTIVE de plus, et pour ceux de forme anthrope un
-#     KIT (`items`, tag `humanoide`) lu par `combat.roll_monster_equipment` ; niveau du donjon 5–6
+#     cercle, `armure_naturelle`, une compétence ACTIVE de plus, une compétence d'AFFAIBLISSEMENT
+#     neuve tirée de son mythe (`COMPETENCES`), et pour ceux de forme anthrope un KIT (`items`, tag
+#     `humanoide`) lu par `combat.roll_monster_equipment`, dont une pièce SIGNATURE très rare
+#     (`OBJETS`, copiée d'un item de base) ; Plutus et Géryon, bêtes sans kit : +2 d'armure
+#     (`gen_armure_naturelle.EXCEPTIONS`) ; niveau du donjon 5–6
 #     (Héros/Seigneur) et ESCORTE dans la `composition` de la salle ;
 #   • GARDIENS de zone (`combat_arrivee` des lieux de l'Hekla) : grades Héros ×2 / Seigneur ×1,
 #     un comparse de plus ; les espèces PROPRES à l'Hekla sont relevées sur place, les espèces
 #     partagées avec le reste du monde (goule, harpie…) sont remplacées par une VARIANTE
 #     infernale neuve — le reste du monde ne change pas.
 #
-# Calibrage (duel seul, Zora à pleine forme) : boss de ~70 % (Charon) à ~40 % (Antée) de
-# victoires pour Zora, Furies ~85 % chacune (elles viennent à trois) ; gardiens ~80 % (leurs
-# comparses s'y ajoutent). L'escorte n'est pas mesurée : le simulateur ne joue que des duels.
+# Calibrage (duel seul, Zora à pleine forme, le banc jouant les affaiblissements) : boss de 43 à
+# 60 % de victoires pour Zora, Furies 86 à 91 % chacune (elles viennent à trois) ; gardiens ~80 %
+# (leurs comparses s'y ajoutent). L'escorte n'est pas mesurée : le simulateur ne joue que des duels.
 #
 # Idempotent : valeurs ABSOLUES, chaque doc relu au dump le plus récent, seuls les champs du lot
 # réécrits ; un doc déjà conforme n'est pas réémis. Refuse TOUT le lot sur une anomalie (espèce
@@ -49,82 +52,82 @@ GRADES_GARDIENS = {"profil:heros": 2, "profil:seigneur": 1}
 BOSS = {
 	# Le nocher : sa gaffe, une rame en guise de massue, la maille sous la robe sombre.
 	"charon": {
-		"attr": {"Ag": (81, 96), "R": (117, 137), "F": (75, 95)},
-		"competences": ["competence:monstre_lamentation"],
-		"items": ["Fauchard_crochet", "Massue", "Cotte_de_mailles", "Camail_de_mailles",
+		"attr": {"Ag": (83, 98), "R": (120, 140), "F": (76, 96)},
+		"competences": ["competence:monstre_lamentation", "competence:monstre_yeux_de_braise"],
+		"items": ["Fauchard_crochet", "Rame_du_nocher", "Cotte_de_mailles", "Camail_de_mailles",
 				  "Capuche_noire", "Gants_peau_noire"],
 		"niveau": (5, 5), "escorte": {"espece:demon_mineur": 2},
 	},
 	# Le juge : sceptre et masse, écailles comme sa queue, qui frappe aussi (dard caudal).
 	"minos": {
-		"attr": {"Ag": (79, 94), "R": (118, 138), "F": (80, 100)},
-		"competences": ["competence:monstre_dard_caudal"],
-		"items": ["Sceptre_os", "Masse_cannelee_perse", "Armure_d_ecailles", "Grand_heaume",
+		"attr": {"Ag": (77, 92), "R": (115, 135), "F": (79, 99)},
+		"competences": ["competence:monstre_dard_caudal", "competence:monstre_sentence_de_minos"],
+		"items": ["Sceptre_du_juge_des_ames", "Masse_cannelee_perse", "Armure_d_ecailles", "Grand_heaume",
 				  "Gantelets_de_plates"],
 		"niveau": (5, 5), "escorte": {"espece:demon_servant": 2},
 	},
 	# Le glouton : lent, épais, il mord pour se nourrir ; la masse de PV compense l'Agilité.
 	"ciacco": {
 		"attr": {"Ag": (73, 83), "R": (157, 182), "F": (89, 109)},
-		"competences": ["competence:monstre_morsure_vampirique"],
-		"items": ["Massue", "Fleau_monte", "Cuirasse_cuir_noir", "Epaulieres_d_os", "Bracelets_os"],
+		"competences": ["competence:monstre_morsure_vampirique", "competence:monstre_pluie_maudite"],
+		"items": ["Massue", "Fleau_du_glouton", "Cuirasse_cuir_noir", "Epaulieres_d_os", "Bracelets_os"],
 		"niveau": (5, 5), "escorte": {"espece:goule_de_la_fange": 3},
 	},
 	# Le démon-loup : corps de bête, il ameute les louves de l'entrepôt.
 	"plutus": {
 		"attr": {"Ag": (77, 92), "R": (121, 141), "F": (88, 113)},
-		"competences": ["competence:monstre_hurlement_de_meute"],
+		"competences": ["competence:monstre_hurlement_de_meute", "competence:monstre_clameur_de_plutus"],
 		"items": None,
 		"niveau": (5, 6), "escorte": {"espece:louve_maigre": 2},
 	},
 	# Le passeur du Styx, « le brûlant » : trident et vouge de batelier, écailles et maille.
 	"phlegyas": {
 		"attr": {"Ag": (73, 88), "R": (120, 140), "F": (91, 116)},
-		"competences": ["competence:monstre_embrasement"],
-		"items": ["Trident_barbele", "Guisarme_vouge", "Armure_d_ecailles", "Heaume_de_fer",
+		"competences": ["competence:monstre_embrasement", "competence:monstre_colere_du_styx"],
+		"items": ["Trident_du_Styx", "Guisarme_vouge", "Armure_d_ecailles", "Heaume_de_fer",
 				  "Mantelet_de_mailles", "Gantelets_de_plates"],
 		"niveau": (5, 6), "escorte": {"espece:demon_guerrier_du_styx": 2},
 	},
 	# Les trois Furies viennent ensemble : le trio EST l'escorte. Fouets du poète latin ;
 	# épaules laissées aux ailes.
 	"furie_tisiphone": {
-		"attr": {"Ag": (70, 85), "R": (110, 130), "F": (85, 105)},
-		"competences": ["competence:monstre_lamentation"],
-		"items": ["Fouet", "Chaine_de_combat", "Cuirasse_cuir_noir", "Gants_fins_noirs", "Bottes_noires"],
+		"attr": {"Ag": (67, 82), "R": (105, 125), "F": (84, 104)},
+		"competences": ["competence:monstre_lamentation", "competence:monstre_ceinture_d_hydres"],
+		"items": ["Fouet_aux_serpents_de_Tisiphone", "Chaine_de_combat", "Cuirasse_cuir_noir", "Gants_fins_noirs", "Bottes_noires"],
 		"niveau": (6, 6), "escorte": {},
 	},
 	"furie_megere": {
-		"attr": {"Ag": (80, 95), "R": (113, 133), "F": (67, 82)},
-		"competences": ["competence:monstre_toucher_spectral"],
-		"items": ["Sceptre_os", "Fouet", "Cuirasse_cuir_noir", "Capuche_noire", "Gants_peau_noire"],
+		"attr": {"Ag": (77, 92), "R": (109, 129), "F": (65, 80)},
+		"competences": ["competence:monstre_toucher_spectral", "competence:monstre_appel_de_meduse"],
+		"items": ["Sceptre_os", "Fouet_de_Megere", "Cuirasse_cuir_noir", "Capuche_noire", "Gants_peau_noire"],
 		"niveau": (6, 6), "escorte": {},
 	},
 	"furie_alecto": {
 		"attr": {"Ag": (93, 113), "R": (122, 142), "F": (79, 99)},
-		"competences": ["competence:monstre_souffle_de_feu"],
-		"items": ["Fouet", "Kestros", "Cuirasse_cuir_noir", "Gants_fins_noirs", "Bottes_noires"],
+		"competences": ["competence:monstre_souffle_de_feu", "competence:monstre_fureur_sans_repos"],
+		"items": ["Fouet_d_Alecto", "Kestros", "Cuirasse_cuir_noir", "Gants_fins_noirs", "Bottes_noires"],
 		"niveau": (6, 6), "escorte": {},
 	},
 	# Le monstre de la fraude : hybride, aucun équipement ; il a déjà dard, venin et charme.
 	"geryon": {
-		"attr": {"Ag": (71, 86), "R": (114, 139), "F": (93, 118)},
-		"competences": [],
+		"attr": {"Ag": (69, 84), "R": (111, 136), "F": (92, 117)},
+		"competences": ["competence:monstre_visage_d_homme_juste"],
 		"items": None,
 		"niveau": (6, 6), "escorte": {"espece:centaure_du_phlegethon": 3},
 	},
 	# « Mauvaise queue » : le croc des Malebranche, et la queue qui pique.
 	"malacoda": {
 		"attr": {"Ag": (69, 84), "R": (101, 121), "F": (82, 102)},
-		"competences": ["competence:monstre_dard_caudal"],
-		"items": ["Fauchard_crochet", "Glaive_guisarme", "Cuirasse_cuir_noir", "Heaume_de_fer",
+		"competences": ["competence:monstre_dard_caudal", "competence:monstre_pont_rompu"],
+		"items": ["Croc_des_Malebranche", "Glaive_guisarme", "Cuirasse_cuir_noir", "Heaume_de_fer",
 				  "Gantelets_de_plates"],
 		"niveau": (6, 6), "escorte": {"espece:malebranche_de_la_poix": 4},
 	},
 	# Le géant que les chaînes ne retiennent pas : gourdins de géant, fourrures et os.
 	"antee": {
-		"attr": {"Ag": (53, 68), "R": (127, 157), "F": (104, 134)},
-		"competences": ["competence:monstre_hurlement_terrifiant"],
-		"items": ["Kanabo", "Morgenstern", "Braies_fourrure", "Harnais_d_ossements", "Bracelets_os"],
+		"attr": {"Ag": (50, 65), "R": (122, 152), "F": (103, 133)},
+		"competences": ["competence:monstre_hurlement_terrifiant", "competence:monstre_etreinte_d_antee"],
+		"items": ["Kanabo", "Morgenstern", "Braies_fourrure", "Harnais_d_ossements", "Bracelets_de_terre_d_Antee"],
 		"niveau": (6, 6), "escorte": {"espece:geant_ou_titan": 1},
 	},
 }
@@ -204,6 +207,170 @@ VARIANTES = {
 	},
 }
 
+# ── COMPÉTENCES D'AFFAIBLISSEMENT DES BOSS (Auteur, 09/12 : « gros debuffs ») ────────────────
+# Une par boss, tirée de son mythe. Quatre familles : malus d'Agilité au jet MAGIQUE, drain de PM
+# (`degats_pm` + régén de PM négative), malus de Force / Volonté, ÉTAT DE TOUR (boss seuls : le
+# joueur perd son tour, `combat._tour_perdu_joueur` ; `duree` ≥ 2, la pose du round étant épargnée).
+# slug (sans `competence:monstre_`) → champs du doc ; vocation monstre, niveau 0, active, ennemi.
+COMPETENCES = {
+	"yeux_de_braise": {
+		"nom": "Yeux de braise", "icon": "😱", "portee": 4, "jet": "magique", "cout_pm": 0,
+		"recharge": 5, "effets": {"deroute": 1, "duree": 2}, "animation": "animation:capa_illusion",
+		"description": (
+			"Autour de ses yeux tournent des roues de flamme. Qui les croise recule d'un pas sans "
+			"l'avoir voulu, et le temps de se reprendre, la gaffe est déjà levée."),
+	},
+	"sentence_de_minos": {
+		"nom": "Sentence de Minos", "icon": "⚖️", "portee": 3, "jet": "magique", "cout_pm": 0,
+		"recharge": 4, "effets": {"buffs": {"Ag": -30}, "duree": 3}, "animation": "animation:capa_lien",
+		"description": (
+			"Il ceint sa queue autour de lui autant de fois qu'il veut envoyer l'âme de cercles plus "
+			"bas. À chaque tour qu'elle fait, les membres de qui l'écoute s'alourdissent."),
+	},
+	"pluie_maudite": {
+		"nom": "Pluie maudite", "icon": "🌧️", "portee": 3, "jet": "magique", "cout_pm": 0,
+		"recharge": 4, "effets": {"buffs": {"Ag": -25, "F": -10}, "regen_pv": -3, "duree": 3},
+		"animation": "animation:capa_poison",
+		"description": (
+			"Grosse grêle, eau noire et neige tombent d'un coup sur qui s'approche, froides et "
+			"lourdes, et la boue monte aux chevilles."),
+	},
+	"clameur_de_plutus": {
+		"nom": "Clameur de Plutus", "icon": "🗣️", "portee": 3, "jet": "magique", "cout_pm": 0,
+		"recharge": 4, "effets": {"degats_pm": "3D6", "regen_pm": -3, "buffs": {"Vol": -15}, "duree": 3},
+		"animation": "animation:capa_drain",
+		"description": (
+			"Une voix rauque, des mots que personne n'a jamais su traduire. La magie de qui "
+			"l'entend s'en va comme l'or d'une bourse percée."),
+	},
+	"colere_du_styx": {
+		"nom": "Colère du Styx", "icon": "💢", "portee": 3, "jet": "magique", "cout_pm": 0,
+		"recharge": 4, "effets": {"buffs": {"F": -20, "Vol": -15}, "duree": 3},
+		"animation": "animation:capa_rage",
+		"description": (
+			"Il hurle comme un homme qu'on aurait trompé. Sa rage pèse sur les bras de qui "
+			"l'affronte, et l'arme paraît soudain bien lourde."),
+	},
+	"ceinture_d_hydres": {
+		"nom": "Ceinture d'hydres", "icon": "🐍", "portee": 2, "jet": "magique", "cout_pm": 0,
+		"recharge": 4, "effets": {"buffs": {"Ag": -30}, "regen_pv": -4, "duree": 3},
+		"animation": "animation:capa_poison",
+		"description": (
+			"Les hydres vertes qui lui ceignent la taille se détachent, s'enroulent aux jambes et "
+			"mordent."),
+	},
+	"appel_de_meduse": {
+		"nom": "Appel de Méduse", "icon": "🗿", "portee": 4, "jet": "magique", "cout_pm": 0,
+		"recharge": 6, "effets": {"petrification": 1, "duree": 2}, "animation": "animation:capa_roc",
+		"description": (
+			"« Que vienne Méduse ! » crie-t-elle du haut de la tour. Qui lève les yeux vers ce cri "
+			"sent sa chair se changer en pierre."),
+	},
+	"fureur_sans_repos": {
+		"nom": "Fureur sans repos", "icon": "🔥", "portee": 3, "jet": "magique", "cout_pm": 0,
+		"recharge": 4, "effets": {"degats_pm": "2D6", "buffs": {"F": -15, "Vol": -15}, "duree": 3},
+		"animation": "animation:capa_rage",
+		"description": (
+			"Sa colère ne s'arrête jamais. Rien qu'à la regarder, la volonté s'use, et le souffle "
+			"magique avec elle."),
+	},
+	"visage_d_homme_juste": {
+		"nom": "Visage d'homme juste", "icon": "😇", "portee": 3, "jet": "magique", "cout_pm": 0,
+		"recharge": 5, "effets": {"attirance": 1, "duree": 2}, "animation": "animation:capa_illusion",
+		"description": (
+			"Il a la face d'un homme juste, bienveillante au-dehors. On s'en approche sans voir la "
+			"queue qui attend dans l'ombre."),
+	},
+	"pont_rompu": {
+		"nom": "Le pont rompu", "icon": "🌉", "portee": 4, "jet": "magique", "cout_pm": 0,
+		"recharge": 5, "effets": {"confusion": 1, "duree": 2}, "animation": "animation:capa_illusion",
+		"description": (
+			"D'une voix aimable, il indique un pont qui n'existe plus. Qui le croit se perd un "
+			"moment, et les Griffes ricanent."),
+	},
+	"etreinte_d_antee": {
+		"nom": "Étreinte d'Antée", "icon": "🤼", "portee": 1, "jet": "cc", "cout_pm": 0,
+		"recharge": 4, "effets": {"buffs": {"Ag": -35, "F": -10}, "duree": 2},
+		"animation": "animation:capa_lien",
+		"description": (
+			"Il soulève son adversaire comme il le fit jadis de deux voyageurs, et le repose meurtri, "
+			"sans appui sous les pieds."),
+	},
+}
+
+# ── OBJETS MAGIQUES DES KITS (très rares) ─────────────────────────────────────────────────────
+# slug → (item de BASE copié, champs posés par-dessus). Pièce signature d'un boss armé : elle
+# REMPLACE sa base dans le kit de BOSS. Une arme frappe avec sa part durative (`effets`).
+OBJETS = {
+	"Rame_du_nocher": ("Massue", {
+		"nom": "Rame du nocher", "icon": "🛶",
+		"description": (
+			"Une rame de bois noir, ferrée au bout. Le nocher en battait les âmes qui traînaient à "
+			"monter dans sa barque ; le bois a gardé quelque chose de cette lenteur, et qui en "
+			"reçoit un coup se meut plus mal."),
+		"bonus_degats": 6, "bonus_cc": 2, "effets": {"buffs": {"Ag": -6}, "duree": 2},
+		"valeur": [{"cu": 7200}, {"cu": 23800}]}),
+	"Sceptre_du_juge_des_ames": ("Sceptre_os", {
+		"nom": "Sceptre du juge des âmes", "icon": "⚖️",
+		"description": (
+			"Un sceptre d'os jauni, tenu à l'entrée du deuxième cercle. On dit que celui qu'il "
+			"touche avoue sa faute avant d'avoir parlé ; il ne trouve plus ses mots pour se "
+			"défendre."),
+		"bonus_degats": 3, "bonus_degats_dice": 4, "bonus_pm": 10, "bonus": {"Vol": 5, "Int": 3},
+		"effets": {"buffs": {"Vol": -6, "Ag": -4}, "duree": 2},
+		"valeur": [{"cu": 6900}, {"cu": 22800}]}),
+	"Fleau_du_glouton": ("Fleau_monte", {
+		"nom": "Fléau du glouton", "icon": "⛓️",
+		"description": (
+			"Des chaînes alourdies de boue séchée au bout d'un long manche. Ce qu'elles déchirent "
+			"saigne longtemps, comme une faim qui ne passe pas."),
+		"bonus_degats": 6, "bonus_cc": 2, "effets": {"regen_pv": -4, "duree": 3},
+		"valeur": [{"cu": 7400}, {"cu": 24400}]}),
+	"Trident_du_Styx": ("Trident_barbele", {
+		"nom": "Trident du Styx", "icon": "🔱",
+		"description": (
+			"Le trident du passeur des marais. Ses pointes ont trempé si longtemps dans l'eau "
+			"boueuse que la plaie qu'elles ouvrent engourdit la jambe."),
+		"rarete": "tres_rare", "bonus_degats": 6, "bonus_cc": 4, "effets": {"buffs": {"Ag": -6}, "duree": 2},
+		"valeur": [{"cu": 7600}, {"cu": 25100}]}),
+	"Fouet_aux_serpents_de_Tisiphone": ("Fouet", {
+		"nom": "Fouet aux serpents de Tisiphone", "icon": "🐍",
+		"description": (
+			"Une lanière tressée de petits serpents vivants, qui mordent à chaque claquement. Le "
+			"venin chauffe la plaie pendant des heures."),
+		"bonus_degats": 3, "bonus_degats_dice": 4, "bonus_cc": 6, "effets": {"regen_pv": -5, "duree": 3},
+		"valeur": [{"cu": 6900}, {"cu": 22900}]}),
+	"Fouet_de_Megere": ("Fouet", {
+		"nom": "Fouet de Mégère", "icon": "➰",
+		"description": (
+			"Le fouet de la Furie jalouse. Il ne laisse presque pas de marque, mais qui l'a reçu "
+			"doute longtemps de ce qu'il voulait faire."),
+		"bonus_degats": 3, "bonus_degats_dice": 4, "bonus_cc": 6, "effets": {"buffs": {"Vol": -8}, "duree": 3},
+		"valeur": [{"cu": 6700}, {"cu": 22200}]}),
+	"Fouet_d_Alecto": ("Fouet", {
+		"nom": "Fouet d'Alecto", "icon": "🔥",
+		"description": (
+			"Le fouet de la Furie qui ne se repose jamais. La lanière brûle sans flamme, et le bras "
+			"qu'elle cingle retombe."),
+		"bonus_degats": 3, "bonus_degats_dice": 4, "bonus_cc": 6,
+		"effets": {"buffs": {"F": -5, "Vol": -5}, "duree": 2},
+		"valeur": [{"cu": 6800}, {"cu": 22500}]}),
+	"Croc_des_Malebranche": ("Fauchard_crochet", {
+		"nom": "Croc des Malebranche", "icon": "🪝",
+		"description": (
+			"Le harpon à crochets dont les Griffes mauvaises renfoncent dans la poix les damnés qui "
+			"affleurent. Le crochet tient, et l'on s'en dégage mal."),
+		"bonus_degats": 6, "bonus_cc": 5, "effets": {"buffs": {"Ag": -6}, "duree": 2},
+		"valeur": [{"cu": 7500}, {"cu": 24800}]}),
+	"Bracelets_de_terre_d_Antee": ("Bracelets_os", {
+		"nom": "Bracelets de terre d'Antée", "icon": "🪨",
+		"description": (
+			"Deux anneaux de terre cuite fendillés, toujours tièdes. Le fils de la Terre reprenait "
+			"force chaque fois qu'il la touchait ; un peu de cette force est restée dans l'argile."),
+		"bonus_pa": 3, "bonus": {"R": 4, "F": 2}, "bonus_pv": 8, "effets": {"regen_pv": 2},
+		"valeur": [{"cu": 7100}, {"cu": 23500}]}),
+}
+
 # ── LIEUX À GARDIEN ──────────────────────────────────────────────────────────────────────────
 # lieu → (gardien, comparses, nombre de comparses) ; grades GRADES_GARDIENS partout.
 LIEUX = {
@@ -275,6 +442,28 @@ def _ajouter_competences(doc: dict, competences: list) -> None:
 		doc["competences"] = list(dict.fromkeys((doc.get("competences") or []) + competences))
 
 
+def competence_doc(slug: str, spec: dict) -> dict:
+	"""Compétence innée ACTIVE d'un boss (contrat de `capacites_monstre.competences_espece`)."""
+	return {"_id": f"competence:monstre_{slug}", "type": "competence", "vocation": "monstre",
+			"niveau": 0, "nom": spec["nom"], "icon": spec["icon"], "description": spec["description"],
+			"mode": "active", "cible": "ennemi", "portee": spec["portee"], "jet": spec["jet"],
+			"cout_pm": spec["cout_pm"], "recharge": spec["recharge"],
+			"effets": copy.deepcopy(spec["effets"]), "animation": spec["animation"]}
+
+
+def objet_doc(slug: str, base: dict, champs: dict) -> dict:
+	"""Objet magique très rare copié de son item de BASE (forme, slots, tags, restriction),
+	champs du lot posés par-dessus — sans `fabrication` : un kit n'admet que des objets de base."""
+	doc = {"_id": f"item:{slug}"}
+	for k, v in base.items():
+		if k not in ("_id", "_rev", "fabrication", "panoplie"):
+			doc[k] = copy.deepcopy(v)
+	doc["rarete"] = "tres_rare"
+	for k, v in champs.items():
+		doc[k] = copy.deepcopy(v)
+	return doc
+
+
 def boss_doc(source: dict, spec: dict) -> dict:
 	doc = copy.deepcopy(source)
 	_poser_attr(doc, spec["attr"])
@@ -314,7 +503,7 @@ def poser_armures(especes_lot: dict, docs_dump: list) -> list:
 		if rang is None:
 			erreurs.append(f"{i} : rang illisible")
 			continue
-		especes_lot[i] = gan.avec_armure(doc, gan.bonus_armure(rang, doc.get("tags")))
+		especes_lot[i] = gan.avec_armure(doc, gan.armure_voulue(doc, rang))
 	return [e for e in erreurs if any(e.startswith(i) for i in especes_lot)]
 
 
@@ -362,6 +551,32 @@ def construire(docs_dump: list) -> tuple[list, list]:
 		ancien = parid.get(doc["_id"])
 		if ancien is None or _sans_rev(ancien) != _sans_rev(doc):
 			sortie.append(doc)
+
+	# Compétences d'affaiblissement et objets magiques : neufs, ou déjà importés à l'identique.
+	for slug, spec in COMPETENCES.items():
+		doc = competence_doc(slug, spec)
+		pris = parid.get(doc["_id"])
+		if pris and pris.get("nom") != doc["nom"]:
+			erreurs.append(f"_id pris par une autre compétence : {doc['_id']} ({pris.get('nom')})")
+		if spec["animation"] not in parid:
+			erreurs.append(f"{doc['_id']} : {spec['animation']} absente")
+		ajouter(doc)
+		parid.setdefault(doc["_id"], doc)
+	for slug, (base_slug, champs) in OBJETS.items():
+		base = items.get(f"item:{base_slug}")
+		if not base:
+			erreurs.append(f"item de base absent : item:{base_slug}")
+			continue
+		doc = objet_doc(slug, base, champs)
+		pris = parid.get(doc["_id"])
+		if pris and pris.get("nom") != doc["nom"]:
+			erreurs.append(f"_id pris par un autre objet : {doc['_id']} ({pris.get('nom')})")
+		items[doc["_id"]] = doc
+		ajouter(doc)
+	for slug, spec in BOSS.items():
+		for cid in spec["competences"]:
+			if cid not in parid and cid.replace("competence:monstre_", "", 1) not in COMPETENCES:
+				erreurs.append(f"compétence de {slug} inconnue : {cid}")
 
 	especes_lot = {}
 	for slug, spec in BOSS.items():

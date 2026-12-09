@@ -1,5 +1,608 @@
 [
   {
+    "_id": "competence:monstre_yeux_de_braise",
+    "type": "competence",
+    "vocation": "monstre",
+    "niveau": 0,
+    "nom": "Yeux de braise",
+    "icon": "😱",
+    "description": "Autour de ses yeux tournent des roues de flamme. Qui les croise recule d'un pas sans l'avoir voulu, et le temps de se reprendre, la gaffe est déjà levée.",
+    "mode": "active",
+    "cible": "ennemi",
+    "portee": 4,
+    "jet": "magique",
+    "cout_pm": 0,
+    "recharge": 5,
+    "effets": {
+      "deroute": 1,
+      "duree": 2
+    },
+    "animation": "animation:capa_illusion"
+  },
+  {
+    "_id": "competence:monstre_sentence_de_minos",
+    "type": "competence",
+    "vocation": "monstre",
+    "niveau": 0,
+    "nom": "Sentence de Minos",
+    "icon": "⚖️",
+    "description": "Il ceint sa queue autour de lui autant de fois qu'il veut envoyer l'âme de cercles plus bas. À chaque tour qu'elle fait, les membres de qui l'écoute s'alourdissent.",
+    "mode": "active",
+    "cible": "ennemi",
+    "portee": 3,
+    "jet": "magique",
+    "cout_pm": 0,
+    "recharge": 4,
+    "effets": {
+      "buffs": {
+        "Ag": -30
+      },
+      "duree": 3
+    },
+    "animation": "animation:capa_lien"
+  },
+  {
+    "_id": "competence:monstre_pluie_maudite",
+    "type": "competence",
+    "vocation": "monstre",
+    "niveau": 0,
+    "nom": "Pluie maudite",
+    "icon": "🌧️",
+    "description": "Grosse grêle, eau noire et neige tombent d'un coup sur qui s'approche, froides et lourdes, et la boue monte aux chevilles.",
+    "mode": "active",
+    "cible": "ennemi",
+    "portee": 3,
+    "jet": "magique",
+    "cout_pm": 0,
+    "recharge": 4,
+    "effets": {
+      "buffs": {
+        "Ag": -25,
+        "F": -10
+      },
+      "regen_pv": -3,
+      "duree": 3
+    },
+    "animation": "animation:capa_poison"
+  },
+  {
+    "_id": "competence:monstre_clameur_de_plutus",
+    "type": "competence",
+    "vocation": "monstre",
+    "niveau": 0,
+    "nom": "Clameur de Plutus",
+    "icon": "🗣️",
+    "description": "Une voix rauque, des mots que personne n'a jamais su traduire. La magie de qui l'entend s'en va comme l'or d'une bourse percée.",
+    "mode": "active",
+    "cible": "ennemi",
+    "portee": 3,
+    "jet": "magique",
+    "cout_pm": 0,
+    "recharge": 4,
+    "effets": {
+      "degats_pm": "3D6",
+      "regen_pm": -3,
+      "buffs": {
+        "Vol": -15
+      },
+      "duree": 3
+    },
+    "animation": "animation:capa_drain"
+  },
+  {
+    "_id": "competence:monstre_colere_du_styx",
+    "type": "competence",
+    "vocation": "monstre",
+    "niveau": 0,
+    "nom": "Colère du Styx",
+    "icon": "💢",
+    "description": "Il hurle comme un homme qu'on aurait trompé. Sa rage pèse sur les bras de qui l'affronte, et l'arme paraît soudain bien lourde.",
+    "mode": "active",
+    "cible": "ennemi",
+    "portee": 3,
+    "jet": "magique",
+    "cout_pm": 0,
+    "recharge": 4,
+    "effets": {
+      "buffs": {
+        "F": -20,
+        "Vol": -15
+      },
+      "duree": 3
+    },
+    "animation": "animation:capa_rage"
+  },
+  {
+    "_id": "competence:monstre_ceinture_d_hydres",
+    "type": "competence",
+    "vocation": "monstre",
+    "niveau": 0,
+    "nom": "Ceinture d'hydres",
+    "icon": "🐍",
+    "description": "Les hydres vertes qui lui ceignent la taille se détachent, s'enroulent aux jambes et mordent.",
+    "mode": "active",
+    "cible": "ennemi",
+    "portee": 2,
+    "jet": "magique",
+    "cout_pm": 0,
+    "recharge": 4,
+    "effets": {
+      "buffs": {
+        "Ag": -30
+      },
+      "regen_pv": -4,
+      "duree": 3
+    },
+    "animation": "animation:capa_poison"
+  },
+  {
+    "_id": "competence:monstre_appel_de_meduse",
+    "type": "competence",
+    "vocation": "monstre",
+    "niveau": 0,
+    "nom": "Appel de Méduse",
+    "icon": "🗿",
+    "description": "« Que vienne Méduse ! » crie-t-elle du haut de la tour. Qui lève les yeux vers ce cri sent sa chair se changer en pierre.",
+    "mode": "active",
+    "cible": "ennemi",
+    "portee": 4,
+    "jet": "magique",
+    "cout_pm": 0,
+    "recharge": 6,
+    "effets": {
+      "petrification": 1,
+      "duree": 2
+    },
+    "animation": "animation:capa_roc"
+  },
+  {
+    "_id": "competence:monstre_fureur_sans_repos",
+    "type": "competence",
+    "vocation": "monstre",
+    "niveau": 0,
+    "nom": "Fureur sans repos",
+    "icon": "🔥",
+    "description": "Sa colère ne s'arrête jamais. Rien qu'à la regarder, la volonté s'use, et le souffle magique avec elle.",
+    "mode": "active",
+    "cible": "ennemi",
+    "portee": 3,
+    "jet": "magique",
+    "cout_pm": 0,
+    "recharge": 4,
+    "effets": {
+      "degats_pm": "2D6",
+      "buffs": {
+        "F": -15,
+        "Vol": -15
+      },
+      "duree": 3
+    },
+    "animation": "animation:capa_rage"
+  },
+  {
+    "_id": "competence:monstre_visage_d_homme_juste",
+    "type": "competence",
+    "vocation": "monstre",
+    "niveau": 0,
+    "nom": "Visage d'homme juste",
+    "icon": "😇",
+    "description": "Il a la face d'un homme juste, bienveillante au-dehors. On s'en approche sans voir la queue qui attend dans l'ombre.",
+    "mode": "active",
+    "cible": "ennemi",
+    "portee": 3,
+    "jet": "magique",
+    "cout_pm": 0,
+    "recharge": 5,
+    "effets": {
+      "attirance": 1,
+      "duree": 2
+    },
+    "animation": "animation:capa_illusion"
+  },
+  {
+    "_id": "competence:monstre_pont_rompu",
+    "type": "competence",
+    "vocation": "monstre",
+    "niveau": 0,
+    "nom": "Le pont rompu",
+    "icon": "🌉",
+    "description": "D'une voix aimable, il indique un pont qui n'existe plus. Qui le croit se perd un moment, et les Griffes ricanent.",
+    "mode": "active",
+    "cible": "ennemi",
+    "portee": 4,
+    "jet": "magique",
+    "cout_pm": 0,
+    "recharge": 5,
+    "effets": {
+      "confusion": 1,
+      "duree": 2
+    },
+    "animation": "animation:capa_illusion"
+  },
+  {
+    "_id": "competence:monstre_etreinte_d_antee",
+    "type": "competence",
+    "vocation": "monstre",
+    "niveau": 0,
+    "nom": "Étreinte d'Antée",
+    "icon": "🤼",
+    "description": "Il soulève son adversaire comme il le fit jadis de deux voyageurs, et le repose meurtri, sans appui sous les pieds.",
+    "mode": "active",
+    "cible": "ennemi",
+    "portee": 1,
+    "jet": "cc",
+    "cout_pm": 0,
+    "recharge": 4,
+    "effets": {
+      "buffs": {
+        "Ag": -35,
+        "F": -10
+      },
+      "duree": 2
+    },
+    "animation": "animation:capa_lien"
+  },
+  {
+    "_id": "item:Rame_du_nocher",
+    "type": "item",
+    "nom": "Rame du nocher",
+    "description": "Une rame de bois noir, ferrée au bout. Le nocher en battait les âmes qui traînaient à monter dans sa barque ; le bois a gardé quelque chose de cette lenteur, et qui en reçoit un coup se meut plus mal.",
+    "icon": "🛶",
+    "rarete": "tres_rare",
+    "categorie": "arme",
+    "sous_categorie": "",
+    "slots": [
+      "main_droite",
+      "main_gauche"
+    ],
+    "poids": 3.0,
+    "tags": [
+      "cac",
+      "lourde"
+    ],
+    "portee": 1,
+    "restriction": {
+      "F": 19
+    },
+    "bonus_degats": 6,
+    "bonus_degats_dice": 8,
+    "deux_mains": true,
+    "bonus_cc": 2,
+    "effets": {
+      "buffs": {
+        "Ag": -6
+      },
+      "duree": 2
+    },
+    "valeur": [
+      {
+        "cu": 7200
+      },
+      {
+        "cu": 23800
+      }
+    ]
+  },
+  {
+    "_id": "item:Sceptre_du_juge_des_ames",
+    "type": "item",
+    "nom": "Sceptre du juge des âmes",
+    "sous_categorie": "",
+    "icon": "⚖️",
+    "description": "Un sceptre d'os jauni, tenu à l'entrée du deuxième cercle. On dit que celui qu'il touche avoue sa faute avant d'avoir parlé ; il ne trouve plus ses mots pour se défendre.",
+    "rarete": "tres_rare",
+    "categorie": "arme",
+    "slots": [
+      "main_droite"
+    ],
+    "poids": 1,
+    "tags": [
+      "cac"
+    ],
+    "portee": 1,
+    "bonus_degats_dice": 4,
+    "bonus_pm": 10,
+    "bonus": {
+      "Vol": 5,
+      "Int": 3
+    },
+    "bonus_degats": 3,
+    "effets": {
+      "buffs": {
+        "Vol": -6,
+        "Ag": -4
+      },
+      "duree": 2
+    },
+    "valeur": [
+      {
+        "cu": 6900
+      },
+      {
+        "cu": 22800
+      }
+    ]
+  },
+  {
+    "_id": "item:Fleau_du_glouton",
+    "type": "item",
+    "nom": "Fléau du glouton",
+    "sous_categorie": "",
+    "icon": "⛓️",
+    "description": "Des chaînes alourdies de boue séchée au bout d'un long manche. Ce qu'elles déchirent saigne longtemps, comme une faim qui ne passe pas.",
+    "rarete": "tres_rare",
+    "categorie": "arme",
+    "slots": [
+      "main_droite",
+      "main_gauche"
+    ],
+    "poids": 3.8,
+    "tags": [
+      "cac",
+      "hast",
+      "lourde"
+    ],
+    "portee": 2,
+    "restriction": {
+      "F": 18,
+      "Ag": 12
+    },
+    "bonus_degats": 6,
+    "bonus_degats_dice": 8,
+    "bonus_malus_depl": -1,
+    "deux_mains": true,
+    "bonus_cc": 2,
+    "effets": {
+      "regen_pv": -4,
+      "duree": 3
+    },
+    "valeur": [
+      {
+        "cu": 7400
+      },
+      {
+        "cu": 24400
+      }
+    ]
+  },
+  {
+    "_id": "item:Trident_du_Styx",
+    "type": "item",
+    "nom": "Trident du Styx",
+    "sous_categorie": "",
+    "icon": "🔱",
+    "description": "Le trident du passeur des marais. Ses pointes ont trempé si longtemps dans l'eau boueuse que la plaie qu'elles ouvrent engourdit la jambe.",
+    "rarete": "tres_rare",
+    "categorie": "arme",
+    "slots": [
+      "main_droite",
+      "main_gauche"
+    ],
+    "poids": 2.8,
+    "tags": [
+      "cac",
+      "hast"
+    ],
+    "portee": 2,
+    "restriction": {
+      "F": 15
+    },
+    "bonus_cc": 4,
+    "bonus_degats": 6,
+    "bonus_degats_dice": 6,
+    "deux_mains": true,
+    "effets": {
+      "buffs": {
+        "Ag": -6
+      },
+      "duree": 2
+    },
+    "valeur": [
+      {
+        "cu": 7600
+      },
+      {
+        "cu": 25100
+      }
+    ]
+  },
+  {
+    "_id": "item:Fouet_aux_serpents_de_Tisiphone",
+    "type": "item",
+    "nom": "Fouet aux serpents de Tisiphone",
+    "description": "Une lanière tressée de petits serpents vivants, qui mordent à chaque claquement. Le venin chauffe la plaie pendant des heures.",
+    "icon": "🐍",
+    "rarete": "tres_rare",
+    "categorie": "arme",
+    "sous_categorie": "",
+    "slots": [
+      "main_droite",
+      "main_gauche"
+    ],
+    "poids": 1.0,
+    "tags": [
+      "cac",
+      "legere"
+    ],
+    "portee": 2,
+    "restriction": {
+      "Ag": 17
+    },
+    "bonus_degats_dice": 4,
+    "bonus_cc": 6,
+    "bonus_degats": 3,
+    "effets": {
+      "regen_pv": -5,
+      "duree": 3
+    },
+    "valeur": [
+      {
+        "cu": 6900
+      },
+      {
+        "cu": 22900
+      }
+    ]
+  },
+  {
+    "_id": "item:Fouet_de_Megere",
+    "type": "item",
+    "nom": "Fouet de Mégère",
+    "description": "Le fouet de la Furie jalouse. Il ne laisse presque pas de marque, mais qui l'a reçu doute longtemps de ce qu'il voulait faire.",
+    "icon": "➰",
+    "rarete": "tres_rare",
+    "categorie": "arme",
+    "sous_categorie": "",
+    "slots": [
+      "main_droite",
+      "main_gauche"
+    ],
+    "poids": 1.0,
+    "tags": [
+      "cac",
+      "legere"
+    ],
+    "portee": 2,
+    "restriction": {
+      "Ag": 17
+    },
+    "bonus_degats_dice": 4,
+    "bonus_cc": 6,
+    "bonus_degats": 3,
+    "effets": {
+      "buffs": {
+        "Vol": -8
+      },
+      "duree": 3
+    },
+    "valeur": [
+      {
+        "cu": 6700
+      },
+      {
+        "cu": 22200
+      }
+    ]
+  },
+  {
+    "_id": "item:Fouet_d_Alecto",
+    "type": "item",
+    "nom": "Fouet d'Alecto",
+    "description": "Le fouet de la Furie qui ne se repose jamais. La lanière brûle sans flamme, et le bras qu'elle cingle retombe.",
+    "icon": "🔥",
+    "rarete": "tres_rare",
+    "categorie": "arme",
+    "sous_categorie": "",
+    "slots": [
+      "main_droite",
+      "main_gauche"
+    ],
+    "poids": 1.0,
+    "tags": [
+      "cac",
+      "legere"
+    ],
+    "portee": 2,
+    "restriction": {
+      "Ag": 17
+    },
+    "bonus_degats_dice": 4,
+    "bonus_cc": 6,
+    "bonus_degats": 3,
+    "effets": {
+      "buffs": {
+        "F": -5,
+        "Vol": -5
+      },
+      "duree": 2
+    },
+    "valeur": [
+      {
+        "cu": 6800
+      },
+      {
+        "cu": 22500
+      }
+    ]
+  },
+  {
+    "_id": "item:Croc_des_Malebranche",
+    "type": "item",
+    "nom": "Croc des Malebranche",
+    "description": "Le harpon à crochets dont les Griffes mauvaises renfoncent dans la poix les damnés qui affleurent. Le crochet tient, et l'on s'en dégage mal.",
+    "icon": "🪝",
+    "rarete": "tres_rare",
+    "categorie": "arme",
+    "sous_categorie": "",
+    "slots": [
+      "main_droite",
+      "main_gauche"
+    ],
+    "poids": 3.2,
+    "tags": [
+      "cac",
+      "hast",
+      "tranchant",
+      "lourde"
+    ],
+    "portee": 2,
+    "restriction": {
+      "F": 17
+    },
+    "bonus_degats": 6,
+    "bonus_degats_dice": 6,
+    "bonus_cc": 5,
+    "deux_mains": true,
+    "effets": {
+      "buffs": {
+        "Ag": -6
+      },
+      "duree": 2
+    },
+    "valeur": [
+      {
+        "cu": 7500
+      },
+      {
+        "cu": 24800
+      }
+    ]
+  },
+  {
+    "_id": "item:Bracelets_de_terre_d_Antee",
+    "type": "item",
+    "nom": "Bracelets de terre d'Antée",
+    "sous_categorie": "",
+    "icon": "🪨",
+    "description": "Deux anneaux de terre cuite fendillés, toujours tièdes. Le fils de la Terre reprenait force chaque fois qu'il la touchait ; un peu de cette force est restée dans l'argile.",
+    "rarete": "tres_rare",
+    "categorie": "armure",
+    "slots": [
+      "mains"
+    ],
+    "poids": 0.1,
+    "bonus_pa": 3,
+    "tags": [
+      "armure_tissu"
+    ],
+    "bonus": {
+      "R": 4,
+      "F": 2
+    },
+    "bonus_pv": 8,
+    "effets": {
+      "regen_pv": 2
+    },
+    "valeur": [
+      {
+        "cu": 7100
+      },
+      {
+        "cu": 23500
+      }
+    ]
+  },
+  {
     "_id": "espece:charon",
     "_rev": "2-dedd1921d8b0f3af2dc1ba1cf7d5a6f2",
     "type": "espece",
@@ -14,16 +617,16 @@
         "max": 7
       },
       "F": {
-        "min": 75,
-        "max": 95
+        "min": 76,
+        "max": 96
       },
       "R": {
-        "min": 117,
-        "max": 137
+        "min": 120,
+        "max": 140
       },
       "Ag": {
-        "min": 81,
-        "max": 96
+        "min": 83,
+        "max": 98
       },
       "Vol": {
         "min": 55,
@@ -55,7 +658,7 @@
     ],
     "items": [
       "item:Fauchard_crochet",
-      "item:Massue",
+      "item:Rame_du_nocher",
       "item:Cotte_de_mailles",
       "item:Camail_de_mailles",
       "item:Capuche_noire",
@@ -68,7 +671,8 @@
     ],
     "animation": "animation:son_bete_03",
     "competences": [
-      "competence:monstre_lamentation"
+      "competence:monstre_lamentation",
+      "competence:monstre_yeux_de_braise"
     ],
     "armure_naturelle": 4
   },
@@ -91,16 +695,16 @@
         "max": 7
       },
       "F": {
-        "min": 80,
-        "max": 100
+        "min": 79,
+        "max": 99
       },
       "R": {
-        "min": 118,
-        "max": 138
+        "min": 115,
+        "max": 135
       },
       "Ag": {
-        "min": 79,
-        "max": 94
+        "min": 77,
+        "max": 92
       },
       "Vol": {
         "min": 65,
@@ -132,7 +736,7 @@
       "humanoide"
     ],
     "items": [
-      "item:Sceptre_os",
+      "item:Sceptre_du_juge_des_ames",
       "item:Masse_cannelee_perse",
       "item:Armure_d_ecailles",
       "item:Grand_heaume",
@@ -142,7 +746,8 @@
     "competences": [
       "competence:monstre_etreinte",
       "competence:monstre_hurlement_terrifiant",
-      "competence:monstre_dard_caudal"
+      "competence:monstre_dard_caudal",
+      "competence:monstre_sentence_de_minos"
     ],
     "effectif": [
       1,
@@ -204,7 +809,7 @@
     ],
     "items": [
       "item:Massue",
-      "item:Fleau_monte",
+      "item:Fleau_du_glouton",
       "item:Cuirasse_cuir_noir",
       "item:Epaulieres_d_os",
       "item:Bracelets_os"
@@ -212,7 +817,8 @@
     "proprietes": {},
     "competences": [
       "competence:monstre_regeneration",
-      "competence:monstre_morsure_vampirique"
+      "competence:monstre_morsure_vampirique",
+      "competence:monstre_pluie_maudite"
     ],
     "effectif": [
       1,
@@ -278,14 +884,15 @@
     "proprietes": {},
     "competences": [
       "competence:monstre_hurlement_terrifiant",
-      "competence:monstre_hurlement_de_meute"
+      "competence:monstre_hurlement_de_meute",
+      "competence:monstre_clameur_de_plutus"
     ],
     "effectif": [
       1,
       1
     ],
     "animation": "animation:son_bete_08",
-    "armure_naturelle": 5
+    "armure_naturelle": 7
   },
   {
     "_id": "espece:phlegyas",
@@ -343,7 +950,7 @@
       "humanoide"
     ],
     "items": [
-      "item:Trident_barbele",
+      "item:Trident_du_Styx",
       "item:Guisarme_vouge",
       "item:Armure_d_ecailles",
       "item:Heaume_de_fer",
@@ -357,7 +964,8 @@
     ],
     "animation": "animation:son_bete_04",
     "competences": [
-      "competence:monstre_embrasement"
+      "competence:monstre_embrasement",
+      "competence:monstre_colere_du_styx"
     ],
     "armure_naturelle": 4
   },
@@ -376,16 +984,16 @@
         "max": 7
       },
       "F": {
-        "min": 85,
-        "max": 105
+        "min": 84,
+        "max": 104
       },
       "R": {
-        "min": 110,
-        "max": 130
+        "min": 105,
+        "max": 125
       },
       "Ag": {
-        "min": 70,
-        "max": 85
+        "min": 67,
+        "max": 82
       },
       "Vol": {
         "min": 55,
@@ -416,7 +1024,7 @@
       "humanoide"
     ],
     "items": [
-      "item:Fouet",
+      "item:Fouet_aux_serpents_de_Tisiphone",
       "item:Chaine_de_combat",
       "item:Cuirasse_cuir_noir",
       "item:Gants_fins_noirs",
@@ -426,7 +1034,8 @@
     "competences": [
       "competence:monstre_etreinte",
       "competence:monstre_venin",
-      "competence:monstre_lamentation"
+      "competence:monstre_lamentation",
+      "competence:monstre_ceinture_d_hydres"
     ],
     "effectif": [
       1,
@@ -450,16 +1059,16 @@
         "max": 7
       },
       "F": {
-        "min": 67,
-        "max": 82
+        "min": 65,
+        "max": 80
       },
       "R": {
-        "min": 113,
-        "max": 133
+        "min": 109,
+        "max": 129
       },
       "Ag": {
-        "min": 80,
-        "max": 95
+        "min": 77,
+        "max": 92
       },
       "Vol": {
         "min": 75,
@@ -492,7 +1101,7 @@
     ],
     "items": [
       "item:Sceptre_os",
-      "item:Fouet",
+      "item:Fouet_de_Megere",
       "item:Cuirasse_cuir_noir",
       "item:Capuche_noire",
       "item:Gants_peau_noire"
@@ -500,14 +1109,15 @@
     "proprietes": {},
     "competences": [
       "competence:monstre_malediction_du_tombeau",
-      "competence:monstre_toucher_spectral"
+      "competence:monstre_toucher_spectral",
+      "competence:monstre_appel_de_meduse"
     ],
     "effectif": [
       1,
       1
     ],
     "animation": "animation:son_bete_01",
-    "armure_naturelle": 4
+    "armure_naturelle": 3
   },
   {
     "_id": "espece:furie_alecto",
@@ -565,7 +1175,7 @@
       "humanoide"
     ],
     "items": [
-      "item:Fouet",
+      "item:Fouet_d_Alecto",
       "item:Kestros",
       "item:Cuirasse_cuir_noir",
       "item:Gants_fins_noirs",
@@ -575,7 +1185,8 @@
     "competences": [
       "competence:monstre_crachat_de_feu",
       "competence:monstre_embrasement",
-      "competence:monstre_souffle_de_feu"
+      "competence:monstre_souffle_de_feu",
+      "competence:monstre_fureur_sans_repos"
     ],
     "effectif": [
       1,
@@ -603,16 +1214,16 @@
         "max": 8
       },
       "F": {
-        "min": 93,
-        "max": 118
+        "min": 92,
+        "max": 117
       },
       "R": {
-        "min": 114,
-        "max": 139
+        "min": 111,
+        "max": 136
       },
       "Ag": {
-        "min": 71,
-        "max": 86
+        "min": 69,
+        "max": 84
       },
       "Vol": {
         "min": 60,
@@ -646,14 +1257,15 @@
     "competences": [
       "competence:monstre_venin",
       "competence:monstre_dard_caudal",
-      "competence:monstre_charme"
+      "competence:monstre_charme",
+      "competence:monstre_visage_d_homme_juste"
     ],
     "effectif": [
       1,
       1
     ],
     "animation": "animation:son_bete_13",
-    "armure_naturelle": 4
+    "armure_naturelle": 6
   },
   {
     "_id": "espece:malacoda",
@@ -712,7 +1324,7 @@
       "humanoide"
     ],
     "items": [
-      "item:Fauchard_crochet",
+      "item:Croc_des_Malebranche",
       "item:Glaive_guisarme",
       "item:Cuirasse_cuir_noir",
       "item:Heaume_de_fer",
@@ -725,7 +1337,8 @@
     ],
     "animation": "animation:son_bete_06",
     "competences": [
-      "competence:monstre_dard_caudal"
+      "competence:monstre_dard_caudal",
+      "competence:monstre_pont_rompu"
     ],
     "armure_naturelle": 4
   },
@@ -748,16 +1361,16 @@
         "max": 9
       },
       "F": {
-        "min": 104,
-        "max": 134
+        "min": 103,
+        "max": 133
       },
       "R": {
-        "min": 127,
-        "max": 157
+        "min": 122,
+        "max": 152
       },
       "Ag": {
-        "min": 53,
-        "max": 68
+        "min": 50,
+        "max": 65
       },
       "Vol": {
         "min": 40,
@@ -792,13 +1405,14 @@
       "item:Morgenstern",
       "item:Braies_fourrure",
       "item:Harnais_d_ossements",
-      "item:Bracelets_os"
+      "item:Bracelets_de_terre_d_Antee"
     ],
     "proprietes": {},
     "competences": [
       "competence:monstre_etreinte",
       "competence:monstre_regeneration",
-      "competence:monstre_hurlement_terrifiant"
+      "competence:monstre_hurlement_terrifiant",
+      "competence:monstre_etreinte_d_antee"
     ],
     "effectif": [
       1,
