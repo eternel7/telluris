@@ -41,6 +41,7 @@ from utils import montures as montures_util
 from utils import escorte as escorte_util
 from utils import animations as animations_util
 from utils import jetons
+from utils import equipement_monstre
 from utils import parties_corps
 from utils import journal
 from utils import pieges as pieges_util
@@ -4488,9 +4489,11 @@ def items_equipables_monstre(espece: dict) -> list:
 	return out
 
 
-def roll_monster_equipment(espece: dict) -> dict:
+def roll_monster_equipment(espece: dict, profil: dict | None = None) -> dict:
 	"""Tire l'équipement d'un monstre HUMANOÏDE parmi `espece['items']` : un jet
-	INDÉPENDANT par item éligible (world-var `MONSTRE_EQUIPEMENT_PROBA`), affecté à un
+	INDÉPENDANT par item éligible, à la chance que lui donne son PROFIL (niveau, rareté, rôle :
+	`utils/equipement_monstre`, armes du rôle tirées d'abord ; profil absent ⇒
+	`MONSTRE_EQUIPEMENT_PROBA`), affecté à un
 	slot libre parmi ceux que l'item couvre (`item['slots']`, même confiance que
 	`_weapon_attacks`/`recompute_equipment_bonus`, qui ne valident pas davantage). Une
 	arme `deux_mains` bloque l'AUTRE main SANS y rien écrire, comme l'équipement joueur
@@ -4500,11 +4503,10 @@ def roll_monster_equipment(espece: dict) -> dict:
 	pool = items_equipables_monstre(espece)
 	if not pool:
 		return {}
-	random.shuffle(pool)
-	proba = character_stats.MONSTRE_EQUIPEMENT_PROBA
+	pieces = equipement_monstre.ordre_de_tirage(equipement_monstre.probas_pieces(pool, profil))
 	slots: dict[str, str] = {}
 	occupied: set[str] = set()
-	for item_id, item in pool:
+	for item_id, item, proba, _prio in pieces:
 		if random.random() >= proba:
 			continue
 		candidats = [s for s in (item.get("slots") or []) if s not in occupied]
@@ -4592,7 +4594,7 @@ def build_monster_snapshot(espece: dict, profil: dict | None, idx: int, equiper:
 	equipment = EquipmentBonus()
 	attaque_profils = None
 	if is_humanoide:
-		slots_monstre = roll_monster_equipment(espece) if equiper else {}
+		slots_monstre = roll_monster_equipment(espece, profil) if equiper else {}
 		if slots_monstre:
 			equipment = recompute_equipment_bonus(slots_monstre)
 		attaque_profils = _weapon_attacks({"slots": slots_monstre}, base_stats)
@@ -5251,6 +5253,8 @@ def _entrer_en_furtivite(combat_doc: dict, bonus_par_perso: dict | None = None) 
 		j["furtivite_bonus"] = int(bonus_par_perso.get(j.get("character_id"), 0) or 0)
 	for m in combat_doc["monstres"]:
 		_oublier_detection(m)
+		# Entrée dans l'étage : la 1re ombre que ces monstres voient (gratuite).
+		_compter_ombre(m)
 
 
 # ── Helpers internes ────────────────────────────────────────────────────────
@@ -7051,7 +7055,58 @@ def _detection_threshold(monstre: dict, joueur: dict) -> int:
 	difficulte = (int(joueur.get("ag", 0) or 0)
 				  + int(joueur.get("furtivite_bonus", 0) or 0)
 				  + cases * max(0, character_stats.DETECTION_DISTANCE_FACTEUR))
-	return max(5, min(95, 50 + skill - difficulte))
+	return max(5, min(95, 50 + skill + mefiance_de(monstre) - difficulte))
+
+
+def mefiance_de(monstre: dict) -> int:
+	"""MÉFIANCE CUMULATIVE (Auteur, 09/12) : points ajoutés au seuil de détection de ce
+	monstre — `DETECTION_MEFIANCE_RETOUR` par entrée dans l'ombre qu'il a VUE au-delà de la
+	première (`ombres_vues`, compté par `_compter_ombre`). Champ absent ⇒ 0 (d'avant)."""
+	vues = int(monstre.get("ombres_vues", 0) or 0)
+	return max(0, vues - 1) * max(0, int(character_stats.DETECTION_MEFIANCE_RETOUR))
+
+
+def _compter_ombre(monstre: dict) -> None:
+	"""Une entrée dans l'ombre de plus, vue par ce monstre debout (les morts n'apprennent rien)."""
+	if monstre.get("vivant", True):
+		monstre["ombres_vues"] = int(monstre.get("ombres_vues", 0) or 0) + 1
+
+
+def sous_le_regard(cells: list | None, monstre: dict, joueur: dict,
+				   visible: bool | None = None) -> bool:
+	"""Le monstre a-t-il ce joueur SOUS LES YEUX : debout, le joueur à sa connaissance —
+	`visible` (à découvert ou déjà repéré ; défaut : il l'a repéré, ou le joueur n'est pas
+	furtif), ligne de vue, et le joueur PAS dans son dos (son `cap` ; Auteur, 09/12 : passer
+	derrière lui puis disparaître marche). Grille absente ⇒ ligne de vue supposée (duel du
+	simulateur, en ligne droite)."""
+	if visible is None:
+		visible = bool(monstre.get("detecte")) or not joueur.get("furtif")
+	if not monstre.get("vivant", True) or not visible:
+		return False
+	if not monstre.get("pos") or not joueur.get("pos"):
+		return False
+	if cells is not None and not _vue_acteurs(cells, monstre, joueur):
+		return False
+	return not _dans_le_dos(monstre, joueur)
+
+
+def perdre_la_trace(cells: list | None, monstre: dict, joueur: dict,
+					etait_furtif: bool | None = None) -> bool:
+	"""Ce monstre perd-il la trace de `joueur` qui se fond dans l'ombre ? Il compte cette
+	ombre (méfiance), puis l'oublie SAUF s'il le regarde (`sous_le_regard`) : il le voyait à
+	découvert (`etait_furtif` faux : état AVANT la dissimulation, défaut l'état courant) ou
+	l'avait repéré — il reste alors `detecte`. Renvoie True si la détection est effacée.
+	SOURCE UNIQUE du moteur et du simulateur."""
+	if etait_furtif is None:
+		etait_furtif = bool(joueur.get("furtif"))
+	visible = bool(monstre.get("detecte")) or not etait_furtif
+	regarde = sous_le_regard(cells, monstre, joueur, visible=visible)
+	_compter_ombre(monstre)
+	if regarde:
+		monstre["detecte"] = True
+		return False
+	_oublier_detection(monstre)
+	return True
 
 
 def _tenter_detection(combat_doc: dict, monstre: dict, joueur: dict,
@@ -7095,18 +7150,32 @@ def _briser_furtivite(combat_doc: dict, joueur: dict) -> None:
 
 
 def _activer_furtivite(combat_doc: dict, joueur: dict, bonus: int) -> None:
-	"""Pose l'état furtif (compétence active ou sort, `effets.furtivite > 0`) et efface
-	la détection de TOUS les monstres : chacun devra réussir un nouveau jet."""
+	"""Pose l'état furtif (compétence active ou sort, `effets.furtivite > 0`). Chaque
+	monstre compte cette ombre (méfiance cumulative) et perd la trace du joueur — sauf
+	celui qui l'a SOUS LES YEUX (ligne de vue, joueur pas dans son dos : `perdre_la_trace`),
+	qui reste alerté et est nommé au journal."""
+	etait_furtif = bool(joueur.get("furtif"))
 	joueur["furtif"] = True
 	joueur["furtivite_bonus"] = max(int(joueur.get("furtivite_bonus", 0) or 0), int(bonus))
-	for m in combat_doc["monstres"]:
-		_oublier_detection(m)
+	cells = (get_combat_grid(combat_doc) or {}).get("cells")
+	temoins = [m["nom"] for m in combat_doc["monstres"]
+			   if not perdre_la_trace(cells, m, joueur, etait_furtif)
+			   and m.get("vivant", True)
+			   and TAG_INSENSIBLE_FURTIVITE not in (m.get("tags") or [])]
 	combat_doc["log"].append({
 		"tour": combat_doc["tour"],
 		"acteur": joueur["nom"],
 		"kind": "sys",
 		"texte": f"{joueur['nom']} se fond dans les ombres…",
 	})
+	if temoins:
+		combat_doc["log"].append({
+			"tour": combat_doc["tour"],
+			"acteur": joueur["nom"],
+			"kind": "sys",
+			"texte": f"{', '.join(temoins)} ne quitte pas {joueur['nom']} des yeux : "
+					 f"on ne disparaît pas sous un regard.",
+		})
 
 
 def _furtivite_apres_offensive(combat_doc: dict, joueur: dict, cible: dict | None,

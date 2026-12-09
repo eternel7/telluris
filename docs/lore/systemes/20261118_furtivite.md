@@ -50,9 +50,10 @@ Toute capacité dont `effets.furtivite > 0` (compétence active ou sort), lancé
 - coûte **une action** (+ son coût en PM, + composants pour un sort) ;
 - pose `furtif` sur sa cible ;
 - fixe son bonus à **max(bonus actuel, valeur de la capacité)** ;
-- **efface la détection de TOUS les monstres** : chacun doit réussir un nouveau jet (sauf les insensibles, § 6).
+- **efface la détection des monstres qui ne le regardent pas** : chacun doit réussir un nouveau jet (sauf les insensibles, § 6). *(09/12/2026)* **On ne disparaît pas sous un regard** : un monstre debout qui voyait le joueur (à découvert, ou déjà repéré), en ligne de vue, et qui ne lui tourne pas le dos, **garde sa trace** — le journal le nomme. Passer dans son dos, ou derrière un mur, avant de se cacher marche. Sur la carte, un chevron orangé au sol de chaque monstre montre où il regarde ;
+- **méfiance cumulative** *(09/12/2026)* : chaque monstre compte les entrées dans l'ombre qu'il a vues ; à partir de la deuxième, son seuil de détection gagne **+10** par entrée (`DETECTION_MEFIANCE_RETOUR`). La ruse s'use au fil du même combat.
 
-Une dissimulation lancée sur un allié dissimule **cet allié** et remet aussi la détection de tous les monstres à zéro.
+Une dissimulation lancée sur un allié dissimule **cet allié**, avec les mêmes règles de regard et de méfiance.
 
 ⚠️ La furtivité n'a **pas de durée**. Le `duree` d'un sort comme *Zone de silence* ne règle que sa part à durée (l'esquive) : l'état furtif, lui, tient jusqu'à ce qu'il soit rompu (§ 5).
 
@@ -134,7 +135,7 @@ Un coup est **furtif** si l'attaquant est `furtif` **et** que **cette cible-là*
 - ⚠️ On ne peut pas tirer quand un ennemi est **adjacent** (« Un ennemi vous menace au corps à corps ») : un archer furtif doit garder ses distances, ce qui l'arrange aussi pour la détection (+5 de difficulté par case).
 - Une hallebarde qui frappe à 2 cases reste du **corps à corps** : c'est le drapeau « à distance » de l'arme ou de la capacité qui décide, pas la portée.
 
-**Le cycle de l'assassin** : entrer furtif → frapper (critique) → être révélé → *Furtivité* (1 action, 0 PM) → tous les monstres oublient → nouveau jet pour chacun → frapper de nouveau en critique contre ceux qui ont raté.
+**Le cycle de l'assassin** : entrer furtif → frapper (critique) → être révélé → **se placer hors des regards** (dans le dos, derrière un obstacle) → *Furtivité* (1 action, 0 PM) → ceux qui ne regardaient pas oublient → nouveau jet pour chacun, que la méfiance rend plus sûr à chaque retour → frapper de nouveau en critique contre ceux qui ont raté.
 
 ## 6. Les monstres insensibles
 

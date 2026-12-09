@@ -47,6 +47,24 @@ MONSTRE_DES_CC_NATURELS: int = 2
 # Probabilité, PAR item éligible de `espece["items"]`, qu'un monstre humanoïde
 # l'équipe à sa création (cf. `utils.combat.roll_monster_equipment`).
 MONSTRE_EQUIPEMENT_PROBA: float = 0.65
+# ÉQUIPEMENT SELON LE PROFIL (Auteur, 09/12 ; `utils/equipement_monstre.py`) :
+# · chance de porter chaque pièce selon le NIVEAU du profil (clé = niveau ; au-delà du plus
+#   haut, la dernière valeur ; niveau absent du barème ⇒ `MONSTRE_EQUIPEMENT_PROBA`) ;
+MONSTRE_EQUIPEMENT_PROBA_NIVEAU: dict[str, float] = {
+	"1": 0.35, "2": 0.55, "3": 0.65, "4": 0.75, "5": 0.85, "6": 0.95,
+}
+# · RARETÉ : niveau de profil à partir duquel une pièce de cette rareté se porte à plein ;
+#   chaque niveau en dessous multiplie sa chance par `MONSTRE_EQUIPEMENT_RARETE_DECOTE`
+#   (rareté inconnue ou absente ⇒ commune) ;
+MONSTRE_EQUIPEMENT_RARETE_NIVEAU: dict[str, int] = {
+	"commun": 1, "peu_commun": 3, "rare": 5, "epique": 6, "legendaire": 6,
+}
+MONSTRE_EQUIPEMENT_RARETE_DECOTE: float = 0.35
+# · RÔLE (`restriction_tags` du profil : `distance` / `magique`, sinon mêlée) : une arme hors
+#   du rôle, quand l'espèce en a une du rôle, voit sa chance × `_HORS_ROLE` ; l'armure de
+#   métal d'un tireur ou d'un mage × `_METAL_DECOTE`.
+MONSTRE_EQUIPEMENT_HORS_ROLE: float = 0.3
+MONSTRE_EQUIPEMENT_METAL_DECOTE: float = 0.25
 # RENCONTRE GROUPÉE PAR ESPÈCE (`utils.combat.instantiate_groupes`) : une espèce principale
 # dépense un BUDGET de menace (`RENCONTRE_BUDGET` × intensité × (1 + `RENCONTRE_BUDGET_COMPAGNON`
 # par compagnon)), chaque spécimen coûtant son potentiel de menace (celui de l'XP) : plus la bête
@@ -172,6 +190,9 @@ TYPOLOGIE_CC: dict[str, tuple] = {
 # Facteur multipliant la distance entre 2 protagoniste dont l'un est furtif. 
 # Le resultat obtenu vient augmenté la difficulte du jet de detection
 DETECTION_DISTANCE_FACTEUR: int = 5
+# MÉFIANCE CUMULATIVE (Auteur, 09/12) : chaque NOUVELLE entrée dans l'ombre au cours d'un même
+# combat ajoute ce nombre de points au seuil de détection des monstres (la 1re est gratuite).
+DETECTION_MEFIANCE_RETOUR: int = 10
 
 # XP gagnée à la découverte d'un lieu (fallback si le lieu n'a pas de xp_decouverte).
 XP_DECOUVERTE_LIEU: int = 10
@@ -1166,6 +1187,11 @@ def current_world_variables() -> dict:
 		"FACTEUR_DEGATS_ARMURE": FACTEUR_DEGATS_ARMURE,
 		"MONSTRE_DES_CC_NATURELS": MONSTRE_DES_CC_NATURELS,
 		"MONSTRE_EQUIPEMENT_PROBA": MONSTRE_EQUIPEMENT_PROBA,
+		"MONSTRE_EQUIPEMENT_PROBA_NIVEAU": dict(MONSTRE_EQUIPEMENT_PROBA_NIVEAU),
+		"MONSTRE_EQUIPEMENT_RARETE_NIVEAU": dict(MONSTRE_EQUIPEMENT_RARETE_NIVEAU),
+		"MONSTRE_EQUIPEMENT_RARETE_DECOTE": MONSTRE_EQUIPEMENT_RARETE_DECOTE,
+		"MONSTRE_EQUIPEMENT_HORS_ROLE": MONSTRE_EQUIPEMENT_HORS_ROLE,
+		"MONSTRE_EQUIPEMENT_METAL_DECOTE": MONSTRE_EQUIPEMENT_METAL_DECOTE,
 		"RENCONTRE_BUDGET": RENCONTRE_BUDGET,
 		"RENCONTRE_BUDGET_COMPAGNON": RENCONTRE_BUDGET_COMPAGNON,
 		"RENCONTRE_PLAFOND": RENCONTRE_PLAFOND,
@@ -1185,6 +1211,7 @@ def current_world_variables() -> dict:
 		"JET_PORTEE_F_DIV": JET_PORTEE_F_DIV,
 		"DEUX_ARMES_MALUS_SECOND": DEUX_ARMES_MALUS_SECOND,
 		"DETECTION_DISTANCE_FACTEUR": DETECTION_DISTANCE_FACTEUR,
+		"DETECTION_MEFIANCE_RETOUR": DETECTION_MEFIANCE_RETOUR,
 		"XP_DECOUVERTE_LIEU": XP_DECOUVERTE_LIEU,
 		"XP_NIVEAU_BASE": XP_NIVEAU_BASE,
 		"XP_NIVEAU_INCREMENT": XP_NIVEAU_INCREMENT,
@@ -1417,6 +1444,8 @@ def load_world_variables() -> dict:
 	Retourne le snapshot effectif.
 	"""
 	global MONSTRE_DES_CC_NATURELS, MONSTRE_EQUIPEMENT_PROBA
+	global MONSTRE_EQUIPEMENT_RARETE_DECOTE, MONSTRE_EQUIPEMENT_HORS_ROLE, MONSTRE_EQUIPEMENT_METAL_DECOTE
+	global DETECTION_MEFIANCE_RETOUR
 	global RENCONTRE_BUDGET, RENCONTRE_BUDGET_COMPAGNON, RENCONTRE_PLAFOND, RENCONTRE_SECOND_GROUPE_PROBA
 	global RENCONTRE_PLAFOND_NUEE, RENCONTRE_CHEF_SUITE_PART
 	global RENCONTRE_BRUIT_REFERENCE, RENCONTRE_BRUIT_COMPAGNON, RENCONTRE_BRUIT_MONTURE, RENCONTRE_BRUIT_PROTEGE
@@ -1518,6 +1547,29 @@ def load_world_variables() -> dict:
 	JET_PORTEE_F_DIV           = max(1, int(v.get("JET_PORTEE_F_DIV", JET_PORTEE_F_DIV)))
 	DEUX_ARMES_MALUS_SECOND    = max(0, int(v.get("DEUX_ARMES_MALUS_SECOND", DEUX_ARMES_MALUS_SECOND)))
 	DETECTION_DISTANCE_FACTEUR = max(0, int(v.get("DETECTION_DISTANCE_FACTEUR", DETECTION_DISTANCE_FACTEUR)))
+	DETECTION_MEFIANCE_RETOUR = max(0, int(v.get("DETECTION_MEFIANCE_RETOUR", DETECTION_MEFIANCE_RETOUR)))
+	MONSTRE_EQUIPEMENT_RARETE_DECOTE = max(0.0, min(1.0, float(v.get("MONSTRE_EQUIPEMENT_RARETE_DECOTE", MONSTRE_EQUIPEMENT_RARETE_DECOTE))))
+	MONSTRE_EQUIPEMENT_HORS_ROLE = max(0.0, min(1.0, float(v.get("MONSTRE_EQUIPEMENT_HORS_ROLE", MONSTRE_EQUIPEMENT_HORS_ROLE))))
+	MONSTRE_EQUIPEMENT_METAL_DECOTE = max(0.0, min(1.0, float(v.get("MONSTRE_EQUIPEMENT_METAL_DECOTE", MONSTRE_EQUIPEMENT_METAL_DECOTE))))
+	# Dicts MUTÉS EN PLACE ; valeur illisible écartée.
+	if isinstance(v.get("MONSTRE_EQUIPEMENT_PROBA_NIVEAU"), dict):
+		bareme = {}
+		for niv, proba in v["MONSTRE_EQUIPEMENT_PROBA_NIVEAU"].items():
+			try:
+				bareme[str(int(niv))] = max(0.0, min(1.0, float(proba)))
+			except (TypeError, ValueError):
+				continue
+		MONSTRE_EQUIPEMENT_PROBA_NIVEAU.clear()
+		MONSTRE_EQUIPEMENT_PROBA_NIVEAU.update(bareme)
+	if isinstance(v.get("MONSTRE_EQUIPEMENT_RARETE_NIVEAU"), dict):
+		seuils = {}
+		for rarete, niv in v["MONSTRE_EQUIPEMENT_RARETE_NIVEAU"].items():
+			try:
+				seuils[str(rarete)] = int(niv)
+			except (TypeError, ValueError):
+				continue
+		MONSTRE_EQUIPEMENT_RARETE_NIVEAU.clear()
+		MONSTRE_EQUIPEMENT_RARETE_NIVEAU.update(seuils)
 	XP_DECOUVERTE_LIEU         = int(v.get("XP_DECOUVERTE_LIEU", XP_DECOUVERTE_LIEU))
 	XP_NIVEAU_BASE             = max(1, int(v.get("XP_NIVEAU_BASE", XP_NIVEAU_BASE)))
 	XP_NIVEAU_INCREMENT        = max(0, int(v.get("XP_NIVEAU_INCREMENT", XP_NIVEAU_INCREMENT)))

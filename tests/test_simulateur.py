@@ -504,8 +504,24 @@ def test_hit_and_run_berserker_ne_recule_pas(jets_surs):
 	assert res["a"]["arsenal"]["placement"] == ""
 
 
-def test_revele_il_garde_sa_derniere_action_pour_se_cacher(jets_surs, monkeypatch):
+def test_sous_les_yeux_il_frappe_de_toutes_ses_actions(jets_surs, monkeypatch):
+	# Duel en ligne droite : l'adversaire le regarde toujours — se cacher ne servirait à
+	# rien (Auteur, 09/12 : on ne disparaît pas sous un regard), il frappe de tout.
 	monkeypatch.setattr(combat, "_tenter_detection", lambda doc, m, j, echec_texte=None: False)
+	bel = simulateur.construire_belligerant({"type": "character", "id": CHARACTER_OMBRE["_id"]},
+											DOCS_PLACEMENT.get)
+	res = simulateur.simuler_duel(
+		{"type": "character", "id": CHARACTER_OMBRE["_id"]}, {"type": "espece", "id": "espece:rat_test"},
+		distance=1, passes=1, get_doc_fn=DOCS_PLACEMENT.get, plafond_rounds=1)
+	assert len(_frappes(res["journal"], "A")) == bel["snapshot_reference"]["actions_max"]
+	assert not any("se fond dans les ombres" in l["texte"] for l in res["journal"])
+
+
+def test_revele_il_garde_sa_derniere_action_pour_se_cacher(jets_surs, monkeypatch):
+	# Hors du regard de l'adversaire (il lui tournerait le dos) : la dernière action sert à
+	# se fondre dans les ombres.
+	monkeypatch.setattr(combat, "_tenter_detection", lambda doc, m, j, echec_texte=None: False)
+	monkeypatch.setattr(combat, "sous_le_regard", lambda *a, **k: False)
 	bel = simulateur.construire_belligerant({"type": "character", "id": CHARACTER_OMBRE["_id"]},
 											DOCS_PLACEMENT.get)
 	assert [d["label"] for d in bel["arsenal"]["dissimulations"]] == ["Furtivité"]
