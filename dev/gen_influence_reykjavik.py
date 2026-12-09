@@ -830,8 +830,11 @@ def verifier(par_id, docs):
 				fautes.append(f"image de lieu absente ({nom})")
 	cells = par_id[REYKJAVIK].get("cells") or []
 	occupees = set()
+	# Les liens de CE générateur, une fois importés, ne sont pas des portes « prises » : sans cette exclusion,
+	# chaque porte heurtait la sienne dès la régénération suivante (régénération idempotente).
+	propres = {d["_id"] for d in liens()}
 	for d in par_id.values():
-		if d.get("type") == "connection":
+		if d.get("type") == "connection" and d["_id"] not in propres:
 			occupees |= {tuple(n["pos"]) for n in d.get("nodes") or [] if n.get("lieu") == REYKJAVIK}
 	for lieu, (x, y) in POSITIONS.items():
 		if not (0 <= y < len(cells) and 0 <= x < len(cells[y])) or cells[y][x] != 1:

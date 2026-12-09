@@ -89,7 +89,7 @@ TABLE = {
 	"cwn_annwn": ("1x2", "ellipse"),
 	"cyclope": ("2x2", "rectangle"),
 	"dearg_due": None,
-	"demon_guerrier": None,
+	"demon_guerrier": ("2x2", "rectangle"),  # image large (épée, queue) : ~0,55 case sur 1x1 (Auteur, 09/12)
 	"demon_majeur_de_la_destinee": None,
 	"demon_majeur_de_la_destruction": ("2x2", "rectangle"),
 	"demon_mineur": None,
@@ -349,7 +349,7 @@ TABLE = {
 	"harpie_des_suicides": None,
 	"malebranche_de_la_poix": None,
 	"serpent_de_la_fosse": ("1x2", "ellipse"),
-	"demon_guerrier_du_styx": None,
+	"demon_guerrier_du_styx": ("2x2", "rectangle"),  # même image que demon_guerrier
 	"centaure_du_phlegethon": ("1x2", "ellipse"),
 	# Islande (dev/gen_monstres_islande.py, 05/12).
 	"phoque_demoniaque": ("1x2", "ellipse"),

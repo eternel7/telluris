@@ -105,9 +105,11 @@ def test_le_tenancier_reste_en_tete_des_lieux_relus():
 
 def test_les_docs_relus_ne_changent_que_ce_qui_est_voulu():
 	# Hallveig : seul le bloc `influence` ; Auðr : le bloc et sa description de commandeure (Auteur, 08/12).
-	assert {k: v for k, v in MONDE[G.GUILDE].items() if k != "influence"} == G.sans_rev(BASE[G.GUILDE])
-	audr = {k: v for k, v in MONDE[G.PALADINS].items() if k not in ("influence", "description")}
-	assert audr == {k: v for k, v in G.sans_rev(BASE[G.PALADINS]).items() if k != "description"}
+	# Le bloc est retiré des DEUX côtés : une fois importé, le dump le porte aussi.
+	hors = lambda d, cles: {k: v for k, v in d.items() if k not in cles}
+	assert hors(MONDE[G.GUILDE], ("influence",)) == hors(G.sans_rev(BASE[G.GUILDE]), ("influence",))
+	audr = hors(MONDE[G.PALADINS], ("influence", "description"))
+	assert audr == hors(G.sans_rev(BASE[G.PALADINS]), ("influence", "description"))
 	assert MONDE[G.PALADINS]["description"].startswith("Commandeure des Paladins")
 
 
