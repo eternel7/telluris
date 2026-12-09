@@ -366,6 +366,7 @@
 						aria-label="Actions rapides" aria-haspopup="menu" aria-expanded="false">⋮</button>
 					<div class="menu-rapide-liste" role="menu" hidden>
 						<button type="button" role="menuitem" id="dump-pr-btn">⇪ Committer le dump + ouvrir la PR</button>
+						<button type="button" role="menuitem" id="dump-local-btn">⬇ Export local du dump (choisir où l'enregistrer)</button>
 					</div>
 				</div>
 			</div>
@@ -1391,6 +1392,58 @@ document.getElementById('dump-pr-btn').addEventListener('click', async () => {
 	} catch (e) {
 		st.className = 'status pr-status err';
 		st.textContent = 'Erreur réseau : ' + e.message;
+	} finally {
+		btn.disabled = false;
+	}
+});
+
+// Carte Exports : export LOCAL du dump committable (GET /admin/exports/couchdb-sans-users, sans `user:*`).
+// Sélecteur d'enregistrement du navigateur (`showSaveFilePicker`) pour choisir le dossier ; il n'existe
+// qu'en contexte sûr (https ou localhost) et sous Chromium — ailleurs, téléchargement classique.
+document.getElementById('dump-local-btn').addEventListener('click', async () => {
+	menusRapidesFermer();
+	const btn = document.getElementById('dump-local-btn');
+	const st = document.getElementById('dump-pr-status');
+	// Même forme que `utils.dump.nom_fichier` (UTC) : le sélecteur s'ouvre avant que le serveur ne nomme le fichier.
+	const nomParDefaut = 'telluris-dump-' + new Date().toISOString().slice(0, 19).replace(/-|:/g, '').replace('T', '-') + '.json';
+	// Le sélecteur doit s'ouvrir PENDANT le geste de l'utilisateur : avant le téléchargement du dump.
+	let poignee = null;
+	if (window.showSaveFilePicker) {
+		try {
+			poignee = await window.showSaveFilePicker({
+				suggestedName: nomParDefaut,
+				types: [{ description: 'Dump JSON', accept: { 'application/json': ['.json'] } }],
+			});
+		} catch (e) {
+			if (e.name === 'AbortError') return;   // ✕ du sélecteur : rien n'est engagé
+			poignee = null;
+		}
+	}
+	btn.disabled = true;
+	st.className = 'status pr-status';
+	st.textContent = 'Génération du dump…';
+	try {
+		const r = await fetch('/admin/exports/couchdb-sans-users');
+		if (!r.ok) { st.className = 'status pr-status err'; st.textContent = 'Refusé : ' + r.status; return; }
+		const nom = ((r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/) || [])[1] || nomParDefaut;
+		const blob = await r.blob();
+		if (poignee) {
+			const flux = await poignee.createWritable();
+			await flux.write(blob);
+			await flux.close();
+			st.textContent = '✓ Dump enregistré : ' + poignee.name + ' (nom du serveur : ' + nom + ').';
+		} else {
+			const url = URL.createObjectURL(blob);
+			const a = document.createElement('a');
+			a.href = url; a.download = nom;
+			document.body.appendChild(a); a.click(); a.remove();
+			setTimeout(() => URL.revokeObjectURL(url), 10000);
+			st.textContent = '✓ ' + nom + ' téléchargé (dossier de téléchargement du navigateur).';
+		}
+		st.className = 'status pr-status ok';
+	} catch (e) {
+		st.className = 'status pr-status err';
+		st.textContent = 'Erreur : ' + e.message;
 	} finally {
 		btn.disabled = false;
 	}
