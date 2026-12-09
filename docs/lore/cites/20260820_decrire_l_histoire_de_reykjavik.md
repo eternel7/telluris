@@ -80,6 +80,20 @@ Sous les voûtes de la Hallgrímskirkja, les Templiers qui gardent l'arche vers 
 
 Les **Ulfheðnar** qui chassent pour la cité suivent **Egill Skallagrímsson**, un ogre massif au crâne épais, petit-fils de Kveldúlfr d'Akureyri. Il compose des vers sur chaque bête qu'il abat ; ceux qui ont ri de sa tête une fois l'ont entendu chanter la leur.
 
+Les **Paladins** des voies de l'île ont pour commandeure **Auðr**, l'elfe qui descend de la Hallgrímskirkja les yeux sur les montagnes. Elle est presque toujours sur la route du sud, celle que suivent les charrettes de morue vers le volcan ; son chancelier tient les registres des relais, et les fers des chevaux, en l'attendant.
+
+?{Sous les mêmes voûtes travaille l'Architecte en chef, **Ari Þorgilsson**, un elfe qu'on surnomme le savant : il tient l'arche vers Nidaros et le portail altéré d'Akureyri, écrit le livre des premiers venus de l'île, et voudrait rouvrir l'arche que la Vague a murée à la porte du Nord.}?
+
+?{Le soufre et la morue parlent par la voix de **Þorfinnr Karlsefni**, un hobbit qui a navigué plus à l'ouest que quiconque et n'en raconte que les prix ; il ne siège nulle part, mais c'est lui qu'on va voir avant que l'Althing ne vote une taxe sur le port.}?
+
+?{Au **Hof des Sources**, où l'on sacrifie aux dieux avant chaque Althing, le goði **Þorgeirr** est un ogre qui, pour trancher une querelle qui coupait l'île en deux, resta un jour et une nuit couché sous son manteau sans dire un mot ; il tient que les rêves des élus viennent des dieux.}?
+
+Ceux que l'Althing **proscrit** perdent le toit, le pain et la protection de la loi : qui les tue ne doit rien à personne. La plupart meurent dans l'hiver. D'autres vivent dans les tunnels de lave, à l'est des remparts, et l'on y vient de la ville, la nuit, chercher ce qu'aucun marchand ne vend. Des éclats couleur de miel y passent de main en main, que le registre de l'intendante n'a jamais comptés : ils tombent des charrettes de la route du sud, dit-on, et nul ne sait qui les ramasse.
+
+?{Le chef des proscrits, personne ne l'a vu ; on l'appelle **le Fort**, du nom d'un proscrit d'autrefois qui tint dix-neuf hivers hors la loi et tua un mort qui revenait.}?
+
+Chacun de ces sièges regarde l'Hekla à sa façon. Le gouverneur attend qu'on lui souffle la réponse ; l'Althing ne peut voter sur ce qu'il ne sait pas nommer ; les Templiers veulent la porte close, les Ulfheðnar y voient des bêtes à chanter, les marchands un fort à nourrir ou un marché à ouvrir, et dans le hraun on compte les éclats qui en descendent.
+
 Ce que Reykjavik vend au monde par la Hallgrímskirkja vient de son sol et de sa mer : le **soufre** des solfatares, raffiné dans le grand laboratoire de la cité, et la **morue séchée** des grandes maisons de conserves, qui nourrit aussi la forteresse de l'Hekla.
 
 ## 🗂 Échanges de travail
@@ -93,4 +107,5 @@ Ce que Reykjavik vend au monde par la Hallgrímskirkja vient de son sol et de sa
 - **Cristaux jaunes de l'Hekla :** arbitrés le 05/12/2026 (gisement au bord du gouffre, cédés par l'intendante de la commanderie au rang A).
 - **Cour de la forteresse :** arbitrée le 06/12/2026 (aucune carcasse n'y passe la nuit, ses cristaux sont scellés et relevés par l'intendance ; une écorcherie et un négociant, reliés aux échanges de Reykjavik).
 - **Figures de la cité :** arbitrées le 05/12/2026 (gouverneur, diseur de la loi, commandeur de la Hallgrímskirkja, chef des Ulfheðnar ; soufre et morue séchée pour les grands ateliers), questionnaire reporté dans l'archive.
+- **Personnalités influentes :** arbitrées le 08/12/2026 (dix sièges, Auðr commandeure, pègre des proscrits et de la contrebande, un portrait par personnalité) ; noms neufs proposés, questionnaire reporté dans l'archive.
 - **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).

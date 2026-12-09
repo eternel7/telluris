@@ -1,0 +1,34 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/my4fj684s17m28ejj2jams0d3qplebejy0dz"
+	],
+	"images": {
+		"gouverneur_nain_m_reykjavik01": "gouverneur_nain_m_reykjavik01.webp",
+		"diseur_de_loi_hobbit_m_reykjavik01": "diseur_de_loi_hobbit_m_reykjavik01.webp",
+		"commandeur_humain_m_hallgrimskirkja01": "commandeur_humain_m_hallgrimskirkja01.webp",
+		"architecte_elfe_m_reykjavik01": "architecte_elfe_m_reykjavik01.webp",
+		"grand_marchand_hobbit_m_reykjavik01": "grand_marchand_hobbit_m_reykjavik01.webp",
+		"godi_ogre_m_reykjavik01": "godi_ogre_m_reykjavik01.webp",
+		"chef_ulfhednar_ogre_m_reykjavik01": "chef_ulfhednar_ogre_m_reykjavik01.webp",
+		"intendante_humaine_f_halle_d_ingolfur01": "intendante_humaine_f_halle_d_ingolfur01.webp",
+		"conseiller_de_loi_nain_m_reykjavik01": "conseiller_de_loi_nain_m_reykjavik01.webp",
+		"chancelier_hobbit_m_hallgrimskirkja01": "chancelier_hobbit_m_hallgrimskirkja01.webp",
+		"greffier_humain_m_hallgrimskirkja01": "greffier_humain_m_hallgrimskirkja01.webp",
+		"facteur_ogre_m_comptoir_de_l_esja01": "facteur_ogre_m_comptoir_de_l_esja01.webp",
+		"gydja_elfe_f_hof_des_sources01": "gydja_elfe_f_hof_des_sources01.webp",
+		"ulfhedinn_elfe_m_reykjavik01": "ulfhedinn_elfe_m_reykjavik01.webp",
+		"receleur_hobbit_m_grottes_du_hraun01": "receleur_hobbit_m_grottes_du_hraun01.webp",
+		"prevot_humain_m_lutecia01": "prevot_humain_m_lutecia01.webp",
+		"commandeur_ogre_m_montmartre01": "commandeur_ogre_m_montmartre01.webp",
+		"architecte_en_chef_hobbit_f_cour_des_arches01": "architecte_en_chef_hobbit_f_cour_des_arches01.webp",
+		"maitre_hanse_elfe_m_lutecia01": "maitre_hanse_elfe_m_lutecia01.webp",
+		"halle_d_ingolfur_reykjavik01": "halle_d_ingolfur_reykjavik01.webp",
+		"hof_des_sources_reykjavik01": "hof_des_sources_reykjavik01.webp",
+		"salle_des_ulfhednar_reykjavik01": "salle_des_ulfhednar_reykjavik01.webp",
+		"grottes_du_hraun_reykjavik01": "grottes_du_hraun_reykjavik01.webp",
+		"grottes_du_hraun_reykjavik02": "grottes_du_hraun_reykjavik02.webp"
+	},
+	"echecs": []
+}

@@ -53,6 +53,12 @@ t('étape, intermédiaire, indice et offre sont rendus', () => {
 	assert.ok(h.includes('30 XP · 40 cuivre'));
 });
 
+t('le portrait de la personnalité est servi par /pnj, nom de fichier encodé ; aucun sans portrait', () => {
+	const h = influenceHtml(payload({ personnalite: { nom: 'Þorkell máni', portrait: 'gouverneur nain"01.webp' } }));
+	assert.ok(h.includes('<img class="inf-portrait" src="/pnj/gouverneur%20nain%2201.webp" alt="">'));
+	assert.ok(!influenceHtml(payload()).includes('inf-portrait'));
+});
+
 t('aucune opinion chiffrée ne transparaît', () => {
 	const h = influenceHtml(payload({ opinions: { confiance: 7 } }));
 	assert.ok(!/confiance/i.test(h));

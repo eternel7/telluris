@@ -184,15 +184,39 @@ PERSONNALITES = [
 ]
 
 
+# Lignée et portrait des personnalités NEUVES (Auteur, 08/12/2026 : chaque personnalité a son portrait, sauf le
+# Grand Coësre, jamais vu). Images : dev/gen_images_influence_reykjavik.py (même lot que Reykjavik).
+IDENTITES = {
+	PREVOT: ("humain", "prevot_humain_m_lutecia01.webp",
+			 "Prévôt de Lutècia, sacré à Rhemi : il préside le conseil des institutions et départage ses votes."),
+	PALADINS: ("ogre", "commandeur_ogre_m_montmartre01.webp",
+			   "Commandeur des Paladins de Montmartre, presque toujours sur les routes ; son chancelier tient son sceau."),
+	ARCHITECTES: ("hobbit", "architecte_en_chef_hobbit_f_cour_des_arches01.webp",
+				  "Architecte en chef de la Cour des Arches : elle parle pour l'Institut au conseil de Lutècia."),
+	MARCHANDS: ("elfe", "maitre_hanse_elfe_m_lutecia01.webp",
+				"Maître de la Hanse de l'eau, la compagnie des bateliers et des négociants du fleuve, qui siège au "
+				"conseil pour les marchands."),
+}
+
+
 def doc_personnalite(par_id, pid, nom, siege, lieu, interm, offres):
-	"""Le doc PNJ RELU (ou neuf, présent dans aucun lieu) + son bloc `influence` : seul champ écrit."""
+	"""Le doc PNJ RELU (ou neuf, présent dans aucun lieu) + son bloc `influence` : seul champ écrit sur un doc
+	relu ; un doc neuf reçoit aussi sa Lignée, son portrait et sa description (`IDENTITES`)."""
 	existant = par_id.get(pid)
 	if existant and existant.get("type") != "pnj":
 		raise SystemExit(f"collision d'_id : {pid} existe déjà en base (type {existant.get('type')!r})")
 	doc = json.loads(json.dumps(sans_rev(existant))) if existant else {"_id": pid, "type": "pnj", "nom": nom}
+	if pid in IDENTITES:
+		doc["race"], doc["portrait"], doc["description"] = IDENTITES[pid]
 	doc["influence"] = {"siege": siege, "cite": LUTECIA, "antichambre": lieu, "intermediaire": interm,
 						"offres": offres}
 	return doc
+
+
+def personnalites_avec_portrait(par_id):
+	"""Les personnalités neuves dotées d'un portrait, telles que `generer` les écrit (repris par Reykjavik)."""
+	return [doc_personnalite(par_id, pid, nom, siege, lieu, interm, offres)
+			for pid, nom, siege, lieu, interm, _r, _rep, offres in PERSONNALITES if pid in IDENTITES]
 
 
 def porte_maison_aux_piliers(par_id):

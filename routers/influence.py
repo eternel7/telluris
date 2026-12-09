@@ -65,7 +65,8 @@ def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 		d["rendable_ici"] = (q.get("objectif") or {}).get("type") in influence.RENDUES_ICI
 		en_cours.append(d)
 	return {
-		"personnalite": {"id": pid, "nom": perso.get("nom"), "siege": b.get("siege")},
+		"personnalite": {"id": pid, "nom": perso.get("nom"), "siege": b.get("siege"),
+						 "portrait": perso.get("portrait")},
 		"intermediaire": {"nom": interm.get("nom"), "portrait": interm.get("portrait")},
 		"etape": et,
 		"etape_libelle": influence.LIBELLES_ETAPE.get(et, et),
