@@ -915,8 +915,10 @@ def test_competence_distante_ne_brise_pas(monkeypatch):
 
 
 def test_active_furtivite_refurtive_et_efface_la_detection():
-    m1 = _monstre_actif("monstre_0", 3, 4, detecte=True)
-    m2 = _monstre_actif("monstre_1", 0, 0, detecte=True)
+    # Tournés vers le haut : le joueur (3,5) est dans leur DOS — sans quoi ils le
+    # regardent et gardent sa trace (cf. tests/test_furtivite_regard.py).
+    m1 = _monstre_actif("monstre_0", 3, 4, detecte=True, cap="haut")
+    m2 = _monstre_actif("monstre_1", 0, 0, detecte=True, cap="haut")
     combat = _combat(monstres=[m1, m2])
     comp = normaliser_competence(_comp(cible="soi", cout_pm=0, effets={"furtivite": 1}))
     res = resolve_action(combat, "competence", cible_id=None, competence=comp)

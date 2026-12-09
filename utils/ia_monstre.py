@@ -125,17 +125,41 @@ def _ratio_pv(acteur: dict) -> float:
 	return int(acteur.get("currentPV") or 0) / max(1, int(acteur.get("pv_max") or 1))
 
 
-def choisir_cible(ia: dict, monstre: dict, candidats: list, distance_fn, atteignable_fn) -> dict | None:
+def priorite_maillon(joueur: dict) -> int:
+	"""Rang de MAILLON FAIBLE d'un joueur (Auteur, 09/12) : 0 = lanceur en pleine incantation,
+	1 = soigneur (`soigneur` posé au snapshot), 2 = les autres."""
+	if joueur.get("incantation"):
+		return 0
+	return 1 if joueur.get("soigneur") else 2
+
+
+def tacticien(ia: dict, monstre: dict, int_min: int) -> bool:
+	"""Un monstre vise-t-il le maillon faible ? IA de cible par défaut (un prédateur ou un
+	berserker garde la sienne) et Int au moins `int_min` (> 0)."""
+	return ((ia or {}).get("cible", "proche") == "proche" and int_min > 0
+			and int((monstre or {}).get("int", 0) or 0) >= int_min)
+
+
+def choisir_cible(ia: dict, monstre: dict, candidats: list, distance_fn, atteignable_fn,
+				  maillon_faible: bool = False) -> dict | None:
 	"""Cible selon l'axe `cible` parmi les joueurs visibles (provocation tranchée en amont) :
 	  · proche     : le plus proche ;
 	  · predateur  : le plus blessé (PV en proportion) parmi ceux qu'il atteint CE tour,
 	                 le plus proche à défaut ;
 	  · berserker  : son dernier agresseur s'il est parmi eux, le plus proche à défaut.
+	`maillon_faible` (`tacticien`) : parmi ceux qu'il atteint CE tour, l'incantation en cours,
+	puis le soigneur, puis le plus blessé (`priorite_maillon`, ratio de PV) ; le plus proche à
+	défaut.
 	Ex æquo : le plus proche, puis l'ordre des candidats (le principal en tête)."""
 	if not candidats:
 		return None
 	proche = min(candidats, key=distance_fn)
 	mode = (ia or {}).get("cible")
+	if maillon_faible:
+		atteints = [j for j in candidats if atteignable_fn(j)]
+		if atteints:
+			return min(atteints, key=lambda j: (priorite_maillon(j), _ratio_pv(j), distance_fn(j)))
+		return proche
 	if mode == "predateur":
 		atteints = [j for j in candidats if atteignable_fn(j)]
 		if atteints:
