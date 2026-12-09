@@ -257,6 +257,15 @@ CATALOGUE = [
 			"n'ajoute que le tag : régénération idempotente.",
 	},
 	{
+		"id": "gen_debuffs_monstres",
+		"label": "🎯 Debuffs des monstres (marque, anti-soin)",
+		"argv": _py("gen_debuffs_monstres.py"),
+		"ecrit": "Écrit jsons/debuffs_monstres_a_importer.json.",
+		"description": "Les trois compétences de monstre neuves tirées par `utils/debuffs_monstre.py` "
+			"(marque du chasseur, plaie maudite, entaille infectée). Vérifie que chaque capacité "
+			"des pools existe ; n'écrit que les docs absents du dump le plus récent.",
+	},
+	{
 		"id": "gen_vocations_transitions",
 		"label": "🔀 Transitions entre vocations",
 		"argv": _py("gen_vocations_transitions.py"),

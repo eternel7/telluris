@@ -637,7 +637,8 @@ def construire_belligerant(spec: dict, get_doc_fn, map_tags=(), objets: bool = T
 			# Avec une borne, le profil synthétique rend ce tirage déterministe. Les SORTS du
 			# spécimen sont tirés avec lui (`sorts_connus`) et armés pour le duel.
 			return _armer_sorts_tires(
-				_fini(combat.build_monster_snapshot(espece, profil, 0, calculer_xp=False)), get_doc_fn)
+				_fini(combat.build_monster_snapshot(espece, profil, 0, calculer_xp=False,
+													creer_variantes=False)), get_doc_fn)
 
 		reference = (_fini(combat.build_monster_snapshot(espece, profil, 0, equiper=False, calculer_xp=False))
 					 if borne else _fini(_snapshot_median(espece, profil)))
@@ -1223,10 +1224,13 @@ def _se_replier(actor: dict, etat: dict) -> None:
 		 f"distance {etat['distance']}).")
 
 
-def _dissimulation_payable(actor: dict, arsenal: dict) -> dict | None:
+def _dissimulation_payable(actor: dict, arsenal: dict, adversaire: dict | None = None) -> dict | None:
 	"""Première capacité de dissimulation finançable — None si l'acteur est déjà furtif,
-	n'a plus d'action, ou n'en porte aucune."""
-	if actor.get("furtif") or actor.get("actions_restantes", 0) <= 0:
+	n'a plus d'action, n'en porte aucune, est MARQUÉ (`combat.est_marque`), ou si l'adversaire
+	le REGARDE (se cacher sous ses yeux ne servirait à rien : `combat.sous_le_regard`)."""
+	if actor.get("furtif") or actor.get("actions_restantes", 0) <= 0 or combat.est_marque(actor):
+		return None
+	if adversaire is not None and combat.sous_le_regard(None, adversaire, actor):
 		return None
 	for d in arsenal.get("dissimulations") or []:
 		if combat._cout_pm_charge(actor, d["source"]) <= actor.get("currentPM", 0):
@@ -1236,18 +1240,23 @@ def _dissimulation_payable(actor: dict, arsenal: dict) -> dict | None:
 
 def _se_dissimuler(actor: dict, adversaire: dict, arsenal: dict, pseudo: dict) -> bool:
 	"""Se fond dans les ombres (1 action) : même effet que `combat._activer_furtivite` —
-	bonus de furtivité = max(actuel, celui de la capacité), l'adversaire oublie sa
-	détection et devra réussir un nouveau jet (`combat._oublier_detection`)."""
-	d = _dissimulation_payable(actor, arsenal)
+	bonus de furtivité = max(actuel, celui de la capacité), l'adversaire compte cette ombre
+	(méfiance cumulative) et oublie sa détection, SAUF s'il le regarde
+	(`combat.perdre_la_trace`). ⚠️ Duel en ligne droite, face à face : un adversaire déjà
+	alerté le regarde toujours (le banc ne sait pas contourner)."""
+	d = _dissimulation_payable(actor, arsenal, adversaire)
 	if d is None:
 		return False
 	actor["currentPM"] = int(actor.get("currentPM", 0)) - combat._cout_pm_charge(actor, d["source"])
 	actor[d["compteur"]] = actor.get(d["compteur"], 0) + 1
 	combat._refresh_actions(actor)
+	etait_furtif = bool(actor.get("furtif"))
 	actor["furtif"] = True
 	actor["furtivite_bonus"] = max(int(actor.get("furtivite_bonus", 0) or 0), d["furtivite"])
-	combat._oublier_detection(adversaire)
+	perdue = combat.perdre_la_trace(None, adversaire, actor, etait_furtif)
 	_log(pseudo, actor, "sys", f"{actor.get('nom', '?')} se fond dans les ombres ({d['label']})…")
+	if not perdue:
+		_log(pseudo, actor, "sys", f"{adversaire.get('nom', '?')} ne le quitte pas des yeux.")
 	return True
 
 
@@ -1301,7 +1310,7 @@ def _jouer_tour(actor: dict, adversaire: dict, arsenal: dict, etat: dict, round_
 			_log(pseudo, actor, "sys", f"{actor.get('nom', '?')} erre sans trouver sa cible.")
 			break
 		# Révélé, il garde sa DERNIÈRE action pour se fondre à nouveau dans les ombres.
-		if actor.get("actions_restantes", 0) == 1 and _dissimulation_payable(actor, arsenal):
+		if actor.get("actions_restantes", 0) == 1 and _dissimulation_payable(actor, arsenal, adversaire):
 			break
 		# HIT AND RUN : n coups d'arme par tour (comme `_run_monster_turn`).
 		if hit_and_run and coups_arme >= ia_monstre.coups_hit_and_run(ia_monstre.ia_de(actor)):

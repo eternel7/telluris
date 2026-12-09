@@ -16,7 +16,7 @@ import copy
 import math
 
 from models import character_stats
-from utils import capacites_monstre, combat, simulateur
+from utils import capacites_monstre, combat, equipement_monstre, simulateur
 from utils.sorts import est_maintenu, resoudre_effets, resoudre_temps, sorts_eligibles_espece
 from utils.simulateur import esperance_option, options_offensives_statiques
 from utils.recrutement import RANGS
@@ -326,13 +326,27 @@ def _esperance_min(capacite: int, n: int, p: float) -> float:
 			   for k in range(n + 1))
 
 
+def _esperance_min_probas(capacite: int, probas: list) -> float:
+	"""E[min(capacite, X)], X = somme de Bernoulli de probas DIFFÉRENTES (loi exacte par
+	convolution) — `_esperance_min` quand toutes valent p."""
+	loi = [1.0]
+	for p in probas:
+		suite = [0.0] * (len(loi) + 1)
+		for k, q in enumerate(loi):
+			suite[k] += q * (1 - p)
+			suite[k + 1] += q * p
+		loi = suite
+	return sum(min(capacite, k) * q for k, q in enumerate(loi))
+
+
 def potentiel_espece(espece_id: str, profil_id: str | None, get_doc_fn,
 					 regles: dict | None = None) -> dict:
 	"""Potentiel de COMBAT d'une espèce (± profil), ÉQUIPEMENT COMPRIS — la valeur que lisent
 	le plancher des épreuves de rang et la colonne espèce de /admin/table.
 
 	En jeu, un humanoïde tire chacun de ses objets (`combat.items_equipables_monstre`) avec la
-	proba `MONSTRE_EQUIPEMENT_PROBA` : on en prend l'ESPÉRANCE, déterministe.
+	chance que lui donne son PROFIL (`equipement_monstre.probas_pieces` : niveau, rareté, rôle ;
+	sans profil `MONSTRE_EQUIPEMENT_PROBA`) : on en prend l'ESPÉRANCE, déterministe.
 	  · nu         = potentiel du snapshot de référence (humanoïde nu, cf. `_snapshot_median`) ;
 	  · gain d'un objet = potentiel avec CET objet seul dans son premier slot − nu, mesuré par
 		les formules du moteur (`simulateur._equiper_snapshot`) : arme → modes et dés,
@@ -365,7 +379,7 @@ def potentiel_espece(espece_id: str, profil_id: str | None, get_doc_fn,
 	items = combat.items_equipables_monstre(espece) if simulateur.espece_equipable(espece) else []
 	groupes: dict = {}
 	detail = []
-	for item_id, item in items:
+	for item_id, item, p_item, _prio in equipement_monstre.probas_pieces(items, profil):
 		slots = [s for s in (item.get("slots") or []) if s in simulateur.SLOTS_EQUIPABLES]
 		if not slots:
 			continue
@@ -374,16 +388,22 @@ def potentiel_espece(espece_id: str, profil_id: str | None, get_doc_fn,
 		gain = max(0.0, potentiel_combat(snap, arme, r)["total"] - pc["total"])
 		detail.append({"item": item_id, "slot": slots[0], "gain": round(gain, 1)})
 		cle = frozenset(slots)
-		groupe = groupes.setdefault(cle, {"gains": [], "deux_mains": False})
+		groupe = groupes.setdefault(cle, {"gains": [], "probas": [], "deux_mains": False})
 		groupe["gains"].append(gain)
+		groupe["probas"].append(p_item)
 		groupe["deux_mains"] |= bool(item.get("deux_mains"))
 
-	p = max(0.0, min(1.0, float(character_stats.MONSTRE_EQUIPEMENT_PROBA)))
 	equipement = 0.0
 	for cle, groupe in groupes.items():
-		gains = groupe["gains"]
+		gains, probas = groupe["gains"], groupe["probas"]
 		capacite = 1 if groupe["deux_mains"] else len(cle)
-		equipement += (sum(gains) / len(gains)) * _esperance_min(capacite, len(gains), p)
+		# Gain espéré d'une pièce tirée (pondéré par sa chance) × slots garnis en espérance ;
+		# toutes les chances égales ⇒ gain moyen × `_esperance_min`, la règle d'avant.
+		attendu = sum(probas)
+		if attendu <= 0:
+			continue
+		gain_tire = sum(g * p for g, p in zip(gains, probas)) / attendu
+		equipement += gain_tire * _esperance_min_probas(capacite, probas)
 
 	bonus = r["bonus_humanoide"] if detail else 0.0
 	total = (nu + equipement) * (1 + bonus)

@@ -46,13 +46,18 @@ SORTIE = "jsons/durcissement_hekla_a_importer.json"
 TAG_HUMANOIDE = "humanoide"
 GRADES_GARDIENS = {"profil:heros": 2, "profil:seigneur": 1}
 
+# ⚠️ ADOUCI (Auteur, 09/12, au soir) : chaque Ag/R/F ramené À MI-CHEMIN entre la valeur
+# d'avant (dump du 09/12 20:31 ; pour une variante, son espèce source) et le premier
+# calibrage — « je n'arrive plus du tout à les toucher ». Banc de duel contre l'assassin de
+# rang A : victoires 13 % au premier calibrage, ~67 % une fois adouci (gardiens 85-100 %,
+# boss ~50-70 %).
 # ── BOSS ──────────────────────────────────────────────────────────────────────────────────────
 # slug → Ag/R/F ABSOLUS, compétences AJOUTÉES, kit (None = corps de bête,
 # pas d'équipement), niveaux du donjon, escorte ajoutée à la composition de la salle.
 BOSS = {
 	# Le nocher : sa gaffe, une rame en guise de massue, la maille sous la robe sombre.
 	"charon": {
-		"attr": {"Ag": (83, 98), "R": (120, 140), "F": (76, 96)},
+		"attr": {"Ag": (62, 76), "R": (88, 108), "F": (66, 86)},
 		"competences": ["competence:monstre_lamentation", "competence:monstre_yeux_de_braise"],
 		"items": ["Fauchard_crochet", "Rame_du_nocher", "Cotte_de_mailles", "Camail_de_mailles",
 				  "Capuche_noire", "Gants_peau_noire"],
@@ -60,7 +65,7 @@ BOSS = {
 	},
 	# Le juge : sceptre et masse, écailles comme sa queue, qui frappe aussi (dard caudal).
 	"minos": {
-		"attr": {"Ag": (77, 92), "R": (115, 135), "F": (79, 99)},
+		"attr": {"Ag": (58, 74), "R": (88, 108), "F": (70, 90)},
 		"competences": ["competence:monstre_dard_caudal", "competence:monstre_sentence_de_minos"],
 		"items": ["Sceptre_du_juge_des_ames", "Masse_cannelee_perse", "Armure_d_ecailles", "Grand_heaume",
 				  "Gantelets_de_plates"],
@@ -68,21 +73,21 @@ BOSS = {
 	},
 	# Le glouton : lent, épais, il mord pour se nourrir ; la masse de PV compense l'Agilité.
 	"ciacco": {
-		"attr": {"Ag": (73, 83), "R": (157, 182), "F": (89, 109)},
+		"attr": {"Ag": (44, 54), "R": (114, 138), "F": (74, 94)},
 		"competences": ["competence:monstre_morsure_vampirique", "competence:monstre_pluie_maudite"],
 		"items": ["Massue", "Fleau_du_glouton", "Cuirasse_cuir_noir", "Epaulieres_d_os", "Bracelets_os"],
 		"niveau": (5, 5), "escorte": {"espece:goule_de_la_fange": 3},
 	},
 	# Le démon-loup : corps de bête, il ameute les louves de l'entrepôt.
 	"plutus": {
-		"attr": {"Ag": (77, 92), "R": (121, 141), "F": (88, 113)},
+		"attr": {"Ag": (58, 74), "R": (93, 113), "F": (79, 104)},
 		"competences": ["competence:monstre_hurlement_de_meute", "competence:monstre_clameur_de_plutus"],
 		"items": None,
 		"niveau": (5, 6), "escorte": {"espece:louve_maigre": 2},
 	},
 	# Le passeur du Styx, « le brûlant » : trident et vouge de batelier, écailles et maille.
 	"phlegyas": {
-		"attr": {"Ag": (73, 88), "R": (120, 140), "F": (91, 116)},
+		"attr": {"Ag": (56, 72), "R": (95, 115), "F": (83, 108)},
 		"competences": ["competence:monstre_embrasement", "competence:monstre_colere_du_styx"],
 		"items": ["Trident_du_Styx", "Guisarme_vouge", "Armure_d_ecailles", "Heaume_de_fer",
 				  "Mantelet_de_mailles", "Gantelets_de_plates"],
@@ -91,33 +96,33 @@ BOSS = {
 	# Les trois Furies viennent ensemble : le trio EST l'escorte. Fouets du poète latin ;
 	# épaules laissées aux ailes.
 	"furie_tisiphone": {
-		"attr": {"Ag": (67, 82), "R": (105, 125), "F": (84, 104)},
+		"attr": {"Ag": (54, 68), "R": (85, 105), "F": (77, 97)},
 		"competences": ["competence:monstre_lamentation", "competence:monstre_ceinture_d_hydres"],
 		"items": ["Fouet_aux_serpents_de_Tisiphone", "Chaine_de_combat", "Cuirasse_cuir_noir", "Gants_fins_noirs", "Bottes_noires"],
 		"niveau": (6, 6), "escorte": {},
 	},
 	"furie_megere": {
-		"attr": {"Ag": (77, 92), "R": (109, 129), "F": (65, 80)},
+		"attr": {"Ag": (56, 71), "R": (77, 97), "F": (55, 70)},
 		"competences": ["competence:monstre_toucher_spectral", "competence:monstre_appel_de_meduse"],
 		"items": ["Sceptre_os", "Fouet_de_Megere", "Cuirasse_cuir_noir", "Capuche_noire", "Gants_peau_noire"],
 		"niveau": (6, 6), "escorte": {},
 	},
 	"furie_alecto": {
-		"attr": {"Ag": (93, 113), "R": (122, 142), "F": (79, 99)},
+		"attr": {"Ag": (69, 89), "R": (86, 106), "F": (67, 87)},
 		"competences": ["competence:monstre_souffle_de_feu", "competence:monstre_fureur_sans_repos"],
 		"items": ["Fouet_d_Alecto", "Kestros", "Cuirasse_cuir_noir", "Gants_fins_noirs", "Bottes_noires"],
 		"niveau": (6, 6), "escorte": {},
 	},
 	# Le monstre de la fraude : hybride, aucun équipement ; il a déjà dard, venin et charme.
 	"geryon": {
-		"attr": {"Ag": (69, 84), "R": (111, 136), "F": (92, 117)},
+		"attr": {"Ag": (57, 72), "R": (93, 118), "F": (86, 111)},
 		"competences": ["competence:monstre_visage_d_homme_juste"],
 		"items": None,
 		"niveau": (6, 6), "escorte": {"espece:centaure_du_phlegethon": 3},
 	},
 	# « Mauvaise queue » : le croc des Malebranche, et la queue qui pique.
 	"malacoda": {
-		"attr": {"Ag": (69, 84), "R": (101, 121), "F": (82, 102)},
+		"attr": {"Ag": (57, 72), "R": (83, 103), "F": (76, 96)},
 		"competences": ["competence:monstre_dard_caudal", "competence:monstre_pont_rompu"],
 		"items": ["Croc_des_Malebranche", "Glaive_guisarme", "Cuirasse_cuir_noir", "Heaume_de_fer",
 				  "Gantelets_de_plates"],
@@ -125,7 +130,7 @@ BOSS = {
 	},
 	# Le géant que les chaînes ne retiennent pas : gourdins de géant, fourrures et os.
 	"antee": {
-		"attr": {"Ag": (50, 65), "R": (122, 152), "F": (103, 133)},
+		"attr": {"Ag": (38, 52), "R": (104, 134), "F": (96, 126)},
 		"competences": ["competence:monstre_hurlement_terrifiant", "competence:monstre_etreinte_d_antee"],
 		"items": ["Kanabo", "Morgenstern", "Braies_fourrure", "Harnais_d_ossements", "Bracelets_de_terre_d_Antee"],
 		"niveau": (6, 6), "escorte": {"espece:geant_ou_titan": 1},
@@ -135,13 +140,13 @@ BOSS = {
 # ── GARDIENS PROPRES À L'HEKLA (relevés sur place) ───────────────────────────────────────────
 # slug → Ag/R/F ABSOLUS, compétences AJOUTÉES.
 GARDIENS_EN_PLACE = {
-	"louve_maigre": {"attr": {"Ag": (86, 101), "R": (107, 122), "F": (70, 90)}, "competences": []},
+	"louve_maigre": {"attr": {"Ag": (66, 80), "R": (76, 91), "F": (60, 80)}, "competences": []},
 	# Félin léger : trop peu de Force pour inquiéter, il lui faut la morsure.
-	"lonza": {"attr": {"Ag": (92, 112), "R": (91, 106), "F": (77, 92)},
+	"lonza": {"attr": {"Ag": (74, 94), "R": (63, 78), "F": (58, 74)},
 			  "competences": ["competence:monstre_morsure_vampirique"]},
-	"lion_des_enfers": {"attr": {"Ag": (75, 90), "R": (112, 132), "F": (83, 103)}, "competences": []},
-	"ange_dechu": {"attr": {"Ag": (72, 87), "R": (106, 126), "F": (68, 88)}, "competences": []},
-	"chienne_noire": {"attr": {"Ag": (100, 115), "R": (105, 120), "F": (60, 75)}, "competences": []},
+	"lion_des_enfers": {"attr": {"Ag": (58, 72), "R": (86, 106), "F": (74, 94)}, "competences": []},
+	"ange_dechu": {"attr": {"Ag": (54, 68), "R": (78, 98), "F": (59, 79)}, "competences": []},
+	"chienne_noire": {"attr": {"Ag": (75, 90), "R": (68, 82), "F": (48, 62)}, "competences": []},
 }
 
 # ── VARIANTES INFERNALES (espèces partagées avec le reste du monde) ──────────────────────────
@@ -149,7 +154,7 @@ GARDIENS_EN_PLACE = {
 # accord de `gen_genres_especes`, Ag/R/F ABSOLUS, compétences AJOUTÉES à celles de la source. Sa dépouille est le « Restes de … » générique du combat (aucune carcasse).
 VARIANTES = {
 	"goule_de_la_fange": {
-		"source": "goule", "attr": {"Ag": (85, 105), "R": (115, 130), "F": (85, 100)},
+		"source": "goule", "attr": {"Ag": (55, 75), "R": (70, 85), "F": (55, 70)},
 		"competences": ["competence:monstre_morsure_vampirique", "competence:monstre_toucher_petrifiant"],
 		"nom": "Goule de la fange",
 		"description": (
@@ -159,7 +164,7 @@ VARIANTES = {
 			"couchées dans l'ordure, que la pluie battait ; il ne dit pas ce qui les mangeait."),
 	},
 	"harpie_des_suicides": {
-		"source": "harpie", "attr": {"Ag": (72, 97), "R": (76, 91), "F": (38, 53)},
+		"source": "harpie", "attr": {"Ag": (54, 78), "R": (48, 63), "F": (29, 44)},
 		"competences": [],
 		"nom": "Harpie de la forêt des suicidés",
 		"description": (
@@ -169,7 +174,7 @@ VARIANTES = {
 			"de plumes, perchées en criant sur les branches."),
 	},
 	"malebranche_de_la_poix": {
-		"source": "malebranche", "attr": {"Ag": (91, 106), "R": (109, 124), "F": (68, 83)},
+		"source": "malebranche", "attr": {"Ag": (68, 83), "R": (74, 90), "F": (56, 72)},
 		"competences": [],
 		"nom": "Malebranche de la poix",
 		"description": (
@@ -178,7 +183,7 @@ VARIANTES = {
 			"de frapper. Ses compagnes répondent au même ricanement, d'une rive à l'autre."),
 	},
 	"serpent_de_la_fosse": {
-		"source": "serpent_geant", "attr": {"Ag": (75, 95), "R": (120, 150), "F": (70, 100)},
+		"source": "serpent_geant", "attr": {"Ag": (50, 70), "R": (82, 112), "F": (58, 88)},
 		"competences": [],
 		"nom": "Serpent de la fosse",
 		"description": (
@@ -187,7 +192,7 @@ VARIANTES = {
 			"portent des marques pareilles à des lettres que personne ne sait lire."),
 	},
 	"demon_guerrier_du_styx": {
-		"source": "demon_guerrier", "attr": {"Ag": (80, 100), "R": (97, 122), "F": (68, 93)},
+		"source": "demon_guerrier", "attr": {"Ag": (62, 82), "R": (71, 96), "F": (59, 84)},
 		"competences": [],
 		"nom": "Démon guerrier du Styx",
 		"description": (
@@ -196,7 +201,7 @@ VARIANTES = {
 			"des planches, et les planches ne bougent pas sous lui."),
 	},
 	"centaure_du_phlegethon": {
-		"source": "centaure", "attr": {"Ag": (85, 105), "R": (125, 145), "F": (65, 90)},
+		"source": "centaure", "attr": {"Ag": (55, 75), "R": (80, 100), "F": (50, 75)},
 		"competences": [],
 		"nom": "Centaure du Phlégéthon",
 		"description": (
