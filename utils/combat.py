@@ -42,6 +42,7 @@ from utils import escorte as escorte_util
 from utils import animations as animations_util
 from utils import jetons
 from utils import equipement_monstre
+from utils import variantes_monstre
 from utils import parties_corps
 from utils import journal
 from utils import pieges as pieges_util
@@ -4489,7 +4490,8 @@ def items_equipables_monstre(espece: dict) -> list:
 	return out
 
 
-def roll_monster_equipment(espece: dict, profil: dict | None = None) -> dict:
+def roll_monster_equipment(espece: dict, profil: dict | None = None,
+						   creer_variantes: bool = True) -> dict:
 	"""Tire l'équipement d'un monstre HUMANOÏDE parmi `espece['items']` : un jet
 	INDÉPENDANT par item éligible, à la chance que lui donne son PROFIL (niveau, rareté, rôle :
 	`utils/equipement_monstre`, armes du rôle tirées d'abord ; profil absent ⇒
@@ -4499,7 +4501,10 @@ def roll_monster_equipment(espece: dict, profil: dict | None = None) -> dict:
 	arme `deux_mains` bloque l'AUTRE main SANS y rien écrire, comme l'équipement joueur
 	(`liberer_pour_deux_mains`). Renvoie `{slot: item_id}` (chaîne, jamais {item, poids}
 	: pas d'exemplaire personnalisé pour un monstre). Vide ⇒ armure naturelle + mains
-	nues, à la lettre — c'est le repli de `build_monster_snapshot`."""
+	nues, à la lettre — c'est le repli de `build_monster_snapshot`.
+	Chaque pièce posée peut devenir une VARIANTE fabriquée selon le profil
+	(`utils/variantes_monstre`), créée en base au besoin — sauf `creer_variantes=False`
+	(simulateur : seule une variante déjà en base est portée)."""
 	pool = items_equipables_monstre(espece)
 	if not pool:
 		return {}
@@ -4516,7 +4521,8 @@ def roll_monster_equipment(espece: dict, profil: dict | None = None) -> dict:
 		deux_mains = bool(item.get("deux_mains")) and slot in ("main_droite", "main_gauche")
 		if deux_mains and autre_main(slot) in occupied:
 			continue
-		slots[slot] = item_id
+		slots[slot] = variantes_monstre.variante_pour(
+			item_id, espece, profil, get_doc, find_docs, save_doc if creer_variantes else None)
 		occupied.add(slot)
 		if deux_mains:
 			occupied.add(autre_main(slot))
@@ -4554,7 +4560,7 @@ def roll_monster_sorts(espece: dict, niveau: int, profil_id=None) -> list[str]:
 
 
 def build_monster_snapshot(espece: dict, profil: dict | None, idx: int, equiper: bool = True,
-						   calculer_xp: bool = True) -> dict:
+						   calculer_xp: bool = True, creer_variantes: bool = True) -> dict:
 	"""Snapshot d'UN monstre (stats dérivées + XP) pour un profil donné. `profil is None`
 	→ repli sur le point médian de l'espèce (niveau 1). Extrait de la boucle
 	d'`instantiate_monsters` pour pouvoir reconstruire un monstre à profil FORCÉ (quête de
@@ -4594,7 +4600,7 @@ def build_monster_snapshot(espece: dict, profil: dict | None, idx: int, equiper:
 	equipment = EquipmentBonus()
 	attaque_profils = None
 	if is_humanoide:
-		slots_monstre = roll_monster_equipment(espece, profil) if equiper else {}
+		slots_monstre = roll_monster_equipment(espece, profil, creer_variantes) if equiper else {}
 		if slots_monstre:
 			equipment = recompute_equipment_bonus(slots_monstre)
 		attaque_profils = _weapon_attacks({"slots": slots_monstre}, base_stats)

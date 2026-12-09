@@ -257,6 +257,16 @@ CATALOGUE = [
 			"n'ajoute que le tag : régénération idempotente.",
 	},
 	{
+		"id": "gen_tag_matieres_monstres",
+		"label": "🛡️ Matières de l'équipement des monstres",
+		"argv": _py("gen_tag_matieres_monstres.py"),
+		"ecrit": "Écrit jsons/tag_matieres_monstres_a_importer.json.",
+		"description": "Ajoute le tag `equipement_monstre` aux matières de fabrication ouvertes aux armes "
+			"et armures : seules elles entrent dans les variantes fabriquées à la volée pour les monstres "
+			"(selon profil, thème, région). Relit le dump le plus récent et n'ajoute que le tag : "
+			"régénération idempotente.",
+	},
+	{
 		"id": "gen_vocations_transitions",
 		"label": "🔀 Transitions entre vocations",
 		"argv": _py("gen_vocations_transitions.py"),

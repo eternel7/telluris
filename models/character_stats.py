@@ -65,6 +65,18 @@ MONSTRE_EQUIPEMENT_RARETE_DECOTE: float = 0.35
 #   métal d'un tireur ou d'un mage × `_METAL_DECOTE`.
 MONSTRE_EQUIPEMENT_HORS_ROLE: float = 0.3
 MONSTRE_EQUIPEMENT_METAL_DECOTE: float = 0.25
+# VARIANTES FABRIQUÉES À LA VOLÉE (Auteur, 09/12 ; `utils/variantes_monstre.py`) : chance
+# qu'une pièce portée soit une variante sur mesure, rareté de ses matières selon le niveau du
+# profil, nombre de matières par palier, poids du thème de l'espèce et de sa région au tirage.
+MONSTRE_VARIANTE_PROBA: float = 0.5
+MONSTRE_VARIANTE_PALIER_NIVEAU: dict[str, str] = {
+	"1": "commun", "2": "commun", "3": "peu_commun", "4": "rare", "5": "tres_rare", "6": "legendaire",
+}
+MONSTRE_VARIANTE_MATIERES: dict[str, int] = {
+	"commun": 1, "peu_commun": 1, "rare": 2, "tres_rare": 2, "legendaire": 3,
+}
+MONSTRE_VARIANTE_POIDS_THEME: float = 4.0
+MONSTRE_VARIANTE_POIDS_REGION: float = 2.0
 # RENCONTRE GROUPÉE PAR ESPÈCE (`utils.combat.instantiate_groupes`) : une espèce principale
 # dépense un BUDGET de menace (`RENCONTRE_BUDGET` × intensité × (1 + `RENCONTRE_BUDGET_COMPAGNON`
 # par compagnon)), chaque spécimen coûtant son potentiel de menace (celui de l'XP) : plus la bête
@@ -1192,6 +1204,11 @@ def current_world_variables() -> dict:
 		"MONSTRE_EQUIPEMENT_RARETE_DECOTE": MONSTRE_EQUIPEMENT_RARETE_DECOTE,
 		"MONSTRE_EQUIPEMENT_HORS_ROLE": MONSTRE_EQUIPEMENT_HORS_ROLE,
 		"MONSTRE_EQUIPEMENT_METAL_DECOTE": MONSTRE_EQUIPEMENT_METAL_DECOTE,
+		"MONSTRE_VARIANTE_PROBA": MONSTRE_VARIANTE_PROBA,
+		"MONSTRE_VARIANTE_PALIER_NIVEAU": dict(MONSTRE_VARIANTE_PALIER_NIVEAU),
+		"MONSTRE_VARIANTE_MATIERES": dict(MONSTRE_VARIANTE_MATIERES),
+		"MONSTRE_VARIANTE_POIDS_THEME": MONSTRE_VARIANTE_POIDS_THEME,
+		"MONSTRE_VARIANTE_POIDS_REGION": MONSTRE_VARIANTE_POIDS_REGION,
 		"RENCONTRE_BUDGET": RENCONTRE_BUDGET,
 		"RENCONTRE_BUDGET_COMPAGNON": RENCONTRE_BUDGET_COMPAGNON,
 		"RENCONTRE_PLAFOND": RENCONTRE_PLAFOND,
@@ -1446,6 +1463,7 @@ def load_world_variables() -> dict:
 	global MONSTRE_DES_CC_NATURELS, MONSTRE_EQUIPEMENT_PROBA
 	global MONSTRE_EQUIPEMENT_RARETE_DECOTE, MONSTRE_EQUIPEMENT_HORS_ROLE, MONSTRE_EQUIPEMENT_METAL_DECOTE
 	global DETECTION_MEFIANCE_RETOUR
+	global MONSTRE_VARIANTE_PROBA, MONSTRE_VARIANTE_POIDS_THEME, MONSTRE_VARIANTE_POIDS_REGION
 	global RENCONTRE_BUDGET, RENCONTRE_BUDGET_COMPAGNON, RENCONTRE_PLAFOND, RENCONTRE_SECOND_GROUPE_PROBA
 	global RENCONTRE_PLAFOND_NUEE, RENCONTRE_CHEF_SUITE_PART
 	global RENCONTRE_BRUIT_REFERENCE, RENCONTRE_BRUIT_COMPAGNON, RENCONTRE_BRUIT_MONTURE, RENCONTRE_BRUIT_PROTEGE
@@ -1551,6 +1569,27 @@ def load_world_variables() -> dict:
 	MONSTRE_EQUIPEMENT_RARETE_DECOTE = max(0.0, min(1.0, float(v.get("MONSTRE_EQUIPEMENT_RARETE_DECOTE", MONSTRE_EQUIPEMENT_RARETE_DECOTE))))
 	MONSTRE_EQUIPEMENT_HORS_ROLE = max(0.0, min(1.0, float(v.get("MONSTRE_EQUIPEMENT_HORS_ROLE", MONSTRE_EQUIPEMENT_HORS_ROLE))))
 	MONSTRE_EQUIPEMENT_METAL_DECOTE = max(0.0, min(1.0, float(v.get("MONSTRE_EQUIPEMENT_METAL_DECOTE", MONSTRE_EQUIPEMENT_METAL_DECOTE))))
+	MONSTRE_VARIANTE_PROBA = max(0.0, min(1.0, float(v.get("MONSTRE_VARIANTE_PROBA", MONSTRE_VARIANTE_PROBA))))
+	MONSTRE_VARIANTE_POIDS_THEME = max(0.0, float(v.get("MONSTRE_VARIANTE_POIDS_THEME", MONSTRE_VARIANTE_POIDS_THEME)))
+	MONSTRE_VARIANTE_POIDS_REGION = max(0.0, float(v.get("MONSTRE_VARIANTE_POIDS_REGION", MONSTRE_VARIANTE_POIDS_REGION)))
+	if isinstance(v.get("MONSTRE_VARIANTE_PALIER_NIVEAU"), dict):
+		paliers = {}
+		for niv, rarete in v["MONSTRE_VARIANTE_PALIER_NIVEAU"].items():
+			try:
+				paliers[str(int(niv))] = str(rarete)
+			except (TypeError, ValueError):
+				continue
+		MONSTRE_VARIANTE_PALIER_NIVEAU.clear()
+		MONSTRE_VARIANTE_PALIER_NIVEAU.update(paliers)
+	if isinstance(v.get("MONSTRE_VARIANTE_MATIERES"), dict):
+		nombres = {}
+		for rarete, n in v["MONSTRE_VARIANTE_MATIERES"].items():
+			try:
+				nombres[str(rarete)] = max(1, min(3, int(n)))
+			except (TypeError, ValueError):
+				continue
+		MONSTRE_VARIANTE_MATIERES.clear()
+		MONSTRE_VARIANTE_MATIERES.update(nombres)
 	# Dicts MUTÉS EN PLACE ; valeur illisible écartée.
 	if isinstance(v.get("MONSTRE_EQUIPEMENT_PROBA_NIVEAU"), dict):
 		bareme = {}

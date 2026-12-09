@@ -164,6 +164,8 @@ utils/
   bruit.py               # bruit du groupe (pur) : compagnons, montures, escortés, taux de charge → position dans la
                          #   fourchette d'effectif, chance du 2ᵉ groupe, fréquence des COMBATS de zone ; nature seule, indicateur /play
   equipement_monstre.py  # équipement d'un humanoïde selon son PROFIL (pur) : niveau, rareté, rôle — tirage ET potentiel
+  variantes_monstre.py   # pièce portée → VARIANTE sur mesure fabriquée au spawn (pur) : matières taguées `equipement_monstre`,
+                         #   rareté du palier du profil, thème + région ; une variante par (espèce, pièce, palier)
   ia_monstre.py          # types d'IA (pur) : tags `ia_<type>[_<n>][_<profil>]` — déplacement / cible / fuite
   consommables.py        # chokepoint des buffs : sources, cumul, effets_actifs
   pouvoirs_objets.py     # pouvoirs d'un objet PORTÉ (pur) : champ item `competences` (sorts/compétences existants),

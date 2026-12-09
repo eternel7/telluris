@@ -637,7 +637,8 @@ def construire_belligerant(spec: dict, get_doc_fn, map_tags=(), objets: bool = T
 			# Avec une borne, le profil synthétique rend ce tirage déterministe. Les SORTS du
 			# spécimen sont tirés avec lui (`sorts_connus`) et armés pour le duel.
 			return _armer_sorts_tires(
-				_fini(combat.build_monster_snapshot(espece, profil, 0, calculer_xp=False)), get_doc_fn)
+				_fini(combat.build_monster_snapshot(espece, profil, 0, calculer_xp=False,
+													creer_variantes=False)), get_doc_fn)
 
 		reference = (_fini(combat.build_monster_snapshot(espece, profil, 0, equiper=False, calculer_xp=False))
 					 if borne else _fini(_snapshot_median(espece, profil)))
