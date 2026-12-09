@@ -10,7 +10,7 @@
     "mode": "active",
     "cible": "ennemi",
     "portee": 5,
-    "jet": "cd",
+    "jet": "magique",
     "cout_pm": 0,
     "recharge": 4,
     "effets": {
@@ -51,7 +51,7 @@
     "mode": "active",
     "cible": "ennemi",
     "portee": 1,
-    "jet": "cc",
+    "jet": "magique",
     "cout_pm": 0,
     "recharge": 3,
     "effets": {

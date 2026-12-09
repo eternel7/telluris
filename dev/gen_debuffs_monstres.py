@@ -2,6 +2,8 @@
 # dev/gen_debuffs_monstres.py
 # Les trois compétences de monstre NEUVES des debuffs selon le profil (Auteur, 09/12) :
 # marque du chasseur (plus de dissimulation), plaie maudite et entaille infectée (anti-soin).
+# Toutes trois en jet MAGIQUE (contre la défense magique) : un jet physique échoue contre
+# l'esquive qu'elles doivent justement contourner (Auteur, 09/12).
 #
 # Tirées au spawn par `utils/debuffs_monstre.py` (ids MARQUE / PLAIE / ENTAILLE), avec des sorts
 # et compétences déjà en base. N'écrit que les docs ABSENTS du dump le plus récent : un doc déjà
@@ -28,7 +30,7 @@ DOCS = [
 		"nom": "Marque du chasseur", "icon": "🎯",
 		"description": "Un signe jeté sur la proie — poix, craie ou sang : tant qu'il brille, "
 					   "aucune ombre ne veut d'elle.",
-		"mode": "active", "cible": "ennemi", "portee": 5, "jet": "cd",
+		"mode": "active", "cible": "ennemi", "portee": 5, "jet": "magique",
 		"cout_pm": 0, "recharge": 4,
 		"effets": {"marque": 1, "duree": 3},
 		"animation": "animation:capa_lien",
@@ -48,7 +50,7 @@ DOCS = [
 		"type": "competence", "vocation": "monstre", "niveau": 0,
 		"nom": "Entaille infectée", "icon": "🗡️",
 		"description": "Une lame sale qui laisse une plaie lente à refermer.",
-		"mode": "active", "cible": "ennemi", "portee": 1, "jet": "cc",
+		"mode": "active", "cible": "ennemi", "portee": 1, "jet": "magique",
 		"cout_pm": 0, "recharge": 3,
 		"effets": {"degats": "1D6", "anti_soin": 50, "duree": 2},
 		"animation": "animation:capa_griffe",
