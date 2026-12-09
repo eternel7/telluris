@@ -95,6 +95,7 @@ from utils import lint_dialogues
 from utils import banc_test as banc_test_util
 from utils import dev_tools
 from utils import serveur as serveur_util
+from utils import journal_serveur
 from utils import grimoires as grimoires_util
 from utils import catalogue_capacites
 from utils import lore as lore_util
@@ -122,6 +123,9 @@ async def _cycle_de_vie(_app):
 
 
 app = FastAPI(lifespan=_cycle_de_vie)
+
+# Journal du serveur (/admin, menu ⋮) : AVANT le handler ci-dessous, qui écrit alors dans le tee.
+journal_serveur.installer()
 
 logger = logging.getLogger("telluris")
 if not logger.handlers:
@@ -2028,6 +2032,63 @@ def admin_serveur_redemarrer(current_user: Annotated[User, Depends(get_current_u
 		raise HTTPException(status_code=422, detail="Redémarrage refusé, erreur de syntaxe : " + " · ".join(erreurs[:10]))
 	serveur_util.programmer_redemarrage()
 	return {"demarre_a": serveur_util.DEMARRE_A}
+
+
+# Menu ⋮ de la carte 🖥 Serveur. Chemins et commits du client revérifiés dans `utils/serveur`.
+
+def _git_ou_503(fn, *args, **kw):
+	try:
+		res, erreur = fn(*args, **kw)
+	except serveur_util.GitAbsent:
+		raise HTTPException(status_code=503, detail=_GIT_ABSENT)
+	if erreur:
+		raise HTTPException(status_code=erreur[0], detail=erreur[1])
+	return res
+
+
+@app.get("/admin/serveur/diff")
+def admin_serveur_diff(current_user: Annotated[User, Depends(get_current_user)], chemin: str = Query(...)):
+	"""Diff d'un fichier modifié localement (lecture seule)."""
+	_require_admin_api(current_user)
+	return _git_ou_503(serveur_util.diff_local, chemin)
+
+
+@app.post("/admin/serveur/commit-push")
+def admin_serveur_commit_push(current_user: Annotated[User, Depends(get_current_user)], payload: dict = Body(...)):
+	"""Fichiers locaux cochés → commit sur une NOUVELLE branche, push, PR vers l'amont.
+	Arbre de travail, index et branche courante intacts."""
+	_require_admin_api(current_user)
+	return _git_ou_503(serveur_util.publier_locaux, payload.get("chemins"), payload.get("message"))
+
+
+@app.get("/admin/serveur/historique")
+def admin_serveur_historique(current_user: Annotated[User, Depends(get_current_user)]):
+	"""Derniers commits de la branche courante, pour « Revenir à un commit »."""
+	_require_admin_api(current_user)
+	return _git_ou_503(serveur_util.historique)
+
+
+@app.post("/admin/serveur/revenir")
+def admin_serveur_revenir(current_user: Annotated[User, Depends(get_current_user)], payload: dict = Body(...)):
+	"""`reset --keep` sur un commit de l'historique ; 409 = refus sans rien modifier."""
+	_require_admin_api(current_user)
+	return _git_ou_503(serveur_util.revenir, str(payload.get("commit") or ""))
+
+
+@app.post("/admin/serveur/verifier-code")
+def admin_serveur_verifier_code(current_user: Annotated[User, Depends(get_current_user)]):
+	"""Compilation des sources Python, sans redémarrer (le contrôle fait avant ⟳)."""
+	_require_admin_api(current_user)
+	return {"erreurs": serveur_util.verifier_code()}
+
+
+@app.get("/admin/serveur/journal")
+def admin_serveur_journal(current_user: Annotated[User, Depends(get_current_user)], lignes: int = Query(400)):
+	"""Dernières lignes du journal du process (depuis le dernier démarrage)."""
+	_require_admin_api(current_user)
+	res = journal_serveur.dernieres(lignes)
+	res["demarre_a"] = serveur_util.DEMARRE_A
+	return res
 
 
 @app.get("/admin/grimoires/manquants")

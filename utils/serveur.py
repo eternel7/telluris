@@ -10,7 +10,12 @@ de `reset`, de `checkout --`, de `clean` ni de `stash pop`. Avant de fusionner :
      PAS l'arbre de travail : c'est une copie récupérable (`git stash list`), rien de plus ;
   2. pré-contrôle : un fichier que l'amont modifie ET qui est modifié / non suivi localement
      → refus AVANT toute écriture, avec la liste. (git refuserait de toute façon d'écraser
-     une modif locale ; le pré-contrôle rend le refus lisible.)
+     une modif locale ; le pré-contrôle rend le refus lisible.) Seule exception : un fichier
+     local IDENTIQUE à sa version amont (poussé par « Commit + push ») est remis à HEAD
+     (`checkout HEAD --` / `clean` du seul chemin) puis réécrit à l'identique par le merge.
+Menu ⋮ : « Revenir à un commit » est un `reset --keep` (refus git si une modif locale porte
+sur un fichier qui change), permis seulement quand HEAD est contenu dans l'amont ;
+« Commit + push » ne touche ni l'arbre, ni l'index, ni la branche courante.
 
 ⚠️ **JAMAIS RIEN DU CLIENT DANS L'ARGV.** Les commandes sont écrites ici, en LISTE, sans shell.
 
@@ -267,6 +272,10 @@ def _mettre_a_jour(run_fn, maintenant):
 		return None, (500, "git diff a échoué : " + out.strip()[-400:])
 	amont_modifie = _z(out)
 	conflits = sorted({f["chemin"] for f in locaux} & set(amont_modifie))
+	# Fichier local IDENTIQUE à sa version amont (typiquement poussé par « Commit + push ») :
+	# pas un conflit — remis à HEAD juste avant le merge, qui le réécrit à l'identique.
+	identiques = [c for c in conflits if _identique_amont(run_fn, c)]
+	conflits = [c for c in conflits if c not in identiques]
 	if conflits:
 		return None, (409, "Mise à jour refusée, rien n'a été modifié : ces fichiers ont des "
 						   "changements locaux non commités ET sont modifiés par la mise à jour — "
@@ -274,19 +283,14 @@ def _mettre_a_jour(run_fn, maintenant):
 
 	instantane = None
 	if locaux:
-		ok, h = _ok(run_fn, *_IDENTITE_STASH, "stash", "create")
-		h = _empreinte(h) if ok else h.strip()
-		if ok and h:
-			stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(maintenant()))
-			ok2, out = _ok(run_fn, *_IDENTITE_STASH, "stash", "store", "-m",
-						   f"admin-maj {stamp} (instantané avant mise à jour)", h)
-			if not ok2:
-				return None, (500, "Instantané de sécurité impossible, rien n'a été modifié : "
-								   + out.strip()[-400:])
-			instantane = h[:12]
-		elif not ok:
-			return None, (500, "Instantané de sécurité impossible, rien n'a été modifié : "
-							   + h[-400:])
+		instantane, err = _instantane(run_fn, maintenant, "admin-maj")
+		if err:
+			return None, err
+	for chemin in identiques:
+		ok, out = _aligner_sur_head(run_fn, chemin)
+		if not ok:
+			return None, (500, f"Impossible de préparer « {chemin} » (identique à l'amont) : "
+							   + out.strip()[-400:])
 
 	commits = _commits(run_fn, "HEAD..@{u}")
 	ok, out = _ok(run_fn, "merge", "--ff-only", "--no-edit", "@{u}")
@@ -296,10 +300,33 @@ def _mettre_a_jour(run_fn, maintenant):
 	return {
 		"a_jour": False, "avant": avant, "apres": _head(run_fn), "commits": commits,
 		"fichiers": amont_modifie[:FICHIERS_MAX], "nb_fichiers": len(amont_modifie),
-		"instantane": instantane,
+		"instantane": instantane, "identiques": identiques,
 		# Code Python ET templates : Jinja2 garde ses templates compilés en cache.
 		"redemarrage_conseille": bool(amont_modifie),
 	}, None
+
+
+def _identique_amont(run_fn, chemin) -> bool:
+	"""Le fichier de l'arbre de travail a-t-il exactement le contenu de `@{u}:chemin` (fins de
+	ligne normalisées par `hash-object`) ? Absent des deux côtés compte aussi."""
+	ok_a, amont = _ok(run_fn, "rev-parse", "--verify", "--quiet", f"@{{u}}:{chemin}")
+	ok_l, local = _ok(run_fn, "hash-object", "--", chemin)
+	if not ok_l:                                  # supprimé localement
+		return not ok_a
+	return ok_a and bool(_empreinte(local)) and _empreinte(local) == _empreinte(amont)
+
+
+def _aligner_sur_head(run_fn, chemin):
+	"""Remet un fichier identique à l'amont dans l'état de HEAD pour que le ff-only passe :
+	suivi → `checkout HEAD --`, absent de HEAD → retiré de l'index et de l'arbre. Le contenu
+	n'est jamais perdu : il est celui que le merge écrit juste après."""
+	dans_head, _ = _ok(run_fn, "rev-parse", "--verify", "--quiet", f"HEAD:{chemin}")
+	if dans_head:
+		return _ok(run_fn, "checkout", "HEAD", "--", chemin)
+	ok, out = _ok(run_fn, "rm", "--cached", "--quiet", "--ignore-unmatch", "--", chemin)
+	if not ok:
+		return ok, out
+	return _ok(run_fn, "clean", "--force", "--quiet", "--", chemin)
 
 
 def verifier_code(racine=None, sources=SOURCES_PY) -> list:
@@ -496,6 +523,13 @@ def _publier_dump(contenu, nom_fichier, doc_count, run_fn, pr_fn, token, sleep=t
 
 	res = {"branche": branche, "fichier": chemin, "commit": commit[:12], "base": base[:12],
 		   "doc_count": doc_count, "pr_url": None, "compare_url": None, "pr_erreur": ""}
+	return _pousser_et_pr(run_fn, pr_fn, token, sleep, auth, branche, BRANCHE_BASE, titre, corps, res)
+
+
+def _pousser_et_pr(run_fn, pr_fn, token, sleep, auth, branche, base_pr, titre, corps, res):
+	"""Pousse la branche locale `branche` (reprise sur échec transitoire, branche locale
+	retirée sur abandon), puis ouvre la PR vers `base_pr` — ou rend le lien « compare ».
+	Remplit `pr_url` / `compare_url` / `pr_erreur` de `res`. Commun dump et modifs locales."""
 	for i, pause in enumerate((0,) + PAUSES_PUSH):
 		if pause:
 			sleep(pause)
@@ -512,14 +546,243 @@ def _publier_dump(contenu, nom_fichier, doc_count, run_fn, pr_fn, token, sleep=t
 	ok, url = _ok(run_fn, "remote", "get-url", DISTANT)
 	gh = depot_github(url) if ok else None
 	if gh:
-		res["compare_url"] = f"https://github.com/{gh[0]}/{gh[1]}/compare/{BRANCHE_BASE}...{branche}?expand=1"
+		res["compare_url"] = f"https://github.com/{gh[0]}/{gh[1]}/compare/{base_pr}...{branche}?expand=1"
 	if not gh:
 		res["pr_erreur"] = f"Remote « {DISTANT} » hors GitHub : PR à ouvrir à la main."
 	elif not token:
 		res["pr_erreur"] = "GITHUB_TOKEN absent du .env : PR à ouvrir à la main (lien ci-dessous)."
 	else:
 		try:
-			res["pr_url"] = pr_fn(gh[0], gh[1], branche, BRANCHE_BASE, titre, corps, token)
+			res["pr_url"] = pr_fn(gh[0], gh[1], branche, base_pr, titre, corps, token)
 		except RuntimeError as e:
 			res["pr_erreur"] = str(e)
 	return res, None
+
+
+# ── Menu ⋮ de la carte 🖥 Serveur ────────────────────────────────────────────
+# Voir les modifs locales · Commit + push → PR · Revenir à un commit · (Vérifier le code et
+# Journal : `verifier_code` ci-dessus, `utils/journal_serveur`).
+#
+# ⚠️ Un chemin ou un commit venu du CLIENT n'entre dans l'argv qu'après avoir été retrouvé
+# dans une sortie de git relue ici (`git status`, `git log`), et toujours derrière `--`.
+
+# Diff d'un fichier renvoyé au plus (caractères) : au-delà, tronqué.
+DIFF_MAX = 300_000
+# Message de commit saisi : longueur maximale.
+MESSAGE_MAX = 2000
+# Commits proposés par « Revenir à un commit ».
+HISTORIQUE_MAX = 20
+
+
+def _locaux(run_fn):
+	"""`(liste, erreur)` d'après `git status`."""
+	ok, out = _ok(run_fn, "status", "--porcelain=v1", "-z", "--untracked-files=all")
+	if not ok:
+		return None, (500, "git status a échoué : " + out.strip()[-400:])
+	return fichiers_locaux(out), None
+
+
+def diff_local(chemin: str, run_fn=executer) -> tuple:
+	"""Diff d'UN fichier modifié localement contre HEAD (non suivi : tout en ajout).
+	`(résultat, erreur)`. Lecture seule."""
+	locaux, err = _locaux(run_fn)
+	if err:
+		return None, err
+	etats = {f["chemin"]: f["etat"] for f in locaux}
+	if chemin not in etats:
+		return None, (404, "Ce fichier n'a pas de modification locale.")
+	if etats[chemin] == "??":
+		code, out = run_fn(_git("diff", "--no-color", "--no-index", "--", os.devnull, chemin))
+		ok = code in (0, 1)                       # --no-index : 1 = « il y a une différence »
+	else:
+		ok, out = _ok(run_fn, "diff", "--no-color", "HEAD", "--", chemin)
+	if not ok:
+		return None, (500, "git diff a échoué : " + out.strip()[-400:])
+	tronque = len(out) > DIFF_MAX
+	return {"chemin": chemin, "etat": etats[chemin], "diff": out[:DIFF_MAX], "tronque": tronque}, None
+
+
+def nom_branche_locaux(maintenant: float) -> str:
+	return "admin/locaux-" + time.strftime("%Y%m%d-%H%M%S", time.localtime(maintenant))
+
+
+def publier_locaux(chemins, message, run_fn=executer, pr_fn=creer_pr, token=None,
+				   sleep=time.sleep, maintenant=time.time) -> tuple:
+	"""Commit des fichiers locaux COCHÉS sur une NOUVELLE branche partant de HEAD, poussée,
+	puis PR vers la branche amont (à défaut `main`). Comme le dump : ni l'arbre de travail,
+	ni l'index, ni la branche courante ne bougent (index TEMPORAIRE). Les fichiers restent
+	modifiés localement ; une fois la PR fusionnée, « Mettre à jour » les reconnaît IDENTIQUES
+	à l'amont et passe (cf. `_mettre_a_jour`)."""
+	if token is None:
+		token = os.getenv("GITHUB_TOKEN", "").strip()
+	if not _VERROU.acquire(blocking=False):
+		return None, (409, "Une opération git est déjà en cours.")
+	try:
+		return _publier_locaux(chemins, message, run_fn, pr_fn, token, sleep, maintenant)
+	finally:
+		_VERROU.release()
+
+
+def _publier_locaux(chemins, message, run_fn, pr_fn, token, sleep, maintenant):
+	message = (message or "").strip().replace("\r\n", "\n")
+	if not message:
+		return None, (400, "Message de commit obligatoire.")
+	if len(message) > MESSAGE_MAX:
+		return None, (400, f"Message de commit trop long ({MESSAGE_MAX} caractères au plus).")
+	if not isinstance(chemins, list) or not all(isinstance(c, str) for c in chemins):
+		return None, (400, "Liste de fichiers invalide.")
+	chemins = list(dict.fromkeys(chemins))
+	if not chemins:
+		return None, (400, "Aucun fichier coché.")
+
+	ok, git_dir = _ok(run_fn, "rev-parse", "--absolute-git-dir")
+	if not ok:
+		return None, (500, "git ne peut pas lire le dépôt : " + git_dir.strip()[-800:])
+	locaux, err = _locaux(run_fn)
+	if err:
+		return None, err
+	connus = {f["chemin"] for f in locaux}
+	absents = [c for c in chemins if c not in connus]
+	if absents:
+		return None, (409, "Plus de modification locale sur : " + ", ".join(absents[:10])
+						   + " — rafraîchir la liste.")
+
+	_, amont = _branche(run_fn)
+	base_pr = amont[len(DISTANT) + 1:] if amont and amont.startswith(DISTANT + "/") else BRANCHE_BASE
+	ok, head = _ok(run_fn, "rev-parse", "--verify", "HEAD^{commit}")
+	if not ok:
+		return None, (500, "Impossible de lire HEAD : " + head.strip()[-400:])
+	head = _empreinte(head)
+	branche = nom_branche_locaux(maintenant())
+	ok, _ = _ok(run_fn, "rev-parse", "--verify", "--quiet", f"refs/heads/{branche}")
+	if ok:
+		return None, (409, f"La branche « {branche} » existe déjà : réessayer dans une seconde.")
+
+	index = {"GIT_INDEX_FILE": os.path.join(git_dir.strip(), _INDEX_TEMP)}
+	try:
+		for args in (("read-tree", head), ("update-index", "--add", "--remove", "--", *chemins)):
+			ok, out = _ok(run_fn, *args, env_extra=index)
+			if not ok:
+				return None, (500, f"git {args[0]} a échoué : " + out.strip()[-400:])
+		ok, arbre = _ok(run_fn, "write-tree", env_extra=index)
+		if not ok:
+			return None, (500, "git write-tree a échoué : " + arbre.strip()[-400:])
+	finally:
+		try:
+			os.remove(index["GIT_INDEX_FILE"])
+		except OSError:
+			pass
+	arbre = _empreinte(arbre)
+	ok, arbre_head = _ok(run_fn, "rev-parse", "HEAD^{tree}")
+	if ok and _empreinte(arbre_head) == arbre:
+		return None, (409, "Aucune différence avec HEAD une fois les fins de ligne normalisées : "
+						   "rien à commiter.")
+
+	titre, _, reste = message.partition("\n")
+	corps = (reste.strip() + "\n\n" if reste.strip() else "") + (
+		f"Modifications locales du serveur commitées depuis la carte 🖥 Serveur de `/admin` "
+		f"(base `{head[:12]}`) : " + ", ".join(f"`{c}`" for c in chemins[:50])
+		+ (" …" if len(chemins) > 50 else "") + ".")
+	ok, commit = _ok(run_fn, *_IDENTITE_STASH, "commit-tree", arbre, "-p", head,
+					 "-m", titre.strip(), "-m", corps)
+	if not ok:
+		return None, (500, "git commit-tree a échoué : " + commit.strip()[-400:])
+	commit = _empreinte(commit)
+	ok, out = _ok(run_fn, "branch", branche, commit)
+	if not ok:
+		return None, (500, "Création de la branche impossible : " + out.strip()[-400:])
+
+	avance = 0
+	if amont:
+		ok, out = _ok(run_fn, "rev-list", "--count", "@{u}..HEAD")
+		avance = int(out.strip()) if ok and out.strip().isdigit() else 0
+	res = {"branche": branche, "commit": commit[:12], "base": head[:12], "base_pr": base_pr,
+		   "fichiers": chemins, "commits_locaux_inclus": avance,
+		   "pr_url": None, "compare_url": None, "pr_erreur": ""}
+	return _pousser_et_pr(run_fn, pr_fn, token, sleep, _env_auth(token), branche, base_pr,
+						  titre.strip(), corps, res)
+
+
+def historique(run_fn=executer) -> tuple:
+	"""Derniers commits de la branche courante (premier parent) pour « Revenir à un commit ».
+	`revenable` : HEAD est contenu dans l'amont (rien de local ne serait perdu)."""
+	ok, out = _ok(run_fn, "log", "--no-color", "--first-parent", f"--max-count={HISTORIQUE_MAX}",
+				  "--format=%H%x00%h%x00%s%x00%ci", "HEAD")
+	if not ok:
+		return None, (500, "git log a échoué : " + out.strip()[-400:])
+	commits = []
+	for ligne in out.splitlines():
+		p = ligne.split("\0")
+		if len(p) == 4:
+			commits.append({"sha": p[0], "hash": p[1], "titre": p[2], "date": p[3]})
+	branche, amont = _branche(run_fn)
+	return {"branche": branche, "amont": amont, "commits": commits,
+			"revenable": _revenable(run_fn, branche, amont) is None}, None
+
+
+def _revenable(run_fn, branche, amont):
+	"""None si « revenir » ne peut rien perdre, sinon la raison."""
+	if not branche:
+		return "HEAD détaché : aucune branche à ramener."
+	if not amont:
+		return f"La branche « {branche} » n'a pas d'amont : un retour arrière y perdrait des commits."
+	code, _ = run_fn(_git("merge-base", "--is-ancestor", "HEAD", "@{u}"))
+	if code != 0:
+		return (f"HEAD a des commits absents de {amont} : un retour arrière les retirerait "
+				"de la branche. Rien n'a été modifié.")
+	return None
+
+
+def revenir(commit: str, run_fn=executer, maintenant=time.time) -> tuple:
+	"""Ramène la branche courante sur un commit de `historique` (`reset --keep`) : refusé si
+	une modif locale porte sur un fichier qui change (git), instantané stash avant. HEAD étant
+	contenu dans l'amont, rien ne se perd : « Mettre à jour » ramène ensuite au dernier code."""
+	if not _VERROU.acquire(blocking=False):
+		return None, (409, "Une opération git est déjà en cours.")
+	try:
+		return _revenir(commit, run_fn, maintenant)
+	finally:
+		_VERROU.release()
+
+
+def _instantane(run_fn, maintenant, libelle):
+	"""Instantané stash des modifs suivies (sans toucher l'arbre). `(empreinte|None, erreur)`."""
+	ok, h = _ok(run_fn, *_IDENTITE_STASH, "stash", "create")
+	h = _empreinte(h) if ok else h.strip()
+	if not ok:
+		return None, (500, "Instantané de sécurité impossible, rien n'a été modifié : " + h[-400:])
+	if not h:
+		return None, None
+	stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(maintenant()))
+	ok, out = _ok(run_fn, *_IDENTITE_STASH, "stash", "store", "-m", f"{libelle} {stamp}", h)
+	if not ok:
+		return None, (500, "Instantané de sécurité impossible, rien n'a été modifié : "
+						   + out.strip()[-400:])
+	return h[:12], None
+
+
+def _revenir(commit, run_fn, maintenant):
+	hist, err = historique(run_fn)
+	if err:
+		return None, err
+	cible = next((c for c in hist["commits"] if c["sha"] == commit), None)
+	if not cible:
+		return None, (404, "Commit inconnu de l'historique récent de la branche.")
+	if cible is hist["commits"][0]:
+		return None, (409, "C'est déjà le commit courant.")
+	raison = _revenable(run_fn, hist["branche"], hist["amont"])
+	if raison:
+		return None, (409, raison)
+	ok, out = _ok(run_fn, "diff", "--name-only", "-z", cible["sha"], "HEAD")
+	fichiers = _z(out) if ok else []
+	instantane, err = _instantane(run_fn, maintenant, "admin-retour")
+	if err:
+		return None, err
+	avant = _head(run_fn)
+	ok, out = _ok(run_fn, "reset", "--keep", cible["sha"])
+	if not ok:
+		return None, (409, "git reset --keep a refusé (une modification locale porte sur un "
+						   "fichier qui change) — rien n'a été modifié : " + out.strip()[-800:])
+	return {"avant": avant, "apres": _head(run_fn), "fichiers": fichiers[:FICHIERS_MAX],
+			"nb_fichiers": len(fichiers), "instantane": instantane,
+			"redemarrage_conseille": bool(fichiers)}, None
