@@ -440,6 +440,12 @@ def _bonus_dict(raw) -> dict:
 		# l'entrée vit (ailes ou vol magique : `vol.abattu`, lu par combat `_can_fly`), et
 		# tombe aussitôt s'il surplombe une case qu'on ne foule pas (`combat._atterrir`).
 		"abattre": min(1, _as_int(raw.get("abattre"))),
+		# MARQUE (1) : part à DURÉE posée sur un JOUEUR touché — il ne peut plus se fondre dans
+		# l'ombre, et un furtif marqué est révélé (combat `est_marque` ; Auteur, 09/12).
+		"marque": min(1, _as_int(raw.get("marque"))),
+		# ANTI-SOIN (%) : part à DURÉE — ce pourcentage des soins reçus est perdu (combat
+		# `_soin_recu`, plafond `ANTI_SOIN_PCT_MAX` ; Auteur, 09/12).
+		"anti_soin": min(100, _as_int(raw.get("anti_soin"))),
 		# ÉTATS MENTAUX (1) : parts à DURÉE posées sur un MONSTRE touché (cf. `ETATS_MENTAUX`
 		# et combat § états mentaux). Une espèce taguée `sans_esprit` y échappe.
 		**{cle: min(1, _as_int(raw.get(cle))) for cle in ETATS_MENTAUX},
@@ -749,6 +755,8 @@ def fusionner_effets(base: dict, bonus_list: list) -> dict:
 		"echange": _as_int(base.get("echange")),
 		"vol": min(1, _as_int(base.get("vol"))),
 		"abattre": min(1, _as_int(base.get("abattre"))),
+		"marque": min(1, _as_int(base.get("marque"))),
+		"anti_soin": min(100, _as_int(base.get("anti_soin"))),
 		**{cle: min(1, _as_int(base.get(cle))) for cle in ETATS_MENTAUX},
 	}
 	formules = _fusionner_formules(base.get("formules"), {})
@@ -775,6 +783,8 @@ def fusionner_effets(base: dict, bonus_list: list) -> dict:
 		out["echange"] = max(out["echange"], min(1, _as_int(bonus.get("echange"))))
 		out["vol"] = max(out["vol"], min(1, _as_int(bonus.get("vol"))))
 		out["abattre"] = max(out["abattre"], min(1, _as_int(bonus.get("abattre"))))
+		out["marque"] = max(out["marque"], min(1, _as_int(bonus.get("marque"))))
+		out["anti_soin"] = min(100, out["anti_soin"] + _as_int(bonus.get("anti_soin")))
 		for cle in ETATS_MENTAUX:
 			out[cle] = max(out[cle], min(1, _as_int(bonus.get(cle))))
 		for k, delta in (bonus.get("buffs") or {}).items():
@@ -860,7 +870,7 @@ def doc_effectif(sort: dict, effets: dict) -> dict:
 def part_durative(effets: dict) -> bool:
 	"""Vrai si `effets` porte quelque chose à empiler sur la durée : une `duree` > 0 ET
 	au moins un bénéfice prolongé (buffs de caract, régén, esquive, provocation, vol, abattre,
-	états mentaux).
+	marque, anti-soin, états mentaux).
 
 	SOURCE UNIQUE de ce test — utilisée par les éligibilités combat/exploration des sorts,
 	des compétences et des consommables, et par les deux `empiler_effet_*`. Un critère qui
@@ -872,7 +882,8 @@ def part_durative(effets: dict) -> bool:
 		eff.get("buffs") or _as_signed_int(eff.get("regen_pv"))
 		or _as_signed_int(eff.get("regen_pm")) or _as_int(eff.get("esquive"))
 		or _as_int(eff.get("provocation")) or _as_int(eff.get("vol"))
-		or _as_int(eff.get("abattre"))
+		or _as_int(eff.get("abattre")) or _as_int(eff.get("marque"))
+		or _as_int(eff.get("anti_soin"))
 		or any(_as_int(eff.get(cle)) for cle in ETATS_MENTAUX))
 
 

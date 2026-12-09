@@ -1226,9 +1226,9 @@ def _se_replier(actor: dict, etat: dict) -> None:
 
 def _dissimulation_payable(actor: dict, arsenal: dict, adversaire: dict | None = None) -> dict | None:
 	"""Première capacité de dissimulation finançable — None si l'acteur est déjà furtif,
-	n'a plus d'action, n'en porte aucune, ou si l'adversaire le REGARDE (se cacher sous ses
-	yeux ne servirait à rien : `combat.sous_le_regard`)."""
-	if actor.get("furtif") or actor.get("actions_restantes", 0) <= 0:
+	n'a plus d'action, n'en porte aucune, est MARQUÉ (`combat.est_marque`), ou si l'adversaire
+	le REGARDE (se cacher sous ses yeux ne servirait à rien : `combat.sous_le_regard`)."""
+	if actor.get("furtif") or actor.get("actions_restantes", 0) <= 0 or combat.est_marque(actor):
 		return None
 	if adversaire is not None and combat.sous_le_regard(None, adversaire, actor):
 		return None

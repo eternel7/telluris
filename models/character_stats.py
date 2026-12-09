@@ -224,6 +224,11 @@ ELITE_VENGEUR_PCT: float = 0.15      # dégâts de l'explosion = part des PV max
 ELITE_REGENERANT_PCT: float = 0.05   # PV max régénérés par tour (Régénérant)
 ELITE_ENRAGE_SEUIL: float = 0.5      # part des PV sous laquelle il enrage (Enragé)
 ELITE_ENRAGE_BUFF: int = 15          # F et Ag gagnées en enrageant
+# DEBUFFS selon le PROFIL (Auteur, 09/12 ; utils/debuffs_monstre.py) : chance par niveau de profil
+# qu'un humanoïde reçoive un debuff de son rôle (mage, archer, mêlée) ; absent du barème = aucun.
+MONSTRE_DEBUFF_PROBA_NIVEAU: dict[str, float] = {"3": 0.35, "4": 0.5, "5": 0.65, "6": 0.8}
+# ANTI-SOIN : part maximale (en %) des soins qu'un effet peut retirer.
+ANTI_SOIN_PCT_MAX: int = 90
 # BOSS À PHASES : seuils de PV (en part des PV max) où un `boss` change de comportement.
 BOSS_PHASES_SEUILS: list = [0.66, 0.33]
 
@@ -1221,6 +1226,8 @@ def current_world_variables() -> dict:
 		"MONSTRE_DES_CC_NATURELS": MONSTRE_DES_CC_NATURELS,
 		"MONSTRE_EQUIPEMENT_PROBA": MONSTRE_EQUIPEMENT_PROBA,
 		"MONSTRE_EQUIPEMENT_PROBA_NIVEAU": dict(MONSTRE_EQUIPEMENT_PROBA_NIVEAU),
+		"MONSTRE_DEBUFF_PROBA_NIVEAU": dict(MONSTRE_DEBUFF_PROBA_NIVEAU),
+		"ANTI_SOIN_PCT_MAX": ANTI_SOIN_PCT_MAX,
 		"MONSTRE_EQUIPEMENT_RARETE_NIVEAU": dict(MONSTRE_EQUIPEMENT_RARETE_NIVEAU),
 		"MONSTRE_EQUIPEMENT_RARETE_DECOTE": MONSTRE_EQUIPEMENT_RARETE_DECOTE,
 		"MONSTRE_EQUIPEMENT_HORS_ROLE": MONSTRE_EQUIPEMENT_HORS_ROLE,
@@ -1498,7 +1505,7 @@ def load_world_variables() -> dict:
 	global DETECTION_MEFIANCE_RETOUR, ATTAQUE_OPPORTUNITE, HERISSON_TOURS, MAILLON_FAIBLE_INT
 	global ELITE_AFFIXE_NIVEAU_MIN, ELITE_AFFIXE_PROBA, ELITE_AFFIXE_MAX, ELITE_VIGILANT_DETECTION
 	global ELITE_VENGEUR_PCT, ELITE_REGENERANT_PCT, ELITE_ENRAGE_SEUIL, ELITE_ENRAGE_BUFF
-	global BOSS_PHASES_SEUILS
+	global BOSS_PHASES_SEUILS, ANTI_SOIN_PCT_MAX
 	global MONSTRE_VARIANTE_PROBA, MONSTRE_VARIANTE_POIDS_THEME, MONSTRE_VARIANTE_POIDS_REGION
 	global RENCONTRE_BUDGET, RENCONTRE_BUDGET_COMPAGNON, RENCONTRE_PLAFOND, RENCONTRE_SECOND_GROUPE_PROBA
 	global RENCONTRE_PLAFOND_NUEE, RENCONTRE_CHEF_SUITE_PART
@@ -1653,6 +1660,16 @@ def load_world_variables() -> dict:
 				continue
 		MONSTRE_EQUIPEMENT_PROBA_NIVEAU.clear()
 		MONSTRE_EQUIPEMENT_PROBA_NIVEAU.update(bareme)
+	if isinstance(v.get("MONSTRE_DEBUFF_PROBA_NIVEAU"), dict):
+		bareme_debuff = {}
+		for niv, proba in v["MONSTRE_DEBUFF_PROBA_NIVEAU"].items():
+			try:
+				bareme_debuff[str(int(niv))] = max(0.0, min(1.0, float(proba)))
+			except (TypeError, ValueError):
+				continue
+		MONSTRE_DEBUFF_PROBA_NIVEAU.clear()
+		MONSTRE_DEBUFF_PROBA_NIVEAU.update(bareme_debuff)
+	ANTI_SOIN_PCT_MAX = max(0, min(100, int(v.get("ANTI_SOIN_PCT_MAX", ANTI_SOIN_PCT_MAX))))
 	if isinstance(v.get("MONSTRE_EQUIPEMENT_RARETE_NIVEAU"), dict):
 		seuils = {}
 		for rarete, niv in v["MONSTRE_EQUIPEMENT_RARETE_NIVEAU"].items():

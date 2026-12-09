@@ -72,6 +72,8 @@ function _sortEffetsLabel(e, prefixeDegats) {
 	if (e.echange) parts.push('🔄 échange de place');
 	if (e.vol) parts.push('🪽 vol (eau, falaises)');
 	if (e.abattre) parts.push('🪢 abat les volants');
+	if (e.marque) parts.push('🎯 marque (la cible ne peut plus se cacher)');
+	if (e.anti_soin) parts.push(`🩸 anti-soin −${e.anti_soin} % des soins reçus`);
 	// États mentaux posés sur un monstre (combat._etat_mental) ; `sans_esprit` y échappe.
 	if (e.sommeil) parts.push('💤 sommeil (coups critiques, rompu au premier dégât)');
 	if (e.charme) parts.push('💫 charme (rompu au premier dégât)');

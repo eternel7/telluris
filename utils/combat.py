@@ -44,6 +44,7 @@ from utils import jetons
 from utils import equipement_monstre
 from utils import variantes_monstre
 from utils import elites
+from utils import debuffs_monstre
 from utils import parties_corps
 from utils import journal
 from utils import pieges as pieges_util
@@ -322,6 +323,23 @@ def _equipment_bonus_de(acteur: dict) -> EquipmentBonus:
 		return EquipmentBonus()
 
 
+def est_marque(acteur: dict) -> bool:
+	"""MARQUE (Auteur, 09/12) : une entrée vivante `marque` — l'acteur ne peut plus se cacher."""
+	return any(e.get("marque") for e in (acteur or {}).get("effets_actifs") or [])
+
+
+def _soin_recu(acteur: dict, montant: int) -> int:
+	"""PV réellement rendus à `acteur` sur un soin de `montant` : l'ANTI-SOIN le plus fort de
+	ses entrées vivantes (sans cumul, plafond `ANTI_SOIN_PCT_MAX`) en retire sa part.
+	Chokepoint de TOUT soin en combat (capacité, partage, drain, potion, régénération)."""
+	if montant <= 0:
+		return montant
+	pct = max((_eff_int(e.get("anti_soin")) for e in (acteur or {}).get("effets_actifs") or []),
+			  default=0)
+	pct = min(pct, max(0, int(character_stats.ANTI_SOIN_PCT_MAX)))
+	return montant - montant * pct // 100
+
+
 def _empiler_effet_combat(acteur: dict, source: dict, effets: dict, tour: int) -> dict | None:
 	"""Empile la part à durée de `effets` sur les effets vivants du snapshot (mute en
 	place). Renvoie l'entrée créée, None si rien à empiler.
@@ -365,6 +383,12 @@ def _empiler_effet_combat(acteur: dict, source: dict, effets: dict, tour: int) -
 		# PROVOCATION : le provocateur (`provocateur_id`) est timbré par l'appelant qui
 		# connaît le lanceur (`_resoudre_coup_capacite`) ; lue par `_cible_joueur`.
 		entry["provocation"] = 1
+	if _eff_int(eff.get("marque")):
+		# MARQUE : plus de dissimulation tant que l'entrée vit (`est_marque`).
+		entry["marque"] = 1
+	if _eff_int(eff.get("anti_soin")):
+		# ANTI-SOIN : part des soins reçus perdue tant que l'entrée vit (`_soin_recu`).
+		entry["anti_soin"] = min(100, _eff_int(eff.get("anti_soin")))
 	if _eff_int(eff.get("abattre")):
 		# ABATTRE : la cible ne vole plus tant que l'entrée vit (`vol.abattu`, lu par
 		# `_can_fly`) ; la chute éventuelle est jouée par `_resoudre_coup_capacite`.
@@ -515,6 +539,8 @@ def _appliquer_effet_sur_cible(combat_doc: dict, cible: dict, source: dict,
 	entry = _empiler_effet_combat(cible, source, effets, tour)
 	if not entry:
 		return None
+	if entry.get("marque") and cible.get("furtif"):
+		_briser_furtivite(combat_doc, cible)   # MARQUE : un furtif marqué est révélé
 	if _rompu_au_degat(entry):
 		# SOMMEIL / CHARME : rompus au premier dégât. PV de référence = ceux de la POSE (après
 		# les dégâts du même coup) ; `_blesse_depuis_pose` compare, `_rompre_fascination` les
@@ -601,7 +627,8 @@ def _appliquer_soutien(combat_doc: dict, lanceur: dict, cible: dict, source: dic
 	depuis son ancre. L'appelant reste responsable d'écarter un allié à terre.
 	"""
 	avant_pv, avant_pm = cible.get("currentPV", 0), cible.get("currentPM", 0)
-	cible["currentPV"] = min(cible.get("pv_max", avant_pv), avant_pv + int(effets.get("pv", 0) or 0))
+	cible["currentPV"] = min(cible.get("pv_max", avant_pv),
+							 avant_pv + _soin_recu(cible, int(effets.get("pv", 0) or 0)))
 	cible["currentPM"] = min(cible.get("pm_max", avant_pm), avant_pm + int(effets.get("pm", 0) or 0))
 	pv_rendu = cible["currentPV"] - avant_pv
 	pm_rendu = cible["currentPM"] - avant_pm
@@ -857,7 +884,8 @@ def _partager_soin(combat_doc: dict, lanceur: dict, source: dict, effets: dict,
 	somme = sum(int(r.get("pv_rendu", 0) or 0) for r in resultats or []
 				if r and r.get("cible_id") != lanceur_id)
 	avant = int(lanceur.get("currentPV", 0) or 0)
-	lanceur["currentPV"] = min(int(lanceur.get("pv_max", avant) or avant), avant + somme * pct // 100)
+	lanceur["currentPV"] = min(int(lanceur.get("pv_max", avant) or avant),
+							   avant + _soin_recu(lanceur, somme * pct // 100))
 	recu = lanceur["currentPV"] - avant
 	if recu > 0:
 		combat_doc.setdefault("log", []).append(_avec_etat({
@@ -1154,7 +1182,7 @@ def _resoudre_capacite_offensive(combat_doc: dict, joueur: dict, cibles: list,
 	if total_pv or total_pm:
 		avant_pv, avant_pm = joueur["currentPV"], _eff_int(joueur.get("currentPM"))
 		# Clampés aux max du lanceur : un drain ne fait pas déborder une jauge.
-		joueur["currentPV"] = min(joueur.get("pv_max", avant_pv), avant_pv + total_pv)
+		joueur["currentPV"] = min(joueur.get("pv_max", avant_pv), avant_pv + _soin_recu(joueur, total_pv))
 		joueur["currentPM"] = min(joueur.get("pm_max", avant_pm), avant_pm + total_pm)
 		gains = " / ".join(s for s in (
 			f"+{joueur['currentPV'] - avant_pv} PV" if joueur["currentPV"] != avant_pv else "",
@@ -1208,7 +1236,7 @@ def _tick_effets_combat(combat_doc: dict, acteur: dict) -> None:
 		# Régén NETTE signée : négative = POISON. Aucun jet, aucune armure, ni lien de vie ni
 		# test de concentration — un poison n'est pas un coup (même parti pris que `cout_pv`).
 		# Planchers 0 : en combat, le poison peut mettre à terre ou tuer.
-		acteur["currentPV"] = max(0, min(acteur.get("pv_max", avant_pv), avant_pv + pv))
+		acteur["currentPV"] = max(0, min(acteur.get("pv_max", avant_pv), avant_pv + _soin_recu(acteur, pv)))
 		acteur["currentPM"] = max(0, min(acteur.get("pm_max", avant_pm), avant_pm + pm))
 		d_pv = acteur["currentPV"] - avant_pv
 		d_pm = acteur["currentPM"] - avant_pm
@@ -4773,6 +4801,10 @@ def build_monster_snapshot(espece: dict, profil: dict | None, idx: int, equiper:
 	actives = [c["id"] for c in competences_innees if c.get("mode") == "active"]
 	if actives:
 		snap["competences_monstre"] = actives
+	# DEBUFFS du rôle (utils/debuffs_monstre) : un humanoïde à profil, au TIRAGE (comme son
+	# équipement : `equiper=False` = snapshot de référence déterministe, sans debuff).
+	if is_humanoide and equiper:
+		debuffs_monstre.poser(snap, debuffs_monstre.tirer(profil))
 	# Type d'IA (tags `ia_*`, utils/ia_monstre), FIGÉ au snapshot pour ce profil.
 	ia = ia_monstre.ia_du_snapshot(espece.get("tags"), profil_id)
 	if ia:
@@ -6692,7 +6724,7 @@ def _lancer_capacite_monstre(combat_doc: dict, monstre: dict, option: dict,
 			if not _debout(b):
 				continue
 			if _eff_int(effets.get("pv")):
-				b["currentPV"] = min(b.get("pv_max", 0), b["currentPV"] + _eff_int(effets["pv"]))
+				b["currentPV"] = min(b.get("pv_max", 0), b["currentPV"] + _soin_recu(b, _eff_int(effets["pv"])))
 			if _eff_int(effets.get("pm")):
 				b["currentPM"] = min(b.get("pm_max", 0), _eff_int(b.get("currentPM")) + _eff_int(effets["pm"]))
 			_appliquer_effet_sur_cible(combat_doc, b, source, effets, combat_doc["tour"], hostile=False)
@@ -7552,6 +7584,12 @@ def _activer_furtivite(combat_doc: dict, joueur: dict, bonus: int) -> None:
 	monstre compte cette ombre (méfiance cumulative) et perd la trace du joueur — sauf
 	celui qui l'a SOUS LES YEUX (ligne de vue, joueur pas dans son dos : `perdre_la_trace`),
 	qui reste alerté et est nommé au journal."""
+	if est_marque(joueur):
+		combat_doc["log"].append({
+			"tour": combat_doc["tour"], "acteur": joueur["nom"], "kind": "sys",
+			"texte": f"🎯 {joueur['nom']} est marqué : impossible de se fondre dans l'ombre.",
+		})
+		return
 	etait_furtif = bool(joueur.get("furtif"))
 	joueur["furtif"] = True
 	joueur["furtivite_bonus"] = max(int(joueur.get("furtivite_bonus", 0) or 0), int(bonus))
@@ -7583,7 +7621,7 @@ def _furtivite_apres_offensive(combat_doc: dict, joueur: dict, cible: dict | Non
 	déjà alertée : aucun jet — l'embuscade tient toujours pour les autres)."""
 	if not joueur.get("furtif"):
 		return
-	if not distant:
+	if not distant or est_marque(joueur):
 		_briser_furtivite(combat_doc, joueur)
 		return
 	if not cible or not cible.get("vivant") or cible.get("detecte"):
@@ -8798,7 +8836,7 @@ def _lancer_capacite(combat_doc: dict, joueur: dict, sdoc: dict, effets: dict,
 		# Capacité sur soi : toujours lançable ; débit PM puis part instantanée clampée.
 		joueur["currentPM"] -= cout_pm
 		avant_pv, avant_pm = joueur["currentPV"], joueur["currentPM"]
-		joueur["currentPV"] = min(joueur["pv_max"], avant_pv + int(effets.get("pv", 0) or 0))
+		joueur["currentPV"] = min(joueur["pv_max"], avant_pv + _soin_recu(joueur, int(effets.get("pv", 0) or 0)))
 		joueur["currentPM"] = min(joueur["pm_max"], avant_pm + int(effets.get("pm", 0) or 0))
 		pv_rendu = joueur["currentPV"] - avant_pv
 		pm_rendu = joueur["currentPM"] - avant_pm
@@ -9268,7 +9306,7 @@ def _resoudre_action_joueur(
 		# soin de la même potion peut alors se loger (miroir d'appliquer_instantane).
 		effet_pose = _empiler_effet_combat(joueur, item, eff, combat_doc["tour"])
 		avant_pv, avant_pm = joueur["currentPV"], joueur["currentPM"]
-		joueur["currentPV"] = min(joueur["pv_max"], avant_pv + eff["pv"])
+		joueur["currentPV"] = min(joueur["pv_max"], avant_pv + _soin_recu(joueur, eff["pv"]))
 		joueur["currentPM"] = min(joueur["pm_max"], avant_pm + eff["pm"])
 		# L'item quitte le sac → la charge portée baisse (miroir inverse du ramassage).
 		_poids_consomme = float(item.get("poids", 0) or 0)
