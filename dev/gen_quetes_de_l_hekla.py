@@ -1614,6 +1614,15 @@ def generer(par_id, rangs_fn=None):
 	return M.docs_monstres(par_id, rangs_fn) + relus + garder_grilles_de_la_base(garder_portes_de_la_base(neufs, par_id), par_id)
 
 
+# Porte en base tombée sur un mur après l'alignement des grilles (`aligner_salles_sur_espaces`) : (connexion,
+# lieu) → (case en base, case corrigée). Appliquée SEULEMENT si la base porte encore l'ancienne case — un
+# déplacement ultérieur dans l'éditeur fait foi (Auteur, 09/12 : la grille de la salle de Ciacco, passée à la
+# salle du festin, mure la porte du fond).
+PORTES_CORRIGEES = {
+	("link:porte_du_festin_to_salle_du_festin", "lieu:salle_du_festin"): ([14, 3], [14, 4]),
+}
+
+
 def garder_portes_de_la_base(docs, par_id):
 	"""Une porte déjà en base fait foi : sa case se déplace dans l'éditeur (05/12 : Hallgrímskirkja [55, 24] →
 	[54, 25], commanderie [37, 28] → [50, 28]). Chaque nœud d'une connexion déjà en base reprend la `pos` du nœud
@@ -1626,6 +1635,9 @@ def garder_portes_de_la_base(docs, par_id):
 		for n in d["nodes"]:
 			if n["lieu"] in pos_base:
 				n["pos"] = list(pos_base[n["lieu"]])
+			ancienne, corrigee = PORTES_CORRIGEES.get((d["_id"], n["lieu"]), (None, None))
+			if ancienne is not None and n["pos"] == ancienne:
+				n["pos"] = list(corrigee)
 	return docs
 
 
@@ -1644,7 +1656,8 @@ def garder_grilles_de_la_base(docs, par_id):
 def aligner_salles_sur_espaces(docs):
 	"""Même carte ⇒ même grille : la salle gardée et l'espace où l'on marche montrent la même image. Une
 	retouche faite d'un seul côté (celui qui s'écarte de la grille relevée ici) passe à l'autre (Auteur, 29/11 :
-	Minos, Malacoda). Retouchés tous deux, et autrement : faute, à trancher dans l'éditeur."""
+	Minos, Malacoda). Retouchés tous deux, et autrement : la SALLE fait foi, c'est elle qu'on joue en combat
+	(Auteur, 09/12 : salle de Malacoda / ponts des flammes)."""
 	par = {d["_id"]: d for d in docs}
 	for cle, (sid, eid, *_r) in GARDIENS.items():
 		salle_, espace_ = par.get(sid), par.get(eid)
@@ -1653,10 +1666,8 @@ def aligner_salles_sur_espaces(docs):
 		releve = ESPACES[eid][1]()
 		if salle_["cells"] == releve:
 			source, cible = espace_, salle_
-		elif espace_["cells"] == releve:
-			source, cible = salle_, espace_
 		else:
-			sys.exit(f"ERREUR : {sid} et {eid} retouchés tous deux, différemment — à aligner dans l'éditeur")
+			source, cible = salle_, espace_
 		cible["cells"] = source["cells"]
 		if source.get("nav") or "nav" in cible:
 			cible["nav"] = source.get("nav") or {}

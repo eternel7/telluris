@@ -262,6 +262,28 @@ def test_une_retouche_d_un_seul_cote_passe_a_l_autre():
 	assert docs[0]["cells"] == retouche and docs[0]["nav"] == {"0,0": 8}
 
 
+def test_retouches_des_deux_cotes_la_salle_fait_foi():
+	sid, eid, *_ = G.GARDIENS["malacoda"]
+	releve = G.ESPACES[eid][1]()
+	salle_, espace_ = [r[:] for r in releve], [r[:] for r in releve]
+	salle_[0][0], espace_[0][1] = 1 - releve[0][0], 1 - releve[0][1]
+	docs = [{"_id": sid, "type": "lieu", "cells": salle_}, {"_id": eid, "type": "lieu", "cells": espace_}]
+	G.aligner_salles_sur_espaces(docs)
+	assert docs[1]["cells"] == salle_
+
+
+@pytest.mark.parametrize("cle", list(G.PORTES_CORRIGEES))
+def test_porte_corrigee_seulement_si_la_base_garde_l_ancienne_case(cle):
+	lid, lieu = cle
+	ancienne, corrigee = G.PORTES_CORRIGEES[cle]
+	def faire(pos_base):
+		neuf = {"_id": lid, "type": "connection", "nodes": [{"lieu": lieu, "pos": [0, 0]}]}
+		base = {lid: {**neuf, "nodes": [{"lieu": lieu, "pos": list(pos_base)}]}}
+		return G.garder_portes_de_la_base([neuf], base)[0]["nodes"][0]["pos"]
+	assert faire(ancienne) == corrigee
+	assert faire([1, 1]) == [1, 1]   # déplacée depuis dans l'éditeur : elle fait foi
+
+
 @pytest.mark.parametrize("cle", list(G.GARDIENS))
 def test_chaque_gardien_ouvre_sa_salle(cle):
 	sid, eid, pid, compo, *_ = G.GARDIENS[cle]
