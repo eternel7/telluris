@@ -451,3 +451,13 @@ def test_aucune_scene_coupee():
 	porte scellée sous Mu). Lu sur le dump + la sortie du générateur, fautes du lot seules."""
 	monde = list({**BASE, **dict(DOCS)}.values())
 	assert lint_dialogues.fautes_scenes_coupees(monde, ids=set(dict(DOCS))) == []
+
+
+def test_un_lieu_deja_en_base_garde_ses_pnj_et_ses_images():
+	neuf = {"_id": G.HALLGRIM, "type": "lieu", "image": "provisoire.png", "nom": "Ici"}
+	base = {G.HALLGRIM: {**neuf, "image": "livree.jpg", "images": ["livree.jpg"], "pnj": [{"character": "pnj:x"}]}}
+	doc = G.garder_lieux_de_la_base([neuf], base)[0]
+	assert {k: doc.get(k) for k in G.CHAMPS_LIEU_DE_LA_BASE} == {k: base[G.HALLGRIM][k] for k in G.CHAMPS_LIEU_DE_LA_BASE}
+	assert doc["nom"] == "Ici"
+	nouveau = {"_id": "lieu:nouveau_test", "type": "lieu", "image": "a.png"}
+	assert G.garder_lieux_de_la_base([dict(nouveau)], base)[0] == nouveau

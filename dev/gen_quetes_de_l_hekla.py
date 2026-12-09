@@ -37,6 +37,7 @@
 #
 # Usage : python dev/gen_quetes_de_l_hekla.py [jsons/telluris-dump-….json]
 
+import copy
 import importlib.util
 import json
 import os
@@ -745,7 +746,7 @@ def gizurr():
 			"vous est ouvert. Aucune équipe n'ira vous chercher de l'autre côté. »",
 			choix("ok", "Revenir.", "accueil")),
 		"passage": noeud(
-			"« Le seuil est derrière la porte de fer de la cour. L'architecte de Lutecia y attend, avec ses "
+			"« Le seuil est derrière la porte de fer de la cour. L'architecte de Lutècia y attend, avec ses "
 			"instruments. » Il hausse à peine les épaules. « Elle étudie. Moi, je compte ceux qui reviennent. »",
 			choix("ok", "Revenir.", "accueil")),
 		"descente_apres": noeud(
@@ -1611,7 +1612,7 @@ def generer(par_id, rangs_fn=None):
 	for d in neufs:
 		if d.get("type") == "pnj":
 			ajouter_repliques_caracteristiques(d)
-	return M.docs_monstres(par_id, rangs_fn) + relus + garder_grilles_de_la_base(garder_portes_de_la_base(neufs, par_id), par_id)
+	return M.docs_monstres(par_id, rangs_fn) + relus + garder_grilles_de_la_base(garder_portes_de_la_base(garder_lieux_de_la_base(neufs, par_id), par_id), par_id)
 
 
 # Porte en base tombée sur un mur après l'alignement des grilles (`aligner_salles_sur_espaces`) : (connexion,
@@ -1638,6 +1639,22 @@ def garder_portes_de_la_base(docs, par_id):
 			ancienne, corrigee = PORTES_CORRIGEES.get((d["_id"], n["lieu"]), (None, None))
 			if ancienne is not None and n["pos"] == ancienne:
 				n["pos"] = list(corrigee)
+	return docs
+
+
+# Champs d'un lieu déjà en base qui y font foi : posés ensuite par l'Auteur ou d'autres générateurs (PNJ postés,
+# images livrées). Sans cela, rejouer le générateur les effacerait (Auteur, 09/12 : Hallgrímskirkja, commanderie).
+CHAMPS_LIEU_DE_LA_BASE = ("pnj", "image", "images")
+
+
+def garder_lieux_de_la_base(docs, par_id):
+	"""Un lieu déjà en base garde ses `CHAMPS_LIEU_DE_LA_BASE` : présents en base, ils remplacent ceux d'ici."""
+	for d in docs:
+		base = par_id.get(d["_id"])
+		if d.get("type") == "lieu" and base:
+			for cle in CHAMPS_LIEU_DE_LA_BASE:
+				if cle in base:
+					d[cle] = copy.deepcopy(base[cle])
 	return docs
 
 
