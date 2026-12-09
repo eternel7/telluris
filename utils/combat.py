@@ -43,6 +43,7 @@ from utils import animations as animations_util
 from utils import jetons
 from utils import equipement_monstre
 from utils import variantes_monstre
+from utils import elites
 from utils import parties_corps
 from utils import journal
 from utils import pieges as pieges_util
@@ -992,8 +993,9 @@ def _resoudre_coup_capacite(combat_doc: dict, joueur: dict, monstre: dict, sourc
 	else:
 		skill = skill_capacite(joueur, source, effets, mode_jet, canal)
 		seuil = _hit_threshold(skill, _defense_physique(monstre))
-	jet = _resoudre_jet(joueur, monstre, seuil, furtif=_attaque_furtive(joueur, monstre))
-	_marquer_agression(monstre, joueur)
+	furtif_coup = _attaque_furtive(joueur, monstre)
+	jet = _resoudre_jet(joueur, monstre, seuil, furtif=furtif_coup)
+	_marquer_agression(monstre, joueur, combat_doc, furtif_coup, source)
 	ctx = {"acteur": joueur["nom"], "cible": monstre["nom"], "roll": jet["roll"],
 		   "seuil": seuil, "ou": "", "dmg": 0,
 		   "pv": monstre["currentPV"], "pv_max": monstre["pv_max"], **noms}
@@ -1483,7 +1485,10 @@ def _axe_acteur(acteur: dict) -> tuple:
 
 def _dans_le_dos(a: dict, b: dict) -> bool:
 	"""`b` est-il TOUT ENTIER derrière la rangée arrière de `a` ? Projection des emprises
-	sur l'axe de `a` : les côtés (projection égale) et les diagonales avant passent."""
+	sur l'axe de `a` : les côtés (projection égale) et les diagonales avant passent.
+	`a` en HÉRISSON (dos à dos, `_alerte_dos_a_dos`) n'a plus de dos."""
+	if a.get("herisson"):
+		return False
 	fx, fy = _axe_acteur(a)
 	arriere = min(x * fx + y * fy for (x, y) in jetons.cases_emprise(a))
 	return max(x * fx + y * fy for (x, y) in jetons.cases_emprise(b)) < arriere
@@ -1878,6 +1883,8 @@ def _bruler_zones(combat_doc: dict, acteur: dict) -> None:
 			continue   # zone inerte : plus personne ne la nourrit
 		if not any((x, y) in emprise for x, y in zone.get("cases") or []):
 			continue
+		if zone.get("epargne_monstres") and str(acteur.get("id", "")).startswith("monstre_"):
+			continue   # sol embrasé d'un boss (`_phase_boss`) : il ne brûle que ses ennemis
 		_bruler(combat_doc, zone, lanceur, acteur)
 
 
@@ -2730,6 +2737,16 @@ def vue_client(combat_doc: dict) -> dict:
 	# ⚠️ Posé dans TOUS les combats, pièges ou non : un bouton « Fouiller » qui n'apparaîtrait
 	# que sur une carte piégée trahirait la carte.
 	vue = dict(combat_doc)
+	# CHASSEURS FURTIFS cachés : ni jeton, ni badge d'initiative tant qu'ils n'ont pas surgi.
+	caches = {m.get("id") for m in combat_doc.get("monstres") or [] if m.get("cache")}
+	if caches:
+		vue["monstres"] = [m for m in combat_doc["monstres"] if m.get("id") not in caches]
+		ordre = combat_doc.get("ordre_initiative") or []
+		idx = int(combat_doc.get("acteur_courant_index", 0) or 0)
+		courant = ordre[idx] if 0 <= idx < len(ordre) else None
+		vue["ordre_initiative"] = [i for i in ordre if i not in caches]
+		if courant in vue["ordre_initiative"]:
+			vue["acteur_courant_index"] = vue["ordre_initiative"].index(courant)
 	# TRÉSOR : jamais `etages.tresors` (contenu fermé, monstres réservés) — sa vue publique.
 	if combat_doc.get("etages"):
 		etages = {k: v for k, v in combat_doc["etages"].items() if k != "tresors"}
@@ -3820,6 +3837,19 @@ def _profil_arme_monstre(monstre: dict) -> dict:
 	return profil
 
 
+def _est_soigneur(character: dict) -> bool:
+	"""Le personnage connaît-il un sort ou une compétence qui rend des PV (`soin` ou `pv` > 0) ?
+	Lu par l'IA « maillon faible » (`ia_monstre.priorite_maillon`)."""
+	from utils import competences as competences_util, sorts as sorts_util
+	docs = (sorts_util.sorts_connus_docs(character, get_doc)
+			+ competences_util.competences_connues_docs(character, get_doc))
+	for d in docs:
+		eff = d.get("effets") or {}
+		if str(eff.get("soin") or "").strip() or _eff_int(eff.get("pv")) > 0:
+			return True
+	return False
+
+
 def build_joueur_snapshot(character: dict, joueur_index: int = 0) -> dict:
 	# Buffs de consommables inclus : un combat démarré pendant un buff en profite
 	# intégralement (pv_max, cc, dégâts, initiative, actions, déplacement) — mais PAS
@@ -3957,6 +3987,9 @@ def build_joueur_snapshot(character: dict, joueur_index: int = 0) -> dict:
 		# dénormalisés par competences.recompute_competences_bonus (> 0 = droit d'agir).
 		# Absents (agrégat d'avant) ⇒ 0.
 		"int": base.int_,
+		# SOIGNEUR (maillon faible, Auteur, 09/12) : connaît une capacité qui rend des PV. Clé
+		# ABSENTE sinon — un vieux snapshot sans elle n'est simplement pas visé comme tel.
+		**({"soigneur": True} if _est_soigneur(character) else {}),
 		"detection_pieges": _eff_int((character.get("competences_bonus") or {}).get("detection_pieges")),
 		"desamorcage": _eff_int((character.get("competences_bonus") or {}).get("desamorcage")),
 		# AMBIDEXTRE (passive) : pas de malus de précision à la seconde arme
@@ -5186,6 +5219,8 @@ def create_combat_doc(
 	# Vol ou entrave sous COUVERT (tags de la battle map ∪ tags de zone), AVANT l'ordre
 	# d'initiative : V // 3 abaisse aussi l'initiative d'un volant entravé.
 	couvert = lieu_couvert(zone_tags, (battle_map or {}).get("tags"))
+	# Lot 3 (Auteur, 09/12) : affixes d'élite, chasseurs cachés, phases des boss.
+	preparer_monstres(monstres)
 	for acteur in joueurs + list(monstres):
 		_appliquer_couvert(acteur, couvert)
 
@@ -5808,6 +5843,7 @@ def changer_d_etage(combat_doc: dict, lieu_doc: dict, point_apparition: dict,
 	depart = len(etages["archives"])
 	for i, m in enumerate(monstres):
 		m["id"] = f"monstre_{depart + i}"
+	preparer_monstres(monstres)
 	combat_doc["monstres"] = monstres
 	combat_doc["battle_map_id"] = lieu_doc["_id"]
 	combat_doc.pop("grid_dims", None)
@@ -6283,7 +6319,9 @@ def _coup_sur(combat_doc: dict, attaquant: dict, defenseur: dict, profil: dict,
 		}, attaquant))
 		return False
 	seuil = _hit_threshold(skill, _defense_physique(defenseur))
-	jet = _resoudre_jet(attaquant, defenseur, seuil)
+	# CHASSEUR FURTIF qui surgit de l'ombre (`_tour_cache`) : son premier coup est sournois.
+	jet = _resoudre_jet(attaquant, defenseur, seuil,
+						furtif=bool(attaquant.pop("frappe_sournoise", False)))
 	roll = jet["roll"]
 	if jet["touche"]:
 		# Formule partagée avec le joueur, les sorts, les compétences et le simulateur.
@@ -6424,16 +6462,32 @@ def _cible_joueur(combat_doc: dict, monstre: dict) -> dict | None:
 		return None
 	allonge = (_eff_int(monstre.get("deplacement")) - _eff_int(monstre.get("cells_moved"))
 			   + max(1, _eff_int(_profil_arme_monstre(monstre).get("portee")) or 1))
+	ia = ia_monstre.ia_de(monstre)
+	# MAILLON FAIBLE (Auteur, 09/12) : un monstre assez malin vise l'incantation, le soigneur,
+	# le plus blessé — parmi ceux qu'il atteint ce tour.
 	return ia_monstre.choisir_cible(
-		ia_monstre.ia_de(monstre), monstre, visibles,
-		lambda j: _cheby(monstre, j), lambda j: _cheby(monstre, j) <= allonge)
+		ia, monstre, visibles,
+		lambda j: _cheby(monstre, j), lambda j: _cheby(monstre, j) <= allonge,
+		maillon_faible=ia_monstre.tacticien(ia, monstre, character_stats.MAILLON_FAIBLE_INT))
 
 
-def _marquer_agression(monstre: dict, agresseur: dict) -> None:
+def _marquer_agression(monstre: dict, agresseur: dict, combat_doc: dict | None = None,
+					   furtif: bool = False, source: dict | None = None) -> None:
 	"""Un acteur du camp du joueur ATTAQUE ce monstre (touché ou non) : il devient son
-	dernier agresseur (cible d'un berserker) et un embusqué se réveille."""
+	dernier agresseur (cible d'un berserker) et un embusqué se réveille. Frappe venue de
+	l'OMBRE (`furtif`) ⇒ son groupe se met dos à dos (`_alerte_dos_a_dos`). Capacité (`source`)
+	sur un MIMÉTIQUE ⇒ il la retient (`elites.retenir_capacite`)."""
 	if not str((monstre or {}).get("id", "")).startswith("monstre_"):
 		return
+	if monstre.pop("cache", None) and combat_doc is not None:
+		combat_doc.setdefault("log", []).append(_avec_etat({
+			"tour": combat_doc["tour"], "acteur": "Système", "kind": "sys",
+			"texte": f"{monstre.get('nom', '?')}, débusqué, sort de l'ombre !",
+		}, monstre))
+	if combat_doc is not None and furtif:
+		_alerte_dos_a_dos(combat_doc)
+	if source is not None:
+		elites.retenir_capacite(monstre, source, combat_doc)
 	monstre["dernier_agresseur"] = agresseur.get("id")
 	if ia_monstre.ia_de(monstre)["deplacement"] == "embuscade":
 		monstre["eveille"] = True
@@ -6862,6 +6916,335 @@ def _pret_a_frapper(combat_doc: dict, acteur: dict, cible: dict, grid: dict) -> 
 	return not _dans_le_dos(acteur, cible) or _pivoter_vers(combat_doc, acteur, cible, grid)
 
 
+# ── Lot 2 de l'IA (Auteur, 09/12) : attaques d'opportunité, dos à dos ─────────────
+# ATTAQUE D'OPPORTUNITÉ, dans les DEUX sens : qui quitte le contact d'un ennemi debout, qui le
+# voit et lui fait face (`_peut_frapper` aux positions d'AVANT le pas) reçoit un coup gratuit
+# de son arme de mêlée — une fois par tour de combat et par ennemi (`opportunite_tour`).
+# Hors jeu : incantation, état de tour (sommeil, charme…), arme à distance, monstre qui n'a
+# pas repéré un furtif, joueur furtif (frapper le révélerait), acteur non jouable, monstre
+# caché (chasseur furtif). Chokepoint `_opportunites_au_pas`, appelé à chaque pas de monstre
+# (`_grand_pas_vers`, `_monster_step_toward`, `_monster_step_away`) et au `deplacer` du joueur.
+
+def _hors_de_combat(acteur: dict) -> bool:
+	"""Incantation en cours ou état de TOUR posé (sans effet de bord, contrairement à
+	`_etat_mental`) : l'acteur ne saisit aucune ouverture."""
+	return bool(acteur.get("incantation")) or any(
+		_entree_etat(acteur, cle) is not None for cle in ETATS_TOUR)
+
+
+def profil_opportunite(combat_doc: dict, menacant: dict, avant: dict, cells: list) -> dict | None:
+	"""Profil du coup d'opportunité de `menacant` sur l'acteur qui quitte son contact (`avant` =
+	cet acteur à sa position d'AVANT le pas), None s'il ne peut pas le punir."""
+	if not _debout(menacant) or _hors_de_combat(menacant):
+		return None
+	if menacant.get("opportunite_tour") == combat_doc.get("tour"):
+		return None
+	if str(menacant.get("id", "")).startswith("monstre_"):
+		if menacant.get("cache") or (avant.get("furtif") and not menacant.get("detecte")):
+			return None
+		profil = _profil_arme_monstre(menacant)
+	else:
+		if (not menacant.get("jouable", True) or menacant.get("furtif")
+				or avant.get("cache")):
+			return None
+		profil = _profil_attaque(menacant, "cac")
+	if profil.get("ranged") or profil.get("mode") in ("tir", "jet"):
+		return None
+	if _cheby(menacant, avant) > 1 or not _peut_frapper(cells, menacant, avant):
+		return None
+	return profil
+
+
+def _coup_d_opportunite(combat_doc: dict, menacant: dict, cible: dict, profil: dict) -> None:
+	"""Le coup GRATUIT : mêmes jet, dégâts et journal qu'une attaque ordinaire, sans action
+	décomptée (un échec critique coûte quand même, comme toujours)."""
+	menacant["opportunite_tour"] = combat_doc.get("tour")
+	combat_doc.setdefault("log", []).append(_avec_etat({
+		"tour": combat_doc["tour"], "acteur": menacant.get("nom", "?"), "kind": "sys",
+		"texte": f"⚔ {cible.get('nom', '?')} quitte le contact de {menacant.get('nom', '?')}, "
+				 f"qui profite de l'ouverture !",
+	}, menacant))
+	if str(menacant.get("id", "")).startswith("monstre_"):
+		avant_attaques = menacant.get("attaques", 0)
+		_do_attack_on(combat_doc, menacant, cible, profil)   # décompte une action : rendue
+		menacant["attaques"] = avant_attaques
+		_refresh_actions(menacant)
+	else:
+		_result, jet = _frapper_monstre(combat_doc, menacant, cible, profil)   # ne décompte rien
+		if jet.get("fumble"):
+			_appliquer_fumble(combat_doc, menacant)
+		if not cible.get("vivant", True):
+			_check_victory(combat_doc)
+
+
+def _opportunites_au_pas(combat_doc: dict, acteur: dict, avant: dict, cells: list) -> None:
+	"""Chaque ennemi dont `acteur` vient de quitter le contact (`avant` → position courante)
+	tente son coup d'opportunité (`profil_opportunite`)."""
+	if not character_stats.ATTAQUE_OPPORTUNITE or combat_doc.get("status", "active") != "active":
+		return
+	est_monstre = str(acteur.get("id", "")).startswith("monstre_")
+	if not _debout(acteur) or (not est_monstre and not acteur.get("jouable", True)):
+		return
+	adverses = combat_doc.get("joueurs") if est_monstre else combat_doc.get("monstres")
+	for menacant in list(adverses or []):
+		if not _debout(acteur) or combat_doc.get("status", "active") != "active":
+			return
+		if not menacant.get("pos") or _cheby(menacant, acteur) <= 1:
+			continue
+		profil = profil_opportunite(combat_doc, menacant, avant, cells)
+		if profil is not None:
+			_coup_d_opportunite(combat_doc, menacant, acteur, profil)
+
+
+def _instantane_pas(acteur: dict) -> dict:
+	"""L'acteur tel qu'AVANT son pas (position et orientation figées), pour `_opportunites_au_pas`."""
+	return {**acteur, "pos": dict(acteur.get("pos") or {})}
+
+
+# DOS À DOS : une frappe venue de l'OMBRE (attaque furtive) met tout le groupe de monstres en
+# HÉRISSON pour `HERISSON_TOURS` de ses tours : plus de dos (`_dans_le_dos` faux pour lui — on
+# ne le contourne plus, on ne disparaît plus derrière lui), et, s'il ne voit personne, il se
+# resserre contre le congénère le plus proche au lieu d'errer.
+
+def _alerte_dos_a_dos(combat_doc: dict) -> None:
+	tours = max(0, int(character_stats.HERISSON_TOURS))
+	if not tours:
+		return
+	vivants = [m for m in combat_doc.get("monstres") or [] if m.get("vivant") and not m.get("cache")]
+	if not vivants:
+		return
+	nouveau = not any(m.get("herisson") for m in vivants)
+	for m in vivants:
+		m["herisson"] = tours
+	if nouveau:
+		combat_doc.setdefault("log", []).append({
+			"tour": combat_doc["tour"], "acteur": "Système", "kind": "sys",
+			"texte": "🦔 Frappés depuis l'ombre, les ennemis se resserrent dos à dos !",
+		})
+
+
+def _se_resserrer(combat_doc: dict, monstre: dict, grid: dict) -> bool:
+	"""En hérisson sans cible visible : un pas vers le congénère debout le plus proche."""
+	allies = [m for m in combat_doc.get("monstres") or []
+			  if m is not monstre and m.get("vivant") and m.get("pos") and not m.get("cache")]
+	if not monstre.get("herisson") or not allies:
+		return False
+	allie = min(allies, key=lambda m: _cheby(monstre, m))
+	if _cheby(monstre, allie) <= 1:
+		return True
+	pas = _rejoindre(combat_doc, monstre, allie, grid, 1)
+	if pas:
+		combat_doc["log"].append(_avec_etat({
+			"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "move",
+			"texte": f"{monstre['nom']} se serre contre {allie['nom']} ({pas} case(s)).",
+		}, monstre))
+	return True
+
+
+# ── Lot 3 (Auteur, 09/12) : affixes d'élite, chasseurs furtifs, boss à phases ──────
+# Décisions dans `utils/elites.py` ; ici, leur application au combat. Posés au spawn par
+# `preparer_monstres` (create_combat_doc, changer_d_etage — jamais une invocation), joués
+# APRÈS chaque action par `_reactions_elites` (resolve_action, boucle `_resolve_until_player`).
+# CHASSEUR FURTIF = espèce taguée `furtif` : il entre CACHÉ (`cache`, absent de `vue_client`),
+# approche sans bruit, surgit pour un coup sournois (×2, `frappe_sournoise`), puis se recache
+# à la fin de son tour si aucun joueur debout ne l'a sous les yeux (`sous_le_regard`, orienté).
+
+TAG_CHASSEUR_FURTIF = "furtif"
+
+
+def preparer_monstres(monstres: list, rand_fn=random.random) -> None:
+	"""Traits tirés au spawn (mute les snapshots) : chasseur caché, affixes, phase 0 d'un boss."""
+	traites = set()
+	for i, m in enumerate(monstres or []):
+		if m.get("est_invocation"):
+			continue
+		if TAG_CHASSEUR_FURTIF in (m.get("tags") or []):
+			m["cache"] = True
+		if elites.est_boss(m):
+			m.setdefault("phase", 0)
+		if i in traites:
+			continue
+		espece = get_doc(m.get("espece_id")) or {}
+		if not elites.eligible(espece, m):
+			continue
+		libres = [k for k in range(i + 1, len(monstres)) if k not in traites
+				  and monstres[k].get("espece_id") == m.get("espece_id")
+				  and not monstres[k].get("est_invocation")]
+		affixes = elites.tirer_affixes(rand_fn, jumeau_possible=bool(libres))
+		elites.appliquer_affixes(m, affixes, espece)
+		if "jumeau" in affixes:
+			k = libres[0]
+			traites.add(k)
+			jumeau = monstres[k]
+			elites.appliquer_affixes(jumeau, ["jumeau"], espece)
+			m["jumeau_de"], jumeau["jumeau_de"] = jumeau["id"], m["id"]
+			m["pv_lien"], jumeau["pv_lien"] = m["currentPV"], jumeau["currentPV"]
+
+
+def _tour_cache(combat_doc: dict, monstre: dict, grid: dict) -> None:
+	"""Tour d'un chasseur CACHÉ : sans journal tant qu'il approche (sa position ne fuit pas),
+	puis il surgit et porte un coup sournois s'il est à portée et en position."""
+	joueur = _cible_joueur(combat_doc, monstre)
+	if joueur is None:
+		return
+	profil = _profil_arme_monstre(monstre)
+	portee = max(1, int(profil.get("portee", monstre.get("portee", 1))))
+	if _cheby(monstre, joueur) > portee:
+		_deplacement_ia(combat_doc, monstre, joueur, grid, profil)
+	if (not monstre.get("vivant") or combat_doc["status"] != "active"
+			or _cheby(monstre, joueur) > portee or not _pret_a_frapper(combat_doc, monstre, joueur, grid)):
+		return
+	monstre.pop("cache", None)
+	combat_doc["log"].append(_avec_etat({
+		"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "sys",
+		"texte": f"🗡 {monstre['nom']} surgit de l'ombre et fond sur {joueur['nom']} !",
+	}, monstre))
+	monstre["frappe_sournoise"] = True
+	_do_monster_attack(combat_doc, monstre, joueur, profil)
+	monstre.pop("frappe_sournoise", None)
+
+
+def _se_recacher(combat_doc: dict, monstre: dict, grid: dict) -> None:
+	"""Fin de tour d'un chasseur furtif à découvert : il replonge dans l'ombre si aucun joueur
+	debout ne le regarde (ligne de vue, et lui pas dans le dos du joueur)."""
+	if (monstre.get("cache") or not monstre.get("vivant") or monstre.get("est_invocation")
+			or TAG_CHASSEUR_FURTIF not in (monstre.get("tags") or [])
+			or combat_doc.get("status") != "active"):
+		return
+	cells = grid.get("cells") if grid else None
+	if any(sous_le_regard(cells, j, monstre, visible=True) for j in _combattants_vivants(combat_doc)):
+		return
+	monstre["cache"] = True
+	monstre.pop("herisson", None)
+	combat_doc["log"].append(_avec_etat({
+		"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "sys",
+		"texte": f"{monstre['nom']} se fond dans l'ombre.",
+	}, monstre))
+
+
+def _ligne_elite(combat_doc: dict, acteur: dict, texte: str, kind: str = "sys") -> None:
+	combat_doc.setdefault("log", []).append(_avec_etat({
+		"tour": combat_doc.get("tour", 0), "acteur": acteur.get("nom", "?"), "kind": kind,
+		"texte": texte,
+	}, acteur))
+
+
+def _reactions_elites(combat_doc: dict, grid: dict | None = None) -> None:
+	"""Après une action : PV des jumeaux partagés, explosion des vengeurs tombés, rage sous le
+	seuil, phases franchies par un boss. Sans élite ni boss : rien (aucune grille lue)."""
+	monstres = combat_doc.get("monstres") or []
+	if not any(m.get("affixes") or "phase" in m for m in monstres):
+		return
+	par_id = {m.get("id"): m for m in monstres}
+	# 1. JUMEAUX — une fois par paire, avant tout : une mort peut être annulée par le partage.
+	for m in monstres:
+		j = par_id.get(m.get("jumeau_de"))
+		if j is None or str(m.get("id")) > str(j.get("id")):
+			continue
+		etats = (m.get("vivant"), j.get("vivant"))
+		elites.partager_pv(m, j)
+		for x in (m, j):
+			if x["currentPV"] <= 0 and x.get("vivant"):
+				x["vivant"] = False
+				_ligne_elite(combat_doc, x, f"{x['nom']} s'effondre avec son double !", "kill")
+			elif x["currentPV"] > 0 and not x.get("vivant"):
+				x["vivant"] = True
+				_ligne_elite(combat_doc, x, f"{x['nom']} se relève, porté par son double "
+											f"(PV : {x['currentPV']}/{x['pv_max']}).")
+		if etats != (m.get("vivant"), j.get("vivant")):
+			_check_victory(combat_doc)
+	for m in list(monstres):
+		if combat_doc.get("status") != "active":
+			return
+		# 2. VENGEUR tombé : il explose au contact.
+		if elites.a_affixe(m, "vengeur") and not m.get("vivant") and not m.get("vengeance_faite"):
+			m["vengeance_faite"] = True
+			dmg = elites.degats_vengeur(m)
+			_ligne_elite(combat_doc, m, f"💥 {m['nom']} explose en mourant !")
+			for victime in [j for j in combat_doc.get("joueurs") or [] if _debout(j) and j.get("pos")]:
+				if m.get("pos") and _cheby(m, victime) <= 1:
+					_blesser_allie(combat_doc, m, victime, dmg,
+								   lambda c, t: _ligne_elite(combat_doc, c, t, "hit"),
+								   f"💥 {victime['nom']} est pris dans l'explosion")
+			continue
+		if not m.get("vivant"):
+			continue
+		# 3. ENRAGÉ sous son seuil.
+		if elites.doit_enrager(m):
+			m["enrage_actif"] = True
+			b = int(character_stats.ELITE_ENRAGE_BUFF)
+			_empiler_effet_combat(m, {"id": "elite:rage", "nom": "Rage", "icon": "😡"},
+								  {"buffs": {"F": b, "Ag": b}, "duree": 999}, combat_doc.get("tour", 0))
+			_ligne_elite(combat_doc, m, f"😡 {m['nom']} entre dans une rage folle !")
+		# 4. BOSS : chaque seuil franchi déclenche sa phase, une fois.
+		if "phase" in m:
+			atteinte = elites.phase_atteinte(m)
+			while int(m.get("phase", 0)) < atteinte and m.get("vivant"):
+				m["phase"] = int(m.get("phase", 0)) + 1
+				if grid is None:
+					grid = get_combat_grid(combat_doc)
+				_phase_boss(combat_doc, m, m["phase"], grid)
+
+
+def _cases_autour_ennemis(combat_doc: dict, grid: dict) -> list:
+	"""Cases praticables au contact (et sous) chaque ennemi debout du boss : le sol qu'il embrase."""
+	dims, cells = grid["dims"], grid["cells"]
+	cases = set()
+	for j in combat_doc.get("joueurs") or []:
+		if not _debout(j) or not j.get("pos"):
+			continue
+		for (x, y) in jetons.cases_emprise(j):
+			for dx in (-1, 0, 1):
+				for dy in (-1, 0, 1):
+					nx, ny = x + dx, y + dy
+					if 0 <= nx < dims["x"] and 0 <= ny < dims["y"] and _walkable(cells, nx, ny, False):
+						cases.add((nx, ny))
+	return sorted(cases, key=lambda c: (c[1], c[0]))
+
+
+def _phase_boss(combat_doc: dict, boss: dict, n: int, grid: dict) -> str:
+	"""Phase `n` d'un boss (`elites.action_de_phase`). Rend l'action jouée."""
+	espece = get_doc(boss.get("espece_id")) or {}
+	invocations = [c for c in capacites_monstre.actives_du_monstre(boss, get_doc) if c.get("invocation")]
+	action = elites.action_de_phase(n, espece.get("phases"), bool(invocations),
+									bool(boss.get("vol_espece")))
+	tour = combat_doc.get("tour", 0)
+	_ligne_elite(combat_doc, boss, f"⚠ {boss['nom']}, blessé, change de tactique !")
+	if action == "invoquer":
+		crees = invoquer_monstre(combat_doc, boss, invocations[0], grid) if invocations else []
+		if crees:
+			_ligne_elite(combat_doc, boss, f"{boss['nom']} appelle des renforts : "
+										   f"{', '.join(c['nom'] for c in crees)}.")
+	elif action == "sol_en_feu":
+		cases = _cases_autour_ennemis(combat_doc, grid)
+		if cases:
+			niveau = max(1, int(boss.get("niveau", 1) or 1))
+			source = {"id": "phase:sol_en_feu", "nom": "Sol embrasé", "icon": "🔥", "maintien": 0}
+			combat_doc["zones_persistantes"] = [
+				z for z in _zones_persistantes(combat_doc)
+				if z.get("id") != f"phase:{boss['id']}"] + [{
+					"id": f"phase:{boss['id']}", "sort_id": source["id"],
+					"lanceur_id": str(boss.get("id")), "nom": source["nom"], "icon": "🔥",
+					"cases": [[x, y] for x, y in cases], "degats": f"{niveau}D6",
+					"jet": "magique", "canal": "sort", "animation": "", "effets": {},
+					"source": source, "epargne_monstres": True}]
+			_ligne_elite(combat_doc, boss, f"🔥 {boss['nom']} embrase le sol sous ses ennemis !")
+	elif action == "envol":
+		_empiler_effet_combat(boss, {"id": "phase:envol", "nom": "Envol", "icon": "🪽"},
+							  {"vol": 1, "esquive": elites.ENVOL_ESQUIVE, "duree": elites.ENVOL_TOURS}, tour)
+		_ligne_elite(combat_doc, boss, f"🪽 {boss['nom']} prend son envol, hors d'atteinte !")
+	else:
+		soin = max(1, round(int(boss.get("pv_max", 1)) * elites.PROTECTION_SOIN_PCT))
+		boss["currentPV"] = min(int(boss.get("pv_max", 1)), int(boss.get("currentPV", 0)) + soin)
+		if boss.get("jumeau_de"):
+			boss["pv_lien"] = boss["currentPV"]
+		_empiler_effet_combat(boss, {"id": "phase:protection", "nom": "Carapace", "icon": "🛡"},
+							  {"buffs": {"R": elites.PROTECTION_BUFF_R}, "duree": elites.PROTECTION_TOURS}, tour)
+		_ligne_elite(combat_doc, boss, f"🛡 {boss['nom']} se replie sur lui-même et panse ses plaies "
+									   f"(+{soin} PV).")
+	return action
+
+
 def _grand_pas_vers(combat_doc: dict, acteur: dict, cible: dict, grid: dict, blocked: set) -> bool:
 	"""Un pas d'un GRAND jeton vers `cible` : A* sur les états (ancre, cap) jusqu'à ce que son
 	emprise soit à portée, en vue et la cible devant ou sur le côté (`_peut_frapper`), puis le
@@ -6878,10 +7261,12 @@ def _grand_pas_vers(combat_doc: dict, acteur: dict, cible: dict, grid: dict, blo
 	if not chemin or len(chemin) < 2 or not _pas_budget_ok(acteur):
 		return False
 	x, y, cap = chemin[1]
+	avant = _instantane_pas(acteur)
 	acteur["pos"] = {"x": x, "y": y}
 	acteur["cap"] = cap
 	acteur["cells_moved"] += 1
 	_refresh_actions(acteur)
+	_opportunites_au_pas(combat_doc, acteur, avant, grid["cells"])
 	_bruler_zones(combat_doc, acteur)
 	_pieges_au_pas(combat_doc, acteur)
 	return True
@@ -6919,10 +7304,12 @@ def _monster_step_toward(combat_doc: dict, monstre: dict, joueur: dict, grid: di
 		return False
 	# Le cap suit la marche, pour TOUT monstre : le dessin d'un jeton à forme s'oriente, et
 	# le DOS bouge avec lui (`_dans_le_dos`).
+	avant = _instantane_pas(monstre)
 	monstre["cap"] = jetons.cap_vers(monstre, {"pos": {"x": nxt[0], "y": nxt[1]}})
 	monstre["pos"] = {"x": nxt[0], "y": nxt[1]}
 	monstre["cells_moved"] += 1
 	_refresh_actions(monstre)
+	_opportunites_au_pas(combat_doc, monstre, avant, grid["cells"])
 	_bruler_zones(combat_doc, monstre)
 	_pieges_au_pas(combat_doc, monstre)
 	return True
@@ -6953,10 +7340,12 @@ def _monster_step_away(combat_doc: dict, monstre: dict, cible: dict, grid: dict,
 		if not chemin or len(chemin) < 2 or not _pas_budget_ok(monstre):
 			return False
 		x, y, cap = chemin[1]
+		avant = _instantane_pas(monstre)
 		monstre["pos"] = {"x": x, "y": y}
 		monstre["cap"] = cap
 		monstre["cells_moved"] += 1
 		_refresh_actions(monstre)
+		_opportunites_au_pas(combat_doc, monstre, avant, grid["cells"])
 		_bruler_zones(combat_doc, monstre)
 		_pieges_au_pas(combat_doc, monstre)
 		return True
@@ -6982,10 +7371,12 @@ def _monster_step_away(combat_doc: dict, monstre: dict, cible: dict, grid: dict,
 		return False
 	# Il RECULE : il garde la menace devant lui (sinon il lui tournerait le dos, et devrait
 	# pivoter avant chaque tir — cf. `_dans_le_dos`).
+	avant = _instantane_pas(monstre)
 	monstre["pos"] = {"x": best[0], "y": best[1]}
 	monstre["cap"] = jetons.cap_vers(monstre, cible)
 	monstre["cells_moved"] += 1
 	_refresh_actions(monstre)
+	_opportunites_au_pas(combat_doc, monstre, avant, grid["cells"])
 	_bruler_zones(combat_doc, monstre)
 	_pieges_au_pas(combat_doc, monstre)
 	return True
@@ -7061,7 +7452,8 @@ def _detection_threshold(monstre: dict, joueur: dict) -> int:
 	difficulte = (int(joueur.get("ag", 0) or 0)
 				  + int(joueur.get("furtivite_bonus", 0) or 0)
 				  + cases * max(0, character_stats.DETECTION_DISTANCE_FACTEUR))
-	return max(5, min(95, 50 + skill + mefiance_de(monstre) - difficulte))
+	return max(5, min(95, 50 + skill + mefiance_de(monstre) + elites.bonus_detection(monstre)
+					  - difficulte))
 
 
 def mefiance_de(monstre: dict) -> int:
@@ -7566,6 +7958,12 @@ def _run_monster_turn(combat_doc: dict, monstre: dict, grid: dict) -> None:
 	apparition compris), gelée tant qu'un sort maintenu la tient — miroir de
 	`_run_invocation_turn`."""
 	_jouer_tour_monstre(combat_doc, monstre, grid)
+	_se_recacher(combat_doc, monstre, grid)
+	# DOS À DOS : un tour de hérisson de moins, à la fin de SON tour.
+	if monstre.get("herisson"):
+		monstre["herisson"] = int(monstre["herisson"]) - 1
+		if monstre["herisson"] <= 0:
+			monstre.pop("herisson", None)
 	if monstre.get("est_invocation") and monstre.get("vivant") and not monstre.get("sort_maintenu"):
 		monstre["invocation_restants"] = int(monstre.get("invocation_restants", 1)) - 1
 		if monstre["invocation_restants"] <= 0:
@@ -7617,6 +8015,11 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 	if etat == "deroute" and _tour_en_deroute(combat_doc, monstre, entree_etat, grid):
 		_avancer_tour(combat_doc)
 		return
+	# CHASSEUR FURTIF encore caché : il approche sans bruit et surgit pour frapper.
+	if monstre.get("cache"):
+		_tour_cache(combat_doc, monstre, grid)
+		_avancer_tour(combat_doc)
+		return
 	# PIÈGES du joueur à portée : il les flaire (ou non) avant de choisir ses pas.
 	_flairer_pieges(combat_doc, monstre)
 	profil = _profil_arme_monstre(monstre)
@@ -7630,7 +8033,8 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 		furtifs = [j for j in _joueurs_vivants(combat_doc) if j.get("furtif")]
 		cible_furtive = min(furtifs, key=lambda j: _cheby(monstre, j)) if furtifs else None
 		if cible_furtive is None or not _tenter_detection(combat_doc, monstre, cible_furtive):
-			_chasse_ou_erre(combat_doc, monstre, grid)
+			if not _se_resserrer(combat_doc, monstre, grid):
+				_chasse_ou_erre(combat_doc, monstre, grid)
 			_avancer_tour(combat_doc)
 			return
 		joueur = cible_furtive
@@ -7871,7 +8275,7 @@ def _frapper_monstre(combat_doc: dict, attaquant: dict, monstre: dict, profil: d
 	l'UN des jets est un échec critique — l'appelant n'applique qu'une pénalité.
 	"""
 	furtif = _attaque_furtive(attaquant, monstre)
-	_marquer_agression(monstre, attaquant)
+	_marquer_agression(monstre, attaquant, combat_doc, furtif)
 	coups = coups_du_profil(attaquant, profil)
 	if len(coups) > 1 and attaquant.get("pos") and monstre.get("pos"):
 		dist = _cheby(attaquant, monstre)
@@ -8100,6 +8504,8 @@ def _resolve_until_player(combat_doc: dict, grid: dict, start_at_current: bool =
 		_avancer_tour(combat_doc)
 
 	for _ in range(max_iter):
+		# Lot 3 : jumeaux, vengeurs, rages, phases des boss — après chaque tour joué.
+		_reactions_elites(combat_doc, grid)
 		if combat_doc["status"] != "active":
 			break
 		# Invocations dissipées ou abattues : elles quittent le combat ICI, seul endroit qui
@@ -8306,7 +8712,7 @@ def _lancer_capacite(combat_doc: dict, joueur: dict, sdoc: dict, effets: dict,
 		if not effets_agissent_sur_cible(effets):
 			return {"error": profil["sans_effet"]}, None
 		monstre = _get_monstre(combat_doc, cible_id) if cible_id else None
-		if not monstre or not monstre["vivant"]:
+		if not monstre or not monstre["vivant"] or monstre.get("cache"):
 			return {"error": "Cible invalide."}, None
 		# Portée EFFECTIVE : une compétence de contact emprunte l'ALLONGE de l'arme en
 		# main, comme elle en emprunte les dés (chokepoint `_portee_capacite`).
@@ -8535,6 +8941,7 @@ def resolve_action(
 	result = _resoudre_action_joueur(combat_doc, action_type, cible_id, dx, dy, sens, mode,
 									 item, sort, competence, attributions, piege)
 	if not (result or {}).get("error"):
+		_reactions_elites(combat_doc)
 		_recalculer_auras(combat_doc)
 	return result
 
@@ -8618,6 +9025,7 @@ def _resoudre_action_joueur(
 		# ⚠️ Dicts NEUFS des deux côtés : le journal copie l'état par acteur, une référence
 		# partagée ferait dériver une ligne déjà écrite.
 		ancienne = {"x": joueur["pos"]["x"], "y": joueur["pos"]["y"]}
+		avant_pas = _instantane_pas(joueur)
 		joueur["pos"] = {"x": nx, "y": ny}
 		if echange is not None:
 			echange["pos"] = ancienne
@@ -8634,6 +9042,8 @@ def _resoudre_action_joueur(
 		# suivrait l'état final tout de suite pendant que celui du joueur attend la révélation
 		# du journal — les deux corps ne glisseraient pas ensemble. (`None` est ignoré.)
 		}, joueur, echange))
+		# ATTAQUES D'OPPORTUNITÉ : quitter le contact d'un ennemi qui vous fait face.
+		_opportunites_au_pas(combat_doc, joueur, avant_pas, cells)
 		# ZONES PERSISTANTES : chaque pas dans le feu brûle — l'échangé aussi, il a bougé.
 		_bruler_zones(combat_doc, joueur)
 		if echange is not None:
@@ -8679,10 +9089,10 @@ def _resoudre_action_joueur(
 
 		if cible_id:
 			monstre = _get_monstre(combat_doc, cible_id)
-			if not monstre or not monstre["vivant"]:
+			if not monstre or not monstre["vivant"] or monstre.get("cache"):
 				return {"error": "Cible invalide."}
 		else:
-			candidats = [m for m in alive if _cheby(joueur, m) <= atk_portee
+			candidats = [m for m in alive if not m.get("cache") and _cheby(joueur, m) <= atk_portee
 						 and _peut_frapper(grid["cells"], joueur, m)]
 			if not candidats:
 				return {"error": "Aucune cible à portée. Rapprochez-vous."}

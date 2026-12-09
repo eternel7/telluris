@@ -205,6 +205,27 @@ DETECTION_DISTANCE_FACTEUR: int = 5
 # MÉFIANCE CUMULATIVE (Auteur, 09/12) : chaque NOUVELLE entrée dans l'ombre au cours d'un même
 # combat ajoute ce nombre de points au seuil de détection des monstres (la 1re est gratuite).
 DETECTION_MEFIANCE_RETOUR: int = 10
+# LOT 2 de l'IA (Auteur, 09/12). ATTAQUE D'OPPORTUNITÉ : quitter le contact d'un ennemi qui vous
+# voit et vous fait face lui offre un coup gratuit, une fois par tour de combat (1 = actif).
+ATTAQUE_OPPORTUNITE: int = 1
+# DOS À DOS : après une frappe venue de l'ombre, le groupe de monstres se met en hérisson pendant
+# ce nombre de ses tours — plus de dos, et il se resserre s'il ne voit personne.
+HERISSON_TOURS: int = 2
+# MAILLON FAIBLE : un monstre d'Int au moins égale (IA de cible par défaut) vise d'abord, parmi
+# ceux qu'il atteint ce tour, le lanceur en incantation, puis le soigneur, puis le plus blessé.
+MAILLON_FAIBLE_INT: int = 40
+# LOT 3 (Auteur, 09/12). AFFIXES D'ÉLITE : un spécimen de profil au moins de ce niveau reçoit,
+# avec cette chance, 1 à `ELITE_AFFIXE_MAX` traits nommés dans son titre (utils/elites.py).
+ELITE_AFFIXE_NIVEAU_MIN: int = 4
+ELITE_AFFIXE_PROBA: float = 0.35
+ELITE_AFFIXE_MAX: int = 3
+ELITE_VIGILANT_DETECTION: int = 25   # points de détection en plus (Vigilant)
+ELITE_VENGEUR_PCT: float = 0.15      # dégâts de l'explosion = part des PV max (Vengeur)
+ELITE_REGENERANT_PCT: float = 0.05   # PV max régénérés par tour (Régénérant)
+ELITE_ENRAGE_SEUIL: float = 0.5      # part des PV sous laquelle il enrage (Enragé)
+ELITE_ENRAGE_BUFF: int = 15          # F et Ag gagnées en enrageant
+# BOSS À PHASES : seuils de PV (en part des PV max) où un `boss` change de comportement.
+BOSS_PHASES_SEUILS: list = [0.66, 0.33]
 
 # XP gagnée à la découverte d'un lieu (fallback si le lieu n'a pas de xp_decouverte).
 XP_DECOUVERTE_LIEU: int = 10
@@ -1229,6 +1250,18 @@ def current_world_variables() -> dict:
 		"DEUX_ARMES_MALUS_SECOND": DEUX_ARMES_MALUS_SECOND,
 		"DETECTION_DISTANCE_FACTEUR": DETECTION_DISTANCE_FACTEUR,
 		"DETECTION_MEFIANCE_RETOUR": DETECTION_MEFIANCE_RETOUR,
+		"ATTAQUE_OPPORTUNITE": ATTAQUE_OPPORTUNITE,
+		"HERISSON_TOURS": HERISSON_TOURS,
+		"MAILLON_FAIBLE_INT": MAILLON_FAIBLE_INT,
+		"ELITE_AFFIXE_NIVEAU_MIN": ELITE_AFFIXE_NIVEAU_MIN,
+		"ELITE_AFFIXE_PROBA": ELITE_AFFIXE_PROBA,
+		"ELITE_AFFIXE_MAX": ELITE_AFFIXE_MAX,
+		"ELITE_VIGILANT_DETECTION": ELITE_VIGILANT_DETECTION,
+		"ELITE_VENGEUR_PCT": ELITE_VENGEUR_PCT,
+		"ELITE_REGENERANT_PCT": ELITE_REGENERANT_PCT,
+		"ELITE_ENRAGE_SEUIL": ELITE_ENRAGE_SEUIL,
+		"ELITE_ENRAGE_BUFF": ELITE_ENRAGE_BUFF,
+		"BOSS_PHASES_SEUILS": BOSS_PHASES_SEUILS,
 		"XP_DECOUVERTE_LIEU": XP_DECOUVERTE_LIEU,
 		"XP_NIVEAU_BASE": XP_NIVEAU_BASE,
 		"XP_NIVEAU_INCREMENT": XP_NIVEAU_INCREMENT,
@@ -1462,7 +1495,10 @@ def load_world_variables() -> dict:
 	"""
 	global MONSTRE_DES_CC_NATURELS, MONSTRE_EQUIPEMENT_PROBA
 	global MONSTRE_EQUIPEMENT_RARETE_DECOTE, MONSTRE_EQUIPEMENT_HORS_ROLE, MONSTRE_EQUIPEMENT_METAL_DECOTE
-	global DETECTION_MEFIANCE_RETOUR
+	global DETECTION_MEFIANCE_RETOUR, ATTAQUE_OPPORTUNITE, HERISSON_TOURS, MAILLON_FAIBLE_INT
+	global ELITE_AFFIXE_NIVEAU_MIN, ELITE_AFFIXE_PROBA, ELITE_AFFIXE_MAX, ELITE_VIGILANT_DETECTION
+	global ELITE_VENGEUR_PCT, ELITE_REGENERANT_PCT, ELITE_ENRAGE_SEUIL, ELITE_ENRAGE_BUFF
+	global BOSS_PHASES_SEUILS
 	global MONSTRE_VARIANTE_PROBA, MONSTRE_VARIANTE_POIDS_THEME, MONSTRE_VARIANTE_POIDS_REGION
 	global RENCONTRE_BUDGET, RENCONTRE_BUDGET_COMPAGNON, RENCONTRE_PLAFOND, RENCONTRE_SECOND_GROUPE_PROBA
 	global RENCONTRE_PLAFOND_NUEE, RENCONTRE_CHEF_SUITE_PART
@@ -1566,6 +1602,23 @@ def load_world_variables() -> dict:
 	DEUX_ARMES_MALUS_SECOND    = max(0, int(v.get("DEUX_ARMES_MALUS_SECOND", DEUX_ARMES_MALUS_SECOND)))
 	DETECTION_DISTANCE_FACTEUR = max(0, int(v.get("DETECTION_DISTANCE_FACTEUR", DETECTION_DISTANCE_FACTEUR)))
 	DETECTION_MEFIANCE_RETOUR = max(0, int(v.get("DETECTION_MEFIANCE_RETOUR", DETECTION_MEFIANCE_RETOUR)))
+	ATTAQUE_OPPORTUNITE = 1 if int(v.get("ATTAQUE_OPPORTUNITE", ATTAQUE_OPPORTUNITE)) else 0
+	HERISSON_TOURS = max(0, int(v.get("HERISSON_TOURS", HERISSON_TOURS)))
+	MAILLON_FAIBLE_INT = max(0, int(v.get("MAILLON_FAIBLE_INT", MAILLON_FAIBLE_INT)))
+	ELITE_AFFIXE_NIVEAU_MIN = max(1, int(v.get("ELITE_AFFIXE_NIVEAU_MIN", ELITE_AFFIXE_NIVEAU_MIN)))
+	ELITE_AFFIXE_PROBA = max(0.0, min(1.0, float(v.get("ELITE_AFFIXE_PROBA", ELITE_AFFIXE_PROBA))))
+	ELITE_AFFIXE_MAX = max(1, min(3, int(v.get("ELITE_AFFIXE_MAX", ELITE_AFFIXE_MAX))))
+	ELITE_VIGILANT_DETECTION = max(0, int(v.get("ELITE_VIGILANT_DETECTION", ELITE_VIGILANT_DETECTION)))
+	ELITE_VENGEUR_PCT = max(0.0, min(1.0, float(v.get("ELITE_VENGEUR_PCT", ELITE_VENGEUR_PCT))))
+	ELITE_REGENERANT_PCT = max(0.0, min(1.0, float(v.get("ELITE_REGENERANT_PCT", ELITE_REGENERANT_PCT))))
+	ELITE_ENRAGE_SEUIL = max(0.0, min(1.0, float(v.get("ELITE_ENRAGE_SEUIL", ELITE_ENRAGE_SEUIL))))
+	ELITE_ENRAGE_BUFF = max(0, int(v.get("ELITE_ENRAGE_BUFF", ELITE_ENRAGE_BUFF)))
+	_seuils = v.get("BOSS_PHASES_SEUILS", BOSS_PHASES_SEUILS)
+	if isinstance(_seuils, list):
+		try:
+			BOSS_PHASES_SEUILS = sorted({max(0.0, min(1.0, float(x))) for x in _seuils}, reverse=True)
+		except (TypeError, ValueError):
+			pass
 	MONSTRE_EQUIPEMENT_RARETE_DECOTE = max(0.0, min(1.0, float(v.get("MONSTRE_EQUIPEMENT_RARETE_DECOTE", MONSTRE_EQUIPEMENT_RARETE_DECOTE))))
 	MONSTRE_EQUIPEMENT_HORS_ROLE = max(0.0, min(1.0, float(v.get("MONSTRE_EQUIPEMENT_HORS_ROLE", MONSTRE_EQUIPEMENT_HORS_ROLE))))
 	MONSTRE_EQUIPEMENT_METAL_DECOTE = max(0.0, min(1.0, float(v.get("MONSTRE_EQUIPEMENT_METAL_DECOTE", MONSTRE_EQUIPEMENT_METAL_DECOTE))))

@@ -22,7 +22,7 @@ def _regles(monkeypatch):
 
 def _mat(mid, rarete, *tags, mods=None, **extra):
 	d = {"_id": mid, "type": "item", "rarete": rarete,
-		 "tags": ["equipement_monstre", "fabrication_arme", *tags],
+		 "tags": ["fabrication_arme", *tags],
 		 "fabrication": {"nom": mid.split(":")[1], "modificateurs": mods or {"bonus_cc": 1}}}
 	d.update(extra)
 	return d
@@ -45,14 +45,14 @@ def test_palier_selon_le_niveau():
 	assert vm.palier_de(_profil(9)) == "legendaire"    # au-delà : le dernier
 
 
-def test_seules_les_matieres_taguees_et_acceptees_entrent():
+def test_seules_les_matieres_acceptees_entrent_sans_tag_dedie():
 	tags_piece = {"fabrication_arme"}
 	assert vm.matiere_eligible(_mat("item:a", "rare"), EPEE, tags_piece)
-	sans_tag = _mat("item:b", "rare")
-	sans_tag["tags"].remove("equipement_monstre")
-	assert not vm.matiere_eligible(sans_tag, EPEE, tags_piece)
+	variante = _mat("item:b", "rare")
+	variante["fabrication"]["base_item"] = "item:Epee"   # une variante n'est pas une matière
+	assert not vm.matiere_eligible(variante, EPEE, tags_piece)
 	armure_seule = _mat("item:c", "rare")
-	armure_seule["tags"] = ["equipement_monstre", "fabrication_armure"]
+	armure_seule["tags"] = ["fabrication_armure"]
 	assert not vm.matiere_eligible(armure_seule, EPEE, tags_piece)
 	vide = _mat("item:d", "rare")
 	vide["fabrication"] = {"nom": "", "modificateurs": {}}

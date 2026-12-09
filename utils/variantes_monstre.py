@@ -4,8 +4,8 @@
 Une pièce tirée par `combat.roll_monster_equipment` peut devenir une VARIANTE sur mesure —
 la même que fabrique un artisan (`utils/fabrication`, bloc `fabrication`, recette
 `sur_commande`) — combinant la pièce de base et 1 à 3 matières :
-  · seules les matières portant le tag `TAG_MATIERE` entrent en jeu (posé par
-    `dev/gen_tag_matieres_monstres.py`, retirable à la main) ;
+  · toute matière qui APPORTE (`fabrication.apporte`) peut entrer — aucun tag dédié (Auteur,
+    09/12) : le tri se fait par la famille de la pièce, comme chez un artisan ;
   · ACCEPTÉES par la pièce comme chez un artisan : bloc `fabrication` qui apporte, tag
     `fabrication_<famille de la pièce>` (`commande.tags_fabrication`), aucune combinaison
     interdite (un métal, une matière par famille, une partie par créature) ;
@@ -31,7 +31,6 @@ import time
 from models import character_stats
 from utils import fabrication
 
-TAG_MATIERE = "equipement_monstre"
 PALIERS = ("commun", "peu_commun", "rare", "tres_rare", "legendaire")
 # Tags d'espèce qui ne disent rien de son THÈME (comportement, forme, gabarit).
 PREFIXES_SANS_THEME = ("ia_", "magie_", "pieges_")
@@ -43,7 +42,7 @@ INDEX_TTL = 3600
 _INDEX: dict = {"t": 0.0, "par_espece": None}
 
 
-# Matières taguées, mémoïsées par PROCESS (une lecture au plus par TTL, pas une par pièce).
+# Matières qui apportent, mémoïsées par PROCESS (une lecture au plus par TTL, pas une par pièce).
 _UNIVERS: dict = {"t": 0.0, "docs": None}
 
 
@@ -53,11 +52,13 @@ def reset_index() -> None:
 
 
 def univers_matieres(find_docs_fn, now: float | None = None) -> list:
-	"""Matières portant `TAG_MATIERE` (sélecteur étroit : ~500 docs, pas tout le catalogue)."""
+	"""Matières qui apportent quelque chose à une pièce (`fabrication.apporte`), variantes
+	exclues (leur bloc `fabrication` porte `base_item`). Une lecture par TTL, pas une par pièce."""
 	t = time.time() if now is None else now
 	if _UNIVERS["docs"] is None or t - _UNIVERS["t"] > INDEX_TTL:
-		docs = find_docs_fn({"type": "item", "tags": {"$elemMatch": {"$eq": TAG_MATIERE}}}) or []
-		_UNIVERS["docs"] = [m for m in docs if TAG_MATIERE in (m.get("tags") or [])]
+		docs = find_docs_fn({"type": "item"}) or []
+		_UNIVERS["docs"] = [m for m in docs if fabrication.apporte(m)
+							and not (m.get("fabrication") or {}).get("base_item")]
 		_UNIVERS["t"] = t
 	return _UNIVERS["docs"]
 
@@ -99,7 +100,7 @@ def tags_theme(espece: dict) -> set:
 
 def matiere_eligible(matiere: dict, base_doc: dict, tags_piece: set) -> bool:
 	tags = set(matiere.get("tags") or [])
-	return (TAG_MATIERE in tags and fabrication.apporte(matiere)
+	return (fabrication.apporte(matiere) and not (matiere.get("fabrication") or {}).get("base_item")
 			and bool(tags_piece & tags))
 
 
