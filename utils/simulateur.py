@@ -24,9 +24,14 @@
 #     (sort ou compétence innée) par tour, comme `combat._tenter_capacite_monstre`
 #     (drapeau `capacite_lancee`, remis à zéro par `combat._reset_turn_budget`). Choix par
 #     espérance de dégâts (politique du banc), et non par `capacites_monstre.choisir_capacite` ;
-#   • les sorts/compétences offensifs SANS dégâts (pur debuff) sont hors politique : le
-#     simulateur ne sait pas encore arbitrer « entraver d'abord » ; un sort de dégâts à
-#     part durative applique en revanche bien son debuff sur la cible touchée ;
+#   • les sorts/compétences offensifs SANS dégâts de PV (pur affaiblissement : malus de
+#     caract, régén négative, dégâts aux PM, état mental) sont JOUÉS : score de l'option =
+#     espérance des dégâts + p(touche) × (moitié des dégâts aux PM si la cible a des PM,
+#     `capacites_monstre.BONUS_EFFET` si la part durative est neuve pour elle) — la règle de
+#     `capacites_monstre.score_option`, pondérée par le seuil comme les dégâts ;
+#   • un acteur sous ÉTAT DE TOUR (`combat._etat_mental` : sommeil, charme, déroute…) perd
+#     son tour — règle du joueur (`combat._tour_perdu_joueur`) ; un monstre charmé ou envoûté
+#     n'a ici aucun allié à frapper, il perd donc aussi le tour ;
 #   • pas de fuite, pas de ramassage — un duel jusqu'au bout.
 #
 # TERRAIN (`map_tags`) — le type de lieu du combat, pour tester un forestier en forêt :
@@ -865,8 +870,8 @@ def _options_jouables(actor: dict, arsenal: dict, distance: int):
 		if cout_pm > actor.get("currentPM", 0):
 			continue
 		notation = sort["effets"].get("degats") or ""
-		if not notation:
-			continue   # pur debuff : hors politique (cf. en-tête de module)
+		if not notation and not _affaiblit(sort["effets"]):
+			continue
 		yield {"kind": "sort", "label": sort["nom"], "jet": sort.get("jet", "magique"),
 			   "notation": notation, "cout_pm": cout_pm, "effets": sort["effets"],
 			   "ranged": portee > 1,
@@ -886,8 +891,8 @@ def _options_jouables(actor: dict, arsenal: dict, distance: int):
 		cout_pm = combat._cout_pm_charge(actor, comp)
 		if cout_pm > actor.get("currentPM", 0):
 			continue
-		notation = combat._degats_competence(actor, comp, comp["effets"])
-		if not notation:
+		notation = combat._degats_competence(actor, comp, comp["effets"]) or ""
+		if not notation and not _affaiblit(comp["effets"]):
 			continue
 		option = {"kind": "competence", "label": comp["nom"], "jet": comp.get("jet", "cc"),
 				  "notation": notation, "cout_pm": cout_pm, "effets": comp["effets"],
@@ -895,7 +900,7 @@ def _options_jouables(actor: dict, arsenal: dict, distance: int):
 				  "ranged": ranged,
 				  "effets_cible": "ennemi", "source": comp, "compteur": "competences"}
 		# Deux armes : la seconde arme suit la compétence (moteur : `_coups_seconde_arme`).
-		coups = _coups_competence(actor, comp, notation, distance)
+		coups = _coups_competence(actor, comp, notation, distance) if notation else None
 		if coups:
 			option["coups"] = coups
 		yield option
@@ -909,11 +914,35 @@ def _meilleure_offensive(actor: dict, cible: dict, arsenal: dict, distance: int)
 		# Même formule que le coup réel, l'espérance des dés remplaçant le tirage : le
 		# score classe les options selon ce qu'elles feront VRAIMENT (deux coups en combat
 		# à deux armes).
-		score = esperance_option(actor, cible, option,
-								 lambda coup, o=option: _seuil_de(actor, cible, dict(o, **coup)))
+		score = _score_option(actor, cible, option)
 		if score > meilleur_score:
 			meilleure, meilleur_score = option, score
 	return meilleure
+
+
+def _affaiblit(effets: dict) -> bool:
+	"""Capacité de PUR affaiblissement jouable au banc : dégâts aux PM ou part durative."""
+	return bool((effets or {}).get("degats_pm")) or part_durative(effets or {})
+
+
+def _score_option(actor: dict, cible: dict, option: dict) -> float:
+	"""Valeur d'une option offensive en points de dégâts : espérance des dégâts de PV, plus,
+	pondérés par le seuil du premier coup, la moitié des dégâts aux PM (cible à PM) et
+	`BONUS_EFFET` pour une part durative NEUVE sur la cible — `capacites_monstre.score_option`."""
+	score = 0.0
+	if option.get("notation"):
+		score = esperance_option(actor, cible, option,
+								 lambda coup, o=option: _seuil_de(actor, cible, dict(o, **coup)))
+	eff = option.get("effets") or {}
+	if option.get("kind") == "arme" or option.get("effets_cible") == "soi":
+		return score
+	p = _seuil_de(actor, cible, option) / 100.0
+	if eff.get("degats_pm") and int(cible.get("pm_max", 0) or 0) > 0:
+		score += p * moyenne_de_des(str(eff["degats_pm"])) / 2
+	sid = (option.get("source") or {}).get("id", "")
+	if part_durative(eff) and not any(e.get("source_id") == sid for e in cible.get("effets_actifs") or []):
+		score += p * capacites_monstre.BONUS_EFFET
+	return score
 
 
 def _refiger(*acteurs) -> None:
@@ -976,7 +1005,11 @@ def _coup_simule(actor: dict, cible: dict, option: dict, pseudo: dict, furtif: b
 	"""UN coup de `_executer_attaque`. Renvoie True sur un échec critique."""
 	seuil = _seuil_de(actor, cible, option)
 	jet = combat._resoudre_jet(actor, cible, seuil, furtif=furtif)
-	if jet["touche"]:
+	if jet["touche"] and not option.get("notation"):
+		_log(pseudo, actor, "hit",
+			 f"{actor.get('nom', '?')} atteint {cible.get('nom', '?')} avec {option['label']}.")
+		_affaiblir(actor, cible, option, pseudo, jet)
+	elif jet["touche"]:
 		# Formule PARTAGÉE avec le moteur (combat.calculer_degats) : un duel simulé et un
 		# coup joué en jeu doivent blesser exactement pareil — localisation comprise.
 		zone = combat.tirer_localisation()
@@ -991,19 +1024,34 @@ def _coup_simule(actor: dict, cible: dict, option: dict, pseudo: dict, furtif: b
 			 f"{actor.get('nom', '?')} touche {cible.get('nom', '?')}{ou} avec "
 			 f"{option['label']} : {dmg} dégâts{suffixe} "
 			 f"({cible['currentPV']}/{cible.get('pv_max', '?')} PV).")
-		effets = option.get("effets")
-		if effets and part_durative(effets):
-			if option.get("effets_cible") == "soi":
-				combat._empiler_effet_combat(actor, option["source"], effets, pseudo["tour"])
-			else:
-				combat._appliquer_effet_sur_cible(pseudo, cible, option["source"], effets, pseudo["tour"])
-			# Poser un effet a recalculé les dérivées du porteur : refiger.
-			_refiger(actor, cible)
+		_affaiblir(actor, cible, option, pseudo, jet)
 	else:
 		_log(pseudo, actor, "miss",
 			 f"{actor.get('nom', '?')} manque {cible.get('nom', '?')} ({option['label']}, "
 			 f"jet {jet['roll']} > seuil {seuil}).")
 	return bool(jet["fumble"])
+
+
+def _affaiblir(actor: dict, cible: dict, option: dict, pseudo: dict, jet: dict) -> None:
+	"""Après un coup TOUCHÉ : dégâts aux PM (sans PA, ×critique — `combat._resoudre_impact`),
+	puis part durative sur la cible encore debout (ou sur soi pour une arme `soi`)."""
+	effets = option.get("effets") or {}
+	if not _vivant(cible):
+		return
+	if effets.get("degats_pm") and option.get("kind") != "arme":
+		avant = int(cible.get("currentPM", 0) or 0)
+		cible["currentPM"] = max(0, avant - combat.roll_dice(effets["degats_pm"]) * jet["mult_degats"])
+		if cible["currentPM"] != avant:
+			_log(pseudo, actor, "hit",
+				 f"{cible.get('nom', '?')} voit sa magie se vider : −{avant - cible['currentPM']} PM "
+				 f"({cible['currentPM']}/{cible.get('pm_max', 0)}).")
+	if part_durative(effets):
+		if option.get("effets_cible") == "soi":
+			combat._empiler_effet_combat(actor, option["source"], effets, pseudo["tour"])
+		else:
+			combat._appliquer_effet_sur_cible(pseudo, cible, option["source"], effets, pseudo["tour"])
+		# Poser un effet a recalculé les dérivées du porteur : refiger.
+		_refiger(actor, cible)
 
 
 def _utiliser_soutien(actor: dict, soutien: dict, pseudo: dict) -> bool:
@@ -1211,6 +1259,12 @@ def _jouer_tour(actor: dict, adversaire: dict, arsenal: dict, etat: dict, round_
 	if not _vivant(actor):
 		return   # mort du poison en début de tour : il ne joue pas (ni détection, ni action)
 	_refiger(actor)   # une expiration vient peut-être de recomposer les dérivées
+	# ÉTAT DE TOUR (sommeil, charme, déroute…) : le tour passe (cf. en-tête de module).
+	etat_mental, _ = combat._etat_mental(pseudo, actor)
+	if etat_mental is not None:
+		_log(pseudo, actor, "sys", combat.TEXTES_TOUR_PERDU.get(etat_mental, "{nom} perd son tour.")
+			 .format(nom=actor.get("nom", "?")))
+		return
 	# Adversaire furtif non repéré : UN jet de détection par tour, comme au début d'un
 	# tour de monstre (_run_monster_turn) — réussite définitive.
 	if adversaire.get("furtif") and not actor.get("detecte"):

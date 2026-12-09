@@ -675,7 +675,9 @@ def docs_monstres(base: dict, rangs_fn=None) -> tuple[list, list]:
 	especes = {}
 	for slug, spec in NOUVELLES.items():
 		doc = _espece_brute(slug, spec)
-		if "items" in doc:
+		# Une espèce déjà en base ne ressort pas (cf. `deja`) : son kit est l'affaire du générateur qui la
+		# retouche (ex. dev/gen_durcissement_hekla.py, dont les objets neufs ne sont pas encore au dump).
+		if "items" in doc and doc["_id"] not in base:
 			e = erreurs_kit(slug, doc, KITS[slug], items)
 			if e:
 				sys.exit(f"ERREUR : espece:{slug} : " + " ; ".join(e))

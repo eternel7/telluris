@@ -183,6 +183,15 @@ def test_delta_idempotent_et_retrait():
 	assert gen.delta([sortie[0], b, sortie[1]], rangs) == []
 
 
+def test_exception_d_espece_s_ajoute_au_bareme_et_survit_au_rejeu():
+	eid, bonus = next(iter(gen.EXCEPTIONS.items()))
+	doc = _espece(eid.split(":", 1)[1])
+	assert doc["_id"] == eid
+	sortie = gen.delta([doc], {eid: "A"})
+	assert sortie[0]["armure_naturelle"] == gen.BAREME["A"] + bonus
+	assert gen.delta(sortie, {eid: "A"}) == []
+
+
 # ── Composition (`rules:affinites_especes`, utils/composition_rencontre) ──────
 
 from utils import composition_rencontre as compo  # noqa: E402

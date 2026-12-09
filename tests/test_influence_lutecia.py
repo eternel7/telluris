@@ -68,7 +68,9 @@ def test_une_seule_identite_par_personne():
 	# Maëlys et Aénor existent : seul leur bloc `influence` est ajouté ; les autres sont des PNJ neufs sans lieu.
 	for pid in (G.GUILDE, G.TEMPLIERS):
 		assert pid in BASE
-		assert {k: v for k, v in DOCS[pid].items() if k != "influence"} == G.sans_rev(BASE[pid])
+		# Symétrique : une fois le lot importé, `DOCS[pid]` retombe sur le doc du dump (`_rev` et `influence` compris).
+		sans_influence = lambda d: {k: v for k, v in G.sans_rev(d).items() if k != "influence"}  # noqa: E731
+		assert sans_influence(DOCS[pid]) == sans_influence(BASE[pid])
 	assert not [i for i in dict(DOCS) if i.startswith("personnalite:")]
 	presents = {p.get("character") for L in BASE.values() if L.get("type") == "lieu" for p in L.get("pnj") or []}
 	for pid in set(PIDS) - set(BASE):

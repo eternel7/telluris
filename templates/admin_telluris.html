@@ -170,6 +170,30 @@
 			white-space: pre-wrap; overflow-wrap: anywhere;
 		}
 		.srv-log.active { display: block; }
+		.srv-card .btn-row .menu-rapide { margin-left: auto; }
+		.srv-panneau { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.8rem; }
+		.srv-panneau[hidden] { display: none; }
+		.srv-panneau-tete { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+		.srv-panneau-titre { flex: 1; color: var(--accent); }
+		.srv-fermer { padding: 4px 10px; }
+		.srv-fichiers { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; }
+		.srv-fichiers li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+		.srv-fichiers li:first-child { border-top: none; }
+		.srv-fichiers label { flex: 1; display: flex; gap: 8px; align-items: center; cursor: pointer; }
+		.srv-fichiers .k { color: var(--muted); font-size: 0.72rem; min-width: 2.2em; }
+		.srv-fichiers .btn { padding: 4px 10px; font-size: 0.72rem; }
+		.srv-fichiers li.actif { background: rgba(200,168,75,0.08); }
+		.srv-diff { max-height: 420px; }
+		.srv-diff .add { color: var(--success); }
+		.srv-diff .del { color: var(--danger); }
+		.srv-diff .hunk { color: var(--accent2); }
+		.srv-message {
+			width: 100%; box-sizing: border-box; margin-top: 10px; min-height: 70px; padding: 8px;
+			background: #0d0f14; color: var(--text); border: 1px solid var(--border); border-radius: 6px;
+			font-family: inherit; font-size: 0.8rem; resize: vertical;
+		}
+		.srv-journal { max-height: 460px; }
+		.srv-panneau .retard { color: var(--accent); }
 
 		/* ── Carte Banc de quête ── */
 		.banc-ligne {
@@ -241,9 +265,27 @@
 				<button class="btn secondary" id="srv-verifier">🔍 Vérifier</button>
 				<button class="btn" id="srv-maj">⬇ Mettre à jour</button>
 				<button class="btn danger" id="srv-restart">⟳ Redémarrer FastAPI</button>
+				<div class="menu-rapide">
+					<button class="dl-btn menu-rapide-btn" type="button" title="Autres actions"
+						aria-label="Autres actions" aria-haspopup="menu" aria-expanded="false">⋮</button>
+					<div class="menu-rapide-liste" role="menu" hidden>
+						<button role="menuitem" type="button" data-srv-menu="modifs">📝 Voir les modifications locales</button>
+						<button role="menuitem" type="button" data-srv-menu="commit">⬆ Commit + push des modifications locales (PR)</button>
+						<button role="menuitem" type="button" data-srv-menu="revenir">↩ Revenir à un commit précédent</button>
+						<button role="menuitem" type="button" data-srv-menu="code">🔎 Vérifier le code (compilation)</button>
+						<button role="menuitem" type="button" data-srv-menu="journal">📜 Journal du serveur</button>
+					</div>
+				</div>
 			</div>
 			<div class="status" id="srv-status"></div>
 			<pre class="srv-log" id="srv-log"></pre>
+			<div class="srv-panneau" id="srv-panneau" hidden>
+				<div class="srv-panneau-tete">
+					<span class="srv-panneau-titre" id="srv-panneau-titre"></span>
+					<button class="btn secondary srv-fermer" type="button" id="srv-panneau-fermer" aria-label="Fermer">✕</button>
+				</div>
+				<div id="srv-panneau-corps"></div>
+			</div>
 		</div>
 
 		<div class="section-label">Editeurs</div>
@@ -1014,6 +1056,226 @@ srvRestart.addEventListener('click', async () => {
 });
 
 srvCharger(false).catch(e => setStatusOn(srvStatus, 'État indisponible : ' + e.message, 'err'));
+
+// ── Serveur : menu ⋮ (modifs locales, commit + push, retour arrière, code, journal) ──
+// Un seul panneau sous la carte, rempli par l'entrée choisie ; ✕ le ferme sans rien engager.
+const srvPanneau = document.getElementById('srv-panneau');
+const srvPanTitre = document.getElementById('srv-panneau-titre');
+const srvPanCorps = document.getElementById('srv-panneau-corps');
+
+function srvPanOuvrir(titre) {
+	srvPanTitre.textContent = titre;
+	srvPanCorps.textContent = '';
+	srvPanneau.hidden = false;
+	return srvPanCorps;
+}
+document.getElementById('srv-panneau-fermer').addEventListener('click', () => { srvPanneau.hidden = true; });
+
+async function srvJson(url, options) {
+	const r = await fetch(url, options);
+	const d = await r.json().catch(() => ({}));
+	if (!r.ok) throw new Error(d.detail || ('HTTP ' + r.status));
+	return d;
+}
+function srvPost(url, corps) {
+	return srvJson(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(corps || {}) });
+}
+function srvBouton(texte, cls) {
+	const b = srvEl('button', texte, 'btn' + (cls ? ' ' + cls : ''));
+	b.type = 'button';
+	return b;
+}
+
+// Diff coloré, ligne par ligne, en textContent.
+function srvRendreDiff(pre, texte) {
+	pre.textContent = '';
+	texte.split('\n').forEach(l => {
+		let cls = null;
+		if (l.startsWith('@@')) cls = 'hunk';
+		else if (l.startsWith('+') && !l.startsWith('+++')) cls = 'add';
+		else if (l.startsWith('-') && !l.startsWith('---')) cls = 'del';
+		pre.appendChild(srvEl('span', l + '\n', cls));
+	});
+}
+
+// 📝 / ⬆ — liste des fichiers locaux ; `commit` ajoute cases, message et bouton.
+async function srvModifs(commit) {
+	const corps = srvPanOuvrir(commit ? '⬆ Commit + push des modifications locales' : '📝 Modifications locales');
+	corps.textContent = 'Chargement…';
+	let d;
+	try { d = await srvCharger(false); } catch (e) { corps.textContent = 'Échec : ' + e.message; return; }
+	const locaux = d.locaux || [];
+	corps.textContent = '';
+	if (!locaux.length) { corps.appendChild(srvEl('div', 'Aucune modification locale.')); return; }
+	if (commit) corps.appendChild(srvEl('div', 'Les fichiers cochés partent sur une NOUVELLE branche poussée, '
+		+ 'avec une PR vers ' + (d.amont ? d.amont.replace(/^origin\//, '') : 'main')
+		+ '. Rien ne bouge sur le serveur : les fichiers restent tels quels, et « Mettre à jour » '
+		+ 'les reconnaîtra une fois la PR fusionnée.', 'k'));
+	const ul = srvEl('ul', null, 'srv-fichiers');
+	const diff = srvEl('pre', null, 'srv-log srv-diff');
+	locaux.forEach(f => {
+		const li = srvEl('li');
+		const lab = srvEl('label');
+		if (commit) {
+			const cb = document.createElement('input');
+			cb.type = 'checkbox'; cb.checked = true; cb.value = f.chemin;
+			lab.appendChild(cb);
+		}
+		lab.appendChild(srvEl('span', f.etat, 'k'));
+		lab.appendChild(srvEl('span', f.chemin));
+		li.appendChild(lab);
+		const voir = srvBouton('Diff', 'secondary');
+		voir.addEventListener('click', async () => {
+			ul.querySelectorAll('li.actif').forEach(x => x.classList.remove('actif'));
+			li.classList.add('actif');
+			diff.classList.add('active');
+			diff.textContent = 'Chargement…';
+			try {
+				const r = await srvJson('/admin/serveur/diff?chemin=' + encodeURIComponent(f.chemin));
+				srvRendreDiff(diff, (r.diff || '(aucune différence de contenu)') + (r.tronque ? '\n… (tronqué)' : ''));
+			} catch (e) { diff.textContent = 'Échec : ' + e.message; }
+		});
+		li.appendChild(voir);
+		ul.appendChild(li);
+	});
+	corps.appendChild(ul);
+	if (commit) {
+		const msg = srvEl('textarea', null, 'srv-message');
+		msg.placeholder = 'Message du commit (1re ligne = titre de la PR)';
+		msg.maxLength = 2000;
+		corps.appendChild(msg);
+		const rang = srvEl('div', null, 'btn-row');
+		const go = srvBouton('⬆ Commit + push → PR');
+		rang.appendChild(go);
+		corps.appendChild(rang);
+		const st = srvEl('div', null, 'status pr-status');
+		corps.appendChild(st);
+		go.addEventListener('click', async () => {
+			const chemins = [...ul.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value);
+			if (!chemins.length) { setStatusOn(st, 'Cocher au moins un fichier.', 'err'); return; }
+			if (!msg.value.trim()) { setStatusOn(st, 'Message du commit obligatoire.', 'err'); msg.focus(); return; }
+			if (!confirm('Pousser ' + chemins.length + ' fichier(s) sur une nouvelle branche et ouvrir une PR ?')) return;
+			go.disabled = true;
+			setStatusOn(st, 'Commit et push…');
+			try {
+				const r = await srvPost('/admin/serveur/commit-push', { chemins, message: msg.value });
+				st.textContent = '';
+				st.className = 'status pr-status ok';
+				st.appendChild(document.createTextNode('✓ Branche ' + r.branche + ' poussée (' + r.commit + ', '
+					+ r.fichiers.length + ' fichier(s)).'
+					+ (r.commits_locaux_inclus ? ' ⚠ ' + r.commits_locaux_inclus + ' commit(s) local(aux) non poussé(s) inclus.' : '') + ' '));
+				if (r.pr_url) _lienPr(st, r.pr_url, 'Voir la PR');
+				else {
+					if (r.pr_erreur) st.appendChild(document.createTextNode(r.pr_erreur + ' '));
+					if (r.compare_url) _lienPr(st, r.compare_url, 'Ouvrir la PR');
+				}
+			} catch (e) {
+				setStatusOn(st, 'Échec : ' + e.message, 'err');
+				go.disabled = false;
+			}
+		});
+	}
+	corps.appendChild(diff);
+}
+
+// ↩ — commits récents de la branche ; le courant est en tête.
+async function srvRevenir() {
+	const corps = srvPanOuvrir('↩ Revenir à un commit précédent');
+	corps.textContent = 'Chargement…';
+	let h;
+	try { h = await srvJson('/admin/serveur/historique'); } catch (e) { corps.textContent = 'Échec : ' + e.message; return; }
+	corps.textContent = '';
+	corps.appendChild(srvEl('div', 'La branche ' + (h.branche || '?') + ' est ramenée sur le commit choisi '
+		+ '(git reset --keep) ; les modifications locales sont conservées (refus si l\'une porte sur un fichier '
+		+ 'qui change). « Mettre à jour » ramène ensuite au dernier code de l\'amont.', 'k'));
+	if (!h.revenable) {
+		corps.appendChild(srvEl('div', 'Indisponible : la branche n\'a pas d\'amont, ou HEAD contient des commits '
+			+ 'non poussés qu\'un retour arrière retirerait.', 'retard'));
+		return;
+	}
+	const ul = srvEl('ul', null, 'srv-fichiers');
+	(h.commits || []).forEach((c, i) => {
+		const li = srvEl('li');
+		const lab = srvEl('label');
+		lab.appendChild(srvEl('span', c.hash, 'k'));
+		lab.appendChild(srvEl('span', c.titre + ' — ' + c.date));
+		li.appendChild(lab);
+		if (i === 0) li.appendChild(srvEl('span', 'courant', 'k'));
+		else {
+			const b = srvBouton('↩ Revenir ici', 'danger');
+			b.addEventListener('click', async () => {
+				if (!confirm('Ramener le serveur sur ' + c.hash + ' — « ' + c.titre + ' » ?\n'
+					+ 'Il faudra redémarrer FastAPI pour appliquer l\'ancien code.')) return;
+				srvBoutons(false);
+				setStatusOn(srvStatus, 'Retour arrière…');
+				try {
+					const r = await srvPost('/admin/serveur/revenir', { commit: c.sha });
+					setStatusOn(srvStatus, '✓ ' + r.avant.hash + ' → ' + r.apres.hash + ' · ' + r.nb_fichiers
+						+ ' fichier(s).' + (r.redemarrage_conseille ? ' Redémarrer pour appliquer.' : ''), 'ok');
+					srvJournal([
+						r.instantane ? 'Instantané de sécurité des modifs locales : ' + r.instantane + ' (git stash list)' : '',
+						(r.fichiers || []).length ? 'Fichiers :\n' + r.fichiers.join('\n') : '',
+					]);
+					srvRestart.classList.toggle('conseille', !!r.redemarrage_conseille);
+					srvPanneau.hidden = true;
+				} catch (e) {
+					setStatusOn(srvStatus, 'Refusé : ' + e.message, 'err');
+				} finally {
+					srvBoutons(true);
+					srvCharger(false).catch(() => {});
+				}
+			});
+			li.appendChild(b);
+		}
+		ul.appendChild(li);
+	});
+	corps.appendChild(ul);
+}
+
+// 🔎 — compilation sans redémarrer.
+async function srvVerifierCode() {
+	setStatusOn(srvStatus, 'Compilation des sources…');
+	srvJournal([]);
+	try {
+		const r = await srvPost('/admin/serveur/verifier-code');
+		const n = (r.erreurs || []).length;
+		if (!n) setStatusOn(srvStatus, '✓ Aucune erreur de syntaxe.', 'ok');
+		else { setStatusOn(srvStatus, n + ' erreur(s) de syntaxe : redémarrage impossible.', 'err'); srvJournal(r.erreurs); }
+	} catch (e) { setStatusOn(srvStatus, 'Échec : ' + e.message, 'err'); }
+}
+
+// 📜 — dernières lignes du process, rafraîchies à la demande.
+async function srvJournalServeur() {
+	const corps = srvPanOuvrir('📜 Journal du serveur (depuis le dernier démarrage)');
+	const rang = srvEl('div', null, 'btn-row');
+	const maj = srvBouton('⟳ Rafraîchir', 'secondary');
+	rang.appendChild(maj);
+	corps.appendChild(rang);
+	const pre = srvEl('pre', null, 'srv-log srv-journal active');
+	corps.appendChild(pre);
+	const charger = async () => {
+		maj.disabled = true;
+		try {
+			const r = await srvJson('/admin/serveur/journal?lignes=500');
+			pre.textContent = (r.lignes || []).join('\n') || '(journal vide)';
+			pre.scrollTop = pre.scrollHeight;
+		} catch (e) { pre.textContent = 'Échec : ' + e.message; }
+		maj.disabled = false;
+	};
+	maj.addEventListener('click', charger);
+	await charger();
+}
+
+const SRV_MENU = {
+	modifs: () => srvModifs(false), commit: () => srvModifs(true), revenir: srvRevenir,
+	code: srvVerifierCode, journal: srvJournalServeur,
+};
+document.querySelectorAll('[data-srv-menu]').forEach(b => b.addEventListener('click', () => {
+	menusRapidesFermer();
+	if (srvOccupe) { setStatusOn(srvStatus, 'Une opération est en cours.', 'err'); return; }
+	SRV_MENU[b.dataset.srvMenu]();
+}));
 
 // ── Banc de quête : personnages de test (routers/banc_test.py) ─────────────
 const bancListe = document.getElementById('banc-liste');

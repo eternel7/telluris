@@ -403,3 +403,154 @@ def test_git_reel_refus_definitif_non_retente(depots):
 								run_fn=_push_en_echec([refus]),
 								pr_fn=lambda *a: pytest.fail("PR"), token="", sleep=pauses.append)
 	assert err[0] == 502 and "1 tentative(s)" in err[1] and pauses == []
+
+
+# ── Menu ⋮ : modifs locales, commit + push, retour arrière ──────────────────
+
+def test_diff_refuse_un_chemin_hors_status():
+	f = Faux(status=" M a.py\0")
+	res, err = srv.diff_local("../etc/passwd", f)
+	assert res is None and err[0] == 404
+	assert not any(c[0] == "diff" for c in f.cmds())
+
+
+def test_commit_push_refuse_avant_tout_git_sans_message_ni_fichier():
+	f = Faux(status=" M a.py\0")
+	assert srv.publier_locaux(["a.py"], "  ", f, token="")[1][0] == 400
+	assert srv.publier_locaux([], "msg", f, token="")[1][0] == 400
+	assert srv.publier_locaux("a.py", "msg", f, token="")[1][0] == 400
+	assert f.appels == []
+
+
+def test_commit_push_refuse_un_chemin_sans_modif_locale():
+	f = Faux(status=" M a.py\0")
+	res, err = srv.publier_locaux(["a.py", "main.py"], "msg", f, token="")
+	assert err[0] == 409 and "main.py" in err[1]
+	assert not any(c[0] in ("update-index", "commit-tree", "push") for c in f.cmds())
+
+
+def test_revenir_refuse_un_commit_hors_historique():
+	f = Faux()
+	res, err = srv.revenir("deadbeef", f)
+	assert err[0] == 404
+	assert not any(c[0] == "reset" for c in f.cmds())
+
+
+def _commit_push(serveur, chemins, message="Correctif local\n\nDétail.", pr_fn=None, token=""):
+	return srv.publier_locaux(chemins, message, pr_fn=pr_fn or (lambda *a: pytest.fail("PR sans jeton")),
+							  token=token, maintenant=lambda: 1790000000)
+
+
+@pytestmark_git
+def test_git_reel_commit_push_des_seuls_fichiers_coches(depots, tmp_path):
+	auteur, serveur = depots
+	(serveur / "a.py").write_text("a = 'local'\n", encoding="utf-8")
+	(serveur / "b.py").write_text("b = 'pas coché'\n", encoding="utf-8")
+	(serveur / "neuf.py").write_text("n = 1\n", encoding="utf-8")
+	head = _sortie(serveur, "rev-parse", "HEAD")
+	status = _sortie(serveur, "status", "--porcelain")
+
+	res, err = _commit_push(serveur, ["a.py", "neuf.py"])
+	assert err is None, err
+	branche = res["branche"]
+	assert branche == srv.nom_branche_locaux(1790000000) and res["base_pr"] == "main"
+	# Rien ne bouge sur le serveur.
+	assert _sortie(serveur, "rev-parse", "HEAD") == head
+	assert _sortie(serveur, "status", "--porcelain") == status
+	assert not any(p.name == srv._INDEX_TEMP for p in (serveur / ".git").iterdir())
+	# La branche distante = HEAD + les seuls fichiers cochés.
+	amont = tmp_path / "amont.git"
+	assert _sortie(amont, "rev-parse", f"{branche}~1") == head
+	assert _sortie(amont, "diff", "--name-only", "main", branche) == "a.py\nneuf.py\n"
+	assert _sortie(amont, "show", f"{branche}:a.py") == "a = 'local'\n"
+	assert _sortie(amont, "log", "-1", "--format=%s", branche) == "Correctif local\n"
+
+
+@pytestmark_git
+def test_git_reel_commit_push_d_une_suppression(depots, tmp_path):
+	auteur, serveur = depots
+	(serveur / "b.py").unlink()
+	res, err = _commit_push(serveur, ["b.py"])
+	assert err is None, err
+	assert _sortie(tmp_path / "amont.git", "ls-tree", "--name-only", res["branche"]) == "a.py\n"
+	assert not (serveur / "b.py").exists()
+
+
+@pytestmark_git
+def test_git_reel_maj_passe_une_fois_la_pr_fusionnee(depots, tmp_path):
+	# Le fichier poussé reste modifié localement ; l'amont l'apporte à l'identique.
+	auteur, serveur = depots
+	(serveur / "a.py").write_text("a = 'local'\n", encoding="utf-8")
+	(serveur / "neuf.py").write_text("n = 1\n", encoding="utf-8")
+	(serveur / "b.py").write_text("b = 'gardé'\n", encoding="utf-8")
+	res, err = _commit_push(serveur, ["a.py", "neuf.py"])
+	assert err is None, err
+	_g(auteur, "fetch", "-q", "origin", res["branche"])
+	_g(auteur, "merge", "-q", "--ff-only", "FETCH_HEAD")
+	_g(auteur, "push", "-q")
+
+	res, err = srv.mettre_a_jour()
+	assert err is None, err
+	assert sorted(res["identiques"]) == ["a.py", "neuf.py"]
+	assert (serveur / "a.py").read_text(encoding="utf-8") == "a = 'local'\n"
+	assert (serveur / "neuf.py").read_text(encoding="utf-8") == "n = 1\n"
+	assert (serveur / "b.py").read_text(encoding="utf-8") == "b = 'gardé'\n"
+	# Vu par le git du module (autocrlf, comme l'hôte Windows) : seule la modif non poussée reste.
+	assert [f["chemin"] for f in srv.etat(fetch=False)["locaux"]] == ["b.py"]
+
+
+@pytestmark_git
+def test_git_reel_diff_local(depots):
+	auteur, serveur = depots
+	(serveur / "a.py").write_text("a = 2\n", encoding="utf-8")
+	(serveur / "neuf.py").write_text("n = 1\n", encoding="utf-8")
+	res, err = srv.diff_local("a.py")
+	assert err is None and "-a = 1" in res["diff"] and "+a = 2" in res["diff"]
+	res, err = srv.diff_local("neuf.py")
+	assert err is None and res["etat"] == "??" and "+n = 1" in res["diff"]
+
+
+@pytestmark_git
+def test_git_reel_revenir_puis_remettre_a_jour(depots):
+	auteur, serveur = depots
+	_pousser(auteur, "a.py", "a = 2\n")
+	assert srv.mettre_a_jour()[1] is None
+	(serveur / "b.py").write_text("b = 'local'\n", encoding="utf-8")
+	hist, err = srv.historique()
+	assert err is None and hist["revenable"] and len(hist["commits"]) == 2
+	assert srv.revenir(hist["commits"][0]["sha"])[1][0] == 409          # déjà le courant
+
+	res, err = srv.revenir(hist["commits"][1]["sha"])
+	assert err is None, err
+	assert res["fichiers"] == ["a.py"] and res["instantane"]
+	assert (serveur / "a.py").read_text(encoding="utf-8") == "a = 1\n"
+	assert (serveur / "b.py").read_text(encoding="utf-8") == "b = 'local'\n"
+	assert srv.etat(fetch=False)["retard"] == 1
+	assert srv.mettre_a_jour()[1] is None
+	assert (serveur / "a.py").read_text(encoding="utf-8") == "a = 2\n"
+
+
+@pytestmark_git
+def test_git_reel_revenir_refuse_avec_un_commit_local(depots):
+	auteur, serveur = depots
+	_pousser(auteur, "a.py", "a = 2\n")
+	assert srv.mettre_a_jour()[1] is None
+	(serveur / "b.py").write_text("b = 2\n", encoding="utf-8")
+	_g(serveur, "commit", "-q", "-am", "local")
+	hist, _ = srv.historique()
+	assert not hist["revenable"]
+	res, err = srv.revenir(hist["commits"][1]["sha"])
+	assert err[0] == 409
+	assert (serveur / "b.py").read_text(encoding="utf-8") == "b = 2\n"
+
+
+@pytestmark_git
+def test_git_reel_revenir_refuse_si_une_modif_locale_change(depots):
+	auteur, serveur = depots
+	_pousser(auteur, "a.py", "a = 2\n")
+	assert srv.mettre_a_jour()[1] is None
+	(serveur / "a.py").write_text("a = 'local'\n", encoding="utf-8")
+	hist, _ = srv.historique()
+	res, err = srv.revenir(hist["commits"][1]["sha"])
+	assert err[0] == 409
+	assert (serveur / "a.py").read_text(encoding="utf-8") == "a = 'local'\n"

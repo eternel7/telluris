@@ -262,6 +262,28 @@ def test_une_retouche_d_un_seul_cote_passe_a_l_autre():
 	assert docs[0]["cells"] == retouche and docs[0]["nav"] == {"0,0": 8}
 
 
+def test_retouches_des_deux_cotes_la_salle_fait_foi():
+	sid, eid, *_ = G.GARDIENS["malacoda"]
+	releve = G.ESPACES[eid][1]()
+	salle_, espace_ = [r[:] for r in releve], [r[:] for r in releve]
+	salle_[0][0], espace_[0][1] = 1 - releve[0][0], 1 - releve[0][1]
+	docs = [{"_id": sid, "type": "lieu", "cells": salle_}, {"_id": eid, "type": "lieu", "cells": espace_}]
+	G.aligner_salles_sur_espaces(docs)
+	assert docs[1]["cells"] == salle_
+
+
+@pytest.mark.parametrize("cle", list(G.PORTES_CORRIGEES))
+def test_porte_corrigee_seulement_si_la_base_garde_l_ancienne_case(cle):
+	lid, lieu = cle
+	ancienne, corrigee = G.PORTES_CORRIGEES[cle]
+	def faire(pos_base):
+		neuf = {"_id": lid, "type": "connection", "nodes": [{"lieu": lieu, "pos": [0, 0]}]}
+		base = {lid: {**neuf, "nodes": [{"lieu": lieu, "pos": list(pos_base)}]}}
+		return G.garder_portes_de_la_base([neuf], base)[0]["nodes"][0]["pos"]
+	assert faire(ancienne) == corrigee
+	assert faire([1, 1]) == [1, 1]   # déplacée depuis dans l'éditeur : elle fait foi
+
+
 @pytest.mark.parametrize("cle", list(G.GARDIENS))
 def test_chaque_gardien_ouvre_sa_salle(cle):
 	sid, eid, pid, compo, *_ = G.GARDIENS[cle]
@@ -429,3 +451,13 @@ def test_aucune_scene_coupee():
 	porte scellée sous Mu). Lu sur le dump + la sortie du générateur, fautes du lot seules."""
 	monde = list({**BASE, **dict(DOCS)}.values())
 	assert lint_dialogues.fautes_scenes_coupees(monde, ids=set(dict(DOCS))) == []
+
+
+def test_un_lieu_deja_en_base_garde_ses_pnj_et_ses_images():
+	neuf = {"_id": G.HALLGRIM, "type": "lieu", "image": "provisoire.png", "nom": "Ici"}
+	base = {G.HALLGRIM: {**neuf, "image": "livree.jpg", "images": ["livree.jpg"], "pnj": [{"character": "pnj:x"}]}}
+	doc = G.garder_lieux_de_la_base([neuf], base)[0]
+	assert {k: doc.get(k) for k in G.CHAMPS_LIEU_DE_LA_BASE} == {k: base[G.HALLGRIM][k] for k in G.CHAMPS_LIEU_DE_LA_BASE}
+	assert doc["nom"] == "Ici"
+	nouveau = {"_id": "lieu:nouveau_test", "type": "lieu", "image": "a.png"}
+	assert G.garder_lieux_de_la_base([dict(nouveau)], base)[0] == nouveau
