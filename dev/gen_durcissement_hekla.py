@@ -1,0 +1,463 @@
+#!/usr/bin/env python
+# dev/gen_durcissement_hekla.py
+# Durcit l'Enfer de l'Hekla (Auteur, 09/12) : il était trop facile pour un personnage de rang A.
+#
+# Mesure au simulateur de duel (`utils/simulateur`, Zora Scarmouche, assassin 8 : Ag 87 en combat,
+# esquive 29, 7 actions, attaque sournoise ×2) : avant, 99 à 100 % de victoires contre chaque boss
+# et chaque gardien, en 2 tours. Le seuil de toucher d'un monstre (`50 + CC − Ag − esquive`)
+# restait au plancher de 5 % ; seuls l'Agilité (esquive face à elle) et la Résistance (PV) du
+# monstre bougeaient le résultat — le grade, l'armure et les capacités, seuls, n'y faisaient rien.
+#
+# Ce que pose le lot (tables FIGÉES, calibrées au simulateur, jamais recalculées) :
+#   • BOSS (onze espèces uniques des donjons `combat_*` de l'Hekla) : Ag/R/F relevés selon le
+#     cercle, `armure_naturelle`, une compétence ACTIVE de plus, et pour ceux de forme anthrope un
+#     KIT (`items`, tag `humanoide`) lu par `combat.roll_monster_equipment` ; niveau du donjon 5–6
+#     (Héros/Seigneur) et ESCORTE dans la `composition` de la salle ;
+#   • GARDIENS de zone (`combat_arrivee` des lieux de l'Hekla) : grades Héros ×2 / Seigneur ×1,
+#     un comparse de plus ; les espèces PROPRES à l'Hekla sont relevées sur place, les espèces
+#     partagées avec le reste du monde (goule, harpie…) sont remplacées par une VARIANTE
+#     infernale neuve — le reste du monde ne change pas.
+#
+# Calibrage (duel seul, Zora à pleine forme) : boss de ~70 % (Charon) à ~40 % (Antée) de
+# victoires pour Zora, Furies ~85 % chacune (elles viennent à trois) ; gardiens ~80 % (leurs
+# comparses s'y ajoutent). L'escorte n'est pas mesurée : le simulateur ne joue que des duels.
+#
+# Idempotent : valeurs ABSOLUES, chaque doc relu au dump le plus récent, seuls les champs du lot
+# réécrits ; un doc déjà conforme n'est pas réémis. Refuse TOUT le lot sur une anomalie (espèce
+# ou lieu absent, kit invalide, `_id` de variante pris par une autre espèce).
+# Les kits des boss et des variantes anthropes sont aussi déclarés à
+# `dev/gen_equipement_humanoides.py` (table EXHAUSTIVE des humanoïdes), qui les importe d'ici.
+#
+# Usage : python dev/gen_durcissement_hekla.py [--dump chemin]
+# Sortie : jsons/durcissement_hekla_a_importer.json
+
+import copy
+import glob
+import json
+import os
+import sys
+
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SORTIE = "jsons/durcissement_hekla_a_importer.json"
+
+TAG_HUMANOIDE = "humanoide"
+GRADES_GARDIENS = {"profil:heros": 2, "profil:seigneur": 1}
+
+# ── BOSS ──────────────────────────────────────────────────────────────────────────────────────
+# slug → Ag/R/F ABSOLUS, compétences AJOUTÉES, kit (None = corps de bête,
+# pas d'équipement), niveaux du donjon, escorte ajoutée à la composition de la salle.
+BOSS = {
+	# Le nocher : sa gaffe, une rame en guise de massue, la maille sous la robe sombre.
+	"charon": {
+		"attr": {"Ag": (81, 96), "R": (117, 137), "F": (75, 95)},
+		"competences": ["competence:monstre_lamentation"],
+		"items": ["Fauchard_crochet", "Massue", "Cotte_de_mailles", "Camail_de_mailles",
+				  "Capuche_noire", "Gants_peau_noire"],
+		"niveau": (5, 5), "escorte": {"espece:demon_mineur": 2},
+	},
+	# Le juge : sceptre et masse, écailles comme sa queue, qui frappe aussi (dard caudal).
+	"minos": {
+		"attr": {"Ag": (79, 94), "R": (118, 138), "F": (80, 100)},
+		"competences": ["competence:monstre_dard_caudal"],
+		"items": ["Sceptre_os", "Masse_cannelee_perse", "Armure_d_ecailles", "Grand_heaume",
+				  "Gantelets_de_plates"],
+		"niveau": (5, 5), "escorte": {"espece:demon_servant": 2},
+	},
+	# Le glouton : lent, épais, il mord pour se nourrir ; la masse de PV compense l'Agilité.
+	"ciacco": {
+		"attr": {"Ag": (73, 83), "R": (157, 182), "F": (89, 109)},
+		"competences": ["competence:monstre_morsure_vampirique"],
+		"items": ["Massue", "Fleau_monte", "Cuirasse_cuir_noir", "Epaulieres_d_os", "Bracelets_os"],
+		"niveau": (5, 5), "escorte": {"espece:goule_de_la_fange": 3},
+	},
+	# Le démon-loup : corps de bête, il ameute les louves de l'entrepôt.
+	"plutus": {
+		"attr": {"Ag": (77, 92), "R": (121, 141), "F": (88, 113)},
+		"competences": ["competence:monstre_hurlement_de_meute"],
+		"items": None,
+		"niveau": (5, 6), "escorte": {"espece:louve_maigre": 2},
+	},
+	# Le passeur du Styx, « le brûlant » : trident et vouge de batelier, écailles et maille.
+	"phlegyas": {
+		"attr": {"Ag": (73, 88), "R": (120, 140), "F": (91, 116)},
+		"competences": ["competence:monstre_embrasement"],
+		"items": ["Trident_barbele", "Guisarme_vouge", "Armure_d_ecailles", "Heaume_de_fer",
+				  "Mantelet_de_mailles", "Gantelets_de_plates"],
+		"niveau": (5, 6), "escorte": {"espece:demon_guerrier_du_styx": 2},
+	},
+	# Les trois Furies viennent ensemble : le trio EST l'escorte. Fouets du poète latin ;
+	# épaules laissées aux ailes.
+	"furie_tisiphone": {
+		"attr": {"Ag": (70, 85), "R": (110, 130), "F": (85, 105)},
+		"competences": ["competence:monstre_lamentation"],
+		"items": ["Fouet", "Chaine_de_combat", "Cuirasse_cuir_noir", "Gants_fins_noirs", "Bottes_noires"],
+		"niveau": (6, 6), "escorte": {},
+	},
+	"furie_megere": {
+		"attr": {"Ag": (80, 95), "R": (113, 133), "F": (67, 82)},
+		"competences": ["competence:monstre_toucher_spectral"],
+		"items": ["Sceptre_os", "Fouet", "Cuirasse_cuir_noir", "Capuche_noire", "Gants_peau_noire"],
+		"niveau": (6, 6), "escorte": {},
+	},
+	"furie_alecto": {
+		"attr": {"Ag": (93, 113), "R": (122, 142), "F": (79, 99)},
+		"competences": ["competence:monstre_souffle_de_feu"],
+		"items": ["Fouet", "Kestros", "Cuirasse_cuir_noir", "Gants_fins_noirs", "Bottes_noires"],
+		"niveau": (6, 6), "escorte": {},
+	},
+	# Le monstre de la fraude : hybride, aucun équipement ; il a déjà dard, venin et charme.
+	"geryon": {
+		"attr": {"Ag": (71, 86), "R": (114, 139), "F": (93, 118)},
+		"competences": [],
+		"items": None,
+		"niveau": (6, 6), "escorte": {"espece:centaure_du_phlegethon": 3},
+	},
+	# « Mauvaise queue » : le croc des Malebranche, et la queue qui pique.
+	"malacoda": {
+		"attr": {"Ag": (69, 84), "R": (101, 121), "F": (82, 102)},
+		"competences": ["competence:monstre_dard_caudal"],
+		"items": ["Fauchard_crochet", "Glaive_guisarme", "Cuirasse_cuir_noir", "Heaume_de_fer",
+				  "Gantelets_de_plates"],
+		"niveau": (6, 6), "escorte": {"espece:malebranche_de_la_poix": 4},
+	},
+	# Le géant que les chaînes ne retiennent pas : gourdins de géant, fourrures et os.
+	"antee": {
+		"attr": {"Ag": (53, 68), "R": (127, 157), "F": (104, 134)},
+		"competences": ["competence:monstre_hurlement_terrifiant"],
+		"items": ["Kanabo", "Morgenstern", "Braies_fourrure", "Harnais_d_ossements", "Bracelets_os"],
+		"niveau": (6, 6), "escorte": {"espece:geant_ou_titan": 1},
+	},
+}
+
+# ── GARDIENS PROPRES À L'HEKLA (relevés sur place) ───────────────────────────────────────────
+# slug → Ag/R/F ABSOLUS, compétences AJOUTÉES.
+GARDIENS_EN_PLACE = {
+	"louve_maigre": {"attr": {"Ag": (86, 101), "R": (107, 122), "F": (70, 90)}, "competences": []},
+	# Félin léger : trop peu de Force pour inquiéter, il lui faut la morsure.
+	"lonza": {"attr": {"Ag": (92, 112), "R": (91, 106), "F": (77, 92)},
+			  "competences": ["competence:monstre_morsure_vampirique"]},
+	"lion_des_enfers": {"attr": {"Ag": (75, 90), "R": (112, 132), "F": (83, 103)}, "competences": []},
+	"ange_dechu": {"attr": {"Ag": (72, 87), "R": (106, 126), "F": (68, 88)}, "competences": []},
+	"chienne_noire": {"attr": {"Ag": (100, 115), "R": (105, 120), "F": (60, 75)}, "competences": []},
+}
+
+# ── VARIANTES INFERNALES (espèces partagées avec le reste du monde) ──────────────────────────
+# Doc neuf copié de la source (tags, IA, compétences, image, kit), nom et description propres,
+# accord de `gen_genres_especes`, Ag/R/F ABSOLUS, compétences AJOUTÉES à celles de la source. Sa dépouille est le « Restes de … » générique du combat (aucune carcasse).
+VARIANTES = {
+	"goule_de_la_fange": {
+		"source": "goule", "attr": {"Ag": (85, 105), "R": (115, 130), "F": (85, 100)},
+		"competences": ["competence:monstre_morsure_vampirique", "competence:monstre_toucher_petrifiant"],
+		"nom": "Goule de la fange",
+		"description": (
+			"Elles rampent dans la boue froide du troisième cercle, sous une pluie qui ne cesse "
+			"jamais, et se disputent ce qui tombe des tables de la salle du festin. La fange leur "
+			"colle aux griffes jusqu'aux coudes. Le poète florentin ne vit là que des ombres "
+			"couchées dans l'ordure, que la pluie battait ; il ne dit pas ce qui les mangeait."),
+	},
+	"harpie_des_suicides": {
+		"source": "harpie", "attr": {"Ag": (72, 97), "R": (76, 91), "F": (38, 53)},
+		"competences": [],
+		"nom": "Harpie de la forêt des suicidés",
+		"description": (
+			"Elles nichent dans les arbres noirs du septième cercle et en arrachent les feuilles ; "
+			"de chaque déchirure de l'écorce suinte un filet sombre, et monte une plainte. Le poète "
+			"florentin les vit ainsi : larges ailes, cou et visage de femme, pieds griffus, ventre "
+			"de plumes, perchées en criant sur les branches."),
+	},
+	"malebranche_de_la_poix": {
+		"source": "malebranche", "attr": {"Ag": (91, 106), "R": (109, 124), "F": (68, 83)},
+		"competences": [],
+		"nom": "Malebranche de la poix",
+		"description": (
+			"Une Griffe mauvaise de la bande de Malacoda, la peau luisante de poix séchée. Au bord "
+			"de la fosse bouillante, elle guette le dos qui affleure, harpon levé, et ricane avant "
+			"de frapper. Ses compagnes répondent au même ricanement, d'une rive à l'autre."),
+	},
+	"serpent_de_la_fosse": {
+		"source": "serpent_geant", "attr": {"Ag": (75, 95), "R": (120, 150), "F": (70, 100)},
+		"competences": [],
+		"nom": "Serpent de la fosse",
+		"description": (
+			"Un des serpents du septième fossé, où le poète florentin vit des voleurs mordus "
+			"tomber en cendre puis se relever, entiers, pour être mordus encore. Ses écailles "
+			"portent des marques pareilles à des lettres que personne ne sait lire."),
+	},
+	"demon_guerrier_du_styx": {
+		"source": "demon_guerrier", "attr": {"Ag": (80, 100), "R": (97, 122), "F": (68, 93)},
+		"competences": [],
+		"nom": "Démon guerrier du Styx",
+		"description": (
+			"Un des gardes des passerelles jetées sur le marais du Styx, vers les murs de Dité. "
+			"La vapeur du marais a piqué sa cuirasse d'une rouille noire. Il se tient au milieu "
+			"des planches, et les planches ne bougent pas sous lui."),
+	},
+	"centaure_du_phlegethon": {
+		"source": "centaure", "attr": {"Ag": (85, 105), "R": (125, 145), "F": (65, 90)},
+		"competences": [],
+		"nom": "Centaure du Phlégéthon",
+		"description": (
+			"Les centaures courent par milliers sur la rive du Phlégéthon, le fleuve de sang qui "
+			"bout, et tirent sur qui s'en élève plus que sa faute ne le permet. Le poète florentin "
+			"les vit sous la conduite de Chiron, qui écartait sa barbe du bout d'une flèche pour "
+			"parler."),
+	},
+}
+
+# ── LIEUX À GARDIEN ──────────────────────────────────────────────────────────────────────────
+# lieu → (gardien, comparses, nombre de comparses) ; grades GRADES_GARDIENS partout.
+LIEUX = {
+	"arene_de_l_avarice": ("louve_maigre", ["louve_maigre"], 1),
+	"corniches_du_vent": ("lonza", ["lonza"], 2),
+	"desert_de_feu": ("lion_des_enfers", ["lion_des_enfers"], 1),
+	"fange_de_la_gourmandise": ("goule_de_la_fange", ["goule_de_la_fange"], 4),
+	"foret_des_suicides": ("harpie_des_suicides", ["chienne_noire"], 3),
+	"fosse_de_poix": ("malebranche_de_la_poix", ["malebranche_de_la_poix"], 4),
+	"fosse_des_serpents": ("serpent_de_la_fosse", ["serpent_de_la_fosse"], 2),
+	"passerelles_du_styx": ("demon_guerrier_du_styx", ["demon_guerrier_du_styx"], 3),
+	"portes_de_dite": ("ange_dechu", ["ange_dechu"], 3),
+	"rive_du_phlegethon": ("centaure_du_phlegethon", ["centaure_du_phlegethon"], 3),
+}
+
+# Slots que le corps n'a pas (même règle que gen_equipement_humanoides.SLOTS_INTERDITS).
+SLOTS_INTERDITS = {
+	"centaure_du_phlegethon": {"jambes", "pieds"},
+}
+
+
+def kits_humanoides() -> dict:
+	"""slug → kit (sans préfixe) des boss que ce lot arme, pour la table EXHAUSTIVE de
+	`gen_equipement_humanoides` (qui y ajoute elle-même les variantes, au kit de leur source)."""
+	return {slug: list(spec["items"]) for slug, spec in BOSS.items() if spec["items"]}
+
+
+def _dump_le_plus_recent() -> str:
+	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
+	if not dumps:
+		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
+	return dumps[-1]
+
+
+def charger(chemin: str) -> list:
+	with open(chemin, encoding="utf-8") as f:
+		data = json.load(f)
+	return data["docs"] if isinstance(data, dict) and "docs" in data else data
+
+
+def _sans_rev(doc: dict) -> dict:
+	return {k: v for k, v in doc.items() if k != "_rev"}
+
+
+def _poser_attr(doc: dict, attr: dict | None) -> None:
+	if not attr:
+		return
+	base = doc.setdefault("base_attributes", {})
+	for caract, (mini, maxi) in attr.items():
+		base[caract] = {"min": mini, "max": maxi}
+
+
+def _avec_apres(doc: dict, cle_apres: str, cle: str, valeur) -> dict:
+	"""Copie de `doc` avec `cle` posée juste après `cle_apres` (ordre lisible à l'import)."""
+	out = {}
+	for k, v in doc.items():
+		if k == cle:
+			continue
+		out[k] = v
+		if k == cle_apres:
+			out[cle] = valeur
+	if cle not in out:
+		out[cle] = valeur
+	return out
+
+
+def _ajouter_competences(doc: dict, competences: list) -> None:
+	if competences:
+		doc["competences"] = list(dict.fromkeys((doc.get("competences") or []) + competences))
+
+
+def boss_doc(source: dict, spec: dict) -> dict:
+	doc = copy.deepcopy(source)
+	_poser_attr(doc, spec["attr"])
+	_ajouter_competences(doc, spec["competences"])
+	if spec["items"]:
+		if TAG_HUMANOIDE not in doc["tags"]:
+			doc["tags"] = list(doc["tags"]) + [TAG_HUMANOIDE]
+		doc = _avec_apres(doc, "tags", "items", [f"item:{i}" for i in spec["items"]])
+	return doc
+
+
+def variante_doc(slug: str, source: dict, spec: dict, accord: dict) -> dict:
+	doc = {"_id": f"espece:{slug}", "type": "espece", "nom": spec["nom"], **accord}
+	for k, v in source.items():
+		if k in ("_id", "_rev", "type", "nom", "description", "source_espece",
+				 "genre", "pluriel", "nom_propre", "h_aspire", "armure_naturelle"):
+			continue
+		doc[k] = copy.deepcopy(v)
+	doc["description"] = spec["description"]
+	if "infernal" not in doc.get("tags", []):
+		doc["tags"] = list(doc.get("tags", [])) + ["infernal"]
+	_poser_attr(doc, spec["attr"])
+	_ajouter_competences(doc, spec["competences"])
+	return doc
+
+
+def poser_armures(especes_lot: dict, docs_dump: list) -> list:
+	"""Armure naturelle des espèces du lot par la règle de `gen_armure_naturelle` (rang MESURÉ
+	sur le doc relevé, sans le champ) : sa relance après l'import ne la changera pas. Mute
+	`especes_lot` ; rend les erreurs de mesure."""
+	import gen_armure_naturelle as gan
+	docs = [especes_lot.get(d.get("_id"), d) for d in docs_dump if isinstance(d, dict)]
+	docs += [d for i, d in especes_lot.items() if i not in {x.get("_id") for x in docs_dump}]
+	rangs, erreurs = gan.rangs_du_dump(docs)
+	for i, doc in list(especes_lot.items()):
+		rang = rangs.get(i)
+		if rang is None:
+			erreurs.append(f"{i} : rang illisible")
+			continue
+		especes_lot[i] = gan.avec_armure(doc, gan.bonus_armure(rang, doc.get("tags")))
+	return [e for e in erreurs if any(e.startswith(i) for i in especes_lot)]
+
+
+def donjon_doc(source: dict, slug_boss: str, spec: dict) -> dict:
+	doc = copy.deepcopy(source)
+	nmin, nmax = spec["niveau"]
+	doc["niveau_min"], doc["niveau_max"] = nmin, nmax
+	for salle in doc.get("battle_maps") or []:
+		compo = dict(salle.get("composition") or {})
+		# Les comparses d'origine partagés avec le monde passent à leur variante.
+		for slug_v, v in VARIANTES.items():
+			src = f"espece:{v['source']}"
+			if src in compo and f"espece:{slug_v}" in spec["escorte"]:
+				compo.pop(src)
+		for esp, n in spec["escorte"].items():
+			compo[esp] = n
+		salle["composition"] = compo
+		salle["especes"] = list(compo)
+		salle["niveau_min"], salle["niveau_max"] = nmin, nmax
+	return doc
+
+
+def lieu_doc(source: dict, gardien: str, comparses: list, nb: int) -> dict:
+	doc = copy.deepcopy(source)
+	ca = dict(doc.get("combat_arrivee") or {})
+	ca["espece"] = f"espece:{gardien}"
+	ca["profil_weights"] = dict(GRADES_GARDIENS)
+	ca["accompagnants"] = [f"espece:{c}" for c in comparses]
+	ca["nb_accompagnants"] = nb
+	doc["combat_arrivee"] = ca
+	return doc
+
+
+def construire(docs_dump: list) -> tuple[list, list]:
+	"""(docs à importer, erreurs). Aucune erreur ⇒ lot complet ; sinon rien ne doit s'écrire."""
+	parid = {d["_id"]: d for d in docs_dump if isinstance(d, dict) and d.get("_id")}
+	items = {i: d for i, d in parid.items() if i.startswith("item:")}
+	erreurs, sortie = [], []
+
+	sys.path.insert(0, os.path.join(RACINE, "dev"))
+	import gen_equipement_humanoides as geh  # différé : il importe ce module à son tour
+	import gen_genres_especes as gge
+
+	def ajouter(doc: dict) -> None:
+		ancien = parid.get(doc["_id"])
+		if ancien is None or _sans_rev(ancien) != _sans_rev(doc):
+			sortie.append(doc)
+
+	especes_lot = {}
+	for slug, spec in BOSS.items():
+		src = parid.get(f"espece:{slug}")
+		if not src:
+			erreurs.append(f"espèce de boss absente : espece:{slug}")
+			continue
+		doc = boss_doc(src, spec)
+		if spec["items"]:
+			for e in geh.erreurs_kit(slug, doc, spec["items"], items):
+				erreurs.append(f"kit de {slug} : {e}")
+		especes_lot[doc["_id"]] = doc
+
+	for slug, spec in GARDIENS_EN_PLACE.items():
+		src = parid.get(f"espece:{slug}")
+		if not src:
+			erreurs.append(f"gardien absent : espece:{slug}")
+			continue
+		doc = copy.deepcopy(src)
+		_poser_attr(doc, spec["attr"])
+		_ajouter_competences(doc, spec["competences"])
+		especes_lot[doc["_id"]] = doc
+
+	for slug, spec in VARIANTES.items():
+		src = parid.get(f"espece:{spec['source']}")
+		if not src:
+			erreurs.append(f"source de variante absente : espece:{spec['source']}")
+			continue
+		pris = parid.get(f"espece:{slug}")
+		if pris and pris.get("nom") != spec["nom"]:
+			erreurs.append(f"_id pris par une autre espèce : espece:{slug} ({pris.get('nom')})")
+			continue
+		doc = variante_doc(slug, src, spec, gge.accord_de(slug))
+		kit = [i.split(":", 1)[1] for i in doc.get("items") or []]
+		if kit:
+			geh.SLOTS_INTERDITS.update(SLOTS_INTERDITS)
+			for e in geh.erreurs_kit(slug, doc, kit, items):
+				erreurs.append(f"kit de {slug} : {e}")
+		especes_lot[doc["_id"]] = doc
+
+	if not erreurs:
+		erreurs += poser_armures(especes_lot, docs_dump)
+	for doc in especes_lot.values():
+		ajouter(doc)
+
+	donjons: dict = {}
+	connues = set(especes_lot) | {i for i, d in parid.items() if d.get("type") == "espece"}
+	for slug, spec in BOSS.items():
+		for esp in spec["escorte"]:
+			if esp not in connues:
+				erreurs.append(f"escorte de {slug} : {esp} inconnue")
+		djs = [d for d in parid.values() if d.get("type") == "donjon"
+			   and any(f"espece:{slug}" in (s.get("composition") or {}) for s in d.get("battle_maps") or [])]
+		if len(djs) != 1:
+			erreurs.append(f"donjon de {slug} : {len(djs)} trouvé(s), 1 attendu")
+			continue
+		# Une salle peut tenir plusieurs boss (les trois Furies) : retouches cumulées.
+		dj_id = djs[0]["_id"]
+		donjons[dj_id] = donjon_doc(donjons.get(dj_id, djs[0]), slug, spec)
+	for doc in donjons.values():
+		ajouter(doc)
+
+	for slug, (gardien, comparses, nb) in LIEUX.items():
+		src = parid.get(f"lieu:{slug}")
+		if not src or not src.get("combat_arrivee"):
+			erreurs.append(f"lieu à gardien absent : lieu:{slug}")
+			continue
+		for esp in [gardien, *comparses]:
+			if f"espece:{esp}" not in connues:
+				erreurs.append(f"lieu:{slug} : espece:{esp} inconnue")
+		ajouter(lieu_doc(src, gardien, comparses, nb))
+
+	ids = [d["_id"] for d in sortie]
+	if len(set(ids)) != len(ids):
+		erreurs.append("_id en double dans la sortie")
+	return sortie, erreurs
+
+
+def main() -> None:
+	args = sys.argv[1:]
+	source = args[args.index("--dump") + 1] if "--dump" in args else _dump_le_plus_recent()
+	docs, erreurs = construire(charger(source))
+	if erreurs:
+		print("ERREUR — rien n'est écrit :")
+		for e in erreurs:
+			print(f"   {e}")
+		sys.exit(1)
+	chemin = os.path.join(RACINE, SORTIE)
+	with open(chemin, "w", encoding="utf-8") as f:
+		json.dump(docs, f, ensure_ascii=False, indent=2)
+		f.write("\n")
+	print(f"relu {os.path.relpath(source, RACINE)}")
+	print(f"écrit {SORTIE} : {len(docs)} doc(s)")
+	for d in docs:
+		print(f"   {d['_id']}")
+
+
+if __name__ == "__main__":
+	main()

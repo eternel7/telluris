@@ -344,6 +344,13 @@ TABLE = {
 	"lion_des_enfers": ("1x2", "ellipse"),
 	"louve_maigre": None,
 	"chienne_noire": None,
+	# Variantes infernales des gardiens (dev/gen_durcissement_hekla.py, 09/12) : le jeton de leur source.
+	"goule_de_la_fange": None,
+	"harpie_des_suicides": None,
+	"malebranche_de_la_poix": None,
+	"serpent_de_la_fosse": ("1x2", "ellipse"),
+	"demon_guerrier_du_styx": None,
+	"centaure_du_phlegethon": ("1x2", "ellipse"),
 	# Islande (dev/gen_monstres_islande.py, 05/12).
 	"phoque_demoniaque": ("1x2", "ellipse"),
 	# Passages scellés du portail d'Akureyri (dev/gen_portail_akureyri.py, 05/12).
