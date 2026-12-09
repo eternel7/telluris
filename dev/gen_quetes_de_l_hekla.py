@@ -58,6 +58,10 @@ def _charger(nom):
 V = _charger("gen_vestiges_premier_passage")
 import gen_monstres_hekla as M  # noqa: E402
 
+# Champs qu'un lieu lit sur son `modele` : RECOPIE de `db.config.CHAMPS_MODELE_LIEU` (importer db.config ici
+# ouvrirait la connexion CouchDB) — verrouillée par test_quetes_de_l_hekla.
+CHAMPS_MODELE_LIEU = ("dimensions", "cells", "nav")
+
 choix, noeud, ajouter_choix, sans_rev = V.choix, V.noeud, V.ajouter_choix, V.sans_rev
 pnj_doc, entree_pnj, compagnon = V.pnj_doc, V.entree_pnj, V.compagnon
 
@@ -1585,11 +1589,11 @@ def controler_portes(docs, par_id):
 		if d.get("type") != "connection":
 			continue
 		for n in d["nodes"]:
-			cells = (tous.get(n["lieu"]) or {}).get("cells")
+			cells = grille_de(tous, n["lieu"]).get("cells")
 			if cells and tuple(n["pos"]) != (0, 0) and not _praticable(cells, n["pos"]):
 				fautes.append(f"{d['_id']} : {n['lieu']} {n['pos']} n'est pas praticable")
 	for cle, (_s, eid, _p, *_r, cases) in GARDIENS.items():
-		cells = (tous.get(eid) or {}).get("cells") or ESPACES[eid][1]()
+		cells = grille_de(tous, eid).get("cells") or ESPACES[eid][1]()
 		mortes = [c for c in cases if not _praticable(cells, c)]
 		if len(mortes) == len(cases):
 			fautes.append(f"gardien {cle} : aucune de ses cases n'est praticable sur {eid}")
@@ -1671,24 +1675,25 @@ def garder_grilles_de_la_base(docs, par_id):
 
 
 def aligner_salles_sur_espaces(docs):
-	"""Même carte ⇒ même grille : la salle gardée et l'espace où l'on marche montrent la même image. Une
-	retouche faite d'un seul côté (celui qui s'écarte de la grille relevée ici) passe à l'autre (Auteur, 29/11 :
-	Minos, Malacoda). Retouchés tous deux, et autrement : la SALLE fait foi, c'est elle qu'on joue en combat
-	(Auteur, 09/12 : salle de Malacoda / ponts des flammes)."""
+	"""Même carte ⇒ même grille, tenue par un LIEN et non plus par une copie (Auteur, 09/12) : l'espace où l'on
+	marche porte `modele` = la salle de son gardien, et lit sur elle cells, nav et dimensions
+	(`db.config.CHAMPS_MODELE_LIEU`). La SALLE fait foi, c'est elle qu'on joue en combat ; une retouche faite
+	dans l'éditeur depuis l'espace part sur elle, après confirmation."""
 	par = {d["_id"]: d for d in docs}
 	for cle, (sid, eid, *_r) in GARDIENS.items():
 		salle_, espace_ = par.get(sid), par.get(eid)
-		if not salle_ or not espace_ or salle_["cells"] == espace_["cells"]:
+		if not salle_ or not espace_:
 			continue
-		releve = ESPACES[eid][1]()
-		if salle_["cells"] == releve:
-			source, cible = espace_, salle_
-		else:
-			source, cible = salle_, espace_
-		cible["cells"] = source["cells"]
-		if source.get("nav") or "nav" in cible:
-			cible["nav"] = source.get("nav") or {}
+		espace_["modele"] = sid
+		for champ in CHAMPS_MODELE_LIEU:
+			espace_.pop(champ, None)
 	return docs
+
+
+def grille_de(par_id, lieu_id):
+	"""Le doc qui porte la grille de `lieu_id` : lui-même, ou la salle qu'il désigne par `modele`."""
+	d = par_id.get(lieu_id) or {}
+	return par_id.get(d["modele"]) or {} if d.get("modele") else d
 
 
 def main(argv):

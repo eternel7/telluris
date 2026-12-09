@@ -250,17 +250,33 @@ def _db_get(doc_id: str) -> dict | None:
 # aussitôt toutes les implantations qui s'y réfèrent.
 PREFIXE_MODELE = "implantation:"
 CHAMPS_MODELE = ("image", "dimensions", "cells", "nav", "entrees")
+# Même lien entre deux LIEUX (Auteur, 09/12) : un lieu qui montre la même carte qu'un autre — un espace
+# de l'Enfer et la salle de combat de son gardien — lit sa GRILLE sur lui. L'image, elle, reste la sienne.
+# Une retouche faite depuis le lieu qui renvoie part sur le modèle (`lieux.update_cells`, confirmée).
+CHAMPS_MODELE_LIEU = ("dimensions", "cells", "nav")
+CHAMPS_MODELE_PAR_PREFIXE = {PREFIXE_MODELE: CHAMPS_MODELE, "lieu:": CHAMPS_MODELE_LIEU}
+
+
+def champs_modele(doc) -> tuple:
+	"""Champs que `doc` lit sur son modèle : aucun sans `modele`, ou pour un préfixe sans lien."""
+	if not isinstance(doc, dict) or not doc.get("modele"):
+		return ()
+	_id = str(doc.get("_id", ""))
+	for prefixe, champs in CHAMPS_MODELE_PAR_PREFIXE.items():
+		if _id.startswith(prefixe):
+			return champs
+	return ()
 
 
 def suivre_modele(doc: dict | None, get_doc_fn) -> dict | None:
-	"""Pose sur `doc` les `CHAMPS_MODELE` de son lieu modèle (pur : lecteur injecté). Un doc
-	sans `modele`, ou d'un autre préfixe, est rendu tel quel ; modèle introuvable ⇒ aucun de
-	ces champs (jamais une grille périmée)."""
-	if not isinstance(doc, dict) or not doc.get("modele") \
-			or not str(doc.get("_id", "")).startswith(PREFIXE_MODELE):
+	"""Pose sur `doc` les champs (`champs_modele`) de son lieu modèle (pur : lecteur injecté). Un
+	doc sans `modele`, ou d'un autre préfixe, est rendu tel quel ; modèle introuvable ⇒ aucun de
+	ces champs (jamais une grille périmée). Un seul niveau : le modèle est lu BRUT."""
+	champs = champs_modele(doc)
+	if not champs:
 		return doc
 	modele = get_doc_fn(doc["modele"]) or {}
-	for champ in CHAMPS_MODELE:
+	for champ in champs:
 		if champ in modele:
 			doc[champ] = modele[champ]
 		else:
@@ -270,16 +286,16 @@ def suivre_modele(doc: dict | None, get_doc_fn) -> dict | None:
 
 def sans_modele(doc: dict) -> dict:
 	"""Ce qui part en BASE : `doc` lui-même, ou — pour un lieu lié à un modèle — une copie de
-	surface sans les `CHAMPS_MODELE` (l'exemplaire de l'appelant garde sa grille)."""
-	if not isinstance(doc, dict) or not doc.get("modele") \
-			or not str(doc.get("_id", "")).startswith(PREFIXE_MODELE):
+	surface sans les champs lus sur le modèle (l'exemplaire de l'appelant garde sa grille)."""
+	champs = champs_modele(doc)
+	if not champs:
 		return doc
-	return {k: v for k, v in doc.items() if k not in CHAMPS_MODELE}
+	return {k: v for k, v in doc.items() if k not in champs}
 
 
 def get_doc(doc_id: str) -> dict | None:
 	doc = _get_doc_brut(doc_id)
-	if doc is not None and str(doc_id).startswith(PREFIXE_MODELE):
+	if doc is not None and champs_modele(doc):
 		return suivre_modele(doc, _get_doc_brut)
 	return doc
 
@@ -424,13 +440,32 @@ def _cle_find_contenu(selector, fields, limit) -> str | None:
 
 
 def find_docs(selector: dict, fields: list[str] = None, limit: int = 10_000) -> list[dict]:
+	# Lien `modele` suivi ici aussi : un lieu listé montre la grille de son modèle, comme par
+	# `get_doc`. Projection demandant une grille ⇒ `modele` ajouté, sinon le lien serait invisible.
+	if fields and "modele" not in fields and set(fields) & set(CHAMPS_MODELE + CHAMPS_MODELE_LIEU):
+		fields = list(fields) + ["modele"]
 	cache = _doc_cache.get()
 	if cache is not None:
 		cache.finds += 1
 		cle = _cle_find_contenu(selector, fields, limit)
 		if cle is not None:
-			return _find_contenu(cache, cle, selector, fields, limit)
-	return _db_find(selector, fields, limit)
+			return _suivre_modeles(_find_contenu(cache, cle, selector, fields, limit), fields)
+	return _suivre_modeles(_db_find(selector, fields, limit), fields)
+
+
+def _suivre_modeles(docs, fields) -> list[dict] | None:
+	"""`suivre_modele` sur chaque doc lié d'un résultat de recherche ; une projection ne reçoit
+	que les champs qu'elle demandait (`modele` compris s'il a été ajouté par `find_docs`)."""
+	for d in docs or []:
+		champs = champs_modele(d)
+		if not champs:
+			continue
+		suivre_modele(d, _get_doc_brut)
+		if fields:
+			for c in champs:
+				if c not in fields:
+					d.pop(c, None)
+	return docs
 
 
 def _find_contenu(cache: _RequestDocCache, cle: str, selector, fields, limit) -> list[dict] | None:

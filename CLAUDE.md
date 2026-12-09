@@ -315,7 +315,9 @@ utils/
                          #   (instantané stash + refus si fichier local touché), redémarrage par re-exec d'uvicorn
 db/
   config.py              # CouchDB connection, get_doc / save_doc / find_docs helpers, cache de requête ;
-                         #   point unique du lien d'une implantation à son lieu modèle (`suivre_modele` / `sans_modele`)
+                         #   point unique du lien `modele` (`suivre_modele` / `sans_modele`, suivi aussi par `find_docs`) :
+                         #   implantation → lieu modèle, et lieu → lieu (grille seule : espace de l'Enfer ↔ salle du gardien ;
+                         #   retouche depuis l'éditeur ⇒ écrite sur le modèle après confirmation, `vers_modele`)
 models/
   character_stats.py     # BaseStats, DerivedStats, EquipmentBonus, compute_derived_stats(), variables de monde
   character_document.py  # Pydantic spec d'un doc personnage (référence seule — cf. note ci-dessous)

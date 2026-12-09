@@ -189,3 +189,11 @@ Rééchantillonnage **au plus proche voisin** de `dimensions`, `cells`, `nav`, z
 - **Deux temps, un écrivain** : `↔ Appliquer` = état client seul ; `💾` = les écritures ; `↺ Annuler` relit. ⚠️ **Auto-sauvegarde du pinceau SUSPENDUE** pendant l'aperçu (`scheduleGridSend`, `debounceTimer` désarmé) — sinon `cells` neuves sous anciennes `dimensions`.
 - ⚠️ **Écritures séquentielles, jamais `Promise.all`** : (1) `PUT /api/update_cells` avec `dimensions` (autoritative), (2) `PUT /api/lieu/{id}/zone_influences`, (3) un `PUT /admin/doc` par connexion déplacée. (1) et (2) font chacune `get_doc → mutation → save_doc` sur le même doc.
 - ⚠️ **Non recalés** : `position` des personnages présents, `intro.position_depart`, `objectif.position` des quêtes en cours, `combat:*` ouvert sur la carte. Plafond `DIM_MAX` = 512 par axe.
+
+### Grille lue sur un autre lieu (`modele`)
+Un lieu portant `modele: "lieu:…"` lit `cells`, `nav`, `dimensions` sur ce lieu (`db.config.CHAMPS_MODELE_LIEU` ; l'image reste la sienne). Cas d'origine : les 9 espaces de l'Enfer ↔ salle de combat de leur gardien (`gen_quetes_de_l_hekla.aligner_salles_sur_espaces`) — la SALLE fait foi.
+
+- Bandeau `#modele-info` au chargement ; le premier geste qui toucherait la grille (pinceau terrain/nav, 🧹 nav d'une case, ✔ Appliquer 🔍, 🧹 Vider le nav, 💾 📐) passe par `_accorderModele()` : `confirm`, une fois par chargement.
+- `_corpsGrille` : accord ⇒ `vers_modele: true` ; sans accord, `cells`/`nav`/`dimensions` retirés (tags et catégorie partent seuls). Serveur : `update_cells` écrit la grille sur le modèle, **428** sans `vers_modele` (`tests/test_grille_modele.py`).
+- `get_lieux_ids` garde ces lieux (`$or` cells / modele) ; `find_docs` suit le lien, projection comprise.
+- ⚠️ Un redimensionnement du modèle ne recale ni les portes ni les PNJ du lieu qui renvoie.

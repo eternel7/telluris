@@ -244,32 +244,28 @@ def test_un_gardien_vaincu_ne_revient_pas(cle):
 
 
 @pytest.mark.parametrize("cle", list(G.GARDIENS))
-def test_la_salle_et_son_espace_partagent_la_grille(cle):
-	"""Même image ⇒ même grille : une retouche d'éditeur faite d'un seul côté passe à l'autre (Auteur, 29/11)."""
+def test_l_espace_lit_sa_grille_sur_la_salle_de_son_gardien(cle):
+	"""Même image ⇒ même grille, par un LIEN `modele` (Auteur, 09/12) : l'espace ne porte aucune grille, la
+	salle fait foi."""
 	sid, eid, *_ = G.GARDIENS[cle]
-	assert DOCS[sid]["cells"] == DOCS[eid]["cells"]
-	assert (DOCS[sid].get("nav") or {}) == (DOCS[eid].get("nav") or {})
+	espace_ = DOCS.get(eid)
+	assert espace_["modele"] == sid
+	assert not set(G.CHAMPS_MODELE_LIEU) & set(espace_)
+	assert DOCS.get(sid)["cells"] and G.grille_de(DOCS, eid) is DOCS.get(sid)
 
 
-def test_une_retouche_d_un_seul_cote_passe_a_l_autre():
-	sid, eid, *_ = G.GARDIENS["minos"]
-	releve = G.ESPACES[eid][1]()
-	retouche = [[0] * len(r) for r in releve]
-	retouche[0][0] = 1
-	docs = [{"_id": sid, "type": "lieu", "cells": [r[:] for r in releve]},
-			{"_id": eid, "type": "lieu", "cells": retouche, "nav": {"0,0": 8}}]
-	G.aligner_salles_sur_espaces(docs)
-	assert docs[0]["cells"] == retouche and docs[0]["nav"] == {"0,0": 8}
-
-
-def test_retouches_des_deux_cotes_la_salle_fait_foi():
+def test_une_grille_retouchee_de_l_espace_cede_a_la_salle():
 	sid, eid, *_ = G.GARDIENS["malacoda"]
-	releve = G.ESPACES[eid][1]()
-	salle_, espace_ = [r[:] for r in releve], [r[:] for r in releve]
-	salle_[0][0], espace_[0][1] = 1 - releve[0][0], 1 - releve[0][1]
-	docs = [{"_id": sid, "type": "lieu", "cells": salle_}, {"_id": eid, "type": "lieu", "cells": espace_}]
+	salle_ = G.ESPACES[eid][1]()
+	docs = [{"_id": sid, "type": "lieu", "cells": salle_},
+			{"_id": eid, "type": "lieu", "cells": [[0]], "nav": {"0,0": 8}, "dimensions": {"x": 1, "y": 1}}]
 	G.aligner_salles_sur_espaces(docs)
-	assert docs[1]["cells"] == salle_
+	assert docs[1] == {"_id": eid, "type": "lieu", "modele": sid} and docs[0]["cells"] == salle_
+
+
+def test_les_champs_lus_sur_le_modele_sont_ceux_du_moteur():
+	from db import config as db_config
+	assert G.CHAMPS_MODELE_LIEU == db_config.CHAMPS_MODELE_LIEU
 
 
 @pytest.mark.parametrize("cle", list(G.PORTES_CORRIGEES))
@@ -419,7 +415,7 @@ def test_les_ombres_ne_touchent_pas_aux_pnj_vivants():
 def test_toutes_les_images_sont_presentes():
 	for d in DOCS.values():
 		if d.get("type") == "lieu" and d["_id"] not in BASE:
-			dossier = "battle_maps" if d.get("cells") else "towns"
+			dossier = "battle_maps" if G.grille_de(DOCS, d["_id"]).get("cells") else "towns"
 			assert os.path.exists(os.path.join(RESSOURCES, dossier, d["image"])), d["_id"]
 		if d.get("type") == "pnj" and d["_id"] not in BASE:
 			assert os.path.exists(os.path.join(RESSOURCES, "pnj", d["portrait"])), d["_id"]
@@ -429,11 +425,11 @@ def test_toutes_les_images_sont_presentes():
 
 @pytest.mark.parametrize("eid", list(G.ESPACES))
 def test_la_grille_d_un_espace_est_d_un_seul_tenant(eid):
-	cells = DOCS[eid]["cells"]
+	cells = G.grille_de(DOCS, eid)["cells"]
 	assert len(cells) == G.H_CARTE and all(len(r) == G.L_CARTE for r in cells)
 	# La règle de marche (scripts/deplacement.js) : huit directions, seul le `nav` ferme un pas — les
 	# grilles retouchées dans l'éditeur (base) relient parfois deux corniches par une diagonale.
-	nav = DOCS[eid].get("nav") or {}
+	nav = G.grille_de(DOCS, eid).get("nav") or {}
 	sol = {(x, y) for y, r in enumerate(cells) for x, v in enumerate(r) if v}
 	vus, pile = {min(sol)}, [min(sol)]
 	while pile:

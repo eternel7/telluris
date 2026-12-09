@@ -839,6 +839,8 @@ header .aide-btn:hover, header .aide-btn:focus-visible { background: #e6c98e; ou
 				{% endfor %}
 			</select>
 			<div id="load-error" style="color:#c84b4b;font-size:0.68rem;margin-top:4px;min-height:1em;"></div>
+			<!-- Lieu qui lit sa grille sur un modèle (`modele`) : la retouche part sur le modèle. -->
+			<div id="modele-info" hidden style="color:#e0a040;font-size:0.68rem;margin-top:4px;"></div>
 		</div>
 
 		<!-- Node mask + Value selector -->
@@ -1317,6 +1319,11 @@ let currentRev = null;
 // Métadonnées battle map telles qu'en BASE (chargement, puis chaque réponse d'`update_cells`) :
 // seul un écart à cet état part dans la requête (cf. `_bmMetadonnees`).
 let bmBase = { battle: false, tags: [] };
+// Lieu qui lit sa grille (cells, nav, dimensions) sur un MODÈLE (`modele`, db/config.py) : toute
+// retouche de grille part sur le modèle. Confirmée UNE fois par chargement (`_accorderModele`) ;
+// sans cet accord, aucune requête ne porte `cells`/`nav` (le serveur refuserait, 428).
+let lieuModele = null;
+let modeleAccorde = false;
 let currentLocId = null;
 let debounceTimer = null;
 let nav = {};		 // { "x,y": bitmask }
@@ -1958,6 +1965,7 @@ lieuSelect.addEventListener('change', async (e) => {
 				? lieuData.cells.map(row => [...row])
 				: Array.from({ length: rows }, () => Array(cols).fill(1));
 			nav = lieuData.nav ? { ...lieuData.nav } : {};
+			_modeleAppliquer(lieuData);
 			_bmAppliquer(lieuData);
 			zonesPlacements = lieuData.zone_influences ? JSON.parse(JSON.stringify(lieuData.zone_influences)) : [];
 			selectedZoneIdx = -1;
@@ -2112,14 +2120,47 @@ function _bmMajChamps() {
 		`Catégorie : ${bmBase.categorie || '—'} · Sous-catégorie : ${bmBase.sous_categorie || '—'}`;
 }
 
+// ── Grille lue sur un MODÈLE (`modele`) ─────────────────────────────────────────
+function _modeleAppliquer(lieuDoc) {
+	lieuModele = (lieuDoc && lieuDoc.modele) || null;
+	modeleAccorde = false;
+	const info = document.getElementById('modele-info');
+	if (!info) return;
+	info.hidden = !lieuModele;
+	info.textContent = lieuModele
+		? `⚠ Grille lue sur ${lieuModele} : toute retouche de terrain ou de nav modifiera ce lieu-là.`
+		: '';
+}
+
+// Premier geste qui toucherait la grille d'un lieu lié : avertir et faire confirmer. true = on peut
+// écrire (lieu sans modèle, ou accord déjà donné pour ce chargement).
+function _accorderModele() {
+	if (!lieuModele || modeleAccorde) return true;
+	modeleAccorde = confirm(`La grille de ${currentLocId} est celle de ${lieuModele}.\n\n`
+		+ `Vos retouches (terrain, nav, dimensions) modifieront ${lieuModele}, et donc tous les lieux `
+		+ `qui lisent sa grille. Continuer ?`);
+	return modeleAccorde;
+}
+
+// Corps d'une requête `update_cells` : sur un lieu lié, la grille ne part qu'avec l'accord
+// (`vers_modele`) ; sans lui, `cells`/`nav`/`dimensions` sont retirés (tags et catégorie restent).
+function _corpsGrille(corps) {
+	if (!lieuModele) return corps;
+	if (modeleAccorde) return Object.assign(corps, { vers_modele: true });
+	delete corps.cells; delete corps.nav; delete corps.dimensions;
+	return corps;
+}
+
 async function sendGrid() {
-	const payload = Object.assign({
+	const payload = _corpsGrille(Object.assign({
 		_id: currentLocId,
 		_rev: currentRev,
 		cells: grid,
 		nav: nav,
 	}, _bmMetadonnees(bmBase, document.getElementById('bm-categorie').checked,
-		document.getElementById('bm-tags').value));
+		document.getElementById('bm-tags').value)));
+	// Lieu lié, sans accord et sans métadonnée changée : rien à écrire.
+	if (!('cells' in payload) && !('categorie' in payload) && !('tags' in payload)) return;
 
 	try {
 		const res = await fetch('/api/update_cells', {
@@ -2701,6 +2742,8 @@ canvas.addEventListener('mousedown', e => {
 	// Visée 🚪 d'une entrée de colonie : même interception en tête.
 	if (entreesVisee !== null) { e.preventDefault(); _entreesViser(e); return; }
 	if (modeDeplacement && !editionPendantTest()) return;
+	// Grille lue sur un modèle : le premier coup de pinceau (terrain / nav) demande confirmation.
+	if ((editMode === 'terrain' || editMode === 'nav') && !_accorderModele()) return;
 	isPainting = true;
 	paintEtTest(e);
 });
@@ -4396,19 +4439,20 @@ function appliquerRedimensionnement() {
 // en silence. Les connexions sont d'autres documents : elles n'entrent pas dans cette course.
 async function enregistrerRedimensionnement() {
 	if (!redimEnAttente || !currentLocId) return;
+	if (!_accorderModele()) return;
 	_dimMsg('Enregistrement…', false);
 	try {
 		const res = await fetch('/api/update_cells', {
 			method: 'PUT',
 			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify(Object.assign({
+			body: JSON.stringify(_corpsGrille(Object.assign({
 				_id: currentLocId,
 				_rev: currentRev,
 				cells: grid,
 				nav: nav,
 				dimensions: { x: cols, y: rows },
 			}, _bmMetadonnees(bmBase, document.getElementById('bm-categorie').checked,
-				document.getElementById('bm-tags').value))),
+				document.getElementById('bm-tags').value)))),
 		});
 		if (!res.ok) {
 			const err = await res.json().catch(() => ({}));
@@ -4726,13 +4770,14 @@ async function appliquerGrilleProposee() {
 			? `${differentes} case(s) sur ${cols * rows} et ${navDifferents} masque(s) nav changeront. `
 				+ `Seuls les champs cells et nav sont écrits ; les murs nav déjà posés sont gardés.`
 			: `${differentes} case(s) sur ${cols * rows} changeront. Seul le champ cells est écrit.`))) return;
+	if (!_accorderModele()) return;
 	const lieuId = currentLocId;
 	const cellules = grilleProposee.map(l => l.slice());
 	// UNION bit à bit avec le `nav` courant : un mur posé au pinceau PENDANT l'aperçu (la
 	// proposition a été lue avant lui) n'est pas perdu.
 	const murs = Object.assign({}, nav);
 	for (const [k, v] of Object.entries(navProposee || {})) murs[k] = (Number(murs[k]) || 0) | (Number(v) || 0);
-	const corps = avecNav ? { _id: lieuId, cells: cellules, nav: murs } : { _id: lieuId, cells: cellules };
+	const corps = _corpsGrille(avecNav ? { _id: lieuId, cells: cellules, nav: murs } : { _id: lieuId, cells: cellules });
 	const ancienne = grid, ancienNav = nav;
 	// ⚠️ `grid` et `nav` sont remplacés AVANT l'envoi : un auto-envoi du pinceau encore en
 	// attente (800 ms) — `sendGrid` envoie les DEUX — qui partirait pendant la requête enverrait
@@ -4781,6 +4826,7 @@ async function viderNav() {
 	if (!nbMurs) { _grilleMsg('Aucun mur nav sur ce lieu : rien à vider.', false); return; }
 	if (!confirm(`Vider le nav de ${currentLocId} ?\n\n${nbMurs} masque(s) nav seront effacés en base, `
 		+ `y compris les murs peints à la main. Seul le champ nav est écrit ; cells est intact.`)) return;
+	if (!_accorderModele()) return;
 	const lieuId = currentLocId;
 	const ancienNav = nav;
 	// ⚠️ Vidé AVANT l'envoi, comme dans ✔ Appliquer : un auto-envoi du pinceau en attente
@@ -4792,7 +4838,7 @@ async function viderNav() {
 		const res = await fetch('/api/update_cells', {
 			method: 'PUT',
 			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ _id: lieuId, nav: {} }),
+			body: JSON.stringify(_corpsGrille({ _id: lieuId, nav: {} })),
 		});
 		if (!res.ok) {
 			const err = await res.json().catch(() => ({}));
@@ -6295,7 +6341,7 @@ navClearBtn.addEventListener('click', () => {
     updateDirButtons(0);
     navInfo.textContent = 'Masque effacé — cliquez une cellule pour appliquer';
     // Si une cellule est sélectionnée, on efface aussi sa restriction
-    if (navSelectedCell) {
+    if (navSelectedCell && _accorderModele()) {
         const key = `${navSelectedCell.cx},${navSelectedCell.cy}`;
         delete nav[key];
         renderGrid();

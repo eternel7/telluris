@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import FastAPI, HTTPException, Depends, APIRouter, Response, Request, Body
 from urllib.parse import unquote
 from pydantic import BaseModel
-from db.config import db, get_doc, save_doc, find_docs
+from db.config import db, get_doc, save_doc, find_docs, champs_modele
 from utils.characters import get_selected_character
 from utils.auth import get_current_user
 from utils import acces, capacites, colonisation, enseignes, enseignes_icones, pnj as pnj_util, proprietes
@@ -244,9 +244,11 @@ def get_lieu_directions(current_user: dict = Body(...), lieu_doc: dict = Body(..
 def get_lieux_ids(current_user: dict = Body(...)):
 	if not current_user:
 		return None
+	# Un lieu qui lit sa grille sur un modèle (`modele`, db/config.py) n'a pas de `cells` en base :
+	# il reste dans le sélecteur.
 	selector = {
 		"type": "lieu",
-		"cells": {"$exists": True}
+		"$or": [{"cells": {"$exists": True}}, {"modele": {"$exists": True}}]
 	}
 	# `_find` plafonne à 25 sans `limit` : au-delà, les derniers `_id` (lieu:rhemi…) disparaissaient
 	# categorie / tags : pastilles de filtre du sélecteur de /admin/editor
@@ -624,14 +626,32 @@ async def update_cells(
 			if "dimensions" in cells_info else None)
 		lieu_doc = get_doc(lieu_id)
 		if lieu_doc:
+			# Lieu qui lit sa grille sur un MODÈLE (`modele`, db/config.py) : la retouche part sur le
+			# modèle — confirmée dans l'éditeur (`vers_modele`), jamais écrite à son insu.
+			grille_doc = lieu_doc
+			if champs_modele(lieu_doc) and any(c in cells_info for c in ("cells", "nav", "dimensions")):
+				if not cells_info.get("vers_modele"):
+					raise HTTPException(status_code=428, detail=(
+						f"La grille de ce lieu est celle de {lieu_doc['modele']} : confirmer pour la modifier là-bas."))
+				grille_doc = get_doc(lieu_doc["modele"])
+				if not grille_doc:
+					raise HTTPException(status_code=404, detail=f"Modèle introuvable : {lieu_doc['modele']}")
 			if "cells" in cells_info:
-				lieu_doc["cells"] = cells
+				grille_doc["cells"] = cells
 			# `nav` ABSENT ⇒ jamais écrit : le ✔ Appliquer de la carte 🔍 n'envoie que `cells`.
 			# Le pinceau, lui, l'envoie toujours — son chemin est inchangé.
 			if "nav" in cells_info:
-				lieu_doc["nav"] = cells_info["nav"]
+				grille_doc["nav"] = cells_info["nav"]
 			if dimensions:
-				lieu_doc["dimensions"] = dimensions
+				grille_doc["dimensions"] = dimensions
+			if grille_doc is not lieu_doc:
+				if save_doc(grille_doc) is None:
+					raise HTTPException(status_code=409, detail="Conflit de sauvegarde — rechargez et réessayez.")
+				for c in champs_modele(lieu_doc):
+					if c in grille_doc:
+						lieu_doc[c] = grille_doc[c]
+				if "tags" not in cells_info and "categorie" not in cells_info:
+					return lieu_doc
 			# Métadonnées battle map (optionnelles) : tags + catégorie pour la sélection pondérée.
 			if "tags" in cells_info:
 				lieu_doc["tags"] = cells_info["tags"]

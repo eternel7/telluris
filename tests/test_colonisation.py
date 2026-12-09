@@ -130,9 +130,22 @@ def test_corriger_le_modele_corrige_l_implantation_et_un_lieu_ordinaire_n_est_pa
 	assert db_config.suivre_modele(imp, {m["_id"]: m}.get)["image"] == "neuve.png"
 	# modèle introuvable : aucune grille périmée ne survit
 	assert "cells" not in db_config.suivre_modele({"_id": "implantation:y", "modele": "lieu:absent", "cells": [[1]]}, {}.get)
-	lieu = {"_id": "lieu:ville", "modele": m["_id"], "cells": [[1]]}
-	assert db_config.suivre_modele(lieu, {m["_id"]: m}.get)["cells"] == [[1]]
-	assert db_config.sans_modele(lieu) is lieu
+	# un doc d'un autre préfixe n'est pas touché
+	autre = {"_id": "pnj:x", "modele": m["_id"], "cells": [[1]]}
+	assert db_config.suivre_modele(autre, {m["_id"]: m}.get)["cells"] == [[1]]
+	assert db_config.sans_modele(autre) is autre
+
+
+def test_un_lieu_lie_a_un_autre_lieu_ne_lit_que_sa_grille():
+	"""Espace de l'Enfer ↔ salle de son gardien (Auteur, 09/12) : cells, nav, dimensions suivent ; l'image reste."""
+	m = _modele()
+	lieu = {"_id": "lieu:espace", "modele": m["_id"], "image": "propre.webp", "cells": [[9]]}
+	lu = db_config.suivre_modele(dict(lieu), {m["_id"]: m}.get)
+	assert all(lu[c] == m[c] for c in db_config.CHAMPS_MODELE_LIEU if c in m)
+	assert lu["image"] == "propre.webp" and "entrees" not in lu
+	ecrit = db_config.sans_modele(lu)
+	assert not set(db_config.CHAMPS_MODELE_LIEU) & set(ecrit) and ecrit["image"] == "propre.webp"
+	assert db_config.sans_modele({"_id": "lieu:seul", "cells": [[1]]})["cells"] == [[1]]
 
 
 # ── Fonder (§ 2) ─────────────────────────────────────────────────────────────────────
