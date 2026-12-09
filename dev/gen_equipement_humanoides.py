@@ -292,6 +292,17 @@ SLOTS_INTERDITS = {
 	"satyre": {"jambes", "pieds"},
 }
 
+# Boss de l'Hekla armés et variantes infernales des gardiens (Auteur, 09/12) : déclarés par
+# dev/gen_durcissement_hekla.py, qui fait foi (kits des boss) ; une variante reprend le kit de sa source.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_durcissement_hekla as _hekla  # noqa: E402
+
+TABLE.update(_hekla.kits_humanoides())
+for _slug, _variante in _hekla.VARIANTES.items():
+	if _variante["source"] in TABLE:
+		TABLE[_slug] = TABLE[_variante["source"]]
+SLOTS_INTERDITS.update(_hekla.SLOTS_INTERDITS)
+
 
 def _dump_le_plus_recent() -> str:
 	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))

@@ -52,6 +52,8 @@ FEMININS = {
 	"murene_geante", "echidna",
 	# L'Hekla (dev/gen_monstres_hekla.py, 28/11) : les trois Furies et les bêtes de Dante.
 	"furie_alecto", "furie_megere", "furie_tisiphone", "lonza", "louve_maigre", "chienne_noire",
+	# Variantes infernales des gardiens (dev/gen_durcissement_hekla.py, 09/12).
+	"goule_de_la_fange", "harpie_des_suicides",
 	# Passages scellés du portail d'Akureyri (dev/gen_portail_akureyri.py, 05/12).
 	"salamandre_de_braise",
 }
@@ -102,6 +104,8 @@ MASCULINS = {
 	# L'Hekla (dev/gen_monstres_hekla.py, 28/11) : gardiens, geôliers et le Lion.
 	"charon", "minos", "ciacco", "plutus", "phlegyas", "geryon", "malacoda", "antee", "malebranche",
 	"ange_dechu", "lion_des_enfers",
+	# Variantes infernales des gardiens (dev/gen_durcissement_hekla.py, 09/12).
+	"malebranche_de_la_poix", "serpent_de_la_fosse", "demon_guerrier_du_styx", "centaure_du_phlegethon",
 	# Islande (dev/gen_monstres_islande.py, 05/12).
 	"phoque_demoniaque", "hrimthurs", "fils_de_muspell",
 }
@@ -131,7 +135,7 @@ PROPRES = {"abhartach", "aicha_kandicha", "ammit", "apep", "cath_palug", "cupido
 
 # « h » aspiré : « la Harpie » et non « l'Harpie ». Hydre, Horreur, Hippogriffe, Homme Arbre
 # s'élident.
-H_ASPIRES = {"harpie", "hyenes", "hrimthurs"}
+H_ASPIRES = {"harpie", "hyenes", "hrimthurs", "harpie_des_suicides"}
 
 
 def _dump_le_plus_recent() -> str:
