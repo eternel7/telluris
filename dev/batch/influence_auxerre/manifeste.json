@@ -1,0 +1,20 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/t9bvzutf60i1hmk5yqop9o749z4hrqu1vvzc"
+	],
+	"images": {
+		"comte_humain_m_palais_comtal_d_auxerre01": "comte_humain_m_palais_comtal_d_auxerre01.webp",
+		"echevine_naine_f_palais_comtal_d_auxerre01": "echevine_naine_f_palais_comtal_d_auxerre01.webp",
+		"commandeur_elfe_m_temple_portail_d_auxerre01": "commandeur_elfe_m_temple_portail_d_auxerre01.webp",
+		"chambellan_hobbit_m_palais_comtal_d_auxerre01": "chambellan_hobbit_m_palais_comtal_d_auxerre01.webp",
+		"clerc_humain_m_palais_comtal_d_auxerre01": "clerc_humain_m_palais_comtal_d_auxerre01.webp",
+		"garde_magasin_ogre_m_entrepot_d_auxerre01": "garde_magasin_ogre_m_entrepot_d_auxerre01.webp",
+		"sacristine_elfe_f_saint_eusebe_d_auxerre01": "sacristine_elfe_f_saint_eusebe_d_auxerre01.webp",
+		"charbonniere_hobbit_f_bons_cousins01": "charbonniere_hobbit_f_bons_cousins01.webp",
+		"palais_comtal_d_auxerre01": "palais_comtal_d_auxerre01.webp",
+		"charbonniere_des_bons_cousins01": "charbonniere_des_bons_cousins01.webp"
+	},
+	"echecs": []
+}

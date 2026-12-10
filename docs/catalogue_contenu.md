@@ -152,6 +152,14 @@ Contenu : `dev/gen_influence_mu.py` → **un seul** `jsons/influence_mu_a_import
 
 Verrouillé par `tests/test_influence_mu.py`.
 
+### Personnalités d'influence d'Auxerre — sept sièges
+Contenu : `dev/gen_influence_auxerre.py` → **un seul** `jsons/influence_auxerre_a_importer.json` (delta seul ; `--images-attendues` tant que le lot n'est pas revenu). Décisions : `docs/conception_influence_auxerre.md`.
+- Sept personnalités (Éléonore, Gautier, Malakor RELUS ; quatre `pnj:*` neufs, le Maître de la vente sans portrait) ; intermédiaires neufs Josselin, Colin, Gervais, Hersende, Fanchon ; George Dourdan et Borin relus (antichambre + lecture de la mine).
+- Deux lieux neufs et leurs portes : palais comtal (42,28), charbonnière des Bons Cousins (83,15) ; présences ajoutées en fin de liste à la cathédrale et à Saint-Eusèbe.
+- Images : `dev/gen_images_influence_auxerre.py` (10, plafond 13).
+
+Verrouillé par `tests/test_influence_auxerre.py`.
+
 ### Escortes de progéniture
 - Contenu : `dev/retires/gen_escorte_marchands.py`, `dev/gen_progeniture.py`, `dev/retires/gen_escorte_guilde.py`, `jsons/escorte_aline_varnepierre_a_importer.json`. ⚠️ Aline Varnepierre est dans les DEUX canaux et partage le même id — renommer le lieu ou corriger son prénom ferait diverger les ids **en silence** : `gen_progeniture.py` et cet import se retouchent ensemble.
 
