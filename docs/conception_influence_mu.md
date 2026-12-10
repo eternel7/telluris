@@ -78,7 +78,7 @@ Perdants typiques : Cristalliers ↔ Conseil (quotas) · Templiers ↔ Institut 
 
 ## 8. Reste à trancher (session de réalisation)
 
-- Noms des PNJ neufs (tout ce qui est en `…`).
+- Noms des PNJ neufs (sièges sans nom propre au § 2).
 - Lieu de l'antichambre des Paladins et de la garde.
 - Chiffres des opinions de départ par siège.
 - Lectures du sceau par intermédiaire ; offres écrites par siège.
