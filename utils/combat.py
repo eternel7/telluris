@@ -45,6 +45,7 @@ from utils import equipement_monstre
 from utils import variantes_monstre
 from utils import elites
 from utils import debuffs_monstre
+from utils import renfort_monstre
 from utils import parties_corps
 from utils import journal
 from utils import pieges as pieges_util
@@ -4666,7 +4667,10 @@ def build_monster_snapshot(espece: dict, profil: dict | None, idx: int, equiper:
 			equipment = recompute_equipment_bonus(slots_monstre)
 		attaque_profils = _weapon_attacks({"slots": slots_monstre}, base_stats)
 	# ARMURE NATURELLE de l'espèce : cumulée aux pièces d'un humanoïde armé (Auteur, 15/11).
-	armure_naturelle = armure_naturelle_espece(espece)
+	# + RENFORT des hauts profils (utils/renfort_monstre, Auteur 10/12) : déterministe, donc
+	# compté aussi par le snapshot de référence (potentiel, XP).
+	armure_naturelle = armure_naturelle_espece(espece) + renfort_monstre.armure_profil(
+		espece, niveau if profil else None)
 	avec_armure_naturelle(equipment, armure_naturelle)
 	derived = compute_derived_stats(base_stats, niveau=niveau, equipment=equipment, des_cc=des_cc)
 	portee = max(1, int(_profil_arme_monstre({"attaque_profils": attaque_profils or []}).get("portee", 1)))
@@ -4805,6 +4809,12 @@ def build_monster_snapshot(espece: dict, profil: dict | None, idx: int, equiper:
 	# équipement : `equiper=False` = snapshot de référence déterministe, sans debuff).
 	if is_humanoide and equiper:
 		debuffs_monstre.poser(snap, debuffs_monstre.tirer(profil))
+	# COMPÉTENCE de famille des hauts profils (utils/renfort_monstre), au TIRAGE comme les debuffs.
+	if profil and equiper:
+		deja = [c.get("id") for c in competences_innees] + list(snap.get("competences_monstre") or [])
+		ajout = renfort_monstre.tirer_competence(espece, niveau, deja)
+		if ajout:
+			snap.setdefault("competences_monstre", []).append(ajout)
 	# Type d'IA (tags `ia_*`, utils/ia_monstre), FIGÉ au snapshot pour ce profil.
 	ia = ia_monstre.ia_du_snapshot(espece.get("tags"), profil_id)
 	if ia:
@@ -7102,7 +7112,7 @@ def preparer_monstres(monstres: list, rand_fn=random.random) -> None:
 		libres = [k for k in range(i + 1, len(monstres)) if k not in traites
 				  and monstres[k].get("espece_id") == m.get("espece_id")
 				  and not monstres[k].get("est_invocation")]
-		affixes = elites.tirer_affixes(rand_fn, jumeau_possible=bool(libres))
+		affixes = elites.tirer_affixes(rand_fn, jumeau_possible=bool(libres), niveau=m.get("niveau"))
 		elites.appliquer_affixes(m, affixes, espece)
 		if "jumeau" in affixes:
 			k = libres[0]

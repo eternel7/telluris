@@ -218,6 +218,9 @@ MAILLON_FAIBLE_INT: int = 40
 # avec cette chance, 1 à `ELITE_AFFIXE_MAX` traits nommés dans son titre (utils/elites.py).
 ELITE_AFFIXE_NIVEAU_MIN: int = 4
 ELITE_AFFIXE_PROBA: float = 0.35
+# Chance d'affixe PAR NIVEAU de profil (Auteur, 10/12) ; niveau au-delà du barème ⇒ la dernière
+# valeur, en deçà ou barème vide ⇒ `ELITE_AFFIXE_PROBA`.
+ELITE_AFFIXE_PROBA_NIVEAU: dict[str, float] = {"4": 0.35, "5": 0.5, "6": 0.65}
 ELITE_AFFIXE_MAX: int = 3
 ELITE_VIGILANT_DETECTION: int = 25   # points de détection en plus (Vigilant)
 ELITE_VENGEUR_PCT: float = 0.15      # dégâts de l'explosion = part des PV max (Vengeur)
@@ -227,6 +230,11 @@ ELITE_ENRAGE_BUFF: int = 15          # F et Ag gagnées en enrageant
 # DEBUFFS selon le PROFIL (Auteur, 09/12 ; utils/debuffs_monstre.py) : chance par niveau de profil
 # qu'un humanoïde reçoive un debuff de son rôle (mage, archer, mêlée) ; absent du barème = aucun.
 MONSTRE_DEBUFF_PROBA_NIVEAU: dict[str, float] = {"3": 0.35, "4": 0.5, "5": 0.65, "6": 0.8}
+# RENFORT des hauts profils (Auteur, 10/12 ; utils/renfort_monstre.py), hors espèce `unique` :
+# PA naturels AJOUTÉS par niveau de profil (absent du barème = 0) ;
+MONSTRE_ARMURE_PROFIL_NIVEAU: dict[str, int] = {"5": 1, "6": 2}
+# chance par niveau de profil d'une compétence innée ACTIVE de plus, tirée au pool de sa famille.
+MONSTRE_COMPETENCE_PROBA_NIVEAU: dict[str, float] = {"5": 0.5, "6": 0.8}
 # ANTI-SOIN : part maximale (en %) des soins qu'un effet peut retirer.
 ANTI_SOIN_PCT_MAX: int = 90
 # BOSS À PHASES : seuils de PV (en part des PV max) où un `boss` change de comportement.
@@ -1227,6 +1235,8 @@ def current_world_variables() -> dict:
 		"MONSTRE_EQUIPEMENT_PROBA": MONSTRE_EQUIPEMENT_PROBA,
 		"MONSTRE_EQUIPEMENT_PROBA_NIVEAU": dict(MONSTRE_EQUIPEMENT_PROBA_NIVEAU),
 		"MONSTRE_DEBUFF_PROBA_NIVEAU": dict(MONSTRE_DEBUFF_PROBA_NIVEAU),
+		"MONSTRE_ARMURE_PROFIL_NIVEAU": dict(MONSTRE_ARMURE_PROFIL_NIVEAU),
+		"MONSTRE_COMPETENCE_PROBA_NIVEAU": dict(MONSTRE_COMPETENCE_PROBA_NIVEAU),
 		"ANTI_SOIN_PCT_MAX": ANTI_SOIN_PCT_MAX,
 		"MONSTRE_EQUIPEMENT_RARETE_NIVEAU": dict(MONSTRE_EQUIPEMENT_RARETE_NIVEAU),
 		"MONSTRE_EQUIPEMENT_RARETE_DECOTE": MONSTRE_EQUIPEMENT_RARETE_DECOTE,
@@ -1262,6 +1272,7 @@ def current_world_variables() -> dict:
 		"MAILLON_FAIBLE_INT": MAILLON_FAIBLE_INT,
 		"ELITE_AFFIXE_NIVEAU_MIN": ELITE_AFFIXE_NIVEAU_MIN,
 		"ELITE_AFFIXE_PROBA": ELITE_AFFIXE_PROBA,
+		"ELITE_AFFIXE_PROBA_NIVEAU": dict(ELITE_AFFIXE_PROBA_NIVEAU),
 		"ELITE_AFFIXE_MAX": ELITE_AFFIXE_MAX,
 		"ELITE_VIGILANT_DETECTION": ELITE_VIGILANT_DETECTION,
 		"ELITE_VENGEUR_PCT": ELITE_VENGEUR_PCT,
@@ -1670,6 +1681,19 @@ def load_world_variables() -> dict:
 		MONSTRE_DEBUFF_PROBA_NIVEAU.clear()
 		MONSTRE_DEBUFF_PROBA_NIVEAU.update(bareme_debuff)
 	ANTI_SOIN_PCT_MAX = max(0, min(100, int(v.get("ANTI_SOIN_PCT_MAX", ANTI_SOIN_PCT_MAX))))
+	# Barèmes par niveau de profil, MUTÉS EN PLACE ; entrée illisible écartée.
+	for _nom, _bareme, _lire in (("ELITE_AFFIXE_PROBA_NIVEAU", ELITE_AFFIXE_PROBA_NIVEAU, lambda x: max(0.0, min(1.0, float(x)))),
+							   ("MONSTRE_COMPETENCE_PROBA_NIVEAU", MONSTRE_COMPETENCE_PROBA_NIVEAU, lambda x: max(0.0, min(1.0, float(x)))),
+							   ("MONSTRE_ARMURE_PROFIL_NIVEAU", MONSTRE_ARMURE_PROFIL_NIVEAU, lambda x: max(0, int(x)))):
+		if isinstance(v.get(_nom), dict):
+			_neuf = {}
+			for niv, val in v[_nom].items():
+				try:
+					_neuf[str(int(niv))] = _lire(val)
+				except (TypeError, ValueError):
+					continue
+			_bareme.clear()
+			_bareme.update(_neuf)
 	if isinstance(v.get("MONSTRE_EQUIPEMENT_RARETE_NIVEAU"), dict):
 		seuils = {}
 		for rarete, niv in v["MONSTRE_EQUIPEMENT_RARETE_NIVEAU"].items():

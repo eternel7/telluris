@@ -1,7 +1,8 @@
 """Élites et boss (pur ; Auteur, 09/12) : AFFIXES d'élite tirés au spawn et PHASES des boss.
 
 AFFIXES : un spécimen de profil au moins `ELITE_AFFIXE_NIVEAU_MIN` (hors invocation et espèce
-`unique`) reçoit, avec la chance `ELITE_AFFIXE_PROBA`, 1 à `ELITE_AFFIXE_MAX` traits, nommés
+`unique`) reçoit, avec la chance de son niveau (`ELITE_AFFIXE_PROBA_NIVEAU`, repli
+`ELITE_AFFIXE_PROBA`), 1 à `ELITE_AFFIXE_MAX` traits, nommés
 dans son titre (« Ogre vigilant et enragé », accordés au `genre` / `pluriel` de l'espèce) :
   · vigilant   : + `ELITE_VIGILANT_DETECTION` à son seuil de détection ;
   · vengeur    : explose à sa mort — `ELITE_VENGEUR_PCT` de ses PV max à chaque ennemi au contact ;
@@ -21,6 +22,7 @@ from __future__ import annotations
 import random
 
 from models import character_stats
+from utils import renfort_monstre
 
 AFFIXES = ("vigilant", "vengeur", "regenerant", "enrage", "jumeau", "mimetique")
 # (masculin, féminin, masculin pluriel, féminin pluriel)
@@ -61,10 +63,19 @@ def nombre_affixes(rand_fn=random.random) -> int:
 	return max(1, min(n, int(character_stats.ELITE_AFFIXE_MAX)))
 
 
-def tirer_affixes(rand_fn=random.random, jumeau_possible: bool = False) -> list:
-	"""Traits d'un spécimen, ou [] (chance `ELITE_AFFIXE_PROBA`). `jumeau` seulement si un
+def proba_affixe(niveau=None) -> float:
+	"""Chance d'affixe au niveau de profil : `ELITE_AFFIXE_PROBA_NIVEAU`, repli `ELITE_AFFIXE_PROBA`."""
+	defaut = float(character_stats.ELITE_AFFIXE_PROBA)
+	try:
+		return float(renfort_monstre.valeur_bareme(character_stats.ELITE_AFFIXE_PROBA_NIVEAU, niveau, defaut))
+	except (TypeError, ValueError):
+		return defaut
+
+
+def tirer_affixes(rand_fn=random.random, jumeau_possible: bool = False, niveau=None) -> list:
+	"""Traits d'un spécimen, ou [] (chance `proba_affixe(niveau)`). `jumeau` seulement si un
 	congénère libre l'attend (`jumeau_possible`)."""
-	if rand_fn() >= float(character_stats.ELITE_AFFIXE_PROBA):
+	if rand_fn() >= proba_affixe(niveau):
 		return []
 	pool = [a for a in AFFIXES if a != "jumeau" or jumeau_possible]
 	out = []
