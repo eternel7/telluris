@@ -12,7 +12,7 @@ from fastapi import APIRouter, Body, Depends, HTTPException
 
 from db.config import find_docs, get_doc, save_doc
 from routers.pnj import _inventory_payload, _pnj_du_lieu
-from utils import contenants, focalisation, indicateurs, influence, quetes, rang_quete, recrutement, transport
+from utils import contenants, focalisation, indicateurs, influence, portraits_pnj, quetes, rang_quete, recrutement, transport
 from utils.auth import get_current_user
 from utils.characters import carried_weight, charge_max_of, cuivre_to_purse, get_selected_character, money_to_cuivre
 from utils import fiche as fiche_util
@@ -66,8 +66,9 @@ def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 		en_cours.append(d)
 	return {
 		"personnalite": {"id": pid, "nom": perso.get("nom"), "siege": b.get("siege"),
-						 "portrait": perso.get("portrait")},
-		"intermediaire": {"nom": interm.get("nom"), "portrait": interm.get("portrait")},
+						 "portrait": portraits_pnj.portrait_effectif(character, perso, b.get("antichambre"))},
+		"intermediaire": {"nom": interm.get("nom"),
+						  "portrait": portraits_pnj.portrait_effectif(character, interm, b.get("antichambre"))},
 		"etape": et,
 		"etape_libelle": influence.LIBELLES_ETAPE.get(et, et),
 		"indices": influence.indices(op),
@@ -87,6 +88,10 @@ def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 async def influence_antichambre(current_user: Annotated[dict, Depends(get_current_user)], personnalite: str = ""):
 	character, perso = _perso_et_personnalite(current_user, personnalite)
 	cles, tire = influence.offres_tirees(character, perso)
+	antichambre = influence.bloc_perso(perso).get("antichambre")
+	interm = get_doc(influence.bloc_perso(perso).get("intermediaire")) or {}
+	for doc in (perso, interm):
+		tire = portraits_pnj.tirer(character, doc, antichambre) or tire
 	if tire and save_doc(character) is None:
 		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 	return _payload(character, perso, cles)

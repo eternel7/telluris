@@ -107,8 +107,8 @@ HOHEPA = "pnj:hohepa_turanga"
 AENOR = "pnj:aenor_de_sully"
 ANA = "pnj:ana_hereheretue"
 
-# Version gardée dans pnj/ sans usage (Auteur, 10/12/2026 : « très bien en fait ») :
-# maitre_des_ouvrages_nain_m_lisiere_de_mu02.webp, premier tirage de Matiu (clé à vanne sur l'épaule).
+# Matiu : les deux tirages servent (Auteur, 10/12/2026), au sort par passage (utils/portraits_pnj.py) ; le 02,
+# premier tirage, porte la clé à vanne sur l'épaule.
 PORTRAITS = {
 	TAMAHAE: "commandeur_humain_m_paladins_de_mu01.webp",
 	WHETU: "architecte_en_chef_elfe_m_institut_de_mu01.webp",
@@ -117,6 +117,10 @@ PORTRAITS = {
 	HONE: "chancelier_hobbit_m_reseau_ancien_de_mu01.webp",
 	KIRI: "acolyte_humaine_f_temple_de_tangaroa01.webp",
 	POU: "passeur_hobbit_m_quai_de_mu01.webp",
+}
+# Champ `portraits` (multiportrait) : posé aussi sur un doc déjà en base.
+PORTRAITS_VARIANTES = {
+	MATIU: ["maitre_des_ouvrages_nain_m_lisiere_de_mu01.webp", "maitre_des_ouvrages_nain_m_lisiere_de_mu02.webp"],
 }
 
 # Quêtes de la trame, lues comme MÉMOIRE (une réplique qui suppose un acte passé se conditionne sur lui).
@@ -664,7 +668,9 @@ def doc_personnalite(par_id, pid, siege, lieu, interm, offres, depart, souvenirs
 			doc["vocation"] = vocation
 		if pid in PORTRAITS:
 			doc["portrait"] = PORTRAITS[pid]
-	bloc = {"siege": siege, "cite": MU, "antichambre": lieu, "intermediaire": interm, "offres": offres}
+	if pid in PORTRAITS_VARIANTES:
+		doc["portraits"] = list(PORTRAITS_VARIANTES[pid])
+	bloc ={"siege": siege, "cite": MU, "antichambre": lieu, "intermediaire": interm, "offres": offres}
 	if depart:
 		bloc["opinions_depart"] = dict(depart)
 	if souvenirs:
@@ -766,7 +772,7 @@ def verifier(par_id, docs, persos):
 			if perdant and not influence.est_personnalite(monde.get(perdant)):
 				fautes.append(f"{tpl['cle']} : le perdant {perdant} n'est pas une personnalité")
 	fautes += V.controler(docs, par_id)
-	for id_, nom in PORTRAITS.items():
+	for id_, nom in list(PORTRAITS.items()) + [(i, n) for i, ns in PORTRAITS_VARIANTES.items() for n in ns]:
 		if not os.path.exists(os.path.join(RACINE, "templates", "resources", "pnj", nom)):
 			fautes.append(f"{id_} : portrait absent ({nom})")
 	for lieu in list(PRESENCES) + [SIEGE]:
