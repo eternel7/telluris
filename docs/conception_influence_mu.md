@@ -1,6 +1,6 @@
 # Influence des personnalités à Mu
 
-**Statut** : structure arbitrée par l'Auteur le 10/12/2026. Rien en jeu. À réaliser dans une session ultérieure.
+**Statut** : structure arbitrée par l'Auteur le 10/12/2026. Validée ; rien en jeu. À réaliser dans une session ultérieure.
 **Socle** : `docs/conception_interactions_influence.md` (moteur en jeu : personnalité, intermédiaire, antichambre, offres écrites, perdant, affaires disputées) ; canon `docs/lore/systemes/20261201_influence_politique.md` (§ 13, fiche de Mu).
 **Lore de Mu** : `docs/lore/cites/20261011_histoire_de_mu_chatgpt.md`, `20261128_mu_temples_marche_et_ateliers.md`, `20261124_de_mu_aux_mondes_divins.md` ; trame : `docs/resume_mu_personnage.md`.
 
@@ -22,13 +22,13 @@
 | Siège | Personnalité | Intermédiaire | Antichambre (lieu existant) |
 |---|---|---|---|
 | Dirigeant | **Le Ra-Mu**, jamais vu | **Tūwhare Ihimaera** (`pnj:tuwhare_ihimaera`), maître de séance | `lieu:conseil_et_templiers_de_mu` |
-| Templiers | **Hemi Taurua** (`pnj:hemi_taurua`) | ?{sergent du sceau}? | `lieu:conseil_et_templiers_de_mu` |
-| Paladins de Mu (routes des galeries) | ?{commandeur}? | ?{chancelier}? | ?{`lieu:reseau_ancien_de_mu`}? |
-| Architecte en chef | ?{maître de l'Institut, nouveau}? | ?{Rawiri Tane, archiviste}? | `lieu:institut_de_mu` |
-| Grand marchand : les Cristalliers | **Rongo Matiu** (`pnj:rongo_matiu`), titulaire d'Enmebulugga | ?{Aria Kōpūtai (`pnj:aria_koputai`) ou Keri Wharepapa}? | `lieu:siege_d_enmebulugga_de_mu` |
-| Chef religieux | **Te Rangi Huatahi** (`pnj:te_rangi_huatahi`), officiant de Tangaroa | ?{acolyte}? | `lieu:temple_de_tangaroa_de_mu` |
-| Garde (la lisière hydraulique) | ?{maître des ouvrages, nouveau}? | **Rangi Waiora** (`pnj:rangi_waiora`) | ?{`lieu:quai_des_pecheurs_de_mu` ou ouvrages}? |
-| Pègre : les passeurs de corail | ?{chef jamais nommé}? (les acheteurs de Hemo) | ?{receleur}? | `lieu:quai_des_pecheurs_de_mu` |
+| Templiers | **Hemi Taurua** (`pnj:hemi_taurua`) | sergent du sceau | `lieu:conseil_et_templiers_de_mu` |
+| Paladins de Mu (routes des galeries) | commandeur | chancelier | `lieu:reseau_ancien_de_mu` |
+| Architecte en chef | maître de l'Institut, nouveau | Rawiri Tane, archiviste | `lieu:institut_de_mu` |
+| Grand marchand : les Cristalliers | **Rongo Matiu** (`pnj:rongo_matiu`), titulaire d'Enmebulugga | Aria Kōpūtai (`pnj:aria_koputai`) ou Keri Wharepapa | `lieu:siege_d_enmebulugga_de_mu` |
+| Chef religieux | **Te Rangi Huatahi** (`pnj:te_rangi_huatahi`), officiant de Tangaroa | acolyte | `lieu:temple_de_tangaroa_de_mu` |
+| Garde (la lisière hydraulique) | maître des ouvrages, nouveau | **Rangi Waiora** (`pnj:rangi_waiora`) | `lieu:quai_des_pecheurs_de_mu` ou ouvrages |
+| Pègre : les passeurs de corail | chef jamais nommé (les acheteurs de Hemo) | receleur | `lieu:quai_des_pecheurs_de_mu` |
 
 - Deux antichambres dans la même pyramide (Ra-Mu, Templiers), comme Gouverneur et Althing à la Halle d'Ingólfur.
 - **Les Sept Sages ne sont pas une personnalité** : Uanna est fermé, le Sage ne reçoit personne.
@@ -78,7 +78,7 @@ Perdants typiques : Cristalliers ↔ Conseil (quotas) · Templiers ↔ Institut 
 
 ## 8. Reste à trancher (session de réalisation)
 
-- Noms des PNJ neufs (tout ce qui est en `?{…}?`).
+- Noms des PNJ neufs (tout ce qui est en `…`).
 - Lieu de l'antichambre des Paladins et de la garde.
 - Chiffres des opinions de départ par siège.
 - Lectures du sceau par intermédiaire ; offres écrites par siège.
