@@ -648,6 +648,8 @@
 		#groupe-panel .acc-section.open { flex: 1 1 auto; }
 		#groupe-panel .acc-section.open .acc-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
 		#groupe-panel #acc-body-compagnons { overflow-y: auto; }
+		#groupe-panel #acc-body-formation { overflow-y: auto; }
+		#groupe-panel #acc-body-formation > * { flex: 0 0 auto; }
 		#groupe-panel #acc-body-compagnons > * { flex: 0 0 auto; }
 		#groupe-panel .grp-inv-wrap { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
 		#groupe-panel .grp-inv-col { display: flex; flex-direction: column; min-height: 0; }
@@ -3289,6 +3291,18 @@
 				<div id="grp-proteges-list" class="cards-list"></div>
 			</div>
 		</section>
+		{# Formation de combat (utils/formation) : une case par compagnon / monture / guide, relative
+		   au principal (centre). Haut = avant, tourné vers les monstres au combat ; ignorée en embuscade. #}
+		<section class="acc-section">
+			<button type="button" class="acc-head" id="acc-head-formation" onclick="toggleGroupeSection('formation')">
+				<span>⚔ Formation de combat</span><span class="acc-chevron">▾</span>
+			</button>
+			<div class="acc-body" id="acc-body-formation">
+				<p class="grp-form-aide">Le haut de la grille fait face à l'ennemi. Choisissez un membre, puis sa case ; un clic sur une case occupée la libère. Sans case, ou pris en embuscade, chacun se place au plus près de vous.</p>
+				<div id="grp-form-membres" class="grp-form-membres"></div>
+				<div id="grp-form-grille" class="grp-form-grille"></div>
+			</div>
+		</section>
 		<section class="acc-section">
 			<button type="button" class="acc-head" id="acc-head-inventaire" onclick="toggleGroupeSection('inventaire')">
 				<span>🎒 Inventaire du groupe</span><span class="acc-chevron">▾</span>
@@ -3346,6 +3360,28 @@
 		   gardent leur sens : ← / → restent lisibles en colonne). */
 		.grp-inv-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 		@media (max-width: 720px) { .grp-inv-wrap { grid-template-columns: 1fr; } }
+		/* Formation de combat : membres à choisir, puis grille carrée (principal au centre). */
+		.grp-form-aide { margin: 0 0 .5rem; font-size: .85rem; opacity: .8; }
+		.grp-form-membres { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
+		.grp-form-membre {
+			display: flex; align-items: center; gap: .3rem; padding: .15rem .45rem .15rem .15rem;
+			border: 1px solid var(--border-color, #6b5836); border-radius: 999px;
+			background: rgba(0,0,0,.18); color: inherit; font: inherit; font-size: .85rem; cursor: pointer;
+		}
+		.grp-form-membre.sel { border-color: var(--accent-color, #d4a64a); box-shadow: 0 0 0 2px var(--accent-color, #d4a64a) inset; }
+		.grp-form-membre.place { opacity: .6; }
+		.grp-form-membre img, .grp-form-case img { border-radius: 50%; object-fit: cover; object-position: top; }
+		.grp-form-membre img { width: 1.6rem; height: 1.6rem; }
+		.grp-form-grille { display: grid; gap: 3px; width: min(100%, 22rem); margin: 0 auto; }
+		.grp-form-case {
+			aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+			border: 1px dashed var(--border-color, #6b5836); border-radius: 4px;
+			background: rgba(0,0,0,.12); color: inherit; font: inherit; padding: 2px; cursor: pointer; min-width: 0;
+		}
+		.grp-form-case.occupee { border-style: solid; background: rgba(0,0,0,.25); }
+		.grp-form-case.centre { border: 2px solid var(--accent-color, #d4a64a); cursor: default; }
+		.grp-form-case img { width: 100%; height: 100%; }
+		.grp-form-avant { grid-column: 1 / -1; text-align: center; font-size: .8rem; opacity: .8; }
 		.grp-inv-col { min-width: 0; }
 		.grp-inv-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .35rem; }
 		.grp-inv-head select { max-width: 65%; color: var(--accent-color); background: var(--bg);}
@@ -13847,7 +13883,7 @@ let _grpSelId = null;         // compagnon affiché dans la colonne de droite de
 
 const GRP_SECTION_KEY = 'telluris.play.groupe_section.' + REL_CHAR_ID;
 const GRP_INV_KEY     = 'telluris.play.groupe_inv.' + REL_CHAR_ID;
-const GRP_SECTIONS    = ['compagnons', 'inventaire'];
+const GRP_SECTIONS    = ['compagnons', 'formation', 'inventaire'];
 function _grpLsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function _grpLsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
@@ -13902,7 +13938,115 @@ function renderGroupe(data) {
 		p => '', p => _piedProtege(p));
 	const titreProt = document.getElementById('grp-proteges-titre');
 	if (titreProt) titreProt.style.display = proteges.length ? '' : 'none';
+	renderFormation(data);
 	renderGroupeInventaire();
+}
+
+// ── Formation de combat (utils/formation, POST /api/groupe/formation) ────────────────
+// Grille `cote`×`cote`, principal au centre ; haut = avant (tourné vers les monstres au combat).
+// Un membre choisi puis une case le pose ; clic sur une case occupée = la libérer. Le serveur
+// normalise et renvoie la formation, que le client applique telle quelle (§10).
+let _formSel = null;
+let _formPrincipal = null;   // portrait du principal : seul GET /groupe le porte
+function _formMembres(data) {
+	return [...(data.groupe || []), ...(data.guide ? [data.guide] : []), ...(data.montures || [])];
+}
+function _formImg(m) {
+	if (!m || !m.image) return null;
+	const img = document.createElement('img');
+	img.src = `${m.image_base || '/characters'}/${m.image}`;
+	img.alt = '';
+	img.draggable = false;
+	return img;
+}
+function _formNom(m) { return [m.prenom, m.nom].filter(Boolean).join(' ') || '?'; }
+function renderFormation(data) {
+	const listeEl = document.getElementById('grp-form-membres');
+	const grilleEl = document.getElementById('grp-form-grille');
+	if (!listeEl || !grilleEl) return;
+	if (data.principal) _formPrincipal = data.principal;
+	const f = data.formation || { cote: 3, positions: {} };
+	const membres = _formMembres(data);
+	const pos = f.positions || {};
+	if (_formSel && !membres.some(m => m.id === _formSel)) _formSel = null;
+	listeEl.replaceChildren();
+	grilleEl.replaceChildren();
+	if (!membres.length) {
+		const vide = document.createElement('div');
+		vide.className = 'sh-empty';
+		vide.textContent = 'Personne à placer : vous combattez seul.';
+		listeEl.appendChild(vide);
+		return;
+	}
+	membres.forEach(m => {
+		const b = document.createElement('button');
+		b.type = 'button';
+		b.className = 'grp-form-membre' + (m.id === _formSel ? ' sel' : '') + (pos[m.id] ? ' place' : '');
+		b.title = pos[m.id] ? 'Placé — choisir pour le déplacer' : 'Pas encore placé';
+		const img = _formImg(m);
+		if (img) b.appendChild(img);
+		b.appendChild(document.createTextNode(_formNom(m)));
+		b.addEventListener('click', () => { _formSel = (_formSel === m.id) ? null : m.id; renderFormation(data); });
+		listeEl.appendChild(b);
+	});
+	const cote = f.cote, r = Math.floor(cote / 2);
+	grilleEl.style.gridTemplateColumns = `repeat(${cote}, 1fr)`;
+	const avant = document.createElement('div');
+	avant.className = 'grp-form-avant';
+	avant.textContent = '▲ Face à l\'ennemi ▲';
+	grilleEl.appendChild(avant);
+	const parCase = {};
+	Object.entries(pos).forEach(([id, p]) => { parCase[`${p.dx},${p.dy}`] = membres.find(m => m.id === id); });
+	for (let dy = -r; dy <= r; dy++) {
+		for (let dx = -r; dx <= r; dx++) {
+			const c = document.createElement('button');
+			c.type = 'button';
+			c.className = 'grp-form-case';
+			if (dx === 0 && dy === 0) {
+				c.classList.add('centre');
+				c.disabled = true;
+				c.title = 'Vous';
+				const img = _formImg(_formPrincipal);
+				if (img) c.appendChild(img); else c.textContent = '★';
+			} else {
+				const occ = parCase[`${dx},${dy}`];
+				if (occ) {
+					c.classList.add('occupee');
+					c.title = _formNom(occ) + ' — cliquer pour libérer la case';
+					const img = _formImg(occ);
+					if (img) c.appendChild(img); else c.textContent = _formNom(occ).slice(0, 2);
+				}
+				c.addEventListener('click', () => _formClicCase(data, dx, dy, occ));
+			}
+			grilleEl.appendChild(c);
+		}
+	}
+}
+async function _formClicCase(data, dx, dy, occ) {
+	const positions = Object.assign({}, (data.formation || {}).positions);
+	if (_formSel) {
+		Object.keys(positions).forEach(id => {
+			const p = positions[id];
+			if (id === _formSel || (p.dx === dx && p.dy === dy)) delete positions[id];
+		});
+		positions[_formSel] = { dx, dy };
+		_formSel = null;
+	} else if (occ) {
+		delete positions[occ.id];
+	} else {
+		showToast('Choisissez d\'abord un membre du groupe.');
+		return;
+	}
+	try {
+		const res = await fetch('api/groupe/formation', {
+			method: 'POST', headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ positions }),
+		});
+		const rep = await res.json();
+		if (!res.ok) { showToast('Erreur : ' + rep.detail); return; }
+		data.formation = rep.formation;
+	} catch (err) { console.error('Erreur formation', err); }
+	renderFormation(data);
 }
 
 // Pied d'une monture : ce qui la définit, c'est ce qu'elle PORTE (ses PV sont déjà dans ses
