@@ -25,6 +25,7 @@ from utils import montures
 from utils import escorte
 from utils import fiche as fiche_util
 from utils import contenants
+from utils import formation as formation_util
 from utils.characters import item_ref_id
 import time
 # Une monture est un porteur du groupe : le panneau 👥 la rend avec la même carte que les
@@ -213,6 +214,9 @@ def _payload(character: dict, recrues: list | None = None, lieu_doc: dict | None
 		"groupe_visible": recrutement.groupe_visible(character, get_doc),
 		# Hache / lame partagées : le groupe vient peut-être de changer (client : `_majBoutonGroupe`).
 		"outils_groupe": expedition.outils_partages(character, get_doc),
+		# Formation de combat (utils/formation) : grille et cases des porteurs présents ;
+		# identités lues dans `groupe` / `guide` / `montures` ci-dessus.
+		"formation": formation_util.vue(character, _ids_formation(character)),
 	}
 	if lieu_doc is not None:
 		# Un contrat d'une mission se signe, se rompt sans frais et s'achève ICI : le client
@@ -461,6 +465,30 @@ def groupe_renommer_compagnie(
 	if save_doc(character) is None:
 		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 	return _payload(character)
+
+
+def _ids_formation(character: dict) -> list:
+	"""Qui a une case de formation : compagnons, montures et guide (`porteurs_effectifs`) —
+	jamais les personnes escortées, placées au plus près du principal."""
+	return [p["_id"] for p in recrutement.porteurs_effectifs(character, get_doc)]
+
+
+@recrutement_router.post("/groupe/formation")
+def groupe_formation(
+	current_user: Annotated[dict, Depends(get_current_user)],
+	body: dict = Body(...),
+):
+	"""Enregistre la formation de combat `{positions: {id: {dx, dy}}}`, NORMALISÉE contre le
+	groupe présent (membre inconnu, case hors grille ou déjà prise : ignorés)."""
+	character = get_selected_character(current_user)
+	if not character:
+		raise HTTPException(status_code=404, detail="Personnage introuvable")
+	ids = _ids_formation(character)
+	character["formation"] = formation_util.normaliser(
+		body.get("positions"), ids, formation_util.cote_grille(len(ids)))
+	if save_doc(character) is None:
+		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+	return {"formation": formation_util.vue(character, ids)}
 
 
 # ── Gestion du groupe hors combat (panneau 👥) ────────────────────────────────────

@@ -57,6 +57,7 @@ from utils import contenants as contenants_util
 from utils import xp_monstre
 from utils import capacites_monstre
 from utils import ia_monstre
+from utils import formation as formation_util
 from utils import chasse_signee
 from utils import exigence_arme
 from utils import composition_rencontre as composition
@@ -3267,22 +3268,55 @@ def _place_actors(combat_doc: dict, grid: dict, point_apparition: dict | None = 
 				main_cell, region = cand, reg
 				break
 
+	# FORMATION du groupe (utils/formation, panneau 👥) : hors embuscade, chaque membre qui a
+	# une case la vise, tournée vers les monstres — donc posés AVANT lui, hors du carré de la
+	# formation (toute rotation y reste). Les autres (escortés, gardes…) au plus près, après.
+	positions = combat_doc.get("formation") or {}
+	en_formation = bool(positions) and not formation_util.combat_embuscade(monstres)
+	monstres_places = False
+
 	placed_ok = False
 	if main_cell is not None:
 		main["pos"] = {"x": main_cell[0], "y": main_cell[1]}
 		occupied.add(main_cell)
-		# Groupe potentiel : cases type 1 libres de la région, au plus près du central.
+		cibles = {}
+		suiveurs = joueurs[1:]
+		if en_formation:
+			rayon = max(max(abs(p["dx"]), abs(p["dy"])) for p in positions.values())
+			carre = {c for c in region
+					 if max(abs(c[0] - main_cell[0]), abs(c[1] - main_cell[1])) <= rayon}
+			_placer_monstres(monstres, cells, dims, region, occupied, spawn, main, exclus=carre)
+			monstres_places = True
+			cap = formation_util.cap_face(main_cell, [jetons.centre(m) for m in monstres])
+			for j in suiveurs:
+				p = positions.get(j.get("character_id"))
+				if p and not j.get("est_protege") and not j.get("est_garde"):
+					dx, dy = formation_util.tourner(p["dx"], p["dy"], cap)
+					cibles[j["id"]] = (main_cell[0] + dx, main_cell[1] + dy)
+			suiveurs = ([j for j in suiveurs if j["id"] in cibles]
+						+ [j for j in suiveurs if j["id"] not in cibles])
+		# Groupe potentiel : cases type 1 libres de la région, au plus près de SA cible
+		# (sa case de formation, sinon le central).
 		ok = True
-		for j in joueurs[1:]:
+		for j in suiveurs:
+			cible = cibles.get(j["id"], main_cell)
 			free = [c for c in region if c not in occupied]
 			if jetons.est_grand(j):
-				# Grande monture : l'ancre la plus proche du central où toute l'emprise tient.
-				ancres = sorted(free, key=lambda c: (max(abs(c[0] - main_cell[0]),
-														 abs(c[1] - main_cell[1])), c[1], c[0]))
+				# Grande monture : l'ancre la plus proche de sa cible où toute l'emprise tient.
+				ancres = sorted(free, key=lambda c: (max(abs(c[0] - cible[0]),
+														 abs(c[1] - cible[1])), c[1], c[0]))
 				if _poser_emprise(j, ancres, region, occupied, main):
 					continue
 				j.pop("jeton", None)   # nulle part où la loger : posée en 1x1 pour ce combat
-			pick = _nearest_of([c for c in free if _is_type1(cells, c[0], c[1])] or free, main_cell)
+			pool = [c for c in free if _is_type1(cells, c[0], c[1])] or free
+			if j["id"] in cibles:
+				# Ex æquo départagés vers la cible exacte puis l'ordre de lecture : déterministe,
+				# et le membre ne bascule pas du mauvais côté de la formation.
+				pick = min(pool, key=lambda c: (max(abs(c[0] - cible[0]), abs(c[1] - cible[1])),
+												(c[0] - cible[0]) ** 2 + (c[1] - cible[1]) ** 2,
+												c[1], c[0]), default=None)
+			else:
+				pick = _nearest_of(pool, cible)
 			if pick is None:
 				ok = False
 				break
@@ -3302,11 +3336,23 @@ def _place_actors(combat_doc: dict, grid: dict, point_apparition: dict | None = 
 			j["pos"] = {"x": pos[0], "y": pos[1]}
 			occupied.add(pos)
 		region = _reachable_region(cells, dims, nav, (main["pos"]["x"], main["pos"]["y"]))
+		monstres_places = False   # repli : les monstres sont reposés sur la nouvelle région
 
 	# 4. Monstres : cases aléatoires de la région du central (toutes joignables).
+	if not monstres_places:
+		_placer_monstres(monstres, cells, dims, region, occupied, spawn, main)
+
+
+def _placer_monstres(monstres: list, cells: list, dims: dict, region: set, occupied: set,
+					 spawn: tuple | None, main: dict, exclus=()) -> None:
+	"""Étape 4 de `_place_actors` : chaque monstre sur une case aléatoire libre de `region`,
+	à `DISTANCE_MIN_APPARITION` de `spawn` si possible, tourné vers le central. `exclus`
+	(carré de la formation) : évité tant qu'il reste de la place ailleurs."""
 	base = (main["pos"]["x"], main["pos"]["y"])
 	for m in monstres:
 		pool = [c for c in region if c not in occupied]
+		hors = [c for c in pool if c not in exclus]
+		pool = hors or pool
 		if spawn is not None:
 			loin = [c for c in pool
 					if max(abs(c[0] - spawn[0]), abs(c[1] - spawn[1])) >= DISTANCE_MIN_APPARITION]
@@ -5306,6 +5352,12 @@ def create_combat_doc(
 	else:
 		grid = _open_grid()
 		combat_doc["grid_dims"] = grid["dims"]
+	# Formation du panneau 👥 (compagnons, montures, guide présents), FIGÉE sur le doc : les
+	# étages suivants d'un donjon la relisent. Clé absente sans formation (placement d'avant).
+	positions = formation_util.formation_de(
+		character, [d["_id"] for d in list(compagnons or []) + list(montures or []) if d.get("_id")])
+	if positions:
+		combat_doc["formation"] = positions
 	_place_actors(combat_doc, grid, point_apparition)
 	if etages is not None:
 		combat_doc["etages"] = etages

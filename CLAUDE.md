@@ -243,6 +243,9 @@ utils/
   offres.py              # PLUSIEURS offres écrites par service (`offres`, pur) : vue du PNJ réduite au bloc retenu
                          #   (quête active, sinon tirée à l'entrée), épreuve de rang au seul cran du dessous ; condition `offre`
   expedition.py          # capacités MISES EN COMMUN par le groupe (pur) : membres, outil partagé, négociateur
+  formation.py           # formation de combat du groupe (pur) : case relative au principal par compagnon / monture / guide,
+                         #   grille impaire ≥ 3×3 qui grandit avec le groupe, tournée vers les monstres ; ignorée en EMBUSCADE
+                         #   (IA du monstre de plus fort `xp_reward`) — appliquée par `combat._place_actors`
   marche.py              # prix, stocks, tick atelier, relations de lieu
   filtres_boutique.py    # entonnoir du panneau marchand (pur) : typologie d'un objet → clés de pastilles
                          #   (armure, arme, prise, magie, conso, matière, fabrication, divers), RELUE dans la donnée
