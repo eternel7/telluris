@@ -1431,7 +1431,7 @@ document.getElementById('dump-local-btn').addEventListener('click', async () => 
 			const flux = await poignee.createWritable();
 			await flux.write(blob);
 			await flux.close();
-			st.textContent = '✓ Dump enregistré : ' + poignee.name + ' (nom du serveur : ' + nom + ').';
+			st.textContent = '✓ Dump enregistré : ' + poignee.name + '.';
 		} else {
 			const url = URL.createObjectURL(blob);
 			const a = document.createElement('a');
