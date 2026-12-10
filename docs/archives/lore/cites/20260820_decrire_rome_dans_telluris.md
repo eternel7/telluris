@@ -399,3 +399,20 @@ Rome ne peut ignorer la Papauté.
 Et les Templiers, placés entre le secret de Saint-Pierre et l'autorité du pape, savent que certaines rivalités politiques seraient insignifiantes si ce qui se trouve sous la basilique venait un jour à franchir sa porte.
 
 ---
+
+---
+
+## Arbitrage de l'Auteur — l'arc du Paradis (10/12/2026)
+
+Demande de l'Auteur : « Propose-moi un déroulement pour l'arc du paradis, qui commence à Rome depuis l'Hekla. Justifie la naissance de l'intérêt du personnage principal pour Rome et saint Pierre. »
+
+Proposition (Claude) : cinq voies indépendantes vers Rome (convocation papale sur le rapport de Gizurr ; la parole de Lucifer à confronter ; le registre de Minos et le livre de Pierre ; la fin du récit du poète dans les bibliothèques du Sénat ; Aélis et la comparaison des portes naturelles), quatre actes (Rome et ses deux maîtres ; sous la basilique ; le monde derrière la porte ; retour). Détail : `docs/plan_paradis.md`.
+
+| Question | Options proposées | Réponse de l'Auteur |
+|---|---|---|
+| Qui fait venir l'aventurier à Rome après l'Hekla ? | Convocation papale (recommandé) · sa seule curiosité · arrivée selon le seuil | **Convocation papale** |
+| Quelle nature pour le monde derrière Saint-Pierre ? | Citadelle au maître invisible (recommandé) · cité céleste qui juge · garnison à la frontière | **Cité céleste qui juge** |
+| Quel choix définitif au cœur de la crise ? | Sceller l'issue du Cocyte (recommandé) · rapporter ou non au pape · aucun choix majeur | **Sceller l'issue du Cocyte** |
+| Au retour, l'aventurier est-il soumis à la malédiction ? | En partie (recommandé) · pas du tout · laissé ouvert | **En partie** |
+
+L'Auteur a ensuite demandé (« Oui ») la rédaction du plan et du récit. Restent des propositions : noms (Grégoire, Marozia), épreuves d'accès (Colisée, antichambre), nécropole et mur rouge, figures du tribunal (Michel, Gabriel, Raphaël), trace du Révélateur à la porte, contenu du livre de Pierre, conséquences précises du choix.
