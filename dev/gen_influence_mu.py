@@ -22,7 +22,7 @@
 #
 # Conflit commun : le sceau (Hemi veut sceller deux fois, l'Institut s'y oppose, le Ra-Mu arbitre, Tangaroa se
 # tait) — chaque intermédiaire en a SA lecture, sans rien dire de ce que révèle la descente. Aucune offre ne
-# rapporte de corail ; seule la faune de Mu (murène géante) sert aux battues ; aucune visite d'un lieu gardé.
+# rapporte de corail ; seule la faune de Mu (murène de bassin) sert aux battues ; aucune visite d'un lieu gardé.
 # Pas encore (mécaniques absentes) : escorte, énigme, choix au rendu, affaires disputées à deux joueurs, milieux,
 # Cristalliers pilotés par l'étape de Rongo, mémoire de la voie du combat d'Échidna (aucune condition de dialogue
 # ne lit `combat_gagne`).
@@ -60,6 +60,9 @@ offre, kill, collect, visite, transport = IL.offre, IL.kill, IL.collect, IL.visi
 SORTIE = os.path.join(RACINE, "jsons", "influence_mu_a_importer.json")
 MU = "lieu:mu"
 TROIS_JOURS = 3 * 24 * 3600
+# Les offres d'entrée visent la murène de BASSIN, celle qu'on croise dans la cité (dev/gen_renfort_mu.py,
+# Auteur 10/12) : la murène géante des donjons est passée au rang A, hors de portée d'une offre « inconnu ».
+E_MURENE_BASSIN, I_MURENE_BASSIN = "espece:murene_de_bassin", "item:murene_de_bassin"
 DEUX_JOURS = 2 * 24 * 3600
 PARTIR = "« Je repasserai. »"
 
@@ -216,9 +219,9 @@ PERSONNALITES = [
 	 "pas à qui arrive avec l'architecte. » Il tapote le carnet. « Moi, je demande. J'ai plus de fissures que de "
 	 "frères. »",
 	 [offre("les_murenes_du_bassin", "Les murènes du bassin",
-			"Des murènes géantes remontent par les conduites jusqu'au bassin de marée, sous les pieds des "
+			"Des murènes de bassin remontent par les conduites jusqu'au bassin de marée, sous les pieds des "
 			"Templiers. Tipene en a compté deux ; il voudrait n'en plus compter aucune.",
-			"inconnu", kill("espece:murene_geante", 2), {"respect": "+"}, {"xp": 260, "cuivre": 800}),
+			"inconnu", kill(E_MURENE_BASSIN, 2), {"respect": "+"}, {"xp": 260, "cuivre": 800}),
 	  offre("la_cloche_de_plongee", "La cloche de plongée",
 			"La cloche de bronze du quai des pêcheurs a servi trois nuits de suite, et aucun pêcheur ne dit l'avoir "
 			"descendue. Allez voir le quai, et dites à Tipene qui y traîne après la dernière barque.",
@@ -244,13 +247,13 @@ PERSONNALITES = [
 	 "Il ouvre son registre à une page déjà préparée, la plume posée dessus. « Mais il m'a laissé de quoi occuper "
 	 "quelqu'un de bien. Et je n'oublie jamais qui m'a rendu service. »",
 	 [offre("les_murenes_des_galeries", "Les murènes des galeries",
-			"Trois murènes géantes ont pris une galerie noyée entre deux relais, et les Paladins font le tour par "
+			"Trois murènes ont pris une galerie noyée entre deux relais, et les Paladins font le tour par "
 			"les ouvrages. Le commandeur voudrait reprendre le chemin court.",
-			"inconnu", kill("espece:murene_geante", 3), {"respect": "+"}, {"xp": 300, "cuivre": 900}),
+			"inconnu", kill(E_MURENE_BASSIN, 3), {"respect": "+"}, {"xp": 300, "cuivre": 900}),
 	  offre("une_peau_pour_les_relais", "Une peau pour les relais",
-			"La peau d'une murène géante, tannée, bouche les fuites des portes de relais mieux que le cuir de la "
+			"La peau d'une murène, tannée, bouche les fuites des portes de relais mieux que le cuir de la "
 			"surface. Hōne en voudrait une carcasse entière ; le reste ira au boucher des Failles.",
-			"inconnu", collect("item:murene_geante", 1), {"dependance": "+"}, {"xp": 220, "cuivre": 700}),
+			"inconnu", collect(I_MURENE_BASSIN, 1), {"dependance": "+"}, {"xp": 220, "cuivre": 700}),
 	  _sensible("la_galerie_qu_on_veut_murer", "La galerie qu'on veut murer",
 				"Les Templiers voudraient condamner les galeries qui passent trop près du sceau. Le commandeur "
 				"voudrait savoir si l'ordre est déjà parvenu aux ouvrages de la périphérie : allez-y, et écoutez ce "
@@ -313,9 +316,9 @@ PERSONNALITES = [
 			"eu plus de noms que de sel. Kiri en voudrait dix sachets.",
 			"inconnu", collect("item:Sel", 10), {"confiance": "+"}, {"xp": 150, "cuivre": 400}),
 	  offre("la_murene_du_bassin_des_offrandes", "La murène du bassin des offrandes",
-			"Une murène géante entre par la conduite du temple et se sert dans le bassin des offrandes, les "
+			"Une murène entre par la conduite du temple et se sert dans le bassin des offrandes, les "
 			"premières prises comprises. Les pêcheurs n'osent plus rien y déposer.",
-			"inconnu", kill("espece:murene_geante", 1), {"respect": "+"}, {"xp": 200, "cuivre": 600}),
+			"inconnu", kill(E_MURENE_BASSIN, 1), {"respect": "+"}, {"xp": 200, "cuivre": 600}),
 	  _sensible("une_perle_pour_ceux_qu_on_n_a_pas_retrouves", "Une perle pour ceux qu'on n'a pas retrouvés",
 				"Ceux que la mer n'a pas rendus reçoivent une perle, jetée dans le bassin des morts. Les Templiers "
 				"ont interdit qu'on la jette : le bassin se vide vers des conduites qui passent trop près du sceau. "
@@ -328,9 +331,9 @@ PERSONNALITES = [
 	 "Rangi ne lève pas le nez de son plan. « Matiu a toujours du travail. Il n'a jamais assez de bras. » Il "
 	 "pointe son crayon vers vous, puis vers une pile de grilles tordues. « Vous en avez deux. C'est un début. »",
 	 [offre("les_murenes_des_conduites", "Les murènes des conduites",
-			"Deux murènes géantes remontent les conduites de la lisière et arrachent les grilles neuves aussi vite "
+			"Deux murènes remontent les conduites de la lisière et arrachent les grilles neuves aussi vite "
 			"qu'on les pose. Matiu veut qu'on lui laisse le temps d'en poser une.",
-			"inconnu", kill("espece:murene_geante", 2), {"respect": "+"}, {"xp": 260, "cuivre": 800}),
+			"inconnu", kill(E_MURENE_BASSIN, 2), {"respect": "+"}, {"xp": 260, "cuivre": 800}),
 	  offre("deux_pieces_d_avance", "Deux pièces d'avance",
 			"Les techniciens refusent de prêter leurs pièces de sas ; Matiu en veut deux d'avance, rangées aux "
 			"ouvrages, pour le jour où un autre sas se coincera avec une équipe derrière.",
@@ -350,7 +353,7 @@ PERSONNALITES = [
 			"Les passeurs doublent leurs caches d'une peau de murène : elle ne pourrit pas, et son odeur couvre "
 			"celle de ce qu'on y range. Pou veut une carcasse entière, et ne demande pas où vous l'avez "
 			"prise.",
-			"inconnu", collect("item:murene_geante", 1), {"dette": "+"}, {"xp": 220, "cuivre": 800}),
+			"inconnu", collect(I_MURENE_BASSIN, 1), {"dette": "+"}, {"xp": 220, "cuivre": 800}),
 	  offre("le_lot_sous_scelle", "Le lot sous scellé",
 			"Le changeur du Conseil garde sous scellé un lot de corail mort saisi au quai. Pou voudrait savoir s'il "
 			"y est encore, et qui vient le regarder. Allez au marché du Dôme, et ouvrez les yeux.",
@@ -747,6 +750,8 @@ def _peut_recevoir(monde, lieu_id):
 def verifier(par_id, docs, persos):
 	"""Refuse ce qui casserait en jeu sans symptôme. On contrôle le monde APRÈS import."""
 	monde = dict(par_id, **{d["_id"]: d for d in docs})
+	# La murène de bassin naît du lot de dev/gen_renfort_mu.py : elle compte comme importée.
+	monde.update({d["_id"]: d for d in _charger("gen_renfort_mu").docs_neufs(par_id)})
 	fautes = []
 	for doc in persos:
 		fautes += [f"{doc['_id']} : {f}" for f in influence.fautes_personnalite(doc)]
