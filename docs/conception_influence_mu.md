@@ -10,7 +10,7 @@
 |---|---|
 | Aucune Guilde (le Conseil n'en veut pas) | Pas de siège Guilde ; aucun rang de guilde en récompense ; pas d'offre `secours` de comptoir |
 | L'étranger « n'y siège jamais » | Étapes jusqu'à **allié**, mais **aucune fonction ni candidature** |
-| Accueil selon l'interlocuteur | Opinions de départ par siège : Institut un peu d'Intérêt, lisière un peu de Crainte, Conseil à zéro (chiffres à fixer) |
+| Accueil selon l'interlocuteur | Opinions de départ **légères** : Institut Intérêt +1, garde Crainte +1, passeurs Crainte +1, les autres à 0 ; aucune étape franchie d'avance |
 | Aucune quête ne donne de corail | Aucune offre ne **rapporte** de corail (mort ou vivant) ; il peut être l'**objet** d'une offre |
 | Trame du rang A | Offres **publiques** dès l'arrivée au seuil ; offres **sensibles** (choix au rendu) après « Une confiance qui se mérite » |
 | Cité isolée, un seul portail | Transports entre quartiers ; **rarement** par le portail de Notre-Dame vers Lutècia (§ 5) |
@@ -19,16 +19,16 @@
 
 ## 2. Les sièges
 
-| Siège | Personnalité | Intermédiaire | Antichambre (lieu existant) |
+| Siège | Personnalité | Intermédiaire | Antichambre |
 |---|---|---|---|
 | Dirigeant | **Le Ra-Mu**, jamais vu | **Tūwhare Ihimaera** (`pnj:tuwhare_ihimaera`), maître de séance | `lieu:conseil_et_templiers_de_mu` |
-| Templiers | **Hemi Taurua** (`pnj:hemi_taurua`) | sergent du sceau | `lieu:conseil_et_templiers_de_mu` |
-| Paladins de Mu (routes des galeries) | commandeur | chancelier | `lieu:reseau_ancien_de_mu` |
-| Architecte en chef | maître de l'Institut, nouveau | Rawiri Tane, archiviste | `lieu:institut_de_mu` |
-| Grand marchand : les Cristalliers | **Rongo Matiu** (`pnj:rongo_matiu`), titulaire d'Enmebulugga | Aria Kōpūtai (`pnj:aria_koputai`) ou Keri Wharepapa | `lieu:siege_d_enmebulugga_de_mu` |
-| Chef religieux | **Te Rangi Huatahi** (`pnj:te_rangi_huatahi`), officiant de Tangaroa | acolyte | `lieu:temple_de_tangaroa_de_mu` |
-| Garde (la lisière hydraulique) | maître des ouvrages, nouveau | **Rangi Waiora** (`pnj:rangi_waiora`) | `lieu:quai_des_pecheurs_de_mu` ou ouvrages |
-| Pègre : les passeurs de corail | chef jamais nommé (les acheteurs de Hemo) | receleur | `lieu:quai_des_pecheurs_de_mu` |
+| Templiers | **Hemi Taurua** (`pnj:hemi_taurua`) | **Tipene Kahurangi**, nain, sergent du sceau | `lieu:conseil_et_templiers_de_mu` |
+| Paladins de Mu (routes des galeries) | **Tamahae Wiremu**, humain, commandeur | **Hōne Parata**, hobbit, chancelier | `lieu:reseau_ancien_de_mu` |
+| Architecte en chef | **Maître Whetu Arapeta**, elfe, a formé Ana | **Rawiri Tane**, archiviste (doc `pnj:` à créer) | `lieu:institut_de_mu` |
+| Grand marchand : les Cristalliers | **Rongo Matiu** (`pnj:rongo_matiu`), titulaire d'Enmebulugga | **Aria Kōpūtai** (`pnj:aria_koputai`) | `lieu:siege_d_enmebulugga_de_mu` |
+| Chef religieux | **Te Rangi Huatahi** (`pnj:te_rangi_huatahi`), officiant de Tangaroa | **Kiri Tawhai**, humaine, acolyte du bassin des offrandes | `lieu:temple_de_tangaroa_de_mu` |
+| Garde (la lisière hydraulique) | **Matiu Horomona**, nain, maître des ouvrages | **Rangi Waiora** (`pnj:rangi_waiora`) | **Ouvrages hydrauliques de la lisière** (lieu neuf, porte à poser) |
+| Pègre : les passeurs de corail | **« le Courant »**, ni nommé ni vu (les acheteurs de Hemo) | **Pou « l'Écaille »**, hobbit | `lieu:quai_des_pecheurs_de_mu` |
 
 - Deux antichambres dans la même pyramide (Ra-Mu, Templiers), comme Gouverneur et Althing à la Halle d'Ingólfur.
 - **Les Sept Sages ne sont pas une personnalité** : Uanna est fermé, le Sage ne reçoit personne.
@@ -76,10 +76,16 @@ Perdants typiques : Cristalliers ↔ Conseil (quotas) · Templiers ↔ Institut 
 - Aucune offre ne touche la vérité du sacrifice ni le lien avec la Vague (réservés à Échidna et à la trame).
 - Aucun avantage de combat (canon § 12) ; aucun corail en récompense.
 
-## 8. Reste à trancher (session de réalisation)
+## 8. À réaliser
 
-- Noms des PNJ neufs (sièges sans nom propre au § 2).
-- Lieu de l'antichambre des Paladins et de la garde.
-- Chiffres des opinions de départ par siège.
+- Portraits et caractères des PNJ neufs (arbitrés le 10/12/2026) :
+  - Tipene Kahurangi : vétéran qui compte les fissures du sceau ; pour lui, sceller deux fois va de soi.
+  - Tamahae Wiremu : homme des tunnels ; il veut des galeries ouvertes, donc le sceau tel qu'il est.
+  - Hōne Parata : registre des relais ; obséquieux, n'oublie jamais un service.
+  - Whetu Arapeta : très ancien ; « un geste qui ne se défait pas n'est pas de l'art ».
+  - Kiri Tawhai : veuve de pêcheur ; veut savoir pourquoi le dieu s'est tu.
+  - Matiu Horomona : constructeur de grilles et de sas ; veut des bras et des pièces, pas des débats.
+  - Pou « l'Écaille » : poisson séché qui sent trop peu le poisson ; a connu les acheteurs de Hemo.
+- Lieu neuf **Ouvrages hydrauliques de la lisière** et sa porte sur la carte de Mu.
 - Lectures du sceau par intermédiaire ; offres écrites par siège.
 - Images (règle 22 : batch Gemini) et générateur unique `dev/gen_influence_mu.py` → un seul `jsons/influence_mu_a_importer.json`.
