@@ -23,7 +23,7 @@
 |---|---|---|---|
 | Dirigeant | **Le Ra-Mu**, jamais vu | **Tūwhare Ihimaera** (`pnj:tuwhare_ihimaera`), maître de séance | `lieu:conseil_et_templiers_de_mu` |
 | Templiers | **Hemi Taurua** (`pnj:hemi_taurua`) | **Tipene Kahurangi**, nain, sergent du sceau | `lieu:conseil_et_templiers_de_mu` |
-| Paladins de Mu (routes des galeries) | **Tamahae Wiremu**, humain, commandeur | **Hōne Parata**, hobbit, chancelier | `lieu:reseau_ancien_de_mu` |
+| Paladins de Mu (routes des galeries) | **Tamahae Rangiora**, humain, commandeur | **Hōne Parata**, hobbit, chancelier | `lieu:reseau_ancien_de_mu` |
 | Architecte en chef | **Maître Whetu Arapeta**, elfe, a formé Ana | **Rawiri Tane**, archiviste (doc `pnj:` à créer) | `lieu:institut_de_mu` |
 | Grand marchand : les Cristalliers | **Rongo Matiu** (`pnj:rongo_matiu`), titulaire d'Enmebulugga | **Aria Kōpūtai** (`pnj:aria_koputai`) | `lieu:siege_d_enmebulugga_de_mu` |
 | Chef religieux | **Te Rangi Huatahi** (`pnj:te_rangi_huatahi`), officiant de Tangaroa | **Kiri Tawhai**, humaine, acolyte du bassin des offrandes | `lieu:temple_de_tangaroa_de_mu` |
@@ -80,7 +80,7 @@ Perdants typiques : Cristalliers ↔ Conseil (quotas) · Templiers ↔ Institut 
 
 - Portraits et caractères des PNJ neufs (arbitrés le 10/12/2026) :
   - Tipene Kahurangi : vétéran qui compte les fissures du sceau ; pour lui, sceller deux fois va de soi.
-  - Tamahae Wiremu : homme des tunnels ; il veut des galeries ouvertes, donc le sceau tel qu'il est.
+  - Tamahae Rangiora : homme des tunnels ; il veut des galeries ouvertes, donc le sceau tel qu'il est.
   - Hōne Parata : registre des relais ; obséquieux, n'oublie jamais un service.
   - Whetu Arapeta : très ancien ; « un geste qui ne se défait pas n'est pas de l'art ».
   - Kiri Tawhai : veuve de pêcheur ; veut savoir pourquoi le dieu s'est tu.
