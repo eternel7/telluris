@@ -166,6 +166,74 @@ def test_etape_requise_rival_et_quete_en_cours_filtrent():
 	assert "loups" not in cles(c)
 
 
+# ── Départ, souvenirs, conditions (Mu, docs/conception_influence_mu.md § 1 et § 3) ─────
+
+MARQUE = "test:issue_a"
+Q_PREALABLE = "quete:prealable_test"
+PERSO_MU = {"_id": PID, "type": "pnj", "nom": "Le prévôt", "influence": dict(
+	PERSO["influence"],
+	opinions_depart={"interet": "+", "crainte": "+"},
+	souvenirs=[{"conditions": [{"marque_dialogue": MARQUE}], "impacts": {"confiance": "++"}},
+			   {"conditions": [{"quete_reussie": Q_PREALABLE}], "impacts": {"respect": "+"}}],
+	offres=PERSO["influence"]["offres"] + [dict(_offre("apres"), conditions=[{"quete_reussie": Q_PREALABLE}])])}
+
+
+def test_depart_et_souvenirs_derives_jamais_stockes():
+	assert influence.fautes_personnalite(PERSO_MU) == []
+	c = {}
+	op = influence.opinions(c, PID, PERSO_MU)
+	assert op["interet"] == cs.INFLUENCE_MONTANT_1 and op["crainte"] == cs.INFLUENCE_MONTANT_1
+	assert op["confiance"] == 0 and "influence" not in c   # rien d'écrit
+	# Sans le doc : la part stockée seule (lecteurs d'avant inchangés).
+	assert influence.opinions(c, PID)["interet"] == 0
+	c = {"dialogues_relations": {MARQUE: 1}, "quetes_terminees": [{"id": Q_PREALABLE}]}
+	op = influence.opinions(c, PID, PERSO_MU)
+	assert op["confiance"] == cs.INFLUENCE_MONTANT_2 and op["respect"] == cs.INFLUENCE_MONTANT_1
+	# Le souvenir compte une fois, quoi qu'il arrive ensuite : un acte stocké s'y ajoute sans le répéter.
+	influence.appliquer(c, PID, {"confiance": "+"})
+	assert influence.opinions(c, PID, PERSO_MU)["confiance"] == cs.INFLUENCE_MONTANT_2 + cs.INFLUENCE_MONTANT_1
+	assert influence.opinions(c, PID)["confiance"] == cs.INFLUENCE_MONTANT_1
+	# Une quête ratée n'ouvre pas le souvenir.
+	assert influence.opinions({"quetes_terminees": [{"id": Q_PREALABLE, "echec": True}]},
+							  PID, PERSO_MU)["respect"] == 0
+
+
+def test_la_part_derivee_reste_dans_la_borne_et_compte_dans_l_etape():
+	c = {"influence": {PID: {"opinions": {"interet": cs.INFLUENCE_BORNE}}}}
+	assert influence.opinions(c, PID, PERSO_MU)["interet"] == cs.INFLUENCE_BORNE
+	perso = dict(PERSO_MU, influence=dict(PERSO_MU["influence"], opinions_depart={"respect": "+++"}))
+	assert cs.INFLUENCE_MONTANT_3 >= cs.INFLUENCE_SEUIL_CONNU   # constante voulue : un départ +++ suffit à « connu »
+	assert influence.etape_de({}, PID, perso) == "connu" and influence.etape_de({}, PID) == "inconnu"
+
+
+def test_conditions_d_offre_et_fautes():
+	cles = lambda c: [t["cle"] for t in influence.offres_eligibles(PERSO_MU, c)]
+	assert "apres" not in cles({})
+	assert "apres" in cles({"quetes_terminees": [{"id": Q_PREALABLE}]})
+	assert influence.vue_offre(PERSO_MU["influence"]["offres"][-1])["sensible"] is True
+	for mauvaise in ([], [{"quete_reussie": "pas_une_quete"}], [{"inconnue": "x"}],
+					 [{"quete_reussie": Q_PREALABLE, "marque_dialogue": MARQUE}], "x"):
+		assert influence.fautes_offre(dict(_offre("x"), conditions=mauvaise)), mauvaise
+		assert influence.conditions_ok({"quetes_terminees": [{"id": Q_PREALABLE}],
+										"dialogues_relations": {MARQUE: 1}}, mauvaise) is False
+	assert influence.conditions_ok({}, None) is True
+	fautif = dict(PERSO_MU, influence=dict(PERSO_MU["influence"], opinions_depart={"amour": "+"},
+										   souvenirs=[{"conditions": [], "impacts": {"confiance": "+"}}]))
+	fautes = influence.fautes_personnalite(fautif)
+	assert any("opinions_depart" in f for f in fautes) and any("souvenir" in f for f in fautes)
+
+
+def test_reussite_compte_la_part_derivee_quand_le_doc_est_relu():
+	tpl = PERSO_MU["influence"]["offres"][0]
+	q = {"influence": influence.bloc_influence(PERSO_MU, tpl)}
+	c = {"dialogues_relations": {MARQUE: 1}}   # souvenir (confiance ++) + départ (intérêt +, crainte +)
+	attendu = influence.etape({"confiance": cs.INFLUENCE_MONTANT_2, "interet": cs.INFLUENCE_MONTANT_1,
+							   "crainte": cs.INFLUENCE_MONTANT_1})
+	out = influence.appliquer_reussite(c, q, get_doc_fn=lambda i: PERSO_MU if i == PID else None)
+	assert out["etape_avant"] == attendu != influence.etape({})
+	assert influence.opinions(c, PID)["confiance"] == cs.INFLUENCE_MONTANT_1   # seul l'acte est stocké
+
+
 def test_vue_offre_ne_montre_ni_impacts_ni_perdant():
 	v = influence.vue_offre(PERSO["influence"]["offres"][3])
 	assert "impacts" not in v and "perdant" not in v and v["sensible"] is True

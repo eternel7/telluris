@@ -392,11 +392,23 @@ def offre_apport(q, titre, description, item, xp, cuivre):
 			"unique": True, "recompenses": {"xp": xp, "cuivre": cuivre}}
 
 
+# Issue de Hemo (« Une confiance qui se mérite ») retenue par une récompense de relation `unique` (Auteur,
+# 10/12/2026 : la mémoire de la trame déplace UNE fois les opinions de l'Institut, de Hemi et de Rongo).
+# Les clés `unique` sont lues par dev/gen_influence_mu.py (`influence.souvenirs`) : ne pas les renommer.
+RELATIONS_ISSUES = {
+	(Q_CONFIANCE, "institut"): {"lieu": "lieu:institut_de_mu", "delta": 1, "unique": "mu:hemo_institut"},
+	(Q_CONFIANCE, "templiers"): {"lieu": "lieu:conseil_et_templiers_de_mu", "delta": 1, "unique": "mu:hemo_templiers"},
+	(Q_CONFIANCE, "reparer"): {"lieu": "lieu:siege_d_enmebulugga_de_mu", "delta": 1, "unique": "mu:hemo_restitution"},
+}
+
+
 def donneur(pid, nom, race, description, vocation, offre, prerequis, textes, issues, extra_accueil=(),
 			extra_noeuds=None, services=None):
 	"""PNJ qui CONFIE et REÇOIT un apport (modèle Borin / Morvan), dans ses trois états.
 	`textes` : accueil, propose, accepte, rappel, partiel, remis, souvenir, et `offre_label`.
-	`issues` : [(id, réplique, réponse)] — trois façons de conclure, PARLÉES (rien n'est mémorisé)."""
+	`issues` : [(id, réplique, réponse)] — trois façons de conclure, PARLÉES. Une issue de `RELATIONS_ISSUES`
+	porte en plus une récompense de relation `unique` : seule trace de l'issue, que lit la mémoire de la trame
+	(`influence.souvenirs`, condition `marque_dialogue` ; dev/gen_influence_mu.py)."""
 	q = offre["id"]
 	noeuds = {
 		"accueil": noeud(
@@ -422,6 +434,8 @@ def donneur(pid, nom, race, description, vocation, offre, prerequis, textes, iss
 	}
 	for i, _, reponse in issues:
 		noeuds[f"issue_{i}"] = noeud(reponse, choix("fin", "(Prendre congé.)", "fin"))
+		if (q, i) in RELATIONS_ISSUES:
+			noeuds[f"issue_{i}"]["relation"] = dict(RELATIONS_ISSUES[(q, i)])
 	noeuds.update(extra_noeuds or {})
 	serv = {"apport": {"offre": offre, "noeuds": {"accepte": "accepte", "partiel": "partiel", "remis": "remis"}}}
 	serv.update(services or {})

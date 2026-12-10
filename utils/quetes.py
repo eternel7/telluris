@@ -964,7 +964,7 @@ def appliquer_recompenses(character: dict, q: dict, compagnons: list | None = No
 	# Quête d'INFLUENCE (bloc `influence` figé à l'acceptation) : ses opinions bougent ICI, quel que
 	# soit le chemin du turn-in (antichambre, livraison chez le destinataire d'une course). Pur, sans DB.
 	from utils.influence import appliquer_reussite
-	influence = appliquer_reussite(character, q)
+	influence = appliquer_reussite(character, q, get_doc_fn or get_doc)
 	return {"xp": xp_info, "purse": purse, "compagnie": compagnie, "rang": rang, "influence": influence}
 
 

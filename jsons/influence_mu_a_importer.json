@@ -1,0 +1,3976 @@
+[
+  {
+    "_id": "pnj:tipene_kahurangi",
+    "type": "pnj",
+    "nom": "Tipene Kahurangi",
+    "race": "nain",
+    "vocation": "paladin",
+    "portrait": "sergent_du_sceau_nain_m_conseil_de_mu01.webp",
+    "description": "Sergent du sceau, chez les Templiers de Mu : un vieux nain qui compte les fissures du seuil et de la chambre basse. Pour lui, sceller deux fois va de soi.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Au pied de l'escalier, un vieux nain en gris est assis sur la dernière marche, un carnet sur les genoux. Il passe le pouce sur une ligne de la pierre, compte à voix basse, note un chiffre. « Quarante-trois. Il y en avait quarante et une au dernier rāhui. »",
+          "choix": [
+            {
+              "id": "descente",
+              "label": "« J'ai vu ce qu'il y a sous la cité. »",
+              "next": "descente",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:la_descente_de_mu"
+                }
+              }
+            },
+            {
+              "id": "fissures",
+              "label": "« Quarante-trois quoi ? »",
+              "next": "fissures"
+            },
+            {
+              "id": "hemi",
+              "label": "« Hemi Taurua est votre chef ? »",
+              "next": "hemi"
+            },
+            {
+              "id": "sceau",
+              "label": "« Le sceau, on en parle beaucoup. »",
+              "next": "sceau"
+            },
+            {
+              "id": "antichambre",
+              "label": "« Le Templier du seuil a-t-il besoin de quelqu'un ? »",
+              "next": "antichambre",
+              "influence": "pnj:hemi_taurua"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "fissures": {
+          "texte": "« Fissures. » Il montre la ligne sous son pouce, fine comme un cheveu. « Celle-là n'était pas là à la dernière marée. » Il referme le carnet. « Les Architectes disent que la pierre vit. Moi, je dis que la pierre bouge. Ça ne veut pas dire la même chose, et ça finit pareil. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "hemi": {
+          "texte": "« Il garde le seuil, je garde le reste. » Tipene se lève en s'appuyant au mur, une main sur les reins. « Il ne vous aime pas. Il n'aime personne qui arrive par le haut. » Un temps. « Moi non plus, au début. Ensuite, j'ai compté ce que les gens du haut avaient réparé, et ce qu'ils avaient cassé. »",
+          "choix": [
+            {
+              "id": "compte",
+              "label": "« Et le compte ? »",
+              "next": "compte"
+            },
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "compte": {
+          "texte": "Il rouvre le carnet à la dernière page, la regarde, le referme sans vous la montrer. « Il n'est pas fini. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "sceau": {
+          "texte": "« Ce qui tient, on le renforce. Ce qui fend, on le double. » Il le dit comme on dit le nom d'un outil. « L'Institut parle d'art. Le Conseil parle d'attendre. » Il tapote la marche du talon. « Moi, je parle de fissures. Les fissures ne votent pas. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "descente": {
+          "texte": "Il pose le carnet. Pour la première fois, il ne compte rien. « Des pièces ôtées. Ôtées, pas tombées. » Il regarde l'escalier qui monte vers la salle des assemblées. « J'ai passé ma vie à compter ce que l'eau défait. Je n'avais jamais pensé à compter ce que défont les mains. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "antichambre": {
+          "texte": "Tipene referme son carnet sur un doigt pour garder la page. « Hemi ne demande rien à personne, et surtout pas à qui arrive avec l'architecte. » Il tapote le carnet. « Moi, je demande. J'ai plus de fissures que de frères. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:hone_parata",
+    "type": "pnj",
+    "nom": "Hōne Parata",
+    "race": "hobbit",
+    "vocation": "paladin",
+    "portrait": "chancelier_hobbit_m_reseau_ancien_de_mu01.webp",
+    "description": "Chancelier du commandeur des Paladins de Mu : il tient le registre des relais des galeries noyées. Obséquieux, il n'oublie jamais un service, ni rendu ni dû.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Sur une dalle sèche entre deux bassins en gradins, un hobbit en tunique blanche a dressé une petite table, un registre ouvert, trois plumes taillées d'avance. Il se lève, s'incline. « Un visiteur ! Dans le réseau ! Asseyez-vous, je vous prie. Enfin, il n'y a pas de siège. Restez debout, c'est très bien aussi. »",
+          "choix": [
+            {
+              "id": "naga",
+              "label": "« J'ai vu des Naga dans les conduites, autrefois. »",
+              "next": "naga",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:eaux_troubles_de_mu"
+                }
+              }
+            },
+            {
+              "id": "registre",
+              "label": "« Que tenez-vous dans ce registre ? »",
+              "next": "registre"
+            },
+            {
+              "id": "tamahae",
+              "label": "« Le commandeur, comment est-il ? »",
+              "next": "tamahae"
+            },
+            {
+              "id": "sceau",
+              "label": "« Et le sceau, les Paladins en disent quoi ? »",
+              "next": "sceau"
+            },
+            {
+              "id": "antichambre",
+              "label": "« Le commandeur aurait-il besoin de quelqu'un ? »",
+              "next": "antichambre",
+              "influence": "pnj:tamahae_rangiora"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "naga": {
+          "texte": "Il feuillette, trouve une page, pose le doigt sur une ligne. « Les grilles de la lisière, la saison du rāhui. Votre nom est là. » Il tapote la ligne, deux fois. « Rangi ne l'a pas écrit, il n'écrit rien. Moi, si. Un service se note. Sinon, à quoi servirait-il ? »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "registre": {
+          "texte": "« Les relais. Qui passe, qui ne revient pas, qui doit quoi à qui. » Il tourne une page couverte de petites colonnes serrées. « Les Paladins se battent. Moi, je me souviens. Vous seriez surpris de voir combien de gens préfèrent la seconde chose. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "tamahae": {
+          "texte": "« Un homme des tunnels. » Hōne baisse la voix, bien qu'il n'y ait personne. « Il dort mieux sous trois brasses de pierre que sous le dôme. Il dit que le dôme lui fait mal aux yeux. » Il se redresse. « Un très grand commandeur. Notez que je l'ai dit. »",
+          "choix": [
+            {
+              "id": "galeries",
+              "label": "« Que veut-il ? »",
+              "next": "galeries"
+            },
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "galeries": {
+          "texte": "« Des galeries ouvertes. Qu'on puisse passer d'un quartier à l'autre sans monter au dôme. » Il trempe une plume, n'écrit rien. « Une galerie qu'on mure, c'est un relais qui meurt. Et un relais qui meurt, c'est une ligne qu'on raye. Il déteste rayer. Moi aussi. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "sceau": {
+          "texte": "Hōne choisit ses mots comme on choisit une marche glissante. « Le commandeur pense que ce qui tient tient. Les Templiers pensent que ce qui tient peut tenir davantage. » Il écarte les mains. « Les deux ont rendu de grands services à la cité. Je l'ai noté. Je note tout le monde, c'est plus prudent. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "antichambre": {
+          "texte": "Hōne s'incline un peu plus bas qu'il ne faudrait. « Le commandeur est dans les galeries. Il y est toujours. » Il ouvre son registre à une page déjà préparée, la plume posée dessus. « Mais il m'a laissé de quoi occuper quelqu'un de bien. Et je n'oublie jamais qui m'a rendu service. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:kiri_tawhai",
+    "type": "pnj",
+    "nom": "Kiri Tawhai",
+    "race": "humain",
+    "vocation": "pretre",
+    "portrait": "acolyte_humaine_f_temple_de_tangaroa01.webp",
+    "description": "Acolyte du bassin des offrandes, au temple de Tangaroa. Veuve d'un pêcheur que la mer n'a pas rendu ; elle veut savoir pourquoi le dieu s'est tu.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Une femme agenouillée au bord du second bassin repêche à la main ce qui flotte : un brin d'algue, une plume, un bracelet de corail mort. Elle range chaque chose dans un panier, sans rien jeter. « Ce qu'on donne à la mer, on ne le reprend pas. Mais la mer, ici, ne vient pas le chercher. »",
+          "choix": [
+            {
+              "id": "poissons",
+              "label": "« La mer vide, au large… Je l'ai vue. »",
+              "next": "poissons",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:eaux_sans_poissons"
+                }
+              }
+            },
+            {
+              "id": "parole",
+              "label": "« Sous la cité, une mère a retrouvé son fils. »",
+              "next": "parole",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:la_mere_des_serpents"
+                }
+              }
+            },
+            {
+              "id": "bassins",
+              "label": "« Pourquoi deux bassins ? »",
+              "next": "bassins"
+            },
+            {
+              "id": "mari",
+              "label": "« Vous servez ici depuis longtemps ? »",
+              "next": "mari"
+            },
+            {
+              "id": "sceau",
+              "label": "« On dit que les Templiers surveillent ce temple. »",
+              "next": "sceau"
+            },
+            {
+              "id": "antichambre",
+              "label": "« L'officiant aurait-il besoin de quelqu'un ? »",
+              "next": "antichambre",
+              "influence": "pnj:te_rangi_huatahi"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "bassins": {
+          "texte": "« Celui-là reçoit les morts. Celui-ci, ce qu'on doit à la mer : un nom, une première prise. » Elle touche l'eau du bout des doigts, la retire aussitôt. « Autrefois, le second se vidait seul à chaque marée. Maintenant, je le vide avec ce panier. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "mari": {
+          "texte": "« Depuis que la mer a gardé mon mari. » Elle dit cela sans s'arrêter de trier. « Il était sur la barque de Tamatoa, le jour où l'eau est devenue vide. Tamatoa est revenu. »",
+          "choix": [
+            {
+              "id": "pourquoi",
+              "label": "« Et vous êtes restée ici. »",
+              "next": "pourquoi"
+            },
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "pourquoi": {
+          "texte": "Elle pose le panier. « L'officiant dit que Tangaroa a ses raisons. » Elle regarde le bassin des morts, longtemps. « Je voudrais qu'il me les dise. Le jour où il parlera de nouveau, je veux être la première à l'entendre. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "sceau": {
+          "texte": "« Le bassin des morts se vide vers des conduites qui passent près de leur porte. » Elle hausse les épaules. « Les Templiers veulent qu'on le ferme de ce côté. Ils disent que ce qu'on jette là descend trop bas. » Elle reprend son panier. « Le dieu se tait. Alors chacun décide pour lui. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "poissons": {
+          "texte": "Ses mains s'immobilisent sur le panier. « Vous l'avez vue, alors. L'eau sans rien dedans. » Elle se remet à trier, plus vite. « Il paraît qu'on n'y trouve pas de réponse. Seulement une forme, au fond. Une forme, ce n'est pas une voix. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "parole": {
+          "texte": "Elle ne lève pas les yeux. « Une mère, un fils. Et une porte qui s'est ouverte pour eux. » Elle repêche un brin d'algue. « Il y a donc des dieux qui écoutent les mères. Ce n'est pas le nôtre, voilà tout. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "antichambre": {
+          "texte": "Kiri essuie ses mains mouillées sur sa jupe, deux fois, comme on se prépare à porter quelque chose de lourd. « Il jette du sel et il dit des noms. Il ne demande jamais rien. » Elle regarde le bassin des offrandes. « Alors c'est moi qui demande, pour lui. Le dieu ne répond pas, il faut bien que quelqu'un le fasse. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:pou_l_ecaille",
+    "type": "pnj",
+    "nom": "Pou « l'Écaille »",
+    "race": "hobbit",
+    "vocation": "voleur",
+    "portrait": "passeur_hobbit_m_quai_de_mu01.webp",
+    "description": "Sécheur de poisson sur le quai des pêcheurs, et passeur à ses heures. Son poisson séché sent trop peu le poisson ; il a connu les acheteurs de Hemo.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Au bout du quai, un hobbit maigre retourne des poissons fendus sur une claie, au pied du portique de la cloche de plongée. Il vous regarde des bottes aux cheveux, sans se presser. « Vous cherchez du poisson ? Il est sec. Il est cher. Et il ne sent presque rien. C'est ce que tout le monde aime chez moi. »",
+          "choix": [
+            {
+              "id": "hemo",
+              "label": "« Les acheteurs de Hemo, vous les connaissiez ? »",
+              "next": "hemo",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:confiance_qui_se_merite"
+                }
+              }
+            },
+            {
+              "id": "poisson",
+              "label": "« Pourquoi ne sent-il presque rien ? »",
+              "next": "poisson"
+            },
+            {
+              "id": "courant",
+              "label": "« On parle d'un certain Courant. »",
+              "next": "courant"
+            },
+            {
+              "id": "sceau",
+              "label": "« Les Templiers viennent souvent au quai ? »",
+              "next": "sceau"
+            },
+            {
+              "id": "antichambre",
+              "label": "« Le Courant aurait-il du travail ? »",
+              "next": "antichambre",
+              "influence": "pnj:le_courant"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "poisson": {
+          "texte": "« Parce qu'il est mort depuis longtemps. » Il sourit de toutes ses dents. « Ou parce qu'il n'y a pas que du poisson dedans. Avec moi, il faut toujours choisir l'histoire qu'on préfère. » Il retourne un poisson. « Prenez la première. C'est la moins chère. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "courant": {
+          "texte": "« Le Courant, c'est ce qui emporte les choses sans qu'on voie qui pousse. » Il hausse les épaules. « Personne ne l'a vu. Moi non plus. On laisse un paquet, on revient, le paquet est parti, et l'argent est là. Il n'a jamais manqué une pièce. »",
+          "choix": [
+            {
+              "id": "conseil",
+              "label": "« Et le Conseil laisse faire ? »",
+              "next": "conseil"
+            },
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "conseil": {
+          "texte": "« Le Conseil compte ce qui sort par le changeur. » Il désigne la cloche de bronze d'un coup de menton. « Il ne compte pas ce qui sort par le fond. » Un temps. « Et puis, au Conseil aussi, il y a des gens qui aiment le poisson qui ne sent rien. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "hemo": {
+          "texte": "Il cesse de retourner ses poissons. « Des gens de Lutècia. Polis. Ils payaient en or, sans marchander, et ils voulaient du vivant, toujours du vivant. » Il crache dans l'eau. « Le petit apprenti croyait leur vendre du corail. Ils lui achetaient Mu, morceau par morceau. Je ne travaille plus avec ce genre-là. Enfin, plus pour du vivant. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "sceau": {
+          "texte": "« De moins en moins. » Il se frotte les mains. « Ils comptent les fissures de leur porte, alors ils sont tous en bas. Plus il y a de Templiers à la porte, moins il y en a au quai. » Il tapote sa claie. « Que le sceau tienne longtemps, et qu'il leur donne beaucoup de travail. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "antichambre": {
+          "texte": "Pou rit sans bruit et retourne un poisson séché sur sa claie. « Le Courant ? Personne ne lui parle. On lui fait passer des choses, c'est tout. » Il renifle le poisson, fronce le nez. « Moi, je parle. Mais pas à n'importe qui, et pas pour rien. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:aria_koputai_siege",
+    "type": "pnj",
+    "nom": "Aria Kōpūtai",
+    "race": "elfe",
+    "portrait": "cristalliere_elfe_f_marche_du_dome01.webp",
+    "description": "Aria Kōpūtai, tailleuse de la Guilde des Cristalliers, au Siège d'Enmebulugga, où elle reçoit pour Maître Rongo Matiu.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Aria a quitté son stand pour une table de taille sous la coupole du Siège. Ses gants sont posés à côté d'elle, chose que vous ne lui aviez jamais vue au marché. « Ici, je n'ai rien à vendre. Ici, on travaille. »",
+          "choix": [
+            {
+              "id": "siege",
+              "label": "« Que fait-on, au Siège ? »",
+              "next": "siege"
+            },
+            {
+              "id": "sceau",
+              "label": "« Et le sceau, les Cristalliers en pensent quoi ? »",
+              "next": "sceau"
+            },
+            {
+              "id": "antichambre",
+              "label": "« Maître Rongo aurait-il une commande pour moi ? »",
+              "next": "antichambre",
+              "influence": "pnj:rongo_matiu"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "siege": {
+          "texte": "« On fond, on taille, on accorde. » Elle montre du menton les fours ronds, Keri qui jure devant l'un d'eux, Marama qui écoute un éclat comme on écoute un coquillage. « Au marché, je vends trois couleurs. Ici, on apprend pourquoi il n'y en a pas davantage au marché. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "sceau": {
+          "texte": "Elle pose un éclat bleu sur le velours, un rouge à côté, et les regarde sans les toucher. « Maître Rongo dit que chaque pierre du sceau a sa voix. » Elle remet ses gants, lentement. « Si l'on brise une pierre du sceau pour le doubler, laquelle se tait ? Les Templiers ne se posent pas la question. Lui, il ne se pose que celle-là. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "antichambre": {
+          "texte": "Aria fait tourner un éclat sous sa loupe, longtemps, avant de le poser sur un velours noir. « Le maître ne commande pas. Il remarque. » Elle ôte son monocle et l'essuie au revers de son gant. « Il a remarqué que vous reveniez. C'est déjà une couleur. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:ra_mu",
+    "type": "pnj",
+    "nom": "Le Ra-Mu",
+    "description": "Celui qui tient l'équilibre entre les assemblées de Mu : lignées, temples, guildes, maîtres Architectes. Les assemblées le choisissent ; la surface en a fait un empereur. Il ne reçoit pas les étrangers, et l'on ne sait pas à quoi il ressemble.",
+    "influence": {
+      "siege": "Le Ra-Mu, arbitre des assemblées",
+      "cite": "lieu:mu",
+      "antichambre": "lieu:conseil_et_templiers_de_mu",
+      "intermediaire": "pnj:tuwhare_ihimaera",
+      "offres": [
+        {
+          "cle": "jetons_de_nacre",
+          "titre": "Des jetons de nacre",
+          "description": "Les assemblées votent avec des jetons de nacre, et il en manque à chaque séance : on les garde en souvenir, on les perd, on en vole. Tūwhare en voudrait six de plus avant la prochaine.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:Nacre",
+            "quantite": 6
+          },
+          "impacts": {
+            "dependance": "+"
+          },
+          "recompenses": {
+            "xp": 180,
+            "cuivre": 700
+          }
+        },
+        {
+          "cle": "ce_que_disent_les_jardiniers",
+          "titre": "Ce que disent les jardiniers",
+          "description": "Depuis l'affaire du sas, les jardiniers de la paroi ne viennent plus aux assemblées. Le Conseil voudrait savoir s'ils boudent, ou s'ils ont peur. Allez aux jardins, et revenez le dire.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:jardins_de_la_paroi"
+          },
+          "impacts": {
+            "confiance": "+"
+          },
+          "recompenses": {
+            "xp": 160,
+            "cuivre": 500
+          }
+        },
+        {
+          "cle": "une_commande_au_sceau_du_conseil",
+          "titre": "Une commande au sceau du Conseil",
+          "description": "Une commande de vasques, scellée au fil d'or du Conseil, pour l'atelier du souffleur. Depuis qu'on lui en a volé, Koro Hapai ne souffle plus rien sans un sceau qu'il connaît.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "transport",
+            "destination": "lieu:atelier_du_souffleur_de_vasques",
+            "cargaison": [
+              {
+                "item": "item:Registre_scelle",
+                "quantite": 1
+              }
+            ],
+            "duree": 172800
+          },
+          "impacts": {
+            "confiance": "+"
+          },
+          "recompenses": {
+            "xp": 200,
+            "cuivre": 600
+          }
+        },
+        {
+          "cle": "compter_les_vasques",
+          "titre": "Compter les vasques",
+          "description": "Les Cristalliers fondent plus de corail mort que les quotas d'Ihaka Pounamu ne leur en laissent, dit-on au Conseil. Chaque vasque qu'ils commandent est signée chez le souffleur. Allez voir combien ils en ont pris ce mois-ci.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:atelier_du_souffleur_de_vasques"
+          },
+          "impacts": {
+            "confiance": "++"
+          },
+          "recompenses": {
+            "xp": 360,
+            "cuivre": 1000
+          },
+          "perdant": {
+            "personnalite": "pnj:rongo_matiu",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "conditions": [
+            {
+              "quete_reussie": "quete:confiance_qui_se_merite"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "_id": "pnj:tuwhare_ihimaera",
+    "type": "pnj",
+    "nom": "Tūwhare Ihimaera",
+    "race": "humain",
+    "portrait": "maitre_de_seance_humain_m_conseil_de_mu01.webp",
+    "description": "Maître de séance du Conseil de Mu et des Templiers.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "conseil": {
+          "texte": "« Les lignées, les temples, les guildes, les maîtres Architectes. Celui qui tient l'équilibre entre eux porte le titre de Ra-Mu. La surface en a fait un empereur. Ici, on n'en a jamais eu. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "sceau": {
+          "texte": "« Les Templiers veulent le renforcer, quitte à détruire une partie du portail. L'Institut s'y oppose. Le Conseil entend les deux. Il ne tranche pas vite. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "acces": {
+          "texte": "« En rendant service. En gardant un secret. En n'étant indispensable à personne. Ici, c'est plus rare qu'ailleurs. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Un homme grave en robe grise reçoit les visiteurs au pied d'un escalier de pierre. « Vous êtes l'invité de l'Institut. Le Conseil vous voit. Il ne vous juge pas. Pas encore. »",
+          "choix": [
+            {
+              "id": "conseil",
+              "label": "« Qui siège au Conseil ? »",
+              "next": "conseil"
+            },
+            {
+              "id": "sceau",
+              "label": "« Le sceau, le Conseil en décide ? »",
+              "next": "sceau"
+            },
+            {
+              "id": "acces",
+              "label": "« Comment obtenir l'accès aux quartiers fermés ? »",
+              "next": "acces"
+            },
+            {
+              "id": "uanna_ferme",
+              "label": "« Le siège d'Uanna, au fond, ne s'ouvre jamais ? »",
+              "next": "uanna_ferme",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:le_siege_d_uanna",
+                  "attendu": false
+                },
+                "quete_reussie": {
+                  "id": "quete:le_siege_d_uanna",
+                  "attendu": false
+                },
+                "enigme_resolue": {
+                  "id": "enigme:scellement_de_la_porte",
+                  "attendu": false
+                }
+              }
+            },
+            {
+              "id": "uanna_offre",
+              "label": "« Le siège d'Uanna… on dit qu'il ne reçoit personne. »",
+              "next": "uanna_offre",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:le_siege_d_uanna",
+                  "attendu": false
+                },
+                "quete_reussie": {
+                  "id": "quete:le_siege_d_uanna",
+                  "attendu": false
+                },
+                "enigme_resolue": {
+                  "id": "enigme:scellement_de_la_porte"
+                },
+                "transport_offert": true
+              }
+            },
+            {
+              "id": "uanna_plus_tard",
+              "label": "« Et le siège d'Uanna ? »",
+              "next": "uanna_plus_tard",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:le_siege_d_uanna",
+                  "attendu": false
+                },
+                "quete_reussie": {
+                  "id": "quete:le_siege_d_uanna",
+                  "attendu": false
+                },
+                "enigme_resolue": {
+                  "id": "enigme:scellement_de_la_porte"
+                },
+                "transport_offert": false
+              }
+            },
+            {
+              "id": "uanna_pendant",
+              "label": "« La pierre de séance… »",
+              "next": "uanna_pendant",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:le_siege_d_uanna"
+                }
+              }
+            },
+            {
+              "id": "uanna_apres",
+              "label": "« La lectrice d'Uanna a reçu la pierre. »",
+              "next": "uanna_apres",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:le_siege_d_uanna"
+                }
+              }
+            },
+            {
+              "id": "antichambre",
+              "label": "« Le Ra-Mu aurait-il une affaire à confier ? »",
+              "next": "antichambre",
+              "influence": "pnj:ra_mu"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "uanna_ferme": {
+          "texte": "« Pas pour les visiteurs. Pour le Conseil, quelquefois. » Il regarde vers le fond de la cité, là où l'édifice se tient en retrait des autres. « Uanna tient les seuils. Les seuils n'aiment pas qu'on vienne les voir sans raison. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "uanna_offre": {
+          "texte": "« Il ne reçoit personne. Il reçoit une parole du Conseil, quand le Conseil en a une. » Tūwhare se tait un moment. « Vous êtes descendu jusqu'au sceau. Peu d'entre nous l'ont vu de si près. Ce que vous y avez compris, je ne vous le demande pas. Mais le siège d'Uanna veut toujours savoir qui s'est approché d'une porte. » Il sort de sa manche une pierre grise, ceinte d'un fil d'or. « Une pierre de séance. On la porte, on ne la lit pas. »",
+          "choix": [
+            {
+              "id": "accepter",
+              "label": "Prendre la pierre de séance.",
+              "action": {
+                "service": "transport",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "accueil",
+              "label": "« Pas encore. »",
+              "next": "accueil"
+            }
+          ]
+        },
+        "uanna_accepte": {
+          "texte": "Il pose la pierre dans votre main, plus lourde qu'elle n'en a l'air. « Le siège est au fond, derrière tous les autres. La lectrice s'appelle Atareta Pōtiki. Ne frappez pas : la porte s'ouvrira pour la pierre. Pour vous, je n'en sais rien. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "uanna_trop_charge": {
+          "texte": "Il retient la pierre. « Vos mains sont pleines. Une pierre de séance ne se porte pas au fond d'un sac qui déborde. Revenez quand vous aurez de la place. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "uanna_plus_tard": {
+          "texte": "« Pas aujourd'hui. » Il ne dit pas pourquoi. « Repassez me voir. Le siège d'Uanna n'est pas pressé. Il ne l'a jamais été. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "uanna_pendant": {
+          "texte": "« Portez-la à la lectrice, et à elle seule. Le Sage, personne ne le voit. » Il ajoute, plus bas : « Et ne la faites pas tourner dans vos doigts en marchant. Les Templiers le remarquent. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "uanna_apres": {
+          "texte": "« Je sais. Elle l'a fait savoir au Conseil. » Il hoche la tête, une fois. « Le Sage n'a rien répondu. Ici, c'est déjà une réponse. Certains au Conseil y lisent une approbation. D'autres, qu'il attend de voir ce que vous ferez de ce que vous avez vu. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "antichambre": {
+          "texte": "Il ne répond pas tout de suite. Un groupe de Templiers descend l'escalier derrière lui, et il attend que le bruit de leurs pas se soit éteint. « Le Ra-Mu n'a pas d'affaires. Il a des assemblées qui ne s'accordent pas. » Il lisse un pli de sa robe grise. « Celui qui les aide à s'accorder n'est pas oublié. Celui qui les divise non plus. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "services": {
+      "transport": {
+        "offre": {
+          "id": "quete:le_siege_d_uanna",
+          "titre": "Le siège d'Uanna",
+          "description": "Tūwhare Ihimaera, maître de séance du Conseil de Mu, vous a confié une pierre de séance scellée d'un fil d'or. Portez-la au siège d'Uanna, au fond de la cité, et remettez-la à la lectrice, Atareta Pōtiki. On porte une pierre de séance, on ne la lit pas.",
+          "destination": "lieu:siege_d_uanna_de_mu",
+          "cargaison": [
+            {
+              "item": "item:pierre_de_seance_du_conseil_de_mu",
+              "quantite": 1,
+              "poids": 1
+            }
+          ],
+          "duree": 2592000,
+          "proba": 1,
+          "unique": true,
+          "recompenses": {
+            "xp": 150,
+            "cuivre": 0
+          }
+        },
+        "noeuds": {
+          "accepte": "uanna_accepte",
+          "trop_charge": "uanna_trop_charge"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:hemi_taurua",
+    "type": "pnj",
+    "nom": "Hemi Taurua",
+    "race": "ogre",
+    "portrait": "templier_ogre_m_seuil_de_mu01.jpg",
+    "description": "Templier de Mu, gardien du seuil où arrivent ceux qui viennent de Notre-Dame. Méfiant envers l'étranger, comme presque tous ceux de son ordre.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "L'ogre ne lâche pas la roue de pierre. Ses yeux passent sur vos armes, puis sur votre visage, sans s'y arrêter plus que sur les armes. « Hemi Taurua. Je garde ce seuil. Vous êtes l'invité de l'architecte. Ici, ça veut dire qu'on vous laisse passer. Pas qu'on vous attendait. »",
+          "choix": [
+            {
+              "id": "confiance_secret",
+              "label": "« Vous me regardez beaucoup, ces jours-ci. »",
+              "next": "confiance_secret",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:confiance_qui_se_merite"
+                }
+              }
+            },
+            {
+              "id": "descente",
+              "label": "« On descend sous la cité, Aélis et moi. »",
+              "next": "descente",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:la_descente_de_mu"
+                }
+              }
+            },
+            {
+              "id": "sacrifice",
+              "label": "« La porte sous la cité… »",
+              "next": "sacrifice",
+              "condition": {
+                "enigme_resolue": {
+                  "id": "enigme:scellement_de_la_porte"
+                }
+              }
+            },
+            {
+              "id": "nom",
+              "label": "« Un nom gratté des registres. »",
+              "next": "nom",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:nom_efface"
+                }
+              }
+            },
+            {
+              "id": "seuils",
+              "label": "« Je voudrais repartir pour Lutècia. »",
+              "next": "seuils"
+            },
+            {
+              "id": "corail",
+              "label": "« Ce corail, dans la vasque ? »",
+              "next": "corail"
+            },
+            {
+              "id": "indice_descente",
+              "label": "« Rien à signaler ? »",
+              "next": "indice_descente",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:confiance_qui_se_merite"
+                },
+                "quete_active": {
+                  "id": "quete:la_descente_de_mu",
+                  "attendu": false
+                },
+                "passages": {
+                  "lieu": "lieu:reseau_ancien_de_mu",
+                  "max": 0
+                }
+              }
+            },
+            {
+              "id": "porte_respire",
+              "label": "« Il s'est passé quelque chose sous la cité. »",
+              "next": "porte_respire",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:la_mere_des_serpents"
+                }
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "corail": {
+          "texte": "« Il pousse. » Hemi Taurua regarde la vasque comme on regarde un enfant qui dort. « Ce n'est pas à vendre, et ce n'est pas à toucher. Si vous voulez repartir, on vous vendra au marché de quoi payer la roue. Pas celui-là. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "seuils": {
+          "texte": "« Une seule porte, ici, et elle ne mène qu'à un endroit. » Il pose la main à plat sur la roue. « Un {cristal}, comme de l'autre côté. »",
+          "choix": [
+            {
+              "id": "franchir",
+              "label": "Franchir le seuil.",
+              "condition": {
+                "cristal_jaune_porte": true
+              },
+              "action": {
+                "service": "portail",
+                "op": "franchir"
+              }
+            },
+            {
+              "id": "sans_cristal",
+              "label": "« Je n'ai pas de cristal jaune. »",
+              "condition": {
+                "cristal_jaune_porte": false
+              },
+              "next": "refus_cristal"
+            },
+            {
+              "id": "accueil",
+              "label": "« Pas maintenant. »",
+              "next": "accueil"
+            }
+          ]
+        },
+        "ouvert": {
+          "texte": "Le cristal fond dans la roue. Le vide de l'arche se tend comme une eau qu'on traverse, et vous arrivez à {destination}, sous les voûtes, devant une elfe en manteau blanc qui ne paraît pas surprise.",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "Avancer.",
+              "next": "fin"
+            }
+          ]
+        },
+        "refus_acces": {
+          "texte": "« La porte ne s'ouvre pas pour vous. » Hemi Taurua retire la main de la roue.",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "refus_cristal": {
+          "texte": "« Alors vous restez. » Il ne le dit pas méchamment. « Le marché du Dôme en vend à ceux qui peuvent payer. Pas à tous les prix, et pas à tout le monde. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "confiance_secret": {
+          "texte": "« On vous voit souvent du côté des bassins de l'Institut. » L'ogre ne sourit pas. « Que faites-vous là-haut, l'étranger ? »",
+          "choix": [
+            {
+              "id": "taire",
+              "label": "« Je me promène. »",
+              "next": "confiance_tu"
+            },
+            {
+              "id": "dire",
+              "label": "« Une affaire de corail. »",
+              "next": "confiance_dit"
+            }
+          ]
+        },
+        "confiance_tu": {
+          "texte": "Il vous regarde longtemps, puis hoche la tête, une seule fois. « Promenez-vous, alors. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "confiance_dit": {
+          "texte": "« De corail. » Il le note quelque part derrière ses yeux. « Merci de me le dire. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "descente": {
+          "texte": "« Le réseau ancien. » Sa main se crispe sur la roue de pierre. « S'il y a là-dessous ce que je crois, il faut le renforcer. Le sceller deux fois, et tant pis pour ce qu'on casse. L'architecte dira non. Elle a tort, et elle le sait peut-être. Ramenez-la. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "sacrifice": {
+          "texte": "« Les vieux disent que Mu a donné un continent pour fermer cette porte. Ce n'est qu'un dire. » Il regarde la vasque de corail. « Si c'est vrai, que les dieux y aient eu part ou non, c'était juste. Mu vit. Le monde vit. Qui pleure le continent n'a qu'à pleurer, l'étranger : moi, je garde ce qui reste. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "nom": {
+          "texte": "« Il y a des vérités qui auraient perdu Mu, dites au mauvais moment. » L'ogre ne détourne pas les yeux. « Je ne sais pas de quel nom vous parlez. Si je le savais, je ne vous dirais pas s'il faut le rendre. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "indice_descente": {
+          "texte": "« L'architecte de Lutècia pose des questions sur l'eau des citernes. » L'ogre ne quitte pas la porte des yeux. « Elle loge au fare des Marées. Vous l'accompagnez souvent, il paraît. Si elle trouve quelque chose, je veux le savoir avant qu'elle y touche. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "porte_respire": {
+          "texte": "La main d'Hemi ne quitte pas la roue de pierre. « Je sais. Cette nuit, la roue a tourné d'un cran, toute seule, puis elle est revenue. » Il vous regarde enfin vraiment. « On me dit que la porte est restée close. Une porte qui respire n'est pas close. Il faudra la sceller deux fois. » Un temps. « Ana et l'architecte de Lutècia ne me laisseront pas faire. Pas encore. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "paladin",
+    "services": {
+      "portail": {
+        "ancrage": "lieu:seuil_de_mu",
+        "fixe": true,
+        "cout": {
+          "item": "item:cristal_de_mana_jaune",
+          "quantite": 1
+        },
+        "choix": "franchir",
+        "noeuds": {
+          "ouvert": "ouvert",
+          "refus_acces": "refus_acces",
+          "ferme": "seuils",
+          "refus_cristal": "refus_cristal"
+        }
+      }
+    },
+    "influence": {
+      "siege": "Templiers de Mu",
+      "cite": "lieu:mu",
+      "antichambre": "lieu:conseil_et_templiers_de_mu",
+      "intermediaire": "pnj:tipene_kahurangi",
+      "offres": [
+        {
+          "cle": "les_murenes_du_bassin",
+          "titre": "Les murènes du bassin",
+          "description": "Des murènes géantes remontent par les conduites jusqu'au bassin de marée, sous les pieds des Templiers. Tipene en a compté deux ; il voudrait n'en plus compter aucune.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "kill",
+            "cible": "espece:murene_geante",
+            "quantite": 2
+          },
+          "impacts": {
+            "respect": "+"
+          },
+          "recompenses": {
+            "xp": 260,
+            "cuivre": 800
+          }
+        },
+        {
+          "cle": "la_cloche_de_plongee",
+          "titre": "La cloche de plongée",
+          "description": "La cloche de bronze du quai des pêcheurs a servi trois nuits de suite, et aucun pêcheur ne dit l'avoir descendue. Allez voir le quai, et dites à Tipene qui y traîne après la dernière barque.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:quai_des_pecheurs_de_mu"
+          },
+          "impacts": {
+            "dependance": "+"
+          },
+          "recompenses": {
+            "xp": 170,
+            "cuivre": 500
+          }
+        },
+        {
+          "cle": "un_pli_pour_notre_dame",
+          "titre": "Un pli pour Notre-Dame",
+          "description": "Un registre scellé de Hemi pour Aénor de Sully, la commanderesse des Templiers de Notre-Dame : elle seule garde, de l'autre côté, la même porte que lui. Le Conseil n'aime pas que ce qui se dit à Mu sorte de Mu, même par le portail.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "transport",
+            "destination": "lieu:notre_dame_portail",
+            "cargaison": [
+              {
+                "item": "item:Registre_scelle",
+                "quantite": 1
+              }
+            ],
+            "duree": 259200
+          },
+          "impacts": {
+            "confiance": "++"
+          },
+          "recompenses": {
+            "xp": 380,
+            "cuivre": 1100
+          },
+          "perdant": {
+            "personnalite": "pnj:ra_mu",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "conditions": [
+            {
+              "quete_reussie": "quete:confiance_qui_se_merite"
+            }
+          ]
+        },
+        {
+          "cle": "du_corail_pour_les_fissures",
+          "titre": "Du corail pour les fissures",
+          "description": "Tipene bouche les fissures du seuil avec du corail de récif broyé dans la chaux, comme on faisait autrefois. L'Institut l'a interdit : ce qu'on scelle ainsi ne se défait plus. Il en veut cinq branches.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:Corail",
+            "quantite": 5
+          },
+          "impacts": {
+            "respect": "++"
+          },
+          "recompenses": {
+            "xp": 340,
+            "cuivre": 900
+          },
+          "perdant": {
+            "personnalite": "pnj:whetu_arapeta",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "conditions": [
+            {
+              "quete_reussie": "quete:confiance_qui_se_merite"
+            }
+          ]
+        }
+      ],
+      "souvenirs": [
+        {
+          "conditions": [
+            {
+              "marque_dialogue": "mu:hemo_institut"
+            }
+          ],
+          "impacts": {
+            "interet": "-"
+          }
+        },
+        {
+          "conditions": [
+            {
+              "marque_dialogue": "mu:hemo_templiers"
+            }
+          ],
+          "impacts": {
+            "confiance": "++"
+          }
+        },
+        {
+          "conditions": [
+            {
+              "marque_dialogue": "mu:hemo_restitution"
+            }
+          ],
+          "impacts": {
+            "confiance": "-"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "_id": "pnj:tamahae_rangiora",
+    "type": "pnj",
+    "nom": "Tamahae Rangiora",
+    "description": "Commandeur des Paladins de Mu, qui tiennent les galeries noyées entre les quartiers. Un homme des tunnels, qui veut des passages ouverts, donc le sceau tel qu'il est.",
+    "race": "humain",
+    "vocation": "paladin",
+    "portrait": "commandeur_humain_m_paladins_de_mu01.webp",
+    "influence": {
+      "siege": "Paladins de Mu (les galeries)",
+      "cite": "lieu:mu",
+      "antichambre": "lieu:reseau_ancien_de_mu",
+      "intermediaire": "pnj:hone_parata",
+      "offres": [
+        {
+          "cle": "les_murenes_des_galeries",
+          "titre": "Les murènes des galeries",
+          "description": "Trois murènes géantes ont pris une galerie noyée entre deux relais, et les Paladins font le tour par les ouvrages. Le commandeur voudrait reprendre le chemin court.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "kill",
+            "cible": "espece:murene_geante",
+            "quantite": 3
+          },
+          "impacts": {
+            "respect": "+"
+          },
+          "recompenses": {
+            "xp": 300,
+            "cuivre": 900
+          }
+        },
+        {
+          "cle": "une_peau_pour_les_relais",
+          "titre": "Une peau pour les relais",
+          "description": "La peau d'une murène géante, tannée, bouche les fuites des portes de relais mieux que le cuir de la surface. Hōne en voudrait une carcasse entière ; le reste ira au boucher des Failles.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:murene_geante",
+            "quantite": 1
+          },
+          "impacts": {
+            "dependance": "+"
+          },
+          "recompenses": {
+            "xp": 220,
+            "cuivre": 700
+          }
+        },
+        {
+          "cle": "la_galerie_qu_on_veut_murer",
+          "titre": "La galerie qu'on veut murer",
+          "description": "Les Templiers voudraient condamner les galeries qui passent trop près du sceau. Le commandeur voudrait savoir si l'ordre est déjà parvenu aux ouvrages de la périphérie : allez-y, et écoutez ce que disent les techniciens.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:ouvrages_de_la_peripherie"
+          },
+          "impacts": {
+            "dette": "++"
+          },
+          "recompenses": {
+            "xp": 340,
+            "cuivre": 900
+          },
+          "perdant": {
+            "personnalite": "pnj:hemi_taurua",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "conditions": [
+            {
+              "quete_reussie": "quete:confiance_qui_se_merite"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "_id": "pnj:whetu_arapeta",
+    "type": "pnj",
+    "nom": "Whetu Arapeta",
+    "description": "Architecte en chef de l'Institut de Mu, très ancien ; Ana Hereheretue fut son élève. « Un geste qui ne se défait pas n'est pas de l'art. »",
+    "race": "elfe",
+    "vocation": "lettre",
+    "portrait": "architecte_en_chef_elfe_m_institut_de_mu01.webp",
+    "influence": {
+      "siege": "Architecte en chef de l'Institut",
+      "cite": "lieu:mu",
+      "antichambre": "lieu:institut_de_mu",
+      "intermediaire": "pnj:rawiri_tane",
+      "offres": [
+        {
+          "cle": "des_perles_pour_les_statuettes",
+          "titre": "Des perles pour les statuettes",
+          "description": "Mere Tapuni restaure des statuettes de séance retrouvées dans les réserves de l'Institut. Il leur manque les yeux : des perles, quatre, bien rondes. Le maître veut qu'elles regardent de nouveau.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:perles",
+            "quantite": 4
+          },
+          "impacts": {
+            "respect": "+"
+          },
+          "recompenses": {
+            "xp": 190,
+            "cuivre": 700
+          }
+        },
+        {
+          "cle": "les_deux_releves",
+          "titre": "Les deux relevés",
+          "description": "À la salle des cartes, deux relevés sûrs d'un même quartier ne concordent plus. Le maître ne croit pas que les quartiers bougent. Il voudrait qu'on aille voir les cartes, et qu'on lui dise ce qu'on a vu, pas ce qu'on en pense.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:salle_des_cartes_de_mu"
+          },
+          "impacts": {
+            "dependance": "+"
+          },
+          "recompenses": {
+            "xp": 170,
+            "cuivre": 500
+          }
+        },
+        {
+          "cle": "des_cales_qui_se_retirent",
+          "titre": "Des cales qui se retirent",
+          "description": "Le maître fait porter à l'atelier d'artefacts un gabarit de nacre : on y taillera des cales qu'on pourra ôter sans rien briser. Les Templiers parlent de sceller deux fois ; lui veut qu'on puisse toujours revenir en arrière.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "transport",
+            "destination": "lieu:atelier_d_artefacts_de_mu",
+            "cargaison": [
+              {
+                "item": "item:Nacre",
+                "quantite": 4
+              }
+            ],
+            "duree": 172800
+          },
+          "impacts": {
+            "confiance": "++"
+          },
+          "recompenses": {
+            "xp": 360,
+            "cuivre": 1000
+          },
+          "perdant": {
+            "personnalite": "pnj:hemi_taurua",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "conditions": [
+            {
+              "quete_reussie": "quete:confiance_qui_se_merite"
+            }
+          ]
+        }
+      ],
+      "opinions_depart": {
+        "interet": "+"
+      },
+      "souvenirs": [
+        {
+          "conditions": [
+            {
+              "marque_dialogue": "mu:hemo_institut"
+            }
+          ],
+          "impacts": {
+            "confiance": "++"
+          }
+        },
+        {
+          "conditions": [
+            {
+              "marque_dialogue": "mu:hemo_templiers"
+            }
+          ],
+          "impacts": {
+            "interet": "-"
+          }
+        },
+        {
+          "conditions": [
+            {
+              "marque_dialogue": "mu:hemo_restitution"
+            }
+          ],
+          "impacts": {
+            "respect": "+"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "_id": "pnj:rawiri_tane",
+    "type": "pnj",
+    "nom": "Rawiri Tane",
+    "race": "hobbit",
+    "portrait": "archiviste_hobbit_m_institut_de_mu01.webp",
+    "description": "Archiviste de l'Institut de Mu.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un hobbit méticuleux, des lunettes de nacre sur le nez, qui range des registres par ordre de taille puis les dérange par ordre de date, en soupirant.",
+          "choix": [
+            {
+              "id": "offre",
+              "label": "« Un registre vous pose problème ? »",
+              "next": "propose",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:confiance_qui_se_merite"
+                },
+                "apport_offert": true
+              }
+            },
+            {
+              "id": "rappel",
+              "label": "« Où en étions-nous ? »",
+              "next": "rappel",
+              "condition": {
+                "apport_en_cours": true,
+                "apport_possible": false
+              }
+            },
+            {
+              "id": "remettre",
+              "label": "Lui remettre la copie fidèle du dernier rapport.",
+              "condition": {
+                "apport_possible": true
+              },
+              "action": {
+                "service": "apport",
+                "op": "remettre"
+              }
+            },
+            {
+              "id": "souvenir",
+              "label": "« Et depuis ? »",
+              "next": "souvenir",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:nom_efface"
+                }
+              }
+            },
+            {
+              "id": "antichambre",
+              "label": "« L'Architecte en chef a-t-il besoin de quelqu'un ? »",
+              "next": "antichambre",
+              "influence": "pnj:whetu_arapeta"
+            },
+            {
+              "id": "sceau_lecture",
+              "label": "« Et le sceau, l'Institut en dit quoi ? »",
+              "next": "sceau_lecture"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "propose": {
+          "texte": "« Une rupture. » Il ouvre trois registres côte à côte. « Les pages sont intactes. Mais ici, ici et ici, un nom a été gratté. Le même, je crois. Un dignitaire, du temps du sacrifice. » Il referme. « Je veux les faits. Pas une crise. La réserve des registres est derrière moi. Sa descendante y travaille sans savoir qui il était. »",
+          "choix": [
+            {
+              "id": "accepter",
+              "label": "« Je m'en occupe. »",
+              "action": {
+                "service": "apport",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "plus_tard",
+              "label": "« Pas maintenant. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "accepte": {
+          "texte": "« Huia Ruawai. Elle recopie des listes de maintenance, à la réserve. Elle porte son nom sans le savoir. Allez-y doucement. »",
+          "choix": [
+            {
+              "id": "route",
+              "label": "« J'y vais. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "rappel": {
+          "texte": "« La réserve des registres. Le dernier rapport. Doucement. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "partiel": {
+          "texte": "« La réserve des registres. Le dernier rapport. Doucement. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "remis": {
+          "texte": "Rawiri lit, et ses lunettes glissent. « Il demandait que les dieux rendent compte de la porte, et du silence qui répondait aux prières. » Il relit. « Il ne dit pas que les dieux ont fait la porte. Il demande pourquoi on continue de les prier. On l'a effacé pour ça. » Il pose le rapport. « Ceux qui jugeaient que la survie de Mu exigeait de se taire. Que fait-on de lui ? »",
+          "choix": [
+            {
+              "id": "public",
+              "label": "« Rendez le nom public. »",
+              "next": "issue_public"
+            },
+            {
+              "id": "discret",
+              "label": "« Rétablissez-le discrètement dans les archives. »",
+              "next": "issue_discret"
+            },
+            {
+              "id": "depositaire",
+              "label": "« Confiez les preuves à un dépositaire indépendant. »",
+              "next": "issue_depositaire"
+            }
+          ]
+        },
+        "souvenir": {
+          "texte": "« Le nom est revenu, au moins dans une copie fidèle. » Il remonte ses lunettes. « Les uns disent courage, les autres, mise en danger de la cité. Hemi Taurua ne dit rien, ce qui est sa façon de dire beaucoup. L'affaire est close dans les archives. Pas dans les consciences. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "issue_public": {
+          "texte": "« Public. » Il pâlit, puis acquiesce. « On en parlera au marché demain. On en parlera encore dans cent ans. Rien ne s'effondrera. Rien ne sera pareil. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "issue_discret": {
+          "texte": "« Discrètement. » Il soupire de soulagement. « Une ligne réécrite. Qui cherchera, trouvera. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "issue_depositaire": {
+          "texte": "« Hors de l'Institut, hors des Templiers. » Il réfléchit. « Tamatoa, peut-être. Il garde déjà des noms sur son épaule. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "antichambre": {
+          "texte": "Rawiri range un registre, le dérange aussitôt, soupire. « Maître Arapeta a toujours besoin de quelqu'un. Il ne se souvient jamais de qui. » Il remonte ses lunettes de nacre. « Moi, je m'en souviens. Je note tout. C'est mon défaut, d'après lui. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "sceau_lecture": {
+          "texte": "Rawiri ôte ses lunettes, les essuie, les remet. « Les registres disent qu'on l'a posé une fois. Ils ne disent nulle part comment on l'ôterait. » Il range un volume, le ressort aussitôt. « Le maître dit qu'un geste qui ne se défait pas n'est pas de l'art. Les Templiers répondent que ce n'est pas de l'art qu'on leur demande. Je note les deux. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "lettre",
+    "services": {
+      "apport": {
+        "offre": {
+          "id": "quete:nom_efface",
+          "titre": "Le nom effacé",
+          "description": "Rawiri Tane, archiviste, a remarqué une rupture dans une suite de registres : un nom a été gratté de plusieurs copies. Il veut établir les faits sans déclencher de crise : rapportez-lui la copie fidèle du dernier rapport de celui qu'on a effacé.",
+          "item": "item:copie_fidele_du_dernier_rapport",
+          "quantite": 1,
+          "unique": true,
+          "recompenses": {
+            "xp": 180,
+            "cuivre": 1500
+          }
+        },
+        "noeuds": {
+          "accepte": "accepte",
+          "partiel": "partiel",
+          "remis": "remis"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:rongo_matiu",
+    "type": "pnj",
+    "nom": "Rongo Matiu",
+    "race": "elfe",
+    "portrait": "maitre_cristallier_elfe_m_siege_enmebulugga01.webp",
+    "description": "Maître cristallier, titulaire du siège d'Enmebulugga : la matière et la cristallisation.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "couleurs": {
+          "texte": "« Les voix des sept Sages qui tiennent la bulle. Un cristal bleu, c'est Enmedugga qui a accepté de vous répondre. Un cristal rouge, An-Enlilda. » Il sourit. « Une couleur, c'est un Sage qui répond. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "dore": {
+          "texte": "« Une promesse faite à la bulle. On n'en fait pas pour les vivants. » Il se tait, puis : « Si un jour vous êtes digne d'entrer à la Salle des Harmoniques, vous comprendrez pourquoi on n'en vend pas. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Un très vieil elfe à la voix douce, assis sous une coupole d'or pâle, une loupe de cristal sur les genoux. « Vous avez été invité par l'Institut. Cela me suffit. Entrez, et ne touchez à rien. »",
+          "choix": [
+            {
+              "id": "couleurs",
+              "label": "« Que sont les couleurs, pour vous ? »",
+              "next": "couleurs"
+            },
+            {
+              "id": "dore",
+              "label": "« Et le doré ? »",
+              "next": "dore"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "influence": {
+      "siege": "Guilde des Cristalliers (Enmebulugga)",
+      "cite": "lieu:mu",
+      "antichambre": "lieu:siege_d_enmebulugga_de_mu",
+      "intermediaire": "pnj:aria_koputai_siege",
+      "offres": [
+        {
+          "cle": "du_corail_de_recif_pour_la_taille",
+          "titre": "Du corail de récif pour la taille",
+          "description": "Les apprentis du Siège s'exercent sur du corail de récif avant de toucher au jaune : il casse de la même façon, et ne coûte rien quand on le manque. Aria en veut cinq branches.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:Corail",
+            "quantite": 5
+          },
+          "impacts": {
+            "dependance": "+"
+          },
+          "recompenses": {
+            "xp": 180,
+            "cuivre": 600
+          }
+        },
+        {
+          "cle": "des_vasques_payees_en_perles",
+          "titre": "Des vasques payées en perles",
+          "description": "Le Siège paie encore ses vasques en perles, comme avant les quotas, et Koro Hapai préfère les perles aux pièces de la surface. Portez-lui le paiement de trois vasques.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "transport",
+            "destination": "lieu:atelier_du_souffleur_de_vasques",
+            "cargaison": [
+              {
+                "item": "item:perles",
+                "quantite": 3
+              }
+            ],
+            "duree": 172800
+          },
+          "impacts": {
+            "interet": "+"
+          },
+          "recompenses": {
+            "xp": 200,
+            "cuivre": 600
+          }
+        },
+        {
+          "cle": "un_jaune_que_personne_ne_compte",
+          "titre": "Un jaune que personne ne compte",
+          "description": "Un cristal de mana jaune venu de la surface : le Conseil ne compte que ce qui sort de Mu, jamais ce qui y entre. Rapporté au Siège, il n'apparaîtra dans aucun quota.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:cristal_de_mana_jaune",
+            "quantite": 1
+          },
+          "impacts": {
+            "dette": "++"
+          },
+          "recompenses": {
+            "xp": 380,
+            "cuivre": 8000
+          },
+          "perdant": {
+            "personnalite": "pnj:ra_mu",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "conditions": [
+            {
+              "quete_reussie": "quete:confiance_qui_se_merite"
+            }
+          ]
+        }
+      ],
+      "souvenirs": [
+        {
+          "conditions": [
+            {
+              "marque_dialogue": "mu:hemo_institut"
+            }
+          ],
+          "impacts": {
+            "interet": "-"
+          }
+        },
+        {
+          "conditions": [
+            {
+              "marque_dialogue": "mu:hemo_templiers"
+            }
+          ],
+          "impacts": {
+            "crainte": "+"
+          }
+        },
+        {
+          "conditions": [
+            {
+              "marque_dialogue": "mu:hemo_restitution"
+            }
+          ],
+          "impacts": {
+            "dette": "++"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "_id": "pnj:te_rangi_huatahi",
+    "type": "pnj",
+    "nom": "Te Rangi Huatahi",
+    "race": "elfe",
+    "portrait": "officiant_elfe_m_quai_de_mu01.webp",
+    "description": "Officiant de Tangaroa, sur le quai de Mu.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un elfe en manteau d'algues tressées, qui jette du sel dans l'eau à intervalles réguliers en murmurant des noms.",
+          "choix": [
+            {
+              "id": "sel",
+              "label": "« Pourquoi ce sel ? »",
+              "next": "sel"
+            },
+            {
+              "id": "poissons",
+              "label": "« La zone sans poissons ? »",
+              "next": "poissons",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:eaux_sans_poissons"
+                }
+              }
+            },
+            {
+              "id": "apres",
+              "label": "« Et maintenant ? »",
+              "next": "apres",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:eaux_sans_poissons"
+                }
+              }
+            },
+            {
+              "id": "parole_souvenir",
+              "label": "« Sous la cité, une mère a retrouvé son fils. »",
+              "next": "parole_souvenir",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:la_mere_des_serpents"
+                }
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "sel": {
+          "texte": "« Pour les morts qu'on rend à la mer. Tangaroa est le père des poissons, et c'est à lui qu'on confie les morts. » Il jette une pincée. « Ceux qui ne trouvent pas son royaume reviennent. Sans corps, la tête seule. Vous en avez peut-être croisé, en haut. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "poissons": {
+          "texte": "« Le père des poissons s'est détourné de cette mer. Ou il n'a pas entendu, quand le continent s'est couché. » Il regarde au loin. « Abandon, impuissance, ou caprice de la mer. Je prie pour ne pas savoir. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "apres": {
+          "texte": "« Les morts de cette zone ont des noms, maintenant. » Il sourit tristement. « Le silence de Tangaroa reste une blessure. Elle ne se ferme pas parce qu'on la regarde. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "parole_souvenir": {
+          "texte": "Te Rangi jette une pincée de sel, dit un nom, puis un autre. « Kiri me demande chaque jour si c'est Tangaroa qui a ouvert. » Il regarde le sel fondre. « Je lui ai répondu ce que je vous réponds. Un dieu qui se tait peut avoir laissé faire. Ça ne veut pas dire qu'il a fait. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "pretre",
+    "influence": {
+      "siege": "Temple de Tangaroa",
+      "cite": "lieu:mu",
+      "antichambre": "lieu:temple_de_tangaroa_de_mu",
+      "intermediaire": "pnj:kiri_tawhai",
+      "offres": [
+        {
+          "cle": "le_sel_des_morts",
+          "titre": "Le sel des morts",
+          "description": "Chaque mort rendu à la mer reçoit une poignée de sel et son nom dit trois fois. Cette saison, il y a eu plus de noms que de sel. Kiri en voudrait dix sachets.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:Sel",
+            "quantite": 10
+          },
+          "impacts": {
+            "confiance": "+"
+          },
+          "recompenses": {
+            "xp": 150,
+            "cuivre": 400
+          }
+        },
+        {
+          "cle": "la_murene_du_bassin_des_offrandes",
+          "titre": "La murène du bassin des offrandes",
+          "description": "Une murène géante entre par la conduite du temple et se sert dans le bassin des offrandes, les premières prises comprises. Les pêcheurs n'osent plus rien y déposer.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "kill",
+            "cible": "espece:murene_geante",
+            "quantite": 1
+          },
+          "impacts": {
+            "respect": "+"
+          },
+          "recompenses": {
+            "xp": 200,
+            "cuivre": 600
+          }
+        },
+        {
+          "cle": "une_perle_pour_ceux_qu_on_n_a_pas_retrouves",
+          "titre": "Une perle pour ceux qu'on n'a pas retrouvés",
+          "description": "Ceux que la mer n'a pas rendus reçoivent une perle, jetée dans le bassin des morts. Les Templiers ont interdit qu'on la jette : le bassin se vide vers des conduites qui passent trop près du sceau. L'officiant la jettera quand même, s'il en a deux.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:perles",
+            "quantite": 2
+          },
+          "impacts": {
+            "dette": "++"
+          },
+          "recompenses": {
+            "xp": 330,
+            "cuivre": 900
+          },
+          "perdant": {
+            "personnalite": "pnj:hemi_taurua",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "conditions": [
+            {
+              "quete_reussie": "quete:confiance_qui_se_merite"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "_id": "pnj:matiu_horomona",
+    "type": "pnj",
+    "nom": "Matiu Horomona",
+    "description": "Maître des ouvrages de la lisière : grilles, sas et vannes contre la paroi de la bulle. Il veut des bras et des pièces, pas des débats.",
+    "race": "nain",
+    "vocation": "guerrier",
+    "portrait": "maitre_des_ouvrages_nain_m_lisiere_de_mu01.webp",
+    "influence": {
+      "siege": "Maître des ouvrages de la lisière",
+      "cite": "lieu:mu",
+      "antichambre": "lieu:ouvrages_de_la_peripherie",
+      "intermediaire": "pnj:rangi_waiora",
+      "offres": [
+        {
+          "cle": "les_murenes_des_conduites",
+          "titre": "Les murènes des conduites",
+          "description": "Deux murènes géantes remontent les conduites de la lisière et arrachent les grilles neuves aussi vite qu'on les pose. Matiu veut qu'on lui laisse le temps d'en poser une.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "kill",
+            "cible": "espece:murene_geante",
+            "quantite": 2
+          },
+          "impacts": {
+            "respect": "+"
+          },
+          "recompenses": {
+            "xp": 260,
+            "cuivre": 800
+          }
+        },
+        {
+          "cle": "deux_pieces_d_avance",
+          "titre": "Deux pièces d'avance",
+          "description": "Les techniciens refusent de prêter leurs pièces de sas ; Matiu en veut deux d'avance, rangées aux ouvrages, pour le jour où un autre sas se coincera avec une équipe derrière.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:piece_de_sas",
+            "quantite": 2
+          },
+          "impacts": {
+            "dependance": "+"
+          },
+          "recompenses": {
+            "xp": 200,
+            "cuivre": 1200
+          }
+        },
+        {
+          "cle": "un_joint_a_refaire",
+          "titre": "Un joint à refaire",
+          "description": "Une pièce de sas au joint fendu, à porter à l'atelier d'artefacts : seul Hōhepa Tūranga sait refaire un joint qui tienne contre la paroi. Matiu la veut de retour avant la prochaine marée.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "transport",
+            "destination": "lieu:atelier_d_artefacts_de_mu",
+            "cargaison": [
+              {
+                "item": "item:piece_de_sas",
+                "quantite": 1
+              }
+            ],
+            "duree": 172800
+          },
+          "impacts": {
+            "confiance": "+"
+          },
+          "recompenses": {
+            "xp": 190,
+            "cuivre": 500
+          }
+        }
+      ],
+      "opinions_depart": {
+        "crainte": "+"
+      }
+    }
+  },
+  {
+    "_id": "pnj:rangi_waiora",
+    "type": "pnj",
+    "nom": "Rangi Waiora",
+    "race": "nain",
+    "portrait": "technicien_nain_m_ouvrages_de_mu01.webp",
+    "description": "Responsable des ouvrages hydrauliques de la périphérie de Mu.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un nain trapu, les avant-bras gris de vase séchée, penché sur un plan de conduites épinglé à même la pierre. Il lève les yeux, vous jauge, et ne pose pas son crayon. Autour de lui, des clés à vanne, des grilles tordues, et le bruit de l'eau partout.",
+          "choix": [
+            {
+              "id": "offre",
+              "label": "« Des grilles tordues ? »",
+              "next": "propose",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:partir_pour_mu"
+                },
+                "apport_offert": true
+              }
+            },
+            {
+              "id": "rappel",
+              "label": "« Où en étions-nous ? »",
+              "next": "rappel",
+              "condition": {
+                "apport_en_cours": true,
+                "apport_possible": false
+              }
+            },
+            {
+              "id": "remettre",
+              "label": "Poser devant lui la dépouille d'un Naga.",
+              "condition": {
+                "apport_possible": true
+              },
+              "action": {
+                "service": "apport",
+                "op": "remettre"
+              }
+            },
+            {
+              "id": "souvenir",
+              "label": "« Et depuis ? »",
+              "next": "souvenir",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:eaux_troubles_de_mu"
+                }
+              }
+            },
+            {
+              "id": "conduites",
+              "label": "Descendre dans les conduites.",
+              "condition": {
+                "acces_ouvrable": true
+              },
+              "action": {
+                "service": "acces",
+                "op": "passer"
+              }
+            },
+            {
+              "id": "service",
+              "label": "« L'équipe des jardiniers n'est pas remontée. »",
+              "next": "service",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:service_qui_ne_peut_attendre"
+                }
+              }
+            },
+            {
+              "id": "descente",
+              "label": "« L'eau ne suit plus son cours, dit Aélis. »",
+              "next": "descente",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:la_descente_de_mu"
+                }
+              }
+            },
+            {
+              "id": "gardien",
+              "label": "« La sentinelle de la porte condamnée… »",
+              "next": "gardien",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:dernier_gardien_de_mu"
+                }
+              }
+            },
+            {
+              "id": "indice_descente",
+              "label": "« Vous avez l'air soucieux. »",
+              "next": "indice_descente",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:confiance_qui_se_merite"
+                },
+                "quete_active": {
+                  "id": "quete:la_descente_de_mu",
+                  "attendu": false
+                },
+                "passages": {
+                  "lieu": "lieu:reseau_ancien_de_mu",
+                  "max": 0
+                }
+              }
+            },
+            {
+              "id": "antichambre",
+              "label": "« Le maître des ouvrages a du travail ? »",
+              "next": "antichambre",
+              "influence": "pnj:matiu_horomona"
+            },
+            {
+              "id": "sceau_lecture",
+              "label": "« Le sceau, vous en pensez quoi ? »",
+              "next": "sceau_lecture"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "propose": {
+          "texte": "« Arrachées. Pas tordues : arrachées, de dehors vers dedans. » Il tapote le plan. « Trois conduites de la lisière, en trois nuits. Des vannes forcées à la main, et pas par une main d'ici. Mes gars ne descendent plus. » Il vous regarde enfin. « Les aventuriers, je ne les aime pas. Ils cassent, ils crient, ils repartent. Mais vous êtes là. Descendez, voyez qui c'est, et rapportez-moi de quoi le prouver. »",
+          "choix": [
+            {
+              "id": "accepter",
+              "label": "« Je descends. »",
+              "action": {
+                "service": "apport",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "plus_tard",
+              "label": "« Pas maintenant. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "accepte": {
+          "texte": "« L'entrée est derrière moi. Ça monte et ça baisse avec la marée de la bulle : ne restez pas dans les conduites basses quand l'eau chante. » Il retourne à son plan. « Et ne touchez pas à mes vannes. »",
+          "choix": [
+            {
+              "id": "route",
+              "label": "« J'y vais. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "rappel": {
+          "texte": "« Les conduites de la lisière, derrière moi. Qui force mes grilles, et la preuve. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "partiel": {
+          "texte": "« Les conduites de la lisière, derrière moi. Qui force mes grilles, et la preuve. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "remis": {
+          "texte": "Rangi recule d'un pas devant les écailles vert d'eau. « Des Naga. Ici. » Il s'accroupit, soulève un pan de capuchon avec le bout de sa clé. « Ils ne s'en prenaient à personne, pas vrai ? Ils ont arraché mes grilles et forcé mes vannes, et pas un de mes gars n'a été touché. » Il se relève. « Ils cherchaient un passage. Vers le dessous. Qu'est-ce que vous voulez que j'en fasse, de ce passage ? »",
+          "choix": [
+            {
+              "id": "condamner",
+              "label": "« Condamnez l'accès. Muré, scellé. »",
+              "next": "issue_condamner"
+            },
+            {
+              "id": "securiser",
+              "label": "« Sécurisez-le sans le fermer. »",
+              "next": "issue_securiser"
+            },
+            {
+              "id": "signaler",
+              "label": "« Gardez les preuves. C'est une intrusion organisée : il faut le dire plus haut. »",
+              "next": "issue_signaler"
+            }
+          ]
+        },
+        "souvenir": {
+          "texte": "« Les conduites tiennent. » Il ne lève pas les yeux de son plan. « Mes gars redescendent. Les Naga, on n'en a pas revu. Ce qu'ils cherchaient sous la cité, je préfère ne pas le savoir. Vous, vous avez l'air de vouloir le savoir. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "issue_condamner": {
+          "texte": "« Muré, scellé. C'est ce que j'aurais fait sans vous. » Il hoche la tête. « Ça tiendra. Rien n'entre, rien ne sort. Et si ce qu'ils cherchaient a besoin d'eux, il attendra. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "issue_securiser": {
+          "texte": "Il fronce les sourcils, puis acquiesce. « Une grille neuve, qui s'ouvre de dedans. On saura qui passe. » Il griffonne sur son plan. « Vous n'êtes pas si bête, pour une aventurière. Ou un aventurier. Je ne fais pas la différence, sous la vase. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "issue_signaler": {
+          "texte": "« Plus haut. » Il soupire. « Les Templiers voudront murer, l'Institut voudra étudier, et moi je voudrai dormir. » Il emballe une écaille dans un chiffon. « Je le dirai. Avec votre nom. Ici, ça ne se fait pas pour n'importe qui. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "conduites_ouvertes": {
+          "texte": "L'eau vous monte aux genoux dès la première marche. Plus loin, dans le noir, quelque chose ondule contre le courant, sans bruit, et s'arrête quand vous vous arrêtez.",
+          "choix": [
+            {
+              "id": "arme",
+              "label": "Tirer votre arme.",
+              "next": "fin"
+            }
+          ]
+        },
+        "conduites_closes": {
+          "texte": "« Les conduites, c'est mon affaire. Vous n'y descendez pas sans raison. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "service": {
+          "texte": "« La lisière cultivée, c'est pas à moi. » Il le dit vite, comme on le répète. « Et la pièce de leur sas, je ne la prête pas sans un ordre écrit. Kahu Rehua en vend, au marché. Moi, je n'ai rien dit. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "descente": {
+          "texte": "« Dans le quartier des citernes, l'eau tourne à l'envers depuis trois jours. Mes plans ne connaissent pas ce qu'il y a dessous. » Il déroule une feuille plus vieille que lui. « Ceux-là, si. Le réseau ancien, derrière mes ouvrages. Je vous l'ouvre. Pas plus. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "gardien": {
+          "texte": "« Elle bouffe du mana pour garder une porte que personne n'ouvre. » Il hausse les épaules. « On tarit son flux, on reprend la place, on y met une citerne. La linguiste veut lui parler. Parler à une pierre. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "indice_descente": {
+          "texte": "« L'eau du quartier des citernes fait des siennes. » Il roule son plan, vite. « Votre architecte est venue lorgner mes vieux plans. Je ne les montre à personne. » Il hésite. « Elle loge au fare des Marées. Si elle veut descendre, qu'elle ne descende pas seule. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "antichambre": {
+          "texte": "Rangi ne lève pas le nez de son plan. « Matiu a toujours du travail. Il n'a jamais assez de bras. » Il pointe son crayon vers vous, puis vers une pile de grilles tordues. « Vous en avez deux. C'est un début. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "sceau_lecture": {
+          "texte": "« Deux fois, une fois… » Rangi gratte la vase séchée sur son avant-bras. « Je pose des grilles, pas des sceaux. » Il pointe un trait de son plan, qui file vers le bas de la feuille et sort du papier. « Ce qui m'inquiète, c'est l'eau. L'eau passe partout. Même là où les Templiers ont mis deux sceaux. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "guerrier",
+    "services": {
+      "apport": {
+        "offre": {
+          "id": "quete:eaux_troubles_de_mu",
+          "titre": "Les eaux troubles de Mu",
+          "description": "Dans les conduites d'eau de la lisière, des grilles sont arrachées et des vannes forcées. Rangi Waiora, responsable des ouvrages de la périphérie, croit à une intrusion. Descendez dans les conduites et rapportez-lui de quoi savoir qui force ses grilles.",
+          "item": "item:naga",
+          "quantite": 1,
+          "unique": true,
+          "recompenses": {
+            "xp": 250,
+            "cuivre": 2500
+          }
+        },
+        "noeuds": {
+          "accepte": "accepte",
+          "partiel": "partiel",
+          "remis": "remis"
+        }
+      },
+      "acces": {
+        "lieu": "lieu:conduites_de_la_lisiere",
+        "noeuds": {
+          "ouvre": "conduites_ouvertes",
+          "refus": "conduites_closes"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:le_courant",
+    "type": "pnj",
+    "nom": "Le Courant",
+    "description": "Le chef des passeurs de corail, qui font sortir de Mu ce que le Conseil n'y laisse pas sortir. Personne ne l'a vu ; on dit que les acheteurs de Hemo étaient des siens.",
+    "influence": {
+      "siege": "Passeurs de corail",
+      "cite": "lieu:mu",
+      "antichambre": "lieu:quai_des_pecheurs_de_mu",
+      "intermediaire": "pnj:pou_l_ecaille",
+      "offres": [
+        {
+          "cle": "une_peau_pour_les_caches",
+          "titre": "Une peau pour les caches",
+          "description": "Les passeurs doublent leurs caches d'une peau de murène : elle ne pourrit pas, et son odeur couvre celle de ce qu'on y range. Pou veut une carcasse entière, et ne demande pas où vous l'avez prise.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:murene_geante",
+            "quantite": 1
+          },
+          "impacts": {
+            "dette": "+"
+          },
+          "recompenses": {
+            "xp": 220,
+            "cuivre": 800
+          }
+        },
+        {
+          "cle": "le_lot_sous_scelle",
+          "titre": "Le lot sous scellé",
+          "description": "Le changeur du Conseil garde sous scellé un lot de corail mort saisi au quai. Pou voudrait savoir s'il y est encore, et qui vient le regarder. Allez au marché du Dôme, et ouvrez les yeux.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:marche_du_dome"
+          },
+          "impacts": {
+            "dependance": "+"
+          },
+          "recompenses": {
+            "xp": 170,
+            "cuivre": 500
+          }
+        },
+        {
+          "cle": "du_poisson_qui_sent_trop_peu",
+          "titre": "Du poisson qui sent trop peu",
+          "description": "Trois morues séchées, cousues dans une toile, pour la Pesée juste de la Montagne, à Lutècia. Quelqu'un les y attend et ne posera pas de questions. Vous non plus. Le Conseil, lui, en poserait.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "transport",
+            "destination": "lieu:la_pesee_juste_de_la_montagne",
+            "cargaison": [
+              {
+                "item": "item:Morue_sechee",
+                "quantite": 3
+              }
+            ],
+            "duree": 259200
+          },
+          "impacts": {
+            "confiance": "++"
+          },
+          "recompenses": {
+            "xp": 380,
+            "cuivre": 1400
+          },
+          "perdant": {
+            "personnalite": "pnj:ra_mu",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "conditions": [
+            {
+              "quete_reussie": "quete:confiance_qui_se_merite"
+            }
+          ]
+        }
+      ],
+      "opinions_depart": {
+        "crainte": "+"
+      }
+    }
+  },
+  {
+    "_id": "pnj:koro_hapai_souffleur",
+    "type": "pnj",
+    "nom": "Koro Hapai",
+    "race": "ogre",
+    "portrait": "souffleur_ogre_m_atelier_de_mu01.webp",
+    "description": "Souffleur de vasques, près du marché du Dôme.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un ogre immense penché sur un four où chauffe une boule de verre d'eau, qu'il tourne au bout d'une canne avec une délicatesse d'enfant. Des vasques vides sèchent sur des étagères, et une place est vide sur l'une d'elles.",
+          "choix": [
+            {
+              "id": "regarder",
+              "label": "« Je peux regarder votre atelier ? »",
+              "next": "fin",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:confiance_qui_se_merite"
+                },
+                "enigme_resolue": {
+                  "id": "enigme:atelier_du_souffleur",
+                  "attendu": false
+                }
+              },
+              "enigme": "enigme:atelier_du_souffleur"
+            },
+            {
+              "id": "prendre",
+              "label": "« Votre registre, Koro. Je dois le montrer. »",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:confiance_qui_se_merite"
+                },
+                "enigme_resolue": {
+                  "id": "enigme:atelier_du_souffleur"
+                },
+                "don_recu": false
+              },
+              "action": {
+                "service": "don"
+              }
+            },
+            {
+              "id": "apres",
+              "label": "« Et maintenant ? »",
+              "next": "apres",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:confiance_qui_se_merite"
+                }
+              }
+            },
+            {
+              "id": "livrer",
+              "label": "Lui remettre ce qu'on vous a confié pour lui.",
+              "condition": {
+                "transport_a_livrer": true
+              },
+              "action": {
+                "service": "transport",
+                "op": "livrer"
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Le laisser.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "donne": {
+          "texte": "Koro vous tend le registre sans discuter. « Montrez-le à qui doit le voir. Moi, je souffle. Je ne demande pas où vont les vasques. J'aurais dû. » Il retourne à son four. « Et ne dites pas que c'est moi qui vous l'ai dit. Je n'ai rien dit. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Repartir.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "trop_lourd": {
+          "texte": "« Vous ne porterez rien de plus. Allégez-vous. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Repartir.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "apres": {
+          "texte": "« On me fait signer, maintenant, pour chaque vasque. » Il grogne. « C'est bien. C'est lent. Les deux. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "livraison_recue": {
+          "texte": "Koro pose sa canne, s'essuie les mains et prend le colis comme on prend un oiseau tombé du nid. Il examine le sceau, le retourne, hoche la tête. « {donneur}. Bon. » Il signe une ligne de son registre. « Ici, maintenant, tout se signe. Même ce qui arrive. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "livraison_incomplete": {
+          "texte": "« Il manque quelque chose. » Koro compte deux fois, du bout de son gros doigt. « Je ne signe pas pour ce qui n'est pas là. Revenez avec le reste. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "guerrier",
+    "services": {
+      "don": {
+        "item": "item:registre_du_souffleur_de_vasques",
+        "quantite": 1,
+        "cout_cuivre": 0,
+        "unique": true,
+        "unique_porteurs": true,
+        "noeuds": {
+          "fait": "donne",
+          "sans_fonds": "donne",
+          "trop_charge": "trop_lourd"
+        }
+      },
+      "transport": {
+        "noeuds": {
+          "livre": "livraison_recue",
+          "incomplet": "livraison_incomplete"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:hohepa_turanga",
+    "type": "pnj",
+    "nom": "Hōhepa Tūranga",
+    "race": "hobbit",
+    "portrait": "artificier_hobbit_m_atelier_d_artefacts01.webp",
+    "description": "Artificier de l'Institut : composants de portails, entretien de la bulle, outils d'Architecte.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "bulle": {
+          "texte": "« Des anneaux, des clés, des ancrages. On remplace une pièce par saison. Les sept sièges de l'Institut font le reste. » Il hésite. « Ne le répétez pas : nous n'en savons plus assez. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "cristaux": {
+          "texte": "« Le bleu pour les instruments, le blanc pour les relevés. Le vert, parfois, pour un outil qui doit guérir ce qu'il touche. Apportez-moi ce que vous voulez accorder. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Un hobbit en tablier tâché d'huile, une clé de laiton à chaque poche, lève les yeux d'un mécanisme ouvert. « On ne regarde pas dans la bulle, on l'entretient. Qu'est-ce qu'il vous faut ? »",
+          "choix": [
+            {
+              "id": "bulle",
+              "label": "« Vous entretenez la bulle ? »",
+              "next": "bulle"
+            },
+            {
+              "id": "cristaux",
+              "label": "« Les cristaux de couleur, vous les utilisez ? »",
+              "next": "cristaux"
+            },
+            {
+              "id": "livrer",
+              "label": "Lui remettre ce qu'on vous a confié pour l'atelier.",
+              "condition": {
+                "transport_a_livrer": true
+              },
+              "action": {
+                "service": "transport",
+                "op": "livrer"
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "livraison_recue": {
+          "texte": "Hōhepa repousse son mécanisme, déballe le colis, le soupèse et sort une clé de laiton de sa poche pour en tapoter le contenu. « {donneur} veut ça pour quand ? Pour hier, comme toujours. » Il le range sur un établi déjà couvert. « Ce sera fait. Dites-le-lui. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "livraison_incomplete": {
+          "texte": "Il fouille le colis, relève la tête. « Il en manque. On n'entretient pas la bulle avec la moitié d'une pièce. Revenez quand tout sera là. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "services": {
+      "transport": {
+        "noeuds": {
+          "livre": "livraison_recue",
+          "incomplet": "livraison_incomplete"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:aenor_de_sully",
+    "type": "pnj",
+    "nom": "Aénor de Sully",
+    "race": "elfe",
+    "vocation": "magicien",
+    "portrait": "templier_elfe_f_magicienne_notre_dame01.jpg",
+    "description": "Commanderesse des Templiers de Notre-Dame. Elfe et magicienne, elle tient l'autel d'ancrage et sait sur quel seuil du monde il peut prendre pied, et pour combien de temps.",
+    "services": {
+      "portail": {
+        "ancrage": "lieu:notre_dame_portail",
+        "cout": {
+          "item": "item:cristal_de_mana_jaune",
+          "quantite": 1
+        },
+        "choix": "franchir",
+        "noeuds": {
+          "ouvert": "ouvert",
+          "ferme": "ferme",
+          "refus_cristal": "refus_cristal",
+          "refus_acces": "mu_refus"
+        }
+      },
+      "transport": {
+        "noeuds": {
+          "livre": "livraison_recue",
+          "incomplet": "livraison_incomplete"
+        }
+      }
+    },
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Au pied de l'autel d'ancrage, une elfe en manteau blanc de Templière garde une main posée sur la roue de pierre, comme on sent battre un pouls. Elle ne se retourne qu'une fois la roue immobile. « Aénor de Sully. Je commande ceux qui gardent ce cercle. Vous êtes venu pour le seuil. »",
+          "choix": [
+            {
+              "id": "mu_pendant",
+              "label": "« L'Institut envoie Aélis de Montfaucon à Mu. »",
+              "next": "mu_pendant",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:partir_pour_mu"
+                }
+              }
+            },
+            {
+              "id": "mu_apres",
+              "label": "« Mu… »",
+              "next": "mu_apres",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:partir_pour_mu"
+                }
+              }
+            },
+            {
+              "id": "seuils",
+              "label": "« Où peut-on aller, en ce moment ? »",
+              "next": "seuils"
+            },
+            {
+              "id": "comment",
+              "label": "« Comment ce portail choisit-il où il mène ? »",
+              "next": "comment"
+            },
+            {
+              "id": "retour",
+              "label": "« Et pour revenir ? »",
+              "next": "retour"
+            },
+            {
+              "id": "livrer",
+              "label": "« J'ai un pli pour vous, venu de Mu. »",
+              "condition": {
+                "transport_a_livrer": true
+              },
+              "action": {
+                "service": "transport",
+                "op": "livrer"
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "comment": {
+          "texte": "« Il ne choisit pas. Les portails du monde vont chacun d'un lieu à un autre, toujours le même. Celui-ci n'a pas d'autre bout. » Elle fait tourner la roue d'un cran. « La gemme violette tient l'ancrage ouvert. Quand quelqu'un, ailleurs, franchit son propre seuil, l'ancrage peut se glisser dans son passage et en prendre l'arrivée, le temps que ce seuil reste chaud. Le cristal jaune tient votre prise sur le passage d'un autre. Sans lui, vous n'arriveriez nulle part. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Montrez-moi les seuils. »",
+              "next": "seuils"
+            },
+            {
+              "id": "accueil",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            }
+          ]
+        },
+        "retour": {
+          "texte": "« Rien ne ramène ici. » Aénor le dit sans regret. « Presque personne n'arrive à Notre-Dame : un seul lieu y mène, et je ne vous dirai pas lequel. Vous rentrerez par les routes, ou par le portail que vous trouverez là-bas. Arrivé de l'autre côté, vous serez où arrivent ceux qui l'ont pris, et pas ailleurs. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Montrez-moi les seuils. »",
+              "next": "seuils"
+            },
+            {
+              "id": "accueil",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            }
+          ]
+        },
+        "seuils": {
+          "texte": "Aénor pose les deux mains sur la roue. Les runes s'allument une à une, puis s'éteignent, sauf quelques-unes. « Voilà ceux qu'on franchit ailleurs, en ce moment. Je peux vous y glisser encore {fermeture}. Ensuite viendront {seuils_suivants}. Le passage coûte un {cristal}, et il fond dans la roue. »",
+          "choix": [
+            {
+              "id": "franchir",
+              "label": "Franchir un seuil.",
+              "condition": {
+                "cristal_jaune_porte": true
+              },
+              "action": {
+                "service": "portail",
+                "op": "franchir"
+              }
+            },
+            {
+              "id": "sans_cristal",
+              "label": "« Je n'ai pas de cristal jaune. »",
+              "condition": {
+                "cristal_jaune_porte": false
+              },
+              "next": "refus_cristal"
+            },
+            {
+              "id": "attendre",
+              "label": "« J'attends les suivants. »",
+              "next": "seuils"
+            },
+            {
+              "id": "accueil",
+              "label": "« Pas maintenant. »",
+              "next": "accueil"
+            }
+          ]
+        },
+        "ouvert": {
+          "texte": "Le cristal jaune fond au creux de la roue. Une lumière jaune tient le vortex immobile le temps d'un pas. Vous arrivez à {destination}, là où arrivent ceux qui ont pris ce portail.",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "Avancer.",
+              "next": "fin"
+            }
+          ]
+        },
+        "ferme": {
+          "texte": "« Trop tard. » La rune s'éteint sous la main d'Aénor. « Ce seuil s'est refroidi derrière les derniers qui l'ont pris. D'autres s'ouvrent. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Lesquels ? »",
+              "next": "seuils"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "refus_cristal": {
+          "texte": "« Sans cristal jaune, la roue ne tient rien, et vous non plus. » Aénor retire ses mains. « On en trouve tout au fond des catacombes, et, dit-on, dans le coffre du puits de Chartres. Revenez avec un cristal. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "mu_pendant": {
+          "texte": "Aénor quitte la roue des yeux pour la première fois. Elle regarde Aélis, la lettre au cachet de la coupole, puis vous. « Je vous ai dit qu'un seul lieu menait ici. » Elle pose la paume sur une rune que vous n'aviez pas vue s'allumer. « Celle-ci ne tourne pas avec les autres. Elle ne s'ouvre qu'à ceux qu'on attend de l'autre côté. Le prix ne change pas : un cristal jaune. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Montrez-moi les seuils. »",
+              "next": "seuils"
+            },
+            {
+              "id": "mu_retour",
+              "label": "« Et pour revenir de là-bas ? »",
+              "next": "mu_retour"
+            }
+          ]
+        },
+        "mu_retour": {
+          "texte": "« De ce côté-là aussi, quelqu'un tient une roue. Il vous demandera la même chose que moi. » Elle hausse à peine les épaules. « Ils ont de quoi payer, là-bas. Ils ne le donnent pas. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Montrez-moi les seuils. »",
+              "next": "seuils"
+            },
+            {
+              "id": "accueil",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            }
+          ]
+        },
+        "mu_apres": {
+          "texte": "« Ne le dites pas trop fort, sous ces voûtes. » Aénor fait tourner la roue d'un cran. « Les Templiers de Notre-Dame gardent ce nom depuis plus longtemps que je ne garde ce cercle. Vous êtes revenu par la rune qui ne tourne pas. Elle s'ouvrira encore pour vous, au même prix. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Montrez-moi les seuils. »",
+              "next": "seuils"
+            },
+            {
+              "id": "accueil",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            }
+          ]
+        },
+        "mu_refus": {
+          "texte": "La rune qui ne tourne pas s'est éteinte sous la main d'Aénor. « Pas pour vous, pas maintenant. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Les autres seuils ? »",
+              "next": "seuils"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "livraison_recue": {
+          "texte": "Aénor de Sully prend le registre scellé, reconnaît la cire et ne l'ouvre pas devant vous. « Hemi Taurua. » Elle le glisse sous son manteau, contre la poitrine. « Il n'écrit jamais pour rien. Je lui répondrai par le même chemin, s'il en reste un. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "livraison_incomplete": {
+          "texte": "Elle tend la main, attend, la referme sur rien. « On m'avait annoncé un pli. Ce que vous me tendez n'est pas tout. Retrouvez le reste avant de repasser cette porte. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "influence": {
+      "siege": "Templiers de Notre-Dame",
+      "cite": "lieu:lutecia",
+      "antichambre": "lieu:notre_dame",
+      "intermediaire": "pnj:templier_florian_bouzereau",
+      "offres": [
+        {
+          "cle": "gargouilles_du_fleuve",
+          "titre": "Patrouille sur le fleuve",
+          "description": "Des gargouilles nichent le long du fleuve, hors les murs, et remontent la nuit vers le parvis. Florian en a compté deux de trop cette semaine.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "kill",
+            "cible": "espece:gargouille",
+            "quantite": 2
+          },
+          "impacts": {
+            "respect": "+"
+          },
+          "recompenses": {
+            "xp": 60,
+            "cuivre": 40
+          }
+        },
+        {
+          "cle": "cristal_pour_l_autel",
+          "titre": "Un cristal pour l'autel",
+          "description": "Un cristal de mana jaune, remis à Notre-Dame plutôt que vendu. Les Templiers rationnent les passages ; chaque cristal qui leur revient en est un que la Hanse ne vendra pas.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:cristal_de_mana_jaune",
+            "quantite": 1
+          },
+          "impacts": {
+            "dependance": "++",
+            "confiance": "+"
+          },
+          "recompenses": {
+            "xp": 80,
+            "cuivre": 0
+          },
+          "perdant": {
+            "personnalite": "pnj:hanse_de_l_eau",
+            "impacts": {
+              "interet": "-"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "_id": "pnj:ana_hereheretue",
+    "type": "pnj",
+    "nom": "Ana Hereheretue",
+    "race": "elfe",
+    "portrait": "architecte_elfe_f_institut_de_mu01.webp",
+    "description": "Architecte de l'Institut de Mu, sous qui travaille Aélis.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Une elfe aux cheveux tressés de fils de nacre, debout devant une vasque où pousse une branche de corail jaune. Elle parle à Aélis, puis se tait en vous voyant, et vous regarde comme on mesure une porte.",
+          "choix": [
+            {
+              "id": "offre",
+              "label": "« Aélis m'a dit que vous vouliez me voir. »",
+              "next": "propose",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:service_qui_ne_peut_attendre"
+                },
+                "apport_offert": true
+              }
+            },
+            {
+              "id": "rappel",
+              "label": "« Où en étions-nous ? »",
+              "next": "rappel",
+              "condition": {
+                "apport_en_cours": true,
+                "apport_possible": false
+              }
+            },
+            {
+              "id": "remettre",
+              "label": "Lui tendre le registre du souffleur.",
+              "condition": {
+                "apport_possible": true
+              },
+              "action": {
+                "service": "apport",
+                "op": "remettre"
+              }
+            },
+            {
+              "id": "souvenir",
+              "label": "« Et depuis ? »",
+              "next": "souvenir",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:confiance_qui_se_merite"
+                }
+              }
+            },
+            {
+              "id": "descente",
+              "label": "« Aélis m'emmène sous la cité. »",
+              "next": "descente",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:la_descente_de_mu"
+                }
+              }
+            },
+            {
+              "id": "parole_apres",
+              "label": "« Cerbère… »",
+              "next": "parole_apres",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:la_mere_des_serpents"
+                }
+              }
+            },
+            {
+              "id": "gardien",
+              "label": "« La sentinelle de la porte condamnée ? »",
+              "next": "gardien",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:dernier_gardien_de_mu"
+                }
+              }
+            },
+            {
+              "id": "indice_descente",
+              "label": "« Et Aélis ? »",
+              "next": "indice_descente",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:confiance_qui_se_merite"
+                },
+                "quete_active": {
+                  "id": "quete:la_descente_de_mu",
+                  "attendu": false
+                },
+                "passages": {
+                  "lieu": "lieu:reseau_ancien_de_mu",
+                  "max": 0
+                }
+              }
+            },
+            {
+              "id": "ecaille_porte",
+              "label": "« Échidna m'a confié une écaille. »",
+              "next": "porte_01",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:la_mere_des_serpents"
+                },
+                "escorte_offerte": true
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "propose": {
+          "texte": "« Dans nos bassins, le corail est sous rāhui. Personne n'y récolte, le temps qu'il se refasse, et le bassin est tapu pour qui n'est pas Architecte. » Elle effleure la vasque. « Des branches vivantes disparaissent. Je veux savoir qui. Deux consignes : vous n'entrez pas dans le bassin, et vous n'en parlez à personne. Pas même à Aélis. » Un temps. « Je ne vous demande pas d'être fort. Je vous demande de ne pas entrer, et de vous taire. Ici, c'est plus rare. »",
+          "choix": [
+            {
+              "id": "accepter",
+              "label": "« Je n'entrerai pas, et je me tairai. »",
+              "action": {
+                "service": "apport",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "plus_tard",
+              "label": "« Pas maintenant. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "accepte": {
+          "texte": "« Un corail vivant ne quitte Mu que dans une vasque d'eau des abysses. Les vasques, on les souffle à l'atelier de Koro Hapai, près du marché. Commencez par là. » Elle se retourne vers sa branche. « Et rappelez-vous les consignes. »",
+          "choix": [
+            {
+              "id": "route",
+              "label": "« J'y vais. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "rappel": {
+          "texte": "« Les vasques, l'atelier de Koro Hapai. Pas le bassin. Pas un mot. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "partiel": {
+          "texte": "« Les vasques, l'atelier de Koro Hapai. Pas le bassin. Pas un mot. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "remis": {
+          "texte": "Ana feuillette le registre jusqu'à une commande passée au nom de l'Institut, d'une main qu'elle reconnaît. Elle ferme les yeux. « Hemo. Mon apprenti. » Elle referme le registre. « Ses acheteurs sont déjà repartis par Notre-Dame, j'imagine. Moins on parle de Mu, plus les guildes d'en haut s'y intéressent. » Elle vous regarde. « Que feriez-vous de lui ? »",
+          "choix": [
+            {
+              "id": "institut",
+              "label": "« Jugez-le au sein de l'Institut. »",
+              "next": "issue_institut"
+            },
+            {
+              "id": "templiers",
+              "label": "« Livrez-le aux Templiers de Mu. »",
+              "next": "issue_templiers"
+            },
+            {
+              "id": "reparer",
+              "label": "« Qu'il rende les vasques et nomme ses acheteurs. Sans procès. »",
+              "next": "issue_reparer"
+            }
+          ]
+        },
+        "souvenir": {
+          "texte": "« Les bassins se refont. » Elle vous désigne une porte que vous n'aviez pas remarquée. « Les salles extérieures de l'Institut vous sont ouvertes, et les techniciens écouteront votre nom. Je vous recommanderai, le jour où l'eau cessera de suivre son cours. Ici, c'est toujours un jour comme celui-là qui finit par venir. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "issue_institut": {
+          "texte": "« C'est notre affaire, et nous la réglerons. » Elle range le registre dans une niche. « Il ne soufflera plus de vasques. Il apprendra à les entretenir. C'est plus long. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ],
+          "relation": {
+            "lieu": "lieu:institut_de_mu",
+            "delta": 1,
+            "unique": "mu:hemo_institut"
+          }
+        },
+        "issue_templiers": {
+          "texte": "Elle se raidit. « Hemi Taurua en sera ravi. Les Templiers réclameront un droit de regard sur nos bassins, et ils l'auront. » Elle hoche la tête, lentement. « C'est juste. Ce n'est pas agréable. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ],
+          "relation": {
+            "lieu": "lieu:conseil_et_templiers_de_mu",
+            "delta": 1,
+            "unique": "mu:hemo_templiers"
+          }
+        },
+        "issue_reparer": {
+          "texte": "« Sans procès. » Elle y réfléchit. « La filière se tarit, et personne ne sait qu'elle a existé. C'est peut-être le plus sage. C'est sûrement le moins juste. » Elle vous regarde autrement. « Vous avez tenu les deux consignes. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ],
+          "relation": {
+            "lieu": "lieu:siege_d_enmebulugga_de_mu",
+            "delta": 1,
+            "unique": "mu:hemo_restitution"
+          }
+        },
+        "descente": {
+          "texte": "« Je lui ai dit de ne pas y aller seule. Elle ne m'a pas écoutée, elle vous a pris. C'est pareil, à peu près. » Elle soupire. « Les Templiers voudront renforcer ce qu'elle trouvera, quitte à le casser. Elle ne les laissera pas faire. Je ne sais pas qui a raison. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "parole_apres": {
+          "texte": "« Il est avec elle, sous la cité. La porte est restée close. » Ana regarde sa vasque. « Ce que ce passage nous coûtera, je n'en sais rien. Ce qui suivra non plus. Aélis dit que les dieux sont partis. Moi, je dis qu'un trône vide n'est pas une réponse. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "gardien": {
+          "texte": "« Mahina a raison de vouloir comprendre avant d'éteindre. » Elle hésite. « Les sentinelles de ce temps-là ne gardaient pas des portes : elles gardaient des réponses. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "indice_descente": {
+          "texte": "« Elle n'est pas venue ce matin. » Ana regarde la place vide à côté de la vasque. « Elle a emporté ses plans au fare des Marées, et elle ne les finit pas. Quand une Architecte ne finit pas un plan, c'est que le plan lui pose une question. Allez la voir. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "porte_01": {
+          "texte": "Ana ne regarde pas l'écaille : elle regarde sa vasque. Le corail n'y est plus jaune. Il a viré au bleu nuit, veiné d'or. « Cette nuit, d'un coup. J'ai compris qu'elle avait parlé, et à qui. » Elle pose la main sur le bord de la vasque. « Elle veut son fils. Un passage étroit, bref, sans rouvrir la porte. Ici, on ne peut rien tenir : il faut être devant la porte. »",
+          "choix": [
+            {
+              "id": "porte_02",
+              "label": "« Alors venez. »",
+              "next": "porte_02"
+            }
+          ]
+        },
+        "porte_02": {
+          "texte": "« Je ne suis jamais descendue dans le réseau ancien. Aélis, oui. Moi, je dessine des passages, je ne marche pas dedans. » Elle soulève la vasque, avec précaution. « Deux des nôtres prendront le chemin des techniciens avec les autres vasques. Moi, je viens avec vous. Ramenez-moi entière devant cette porte, et je vous montrerai ce qu'une Architecte de Mu sait faire. »",
+          "choix": [
+            {
+              "id": "escorter",
+              "label": "« Je vous emmène. »",
+              "action": {
+                "service": "escorte",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "plus_tard",
+              "label": "« Pas encore. »",
+              "next": "accueil"
+            }
+          ]
+        },
+        "porte_accepte": {
+          "texte": "« Aux ouvrages de Rangi, d'abord. » Elle cale la vasque contre sa hanche. « Et ne marchez pas trop vite : le corail n'aime pas qu'on le secoue. Moi non plus. »",
+          "choix": [
+            {
+              "id": "route",
+              "label": "(Partir.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "mage",
+    "services": {
+      "apport": {
+        "offre": {
+          "id": "quete:confiance_qui_se_merite",
+          "titre": "Une confiance qui se mérite",
+          "description": "Dans les bassins de l'Institut, le corail de mana abyssal est sous rāhui : nul n'y récolte, et le bassin est tapu pour qui n'est pas Architecte. Des branches vivantes disparaissent pourtant. Ana Hereheretue vous demande de trouver qui, sans entrer dans le bassin et sans en parler à personne, et de lui en rapporter la preuve.",
+          "item": "item:registre_du_souffleur_de_vasques",
+          "quantite": 1,
+          "unique": true,
+          "recompenses": {
+            "xp": 250,
+            "cuivre": 3000
+          }
+        },
+        "noeuds": {
+          "accepte": "accepte",
+          "partiel": "partiel",
+          "remis": "remis"
+        }
+      },
+      "escorte": {
+        "offre": {
+          "id": "quete:ana_jusqu_a_la_porte",
+          "titre": "Jusqu'à la porte",
+          "description": "Ana Hereheretue veut tenir elle-même le passage de Cerbère, devant la porte scellée sous la cité. Elle n'est jamais descendue dans le réseau ancien. Accompagnez-la jusqu'à la chambre du sceau, vivante : sans elle, l'écaille d'Échidna ne sert à rien.",
+          "destination": "lieu:chambre_du_sceau",
+          "proteges": [
+            {
+              "prenom": "Ana",
+              "nom": "Hereheretue",
+              "race": "elfe",
+              "sex": "F",
+              "image": "architecte_elfe_f_institut_de_mu01.webp",
+              "description": "Architecte de l'Institut de Mu. Des tresses de nacre, une vasque de corail bleu nuit dans les bras. Elle ne sait pas se battre."
+            }
+          ],
+          "unique": true,
+          "proba": 1,
+          "recompenses": {
+            "xp": 150,
+            "cuivre": 0
+          }
+        },
+        "noeuds": {
+          "accepte": "porte_accepte"
+        }
+      }
+    }
+  },
+  {
+    "_id": "lieu:conseil_et_templiers_de_mu",
+    "type": "lieu",
+    "label": "Le Conseil et les Templiers de Mu",
+    "image": "conseil_et_templiers_de_mu01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:mu",
+    "texte": "Une pyramide à degrés sous un soleil d'or, dont l'escalier monte à des salles où siègent des assemblées qui n'ont jamais eu d'empereur. Des Templiers en gris montent la garde, sans regarder personne.",
+    "pnj": [
+      {
+        "character": "pnj:tuwhare_ihimaera",
+        "nom": "Tūwhare Ihimaera",
+        "portrait": "maitre_de_seance_humain_m_conseil_de_mu01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un homme grave en robe grise, au pied de l'escalier."
+      },
+      {
+        "character": "pnj:tipene_kahurangi",
+        "nom": "Tipene Kahurangi",
+        "portrait": "sergent_du_sceau_nain_m_conseil_de_mu01.webp",
+        "probabilite": 1,
+        "description": "Un vieux nain en gris, assis sur la dernière marche, qui compte les fissures de la pierre."
+      }
+    ]
+  },
+  {
+    "_id": "lieu:reseau_ancien_de_mu",
+    "type": "lieu",
+    "label": "Le réseau ancien",
+    "image": "reseau_ancien_de_mu01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:mu",
+    "texte": "Derrière les ouvrages, des galeries plus anciennes que les plans, des bassins de régulation en gradins reliés par des vannes de pierre, et une eau qui tourne en rond.",
+    "acces": {
+      "cycle": 1,
+      "refus": "Rangi garde la porte du réseau ancien fermée.",
+      "conditions": [
+        {
+          "ou": [
+            {
+              "quete_active": {
+                "types": [
+                  "escorte"
+                ],
+                "cible": "lieu:chambre_du_sceau"
+              }
+            },
+            {
+              "quete_reussie": {
+                "id": "quete:la_descente_de_mu"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "pnj": [
+      {
+        "character": "pnj:hone_parata",
+        "nom": "Hōne Parata",
+        "portrait": "chancelier_hobbit_m_reseau_ancien_de_mu01.webp",
+        "probabilite": 1,
+        "description": "Un hobbit en tunique blanche, derrière une petite table et un registre ouvert, entre deux bassins."
+      }
+    ]
+  },
+  {
+    "_id": "lieu:temple_de_tangaroa_de_mu",
+    "type": "lieu",
+    "label": "Le temple de Tangaroa",
+    "image": "temple_de_tangaroa_de_mu01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:mu",
+    "texte": "Le plus petit des temples de Mu, à la limite de la bulle, avec deux bassins devant sa porte : l'un reçoit les morts, l'autre ce qu'on doit à la mer. On y entend l'eau du dehors contre la paroi du dôme.",
+    "pnj": [
+      {
+        "character": "pnj:hinemoana_veilleuse",
+        "nom": "Hinemoana",
+        "portrait": "veilleuse_elfe_f_temple_de_tangaroa01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une elfe aux cheveux d'algue sèche, entre les deux bassins."
+      },
+      {
+        "character": "pnj:kiri_tawhai",
+        "nom": "Kiri Tawhai",
+        "portrait": "acolyte_humaine_f_temple_de_tangaroa01.webp",
+        "probabilite": 1,
+        "description": "Une femme agenouillée au bord du bassin des offrandes, qui repêche à la main ce qui flotte."
+      }
+    ]
+  },
+  {
+    "_id": "lieu:quai_des_pecheurs_de_mu",
+    "type": "lieu",
+    "label": "Le quai des pêcheurs",
+    "image": "quai_des_pecheurs_de_mu01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:mu",
+    "texte": "Le quai de pierre au bord du bassin intérieur de Mu, où l'eau de mer filtrée vient battre la bulle. Des barques, des filets qui sèchent, des casiers, et au bout, une cloche de plongée de bronze pendue à un portique.",
+    "pnj": [
+      {
+        "character": "pnj:tamatoa_paepae",
+        "nom": "Tamatoa Paepae",
+        "portrait": "pecheur_ogre_m_quai_de_mu01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un ogre qui ravaude un filet, un tatouage de noms sur l'épaule."
+      },
+      {
+        "character": "pnj:te_rangi_huatahi",
+        "nom": "Te Rangi Huatahi",
+        "portrait": "officiant_elfe_m_quai_de_mu01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un elfe en manteau d'algues tressées, qui jette du sel dans l'eau."
+      },
+      {
+        "character": "pnj:ngaire_koroneho",
+        "nom": "Ngaire Koroneho",
+        "portrait": "naturaliste_hobbit_f_quai_de_mu01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "quete_active": {
+              "types": [
+                "collect"
+              ],
+              "cible": "item:releve_des_courants_de_la_structure",
+              "attendu": false
+            }
+          }
+        ],
+        "description": "Une hobbit entourée d'instruments de cuivre et de verre."
+      },
+      {
+        "character": "pnj:pou_l_ecaille",
+        "nom": "Pou « l'Écaille »",
+        "portrait": "passeur_hobbit_m_quai_de_mu01.webp",
+        "probabilite": 1,
+        "description": "Un hobbit maigre qui retourne des poissons fendus sur une claie, au pied de la cloche de plongée."
+      }
+    ]
+  },
+  {
+    "_id": "lieu:siege_d_enmebulugga_de_mu",
+    "type": "lieu",
+    "label": "Le siège d'Enmebulugga",
+    "image": "siege_d_enmebulugga_de_mu01.webp",
+    "categorie": "cristallerie_de_mu",
+    "lieu_parent": "lieu:mu",
+    "texte": "Un temple à dôme au bord de la bulle, près des bassins où pousse le corail de mana abyssal. Des fours ronds, des tables de taille, des vasques d'eau noire, et partout des éclats de couleur sous des loupes.",
+    "acces": {
+      "cycle": 1,
+      "refus": "Le Siège d'Enmebulugga ne reçoit que ceux que l'Institut a pesés. Ana Hereheretue ne vous a pas encore confié ce que vous devez à sa confiance.",
+      "conditions": [
+        {
+          "quete_reussie": {
+            "id": "quete:confiance_qui_se_merite"
+          }
+        }
+      ]
+    },
+    "pnj": [
+      {
+        "character": "pnj:rongo_matiu",
+        "nom": "Rongo Matiu",
+        "portrait": "maitre_cristallier_elfe_m_siege_enmebulugga01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un très vieil elfe sous une coupole d'or pâle, une loupe de cristal sur les genoux."
+      },
+      {
+        "character": "pnj:keri_wharepapa",
+        "nom": "Keri Wharepapa",
+        "portrait": "fondeur_ogre_m_siege_enmebulugga01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un ogre barbu et enfumé, penché sur un four."
+      },
+      {
+        "character": "pnj:marama_turei",
+        "nom": "Marama Tūrei",
+        "portrait": "accordeuse_humain_f_siege_enmebulugga01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une jeune femme aux yeux mi-clos, qui écoute un cristal."
+      },
+      {
+        "character": "pnj:aria_koputai_siege",
+        "nom": "Aria Kōpūtai",
+        "portrait": "cristalliere_elfe_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "description": "Une elfe au monocle de cristal, gants posés, penchée sur une table de taille."
+      }
+    ],
+    "stock_matieres": {
+      "item:sang": 41,
+      "item:Corail": 34,
+      "item:perles": 36,
+      "item:Nacre": 33,
+      "item:cristal_de_mana_jaune": 30
+    },
+    "stock_vente": [
+      {
+        "item_id": "item:Corail",
+        "qty": 25
+      },
+      {
+        "item_id": "item:Nacre",
+        "qty": 25
+      },
+      {
+        "item_id": "item:cristal_de_mana_jaune",
+        "qty": 25
+      },
+      {
+        "item_id": "item:perles",
+        "qty": 25
+      },
+      {
+        "item_id": "item:cristal_de_mana_bleu",
+        "qty": 4
+      },
+      {
+        "item_id": "item:cristal_de_mana_rouge",
+        "qty": 6
+      },
+      {
+        "item_id": "item:cristal_de_mana_blanc_irise",
+        "qty": 4
+      }
+    ]
+  }
+]

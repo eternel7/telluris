@@ -47,7 +47,7 @@ def _nom_cible(cible_id: str) -> str:
 def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 	"""Vue de l'antichambre + resync de la fiche (Conventions §10)."""
 	pid = perso["_id"]
-	op = influence.opinions(character, pid)
+	op = influence.opinions(character, pid, perso)   # départ et souvenirs compris
 	et = influence.etape(op)
 	if cles is None:
 		tirage = (character.get("influence_offres") or {}).get(pid) or {}

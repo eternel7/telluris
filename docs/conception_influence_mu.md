@@ -86,6 +86,15 @@ Perdants typiques : Cristalliers ↔ Conseil (quotas) · Templiers ↔ Institut 
   - Kiri Tawhai : veuve de pêcheur ; veut savoir pourquoi le dieu s'est tu.
   - Matiu Horomona : constructeur de grilles et de sas ; veut des bras et des pièces, pas des débats.
   - Pou « l'Écaille » : poisson séché qui sent trop peu le poisson ; a connu les acheteurs de Hemo.
-- Lieu neuf **Ouvrages hydrauliques de la lisière** et sa porte sur la carte de Mu.
-- Lectures du sceau par intermédiaire ; offres écrites par siège.
-- Images (règle 22 : batch Gemini) et générateur unique `dev/gen_influence_mu.py` → un seul `jsons/influence_mu_a_importer.json`.
+
+## 9. En jeu (Auteur, 10/12/2026)
+
+Générateur `dev/gen_influence_mu.py` → `jsons/influence_mu_a_importer.json` (delta seul) ; portraits `dev/gen_images_influence_mu.py` (7, lot Gemini) ; verrouillé par `tests/test_influence_mu.py`.
+- **Moteur, petite extension** (`utils/influence.py`, champs lus à la lecture, jamais stockés) : `opinions_depart` (Whetu Intérêt +, Matiu et le Courant Crainte +) ; `souvenirs` [{conditions, impacts}] = l'issue de Hemo, retenue par la récompense de relation `unique` des trois nœuds d'issue d'Ana (`gen_quetes_de_mu.RELATIONS_ISSUES`, condition `marque_dialogue`) — Whetu, Hemi, Rongo ; `conditions` d'une offre = offres sensibles après `quete:confiance_qui_se_merite`, à l'étape « connu ».
+- **Antichambre de la garde** = les ouvrages de la périphérie (lieu existant, Rangi Waiora) : aucun lieu neuf.
+- **Accès gardés conservés** : Hōne Parata dans le réseau ancien (après la descente), Aria reçoit AUSSI au Siège d'Enmebulugga sous un doc propre `pnj:aria_koputai_siege` (celui du marché inchangé).
+- **Livraisons** : réplique « livrer » ajoutée à Koro Hapai, Hōhepa Tūranga et Aénor de Sully.
+- Vingt-sept offres (kill murène géante, collect, visite de lieux non gardés, transport), aucune ne rapporte de corail ; ce qui sort vers Lutècia coûte au Ra-Mu (perdant).
+- Mémoire des répliques : descente (Tipene), Naga (Hōne), mer vide et parole (Kiri), confiance (Pou), parole (Te Rangi).
+
+**Pas encore** (mécanique absente) : escorte, énigme, choix au rendu, affaires disputées à deux joueurs (§ 6), milieux et réputation civique, Cristalliers pilotés par l'étape de Rongo (condition d'accès neuve), mémoire de la voie du combat d'Échidna (aucune condition de dialogue ne lit `combat_gagne`).

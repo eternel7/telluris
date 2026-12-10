@@ -144,6 +144,14 @@ Contenu : `dev/gen_influence_reykjavik.py` → **un seul** `jsons/influence_reyk
 
 Verrouillé par `tests/test_influence_reykjavik.py`.
 
+### Personnalités d'influence de Mu — huit sièges
+Contenu : `dev/gen_influence_mu.py` → **un seul** `jsons/influence_mu_a_importer.json` (delta seul ; `--images-attendues` tant que le lot n'est pas revenu). Décisions : `docs/conception_influence_mu.md` § 9.
+- Huit personnalités (Hemi, Rongo, Te Rangi RELUS ; cinq `pnj:*` neufs, le Ra-Mu et le Courant sans portrait) ; intermédiaires neufs Tipene, Hōne, Kiri, Pou et `pnj:aria_koputai_siege`, présences en fin de liste ; Tūwhare, Rawiri, Rangi relus.
+- Koro, Hōhepa, Aénor : réplique « livrer » ; Ana : `relation` `unique` sur ses nœuds d'issue (aussi posée par `gen_quetes_de_mu.RELATIONS_ISSUES`, les deux générateurs restent rejouables).
+- Images : `dev/gen_images_influence_mu.py` (7, plafond 10).
+
+Verrouillé par `tests/test_influence_mu.py`.
+
 ### Escortes de progéniture
 - Contenu : `dev/retires/gen_escorte_marchands.py`, `dev/gen_progeniture.py`, `dev/retires/gen_escorte_guilde.py`, `jsons/escorte_aline_varnepierre_a_importer.json`. ⚠️ Aline Varnepierre est dans les DEUX canaux et partage le même id — renommer le lieu ou corriger son prénom ferait diverger les ids **en silence** : `gen_progeniture.py` et cet import se retouchent ensemble.
 

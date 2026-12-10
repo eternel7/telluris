@@ -1,0 +1,18 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/dq1hbzhh8kkgj0yzdd3ekga78csakvokko8k",
+		"batches/pd43oovhz4lvowdizbpe26fh4ntim2l5ll5h"
+	],
+	"images": {
+		"commandeur_humain_m_paladins_de_mu01": "commandeur_humain_m_paladins_de_mu01.webp",
+		"architecte_en_chef_elfe_m_institut_de_mu01": "architecte_en_chef_elfe_m_institut_de_mu01.webp",
+		"sergent_du_sceau_nain_m_conseil_de_mu01": "sergent_du_sceau_nain_m_conseil_de_mu01.webp",
+		"chancelier_hobbit_m_reseau_ancien_de_mu01": "chancelier_hobbit_m_reseau_ancien_de_mu01.webp",
+		"acolyte_humaine_f_temple_de_tangaroa01": "acolyte_humaine_f_temple_de_tangaroa01.webp",
+		"passeur_hobbit_m_quai_de_mu01": "passeur_hobbit_m_quai_de_mu01.webp",
+		"maitre_des_ouvrages_nain_m_lisiere_de_mu01": "maitre_des_ouvrages_nain_m_lisiere_de_mu01.webp"
+	},
+	"echecs": []
+}
