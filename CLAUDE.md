@@ -169,6 +169,8 @@ utils/
   ia_monstre.py          # types d'IA (pur) : tags `ia_<type>[_<n>][_<profil>]` — déplacement / cible / fuite ; maillon faible
   debuffs_monstre.py     # debuffs d'un humanoïde selon le RÔLE et le niveau de son profil (pur) : pools, chance par niveau ;
                          #   effets `marque` (plus de dissimulation) et `anti_soin` (`combat._soin_recu`)
+  renfort_monstre.py     # renfort des HAUTS profils (pur) : PA naturels et compétence active de FAMILLE par niveau
+                         #   de profil (`MONSTRE_ARMURE_PROFIL_NIVEAU`, `MONSTRE_COMPETENCE_PROBA_NIVEAU`), hors `unique`
   elites.py              # affixes d'élite (titre accordé, jumeaux, vengeur, mimétique…) et phases des boss (pur) ;
                          #   appliqués par `combat.preparer_monstres` / `combat._reactions_elites`
   consommables.py        # chokepoint des buffs : sources, cumul, effets_actifs
