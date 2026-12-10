@@ -325,6 +325,7 @@ TABLE = {
 	# Mu (dev/gen_monstres_mu.py, 26/11).
 	"naga": ("1x2", "ellipse"),
 	"murene_geante": ("1x2", "capsule"),
+	"murene_de_bassin": ("1x2", "capsule"),  # la murène de la cité (dev/gen_renfort_mu.py, 10/12)
 	"echidna": ("4x3", "capsule"),
 	# L'Hekla (dev/gen_monstres_hekla.py, 28/11).
 	"charon": None,

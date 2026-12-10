@@ -50,6 +50,8 @@ FEMININS = {
 	"lilitu", "umu_dabrutu",
 	# Mu (dev/gen_monstres_mu.py, 26/11).
 	"murene_geante", "echidna",
+	# Mu, la murène de la cité (dev/gen_renfort_mu.py, 10/12).
+	"murene_de_bassin",
 	# L'Hekla (dev/gen_monstres_hekla.py, 28/11) : les trois Furies et les bêtes de Dante.
 	"furie_alecto", "furie_megere", "furie_tisiphone", "lonza", "louve_maigre", "chienne_noire",
 	# Variantes infernales des gardiens (dev/gen_durcissement_hekla.py, 09/12).
