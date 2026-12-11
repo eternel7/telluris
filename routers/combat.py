@@ -270,8 +270,10 @@ def _demarrer_combat(body: StartCombatRequest, current_user: dict):
     # second groupe, en zone de nature seulement (ni ville, ni mer). Les montures et les escortés
     # y comptent — ils ne relèvent toujours PAS le budget (les grades).
     bruit = None
+    # Carte de ville : hors des remparts (case dont une zone active a des rencontres, le pool
+    # `espece_ids` ci-dessus), le bruit joue aussi (Auteur, 11/12).
     if bruit_util.s_applique(depart_lieu, en_mer=traversee.en_mer(character),
-                             est_ville=_is_town_lieu(depart_lieu)):
+                             est_ville=_is_town_lieu(depart_lieu), rencontres_ici=bool(espece_ids)):
         bruit = bruit_util.mesurer(
             character, compagnons, montures_groupe, proteges_groupe, carried_weight,
             lambda p: montures.charge_max_porteur(p, get_doc))["points"]

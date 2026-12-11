@@ -134,6 +134,16 @@ def test_lieu_sans_placement_rendu_tel_quel():
 	assert zones.peupler_lieu(lieu, docs.get) is lieu
 
 
+def test_rencontres_a_la_case():
+	"""Bruit sur une carte de ville : forêt (rencontres) oui, rivière (ressources seules) et
+	case hors zone non."""
+	docs, lieu = _monde()
+	assert zones.rencontres_a(lieu, {"x": 10, "y": 10}, docs.get)
+	assert not zones.rencontres_a(lieu, {"x": 30, "y": 30}, docs.get)
+	assert not zones.rencontres_a(lieu, {"x": 20, "y": 20}, docs.get)
+	assert not zones.rencontres_a({"_id": "lieu:vide"}, {"x": 1, "y": 1}, docs.get)
+
+
 # ── Contenu d'un placement ───────────────────────────────────────────────────────
 
 def test_contenu_de_placement_ne_vaut_que_dans_sa_forme():

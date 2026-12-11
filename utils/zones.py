@@ -258,6 +258,22 @@ def especes_rencontrables(lieu: dict | None, zones_actives: set) -> set:
     }
 
 
+def rencontres_a(lieu: dict | None, position: dict | None, get_doc_fn) -> bool:
+    """Une zone ACTIVE à cette case a-t-elle des rencontres ? Contenu EFFECTIF
+    (`peupler_lieu`), même pool que le combat de zone (`especes_rencontrables`). Sert au bruit
+    sur une carte de ville : hors des remparts (lande, taïga…), le groupe s'entend (Auteur, 11/12)."""
+    lieu = peupler_lieu(lieu, get_doc_fn)
+    placements = (lieu or {}).get("zone_influences") or []
+    if not placements:
+        return False
+    pos = position or {}
+    px, py = pos.get("x", 0), pos.get("y", 0)
+    zone_defs = load_zone_defs_for_lieu(lieu, get_doc_fn)
+    actifs = [p for p in placements
+              if zone_defs.get(p.get("zone")) and compute_zone_intensity(px, py, p, zone_defs[p["zone"]]) > 0.0]
+    return bool(especes_rencontrables(lieu, cles_actives(actifs)))
+
+
 def profils_candidats(profils: list, profil_weights: dict | None) -> tuple[list, list | None]:
     """`(candidats, poids)` du tirage de grade parmi `profils` (déjà filtrés : cap ville,
     compatibilité d'espèce). Avec des `profil_weights` dont au moins un id est présent dans
