@@ -1350,6 +1350,22 @@
 		.bruit-indic.bruit-discret { border-color: #5d8a5d; }
 		.bruit-indic.bruit-audible { border-color: #b08d3c; }
 		.bruit-indic.bruit-bruyant { border-color: #b0503c; }
+		/* Pastille de bruit SUR la carte : coin haut, décalée d'une flèche (↖ occupe le coin) ;
+		   libellé affiché seulement si la carte est assez large pour qu'il ne touche pas ↑. */
+		.bruit-carte {
+			position: absolute; z-index: 21; top: 6px; left: calc(clamp(34px, calc(var(--cell-w) * 0.9), 50px) + 12px);
+			display: inline-flex; align-items: center; gap: 4px;
+			padding: 3px 8px; font: inherit; font-style: normal; font-size: 0.8rem; line-height: 1.2;
+			background: rgba(0, 0, 0, 0.6); color: #eee; cursor: pointer;
+			border: 1.5px solid rgba(255, 255, 255, 0.3); border-radius: 12px;
+		}
+		.bruit-carte[hidden] { display: none; }
+		.bruit-carte-txt { display: none; }
+		@container (min-width: 380px) { .bruit-carte-txt { display: inline; } }
+		.bruit-carte.bruit-silencieux { border-color: #3f9a8a; }
+		.bruit-carte.bruit-discret { border-color: #5d8a5d; }
+		.bruit-carte.bruit-audible { border-color: #b08d3c; }
+		.bruit-carte.bruit-bruyant { border-color: #e0603c; background: rgba(90, 25, 10, 0.75); }
 		.sh-effets-chips:not(:empty) { margin-top: 8px; }
 		.sh-effet-chip { font-size: 0.8rem; padding: 3px 8px; background: var(--btn-bg); border: 1px solid var(--border-color); border-radius: 12px; white-space: normal; overflow-wrap: break-word; max-width: 100%; box-sizing: border-box; }
 		/* Le compteur (« 🔄4 PM/round », « 2 rounds ») reste d'un bloc : seul le libellé se replie. */
@@ -2230,6 +2246,10 @@
 					     carte (`.controls-carte`), sans case centrale : « Attendre un tour » est dans
 					     la liste Actions. -->
 					{{ movepanel.move_panel('controls', fn='move', classes='controls controls-carte') }}
+					<!-- Bruit du groupe SUR la carte (miroir de #bruit-indic, même `_majBruit`) : en haut,
+					     entre la flèche ↖ et la flèche ↑. Masqué hors zone de nature. -->
+					<button type="button" id="bruit-carte" class="bruit-carte" hidden
+						onclick="_detaillerBruit()"><span class="bruit-carte-ico" aria-hidden="true"></span><span class="bruit-carte-txt"></span></button>
 				</div>
 			</div>
 			{% else %}
@@ -5288,6 +5308,7 @@
 	}
 	function _majBruit(b) {
 		_bruit = b || null;
+		_majBruitCarte();
 		const el = document.getElementById('bruit-indic');
 		if (!el) return;
 		if (!_bruit) { el.hidden = true; return; }
@@ -5295,6 +5316,19 @@
 		el.textContent = _bruit.libelle;
 		el.className = 'bruit-indic bruit-' + _bruit.niveau;
 		el.title = _texteBruit(_bruit);
+	}
+	// Pastille de la carte : « 📣 Bruyant » → icône + mot (le mot se masque sur carte étroite).
+	function _majBruitCarte() {
+		const c = document.getElementById('bruit-carte');
+		if (!c) return;
+		if (!_bruit) { c.hidden = true; return; }
+		const lib = String(_bruit.libelle || ''), sp = lib.indexOf(' ');
+		c.querySelector('.bruit-carte-ico').textContent = sp > 0 ? lib.slice(0, sp) : lib;
+		c.querySelector('.bruit-carte-txt').textContent = sp > 0 ? lib.slice(sp + 1) : '';
+		c.className = 'bruit-carte bruit-' + _bruit.niveau;
+		c.title = _texteBruit(_bruit);
+		c.setAttribute('aria-label', c.title);
+		c.hidden = false;
 	}
 	function _detaillerBruit() {
 		if (_bruit) showToast(_texteBruit(_bruit));
