@@ -67,6 +67,7 @@ from utils import focalisation
 from utils import traces as traces_util
 from utils import traversee as traversee_util
 from utils import bruit as bruit_util
+from utils import zones as zones_util
 from utils import expedition as expedition_util
 from utils import pnj as pnj_util
 from utils import intro as intro_util
@@ -1077,6 +1078,8 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# Énigmes à bouton OUVRABLES ici (utils/enigmes.py) ; le serveur revérifie à l'ouverture.
 	enigmes_ici = enigmes_util.enigmes_du_lieu(find_docs({"type": "enigme"}), character, conditions_pnj)
 	position = character.get("position", {"x" : 1 ,"y" : 1})
+	# Carte de ville : le bruit n'y agit qu'aux cases à rencontres (hors des remparts).
+	_ville_ici = lieu_est_ville_image(grid_doc)
 	links = get_lieu_links(current_user)
 	# Gestion de la grille
 	dimensions = grid_doc.get("dimensions",None)
@@ -1371,7 +1374,8 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 			"traces": traces_ici,
 			# Bruit du groupe (`utils/bruit.py`) : indicateur 🤫/👣/📣, resynchronisé à chaque pas.
 			"bruit": bruit_util.bloc_ici(character, grid_doc, get_doc,
-				en_mer=traversee_util.en_mer(character), est_ville=lieu_est_ville_image(grid_doc)),
+				en_mer=traversee_util.en_mer(character), est_ville=_ville_ici,
+				rencontres_ici=_ville_ici and zones_util.rencontres_a(grid_doc, position, get_doc)),
 			# Règle de marche du pavé : `>= 1` en vol, `=== 1` à pied (scripts/deplacement.js).
 			"volant": vol_util.vol_actif(character),
 			"chute_vol": chute_vol,

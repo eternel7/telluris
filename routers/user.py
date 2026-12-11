@@ -39,6 +39,7 @@ from utils import tresor as tresor_util
 from utils.combat import instantiate_monsters, instantiate_rencontre, create_combat_doc, resolve_first_turns, finalize_combat, build_monster_snapshot
 from utils import combat_arrivee
 from utils.zones import resolve_zone_event, load_zone_defs_for_lieu, resolve_recolte, peupler_lieu
+from utils import zones as zones_util
 from utils import quetes
 from utils import bois
 from utils import carcasse
@@ -575,21 +576,28 @@ def _evenement_de_zone(character: dict, lieu_doc: dict, pos: dict) -> tuple:
 	zone_event = resolve_zone_event(
 		pos["x"], pos["y"], lieu_peuple["zone_influences"], zone_defs,
 		boost=focalisation.boost_zone_event(character, lieu_peuple, get_doc),
-		facteur_combat=_facteur_combat_bruit(character, lieu_doc))
+		facteur_combat=_facteur_combat_bruit(character, lieu_doc, pos))
 	return zone_event, lieu_peuple
+
+
+def _bruit_portee(character: dict, lieu_doc: dict | None, pos: dict | None = None) -> dict:
+	"""Arguments de portée du bruit (`bruit.s_applique`) à la case du personnage. Les zones
+	ne sont lues que sur une carte de ville (hors des remparts : case à rencontres)."""
+	est_ville = lieu_est_ville_image(lieu_doc)
+	return {"en_mer": traversee_util.en_mer(character), "est_ville": est_ville,
+			"rencontres_ici": est_ville and zones_util.rencontres_a(
+				lieu_doc, pos or character.get("position"), get_doc)}
 
 
 def _bruit_payload(character: dict, lieu_doc: dict | None) -> dict | None:
 	"""Bloc `bruit` de l'indicateur de /play (None hors de sa portée : ville, mer)."""
-	return bruit_util.bloc_ici(character, lieu_doc, get_doc, en_mer=traversee_util.en_mer(character),
-							   est_ville=lieu_est_ville_image(lieu_doc))
+	return bruit_util.bloc_ici(character, lieu_doc, get_doc, **_bruit_portee(character, lieu_doc))
 
 
-def _facteur_combat_bruit(character: dict, lieu_doc: dict) -> float:
+def _facteur_combat_bruit(character: dict, lieu_doc: dict, pos: dict | None = None) -> float:
 	"""Multiplicateur de fréquence des COMBATS de zone selon le bruit du groupe
 	(`utils/bruit.py`) ; 1 hors de sa portée (ville, mer) ou mécanique inactive."""
-	if not bruit_util.s_applique(lieu_doc, en_mer=traversee_util.en_mer(character),
-								 est_ville=lieu_est_ville_image(lieu_doc)):
+	if not bruit_util.s_applique(lieu_doc, **_bruit_portee(character, lieu_doc, pos)):
 		return 1.0
 	return bruit_util.facteur_combat(bruit_util.du_groupe(character, get_doc)["points"])
 

@@ -70,6 +70,15 @@ def test_portee_nature_seulement():
 	assert not bruit.s_applique(None)
 
 
+def test_carte_de_ville_hors_des_remparts():
+	"""Carte de ville : le bruit agit aux seules cases dont une zone active a des rencontres
+	(Auteur, 11/12) — jamais en mer, jamais mécanique coupée."""
+	lieu = {"_id": "lieu:reykjavik"}
+	assert bruit.s_applique(lieu, est_ville=True, rencontres_ici=True)
+	assert not bruit.s_applique(lieu, est_ville=True, rencontres_ici=False)
+	assert not bruit.s_applique(lieu, est_ville=True, rencontres_ici=True, en_mer=True)
+
+
 # ── Effectif dans la fourchette ───────────────────────────────────────────────
 
 class _R:

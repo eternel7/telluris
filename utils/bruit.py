@@ -17,7 +17,7 @@
 # CHARGE du groupe (poids porté par tous les porteurs / leur charge max cumulée) × un poids.
 # Réglages : variables de monde `RENCONTRE_BRUIT_*` (lues par attribut de module, à chaud).
 # `RENCONTRE_BRUIT_REFERENCE` à 0 ⇒ `actif()` faux ⇒ comportement d'avant partout.
-# Portée : zones de nature (ni ville, ni mer ; les donjons à étages ont leurs salles) — `s_applique`.
+# Portée : zones de nature (ni ville — sauf case à rencontres d'une carte de ville —, ni mer ; les donjons à étages ont leurs salles) — `s_applique`.
 
 from models import character_stats
 
@@ -146,10 +146,13 @@ def milieu(fourch: tuple) -> float:
 	return (mn + mx) / 2
 
 
-def s_applique(lieu: dict | None, en_mer: bool = False, est_ville: bool = False) -> bool:
+def s_applique(lieu: dict | None, en_mer: bool = False, est_ville: bool = False,
+			   rencontres_ici: bool = False) -> bool:
 	"""Le bruit agit-il ici ? Zones de nature seulement (Auteur, 17/11) : ni en ville, ni en
-	mer. Les donjons à étages n'y passent pas (leurs salles fixent l'effectif)."""
-	return actif() and bool(lieu) and not en_mer and not est_ville
+	mer. Les donjons à étages n'y passent pas (leurs salles fixent l'effectif). Sur une carte
+	de ville, une case dont une zone active a des rencontres (`zones.rencontres_a` : hors des
+	remparts) compte comme nature (Auteur, 11/12)."""
+	return actif() and bool(lieu) and not en_mer and (not est_ville or rencontres_ici)
 
 
 def mesurer(character: dict, compagnons: list, montures: list, proteges: list,
@@ -186,9 +189,9 @@ def du_groupe(character: dict, get_doc_fn) -> dict:
 
 
 def bloc_ici(character: dict, lieu: dict | None, get_doc_fn, en_mer: bool = False,
-			 est_ville: bool = False) -> dict | None:
+			 est_ville: bool = False, rencontres_ici: bool = False) -> dict | None:
 	"""Bloc `bruit` de /play et des pas : `du_groupe` là où le bruit agit, None ailleurs
 	(l'indicateur se masque)."""
-	if not s_applique(lieu, en_mer=en_mer, est_ville=est_ville):
+	if not s_applique(lieu, en_mer=en_mer, est_ville=est_ville, rencontres_ici=rencontres_ici):
 		return None
 	return du_groupe(character, get_doc_fn)
