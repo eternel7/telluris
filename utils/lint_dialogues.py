@@ -171,6 +171,8 @@ FLAGS_CONNUS = {
 	# disparu) ne doit jamais présenter des aventuriers en péril.
 	"secours_offert", "secours_en_cours",
 	"acces_ouvrable", "acces_refuse", "acces_ouvert", "acces_accompli",
+	# Salle gardée DÉJÀ remportée : le gardien s'en souvient (départ `departs` de son retour).
+	"acces_vaincu",
 	# Complémentaires : l'un ou l'autre, jamais les deux (cf. `_contexte`).
 	"acces_libere", "acces_menace",
 	# Sous-cas de `acces_menace` : salle à `reinfestation` reprise par une nouvelle commission.
@@ -333,6 +335,7 @@ def _entrees(doc: dict, noeuds: dict) -> set:
 	entrees = {depart} if depart else set()
 	if dialogue.get("noeud_attente"):
 		entrees.add(dialogue["noeud_attente"])
+	entrees |= {d.get("noeud") for d in dialogue.get("departs") or [] if isinstance(d, dict)}
 	for _, conf in services_deplies(doc):
 		entrees |= {nid for nid in (conf.get("noeuds") or {}).values() if nid}
 	return {e for e in entrees if e in noeuds}
@@ -416,6 +419,29 @@ def analyser_doc(doc: dict) -> list:
 	if attente and attente not in noeuds:
 		erreur(f"`noeud_attente` désigne `{attente}`, qui n'existe pas : le dialogue rouvrira "
 			   f"sur son nœud de départ malgré le délai.")
+	# Départs conditionnels (`dialogue.departs`, `pnj.noeud_depart_effectif`) : un départ sans
+	# condition, vers un nœud mort, ou sur un flag inconnu est SAUTÉ en silence par le moteur.
+	departs = dialogue.get("departs")
+	if departs is not None and not isinstance(departs, list):
+		erreur("`dialogue.departs` doit être une liste de `{condition, noeud}`.")
+		departs = []
+	for i, d in enumerate(departs or []):
+		if not isinstance(d, dict):
+			erreur(f"`dialogue.departs[{i}]` n'est pas un objet `{{condition, noeud}}`.")
+			continue
+		if d.get("noeud") not in noeuds:
+			erreur(f"`dialogue.departs[{i}]` désigne `{d.get('noeud')}`, qui n'existe pas : "
+				   f"ce départ ne sera jamais pris.")
+		cond = d.get("condition")
+		if not isinstance(cond, dict) or not cond:
+			erreur(f"`dialogue.departs[{i}]` n'a pas de condition : ce départ ne sera jamais pris "
+				   f"(c'est `noeud_depart` qui sert le cas général).")
+			continue
+		for cle in cond:
+			if cle not in CONDITIONS_STRUCTUREES and cle not in FLAGS_CONNUS:
+				erreur(f"`dialogue.departs[{i}]` : condition `{cle}` inconnue du moteur — un flag "
+					   f"absent vaut False, ce départ ne sera jamais pris.")
+
 	avec_delai = []
 	for nid, noeud in noeuds.items():
 		brut = (noeud or {}).get("delai_min")

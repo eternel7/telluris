@@ -960,3 +960,47 @@ def test_noeud_client_marque_les_choix_qui_ferment():
     ]}}}}
     rendu = pnj.noeud_client(doc, "accueil", {"placeholders": {}})
     assert {c["id"]: c["ferme"] for c in rendu["choix"]} == {"route": True, "suite": False, "ok": False}
+
+
+# ---------------------------------------------------------------------------
+# Départs conditionnels (`dialogue.departs`) — le gardien qui se souvient (Auteur, 11/12/2026)
+# ---------------------------------------------------------------------------
+
+def _doc_departs(departs):
+    doc = _doc_delai(attente="repos")
+    doc["dialogue"]["noeuds"]["retour"] = {"texte": "Encore vous.", "choix": [{"id": "ok", "next": "fin"}]}
+    doc["dialogue"]["departs"] = departs
+    return doc
+
+
+def test_departs_premier_dont_la_condition_tient():
+    doc = _doc_departs([{"condition": {"acces_vaincu": True}, "noeud": "retour"}])
+    assert pnj.noeud_depart_effectif(doc, 0, {"flags": {"acces_vaincu": True}}) == "retour"
+    assert pnj.noeud_depart_effectif(doc, 0, {"flags": {"acces_vaincu": False}}) == "accueil"
+
+
+def test_departs_ignores_sans_contexte_et_cedant_au_delai():
+    doc = _doc_departs([{"condition": {"acces_vaincu": True}, "noeud": "retour"}])
+    assert pnj.noeud_depart_effectif(doc, 0) == "accueil"
+    assert pnj.noeud_depart_effectif(doc, 1800, {"flags": {"acces_vaincu": True}}) == "repos"
+
+
+def test_departs_sans_condition_ou_vers_un_noeud_mort_sont_sautes():
+    ctx = {"flags": {"acces_vaincu": True}}
+    assert pnj.noeud_depart_effectif(_doc_departs([{"noeud": "retour"}]), 0, ctx) == "accueil"
+    assert pnj.noeud_depart_effectif(
+        _doc_departs([{"condition": {"acces_vaincu": True}, "noeud": "disparu"}]), 0, ctx) == "accueil"
+
+
+def test_lint_departs_valides_sont_atteignables():
+    doc = _doc_departs([{"condition": {"acces_vaincu": True}, "noeud": "retour"}])
+    assert lint_dialogues.analyser_doc(doc) == []
+
+
+def test_lint_departs_fautifs():
+    msgs = _messages(_doc_departs([{"noeud": "retour"}, {"condition": {"acces_vaincus": True}, "noeud": "retour"},
+                                   {"condition": {"acces_vaincu": True}, "noeud": "disparu"}]), "erreur")
+    assert any("departs[0]" in m and "condition" in m for m in msgs)
+    assert any("departs[1]" in m and "acces_vaincus" in m for m in msgs)
+    assert any("departs[2]" in m and "disparu" in m for m in msgs)
+

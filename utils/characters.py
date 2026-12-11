@@ -221,6 +221,48 @@ def noter_victoire(character: dict, lieu_id: str) -> bool:
 	return True
 
 
+# Gardien qui reprend son poste (Auteur, 11/12/2026 — l'Hekla et le Paradis) : vaincu, il quitte
+# son poste ; il le reprend à la VISITE SUIVANTE de ce personnage dans le lieu où il se tient.
+# `character["gardes_levees"] = {salle_id: {"lieu": lieu_id, "passage": n}}` : le compte de
+# passages (`pnj.compter_passage`) de ce lieu au moment de la victoire. Écrit à CHAQUE victoire
+# (une revanche le fait repartir jusqu'à la visite suivante). Champ absent ⇒ rien (aucune
+# migration) : une victoire d'avant ce champ compte comme ancienne, le gardien est à son poste.
+
+def noter_garde_levee(character: dict, salle_id: str, lieu_id: str) -> bool:
+	"""Note qu'on a vaincu le gardien de `salle_id` pendant le passage COURANT dans `lieu_id`
+	(mute sans sauver — l'appelant persiste). False si un argument manque."""
+	if character is None or not salle_id or not lieu_id:
+		return False
+	passages = character.get("passages")
+	n = passages.get(lieu_id) if isinstance(passages, dict) else 0
+	n = n if isinstance(n, int) and not isinstance(n, bool) else 0
+	gardes = character.get("gardes_levees")
+	if not isinstance(gardes, dict):
+		gardes = {}
+	gardes[salle_id] = {"lieu": lieu_id, "passage": n}
+	character["gardes_levees"] = gardes
+	return True
+
+
+def gardien_a_son_poste(character: dict, salle_id: str) -> bool:
+	"""Le gardien de cette salle gardée tient-il son poste pour ce personnage ? Oui s'il n'a
+	jamais été vaincu, ou si le personnage est ressorti puis revenu dans son lieu depuis sa
+	dernière défaite. Une entrée illisible ou absente ⇒ à son poste (fail-open voulu : le pire
+	est un défi facultatif de plus, jamais un passage fermé — celui-ci se lit sur
+	`victoire_acquise`, que rien ici ne touche)."""
+	if not salle_id or not victoire_acquise(character, salle_id):
+		return True
+	entree = ((character or {}).get("gardes_levees") or {}).get(salle_id)
+	if not isinstance(entree, dict):
+		return True
+	lieu_id, n = entree.get("lieu"), entree.get("passage")
+	if not lieu_id or not isinstance(n, int) or isinstance(n, bool):
+		return True
+	courant = ((character or {}).get("passages") or {}).get(lieu_id)
+	courant = courant if isinstance(courant, int) and not isinstance(courant, bool) else 0
+	return courant > n
+
+
 def resolve_item_ref(ref):
 	"""Référence → doc item complet, avec `poids` écrasé par le poids effectif de
 	l'instance (nombre) et `_id`/`item` conservés. None si l'item n'existe plus.

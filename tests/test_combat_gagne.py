@@ -278,3 +278,80 @@ def test_ni_la_defaite_ni_la_fuite_ne_marquent(db, status):
 	db[perso["_id"]] = perso
 	combat_util.finalize_combat(_combat(perso["_id"], status=status, salle=SALLE))
 	assert victoire_acquise(perso, SALLE) is False
+
+
+# ── Le gardien qui reprend son poste (Auteur, 11/12/2026 — Hekla et Paradis) ────────────────
+# Vaincu, il quitte son poste ; il le reprend à la VISITE SUIVANTE du personnage dans le lieu où
+# il se tient (compte de `passages`, celui de `pnj.compter_passage`). Le passage qu'il gardait
+# reste ouvert : il se lit sur `combat_gagne`, que rien de ceci ne touche.
+
+from utils.characters import gardien_a_son_poste, noter_garde_levee
+
+ESPACE = "lieu:clairiere"
+
+
+def _vaincu(passage_victoire, passage_courant):
+	c = _perso([SALLE])
+	c["passages"] = {ESPACE: passage_victoire}
+	noter_garde_levee(c, SALLE, ESPACE)
+	c["passages"][ESPACE] = passage_courant
+	return c
+
+
+def test_jamais_vaincu_le_gardien_est_a_son_poste():
+	assert gardien_a_son_poste(_perso(), SALLE) is True
+
+
+def test_vaincu_il_part_puis_revient_a_la_visite_suivante():
+	assert gardien_a_son_poste(_vaincu(2, 2), SALLE) is False
+	assert gardien_a_son_poste(_vaincu(2, 3), SALLE) is True
+
+
+def test_une_revanche_le_fait_repartir_jusqu_a_la_visite_suivante():
+	c = _vaincu(2, 3)
+	noter_garde_levee(c, SALLE, ESPACE)
+	assert c["gardes_levees"][SALLE] == {"lieu": ESPACE, "passage": 3}
+	assert gardien_a_son_poste(c, SALLE) is False
+
+
+def test_une_victoire_d_avant_le_champ_compte_comme_ancienne():
+	"""Aucune migration : une victoire sans `gardes_levees` est ancienne, le gardien est revenu."""
+	assert gardien_a_son_poste(_perso([SALLE]), SALLE) is True
+
+
+def test_noter_garde_levee_refuse_un_argument_manquant():
+	assert noter_garde_levee(_perso(), "", ESPACE) is False
+	assert noter_garde_levee(_perso(), SALLE, None) is False
+	assert noter_garde_levee(None, SALLE, ESPACE) is False
+
+
+def test_condition_gardien_a_son_poste_dans_les_deux_sens_et_fail_closed():
+	assert acces.clauses_remplies(_vaincu(1, 2), [{"gardien_a_son_poste": {"lieu": SALLE}}], None) is True
+	assert acces.clauses_remplies(_vaincu(1, 1), [{"gardien_a_son_poste": {"lieu": SALLE}}], None) is False
+	assert acces.clauses_remplies(_vaincu(1, 1), [{"gardien_a_son_poste": {"lieu": SALLE, "attendu": False}}],
+								  None) is True
+	assert acces.clauses_remplies(_perso(), [{"gardien_a_son_poste": {}}], None) is False
+	assert acces.clauses_remplies(_perso(), [{"gardien_a_son_poste": {"lieu": SALLE, "attendu": "non"}}],
+								  None) is False
+
+
+def test_gardien_a_son_poste_est_declare_au_vocabulaire():
+	assert "gardien_a_son_poste" in acces.CONDITIONS_CONNUES
+	assert acces.SOUS_FILTRES_CONNUS["gardien_a_son_poste"] == {"lieu", "attendu"}
+
+
+def test_la_victoire_note_le_passage_du_lieu_ou_se_tient_le_gardien(db):
+	perso = _joueur()
+	perso["lieu"], perso["passages"] = ESPACE, {ESPACE: 4}
+	db[perso["_id"]] = perso
+	assert combat_util.finalize_combat(_combat(perso["_id"], salle=SALLE)) is True
+	assert perso["gardes_levees"] == {SALLE: {"lieu": ESPACE, "passage": 4}}
+	assert gardien_a_son_poste(perso, SALLE) is False
+
+
+def test_un_combat_de_zone_ne_leve_aucune_garde(db):
+	perso = _joueur()
+	db[perso["_id"]] = perso
+	combat_util.finalize_combat(_combat(perso["_id"]))
+	assert "gardes_levees" not in perso
+

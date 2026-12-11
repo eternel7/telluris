@@ -13,7 +13,7 @@
 # (`sur_sa_case`, appliqué à la LECTURE par `entrees_pnj_actives`). Sans `cases` : tout le lieu.
 #
 # Le doc PNJ (`type:"pnj"`) porte :
-# - `dialogue` : {"noeud_depart": id, "noeud_attente"?: id,
+# - `dialogue` : {"noeud_depart": id, "noeud_attente"?: id, "departs"?: [{condition, noeud}],
 #                 "noeuds": {id: {texte, texte_gratuit?, delai_min?, choix:[...]}}}
 #   Chaque choix = {id, label, next?, action:{"service":"soin"}?, condition?}. Les choix
 #   sont FILTRÉS côté serveur par condition (le client n'adresse que des choix visibles,
@@ -871,9 +871,16 @@ def _noeud(pnj_doc: dict, noeud_id: str) -> dict:
 	return (((pnj_doc or {}).get("dialogue") or {}).get("noeuds") or {}).get(noeud_id) or {}
 
 
-def noeud_depart_effectif(pnj_doc: dict, restant: int) -> str:
-	"""Nœud par lequel ouvrir le dialogue : `noeud_attente` tant que le délai court,
-	`noeud_depart` sinon.
+def noeud_depart_effectif(pnj_doc: dict, restant: int, contexte: dict | None = None) -> str:
+	"""Nœud par lequel ouvrir le dialogue : `noeud_attente` tant que le délai court, sinon le
+	premier des `departs` dont la condition tient, sinon `noeud_depart`.
+
+	`dialogue.departs = [{"condition": {...}, "noeud": id}, …]` : départs CONDITIONNELS, lus
+	dans l'ordre, sous le MÊME `condition_ok` que les choix (flags et conditions structurées du
+	`contexte`). Né pour le gardien qui reprend son poste (Auteur, 11/12/2026) : vaincu, il
+	ouvre sur son nœud de retour (`{"acces_vaincu": true}`). Sans `contexte`, ignorés (aucun
+	flag ne peut tenir) ; un départ sans condition ou vers un nœud inexistant est sauté — c'est
+	le linter qui le signale.
 
 	⚠️ Repli fail-OPEN assumé quand `noeud_attente` désigne un nœud INEXISTANT : `noeud_client`
 	renverrait None, donc un PNJ muet dont le panneau se referme aussitôt — injouable, et
@@ -882,8 +889,15 @@ def noeud_depart_effectif(pnj_doc: dict, restant: int) -> str:
 	dialogue = (pnj_doc or {}).get("dialogue") or {}
 	depart = dialogue.get("noeud_depart", "accueil")
 	attente = dialogue.get("noeud_attente")
-	if restant > 0 and attente and attente in (dialogue.get("noeuds") or {}):
+	noeuds = dialogue.get("noeuds") or {}
+	if restant > 0 and attente and attente in noeuds:
 		return attente
+	if contexte is not None:
+		for d in dialogue.get("departs") or []:
+			if (isinstance(d, dict) and d.get("noeud") in noeuds
+					and isinstance(d.get("condition"), dict) and d["condition"]
+					and condition_ok(d["condition"], contexte)):
+				return d["noeud"]
 	return depart
 
 

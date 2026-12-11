@@ -232,15 +232,53 @@ def test_chaque_passage_s_ouvre_pour_toujours_apres_son_gardien(lieu_id, cle):
 	assert _ok(_perso(victoires=[_salle(cle)]), cond)
 
 
+def _vaincu(salle_id, espace_id, passage_victoire, passage_courant):
+	"""Personnage qui a vaincu le gardien au `passage_victoire`-ième passage dans son espace, et en est à son
+	`passage_courant`-ième (Auteur, 11/12/2026 : il reprend son poste à la visite suivante)."""
+	perso = _perso(victoires=[salle_id])
+	perso["gardes_levees"] = {salle_id: {"lieu": espace_id, "passage": passage_victoire}}
+	perso["passages"] = {espace_id: passage_courant}
+	return perso
+
+
 @pytest.mark.parametrize("cle", list(G.GARDIENS))
-def test_un_gardien_vaincu_ne_revient_pas(cle):
-	salle = DOCS[_salle(cle)]
+def test_un_gardien_vaincu_reprend_son_poste_a_la_visite_suivante(cle):
+	sid, eid, pid, *_ = G.GARDIENS[cle]
+	salle = DOCS[sid]
 	assert salle["categorie"] == "battle_map"
-	assert not _ok(_perso(victoires=[salle["_id"]]), salle["acces"]["conditions"])
-	entree = next(e for e in DOCS[G.GARDIENS[cle][1]]["pnj"] if e["character"] == G.GARDIENS[cle][2])
-	if cle != "charon":  # Charon reste, et rame
-		assert not _ok(_perso(victoires=[salle["_id"]]), entree["conditions"])
+	entree = next(e for e in DOCS[eid]["pnj"] if e["character"] == pid)
 	assert entree["cases"]
+	vient_de_perdre, revenu = _vaincu(sid, eid, 3, 3), _vaincu(sid, eid, 3, 4)
+	# La revanche ne s'ouvre qu'à la visite suivante…
+	assert not _ok(vient_de_perdre, salle["acces"]["conditions"])
+	assert _ok(revenu, salle["acces"]["conditions"])
+	if cle != "charon":  # Charon reste, et rame
+		assert not _ok(vient_de_perdre, entree["conditions"])
+		assert _ok(revenu, entree["conditions"])
+	# … et le passage qu'il gardait reste ouvert, qu'il soit là ou non.
+	for lieu_id, c in CHAINE:
+		if c == cle:
+			assert _ok(vient_de_perdre, DOCS[lieu_id]["acces"]["conditions"])
+			assert _ok(revenu, DOCS[lieu_id]["acces"]["conditions"])
+
+
+@pytest.mark.parametrize("cle", list(G.GARDIENS))
+def test_le_gardien_revenu_se_souvient_et_propose_le_defi(cle):
+	doc = DOCS[G.GARDIENS[cle][2]]
+	assert pnj.noeud_depart_effectif(doc, 0, {"flags": {"acces_vaincu": True}}) == "retour"
+	assert pnj.noeud_depart_effectif(doc, 0, {"flags": {"acces_vaincu": False}}) == "accueil"
+	assert G.SOUVENIRS[cle] in doc["dialogue"]["noeuds"]["retour"]["texte"]
+	assert _visibles(doc["_id"], "retour", flags={"acces_ouvrable": True}) == {"defier", "passer"}
+	assert _visibles(doc["_id"], "retour", flags={"acces_ouvrable": False}) == {"passer"}
+	defi = next(c for c in doc["dialogue"]["noeuds"]["retour"]["choix"] if c["id"] == "defier")
+	assert defi["action"] == {"service": "acces", "op": "passer"}
+
+
+def test_un_gardien_de_la_base_reprend_la_presence_neuve():
+	sid, eid, pid, *_ = G.GARDIENS["minos"]
+	docs = [{"_id": eid, "type": "lieu", "pnj": [{"character": pid, "cases": [[1, 1]],
+												 "conditions": [G.gagne("minos", attendu=False)]}]}]
+	assert G.reposter_gardiens(docs)[0]["pnj"][0]["conditions"] == [G.poste("minos")]
 
 
 @pytest.mark.parametrize("cle", list(G.GARDIENS))
