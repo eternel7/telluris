@@ -1491,8 +1491,11 @@ def _vue_acteurs(cells: list, a: dict, b: dict) -> bool:
 	"""Ligne de vue entre deux ACTEURS : vraie si AU MOINS UNE paire (case de a, case de b)
 	se voit. Deux 1x1 ⇒ exactement `_line_of_sight` d'une case à l'autre ; un grand jeton
 	dépasse d'un mur tant qu'une de ses cases reste à découvert."""
-	cases_a = jetons.cases_emprise(a)
-	cases_b = jetons.cases_emprise(b)
+	# Une case d'emprise HORS carte ne voit ni n'est vue (bord de carte, utils/jetons.py).
+	def en_grille(c):
+		return 0 <= c[1] < len(cells) and 0 <= c[0] < len(cells[c[1]])
+	cases_a = [c for c in jetons.cases_emprise(a) if en_grille(c)] if cells else jetons.cases_emprise(a)
+	cases_b = [c for c in jetons.cases_emprise(b) if en_grille(c)] if cells else jetons.cases_emprise(b)
 	return any(_line_of_sight(cells, x0, y0, x1, y1)
 			   for (x0, y0) in cases_a for (x1, y1) in cases_b)
 
@@ -2163,15 +2166,19 @@ def _atterrir(combat_doc: dict, acteur: dict) -> None:
 	cells, dims = grid.get("cells"), grid.get("dims") or {}
 	if not cells or not acteur.get("pos") or not _debout(acteur) or _can_fly(acteur):
 		return
-	if all(_walkable(cells, cx, cy) for cx, cy in jetons.cases_emprise(acteur)):
+	# Un MUR sous l'emprise n'est pas un vide : c'est une bête tassée (`_obstacle_jeton`).
+	if all(_walkable(cells, cx, cy) or _mur(cells, cx, cy) or not (0 <= cy < len(cells) and 0 <= cx < len(cells[cy]))
+		   for cx, cy in jetons.cases_emprise(acteur)):
 		return
 	occupees = _occupied_set(combat_doc, exclude=acteur)
 	largeur, hauteur = int(dims.get("x", 0) or 0), int(dims.get("y", 0) or 0)
 	_x0, _y0, w, h = jetons.emprise(acteur)
 
 	def _tient(cx: int, cy: int) -> bool:
-		return all(0 <= px < largeur and 0 <= py < hauteur and _walkable(cells, px, py)
-				   and (px, py) not in occupees for px, py in jetons.cases_rect(cx, cy, w, h))
+		# Cases HORS carte ignorées, centre dans la carte (bord de carte, utils/jetons.py).
+		cases = jetons.cases_en_carte((cx, cy, w, h), lambda px, py: 0 <= px < largeur and 0 <= py < hauteur)
+		return cases is not None and all(_walkable(cells, px, py) and (px, py) not in occupees
+										 for px, py in cases)
 
 	vers = vol_util.case_la_plus_proche(acteur["pos"]["x"], acteur["pos"]["y"],
 										largeur, hauteur, _tient)
@@ -2182,7 +2189,9 @@ def _atterrir(combat_doc: dict, acteur: dict) -> None:
 	# Terrain de la chute : le PIRE sous l'emprise (le plus de faces) parmi les cases qu'elle
 	# ne peut pas fouler — une grande créature à cheval sur une falaise s'y fracasse.
 	terrain = max((cells[cy][cx] if 0 <= cy < len(cells) and 0 <= cx < len(cells[cy]) else None
-				   for cx, cy in jetons.cases_emprise(acteur) if not _walkable(cells, cx, cy)),
+				   for cx, cy in jetons.cases_emprise(acteur)
+				   if not _walkable(cells, cx, cy) and not _mur(cells, cx, cy)
+				   and 0 <= cy < len(cells) and 0 <= cx < len(cells[cy])),
 				  key=vol_util.faces_de_chute)
 	notation = vol_util.notation_chute(
 		terrain, vol_util.distance_cases((acteur["pos"]["x"], acteur["pos"]["y"]), vers))
@@ -2584,7 +2593,7 @@ def _faire_accourir(combat_doc: dict, renforts: list, origine: dict, grid: dict)
 			break
 		if jetons.est_grand(m):
 			random.shuffle(pool)
-			if not _poser_emprise(m, pool, region, occupees, origine):
+			if not _poser_emprise(m, pool, region, occupees, origine, dims=grid["dims"]):
 				m.pop("jeton", None)
 				m["pos"] = {"x": pool[0][0], "y": pool[0][1]}
 		else:
@@ -3305,7 +3314,7 @@ def _place_actors(combat_doc: dict, grid: dict, point_apparition: dict | None = 
 				# Grande monture : l'ancre la plus proche de sa cible où toute l'emprise tient.
 				ancres = sorted(free, key=lambda c: (max(abs(c[0] - cible[0]),
 														 abs(c[1] - cible[1])), c[1], c[0]))
-				if _poser_emprise(j, ancres, region, occupied, main):
+				if _poser_emprise(j, ancres, region, occupied, main, dims=grid["dims"]):
 					continue
 				j.pop("jeton", None)   # nulle part où la loger : posée en 1x1 pour ce combat
 			pool = [c for c in free if _is_type1(cells, c[0], c[1])] or free
@@ -3361,7 +3370,7 @@ def _placer_monstres(monstres: list, cells: list, dims: dict, region: set, occup
 			# Grand jeton : ancres de la région dans un ordre aléatoire, tourné vers le groupe.
 			ancres = sorted(pool)
 			random.shuffle(ancres)
-			if _poser_emprise(m, ancres, region, occupied, main):
+			if _poser_emprise(m, ancres, region, occupied, main, dims=dims):
 				continue
 			m.pop("jeton", None)   # carte trop petite : posé en 1x1 (fail-soft)
 		if pool:
@@ -3386,11 +3395,16 @@ def _caps_face_a(sonde: dict, repere: dict) -> list:
 
 
 def _poser_emprise(acteur: dict, ancres, region: set, occupied: set, repere: dict,
-				   accepte=None) -> bool:
+				   accepte=None, dims: dict | None = None) -> bool:
 	"""Pose `acteur` (grand jeton) sur la première ancre de `ancres` où TOUTE son emprise tient
 	dans `region` sans chevaucher `occupied`, en essayant les deux caps de `_caps_face_a`.
 	`accepte(sonde)` (optionnel) : condition de plus sur la pose (cf. `_cases_invocation`).
-	Mute `pos`, `cap` et `occupied` ; rend False si rien ne tient (l'appelant décide du repli)."""
+	Mute `pos`, `cap` et `occupied` ; rend False si rien ne tient (l'appelant décide du repli).
+
+	`dims` (bord de carte, utils/jetons.py) : faute de pose entière, une SECONDE passe laisse
+	déborder l'emprise hors de la carte — cases hors carte ignorées, cases centrales dedans —,
+	l'ancre devenant une case quelconque de l'emprise. La première passe, inchangée, garde la
+	priorité : là où la bête tenait, elle est posée comme avant."""
 	for (x, y) in ancres:
 		sonde = {"pos": {"x": x, "y": y}, "jeton": acteur.get("jeton")}
 		for cap in _caps_face_a(sonde, repere):
@@ -3402,6 +3416,29 @@ def _poser_emprise(acteur: dict, ancres, region: set, occupied: set, repere: dic
 				acteur["cap"] = cap
 				occupied.update(cases)
 				return True
+	if not dims:
+		return False
+	dans_carte = _dans_carte({"dims": dims})
+	for (ax, ay) in ancres:
+		sonde = {"pos": {"x": ax, "y": ay}, "jeton": acteur.get("jeton")}
+		for cap in _caps_face_a(sonde, repere):
+			largeur, profondeur = jetons.dims_jeton(sonde)
+			w, h = jetons.dims_orientees(largeur, profondeur, cap)
+			for dy in range(h):
+				for dx in range(w):
+					rect = (ax - dx, ay - dy, w, h)
+					cases = jetons.cases_en_carte(rect, dans_carte)
+					if (cases is None or len(cases) == w * h
+							or not all(c in region and c not in occupied for c in cases)):
+						continue
+					essai = {"pos": {"x": rect[0], "y": rect[1]}, "jeton": acteur.get("jeton"),
+							 "cap": cap}
+					if accepte is not None and not accepte(essai):
+						continue
+					acteur["pos"] = dict(essai["pos"])
+					acteur["cap"] = cap
+					occupied.update(cases)
+					return True
 	return False
 
 
@@ -4983,7 +5020,8 @@ def _emprise_se_degage(sonde: dict, grid: dict, ailes: bool = False) -> bool:
 	while file and len(vus) < jetons.EXPANSIONS_MAX:
 		vue = jetons.vue_etat(sonde, file.pop(0))
 		for dx, dy in MOVE_OFFSETS:
-			pas = jetons.pas_jeton(vue, dx, dy, set(), praticable, nav_ok)
+			pas = jetons.pas_jeton(vue, dx, dy, set(), praticable, nav_ok,
+								   dans_carte=_dans_carte(grid))
 			if pas is None:
 				continue
 			etat = (pas[0]["x"], pas[0]["y"], pas[1])
@@ -5027,8 +5065,9 @@ def _cases_invocation(combat_doc: dict, grid: dict, origine: dict, nombre: int,
 		sonde = {"jeton": jeton}
 		if jetons.est_grand(sonde) and (
 				_poser_emprise(sonde, libres, region, occupees, origine,
-							   accepte=lambda s: _emprise_se_degage(s, grid, ailes))
-				or _poser_emprise(sonde, libres, region, occupees, origine)):
+							   accepte=lambda s: _emprise_se_degage(s, grid, ailes),
+							   dims=grid["dims"])
+				or _poser_emprise(sonde, libres, region, occupees, origine, dims=grid["dims"])):
 			places.append({"pos": sonde["pos"], "cap": sonde["cap"], "reduit": False})
 			continue
 		case = next((c for c in libres if c not in occupees), None)
@@ -6063,9 +6102,11 @@ def _verifier_saut(combat_doc: dict, sauteur: dict, effets: dict, dx, dy,
 	occupees = _occupied_set(combat_doc, exclude=sauteur)
 	largeur, profondeur = jetons.dims_jeton(sauteur)
 	w, h = jetons.dims_orientees(largeur, profondeur, jetons.cap_de(sauteur))
-	for cx, cy in jetons.cases_rect(nx, ny, w, h):
-		if cx < 0 or cx >= dims["x"] or cy < 0 or cy >= dims["y"]:
-			return {"error": "Hors de la zone."}
+	# Cases HORS carte ignorées, centre dans la carte (bord de carte, utils/jetons.py).
+	cases = jetons.cases_en_carte((nx, ny, w, h), _dans_carte(grid))
+	if cases is None:
+		return {"error": "Hors de la zone."}
+	for cx, cy in cases:
 		if not _walkable(cells, cx, cy, _can_fly(sauteur)):
 			return {"error": "Terrain infranchissable à l'arrivée."}
 		if (cx, cy) in occupees:
@@ -6946,6 +6987,27 @@ def _predicats_jeton(grid: dict, acteur: dict) -> tuple:
 			(lambda x, y, dx, dy: _pas_nav_ok(nav, cells, x, y, dx, dy, ailes)))
 
 
+def _obstacle_jeton(grid: dict):
+	"""Cases qu'une emprise TASSÉE peut chevaucher (utils/jetons.py, emprise compressible) :
+	un MUR dans la grille (`_mur`) — jamais le hors-grille, jamais une falaise."""
+	cells = grid["cells"]
+	return lambda x, y: _mur(cells, x, y)
+
+
+def _dans_carte(grid: dict):
+	"""Case dans les bornes de la carte. Une case d'emprise HORS carte est IGNORÉE (ni
+	bloquante, ni comptée), cases centrales exceptées (utils/jetons.py, bord de carte)."""
+	dims = grid["dims"]
+	return lambda x, y: 0 <= x < dims["x"] and 0 <= y < dims["y"]
+
+
+def _poser_etat_jeton(acteur: dict, etat: tuple) -> None:
+	"""Applique un état (x0, y0, cap, compression) de `utils/jetons.py` au snapshot."""
+	acteur["pos"] = {"x": etat[0], "y": etat[1]}
+	acteur["cap"] = etat[2]
+	acteur["compression"] = etat[3] if len(etat) > 3 else 0
+
+
 def _pas_budget_ok(acteur: dict) -> bool:
 	"""Reste-t-il assez d'AP pour UN pas de plus (coût proportionnel) ?"""
 	projected = (acteur["attaques"] + acteur.get("penalites", 0)
@@ -6972,8 +7034,9 @@ def _pivoter_vers(combat_doc: dict, acteur: dict, cible: dict, grid: dict) -> bo
 		if jetons.est_grand(acteur):
 			praticable, _ = _predicats_jeton(grid, acteur)
 			bloque = _occupied_set(combat_doc, exclude=acteur)
-			if not all(praticable(x, y) and (x, y) not in bloque
-					   for (x, y) in jetons.cases_emprise(sonde)):
+			cases = jetons.cases_en_carte(jetons.emprise(sonde), _dans_carte(grid))
+			if cases is None or not all(praticable(x, y) and (x, y) not in bloque
+										for (x, y) in cases):
 				return False
 	if _dans_le_dos(sonde, cible):
 		return False
@@ -7350,14 +7413,13 @@ def _grand_pas_vers(combat_doc: dict, acteur: dict, cible: dict, grid: dict, blo
 		but=lambda vue: (jetons.distance(vue, cible) <= portee
 						 and _peut_frapper(grid["cells"], vue, cible)),
 		heuristique=lambda vue: max(0, jetons.distance(vue, cible) - portee),
-		bloque=blocked, praticable=praticable, nav_ok=nav_ok,
+		bloque=blocked, praticable=praticable, nav_ok=nav_ok, obstacle=_obstacle_jeton(grid),
+		dans_carte=_dans_carte(grid),
 	)
 	if not chemin or len(chemin) < 2 or not _pas_budget_ok(acteur):
 		return False
-	x, y, cap = chemin[1]
 	avant = _instantane_pas(acteur)
-	acteur["pos"] = {"x": x, "y": y}
-	acteur["cap"] = cap
+	_poser_etat_jeton(acteur, chemin[1])
 	acteur["cells_moved"] += 1
 	_refresh_actions(acteur)
 	_opportunites_au_pas(combat_doc, acteur, avant, grid["cells"])
@@ -7429,14 +7491,13 @@ def _monster_step_away(combat_doc: dict, monstre: dict, cible: dict, grid: dict,
 			monstre,
 			but=lambda vue: jetons.distance(vue, cible) >= portee,
 			heuristique=lambda vue: max(0, portee - jetons.distance(vue, cible)),
-			bloque=blocked, praticable=praticable, nav_ok=nav_ok,
+			bloque=blocked, praticable=praticable, nav_ok=nav_ok, obstacle=_obstacle_jeton(grid),
+			dans_carte=_dans_carte(grid),
 		)
 		if not chemin or len(chemin) < 2 or not _pas_budget_ok(monstre):
 			return False
-		x, y, cap = chemin[1]
 		avant = _instantane_pas(monstre)
-		monstre["pos"] = {"x": x, "y": y}
-		monstre["cap"] = cap
+		_poser_etat_jeton(monstre, chemin[1])
 		monstre["cells_moved"] += 1
 		_refresh_actions(monstre)
 		_opportunites_au_pas(combat_doc, monstre, avant, grid["cells"])
@@ -7713,13 +7774,15 @@ def _wander_step(combat_doc: dict, monstre: dict, grid: dict) -> bool:
 	if jetons.est_grand(monstre):
 		# Grand jeton : les pas qui tiennent (pivot compris), tirés au hasard.
 		praticable, nav_ok = _predicats_jeton(grid, monstre)
-		etats = [e for e in (jetons.pas_jeton(monstre, dx, dy, blocked, praticable, nav_ok)
+		obstacle = _obstacle_jeton(grid)
+		dans_carte = _dans_carte(grid)
+		etats = [e for e in (jetons.pas_jeton(monstre, dx, dy, blocked, praticable, nav_ok,
+											  obstacle, dans_carte)
 							 for dx, dy in MOVE_OFFSETS) if e]
 		if not etats or not _pas_budget_ok(monstre):
 			return False
-		pos, cap = random.choice(etats)
-		monstre["pos"] = pos
-		monstre["cap"] = cap
+		pos, cap, compression = random.choice(etats)
+		_poser_etat_jeton(monstre, (pos["x"], pos["y"], cap, compression))
 		monstre["cells_moved"] += 1
 		_refresh_actions(monstre)
 		_bruler_zones(combat_doc, monstre)
