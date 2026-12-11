@@ -151,7 +151,7 @@ PORTRAITS = {
 }
 
 IMG = {
-	HALLGRIM: "portail_de_temple_europe01.png",      # PROVISOIRE : aucune image de la Hallgrímskirkja
+	HALLGRIM: "portail_de_temple_europe01.webp",      # PROVISOIRE : aucune image de la Hallgrímskirkja
 	NIDAROS: "portail_de_temple_europe02.png",       # PROVISOIRE : aucune image de Nidaros
 	COMMANDERIE: "commanderie_de_reykjavik01.webp",
 	FORTERESSE: "forteresse_de_l_hekla01.webp",
