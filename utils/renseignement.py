@@ -525,12 +525,14 @@ def pistes_de(cible_id: str, sources: list, index: dict, donjons: list, boutique
 		especes = [cible_id]
 	elif cible_id.startswith("item:"):
 		items = [cible_id]
+	# Lue UNE fois, hors de la boucle : `get_doc` ne mémorise pas l'absence, et une matière sans
+	# espèce source relisait `espece:<nom>` en base à chaque lieu du monde (504 côté joueur).
+	source = espece_source(items[0], get_doc_fn) if items else None
 	for lid, lieu in index.items():
 		entrees = [e for i in items for e in _entrees(lieu, "ressources", "ressource", i)]
 		entrees += [e for eid in especes for e in _entrees(lieu, "rencontres", "espece", eid)]
 		if items and not entrees:
-			espece = espece_source(items[0], get_doc_fn)
-			entrees = _entrees(lieu, "rencontres", "espece", espece) if espece else []
+			entrees = _entrees(lieu, "rencontres", "espece", source) if source else []
 		for e in entrees:
 			zones = e.get("zones") or []
 			if zones and "zone" in sources:
@@ -540,7 +542,7 @@ def pistes_de(cible_id: str, sources: list, index: dict, donjons: list, boutique
 			elif not zones and "lieu" in sources:
 				pistes.append({"type": "lieu", "porteur": lid, "lieu": lid, "cible": cible_id})
 	if "donjon" in sources:
-		cherche = set(especes) | {e for e in (espece_source(i, get_doc_fn) for i in items) if e}
+		cherche = set(especes) | ({source} if source else set())
 		for d in donjons or []:
 			portail = d.get("portail")
 			for salle in d.get("battle_maps") or []:

@@ -321,6 +321,19 @@ def test_une_carcasse_sans_recolte_retombe_sur_l_espece():
 	assert [(p["porteur"], p["cible"]) for p in pistes] == [("lieu:cite", "item:rat")]
 
 
+def test_l_espece_source_se_lit_une_fois_quel_que_soit_le_nombre_de_lieux():
+	"""`get_doc` ne mémorise pas l'absence : relire `espece:<nom>` à chaque lieu du monde
+	faisait des milliers d'allers-retours CouchDB (504 sur 🔎 d'une recrue de guilde)."""
+	lus = []
+
+	def get_doc(did):
+		lus.append(did)
+		return None                                   # matière sans espèce source
+	index = {f"lieu:l{i}": {"_id": f"lieu:l{i}"} for i in range(50)}
+	assert rens.pistes_de("item:mousse", list(rens.SOURCES), index, DONJONS, [], get_doc) == []
+	assert len(lus) <= 2                              # le doc item, puis `espece:mousse`
+
+
 def test_portee_les_plus_proches_joignables():
 	pistes = rens.pistes_de("espece:loup", list(rens.SOURCES), INDEX, DONJONS, [])
 	pistes += [{"type": "lieu", "porteur": "lieu:loin", "lieu": "lieu:loin", "cible": "espece:loup"}]

@@ -444,11 +444,50 @@ PORTRAIT = {
 		("une ration de route nouée dans un linge", "tenue soignée de maître d'entrepôt", "caisses de rations pour les auberges-relais, charrettes en chargement"),
 		("une poignée de fruits séchés", "manches retroussées, panier au bras", "claies de fruits séchés, paniers de noix, bocaux de miel"),
 	]),
+	# Grands ateliers de Reykjavik (Auteur, 11/12) : on n'y tanne que les dragons TOMBÉS, rapportés par
+	# les chasseurs ; arsenal de chasseurs de monstres, jamais d'une armée ; variantes valables partout.
+	"grande_manufacture_du_cuir": ("dirige une grande manufacture du cuir", [
+		("un pan de cuir écailleux sombre aux reflets cuivrés", "tablier de cuir épais luisant d'huile, avant-bras puissants", "grandes peaux écailleuses tendues sur des cadres, fosses de tannage fumantes, commis qui grattent les peaux"),
+		("une botte de cuir épais finie, semelle cousue", "gilet de cuir, alêne et fil ciré à la ceinture", "établis de cordonniers, formes de bois alignées, bottes en rang"),
+		("une selle de cuir ouvragée", "manches retroussées, tablier de bourrelier", "selles, harnais et colliers pendus aux poutres, chevalets de bourrellerie"),
+		("une pièce de membrane d'aile tendue sur un cadre", "habit sobre de maître d'atelier, loupe pendue au cou", "membranes translucides tendues à sécher, baleines de tendon, lumière froide d'une haute fenêtre"),
+		("un pot d'huile de phoque et un chiffon", "tablier taché, foulard noué sur la tête", "peaux qu'on graisse sur de longues tables, tonneaux d'huile, vapeur dans l'air"),
+		("une ceinture à boucle de bronze", "habit de bon drap, registre sous le bras", "comptoir de maroquinerie, bourses, ceintures et étuis classés, balance"),
+		("un gant de cuir écailleux retourné", "gants de travail, bras marqués de vieilles griffures", "pattes griffues et écailles triées dans des caisses, outils à découper"),
+		("une peau de petit dragon roulée", "manteau doublé de fourrure, bottes de voyage", "chasseurs qui déchargent une dépouille sur un traîneau, commis qui pèsent"),
+		("un couteau à écharner", "tablier de cuir roussi, cheveux noués", "chevalets d'écharnage, rouleaux de cuir, seaux de tan"),
+		("un casque de cuir bouilli à crête d'écailles", "tunique de laine, tablier de mouleur", "moules de bois, cuirs durcis qui sèchent, chaudrons d'eau bouillante"),
+	]),
+	"grand_arsenal": ("dirige un grand arsenal de chasseurs", [
+		("une lance de chasse à large fer", "pourpoint de cuir, manteau de laine doublé de fourrure", "râteliers de lances et de haches à long manche, épieux, commis qui affûtent"),
+		("une hache à long manche fraîchement affûtée", "tablier de forgeron roussi, bras nus", "forge au fond, enclumes, gerbes d'étincelles, haches en rang"),
+		("un arc long de bois sombre", "habit de chasseur, carquois à l'épaule", "arcs suspendus, bottes de flèches empennées, rouleaux de cordes d'arc"),
+		("une flèche à large pointe barbelée", "gilet de cuir, plumes coincées derrière l'oreille", "établis d'empenneurs, plumes triées, fûts de flèches en bottes"),
+		("un bouclier rond de bois cerclé de fer", "tunique de laine, ceinture large", "boucliers ronds peints de motifs d'entrelacs sans écriture, alignés au mur"),
+		("une cotte de mailles déployée", "habit sobre de maître d'armes, registre à la main", "mannequins vêtus de mailles et de cuirs, coffres d'armures"),
+		("un lingot d'un métal clair et précieux", "tenue soignée, gants fins", "coffre ferré de lingots luisants, balance à fléau, garde à la porte"),
+		("une peau de loup à capuchon", "peau de loup jetée sur les épaules, bracelets d'argent", "équipements de chasseurs en peau de loup, lances, cordes et sacs prêts pour une traque"),
+		("un rouleau de corde de marche tressée", "chemise de grosse toile, gilet de cuir", "cordes, grappins, raquettes à neige, crampons de fer sur des étagères"),
+		("un harnais de cuir pour monture", "tablier de bourrelier, alêne à la ceinture", "harnais et sacoches de selle, chevalets, cuir en rouleaux"),
+	]),
+	"cabinet_des_specimens": ("tient un cabinet des spécimens", [
+		("le crâne d'un petit dragon à crête", "blouse de travail, outils fins à la ceinture", "crânes de bêtes volantes sur des socles, ailes déployées au plafond, bocaux"),
+		("une aile de chauve-souris géante tendue sur un cadre", "lunettes, gilet brodé", "ailes de toutes tailles tendues aux murs, épingles, cadres de bois"),
+		("une griffe énorme sous une cloche de verre", "habit sombre de savant, loupe à la main", "vitrines de griffes, dents et écailles classées, lampe à huile"),
+		("un œuf écailleux posé sur un coussin", "robe longue, gants fins", "nids reconstitués, œufs pétrifiés, coquilles brisées sous verre"),
+		("un oiseau de proie naturalisé aux ailes ouvertes", "tablier de cuir, aiguilles plantées dans la manche", "aigles, faucons et grands corbeaux naturalisés sur des perchoirs"),
+		("une plume immense presque aussi grande que son bras", "habit soigné, plumier à la ceinture", "plumes triées par taille et par couleur, tiroirs ouverts"),
+		("un os sculpté et poli", "tablier de tabletier, poussière blanche sur les mains", "établis de tabletterie, défenses et os à tailler, petits objets d'os"),
+		("une tête de wyverne montée sur une planche", "gilet de chasseur, couteau à la ceinture", "trophées de bêtes ailées au mur, crochets, peaux tannées"),
+		("un œil de verre aux pupilles fendues", "blouse tachée, pinces fines", "yeux de verre de toutes tailles dans des casiers, pinces, colle chaude"),
+		("un squelette de petite bête volante monté sur fil", "habit sombre, carnet sous le bras", "squelettes suspendus en vol au plafond, dessins de squelettes sans écriture"),
+	]),
 	"grande_manufacture_textile": ("dirige une grande manufacture de draps", [
 		("un drap de laine épais aux couleurs vives", "pourpoint de bon drap, ciseaux de tailleur à la ceinture", "rouleaux de draps empilés, grands métiers, commis qui mesurent à l'aune"),
 		("une aune de bois et un coupon", "robe longue de marchand drapier", "comptoir de mesure, draps déroulés, balance pour la laine"),
 		("un écheveau teint de pourpre", "mains teintées, tablier de cuir", "cuves de teinture fumantes, laines suspendues"),
-		("une plume d'apparat", "habit élégant de plumassier", "panaches, plumes triées par couleur, chapeaux garnis"),
+		# Vadmal et duvet d'eider (Reykjavik, 11/12) : variante 3 libre, aucune manufacture ne l'avait tirée.
+		("un coupon de vadmal gris épais et une poignée de duvet d'eider", "gilet de laine épaisse, manches roulées", "rouleaux de drap de laine grise, sacs de duvet gris, couettes, plumes triées dans des paniers"),
 		("une brosse à carder", "gilet de laine, foulard", "cardes, toisons, brosses de drapier"),
 		("une tapisserie roulée", "robe brodée", "tapisseries suspendues, cadres, broderies"),
 		("un rouleau de lin fin", "chemise de lin, bésicles", "rouleaux de lin, ciseaux, tables de coupe"),
@@ -903,11 +942,47 @@ FACADE = {
 		"crates of travel rations being loaded on carts",
 		"racks of dried fruit, baskets of nuts, jars of honey",
 	]),
+	"grande_manufacture_du_cuir": ("great leather works and tannery", [
+		"large dark scaly hides with coppery glints stretched on wooden frames, steaming tanning pits",
+		"rows of cobblers' benches, wooden lasts, finished boots lined up",
+		"saddles, harnesses and collars hanging from the beams, saddlers at work",
+		"translucent wing membranes stretched to dry on tall frames",
+		"long tables where hides are rubbed with seal oil, barrels of oil",
+		"a counter of belts, purses, pouches and sheaths sorted by size",
+		"crates of sorted claws and scales, cutting tools on benches",
+		"hunters unloading a winged beast's hide from a sledge, clerks weighing it",
+		"fleshing beams, rolls of leather, buckets of tan bark",
+		"wooden moulds and hardened leather helmets drying, cauldrons of boiling water",
+	]),
+	"grand_arsenal": ("great arsenal for monster hunters", [
+		"racks of broad-bladed hunting spears and long-handled axes, clerks sharpening them",
+		"a forge at the back with anvils and sparks, axes lined up",
+		"hanging longbows, bundles of fletched arrows, coils of bowstrings",
+		"fletchers' benches, sorted feathers, bundles of arrow shafts",
+		"round wooden shields rimmed with iron, painted with interlace patterns, lined along the wall",
+		"mannequins dressed in mail and leather armour, armour chests",
+		"an iron-bound chest of gleaming precious ingots, a beam scale, a guard at the door",
+		"hunting gear of wolf-skin hunters: spears, ropes and packs ready for a hunt",
+		"ropes, grappling hooks, snowshoes and iron crampons on shelves",
+		"riding harnesses and saddlebags on trestles, rolls of leather",
+	]),
+	"cabinet_des_specimens": ("cabinet of natural specimens and trophies", [
+		"skulls of winged beasts on stands, wings spread across the ceiling, specimen jars",
+		"wings of every size stretched on the walls, pinned on wooden frames",
+		"glass cases of claws, teeth and scales sorted by size",
+		"reconstructed nests, petrified eggs, broken shells under glass domes",
+		"stuffed eagles, falcons and great ravens on perches",
+		"huge feathers sorted by size and colour in open drawers",
+		"tablemakers' benches, tusks and bones being carved, small bone objects",
+		"mounted heads of winged beasts on the walls, hooks, tanned hides",
+		"pigeonholes of glass eyes of every size, fine tweezers",
+		"skeletons of small winged beasts hung in flight from the ceiling",
+	]),
 	"grande_manufacture_textile": ("great cloth hall and weaving house", [
 		"stacked rolls of brightly dyed woollen cloth, measuring rods",
 		"cloth unrolled on a long measuring counter, a wool scale",
 		"steaming dye vats, hanging wool skeins",
-		"plumes and feathers sorted by colour, plumed hats",
+		"bolts of thick grey homespun wool, sacks of grey eider down, quilts, feathers sorted in baskets",
 		"carding brushes, fleeces",
 		"hanging tapestries, embroidery frames",
 		"rolls of fine linen, cutting tables",
@@ -945,9 +1020,22 @@ BATIMENT_GRANDE_MAISON = {
 		"a large stone warehouse of three or four storeys with a steep roof, hoist beams and pulleys "
 		"above stacked loading doors, and a wide ground floor of broad arches open onto barrels, sealed "
 		"jars and sacks, carts being loaded in front"),
+	"grande_manufacture_du_cuir": (
+		"a long, large tannery and leather hall, much bigger than the houses around, with wide doors open "
+		"onto steaming tanning pits and great scaly hides stretched on tall wooden frames in a yard beside "
+		"it, and hides hanging to dry from an upper gallery"),
+	"grand_arsenal": (
+		"a massive, low, thick-walled arsenal, much bigger than the houses around, with a broad arched gateway "
+		"open onto racks of spears, axes and round shields, a forge chimney smoking at one end, and hunters "
+		"in wolf-skin cloaks coming and going"),
+	"cabinet_des_specimens": (
+		"a tall, handsome hall of natural curiosities, much bigger than the houses around, with large windows "
+		"through which the skeleton of a great winged beast can be seen hanging in flight, and a wide doorway "
+		"open onto glass cases of claws, skulls and wings"),
 	"grande_manufacture_textile": (
-		"a grand cloth hall of pale stone, much wider than the houses around, with a long arcade of "
-		"pointed arches on the ground floor, tall upper storeys with rows of windows where looms can be "
+		# Sans matière : celle de la cité suit (`ARCHITECTURE_EN`, basalte à Reykjavik).
+		"a grand cloth hall, much wider than the houses around, with a long arcade of "
+		"arches on the ground floor, tall upper storeys with rows of windows where looms can be "
 		"seen, and lengths of dyed cloth hanging to dry from an upper gallery"),
 	"grandes_halles_alimentaires": (
 		"a vast covered market hall with a huge steep tiled roof carried on rows of massive timber posts, "

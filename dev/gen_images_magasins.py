@@ -106,8 +106,21 @@ METIERS = {cat: (qui, *variantes[0]) for cat, (qui, variantes) in PORTRAIT_VARIA
 NB_VARIANTES = 10
 
 
+# Variante IMPOSÉE quand l'enseigne dit déjà la marchandise (grands ateliers de Reykjavik, 11/12) :
+# le tirage donnait de la tabletterie d'os aux « Grands Volants » et de simples arcs aux Ulfheðnar.
+VARIANTE_PAR_LIEU = {
+	"lieu:le_cuir_des_dragons_tombes_de_l_esja": 0,          # grandes peaux écailleuses
+	"lieu:l_arsenal_des_ulfhednar_d_arnarholl": 7,           # équipement des chasseurs en peau de loup
+	"lieu:le_vadmal_et_l_eider_des_laveuses": 3,             # vadmal et duvet d'eider
+	"lieu:le_cabinet_des_grands_volants_de_l_etang": 0,      # crânes et ailes de bêtes volantes
+}
+
+
 def variante_de(lid):
-	"""PURE. Indice de variante de métier d'un lieu : graine propre au lieu, stable d'un rejeu à l'autre."""
+	"""PURE. Indice de variante de métier d'un lieu : `VARIANTE_PAR_LIEU`, sinon graine propre au
+	lieu, stable d'un rejeu à l'autre."""
+	if lid in VARIANTE_PAR_LIEU:
+		return VARIANTE_PAR_LIEU[lid]
 	return zlib.crc32(("variante|" + str(lid)).encode()) % NB_VARIANTES
 
 # Style d'Auxerre (§0.1), préféré par l'auteur au photoréaliste du lot de Rhemi (09/10) : même

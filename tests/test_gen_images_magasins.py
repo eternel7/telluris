@@ -229,8 +229,8 @@ def test_doublon_de_facade_seule_ne_redit_pas_un_tenancier_inconnu():
 
 def test_doublons_metier_sans_gabarit_signale():
 	lieux = {d["_id"]: d for d in (
-		_boutique("lieu:a", "lieu:auxerre", "x01.png", "p.png", "grand_arsenal", "pnj:marchand_grand_arsenal"),
-		_boutique("lieu:b", "lieu:lutecia", "x01.png", "q.png", "grand_arsenal", "pnj:marchand_grand_arsenal"),
+		_boutique("lieu:a", "lieu:auxerre", "x01.png", "p.png", "metier_sans_gabarit", "pnj:marchand_metier_sans_gabarit"),
+		_boutique("lieu:b", "lieu:lutecia", "x01.png", "q.png", "metier_sans_gabarit", "pnj:marchand_metier_sans_gabarit"),
 	)}
 	entrees, _, ignores = entrees_doublons(lieux, "lieu:lutecia", "Lutecia")
 	assert entrees == [] and len(ignores) == 1
@@ -329,6 +329,9 @@ def test_dix_variantes_par_metier_tirees_par_lieu():
 	for cat, (_b, variantes) in FACADE.items():
 		assert len(variantes) == NB_VARIANTES and len(set(variantes)) == NB_VARIANTES, cat
 	assert variante_de("lieu:x") == variante_de("lieu:x")
+	from dev.gen_images_magasins import VARIANTE_PAR_LIEU
+	for lid, v in VARIANTE_PAR_LIEU.items():   # variante imposée par l'enseigne : prime sur le tirage
+		assert variante_de(lid) == v and 0 <= v < NB_VARIANTES, lid
 	assert len({variante_de(f"lieu:jardin_{i}") for i in range(30)}) > 5
 	tirage = ["jeune", "solide", "aux cheveux roux", "le regard vif"]
 	objets = {PORTRAIT["jardinier"][1][v][0] for v in range(NB_VARIANTES)}
