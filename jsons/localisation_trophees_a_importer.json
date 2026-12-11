@@ -1,0 +1,4198 @@
+[
+	{
+		"_id": "recette:cabinet_des_specimens_baton_vertebre_de_l_hydre",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Baton_vertebre_de_l_hydre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:hydre_queue_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_lanterne_de_cyclope",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Lanterne_de_cyclope",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:cyclope_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"item": "item:Cire_d_abeille",
+				"quantite": 2
+			},
+			{
+				"item": "item:Meche",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_os_geant_de_ad",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "os_geant_de_ad",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:geant_de_ad_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_os_geant_du_mont_saint_michel",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "os_geant_du_mont_saint_michel",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:geant_du_mont_saint_michel_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_remige_de_phenix",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Remige_de_phenix",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:grand_phenix_aile",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_archange_de_l_ordre",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_archange_de_l_ordre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:archange_de_l_ordre_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_archange_du_savoir",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_archange_du_savoir",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:archange_du_savoir_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_avatar",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_avatar",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:avatar_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_balaur",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_balaur",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:balaur_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_bete_de_l_apocalypse",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_bete_de_l_apocalypse",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:bete_de_l_apocalypse_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_bete_du_gevaudan",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_bete_du_gevaudan",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:bete_du_gevaudan_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_bete_glatissante",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_bete_glatissante",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:bete_glatissante_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_cath_palug",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_cath_palug",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:cath_palug_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_demon_majeur_de_la_destinee",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_demon_majeur_de_la_destinee",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:demon_majeur_de_la_destinee_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_demon_majeur_de_la_destruction",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_demon_majeur_de_la_destruction",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:demon_majeur_de_la_destruction_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_dragon",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_dragon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_dragon_blanc",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_dragon_blanc",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_blanc_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_dragon_empereur",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_dragon_empereur",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_empereur_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_dragon_hydre",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_dragon_hydre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_hydre_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_dragon_rouge",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_dragon_rouge",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_rouge_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_geant_de_ad",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_geant_de_ad",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:geant_de_ad_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_geant_du_mont_saint_michel",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_geant_du_mont_saint_michel",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:geant_du_mont_saint_michel_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_grand_dragon",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_grand_dragon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:grand_dragon_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_grand_phenix",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_grand_phenix",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:grand_phenix_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_grootslang",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_grootslang",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:grootslang_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_gwyn_ap_nudd",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_gwyn_ap_nudd",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:gwyn_ap_nudd_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_hydre",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_hydre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:hydre_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_illuyanka",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_illuyanka",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:illuyanka_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_kraken",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_kraken",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:kraken_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_ladon",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_ladon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:ladon_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_leviathan",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_leviathan",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:leviathan_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_polar_kraken",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_polar_kraken",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:polar_kraken_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_prince_demon",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_prince_demon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:prince_demon_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_seraphin",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_seraphin",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:seraphin_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_serpent_de_marcel",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_serpent_de_marcel",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:serpent_de_marcel_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_tarasque",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_tarasque",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:tarasque_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_twrch_trwyth",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_twrch_trwyth",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:twrch_trwyth_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_vers_des_sables",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_vers_des_sables",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:vers_des_sables_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_yamata_no_orochi",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_yamata_no_orochi",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:yamata_no_orochi_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:cabinet_des_specimens_tete_naturalisee_zmey_gorynych",
+		"type": "recette",
+		"lieu_categorie": "cabinet_des_specimens",
+		"objet_final": "Tete_naturalisee_zmey_gorynych",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:zmey_gorynych_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "os",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_carapace_tarasque",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "carapace_tarasque",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:tarasque_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_cuirasse_d_ecailles_du_dragon_empereur",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Cuirasse_d_ecailles_du_dragon_empereur",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_empereur_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_dague_dent_du_grootslang",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Dague_dent_du_grootslang",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:grootslang_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_balaur",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_balaur",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:balaur_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_dragon",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_dragon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_dragon_blanc",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_dragon_blanc",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_blanc_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_dragon_empereur",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_dragon_empereur",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_empereur_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_dragon_hydre",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_dragon_hydre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_hydre_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_dragon_rouge",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_dragon_rouge",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_rouge_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_grand_dragon",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_grand_dragon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:grand_dragon_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_grootslang",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_grootslang",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:grootslang_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_hydre",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_hydre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:hydre_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_illuyanka",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_illuyanka",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:illuyanka_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_ladon",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_ladon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:ladon_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_leviathan",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_leviathan",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:leviathan_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_serpent_de_marcel",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_serpent_de_marcel",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:serpent_de_marcel_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_yamata_no_orochi",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_yamata_no_orochi",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:yamata_no_orochi_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_ecailles_zmey_gorynych",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "ecailles_zmey_gorynych",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:zmey_gorynych_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_epee_croc_du_dragon_rouge",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Epee_croc_du_dragon_rouge",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_rouge_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_epee_plume_du_seraphin",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Epee_plume_du_seraphin",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:seraphin_aile",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_faux_d_os_du_dragon_blanc",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Faux_d_os_du_dragon_blanc",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_blanc_patte_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_fleau_griffe_de_la_bete_du_gevaudan",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Fleau_griffe_de_la_bete_du_gevaudan",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:bete_du_gevaudan_patte",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_gantelets_griffes_du_balaur",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Gantelets_griffes_du_balaur",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:balaur_patte",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_glaive_croc_de_basilic",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Glaive_croc_de_basilic",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:basilic_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_glaive_ecaille_du_dragon_empereur",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Glaive_ecaille_du_dragon_empereur",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_empereur_patte_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_hache_machoire_du_balaur",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Hache_machoire_du_balaur",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:balaur_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_harpon_epine_du_leviathan",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Harpon_epine_du_leviathan",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:leviathan_queue_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_heaume_crane_du_dragon_rouge",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Heaume_crane_du_dragon_rouge",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_rouge_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_lance_aile_de_l_archange_de_l_ordre",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Lance_aile_de_l_archange_de_l_ordre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:archange_de_l_ordre_aile",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_lance_defense_de_twrch_trwyth",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Lance_defense_de_twrch_trwyth",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:twrch_trwyth_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_lance_dent_de_wyvern",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Lance_dent_de_wyvern",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:wyvern_patte",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_masse_dard_de_tarasque",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Masse_dard_de_tarasque",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:tarasque_queue_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_masse_poing_de_troll",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Masse_poing_de_troll",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:troll_bras",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_massue_du_geant_du_mont_saint_michel",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Massue_du_geant_du_mont_saint_michel",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:geant_du_mont_saint_michel_bras",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_pavois_de_tarasque",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Pavois_de_tarasque",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:tarasque_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_sceptre_corne_du_prince_demon",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Sceptre_corne_du_prince_demon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:prince_demon_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_arsenal_trident_bec_du_kraken",
+		"type": "recette",
+		"lieu_categorie": "grand_arsenal",
+		"objet_final": "Trident_bec_du_kraken",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:kraken_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "hampe",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_atelier_d_empennage_arc_tendon_de_cath_palug",
+		"type": "recette",
+		"lieu_categorie": "grand_atelier_d_empennage",
+		"objet_final": "Arc_tendon_de_cath_palug",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:cath_palug_queue",
+				"quantite": 1,
+				"trophee": true
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_laboratoire_alchimique_cendre_demon_destinee",
+		"type": "recette",
+		"lieu_categorie": "grand_laboratoire_alchimique",
+		"objet_final": "cendre_demon_destinee",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:demon_majeur_de_la_destinee_corps",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "reactif_brut",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_laboratoire_alchimique_cendre_demon_destruction",
+		"type": "recette",
+		"lieu_categorie": "grand_laboratoire_alchimique",
+		"objet_final": "cendre_demon_destruction",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:demon_majeur_de_la_destruction_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "reactif_brut",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_laboratoire_alchimique_cendre_prince_demon",
+		"type": "recette",
+		"lieu_categorie": "grand_laboratoire_alchimique",
+		"objet_final": "cendre_prince_demon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:prince_demon_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "reactif_brut",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_laboratoire_alchimique_coeur_cristallise_du_dragon_rouge",
+		"type": "recette",
+		"lieu_categorie": "grand_laboratoire_alchimique",
+		"objet_final": "Coeur_cristallise_du_dragon_rouge",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_rouge_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "reactif_brut",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_laboratoire_alchimique_elixir_d_encre_de_kraken",
+		"type": "recette",
+		"lieu_categorie": "grand_laboratoire_alchimique",
+		"objet_final": "Elixir_d_encre_de_kraken",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:kraken_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"item": "item:Herbes_medicinales",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "reactif_brut",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_laboratoire_alchimique_elixir_de_cendre_du_phenix",
+		"type": "recette",
+		"lieu_categorie": "grand_laboratoire_alchimique",
+		"objet_final": "Elixir_de_cendre_du_phenix",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:grand_phenix_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"item": "item:Herbes_medicinales",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "reactif_brut",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_laboratoire_alchimique_elixir_de_givre_du_dragon_blanc",
+		"type": "recette",
+		"lieu_categorie": "grand_laboratoire_alchimique",
+		"objet_final": "Elixir_de_givre_du_dragon_blanc",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_blanc_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"item": "item:Herbes_medicinales",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "reactif_brut",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_laboratoire_alchimique_elixir_de_sang_d_hydre",
+		"type": "recette",
+		"lieu_categorie": "grand_laboratoire_alchimique",
+		"objet_final": "Elixir_de_sang_d_hydre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:hydre_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"item": "item:Herbes_medicinales",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "reactif_brut",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_laboratoire_alchimique_elixir_de_sang_de_dragon",
+		"type": "recette",
+		"lieu_categorie": "grand_laboratoire_alchimique",
+		"objet_final": "Elixir_de_sang_de_dragon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:dragon_rouge_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"item": "item:Herbes_medicinales",
+				"quantite": 2
+			},
+			{
+				"sous_categorie": "reactif_brut",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grand_laboratoire_alchimique_poussiere_avatar",
+		"type": "recette",
+		"lieu_categorie": "grand_laboratoire_alchimique",
+		"objet_final": "poussiere_avatar",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:avatar_corps",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "reactif_brut",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_bat_en_cuir_de_wyvern",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "Bat_en_cuir_de_wyvern",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:wyvern_aile",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"item": "item:Sangle_de_cuir",
+				"quantite": 2
+			},
+			{
+				"item": "item:Boucle_de_fer",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_bottes_en_peau_des_vers_des_sables",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "Bottes_en_peau_des_vers_des_sables",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:vers_des_sables_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_brigandine_en_peau_du_leviathan",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "Brigandine_en_peau_du_leviathan",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:leviathan_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_cape_ailes_de_zmei_gorynytch",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "Cape_ailes_de_zmei_gorynytch",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:zmey_gorynych_aile_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_cuir_bete_apocalypse",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "cuir_bete_apocalypse",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:bete_de_l_apocalypse_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_fouet_dard_de_manticore",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "Fouet_dard_de_manticore",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:manticore_queue",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_fouet_tentacule_du_kraken_polaire",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "Fouet_tentacule_du_kraken_polaire",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:polar_kraken_patte_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "tendons",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_fourrure_cath_palug",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "fourrure_cath_palug",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:cath_palug_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_jaque_de_twrch_trwyth",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "Jaque_de_twrch_trwyth",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:twrch_trwyth_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_peau_bete_glatissante",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "peau_bete_glatissante",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:bete_glatissante_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_peau_kraken",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "peau_kraken",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:kraken_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_peau_kraken_polaire",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "peau_kraken_polaire",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:polar_kraken_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_peau_vers_des_sables",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "peau_vers_des_sables",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:vers_des_sables_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_pelage_bete_du_gevaudan",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "pelage_bete_du_gevaudan",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:bete_du_gevaudan_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_pelisse_d_ulfhedinn",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "Pelisse_d_ulfhedinn",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:loup_geant_corps",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"item": "item:Sangle_de_cuir",
+				"quantite": 1
+			},
+			{
+				"item": "item:Boucle_de_fer",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_du_cuir_soies_twrch_trwyth",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_du_cuir",
+		"objet_final": "soies_twrch_trwyth",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:twrch_trwyth_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_textile_brume_gwyn_ap_nudd",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_textile",
+		"objet_final": "brume_gwyn_ap_nudd",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:gwyn_ap_nudd_corps",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "soie",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_textile_cape_ailes_de_griffon",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_textile",
+		"objet_final": "Cape_ailes_de_griffon",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:griffon_aile",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "soie",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_textile_capuche_ecaille_d_illuyanka",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_textile",
+		"objet_final": "Capuche_ecaille_d_illuyanka",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:illuyanka_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "soie",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_textile_etole_de_gwyn_ap_nudd",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_textile",
+		"objet_final": "Etole_de_gwyn_ap_nudd",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:gwyn_ap_nudd_corps",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "soie",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_textile_manteau_de_plumes_du_grand_phenix",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_textile",
+		"objet_final": "Manteau_de_plumes_du_grand_phenix",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:grand_phenix_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "soie",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_textile_plumes_archange_de_l_ordre",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_textile",
+		"objet_final": "plumes_archange_de_l_ordre",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:archange_de_l_ordre_corps",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "soie",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_textile_plumes_archange_du_savoir",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_textile",
+		"objet_final": "plumes_archange_du_savoir",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:archange_du_savoir_corps",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "soie",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_textile_plumes_grand_phenix",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_textile",
+		"objet_final": "plumes_grand_phenix",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:grand_phenix_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "soie",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_textile_plumes_seraphin",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_textile",
+		"objet_final": "plumes_seraphin",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:seraphin_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "soie",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_manufacture_textile_robe_de_soie_du_seraphin",
+		"type": "recette",
+		"lieu_categorie": "grande_manufacture_textile",
+		"objet_final": "Robe_de_soie_du_seraphin",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:seraphin_corps_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "soie",
+				"quantite": 2
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_orfevrerie_collier_des_trois_crocs",
+		"type": "recette",
+		"lieu_categorie": "grande_orfevrerie",
+		"objet_final": "Collier_des_trois_crocs",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:cerbere_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "metaux_precieux",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_orfevrerie_corne_de_licorne",
+		"type": "recette",
+		"lieu_categorie": "grande_orfevrerie",
+		"objet_final": "Corne_de_licorne",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:licorne_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "metaux_precieux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_orfevrerie_oeil_de_gorgone_serti",
+		"type": "recette",
+		"lieu_categorie": "grande_orfevrerie",
+		"objet_final": "Oeil_de_gorgone_serti",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:gorgone_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "metaux_precieux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_orfevrerie_oeil_de_ladon_serti",
+		"type": "recette",
+		"lieu_categorie": "grande_orfevrerie",
+		"objet_final": "Oeil_de_ladon_serti",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:ladon_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "metaux_precieux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:grande_orfevrerie_orbe_oeil_de_l_avatar",
+		"type": "recette",
+		"lieu_categorie": "grande_orfevrerie",
+		"objet_final": "Orbe_oeil_de_l_avatar",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:avatar_tete",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "metaux_precieux",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	},
+	{
+		"_id": "recette:manufacture_des_instruments_olifant_de_mammouth",
+		"type": "recette",
+		"lieu_categorie": "manufacture_des_instruments",
+		"objet_final": "Olifant_de_mammouth",
+		"quantite_produite": 1,
+		"matieres_premieres": [
+			{
+				"item": "item:mammouth_tete_morceau",
+				"quantite": 1,
+				"trophee": true
+			},
+			{
+				"sous_categorie": "bronze",
+				"quantite": 1
+			},
+			{
+				"sous_categorie": "cuir",
+				"quantite": 1
+			}
+		],
+		"lieu_portee": [
+			"lieu:europe",
+			"lieu:france",
+			"lieu:angleterre",
+			"lieu:italie",
+			"lieu:espagne",
+			"lieu:plaine_europeenne",
+			"lieu:roumanie",
+			"lieu:scandinavie_meridionale",
+			"lieu:laponie",
+			"lieu:balkans",
+			"lieu:pannonie",
+			"lieu:pologne_ruthenie",
+			"lieu:baltique_orientale",
+			"lieu:moscovie"
+		]
+	}
+]

@@ -519,9 +519,11 @@ def item_piece(slug: str, p: dict, socle: dict, rarete_palier: str | None) -> di
 
 
 def recette_trophee(categorie: str, slug: str, trophee: str, intrants) -> dict:
+	from gen_trophees import PORTEE_TROPHEES   # Europe hors Islande (Auteur, 11/12)
 	return {
 		"_id": "recette:%s_%s" % (categorie, slug.lower()),
 		"type": "recette", "lieu_categorie": categorie, "objet_final": slug, "quantite_produite": 1,
+		"lieu_portee": list(PORTEE_TROPHEES),
 		"matieres_premieres": [{"item": trophee, "quantite": 1, "trophee": True}] + [
 			({"item": cle} if cle.startswith("item:") else {"sous_categorie": cle}) | {"quantite": q}
 			for cle, q in intrants],
@@ -633,7 +635,8 @@ def main():
 		"""Ajoute au lot ce doc s'il change la base. `complete` : doc EXISTANT relu et complété."""
 		existant = index.get(doc["_id"])
 		propre = {k: v for k, v in (existant or {}).items() if k != "_rev"}
-		if existant is not None and propre == doc:
+		# `lieu_portee` : tenu par dev/gen_localisation_trophees.py, ignoré à la comparaison.
+		if existant is not None and gt.sans_portee(propre) == gt.sans_portee(doc):
 			return
 		if existant is not None and not complete:
 			erreurs.append("%s : _id déjà pris par un autre doc" % doc["_id"])
@@ -772,9 +775,9 @@ def main():
 			erreurs.append("%s : « %s » n'est pas une grande maison" % (doc["_id"], cat))
 		if trophee in consommees:
 			erreurs.append("%s : %s consommé par une recette de production" % (doc["_id"], trophee))
-		maisons = [l for l in lieux if l.get("categorie") == cat]
+		maisons = [l for l in lieux if l.get("categorie") == cat and marche.portee_recette_ok(recette, l)]
 		if not maisons:
-			erreurs.append("%s : aucun lieu « %s »" % (doc["_id"], cat))
+			erreurs.append("%s : aucun lieu « %s » dans sa portée" % (doc["_id"], cat))
 		for l in maisons:
 			if any(r["_id"] == recette["_id"] for r in marche.recettes_lieu(l)):
 				erreurs.append("%s : cuit par le tick de %s" % (doc["_id"], l["_id"]))

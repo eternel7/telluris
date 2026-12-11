@@ -45,8 +45,15 @@ import sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_recettes_orphelins import brancher_moteur, dernier_dump  # noqa: E402
+from gen_localisation_armes import EUROPE  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "jsons", "trophees_a_importer.json")
+
+# Portée d'une recette à trophée (Auteur, 11/12) : les grandes maisons d'Europe, HORS d'Islande —
+# Reykjavik ne travaille que ses dragons tombés (dev/gen_reykjavik_grands_ateliers.py). Le champ
+# est posé sur les recettes déjà en base par dev/gen_localisation_trophees.py : une recette qui
+# ne diffère du dump que par lui compte comme déjà en base.
+PORTEE_TROPHEES = [l for l in EUROPE if l != "lieu:islande"]
 
 # Dangerosité d'une espèce (somme des milieux de `base_attributes`) → palier. Bornes reprises
 # de l'en-tête de la table de dev/gen_fabrication_matieres.py : basilic, cockatrice → 2 ;
@@ -302,11 +309,17 @@ def recette_doc(slug: str) -> dict:
 		"lieu_categorie": p["categorie"],
 		"objet_final": slug,
 		"quantite_produite": 1,
+		"lieu_portee": list(PORTEE_TROPHEES),
 		"matieres_premieres": [{"item": p["trophee"], "quantite": 1, "trophee": True}] + [
 			({"item": cle} if cle.startswith("item:") else {"sous_categorie": cle}) | {"quantite": q}
 			for cle, q in p["intrants"]
 		],
 	}
+
+
+def sans_portee(doc: dict) -> dict:
+	"""Le doc hors `_rev` et `lieu_portee` (champ tenu par dev/gen_localisation_trophees.py)."""
+	return {k: v for k, v in doc.items() if k not in ("_rev", "lieu_portee")}
 
 
 def tags_famille(doc: dict) -> list:
@@ -406,7 +419,7 @@ def main():
 			existant = index.get(d["_id"])
 			if existant is None:
 				nouveaux.append(d)
-			elif {k: v for k, v in existant.items() if k != "_rev"} == d:
+			elif sans_portee(existant) == sans_portee(d):
 				deja += 1
 			else:
 				erreurs.append("%s : _id déjà pris par un autre doc" % d["_id"])
@@ -423,7 +436,11 @@ def main():
 		p = PIECES[slug]
 		if p["trophee"] in consommees:
 			erreurs.append("%s : %s consommé par une recette de production" % (slug, p["trophee"]))
-		for l in (l for l in lieux if l.get("categorie") == p["categorie"]):
+		maisons = [l for l in lieux if l.get("categorie") == p["categorie"]
+				   and marche.portee_recette_ok(recette, l)]
+		if not maisons:
+			erreurs.append("%s : aucune maison %s dans sa portée" % (slug, p["categorie"]))
+		for l in maisons:
 			if any(r["_id"] == recette["_id"] for r in marche.recettes_lieu(l)):
 				erreurs.append("%s : cuit par le tick de %s" % (slug, l["_id"]))
 			if doc["_id"] not in commande.catalogue_commandable(l):
