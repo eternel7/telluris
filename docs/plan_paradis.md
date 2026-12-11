@@ -102,7 +102,7 @@ Le tribunal présente l'**issue du Cocyte** comme une sentence à exécuter : il
 | Choix | Ce qu'il signifie | Conséquence |
 |---|---|---|
 | **Sceller** | croire les anges | L'issue ne s'ouvre plus pour ce personnage (barrière d'accès sur la sortie du Cocyte). **Gizurr l'apprend** : une main venue d'ailleurs a fermé sa porte de trop, ce qui l'inquiète autant que cela le soulage. |
-| **Refuser** | croire Lucifer | **Jugé par contumace** : il peut revenir, mais une instance du tribunal se dresse contre lui à chaque passage (un combat de plus, aucune fermeture). |
+| **Refuser** | croire Lucifer | **Jugé par contumace** : il peut revenir, mais une instance du tribunal se dresse contre lui à chaque passage et **barre** le chemin (un combat obligatoire, là où les autres gardiens ne sont plus qu'un défi facultatif ; aucune fermeture). |
 
 Dans les deux cas, les dialogues changent, une entrée s'ajoute au carnet, et rien ne change pour les autres joueurs.
 
@@ -142,7 +142,7 @@ Dans les deux cas, les dialogues changent, une entrée s'ajoute au carnet, et ri
   - siège du sommet et récit à Aélis : **1 600**, en une seule quête, comme la quête de 800 XP de l'Hekla ;
   - les gardiens donnent l'XP de monstre.
 - **Grades** : donjon 1 au grade 5, donjon 2 au grade 6 (niveau d'Échidna).
-- **Gardiens vaincus** : ils ne reviennent pas pour ce personnage. Seule exception : l'instance hostile du jugé par contumace.
+- **Gardiens vaincus** (Auteur, 11/12/2026, révisé pour l'Hekla ET le Paradis) : le passage qu'ouvre la victoire reste ouvert **pour toujours**, mais le gardien **reprend son poste à la visite suivante** de ce personnage (état par personnage, pas le délai global de `combat_arrivee`). Le combat devient un **défi facultatif** : on passe sans combattre, ou on lui reparle pour le défier. Il **se souvient** de sa défaite (une réplique propre à chaque gardien, puis le défi). Une victoire répétée rapporte **l'XP et la dépouille du monstre**, jamais de nouveau l'XP de quête ni une récompense narrative. Seule exception : pour le **jugé par contumace**, l'instance hostile **barre** le passage à chaque montée, sans défi facultatif.
 - **Lieux de surface** :
   - à Rome : Château Saint-Ange, Panthéon, Colisée, bibliothèque du Sénat, grotte de la Louve, porte du Capitole (close), basilique Saint-Pierre et nécropole ;
   - à Reykjavik : la commanderie, pour l'archiviste.

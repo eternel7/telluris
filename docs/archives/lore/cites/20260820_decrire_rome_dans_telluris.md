@@ -443,3 +443,14 @@ Demande de l'Auteur : « Passe par des questionnaires interactif pour ce qu'il r
 | Issue scellée côté Hekla | fermée + Gizurr l'apprend (recommandé) · fermée en silence · Lucifer le sait | **Fermée + Gizurr l'apprend** |
 | Le pape n'a jamais franchi la porte | oui (recommandé) · il l'a franchie, jeune · laissé ouvert | **Oui** |
 | Grades et XP | grades 5-6, XP doublée (recommandé) · grade 6 partout · à fixer à la production | **Grades 5-6, XP doublée** |
+
+### Les gardiens vaincus, pour l'Hekla et le Paradis (11/12/2026)
+
+Remarque de l'Auteur : « La règle un gardien vaincu ne revient pas, et peut être à revoir pour l'hekla et le paradis. »
+
+| Question | Options proposées | Réponse de l'Auteur |
+|---|---|---|
+| Que devient un gardien vaincu ? | revient, défi facultatif (recommandé) · revient et barre · ne revient pas | **Revient, défi facultatif** (le passage reste ouvert) |
+| Quand reprend-il son poste ? | à la visite suivante (recommandé) · délai global existant · durée par personnage | **À la visite suivante** |
+| Que rapporte une victoire répétée ? | XP et butin de monstre (recommandé) · butin seul · rien | **XP et butin de monstre** |
+| Comment accueille-t-il l'aventurier ? | il s'en souvient (recommandé) · il ne s'en souvient pas · combat sans parole | **Il s'en souvient** |

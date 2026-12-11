@@ -204,7 +204,7 @@ Ce que l'expérience établit à coup sûr : l'Enfer de Lucifer est une prison q
 
 - **Peuplement des cercles et monstres à créer** : `docs/hekla_neuf_cercles.md`.
 - **Grades** : donjon 1 au grade 4, donjon 2 de 4 à 5, donjon 3 au grade 5, Antée au grade 5 ; combats secondaires de grade 3-4. Tous restent sous Échidna (grade 5-6).
-- **Gardiens vaincus** : ils **ne reviennent pas** pour ce personnage (`combat_gagne`, seuils ouverts pour toujours). Les **geôliers secondaires reprennent leur poste**, car la prison fonctionne.
+- **Gardiens vaincus** (Auteur, 11/12/2026, révisé pour l'Hekla ET le Paradis) : le passage qu'ouvre la victoire reste ouvert **pour toujours**, mais le gardien **reprend son poste à la visite suivante** de ce personnage (état par personnage, pas le délai global de `combat_arrivee`). Le combat devient un **défi facultatif** : on passe sans combattre, ou on lui reparle pour le défier. Il **se souvient** de sa défaite (une réplique propre à chaque gardien, puis le défi). Une victoire répétée rapporte **l'XP et la dépouille du monstre**, jamais de nouveau l'XP de quête ni une récompense narrative. ⚠️ **Pas encore en jeu** : le générateur pose toujours `combat_gagne` et un gardien qui ne revient pas ; il faut un mécanisme neuf (présence par personnage, choix « défier » dans le dialogue). Les **geôliers secondaires reprennent leur poste** après leur délai, car la prison fonctionne.
 - **XP** : épreuve d'accès **400**, entretien avec Lucifer **600**, récit à Aélis au retour **200** ; les gardiens donnent leur XP de monstre.
 - **Lieux de surface** :
   - la **commanderie**, sous-lieu de Reykjavik ;
@@ -218,7 +218,7 @@ Ce que l'expérience établit à coup sûr : l'Enfer de Lucifer est une prison q
 ## 13. Mise en jeu (décisions du 28/11/2026)
 
 - **Accès** : la Hallgrímskirkja (sous-lieu de Reykjavik) et un sanctuaire-portail à Nidaros, reliés par un lien portail ; un second lien Nidaros ↔ Bruges, pour rentrer par Bruges puis la route. Notre-Dame tire ces seuils comme les autres.
-- **Neuf cercles en salles gardées enchaînées** : chaque espace est un lieu où l'on marche ; les geôliers secondaires attaquent à l'arrivée et reprennent leur poste ; chaque gardien est posté sur sa carte, parle, puis ouvre son combat. Vaincu, il ne revient pas, et le passage suivant reste ouvert. Les quatre seuils entre donjons restent ceux du § 7.
+- **Neuf cercles en salles gardées enchaînées** : chaque espace est un lieu où l'on marche ; les geôliers secondaires attaquent à l'arrivée et reprennent leur poste ; chaque gardien est posté sur sa carte, parle, puis ouvre son combat. Vaincu, il ouvre le passage suivant pour toujours, puis reprend son poste en défi facultatif (§ 12). Les quatre seuils entre donjons restent ceux du § 7.
 - **Furies** : trois espèces, une par sœur ; Tisiphone au fouet, Mégère qui maudit, Alecto qui crache le feu de loin.
 - **XP de la descente** : une seule quête d'Aélis, 800 XP (l'entretien et le récit) ; Lucifer remet un éclat de givre du Cocyte qui ne fond pas, qu'on rapporte au seuil.
 - **Images provisoires** : la Hallgrímskirkja et Nidaros portent des portails génériques en attendant les leurs.
