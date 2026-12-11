@@ -225,8 +225,10 @@ MATIERES = {
 													"valeur": _val(1.1)}, ARME_ARMURE),
 	"item:Eau_benite": _matiere("béni", 1, {"bonus_degats": 1, "bonus": {"Vol": 1}, "effets": {"pv": 5},
 											"valeur": _val(1.1)}, ARME_ARMURE_CONSO),
+	# Pas de consommable (Auteur, 11/12) : ses bonus d'équipement y étaient tous filtrés
+	# (`fabrication.CLES_PAR_FAMILLE`), le « Remède du Reflet » ne gagnait que son prix.
 	"item:Poudre_de_miroir": _matiere("du Reflet", 1, {"bonus_cd": 1, "bonus": {"Ag": 1, "Cha": 1},
-													   "valeur": _val(1.1)}, ARME_ARMURE_CONSO),
+													   "valeur": _val(1.1)}, ARME_ARMURE),
 	"item:Poupee_de_cire": _matiere("de l’Imitation", 1, {"bonus_pm": 1, "bonus": {"Vol": 1, "Int": 1},
 														  "valeur": _val(1.1)}, ARME_ARMURE),
 	# Lot du 24/09/2026 — matières sans usage ni source jusque-là ; leurs recettes sont dans
