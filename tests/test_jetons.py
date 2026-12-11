@@ -266,12 +266,14 @@ def test_ni_hors_grille_ni_case_prise():
 
 
 def test_plafond_de_pas_tasses_consecutifs():
-	"""Au plus `largeur` pas tassés d'affilée ; le compteur ne vaut que si l'emprise actuelle
-	est elle-même tassée (relu sur le terrain)."""
+	"""Au plus largeur + profondeur − 1 pas tassés d'affilée ; le compteur ne vaut que si
+	l'emprise actuelle est elle-même tassée (relu sur le terrain)."""
 	cells = [[1] * 7 for _ in range(7)]
 	cells[2][3] = cells[3][3] = 0
 	praticable, obstacle = _terrain(cells)
-	largeur = jetons.dims_jeton(_dragon())[0]
+	largeur, profondeur = jetons.dims_jeton(_dragon())
+	assert jetons.plafond_compression(_dragon()) == largeur + profondeur - 1
+	largeur = jetons.plafond_compression(_dragon())
 	tasse = dict(_dragon(1, 1), compression=largeur - 1)   # emprise sur (3,2) : tassée
 	assert jetons.pas_jeton(tasse, 0, 1, set(), praticable, None, obstacle)[2] == largeur
 	assert jetons.pas_jeton(dict(tasse, compression=largeur), 0, 1, set(), praticable, None,
@@ -294,8 +296,10 @@ def test_goulot_court_franchi_long_couloir_ferme():
 	"""Le Dragon Empereur (5x4) ne tient en entier dans aucun goulot de 3 : tassé, il en
 	franchit un court ; un long couloir dépasse son plafond de pas tassés consécutifs."""
 	empereur = _acteur(5, 0, "5x4", "triangle", "bas")
-	largeur = jetons.dims_jeton(empereur)[0]
-	for longueur, passe in ((1, True), (largeur + 3, False)):
+	plafond = jetons.plafond_compression(empereur)
+	profondeur = jetons.dims_jeton(empereur)[1]
+	# Pas tassés pour un goulot de n rangées : n + profondeur − 1 (entrée, traversée, sortie).
+	for longueur, passe in ((plafond - profondeur + 1, True), (plafond - profondeur + 2, False)):
 		cells = _goulot(longueur)
 		praticable, obstacle = _terrain(cells)
 		cible = _acteur(7, len(cells) - 1)
@@ -304,7 +308,7 @@ def test_goulot_court_franchi_long_couloir_ferme():
 		chemin = jetons.chemin_jeton(empereur, but, h, set(), praticable, None, obstacle)
 		assert (chemin is not None) is passe, longueur
 		for etat in chemin or []:
-			assert etat[3] <= largeur
+			assert etat[3] <= plafond
 
 
 # ── A* ───────────────────────────────────────────────────────────────────────────

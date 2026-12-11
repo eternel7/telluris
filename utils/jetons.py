@@ -24,7 +24,8 @@
 # l'emprise sont des OBSTACLES (`obstacle(x, y)` injecté : mur dans la grille — jamais le
 # hors-grille, jamais une falaise, jamais une case prise), (2) au moins `SEUIL_COMPRESSION`
 # de l'emprise est praticable, (3) une voie MÉDIANE (dans le sens de la marche) est
-# entièrement praticable. Au plus `largeur` pas tassés CONSÉCUTIFS (`compression` du
+# entièrement praticable. Au plus `plafond_compression` (largeur + profondeur − 1) pas tassés
+# CONSÉCUTIFS (`compression` du
 # snapshot) : un goulot court passe, un long couloir étroit reste fermé. Le compteur retombe
 # à 0 dès que l'emprise tient en entier (relu sur le terrain, pas seulement sur le champ).
 #
@@ -220,6 +221,13 @@ def compression_de(acteur) -> int:
 		return 0
 
 
+def plafond_compression(acteur) -> int:
+	"""Pas tassés consécutifs permis (choix de l'Auteur, 11/12) : largeur + profondeur − 1 —
+	une bête profonde reste tassée plus longtemps pour le même goulot."""
+	largeur, profondeur = dims_jeton(acteur)
+	return largeur + profondeur - 1
+
+
 def _voies_medianes(rect: tuple, cap: str) -> list:
 	"""Les voies médianes de l'emprise, dans le sens de la marche : une pour une largeur
 	impaire, les deux centrales pour une largeur paire (une seule doit être libre)."""
@@ -280,7 +288,7 @@ def pas_jeton(acteur, dx: int, dy: int, bloque, praticable, nav_ok=None,
 	`nav_ok(x, y, dx, dy)` : masques de la carte (None = aucun). `obstacle(x, y)` : cases
 	qu'une emprise TASSÉE peut chevaucher (None = emprise rigide, comportement d'avant).
 	Tous les candidats en tenue pleine d'abord (compression remise à 0), puis tassés, tant
-	que le plafond de pas tassés consécutifs (`largeur`) n'est pas atteint."""
+	que le plafond de pas tassés consécutifs (`plafond_compression`) n'est pas atteint."""
 	anciennes = cases_emprise(acteur)
 	largeur, profondeur = dims_jeton(acteur)
 	candidats = []
@@ -293,7 +301,7 @@ def pas_jeton(acteur, dx: int, dy: int, bloque, praticable, nav_ok=None,
 	if obstacle is None:
 		return None
 	deja = compression_de(acteur) if not all(praticable(x, y) for (x, y) in anciennes) else 0
-	if deja >= largeur:
+	if deja >= plafond_compression(acteur):
 		return None
 	for rect, cap in candidats:
 		if _emprise_valide(anciennes, rect, bloque, praticable, nav_ok, cap, obstacle):
