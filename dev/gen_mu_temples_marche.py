@@ -537,6 +537,7 @@ def lieux():
 		lieu(CONSEIL, "Le Conseil et les Templiers de Mu",
 			 "Une pyramide à degrés sous un soleil d'or, dont l'escalier monte à des salles où siègent des assemblées "
 			 "qui n'ont jamais eu d'empereur. Des Templiers en gris montent la garde, sans regarder personne.",
+			 categorie="commanderie",   # pictogramme ✝️ (dev/gen_categories_antichambres_mu.py)
 			 pnj_=[present(TUWHARE, "Tūwhare Ihimaera", "Un homme grave en robe grise, au pied de l'escalier.")]),
 		lieu(UANNA, "Le siège d'Uanna",
 			 "Le plus en retrait des édifices de Mu, dont les portes de pierre sont closes. Le siège de la cosmologie "
@@ -558,6 +559,7 @@ def lieux():
 		lieu(TANGAROA, "Le temple de Tangaroa",
 			 "Le plus petit des temples de Mu, à la limite de la bulle, avec deux bassins devant sa porte : l'un reçoit "
 			 "les morts, l'autre ce qu'on doit à la mer. On y entend l'eau du dehors contre la paroi du dôme.",
+			 categorie="temple",   # pictogramme 🛐 (dev/gen_categories_antichambres_mu.py)
 			 pnj_=[present(HINEMOANA, "Hinemoana", "Une elfe aux cheveux d'algue sèche, entre les deux bassins.")]),
 		lieu(FORGE, "La forge de résonance",
 			 "Une forge de pierre qui sent le corail chauffé et la braise. Des armes et des armures encore sans "

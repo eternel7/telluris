@@ -1394,3 +1394,46 @@ def test_equiper_defaut_une_main_remplit_les_deux_mains(monde):
 	assert av["slots"]["main_droite"] == "item:Couteau_de_chasse"
 	assert av["slots"]["main_gauche"] == "item:Couteau_2"
 	assert av["inventaire"] == []
+
+
+# ── Lignée tirée pondérée par `frequence` (Félins et Oni minoritaires, Auteur 11/12/2026) ──
+
+class _RandFixe:
+	"""`choices` qui rend le tirage demandé au poids près : enregistre les poids reçus."""
+	def __init__(self):
+		self.poids = None
+
+	def choices(self, pop, weights, k):
+		self.poids = list(weights)
+		return [pop[weights.index(max(weights))]]
+
+	def choice(self, pop):
+		return pop[0]
+
+
+def test_tirer_race_pondere_par_frequence_absente_vaut_un():
+	races = [{"id": "humain"}, {"id": "felin", "frequence": 0.2}, {"id": "oni", "frequence": "x"}]
+	r = _RandFixe()
+	assert recrutement.tirer_race(races, r)["id"] == "humain"
+	assert r.poids == [1.0, 0.2, 1.0]          # absent ⇒ 1, illisible ⇒ 1
+
+
+def test_tirer_race_frequence_nulle_jamais_tiree():
+	races = [{"id": "felin", "frequence": 0}, {"id": "oni", "frequence": 1}]
+	rng = random.Random(7)
+	assert {recrutement.tirer_race(races, rng)["id"] for _ in range(200)} == {"oni"}
+
+
+def test_tirer_race_toutes_nulles_retombe_sur_parts_egales():
+	races = [{"id": "felin", "frequence": 0}, {"id": "oni", "frequence": 0}]
+	assert recrutement.tirer_race(races, _RandFixe())["id"] == "felin"
+
+
+def test_felins_et_oni_ont_prenoms_par_sexe_et_noms_propres():
+	for rid in ("felin", "oni"):
+		assert recrutement.PRENOMS[rid]["M"] and recrutement.PRENOMS[rid]["F"]
+		assert recrutement.NOMS[rid]
+		# Un nom de famille dit une Lignée : aucun partagé avec une autre.
+		autres = {n for k, v in recrutement.NOMS.items() if k != rid for n in v}
+		assert not set(recrutement.NOMS[rid]) & autres
+

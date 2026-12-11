@@ -80,10 +80,10 @@ BOUTIQUES = [
 ]
 # Auberges : sans tenancier (aucun `pnj:marchand_auberge`) ; façade provisoire existante.
 AUBERGES = [
-	("Au Passeur de Loire", "auberge_europe01.png"),
+	("Au Passeur de Loire", "auberge_europe01.webp"),
 	("La Gabarre Amarrée", "auberge_europe03.png"),
 	("L'Auberge du Huit-Mai", "auberge_europe04.png"),
-	("À l'Étendard de Dunois", "auberge_europe07.jpg"),
+	("À l'Étendard de Dunois", "auberge_europe07.webp"),
 ]
 
 # Spécialités de cave d'Orléans (calquées sur Lutèce et Reims, prix et poids compris).

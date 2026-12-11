@@ -28,6 +28,10 @@ FAMILLES = {
 	"soins":     "110, 210, 125",
 	"savoir":    "185, 140, 255",
 	"artisanat": "205, 155, 105",
+	# Lieux de pouvoir : sièges des personnalités (`utils/influence`) et leurs semblables.
+	"pouvoir":   "215, 80, 150",    # pourpre : pouvoir civil
+	"ordres":    "240, 225, 150",   # or pâle : ordres, cultes, portails
+	"marges":    "95, 175, 165",    # vert-de-gris : en marge de la cité
 }
 
 # categorie → (famille, pictogramme, libellé avec article)
@@ -94,6 +98,26 @@ METIERS = {
 	"grande_maison_des_arts": ("artisanat", "🎨", "une maison des arts"),
 	"cabinet_des_specimens":  ("artisanat", "🦉", "un cabinet des spécimens"),
 	"grande_corderie":        ("artisanat", "🪢", "une grande corderie"),
+	# Pouvoir civil
+	"palais":                 ("pouvoir", "👑", "un palais"),
+	"hotel_de_ville":         ("pouvoir", "🏛️", "un hôtel de ville"),
+	# Ordres, cultes et portails
+	"temple_portail":         ("ordres", "⛪", "un temple-portail"),
+	"cathedral":              ("ordres", "🔔", "une cathédrale"),
+	"portail":                ("ordres", "🌀", "un portail"),
+	"temple":                 ("ordres", "🛐", "un temple"),
+	"hof":                    ("ordres", "🔥", "un hof"),
+	"bastion_paladin":        ("ordres", "🏰", "un bastion des paladins"),
+	"commanderie":            ("ordres", "✝️", "une commanderie"),
+	"institut_des_architectes": ("ordres", "📐", "un institut des architectes"),
+	"cristallerie_de_mu":     ("ordres", "💠", "une cristallerie"),
+	# En marge de la cité
+	"cour_des_miracles":      ("marges", "🎭", "la Cour des Miracles"),
+	"charbonniere":           ("marges", "🪵", "une charbonnière"),
+	"grotte":                 ("marges", "🕳️", "une grotte"),
+	"salle_des_ulfhednar":    ("marges", "🐺", "la salle des Ulfheðnar"),
+	# Port (famille des routes : un lieu de passage)
+	"quai":                   ("route", "⚓", "un quai"),
 }
 
 # Capacité accordée par TAG → catégorie de `METIERS` qui la représente.

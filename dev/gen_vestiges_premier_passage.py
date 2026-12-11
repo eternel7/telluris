@@ -76,8 +76,8 @@ PORTRAIT_AELIS = "architecte_Aélis_de_Montfaucon_dans_les_invalides.jpg"  # san
 PORTRAIT_AELIS_DIALOGUE = "architecte_Aélis_de_Montfaucon_souriante_transparent.webp"
 PORTRAIT_COMMANDEUR = "templier_humain_m_commandeur_enclos01.png"
 # Images à livrer par l'Auteur (prompts dans la séance, § Prompts d'image des vestiges).
-IMAGE_GALERIE = "galerie_du_commandeur01.jpg"
-IMAGE_ANTICHAMBRE = "antichambre_de_l_arche01.jpg"
+IMAGE_GALERIE = "galerie_du_commandeur01.webp"
+IMAGE_ANTICHAMBRE = "antichambre_de_l_arche01.webp"
 IMAGE_SALLE = "salle_de_l_arche_eteinte.jpg"
 
 # Présences et conditions — les trois états (AVANT · PENDANT · APRÈS, telluris-quetes-pnj).

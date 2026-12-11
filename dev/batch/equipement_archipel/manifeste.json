@@ -1,0 +1,13 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/82hdv9b5m45snd2buh6x5ln0j4rjalabd3kr"
+	],
+	"images": {
+		"felin_f#1": "equipement_felin_f_1.png",
+		"felin_m#1": "equipement_felin_m_1.png",
+		"oni_f#1": "equipement_oni_f_1.png",
+		"oni_m#1": "equipement_oni_m_1.png"
+	}
+}

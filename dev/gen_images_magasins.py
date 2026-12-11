@@ -136,6 +136,7 @@ STYLE_FR = ("Illustration de fantasy médiévale semi-réaliste, dans le style d
 # §0.2 (phrase de l'auteur, telle quelle) + la variété de la foule d'Auxerre : sans elle, des
 # figurants identiques (lot de Rhemi, 09/10). Ogres jamais verts. Répartition ÉGALE entre les cinq
 # Lignées (consigne de l'auteur, 10/10) : avec un tenancier humain, le modèle peuplait la rue d'humains.
+# Félins et Oni : minorité visible, après les cinq (Auteur, 11/12/2026).
 FOULE_FR = ("Des ogres, des nains, des hobbits, des elfes et des humains vaquent à leur occupation, "
 			"en proportions égales : à peu près autant d'ogres que de nains, de hobbits, d'elfes et "
 			"d'humains, bien mêlés — les humains ne sont pas plus nombreux que les autres, même si le "
@@ -145,7 +146,9 @@ FOULE_FR = ("Des ogres, des nains, des hobbits, des elfes et des humains vaquent
 			"fluets, jeunes ou ridés, en gilets colorés ; ogres aux teints humains, burinés, rougeauds ou "
 			"hâlés, jamais verts ni gris-vert — ce ne sont ni des orcs ni des trolls ; certains ont de petits "
 			"crocs pointant de la lèvre inférieure ; humains de toutes origines, aventuriers, gardes, marchands, pèlerins. Tout le monde, "
-			"elfes compris, a un teint de peau humain naturel.")
+			"elfes compris, a un teint de peau humain naturel. Parmi eux passent aussi quelques Félins, aux "
+			"oreilles et à la queue de chat, aux yeux félins, et quelques Oni, aux cornes sur le front, à la "
+			"peau parfois légèrement rougeâtre, bleutée ou grisée, plus rarement d'un blanc immaculé ou presque noire ; ils sont bien moins nombreux que les autres.")
 
 
 # Créativité laissée au modèle (consigne de l'auteur, 10/10) : les exemples du métier ne sont pas
@@ -473,7 +476,9 @@ FOULE = ("The people in the street are ogres, dwarves, halflings, elves and huma
 		 "they are not orcs, goblins or trolls; some have small tusks jutting up from the lower lip —, in tunics, furs "
 		 "or armor, towering over the crowd; humans of every origin: adventurers, guards, merchants, "
 		 "pilgrims, peasants. Everyone, elves included, has a natural human skin tone. Everyone wears "
-		 "medieval clothing; nothing modern.")
+		 "medieval clothing; nothing modern. A few cat-folk also pass by — human in every way but for cat ears, "
+		 "a cat tail and feline eyes — and a few oni, human in build but with one or more horns on the "
+		 "forehead and skin sometimes faintly reddish, bluish or greyish, more rarely pure white or near-black; they are far fewer than the others.")
 
 # Animation de la rue, tirée par lieu (consigne de l'auteur, 11/11 : les façades se ressemblent, la
 # rue est TOUJOURS bondée). Poids : les rues calmes l'emportent, la cohue devient l'exception.

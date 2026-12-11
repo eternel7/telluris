@@ -51,7 +51,7 @@ PAR_METIER = 2
 AUBERGES = [
 	("Auberge du Sacre", "auberge_europe02.png"),
 	("Au Bon Vigneron", "auberge_europe05.png"),
-	("La Crayère", "auberge_europe06.jpg"),
+	("La Crayère", "auberge_europe06.webp"),
 ]
 
 # Par cité : auberges (label, image), graine, et l'enceinte quand la cité n'a pas de portes.
@@ -59,10 +59,10 @@ VILLES = {
 	"lieu:rhemi": {"auberges": AUBERGES, "graine": GRAINE, "enceinte": None},
 	"lieu:chartres": {
 		"auberges": [
-			("Aux Deux Flèches", "auberge_europe01.png"),       # les deux flèches de la cathédrale
+			("Aux Deux Flèches", "auberge_europe01.webp"),       # les deux flèches de la cathédrale
 			("Le Relais de l'Eure", "auberge_europe03.png"),
 			("Au Grenier de Beauce", "auberge_europe04.png"),   # la Beauce, grenier à blé de Chartres
-			("La Halte des Pèlerins", "auberge_europe07.jpg"),
+			("La Halte des Pèlerins", "auberge_europe07.webp"),
 		],
 		"graine": 20261009,
 		# Remparts de chartres_city.webp (1408×768, cases de 16 px), relevés tour par tour le 09/10 :

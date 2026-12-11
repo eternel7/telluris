@@ -14,9 +14,9 @@ Gabarits de prompts pour générer les illustrations du jeu (Gemini). Chaque gab
 
 ### 0.2 Foule de Telluris (quand la scène est peuplée)
 
-> Des ogres, des nains, des hobbits, des elfes et des humains vaquent à leur occupation.
+> Des ogres, des nains, des hobbits, des elfes et des humains vaquent à leur occupation, et parmi eux quelques Félins aux oreilles de chat et quelques Oni cornus.
 
-(Phrase d'origine de l'auteur, à garder **telle quelle** dans tout prompt peuplé — portraits de tenanciers compris.) ⚠️ **Répartition ÉGALE entre les cinq Lignées** (consigne de l'auteur, 10/10/2026) : avec un tenancier humain, le modèle peuplait la rue d'humains — le prompt précise « en proportions égales… les humains ne sont pas plus nombreux que les autres, même si le tenancier est humain » (`FOULE_FR` / `FOULE` de `dev/gen_images_magasins.py`).
+(Phrase de l'auteur, à garder **telle quelle** dans tout prompt peuplé — portraits de tenanciers compris ; Félins et Oni ajoutés le 11/12/2026, minorité visible, plus nombreux dans l'archipel qui correspond au Japon.) ⚠️ **Répartition ÉGALE entre les cinq premières Lignées** (consigne de l'auteur, 10/10/2026) : avec un tenancier humain, le modèle peuplait la rue d'humains — le prompt précise « en proportions égales… les humains ne sont pas plus nombreux que les autres, même si le tenancier est humain » (`FOULE_FR` / `FOULE` de `dev/gen_images_magasins.py`).
 
 - ⚠️ **Combien de monde** (Auteur, 11/11/2026 : rue toujours bondée) : `FOULE` ne dit que QUI passe ; la densité est tirée par lieu (`animation_rue`, `ANIMATIONS_RUE` pondérées : presque déserte → bondée, la cohue en exception), façades ET auberges.
 - ⚠️ **Échelle du tenancier en façade** (même date : tenancier peint plus grand que tout le monde, pire en nain/hobbit — le portrait joint est un gros plan dont le modèle gardait la taille) : `echelle_scene` pose un repère absolu (humain = un tiers de l'image), la taille de la lignée, « jamais la plus grande figure », plan moyen.

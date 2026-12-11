@@ -9,7 +9,7 @@ du script. Lancée depuis /admin/lieux, outil « 🏪 Magasins depuis un JSON »
 Spec :
     {"cite": "lieu:lutecia",
      "magasins": [{"categorie": "auberge", "label": "Au Cheval Blanc",
-                   "image": "auberge_europe01.png", "pos": [12, 30],
+                   "image": "auberge_europe01.webp", "pos": [12, 30],
                    "nom": "…", "portrait": "…",          # optionnels, tenancier générique
                    "tags": ["taverne"], "nuit_messages": ["…"]}]}   # optionnels
 

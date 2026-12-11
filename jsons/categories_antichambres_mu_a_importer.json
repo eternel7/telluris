@@ -1,0 +1,166 @@
+[
+	{
+		"_id": "lieu:conseil_et_templiers_de_mu",
+		"type": "lieu",
+		"label": "Le Conseil et les Templiers de Mu",
+		"image": "conseil_et_templiers_de_mu01.webp",
+		"categorie": "commanderie",
+		"lieu_parent": "lieu:mu",
+		"texte": "Une pyramide à degrés sous un soleil d'or, dont l'escalier monte à des salles où siègent des assemblées qui n'ont jamais eu d'empereur. Des Templiers en gris montent la garde, sans regarder personne.",
+		"pnj": [
+			{
+				"character": "pnj:tuwhare_ihimaera",
+				"nom": "Tūwhare Ihimaera",
+				"portrait": "maitre_de_seance_humain_m_conseil_de_mu01.webp",
+				"probabilite": 1,
+				"conditions": [],
+				"description": "Un homme grave en robe grise, au pied de l'escalier."
+			},
+			{
+				"character": "pnj:tipene_kahurangi",
+				"nom": "Tipene Kahurangi",
+				"portrait": "sergent_du_sceau_nain_m_conseil_de_mu01.webp",
+				"probabilite": 1,
+				"description": "Un vieux nain en gris, assis sur la dernière marche, qui compte les fissures de la pierre."
+			}
+		]
+	},
+	{
+		"_id": "lieu:ouvrages_de_la_peripherie",
+		"type": "lieu",
+		"label": "Les ouvrages de la périphérie",
+		"image": "ouvrages_de_la_peripherie01.webp",
+		"categorie": "institut_des_architectes",
+		"lieu_parent": "lieu:mu",
+		"texte": "Un atelier de pierre contre la lisière, où des clés à vanne pendent aux murs à côté de grilles tordues. Partout, le bruit de l'eau qui court dans les conduites, et l'odeur de la vase.",
+		"pnj": [
+			{
+				"character": "pnj:rangi_waiora",
+				"nom": "Rangi Waiora",
+				"portrait": "technicien_nain_m_ouvrages_de_mu01.webp",
+				"probabilite": 1,
+				"conditions": [],
+				"description": "Un nain trapu penché sur un plan de conduites épinglé à la pierre."
+			}
+		]
+	},
+	{
+		"_id": "lieu:reseau_ancien_de_mu",
+		"type": "lieu",
+		"label": "Le réseau ancien",
+		"image": "reseau_ancien_de_mu01.webp",
+		"categorie": "bastion_paladin",
+		"lieu_parent": "lieu:mu",
+		"texte": "Derrière les ouvrages, des galeries plus anciennes que les plans, des bassins de régulation en gradins reliés par des vannes de pierre, et une eau qui tourne en rond.",
+		"acces": {
+			"cycle": 1,
+			"refus": "Rangi garde la porte du réseau ancien fermée.",
+			"conditions": [
+				{
+					"ou": [
+						{
+							"quete_active": {
+								"types": [
+									"escorte"
+								],
+								"cible": "lieu:chambre_du_sceau"
+							}
+						},
+						{
+							"quete_reussie": {
+								"id": "quete:la_descente_de_mu"
+							}
+						}
+					]
+				}
+			]
+		},
+		"pnj": [
+			{
+				"character": "pnj:hone_parata",
+				"nom": "Hōne Parata",
+				"portrait": "chancelier_hobbit_m_reseau_ancien_de_mu01.webp",
+				"probabilite": 1,
+				"description": "Un hobbit en tunique blanche, derrière une petite table et un registre ouvert, entre deux bassins."
+			}
+		]
+	},
+	{
+		"_id": "lieu:temple_de_tangaroa_de_mu",
+		"type": "lieu",
+		"label": "Le temple de Tangaroa",
+		"image": "temple_de_tangaroa_de_mu01.webp",
+		"categorie": "temple",
+		"lieu_parent": "lieu:mu",
+		"texte": "Le plus petit des temples de Mu, à la limite de la bulle, avec deux bassins devant sa porte : l'un reçoit les morts, l'autre ce qu'on doit à la mer. On y entend l'eau du dehors contre la paroi du dôme.",
+		"pnj": [
+			{
+				"character": "pnj:hinemoana_veilleuse",
+				"nom": "Hinemoana",
+				"portrait": "veilleuse_elfe_f_temple_de_tangaroa01.webp",
+				"probabilite": 1,
+				"conditions": [],
+				"description": "Une elfe aux cheveux d'algue sèche, entre les deux bassins."
+			},
+			{
+				"character": "pnj:kiri_tawhai",
+				"nom": "Kiri Tawhai",
+				"portrait": "acolyte_humaine_f_temple_de_tangaroa01.webp",
+				"probabilite": 1,
+				"description": "Une femme agenouillée au bord du bassin des offrandes, qui repêche à la main ce qui flotte."
+			}
+		]
+	},
+	{
+		"_id": "lieu:quai_des_pecheurs_de_mu",
+		"type": "lieu",
+		"label": "Le quai des pêcheurs",
+		"image": "quai_des_pecheurs_de_mu01.webp",
+		"categorie": "quai",
+		"lieu_parent": "lieu:mu",
+		"texte": "Le quai de pierre au bord du bassin intérieur de Mu, où l'eau de mer filtrée vient battre la bulle. Des barques, des filets qui sèchent, des casiers, et au bout, une cloche de plongée de bronze pendue à un portique.",
+		"pnj": [
+			{
+				"character": "pnj:tamatoa_paepae",
+				"nom": "Tamatoa Paepae",
+				"portrait": "pecheur_ogre_m_quai_de_mu01.webp",
+				"probabilite": 1,
+				"conditions": [],
+				"description": "Un ogre qui ravaude un filet, un tatouage de noms sur l'épaule."
+			},
+			{
+				"character": "pnj:te_rangi_huatahi",
+				"nom": "Te Rangi Huatahi",
+				"portrait": "officiant_elfe_m_quai_de_mu01.webp",
+				"probabilite": 1,
+				"conditions": [],
+				"description": "Un elfe en manteau d'algues tressées, qui jette du sel dans l'eau."
+			},
+			{
+				"character": "pnj:ngaire_koroneho",
+				"nom": "Ngaire Koroneho",
+				"portrait": "naturaliste_hobbit_f_quai_de_mu01.webp",
+				"probabilite": 1,
+				"conditions": [
+					{
+						"quete_active": {
+							"types": [
+								"collect"
+							],
+							"cible": "item:releve_des_courants_de_la_structure",
+							"attendu": false
+						}
+					}
+				],
+				"description": "Une hobbit entourée d'instruments de cuivre et de verre."
+			},
+			{
+				"character": "pnj:pou_l_ecaille",
+				"nom": "Pou « l'Écaille »",
+				"portrait": "passeur_hobbit_m_quai_de_mu01.webp",
+				"probabilite": 1,
+				"description": "Un hobbit maigre qui retourne des poissons fendus sur une claie, au pied de la cloche de plongée."
+			}
+		]
+	}
+]

@@ -51,7 +51,7 @@ LOT = {
 SUR_SEUILS = {"lieu:auxerre"}
 
 LIGNEES = ["humain", "elfe", "nain", "hobbit", "ogre"]
-IMAGE_PROVISOIRE = {"cave": "cave_europe01.jpg", "negociant": "negoce_europe01.jpg"}
+IMAGE_PROVISOIRE = {"cave": "cave_europe01.jpg", "negociant": "negoce_europe01.webp"}
 
 
 def _est_boutique(lieu: dict) -> bool:

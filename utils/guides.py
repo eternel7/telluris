@@ -183,7 +183,7 @@ def generer_guide(metier_id: str, lieu_doc: dict, index: dict, regles: dict, rac
 	metier = ((regles or {}).get("metiers") or {}).get(metier_id)
 	if not metier or not races:
 		return None
-	race = rand.choice(races)
+	race = recrutement.tirer_race(races, rand)
 	sex = rand.choice(["M", "F"])
 	caract = dict(race.get("stats", {}))
 	recrutement._repartir_points(caract, race.get("stats_max", {}), 10)

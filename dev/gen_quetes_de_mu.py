@@ -2089,6 +2089,7 @@ def affaire_poissons():
 		"Le quai de pierre au bord du bassin intérieur de Mu, où l'eau de mer filtrée vient battre la "
 		"bulle. Des barques, des filets qui sèchent, des casiers, et au bout, une cloche de plongée de "
 		"bronze pendue à un portique.",
+		categorie="quai",   # pictogramme ⚓ (dev/gen_categories_antichambres_mu.py)
 		pnj=[present(TAMATOA, "Tamatoa Paepae", "Un ogre qui ravaude un filet, un tatouage de noms sur l'épaule."),
 			 present(TE_RANGI, "Te Rangi Huatahi", "Un elfe en manteau d'algues tressées, qui jette du sel dans l'eau."),
 			 present(NGAIRE, "Ngaire Koroneho", "Une hobbit entourée d'instruments de cuivre et de verre.",
@@ -2356,6 +2357,7 @@ def lieux_ville():
 	ouvrages = lieu(OUVRAGES, "Les ouvrages de la périphérie",
 		"Un atelier de pierre contre la lisière, où des clés à vanne pendent aux murs à côté de grilles "
 		"tordues. Partout, le bruit de l'eau qui court dans les conduites, et l'odeur de la vase.",
+		categorie="institut_des_architectes",   # pictogramme 📐 (dev/gen_categories_antichambres_mu.py)
 		pnj=[present(RANGI, "Rangi Waiora", "Un nain trapu penché sur un plan de conduites épinglé à la pierre.")])
 	institut = lieu(INSTITUT, "L'Institut de Mu",
 		"Une salle haute sous une coupole d'or pâle, où des vasques de corail vivant luisent d'un jaune très "
@@ -2368,6 +2370,7 @@ def lieux_ville():
 	reseau = lieu(RESEAU, "Le réseau ancien",
 		"Derrière les ouvrages, des galeries plus anciennes que les plans, des bassins de régulation en "
 		"gradins reliés par des vannes de pierre, et une eau qui tourne en rond.",
+		categorie="bastion_paladin",   # pictogramme 🏰 (dev/gen_categories_antichambres_mu.py)
 		acces={"cycle": 1, "refus": "Rangi garde la porte du réseau ancien fermée.",
 			   "conditions": [{"ou": [escorte_active(CHAMBRE), apres(Q_DESCENTE)]}]})
 	chambre = lieu(CHAMBRE, "La chambre du sceau",

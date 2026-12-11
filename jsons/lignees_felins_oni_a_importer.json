@@ -1,0 +1,229 @@
+[
+	{
+		"_id": "rules:races",
+		"value": [
+			{
+				"id": "humain",
+				"label": "Humain",
+				"icon": "👤",
+				"stats": {
+					"V": 5,
+					"F": 20,
+					"R": 20,
+					"Ag": 20,
+					"Vol": 30,
+					"Int": 30,
+					"Cha": 30,
+					"Ch": 20
+				},
+				"stats_max": {
+					"V": 8,
+					"F": 50,
+					"R": 50,
+					"Ag": 60,
+					"Vol": 70,
+					"Int": 70,
+					"Cha": 80,
+					"Ch": 60
+				},
+				"max_bonus": {
+					"V": 1,
+					"F": 10,
+					"R": 10,
+					"Ag": 10,
+					"Vol": 10,
+					"Int": 10,
+					"Cha": 10,
+					"Ch": 10
+				},
+				"trait": "Etres polyvalents - Peut dépasser 1 maximum · 3 maxima autorisés"
+			},
+			{
+				"id": "elfe",
+				"label": "Elfe",
+				"icon": "🧝",
+				"stats": {
+					"V": 5,
+					"F": 20,
+					"R": 20,
+					"Ag": 20,
+					"Vol": 30,
+					"Int": 40,
+					"Cha": 30,
+					"Ch": 10
+				},
+				"stats_max": {
+					"V": 8,
+					"F": 50,
+					"R": 40,
+					"Ag": 80,
+					"Vol": 80,
+					"Int": 90,
+					"Cha": 90,
+					"Ch": 40
+				},
+				"nb_max_accessibles": 4,
+				"trait": "Supériorité - 4 maxima autorisés"
+			},
+			{
+				"id": "nain",
+				"label": "Nain",
+				"icon": "⛏",
+				"stats": {
+					"V": 4,
+					"F": 20,
+					"R": 30,
+					"Ag": 15,
+					"Vol": 50,
+					"Int": 30,
+					"Cha": 20,
+					"Ch": 20
+				},
+				"stats_max": {
+					"V": 7,
+					"F": 50,
+					"R": 60,
+					"Ag": 50,
+					"Vol": 90,
+					"Int": 80,
+					"Cha": 60,
+					"Ch": 50
+				},
+				"trait": "Porteurs nés - -1 en malus d'armure"
+			},
+			{
+				"id": "ogre",
+				"label": "Ogre",
+				"icon": "🧌",
+				"stats": {
+					"V": 4,
+					"F": 40,
+					"R": 40,
+					"Ag": 15,
+					"Vol": 20,
+					"Int": 20,
+					"Cha": 10,
+					"Ch": 20
+				},
+				"stats_max": {
+					"V": 7,
+					"F": 70,
+					"R": 70,
+					"Ag": 45,
+					"Vol": 60,
+					"Int": 60,
+					"Cha": 50,
+					"Ch": 50
+				},
+				"trait": "Inspire la Peur (jusqu'à 5)"
+			},
+			{
+				"id": "hobbit",
+				"label": "Hobbit",
+				"icon": "🌿",
+				"stats": {
+					"V": 4,
+					"F": 15,
+					"R": 20,
+					"Ag": 30,
+					"Vol": 50,
+					"Int": 30,
+					"Cha": 30,
+					"Ch": 30
+				},
+				"stats_max": {
+					"V": 7,
+					"F": 40,
+					"R": 40,
+					"Ag": 80,
+					"Vol": 100,
+					"Int": 70,
+					"Cha": 80,
+					"Ch": 70
+				},
+				"trait": "Résistance totale naturelle 1"
+			},
+			{
+				"id": "felin",
+				"label": "Félin",
+				"icon": "🐈",
+				"stats": {
+					"V": 5,
+					"F": 15,
+					"R": 20,
+					"Ag": 30,
+					"Vol": 30,
+					"Int": 30,
+					"Cha": 30,
+					"Ch": 25
+				},
+				"stats_max": {
+					"V": 8,
+					"F": 45,
+					"R": 45,
+					"Ag": 80,
+					"Vol": 70,
+					"Int": 70,
+					"Cha": 70,
+					"Ch": 60
+				},
+				"trait": "Sens félins - Vue dans la pénombre, ouïe fine, équilibre",
+				"frequence": 0.2
+			},
+			{
+				"id": "oni",
+				"label": "Oni",
+				"icon": "👹",
+				"stats": {
+					"V": 5,
+					"F": 25,
+					"R": 25,
+					"Ag": 20,
+					"Vol": 30,
+					"Int": 25,
+					"Cha": 25,
+					"Ch": 20
+				},
+				"stats_max": {
+					"V": 8,
+					"F": 60,
+					"R": 60,
+					"Ag": 55,
+					"Vol": 80,
+					"Int": 65,
+					"Cha": 60,
+					"Ch": 50
+				},
+				"trait": "Cornus - Une ou plusieurs cornes au front",
+				"frequence": 0.2
+			}
+		],
+		"type": "rules"
+	},
+	{
+		"_id": "rules:races_proximity",
+		"value": {
+			"humain": [
+				"nain",
+				"elfe",
+				"ogre"
+			],
+			"elfe": [
+				"humain"
+			],
+			"nain": [
+				"humain",
+				"hobbit"
+			],
+			"ogre": [
+				"humain"
+			],
+			"hobbit": [
+				"nain"
+			],
+			"felin": [],
+			"oni": []
+		},
+		"type": "rules"
+	}
+]

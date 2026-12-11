@@ -46,6 +46,16 @@ def test_grande_maison_sans_entree_herite_de_sa_premiere_categorie(monkeypatch):
 		"metier": ei.LIBELLE_GRANDE_MAISON}
 
 
+def test_lieux_de_pouvoir_ont_leurs_familles_et_ne_reprennent_pas_la_fleur_de_lys_de_la_guilde():
+	"""Sièges des personnalités (`utils/influence`) : trois familles propres ; ⚜️ reste à la guilde."""
+	guilde = ei.METIERS["guilde_aventurier"][1]
+	familles = {"pouvoir", "ordres", "marges"}
+	poses = {c: m for c, m in ei.METIERS.items() if m[0] in familles}
+	assert {m[0] for m in poses.values()} == familles
+	assert all(icone != guilde for _f, icone, _m in poses.values())
+	assert len({ei.FAMILLES[f] for f in ei.FAMILLES}) == len(ei.FAMILLES)   # aucune teinte partagée
+
+
 @pytest.mark.parametrize("doc", [{"categorie": "ville"}, {"categorie": "Porte de rempart"}, {}, None])
 def test_sans_metier_c_est_une_route(doc):
 	assert ei.icone_lieu(doc) == ei.ROUTE

@@ -315,8 +315,40 @@ SOUS_CATEGORIES_NON_PERSONNALISABLES: set = {"legume", "fruit", "boulangerie", "
 # ⚠️ Une clé item-ref (`item:mithril`) se règle SOUS SON ID : sans entrée dédiée, le débit
 # retombe sur la sous-catégorie du doc (`metaux_precieux` pour les trois lingots), puis sur le
 # défaut — jamais sur la clé courte `mithril`.
-APPRO_DEBIT: dict[str, int] = {"fer": 5, "acier": 3, "bronze": 5, "mithril": 1, "herbe": 0, "seve": 0,
-							   "item:mithril": 1, "item:orichalque": 1, "item:adamantite": 1}
+APPRO_DEBIT: dict[str, int] = {
+	"fer": 5,
+	"acier": 3,
+	"bronze": 5,
+	"mithril": 1,
+	"herbe": 0,
+	"seve": 0,
+	"item:mithril": 1,
+	"item:orichalque": 1,
+	"item:adamantite": 1,
+	"cuir_brut": 1,
+	"crins": 1,
+	"tendons": 1,
+	"boyaux": 1,
+	"graisse": 1,
+	"poils": 1,
+	"os": 1,
+	"plumes": 1,
+	"sang": 1,
+	"coeur": 1,
+	"crocs": 1,
+	"yeux": 1,
+	"crane": 1,
+	"griffes": 1,
+	"viande": 1,
+	"foie": 1,
+	"item:viande": 1,
+	"item:foie": 1,
+	"item:boyaux": 1,
+	"item:graisse": 1,
+	"item:Herbes_medicinales": 2,
+	"item:Seve_de_chene": 2,
+	"item:Herbes_a_bruler": 2,
+}
 APPRO_DEBIT_DEFAUT: int = 5
 # Matières LIVRÉES À UNE CATÉGORIE PAR DÉCLARATION, sans qu'aucune de ses recettes les consomme :
 # {categorie_de_lieu: [clé matière, …]}. Le fournisseur les apporte comme une feuille
@@ -327,6 +359,35 @@ APPRO_DEBIT_DEFAUT: int = 5
 # sans cette table, il aurait fallu inventer des pièces pour qu'elle soit livrée quelque part.
 APPRO_EXTRA: dict[str, list] = {
 	"grand_arsenal": ["item:mithril", "item:orichalque", "item:adamantite"],
+	"tannerie": ["cuir_brut", "tendons", "graisse"],
+	"armurerie": ["crins", "tendons", "plumes", "crocs"],
+	"atelier_de_cirier": ["crins", "graisse", "poils", "sang"],
+	"bourrellerie": ["crins"],
+	"brosserie": ["crins", "poils", "plumes"],
+	"corderie": ["crins"],
+	"lutherie": ["crins", "boyaux", "poils", "os"],
+	"atelier_de_l_empenneur": ["tendons", "boyaux", "plumes"],
+	"cordonnerie": ["tendons"],
+	"fletcher": ["tendons", "boyaux", "plumes"],
+	"taxidermie": ["tendons", "graisse", "poils", "os", "plumes", "crocs", "yeux", "crane", "griffes"],
+	"boyauderie": ["boyaux", "graisse", "viande"],
+	"apothicairerie": ["graisse", "foie"],
+	"cabinet_des_specimens": ["graisse", "sang", "coeur", "yeux"],
+	"fumoir": ["graisse", "coeur", "viande", "foie"],
+	"laboratoire_d_alchimie": ["graisse", "sang", "coeur", "yeux", "griffes"],
+	"salaison": ["graisse", "coeur", "viande"],
+	"savonnerie": ["graisse"],
+	"necromancie": ["poils", "crane"],
+	"tissage": ["poils"],
+	"atelier_d_artisan": ["os"],
+	"bijouterie": ["os", "crocs", "griffes"],
+	"tabletterie": ["os", "sang", "crocs", "crane"],
+	"grande_manufacture_textile": ["plumes"],
+	"plumasserie": ["plumes"],
+	"scriptorium": ["plumes", "sang"],
+	"cuisine": ["coeur", "viande", "foie"],
+	"maison_des_conserves": ["item:viande", "item:boyaux"],
+	"grandes_halles_alimentaires": ["item:foie", "item:graisse"],
 }
 
 # ── Magasins de niveau supérieur (grandes manufactures) ─────────────────────────
@@ -431,12 +492,13 @@ COMBAT_SLOTS_MAX: int = 15
 # ⚠️ Valeurs vides par défaut : aucun fichier du dossier `icons/effects` n'a de découpe
 # garantie sans configuration, et une animation mal découpée est pire que pas d'animation.
 # Le contenu se règle en base (/admin → variables de monde), jamais dans le code.
+# Valeurs de la base (sons d'action `animation:son_*`) ; une animation absente = aucun effet.
 COMBAT_ANIMATIONS_DEFAUT: dict[str, str] = {
-	"cac": "", "jet": "", "tir": "",        # modes d'attaque du joueur
-	"monstre": "",                          # attaque de monstre sans animation d'espèce
-	"sort": "", "competence": "", "consommable": "",
-	"soin": "", "buff": "", "debuff": "",   # effets sans dégâts
-	"miss": "", "fumble": "", "dissipation": "",
+	"cac": "animation:son_cac", "jet": "animation:son_jet", "tir": "animation:son_tir",  # modes d'attaque du joueur
+	"monstre": "animation:son_monstre",  # attaque de monstre sans animation d'espèce
+	"sort": "animation:son_sort", "competence": "animation:son_competence", "consommable": "animation:son_consommable",
+	"soin": "animation:son_soin", "buff": "animation:son_buff", "debuff": "animation:son_debuff",  # effets sans dégâts
+	"miss": "animation:son_miss", "fumble": "animation:son_fumble", "dissipation": "animation:son_dissipation",
 }
 
 # ── Relation marchand (marchandage volontaire) ───────────────────────────────────

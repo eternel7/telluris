@@ -40,6 +40,13 @@ RECETTES = [
 ]
 
 
+@pytest.fixture(autouse=True)
+def _sans_livraison_declaree(monkeypatch):
+	"""La fusion seule est testée ici : `APPRO_EXTRA` (livraisons déclarées, dépouilles comprises
+	depuis que ses défauts suivent la base) ajouterait ses clés aux besoins et aux feuilles."""
+	monkeypatch.setattr(character_stats, "APPRO_EXTRA", {})
+
+
 @pytest.fixture
 def monde(monkeypatch):
 	"""Index de marché bâtis sur RECETTES, table de fusion contrôlée. Les caches process

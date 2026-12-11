@@ -12,7 +12,7 @@ Sources brutes sorties de `docs/lore/` : **hors canon** et hors de `/admin/lore`
 | `cites/20261025_portails_d_aix_la_chapelle.md` | `cites/20260824_decrire_aix_la_chapelle.md` |
 | `monde/20260821_portail_des_profondeurs.md` | `cites/20260820_decrire_akureyri_fortifiee.md` |
 | `monde/20260819_frise_chronologique_de_telluris.md`, `monde/20260821_frise_chronologique_de_telluris.md`, `monde/20260826_chronologie_des_cites_telluris.md` | `monde/20261011_frise_chronologique_fusionnee.md` |
-| `monde/20261122_autres_lignees_anthropes.md` | `monde/20261122_lignee_feline.md` |
+| `monde/20261122_autres_lignees_anthropes.md`, `monde/20261211_lignees_de_l_archipel.md` | `monde/20261122_lignee_feline.md` |
 | `monde/20260826_creer_un_systeme_de_portails.md` | `monde/20261120_reseau_des_portails.md` |
 | `monde/20261124_revue_des_contradictions.md` | chaque correction dans la séance de son sujet |
 | `personnages/20261003_prompt_pour_elise.md` | `personnages/20261003_scenario_d_elise.md` |

@@ -63,24 +63,24 @@ ECART_MIN = 2          # cases entre deux seuils, pour ne pas empiler les enseig
 # s'il manque, le lieu est écrit quand même (il est jouable, seule l'illustration manque) et
 # listé dans le .txt — même convention que dev/gen_magasins_auxerre.py.
 ENSEIGNES = {
-	"grande_apothicairerie":             ("la_grande_officine_de_lutecia",   "La Grande Officine",                "apothicairerie_europe03.png"),
-	"institut_medico_alchimique":        ("l_institut_des_humeurs",          "L'Institut des Humeurs",            "cabinet_alchimie_europe02.png"),
+	"grande_apothicairerie":             ("la_grande_officine_de_lutecia",   "La Grande Officine",                "apothicairerie_europe03.webp"),
+	"institut_medico_alchimique":        ("l_institut_des_humeurs",          "L'Institut des Humeurs",            "cabinet_alchimie_europe02.webp"),
 	"grand_arsenal":                     ("l_arsenal_de_lutecia",            "L'Arsenal de Lutèce",               "armurerie_europe05.png"),
 	"grande_manufacture_du_cuir":        ("la_grande_megisserie",            "La Grande Mégisserie",              "tannerie_europe04.png"),
 	"grande_manufacture_textile":        ("la_manufacture_des_toiles",       "La Manufacture des Toiles",         "tissage_europe03.png"),
 	"grandes_halles_alimentaires":       ("les_grandes_halles",              "Les Grandes Halles",                "epicerie_europe06.png"),
 	"grande_orfevrerie":                 ("l_orfevrerie_royale",             "L'Orfèvrerie Royale",               "bijouterie_europe04.png"),
-	"manufacture_des_instruments":       ("la_manufacture_des_instruments",  "La Manufacture des Instruments",    "lutherie_europe02.png"),
+	"manufacture_des_instruments":       ("la_manufacture_des_instruments",  "La Manufacture des Instruments",    "lutherie_europe02.webp"),
 	"grande_maison_des_arts":            ("la_maison_des_arts",              "La Maison des Arts",                "atelier_d_artisan_europe04.png"),
-	"manufacture_des_savons_et_parfums": ("la_maison_des_parfums",           "La Maison des Parfums",             "savonnerie_europe01.png"),
-	"grand_scriptorium":                 ("le_grand_scriptorium_de_lutecia", "Le Grand Scriptorium",              "scriptorium_europe03.png"),
-	"grand_laboratoire_alchimique":      ("le_grand_athanor",                "Le Grand Athanor",                  "cabinet_alchimie_europe01.png"),
-	"institut_de_thanaturgie":           ("l_institut_de_thanaturgie",       "L'Institut de Thanaturgie",         "necromancie_europe01.png"),
-	"cabinet_des_specimens":             ("le_cabinet_des_specimens",        "Le Cabinet des Spécimens",          "taxidermie_europe02.png"),
-	"grande_corderie":                   ("la_grande_corderie_de_lutecia",   "La Grande Corderie",                "corderie_europe02.png"),
-	"grand_atelier_d_empennage":         ("le_grand_atelier_d_empennage",    "Le Grand Atelier d'Empennage",      "archerie_europe02.png"),
-	"grande_boulangerie":                ("le_grand_fournil_de_lutecia",     "Le Grand Fournil",                  "boulangerie_europe03.png"),
-	"maison_des_conserves":              ("la_maison_des_conserves",         "La Maison des Conserves",           "salaison_europe02.png"),
+	"manufacture_des_savons_et_parfums": ("la_maison_des_parfums",           "La Maison des Parfums",             "savonnerie_europe01.webp"),
+	"grand_scriptorium":                 ("le_grand_scriptorium_de_lutecia", "Le Grand Scriptorium",              "scriptorium_europe03.webp"),
+	"grand_laboratoire_alchimique":      ("le_grand_athanor",                "Le Grand Athanor",                  "cabinet_alchimie_europe01.webp"),
+	"institut_de_thanaturgie":           ("l_institut_de_thanaturgie",       "L'Institut de Thanaturgie",         "necromancie_europe01.webp"),
+	"cabinet_des_specimens":             ("le_cabinet_des_specimens",        "Le Cabinet des Spécimens",          "taxidermie_europe02.webp"),
+	"grande_corderie":                   ("la_grande_corderie_de_lutecia",   "La Grande Corderie",                "corderie_europe02.webp"),
+	"grand_atelier_d_empennage":         ("le_grand_atelier_d_empennage",    "Le Grand Atelier d'Empennage",      "archerie_europe02.webp"),
+	"grande_boulangerie":                ("le_grand_fournil_de_lutecia",     "Le Grand Fournil",                  "boulangerie_europe03.webp"),
+	"maison_des_conserves":              ("la_maison_des_conserves",         "La Maison des Conserves",           "salaison_europe02.webp"),
 }
 
 

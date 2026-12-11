@@ -28,7 +28,7 @@ class CharacterDocument(BaseModel):
     prenom:   str
     nom:      str
     sexe:     str             # "M" | "F"
-    race:     str             # "humain" | "elfe" | "nain" | "ogre" | "hobbit"
+    race:     str             # "humain" | "elfe" | "nain" | "ogre" | "hobbit" | "felin" | "oni"
     vocation: str             # id de vocation
     image: Optional[str] = None   # URL de l'image
 

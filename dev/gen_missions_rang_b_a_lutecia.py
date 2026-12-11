@@ -127,9 +127,9 @@ PORTRAITS = {
 IMAGES = {
 	HOTEL: "hotel_de_ville_d_aix_la_chapelle.jpg",
 	CHAPELLE: "chapelle_palatine.jpg",
-	PORTE_MARS: "porte_de_mars_rhemi.jpg",
-	ENCLOS: "enclos_du_temple_lutecia.jpg",
-	CRYPTE: "crypte_de_chartres.jpg",
+	PORTE_MARS: "porte_de_mars_rhemi.webp",
+	ENCLOS: "enclos_du_temple_lutecia.webp",
+	CRYPTE: "crypte_de_chartres.webp",
 	LABYRINTHE: "labyrinthe_du_puits_de_chartres.jpg",
 }
 

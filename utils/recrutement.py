@@ -380,6 +380,28 @@ PRENOMS = {
             "Camélia", "Eglantine", "Lobelia", "Menthe", "Myrtille", "Pâquerette"
         ]
     },
+    "felin": {
+        # Félins et Oni (Auteur, 11/12/2026) : prénoms de l'archipel qui correspond au Japon, leur
+        # berceau ; mutualisés avec le pool humain comme pour toute Lignée (PRENOM_RACE_MUTUALISEE).
+        "M": [
+            "Asahi", "Eiji", "Goro", "Hayato", "Ichiro", "Jiro",
+            "Kenta", "Makoto", "Noboru", "Ryota", "Shota", "Tetsuya"
+        ],
+        "F": [
+            "Aiko", "Chiyo", "Emi", "Fumiko", "Hana", "Kiku",
+            "Mai", "Natsuki", "Rin", "Sakura", "Tamaki", "Yume"
+        ]
+    },
+    "oni": {
+        "M": [
+            "Gonta", "Hachiro", "Isamu", "Jubei", "Kazuo", "Kotaro",
+            "Saburo", "Shiro", "Tadashi", "Takeo", "Toshiro", "Yasuo"
+        ],
+        "F": [
+            "Ayame", "Chie", "Etsuko", "Haruka", "Izumi", "Kaori",
+            "Michiko", "Nanami", "Reiko", "Sayuri", "Tomoe", "Yoko"
+        ]
+    },
     "defaut": {
         "M": ["Jor", "Kel", "Mar", "Ren", "Dan", "Gor", "Mal", "Zor"],
         "F": ["Ana", "Isa", "Lena", "Mira", "Aya", "Eva", "Lia", "Nia"]
@@ -451,6 +473,14 @@ NOMS = {
     "hobbit": [
         "Bonpré", "Fouilleterre", "Pied-Léger", "Souscolline", "Troisquarts",
         "Basse-Vallée", "Chaud-Chaudron", "Douce-Amande", "Petit-Pas", "Verte-Herbe"
+    ],
+    "felin": [
+        "Aoki", "Fujita", "Hayashi", "Ikeda", "Kimura", "Matsumoto",
+        "Mori", "Nishimura", "Okada", "Saito", "Shimizu", "Ueda"
+    ],
+    "oni": [
+        "Endo", "Fukuda", "Goto", "Hasegawa", "Inoue", "Ishikawa",
+        "Kondo", "Maeda", "Murakami", "Ogawa", "Sakamoto", "Yamaguchi"
     ],
     "defaut": [
         "Sans-Terre", "l'Errant", "du Chemin",
@@ -710,6 +740,22 @@ def _tirer_exigences(niveau: int) -> dict:
 	return {"part_butin_pct": part, "clauses": clauses}
 
 
+def tirer_race(races: list, rand=random) -> dict:
+	"""Lignée d'un PNJ tiré (recrue, guide), pondérée par `frequence` du doc `rules:races`
+	(Auteur, 11/12/2026 : Félins et Oni minoritaires). Champ absent ou illisible ⇒ 1 (parts
+	égales, comportement d'avant) ; 0 ⇒ jamais tirée. Tous à 0 ⇒ parts égales.
+	⚠️ La création de personnage n'en tient pas compte : le joueur choisit librement."""
+	def poids(r):
+		try:
+			return max(0.0, float(r.get("frequence", 1)))
+		except (TypeError, ValueError):
+			return 1.0
+	poids_ = [poids(r) for r in races]
+	if not any(poids_):
+		return rand.choice(races)
+	return rand.choices(races, weights=poids_, k=1)[0]
+
+
 def generer_aventurier(guild_doc: dict, parent_doc: dict | None, niveau_max: int,
 					   portraits: list | None = None) -> dict | None:
 	"""Doc `aventurier:*` procédural, MIROIR du character : race/sexe/vocation tirés sur
@@ -721,7 +767,7 @@ def generer_aventurier(guild_doc: dict, parent_doc: dict | None, niveau_max: int
 	if not races or not vocations:
 		return None
 
-	race = random.choice(races)
+	race = tirer_race(races)
 	vocation = random.choice(vocations)
 	sex = random.choice(["M", "F"])
 	niveau = random.randint(0, max(0, int(niveau_max)))
