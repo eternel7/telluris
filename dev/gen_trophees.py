@@ -48,6 +48,55 @@ from gen_recettes_orphelins import brancher_moteur, dernier_dump  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "jsons", "trophees_a_importer.json")
 
+# Portée d'une recette à trophée (Auteur, 11/12, trois questionnaires) : la RÉGION LÉGENDAIRE de
+# l'espèce, et elle seule, quand elle est ÉVIDENTE — une région sans grande maison laisse la pièce
+# sans atelier, c'est voulu (elle s'ouvrira avec la maison). Toute autre espèce (anges, démons,
+# dragons sans terre, mythes grecs, manticore, phénix, licorne, griffon, troll, loup géant,
+# wyverne, mammouth, krakens…) reste MONDIALE, Islande comprise. Le champ est posé sur les recettes déjà en base par
+# dev/gen_localisation_trophees.py : une recette qui ne diffère du dump que par lui compte comme
+# déjà en base (`sans_portee`).
+REGIONS_TROPHEES = {
+	# Matière de Bretagne et pays de Galles
+	"twrch_trwyth": ["lieu:angleterre"], "gwyn_ap_nudd": ["lieu:angleterre"],
+	"cath_palug": ["lieu:angleterre"], "bete_glatissante": ["lieu:angleterre"],
+	"dragon_rouge": ["lieu:angleterre"], "dragon_blanc": ["lieu:angleterre"],   # Dinas Emrys
+	# France
+	**{e: ["lieu:france"] for e in ("bete_du_gevaudan", "tarasque", "geant_du_mont_saint_michel",
+								 "serpent_de_marcel")},
+	# Mythes grecs (hydre, cerbère, cyclope, gorgone) : MONDIAUX (Auteur, 11/12)
+	"ladon": ["lieu:maroc"],                       # jardin des Hespérides, au-delà des Colonnes
+	# Europe de l'Est et Anatolie
+	"balaur": ["lieu:roumanie"],                   # Carpates
+	"zmey_gorynych": ["lieu:pologne_ruthenie"],    # terres de Kiev
+	"illuyanka": ["lieu:anatolie"],
+	# Arabie, Afrique, Japon — la manticore reste MONDIALE (Auteur, 11/12)
+	"geant_de_ad": ["lieu:arabie", "lieu:levant"], # Iram ; donjon de Pétra
+	"grootslang": ["lieu:namib_kalahari", "lieu:le_cap"],   # Richtersveld
+	"yamata_no_orochi": ["lieu:japon", "lieu:tokyo"],       # Izumo ; Tokyo sans parent
+}
+
+
+def espece_du_trophee(trophee_id: str):
+	"""Slug d'espèce de la table dont l'id du trophée dérive (`item:<espece>_<partie>…`), préfixe le
+	plus long : `item:dragon_rouge_tete_morceau` → `dragon_rouge`. None hors table."""
+	slug = (trophee_id or "").split(":", 1)[-1]
+	cands = [e for e in REGIONS_TROPHEES if slug == e or slug.startswith(e + "_")]
+	return max(cands, key=len) if cands else None
+
+
+def portee_trophee(trophee_id: str) -> list:
+	"""`lieu_portee` d'une recette à ce trophée : région légendaire, `[]` = mondiale."""
+	espece = espece_du_trophee(trophee_id)
+	return list(REGIONS_TROPHEES[espece]) if espece else []
+
+
+def avec_portee(recette: dict, trophee_id: str) -> dict:
+	"""La recette, `lieu_portee` posé si l'espèce a une région (absent sinon : mondiale)."""
+	portee = portee_trophee(trophee_id)
+	if portee:
+		recette["lieu_portee"] = portee
+	return recette
+
 # Dangerosité d'une espèce (somme des milieux de `base_attributes`) → palier. Bornes reprises
 # de l'en-tête de la table de dev/gen_fabrication_matieres.py : basilic, cockatrice → 2 ;
 # chimère, cerbère → 3 ; anges, archanges → 4 ; avatar, Bête de l'Apocalypse → 5.
@@ -294,9 +343,10 @@ def item_doc(slug: str, socle: dict, rarete_palier: str | None) -> dict:
 
 
 def recette_doc(slug: str) -> dict:
-	"""Le trophée en tête, marqué `trophee: true` ; les intrants ordinaires ensuite."""
+	"""Le trophée en tête, marqué `trophee: true` ; les intrants ordinaires ensuite ; portée de
+	l'espèce (`avec_portee`)."""
 	p = PIECES[slug]
-	return {
+	return avec_portee({
 		"_id": "recette:%s_%s" % (p["categorie"], slug.lower()),
 		"type": "recette",
 		"lieu_categorie": p["categorie"],
@@ -306,7 +356,12 @@ def recette_doc(slug: str) -> dict:
 			({"item": cle} if cle.startswith("item:") else {"sous_categorie": cle}) | {"quantite": q}
 			for cle, q in p["intrants"]
 		],
-	}
+	}, p["trophee"])
+
+
+def sans_portee(doc: dict) -> dict:
+	"""Le doc hors `_rev` et `lieu_portee` (champ tenu par dev/gen_localisation_trophees.py)."""
+	return {k: v for k, v in doc.items() if k not in ("_rev", "lieu_portee")}
 
 
 def tags_famille(doc: dict) -> list:
@@ -406,7 +461,7 @@ def main():
 			existant = index.get(d["_id"])
 			if existant is None:
 				nouveaux.append(d)
-			elif {k: v for k, v in existant.items() if k != "_rev"} == d:
+			elif sans_portee(existant) == sans_portee(d):
 				deja += 1
 			else:
 				erreurs.append("%s : _id déjà pris par un autre doc" % d["_id"])
@@ -423,7 +478,9 @@ def main():
 		p = PIECES[slug]
 		if p["trophee"] in consommees:
 			erreurs.append("%s : %s consommé par une recette de production" % (slug, p["trophee"]))
-		for l in (l for l in lieux if l.get("categorie") == p["categorie"]):
+		maisons = [l for l in lieux if l.get("categorie") == p["categorie"]
+				   and marche.portee_recette_ok(recette, l)]
+		for l in maisons:
 			if any(r["_id"] == recette["_id"] for r in marche.recettes_lieu(l)):
 				erreurs.append("%s : cuit par le tick de %s" % (slug, l["_id"]))
 			if doc["_id"] not in commande.catalogue_commandable(l):
