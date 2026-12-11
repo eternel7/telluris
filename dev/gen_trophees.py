@@ -51,8 +51,8 @@ SORTIE = os.path.join(RACINE, "jsons", "trophees_a_importer.json")
 # Portée d'une recette à trophée (Auteur, 11/12, trois questionnaires) : la RÉGION LÉGENDAIRE de
 # l'espèce, et elle seule, quand elle est ÉVIDENTE — une région sans grande maison laisse la pièce
 # sans atelier, c'est voulu (elle s'ouvrira avec la maison). Toute autre espèce (anges, démons,
-# dragons sans terre, phénix, licorne, griffon, troll, loup géant, wyverne, mammouth, krakens…)
-# reste MONDIALE, Islande comprise. Le champ est posé sur les recettes déjà en base par
+# dragons sans terre, mythes grecs, manticore, phénix, licorne, griffon, troll, loup géant,
+# wyverne, mammouth, krakens…) reste MONDIALE, Islande comprise. Le champ est posé sur les recettes déjà en base par
 # dev/gen_localisation_trophees.py : une recette qui ne diffère du dump que par lui compte comme
 # déjà en base (`sans_portee`).
 REGIONS_TROPHEES = {
@@ -63,16 +63,13 @@ REGIONS_TROPHEES = {
 	# France
 	**{e: ["lieu:france"] for e in ("bete_du_gevaudan", "tarasque", "geant_du_mont_saint_michel",
 								 "serpent_de_marcel")},
-	# Grèce
-	"hydre": ["lieu:balkans"], "cerbere": ["lieu:balkans"], "cyclope": ["lieu:balkans"],
-	"gorgone": ["lieu:balkans"],
+	# Mythes grecs (hydre, cerbère, cyclope, gorgone) : MONDIAUX (Auteur, 11/12)
 	"ladon": ["lieu:maroc"],                       # jardin des Hespérides, au-delà des Colonnes
 	# Europe de l'Est et Anatolie
 	"balaur": ["lieu:roumanie"],                   # Carpates
 	"zmey_gorynych": ["lieu:pologne_ruthenie"],    # terres de Kiev
 	"illuyanka": ["lieu:anatolie"],
-	# Orient, Arabie, Afrique, Japon
-	"manticore": ["lieu:perse"],
+	# Arabie, Afrique, Japon — la manticore reste MONDIALE (Auteur, 11/12)
 	"geant_de_ad": ["lieu:arabie", "lieu:levant"], # Iram ; donjon de Pétra
 	"grootslang": ["lieu:namib_kalahari", "lieu:le_cap"],   # Richtersveld
 	"yamata_no_orochi": ["lieu:japon", "lieu:tokyo"],       # Izumo ; Tokyo sans parent

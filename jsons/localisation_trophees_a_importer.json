@@ -1,51 +1,5 @@
 [
 	{
-		"_id": "recette:cabinet_des_specimens_baton_vertebre_de_l_hydre",
-		"type": "recette",
-		"lieu_categorie": "cabinet_des_specimens",
-		"objet_final": "Baton_vertebre_de_l_hydre",
-		"quantite_produite": 1,
-		"matieres_premieres": [
-			{
-				"item": "item:hydre_queue_morceau",
-				"quantite": 1,
-				"trophee": true
-			},
-			{
-				"sous_categorie": "os",
-				"quantite": 1
-			}
-		],
-		"lieu_portee": [
-			"lieu:balkans"
-		]
-	},
-	{
-		"_id": "recette:cabinet_des_specimens_lanterne_de_cyclope",
-		"type": "recette",
-		"lieu_categorie": "cabinet_des_specimens",
-		"objet_final": "Lanterne_de_cyclope",
-		"quantite_produite": 1,
-		"matieres_premieres": [
-			{
-				"item": "item:cyclope_tete",
-				"quantite": 1,
-				"trophee": true
-			},
-			{
-				"item": "item:Cire_d_abeille",
-				"quantite": 2
-			},
-			{
-				"item": "item:Meche",
-				"quantite": 1
-			}
-		],
-		"lieu_portee": [
-			"lieu:balkans"
-		]
-	},
-	{
 		"_id": "recette:cabinet_des_specimens_os_geant_de_ad",
 		"type": "recette",
 		"lieu_categorie": "cabinet_des_specimens",
@@ -298,27 +252,6 @@
 		],
 		"lieu_portee": [
 			"lieu:angleterre"
-		]
-	},
-	{
-		"_id": "recette:cabinet_des_specimens_tete_naturalisee_hydre",
-		"type": "recette",
-		"lieu_categorie": "cabinet_des_specimens",
-		"objet_final": "Tete_naturalisee_hydre",
-		"quantite_produite": 1,
-		"matieres_premieres": [
-			{
-				"item": "item:hydre_tete_morceau",
-				"quantite": 1,
-				"trophee": true
-			},
-			{
-				"sous_categorie": "os",
-				"quantite": 1
-			}
-		],
-		"lieu_portee": [
-			"lieu:balkans"
 		]
 	},
 	{
@@ -595,27 +528,6 @@
 		"lieu_portee": [
 			"lieu:namib_kalahari",
 			"lieu:le_cap"
-		]
-	},
-	{
-		"_id": "recette:grand_arsenal_ecailles_hydre",
-		"type": "recette",
-		"lieu_categorie": "grand_arsenal",
-		"objet_final": "ecailles_hydre",
-		"quantite_produite": 1,
-		"matieres_premieres": [
-			{
-				"item": "item:hydre_corps_morceau",
-				"quantite": 1,
-				"trophee": true
-			},
-			{
-				"sous_categorie": "fer",
-				"quantite": 1
-			}
-		],
-		"lieu_portee": [
-			"lieu:balkans"
 		]
 	},
 	{
@@ -1034,31 +946,6 @@
 		]
 	},
 	{
-		"_id": "recette:grand_laboratoire_alchimique_elixir_de_sang_d_hydre",
-		"type": "recette",
-		"lieu_categorie": "grand_laboratoire_alchimique",
-		"objet_final": "Elixir_de_sang_d_hydre",
-		"quantite_produite": 1,
-		"matieres_premieres": [
-			{
-				"item": "item:hydre_corps_morceau",
-				"quantite": 1,
-				"trophee": true
-			},
-			{
-				"item": "item:Herbes_medicinales",
-				"quantite": 1
-			},
-			{
-				"sous_categorie": "reactif_brut",
-				"quantite": 1
-			}
-		],
-		"lieu_portee": [
-			"lieu:balkans"
-		]
-	},
-	{
 		"_id": "recette:grand_laboratoire_alchimique_elixir_de_sang_de_dragon",
 		"type": "recette",
 		"lieu_categorie": "grand_laboratoire_alchimique",
@@ -1102,31 +989,6 @@
 		],
 		"lieu_portee": [
 			"lieu:pologne_ruthenie"
-		]
-	},
-	{
-		"_id": "recette:grande_manufacture_du_cuir_fouet_dard_de_manticore",
-		"type": "recette",
-		"lieu_categorie": "grande_manufacture_du_cuir",
-		"objet_final": "Fouet_dard_de_manticore",
-		"quantite_produite": 1,
-		"matieres_premieres": [
-			{
-				"item": "item:manticore_queue",
-				"quantite": 1,
-				"trophee": true
-			},
-			{
-				"sous_categorie": "cuir",
-				"quantite": 1
-			},
-			{
-				"sous_categorie": "tendons",
-				"quantite": 1
-			}
-		],
-		"lieu_portee": [
-			"lieu:perse"
 		]
 	},
 	{
@@ -1295,52 +1157,6 @@
 		],
 		"lieu_portee": [
 			"lieu:angleterre"
-		]
-	},
-	{
-		"_id": "recette:grande_orfevrerie_collier_des_trois_crocs",
-		"type": "recette",
-		"lieu_categorie": "grande_orfevrerie",
-		"objet_final": "Collier_des_trois_crocs",
-		"quantite_produite": 1,
-		"matieres_premieres": [
-			{
-				"item": "item:cerbere_tete",
-				"quantite": 1,
-				"trophee": true
-			},
-			{
-				"sous_categorie": "metaux_precieux",
-				"quantite": 1
-			},
-			{
-				"sous_categorie": "cuir",
-				"quantite": 1
-			}
-		],
-		"lieu_portee": [
-			"lieu:balkans"
-		]
-	},
-	{
-		"_id": "recette:grande_orfevrerie_oeil_de_gorgone_serti",
-		"type": "recette",
-		"lieu_categorie": "grande_orfevrerie",
-		"objet_final": "Oeil_de_gorgone_serti",
-		"quantite_produite": 1,
-		"matieres_premieres": [
-			{
-				"item": "item:gorgone_tete",
-				"quantite": 1,
-				"trophee": true
-			},
-			{
-				"sous_categorie": "metaux_precieux",
-				"quantite": 1
-			}
-		],
-		"lieu_portee": [
-			"lieu:balkans"
 		]
 	},
 	{

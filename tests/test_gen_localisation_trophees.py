@@ -58,15 +58,16 @@ def _recette(rid, trophee="item:twrch_trwyth_tete_morceau", **extra):
 
 def test_espece_par_le_prefixe_le_plus_long():
 	assert gen_trophees.espece_du_trophee("item:dragon_rouge_tete_morceau") == "dragon_rouge"
-	assert gen_trophees.espece_du_trophee("item:dragon_hydre_corps") is None   # pas l'hydre
-	assert gen_trophees.espece_du_trophee("item:hydre_queue_morceau") == "hydre"
+	assert gen_trophees.espece_du_trophee("item:dragon_blanc_patte_morceau") == "dragon_blanc"
+	assert gen_trophees.espece_du_trophee("item:dragon_hydre_corps") is None
 
 
 def test_region_legendaire_seule_sinon_mondiale():
 	assert gen_trophees.portee_trophee("item:twrch_trwyth_corps") == ["lieu:angleterre"]
 	assert gen_trophees.portee_trophee("item:tarasque_tete_morceau") == ["lieu:france"]
 	for mondiale in ("item:dragon_tete", "item:seraphin_aile", "item:loup_geant_corps",
-					 "item:prince_demon_tete", "item:wyvern_patte"):
+					 "item:prince_demon_tete", "item:wyvern_patte", "item:hydre_tete_morceau",
+					 "item:cerbere_tete", "item:manticore_queue"):
 		assert gen_trophees.portee_trophee(mondiale) == []
 
 
@@ -113,8 +114,8 @@ def test_une_portee_sans_aucune_maison_est_acceptee():
 def test_les_generateurs_de_trophees_posent_la_meme_portee():
 	for slug, p in gen_trophees.PIECES.items():
 		assert gen_trophees.recette_doc(slug).get("lieu_portee", []) == gen_trophees.portee_trophee(p["trophee"])
-	r = gen_trophees_legendaires.recette_trophee("grand_arsenal", "X", "item:hydre_tete", [("fer", 1)])
-	assert r["lieu_portee"] == ["lieu:balkans"]
+	r = gen_trophees_legendaires.recette_trophee("grand_arsenal", "X", "item:balaur_patte", [("fer", 1)])
+	assert r["lieu_portee"] == ["lieu:roumanie"]
 	assert "lieu_portee" not in gen_trophees_legendaires.recette_trophee("grand_arsenal", "X", "item:avatar_tete", [])
 
 
