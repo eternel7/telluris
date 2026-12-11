@@ -70,7 +70,7 @@ def test_pivot_dun_5x4():
 	emprise 4x5 centrée en travers (y 1..4 → 0..4, arrondi vers le bas)."""
 	empereur = _acteur(1, 1, "5x4", "triangle", "bas")
 	etat = jetons.pas_jeton(empereur, 1, 0, set(), _ouvert(12, 12))
-	assert etat == ({"x": 3, "y": 0}, "droite")
+	assert etat == ({"x": 3, "y": 0}, "droite", 0)
 	pivote = {"pos": etat[0], "jeton": empereur["jeton"], "cap": etat[1]}
 	assert jetons.emprise(pivote) == (3, 0, 4, 5)
 
@@ -82,7 +82,7 @@ def test_corps_en_longueur_2x5():
 	ver = _acteur(4, 1, "2x5", "rectangle", "bas")
 	assert jetons.emprise(ver) == (4, 1, 2, 5)
 	etat = jetons.pas_jeton(ver, 1, 0, set(), _ouvert(12, 12))
-	assert etat == ({"x": 2, "y": 2}, "droite")
+	assert etat == ({"x": 2, "y": 2}, "droite", 0)
 	assert jetons.emprise({"pos": etat[0], "jeton": ver["jeton"], "cap": etat[1]}) == (2, 2, 5, 2)
 
 
@@ -157,36 +157,36 @@ def test_cap_vers():
 
 def test_translation_dun_carre_prend_le_cap_du_pas():
 	carre = _acteur(1, 1, "2x2")
-	assert jetons.pas_jeton(carre, 1, 0, set(), _ouvert(7, 7)) == ({"x": 2, "y": 1}, "droite")
+	assert jetons.pas_jeton(carre, 1, 0, set(), _ouvert(7, 7)) == ({"x": 2, "y": 1}, "droite", 0)
 
 
 def test_pas_diagonal_garde_le_cap():
-	assert jetons.pas_jeton(_dragon(1, 1), 1, 1, set(), _ouvert(7, 7)) == ({"x": 2, "y": 2}, "bas")
+	assert jetons.pas_jeton(_dragon(1, 1), 1, 1, set(), _ouvert(7, 7)) == ({"x": 2, "y": 2}, "bas", 0)
 
 
 def test_pivot_le_bord_avant_avance_dune_case():
 	"""Dragon bas en (1,1) (x 1..3, y 1..2) qui part à droite : il pivote, son bord avant passe
 	de x=3 à x=4, et il reste centré en travers (arrondi vers le bas)."""
 	etat = jetons.pas_jeton(_dragon(1, 1), 1, 0, set(), _ouvert(7, 7))
-	assert etat == ({"x": 3, "y": 0}, "droite")
+	assert etat == ({"x": 3, "y": 0}, "droite", 0)
 	pivote = {"pos": etat[0], "jeton": _dragon()["jeton"], "cap": etat[1]}
 	assert jetons.emprise(pivote) == (3, 0, 2, 3)
 
 
 def test_pivot_arrondi_vers_le_haut_si_le_bas_est_pris():
 	assert jetons.pas_jeton(_dragon(1, 1), 1, 0, {(3, 0)}, _ouvert(7, 7)) == (
-		{"x": 3, "y": 1}, "droite")
+		{"x": 3, "y": 1}, "droite", 0)
 
 
 def test_pivot_impossible_translation_sans_pivot():
 	"""Aucun pivot ne tient : la bête se décale de côté, cap inchangé."""
 	assert jetons.pas_jeton(_dragon(1, 1), 1, 0, {(4, 0), (4, 3)}, _ouvert(7, 7)) == (
-		{"x": 2, "y": 1}, "bas")
+		{"x": 2, "y": 1}, "bas", 0)
 
 
 def test_pivot_vers_le_haut():
 	assert jetons.pas_jeton(_dragon(3, 3, "droite"), 0, -1, set(), _ouvert(9, 9)) == (
-		{"x": 2, "y": 2}, "haut")
+		{"x": 2, "y": 2}, "haut", 0)
 
 
 def test_pas_refuse_si_rien_ne_tient():
@@ -198,7 +198,7 @@ def test_nav_refuse_le_pas_dun_1x1():
 	nav_ok = lambda x, y, dx, dy: not (x == 1 and y == 1 and (dx, dy) == (1, 0))
 	assert jetons.pas_jeton(_acteur(1, 1), 1, 0, set(), _ouvert(5, 5), nav_ok) is None
 	assert jetons.pas_jeton(_acteur(1, 1), 0, 1, set(), _ouvert(5, 5), nav_ok) == (
-		{"x": 1, "y": 2}, "bas")
+		{"x": 1, "y": 2}, "bas", 0)
 
 
 def test_nav_grand_jeton_de_proche_en_proche():
@@ -209,6 +209,102 @@ def test_nav_grand_jeton_de_proche_en_proche():
 	assert jetons.pas_jeton(carre, 1, 0, set(), _ouvert(5, 5), mur_partiel) is not None
 	mur_plein = lambda x, y, dx, dy: not (x == 1 and dx == 1)
 	assert jetons.pas_jeton(carre, 1, 0, set(), _ouvert(5, 5), mur_plein) is None
+
+
+# ── Emprise compressible ─────────────────────────────────────────────────────────
+
+def _terrain(cells):
+	"""(praticable, obstacle) d'une grille : obstacle = mur DANS la grille, comme
+	`combat._obstacle_jeton`."""
+	h, w = len(cells), len(cells[0])
+	dans = lambda x, y: 0 <= x < w and 0 <= y < h
+	return (lambda x, y: dans(x, y) and cells[y][x] >= 1), (lambda x, y: dans(x, y) and cells[y][x] < 1)
+
+
+def test_un_rocher_sous_un_coin_ne_bloque_plus():
+	"""Dragon bas en (1,1) qui descend : le coin (3,3) est un rocher. Rigide ⇒ refusé ; tassé ⇒
+	5 cases sur 6, voie médiane (x=2) libre ⇒ permis, compression 1."""
+	cells = [[1] * 7 for _ in range(7)]
+	cells[3][3] = 0
+	praticable, obstacle = _terrain(cells)
+	assert jetons.pas_jeton(_dragon(1, 1), 0, 1, set(), praticable) is None
+	assert jetons.pas_jeton(_dragon(1, 1), 0, 1, set(), praticable, None, obstacle) == (
+		{"x": 1, "y": 2}, "bas", 1)
+
+
+def test_tenue_pleine_preferee_a_la_tenue_tassee():
+	"""Un candidat qui tient en entier passe avant tout candidat tassé, et remet la
+	compression à 0."""
+	cells = [[1] * 7 for _ in range(7)]
+	praticable, obstacle = _terrain(cells)
+	assert jetons.pas_jeton(dict(_dragon(1, 1), compression=2), 1, 1, set(), praticable, None,
+							obstacle) == ({"x": 2, "y": 2}, "bas", 0)
+
+
+def test_seuil_et_voie_mediane():
+	"""Couloir d'une case : 2 cases sur 6 < seuil ⇒ refusé. Voie médiane murée ⇒ refusé même
+	au-dessus du seuil."""
+	cells = [[1] * 7 for _ in range(2)] + [[1 if x == 2 else 0 for x in range(7)] for _ in range(5)]
+	praticable, obstacle = _terrain(cells)
+	assert jetons.pas_jeton(_dragon(1, 0), 0, 1, set(), praticable, None, obstacle) is not None, \
+		"une rangée sur deux dans le couloir : 4/6, médiane libre"
+	assert jetons.pas_jeton(_dragon(1, 1), 0, 1, set(), praticable, None, obstacle) is None
+	cells = [[1] * 7 for _ in range(7)]
+	cells[3][2] = 0
+	praticable, obstacle = _terrain(cells)
+	assert jetons.pas_jeton(_dragon(1, 1), 0, 1, set(), praticable, None, obstacle) is None
+
+
+def test_ni_hors_grille_ni_case_prise():
+	"""Seuls les obstacles se chevauchent : le bord de la carte et un autre acteur, jamais."""
+	cells = [[1] * 3 for _ in range(4)]
+	praticable, obstacle = _terrain(cells)
+	assert jetons.pas_jeton(_dragon(0, 0), 0, 1, {(2, 2)}, praticable, None, obstacle) is None
+	cells = [[1] * 4 for _ in range(4)]
+	praticable, obstacle = _terrain(cells)
+	assert jetons.pas_jeton(_dragon(1, 0), 1, 0, set(), praticable, None, obstacle) is None
+
+
+def test_plafond_de_pas_tasses_consecutifs():
+	"""Au plus `largeur` pas tassés d'affilée ; le compteur ne vaut que si l'emprise actuelle
+	est elle-même tassée (relu sur le terrain)."""
+	cells = [[1] * 7 for _ in range(7)]
+	cells[2][3] = cells[3][3] = 0
+	praticable, obstacle = _terrain(cells)
+	largeur = jetons.dims_jeton(_dragon())[0]
+	tasse = dict(_dragon(1, 1), compression=largeur - 1)   # emprise sur (3,2) : tassée
+	assert jetons.pas_jeton(tasse, 0, 1, set(), praticable, None, obstacle)[2] == largeur
+	assert jetons.pas_jeton(dict(tasse, compression=largeur), 0, 1, set(), praticable, None,
+							obstacle) is None
+	cells[2][3] = 1   # emprise actuelle pleine : le champ périmé ne compte plus
+	praticable, obstacle = _terrain(cells)
+	assert jetons.pas_jeton(dict(tasse, compression=largeur), 0, 1, set(), praticable, None,
+							obstacle)[2] == 1
+
+
+def _goulot(longueur):
+	"""15 × (8 + longueur) : une salle de 4 rangées, un goulot de 3 cases de large (x 6..8) et
+	`longueur` rangées, puis une salle de 4 rangées."""
+	ouvert = [[1] * 15 for _ in range(4)]
+	goulot = [[1 if 6 <= x <= 8 else 0 for x in range(15)] for _ in range(longueur)]
+	return ouvert + goulot + [[1] * 15 for _ in range(4)]
+
+
+def test_goulot_court_franchi_long_couloir_ferme():
+	"""Le Dragon Empereur (5x4) ne tient en entier dans aucun goulot de 3 : tassé, il en
+	franchit un court ; un long couloir dépasse son plafond de pas tassés consécutifs."""
+	empereur = _acteur(5, 0, "5x4", "triangle", "bas")
+	largeur = jetons.dims_jeton(empereur)[0]
+	for longueur, passe in ((1, True), (largeur + 3, False)):
+		cells = _goulot(longueur)
+		praticable, obstacle = _terrain(cells)
+		cible = _acteur(7, len(cells) - 1)
+		but, h = _vers(cible)
+		assert jetons.chemin_jeton(empereur, but, h, set(), praticable) is None, "rigide"
+		chemin = jetons.chemin_jeton(empereur, but, h, set(), praticable, None, obstacle)
+		assert (chemin is not None) is passe, longueur
+		for etat in chemin or []:
+			assert etat[3] <= largeur
 
 
 # ── A* ───────────────────────────────────────────────────────────────────────────
@@ -248,4 +344,4 @@ def test_chemin_couloir_trop_etroit():
 
 def test_chemin_deja_au_but():
 	but, h = _vers(_acteur(5, 2))
-	assert jetons.chemin_jeton(_dragon(2, 2), but, h, set(), _ouvert(9, 9)) == [(2, 2, "bas")]
+	assert jetons.chemin_jeton(_dragon(2, 2), but, h, set(), _ouvert(9, 9)) == [(2, 2, "bas", 0)]

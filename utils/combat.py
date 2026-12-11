@@ -2163,7 +2163,8 @@ def _atterrir(combat_doc: dict, acteur: dict) -> None:
 	cells, dims = grid.get("cells"), grid.get("dims") or {}
 	if not cells or not acteur.get("pos") or not _debout(acteur) or _can_fly(acteur):
 		return
-	if all(_walkable(cells, cx, cy) for cx, cy in jetons.cases_emprise(acteur)):
+	# Un MUR sous l'emprise n'est pas un vide : c'est une bête tassée (`_obstacle_jeton`).
+	if all(_walkable(cells, cx, cy) or _mur(cells, cx, cy) for cx, cy in jetons.cases_emprise(acteur)):
 		return
 	occupees = _occupied_set(combat_doc, exclude=acteur)
 	largeur, hauteur = int(dims.get("x", 0) or 0), int(dims.get("y", 0) or 0)
@@ -2182,7 +2183,8 @@ def _atterrir(combat_doc: dict, acteur: dict) -> None:
 	# Terrain de la chute : le PIRE sous l'emprise (le plus de faces) parmi les cases qu'elle
 	# ne peut pas fouler — une grande créature à cheval sur une falaise s'y fracasse.
 	terrain = max((cells[cy][cx] if 0 <= cy < len(cells) and 0 <= cx < len(cells[cy]) else None
-				   for cx, cy in jetons.cases_emprise(acteur) if not _walkable(cells, cx, cy)),
+				   for cx, cy in jetons.cases_emprise(acteur)
+				   if not _walkable(cells, cx, cy) and not _mur(cells, cx, cy)),
 				  key=vol_util.faces_de_chute)
 	notation = vol_util.notation_chute(
 		terrain, vol_util.distance_cases((acteur["pos"]["x"], acteur["pos"]["y"]), vers))
@@ -6946,6 +6948,20 @@ def _predicats_jeton(grid: dict, acteur: dict) -> tuple:
 			(lambda x, y, dx, dy: _pas_nav_ok(nav, cells, x, y, dx, dy, ailes)))
 
 
+def _obstacle_jeton(grid: dict):
+	"""Cases qu'une emprise TASSÉE peut chevaucher (utils/jetons.py, emprise compressible) :
+	un MUR dans la grille (`_mur`) — jamais le hors-grille, jamais une falaise."""
+	cells = grid["cells"]
+	return lambda x, y: _mur(cells, x, y)
+
+
+def _poser_etat_jeton(acteur: dict, etat: tuple) -> None:
+	"""Applique un état (x0, y0, cap, compression) de `utils/jetons.py` au snapshot."""
+	acteur["pos"] = {"x": etat[0], "y": etat[1]}
+	acteur["cap"] = etat[2]
+	acteur["compression"] = etat[3] if len(etat) > 3 else 0
+
+
 def _pas_budget_ok(acteur: dict) -> bool:
 	"""Reste-t-il assez d'AP pour UN pas de plus (coût proportionnel) ?"""
 	projected = (acteur["attaques"] + acteur.get("penalites", 0)
@@ -7350,14 +7366,12 @@ def _grand_pas_vers(combat_doc: dict, acteur: dict, cible: dict, grid: dict, blo
 		but=lambda vue: (jetons.distance(vue, cible) <= portee
 						 and _peut_frapper(grid["cells"], vue, cible)),
 		heuristique=lambda vue: max(0, jetons.distance(vue, cible) - portee),
-		bloque=blocked, praticable=praticable, nav_ok=nav_ok,
+		bloque=blocked, praticable=praticable, nav_ok=nav_ok, obstacle=_obstacle_jeton(grid),
 	)
 	if not chemin or len(chemin) < 2 or not _pas_budget_ok(acteur):
 		return False
-	x, y, cap = chemin[1]
 	avant = _instantane_pas(acteur)
-	acteur["pos"] = {"x": x, "y": y}
-	acteur["cap"] = cap
+	_poser_etat_jeton(acteur, chemin[1])
 	acteur["cells_moved"] += 1
 	_refresh_actions(acteur)
 	_opportunites_au_pas(combat_doc, acteur, avant, grid["cells"])
@@ -7429,14 +7443,12 @@ def _monster_step_away(combat_doc: dict, monstre: dict, cible: dict, grid: dict,
 			monstre,
 			but=lambda vue: jetons.distance(vue, cible) >= portee,
 			heuristique=lambda vue: max(0, portee - jetons.distance(vue, cible)),
-			bloque=blocked, praticable=praticable, nav_ok=nav_ok,
+			bloque=blocked, praticable=praticable, nav_ok=nav_ok, obstacle=_obstacle_jeton(grid),
 		)
 		if not chemin or len(chemin) < 2 or not _pas_budget_ok(monstre):
 			return False
-		x, y, cap = chemin[1]
 		avant = _instantane_pas(monstre)
-		monstre["pos"] = {"x": x, "y": y}
-		monstre["cap"] = cap
+		_poser_etat_jeton(monstre, chemin[1])
 		monstre["cells_moved"] += 1
 		_refresh_actions(monstre)
 		_opportunites_au_pas(combat_doc, monstre, avant, grid["cells"])
@@ -7713,13 +7725,13 @@ def _wander_step(combat_doc: dict, monstre: dict, grid: dict) -> bool:
 	if jetons.est_grand(monstre):
 		# Grand jeton : les pas qui tiennent (pivot compris), tirés au hasard.
 		praticable, nav_ok = _predicats_jeton(grid, monstre)
-		etats = [e for e in (jetons.pas_jeton(monstre, dx, dy, blocked, praticable, nav_ok)
+		obstacle = _obstacle_jeton(grid)
+		etats = [e for e in (jetons.pas_jeton(monstre, dx, dy, blocked, praticable, nav_ok, obstacle)
 							 for dx, dy in MOVE_OFFSETS) if e]
 		if not etats or not _pas_budget_ok(monstre):
 			return False
-		pos, cap = random.choice(etats)
-		monstre["pos"] = pos
-		monstre["cap"] = cap
+		pos, cap, compression = random.choice(etats)
+		_poser_etat_jeton(monstre, (pos["x"], pos["y"], cap, compression))
 		monstre["cells_moved"] += 1
 		_refresh_actions(monstre)
 		_bruler_zones(combat_doc, monstre)

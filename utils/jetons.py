@@ -19,8 +19,17 @@
 # `w = L`, `h = P`. `pos` est le coin haut-gauche (x min, y min) de l'emprise : pour un 1x1,
 # rien ne change.
 #
-# Module PUR : ni base, ni grille. Terrain (`praticable`), cases prises (`bloque`) et masques
-# (`nav_ok`) sont INJECTÉS par `utils/combat.py`, qui importe ce module.
+# EMPRISE COMPRESSIBLE (Auteur, 11/12) : une grande bête se TASSE pour franchir un goulot.
+# Un pas qui ne tient pas en entier est permis si (1) les seules cases non praticables de
+# l'emprise sont des OBSTACLES (`obstacle(x, y)` injecté : mur dans la grille — jamais le
+# hors-grille, jamais une falaise, jamais une case prise), (2) au moins `SEUIL_COMPRESSION`
+# de l'emprise est praticable, (3) une voie MÉDIANE (dans le sens de la marche) est
+# entièrement praticable. Au plus `largeur` pas tassés CONSÉCUTIFS (`compression` du
+# snapshot) : un goulot court passe, un long couloir étroit reste fermé. Le compteur retombe
+# à 0 dès que l'emprise tient en entier (relu sur le terrain, pas seulement sur le champ).
+#
+# Module PUR : ni base, ni grille. Terrain (`praticable`, `obstacle`), cases prises (`bloque`)
+# et masques (`nav_ok`) sont INJECTÉS par `utils/combat.py`, qui importe ce module.
 #
 # ⚠️ MIROIR CLIENT : `templates/scripts/jetons.js` rejoue l'emprise, la distance et la case la
 # plus proche (pas le pathfinding : seul le serveur déplace un grand acteur).
@@ -45,6 +54,11 @@ PAS_8 = ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1))
 # Garde-fou de l'A* : au-delà, la cible est tenue pour injoignable ce tour-ci. La plus grande
 # carte de combat compte quelques centaines de cases, soit ×4 caps.
 EXPANSIONS_MAX = 6000
+
+# Part minimale de l'emprise sur des cases praticables pour un pas TASSÉ (choix de l'Auteur,
+# 11/12) : 4 cases sur 6 pour un 3x2, 8 sur 12 pour un 4x3 ; un couloir d'une case reste
+# fermé à tout grand gabarit.
+SEUIL_COMPRESSION = 0.6
 
 
 def normaliser_jeton(raw) -> dict | None:
@@ -198,14 +212,46 @@ def _candidats_pas(acteur, dx: int, dy: int) -> list:
 	return pivots + [(x0 + dx, y0 + dy, cap)]
 
 
-def _emprise_valide(anciennes: list, rect: tuple, bloque, praticable, nav_ok) -> bool:
-	"""Le rectangle tient-il ? Toutes ses cases praticables et libres, et chaque case ENTRÉE
-	reliée à l'ancienne emprise par des pas `nav_ok`, de proche en proche à l'intérieur de
-	l'union ancienne ∪ nouvelle emprise."""
+def compression_de(acteur) -> int:
+	"""Pas tassés consécutifs déjà faits (0 sans le champ)."""
+	try:
+		return max(0, int((acteur or {}).get("compression") or 0))
+	except (TypeError, ValueError):
+		return 0
+
+
+def _voies_medianes(rect: tuple, cap: str) -> list:
+	"""Les voies médianes de l'emprise, dans le sens de la marche : une pour une largeur
+	impaire, les deux centrales pour une largeur paire (une seule doit être libre)."""
+	x0, y0, w, h = rect
+	vertical = cap in ("haut", "bas")
+	largeur = w if vertical else h
+	indices = sorted({(largeur - 1) // 2, largeur // 2})
+	if vertical:
+		return [[(x0 + i, y) for y in range(y0, y0 + h)] for i in indices]
+	return [[(x, y0 + i) for x in range(x0, x0 + w)] for i in indices]
+
+
+def _emprise_valide(anciennes: list, rect: tuple, bloque, praticable, nav_ok,
+					cap: str = CAP_DEFAUT, obstacle=None) -> bool:
+	"""Le rectangle tient-il ? Toutes ses cases praticables et libres — ou, avec `obstacle`,
+	tenue TASSÉE (en-tête du module) —, et chaque case praticable ENTRÉE reliée à l'ancienne
+	emprise par des pas `nav_ok`, de proche en proche à l'intérieur de l'union ancienne ∪
+	nouvelle emprise."""
 	nouvelles = cases_rect(*rect)
 	for (x, y) in nouvelles:
-		if not praticable(x, y) or (x, y) in bloque:
+		if (x, y) in bloque:
 			return False
+		if not praticable(x, y) and not (obstacle and obstacle(x, y)):
+			return False
+	if obstacle is not None:
+		foulees = [c for c in nouvelles if praticable(*c)]
+		if len(foulees) < SEUIL_COMPRESSION * len(nouvelles) - 1e-9:
+			return False
+		if not any(all(praticable(*c) for c in voie) for voie in _voies_medianes(rect, cap)):
+			return False
+		nouvelles = foulees
+		anciennes = [c for c in anciennes if praticable(*c)]
 	if nav_ok is None:
 		return True
 	atteintes = set(anciennes)
@@ -225,36 +271,56 @@ def _emprise_valide(anciennes: list, rect: tuple, bloque, praticable, nav_ok) ->
 	return not a_joindre
 
 
-def pas_jeton(acteur, dx: int, dy: int, bloque, praticable, nav_ok=None) -> tuple | None:
-	"""Nouvel état ({"x", "y"}, cap) après UN pas (dx, dy), ou None si rien ne tient.
+def pas_jeton(acteur, dx: int, dy: int, bloque, praticable, nav_ok=None,
+			  obstacle=None) -> tuple | None:
+	"""Nouvel état ({"x", "y"}, cap, compression) après UN pas (dx, dy), ou None si rien ne
+	tient.
 
 	`bloque` : cases prises par les AUTRES acteurs. `praticable(x, y)` : bornes + terrain.
-	`nav_ok(x, y, dx, dy)` : masques de la carte (None = aucun)."""
+	`nav_ok(x, y, dx, dy)` : masques de la carte (None = aucun). `obstacle(x, y)` : cases
+	qu'une emprise TASSÉE peut chevaucher (None = emprise rigide, comportement d'avant).
+	Tous les candidats en tenue pleine d'abord (compression remise à 0), puis tassés, tant
+	que le plafond de pas tassés consécutifs (`largeur`) n'est pas atteint."""
 	anciennes = cases_emprise(acteur)
 	largeur, profondeur = dims_jeton(acteur)
+	candidats = []
 	for (nx0, ny0, cap) in _candidats_pas(acteur, dx, dy):
 		w, h = dims_orientees(largeur, profondeur, cap)
-		if _emprise_valide(anciennes, (nx0, ny0, w, h), bloque, praticable, nav_ok):
-			return {"x": nx0, "y": ny0}, cap
+		candidats.append(((nx0, ny0, w, h), cap))
+	for rect, cap in candidats:
+		if _emprise_valide(anciennes, rect, bloque, praticable, nav_ok):
+			return {"x": rect[0], "y": rect[1]}, cap, 0
+	if obstacle is None:
+		return None
+	deja = compression_de(acteur) if not all(praticable(x, y) for (x, y) in anciennes) else 0
+	if deja >= largeur:
+		return None
+	for rect, cap in candidats:
+		if _emprise_valide(anciennes, rect, bloque, praticable, nav_ok, cap, obstacle):
+			return {"x": rect[0], "y": rect[1]}, cap, deja + 1
 	return None
 
 
 def vue_etat(acteur, etat: tuple) -> dict:
-	"""Pseudo-acteur (pos, jeton, cap) pour un état (x0, y0, cap) — ce que lisent les
-	fonctions de géométrie."""
+	"""Pseudo-acteur (pos, jeton, cap, compression) pour un état (x0, y0, cap[, compression])
+	— ce que lisent les fonctions de géométrie."""
 	return {"pos": {"x": etat[0], "y": etat[1]}, "jeton": (acteur or {}).get("jeton"),
-			"cap": etat[2]}
+			"cap": etat[2], "compression": etat[3] if len(etat) > 3 else 0}
 
 
-def chemin_jeton(acteur, but, heuristique, bloque, praticable, nav_ok=None) -> list | None:
-	"""A* sur les états (x0, y0, cap), coût 1 par pas (pivot compris).
+def chemin_jeton(acteur, but, heuristique, bloque, praticable, nav_ok=None,
+				 obstacle=None) -> list | None:
+	"""A* sur les états (x0, y0, cap, compression), coût 1 par pas (pivot et pas tassé
+	compris) — la compression fait partie de l'état : deux positions identiques n'ont pas le
+	même avenir selon les pas tassés déjà faits.
 
 	`but(vue)` et `heuristique(vue)` reçoivent un pseudo-acteur (`vue_etat`). Avec
 	`but = distance ≤ portée` et `heuristique = max(0, distance − portée)`, l'heuristique est
 	admissible : un pas, pivot compris, ne réduit l'écart que d'une case par axe.
 	Rend la liste des états du départ au but inclus, ou None."""
 	pos = (acteur or {}).get("pos") or {}
-	depart = (int(pos.get("x", 0)), int(pos.get("y", 0)), cap_de(acteur))
+	depart = (int(pos.get("x", 0)), int(pos.get("y", 0)), cap_de(acteur),
+			  compression_de(acteur))
 	ouverts = [(heuristique(vue_etat(acteur, depart)), 0, 0, depart)]
 	parents = {depart: None}
 	couts = {depart: 0}
@@ -273,10 +339,10 @@ def chemin_jeton(acteur, but, heuristique, bloque, praticable, nav_ok=None) -> l
 			return chemin[::-1]
 		fermes.add(courant)
 		for dx, dy in PAS_8:
-			pas = pas_jeton(vue, dx, dy, bloque, praticable, nav_ok)
+			pas = pas_jeton(vue, dx, dy, bloque, praticable, nav_ok, obstacle)
 			if pas is None:
 				continue
-			suivant = (pas[0]["x"], pas[0]["y"], pas[1])
+			suivant = (pas[0]["x"], pas[0]["y"], pas[1], pas[2])
 			if suivant in fermes or cout + 1 >= couts.get(suivant, cout + 2):
 				continue
 			couts[suivant] = cout + 1
