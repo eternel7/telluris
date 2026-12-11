@@ -171,7 +171,9 @@ def test_les_docs_relus_ne_changent_que_ce_qui_est_voulu():
 		assert hors(MONDE[pid], ("dialogue",)) == hors(G.sans_rev(BASE[pid]), ("dialogue",)), pid
 		avant = BASE[pid]["dialogue"]["noeuds"]
 		apres = MONDE[pid]["dialogue"]["noeuds"]
-		assert set(apres) - set(avant) == {"antichambre", "mine_lecture"}, pid
+		# Vrai avant comme après l'import du lot (le dump le plus récent peut déjà les porter).
+		voulus = {"antichambre", "mine_lecture"}
+		assert voulus <= set(apres) and set(apres) - set(avant) <= voulus, pid
 
 
 def test_les_images_attendues_sont_celles_du_lot():
