@@ -8,11 +8,10 @@ lichen, soufre, eider, ivoire de morse, Ulfheðnar.
 
     python dev/gen_islande_grands_ateliers.py [--dump jsons/telluris-dump-*.json]
 
-Sortie : jsons/islande_grands_ateliers_a_importer.json
-
-⚠️ Tant que les quatre maisons neuves ne sont pas en base, leur fichier
-(jsons/reykjavik_grands_ateliers_a_importer.json) entre dans la vue du moteur (`--source`, ajouté
-d'office s'il existe) sans être émis : importer ce lot-là AVANT celui-ci.
+Sortie : AJOUTÉE à jsons/reykjavik_grands_ateliers_a_importer.json (un seul fichier pour la commande).
+Lancer d'abord dev/gen_reykjavik_grands_ateliers.py : son fichier entre dans la vue du moteur
+(`--source`, d'office) — les quatre maisons y existent avant d'être en base —, puis ce lot y est
+ajouté. Rejeu sur un fichier déjà complet ou une base à jour : rien n'est réécrit.
 
 Garde-fous : ceux de dev/gen_bourrellerie.py (`main`) — collision d'`_id`, intrant sans doc, FAUSSE
 FEUILLE contrôlée par boutique de la portée, grande maison NON CROISÉE (aucun métier réuni ne
@@ -29,8 +28,11 @@ sys.path.insert(0, RACINE)
 import gen_bourrellerie as socle                       # noqa: E402
 from gen_bourrellerie import _piece                    # noqa: E402
 
-SORTIE = os.path.join(RACINE, "jsons", "islande_grands_ateliers_a_importer.json")
+# UN SEUL fichier pour toute la commande (CLAUDE.md §18) : celui de dev/gen_reykjavik_grands_ateliers.py,
+# complété par ce lot (`fusionner`). Lancer ce générateur-là d'abord.
 SOURCE_MAISONS = os.path.join(RACINE, "jsons", "reykjavik_grands_ateliers_a_importer.json")
+SORTIE = SOURCE_MAISONS
+_LOT_SEUL = os.path.join(RACINE, "jsons", "_islande_grands_ateliers.tmp.json")
 ISLANDE = "lieu:islande"
 
 
@@ -133,7 +135,28 @@ RECETTES = {
 }
 
 
+def fusionner(maisons: list, islande: list) -> list:
+	"""PURE. Le fichier unique : lot des maisons, puis ce lot (un `_id` commun : celui de ce lot)."""
+	ids = {d["_id"] for d in islande}
+	return [d for d in maisons if d["_id"] not in ids] + list(islande)
+
+
 if __name__ == "__main__":
+	import json
 	if os.path.exists(SOURCE_MAISONS) and "--source" not in sys.argv:
 		sys.argv += ["--source", SOURCE_MAISONS]
-	socle.main(ITEMS, RECETTES, SORTIE)
+	if os.path.exists(_LOT_SEUL):
+		os.remove(_LOT_SEUL)
+	socle.main(ITEMS, RECETTES, _LOT_SEUL)
+	if os.path.exists(_LOT_SEUL):          # rien d'écrit ⇒ base (ou fichier) déjà à jour
+		with open(_LOT_SEUL, encoding="utf-8") as f:
+			lot = json.load(f)
+		os.remove(_LOT_SEUL)
+		maisons = []
+		if os.path.exists(SORTIE):
+			with open(SORTIE, encoding="utf-8") as f:
+				maisons = json.load(f)
+		with open(SORTIE, "w", encoding="utf-8") as f:
+			json.dump(fusionner(maisons, lot), f, ensure_ascii=False, indent="\t")
+			f.write("\n")
+		print("→ %s (fichier unique, %d docs)" % (os.path.relpath(SORTIE, RACINE), len(maisons) + len(lot)))

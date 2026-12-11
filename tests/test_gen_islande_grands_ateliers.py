@@ -30,3 +30,10 @@ def test_chaque_produit_a_son_doc_et_inversement():
 def test_ids_distincts():
 	ids = [socle.recette_doc(s, gen.RECETTES)["_id"] for s in gen.RECETTES]
 	assert len(ids) == len(set(ids))
+
+
+def test_un_seul_fichier_pour_la_commande():
+	assert gen.SORTIE == gen.SOURCE_MAISONS
+	maisons = [{"_id": "lieu:a"}, {"_id": "item:x", "v": 1}]
+	lot = [{"_id": "item:x", "v": 2}, {"_id": "recette:y"}]
+	assert gen.fusionner(maisons, lot) == [{"_id": "lieu:a"}, {"_id": "item:x", "v": 2}, {"_id": "recette:y"}]
