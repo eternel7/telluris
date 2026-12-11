@@ -399,3 +399,58 @@ Rome ne peut ignorer la Papauté.
 Et les Templiers, placés entre le secret de Saint-Pierre et l'autorité du pape, savent que certaines rivalités politiques seraient insignifiantes si ce qui se trouve sous la basilique venait un jour à franchir sa porte.
 
 ---
+
+---
+
+## Arbitrage de l'Auteur — l'arc du Paradis (10/12/2026)
+
+Demande de l'Auteur : « Propose-moi un déroulement pour l'arc du paradis, qui commence à Rome depuis l'Hekla. Justifie la naissance de l'intérêt du personnage principal pour Rome et saint Pierre. »
+
+Proposition (Claude) : cinq voies indépendantes vers Rome (convocation papale sur le rapport de Gizurr ; la parole de Lucifer à confronter ; le registre de Minos et le livre de Pierre ; la fin du récit du poète dans les bibliothèques du Sénat ; Aélis et la comparaison des portes naturelles), quatre actes (Rome et ses deux maîtres ; sous la basilique ; le monde derrière la porte ; retour). Détail : `docs/plan_paradis.md`.
+
+| Question | Options proposées | Réponse de l'Auteur |
+|---|---|---|
+| Qui fait venir l'aventurier à Rome après l'Hekla ? | Convocation papale (recommandé) · sa seule curiosité · arrivée selon le seuil | **Convocation papale** |
+| Quelle nature pour le monde derrière Saint-Pierre ? | Citadelle au maître invisible (recommandé) · cité céleste qui juge · garnison à la frontière | **Cité céleste qui juge** |
+| Quel choix définitif au cœur de la crise ? | Sceller l'issue du Cocyte (recommandé) · rapporter ou non au pape · aucun choix majeur | **Sceller l'issue du Cocyte** |
+| Au retour, l'aventurier est-il soumis à la malédiction ? | En partie (recommandé) · pas du tout · laissé ouvert | **En partie** |
+
+L'Auteur a ensuite demandé (« Oui ») la rédaction du plan et du récit. Restent des propositions : noms (Grégoire, Marozia), épreuves d'accès (Colisée, antichambre), nécropole et mur rouge, figures du tribunal (Michel, Gabriel, Raphaël), trace du Révélateur à la porte, contenu du livre de Pierre, conséquences précises du choix.
+
+### Suite de l'arbitrage (11/12/2026)
+
+Demande de l'Auteur : « Passe par des questionnaires interactif pour ce qu'il reste à trancher. » Cinq questionnaires (Claude), option recommandée en tête :
+
+| Question | Options proposées | Réponse de l'Auteur |
+|---|---|---|
+| Nom du pape | Grégoire (recommandé) · Sylvestre · sans nom | **Grégoire** |
+| Lignée du pape | Elfe (recommandé) · humain · nain · ogre | **Elfe** |
+| Figure du Sénat | Marozia (recommandé) · Théodora · sénateur anonyme | **Marozia** |
+| Lignée de la figure du Sénat | Humaine (recommandé) · elfe · hobbit · ogre | **Humaine** |
+| Épreuve d'accès | Colisée OU antichambre (recommandé) · Colisée seul · antichambre seule · les deux en suite | **Colisée OU antichambre** |
+| Facultatives à Rome (choix multiple) | récit du poète · ange du mausolée · grotte de la Louve · porte du Capitole | **Les quatre** |
+| Nécropole et mur rouge | énigme d'association (recommandé) · simple décor · énigme de placement | **Énigme d'association** |
+| Archiviste de Reykjavik | oui (recommandé) · Gizurr suffit · le rôle à Sæmundr | **Oui** |
+| Traversée du tribunal | salles gardées, peu de combats (recommandé) · donjons à étages · dialogue seul | **Donjons à étages** |
+| Figures angéliques (choix multiple) | Michel · Gabriel · Raphaël · Uriel | **Les quatre** |
+| Trace du Révélateur à la porte | oui, jamais nommé (recommandé) · reportée au S+ · retirée | **Oui, jamais nommé** |
+| Loi de la prison | versions contraires (recommandé) · ils l'ont écrite · ils l'ignorent aussi | **Versions contraires** |
+| Uriel et les Grigori | « regardants » (recommandé) · « des nôtres » · pas de Grigori | **« Regardants »** |
+| Nombre de donjons | deux + le sommet (recommandé) · quatre · un seul | **Deux + le sommet** |
+| Livre de Pierre | tableau par raison (recommandé) · livre muet · même texte pour tous | **Tableau par raison** |
+| Refus de sceller | cité céleste fermée (recommandé) · jugé par contumace · aucune conséquence | **Jugé par contumace** |
+| Raphaël et Milo / Élise | jamais portés au tribunal (recommandé) · il ne les connaît pas · rien sur eux | **Jamais portés au tribunal** |
+| Issue scellée côté Hekla | fermée + Gizurr l'apprend (recommandé) · fermée en silence · Lucifer le sait | **Fermée + Gizurr l'apprend** |
+| Le pape n'a jamais franchi la porte | oui (recommandé) · il l'a franchie, jeune · laissé ouvert | **Oui** |
+| Grades et XP | grades 5-6, XP doublée (recommandé) · grade 6 partout · à fixer à la production | **Grades 5-6, XP doublée** |
+
+### Les gardiens vaincus, pour l'Hekla et le Paradis (11/12/2026)
+
+Remarque de l'Auteur : « La règle un gardien vaincu ne revient pas, et peut être à revoir pour l'hekla et le paradis. »
+
+| Question | Options proposées | Réponse de l'Auteur |
+|---|---|---|
+| Que devient un gardien vaincu ? | revient, défi facultatif (recommandé) · revient et barre · ne revient pas | **Revient, défi facultatif** (le passage reste ouvert) |
+| Quand reprend-il son poste ? | à la visite suivante (recommandé) · délai global existant · durée par personnage | **À la visite suivante** |
+| Que rapporte une victoire répétée ? | XP et butin de monstre (recommandé) · butin seul · rien | **XP et butin de monstre** |
+| Comment accueille-t-il l'aventurier ? | il s'en souvient (recommandé) · il ne s'en souvient pas · combat sans parole | **Il s'en souvient** |

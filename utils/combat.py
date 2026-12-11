@@ -13,7 +13,7 @@ from models.character_stats import (
 from utils.lieux import nav_allows, MOVE_OFFSETS
 from utils.characters import (
 	grant_xp, sync_equipment_bonus, carried_weight, poids_bounds, tirer_poids, item_ref_id,
-	lieu_label, noter_victoire, resolve_item_ref, recompute_equipment_bonus, autre_main,
+	lieu_label, noter_victoire, noter_garde_levee, resolve_item_ref, recompute_equipment_bonus, autre_main,
 	credit_character, marquer_joue, charge_max_of,
 )
 from utils.consommables import (
@@ -10189,6 +10189,10 @@ def finalize_combat(combat_doc: dict) -> bool:
 	# donc aucun `save_doc` ajouté.
 	if status == "victoire" and combat_doc.get("salle_gardee"):
 		noter_victoire(character, combat_doc["salle_gardee"])
+		# Le gardien quitte son poste jusqu'à la VISITE SUIVANTE du lieu où il se tenait (la salle
+		# s'ouvre depuis son dialogue, le personnage n'a pas quitté ce lieu) : à CHAQUE victoire,
+		# une revanche comprise (`characters.gardien_a_son_poste`).
+		noter_garde_levee(character, combat_doc["salle_gardee"], character.get("lieu"))
 	# Donjon à étages : remontée par un passage vers la surface — le groupe réapparaît à
 	# l'arrivée de la connexion (une défaite le laisse au lieu d'où il est descendu).
 	# Même save que l'XP, donc même garde exactly-once. Le sol est transitoire (§6).

@@ -23,7 +23,10 @@
 #   des cercles est donc un LIEU EXPLORABLE (la carte de l'Auteur, grille relevée à l'œil) où l'on marche ; les
 #   geôliers secondaires y attaquent À L'ARRIVÉE (`combat_arrivee`, ils reprennent leur poste après le délai) ;
 #   le gardien est un PNJ POSTÉ sur sa carte (`cases`) qui ouvre sa salle gardée (même carte, doc `battle_map`) —
-#   vaincu (`combat_gagne`), il ne revient pas et le passage suivant s'ouvre pour toujours. Quatre seuils entre
+#   vaincu (`combat_gagne`), le passage suivant s'ouvre pour toujours ; lui quitte son poste et le REPREND à la
+#   visite suivante de ce personnage (`gardien_a_son_poste`), en DÉFI FACULTATIF : il se souvient de sa défaite
+#   (`dialogue.departs` sur le flag `acces_vaincu`), on passe sans combattre ou on le défie de nouveau ; une
+#   revanche ne rapporte que l'XP et la dépouille du monstre (Auteur, 11/12/2026). Quatre seuils entre
 #   donjons (lieux illustrés) : le Haut-Enfer, la porte du festin, la porte des tombeaux, le puits des Géants.
 #   Les détenus ne se combattent jamais (sauf Ciacco) ; ils parlent, et ne s'accordent sur rien.
 #
@@ -434,6 +437,11 @@ PORTRAITS.update({pid: ("furies" if cle == "furies" else cle) + "_hekla01.webp"
 				  for cle, (_s, _e, pid, *_r) in GARDIENS.items()})
 
 
+def poste(cle):
+	"""Le gardien tient son poste : jamais vaincu, ou revenu depuis (visite suivante du personnage)."""
+	return {"gardien_a_son_poste": {"lieu": GARDIENS[cle][0]}}
+
+
 def gagne(cle, attendu=True):
 	c = {"combat_gagne": {"lieu": GARDIENS[cle][0]}}
 	if not attendu:
@@ -524,7 +532,7 @@ def salle(cle, label, tags):
 	return {"_id": sid, "type": "lieu", "label": label, "image": image, "categorie": "battle_map",
 			"dimensions": {"x": L_CARTE, "y": H_CARTE}, "cells": grille(), "tags": tags,
 			"acces": {"gardien": pid, "cycle": 1, "refus": "Le gardien n'est plus là.",
-					  "conditions": [gagne(cle, attendu=False)]}}
+					  "conditions": [poste(cle)]}}
 
 
 def donjon(cle, nom, description):
@@ -584,7 +592,9 @@ def temoin(pid, nom, race, description, vocation, accueil, repliques):
 
 def gardien(cle, nom, race, description, accueil, combattre_label, ouvre, extra_choix=(), extra_noeuds=None,
 			refus="Le passage est derrière vous."):
-	"""PNJ gardien posté sur sa carte : quelques répliques, puis le combat (service `acces` de sa salle)."""
+	"""PNJ gardien posté sur sa carte : quelques répliques, puis le combat (service `acces` de sa salle).
+	Vaincu, il revient à la visite suivante et ouvre sur `retour` (sa réplique de SOUVENIRS[cle]) : le défier de
+	nouveau, ou passer — le passage qu'il gardait reste ouvert."""
 	sid = GARDIENS[cle][0]
 	noeuds = {
 		"accueil": noeud(accueil, *extra_choix,
@@ -593,15 +603,21 @@ def gardien(cle, nom, race, description, accueil, combattre_label, ouvre, extra_
 						 choix("fin", "(Reculer.)", "fin")),
 		"ouvre": noeud(ouvre, choix("arme", "Lever votre arme.", "fin")),
 		"refus": noeud(refus, choix("ok", "Revenir.", "accueil")),
+		"retour": noeud(SOUVENIRS[cle],
+						choix("defier", "Le défier de nouveau.", condition={"acces_ouvrable": True},
+							  action={"service": "acces", "op": "passer"}),
+						choix("passer", "(Passer sans combattre.)", "fin")),
 	}
 	noeuds.update(extra_noeuds or {})
-	return pnj_doc(GARDIENS[cle][2], nom, race, description, PORTRAITS[GARDIENS[cle][2]], noeuds, vocation="monstre",
-				   services={"acces": {"lieu": sid, "noeuds": {"ouvre": "ouvre", "refus": "refus"}}})
+	doc = pnj_doc(GARDIENS[cle][2], nom, race, description, PORTRAITS[GARDIENS[cle][2]], noeuds, vocation="monstre",
+				  services={"acces": {"lieu": sid, "noeuds": {"ouvre": "ouvre", "refus": "refus"}}})
+	doc["dialogue"]["departs"] = [{"condition": {"acces_vaincu": True}, "noeud": "retour"}]
+	return doc
 
 
 def present_gardien(cle, nom, description, conditions=None):
 	_sid, _eid, pid, *_r, cases = GARDIENS[cle]
-	return present(pid, nom, description, [gagne(cle, attendu=False)] + list(conditions or []), cases)
+	return present(pid, nom, description, [poste(cle)] + list(conditions or []), cases)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1031,6 +1047,30 @@ def aelis_hekla():
 # ---------------------------------------------------------------------------------------------
 # L'Enfer — les espaces, les gardiens, les détenus, Lucifer
 # ---------------------------------------------------------------------------------------------
+
+# Ce que dit chaque gardien quand il revient à son poste après sa défaite : il s'en souvient (Auteur, 11/12/2026).
+SOUVENIRS = {
+	"charon": "Charon ne lève pas la rame. Il vous regarde monter sur le ponton comme on regarde revenir la pluie. "
+			  "« Encore toi. La barque t'a déjà passé. » Il crache dans l'eau noire, et ne bouge pas de son banc.",
+	"minos": "La queue de Minos s'enroule, s'arrête, se déroule. « Je t'ai déjà inscrit. » Il tourne une page que vous "
+			 "ne voyez pas. « Une sentence ne se rend pas deux fois. Elle se conteste, si tu y tiens. »",
+	"ciacco": "Ciacco a retrouvé son estrade et sa couronne de couverts. Il rit en vous voyant, plus fort que la "
+			  "première fois. « Le vivant revient ! Tu as aimé ma fange ? Elle se souvient de toi, elle aussi. »",
+	"plutus": "Plutus hurle toujours, mais il recule d'un pas quand vous approchez, et ses cadenas s'entrechoquent sur "
+			  "sa poitrine. « Papè Satàn, papè… » La phrase meurt dans sa gorge.",
+	"phlegyas": "La barque surgit au signal, comme la première fois. Phlégyas vous reconnaît avant d'accoster ; sa "
+				"mâchoire se serre jusqu'à blanchir. « Toi. On ne me fait pas ça deux fois. »",
+	"furies": "Les trois sœurs sont revenues sur la plateforme. Tisiphone enroule son fouet sans le déployer, Mégère "
+			  "abaisse son doigt griffu, Alecto tient sa torche plus bas. « Le vivant est revenu. » Plus bas, dans la "
+			  "cité, quelque chose attend toujours qu'on lève la tête.",
+	"geryon": "Le visage juste vous sourit, aussi bienveillant qu'au premier jour. « Je ne vous en veux pas. » "
+			  "Derrière lui, la queue de scorpion se lève et retombe, sans cesse.",
+	"malacoda": "Malacoda s'incline, aussi poli que la première fois. « Mes garçons ont repris la poix. Le pont de la "
+				"sixième fosse est toujours intact, je vous assure. » Il n'attend pas que vous le croyiez.",
+	"antee": "Antée a replanté ses pieds dans la roche. La glace de sa barbe garde la marque de votre dernier coup. "
+			 "« Les vivants ne descendent pas. » Il ne quitte pas le bord du puits pour autant.",
+}
+
 
 def les_gardiens():
 	charon = gardien("charon", "Charon", "demon", "Le nocher de l'Achéron, au premier cercle.",
@@ -1659,6 +1699,20 @@ def garder_lieux_de_la_base(docs, par_id):
 			for cle in CHAMPS_LIEU_DE_LA_BASE:
 				if cle in base:
 					d[cle] = copy.deepcopy(base[cle])
+	return reposter_gardiens(docs)
+
+
+def reposter_gardiens(docs):
+	"""Les `pnj` relus de la base gardent l'ANCIENNE présence d'un gardien (absent pour toujours une fois vaincu :
+	`combat_gagne` de sa salle, `attendu: false`). Elle devient `gardien_a_son_poste` — il revient à la visite
+	suivante (Auteur, 11/12/2026). Seule cette clause change : le reste de l'entrée (cases, portrait, autres
+	conditions) fait foi tel que la base le porte."""
+	par = {d["_id"]: d for d in docs}
+	for cle, (sid, eid, pid, *_r) in GARDIENS.items():
+		ancienne = gagne(cle, attendu=False)
+		for e in (par.get(eid) or {}).get("pnj") or []:
+			if e.get("character") == pid and e.get("conditions"):
+				e["conditions"] = [poste(cle) if c == ancienne else c for c in e["conditions"]]
 	return docs
 
 

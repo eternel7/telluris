@@ -16,7 +16,7 @@ from utils.characters import (
 	money_to_cuivre, cuivre_to_purse,
 	tirer_poids, carried_weight, charge_max_of, item_ref_id, item_ref_lieu, resolve_item_ref,
 	item_ref_weight, credit_character,
-	lieu_label,
+	lieu_label, victoire_acquise,
 )
 from utils.marche import (
 	ajuster_relation, debit_character, get_relation, relation_value,
@@ -339,6 +339,9 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 			# (sous-cas de `acces_menace`) — le gardien dit « ça remonte » plutôt que de réciter
 			# l'attente des premiers jours.
 			flags["acces_reinfeste"] = donjon.donjon_reinfeste(character, lieu_garde)
+			# Le gardien a DÉJÀ été vaincu (salle gardée) : il s'en souvient — c'est ce qui ouvre
+			# son dialogue sur le nœud du retour (`dialogue.departs`), revanche facultative.
+			flags["acces_vaincu"] = victoire_acquise(character, lieu_garde["_id"])
 			placeholders["portail"] = lieu_label(lieu_garde)
 	# Quête d'APPORT (`services.apport`, utils/apport.py) : l'offre écrite, sa remise (par le
 	# donneur ou un autre PNJ du même lieu). `setdefault` : {xp}/{prime}/{objet} d'un autre
@@ -421,7 +424,8 @@ def marque_pnj(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 		return None
 	contexte = _contexte(character, pnj_doc, lieu_doc, entree)
 	depart = pnj.noeud_depart_effectif(
-		pnj_doc, pnj.delai_restant(character, pnj_doc.get("_id"), quetes.now_epoch()))
+		pnj_doc, pnj.delai_restant(character, pnj_doc.get("_id"), quetes.now_epoch()),
+		contexte)
 	return pnj.marque_noeud(pnj_doc, depart, contexte)
 
 
@@ -1097,7 +1101,8 @@ async def pnj_dialogue(current_user: Annotated[dict, Depends(get_current_user)],
 	# nœud de départ. ⚠️ Le GET n'ARME jamais : un `delai_min` porté par le nœud de départ
 	# verrouillerait le PNJ dès la première ouverture — c'est une faute que le linter signale.
 	depart = pnj.noeud_depart_effectif(
-		pnj_doc, pnj.delai_restant(character, pnj_doc.get("_id"), quetes.now_epoch()))
+		pnj_doc, pnj.delai_restant(character, pnj_doc.get("_id"), quetes.now_epoch()),
+		contexte)
 	reponse = {
 		# Une course a pu périmer en ouvrant le dialogue : la sanction de réputation est déjà
 		# appliquée en base, l'onglet 🤝 (rendu client) doit la voir.
@@ -1387,7 +1392,8 @@ async def pnj_dialogue_choix(
 	# cassé ; et la porte du destinataire doit prendre son « ? » dans le même geste.
 	if character_stats.INDICATEURS_ACTIFS:
 		depart = pnj.noeud_depart_effectif(
-			pnj_doc, pnj.delai_restant(character, pnj_doc.get("_id"), quetes.now_epoch()))
+			pnj_doc, pnj.delai_restant(character, pnj_doc.get("_id"), quetes.now_epoch()),
+			contexte)
 		reponse["pnj_marque"] = pnj.marque_noeud(pnj_doc, depart, contexte)
 	reponse["lieux_marques"] = indicateurs.marques_lieux(character)
 	# Fiche (XP, niveau, points, « 📖 Apprendre ») : seulement quand un service a bougé le

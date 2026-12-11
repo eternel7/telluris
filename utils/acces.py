@@ -40,6 +40,11 @@
 #     ni `giver` ni `cite` : elles ne comptent pas (aucune migration).
 #   - enigme_resolue: {id, attendu?} — l'énigme nommée (`enigme:*`) est résolue par le
 #     personnage (utils/enigmes.py) ; même prédicat que la condition de dialogue homonyme.
+#   - gardien_a_son_poste: {lieu, attendu?} — le gardien de la salle gardée `lieu` tient son
+#     poste : jamais vaincu, ou le personnage est ressorti puis revenu dans le lieu où il se
+#     tient depuis sa dernière défaite (`characters.gardien_a_son_poste`). Sert à sa PRÉSENCE et
+#     à la barrière de sa salle : une revanche facultative, le passage qu'il gardait restant
+#     ouvert par `combat_gagne` (Auteur, 11/12/2026, Hekla et Paradis).
 #   - ou: [clause, clause, …] — la SEULE clause composite : vraie dès qu'UNE des sous-clauses
 #     l'est. `conditions` restant un ET, c'est ce qui rend enfin exprimable un « A OU B ».
 #     ⚠️ Elle est née d'un besoin qu'aucune négation ne couvrait : deux docs de lieu qui se
@@ -65,7 +70,7 @@
 import time
 
 from models import character_stats
-from utils.characters import item_ref_id, item_ref_lieu, victoire_acquise
+from utils.characters import item_ref_id, item_ref_lieu, victoire_acquise, gardien_a_son_poste
 # L'échelle des rangs de guilde est lue à sa SOURCE (jamais recopiée : elle est passée de
 # 7 à 8 crans une fois déjà). `utils.recrutement` la définit ; `utils.chasse` fait le même
 # import — on ne passe pas par lui, qui tirerait zones + quetes dans ce module minimal.
@@ -83,7 +88,8 @@ def now_epoch() -> int:
 # Clés de condition reconnues par `conditions_remplies`. Toute autre clé fait échouer
 # `conditions_invalides` (signalée par le linter) ET `conditions_remplies` (fail-closed).
 CONDITIONS_CONNUES = {"quete_active", "quete_reussie", "quete_reussie_cite", "item",
-					  "rang_min", "combat_gagne", "lieu_visite", "passages", "enigme_resolue", "ou"}
+					  "rang_min", "combat_gagne", "gardien_a_son_poste", "lieu_visite", "passages",
+					  "enigme_resolue", "ou"}
 
 # Sous-filtres reconnus par condition. ⚠️ Les valider AUSSI : une clé de premier niveau
 # inconnue refuse (fail-closed, donc visible en jeu), mais un SOUS-filtre inconnu était
@@ -102,6 +108,9 @@ SOUS_FILTRES_CONNUS = {
 	"item": {"item", "lieu_parent"},
 	"rang_min": {"cite", "rang"},
 	"combat_gagne": {"lieu", "attendu"},
+	# Le gardien de cette SALLE tient-il son poste (`characters.gardien_a_son_poste`) ? Vaincu, il
+	# le reprend à la visite suivante : présence du gardien ET barrière de sa salle.
+	"gardien_a_son_poste": {"lieu", "attendu"},
 	"lieu_visite": {"lieu", "attendu"},
 	# Une énigme NOMMÉE résolue (utils/enigmes.py) — même `attendu` que partout ailleurs.
 	"enigme_resolue": {"id", "attendu"},
@@ -231,6 +240,18 @@ def _condition_combat_gagne(character: dict, filtre: dict) -> bool:
 	if not isinstance(attendu, bool):
 		return False
 	return victoire_acquise(character, lieu_id) is attendu
+
+
+def _condition_gardien_a_son_poste(character: dict, filtre: dict) -> bool:
+	"""Le gardien de cette salle gardée tient-il son poste ? `attendu: false` pour l'inverse.
+	⚠️ `lieu` obligatoire et `attendu` booléen, fail-closed sinon — même règle que `combat_gagne`."""
+	lieu_id = (filtre or {}).get("lieu")
+	if not lieu_id or not isinstance(lieu_id, str):
+		return False
+	attendu = (filtre or {}).get("attendu", True)
+	if not isinstance(attendu, bool):
+		return False
+	return gardien_a_son_poste(character, lieu_id) is attendu
 
 
 def _condition_item(character: dict, filtre: dict, get_doc_fn=None) -> bool:
@@ -454,6 +475,8 @@ def _clause_remplie(character: dict, condition, get_doc_fn) -> bool:
 		return _condition_rang_min(character, filtre or {})
 	if cle == "combat_gagne":
 		return _condition_combat_gagne(character, filtre or {})
+	if cle == "gardien_a_son_poste":
+		return _condition_gardien_a_son_poste(character, filtre or {})
 	if cle == "lieu_visite":
 		return _condition_lieu_visite(character, filtre or {})
 	if cle == "passages":
