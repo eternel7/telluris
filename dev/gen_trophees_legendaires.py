@@ -519,7 +519,7 @@ def item_piece(slug: str, p: dict, socle: dict, rarete_palier: str | None) -> di
 
 
 def recette_trophee(categorie: str, slug: str, trophee: str, intrants) -> dict:
-	from gen_trophees import avec_portee   # région légendaire + France, sinon mondiale
+	from gen_trophees import avec_portee   # région légendaire, sinon mondiale
 	return avec_portee({
 		"_id": "recette:%s_%s" % (categorie, slug.lower()),
 		"type": "recette", "lieu_categorie": categorie, "objet_final": slug, "quantite_produite": 1,
@@ -774,10 +774,10 @@ def main():
 			erreurs.append("%s : « %s » n'est pas une grande maison" % (doc["_id"], cat))
 		if trophee in consommees:
 			erreurs.append("%s : %s consommé par une recette de production" % (doc["_id"], trophee))
-		maisons = [l for l in lieux if l.get("categorie") == cat and marche.portee_recette_ok(recette, l)]
+		maisons = [l for l in lieux if l.get("categorie") == cat]
 		if not maisons:
-			erreurs.append("%s : aucun lieu « %s » dans sa portée" % (doc["_id"], cat))
-		for l in maisons:
+			erreurs.append("%s : aucun lieu « %s »" % (doc["_id"], cat))
+		for l in (l for l in maisons if marche.portee_recette_ok(recette, l)):   # portée sans maison : voulu
 			if any(r["_id"] == recette["_id"] for r in marche.recettes_lieu(l)):
 				erreurs.append("%s : cuit par le tick de %s" % (doc["_id"], l["_id"]))
 			if doc["_id"] not in commande.catalogue_commandable(l):

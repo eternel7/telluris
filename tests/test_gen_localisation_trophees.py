@@ -1,8 +1,8 @@
 """Portée des recettes à trophée (dev/gen_localisation_trophees.py, Auteur 11/12) — sans base.
 
 Le rejeu sur le dump (portées existantes, maisons restantes) se contrôle au lancement ; ici,
-la règle : région légendaire ÉVIDENTE + France, sinon mondiale ; une portée posée par un autre
-générateur gardée ; les deux générateurs de trophées qui posent la même portée sur leurs pièces.
+la règle : région légendaire ÉVIDENTE seule (même sans grande maison), sinon mondiale ; une
+portée posée par un autre générateur gardée ; les deux générateurs de trophées qui posent la même portée sur leurs pièces.
 """
 
 import os
@@ -39,7 +39,7 @@ class _Marche:
 
 
 def _monde(*recettes):
-	regions = {gen_trophees.FRANCE}.union(*gen_trophees.REGIONS_TROPHEES.values(), gen.ANCIENNE)
+	regions = set().union(*gen_trophees.REGIONS_TROPHEES.values())
 	lieux = [{"_id": lid} for lid in sorted(regions | {"lieu:islande"})] + [
 		{"_id": "lieu:reykjavik", "lieu_parent": "lieu:islande"},
 		{"_id": "lieu:lutecia", "lieu_parent": "lieu:france"},
@@ -62,36 +62,29 @@ def test_espece_par_le_prefixe_le_plus_long():
 	assert gen_trophees.espece_du_trophee("item:hydre_queue_morceau") == "hydre"
 
 
-def test_region_legendaire_plus_la_france_sinon_mondiale():
-	assert gen_trophees.portee_trophee("item:twrch_trwyth_corps") == ["lieu:angleterre", "lieu:france"]
+def test_region_legendaire_seule_sinon_mondiale():
+	assert gen_trophees.portee_trophee("item:twrch_trwyth_corps") == ["lieu:angleterre"]
 	assert gen_trophees.portee_trophee("item:tarasque_tete_morceau") == ["lieu:france"]
 	for mondiale in ("item:dragon_tete", "item:seraphin_aile", "item:loup_geant_corps",
 					 "item:prince_demon_tete", "item:wyvern_patte"):
 		assert gen_trophees.portee_trophee(mondiale) == []
 
 
-def test_une_espece_regionale_quitte_reykjavik():
+def test_une_espece_regionale_quitte_lutece_et_reykjavik():
 	docs = _monde(_recette("recette:a"))
 	m = _Marche(docs)
 	delta, erreurs, stats = gen.construire(docs, m)
-	assert not erreurs and stats["regionales"] == 1
+	assert not erreurs and stats["localisees"] == 1
 	(apres,) = delta
-	assert apres["lieu_portee"] == ["lieu:angleterre", "lieu:france"]
+	assert apres["lieu_portee"] == ["lieu:angleterre"]
 	assert apres["matieres_premieres"] == docs[-1]["matieres_premieres"]   # PUT complet
-	assert m.portee_recette_ok(apres, m.index["lieu:arsenal_lutecia"])
+	assert not m.portee_recette_ok(apres, m.index["lieu:arsenal_lutecia"])
 	assert not m.portee_recette_ok(apres, m.index["lieu:arsenal_reykjavik"])
-
-
-def test_la_portee_du_premier_lot_est_reprise_et_une_espece_sans_terre_redevient_mondiale():
-	docs = _monde(_recette("recette:a", trophee="item:dragon_tete", lieu_portee=sorted(gen.ANCIENNE)))
-	delta, erreurs, stats = gen.construire(docs, _Marche(docs))
-	assert not erreurs and stats["mondiales"] == 1
-	assert "lieu_portee" not in delta[0]
 
 
 def test_une_portee_d_ailleurs_est_laissee_et_le_rejeu_est_vide():
 	docs = _monde(_recette("recette:a", lieu_portee=["lieu:europe", "lieu:islande"]),
-				  _recette("recette:b", lieu_portee=["lieu:angleterre", "lieu:france"]),
+				  _recette("recette:b", lieu_portee=["lieu:angleterre"]),
 				  _recette("recette:c", trophee="item:dragon_tete"))
 	delta, erreurs, stats = gen.construire(docs, _Marche(docs))
 	assert (delta, erreurs, stats["laissees"], stats["deja"]) == ([], [], 1, 2)
@@ -111,17 +104,17 @@ def test_refus_si_l_espece_du_dump_n_est_pas_celle_de_la_table():
 	assert erreurs and not delta
 
 
-def test_refus_si_plus_aucune_maison_dans_la_portee():
-	docs = [d for d in _monde(_recette("recette:a")) if d["_id"] != "lieu:arsenal_lutecia"]
+def test_une_portee_sans_aucune_maison_est_acceptee():
+	docs = [d for d in _monde(_recette("recette:a")) if "arsenal" not in d["_id"]]
 	delta, erreurs, _ = gen.construire(docs, _Marche(docs))
-	assert erreurs and not delta
+	assert not erreurs and delta[0]["lieu_portee"] == ["lieu:angleterre"]
 
 
 def test_les_generateurs_de_trophees_posent_la_meme_portee():
 	for slug, p in gen_trophees.PIECES.items():
 		assert gen_trophees.recette_doc(slug).get("lieu_portee", []) == gen_trophees.portee_trophee(p["trophee"])
 	r = gen_trophees_legendaires.recette_trophee("grand_arsenal", "X", "item:hydre_tete", [("fer", 1)])
-	assert r["lieu_portee"] == ["lieu:balkans", "lieu:france"]
+	assert r["lieu_portee"] == ["lieu:balkans"]
 	assert "lieu_portee" not in gen_trophees_legendaires.recette_trophee("grand_arsenal", "X", "item:avatar_tete", [])
 
 

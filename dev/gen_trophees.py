@@ -48,21 +48,21 @@ from gen_recettes_orphelins import brancher_moteur, dernier_dump  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "jsons", "trophees_a_importer.json")
 
-# Portée d'une recette à trophée (Auteur, 11/12, deux questionnaires) : la RÉGION LÉGENDAIRE de
-# l'espèce, plus la France (ses grandes maisons travaillent tout), et seulement quand elle est
-# ÉVIDENTE. Toute autre espèce (anges, démons, dragons sans terre, phénix, licorne, griffon,
-# troll, loup géant, wyverne, mammouth, krakens…) reste MONDIALE, Islande comprise. Liste vide =
-# bête de France. Le champ est posé sur les recettes déjà en base par
+# Portée d'une recette à trophée (Auteur, 11/12, trois questionnaires) : la RÉGION LÉGENDAIRE de
+# l'espèce, et elle seule, quand elle est ÉVIDENTE — une région sans grande maison laisse la pièce
+# sans atelier, c'est voulu (elle s'ouvrira avec la maison). Toute autre espèce (anges, démons,
+# dragons sans terre, phénix, licorne, griffon, troll, loup géant, wyverne, mammouth, krakens…)
+# reste MONDIALE, Islande comprise. Le champ est posé sur les recettes déjà en base par
 # dev/gen_localisation_trophees.py : une recette qui ne diffère du dump que par lui compte comme
 # déjà en base (`sans_portee`).
-FRANCE = "lieu:france"
 REGIONS_TROPHEES = {
 	# Matière de Bretagne et pays de Galles
 	"twrch_trwyth": ["lieu:angleterre"], "gwyn_ap_nudd": ["lieu:angleterre"],
 	"cath_palug": ["lieu:angleterre"], "bete_glatissante": ["lieu:angleterre"],
 	"dragon_rouge": ["lieu:angleterre"], "dragon_blanc": ["lieu:angleterre"],   # Dinas Emrys
 	# France
-	"bete_du_gevaudan": [], "tarasque": [], "geant_du_mont_saint_michel": [], "serpent_de_marcel": [],
+	**{e: ["lieu:france"] for e in ("bete_du_gevaudan", "tarasque", "geant_du_mont_saint_michel",
+								 "serpent_de_marcel")},
 	# Grèce
 	"hydre": ["lieu:balkans"], "cerbere": ["lieu:balkans"], "cyclope": ["lieu:balkans"],
 	"gorgone": ["lieu:balkans"],
@@ -88,11 +88,9 @@ def espece_du_trophee(trophee_id: str):
 
 
 def portee_trophee(trophee_id: str) -> list:
-	"""`lieu_portee` d'une recette à ce trophée : région légendaire + France, `[]` = mondiale."""
+	"""`lieu_portee` d'une recette à ce trophée : région légendaire, `[]` = mondiale."""
 	espece = espece_du_trophee(trophee_id)
-	if espece is None:
-		return []
-	return list(dict.fromkeys(REGIONS_TROPHEES[espece] + [FRANCE]))
+	return list(REGIONS_TROPHEES[espece]) if espece else []
 
 
 def avec_portee(recette: dict, trophee_id: str) -> dict:
@@ -485,8 +483,6 @@ def main():
 			erreurs.append("%s : %s consommé par une recette de production" % (slug, p["trophee"]))
 		maisons = [l for l in lieux if l.get("categorie") == p["categorie"]
 				   and marche.portee_recette_ok(recette, l)]
-		if not maisons:
-			erreurs.append("%s : aucune maison %s dans sa portée" % (slug, p["categorie"]))
 		for l in maisons:
 			if any(r["_id"] == recette["_id"] for r in marche.recettes_lieu(l)):
 				erreurs.append("%s : cuit par le tick de %s" % (slug, l["_id"]))
