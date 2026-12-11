@@ -519,15 +519,14 @@ def item_piece(slug: str, p: dict, socle: dict, rarete_palier: str | None) -> di
 
 
 def recette_trophee(categorie: str, slug: str, trophee: str, intrants) -> dict:
-	from gen_trophees import PORTEE_TROPHEES   # Europe hors Islande (Auteur, 11/12)
-	return {
+	from gen_trophees import avec_portee   # région légendaire + France, sinon mondiale
+	return avec_portee({
 		"_id": "recette:%s_%s" % (categorie, slug.lower()),
 		"type": "recette", "lieu_categorie": categorie, "objet_final": slug, "quantite_produite": 1,
-		"lieu_portee": list(PORTEE_TROPHEES),
 		"matieres_premieres": [{"item": trophee, "quantite": 1, "trophee": True}] + [
 			({"item": cle} if cle.startswith("item:") else {"sous_categorie": cle}) | {"quantite": q}
 			for cle, q in intrants],
-	}
+	}, trophee)
 
 
 def famille(doc: dict) -> list:

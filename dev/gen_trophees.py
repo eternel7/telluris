@@ -45,15 +45,62 @@ import sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_recettes_orphelins import brancher_moteur, dernier_dump  # noqa: E402
-from gen_localisation_armes import EUROPE  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "jsons", "trophees_a_importer.json")
 
-# Portée d'une recette à trophée (Auteur, 11/12) : les grandes maisons d'Europe, HORS d'Islande —
-# Reykjavik ne travaille que ses dragons tombés (dev/gen_reykjavik_grands_ateliers.py). Le champ
-# est posé sur les recettes déjà en base par dev/gen_localisation_trophees.py : une recette qui
-# ne diffère du dump que par lui compte comme déjà en base.
-PORTEE_TROPHEES = [l for l in EUROPE if l != "lieu:islande"]
+# Portée d'une recette à trophée (Auteur, 11/12, deux questionnaires) : la RÉGION LÉGENDAIRE de
+# l'espèce, plus la France (ses grandes maisons travaillent tout), et seulement quand elle est
+# ÉVIDENTE. Toute autre espèce (anges, démons, dragons sans terre, phénix, licorne, griffon,
+# troll, loup géant, wyverne, mammouth, krakens…) reste MONDIALE, Islande comprise. Liste vide =
+# bête de France. Le champ est posé sur les recettes déjà en base par
+# dev/gen_localisation_trophees.py : une recette qui ne diffère du dump que par lui compte comme
+# déjà en base (`sans_portee`).
+FRANCE = "lieu:france"
+REGIONS_TROPHEES = {
+	# Matière de Bretagne et pays de Galles
+	"twrch_trwyth": ["lieu:angleterre"], "gwyn_ap_nudd": ["lieu:angleterre"],
+	"cath_palug": ["lieu:angleterre"], "bete_glatissante": ["lieu:angleterre"],
+	"dragon_rouge": ["lieu:angleterre"], "dragon_blanc": ["lieu:angleterre"],   # Dinas Emrys
+	# France
+	"bete_du_gevaudan": [], "tarasque": [], "geant_du_mont_saint_michel": [], "serpent_de_marcel": [],
+	# Grèce
+	"hydre": ["lieu:balkans"], "cerbere": ["lieu:balkans"], "cyclope": ["lieu:balkans"],
+	"gorgone": ["lieu:balkans"],
+	"ladon": ["lieu:maroc"],                       # jardin des Hespérides, au-delà des Colonnes
+	# Europe de l'Est et Anatolie
+	"balaur": ["lieu:roumanie"],                   # Carpates
+	"zmey_gorynych": ["lieu:pologne_ruthenie"],    # terres de Kiev
+	"illuyanka": ["lieu:anatolie"],
+	# Orient, Arabie, Afrique, Japon
+	"manticore": ["lieu:perse"],
+	"geant_de_ad": ["lieu:arabie", "lieu:levant"], # Iram ; donjon de Pétra
+	"grootslang": ["lieu:namib_kalahari", "lieu:le_cap"],   # Richtersveld
+	"yamata_no_orochi": ["lieu:japon", "lieu:tokyo"],       # Izumo ; Tokyo sans parent
+}
+
+
+def espece_du_trophee(trophee_id: str):
+	"""Slug d'espèce de la table dont l'id du trophée dérive (`item:<espece>_<partie>…`), préfixe le
+	plus long : `item:dragon_rouge_tete_morceau` → `dragon_rouge`. None hors table."""
+	slug = (trophee_id or "").split(":", 1)[-1]
+	cands = [e for e in REGIONS_TROPHEES if slug == e or slug.startswith(e + "_")]
+	return max(cands, key=len) if cands else None
+
+
+def portee_trophee(trophee_id: str) -> list:
+	"""`lieu_portee` d'une recette à ce trophée : région légendaire + France, `[]` = mondiale."""
+	espece = espece_du_trophee(trophee_id)
+	if espece is None:
+		return []
+	return list(dict.fromkeys(REGIONS_TROPHEES[espece] + [FRANCE]))
+
+
+def avec_portee(recette: dict, trophee_id: str) -> dict:
+	"""La recette, `lieu_portee` posé si l'espèce a une région (absent sinon : mondiale)."""
+	portee = portee_trophee(trophee_id)
+	if portee:
+		recette["lieu_portee"] = portee
+	return recette
 
 # Dangerosité d'une espèce (somme des milieux de `base_attributes`) → palier. Bornes reprises
 # de l'en-tête de la table de dev/gen_fabrication_matieres.py : basilic, cockatrice → 2 ;
@@ -301,20 +348,20 @@ def item_doc(slug: str, socle: dict, rarete_palier: str | None) -> dict:
 
 
 def recette_doc(slug: str) -> dict:
-	"""Le trophée en tête, marqué `trophee: true` ; les intrants ordinaires ensuite."""
+	"""Le trophée en tête, marqué `trophee: true` ; les intrants ordinaires ensuite ; portée de
+	l'espèce (`avec_portee`)."""
 	p = PIECES[slug]
-	return {
+	return avec_portee({
 		"_id": "recette:%s_%s" % (p["categorie"], slug.lower()),
 		"type": "recette",
 		"lieu_categorie": p["categorie"],
 		"objet_final": slug,
 		"quantite_produite": 1,
-		"lieu_portee": list(PORTEE_TROPHEES),
 		"matieres_premieres": [{"item": p["trophee"], "quantite": 1, "trophee": True}] + [
 			({"item": cle} if cle.startswith("item:") else {"sous_categorie": cle}) | {"quantite": q}
 			for cle, q in p["intrants"]
 		],
-	}
+	}, p["trophee"])
 
 
 def sans_portee(doc: dict) -> dict:

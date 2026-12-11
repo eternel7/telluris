@@ -190,7 +190,7 @@ Intrant marqué **`trophee: true`** dans `matieres_premieres` (`marche.cles_trop
 - **Sourçage** : `commande.sourcer(…, trophees=)` — le trophée ne vient QUE des sacs de l'expédition (ni réserve, ni rayon, ni pool, ni voisine, ni fabrication) ; sinon `manquantes` avec `trophee: true` + `nom`. Client : 🏆 au catalogue (`trophees` de `_catalogue_vue`), `_cmdManque` pour les manques.
 - ⚠️ Ses intrants ORDINAIRES ne sont pas non plus livrés par elle : les choisir parmi ce que la maison achète ou produit déjà (contrôlé par le générateur).
 - **Prix d'une pièce à trophée** : `valeur` explicite = celle d'une variante sur mesure du socle avec ces matières (`commande.prix_variante` → `fabrication.valeur_variante`) — sans elle, le prix suit le POIDS de la portion. Pièce = SOCLE existant + APPORT du trophée, budget du palier de l'espèce. Catalogue : `docs/catalogue_contenu.md` § Économie.
-- **Portée** (Auteur 11/12) : Europe hors Islande (`gen_trophees.PORTEE_TROPHEES`, posée par `dev/gen_localisation_trophees.py`) ; une recette déjà portée garde la sienne (Casque cornu, pièces de Reykjavik).
+- **Portée** (Auteur 11/12) : région légendaire ÉVIDENTE de l'espèce + France (`gen_trophees.REGIONS_TROPHEES` / `portee_trophee`, posée par `dev/gen_localisation_trophees.py`), sinon mondiale ; une recette portée par un autre générateur garde la sienne (Casque cornu, pièces de Reykjavik).
 - `palier` sur une ligne = **dérogation** décidée (`palier_piece`) ; ne crée que des pièces NEUVES — retoucher une pièce en base passe par un script dédié.
 
 ### Graphe des recettes — `/admin/recettes-graphe`
