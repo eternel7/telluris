@@ -794,6 +794,11 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
 .reglages-item:hover { background: rgba(255, 255, 255, 0.08); }
 .reglages-item[aria-checked="true"]::before { content: '✓'; position: absolute; left: 8px; color: var(--accent-color); }
 .init-badge.dead    { opacity: 0.3; filter: grayscale(1); }
+/* Les morts CÈDENT leur place : en fin de bandeau, après les acteurs hors tour, par `order`
+   (le DOM garde l'ordre du serveur — les invocations s'insèrent par `precedent.after`). Un
+   allié relevé (`dead` retiré par `_majBadgeVitaux`) reprend sa place d'origine. */
+.init-sep, .init-badge.hors-tour { order: 1; }
+.init-badge.dead { order: 2; }
 
 /* ── Portrait/image + anneau de vitalité (partagés badge initiative ↔ player-token) ── */
 .ib-img    { position: absolute; inset: 5px; border-radius: 50%; background-repeat: no-repeat; }
@@ -1771,7 +1776,7 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 					{# Ni `active` (ces acteurs n'ont pas de tour), ni œil barré (marqueur d'ENNEMI
 					   non détectant), ni anneau plein (forme des monstres) : ils sont du camp du
 					   joueur, donc deux demi-arcs PV/PM comme un compagnon. #}
-					<div class="init-badge {{ 'monture' if jp.est_monture else 'protege' }}{{ ' dead' if jp.currentPV <= 0 else '' }}"
+					<div class="init-badge hors-tour {{ 'monture' if jp.est_monture else 'protege' }}{{ ' dead' if jp.currentPV <= 0 else '' }}"
 					     id="badge-{{ jp.id }}"
 					     title="{{ jp.nom }} — {{ 'monture' if jp.est_monture else 'sous votre protection' }} : ne combat pas, mais peut recevoir un soin ou un effet bénéfique.">
 						{% if portraits_joueurs.get(jp.id, {}).get('image') %}<div class="ib-img" id="badge-portrait-{{ jp.id }}"></div>{% else %}<div class="ib-letter">{{ jp.nom[0] | upper if jp.nom else '?' }}</div>{% endif %}
