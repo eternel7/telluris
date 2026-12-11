@@ -416,3 +416,30 @@ Proposition (Claude) : cinq voies indépendantes vers Rome (convocation papale s
 | Au retour, l'aventurier est-il soumis à la malédiction ? | En partie (recommandé) · pas du tout · laissé ouvert | **En partie** |
 
 L'Auteur a ensuite demandé (« Oui ») la rédaction du plan et du récit. Restent des propositions : noms (Grégoire, Marozia), épreuves d'accès (Colisée, antichambre), nécropole et mur rouge, figures du tribunal (Michel, Gabriel, Raphaël), trace du Révélateur à la porte, contenu du livre de Pierre, conséquences précises du choix.
+
+### Suite de l'arbitrage (11/12/2026)
+
+Demande de l'Auteur : « Passe par des questionnaires interactif pour ce qu'il reste à trancher. » Cinq questionnaires (Claude), option recommandée en tête :
+
+| Question | Options proposées | Réponse de l'Auteur |
+|---|---|---|
+| Nom du pape | Grégoire (recommandé) · Sylvestre · sans nom | **Grégoire** |
+| Lignée du pape | Elfe (recommandé) · humain · nain · ogre | **Elfe** |
+| Figure du Sénat | Marozia (recommandé) · Théodora · sénateur anonyme | **Marozia** |
+| Lignée de la figure du Sénat | Humaine (recommandé) · elfe · hobbit · ogre | **Humaine** |
+| Épreuve d'accès | Colisée OU antichambre (recommandé) · Colisée seul · antichambre seule · les deux en suite | **Colisée OU antichambre** |
+| Facultatives à Rome (choix multiple) | récit du poète · ange du mausolée · grotte de la Louve · porte du Capitole | **Les quatre** |
+| Nécropole et mur rouge | énigme d'association (recommandé) · simple décor · énigme de placement | **Énigme d'association** |
+| Archiviste de Reykjavik | oui (recommandé) · Gizurr suffit · le rôle à Sæmundr | **Oui** |
+| Traversée du tribunal | salles gardées, peu de combats (recommandé) · donjons à étages · dialogue seul | **Donjons à étages** |
+| Figures angéliques (choix multiple) | Michel · Gabriel · Raphaël · Uriel | **Les quatre** |
+| Trace du Révélateur à la porte | oui, jamais nommé (recommandé) · reportée au S+ · retirée | **Oui, jamais nommé** |
+| Loi de la prison | versions contraires (recommandé) · ils l'ont écrite · ils l'ignorent aussi | **Versions contraires** |
+| Uriel et les Grigori | « regardants » (recommandé) · « des nôtres » · pas de Grigori | **« Regardants »** |
+| Nombre de donjons | deux + le sommet (recommandé) · quatre · un seul | **Deux + le sommet** |
+| Livre de Pierre | tableau par raison (recommandé) · livre muet · même texte pour tous | **Tableau par raison** |
+| Refus de sceller | cité céleste fermée (recommandé) · jugé par contumace · aucune conséquence | **Jugé par contumace** |
+| Raphaël et Milo / Élise | jamais portés au tribunal (recommandé) · il ne les connaît pas · rien sur eux | **Jamais portés au tribunal** |
+| Issue scellée côté Hekla | fermée + Gizurr l'apprend (recommandé) · fermée en silence · Lucifer le sait | **Fermée + Gizurr l'apprend** |
+| Le pape n'a jamais franchi la porte | oui (recommandé) · il l'a franchie, jeune · laissé ouvert | **Oui** |
+| Grades et XP | grades 5-6, XP doublée (recommandé) · grade 6 partout · à fixer à la production | **Grades 5-6, XP doublée** |
