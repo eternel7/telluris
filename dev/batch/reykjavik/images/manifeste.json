@@ -97,10 +97,22 @@
 	],
 	"batch": null,
 	"source": null,
-	"portraits": {},
-	"images": {},
+	"portraits": {
+		"lieu:l_arsenal_des_ulfhednar_d_arnarholl": "marchand_nain_m_grand_arsenal02.webp",
+		"lieu:le_cabinet_des_grands_volants_de_l_etang": "marchand_humain_f_cabinet_des_specimens01.webp",
+		"lieu:le_cuir_des_dragons_tombes_de_l_esja": "marchand_ogre_m_grande_manufacture_du_cuir02.webp",
+		"lieu:le_vadmal_et_l_eider_des_laveuses": "marchand_ogre_m_grande_manufacture_textile03.webp"
+	},
+	"images": {
+		"lieu:l_arsenal_des_ulfhednar_d_arnarholl": "grand_arsenal_europe_reykjavik01.webp",
+		"lieu:le_cabinet_des_grands_volants_de_l_etang": "cabinet_des_specimens_europe_reykjavik01.webp",
+		"lieu:le_cuir_des_dragons_tombes_de_l_esja": "grande_manufacture_du_cuir_europe_reykjavik01.webp",
+		"lieu:le_vadmal_et_l_eider_des_laveuses": "grande_manufacture_textile_europe_reykjavik01.webp"
+	},
 	"lots": [
 		"batches/42bm10tm4kkk3fdu6qorosrla9trhg0l10yk",
-		"batches/p57bwbs1vb15x5i0ophvw7xr0zv3pe9w4ljg"
+		"batches/p57bwbs1vb15x5i0ophvw7xr0zv3pe9w4ljg",
+		"batches/mfcshszguevttqcwxm3wbwump05sgv6juwy5",
+		"batches/n2cn6vwk85zq1tu3cqxhxm7dok66u8memgtp"
 	]
 }
