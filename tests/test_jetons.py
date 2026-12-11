@@ -292,6 +292,52 @@ def _goulot(longueur):
 	return ouvert + goulot + [[1] * 15 for _ in range(4)]
 
 
+# ── Bord de carte ────────────────────────────────────────────────────────────────
+
+def _carte(w, h):
+	return lambda x, y: 0 <= x < w and 0 <= y < h
+
+
+def test_cases_centrales():
+	assert jetons.cases_centrales((0, 0, 3, 2)) == [(1, 0), (1, 1)]
+	assert jetons.cases_centrales((0, 0, 5, 4)) == [(2, 1), (2, 2)]
+	assert jetons.cases_centrales((0, 0, 2, 2)) == [(0, 0), (1, 0), (0, 1), (1, 1)]
+	assert jetons.cases_centrales((2, 3, 3, 3)) == [(3, 4)]
+
+
+def test_le_bord_de_carte_ne_bloque_pas():
+	"""Dragon bas en (0,0) qui part à gauche sur une carte 7x7 : le pivot sortirait sa case
+	centrale ⇒ écarté ; la translation déborde d'une colonne, centre dedans ⇒ permise, sans
+	compression. Sans `dans_carte`, le bord bloque comme avant."""
+	praticable, dans = _ouvert(7, 7), _carte(7, 7)
+	assert jetons.pas_jeton(_dragon(0, 0), -1, 0, set(), praticable) is None
+	assert jetons.pas_jeton(_dragon(0, 0), -1, 0, set(), praticable, None, None, dans) == (
+		{"x": -1, "y": 0}, "bas", 0)
+
+
+def test_le_centre_reste_dans_la_carte():
+	praticable, dans = _ouvert(7, 7), _carte(7, 7)
+	assert jetons.pas_jeton(_dragon(-1, 0), -1, 0, set(), praticable, None, None, dans) is None
+	# Un 2x2 n'a que des cases centrales : il ne déborde jamais.
+	assert jetons.pas_jeton(_acteur(0, 0, "2x2"), -1, 0, set(), praticable, None, None,
+							dans) is None
+
+
+def test_hors_carte_ignore_au_seuil_de_compression():
+	"""Emprise à cheval sur le bord gauche : le seuil se compte sur les seules cases DANS la
+	carte. Dragon bas en (-1,0) qui descend, mur en (1,2) : dedans 4 cases dont 3 praticables
+	(75 %), voie médiane (x=0) libre ⇒ tassé ; un mur de plus (0,2) ferme la médiane."""
+	cells = [[1] * 7 for _ in range(7)]
+	cells[2][1] = 0
+	praticable, obstacle = _terrain(cells)
+	dans = _carte(7, 7)
+	assert jetons.pas_jeton(_dragon(-1, 0), 0, 1, set(), praticable, None, obstacle, dans) == (
+		{"x": -1, "y": 1}, "bas", 1)
+	cells[2][0] = 0
+	praticable, obstacle = _terrain(cells)
+	assert jetons.pas_jeton(_dragon(-1, 0), 0, 1, set(), praticable, None, obstacle, dans) is None
+
+
 def test_goulot_court_franchi_long_couloir_ferme():
 	"""Le Dragon Empereur (5x4) ne tient en entier dans aucun goulot de 3 : tassé, il en
 	franchit un court ; un long couloir dépasse son plafond de pas tassés consécutifs."""

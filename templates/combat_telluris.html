@@ -4156,9 +4156,12 @@ function lineOfSight(x0, y0, x1, y1) {
 }
 // Ligne de vue entre deux ACTEURS — miroir de `_vue_acteurs` : vraie si AU MOINS UNE paire
 // (case de a, case de b) se voit. Deux 1x1 ⇒ exactement lineOfSight d'une case à l'autre.
+// Une case d'emprise HORS carte (grand jeton au bord) ne voit ni n'est vue.
 function vueActeurs(a, b) {
-	const cb = casesActeur(b);
-	return casesActeur(a).some(p => cb.some(q => lineOfSight(p[0], p[1], q[0], q[1])));
+	const g = GRID;
+	const dedans = c => !g || !g.cells || (c[0] >= 0 && c[0] < g.dims.x && c[1] >= 0 && c[1] < g.dims.y);
+	const cb = casesActeur(b).filter(dedans);
+	return casesActeur(a).filter(dedans).some(p => cb.some(q => lineOfSight(p[0], p[1], q[0], q[1])));
 }
 // Axe monde du DEVANT d'un acteur — miroir de `_axe_acteur` : son `facing` (0 = Nord), ou
 // camp du joueur sans `cap` ; sinon son `cap`.

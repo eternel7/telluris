@@ -29,6 +29,12 @@
 # snapshot) : un goulot court passe, un long couloir étroit reste fermé. Le compteur retombe
 # à 0 dès que l'emprise tient en entier (relu sur le terrain, pas seulement sur le champ).
 #
+# BORD DE CARTE (Auteur, 11/12) : une case de l'emprise HORS de la carte (`dans_carte(x, y)`
+# injecté) ne bloque pas et ne compte dans aucun calcul (seuil, voie médiane, `nav`) — on
+# l'ignore. Seule limite : les CASES CENTRALES (`cases_centrales`) restent dans la carte, la
+# bête déborde au plus d'environ la moitié. `dans_carte=None` ⇒ aucune case n'est hors carte
+# (le hors-grille relève alors de `praticable`, comportement d'avant).
+#
 # Module PUR : ni base, ni grille. Terrain (`praticable`, `obstacle`), cases prises (`bloque`)
 # et masques (`nav_ok`) sont INJECTÉS par `utils/combat.py`, qui importe ce module.
 #
@@ -228,6 +234,25 @@ def plafond_compression(acteur) -> int:
 	return largeur + profondeur - 1
 
 
+def cases_centrales(rect: tuple) -> list:
+	"""La ou les cases centrales d'un rectangle (x0, y0, w, h) : une par axe impair, deux par
+	axe pair — 1, 2 ou 4 cases."""
+	x0, y0, w, h = rect
+	return [(x0 + i, y0 + j) for j in sorted({(h - 1) // 2, h // 2})
+			for i in sorted({(w - 1) // 2, w // 2})]
+
+
+def cases_en_carte(rect: tuple, dans_carte=None) -> list | None:
+	"""Les cases du rectangle DANS la carte (le reste est ignoré), ou None si une case
+	centrale en sort. `dans_carte=None` ⇒ toutes."""
+	cases = cases_rect(*rect)
+	if dans_carte is None:
+		return cases
+	if not all(dans_carte(x, y) for (x, y) in cases_centrales(rect)):
+		return None
+	return [c for c in cases if dans_carte(*c)]
+
+
 def _voies_medianes(rect: tuple, cap: str) -> list:
 	"""Les voies médianes de l'emprise, dans le sens de la marche : une pour une largeur
 	impaire, les deux centrales pour une largeur paire (une seule doit être libre)."""
@@ -241,12 +266,16 @@ def _voies_medianes(rect: tuple, cap: str) -> list:
 
 
 def _emprise_valide(anciennes: list, rect: tuple, bloque, praticable, nav_ok,
-					cap: str = CAP_DEFAUT, obstacle=None) -> bool:
-	"""Le rectangle tient-il ? Toutes ses cases praticables et libres — ou, avec `obstacle`,
-	tenue TASSÉE (en-tête du module) —, et chaque case praticable ENTRÉE reliée à l'ancienne
-	emprise par des pas `nav_ok`, de proche en proche à l'intérieur de l'union ancienne ∪
-	nouvelle emprise."""
-	nouvelles = cases_rect(*rect)
+					cap: str = CAP_DEFAUT, obstacle=None, dans_carte=None) -> bool:
+	"""Le rectangle tient-il ? Toutes ses cases DANS LA CARTE praticables et libres — ou, avec
+	`obstacle`, tenue TASSÉE (en-tête du module) —, ses cases centrales dans la carte, et
+	chaque case praticable ENTRÉE reliée à l'ancienne emprise par des pas `nav_ok`, de proche
+	en proche à l'intérieur de l'union ancienne ∪ nouvelle emprise."""
+	nouvelles = cases_en_carte(rect, dans_carte)
+	if nouvelles is None:
+		return False
+	if dans_carte is not None:
+		anciennes = [c for c in anciennes if dans_carte(*c)]
 	for (x, y) in nouvelles:
 		if (x, y) in bloque:
 			return False
@@ -256,7 +285,8 @@ def _emprise_valide(anciennes: list, rect: tuple, bloque, praticable, nav_ok,
 		foulees = [c for c in nouvelles if praticable(*c)]
 		if len(foulees) < SEUIL_COMPRESSION * len(nouvelles) - 1e-9:
 			return False
-		if not any(all(praticable(*c) for c in voie) for voie in _voies_medianes(rect, cap)):
+		if not any(all(praticable(*c) for c in voie if dans_carte is None or dans_carte(*c))
+				   for voie in _voies_medianes(rect, cap)):
 			return False
 		nouvelles = foulees
 		anciennes = [c for c in anciennes if praticable(*c)]
@@ -280,13 +310,14 @@ def _emprise_valide(anciennes: list, rect: tuple, bloque, praticable, nav_ok,
 
 
 def pas_jeton(acteur, dx: int, dy: int, bloque, praticable, nav_ok=None,
-			  obstacle=None) -> tuple | None:
+			  obstacle=None, dans_carte=None) -> tuple | None:
 	"""Nouvel état ({"x", "y"}, cap, compression) après UN pas (dx, dy), ou None si rien ne
 	tient.
 
 	`bloque` : cases prises par les AUTRES acteurs. `praticable(x, y)` : bornes + terrain.
 	`nav_ok(x, y, dx, dy)` : masques de la carte (None = aucun). `obstacle(x, y)` : cases
 	qu'une emprise TASSÉE peut chevaucher (None = emprise rigide, comportement d'avant).
+	`dans_carte(x, y)` : cases hors carte IGNORÉES (en-tête du module ; None = aucune).
 	Tous les candidats en tenue pleine d'abord (compression remise à 0), puis tassés, tant
 	que le plafond de pas tassés consécutifs (`plafond_compression`) n'est pas atteint."""
 	anciennes = cases_emprise(acteur)
@@ -296,15 +327,16 @@ def pas_jeton(acteur, dx: int, dy: int, bloque, praticable, nav_ok=None,
 		w, h = dims_orientees(largeur, profondeur, cap)
 		candidats.append(((nx0, ny0, w, h), cap))
 	for rect, cap in candidats:
-		if _emprise_valide(anciennes, rect, bloque, praticable, nav_ok):
+		if _emprise_valide(anciennes, rect, bloque, praticable, nav_ok, cap, None, dans_carte):
 			return {"x": rect[0], "y": rect[1]}, cap, 0
 	if obstacle is None:
 		return None
-	deja = compression_de(acteur) if not all(praticable(x, y) for (x, y) in anciennes) else 0
+	tenues = [c for c in anciennes if dans_carte is None or dans_carte(*c)]
+	deja = compression_de(acteur) if not all(praticable(x, y) for (x, y) in tenues) else 0
 	if deja >= plafond_compression(acteur):
 		return None
 	for rect, cap in candidats:
-		if _emprise_valide(anciennes, rect, bloque, praticable, nav_ok, cap, obstacle):
+		if _emprise_valide(anciennes, rect, bloque, praticable, nav_ok, cap, obstacle, dans_carte):
 			return {"x": rect[0], "y": rect[1]}, cap, deja + 1
 	return None
 
@@ -317,7 +349,7 @@ def vue_etat(acteur, etat: tuple) -> dict:
 
 
 def chemin_jeton(acteur, but, heuristique, bloque, praticable, nav_ok=None,
-				 obstacle=None) -> list | None:
+				 obstacle=None, dans_carte=None) -> list | None:
 	"""A* sur les états (x0, y0, cap, compression), coût 1 par pas (pivot et pas tassé
 	compris) — la compression fait partie de l'état : deux positions identiques n'ont pas le
 	même avenir selon les pas tassés déjà faits.
@@ -347,7 +379,7 @@ def chemin_jeton(acteur, but, heuristique, bloque, praticable, nav_ok=None,
 			return chemin[::-1]
 		fermes.add(courant)
 		for dx, dy in PAS_8:
-			pas = pas_jeton(vue, dx, dy, bloque, praticable, nav_ok, obstacle)
+			pas = pas_jeton(vue, dx, dy, bloque, praticable, nav_ok, obstacle, dans_carte)
 			if pas is None:
 				continue
 			suivant = (pas[0]["x"], pas[0]["y"], pas[1], pas[2])

@@ -265,14 +265,33 @@ def test_placement_sans_chevauchement(monkeypatch):
 
 
 def test_placement_carte_trop_petite_repli_en_1x1(monkeypatch):
+	"""Carte 1x2, joueur sur une case : même en débordant du bord, les cases centrales du
+	dragon ne tiennent pas ⇒ repli en 1x1."""
+	random.seed(0)
+	joueur = _joueur(monkeypatch, 0)
+	dragon = _monstre(monkeypatch, 0, 0, espece=DRAGON)
+	combat = _combat([joueur], [dragon], w=1, h=2)
+	combat_mod._place_actors(combat, combat_mod._open_grid(1, 2))
+
+	assert "jeton" not in dragon
+	assert dragon["pos"] != joueur["pos"]
+
+
+def test_placement_carte_etroite_deborde_du_bord(monkeypatch):
+	"""Carte 3x2 avec un joueur : le dragon n'y tient pas en entier, mais ses cases hors
+	carte ne bloquent pas (bord de carte, utils/jetons.py) — il garde son gabarit."""
 	random.seed(0)
 	joueur = _joueur(monkeypatch, 0)
 	dragon = _monstre(monkeypatch, 0, 0, espece=DRAGON)
 	combat = _combat([joueur], [dragon], w=3, h=2)
 	combat_mod._place_actors(combat, combat_mod._open_grid(3, 2))
 
-	assert "jeton" not in dragon
-	assert dragon["pos"] != joueur["pos"]
+	assert "jeton" in dragon
+	dans = lambda x, y: 0 <= x < 3 and 0 <= y < 2
+	cases = combat_mod.jetons.cases_emprise(dragon)
+	assert all(dans(*c) for c in combat_mod.jetons.cases_centrales(combat_mod.jetons.emprise(dragon)))
+	assert any(not dans(*c) for c in cases)
+	assert (joueur["pos"]["x"], joueur["pos"]["y"]) not in cases
 
 
 def test_invocation_dune_grande_espece(monkeypatch):
