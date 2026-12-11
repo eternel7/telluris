@@ -354,7 +354,7 @@ LIEU_CATEGORIES_FUSION: dict[str, list[str]] = {
 	"grand_scriptorium":                 ["scriptorium", "atelier_de_cirier"],
 	"grand_laboratoire_alchimique":      ["laboratoire_d_alchimie", "apothicairerie", "bijouterie"],
 	"institut_de_thanaturgie":           ["necromancie", "laboratoire_d_alchimie"],
-	"cabinet_des_specimens":             ["taxidermie", "plumasserie", "tabletterie"],
+	"cabinet_des_specimens":             ["taxidermie", "plumasserie", "tabletterie", "necromancie"],  # nécromant : Auteur, 11/12/2026
 	"grande_corderie":                   ["corderie", "boyauderie", "tissage"],
 	"grand_atelier_d_empennage":         ["atelier_de_l_empenneur", "plumasserie", "fletcher"],
 	"grande_boulangerie":                ["boulangerie", "cuisine"],
