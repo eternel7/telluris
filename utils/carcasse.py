@@ -35,9 +35,10 @@ from utils.espece_source import espece_source
 
 SUFFIXE_MORCEAU = "_morceau"
 TAG_MORCEAU = "morceau"
-# Une portion se coupe en AU MOINS deux morceaux (Auteur 12/12) : deux moitiés plutôt que
-# trois tiers, chaque morceau rendant au moins 1 de chaque matière de sa portion.
+# Une portion se coupe en AU MOINS 2 morceaux, 3 dès qu'elle pèse la moitié de la taille cible
+# (Auteur 12/12) ; au-delà, la taille cible (`CARCASSE_DECOUPE_POIDS_MIN`) dicte le nombre.
 MORCEAUX_MIN = 2
+MORCEAUX_MIN_LOURDE = 3
 
 # ── Anatomie : ce que CHAQUE partie peut contenir ────────────────────────────────
 # Filtre appliqué aux matières que l'espèce rend déjà. Une matière absente de TOUTES les
@@ -235,12 +236,14 @@ def decoupe_anatomique(carc: dict, espece: dict) -> tuple[list, list]:
 
 
 def nb_morceaux(pmax: float) -> int:
-	"""Nombre de morceaux d'une portion : au moins `MORCEAUX_MIN`, et assez pour que chacun pèse
-	STRICTEMENT moins que `CARCASSE_DECOUPE_POIDS_MIN` à poids max (taille CIBLE d'un morceau,
-	jamais une condition de découpe)."""
+	"""Nombre de morceaux d'une portion : `MORCEAUX_MIN` (2), `MORCEAUX_MIN_LOURDE` (3) dès que
+	le poids max atteint la moitié de `CARCASSE_DECOUPE_POIDS_MIN`, et assez pour que chacun pèse
+	STRICTEMENT moins que cette taille CIBLE à poids max (jamais une condition de découpe)."""
 	cible = float(character_stats.CARCASSE_DECOUPE_POIDS_MIN)
 	n = MORCEAUX_MIN
 	if cible > 0 and pmax > 0:
+		if pmax >= cible / 2:
+			n = MORCEAUX_MIN_LOURDE
 		n = max(n, int(math.floor(pmax / cible)) + 1)
 		while round(pmax / n, 2) >= cible:
 			n += 1

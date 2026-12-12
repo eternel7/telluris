@@ -221,13 +221,16 @@ def test_une_portion_se_coupe_en_au_moins_deux_morceaux_terminaux():
 	assert carcasse.assurer_decoupe(morceau, base.get, base.save) is None
 
 
-def test_nb_morceaux_au_moins_deux_et_sous_la_taille_cible():
+def test_nb_morceaux_deux_ou_trois_selon_le_poids_puis_la_taille_cible():
 	cible = float(character_stats.CARCASSE_DECOUPE_POIDS_MIN)
 	assert carcasse.nb_morceaux(0.05) == carcasse.MORCEAUX_MIN
-	for pmax in (cible + 0.01, cible * 2, cible * 2 - 0.004, cible * 62.4):
+	assert carcasse.nb_morceaux(cible / 2 - 0.01) == carcasse.MORCEAUX_MIN
+	assert carcasse.nb_morceaux(cible / 2) == carcasse.MORCEAUX_MIN_LOURDE
+	assert carcasse.nb_morceaux(cible + 0.01) == carcasse.MORCEAUX_MIN_LOURDE
+	for pmax in (cible * 3, cible * 3 - 0.004, cible * 62.4):
 		n = carcasse.nb_morceaux(pmax)
-		assert n >= carcasse.MORCEAUX_MIN and round(pmax / n, 2) < cible
-		assert n == carcasse.MORCEAUX_MIN or round(pmax / (n - 1), 2) >= cible   # le plus petit
+		assert n > carcasse.MORCEAUX_MIN_LOURDE and round(pmax / n, 2) < cible
+		assert round(pmax / (n - 1), 2) >= cible                         # le plus petit possible
 
 
 def test_carcasse_sans_anatomie_se_coupe_en_morceaux():
