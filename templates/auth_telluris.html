@@ -6,6 +6,7 @@
 	<title>Telluris — {{ title }}</title>
 	<link rel="icon" type="image/png" href="{{ url_for('icons', path='favicon.svg') }}" sizes="any">
 	{% include "part-polices.html" %}
+	<script src="{{ script_url('attente.js') }}"></script>
 	<style>
 
 		{% include "part-root-css.html" without context %}

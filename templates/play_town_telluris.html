@@ -20,6 +20,7 @@
 <head>
 	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
 	<script src="{{ script_url('session.js') }}"></script>
+	<script src="{{ script_url('attente.js') }}"></script>
 	<script src="{{ script_url('conflit.js') }}"></script>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13039,7 +13040,8 @@ async function rafraichirSalle() {
 	// Sondage SILENCIEUX : une erreur réseau passagère ne doit ni alerter ni couper
 	// l'intervalle — le tour suivant réessaiera.
 	try {
-		const res = await fetch('api/auberge/salle');
+		// `x-attente: non` : le sondage ne fait ni barre ni curseur d'attente (scripts/attente.js).
+		const res = await fetch('api/auberge/salle', { headers: { 'x-attente': 'non' } });
 		if (!res.ok) return;
 		const data = await res.json();
 		// L'état en mémoire suit (il porte `nuit_log` et `annonce_max`) — mettre à jour un
