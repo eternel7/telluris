@@ -13,6 +13,7 @@ sinon `espece.image` inchangé.
 """
 from __future__ import annotations
 
+import functools
 import random
 import re
 
@@ -39,12 +40,20 @@ def jetons_armes(armes: list[dict]) -> set[str]:
 	return jetons
 
 
-def variantes(image: str, fichiers: list[str]) -> list[tuple[str, frozenset[str]]]:
+def variantes(image: str, fichiers) -> list[tuple[str, frozenset[str]]]:
 	"""Fichiers de la même espèce que `image`, avec les mots de leur suffixe. Vide si
 	`image` ne suit pas la convention."""
-	m = _MOTIF.match(image or "")
+	return list(_variantes(image or "", tuple(fichiers or ())))
+
+
+# Mémorisé : chaque snapshot de monstre passe ici (≈ 1 500 d'un coup pour les potentiels
+# de /admin/table), tri + regex sur tout le dossier à chaque fois. Pur ⇒ jamais périmé ;
+# un dossier modifié donne un autre tuple, donc une autre clé.
+@functools.lru_cache(maxsize=1024)
+def _variantes(image: str, fichiers: tuple) -> tuple:
+	m = _MOTIF.match(image)
 	if not m:
-		return []
+		return ()
 	base = m.group("base").lower()
 	en_webp = {f[:-5].lower() for f in fichiers or [] if f.lower().endswith(".webp")}
 	res = []
@@ -54,7 +63,7 @@ def variantes(image: str, fichiers: list[str]) -> list[tuple[str, frozenset[str]
 		mf = _MOTIF.match(f)
 		if mf and mf.group("base").lower() == base:
 			res.append((f, _jetons(mf.group("suffixe"))))
-	return res
+	return tuple(res)
 
 
 def choisir_image(image: str, fichiers: list[str], armes: list[dict],

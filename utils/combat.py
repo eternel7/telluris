@@ -4677,14 +4677,28 @@ def roll_monster_equipment(espece: dict, profil: dict | None = None,
 MONSTERS_IMAGES_PATH = "templates/resources/monsters"
 
 
-def _fichiers_monstres() -> list[str]:
-	"""Images du dossier /monsters, relues à chaque création de monstre (≈ 120 fichiers,
-	un combat est rare) : une image déposée sert sans redémarrage. Erreur d'OS → []
-	(repli sur `espece.image`)."""
+# Listing du dossier /monsters gardé `_FICHIERS_MONSTRES_TTL` secondes : /admin/table bâtit
+# ~1 500 snapshots de monstre d'un coup (potentiels de 300+ espèces), un `listdir` chacun
+# suffisait à dépasser le délai du proxy (504) sur un volume Docker monté.
+_FICHIERS_MONSTRES_TTL = 5.0
+_fichiers_monstres_cache: tuple = (float("-inf"), ())
+
+
+def _fichiers_monstres() -> tuple[str, ...]:
+	"""Images du dossier /monsters, relues au plus toutes les `_FICHIERS_MONSTRES_TTL`
+	secondes : une image déposée sert sans redémarrage. Erreur d'OS → () (repli sur
+	`espece.image`), non mémorisée."""
+	global _fichiers_monstres_cache
+	now = time.monotonic()
+	lu_a, fichiers = _fichiers_monstres_cache
+	if now - lu_a < _FICHIERS_MONSTRES_TTL:
+		return fichiers
 	try:
-		return os.listdir(MONSTERS_IMAGES_PATH)
+		fichiers = tuple(os.listdir(MONSTERS_IMAGES_PATH))
 	except OSError:
-		return []
+		return ()
+	_fichiers_monstres_cache = (now, fichiers)
+	return fichiers
 
 
 def roll_monster_sorts(espece: dict, niveau: int, profil_id=None) -> list[str]:
