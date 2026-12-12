@@ -2291,12 +2291,16 @@ def couper_item(
 
 	source_doc = get_doc(item_ref_id(target_ref))
 	compagnons = recrutement.groupe_effectif(principal, get_doc)
-	# ⚠️ Le poids de l'INSTANCE, pas celui du doc : deux carcasses du même item pèsent
-	# rarement pareil, et c'est ce poids-là que le seuil de découpe doit départager.
-	if carcasse.item_est_decoupable(source_doc, item_ref_weight(target_ref)):
+	# Toute carcasse se découpe, sans condition de poids ; pièces créées à la volée au besoin
+	# (`carcasse.assurer_decoupe`), APRÈS le contrôle de l'outil : un refus n'écrit rien.
+	if carcasse.item_est_decoupable(source_doc):
 		if not carcasse.a_arme_tranchante(principal, get_doc, compagnons):
 			raise HTTPException(status_code=409,
 								detail="Il faut une arme tranchante (couteau, épée, hache…).")
+		try:
+			source_doc = carcasse.assurer_decoupe(source_doc, get_doc, save_doc)
+		except ValueError as err:
+			raise HTTPException(status_code=409, detail=str(err))
 		pieces = carcasse.decouper_ref(target_ref, source_doc)
 	else:
 		if not bois.a_outil_coupe(principal, get_doc, compagnons):

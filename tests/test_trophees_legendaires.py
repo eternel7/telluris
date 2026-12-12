@@ -169,7 +169,7 @@ def test_le_nom_du_chasseur_et_le_libelle():
 def test_la_signature_suit_la_reference_et_la_decoupe():
 	ref = ref_de_butin({"item_id": "item:dragon_rouge_tete", "poids": 200.0,
 						"chasse": {"par": "Aldric", "espece": "Dragon rouge", "quand": 1}})
-	tete = {"_id": "item:dragon_rouge_tete", "decoupe_poids_min": 100.0,
+	tete = {"_id": "item:dragon_rouge_tete",
 			"decoupe": [{"item": "item:dragon_rouge_tete_morceau", "quantite": 2, "fraction": 1.0}]}
 	morceaux = carcasse.decouper_ref(ref, tete)
 	assert all(m["chasse"]["par"] == "Aldric" for m in morceaux)

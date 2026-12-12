@@ -405,7 +405,7 @@ CATALOGUE = [
 	},
 	{
 		"id": "gen_carcasses_parties",
-		"label": "🔪 Débiter les grosses carcasses en portions",
+		"label": "🔪 Pré-calculer les portions des carcasses",
 		# `dump_frais` : l'import est un PUT complet, et une relance sur un dump périmé (ou figé)
 		# réémettrait des carcasses retouchées depuis.
 		"argv_fn": lambda v, f: _py("gen_carcasses_parties.py", "--dump", f["dump"]),
@@ -413,16 +413,13 @@ CATALOGUE = [
 		"sortie": "jsons/carcasses_parties_a_importer.json",
 		"ecrit": "Régénère un dump, écrit jsons/carcasses_parties_a_importer.json. "
 			"Rien en base avant 📥 Importer.",
-		"description": "Les carcasses de plus de 100 kg sont intransportables (charge = F×5) "
-			"et ne rapportaient donc RIEN. Crée une portion par partie du corps (tête, corps, "
-			"pattes, queue, ailes) avec sa propre table de dépeçage, et pose `decoupe` sur la "
-			"carcasse source — le champ qui la rend découpable en jeu, à l'arme tranchante. Une "
-			"portion encore trop lourde se débite en MORCEAUX identiques de moins de 100 kg "
-			"(`item:<portion>_morceau`), jamais en une nouvelle anatomie : un doc généré "
-			"(`portion_de`) n'est jamais relu comme carcasse source. Le fichier ne porte que le DIFF "
-			"avec la base (docs nouveaux ou modifiés, repris du dump pour garder les retouches "
-			"manuelles) ; base à jour ⇒ aucun fichier écrit. Relançable à volonté ; liste les docs "
-			"d'une ancienne génération à supprimer à la main.",
+		"description": "FACULTATIF : en jeu, toute carcasse se découpe et les portions / morceaux "
+			"manquants sont créés au premier coup de lame. Pré-calcule les portions anatomiques "
+			"(tête, corps, pattes, queue, ailes) de TOUTES les carcasses avec leur table de dépeçage, "
+			"et pose `decoupe` sur la carcasse source — utile après un changement de DEPECAGE_TAGS. "
+			"Un doc généré (`portion_de`) n'est jamais relu comme source. Le fichier ne porte que le DIFF "
+			"avec la base ; base à jour ⇒ aucun fichier écrit. Liste les portions d'une ancienne "
+			"génération à supprimer à la main.",
 	},
 	{
 		"id": "gen_typologie_armes",
