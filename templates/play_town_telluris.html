@@ -3543,6 +3543,12 @@
 			75% { transform: translate(2px, -2px) rotate(14deg); }
 		}
 		@media (prefers-reduced-motion: reduce) { .rens-methode.cherche .rens-icone { animation-duration: 2.4s; } }
+		/* … et une phrase d'attente prend la place du résultat (points qui s'égrènent). */
+		.rens-attente { font-style: italic; opacity: .85; }
+		.rens-attente::after { content: ''; display: inline-block; width: 1.2em; text-align: left;
+			animation: rens-points 1.2s steps(4, end) infinite; }
+		@keyframes rens-points { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75%, 100% { content: '...'; } }
+		@media (prefers-reduced-motion: reduce) { .rens-attente::after { animation: none; content: '…'; } }
 		/* ── Salle commune d'une taverne ──────────────────────────────────────────
 		   Tables (chatrooms) + tableau d'information. */
 		.aub-nuit-cout { opacity: .7; font-size: .9em; }
@@ -13416,6 +13422,11 @@ async function chercherRenseignement(body, bouton) {
 	const carte = document.querySelector('#rens-methodes .rens-methode.choisie');
 	if (carte) carte.classList.add('cherche');
 	panneau.setAttribute('aria-busy', 'true');
+	// Phrase d'attente à la place du résultat : qui agit, par quelle méthode. Un échec rend
+	// le résultat précédent tel quel.
+	const box = document.getElementById('rens-resultat');
+	const avant = Array.from(box.childNodes);
+	box.replaceChildren(_rensEl('span', 'rens-attente', `${m.acteur_nom} — ${m.nom}`));
 	let data = null;
 	try {
 		data = await _aubFetch('api/renseignement/chercher',
@@ -13423,10 +13434,10 @@ async function chercherRenseignement(body, bouton) {
 	} finally {
 		if (carte) carte.classList.remove('cherche');
 		panneau.removeAttribute('aria-busy');
+		if (!data) box.replaceChildren(...avant);
 	}
 	if (!data) { _rensRenderCibles(); return; }
 	const r = data.resultat || {};
-	const box = document.getElementById('rens-resultat');
 	box.textContent = r.texte || '';
 	const extras = [];
 	if (r.cout) extras.push(`−${r.cout} 🟤`);
