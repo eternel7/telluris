@@ -3533,6 +3533,16 @@
 		.rens-resultat { margin: .6rem 0; padding: .5rem .7rem; border-left: 3px solid var(--accent, #b98c4a);
 			background: rgba(0, 0, 0, .18); white-space: normal; }
 		.rens-resultat:empty { display: none; }
+		/* Requête en cours (`chercherRenseignement`) : l'icône de la méthode choisie fouille
+		   (balancement + petit bond) tant que le serveur n'a pas répondu. */
+		.rens-icone { display: inline-block; }
+		.rens-methode.cherche .rens-icone { animation: rens-fouille .9s ease-in-out infinite; }
+		@keyframes rens-fouille {
+			0%, 100% { transform: translateX(0) rotate(0deg); }
+			25% { transform: translate(-2px, -2px) rotate(-14deg); }
+			75% { transform: translate(2px, -2px) rotate(14deg); }
+		}
+		@media (prefers-reduced-motion: reduce) { .rens-methode.cherche .rens-icone { animation-duration: 2.4s; } }
 		/* ── Salle commune d'une taverne ──────────────────────────────────────────
 		   Tables (chatrooms) + tableau d'information. */
 		.aub-nuit-cout { opacity: .7; font-size: .9em; }
@@ -13287,7 +13297,10 @@ function _rensRenderMethodes() {
 	for (const m of (_rensEtat.methodes || [])) {
 		const carte = _rensEl('div', 'aub-table rens-methode' + (m.cle === _rensMethode ? ' choisie' : ''));
 		const tete = _rensEl('div', 'aub-table-tete');
-		tete.appendChild(_rensEl('span', 'aub-table-titre', `${m.icon} ${m.nom}`));
+		const titre = _rensEl('span', 'aub-table-titre');
+		titre.appendChild(_rensEl('span', 'rens-icone', m.icon || ''));
+		titre.appendChild(document.createTextNode(` ${m.nom}`));
+		tete.appendChild(titre);
 		tete.appendChild(_rensEl('span', 'aub-table-occ', `${m.acteur_nom}${m.sans_jet ? ' · sans jet' : ` · ${m.seuil} %`} · ${_rensCout(m)}`));
 		carte.appendChild(tete);
 		if (m.description) carte.appendChild(_rensEl('span', 'q-desc', m.description));
@@ -13398,8 +13411,19 @@ async function chercherRenseignement(body, bouton) {
 	const m = _rensCourante();
 	if (!m) return;
 	document.querySelectorAll('#rens-cibles button').forEach(b => { b.disabled = true; });
-	const data = await _aubFetch('api/renseignement/chercher',
-		Object.assign({ methode: m.id, interlocuteur: m.interlocuteur_id || '' }, body));
+	// Attente visible : l'icône de la méthode choisie fouille jusqu'à la réponse (CSS `.cherche`).
+	const panneau = document.getElementById('rens-panel');
+	const carte = document.querySelector('#rens-methodes .rens-methode.choisie');
+	if (carte) carte.classList.add('cherche');
+	panneau.setAttribute('aria-busy', 'true');
+	let data = null;
+	try {
+		data = await _aubFetch('api/renseignement/chercher',
+			Object.assign({ methode: m.id, interlocuteur: m.interlocuteur_id || '' }, body));
+	} finally {
+		if (carte) carte.classList.remove('cherche');
+		panneau.removeAttribute('aria-busy');
+	}
 	if (!data) { _rensRenderCibles(); return; }
 	const r = data.resultat || {};
 	const box = document.getElementById('rens-resultat');
