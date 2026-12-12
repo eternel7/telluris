@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
+	<script src="{{ script_url('session.js') }}"></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Telluris — {{ title }}</title>
+	<link rel="icon" type="image/png" href="{{ url_for('icons', path='favicon.svg') }}" sizes="any">
+	{#
+	  Comparateur des MATIÈRES DE FABRICATION (/admin/matieres) — données : utils/catalogue_matieres.
+	  Quatre façons de les regarder, sur les MÊMES filtres : tableau triable (cartes sur mobile),
+	  carte de chaleur (bascule du tableau), nuage de points (deux axes au choix), comparateur
+	  des matières épinglées (≤ MAX_EPINGLES, gardées en localStorage).
+	  ⚠️ Les chiffres sont ceux que le façonnage LIT (barème de la rareté appliqué), calculés au
+	  serveur : ne rien recalculer ici. Lecture seule — l'écriture passe par /admin/table.
+	  Logique pure verrouillée par dev/test_matieres_client.js.
+	#}
+	<style>
+		:root {
+			--bg: #0d0f14;
+			--panel: #141720;
+			--panel2: #1a1e29;
+			--border: #2a3040;
+			--accent: #c8a84b;
+			--accent2: #4b8fc8;
+			--danger: #c84b4b;
+			--success: #4bc87a;
+			--violet: #b07fd0;
+			--text: #fff;
+			--muted: #9aa3b2;
+			--tap: 36px;
+		}
+		@media (pointer: coarse) { :root { --tap: 44px; } }
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		body {
+			background: var(--bg); color: var(--text);
+			font-family: 'Share Tech Mono', monospace; min-height: 100vh;
+		}
+		body.avec-epingles { padding-bottom: 72px; }
+		header {
+			padding: 12px 16px; border-bottom: 1px solid var(--border);
+			background: linear-gradient(90deg, #0d0f14 0%, #141a24 100%);
+			display: flex; align-items: center; justify-content: space-between; gap: 12px;
+		}
+		header h1 { font-size: 1.05rem; letter-spacing: 0.12em; color: var(--accent); }
+		header a { color: var(--muted); font-size: 0.8rem; text-decoration: none; white-space: nowrap; }
+		header a:hover { color: var(--accent); }
+		.main { max-width: 1500px; margin: 0 auto; padding: 14px 16px 40px; }
+		code { color: var(--accent2); }
+
+		button {
+			min-height: var(--tap); padding: 0 12px; border-radius: 6px; cursor: pointer;
+			display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+			font-family: inherit; font-size: 0.8rem; letter-spacing: 0.03em;
+			border: 1px solid var(--accent); background: rgba(200,168,75,0.1); color: var(--accent);
+		}
+		button:hover { background: rgba(200,168,75,0.22); }
+		button:disabled { opacity: 0.4; cursor: not-allowed; }
+		button.secondary { border-color: var(--accent2); background: rgba(75,143,200,0.1); color: var(--accent2); }
+		button.ghost { border-color: var(--border); background: transparent; color: var(--muted); }
+		button.actif { border-color: var(--accent); background: rgba(200,168,75,0.25); color: var(--accent); }
+		input[type=search], select {
+			min-height: var(--tap); padding: 0 10px; border: 1px solid var(--border); border-radius: 6px;
+			background: var(--bg); color: var(--text); font-family: inherit; font-size: 16px;
+		}
+		input:focus, select:focus { outline: none; border-color: var(--accent); }
+		label.case { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--muted); min-height: var(--tap); cursor: pointer; }
+
+		/* ── Barre d'outils ─────────────────────────────────────────── */
+		.outils { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+		.outils input[type=search] { flex: 1 1 220px; min-width: 0; }
+		.onglets { display: flex; gap: 4px; flex-wrap: wrap; }
+		.filtres { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+		.rangee { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+		.rangee-titre { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-right: 4px; min-width: 6.5rem; }
+		.pastille {
+			min-height: calc(var(--tap) - 6px); padding: 0 9px; font-size: 0.74rem;
+			border-color: var(--border); background: transparent; color: #c9cfda;
+		}
+		.pastille .nb { color: var(--muted); font-size: 0.68rem; }
+		.pastille.actif { border-color: var(--accent); background: rgba(200,168,75,0.2); color: var(--accent); }
+		.pastille.vide { opacity: 0.5; }
+		.compte { font-size: 0.75rem; color: var(--muted); margin: 4px 2px 10px; min-height: 1.2em; }
+		.compte.err { color: var(--danger); }
+		.famille-note { font-size: 0.72rem; color: var(--muted); margin: -4px 2px 8px; }
+
+		/* ── Tableau (desktop) ──────────────────────────────────────── */
+		.table-wrap {
+			overflow: auto; max-height: calc(100vh - 230px); min-height: 300px;
+			border: 1px solid var(--border); border-radius: 8px; background: var(--panel);
+		}
+		table { border-collapse: separate; border-spacing: 0; font-size: 0.76rem; width: max-content; min-width: 100%; }
+		th, td { padding: 5px 8px; border-bottom: 1px solid #1b212c; text-align: right; white-space: nowrap; }
+		thead th {
+			position: sticky; top: 0; z-index: 2; background: var(--panel2); color: var(--muted);
+			cursor: pointer; user-select: none; font-weight: normal; vertical-align: bottom;
+		}
+		thead tr.g th { top: 0; cursor: default; text-align: center; color: var(--accent); font-size: 0.7rem; letter-spacing: 0.08em; border-bottom: 1px solid var(--border); }
+		thead tr.c th { top: 25px; }
+		thead th.tri { color: var(--accent); }
+		thead th.ign, td.ign { opacity: 0.3; }
+		th.nom, td.nom { position: sticky; left: 0; z-index: 1; background: var(--panel); text-align: left; }
+		thead th.nom { z-index: 3; background: var(--panel2); }
+		td.nom { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+		td.nom a { color: var(--text); text-decoration: none; cursor: pointer; }
+		td.nom a:hover { color: var(--accent); }
+		td.zero { color: #3a4252; }
+		td.neg { color: #e08a8a; }
+		tbody tr:hover td { background-color: rgba(255,255,255,0.03); }
+		tbody tr:hover td.nom { background: #1c2130; }
+		.epi { min-height: 26px; min-width: 26px; padding: 0; border: none; background: none; color: var(--muted); font-size: 1rem; }
+		.epi.on { color: var(--accent); }
+		.rar { font-size: 0.66rem; }
+
+		/* ── Cartes (mobile) ────────────────────────────────────────── */
+		.cartes { display: flex; flex-direction: column; gap: 8px; }
+		.carte { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; }
+		.carte-tete { display: flex; gap: 8px; align-items: center; }
+		.carte-nom { flex: 1; min-width: 0; font-size: 0.86rem; }
+		.carte-nom a { color: var(--text); text-decoration: none; }
+		.carte-meta { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+		.carte-tri { font-size: 1rem; color: var(--accent); white-space: nowrap; }
+		.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px 8px; margin-top: 7px; }
+		.stat { font-size: 0.72rem; border-radius: 4px; padding: 3px 6px; background: var(--panel2); display: flex; justify-content: space-between; gap: 6px; }
+		.stat .l { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+		.stat.ign { opacity: 0.35; }
+		.stat.tri { outline: 1px solid var(--accent); }
+
+		/* ── Nuage de points ────────────────────────────────────────── */
+		.nuage-outils { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+		.nuage-outils select { max-width: 46vw; }
+		.nuage-box { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 6px; }
+		svg.nuage { width: 100%; display: block; touch-action: manipulation; }
+		svg.nuage .axe { stroke: var(--border); }
+		svg.nuage .grille { stroke: #1b212c; }
+		svg.nuage text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+		svg.nuage circle { cursor: pointer; stroke: #0d0f14; stroke-width: 1; }
+		svg.nuage circle.sel { stroke: #fff; stroke-width: 2.5; }
+		svg.nuage circle.epingle { stroke: var(--accent); stroke-width: 2.5; }
+		.legende { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.72rem; color: var(--muted); margin: 6px 4px; }
+		.legende i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+		.info-point { margin-top: 8px; background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+		.info-point .n { flex: 1 1 200px; }
+
+		/* ── Comparateur ────────────────────────────────────────────── */
+		.cmp { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+		.cmp-tetes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+		.cmp-tete { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; background: var(--panel2); border-radius: 6px; padding: 4px 4px 4px 8px; }
+		.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
+		.cmp-groupe { font-size: 0.72rem; color: var(--accent); letter-spacing: 0.08em; margin: 12px 0 4px; }
+		.cmp-ligne { display: grid; grid-template-columns: 9rem 1fr; gap: 4px 10px; padding: 4px 0; border-top: 1px solid #1b212c; }
+		.cmp-ligne.ign { opacity: 0.35; }
+		.cmp-label { font-size: 0.74rem; color: var(--muted); align-self: center; }
+		.cmp-barres { display: flex; flex-direction: column; gap: 3px; }
+		.cmp-barre { display: grid; grid-template-columns: 10px 1fr 5.8rem; gap: 6px; align-items: center; font-size: 0.72rem; }
+		.cmp-piste { height: 9px; background: #10131a; border-radius: 4px; position: relative; overflow: hidden; }
+		.cmp-plein { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; }
+		.cmp-plein.neg { background: var(--danger) !important; }
+		.cmp-val { text-align: right; }
+		.cmp-val.best { color: var(--accent); font-weight: bold; }
+		@media (max-width: 560px) { .cmp-ligne { grid-template-columns: 1fr; } }
+
+		/* ── Tiroir des épinglés ────────────────────────────────────── */
+		#tiroir {
+			position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: none;
+			background: rgba(20,23,32,0.97); border-top: 1px solid var(--accent);
+			padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+			gap: 6px; align-items: center; overflow-x: auto;
+		}
+		#tiroir.on { display: flex; }
+		.puce { display: inline-flex; align-items: center; gap: 4px; font-size: 0.74rem; white-space: nowrap; background: var(--panel2); border-radius: 6px; padding: 0 2px 0 8px; }
+		.puce button { min-height: 28px; min-width: 28px; padding: 0; border: none; background: none; color: var(--muted); }
+
+		/* ── Détail JSON ────────────────────────────────────────────── */
+		#detail { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 12px; }
+		#detail.on { display: flex; }
+		.detail-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; width: min(760px, 100%); max-height: 92vh; display: flex; flex-direction: column; }
+		.detail-tete { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+		.detail-tete h2 { flex: 1; font-size: 0.95rem; color: var(--accent); font-weight: normal; }
+		.detail-corps { padding: 10px 12px; overflow: auto; }
+		.detail-corps pre { font-size: 0.74rem; line-height: 1.45; color: #c9cfda; white-space: pre-wrap; word-break: break-word; background: #0a0c11; border: 1px solid var(--border); border-radius: 6px; padding: 10px; }
+		.detail-meta { font-size: 0.76rem; color: var(--muted); margin-bottom: 8px; line-height: 1.6; }
+		.vide { font-size: 0.8rem; color: var(--muted); padding: 20px 4px; text-align: center; }
+		.filtres-box > summary { display: none; }
+		.seul-mobile { display: none; }
+		@media (max-width: 759px) {
+			.seul-mobile { display: inline-flex; }
+			.rangee-titre { min-width: 0; width: 100%; }
+			.filtres-box > summary {
+				display: flex; align-items: center; min-height: var(--tap); cursor: pointer; list-style: none;
+				font-size: 0.8rem; color: var(--accent); padding: 0 10px; margin-bottom: 6px;
+				border: 1px solid var(--border); border-radius: 6px;
+			}
+			.filtres-box > summary::-webkit-details-marker { display: none; }
+		}
+	</style>
+	{% include "part-defilement.html" %}
+</head>
+<body>
+	<header>
+		<h1>{{ title }}</h1>
+		<a href="/admin">← Administration</a>
+	</header>
+	<div class="main">
+		<div class="outils">
+			<input type="search" id="recherche" placeholder="Rechercher (nom, id, créature, tag…)" autocomplete="off" aria-label="Rechercher">
+			<div class="onglets" role="tablist">
+				<button type="button" class="ghost" data-vue="tableau" role="tab">📋 Tableau</button>
+				<button type="button" class="ghost" data-vue="nuage" role="tab">✦ Nuage</button>
+				<button type="button" class="ghost" data-vue="comparer" role="tab">⚖ Comparer <span id="nb-epingles"></span></button>
+			</div>
+			<span class="seul-mobile" style="gap:6px">
+				<select id="tri-mobile" aria-label="Trier par"></select>
+				<button type="button" class="ghost" id="sens-mobile" title="Sens du tri">↓</button>
+			</span>
+			<button type="button" class="ghost" id="chaleur" title="Colorer chaque colonne selon l'intensité">🔥 Chaleur</button>
+			<button type="button" class="secondary" id="export-csv" title="Exporte ce qui est affiché (filtres et tri compris)">⬇ CSV</button>
+		</div>
+		<details class="filtres-box" id="filtres-box" open>
+			<summary id="filtres-resume">⚙ Filtres</summary>
+			<div class="filtres">
+				<div class="rangee" id="f-familles"></div>
+				<div class="rangee" id="f-raretes"></div>
+				<div class="rangee" id="f-groupes"></div>
+			</div>
+		</details>
+		<div class="compte" id="compte">Chargement…</div>
+		<div class="famille-note" id="famille-note"></div>
+		<div id="vue"></div>
+	</div>
+
+	<div id="tiroir" aria-label="Matières épinglées"></div>
+	<div id="detail" role="dialog" aria-modal="true">
+		<div class="detail-box">
+			<div class="detail-tete">
+				<h2 id="detail-titre"></h2>
+				<button type="button" class="ghost" id="detail-copier">⧉ Copier</button>
+				<button type="button" class="ghost" id="detail-fermer" aria-label="Fermer">✕</button>
+			</div>
+			<div class="detail-corps" id="detail-corps"></div>
+		</div>
+	</div>
+
+<script>
+// ── Logique PURE (dev/test_matieres_client.js) ─────────────────────────────
+const MAX_EPINGLES = 4;
+const COULEURS_EPINGLES = ['#c8a84b', '#4b8fc8', '#4bc87a', '#d07fb0'];
+const COULEURS_RARETE = {
+	commun: '#9aa3b2', peu_commun: '#4bc87a', rare: '#4b8fc8', tres_rare: '#b07fd0',
+	legendaire: '#c8a84b', mythique: '#e0703a', divin: '#ffffff',
+};
+
+function escapeHtml(s) {
+	return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+		.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function plier(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+
+/** Valeur d'une colonne : nombre, ou null si la matière ne la porte pas. */
+function valeurDe(e, cle) {
+	const v = e && e.valeurs ? e.valeurs[cle] : undefined;
+	return typeof v === 'number' && isFinite(v) ? v : null;
+}
+
+/** Tri sur une colonne ('nom' = alphabétique). Les matières SANS la valeur vont à la fin dans
+ *  les deux sens : trier par PV doit montrer d'abord celles qui en donnent. Ex æquo : par nom. */
+function trierEntrees(entrees, cle, sens) {
+	const s = sens === 'asc' ? 1 : -1;
+	const parNom = (a, b) => plier(a.nom).localeCompare(plier(b.nom)) || String(a.id).localeCompare(String(b.id));
+	if (cle === 'nom') return entrees.slice().sort((a, b) => s * parNom(a, b));
+	return entrees.slice().sort((a, b) => {
+		const va = valeurDe(a, cle), vb = valeurDe(b, cle);
+		if (va === null && vb === null) return parNom(a, b);
+		if (va === null) return 1;
+		if (vb === null) return -1;
+		return (va - vb) * s || parNom(a, b);
+	});
+}
+
+/** Texte cherché d'une entrée (sans casse ni accents). */
+function indexRecherche(e) {
+	return plier([e.nom, e.id, e.nom_fabrication, e.creature, e.categorie, e.sous_categorie,
+		e.rarete, (e.tags || []).join(' '), (e.familles_matiere || []).join(' ')].join(' '));
+}
+
+/** Filtres cumulés : terme (plié), tag `fabrication_*` (un seul ou ''), raretés (Set, vide = toutes). */
+function filtrerEntrees(entrees, f) {
+	const terme = plier((f && f.terme) || '').trim();
+	const tag = (f && f.tag) || '';
+	const raretes = (f && f.raretes) || new Set();
+	return entrees.filter(e => (!tag || (e.tags || []).includes(tag))
+		&& (!raretes.size || raretes.has(e.rarete))
+		&& (!terme || (e._idx || indexRecherche(e)).includes(terme)));
+}
+
+/** La pièce IGNORE-t-elle cette colonne ? Vrai seulement si une famille est choisie, que la
+ *  clé source est filtrée par famille (`cles_filtrees`) et qu'AUCUNE des familles de pièces du
+ *  tag ne la retient. (Le moteur la garde, plafonnée, quand le base la porte déjà.) */
+function colonneIgnoree(col, famillesPiece, clesParFamille, clesFiltrees) {
+	if (!famillesPiece || !famillesPiece.length || !col.source) return false;
+	if (!(clesFiltrees || []).includes(col.source)) return false;
+	return !famillesPiece.some(f => ((clesParFamille || {})[f] || []).includes(col.source));
+}
+
+/** Bornes d'une colonne sur des entrées, 0 toujours inclus (une barre part de zéro). */
+function echelleColonne(entrees, cle) {
+	let min = 0, max = 0;
+	entrees.forEach(e => { const v = valeurDe(e, cle); if (v !== null) { if (v < min) min = v; if (v > max) max = v; } });
+	return { min, max };
+}
+
+/** Intensité −1…1 : positive rapportée au max, négative au min (un malus n'écrase pas un bonus). */
+function intensite(v, ech) {
+	if (v === null || v === undefined || !ech) return 0;
+	if (v > 0) return ech.max > 0 ? Math.min(1, v / ech.max) : 0;
+	if (v < 0) return ech.min < 0 ? -Math.min(1, v / ech.min) : 0;
+	return 0;
+}
+
+function couleurChaleur(t) {
+	if (!t) return '';
+	const a = (0.12 + 0.6 * Math.abs(t)).toFixed(2);
+	return t > 0 ? `rgba(200,168,75,${a})` : `rgba(200,75,75,${a})`;
+}
+
+/** Ajoute / retire une matière épinglée ; au-delà de `max`, la plus ancienne sort. */
+function basculerEpingle(pins, id, max) {
+	if (pins.includes(id)) return pins.filter(p => p !== id);
+	const out = pins.concat([id]);
+	return out.length > max ? out.slice(out.length - max) : out;
+}
+
+/** Graduations « rondes » entre min et max (au moins les deux bornes). */
+function graduations(min, max, n) {
+	if (!(max > min)) return [min];
+	const brut = (max - min) / Math.max(1, n);
+	const p = Math.pow(10, Math.floor(Math.log10(brut)));
+	const pas = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= brut) || brut;
+	const out = [];
+	for (let v = Math.ceil(min / pas) * pas; v <= max + pas * 1e-9; v += pas) out.push(Math.round(v * 1e6) / 1e6 || 0);
+	return out;
+}
+
+/** Décalage DÉTERMINISTE −1…1 d'une matière (les valeurs discrètes s'empilent sinon). */
+function jitter(id, graine) {
+	let h = 2166136261 ^ (graine || 0);
+	const s = String(id);
+	for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+	return ((h >>> 0) % 2001) / 1000 - 1;
+}
+
+function formater(v) {
+	if (v === null || v === undefined) return '';
+	return Number.isInteger(v) ? (v > 0 ? `+${v}` : String(v)) : (v > 0 ? `+${v.toFixed(2).replace(/\.?0+$/, '')}` : v.toFixed(2).replace(/\.?0+$/, ''));
+}
+
+function csvCellule(v) {
+	const s = String(v ?? '');
+	return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+// ── État ───────────────────────────────────────────────────────────────────
+let DATA = null;
+let etat = {
+	vue: 'tableau', terme: '', tag: '', raretes: new Set(),
+	groupes: new Set(['attaque', 'defense', 'caracs', 'economie']),
+	tri: 'nom', sens: 'asc', chaleur: false,
+	axeX: '', axeY: '', etaler: true, masquerZero: true, selPoint: null,
+};
+let epingles = [];
+try { epingles = JSON.parse(localStorage.getItem('matieres_epingles') || '[]').filter(x => typeof x === 'string'); } catch (_) { epingles = []; }
+const mqMobile = window.matchMedia('(max-width: 759px)');
+
+function parId(id) { return DATA.entrees.find(e => e.id === id); }
+function colonne(cle) { return DATA.colonnes.find(c => c.cle === cle); }
+function libelleCol(cle) {
+	if (cle === 'nom') return 'Nom';
+	const c = colonne(cle);
+	if (!c) return cle;
+	const g = DATA.groupes.find(x => x.cle === c.groupe);
+	return c.groupe === 'caracs' || c.groupe === 'effets' ? `${c.label} · ${g ? g.label.replace(/^\S+\s/, '') : ''}` : c.label;
+}
+function famillesActives() {
+	const f = DATA && etat.tag ? DATA.familles.find(x => x.tag === etat.tag) : null;
+	return f ? f.familles : [];
+}
+function ignoree(col) { return colonneIgnoree(col, famillesActives(), DATA.cles_par_famille, DATA.cles_filtrees); }
+function colonnesVisibles() { return DATA.colonnes.filter(c => etat.groupes.has(c.groupe)); }
+function entreesVisibles() { return trierEntrees(filtrerEntrees(DATA.entrees, etat), etat.tri, etat.sens); }
+function sauverEpingles() { try { localStorage.setItem('matieres_epingles', JSON.stringify(epingles)); } catch (_) {} }
+
+function valeurAffichee(e, cle) {
+	const v = valeurDe(e, cle);
+	if (v === null) return '';
+	if (cle === 'des') return `${e.des} (${v})`;
+	if (cle === 'rarete' || cle === 'rarete_conferee') return (DATA.raretes[v - 1] || v).replace('_', ' ');
+	if (cle === 'valeur' || cle === 'poids') return `×${v}`;
+	return formater(v);
+}
+function rareteHtml(r) { return `<span class="rar" style="color:${COULEURS_RARETE[r] || '#9aa3b2'}">${escapeHtml(String(r || '').replace('_', ' '))}</span>`; }
+function epingleBtn(id) {
+	const on = epingles.includes(id);
+	return `<button type="button" class="epi${on ? ' on' : ''}" data-epingle="${escapeHtml(id)}" title="${on ? 'Retirer du comparateur' : 'Épingler pour comparer'}" aria-pressed="${on}">${on ? '★' : '☆'}</button>`;
+}
+
+// ── Filtres ────────────────────────────────────────────────────────────────
+function rendreFiltres() {
+	const nbTag = t => DATA.entrees.filter(e => e.tags.includes(t)).length;
+	document.getElementById('f-familles').innerHTML = `<span class="rangee-titre">Pièce</span>`
+		+ `<button type="button" class="pastille${etat.tag ? '' : ' actif'}" data-tag="">Toutes</button>`
+		+ DATA.familles.map(f => `<button type="button" class="pastille${etat.tag === f.tag ? ' actif' : ''}${f.pieces ? '' : ' vide'}" data-tag="${escapeHtml(f.tag)}" title="${f.pieces} pièce(s) l'acceptent — famille : ${escapeHtml(f.familles.join(', ') || 'aucune')}">${escapeHtml(f.label)} <span class="nb">${nbTag(f.tag)}</span></button>`).join('');
+	document.getElementById('f-raretes').innerHTML = `<span class="rangee-titre">Rareté</span>`
+		+ DATA.raretes.filter(r => DATA.entrees.some(e => e.rarete === r)).map(r =>
+			`<button type="button" class="pastille${etat.raretes.has(r) ? ' actif' : ''}" data-rarete="${escapeHtml(r)}"><span class="dot" style="background:${COULEURS_RARETE[r] || '#9aa3b2'}"></span>${escapeHtml(r.replace('_', ' '))}</button>`).join('');
+	document.getElementById('f-groupes').innerHTML = `<span class="rangee-titre">Colonnes</span>`
+		+ DATA.groupes.filter(g => DATA.colonnes.some(c => c.groupe === g.cle)).map(g =>
+			`<button type="button" class="pastille${etat.groupes.has(g.cle) ? ' actif' : ''}" data-groupe="${escapeHtml(g.cle)}">${escapeHtml(g.label)}</button>`).join('');
+	const actifs = [etat.tag && etat.tag.replace('fabrication_', ''), ...[...etat.raretes].map(x => x.replace('_', ' '))].filter(Boolean);
+	document.getElementById('filtres-resume').textContent = `⚙ Filtres${actifs.length ? ' : ' + actifs.join(', ') : ''}`;
+	const fam = famillesActives();
+	const f = etat.tag && DATA.familles.find(x => x.tag === etat.tag);
+	document.getElementById('famille-note').textContent = f
+		? `${f.pieces} pièce(s) acceptent ces matières (famille ${fam.join(' / ') || '—'}) : les colonnes grisées n'y sont pas retenues (gardées, plafonnées, seulement si la pièce de base porte déjà ce bonus).`
+		: '';
+	const triSel = document.getElementById('tri-mobile');
+	triSel.innerHTML = `<option value="nom">Nom</option>` + DATA.colonnes.map(c =>
+		`<option value="${escapeHtml(c.cle)}">${escapeHtml(libelleCol(c.cle))}</option>`).join('');
+	triSel.value = etat.tri;
+	document.getElementById('sens-mobile').textContent = etat.sens === 'asc' ? '↑' : '↓';
+	document.getElementById('chaleur').classList.toggle('actif', etat.chaleur);
+	document.querySelectorAll('[data-vue]').forEach(b => b.classList.toggle('actif', b.dataset.vue === etat.vue));
+	document.getElementById('nb-epingles').textContent = epingles.length ? `(${epingles.length})` : '';
+}
+
+// ── Vue 1 : tableau (desktop) / cartes (mobile) ────────────────────────────
+function rendreTableau(entrees) {
+	const cols = colonnesVisibles();
+	const echelles = {};
+	if (etat.chaleur) cols.forEach(c => { echelles[c.cle] = echelleColonne(entrees, c.cle); });
+	const fleche = cle => etat.tri === cle ? (etat.sens === 'asc' ? ' ▲' : ' ▼') : '';
+	if (mqMobile.matches) return rendreCartes(entrees, cols, echelles);
+	const groupesVus = DATA.groupes.filter(g => cols.some(c => c.groupe === g.cle));
+	const tete = `<tr class="g"><th class="nom"></th><th></th>${groupesVus.map(g =>
+		`<th colspan="${cols.filter(c => c.groupe === g.cle).length}">${escapeHtml(g.label)}</th>`).join('')}</tr>`
+		+ `<tr class="c"><th class="nom${etat.tri === 'nom' ? ' tri' : ''}" data-tri="nom">Matière${fleche('nom')}</th><th style="cursor:default">Rareté</th>`
+		+ cols.map(c => `<th class="${etat.tri === c.cle ? 'tri' : ''}${ignoree(c) ? ' ign' : ''}" data-tri="${escapeHtml(c.cle)}" title="${escapeHtml(c.cle)}">${escapeHtml(c.label)}${fleche(c.cle)}</th>`).join('') + '</tr>';
+	const corps = entrees.map(e => `<tr>
+		<td class="nom">${epingleBtn(e.id)} <a data-detail="${escapeHtml(e.id)}" title="${escapeHtml(e.id)}">${escapeHtml(e.icon)} ${escapeHtml(e.nom)}</a></td>
+		<td>${rareteHtml(e.rarete)}</td>
+		${cols.map(c => {
+			const v = valeurDe(e, c.cle);
+			const fond = etat.chaleur ? couleurChaleur(intensite(v, echelles[c.cle])) : '';
+			const cls = [v === null ? 'zero' : (v < 0 ? 'neg' : ''), ignoree(c) ? 'ign' : ''].filter(Boolean).join(' ');
+			return `<td class="${cls}"${fond ? ` style="background:${fond}"` : ''}>${v === null ? '·' : escapeHtml(valeurAffichee(e, c.cle))}</td>`;
+		}).join('')}
+	</tr>`).join('');
+	return `<div class="table-wrap"><table><thead>${tete}</thead><tbody>${corps}</tbody></table></div>`;
+}
+
+function rendreCartes(entrees, cols, echelles) {
+	return `<div class="cartes">${entrees.map(e => {
+		const presentes = cols.filter(c => valeurDe(e, c.cle) !== null);
+		const triVal = etat.tri !== 'nom' ? valeurAffichee(e, etat.tri) : '';
+		return `<div class="carte">
+			<div class="carte-tete">${epingleBtn(e.id)}
+				<div class="carte-nom"><a data-detail="${escapeHtml(e.id)}">${escapeHtml(e.icon)} ${escapeHtml(e.nom)}</a>
+					<div class="carte-meta">${rareteHtml(e.rarete)} · ${escapeHtml(e.tags.map(t => t.replace('fabrication_', '')).join(', '))}${e.creature ? ` · ${escapeHtml(e.creature)}` : ''}</div></div>
+				${triVal ? `<span class="carte-tri">${escapeHtml(triVal)}</span>` : ''}
+			</div>
+			<div class="stats">${presentes.map(c => {
+				const fond = etat.chaleur ? couleurChaleur(intensite(valeurDe(e, c.cle), echelles[c.cle])) : '';
+				return `<span class="stat${ignoree(c) ? ' ign' : ''}${etat.tri === c.cle ? ' tri' : ''}"${fond ? ` style="background:${fond}"` : ''}><span class="l">${escapeHtml(c.label)}</span><span>${escapeHtml(valeurAffichee(e, c.cle))}</span></span>`;
+			}).join('')}</div>
+		</div>`;
+	}).join('')}</div>`;
+}
+
+// ── Vue 2 : nuage de points ────────────────────────────────────────────────
+function rendreNuage(entrees) {
+	const cols = DATA.colonnes;
+	if (!colonne(etat.axeX)) etat.axeX = colonne('des') ? 'des' : cols[0].cle;
+	if (!colonne(etat.axeY)) etat.axeY = colonne('valeur') ? 'valeur' : (cols[1] || cols[0]).cle;
+	const opt = sel => `<option value="nom" disabled>—</option>` + cols.map(c =>
+		`<option value="${escapeHtml(c.cle)}"${c.cle === sel ? ' selected' : ''}>${escapeHtml(libelleCol(c.cle))}</option>`).join('');
+	const pts = entrees.map(e => ({ e, x: valeurDe(e, etat.axeX) ?? 0, y: valeurDe(e, etat.axeY) ?? 0 }))
+		.filter(p => !etat.masquerZero || p.x !== 0 || p.y !== 0);
+	// Largeur MESURÉE sur #vue (pas sur le svg qu'on écrit : rendu idempotent, CLAUDE.md §17).
+	const W = Math.max(280, (document.getElementById('vue').clientWidth || 1000) - 14);
+	const H = Math.round(Math.min(620, Math.max(300, window.innerHeight * 0.62)));
+	const M = { g: 46, d: 12, h: 14, b: 36 };
+	const ex = echelleColonne(pts.map(p => p.e), etat.axeX), ey = echelleColonne(pts.map(p => p.e), etat.axeY);
+	const marge = (a, b) => (b - a) * 0.06 || 0.5;
+	const x0 = ex.min - marge(ex.min, ex.max), x1 = ex.max + marge(ex.min, ex.max);
+	const y0 = ey.min - marge(ey.min, ey.max), y1 = ey.max + marge(ey.min, ey.max);
+	const sx = v => M.g + (v - x0) / (x1 - x0) * (W - M.g - M.d);
+	const sy = v => H - M.b - (v - y0) / (y1 - y0) * (H - M.h - M.b);
+	// Étalement : 35 % du pas d'une graduation, pour séparer les valeurs identiques sans les mentir.
+	const gx = graduations(x0, x1, 8), gy = graduations(y0, y1, 6);
+	const pasX = gx.length > 1 ? gx[1] - gx[0] : 1, pasY = gy.length > 1 ? gy[1] - gy[0] : 1;
+	const jx = etat.etaler ? pasX * 0.18 : 0, jy = etat.etaler ? pasY * 0.18 : 0;
+	const grille = gx.map(v => `<line class="grille" x1="${sx(v)}" x2="${sx(v)}" y1="${M.h}" y2="${H - M.b}"/><text x="${sx(v)}" y="${H - M.b + 16}" text-anchor="middle">${formater(v)}</text>`).join('')
+		+ gy.map(v => `<line class="grille" x1="${M.g}" x2="${W - M.d}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${M.g - 6}" y="${sy(v) + 4}" text-anchor="end">${formater(v)}</text>`).join('');
+	const cercles = pts.map(p => {
+		const cx = sx(p.x + jitter(p.e.id, 1) * jx), cy = sy(p.y + jitter(p.e.id, 2) * jy);
+		const cls = p.e.id === etat.selPoint ? 'sel' : (epingles.includes(p.e.id) ? 'epingle' : '');
+		return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(cls ? 8 : 6) - (W < 600 ? 1.5 : 0)}" fill="${COULEURS_RARETE[p.e.rarete] || '#9aa3b2'}" fill-opacity="0.8" class="${cls}" data-point="${escapeHtml(p.e.id)}"><title>${escapeHtml(p.e.nom)} — ${escapeHtml(libelleCol(etat.axeX))} ${escapeHtml(valeurAffichee(p.e, etat.axeX) || '0')} · ${escapeHtml(libelleCol(etat.axeY))} ${escapeHtml(valeurAffichee(p.e, etat.axeY) || '0')}</title></circle>`;
+	}).join('');
+	const sel = etat.selPoint && parId(etat.selPoint);
+	const info = sel ? `<div class="info-point"><span class="n">${escapeHtml(sel.icon)} ${escapeHtml(sel.nom)} · ${rareteHtml(sel.rarete)}<br>
+		<span style="color:var(--muted)">${escapeHtml(libelleCol(etat.axeX))} : ${escapeHtml(valeurAffichee(sel, etat.axeX) || '0')} · ${escapeHtml(libelleCol(etat.axeY))} : ${escapeHtml(valeurAffichee(sel, etat.axeY) || '0')}</span></span>
+		${epingleBtn(sel.id)}<button type="button" class="ghost" data-detail="${escapeHtml(sel.id)}">{ } Détail</button></div>`
+		: `<div class="info-point"><span class="n" style="color:var(--muted)">Touchez un point pour le détail. Chaque point est une matière ; les points ★ cerclés d'or sont épinglés.</span></div>`;
+	const raretes = DATA.raretes.filter(r => pts.some(p => p.e.rarete === r));
+	return `<div class="nuage-outils">
+			<label class="case">X <select id="axe-x">${opt(etat.axeX)}</select></label>
+			<label class="case">Y <select id="axe-y">${opt(etat.axeY)}</select></label>
+			<button type="button" class="ghost" id="axes-inverser" title="Échanger les axes">⇄</button>
+			<label class="case"><input type="checkbox" id="etaler"${etat.etaler ? ' checked' : ''}> étaler les ex æquo</label>
+			<label class="case"><input type="checkbox" id="masquer-zero"${etat.masquerZero ? ' checked' : ''}> masquer (0, 0)</label>
+		</div>
+		<div class="nuage-box"><svg class="nuage" viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="Nuage de points">
+			${grille}<line class="axe" x1="${M.g}" x2="${W - M.d}" y1="${H - M.b}" y2="${H - M.b}"/><line class="axe" x1="${M.g}" x2="${M.g}" y1="${M.h}" y2="${H - M.b}"/>
+			${cercles}</svg>
+			<div class="legende">${raretes.map(r => `<span><i style="background:${COULEURS_RARETE[r] || '#9aa3b2'}"></i>${escapeHtml(r.replace('_', ' '))}</span>`).join('')}<span>· ${pts.length} point(s)</span></div>
+		</div>${info}`;
+}
+
+// ── Vue 3 : comparateur des épinglées ──────────────────────────────────────
+function rendreComparer() {
+	const choisis = epingles.map(parId).filter(Boolean);
+	if (!choisis.length) return `<div class="vide">Aucune matière épinglée. Touchez ☆ dans le tableau ou le nuage (jusqu'à ${MAX_EPINGLES}).</div>`;
+	const cols = colonnesVisibles().filter(c => choisis.some(e => valeurDe(e, c.cle) !== null));
+	// Barres à l'échelle de TOUTES les matières (pas des seules épinglées) : on voit si la
+	// meilleure des quatre est forte dans l'absolu.
+	const parGroupe = DATA.groupes.map(g => ({ g, cols: cols.filter(c => c.groupe === g.cle) })).filter(x => x.cols.length);
+	const tetes = choisis.map((e, i) => `<span class="cmp-tete"><span class="dot" style="background:${COULEURS_EPINGLES[i]}"></span>
+		<a data-detail="${escapeHtml(e.id)}" style="cursor:pointer">${escapeHtml(e.icon)} ${escapeHtml(e.nom)}</a> ${rareteHtml(e.rarete)}
+		<button type="button" class="epi on" data-epingle="${escapeHtml(e.id)}" title="Retirer">✕</button></span>`).join('');
+	const lignes = parGroupe.map(({ g, cols }) => `<div class="cmp-groupe">${escapeHtml(g.label)}</div>` + cols.map(c => {
+		const ech = echelleColonne(DATA.entrees, c.cle);
+		const vals = choisis.map(e => valeurDe(e, c.cle));
+		const best = Math.max(...vals.map(v => v ?? -Infinity));
+		return `<div class="cmp-ligne${ignoree(c) ? ' ign' : ''}"><span class="cmp-label" title="${escapeHtml(c.cle)}">${escapeHtml(c.label)}</span><div class="cmp-barres">${choisis.map((e, i) => {
+			const v = vals[i], t = intensite(v, ech);
+			return `<div class="cmp-barre"><span class="dot" style="background:${COULEURS_EPINGLES[i]}"></span>
+				<span class="cmp-piste"><span class="cmp-plein${t < 0 ? ' neg' : ''}" style="width:${(Math.abs(t) * 100).toFixed(1)}%;background:${COULEURS_EPINGLES[i]}"></span></span>
+				<span class="cmp-val${v !== null && v === best && choisis.length > 1 ? ' best' : ''}">${v === null ? '·' : escapeHtml(valeurAffichee(e, c.cle))}</span></div>`;
+		}).join('')}</div></div>`;
+	}).join('')).join('');
+	return `<div class="cmp"><div class="cmp-tetes">${tetes}</div>${lignes || '<div class="vide">Aucune colonne affichée ne porte de valeur.</div>'}
+		<div class="famille-note" style="margin-top:10px">Barres à l'échelle de toutes les matières ; en or, la meilleure des épinglées.</div></div>`;
+}
+
+function rendreTiroir() {
+	const t = document.getElementById('tiroir');
+	const choisis = epingles.map(parId).filter(Boolean);
+	t.classList.toggle('on', choisis.length > 0 && etat.vue !== 'comparer');
+	document.body.classList.toggle('avec-epingles', choisis.length > 0 && etat.vue !== 'comparer');
+	t.innerHTML = choisis.map((e, i) => `<span class="puce"><span class="dot" style="background:${COULEURS_EPINGLES[i]}"></span>${escapeHtml(e.nom)}<button type="button" data-epingle="${escapeHtml(e.id)}" aria-label="Retirer">✕</button></span>`).join('')
+		+ `<button type="button" data-vue="comparer">⚖ Comparer</button>`;
+}
+
+// ── Rendu ──────────────────────────────────────────────────────────────────
+function rendre() {
+	if (!DATA) return;
+	rendreFiltres();
+	const entrees = entreesVisibles();
+	const c = document.getElementById('compte');
+	c.className = 'compte';
+	c.textContent = `${entrees.length} / ${DATA.entrees.length} matière(s)` + (etat.tri !== 'nom' ? ` · triées par ${libelleCol(etat.tri)} ${etat.sens === 'asc' ? '↑' : '↓'}` : '');
+	const box = document.getElementById('vue');
+	// Le défilement horizontal du tableau survit à un re-rendu (tri, épingle).
+	const wrap = box.querySelector('.table-wrap');
+	const scroll = wrap ? [wrap.scrollLeft, wrap.scrollTop] : null;
+	if (etat.vue === 'nuage') box.innerHTML = rendreNuage(entrees);
+	else if (etat.vue === 'comparer') box.innerHTML = rendreComparer();
+	else box.innerHTML = entrees.length ? rendreTableau(entrees) : '<div class="vide">Aucun résultat.</div>';
+	const w2 = box.querySelector('.table-wrap');
+	if (w2 && scroll) { w2.scrollLeft = scroll[0]; w2.scrollTop = scroll[1]; }
+	rendreTiroir();
+}
+
+function basculer(id) {
+	epingles = basculerEpingle(epingles, id, MAX_EPINGLES);
+	sauverEpingles();
+	rendre();
+}
+
+function ouvrirDetail(id) {
+	const e = parId(id);
+	if (!e) return;
+	document.getElementById('detail-titre').textContent = `${e.icon} ${e.nom}`;
+	const lus = DATA.colonnes.filter(c => valeurDe(e, c.cle) !== null)
+		.map(c => `${escapeHtml(libelleCol(c.cle))} <b>${escapeHtml(valeurAffichee(e, c.cle))}</b>`).join(' · ');
+	document.getElementById('detail-corps').innerHTML = `<div class="detail-meta"><code>${escapeHtml(e.id)}</code> · ${rareteHtml(e.rarete)}
+		${e.nom_fabrication ? ` · variante « … ${escapeHtml(e.nom_fabrication)} »` : ''}${e.creature ? ` · créature <code>${escapeHtml(e.creature)}</code>` : ''}<br>
+		Tags : ${escapeHtml(e.tags.join(', ') || '—')} · familles : ${escapeHtml(e.familles_matiere.map(f => DATA.libelles_familles_matiere[f] || f).join(', ') || '—')}<br>
+		Lu par le façonnage : ${lus || '—'}</div><pre>${escapeHtml(JSON.stringify(e.doc, null, 2))}</pre>`;
+	document.getElementById('detail').classList.add('on');
+	document.getElementById('detail').dataset.id = id;
+}
+function fermerDetail() { document.getElementById('detail').classList.remove('on'); }
+
+function exporterCsv() {
+	const entrees = entreesVisibles(), cols = colonnesVisibles();
+	const lignes = [['id', 'nom', 'rarete', 'tags', ...cols.map(c => c.cle)].map(csvCellule).join(';')]
+		.concat(entrees.map(e => [e.id, e.nom, e.rarete, e.tags.join(' '), ...cols.map(c => c.cle === 'des' ? e.des : (valeurDe(e, c.cle) ?? ''))].map(csvCellule).join(';')));
+	const a = document.createElement('a');
+	a.href = URL.createObjectURL(new Blob(['﻿' + lignes.join('\n')], { type: 'text/csv;charset=utf-8' }));
+	a.download = 'matieres_fabrication.csv';
+	document.body.appendChild(a);
+	a.click();
+	a.remove();
+	setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ── Événements (délégués : le markup est redessiné) ────────────────────────
+document.addEventListener('click', ev => {
+	const t = ev.target.closest('[data-epingle],[data-detail],[data-tri],[data-tag],[data-rarete],[data-groupe],[data-vue],[data-point]');
+	if (!t || !DATA) return;
+	if (t.dataset.epingle !== undefined) return basculer(t.dataset.epingle);
+	if (t.dataset.detail !== undefined) return ouvrirDetail(t.dataset.detail);
+	if (t.dataset.point !== undefined) { etat.selPoint = etat.selPoint === t.dataset.point ? null : t.dataset.point; return rendre(); }
+	if (t.dataset.tri !== undefined) {
+		const cle = t.dataset.tri;
+		// Premier clic : décroissant pour un chiffre (le plus fort d'abord), croissant pour le nom.
+		if (etat.tri === cle) etat.sens = etat.sens === 'asc' ? 'desc' : 'asc';
+		else { etat.tri = cle; etat.sens = cle === 'nom' ? 'asc' : 'desc'; }
+		return rendre();
+	}
+	if (t.dataset.tag !== undefined) { etat.tag = t.dataset.tag; return rendre(); }
+	if (t.dataset.rarete !== undefined) {
+		const r = t.dataset.rarete;
+		etat.raretes.has(r) ? etat.raretes.delete(r) : etat.raretes.add(r);
+		return rendre();
+	}
+	if (t.dataset.groupe !== undefined) {
+		const g = t.dataset.groupe;
+		etat.groupes.has(g) ? etat.groupes.delete(g) : etat.groupes.add(g);
+		return rendre();
+	}
+	if (t.dataset.vue !== undefined) { etat.vue = t.dataset.vue; window.scrollTo(0, 0); return rendre(); }
+});
+document.addEventListener('change', ev => {
+	const id = ev.target.id;
+	if (id === 'axe-x') etat.axeX = ev.target.value;
+	else if (id === 'axe-y') etat.axeY = ev.target.value;
+	else if (id === 'etaler') etat.etaler = ev.target.checked;
+	else if (id === 'masquer-zero') etat.masquerZero = ev.target.checked;
+	else if (id === 'tri-mobile') { etat.tri = ev.target.value; etat.sens = etat.tri === 'nom' ? 'asc' : 'desc'; }
+	else return;
+	rendre();
+});
+document.addEventListener('click', ev => {
+	if (ev.target.id === 'axes-inverser') { [etat.axeX, etat.axeY] = [etat.axeY, etat.axeX]; rendre(); }
+});
+let _rechTimer = null;
+document.getElementById('recherche').addEventListener('input', ev => {
+	clearTimeout(_rechTimer);
+	_rechTimer = setTimeout(() => { etat.terme = ev.target.value; rendre(); }, 120);
+});
+document.getElementById('sens-mobile').addEventListener('click', () => { etat.sens = etat.sens === 'asc' ? 'desc' : 'asc'; rendre(); });
+document.getElementById('chaleur').addEventListener('click', () => { etat.chaleur = !etat.chaleur; rendre(); });
+document.getElementById('export-csv').addEventListener('click', exporterCsv);
+document.getElementById('detail-fermer').addEventListener('click', fermerDetail);
+document.getElementById('detail').addEventListener('click', ev => { if (ev.target.id === 'detail') fermerDetail(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') fermerDetail(); });
+document.getElementById('detail-copier').addEventListener('click', () => {
+	const e = parId(document.getElementById('detail').dataset.id);
+	if (e && navigator.clipboard) navigator.clipboard.writeText(JSON.stringify(e.doc, null, 2));
+});
+mqMobile.addEventListener('change', rendre);
+let _resizeTimer = null;
+window.addEventListener('resize', () => {
+	if (etat.vue !== 'nuage') return;
+	clearTimeout(_resizeTimer);
+	_resizeTimer = setTimeout(rendre, 150);
+});
+
+// ── Chargement ─────────────────────────────────────────────────────────────
+async function charger() {
+	try {
+		const res = await fetch('/admin/matieres/data');
+		if (!res.ok) {
+			const err = await res.json().catch(() => ({}));
+			throw new Error(err.detail || res.status);
+		}
+		DATA = await res.json();
+		DATA.entrees.forEach(e => { e._idx = indexRecherche(e); });
+		epingles = epingles.filter(id => DATA.entrees.some(e => e.id === id));
+		rendre();
+	} catch (err) {
+		const c = document.getElementById('compte');
+		c.className = 'compte err';
+		c.textContent = `Chargement impossible : ${err.message}`;
+	}
+}
+if (mqMobile.matches) document.getElementById('filtres-box').removeAttribute('open');
+charger();
+</script>
+</body>
+</html>

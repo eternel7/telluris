@@ -101,6 +101,7 @@ from utils import serveur as serveur_util
 from utils import journal_serveur
 from utils import grimoires as grimoires_util
 from utils import catalogue_capacites
+from utils import catalogue_matieres
 from utils import lore as lore_util
 from utils import lore_outils, lore_livre, lore_audio
 from utils import chronologie as chronologie_util
@@ -2297,6 +2298,20 @@ def admin_competences(request: Request, current_user: Annotated[User, Depends(ge
 	)
 
 
+@app.get("/admin/matieres", response_class=HTMLResponse)
+def admin_matieres(request: Request, current_user: Annotated[User, Depends(get_current_user)]):
+	"""Comparateur des matières de fabrication : tableau triable, carte de chaleur, nuage de
+	points, comparateur épinglé (cf. utils/catalogue_matieres)."""
+	redirect = _require_admin_page(request, current_user)
+	if redirect:
+		return redirect
+	return templates.TemplateResponse(
+		request=request,
+		name="admin_matieres.html",
+		context={"title": "Matières de fabrication"}
+	)
+
+
 @app.get("/admin/lore", response_class=HTMLResponse)
 def admin_lore(request: Request, current_user: Annotated[User, Depends(get_current_user)]):
 	"""Index du lore (docs/lore + Document maître), lu RENDU dans la page — utils/lore.py ;
@@ -2509,6 +2524,18 @@ def admin_competences_data(current_user: Annotated[User, Depends(get_current_use
 	if docs is None:
 		raise HTTPException(status_code=503, detail="Base injoignable")
 	return catalogue_capacites.catalogue_competences(docs, get_doc("rules:vocations"))
+
+
+@app.get("/admin/matieres/data")
+def admin_matieres_data(current_user: Annotated[User, Depends(get_current_user)]):
+	"""Matières qui apportent quelque chose au sur-mesure, chiffres tels que le façonnage les
+	lit, familles de pièces ouvertes par leurs tags (cf. utils/catalogue_matieres)."""
+	if (not current_user or "admin" not in current_user or current_user["admin"] != 1):
+		raise HTTPException(status_code=403, detail="Admin only")
+	docs = find_docs({"type": "item"})
+	if docs is None:
+		raise HTTPException(status_code=503, detail="Base injoignable")
+	return catalogue_matieres.catalogue(docs)
 
 
 @app.get("/admin/recettes-graphe", response_class=HTMLResponse)
