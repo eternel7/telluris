@@ -29,7 +29,7 @@ node dev/check_js.js               # syntaxe du JS inline des templates ET de te
 node dev/test_<x>_client.js        # EXÉCUTION du JS client, sans dépendance, code 1 en échec
 ```
 
-Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde` · `banc` · `transaction` · `butin_tout` · `influence` · `attente`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
+Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde` · `banc` · `transaction` · `butin_tout` · `influence` · `attente` · `matieres`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
 
 - ⚠️ **Aucune règle de marche côté serveur** (`move_character` ne valide que les bornes) : `scripts/deplacement.js` EST la règle, `test_deplacement_client.js` son seul test.
 - **Environnement local de l'agent** : Node (`C:\Program Files\nodejs\`) et Python (`C:\Python314\`) souvent **hors `PATH`** — `"/c/Program Files/nodejs/node.exe"` depuis Bash, `python -m pytest`. CouchDB injoignable en local ; Docker et l'app tournent côté utilisateur.
@@ -42,7 +42,7 @@ La CouchDB live est distante, NON joignable en local. Valeurs réelles des docs 
 
 ```
 main.py                  # FastAPI app, page routes (/play, /combat/{id}, /reinitialisation, /admin*, /admin/simulateur, /admin/recettes-graphe,
-                         #   /admin/sorts, /admin/competences, /admin/zones, /admin/lore (+ /chronologie, /encyclopedie,
+                         #   /admin/sorts, /admin/competences, /admin/matieres, /admin/zones, /admin/lore (+ /chronologie, /encyclopedie,
                          #   /carte, /livre(.epub), /recherche), /admin/personnages-recents, /admin/cartes-monde), static mounts
 routers/
   user.py                # /api/* : auth (dont sceau oublié : mot-de-passe/oubli + /reinitialiser),
@@ -121,6 +121,10 @@ utils/
                          #   active refusée / passive inactive sans l'arme, profil emprunté aligné
   catalogue_capacites.py # /admin/sorts (par école) et /admin/competences (par vocation) (pur) : entrées au
                          #   format du payload ⚡ de /play + doc brut ; formules gardées en texte (aucun personnage)
+  catalogue_matieres.py  # /admin/matieres (pur) : matières qui APPORTENT (`fabrication.apporte`), chiffres LUS comme le
+                         #   façonnage (barème compris, dés en moyenne), colonnes dérivées des données, familles de pièces
+                         #   d'un tag `fabrication_*` (`commande.tags_fabrication` + `famille_piece`) ; client : tableau/
+                         #   cartes triables, chaleur, nuage de points, comparateur épinglé (≤ 4)
   chronologie.py         # /admin/lore/chronologie (pur) : source docs/lore/chronologie.json, bornes (ans / entre /
                          #   rang / inconnu / ouvert / dans) → TEMPS NORMALISÉ `t` ; le client ne fait que projeter `t` ;
                          #   vue en FLEUVES (`entites` : cités/ordres, paliers de largeur, rattachement par tags
