@@ -28,11 +28,16 @@ def _cerf():
 
 # ── Ce qui rend une carcasse découpable ─────────────────────────────────────────
 
-def test_seule_la_donnee_decide_ni_la_sous_categorie_ni_le_poids():
+def test_toute_carcasse_est_decoupable_sauf_un_morceau():
 	assert carcasse.item_est_decoupable(_cerf())
-	# Une carcasse ordinaire, même lourde, ne l'est pas : rien n'a été authoré pour elle.
+	# Sans `decoupe` : une carcasse l'est quand même, légère ou lourde (Auteur 12/12).
+	for poids in (0.3, 900):
+		assert carcasse.item_est_decoupable(
+			{"_id": "item:loup", "sous_categorie": "carcasse", "poids": poids})
+	# Le morceau est TERMINAL ; ce qui n'est pas une carcasse ne se découpe pas ici.
 	assert not carcasse.item_est_decoupable(
-		{"_id": "item:loup", "sous_categorie": "carcasse", "poids": [900, 900]})
+		{"_id": "item:loup_tete_morceau", "sous_categorie": "carcasse", "tags": ["morceau"]})
+	assert not carcasse.item_est_decoupable({"_id": "item:epee", "sous_categorie": "epee"})
 	assert not carcasse.item_est_decoupable(None)
 	assert not carcasse.item_est_decoupable({"decoupe": []})
 
@@ -78,29 +83,6 @@ def test_le_reliquat_d_arrondi_va_sur_la_derniere_piece():
 def test_carcasse_sans_decoupe_ou_sans_poids_ne_rend_rien():
 	assert carcasse.decouper_ref({"item": "item:loup", "poids": 500}, {"_id": "item:loup"}) is None
 	assert carcasse.decouper_ref({"item": "item:cerf", "poids": 0}, _cerf()) is None
-
-
-# ── Le seuil de poids : un garde-fou, pas une commodité ─────────────────────────
-
-def test_sous_le_seuil_l_instance_n_est_pas_decoupable():
-	# Les quantités du dépeçage sont planchées à 1 : sans seuil, débiter sans fin rendrait
-	# 1 crâne PAR morceau, aussi petit soit-il. Le seuil ferme cette porte.
-	leger = {"item": "item:cerf", "poids": 99.0}
-	assert not carcasse.item_est_decoupable(_cerf(), 99.0)
-	assert carcasse.item_est_decoupable(_cerf(), 100.0)
-	assert carcasse.decouper_ref(leger, _cerf()) is None
-	# Sans instance (le doc seul), on répond sur la seule présence du champ — ce dont le
-	# générateur et la fiche d'un item non porté ont besoin.
-	assert carcasse.item_est_decoupable(_cerf())
-
-
-def test_le_seuil_est_bake_sur_le_doc_et_prime_sur_la_world_var():
-	gros = dict(_cerf(), decoupe_poids_min=500)
-	assert not carcasse.item_est_decoupable(gros, 300.0)
-	assert carcasse.item_est_decoupable(gros, 500.0)
-	# Valeur illisible ⇒ repli sur la world-var, jamais « pas de seuil ».
-	casse = dict(_cerf(), decoupe_poids_min="beaucoup")
-	assert carcasse.seuil_decoupe(casse) == float(character_stats.CARCASSE_DECOUPE_POIDS_MIN)
 
 
 # ── L'outil : une LAME, pas la hache du bûcheron ────────────────────────────────
@@ -184,3 +166,110 @@ def test_une_carcasse_entiere_passe_toujours_par_son_espece():
 		marche.get_doc = get_doc_reel
 	assert appels == ["espece:cerf"]
 	assert out == attendu
+
+
+# ── Création à la volée (`assurer_decoupe`) ─────────────────────────────────────
+
+ESPECE_LOUP = {"_id": "espece:loup", "type": "espece", "nom": "Loup", "tags": ["animal", "ia_meute"],
+			   "depecage": [["viande", 2], ["os", 1], ["crane", 1], ["cuir_brut", 1]]}
+LOUP = {"_id": "item:loup", "type": "item", "nom": "Carcasse de Loup", "categorie": "composant",
+		"sous_categorie": "carcasse", "rarete": "commun", "poids": [20, 40],
+		"source_espece": "espece:loup"}
+
+
+class _Base(dict):
+	"""Base en mémoire : `get` / `save` comme get_doc / save_doc (None = échec d'écriture)."""
+	def __init__(self, *docs, refuse=()):
+		super().__init__({d["_id"]: dict(d) for d in docs})
+		self.refuse, self.ecrits = set(refuse), []
+
+	def save(self, doc):
+		if doc["_id"] in self.refuse:
+			return None
+		self[doc["_id"]] = dict(doc)
+		self.ecrits.append(doc["_id"])
+		return doc
+
+
+def test_carcasse_sans_decoupe_cree_ses_portions_au_premier_coup_de_lame():
+	base = _Base(ESPECE_LOUP, LOUP)
+	doc = carcasse.assurer_decoupe(base["item:loup"], base.get, base.save)
+	ids = [e["item"] for e in doc["decoupe"]]
+	assert ids and all(i.startswith("item:loup_") for i in ids)
+	assert set(ids) <= set(base) and base["item:loup"]["decoupe"] == doc["decoupe"]
+	tete = base["item:loup_tete"]
+	assert tete["portion_de"] == "item:loup" and tete["sous_categorie"] == "carcasse"
+	assert "ia_meute" not in tete["tags"]                      # tags de combat écartés
+	pieces = carcasse.decouper_ref({"item": "item:loup", "poids": 33.33}, doc)
+	assert round(sum(p["poids"] for p in pieces), 2) == 33.33
+	# Rejouer n'écrit plus rien : le `decoupe` est là.
+	base.ecrits.clear()
+	assert carcasse.assurer_decoupe(base["item:loup"], base.get, base.save) == base["item:loup"]
+	assert base.ecrits == []
+
+
+def test_une_portion_se_coupe_en_au_moins_deux_morceaux_terminaux():
+	base = _Base(ESPECE_LOUP, LOUP)
+	carcasse.assurer_decoupe(base["item:loup"], base.get, base.save)
+	tete = carcasse.assurer_decoupe(base["item:loup_tete"], base.get, base.save)
+	[entree] = tete["decoupe"]
+	assert entree["quantite"] == carcasse.MORCEAUX_MIN and entree["fraction"] == 1.0
+	morceau = base[entree["item"]]
+	assert entree["item"] == "item:loup_tete" + carcasse.SUFFIXE_MORCEAU
+	assert morceau["portion_de"] == "item:loup_tete" and morceau["depecage"] == tete["depecage"]
+	assert not carcasse.item_est_decoupable(morceau)
+	assert carcasse.assurer_decoupe(morceau, base.get, base.save) is None
+
+
+def test_nb_morceaux_deux_ou_trois_selon_le_poids_puis_la_taille_cible():
+	cible = float(character_stats.CARCASSE_DECOUPE_POIDS_MIN)
+	assert carcasse.nb_morceaux(0.05) == carcasse.MORCEAUX_MIN
+	assert carcasse.nb_morceaux(cible / 2 - 0.01) == carcasse.MORCEAUX_MIN
+	assert carcasse.nb_morceaux(cible / 2) == carcasse.MORCEAUX_MIN_LOURDE
+	assert carcasse.nb_morceaux(cible + 0.01) == carcasse.MORCEAUX_MIN_LOURDE
+	for pmax in (cible * 3, cible * 3 - 0.004, cible * 62.4):
+		n = carcasse.nb_morceaux(pmax)
+		assert n > carcasse.MORCEAUX_MIN_LOURDE and round(pmax / n, 2) < cible
+		assert round(pmax / (n - 1), 2) >= cible                         # le plus petit possible
+
+
+def test_carcasse_sans_anatomie_se_coupe_en_morceaux():
+	esprit = {"_id": "espece:spectre", "type": "espece", "nom": "Spectre", "tags": ["esprit"]}
+	ecto = {"_id": "item:spectre", "type": "item", "nom": "Ectoplasme", "sous_categorie": "carcasse",
+			"poids": 3, "source_espece": "espece:spectre"}
+	base = _Base(esprit, ecto)
+	doc = carcasse.assurer_decoupe(base["item:spectre"], base.get, base.save)
+	[entree] = doc["decoupe"]
+	assert entree["item"] == "item:spectre_morceau"
+	assert carcasse.est_morceau(base["item:spectre_morceau"])
+	# Espèce inconnue : même repli.
+	base = _Base({**LOUP, "_id": "item:inconnu", "source_espece": "espece:absente"})
+	doc = carcasse.assurer_decoupe(base["item:inconnu"], base.get, base.save)
+	assert [e["item"] for e in doc["decoupe"]] == ["item:inconnu_morceau"]
+
+
+def test_un_doc_existant_n_est_jamais_retouche_et_un_id_pris_leve():
+	base = _Base(ESPECE_LOUP, LOUP)
+	carcasse.assurer_decoupe(dict(LOUP), base.get, base.save)
+	retouche = dict(base["item:loup_tete"], nom="Tête retouchée")
+	base = _Base(ESPECE_LOUP, LOUP, retouche)
+	carcasse.assurer_decoupe(base["item:loup"], base.get, base.save)
+	assert base["item:loup_tete"]["nom"] == "Tête retouchée"
+	assert "item:loup_tete" not in base.ecrits
+	# Un item AUTHORÉ occupe l'id d'une pièce : refus, jamais d'écrasement.
+	base = _Base(ESPECE_LOUP, LOUP, {"_id": "item:loup_tete", "nom": "Autre chose"})
+	try:
+		carcasse.assurer_decoupe(base["item:loup"], base.get, base.save)
+		assert False, "ValueError attendue"
+	except ValueError:
+		pass
+	assert base["item:loup_tete"]["nom"] == "Autre chose"
+
+
+def test_ecriture_de_piece_impossible_leve():
+	base = _Base(ESPECE_LOUP, LOUP, refuse={"item:loup_tete"})
+	try:
+		carcasse.assurer_decoupe(base["item:loup"], base.get, base.save)
+		assert False, "ValueError attendue"
+	except ValueError:
+		pass

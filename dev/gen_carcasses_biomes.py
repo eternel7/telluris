@@ -5,8 +5,7 @@ puis leur découpe par `gen_carcasses_parties.generer` — UN fichier (CLAUDE.md
 Sans carcasse en base, `combat._ensure_loot_item` en crée une au premier butin avec un poids de
 REPLI (Force moyenne / 5, plafonné à 25 kg : un éléphant pèserait 25 kg). Ici chaque carcasse
 est calibrée comme celles du bestiaire (cerf 100-250, taureau 440-1500, mammouth 5000-12000),
-pour UN animal du groupe ; au-delà du seuil de découpe (`CARCASSE_DECOUPE_POIDS_MIN`), la
-carcasse est débitée en portions puis en morceaux, comme toutes les autres.
+pour UN animal du groupe ; sa découpe en portions est pré-calculée comme pour toutes les autres.
 
 Le lot porte AUSSI le reste du delta de `gen_carcasses_parties` sur le même dump (ex. les tags de
 comportement en combat retirés des portions existantes, 15/11) : un seul import pour une passe.
@@ -67,7 +66,7 @@ def carcasse_doc(slug: str) -> dict:
 
 def construire(dump_docs: list) -> tuple[list, list]:
 	"""(docs à importer, avertissements). Carcasses neuves ajoutées au dump, puis découpe de TOUT
-	ce que `generer` juge à écrire ; une carcasse légère (sous le seuil) part telle quelle."""
+	ce que `generer` juge à écrire."""
 	par_id = {d["_id"]: d for d in dump_docs if isinstance(d, dict) and d.get("_id")}
 	avert = [f"espece:{s} absente du dump (importer zones_biomes d'abord)"
 			 for s in CARCASSES if f"espece:{s}" not in par_id]

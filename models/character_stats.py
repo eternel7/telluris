@@ -1035,11 +1035,9 @@ COUPE_MAX_PIECES: int = 40
 # (`expedition.porteur_avec_tag`), mais un AUTRE outil : il faut une lame, pas une hache
 # de bûcheron — d'où un tag distinct.
 #
-# ⚠️ La table anatomique n'est PAS ici : elle est BAKÉE dans la donnée, champ `decoupe` du
-# doc carcasse (`dev/gen_carcasses_parties.py`). Une carcasse sans ce champ n'est pas
-# découpable, quel que soit son poids — aucune migration, et l'auteur garde la main
-# espèce par espèce. Le seuil ci-dessous ne sert donc qu'au GÉNÉRATEUR (quelles espèces
-# méritent des portions) et au libellé côté client.
+# Toute carcasse se découpe, sans condition de poids (Auteur 12/12) : `utils/carcasse`.
+# `CARCASSE_DECOUPE_POIDS_MIN` n'est plus une condition : c'est la taille CIBLE d'un morceau
+# (une portion se coupe en assez de morceaux pour que chacun pèse moins, et au moins deux).
 CARCASSE_TRANCHANT_TAG: str = "tranchant"
 CARCASSE_DECOUPE_POIDS_MIN: float = 100.0
 

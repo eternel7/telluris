@@ -9,7 +9,6 @@ import importlib.util
 import sys
 from pathlib import Path
 
-from models import character_stats
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "dev"))
@@ -37,17 +36,17 @@ def test_nom_accorde_et_forme_des_carcasses_du_bestiaire():
 	assert d["source_espece"] == "espece:elephants" and d["poids"] == gen.CARCASSES["elephants"]
 
 
-def test_lourde_debitee_legere_entiere_existante_gardee():
-	seuil = float(character_stats.CARCASSE_DECOUPE_POIDS_MIN)
-	assert gen.CARCASSES["elephants"][1] > seuil and gen.CARCASSES["flamants"][1] <= seuil
+def test_lourde_et_legere_debitees_existante_gardee():
 	existante = {"_id": "item:singes", "type": "item", "sous_categorie": "carcasse", "poids": 9,
 				 "source_espece": "espece:singes", "nom": "Carcasse retouchée"}
 	dump = [_espece("elephants"), _espece("flamants"), _espece("singes"), existante]
 	sortie, avert = gen.construire(dump)
 	par_id = {d["_id"]: d for d in sortie}
 	assert par_id["item:elephants"]["decoupe"] and "item:elephants_corps" in par_id
-	assert "decoupe" not in par_id["item:flamants"]
-	assert "item:singes" not in par_id                                     # jamais recréée
+	assert par_id["item:flamants"]["decoupe"]                              # aucun seuil de poids
+	# Jamais recréée : elle ne reçoit que sa découpe, nom et poids édités gardés.
+	singes = par_id["item:singes"]
+	assert singes["decoupe"] and singes["nom"] == "Carcasse retouchée" and singes["poids"] == 9
 	# Seules les espèces absentes de la fixture sont signalées.
 	signalees = {a.split()[0] for a in avert if a.startswith("espece:")}
 	assert signalees == {f"espece:{s}" for s in gen.CARCASSES} - {"espece:elephants", "espece:flamants",

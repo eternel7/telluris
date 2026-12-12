@@ -226,8 +226,9 @@ def _cible_de_quete(q: dict, index: dict) -> str | None:
 
 
 def _cibles_guilde(character: dict, ctx: dict, app: dict, coin: dict, monde: dict) -> dict:
-	"""Sujets d'un interlocuteur de guilde, chacun avec `bloque` (raison) si une borne de rang
-	l'interdit : visible mais grisé, rien ne se paie."""
+	"""Sujets d'un interlocuteur de guilde. Une quête active hors borne de rang reste visible,
+	grisée avec sa raison (`bloque`) : le joueur la connaît déjà. Un sujet « du coin » hors borne
+	n'est PAS proposé (anti-spoiler : on ne parle pas de ce qu'on ignore)."""
 	rang_pnj = _rang_pnj(app)
 
 	def entree(cid, titre, cle):
@@ -242,7 +243,8 @@ def _cibles_guilde(character: dict, ctx: dict, app: dict, coin: dict, monde: dic
 			quetes_l.append({**e, "titre": e["nom"]})
 	sujets = _sujets_coin(ctx, coin, monde)
 	return {"quetes": quetes_l, "bestiaire": [], "recits": [],
-			**{mode: [entree(cid, _nom_sujet(cid, monde, ctx["index"]), cid) for cid in sujets[mode]]
+			**{mode: [e for e in (entree(cid, _nom_sujet(cid, monde, ctx["index"]), cid) for cid in sujets[mode])
+					  if not e["bloque"]]
 			   for mode in rens.MODES_COIN if mode in app["methode"]["modes"]}}
 
 
@@ -577,6 +579,8 @@ def _chercher_guilde(character: dict, ctx: dict, app: dict, body: dict) -> dict:
 	grade = rens.grade_sujet(cible_id, donjons, _rang)
 	raison = rens.borne_rang(grade, _rang_pnj(app), coin["rang_joueur"])
 	if raison:
+		if mode != "quete":                       # sujet du coin hors borne : jamais proposé, rien n'en filtre
+			raise HTTPException(status_code=404, detail="Personne ici n'en a entendu parler.")
 		raise HTTPException(status_code=403, detail=raison)
 	if money_to_cuivre(character) < _cout_app(app, "exact"):
 		raise HTTPException(status_code=409, detail=f"Il faut pouvoir donner jusqu'à {_cout_app(app, 'exact')} cuivres.")

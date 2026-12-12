@@ -139,7 +139,7 @@ def test_calibration_de_l_auteur():
 	assert xp_monstre.prix_de_xp(726) == pytest.approx(40000, rel=0.1)
 
 
-CARCASSE = {"_id": "item:loup", "source_espece": "espece:loup", "poids": [30, 50], "decoupe_poids_min": 10,
+CARCASSE = {"_id": "item:loup", "source_espece": "espece:loup", "poids": [30, 50],
 			"decoupe": [{"item": "item:loup_tete", "quantite": 1, "fraction": 0.25},
 						{"item": "item:loup_patte", "quantite": 3, "fraction": 0.75}]}
 TETE = {"_id": "item:loup_tete", "source_espece": "espece:loup", "portion_de": "item:loup", "poids": [7.5, 12.5]}
