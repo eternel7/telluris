@@ -356,3 +356,20 @@ def test_ecrire_un_contenu_vide_les_find_de_contenu(fake_db):
     finally:
         db_config._doc_cache.reset(token)
     assert noms == {"Épée", "Hache"} and len(appels) == 2
+
+
+# ── Cache posé à la main (routes /admin, que le middleware laisse sans cache) ───────
+
+def test_cache_de_requete_memorise_puis_se_retire(fake_db):
+    with db_config.cache_de_requete() as cache:
+        db_config.get_doc("item:Epee")
+        db_config.get_doc("item:Epee")
+        assert cache.hits == 1
+    assert fake_db.reads["item:Epee"] == 1
+    assert db_config._doc_cache.get() is None
+
+
+def test_cache_de_requete_reutilise_le_cache_deja_actif(fake_db, requete):
+    with db_config.cache_de_requete() as cache:
+        assert cache is requete
+    assert db_config._doc_cache.get() is requete
