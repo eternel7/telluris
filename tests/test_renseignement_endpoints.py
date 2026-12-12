@@ -236,7 +236,8 @@ def test_les_recrues_renseignent_a_la_reception_et_le_bouton_s_affiche(guilde):
 	assert recrue["cle"] == "recrues|aventurier:r1" and "Ysolde" in recrue["nom"]
 	dangers = {s["id"]: s for s in recrue["cibles"]["dangers"]}
 	assert dangers["espece:loup"]["bloque"] is None
-	assert "dépasse" in dangers["espece:dragon"]["bloque"]        # recrue de rang F, dragon de rang B
+	assert "espece:dragon" not in dangers                         # recrue de rang F, dragon de rang B : non proposé
+	assert all(s["bloque"] is None for mode in rr.rens.MODES_COIN for s in recrue["cibles"].get(mode, []))
 	assert rr.disponible(c)
 
 
@@ -257,8 +258,20 @@ def test_sujet_bloque_rien_paye_aucun_delai(guilde):
 	with pytest.raises(HTTPException) as e:
 		_appel(guilde, c, rr.chercher, {"methode": "recrues", "interlocuteur": "aventurier:r1",
 										"mode": "dangers", "cible": "espece:dragon"})
-	assert e.value.status_code == 403
+	assert e.value.status_code == 404                              # même réponse qu'un sujet inconnu
 	assert rr.money_to_cuivre(c) == avant and not c.get("renseignements_at")
+
+
+def test_quete_active_hors_borne_reste_grisee(guilde):
+	rr = guilde["rr"]
+	q = {"id": "q1", "titre": "Tuer le dragon", "objectif": {"type": "kill", "cible": "espece:dragon", "quantite": 1}}
+	c = _perso("lettre", lieu="lieu:reception", quetes_actives=[q])
+	recrue = next(m for m in _appel(guilde, c, rr.offre)["methodes"] if m["interlocuteur"] == "recrue")
+	assert "dépasse" in recrue["cibles"]["quetes"][0]["bloque"]   # le joueur la connaît : grisée, pas cachée
+	with pytest.raises(HTTPException) as e:
+		_appel(guilde, c, rr.chercher, {"methode": "recrues", "interlocuteur": "aventurier:r1",
+										"mode": "quete", "quete_id": "q1"})
+	assert e.value.status_code == 403
 
 
 def test_le_receptionniste_au_comptoir_via_son_dialogue(guilde):
@@ -284,7 +297,8 @@ def test_rang_du_joueur_trop_bas_pour_le_receptionniste(guilde):
 	rr = guilde["rr"]
 	c = _perso("lettre", lieu="lieu:comptoir", pnj_present={"lieu": "lieu:comptoir", "characters": ["pnj:cynan"]})
 	m = _appel(guilde, c, rr.offre)["methodes"][0]
-	assert "Pas pour votre rang" in {s["id"]: s for s in m["cibles"]["dangers"]}["espece:dragon"]["bloque"]
+	assert "espece:dragon" not in {s["id"] for s in m["cibles"]["dangers"]}
+	assert "espece:loup" in {s["id"] for s in m["cibles"]["dangers"]}
 
 
 def test_quete_de_visite_donne_le_lieu_au_carnet(guilde):
