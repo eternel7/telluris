@@ -745,6 +745,18 @@ def item_invendable(item_doc: dict | None) -> bool:
 	return (item_doc or {}).get("sous_categorie") in SOUS_CATEGORIES_INVENDABLES
 
 
+def base_en_rayon(lieu_doc: dict | None, item_doc: dict | None) -> bool:
+	"""Une VARIANTE sur mesure (`est_variante`) dont l'objet de BASE figure au rayon du lieu
+	(`stock_vente`, quantité quelconque) — le marchand vend le modèle sans forcément le
+	produire (recette portée ailleurs, stock hérité) : la pièce façonnée qui en dérive doit
+	pouvoir lui être revendue (Auteur, 12/12). Sauf un REVENDEUR (`lieu_revend`) : l'étable
+	ne rachète pas le harnachement qu'elle revend. Rachat en bande (`params_vente_lieu`)."""
+	if not est_variante(item_doc) or lieu_revend(lieu_doc, item_doc):
+		return False
+	base = item_doc["fabrication"]["base_item"]
+	return any(e.get("item_id") == base for e in (lieu_doc or {}).get("stock_vente") or [])
+
+
 def lieu_buys(lieu_doc: dict, item_doc: dict) -> bool:
 	"""True si le marchand du lieu achète cet item : son id OU sa sous-catégorie ∈ besoins
 	(intrants des recettes, item-refs compris) **OU** c'est un bien que le lieu produit
@@ -756,6 +768,8 @@ def lieu_buys(lieu_doc: dict, item_doc: dict) -> bool:
 	if est_negociant(lieu_doc):
 		return bool(item_doc)
 	if lieu_produit(lieu_doc, item_doc):
+		return True
+	if base_en_rayon(lieu_doc, item_doc):
 		return True
 	besoins = besoins_lieu(lieu_doc)
 	item_id = (item_doc or {}).get("item") or (item_doc or {}).get("_id")
