@@ -353,7 +353,8 @@ templates/
                          #   capacites_texte.js (texte d'un sort/compétence connu : onglet ⚡ de /play ↔ /admin/sorts, /admin/competences)
                          #   session.js (session morte : 401 / `x-session: aucune` → /auth ; <head> des pages connectées)
                          #   attente.js (attente du serveur : bouton cliqué `aria-busy`, barre + curseur après 250 ms ;
-                         #     enveloppe fetch, <head> de /play, /combat, /auth, accueil ; sondage = en-tête `x-attente: non`)
+                         #     enveloppe fetch, <head> de /play, /combat, /auth, accueil ; sondage = en-tête `x-attente: non` ;
+                         #     page en partance (`beforeunload`) : tout clic de bouton avalé jusqu'au déchargement)
                          #   partage.js (bouton `data-partager`, icône SVG sans libellé, couleur `--muted` de la page : partage natif, sinon copie de l'URL ; pages du lore)
                          #   conflit.js (409 « Conflit de sauvegarde » dit en douceur : bulle unique via `showToast`, /play ↔ /combat)
                          #   colonisation.js (panneau de l'implantation : fonder, onglets Site / Population / Bâtiments / Défense)

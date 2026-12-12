@@ -6,6 +6,8 @@
 //   • tant qu'au moins une requête roule depuis `ATTENTE_DELAI_MS`, la barre `#attente-barre`
 //     glisse en haut de l'écran et le curseur passe en `progress` (classe `attente-serveur`
 //     sur <html>) ; rien ne clignote pour une réponse rapide.
+//   • page EN PARTANCE (`beforeunload` : reload, changement de page) : barre tout de suite et
+//     TOUT bouton avale le clic jusqu'au déchargement (plafond `ATTENTE_PARTANCE_MAX_MS`).
 // Requête SILENCIEUSE (sondage) : en-tête `x-attente: non` — jamais comptée.
 //
 // ⚠️ Le bouton n'est PAS `disabled` : les gestionnaires qui gèrent déjà le leur (`busy` du
@@ -17,6 +19,8 @@
 // À charger dans le <head>, APRÈS session.js. Verrouillé par dev/test_attente_client.js.
 
 const ATTENTE_DELAI_MS = 250;
+// Plafond de la partance : une navigation qui n'a pas abouti (téléchargement, réseau) rend la main.
+const ATTENTE_PARTANCE_MAX_MS = 15000;
 const ATTENTE_ENTETE = 'x-attente';
 const ATTENTE_SELECTEUR = 'button, [role="button"], input[type="submit"], input[type="button"], .btn';
 
@@ -60,6 +64,8 @@ function installerAttenteApi() {
 	let minuteurBarre = null;
 	let dernierBouton = null;       // bouton du clic EN COURS de traitement (même tâche)
 	const boutons = new Map();      // bouton → { n, minuteur }
+	let partance = false;           // page en partance (beforeunload) : cf. plus bas
+	let minuteurPartance = null;
 
 	if (doc.head) {
 		const style = doc.createElement('style');
@@ -96,7 +102,7 @@ function installerAttenteApi() {
 		if (--enCours === 0) {
 			if (minuteurBarre !== null) window.clearTimeout(minuteurBarre);
 			minuteurBarre = null;
-			doc.documentElement.classList.remove('attente-serveur');
+			if (!partance) doc.documentElement.classList.remove('attente-serveur');
 		}
 		const e = bouton && boutons.get(bouton);
 		if (!e || --e.n > 0) return;
@@ -106,10 +112,30 @@ function installerAttenteApi() {
 		bouton.removeAttribute('aria-busy');
 	};
 
+	// Page en partance (reload, location.href) : le fetch est fini mais la page suivante se
+	// charge encore — sans quoi un clic de plus relancerait l'action (ex. ressortir de la
+	// boutique où l'on vient d'entrer). Barre tout de suite, tout bouton avale le clic.
+	// Retour par le cache (pageshow persisté) ou navigation qui n'aboutit pas (téléchargement) :
+	// la page redevient cliquable.
+	const rendre = () => {
+		partance = false;
+		window.clearTimeout(minuteurPartance);
+		if (!enCours) doc.documentElement.classList.remove('attente-serveur');
+	};
+	if (window.addEventListener) {
+		window.addEventListener('beforeunload', () => {
+			partance = true;
+			montrer();
+			window.clearTimeout(minuteurPartance);
+			minuteurPartance = window.setTimeout(rendre, ATTENTE_PARTANCE_MAX_MS);
+		});
+		window.addEventListener('pageshow', ev => { if (ev && ev.persisted) rendre(); });
+	}
+
 	// Capture : passe AVANT les `onclick` de la cible. Un bouton en attente avale le clic.
 	doc.addEventListener('click', ev => {
 		const cible = ev.target && ev.target.closest ? ev.target.closest(ATTENTE_SELECTEUR) : null;
-		if (cible && boutons.has(cible)) {
+		if (cible && (partance || boutons.has(cible))) {
 			ev.preventDefault();
 			ev.stopImmediatePropagation();
 			return;
