@@ -5,7 +5,9 @@
 //   • le bouton du clic est marqué (aria-busy), pulse après le délai, est rendu au retour —
 //     réussi comme en ÉCHEC réseau ; un second clic sur lui est avalé ;
 //   • un fetch hors de la tâche du clic n'est pas rattaché au bouton ;
-//   • `x-attente: non` (objet ou Headers) et une autre origine ne comptent pas.
+//   • `x-attente: non` (objet ou Headers) et une autre origine ne comptent pas ;
+//   • page en partance (beforeunload) : barre tout de suite, tout bouton avale le clic,
+//     rendue au retour par le cache ou au plafond ATTENTE_PARTANCE_MAX_MS.
 //
 //   node dev/test_attente_client.js     # sort en code 1 au premier échec
 //
@@ -70,7 +72,9 @@ function cliquer(el) {
 
 // fetch d'origine : chaque appel rend une promesse que le test règle à la main.
 const reglages = [];
+const ecouteursFenetre = {};
 globalThis.window = {
+	addEventListener: (type, fn) => { ecouteursFenetre[type] = fn; },
 	location: { href: 'https://telluris.fr/play', origin: 'https://telluris.fr' },
 	document: documentFactice,
 	setTimeout: (fn, ms) => { const id = prochainId++; minuteries.set(id, { fn, t: maintenant + (ms || 0) }); return id; },
@@ -178,6 +182,33 @@ async function t(nom, fn) {
 		const rep = { ok: true, status: 200 };
 		reglages.shift().ok(rep);
 		assert.strictEqual(await p, rep);
+	});
+
+	await t('page en partance : barre tout de suite, tout bouton avale le clic, rendue au plafond', async () => {
+		const b = bouton();
+		assert.ok(cliquer(b));
+		window.fetch('api/move_character', { method: 'POST' });
+		reglages.shift().ok({ ok: true });
+		await microtaches();
+		assert.ok(cliquer(b), 'rendu au retour du fetch');
+		ecouteursFenetre.beforeunload({});   // location.reload()
+		assert.ok(enAttente(), 'barre sans délai');
+		assert.ok(!cliquer(b), 'le clic de plus est avalé (il ressortirait du lieu)');
+		assert.ok(!cliquer(bouton()), 'tout bouton');
+		avancer(ATTENTE_PARTANCE_MAX_MS);
+		assert.ok(!enAttente());
+		assert.ok(cliquer(b), 'navigation avortée : la main revient');
+		avancer(1);
+	});
+
+	await t('retour par le cache (pageshow persisté) : la page redevient cliquable', async () => {
+		ecouteursFenetre.beforeunload({});
+		ecouteursFenetre.pageshow({ persisted: false });
+		assert.ok(!cliquer(bouton()), 'chargement ordinaire : rien à rendre');
+		ecouteursFenetre.pageshow({ persisted: true });
+		assert.ok(cliquer(bouton()));
+		assert.ok(!enAttente());
+		avancer(1);
 	});
 
 	console.log(`\n${passes} passé(s), ${echecs} échec(s)`);
