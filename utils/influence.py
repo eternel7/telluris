@@ -355,6 +355,12 @@ def fautes_offre(tpl) -> list:
 		if not (isinstance(cargaison, list) and cargaison and all(
 				isinstance(c, dict) and str(c.get("item", "")).startswith("item:") for c in cargaison)):
 			fautes.append(f"{cle} : transport = `cargaison` [{{item, quantite?, poids?}}]")
+	if "localisation" in tpl:
+		loc = tpl["localisation"]
+		if type_ not in ("kill", "collect"):
+			fautes.append(f"{cle} : `localisation` réservée aux kill / collect")
+		elif not isinstance(loc, dict) or "rencontre" in loc or localisation_de(tpl) is None:
+			fautes.append(f"{cle} : `localisation` = {{lieu: lieu:…, position: {{x, y}}}} (sans rencontre)")
 	if "conditions" in tpl:
 		fautes += [f"{cle} : {f}" for f in fautes_conditions(tpl["conditions"])]
 	rec = tpl.get("recompenses")
@@ -496,6 +502,17 @@ def construire_quete(perso_doc: dict, tpl: dict, uid: str | None = None) -> dict
 		"objectif": {k: obj[k] for k in ("type", "cible", "quantite") if k in obj},
 		"recompenses": {"xp": int(rec.get("xp", 0)), "cuivre": int(rec.get("cuivre", 0)), "items": []},
 	}
+
+
+def localisation_de(tpl: dict) -> dict | None:
+	"""`localisation` ÉCRITE d'une offre kill / collect, normalisée (`apport.localisation_spec`), sans
+	rencontre — carte seule (Auteur, 12/12/2026). Absente ou illisible ⇒ None ; à défaut, la carte est
+	DÉRIVÉE à l'affichage (`carte_quete.localisation_derivee`)."""
+	if not isinstance(tpl, dict) or not isinstance(tpl.get("localisation"), dict):
+		return None
+	from utils.apport import localisation_spec  # paresseux : ce module reste pur à l'import
+	loc = localisation_spec(tpl["localisation"])
+	return {"lieu": loc["lieu"], "position": dict(loc["position"])} if loc else None
 
 
 def spec_transport(perso_doc: dict, tpl: dict, uid: str | None = None) -> dict:

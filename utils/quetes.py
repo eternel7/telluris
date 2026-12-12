@@ -788,13 +788,25 @@ def quete_detail(character: dict, q: dict, get_doc_fn=None) -> dict:
 		# donneur (`lieu_parent`) : sur une carte de pays, on part d'une porte de ville, pas
 		# d'un bureau (« Au sud de Lutecia ») ; donneur sans parent ⇒ le donneur lui-même.
 		loc = q.get("localisation") or {}
+		depart = q.get("giver")
+		if not (loc.get("lieu") and loc.get("position")) and not (qte and prog >= qte):
+			# Snapshot muet : offre écrite relue, zone dérivée (influence), porte d'une visite —
+			# `utils/carte_quete.py`. Objectif atteint ⇒ plus rien à chercher, aucune lecture.
+			# Import paresseux : carte_quete tire chasse et apport, qui importent ce module.
+			from utils import carte_quete, focalisation
+			loc = carte_quete.localiser(q, lire, lambda: focalisation.charger_graphe(find_docs)) or {}
+			depart = loc.get("depart") or depart
 		if loc.get("lieu") and loc.get("position"):
-			giver_doc = lire(q.get("giver")) if q.get("giver") else None
-			parent = (giver_doc or {}).get("lieu_parent")
-			ancre_doc = (lire(parent) if parent else None) or giver_doc
+			depart_doc = lire(depart) if depart else None
+			parent = (depart_doc or {}).get("lieu_parent")
+			if obj.get("type") == "visite" and parent == loc["lieu"]:
+				# Visite dans la même cité : on part du donneur lui-même (« À l'est du Hof »).
+				ancre_doc = depart_doc
+			else:
+				ancre_doc = (lire(parent) if parent else None) or depart_doc
 			carte_chasse = _carte_chasse(
 				{"lieu": loc["lieu"], "position": loc["position"]},
-				q.get("giver"), lire(loc["lieu"]), ancre=_ancre_de(ancre_doc))
+				depart, lire(loc["lieu"]), ancre=_ancre_de(ancre_doc))
 			repere = (carte_chasse or {}).get("direction_texte")
 			if repere:
 				progress_txt += f" · {repere}"

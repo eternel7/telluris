@@ -1,0 +1,183 @@
+[
+  {
+    "_id": "pnj:thorir_de_la_lande",
+    "type": "pnj",
+    "nom": "Þórir",
+    "race": "nain",
+    "portrait": "berger_nain_m_reykjavik01.webp",
+    "description": "Berger de la lande à l'ouest de Reykjavik. Il descend en ville quand il a des brebis à vendre, ou des ennuis.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un nain trapu mange sa soupe sans la regarder, les mains noires de suint. Il sent la brebis mouillée et la fumée de tourbe. Son bâton de berger est posé en travers de la table, à portée de main.",
+          "choix": [
+            {
+              "id": "saison",
+              "label": "« Mauvaise saison ? »",
+              "next": "propose",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:les_feux_du_tertre",
+                  "attendu": false
+                },
+                "quete_reussie": {
+                  "id": "quete:les_feux_du_tertre",
+                  "attendu": false
+                },
+                "apport_offert": true
+              }
+            },
+            {
+              "id": "rappel",
+              "label": "« Le tertre de Kárr… »",
+              "next": "rappel",
+              "condition": {
+                "apport_en_cours": true,
+                "apport_possible": false
+              }
+            },
+            {
+              "id": "remettre",
+              "label": "Poser les ossements sur la table.",
+              "condition": {
+                "apport_possible": true
+              },
+              "action": {
+                "service": "apport",
+                "op": "remettre"
+              }
+            },
+            {
+              "id": "brebis",
+              "label": "« Et vos brebis ? »",
+              "next": "souvenir",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:les_feux_du_tertre"
+                }
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Le laisser manger.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "propose": {
+          "texte": "« Trois. Le mois dernier. Raides dans l'herbe, les yeux ouverts, pas une morsure. » Il repousse son bol. « Et la nuit, sur le tertre du vieux Kárr, des flammes. Bleues. Elles ne brûlent pas l'herbe. Mon grand-père disait qu'un tertre qui brûle, c'est qu'il y a de l'or dessous, et quelqu'un pour le garder. » Il tourne son bâton entre ses doigts. « Ce qui est là-dedans s'est levé. Ramenez-moi ce qu'il en reste. Et s'il y a autre chose dans le tertre… rapportez-le aussi. Pour savoir. » (Récompense : {xp} XP, {prime}.)",
+          "choix": [
+            {
+              "id": "accepter",
+              "label": "« J'y vais. »",
+              "action": {
+                "service": "apport",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "plus_tard",
+              "label": "« Pas encore. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "accepte": {
+          "texte": "« À l'ouest de la ville, dans la lande. Vous ne pouvez pas le manquer : c'est la seule bosse avec des pierres autour. » Il se remet à manger. « Les flammes, on les voit de loin. Lui aussi, il vous verra de loin. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Partir.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "rappel": {
+          "texte": "« Le tertre à l'ouest, avec les pierres autour. » Il ne lève pas les yeux. « J'ai encore perdu une brebis cette nuit. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "(Partir.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "partiel": {
+          "texte": "Il regarde ce que vous posez et secoue la tête. « Ce n'est pas lui. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Repartir.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "remis": {
+          "texte": "Il déplie la toile du bout de son bâton. Des os bruns, de la terre, un anneau de fer verdi. Puis vous posez le sax à côté, la poignée d'argent noirci vers lui. Þórir recule sa chaise. Il regarde la garde longtemps, comme on regarde un visage qu'on connaît. « Il a tué pour le garder. Vivant, et après. » Il ne touche pas la lame. « Gardez-le. Moi, je veux des brebis vivantes. » Il se lève, laisse sa soupe et quelques pièces sur la table, et sort sans fermer la porte.",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre le sax.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "souvenir": {
+          "texte": "« Plus une de morte. » Il hausse les épaules. « Je passe loin du tertre quand même. Les pierres sont toujours là. » Il regarde le sax à votre ceinture, puis son bol. « Il vous va mieux qu'à moi. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "(Le laisser manger.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "services": {
+      "apport": {
+        "offre": {
+          "id": "quete:les_feux_du_tertre",
+          "titre": "Les feux du tertre",
+          "description": "Þórir, berger de la lande à l'ouest de Reykjavik, perd ses brebis : on les trouve raides dans l'herbe, sans une morsure. La nuit, des flammes bleues dansent sur le tertre du vieux Kárr. Entrez dans le tertre et rapportez-lui ce qui reste de ce qui s'y lève.",
+          "item": "item:draugr",
+          "quantite": 1,
+          "unique": true,
+          "recompenses": {
+            "xp": 120,
+            "cuivre": 300,
+            "items": [
+              {
+                "item": "item:Karsnautr",
+                "poids": 1.4
+              }
+            ]
+          },
+          "localisation": {
+            "lieu": "lieu:islande",
+            "position": {
+              "x": 28,
+              "y": 38
+            }
+          }
+        },
+        "noeuds": {
+          "accepte": "accepte",
+          "partiel": "partiel",
+          "remis": "remis"
+        }
+      }
+    }
+  }
+]

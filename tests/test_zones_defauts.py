@@ -230,6 +230,7 @@ LECTEURS = {
 	"routers/zones.py": "écritures d'édition : lit et sauve le doc BRUT, à dessein",
 	"utils/banc_test.py": "_ou_vit_la_cible peuple la cité ; pays déjà peuplés par quetes.pays_relies",
 	"utils/variantes_monstre.py": "index_regions peuple chaque lieu (construire_index reçoit peupler_fn)",
+	"utils/carte_quete.py": "localisation_derivee peuple chaque lieu candidat (cité, lieux reliés)",
 }
 
 

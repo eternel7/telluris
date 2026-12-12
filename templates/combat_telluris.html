@@ -486,6 +486,37 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
 	pointer-events: none;
 	z-index: 2;
 }
+/* FIGURINE sur SOCLE AU SOL (Auteur, 12/12/2026) — jeton 1×1 À IMAGE seulement (sans image, le
+   disque garde l'initiale). L'espèce est montrée EN PIED, sa tête ne faisait que 0,2 case à côté
+   d'un visage de personnage recadré : figurine 1,4 × plus grande, qui déborde vers le haut et un
+   peu sur les côtés (`pointer-events: none` : le clic reste au jeton), et le disque devient une
+   ellipse aplatie sous les pieds — liseré de ciblage (doré, violet) gardé. Les invocations suivent
+   (même `::before`). Même taille pour toutes les espèces (aucune échelle par espèce). */
+.monster-token .mt-portrait[style*="background-image"],
+.ally-token.invocation .at-portrait[style*="background-image"] {
+	flex: none; width: 80%; height: 28%; margin-bottom: 6%;
+}
+.monster-token .mt-portrait[style*="background-image"]::before,
+.ally-token.invocation .at-portrait[style*="background-image"]::before {
+	width: calc(var(--step) * 1.4);
+	height: calc(var(--step) * 1.75 - 8px);
+	bottom: 20%;
+	transform: translateX(-50%);
+}
+/* Regard couché sur l'ellipse : carré centré sur le socle (barre de PV 6px + marge 0,06 + demi-
+   hauteur 0,14 case), aplati par `scale` — appliqué APRÈS le `rotate` posé en ligne par
+   `_poserRegard`, donc la pointe suit le cap en perspective, juste au-delà du bord de l'ellipse. */
+.monster-token:not(.gabarit):has(.mt-portrait[style*="background-image"]) .mt-regard {
+	width: calc(var(--step) * 0.8); height: calc(var(--step) * 0.8);
+	margin-left: calc(var(--step) * -0.4);
+	bottom: calc(6px - var(--step) * 0.2);
+	scale: 1 0.5;
+}
+/* Pointe plus forte : l'aplatissement la réduirait sinon à 3 px de haut, noyée dans les pieds. */
+.monster-token:not(.gabarit):has(.mt-portrait[style*="background-image"]) .mt-regard::after {
+	top: -12px;
+	border-left-width: 8px; border-right-width: 8px; border-bottom-width: 12px;
+}
 .monster-token.adjacent .mt-portrait { border-color: #ffd700; box-shadow: 0 0 10px #ffd700; }
 /* Ciblage de sort en attente (pendingSort) : liseré violet au lieu du doré/rouge. */
 .monster-token.spellcast .mt-portrait { border-color: #b26bff; box-shadow: 0 0 10px #b26bff; }
@@ -638,8 +669,17 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
 	width: calc(var(--step) * var(--jd, 1)); height: calc(var(--step) * var(--jd, 1));
 	display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
 	transform: translate(-50%, -50%);
-	transition: transform var(--map-anim, 260ms) ease-out;
+	transition: transform var(--map-anim, 260ms) ease-out, translate var(--map-anim, 260ms) ease-out;
 }
+/* Triangle : le calque debout se pose sur le BARYCENTRE (1/6 de la hauteur vers la base), à
+   l'opposé de la pointe donc du `cap`. Propriété `translate`, jamais `transform` (posé en ligne
+   par `_placerGabarit`, contre-rotation comprise) : elle s'applique dans le repère du JETON, avant
+   la contre-rotation. Le pourcentage vaut pour `.jt-debout`, carré du PETIT côté — celui qui suit
+   le cap (`dimsOrientees`), donc la hauteur du triangle. */
+.gabarit:has(.jt-forme.triangle[data-cap="haut"]) .jt-debout { translate: 0 16.67%; }
+.gabarit:has(.jt-forme.triangle[data-cap="bas"]) .jt-debout { translate: 0 -16.67%; }
+.gabarit:has(.jt-forme.triangle[data-cap="gauche"]) .jt-debout { translate: 16.67% 0; }
+.gabarit:has(.jt-forme.triangle[data-cap="droite"]) .jt-debout { translate: -16.67% 0; }
 /* ⚠️ Propriétés de fond DÉTAILLÉES avec !important, jamais le raccourci `background` : le
    portrait arrive en `style` inline (image, et cadrage de fiche via applyPortraitTo) — un
    raccourci effacerait l'image, un réglage sans !important perdrait contre le cadrage. */
@@ -666,6 +706,17 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
 	background-position: center bottom !important;
 	pointer-events: none;
 }
+/* Triangle (oiseaux, dragons, anges) : boîte 1,6 × plus LARGE, même hauteur. En `contain`, une
+   image large (griffon 1408 × 768) n'emplissait qu'environ 55 % d'un carré ; elle grandit
+   jusqu'à 1,6 ×, alors qu'une image carrée ou haute (dragon, séraphin), bornée par la hauteur,
+   ne change pas. Toujours posée en bas : la barre de PV reste dessous, jamais couverte. La
+   colonne flex centre le débord des deux côtés. Monstres ET alliés (monture, invocation). */
+.gabarit:has(.jt-forme.triangle) .jt-portrait[style*="background-image"] {
+	width: calc(var(--step) * var(--jm, 1) * 1.6);
+}
+/* Barre de PV d'un grand jeton : `flex: none`, sinon la colonne flex de `.jt-debout` (portrait en
+   `flex: none` aussi haut qu'elle) l'écrasait à 0 px — aucun grand monstre à image n'avait de barre. */
+.gabarit .mt-hp { flex: none; }
 /* Halo de ciblage : `filter` sur la BOÎTE, jamais sur la forme — une ombre posée sous un
    `clip-path` serait rognée avec elle. */
 .monster-token.gabarit.adjacent { filter: drop-shadow(0 0 6px #ffd700); }

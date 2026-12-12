@@ -158,7 +158,10 @@ def offre_tertre():
 						   "raides dans l'herbe, sans une morsure. La nuit, des flammes bleues dansent sur le tertre "
 						   "du vieux Kárr. Entrez dans le tertre et rapportez-lui ce qui reste de ce qui s'y lève.",
 			"item": OS_DRAUGR, "quantite": 1, "unique": True,
-			"recompenses": {"xp": 120, "cuivre": 300, "items": recompense(KARSNAUTR)}}
+			"recompenses": {"xp": 120, "cuivre": 300, "items": recompense(KARSNAUTR)},
+			# Bouton 🗺️ de l'onglet 📜 (Auteur, 12/12) : la case de la lande où s'ouvre le tertre — carte
+			# seule, le draugr garde le tertre par `combat_arrivee`.
+			"localisation": {"lieu": ISLANDE, "position": {"x": POS_TERTRE[0], "y": POS_TERTRE[1]}}}
 
 
 def thorir():

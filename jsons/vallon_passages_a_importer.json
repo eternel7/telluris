@@ -1,0 +1,54 @@
+[
+  {
+    "_id": "link:vallon_des_gelees_prairie_to_sous_bois",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:vallon_des_gelees_prairie",
+        "pos": [
+          0,
+          15
+        ],
+        "label": "Revenir à la prairie"
+      },
+      {
+        "lieu": "lieu:vallon_des_gelees_sous_bois",
+        "pos": [
+          1,
+          8
+        ],
+        "label": "Gagner le sous-bois"
+      }
+    ],
+    "metadata": {
+      "type": "descente",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:vallon_des_gelees_sous_bois_to_creux",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:vallon_des_gelees_sous_bois",
+        "pos": [
+          16,
+          0
+        ],
+        "label": "Remonter vers le sous-bois"
+      },
+      {
+        "lieu": "lieu:vallon_des_gelees_creux",
+        "pos": [
+          7,
+          21
+        ],
+        "label": "Descendre dans le creux"
+      }
+    ],
+    "metadata": {
+      "type": "descente",
+      "status": "ouvert"
+    }
+  }
+]

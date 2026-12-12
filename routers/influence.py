@@ -124,6 +124,10 @@ async def influence_accepter(current_user: Annotated[dict, Depends(get_current_u
 		reponse["inventaire_payload"] = _inventory_payload(character)
 	else:
 		snapshot = quetes.snapshot_quete(influence.construire_quete(perso, tpl))
+		loc = influence.localisation_de(tpl)
+		if loc:
+			# Hors de `objectif`, comme l'apport situé : bouton 🗺️ de l'onglet 📜 (`quete_detail`).
+			snapshot["localisation"] = loc
 		character.setdefault("quetes_actives", []).append(snapshot)
 	snapshot["influence"] = bloc
 	influence.retirer_tiree(character, pid, cle)
