@@ -9852,7 +9852,7 @@ def verser_butin_au_sol(character: dict, combat_doc: dict, deja=None) -> list[di
 
 	⚠️ Aucune lecture de doc : `butin_disponible` porte déjà `item_id`, `nom` et `poids`. Le
 	poids versé est celui de l'INSTANCE (tiré au butin), comme à l'encaissement — c'est lui que
-	`carcasse.item_est_decoupable(doc, poids)` compare au seuil de découpe.
+	`carcasse.decouper_ref` répartit entre les pièces.
 
 	⚠️ VICTOIRE SEULEMENT. `butin_disponible` n'a de sens qu'à la victoire — c'est là, et là
 	seulement, que `finalize_combat` le remplit —, et le garde interdit qu'une écriture

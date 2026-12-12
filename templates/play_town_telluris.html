@@ -8087,18 +8087,12 @@ function _cardMarch(index, itemId, sens, compagnonId, ctn) { closeItemDetail(); 
 // ⚠️ Le prédicat de carcasse passe EN PREMIER, comme l'aiguillage serveur — un prédicat
 // client divergent afficherait un bouton actif que le serveur refuse, ou l'inverse.
 function _estDecoupable(item) {
-	// Miroir de carcasse.item_est_decoupable : c'est la DONNÉE (`decoupe`) qui décide, ni la
-	// sous-catégorie ni le poids. Le champ arrive tel quel — `resolve_item_ref` rend le doc
-	// item COMPLET, rien à ajouter au payload.
-	if (!item || !Array.isArray(item.decoupe) || !item.decoupe.length) return false;
-	// `item.poids` est DÉJÀ le poids de l'instance (resolve_item_ref l'écrase) et le seuil
-	// est baké sur le doc : rien à publier en plus, et le client grise exactement ce que le
-	// serveur refuse.
-	// Seuil effectif = min(seuil baké, charge max du personnage affiché), comme le serveur.
-	const seuil = Number(item.decoupe_poids_min);
-	if (!(seuil > 0)) return true;
-	const cmax = Number(_chargeMax);
-	return Number(item.poids || 0) >= (cmax > 0 ? Math.min(seuil, cmax) : seuil);
+	// Miroir de carcasse.item_est_decoupable : un `decoupe` exploitable, OU une carcasse qui
+	// n'est pas un morceau (terminal). Aucun test de poids : les pièces manquantes sont créées
+	// par le serveur au premier coup de lame.
+	if (!item) return false;
+	if (Array.isArray(item.decoupe) && item.decoupe.some(e => e && String(e.item || '').startsWith('item:'))) return true;
+	return item.sous_categorie === 'carcasse' && !(item.tags || []).includes('morceau');
 }
 function _estCoupable(item) {
 	return !!item && (item.tags || []).some(t => String(t).toLowerCase() === 'a_couper');
