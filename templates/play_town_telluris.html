@@ -8094,8 +8094,11 @@ function _estDecoupable(item) {
 	// `item.poids` est DÉJÀ le poids de l'instance (resolve_item_ref l'écrase) et le seuil
 	// est baké sur le doc : rien à publier en plus, et le client grise exactement ce que le
 	// serveur refuse.
+	// Seuil effectif = min(seuil baké, charge max du personnage affiché), comme le serveur.
 	const seuil = Number(item.decoupe_poids_min);
-	return !(seuil > 0) || Number(item.poids || 0) >= seuil;
+	if (!(seuil > 0)) return true;
+	const cmax = Number(_chargeMax);
+	return Number(item.poids || 0) >= (cmax > 0 ? Math.min(seuil, cmax) : seuil);
 }
 function _estCoupable(item) {
 	return !!item && (item.tags || []).some(t => String(t).toLowerCase() === 'a_couper');

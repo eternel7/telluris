@@ -2293,11 +2293,13 @@ def couper_item(
 	compagnons = recrutement.groupe_effectif(principal, get_doc)
 	# ⚠️ Le poids de l'INSTANCE, pas celui du doc : deux carcasses du même item pèsent
 	# rarement pareil, et c'est ce poids-là que le seuil de découpe doit départager.
-	if carcasse.item_est_decoupable(source_doc, item_ref_weight(target_ref)):
+	# Seuil = min(seuil baké, charge max BRUTE de l'acteur) : trop lourde pour lui ⇒ débitable.
+	cmax = charge_max_of(porteur)
+	if carcasse.item_est_decoupable(source_doc, item_ref_weight(target_ref), cmax):
 		if not carcasse.a_arme_tranchante(principal, get_doc, compagnons):
 			raise HTTPException(status_code=409,
 								detail="Il faut une arme tranchante (couteau, épée, hache…).")
-		pieces = carcasse.decouper_ref(target_ref, source_doc)
+		pieces = carcasse.decouper_ref(target_ref, source_doc, cmax)
 	else:
 		if not bois.a_outil_coupe(principal, get_doc, compagnons):
 			raise HTTPException(status_code=409, detail="Il faut un outil de coupe (hache, scie…).")

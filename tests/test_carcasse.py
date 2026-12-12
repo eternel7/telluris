@@ -184,3 +184,16 @@ def test_une_carcasse_entiere_passe_toujours_par_son_espece():
 		marche.get_doc = get_doc_reel
 	assert appels == ["espece:cerf"]
 	assert out == attendu
+
+
+def test_le_seuil_effectif_est_le_minimum_du_seuil_bake_et_de_la_charge_max():
+	# Une carcasse trop lourde pour le personnage se débite même sous le seuil baké.
+	assert not carcasse.item_est_decoupable(_cerf(), 80.0)
+	assert carcasse.item_est_decoupable(_cerf(), 80.0, charge_max=60)
+	assert not carcasse.item_est_decoupable(_cerf(), 50.0, charge_max=60)
+	# Une charge max au-dessus du seuil ne le relève pas.
+	assert carcasse.seuil_decoupe(_cerf(), charge_max=400) == carcasse.seuil_decoupe(_cerf())
+	# Charge absente ou nulle ⇒ seuil baké seul.
+	assert carcasse.seuil_decoupe(_cerf(), charge_max=0) == carcasse.seuil_decoupe(_cerf())
+	pieces = carcasse.decouper_ref({"item": "item:cerf", "poids": 80.0}, _cerf(), charge_max=60)
+	assert pieces and round(sum(p["poids"] for p in pieces), 2) == 80.0

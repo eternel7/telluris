@@ -65,21 +65,31 @@ def entrees_decoupe(item_doc) -> list:
 	return out
 
 
-def seuil_decoupe(item_doc) -> float:
+def seuil_decoupe(item_doc, charge_max=None) -> float:
 	"""Poids d'instance minimal pour débiter cet item — champ `decoupe_poids_min` du doc,
 	repli sur la world-var. La valeur est BAKÉE par le générateur sur chaque carcasse
 	découpable, si bien que le client la lit dans l'item qu'il affiche déjà et n'a aucune
-	variable de monde à connaître."""
+	variable de monde à connaître.
+
+	`charge_max` (kg, celle du personnage qui découpe) ABAISSE le seuil : seuil effectif =
+	min(seuil baké, charge_max). Une carcasse trop lourde pour LUI se débite même sous le
+	seuil baké ; absente ou ≤ 0 ⇒ seuil baké seul."""
 	try:
 		seuil = float((item_doc or {}).get("decoupe_poids_min"))
 	except (TypeError, ValueError):
 		seuil = float(character_stats.CARCASSE_DECOUPE_POIDS_MIN)
+	try:
+		cmax = float(charge_max) if charge_max is not None else 0.0
+	except (TypeError, ValueError):
+		cmax = 0.0
+	if cmax > 0:
+		seuil = min(seuil, cmax)
 	return max(0.0, seuil)
 
 
-def item_est_decoupable(item_doc, poids=None) -> bool:
+def item_est_decoupable(item_doc, poids=None, charge_max=None) -> bool:
 	"""Item débitable : il porte au moins une entrée `decoupe` exploitable, et l'instance
-	pèse au moins `seuil_decoupe`.
+	pèse au moins `seuil_decoupe(item_doc, charge_max)`.
 
 	⚠️ On ne teste PAS la sous-catégorie — c'est la donnée qui décide, pas une famille d'items.
 	⚠️ Mais on teste BIEN le poids, et c'est un garde-fou, pas une commodité : les quantités du
@@ -93,12 +103,12 @@ def item_est_decoupable(item_doc, poids=None) -> bool:
 	if poids is None:
 		return True
 	try:
-		return float(poids) >= seuil_decoupe(item_doc)
+		return float(poids) >= seuil_decoupe(item_doc, charge_max)
 	except (TypeError, ValueError):
 		return False
 
 
-def decouper_ref(source_ref, source_item_doc) -> list | None:
+def decouper_ref(source_ref, source_item_doc, charge_max=None) -> list | None:
 	"""Débite une réf de carcasse → liste de réfs `{item, poids[, profil]}` (une par pièce), ou None
 	si l'item n'est pas découpable.
 
@@ -106,7 +116,7 @@ def decouper_ref(source_ref, source_item_doc) -> list | None:
 	pièce emporte le reliquat, si bien que la somme retombe exactement sur le poids source
 	(cf. l'avertissement de conservation de la masse en tête de module)."""
 	total = round(float(item_ref_weight(source_ref) or 0), 2)
-	if not item_est_decoupable(source_item_doc, total) or total <= 0:
+	if not item_est_decoupable(source_item_doc, total, charge_max) or total <= 0:
 		return None
 	entrees = entrees_decoupe(source_item_doc)
 
