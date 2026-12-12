@@ -169,8 +169,20 @@ class _RequestDocCache:
 		self.lus = {}
 
 
+# Compteurs de PROCESS des allers-retours base, cache de requête ou non (les routes /admin n'en
+# ont pas) : un endpoint lent les relit avant/après (`stats_db`) pour tracer sa part de base.
+# Non verrouillés et partagés entre requêtes : un ordre de grandeur, pas une comptabilité.
+_STATS_DB = {"get": 0, "find": 0, "s": 0.0}
+
+
+def stats_db() -> dict:
+	"""Copie des compteurs de process `{get, find, s}` (cf. `_STATS_DB`)."""
+	return dict(_STATS_DB)
+
+
 def _compter_db(debut: float) -> None:
 	"""Ajoute au relevé de la requête le temps d'un aller-retour base commencé à `debut`."""
+	_STATS_DB["s"] += time.perf_counter() - debut
 	cache = _doc_cache.get()
 	if cache is not None:
 		cache.db_s += time.perf_counter() - debut
@@ -232,6 +244,7 @@ def _db_get(doc_id: str) -> dict | None:
 	cache = _doc_cache.get()
 	if cache is not None:
 		cache.lus[doc_id] = cache.lus.get(doc_id, 0) + 1
+	_STATS_DB["get"] += 1
 	debut = time.perf_counter()
 	try:
 		return db.get(doc_id)
@@ -487,6 +500,7 @@ def _find_contenu(cache: _RequestDocCache, cle: str, selector, fields, limit) ->
 
 def _db_find(selector: dict, fields: list[str] = None, limit: int = 10_000) -> list[dict] | None:
 	"""Recherche brute, sans cache — chemin historique de `find_docs`."""
+	_STATS_DB["find"] += 1
 	debut = time.perf_counter()
 	try:
 		if fields:

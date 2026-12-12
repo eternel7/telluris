@@ -2,6 +2,7 @@ import os
 import re
 import json
 import logging
+import time
 from contextlib import asynccontextmanager
 from typing import Annotated
 from fastapi import FastAPI, Request, Depends, HTTPException, Response, Body, Query
@@ -43,6 +44,7 @@ from utils.combat import (
 	bloc_charge_snapshot, annoter_passages, vue_client,
 )
 from db.config import find_docs, get_doc, save_doc, delete_doc, dump_all_docs, RequestDocCacheMiddleware
+from db import config as db_config
 from utils.auth import get_current_user, create_access_token, expiration_acces
 from utils import session as session_util
 from utils.characters import get_user_characters, get_selected_character, sync_equipment_bonus, resolve_item_ref, charge_max_of, credit_character, marquer_joue
@@ -2682,11 +2684,24 @@ def admin_simulateur_potentiels(
 	locaux = {d["_id"]: d for d in docs if d.get("_id")}
 	def _get_doc_local(doc_id):
 		return locaux.get(doc_id) or get_doc(doc_id)
+	# TRACES (504 du 12/12) : avancement et part de la base dans le journal du serveur — le
+	# calcul continue après que le proxy a coupé, le journal dit donc jusqu'où il est allé.
+	t0, db0 = time.perf_counter(), db_config.stats_db()
+	def _trace(etape):
+		db = db_config.stats_db()
+		logger.info("potentiels %s : %s — %.1f s (base %.1f s, get:%d find:%d)", t, etape,
+					time.perf_counter() - t0, db["s"] - db0["s"],
+					db["get"] - db0["get"], db["find"] - db0["find"])
+	_trace(f"{len(docs)} docs lus")
+	durees = []
 	potentiels = {}
-	for d in docs:
+	for i, d in enumerate(docs, 1):
 		did = d.get("_id")
 		if not did:
 			continue
+		if i % 50 == 0:
+			_trace(f"{i}/{len(docs)}")
+		t_doc = time.perf_counter()
 		try:
 			bel = simulateur_util.construire_belligerant({"type": t, "id": did}, _get_doc_local)
 			# UN seul appel : `survie` est le sous-score défensif de potentiel_combat.
@@ -2710,6 +2725,10 @@ def admin_simulateur_potentiels(
 				potentiels[did].update(potentiel_util.rang_espece(did, _get_doc_local))
 			except Exception:
 				pass
+		durees.append((time.perf_counter() - t_doc, did))
+	_trace(f"fini, {len(potentiels)} calculés")
+	logger.info("potentiels %s : plus lents %s", t, " ".join(
+		f"{did}={s:.2f}s" for s, did in sorted(durees, reverse=True)[:8]))
 	return {"type": t, "potentiels": potentiels,
 			"colonnes": POTENTIEL_COLONNES + (RANG_COLONNES if t == "espece" else [])}
 
