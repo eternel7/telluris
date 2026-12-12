@@ -29,7 +29,7 @@ def _cerf_doc():
 	"""Doc carcasse découpable, tel que le pose `dev/gen_carcasses_parties.py`."""
 	return {
 		"_id": "item:cerf", "type": "item", "sous_categorie": "carcasse",
-		"poids": [100, 250], "decoupe_poids_min": 20,
+		"poids": [100, 250],
 		"decoupe": [
 			{"item": "item:cerf_tete",  "quantite": 1, "fraction": 0.4},
 			{"item": "item:cerf_corps", "quantite": 1, "fraction": 0.6},
@@ -146,13 +146,13 @@ def test_une_garde_illisible_ne_fait_pas_perdre_le_butin():
 # ── Le chaînage vers la découpe, qui est TOUTE la raison d'être du versement ──────
 
 def test_la_carcasse_versee_est_debitable_sur_place():
-	"""Le poids d'instance conservé au versement est celui que `item_est_decoupable`
-	compare au seuil : sans lui, le 🪓 du sol ne verrait rien à couper."""
+	"""Le poids d'instance conservé au versement est celui que `decouper_ref` répartit entre
+	les pièces : sans lui, la découpe au sol ne rendrait rien."""
 	perso = {"_id": "character:a"}
 	verser_butin_au_sol(perso, _combat(_carcasse("m1", poids=180.0)))
 
 	ref = perso["objets_au_sol"][0]
-	assert carcasse.item_est_decoupable(_cerf_doc(), ref["poids"])
+	assert carcasse.item_est_decoupable(_cerf_doc())
 	pieces = carcasse.decouper_ref(ref, _cerf_doc())
 	# Conservation de la masse : ce qu'on repose au sol pèse ce qu'on y avait laissé.
 	assert round(sum(p["poids"] for p in pieces), 2) == 180.0

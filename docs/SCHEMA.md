@@ -28,7 +28,7 @@ sub-category/name keys, is used to look one up).
   image_route,lieu_nom,position}` (a written/copied map — Scriptorium output, 2%).
 - **Depeçage-only fields** (10%, on a carcass/"partie" item): `partie`, `portion_de -> item`
   (parent creature item), `depecage[][]` (loot tag matrix), `decoupe[].{item -> item,fraction,
-  quantite}` + `decoupe_poids_min` (woodcutting-style splitting).
+  quantite}` (woodcutting-style splitting; `decoupe_poids_min` legacy, ignored).
 - **FK**: `source_espece -> espece` (24%, which creature this carcass/part comes from),
   `sorts[] -> sort`, `portion_de`/`decoupe[].item -> item` (self-referential).
 

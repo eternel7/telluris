@@ -1,4 +1,4 @@
-"""dev/gen_carcasses_parties.py — portions anatomiques, puis MORCEAUX, jamais une anatomie de portion.
+"""dev/gen_carcasses_parties.py — portions anatomiques, jamais une anatomie de portion.
 
 Verrouille ce qu'une relance sur un dump contenant déjà les portions a produit : la « tête d'un
 corps » (`item:aigle_geant_corps_tete`). Un import PUT complet l'aurait écrite en silence.
@@ -10,7 +10,6 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from dev import gen_carcasses_parties as gen
-from models import character_stats
 from utils import carcasse
 
 # `depecage` sur l'espèce : l'override de `depecage_carcasse`, indépendant de DEPECAGE_TAGS.
@@ -33,9 +32,9 @@ def _par_id(docs):
 	return {d["_id"]: d for d in docs}
 
 
-def test_seules_les_carcasses_lourdes_non_generees_sont_sources():
+def test_toute_carcasse_non_generee_est_source_quel_que_soit_son_poids():
 	sortie, resume, _ign, _orph, _inch = gen.generer(DUMP)
-	assert [r[0] for r in resume] == ["item:mammouth"]           # le loup est sous le seuil
+	assert [r[0] for r in resume] == ["item:loup", "item:mammouth"]
 	assert not gen.est_source(dict(MAMMOUTH, portion_de="item:x"))
 
 
@@ -56,42 +55,18 @@ def test_relance_sur_un_dump_deja_genere_ne_debite_jamais_une_portion_en_anatomi
 					   for a in anatomie), d["_id"]
 
 
-def test_portion_trop_lourde_debitee_en_morceaux_sous_le_seuil():
-	seuil = float(character_stats.CARCASSE_DECOUPE_POIDS_MIN)
+def test_les_portions_sont_celles_de_utils_carcasse_sans_morceau_precalcule():
 	docs = _par_id(gen.generer(DUMP)[0])
-	portions = [d for d in docs.values() if d.get("portion_de") == "item:mammouth"]
-	assert portions
+	entrees, portions = carcasse.decoupe_anatomique(MAMMOUTH, MAMMOUTH_ESPECE)
+	assert docs["item:mammouth"]["decoupe"] == entrees
 	for p in portions:
-		pmax = gen.poids_bornes(p["poids"])[1]
-		if pmax <= seuil:
-			assert "decoupe" not in p
-			continue
-		[entree] = p["decoupe"]
-		assert entree["fraction"] == 1.0 and p["decoupe_poids_min"] == seuil
-		morceau = docs[entree["item"]]
-		assert entree["item"] == p["_id"] + gen.SUFFIXE_MORCEAU
-		assert morceau["portion_de"] == p["_id"]
-		assert "decoupe" not in morceau                            # terminal
-		assert morceau["depecage"] == p["depecage"]
-		assert gen.poids_bornes(morceau["poids"])[1] < seuil
-		# En jeu : la portion à poids max rend n pièces < seuil, masse conservée.
-		pieces = carcasse.decouper_ref({"item": p["_id"], "poids": pmax}, p)
-		assert len(pieces) == entree["quantite"]
-		assert all(x["poids"] < seuil for x in pieces)
-		assert round(sum(x["poids"] for x in pieces), 2) == round(pmax, 2)
+		assert docs[p["_id"]] == p and "decoupe" not in p
+	assert not any(i.endswith(gen.SUFFIXE_MORCEAU) for i in docs)
 
 
 def test_fractions_de_la_carcasse_somment_a_un():
 	docs = _par_id(gen.generer(DUMP)[0])
 	assert round(sum(e["fraction"] for e in docs["item:mammouth"]["decoupe"]), 4) == 1.0
-
-
-def test_nb_morceaux_strictement_sous_le_seuil():
-	seuil = float(character_stats.CARCASSE_DECOUPE_POIDS_MIN)
-	for pmax in (seuil + 0.01, seuil * 2, seuil * 2 - 0.004, seuil * 62.4):
-		n = gen.nb_morceaux(pmax)
-		assert round(pmax / n, 2) < seuil
-		assert n == 1 or round(pmax / (n - 1), 2) >= seuil        # le plus petit n possible
 
 
 def test_seul_le_diff_part_a_l_import_et_les_cles_manuelles_survivent():
@@ -112,12 +87,15 @@ def test_seul_le_diff_part_a_l_import_et_les_cles_manuelles_survivent():
 	assert tete["note_admin"] == "garder"
 
 
-def test_ancienne_sous_portion_signalee_comme_orpheline():
+def test_ancienne_sous_portion_signalee_comme_orpheline_mais_jamais_un_morceau():
 	sortie = gen.generer(DUMP)[0]
-	vieux = {"_id": "item:mammouth_corps_tete", "type": "item", "sous_categorie": "carcasse",
-			 "portion_de": "item:mammouth_corps", "poids": 50}
-	orphelins = gen.generer(DUMP + sortie + [vieux])[3]
-	assert orphelins == ["item:mammouth_corps_tete"]
+	vieux = {"_id": "item:mammouth_queue_bis", "type": "item", "sous_categorie": "carcasse",
+			 "portion_de": "item:mammouth", "poids": 50}
+	# Morceau né en jeu (ou d'une ancienne génération) : référencé par des recettes, il reste.
+	morceau = {"_id": "item:mammouth_tete_morceau", "type": "item", "sous_categorie": "carcasse",
+			   "portion_de": "item:mammouth", "tags": ["morceau"], "poids": 50}
+	orphelins = gen.generer(DUMP + sortie + [vieux, morceau])[3]
+	assert orphelins == ["item:mammouth_queue_bis"]
 
 
 def test_portions_sans_tags_de_comportement_en_combat():
