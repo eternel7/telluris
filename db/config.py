@@ -1,3 +1,4 @@
+import contextlib
 import contextvars
 import logging
 import json
@@ -189,6 +190,23 @@ def _compter_db(debut: float) -> None:
 
 
 _doc_cache = contextvars.ContextVar("telluris_doc_cache", default=None)
+
+
+@contextlib.contextmanager
+def cache_de_requete():
+	"""Pose le cache de requête là où le middleware ne le pose pas (`/admin`) : pour un calcul
+	EN LECTURE SEULE qui relit des milliers de docs de contenu — les potentiels de /admin/table
+	partaient en base à chaque `get_doc` (~21 ms × 5 000, 504 du 12/12). Sans effet si un cache
+	est déjà actif. ⚠️ Jamais autour d'une écriture de contenu en masse (cf. le middleware)."""
+	if _doc_cache.get() is not None:
+		yield _doc_cache.get()
+		return
+	cache = _RequestDocCache()
+	token = _doc_cache.set(cache)
+	try:
+		yield cache
+	finally:
+		_doc_cache.reset(token)
 
 
 class RequestDocCacheMiddleware:

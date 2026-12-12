@@ -2676,6 +2676,14 @@ def admin_simulateur_potentiels(
 	if t not in ("espece", "character"):
 		raise HTTPException(status_code=422,
 							detail="Potentiels calculables pour 'espece' ou 'character' seulement")
+	# Cache de requête posé À LA MAIN : le middleware le coupe sur /admin, et sans lui chaque
+	# `get_doc` / `find_docs` partait en base (~5 000 + ~800 pour 318 espèces → 504). Lecture seule.
+	with db_config.cache_de_requete():
+		return _potentiels_de_type(t)
+
+
+def _potentiels_de_type(t: str) -> dict:
+	"""Corps de `admin_simulateur_potentiels` (type déjà validé), sous cache de requête."""
 	docs = [d for d in (find_docs({"type": t}) or [])
 			if not str(d.get("_id", "")).startswith("user:")]
 	# Les docs sont déjà en main : construire_belligerant les relit par ce getter local
