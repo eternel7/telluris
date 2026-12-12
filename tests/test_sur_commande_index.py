@@ -132,6 +132,21 @@ def test_variante_dun_modele_etranger_non_rachetee(index_semes):
 	assert marche.lieu_buys(lieu, etrangere) is False
 
 
+def test_variante_rachetee_ou_son_modele_est_en_rayon_sans_y_etre_produit(index_semes):
+	"""L'échoppe du cuir d'Auxerre vend les Vêtements totémiques (stock hérité, recette portée
+	à l'Amérique du Nord) sans les produire : leur variante « encensé » doit s'y revendre."""
+	echoppe = {"_id": "lieu:echoppe", "categorie": CATEGORIE,
+			   "stock_vente": [{"item_id": "item:Bougie", "qty": 0}]}
+	variante = {"_id": "item:Bougie_abc12345", "categorie": "outil",
+				"fabrication": {"base_item": "item:Bougie"}}
+	assert marche.lieu_produit(echoppe, variante) is False
+	assert marche.lieu_buys(echoppe, variante) is True
+	# Rachat en bande : jamais la fourchette pleine.
+	assert marche.base_en_rayon(echoppe, variante) is True
+	# Le modèle lui-même n'en devient pas un besoin : seule la variante gagne ce débouché.
+	assert marche.lieu_buys(echoppe, {"_id": "item:Bougie", "categorie": "outil"}) is False
+
+
 def test_item_sans_bloc_fabrication_inchange(index_semes):
 	# Aucune migration : les 1 324 items en base n'ont pas ce champ.
 	lieu = {"_id": "lieu:forge", "categorie": CATEGORIE}
