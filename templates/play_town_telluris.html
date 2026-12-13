@@ -1382,6 +1382,25 @@
 		.indics-ligne { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 		.indics-ligne > .bruit-indic, .indics-ligne > .danger-indic { margin: 0; }
 		.indics-ligne > .danger-indic { margin-left: auto; box-sizing: border-box; height: calc(1.2em + 8px); line-height: 1.2; }
+		.indics-ligne > .bruit-indic { flex: none; }
+		.indics-ligne > .danger-indic { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		/* Carte du joueur de /play : effets actifs et ligne bruit/danger dans la COLONNE de
+		   l'identité, sous PV/PM, à côté du portrait (et non plus sous lui) — la place vide à
+		   droite du portrait les absorbe, la carte perd ~2 lignes et l'écran du téléphone tient
+		   sans défiler. `display: contents` : portrait et identité deviennent des cases de la grille. */
+		.character-card[data-card="sidebar"] {
+			display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px;
+			align-items: start;
+		}
+		.character-card[data-card="sidebar"] > .char-header { display: contents; }
+		.character-card[data-card="sidebar"] .char-portrait { grid-column: 1; grid-row: 1 / span 3; }
+		.character-card[data-card="sidebar"] .char-identity,
+		.character-card[data-card="sidebar"] > #sh-effets-actifs-panel,
+		.character-card[data-card="sidebar"] > .indics-ligne { grid-column: 2; }
+		.character-card[data-card="sidebar"] .char-class { margin-bottom: 2px; }
+		.character-card[data-card="sidebar"] .char-vitals { margin-top: 2px; }
+		.character-card[data-card="sidebar"] > #sh-effets-actifs-panel { margin-top: 4px; }
+		.character-card[data-card="sidebar"] > .indics-ligne { margin-top: 4px; }
 		.danger-carte {
 			position: absolute; z-index: 21; top: 6px; right: calc(clamp(34px, calc(var(--cell-w) * 0.9), 50px) + 12px);
 			display: inline-flex; align-items: center; gap: 4px;
