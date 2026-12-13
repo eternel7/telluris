@@ -79,7 +79,10 @@ ENTREES = [
 	A(9, "Fuite par les toits", "🏚️", "saut", "saut", "Plus personne ne le rattrape quand il prend les toits."),
 	A(9, "Bagout", "🗣️", "cri", "chant", "Il harangue ses compagnons comme une foule de marché.", stats=("Cha", "Ag"), rayon=2),
 	# ── Niveau 10 ──
-	P(10, "Main invisible", "🫥", "p_carac", "On dit qu'il a volé la couronne sur la tête du roi.", stats=("Ag",)),
+	# axe Chance : Maraudeur (même palier) tient l'Ag et l'esquive
+	L(10, "Main invisible", "🫥", None, "On dit qu'il a volé la couronne sur la tête du roi.",
+	  {"effets": {"buffs": {"Ch": 8, "Ag": 2}}},
+	  remplace="main_invisible", mode="passive"),
 	A(10, "Le grand coup", "💎", "frappe", "lame", "Le casse de sa vie, mais avec une lame."),
 	A(10, "Tempête de couteaux", "🌪️", "zone_carre", "lame", "Une volée de couteaux autour de lui.", rayon=2),
 	A(10, "Voleur d'ombres", "🌑", "siphon", "ombre", "Il vole jusqu'à l'énergie qui fait vivre les mages."),

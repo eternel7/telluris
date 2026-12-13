@@ -1,0 +1,119 @@
+[
+ {
+  "_id": "competence:legende_des_champs_de_bataille",
+  "type": "competence",
+  "nom": "Légende des champs de bataille",
+  "icon": "🏆",
+  "description": "On raconte ses batailles aux recrues ; lui ne les compte plus.",
+  "vocation": "guerrier",
+  "niveau": 10,
+  "mode": "passive",
+  "zone": {
+   "forme": "carre",
+   "origine": "lanceur",
+   "rayon": 1
+  },
+  "effets": {
+   "buffs": {
+    "Vol": 5,
+    "F": 2
+   }
+  }
+ },
+ {
+  "_id": "competence:mastodonte",
+  "type": "competence",
+  "nom": "Mastodonte",
+  "icon": "🗿",
+  "description": "Il manie d'une seule main ce que deux bras peinent à lever, et personne autour de lui n'a l'air de trouver cela normal.",
+  "vocation": "guerrier",
+  "niveau": 10,
+  "mode": "passive",
+  "effets": {
+   "buffs": {
+    "F": 5,
+    "R": 5
+   }
+  },
+  "arme": {
+   "mode": "cac"
+  }
+ },
+ {
+  "_id": "competence:aura_de_champion",
+  "type": "competence",
+  "nom": "Aura de champion",
+  "icon": "🏆",
+  "description": "On sait, en le voyant entrer, qui gagnera le duel.",
+  "vocation": "duelliste",
+  "niveau": 9,
+  "mode": "passive",
+  "zone": {
+   "forme": "cercle",
+   "origine": "lanceur",
+   "rayon": 2
+  },
+  "effets": {
+   "buffs": {
+    "Cha": 5,
+    "Vol": 3
+   }
+  }
+ },
+ {
+  "_id": "competence:perfection_du_geste",
+  "type": "competence",
+  "nom": "Perfection du geste",
+  "icon": "✨",
+  "description": "Pas un muscle ne se contracte en vain.",
+  "vocation": "duelliste",
+  "niveau": 9,
+  "mode": "passive",
+  "effets": {
+   "buffs": {
+    "Ag": 5
+   },
+   "esquive": 4
+  },
+  "arme": {
+   "mode": "cac"
+  }
+ },
+ {
+  "_id": "competence:avatar_de_la_rage",
+  "type": "competence",
+  "nom": "Avatar de la rage",
+  "icon": "👹",
+  "description": "Les clans le croient habité par l'esprit de la bataille, qui referme ses plaies.",
+  "vocation": "barbare",
+  "niveau": 10,
+  "mode": "passive",
+  "zone": {
+   "forme": "cercle",
+   "origine": "lanceur",
+   "rayon": 2
+  },
+  "effets": {
+   "buffs": {
+    "F": 3
+   },
+   "regen_pv": 1
+  }
+ },
+ {
+  "_id": "competence:main_invisible",
+  "type": "competence",
+  "nom": "Main invisible",
+  "icon": "🫥",
+  "description": "On dit qu'il a volé la couronne sur la tête du roi.",
+  "vocation": "voleur",
+  "niveau": 10,
+  "mode": "passive",
+  "effets": {
+   "buffs": {
+    "Ch": 8,
+    "Ag": 2
+   }
+  }
+ }
+]

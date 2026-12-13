@@ -99,7 +99,10 @@ ENTREES = [
 	A(9, "Assaut sanglant", "🩸", "sang", "rage", "Il ne compte plus ses blessures, seulement les coups qu'il rend."),
 	A(9, "Bannière haute", "🚩", "cri", "aura_bataille", "Il lève l'étendard : toute la troupe retrouve ses forces.", stats=("F", "R"), rayon=2),
 	# ── Niveau 10 ──
-	P(10, "Légende des champs de bataille", "🏆", "p_carac", "On raconte ses batailles aux recrues ; lui ne les compte plus.", stats=("F",)),
+	# aura de groupe : Mastodonte (même palier) garde F/R, sous exigence `cac`
+	L(10, "Légende des champs de bataille", "🏆", None, "On raconte ses batailles aux recrues ; lui ne les compte plus.",
+	  {"zone": {"forme": "carre", "origine": "lanceur", "rayon": 1}, "effets": {"buffs": {"Vol": 5, "F": 2}}},
+	  remplace="legende_des_champs_de_bataille", mode="passive"),
 	A(10, "Coup du seigneur de guerre", "👑", "frappe", "coup_lourd", "Le coup qui termine les batailles."),
 	A(10, "Tempête de lames", "🌪️", "zone_carre", "balayage", "Une tourmente de fer qui ne laisse rien debout autour de lui.", rayon=2),
 	A(10, "Inébranlable", "⛰️", "posture", "garde", "Une montagne n'a pas besoin de bouger pour arrêter la horde.", stats=("R", "Vol")),
