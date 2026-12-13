@@ -13,7 +13,8 @@
 #                                               → prompts (gratuit) ; `--import` : docs pas encore importés, qui priment sur le dump
 #   python dev/gen_images_monstres_manquants.py compter
 #   python dev/gen_images_monstres_manquants.py avancer      → soumet / suit / récupère (PAYANT), à rejouer jusqu'à « terminé »
-#   python dev/gen_images_monstres_manquants.py refaire a,b  → efface ces images et les remet au prochain lot
+#   python dev/gen_images_monstres_manquants.py refaire a,b [--garder]  → remet ces clés au prochain lot ; l'image
+#                                               actuelle est effacée, ou gardée en variante `…_transparent01.webp`
 
 import argparse
 import base64
@@ -69,11 +70,23 @@ def sujet_image(doc):
 	return "d'" + accord_espece.groupe(doc, "un")
 
 
+# Précisions d'ANATOMIE ajoutées au prompt d'une espèce, après une image ratée (relecture du 13/12/2026).
+PRECISIONS = {
+	"espece:oni": "Il a exactement deux bras, chacun terminé par une seule main griffue, et deux "
+				  "jambes : aucun bras, aucune main, aucun doigt en trop.",
+	"espece:kusarikku": "Il se tient debout sur DEUX jambes de taureau, comme un homme : ce n'est pas un centaure, il "
+						"n'a ni corps de taureau à quatre pattes ni pattes avant.",
+	"espece:kitsune": "Il n'a que deux ou trois queues, bien moins que les neuf queues d'un Kyūbi.",
+}
+
+
 def prompt_monstre(doc):
 	"""PURE. Gabarit § 3, fond transparent ; ni « damier » ni « fond blanc » (déconseillés par Google)."""
 	postures = " ".join(POSTURES[t] for t in POSTURES if t in (doc.get("tags") or []))
+	precision = PRECISIONS.get(doc.get("_id"), "")
 	return (f"Réalise l'image {sujet_image(doc)} (une seule créature, isolée), créature de fantasy médiévale : "
-			f"{(doc.get('description') or '').strip()} {postures + ' ' if postures else ''}"
+			f"{(doc.get('description') or '').strip()} {precision + ' ' if precision else ''}"
+			f"{postures + ' ' if postures else ''}"
 			f"La créature occupe environ 80 % de l'image, entière, sans membre coupé par le cadre, en vue de "
 			f"trois-quarts. Fond transparent : rien d'autre que la créature, ni décor, ni sol, ni ombre portée, ni halo, "
 			f"ni cadre. {STYLE}")
@@ -104,7 +117,9 @@ def preparer(dump, imports=()):
 	docs = {d["_id"]: d for d in magasins._docs(dump) if d.get("_id")}
 	for chemin in imports:  # docs à importer, pas encore dans le dump : ils priment
 		docs.update({d["_id"]: d for d in magasins._docs(chemin) if d.get("_id")})
-	especes = manquantes(list(docs.values()), set(os.listdir(MONSTRES)))
+	# Les espèces déjà illustrées PAR CE LOT restent dans la liste : `refaire` doit pouvoir les renvoyer.
+	faites = set(_manifeste()["images"].values())
+	especes = manquantes(list(docs.values()), set(os.listdir(MONSTRES)) - faites)
 	entrees = {d["_id"].split(":", 1)[1]: {"espece": eid, "fichier": os.path.basename(d["image"]),
 										   "prompt": prompt_monstre(d)}
 			   for eid, d in sorted(especes.items())}
@@ -195,7 +210,18 @@ def avancer():
 	print(f"Lot soumis ({len(rest)} requête(s), ≈ {nettoyage.cout_usd(len(rest)):.2f} $) :", man["batch"])
 
 
-def refaire(cles):
+def variante_libre(fichier, presents):
+	"""PURE. `x_transparent.webp` → premier `x_transparent01.webp`, `…02`… libre (`.png` pris compte aussi)."""
+	base = fichier.rsplit(".", 1)[0]
+	n = 1
+	while any(f"{base}{n:02d}{ext}" in presents for ext in (".webp", ".png")):
+		n += 1
+	return f"{base}{n:02d}.webp"
+
+
+def refaire(cles, garder=False):
+	"""Remet ces clés au prochain lot. `garder` : l'image actuelle devient une VARIANTE numérotée
+	(tirée au sort en combat, utils/images_monstres.py) au lieu d'être effacée."""
 	prompts, man = _prompts(), _manifeste()
 	inconnues = [c for c in cles if c not in prompts]
 	if inconnues:
@@ -204,7 +230,14 @@ def refaire(cles):
 		raise SystemExit("ERREUR : un lot est en cours ; le terminer d'abord (`avancer`).")
 	for c in cles:
 		if man["images"].pop(c, None):
-			os.remove(os.path.join(MONSTRES, prompts[c]["fichier"]))
+			actuel = os.path.join(MONSTRES, prompts[c]["fichier"])
+			if garder:
+				variante = variante_libre(prompts[c]["fichier"], set(os.listdir(MONSTRES)))
+				os.rename(actuel, os.path.join(MONSTRES, variante))
+				man.setdefault("variantes", {})[c] = variante
+				print(f"  {prompts[c]['fichier']} → {variante}")
+			else:
+				os.remove(actuel)
 	_manifeste(man)
 	print(f"{len(cles)} clé(s) à refaire : {', '.join(cles)}")
 
@@ -215,6 +248,7 @@ def main():
 	p.add_argument("action", choices=["preparer", "compter", "avancer", "refaire"])
 	p.add_argument("cles", nargs="?", default="")
 	p.add_argument("--dump", default=None)
+	p.add_argument("--garder", action="store_true", help="refaire : l'image actuelle devient une variante numérotée")
 	p.add_argument("--import", dest="imports", action="append", default=[])
 	a = p.parse_args()
 	if a.action == "preparer":
@@ -224,7 +258,7 @@ def main():
 	elif a.action == "avancer":
 		avancer()
 	else:
-		refaire([c.strip() for c in a.cles.split(",") if c.strip()])
+		refaire([c.strip() for c in a.cles.split(",") if c.strip()], a.garder)
 
 
 if __name__ == "__main__":

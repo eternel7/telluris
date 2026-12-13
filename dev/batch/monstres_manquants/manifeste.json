@@ -2,7 +2,49 @@
 	"modele": "gemini-nano-banana-3",
 	"taille": "1K",
 	"batch": null,
-	"lots": [],
-	"images": {},
-	"echecs": []
+	"lots": [
+		"batches/21pridfrpdj3djd1mxfks8a3lqysulvpsd4a",
+		"batches/7ja37xbn2xc3acnkiyq2a7c2od1kotezntbc"
+	],
+	"images": {
+		"alu": "alu_transparent.webp",
+		"anzu": "anzu_transparent.webp",
+		"asag": "asag_transparent.webp",
+		"bashmu": "bashmu_transparent.webp",
+		"etemmu": "etemmu_transparent.webp",
+		"gallu": "gallu_transparent.webp",
+		"homme_scorpion": "homme_scorpion_transparent.webp",
+		"humbaba": "humbaba_transparent.webp",
+		"kulullu": "kulullu_transparent.webp",
+		"kyubi": "kyubi_transparent.webp",
+		"labbu": "labbu_transparent.webp",
+		"lamashtu": "lamashtu_transparent.webp",
+		"lamassu": "lamassu_transparent.webp",
+		"lilitu": "lilitu_transparent.webp",
+		"lilu": "lilu_transparent.webp",
+		"mushmahhu": "mushmahhu_transparent.webp",
+		"nue": "nue_transparent.webp",
+		"pazuzu": "pazuzu_transparent.webp",
+		"rabisu": "rabisu_transparent.webp",
+		"sebitti": "sebitti_transparent.webp",
+		"tanuki": "tanuki_transparent.webp",
+		"taureau_celeste": "taureau_celeste_transparent.webp",
+		"ugallu": "ugallu_transparent.webp",
+		"umu_dabrutu": "umu_dabrutu_transparent.webp",
+		"uridimmu": "uridimmu_transparent.webp",
+		"urmahlullu": "urmahlullu_transparent.webp",
+		"ushumgallu": "ushumgallu_transparent.webp",
+		"utukku": "utukku_transparent.webp",
+		"kitsune": "kitsune_transparent.webp",
+		"kusarikku": "kusarikku_transparent.webp",
+		"lahmu": "lahmu_transparent.webp",
+		"oni": "oni_transparent.webp"
+	},
+	"echecs": [],
+	"variantes": {
+		"oni": "oni_transparent01.webp",
+		"kusarikku": "kusarikku_transparent01.webp",
+		"kitsune": "kitsune_transparent01.webp",
+		"lahmu": "lahmu_transparent01.webp"
+	}
 }
