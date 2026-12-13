@@ -180,4 +180,33 @@ test('butin : le nom d\'un contenant est échappé', () => {
 	assert.strictEqual(_lootEsc('<b>"Fonte" d\'Ané</b>'), '&lt;b&gt;&quot;Fonte&quot; d&#39;Ané&lt;/b&gt;');
 });
 
+// ── Fenêtre 👜 : tri par nom et fiche au clic, comme le coffre et le panneau 👥 ──────
+// Classes de bug : un ordre d'affichage qui change l'ADRESSE serveur (index d'origine perdu),
+// un nom non cliquable, une fiche qui lit la position affichée au lieu de l'`idx` réel.
+for (const nom of ['_sortedOrder', 'renderContenant', 'openItemDetail']) vm.runInThisContext(extraire(nom));
+test('fenêtre 👜 : colonnes triées par nom, index d\'origine et fiche conservés', () => {
+	const els = {};
+	globalThis.document = { getElementById: id => (els[id] = els[id] || { id, textContent: '', innerHTML: '', classList: { remove() {} } }) };
+	Object.assign(globalThis, {
+		_currentCharge: () => 1, _chargeMax: 50, porteurActifId: () => 'character:moi',
+		_GRP_SENS: {}, SLOT_LABELS: {}, _slots: {}, _renderItemDetail() {},
+	});
+	globalThis._inventaire = [{ _id: 'item:z', nom: 'Zinc', poids: 1 }, { _id: 'item:b', nom: 'Besace', poids: 1, contenant: {} },
+		{ _id: 'item:a', nom: 'Ambre', poids: 1 }];
+	globalThis._ctnEtat = { index: 1, item_id: 'item:b', contenant: { nom: 'Besace', accessible: true, capacite_kg: 10, charge_kg: 2,
+		contenu: [{ idx: 0, _id: 'item:p', nom: 'Pierre', poids: 1 }, { idx: 1, _id: 'item:c', nom: 'Corde', poids: 1 }] } };
+	renderContenant();
+	const sac = els['ctn-sac'].innerHTML, dedans = els['ctn-contenu'].innerHTML;
+	assert.ok(sac.indexOf('Ambre') < sac.indexOf('Zinc') && !/Besace/.test(sac), 'sac trié, contenant ouvert absent');
+	const ambre = sac.split('<div class="sh-inv-item">').find(l => /Ambre/.test(l));
+	assert.ok(/data-idx="2"/.test(ambre) && /openItemDetail\('ctn_sac',2\)/.test(ambre), 'Ambre garde son index 2');
+	assert.ok(dedans.indexOf('Corde') < dedans.indexOf('Pierre'), 'contenu trié');
+	assert.ok(/openItemDetail\('ctn_contenu',1\)/.test(dedans), 'Corde ouvre sa fiche par son idx réel');
+	openItemDetail('ctn_contenu', 1);
+	assert.strictEqual(_itemDetailState.item.nom, 'Corde');
+	openItemDetail('ctn_sac', 2);
+	assert.strictEqual(_itemDetailState.item.nom, 'Ambre');
+	assert.strictEqual(_itemDetailState.mode, 'mono', 'lecture seule : le transfert reste sur la flèche');
+});
+
 console.log(`OK — ${ok} tests contenants (client).`);
