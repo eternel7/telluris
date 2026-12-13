@@ -1367,6 +1367,26 @@
 		.bruit-carte.bruit-discret { border-color: #5d8a5d; }
 		.bruit-carte.bruit-audible { border-color: #b08d3c; }
 		.bruit-carte.bruit-bruyant { border-color: #e0603c; background: rgba(90, 25, 10, 0.75); }
+		/* Danger de la position (bloc `traces`, `utils/traces.py`) : jumelle de la pastille de
+		   bruit, dans la fiche ET sur la carte (coin haut droit, symétrique de la pastille de bruit).
+		   Couleur par rang ; le détail (espèce et grade lus par un pisteur) part en toast au clic. */
+		.danger-indic { display: inline-block; margin-top: 8px; margin-left: 4px; font: inherit; font-size: 0.8rem; padding: 3px 10px; background: var(--btn-bg); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 12px; cursor: pointer; }
+		.danger-indic[hidden] { display: none; }
+		.danger-carte {
+			position: absolute; z-index: 21; top: 6px; right: calc(clamp(34px, calc(var(--cell-w) * 0.9), 50px) + 12px);
+			display: inline-flex; align-items: center; gap: 4px;
+			padding: 3px 8px; font: inherit; font-style: normal; font-size: 0.8rem; line-height: 1.2;
+			background: rgba(0, 0, 0, 0.6); color: #eee; cursor: pointer;
+			border: 1.5px solid rgba(255, 255, 255, 0.3); border-radius: 12px;
+		}
+		.danger-carte[hidden] { display: none; }
+		.danger-carte-txt { display: none; }
+		@container (min-width: 380px) { .danger-carte-txt { display: inline; } }
+		.danger-faible { border-color: #5d8a5d !important; }
+		.danger-moyen { border-color: #b08d3c !important; }
+		.danger-fort { border-color: #b0503c !important; }
+		.danger-extreme { border-color: #e0303c !important; }
+		.danger-carte.danger-extreme { background: rgba(90, 10, 10, 0.75); }
 		.sh-effets-chips:not(:empty) { margin-top: 8px; }
 		.sh-effet-chip { font-size: 0.8rem; padding: 3px 8px; background: var(--btn-bg); border: 1px solid var(--border-color); border-radius: 12px; white-space: normal; overflow-wrap: break-word; max-width: 100%; box-sizing: border-box; }
 		/* Le compteur (« 🔄4 PM/round », « 2 rounds ») reste d'un bloc : seul le libellé se replie. */
@@ -2251,6 +2271,10 @@
 					     entre la flèche ↖ et la flèche ↑. Masqué hors zone de nature. -->
 					<button type="button" id="bruit-carte" class="bruit-carte" hidden
 						onclick="_detaillerBruit()"><span class="bruit-carte-ico" aria-hidden="true"></span><span class="bruit-carte-txt"></span></button>
+					<!-- Danger de la position (miroir de #danger-indic, même `_majDanger`) : en haut,
+					     entre la flèche ↑ et la flèche ↗. Masqué hors de toute zone à rencontres. -->
+					<button type="button" id="danger-carte" class="danger-carte" hidden
+						onclick="_detaillerDanger()"><span class="danger-carte-ico" aria-hidden="true"></span><span class="danger-carte-txt"></span></button>
 				</div>
 			</div>
 			{% else %}
@@ -2439,6 +2463,10 @@
 			     (ville, mer). Bloc `bruit` de /play puis de chaque pas (`_majBruit`). -->
 			<button type="button" id="bruit-indic" class="bruit-indic" hidden
 				onclick="_detaillerBruit()"></button>
+			<!-- Danger de la position (utils/traces.py) : rang de la pire rencontre possible ici ;
+			     espèce et grade si un pisteur (forestier…) est du groupe. Bloc `traces` (`_majDanger`). -->
+			<button type="button" id="danger-indic" class="danger-indic" hidden
+				onclick="_detaillerDanger()"></button>
 		{% endcall %}
 		</section>
 		<footer class="management-footer">
@@ -5281,10 +5309,48 @@
 	// s'efface et y revenir l'annonce de nouveau.
 	let _traceCle = null;
 	function _annoncerTraces(t) {
+		_majDanger(t);
 		if (!t) { _traceCle = null; return; }
 		if (t.cle === _traceCle) return;
 		_traceCle = t.cle;
 		showToast(t.texte);
+	}
+	// Indicateur PERMANENT du danger (fiche + carte), jumeau de celui du bruit : rang et libellé
+	// sans pisteur ; avec un pisteur (`t.espece`), l'espèce et son grade. Le clic redit `t.texte`.
+	let _danger = null;
+	function _classeDanger(rang) {
+		return { F: 'faible', E: 'faible', D: 'moyen', C: 'fort', B: 'fort' }[rang] || 'extreme';
+	}
+	function _resumeDanger(t) {
+		const base = `Rang ${t.rang}${t.libelle ? ' · ' + t.libelle : ''}`;
+		if (!t.espece) return base;
+		return `${base} · ${t.espece}${t.profil ? ' « ' + t.profil + ' »' : ''}`;
+	}
+	function _majDanger(t) {
+		_danger = t || null;
+		const icone = _danger && _danger.espece ? '🐾' : '⚠️';
+		const el = document.getElementById('danger-indic');
+		if (el) {
+			el.hidden = !_danger;
+			if (_danger) {
+				el.textContent = `${icone} ${_resumeDanger(_danger)}`;
+				el.className = 'danger-indic danger-' + _classeDanger(_danger.rang);
+				el.title = _danger.texte;
+			}
+		}
+		const c = document.getElementById('danger-carte');
+		if (!c) return;
+		c.hidden = !_danger;
+		if (!_danger) return;
+		c.querySelector('.danger-carte-ico').textContent = icone;
+		c.querySelector('.danger-carte-txt').textContent = _danger.espece
+			? `${_danger.rang} · ${_danger.espece}` : `Rang ${_danger.rang}`;
+		c.className = 'danger-carte danger-' + _classeDanger(_danger.rang);
+		c.title = _danger.texte;
+		c.setAttribute('aria-label', c.title);
+	}
+	function _detaillerDanger() {
+		if (_danger) showToast(_danger.texte);
 	}
 	// Sous les marqueurs de passage (posées AVANT : même calque, ordre du DOM).
 	function _poserIconesColonies() {
