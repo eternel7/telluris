@@ -1345,8 +1345,13 @@
 		.sh-effets-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 		/* Bruit du groupe : pastille cliquable (le détail part en toast — un `title` ne
 		   s'affiche pas au doigt). */
-		.bruit-indic { display: inline-block; margin-top: 8px; font: inherit; font-size: 0.8rem; padding: 3px 10px; background: var(--btn-bg); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 12px; cursor: pointer; }
-		.bruit-indic[hidden] { display: none; }
+		/* ⚠️ Place TOUJOURS réservée (masquée = invisible, jamais `display:none`) et hauteur FIXE
+		   (bloc : aucune ligne de texte dont l'émoji changerait la hauteur) : la pastille apparaît
+		   en entrant dans une zone de rencontres, au pas même qui fait naître une ressource — en
+		   grandissant, le panneau du bas rétrécissait la rangée de la carte, et la carte se
+		   re-zoomait d'un coup en plein glissement (§17). */
+		.bruit-indic { display: block; width: max-content; box-sizing: border-box; height: calc(1.2em + 8px); margin-top: 8px; font: inherit; font-size: 0.8rem; line-height: 1.2; padding: 3px 10px; background: var(--btn-bg); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 12px; cursor: pointer; }
+		.bruit-indic[hidden] { visibility: hidden; }
 		.bruit-indic.bruit-silencieux { border-color: #3f9a8a; }
 		.bruit-indic.bruit-discret { border-color: #5d8a5d; }
 		.bruit-indic.bruit-audible { border-color: #b08d3c; }
@@ -2436,7 +2441,7 @@
 			     à chaque déplacement via _renderEffetsActifs (rep.effets_actifs). -->
 			<div id="sh-effets-actifs-panel" class="sh-effets-chips"></div>
 			<!-- Bruit du groupe (utils/bruit.py) : 🌿 / 🤫 / 👣 / 📣, masqué hors zone de nature
-			     (ville, mer). Bloc `bruit` de /play puis de chaque pas (`_majBruit`). -->
+			     (ville, mer) — invisible mais sa place reste réservée (cf. CSS `.bruit-indic`). Bloc `bruit` de /play puis de chaque pas (`_majBruit`). -->
 			<button type="button" id="bruit-indic" class="bruit-indic" hidden
 				onclick="_detaillerBruit()"></button>
 		{% endcall %}
