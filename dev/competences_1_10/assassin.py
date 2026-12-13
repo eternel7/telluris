@@ -71,7 +71,7 @@ ENTREES = [
 	A(8, "Oubli de la douleur", "💉", "sang", "rage", "Une drogue qui fait oublier ses blessures le temps d'un coup."),
 	# ── Niveau 9 ──
 	L(9, "Cœur de glace", "🧊", None, "Un esprit froid tient le cœur en bride : plus il calcule, moins il tremble.",
-	  {"effets": {"buffs": {"Vol": "{Int/10}"}}},
+	  {"effets": {"buffs": {"Vol": "5+{Int/14}"}, "regen_pm": 2}},
 	  remplace="cur_de_glace", mode="passive"),
 	P(9, "Main de la mort", "☠️", "p_carac", "Chaque geste est économe, et chaque geste tue.", stats=("Ag",)),
 	A(9, "Exécution silencieuse", "🤫", "frappe", "saignee", "La victime meurt sans avoir crié."),

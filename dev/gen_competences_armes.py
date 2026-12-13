@@ -175,6 +175,7 @@ EXCEPTIONS = {
 	"voleur_d_ombres": (None, "vol"),
 	# ── Assassin (passive) ──
 	"surineur": (LAME, "« sa dague trouve l'ouverture »"),
+	"main_de_la_mort": (CAC, "« chaque geste tue » : la main qui tient l'arme"),
 }
 
 # FORESTIER (et Carreau béni du répurgateur) : ces tirs acceptent toute arme de TIR ou de JET (Auteur, 14/11), et
