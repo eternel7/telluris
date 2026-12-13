@@ -1674,6 +1674,7 @@
 		.sh-quest-hdr .sh-inv-actions .sh-drop-btn { margin-left: 0 !important; }
 		.sh-abandon-btn { border-color: #7a4a3a; color: #d98b6b; }
 		.sh-abandon-btn:hover { background: rgba(160,60,40,0.15); }
+		.sh-quest-origine { font-size: 0.85rem; color: var(--muted); font-style: italic; margin: 2px 0 4px; }
 		.sh-quest-desc { font-size: 0.9rem; color: var(--muted); }
 		.sh-quest-progress { font-size: 0.9rem; color: var(--gold2, var(--gold)); margin-top: 4px; }
 		.sh-quest-reward { display: flex; gap: 8px; margin-top: 6px; font-size: 0.9rem; }
@@ -3868,6 +3869,9 @@
 		.qmap-marker { position: absolute; z-index: 5; display: flex;
 			align-items: center; justify-content: center; pointer-events: none;
 			font-size: 1.4rem; }
+		/* Croquis d'un PNJ (« Je cherche quelqu'un… ») : zone entourée, jamais une case. */
+		.qmap-cercle { position: absolute; z-index: 5; pointer-events: none; border-radius: 50%;
+			border: 2px dashed var(--gold, #c9a227); background: rgba(201, 162, 39, 0.15); }
 		.qmap-close {
 			position: absolute; top: 8px; right: 10px;
 			width: 28px; height: 28px; line-height: 26px; text-align: center;
@@ -11214,6 +11218,11 @@ const QMAP_N = 9;
 function showQuestMap(el) {
 	let carte;
 	try { carte = JSON.parse(el.dataset.carte); } catch (e) { return; }
+	afficherCarteQuete(carte);
+}
+// `carte.rayon` (croquis d'un PNJ, utils/recherche_personne) : un CERCLE de `rayon` cases
+// au lieu du 🎯 — l'endroit est quelque part dedans, pas sur la case.
+function afficherCarteQuete(carte) {
 	if (!carte || !carte.image || !carte.dimensions) return;
 	const dims = carte.dimensions, pos = carte.position || {};
 	const px = pos.x || 0, py = pos.y || 0;
@@ -11242,10 +11251,17 @@ function showQuestMap(el) {
 		img.style.top  = ((off - py) * cH) + 'px';
 		view.appendChild(img);
 		const marker = document.createElement('div');
-		marker.className = 'qmap-marker';
-		marker.textContent = '🎯';
-		marker.style.left = (off * cW) + 'px';  marker.style.top = (off * cH) + 'px';
-		marker.style.width = cW + 'px'; marker.style.height = cH + 'px';
+		const r = Number(carte.rayon) || 0;
+		if (r > 0) {
+			marker.className = 'qmap-cercle';
+			marker.style.left = ((off - r) * cW) + 'px';  marker.style.top = ((off - r) * cH) + 'px';
+			marker.style.width = ((2 * r + 1) * cW) + 'px'; marker.style.height = ((2 * r + 1) * cH) + 'px';
+		} else {
+			marker.className = 'qmap-marker';
+			marker.textContent = '🎯';
+			marker.style.left = (off * cW) + 'px';  marker.style.top = (off * cH) + 'px';
+			marker.style.width = cW + 'px'; marker.style.height = cH + 'px';
+		}
 		view.appendChild(marker);
 	};
 	img.onerror = () => { view.textContent = 'Carte indisponible.'; };
@@ -11254,6 +11270,13 @@ function showQuestMap(el) {
 }
 function closeQuestMap() {
 	document.getElementById('quest-map-overlay').classList.add('hidden');
+}
+
+// « 📍 Donnée par Þórir — La Halte des Fumées, Reykjavik » (utils/recherche_personne.origine).
+function _origineQuete(o) {
+	if (!o || !o.lieu) return '';
+	const ou = escapeHtml(o.lieu) + (o.cite ? ', ' + escapeHtml(o.cite) : '');
+	return `<div class="sh-quest-origine">📍 ${o.nom ? 'Donnée par ' + escapeHtml(o.nom) + ' — ' + ou : 'Donnée à ' + ou}</div>`;
 }
 
 function renderFicheQuetes(data) {
@@ -11312,6 +11335,7 @@ function renderFicheQuetes(data) {
 						<button class="sh-drop-btn sh-abandon-btn" onclick="abandonnerQuete('${q.id}',this)" title="Abandonner la quête (perte de la progression)">✕ Abandonner</button>
 					</span>
 				</div>
+				${_origineQuete(q.origine)}
 				<div class="sh-quest-desc">${q.description || ''}</div>
 				${prog}
 				${reward ? `<div class="sh-quest-reward">${reward}</div>` : ''}
@@ -15230,7 +15254,11 @@ function renderPnjNoeud(noeud) {
 	// avec une saisie toute faite ; lue par index dans `_pnjChoix`, jamais dans l'onclick.
 	_pnjChoix = noeud.choix || [];
 	const recu = Date.now();
-	liste.innerHTML = _pnjChoix.map((c, i) => c.rejouer
+	liste.innerHTML = _pnjChoix.map((c, i) => c.recherche
+		// « Je cherche quelqu'un… » (utils/recherche_personne) : choix SYNTHÉTIQUE, hors de l'arbre,
+		// résolu par /api/pnj/recherche ; lu par index dans `_pnjChoix`, jamais dans l'onclick.
+		? `<li><button class="sub-loc-btn" onclick="choisirRecherche(${i})">${escapeHtml(c.label)}</button></li>`
+		: c.rejouer
 		? `<li><button class="sub-loc-btn" data-index="${i}"${c.rebours
 			? ` data-echeance="${recu + c.rebours.ferme_dans_s * 1000}"` : ''} onclick="choisirPnjRejouer(${i})">${escapeHtml(c.label)}</button></li>`
 		: c.saisie
@@ -15270,6 +15298,24 @@ function choisirPnjSaisie(choixId) {
 	const valeur = champ ? champ.value.trim() : '';
 	if (!valeur) { if (champ) champ.focus(); return; }
 	choisirPnj(choixId, { saisie: valeur });
+}
+
+async function choisirRecherche(index) {
+	const c = _pnjChoix[index];
+	if (!c || !c.recherche) return;
+	// « Autre chose… » : retour au nœud de départ du même interlocuteur.
+	if (c.recherche.retour) { openPnjDialogue({ dataset: { pnj: _pnjCourant } }); return; }
+	try {
+		const res = await fetch('api/pnj/recherche', {
+			method: 'POST', headers: {'Content-Type': 'application/json'},
+			body: JSON.stringify({ pnj_id: _pnjCourant, personne: c.recherche.personne || null })
+		});
+		const data = await res.json();
+		if (!res.ok) { showToast('Erreur : ' + data.detail); return; }
+		renderPnjNoeud(data.noeud);
+		// Réponse « sous forme de carte » : croquis APPROXIMATIF (cercle), rien n'est gardé.
+		if (data.croquis) afficherCarteQuete(data.croquis);
+	} catch (err) { console.error('Erreur recherche de personne', err); }
 }
 
 function choisirPnjRejouer(index) {

@@ -67,7 +67,7 @@ routers/
   animations.py          # /admin/animations/* : scan des feuilles de sprites, liaison au contenu
   banc_test.py           # 🧪 banc de quête (admin) : /api/banc/* — personnages de test (cloner, instantané, restaurer,
                          #   jouer) ; raccourcis aller / avancer / horloge / condition / victoire ; /admin/dialogues/apercu
-  pnj.py                 # /api/pnj/dialogue (+ /choix) : dialogues PNJ + services (dont `portail` de Notre-Dame, `enseignement` d'un maître, `vente` à prix fixe) ; /api/intro/raison
+  pnj.py                 # /api/pnj/dialogue (+ /choix, /recherche) : dialogues PNJ + services (dont `portail` de Notre-Dame, `enseignement` d'un maître, `vente` à prix fixe) ; /api/intro/raison
   traversee.py           # /api/traversee/avancer : une case de traversée maritime (rencontre, débarquement)
   renseignement.py       # /api/renseignement/* : offre, catalogue, chercher, lire (🔎 Se renseigner)
   contenants.py          # /api/contenant (+ /ranger, /sortir) : ouvrir un contenant du sac (porteur via _acteur, hors combat)
@@ -201,6 +201,8 @@ utils/
   slots_actions.py       # barre d'action de combat (pur) : entrées, invariante, migration à la lecture
   animations.py          # animations de combat (pur) : découpe d'une feuille, cascade de canaux, charge `vfx`
   quetes.py              # moteur de génération de quêtes (pur) + état joueur / progression / récompenses
+  recherche_personne.py  # origine d'une quête (« Donnée par … ») et « Je cherche quelqu'un… » (pur) : donneur posé à
+                         #   l'acceptation ou relu, réponse selon la distance (lieu / cité / pays), croquis approximatif
   espece_source.py       # SEUL passage matière → espèce (pur) : `source_espece`, puis le nom, 1ʳᵉ existante ; focus,
                          #   rang de quête, guide, 🔎, banc 🧪 — jamais recopié (verrouillé par test_espece_source)
   rang_quete.py          # rang d'une quête kill/collect/chasse DÉDUIT de la menace de sa cible (pur) ; F stocké =

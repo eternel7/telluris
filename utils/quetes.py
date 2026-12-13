@@ -840,6 +840,12 @@ def quete_detail(character: dict, q: dict, get_doc_fn=None) -> dict:
 	# (déjà calculé plus haut — le libellé de progression en tire son repère d'orientation).
 	if carte_chasse:
 		detail["carte"] = carte_chasse
+	# « Donnée par Þórir — La Halte des Fumées, Reykjavik » (utils/recherche_personne).
+	# Import paresseux : recherche_personne tire chasse, qui importe ce module.
+	from utils import recherche_personne
+	origine = recherche_personne.origine(q, lire)
+	if origine:
+		detail["origine"] = origine
 	return detail
 
 
