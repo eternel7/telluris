@@ -3789,7 +3789,7 @@
 		#item-detail-overlay.item-detail-hidden { display: none; }
 		/* ── 👜 Contenant ouvert (sac ↔ contenu) ── */
 		#contenant-overlay {
-			position: fixed; inset: 0; z-index: 9200;
+			position: fixed; inset: 0; z-index: 9150;   /* sous la fiche objet (9200), ouverte depuis ses lignes */
 			background: rgba(10, 8, 5, .72);
 			display: flex; align-items: center; justify-content: center; padding: 1rem;
 		}
@@ -7932,6 +7932,10 @@ function openItemDetail(source, idx) {
 	// 'pcf_sac' : idx = position dans le sac de gauche (vous ou un porteur) ; 'pcf_coffre' : idx = `idx` réel de l'objet du coffre.
 	else if (source === 'pcf_sac')    item = (_pcfSacGauche(_pcfEtat).inventaire || [])[idx];
 	else if (source === 'pcf_coffre') item = (_pcfDroite(_pcfEtat).inventaire || []).find(x => x.idx === idx);
+	// Fenêtre 👜 d'un contenant : même fiche en lecture seule. 'ctn_sac' : idx = position dans le sac ;
+	// 'ctn_contenu' : idx = `idx` réel de l'objet rangé.
+	else if (source === 'ctn_sac')     item = (_inventaire || [])[idx];
+	else if (source === 'ctn_contenu') item = ((_ctnEtat && _ctnEtat.contenant.contenu) || []).find(x => x.idx === idx);
 	if (!item || typeof item !== 'object') return;
 
 	if (source === 'equip') {
@@ -8047,15 +8051,21 @@ function renderContenant() {
 	document.getElementById('ctn-charge').textContent = _contenanceTexte(c);
 	const charge = _currentCharge();
 	document.getElementById('ctn-charge-sac').textContent = `${charge.toFixed(1)} / ${_chargeMax || 0} kg`;
-	const sac = (_inventaire || []).map((it, i) => {
+	// Tri par nom OBLIGATOIRE, comme le coffre et le panneau 👥 (ordre d'affichage seulement :
+	// les index d'origine restent l'adresse serveur) ; le nom ouvre la fiche de l'objet.
+	const inv = _inventaire || [];
+	const sac = _sortedOrder(inv, 'asc').map(i => {
 		if (i === st.index) return '';
+		const it = inv[i];
 		const g = _ctnPeutRanger(it, c);
-		return _pcfLigne(it, i, '→', '_ctnRanger', g.ok, g.titre, 'droite', null);
+		return _pcfLigne(it, i, '→', '_ctnRanger', g.ok, g.titre, 'droite', 'ctn_sac');
 	}).join('');
 	document.getElementById('ctn-sac').innerHTML = sac || '<p class="q-desc">Sac vide.</p>';
-	const dedans = (c.contenu || []).map(it => {
+	const contenu = c.contenu || [];
+	const dedans = _sortedOrder(contenu, 'asc').map(j => {
+		const it = contenu[j];
 		const g = _ctnPeutSortir(it, charge, _chargeMax);
-		return _pcfLigne(it, it.idx, '←', '_ctnSortir', g.ok, g.titre, 'gauche', null, null, null,
+		return _pcfLigne(it, it.idx, '←', '_ctnSortir', g.ok, g.titre, 'gauche', 'ctn_contenu', null, null,
 			transmettreBtn({ porteur_id: porteurActifId(), contenant_index: st.index, contenant_item_id: st.item_id }, it.idx, it, { compact: true }));
 	}).join('');
 	document.getElementById('ctn-contenu').innerHTML = dedans
