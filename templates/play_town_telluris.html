@@ -1376,6 +1376,20 @@
 		.sh-effet-chip { font-size: 0.8rem; padding: 3px 8px; background: var(--btn-bg); border: 1px solid var(--border-color); border-radius: 12px; white-space: normal; overflow-wrap: break-word; max-width: 100%; box-sizing: border-box; }
 		/* Le compteur (« 🔄4 PM/round », « 2 rounds ») reste d'un bloc : seul le libellé se replie. */
 		.sh-effet-chip .sh-effet-restants { color: var(--muted); margin-left: 4px; white-space: nowrap; }
+		/* Bandeau sous la carte du personnage de /play : ⚠️ hauteur FIXE d'une ligne, place réservée
+		   même vide (comme `.bruit-indic`) — un effet qui naît, expire ou dont le compte à rebours
+		   change de largeur pendant un pas faisait varier le panneau du bas, et la carte se
+		   re-zoomait en plein glissement (§17). Les puces ne se replient plus : le surplus DÉFILE
+		   horizontalement (molette comprise, `_effetsDefilementMolette`), sans barre qui
+		   prendrait de la hauteur ; libellé complet en `title`. */
+		#sh-effets-actifs-panel {
+			flex-wrap: nowrap; margin-top: 8px; height: calc(0.96rem + 8px);
+			overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+			/* Sa ligne non repliée ne dicte AUCUNE largeur (sinon la page entière s'élargit en portrait). */
+			contain: inline-size; min-width: 0;
+		}
+		#sh-effets-actifs-panel::-webkit-scrollbar { display: none; }
+		#sh-effets-actifs-panel .sh-effet-chip { flex: none; white-space: nowrap; line-height: 1.2; max-width: none; }
 		.sh-quest { padding: 10px; background: var(--btn-bg); border: 1px solid var(--border-color); margin-bottom: 8px; }
 		/* ── Accordéon d'ONGLET de la fiche (⚡ 🤝 📜 📖) : `.sh-acc-fit` ─────────────
 		   En-têtes à hauteur naturelle, UNE section ouverte qui prend la place de son
@@ -8173,6 +8187,25 @@ function _renderEffetsActifs(list) {
 		const el = document.getElementById(id);
 		if (el) el.innerHTML = html;
 	});
+	// Bandeau de /play : une seule ligne qui défile, une puce peut y être coupée — libellé complet
+	// au survol (`textContent` : aucun échappement à faire dans un attribut).
+	const bandeau = document.getElementById('sh-effets-actifs-panel');
+	if (bandeau) bandeau.querySelectorAll('.sh-effet-chip').forEach(c => { c.title = c.textContent; });
+}
+// Molette verticale → défilement HORIZONTAL du bandeau d'effets de /play (une ligne, sans barre).
+// Ne retient la page que si le bandeau peut encore défiler dans ce sens.
+function _effetsDefilementMolette(ev) {
+	const el = ev.currentTarget;
+	if (!ev.deltaY || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
+	const max = el.scrollWidth - el.clientWidth;
+	if (max <= 0) return;
+	if ((ev.deltaY < 0 && el.scrollLeft <= 0) || (ev.deltaY > 0 && el.scrollLeft >= max - 1)) return;
+	el.scrollLeft += ev.deltaY;
+	ev.preventDefault();
+}
+{
+	const bandeau = document.getElementById('sh-effets-actifs-panel');
+	if (bandeau) bandeau.addEventListener('wheel', _effetsDefilementMolette, {passive: false});
 }
 
 async function consommerItem(index, itemId, btn) {
