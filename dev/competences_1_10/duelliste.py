@@ -86,8 +86,13 @@ ENTREES = [
 	  {"cible": "soi", "portee": 1, "cout_pm": 15, "maintien": "5-{Ag/30}", "effets": {"esquive": "4+{Ag/8}"}},
 	  remplace="pas_du_vent"),
 	# ── Niveau 9 ──
-	P(9, "Perfection du geste", "✨", "p_carac", "Pas un muscle ne se contracte en vain.", stats=("Ag",)),
-	P(9, "Aura de champion", "🏆", "p_carac", "On sait, en le voyant entrer, qui gagnera le duel.", stats=("Cha",)),
+	# la lame (exigence `cac` posée par gen_competences_armes) vs l'aura de groupe
+	L(9, "Perfection du geste", "✨", None, "Pas un muscle ne se contracte en vain.",
+	  {"effets": {"buffs": {"Ag": 5}, "esquive": 4}},
+	  remplace="perfection_du_geste", mode="passive"),
+	L(9, "Aura de champion", "🏆", None, "On sait, en le voyant entrer, qui gagnera le duel.",
+	  {"zone": {"forme": "cercle", "origine": "lanceur", "rayon": 2}, "effets": {"buffs": {"Cha": 5, "Vol": 3}}},
+	  remplace="aura_de_champion", mode="passive"),
 	A(9, "Coup du roi", "👑", "frappe", "lame", "Le coup réservé aux adversaires dignes de lui."),
 	A(9, "Main paralysée", "🫳", "entrave", "saignee", "Une entaille aux tendons : la main ne serre plus.", malus=("F", "Ag")),
 	A(9, "Vent de lames", "🌪️", "zone_cone", "impact_eclat_dore/cone_tueur_demon", "Une série de coups si rapide qu'elle semble faire du vent."),

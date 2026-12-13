@@ -93,6 +93,7 @@ EXCEPTIONS = {
 	# ── Duelliste ──
 	"coup_de_pied_de_salle": (None, "coup de botte"),
 	"en_garde": (CAC, "posture de la lame"),
+	"perfection_du_geste": (CAC, "le geste parfait est celui de la lame"),
 	"garde_de_soie": (CAC, "posture de la lame"),
 	"parade_de_maitre": (CAC, "parade"),
 	"garde_absolue": (CAC, "« il détourne toutes les lames »"),
@@ -105,6 +106,7 @@ EXCEPTIONS = {
 	"couteau_du_depeceur": (LAME, "couteau"),
 	"cri_du_faucon": (None, "sifflement"),
 	# ── Guerrier ──
+	"mastodonte": (CAC, "« il manie d'une seule main ce que deux bras peinent à lever »"),
 	"bousculade": (None, "coup d'épaule"),
 	"coup_de_belier": (None, "coup d'épaule"),
 	"defi": (BOUCLIER, "« il frappe son bouclier »"),
@@ -175,6 +177,7 @@ EXCEPTIONS = {
 	"voleur_d_ombres": (None, "vol"),
 	# ── Assassin (passive) ──
 	"surineur": (LAME, "« sa dague trouve l'ouverture »"),
+	"main_de_la_mort": (CAC, "« chaque geste tue » : la main qui tient l'arme"),
 }
 
 # FORESTIER (et Carreau béni du répurgateur) : ces tirs acceptent toute arme de TIR ou de JET (Auteur, 14/11), et
