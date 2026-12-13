@@ -94,6 +94,20 @@
 		color: var(--parch3);
 		margin-bottom: 12px;
 	}
+	/* Crédits audio : le fichier sounds/license.txt tel quel, sur toute la largeur. */
+	.credits-audio { grid-column: 1 / -1; }
+	.credits-audio pre {
+		font-family: ui-monospace, Consolas, monospace;
+		font-size: 13px;
+		line-height: 1.55;
+		color: var(--parch3);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		max-height: 70vh;
+		overflow: auto;
+		margin: 0;
+	}
+	.credits-audio a { color: var(--gold2); text-decoration: underline; }
 	.feature-text:last-child {
 		margin-bottom: 0;
 	}
@@ -263,6 +277,16 @@
 					Le site peut contenir des liens vers des ressources ou services tiers. Telluris ne contrôle pas ces ressources externes et ne saurait être tenu responsable de leur contenu ou de leurs pratiques.
 				</p>
 			</article>
+
+			{% if credits_audio %}
+			<article class="feature-card credits-audio" id="credits-audio">
+				<h2 class="feature-title">Musiques et bruitages</h2>
+				<p class="feature-text">
+					Les musiques et bruitages de Telluris proviennent d'<a href="https://opengameart.org" target="_blank" rel="noopener noreferrer">OpenGameArt.org</a>. Ils restent la propriété de leurs auteurs et sont utilisés selon les licences indiquées ci-dessous (<a href="/sounds/license.txt">fichier texte</a>).
+				</p>
+				<pre>{{ credits_audio }}</pre>
+			</article>
+			{% endif %}
 		</div>
 	</section>
 

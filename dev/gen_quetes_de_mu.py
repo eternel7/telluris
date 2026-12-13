@@ -197,7 +197,7 @@ IMAGE_COMBAT_PORTE = "antre_d_echidna.webp"
 # Musiques de lieu (`musique` du doc, utils/musique.py) — Auteur, 29/11.
 MUSIQUE_ANTRE = "Iwan Gabovitch - Dark Ambience Loop.ogg"
 MUSIQUE_CHAMBRE = "Mystical Theme.mp3"
-MUSIQUE_COMBAT_PORTE = "Juhani Junkala - Epic Boss Battle [Seamlessly Looping].wav"
+MUSIQUE_COMBAT_PORTE = "Juhani Junkala - Epic Boss Battle [Seamlessly Looping].mp3"
 # Cartes de combat de l'Auteur (26/11), 1376 × 768 px, grilles de 30 × 17 cases (45,9 px) RELEVÉES À L'ŒIL sur
 # l'image (`grille_*` ; la lecture automatique de dev/gen_grille_image.py ne les suit pas) — à retoucher dans
 # l'éditeur. 0 = vide ou eau profonde, 1 = sol, 5 = eau (praticable). Versions animées gardées sans usage :

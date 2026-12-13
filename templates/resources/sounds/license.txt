@@ -1,14 +1,442 @@
+CRÉDITS AUDIO - Telluris
 
-###############################################################################
+Source d'obtention : OpenGameArt.org (https://opengameart.org)
+Toutes les musiques et tous les bruitages listés ci-dessous ont été
+obtenus sur OpenGameArt.org, à la page « Source » de chaque entrée.
+Aucun contenu n'a été modifié. Les musiques fournies en WAV ont seulement
+été converties en MP3 (changement de format, même durée).
 
-	RPG sounds by Kenney Vleugels (www.kenney.nl)
+Licences :
+  CC-BY 3.0    https://creativecommons.org/licenses/by/3.0/
+  CC-BY 4.0    https://creativecommons.org/licenses/by/4.0/
+  CC-BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+  CC-BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  OGA-BY 3.0   https://opengameart.org/content/oga-by-30-faq
+  CC0          https://creativecommons.org/publicdomain/zero/1.0/
 
-			------------------------------
+#####################################################################
+MUSIQUES
+#####################################################################
 
-			        License (CC0)
-	       http://creativecommons.org/publicdomain/zero/1.0/
+=====================================================================
+ATTRIBUTION OBLIGATOIRE (CC-BY / CC-BY-SA / OGA-BY)
+=====================================================================
 
-	You may use these graphics in personal and commercial projects.
-	Credit (Kenney or www.kenney.nl) would be nice but is not mandatory.
+Woodland Fantasy
+  Auteur  : Matthew Pablo (http://www.matthewpablo.com)
+  Licence : CC-BY 3.0
+  Fichier : Woodland Fantasy.mp3
+  Source  : https://opengameart.org/content/woodland-fantasy
 
-###############################################################################
+The Fall of Arcana (Epic Game Theme Music)
+  Auteur  : Matthew Pablo (http://www.matthewpablo.com)
+  Licence : CC-BY 3.0
+  Fichier : The Fall of Arcana.mp3
+  Source  : https://opengameart.org/content/the-fall-of-arcana-epic-game-theme-music
+
+The Dark Amulet (Dark Mage Theme)
+  Auteur  : Matthew Pablo (http://www.matthewpablo.com)
+  Licence : CC-BY 3.0
+  Fichier : The Dark Amulet.mp3
+  Source  : https://opengameart.org/content/the-dark-amulet-dark-mage-theme
+
+Heroic Demise [Updated Version]
+  Auteur  : Matthew Pablo (http://www.matthewpablo.com)
+  Licence : CC-BY 3.0
+  Fichier : Heroic Demise (New).mp3
+  Source  : https://opengameart.org/content/heroic-demise-updated-version
+
+Soliloquy
+  Auteur  : Matthew Pablo (http://www.matthewpablo.com)
+  Licence : CC-BY 3.0
+  Fichier : Soliloquy.mp3
+  Source  : https://opengameart.org/content/soliloquy
+
+Dream Raid (Cinematic Action Soundtrack)
+  Auteur  : Matthew Pablo (http://www.matthewpablo.com)
+  Licence : CC-BY 3.0
+  Fichiers: Dream Raid Full Version (Mock Up).mp3, Dream Raid Part I.mp3,
+            Dream Raid Part II.mp3, Dream Raid Part III.mp3
+  Source  : https://opengameart.org/content/dream-raid-cinematic-action-soundtrack
+
+RPG Battle Theme - "The Last Encounter"
+  Auteur  : Matthew Pablo (http://www.matthewpablo.com)
+  Licence : CC-BY-SA 3.0
+            (toute version modifiée doit être partagée sous la même licence)
+  Fichiers: The Last Encounter (*).mp3, The Last Encounter * Loop.mp3,
+            TLE *.mp3 (collection « The Last Encounter Collection.zip »)
+  Source  : https://opengameart.org/content/rpg-battle-theme-the-last-encounter-0
+
+No More Magic
+  Auteur  : HorrorPen
+  Licence : CC-BY 3.0
+  Fichier : No More Magic.ogg
+  Source  : https://opengameart.org/content/no-more-magic
+
+Winds Of Stories
+  Auteur  : HorrorPen
+  Licence : CC-BY 3.0
+  Fichier : Winds Of Stories.ogg
+  Source  : https://opengameart.org/content/winds-of-stories
+
+Rise of Spirit
+  Auteur  : Alexandr Zhelanov
+  Licence : CC-BY 3.0
+  Fichier : Rise of spirit.ogg
+  Source  : https://opengameart.org/content/rise-of-spirit
+
+Mystical Theme
+  Auteur  : Alexandr Zhelanov
+  Licence : CC-BY 3.0
+  Fichier : Mystical Theme.mp3
+  Source  : https://opengameart.org/content/mystical-theme
+
+Path to Lake Land
+  Auteur  : Alexandr Zhelanov
+  Licence : CC-BY 3.0
+  Fichier : Path to Lake Land.ogg
+  Source  : https://opengameart.org/content/path-to-lake-land
+
+Demonium
+  Auteur  : Alexandr Zhelanov
+  Licence : CC-BY 4.0
+  Fichier : demonium.mp3
+  Source  : https://opengameart.org/content/demonium
+
+Demon Lord
+  Auteur  : Scrabbit
+  Licence : CC-BY 4.0
+  Fichier : demon lord.mp3
+  Source  : https://opengameart.org/content/demon-lord
+
+Battle in the Winter
+  Auteur  : Johan Brodd (jobromedia)
+  Licence : CC-BY 3.0 / OGA-BY 3.0 / GPL 3.0 (au choix)
+  Fichier : Battle in the winter.mp3
+  Source  : https://opengameart.org/content/battle-in-the-winter
+
+Soft Mysterious Harp Loop
+  Auteur  : VWolfdog
+  Licence : CC-BY 3.0
+  Fichier : Harp.ogg
+  Source  : https://opengameart.org/content/soft-mysterious-harp-loop
+
+Chapel of Hate
+  Auteur  : FoxSynergy
+  Licence : CC-BY 3.0
+  Fichier : Chapel of Hate v0_8.mp3
+  Source  : https://opengameart.org/content/chapel-of-hate
+
+Blood Moon (Soundtrack)
+  Auteur  : Fato_Shadow_Music
+  Licence : CC-BY 3.0 (également CC-BY-SA 3.0 / GPL 3.0 / GPL 2.0, au choix)
+  Fichier : fato_shadow_-_blood_moon.ogg
+  Source  : https://opengameart.org/content/blood-moon-soundtrack
+
+Welcome to the Hell (Soundtrack)
+  Auteur  : Fato_Shadow_Music
+  Licence : CC-BY 3.0 (également CC-BY-SA 3.0 / GPL 3.0 / GPL 2.0, au choix)
+  Fichier : fato_shadow_-_welcome_to_the_hell.ogg
+  Source  : https://opengameart.org/content/welcome-to-the-hell-soundtrack
+
+Forging Flames
+  Auteur  : Patrick Maney
+  Licence : CC-BY 3.0
+  Fichier : forging_flames.mp3
+  Source  : https://opengameart.org/content/forging-flames-cinematic-dark
+
+Dark Ambience Loop
+  Auteur  : Iwan Gabovitch (qubodup.net)
+  Licence : CC-BY 3.0 (également GPL 3.0 / GPL 2.0, au choix)
+  Fichier : Iwan Gabovitch - Dark Ambience Loop.ogg
+  Crédit  : "Dark Ambience Loop by Iwan Gabovitch qubodup.net"
+  Source  : https://opengameart.org/content/dark-ambience-loop
+
+Black Drought
+  Auteur  : Zander Noriega
+  Licence : CC-BY 3.0
+  Fichier : Zander Noriega - Black Drought.mp3
+  Source  : https://opengameart.org/content/black-drought
+
+The Adventure Begins (version "little town - orchestral")
+  Auteur  : bart
+  Licence : CC-BY 3.0 (également CC-BY-SA 3.0 / GPL / LGPL, au choix)
+  Fichier : little town - orchestral.ogg
+  Source  : https://opengameart.org/content/adventure-begins
+
+Old City Theme
+  Auteur  : remaxim
+  Licence : CC-BY-SA 3.0
+            (toute version modifiée doit être partagée sous la même licence)
+  Fichier : old city theme.ogg
+  Source  : https://opengameart.org/content/old-city-theme
+
+Cave Theme
+  Auteur  : HaelDB
+  Licence : OGA-BY 3.0 / CC0 (au choix)
+  Fichier : cave themeb4.ogg
+  Source  : https://opengameart.org/content/cave-theme
+
+Creepy Forest (F)
+  Auteur  : HaelDB
+  Licence : OGA-BY 3.0 / CC0 (au choix)
+  Fichier : forest.ogg
+  Source  : https://opengameart.org/content/creepy-forest-f
+
+=====================================================================
+DOMAINE PUBLIC (CC0) - crédit facultatif, mentionné par courtoisie
+=====================================================================
+
+Battle Theme A
+  Auteur  : cynicmusic (cynicmusic.com, pixelsphere.org)
+  Fichier : battleThemeA.mp3
+  Source  : https://opengameart.org/content/battle-theme-a
+
+Town Theme RPG
+  Auteur  : cynicmusic (cynicmusic.com, pixelsphere.org)
+  Fichier : TownTheme.mp3
+  Source  : https://opengameart.org/content/town-theme-rpg
+
+Crystal Cave (song18)
+  Auteur  : cynicmusic (cynicmusic.com, pixelsphere.org)
+  Fichier : song18.mp3
+  Source  : https://opengameart.org/content/crystal-cave-song18
+
+The Field Of Dreams
+  Auteur  : pauliuw
+  Fichier : the_field_of_dreams.mp3
+  Source  : https://opengameart.org/content/the-field-of-dreams
+
+Forgotten Tombs (ambience)
+  Auteur  : kindland
+  Fichier : Forgoten_tombs.mp3
+  Source  : https://opengameart.org/content/forgoten-tomb-ambience
+
+The Old Tower Inn
+  Auteur  : RandomMind
+  Fichier : The_Old_Tower_Inn.mp3
+  Source  : https://opengameart.org/content/medieval-the-old-tower-inn
+
+Free Music Pack (Doomed, Flags, Great mission, Spacetime, Twists,
+                 Waking the devil, Warped)
+  Auteur  : Alexander Ehlers (publié par tricksntraps)
+  Fichiers: Alexander Ehlers - *.mp3
+  Source  : https://opengameart.org/content/free-music-pack
+
+Boss Battle Music (Epic Boss Battle)
+  Auteur  : Juhani Junkala (SubspaceAudio)
+  Fichier : Juhani Junkala - Epic Boss Battle [Seamlessly Looping].mp3
+  Source  : https://opengameart.org/content/boss-battle-music
+
+The 9th Circle
+  Auteur  : Joth
+  Fichier : The 9th Circle V2.mp3
+  Source  : https://opengameart.org/content/the-9th-circle
+
+Loading Screen Loop
+  Auteur  : HaelDB
+  Fichier : TremLoadingloopl.mp3
+  Source  : https://opengameart.org/content/loading-screen-loop
+
+Loopable Dungeon Ambience
+  Auteur  : JaggedStone
+  Fichier : dungeon_ambient_1.ogg
+  Source  : https://opengameart.org/content/loopable-dungeon-ambience
+
+Swamp Environment Audio
+  Auteur  : LokiF
+  Fichier : swamp.ogg
+  Source  : https://opengameart.org/content/swamp-environment-audio
+
+#####################################################################
+MUSIQUES DE TAVERNE (dossier taverne/, un sous-dossier par région)
+#####################################################################
+
+=====================================================================
+ATTRIBUTION OBLIGATOIRE (CC-BY / CC-BY-SA)
+=====================================================================
+
+RPG For Wenches, Ale, and Loot!!
+  Auteur  : Hitctrl
+  Licence : CC-BY 3.0
+  Fichier : taverne/RPG For Wenches, Ale, and LOOT!!mp3.mp3
+  Source  : https://opengameart.org/content/rpg-for-wenches-ale-and-loot
+
+RPG Never Go Full Bard
+  Auteur  : HitCtrl
+  Licence : CC-BY 3.0
+  Fichier : taverne/RPG Never Go Full Bard.mp3
+  Source  : https://opengameart.org/content/rpg-never-go-full-bard
+
+"Spinning Tavern" (RPG Orchestral Essentials)
+  Composed by Jonathan Shaw (www.jshaw.co.uk) - publié par InspectorJ
+  Licence : CC-BY 3.0
+  Fichier : taverne/Spinning Tavern - MP3.mp3
+  Source  : https://opengameart.org/content/spinning-tavern-rpg-orchestral-essentials-funny-music
+
+Lillibullero - simple fantasy song
+  Auteur  : Tomasz Kucza / magory.games (Magnesus)
+  Licence : CC-BY 3.0
+  Fichier : taverne/tkucza-lullibulero.mp3
+  Source  : https://opengameart.org/content/lillibullero-simple-fantasy-song
+
+Shop Song
+  Auteur  : ben7654
+  Licence : CC-BY-SA 4.0
+            (toute version modifiée doit être partagée sous la même licence)
+  Fichier : taverne/shop.mp3
+  Source  : https://opengameart.org/content/shop-song
+
+Asian String Suite (Asie)
+  Auteur  : BossLevelVGM
+  Licence : CC-BY 3.0
+  Fichier : taverne/asie/asian strings.mp3
+  Source  : https://opengameart.org/content/asian-string-suite
+
+Liyan (Asie)
+  Auteur  : elerya (Audibert jd - www.eleryantales.com)
+  Licence : CC-BY 3.0
+  Fichier : taverne/asie/liyan.mp3
+  Source  : https://opengameart.org/content/liyan
+
+Aztec/Maya style music (Amériques)
+  Auteur  : Alexandr Zhelanov (https://www.youtube.com/c/AlexandrZhelanovsMusic)
+  Licence : CC-BY 4.0
+  Fichiers: taverne/ameriques/1_great_pyramids.mp3, 2_face_to_face.mp3,
+            3_life_in_forest.mp3, dark_rituals.mp3
+  Source  : https://opengameart.org/content/aztecmaya-style-music
+            (mêmes pistes que « Forgotten Music Of Aztecs », CC-BY 3.0 :
+            https://opengameart.org/content/forgotten-music-of-aztecs)
+
+Inca Pan Flute Hip Hop (Amériques)
+  Auteur  : Tom Peter
+  Licence : CC-BY-SA 3.0
+            (toute version modifiée doit être partagée sous la même licence)
+  Fichier : taverne/ameriques/Tom Peter - Inca Pan Flute hip hop_0.mp3
+  Source  : https://opengameart.org/content/inca-pan-flute-hip-hop
+
+=====================================================================
+DOMAINE PUBLIC (CC0) - crédit facultatif, mentionné par courtoisie
+=====================================================================
+
+Medieval: The Bard's Tale
+  Auteur  : RandomMind
+  Fichier : taverne/The_Bards_Tale.mp3
+  Source  : https://opengameart.org/content/medieval-the-bards-tale
+
+Medieval: Minstrel Dance
+  Auteur  : RandomMind
+  Fichier : taverne/Minstrel_Dance_0.mp3
+  Source  : https://opengameart.org/content/medieval-minstrel-dance
+
+Medieval: King's Feast
+  Auteur  : RandomMind
+  Fichier : taverne/Kings_Feast_0.mp3
+  Source  : https://opengameart.org/content/medieval-kings-feast
+
+Medieval: Market Day
+  Auteur  : RandomMind
+  Fichier : taverne/Market_Day.mp3
+  Source  : https://opengameart.org/content/medieval-market-day
+
+Medieval: Rejoicing
+  Auteur  : RandomMind
+  Fichier : taverne/Rejoicing_0.mp3
+  Source  : https://opengameart.org/content/medieval-rejoicing
+
+Tavern
+  Auteur  : yd
+  Fichier : taverne/Tavern_0.ogg
+  Source  : https://opengameart.org/content/tavern-0
+
+Hot Springs Town (Asie)
+  Auteur  : Kistol
+  Fichier : taverne/asie/hot_spring_town.mp3
+  Source  : https://opengameart.org/content/hot-springs-town
+
+Oriental (Asie)
+  Auteur  : Shadowfire452
+  Fichier : taverne/asie/Oriental.mp3
+  Source  : https://opengameart.org/content/oriental
+
+Hyyoshi Arabian Style Background Music RPG (Afrique du Nord et Orient)
+  Auteur  : Tozan
+  Fichier : taverne/afrique_du_nord/Hyoshi2.ogg
+  Source  : https://opengameart.org/content/hyyoshi-arabian-syle-backgound-music-rpg
+
+Tribal Hangout (Afrique)
+  Auteur  : Pro Sensory - Alex McCulloch (nom demandé par l'auteur)
+  Fichier : taverne/afrique/tribal_hangout_mastered_2_0.mp3
+  Source  : https://opengameart.org/content/tribal-hangout
+
+#####################################################################
+BRUITAGES (SFX)
+#####################################################################
+
+=====================================================================
+ATTRIBUTION OBLIGATOIRE
+=====================================================================
+
+Fantasy Sound Effects Library
+  Auteur  : Little Robot Sound Factory (www.littlerobotsoundfactory.com)
+  Licence : CC-BY 3.0
+  Fichiers: Ambience_Cave_00, Dragon_Growl_*, Footstep_Dirt_*,
+            Footstep_Water_*, Goblin_*, Inventory_Open_*, Jingle_Achievement_00,
+            Jingle_Lose_00, Jingle_Win_00, Menu_Select_00, Pickup_Gold_*,
+            Spell_*, Trap_* (.mp3)
+  Source  : https://opengameart.org/content/fantasy-sound-effects-library
+
+Spell 4 (fire)
+  Auteur  : Bart K. (bart)
+  Licence : CC-BY 3.0 / OGA-BY 3.0 (également CC-BY-SA 3.0 / GPL, au choix)
+  Fichier : foom_0.wav
+  Source  : https://opengameart.org/content/spell-4-fire
+
+=====================================================================
+DOMAINE PUBLIC (CC0) - crédit facultatif, mentionné par courtoisie
+=====================================================================
+
+50 RPG sound effects (« RPG sounds »)
+  Auteur  : Kenney Vleugels (www.kenney.nl)
+  Licence : CC0 - « You may use these graphics in personal and commercial
+            projects. Credit (Kenney or www.kenney.nl) would be nice but is
+            not mandatory. »
+  Fichiers: beltHandle*, bookClose, bookFlip*, bookOpen, bookPlace*, chop,
+            cloth1-4, clothBelt*, creak1-3, doorClose_1-4, doorOpen_1-2,
+            drawKnife1-3, dropLeather, footstep00-09, handleCoins*,
+            handleSmallLeather*, knifeSlice*, metalClick, metalLatch,
+            metalPot1-3 (.ogg)
+  Source  : https://opengameart.org/content/50-rpg-sound-effects
+
+RPG Sound Pack
+  Auteur  : artisticdude
+  Fichiers: magic1, spell, swing*, sword-unsheathe*, interface1-6,
+            armor-light, beads, bottle, bubble*, chainmail*, cloth, cloth-heavy,
+            coin, coin2, coin3, metal-ringing, metal-small*, wood-small, burp,
+            random1-6, door, mnstr1-15, giant1-5, ogre1-5, shade1-15,
+            slime1-10, bite-small*, wolfman (.wav)
+            + copies préfixées battle-*, inventory-*, misc-*, npc-*,
+              world-door.wav
+  Source  : https://opengameart.org/content/rpg-sound-pack
+
+Battle Sound Effects
+  Auteur  : artisticdude (publié par Ogrebane)
+  Licence : CC0 (également CC-BY 3.0 / CC-BY-SA 3.0 / GPL, au choix)
+  Fichiers: Bow.wav, swish_2.wav, swish_3.wav, swish_4.wav
+  Source  : https://opengameart.org/content/battle-sound-effects
+
+3 Melee sounds
+  Auteur  : remaxim
+  Fichiers: animal melee sound.wav, melee sound.wav, sword sound.wav
+  Source  : https://opengameart.org/content/3-melee-sounds
+
+Level up, power up, Coin get (13 Sounds)
+  Auteur  : wobbleboxx
+  Fichiers: Alarm, Coin01, Downer01, FX01, FX02, Rise01-07, Upper01 (.aif)
+  Source  : https://opengameart.org/content/level-up-power-up-coin-get-13-sounds
+
+Power-Up Sound Effects
+  Auteur  : Spring Spring (Julie Damsgaard - https://spring-enterprises.neocities.org)
+  Fichiers: power_up_sound_v0.ogg (ancienne version du pack),
+            power_up_sound_v1.ogg, power_up_sound_v2.ogg, power_up_sound_v3.ogg
+  Source  : https://opengameart.org/content/power-up-sound-effects

@@ -15,6 +15,7 @@
 # sans sauver — l'appelant persiste. World-vars lues VIA le module `character_stats`, jamais
 # en `from … import` (la valeur serait figée à l'import, le réglage à chaud sans effet).
 
+import re
 import time
 import uuid
 
@@ -223,25 +224,40 @@ def lieu_est_taverne(lieu_doc: dict) -> bool:
 			or "taverne" in (lieu_doc.get("tags") or []))
 
 
-# Musique d'ambiance des tavernes : TOUT fichier jouable du sous-dossier, tiré au hasard par le
-# client (`demarrerMusique({fichiers})`, scripts/sons.js). Ajouter un morceau = déposer le
-# fichier, rien d'autre. Volume sous celui d'un donjon (0,5) : la salle commune se lit.
+# Musique d'ambiance des tavernes : TOUT fichier jouable du sous-dossier (celui de la RÉGION du
+# lieu, `taverne/<region>/`, sinon la racine), tiré au hasard par le client
+# (`demarrerMusique({fichiers})`, scripts/sons.js). Ajouter un morceau = déposer le fichier, rien d'autre.
+# Volume sous celui d'un donjon (0,5) : la salle commune se lit.
 MUSIQUE_TAVERNE_DOSSIER = "taverne"
 MUSIQUE_TAVERNE_VOLUME = 0.35
 
 
-def musique_taverne(lieu_doc: dict, lister_fn) -> dict | None:
-	"""`{fichiers: ["taverne/<nom>", …], volume}` pour une taverne, sinon None (lieu non taverne,
-	dossier absent ou sans fichier jouable). `lister_fn()` → noms du dossier (injecté : pur).
-	Chemins relatifs à la sonothèque, triés (rendu stable) ; fichiers cachés écartés."""
+_REGION_DOSSIER = re.compile(r"^[a-z0-9_]+$")
+
+
+def _sons_du_dossier(dossier: str, lister_fn) -> list[str]:
+	"""Fichiers jouables DIRECTEMENT dans `dossier` (relatif à la sonothèque), triés ; les
+	sous-dossiers régionaux de la racine sont écartés par `est_son` (pas d'extension de son)."""
+	try:
+		noms = lister_fn(dossier) or []
+	except OSError:
+		return []
+	return sorted(f"{dossier}/{n}" for n in noms
+		if n and not n.startswith(".") and "/" not in n and "\\" not in n and est_son(n))
+
+
+def musique_taverne(lieu_doc: dict, lister_fn, region: str | None = None) -> dict | None:
+	"""`{fichiers: ["taverne/…", …], volume}` pour une taverne, sinon None (lieu non taverne,
+	dossier absent ou sans fichier jouable). `lister_fn(dossier)` → noms d'un dossier relatif à
+	la sonothèque (injecté : pur). LOCALISÉE : une taverne de la région `region` (clé de
+	`rules:regions`, `zones.region_de`) joue `taverne/<region>/` s'il a un fichier jouable,
+	sinon la RACINE de `taverne/` (répertoire commun). Pas de mélange : la région remplace."""
 	if not lieu_est_taverne(lieu_doc):
 		return None
-	try:
-		noms = lister_fn() or []
-	except OSError:
-		return None
-	fichiers = sorted(f"{MUSIQUE_TAVERNE_DOSSIER}/{n}" for n in noms
-		if n and not n.startswith(".") and "/" not in n and "\\" not in n and est_son(n))
+	fichiers = []
+	if region and _REGION_DOSSIER.match(region):
+		fichiers = _sons_du_dossier(f"{MUSIQUE_TAVERNE_DOSSIER}/{region}", lister_fn)
+	fichiers = fichiers or _sons_du_dossier(MUSIQUE_TAVERNE_DOSSIER, lister_fn)
 	if not fichiers:
 		return None
 	return {"fichiers": fichiers, "volume": MUSIQUE_TAVERNE_VOLUME}

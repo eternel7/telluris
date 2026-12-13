@@ -86,20 +86,52 @@ def test_lieu_est_taverne(doc, attendu):
 
 # ── Musique d'ambiance ───────────────────────────────────────────────────────────
 
+def _dossiers(arbre: dict):
+	"""`lister_fn` d'une sonothèque fictive : `{dossier: [noms]}`, dossier absent ⇒ OSError."""
+	def lister(dossier):
+		if dossier not in arbre:
+			raise FileNotFoundError(dossier)
+		return arbre[dossier]
+	return lister
+
+
+D = auberge.MUSIQUE_TAVERNE_DOSSIER
+
+
 def test_musique_taverne_liste_les_fichiers_jouables_tries():
 	m = auberge.musique_taverne({"categorie": "auberge"},
-		lambda: ["b.mp3", "licence.txt", ".cache.mp3", "a.ogg"])
-	d = auberge.MUSIQUE_TAVERNE_DOSSIER
-	assert m == {"fichiers": [f"{d}/a.ogg", f"{d}/b.mp3"], "volume": auberge.MUSIQUE_TAVERNE_VOLUME}
+		_dossiers({D: ["b.mp3", "licence.txt", ".cache.mp3", "a.ogg", "asie"]}))
+	assert m == {"fichiers": [f"{D}/a.ogg", f"{D}/b.mp3"], "volume": auberge.MUSIQUE_TAVERNE_VOLUME}
 
 
 def test_musique_taverne_absente_hors_taverne_ou_sans_fichier():
-	assert auberge.musique_taverne({"categorie": "etable"}, lambda: ["a.mp3"]) is None
-	assert auberge.musique_taverne({"categorie": "auberge"}, lambda: ["notes.txt"]) is None
+	assert auberge.musique_taverne({"categorie": "etable"}, _dossiers({D: ["a.mp3"]})) is None
+	assert auberge.musique_taverne({"categorie": "auberge"}, _dossiers({D: ["notes.txt"]})) is None
+	assert auberge.musique_taverne({"categorie": "auberge"}, _dossiers({})) is None
 
-	def dossier_absent():
-		raise FileNotFoundError
-	assert auberge.musique_taverne({"categorie": "auberge"}, dossier_absent) is None
+
+def test_musique_taverne_localisee_par_region():
+	arbre = _dossiers({D: ["commun.mp3", "asie"], f"{D}/asie": ["koto.ogg", "licence.pdf"]})
+	lieu = {"categorie": "auberge"}
+	# La région remplace le répertoire commun, sans mélange.
+	assert auberge.musique_taverne(lieu, arbre, "asie")["fichiers"] == [f"{D}/asie/koto.ogg"]
+	# Région sans dossier, sans région, ou dossier régional sans son jouable ⇒ répertoire commun.
+	assert auberge.musique_taverne(lieu, arbre, "europe")["fichiers"] == [f"{D}/commun.mp3"]
+	assert auberge.musique_taverne(lieu, arbre, None)["fichiers"] == [f"{D}/commun.mp3"]
+	vide = _dossiers({D: ["commun.mp3"], f"{D}/asie": ["licence.pdf"]})
+	assert auberge.musique_taverne(lieu, vide, "asie")["fichiers"] == [f"{D}/commun.mp3"]
+
+
+def test_musique_taverne_region_hors_motif_ignoree():
+	"""Une clé de région n'est jamais un chemin : `..` ou un `/` retombent sur le commun."""
+	vus = []
+	def lister(dossier):
+		vus.append(dossier)
+		return ["commun.mp3"]
+	for region in ("../secret", "asie/x", "Asie"):
+		vus.clear()
+		assert auberge.musique_taverne({"categorie": "auberge"}, lister, region)["fichiers"] == [f"{D}/commun.mp3"]
+		assert vus == [D]
 
 
 # ── Bornage ──────────────────────────────────────────────────────────────────────

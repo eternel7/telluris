@@ -47,6 +47,8 @@ from db.config import find_docs, get_doc, save_doc, delete_doc, dump_all_docs, R
 from db import config as db_config
 from utils.auth import get_current_user, create_access_token, expiration_acces
 from utils import session as session_util
+from utils.credits_audio import lire_credits
+from markupsafe import Markup
 from utils.characters import get_user_characters, get_selected_character, sync_equipment_bonus, resolve_item_ref, charge_max_of, credit_character, marquer_joue
 from utils import derniers_joues as derniers_joues_util
 from utils import superposition_monde as superposition_monde_util
@@ -1334,12 +1336,15 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# choisie) — le bloc de personnalisation vit sur le doc lieu de la cité.
 	intro_payload = intro_util.payload_overlay(character, grid_doc)
 	# UNE musique par page (utils/musique.py) : l'intro (écran-seuil → conclusion, rechargements
-	# compris), sinon la taverne (un morceau au hasard de `sounds/taverne`), sinon celle du LIEU
-	# (`musique` du doc, même contrat que le donjon : l'antre d'Échidna, la chambre du sceau).
+	# compris), sinon la taverne (un morceau au hasard de `sounds/taverne/<région>`, sinon de
+	# `sounds/taverne`), sinon celle du LIEU (`musique` du doc, même contrat que le donjon :
+	# l'antre d'Échidna, la chambre du sceau). Région lue pour une taverne seulement.
+	region_taverne = (zones_util.region_de(grid_doc, get_doc(zones_util.REGLES_REGIONS), get_doc)
+		if auberge_util.lieu_est_taverne(grid_doc) else None)
 	page_musique = musique_util.musique_de_page(
 		intro_util.musique(character, grid_doc),
-		auberge_util.musique_taverne(grid_doc, lambda: os.listdir(
-			os.path.join(SOUNDS_PATH, auberge_util.MUSIQUE_TAVERNE_DOSSIER))),
+		auberge_util.musique_taverne(grid_doc, lambda dossier: os.listdir(
+			os.path.join(SOUNDS_PATH, dossier)), region_taverne),
 		donjon_util.musique_du_donjon(grid_doc))
 
 	return templates.TemplateResponse(
@@ -2774,7 +2779,8 @@ def mentions_legales(request: Request, current_user: Annotated[User, Depends(get
 	return templates.TemplateResponse(
 		request=request,
 		name="mentions_legales_telluris.html",
-		context={"title": "Mentions légales"},
+		context={"title": "Mentions légales",
+				 "credits_audio": Markup(c) if (c := lire_credits(f"{SOUNDS_PATH}/license.txt")) else None},
 	)
 
 @app.get("/contact", response_class=HTMLResponse)
