@@ -20,7 +20,7 @@ from utils.characters import (
 )
 from utils.marche import (
 	ajuster_relation, debit_character, get_relation, relation_value,
-	relations_lieux_payload,
+	relations_lieux_payload, _lieu_image_route,
 )
 from utils import pnj
 from utils import intro
@@ -43,6 +43,7 @@ from utils import traversee as traversee_util
 from utils import portails
 from utils import fiche as fiche_util
 from utils import sorts as sorts_util
+from utils import recherche_personne
 from utils.combat import (
 	instantiate_monsters, build_monster_snapshot, create_combat_doc,
 	resolve_first_turns, finalize_combat,
@@ -1116,6 +1117,7 @@ async def pnj_dialogue(current_user: Annotated[dict, Depends(get_current_user)],
 	reponse["pnj"] = pnj.pnj_payload(entree, pnj_doc)
 	reponse["noeud"] = pnj.noeud_client(pnj_doc, depart, contexte,
 										pnj.soin_effectif(pnj_doc, contexte))
+	_ajouter_recherche(character, pnj_doc, reponse["noeud"], depart)
 	_choix_portail(character, pnj_doc, reponse["noeud"])
 	_aide_saisie_direction(pnj_doc, lieu_doc, reponse["noeud"])
 	# Badge du bouton 🗣 : recalculé sur le contexte SERVI (une course échue vient peut-être
@@ -1123,6 +1125,55 @@ async def pnj_dialogue(current_user: Annotated[dict, Depends(get_current_user)],
 	reponse["pnj_marque"] = pnj.marque_noeud(pnj_doc, depart, contexte)
 	reponse["lieux_marques"] = indicateurs.marques_lieux(character)
 	return reponse
+
+
+def _noter_donneur(character: dict, pnj_doc: dict, ids_avant: set, reponse: dict) -> None:
+	"""Pose `donneur` (ce PNJ) sur les quêtes que l'action vient d'ajouter aux actives — la ligne
+	« Donnée par » et « Je cherche quelqu'un… » (utils/recherche_personne). Second save
+	BEST-EFFORT : en cas d'échec, le donneur reste relu depuis les offres écrites quand il le peut."""
+	neuves = [q for q in character.get("quetes_actives") or []
+			  if q.get("id") not in ids_avant and not q.get("donneur")]
+	if not neuves or not pnj_doc.get("_id"):
+		return
+	for q in neuves:
+		q["donneur"] = pnj_doc["_id"]
+	save_doc(character)
+	if "fiche_actives" in reponse:
+		reponse["fiche_actives"], reponse["fiche_terminees"] = quetes.fiche_details(character)
+
+
+def _ajouter_recherche(character: dict, pnj_doc: dict, noeud: dict | None, depart: str) -> None:
+	"""« Je cherche quelqu'un… » sur le nœud de DÉPART, dès qu'une quête active cite un donneur
+	autre que l'interlocuteur. Choix SYNTHÉTIQUE : hors de l'arbre, résolu par /pnj/recherche."""
+	if not noeud or noeud.get("id") != depart:
+		return
+	if recherche_personne.personnes_citees(character, get_doc, exclure=pnj_doc.get("_id")):
+		recherche_personne.ajouter_choix(noeud)
+
+
+@pnj_router.post("/pnj/recherche")
+def pnj_recherche(current_user: Annotated[dict, Depends(get_current_user)],
+				  body: dict = Body(...)):
+	"""« Je cherche quelqu'un… » (utils/recherche_personne). Body {"pnj_id"?, "personne"?} :
+	sans `personne`, la liste des personnes citées ; avec, la réponse de l'interlocuteur et son
+	croquis. Aucun état ne bouge, rien n'est sauvé."""
+	if not current_user:
+		raise HTTPException(status_code=401, detail="Invalid session credentials")
+	character = get_selected_character(current_user)
+	if not character:
+		raise HTTPException(status_code=406, detail="Aucun personnage sélectionné")
+	_entree, pnj_doc, _lieu_doc = _pnj_du_lieu(character, body.get("pnj_id"))
+	personnes = recherche_personne.personnes_citees(character, get_doc, exclure=pnj_doc.get("_id"))
+	cle = body.get("personne")
+	if not cle:
+		return {"noeud": recherche_personne.noeud_liste(personnes)}
+	personne = next((p for p in personnes if p["pnj"] == cle), None)
+	if not personne:
+		raise HTTPException(status_code=422, detail="Aucune personne de ce nom dans vos quêtes.")
+	rep = recherche_personne.repondre(
+		character, pnj_doc.get("_id"), personne, get_doc, focalisation.charger_graphe(find_docs),
+		pnj._ids_presents(character), _lieu_image_route)
+	return {"noeud": recherche_personne.noeud_reponse(rep["texte"]), "croquis": rep.get("croquis")}
 
 
 @pnj_router.get("/pnj/portail/seuils")
@@ -1182,6 +1233,8 @@ async def pnj_dialogue_choix(
 		# ensuite une livraison réécrira ce champ avec un payload encore plus frais.
 		reponse["relations_lieux"] = relations_lieux_payload(character)
 
+	# Quêtes actives AVANT l'action : celles qui apparaissent ensuite ont CE PNJ pour donneur.
+	ids_avant = {q.get("id") for q in character.get("quetes_actives") or []}
 	action = choix.get("action") or {}
 	if action.get("service") == "soin":
 		if not soin:
@@ -1347,6 +1400,8 @@ async def pnj_dialogue_choix(
 	else:
 		suivant = choix.get("next")
 
+	if action:
+		_noter_donneur(character, pnj_doc, ids_avant, reponse)
 	# Hook de DÉPLACEMENT AUTOMATIQUE, utilisable par n'importe quel choix de n'importe quel
 	# dialogue : `"deplacer": "lieu:xxx"` → le client enchaîne sur son déplacement normal
 	# (`moveTo`), donc sur `/api/move_character` et tous ses effets de bord. Résolu APRÈS
@@ -1386,6 +1441,9 @@ async def pnj_dialogue_choix(
 			reponse["noeud"]["choix"] = suggestions_direction + reponse["noeud"]["choix"]
 		_choix_portail(character, pnj_doc, reponse["noeud"])
 		_aide_saisie_direction(pnj_doc, lieu_doc, reponse["noeud"])
+		# Retour au nœud de départ : « Je cherche quelqu'un… » y revient aussi.
+		_ajouter_recherche(character, pnj_doc, reponse["noeud"], pnj.noeud_depart_effectif(
+			pnj_doc, pnj.delai_restant(character, pnj_doc.get("_id"), quetes.now_epoch()), contexte))
 	# Badge du 🗣 et marques de lieux, sur le contexte DÉJÀ reconstruit par les branches de
 	# service ci-dessus : aucune lecture supplémentaire. Indispensable — accepter une course
 	# doit faire DISPARAÎTRE le « ! » quand le joueur ferme le panneau, sinon le badge paraît
