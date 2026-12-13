@@ -1377,6 +1377,11 @@
 		   Couleur par rang ; le détail (espèce et grade lus par un pisteur) part en toast au clic. */
 		.danger-indic { display: inline-block; margin-top: 8px; margin-left: 4px; font: inherit; font-size: 0.8rem; padding: 3px 10px; background: var(--btn-bg); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 12px; cursor: pointer; }
 		.danger-indic[hidden] { display: none; }
+		/* Bruit (gauche) et danger (droite) sur une même ligne ; la hauteur reste celle de la
+		   pastille de bruit (place toujours réservée, §17), le danger s'y aligne. */
+		.indics-ligne { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+		.indics-ligne > .bruit-indic, .indics-ligne > .danger-indic { margin: 0; }
+		.indics-ligne > .danger-indic { margin-left: auto; box-sizing: border-box; height: calc(1.2em + 8px); line-height: 1.2; }
 		.danger-carte {
 			position: absolute; z-index: 21; top: 6px; right: calc(clamp(34px, calc(var(--cell-w) * 0.9), 50px) + 12px);
 			display: inline-flex; align-items: center; gap: 4px;
@@ -2479,12 +2484,15 @@
 			<div id="sh-effets-actifs-panel" class="sh-effets-chips"></div>
 			<!-- Bruit du groupe (utils/bruit.py) : 🌿 / 🤫 / 👣 / 📣, masqué hors zone de nature
 			     (ville, mer) — invisible mais sa place reste réservée (cf. CSS `.bruit-indic`). Bloc `bruit` de /play puis de chaque pas (`_majBruit`). -->
+			<!-- Bruit à gauche, danger à droite, sur UNE ligne (`.indics-ligne`). -->
+			<div class="indics-ligne">
 			<button type="button" id="bruit-indic" class="bruit-indic" hidden
 				onclick="_detaillerBruit()"></button>
 			<!-- Danger de la position (utils/traces.py) : rang de la pire rencontre possible ici ;
 			     espèce et grade si un pisteur (forestier…) est du groupe. Bloc `traces` (`_majDanger`). -->
 			<button type="button" id="danger-indic" class="danger-indic" hidden
 				onclick="_detaillerDanger()"></button>
+			</div>
 		{% endcall %}
 		</section>
 		<footer class="management-footer">
