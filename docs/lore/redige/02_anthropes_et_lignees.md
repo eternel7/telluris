@@ -34,7 +34,7 @@ Les Lignées n'ont ni territoire, ni histoire, ni royaume qui leur soit propre. 
 
 Après des millénaires, une population anthrope n'a que deux destins : soit elle s'est mêlée aux autres et vit partout, soit elle est restée si différente qu'elle vit à l'écart, dans un lieu reculé ou derrière un donjon. Les peuples qu'évoquent les Naga, les tengu ou les garuda, Cernunnos, les ours sacrés des Aïnous, les selkies ou les cynocéphales relèvent du second destin. Ce ne sont pas des Lignées ; ce seraient des peuplades locales, des civilisations isolées ou des créatures de donjon *(proposé, non tranché)*.
 
-Les **Félins** et les **Oni**, eux, ont suivi le premier destin : nés très anciennement dans l'archipel qui correspond au Japon, ils se sont dispersés dans toutes les cités, où ils restent minoritaires. Les **bakeneko** et les **nekomata** existent bel et bien : ce sont des créatures surnaturelles, distinctes des Félins, et leurs légendes se sont mêlées. Les oni géants des estampes de l'archipel sont des Oni grandis par les récits ; les Oni ne sont pas des démons.
+Les **Félins** et les **Oni**, eux, ont suivi le premier destin : nés très anciennement dans l'archipel qui correspond au Japon, ils se sont dispersés dans toutes les cités, où ils restent minoritaires. Les **bakeneko** et les **nekomata** existent bel et bien : ce sont des créatures surnaturelles, distinctes des Félins, et leurs légendes se sont mêlées. Les Oni ne sont pas des démons ; les géants cornus des estampes de l'archipel, eux, en sont : ce sont les **akki**, une race de monstres que l'étranger confond avec les Oni, mais que les gens de l'archipel reconnaissent au premier regard, à leur visage figé en masque grimaçant.
 
 ---
 

@@ -192,7 +192,11 @@ def creer_monture(espece_doc: dict, lieu_doc: dict, acheteur: dict) -> dict | No
 	⚠️ Les `tags` de l'espèce ne sont PAS recopiés : plusieurs montures portent `proie`
 	ou `predateur`, qui pilotent l'IA de prédation en furtivité. Celle-ci ne scanne que
 	les monstres, mais recopier ces tags sur un acteur rangé dans `joueurs` créerait une
-	interaction qu'aucun code n'attend."""
+	interaction qu'aucun code n'attend.
+
+	⚠️ L'`image` n'est PAS recopiée non plus : elle se relit sur l'espèce (`image_de`), comme
+	le gabarit — sinon un renommage du fichier (conversion `.png` → `.webp`) laisse les bêtes
+	déjà achetées pointer vers un fichier disparu."""
 	if not espece_doc:
 		return None
 
@@ -216,7 +220,6 @@ def creer_monture(espece_doc: dict, lieu_doc: dict, acheteur: dict) -> dict | No
 		"giver": (lieu_doc or {}).get("_id"),
 		"lieu_parent": (lieu_doc or {}).get("lieu_parent"),
 		"nom": espece_doc.get("nom", "Monture"),
-		"image": espece_doc.get("image", ""),
 		"caracteristiques_current": caract,
 		"currentPV": 0,   # posés au max dérivé ci-dessous
 		"currentPM": 0,
@@ -337,6 +340,15 @@ def tuer(character: dict, monture: dict) -> list:
 
 def est_monture(porteur: dict) -> bool:
 	return (porteur or {}).get("type") == "monture"
+
+
+def image_de(monture: dict, espece_doc: dict | None) -> str:
+	"""Image d'une monture : celle de son ESPÈCE, relue à chaque vue (jamais recopiée à l'achat).
+	Un GUIDE garde son propre portrait (une personne, pas une bête). Repli sur l'`image` du doc :
+	monture achetée avant que l'image cesse d'être recopiée, dont l'espèce n'en aurait plus."""
+	if est_guide(monture):
+		return (monture or {}).get("image", "")
+	return (espece_doc or {}).get("image") or (monture or {}).get("image", "")
 
 
 def est_guide(porteur: dict) -> bool:

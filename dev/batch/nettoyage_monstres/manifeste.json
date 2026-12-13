@@ -1,0 +1,1723 @@
+{
+	"modele": "gemini-nano-banana-3",
+	"taille": "1K",
+	"batch": null,
+	"batch_cles": null,
+	"lots": [
+		"batches/boiphx8f3gblrspl0zgp9nnahz5zvqrisksb",
+		"batches/lp42811catpvcbf9dci1guifipqkl6blg5bb"
+	],
+	"images": {
+		"nereide_transparent": {
+			"fichier": "nereide_transparent.webp",
+			"avant": {
+				"liseré_magenta": 43.4,
+				"liseré_vert": 1.0,
+				"trous_magenta": 53,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.2,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"abhartach_transparent": {
+			"fichier": "abhartach_transparent.webp",
+			"avant": {
+				"liseré_magenta": 13.1,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"adze_transparent": {
+			"fichier": "adze_transparent.webp",
+			"avant": {
+				"liseré_magenta": 8.0,
+				"liseré_vert": 6.6,
+				"trous_magenta": 0,
+				"trous_vert": 141
+			},
+			"apres": {
+				"liseré_magenta": 3.2,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"ahuizotl_transparent": {
+			"fichier": "ahuizotl_transparent.webp",
+			"avant": {
+				"liseré_magenta": 17.7,
+				"liseré_vert": 1.8,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"ange_dechu_transparent": {
+			"fichier": "ange_dechu_transparent.webp",
+			"avant": {
+				"liseré_magenta": 17.7,
+				"liseré_vert": 1.8,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 1.3,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"antee_transparent": {
+			"fichier": "antee_transparent.webp",
+			"avant": {
+				"liseré_magenta": 48.3,
+				"liseré_vert": 0.8,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"antilopes_transparent": {
+			"fichier": "antilopes_transparent.webp",
+			"avant": {
+				"liseré_magenta": 44.7,
+				"liseré_vert": 0.2,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"apep_transparent": {
+			"fichier": "apep_transparent.webp",
+			"avant": {
+				"liseré_magenta": 46.0,
+				"liseré_vert": 0.3,
+				"trous_magenta": 8,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.7,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"araignee_geante_transparent": {
+			"fichier": "araignee_geante_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 29.7,
+				"trous_magenta": 0,
+				"trous_vert": 7
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 1.3,
+				"trous_magenta": 0,
+				"trous_vert": 22
+			}
+		},
+		"archange_du_savoir_transparent": {
+			"fichier": "archange_du_savoir_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 11.8,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"autruches_transparent": {
+			"fichier": "autruches_transparent.webp",
+			"avant": {
+				"liseré_magenta": 30.6,
+				"liseré_vert": 3.5,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"avatar_transparent": {
+			"fichier": "avatar_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 11.3,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"barghest_transparent": {
+			"fichier": "barghest_transparent.webp",
+			"avant": {
+				"liseré_magenta": 64.1,
+				"liseré_vert": 0.2,
+				"trous_magenta": 1,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"bisons_transparent": {
+			"fichier": "bisons_transparent.webp",
+			"avant": {
+				"liseré_magenta": 57.4,
+				"liseré_vert": 0.6,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"bonnacon_transparent": {
+			"fichier": "bonnacon_transparent.webp",
+			"avant": {
+				"liseré_magenta": 31.6,
+				"liseré_vert": 10.1,
+				"trous_magenta": 0,
+				"trous_vert": 27
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"buffles_transparent": {
+			"fichier": "buffles_transparent.webp",
+			"avant": {
+				"liseré_magenta": 52.6,
+				"liseré_vert": 0.3,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"cath_palug_transparent": {
+			"fichier": "cath_palug_transparent.webp",
+			"avant": {
+				"liseré_magenta": 10.9,
+				"liseré_vert": 2.1,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.1,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"ciacco_transparent": {
+			"fichier": "ciacco_transparent.webp",
+			"avant": {
+				"liseré_magenta": 22.1,
+				"liseré_vert": 2.7,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"coursier_elfique_transparent": {
+			"fichier": "coursier_elfique_transparent.webp",
+			"avant": {
+				"liseré_magenta": 12.9,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"cynocephale_transparent": {
+			"fichier": "cynocephale_transparent.webp",
+			"avant": {
+				"liseré_magenta": 44.7,
+				"liseré_vert": 4.2,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"demon_majeur_de_la_destinee_transparent": {
+			"fichier": "demon_majeur_de_la_destinee_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 36.4,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"draugr_transparent": {
+			"fichier": "draugr_transparent.webp",
+			"avant": {
+				"liseré_magenta": 21.5,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"dullahan_transparent": {
+			"fichier": "dullahan_transparent.webp",
+			"avant": {
+				"liseré_magenta": 1.3,
+				"liseré_vert": 4.8,
+				"trous_magenta": 0,
+				"trous_vert": 42
+			},
+			"apres": {
+				"liseré_magenta": 0.5,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"each_uisge_transparent": {
+			"fichier": "each_uisge_transparent.webp",
+			"avant": {
+				"liseré_magenta": 11.5,
+				"liseré_vert": 6.3,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"eale_transparent": {
+			"fichier": "eale_transparent.webp",
+			"avant": {
+				"liseré_magenta": 22.4,
+				"liseré_vert": 1.3,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.4,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"failinis_transparent": {
+			"fichier": "failinis_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 24.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"familier_transparent02": {
+			"fichier": "familier_transparent02.webp",
+			"avant": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 2.0,
+				"trous_magenta": 0,
+				"trous_vert": 16
+			},
+			"apres": {
+				"liseré_magenta": 0.1,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 48
+			}
+		},
+		"faoladh_transparent": {
+			"fichier": "faoladh_transparent.webp",
+			"avant": {
+				"liseré_magenta": 16.5,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"fee_transparent": {
+			"fichier": "fee_transparent.webp",
+			"avant": {
+				"liseré_magenta": 11.6,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"fils_de_muspell_transparent": {
+			"fichier": "fils_de_muspell_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.9,
+				"liseré_vert": 15.2,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.1,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"flamants_transparent": {
+			"fichier": "flamants_transparent.webp",
+			"avant": {
+				"liseré_magenta": 1.1,
+				"liseré_vert": 13.3,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"gashadokuro_transparent": {
+			"fichier": "gashadokuro_transparent.webp",
+			"avant": {
+				"liseré_magenta": 18.5,
+				"liseré_vert": 1.6,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.9,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"geant_de_ad_transparent": {
+			"fichier": "geant_de_ad_transparent.webp",
+			"avant": {
+				"liseré_magenta": 22.7,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"geant_du_mont_saint_michel_transparent": {
+			"fichier": "geant_du_mont_saint_michel_transparent.webp",
+			"avant": {
+				"liseré_magenta": 10.4,
+				"liseré_vert": 0.8,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"geryon_transparent": {
+			"fichier": "geryon_transparent.webp",
+			"avant": {
+				"liseré_magenta": 23.5,
+				"liseré_vert": 0.6,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.7,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"golem_de_pierre_transparent01": {
+			"fichier": "golem_de_pierre_transparent01.webp",
+			"avant": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 20.8,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"grands_singes_transparent": {
+			"fichier": "grands_singes_transparent.webp",
+			"avant": {
+				"liseré_magenta": 56.2,
+				"liseré_vert": 1.2,
+				"trous_magenta": 3,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"gwyn_ap_nudd_transparent": {
+			"fichier": "gwyn_ap_nudd_transparent.webp",
+			"avant": {
+				"liseré_magenta": 13.6,
+				"liseré_vert": 2.4,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"hippopotames_transparent": {
+			"fichier": "hippopotames_transparent.webp",
+			"avant": {
+				"liseré_magenta": 44.7,
+				"liseré_vert": 0.9,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"hircocerf_transparent": {
+			"fichier": "hircocerf_transparent.webp",
+			"avant": {
+				"liseré_magenta": 14.8,
+				"liseré_vert": 10.3,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"homme_au_sac_transparent": {
+			"fichier": "homme_au_sac_transparent.webp",
+			"avant": {
+				"liseré_magenta": 29.2,
+				"liseré_vert": 1.7,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"hrimthurs_transparent": {
+			"fichier": "hrimthurs_transparent.webp",
+			"avant": {
+				"liseré_magenta": 37.0,
+				"liseré_vert": 2.8,
+				"trous_magenta": 4,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"hydrus_transparent": {
+			"fichier": "hydrus_transparent.webp",
+			"avant": {
+				"liseré_magenta": 10.5,
+				"liseré_vert": 13.8,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"hyenes_transparent": {
+			"fichier": "hyenes_transparent.webp",
+			"avant": {
+				"liseré_magenta": 45.0,
+				"liseré_vert": 1.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.1,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"ichneumon_transparent": {
+			"fichier": "ichneumon_transparent.webp",
+			"avant": {
+				"liseré_magenta": 44.9,
+				"liseré_vert": 0.4,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"impundulu_transparent": {
+			"fichier": "impundulu_transparent.webp",
+			"avant": {
+				"liseré_magenta": 21.5,
+				"liseré_vert": 1.4,
+				"trous_magenta": 2,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"inkanyamba_transparent": {
+			"fichier": "inkanyamba_transparent.webp",
+			"avant": {
+				"liseré_magenta": 11.7,
+				"liseré_vert": 5.3,
+				"trous_magenta": 0,
+				"trous_vert": 1
+			},
+			"apres": {
+				"liseré_magenta": 0.1,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"jorogumo_transparent01": {
+			"fichier": "jorogumo_transparent01.webp",
+			"avant": {
+				"liseré_magenta": 0.9,
+				"liseré_vert": 38.7,
+				"trous_magenta": 0,
+				"trous_vert": 4
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"kappa_transparent01": {
+			"fichier": "kappa_transparent01.webp",
+			"avant": {
+				"liseré_magenta": 38.7,
+				"liseré_vert": 0.5,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"kelpie_transparent": {
+			"fichier": "kelpie_transparent.webp",
+			"avant": {
+				"liseré_magenta": 27.8,
+				"liseré_vert": 2.9,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"kongamato_transparent": {
+			"fichier": "kongamato_transparent.webp",
+			"avant": {
+				"liseré_magenta": 18.7,
+				"liseré_vert": 0.2,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"lalomena_transparent": {
+			"fichier": "lalomena_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.1,
+				"liseré_vert": 14.0,
+				"trous_magenta": 0,
+				"trous_vert": 5
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"lamie_transparent": {
+			"fichier": "lamie_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.8,
+				"liseré_vert": 20.7,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"lapin_cornu_transparent": {
+			"fichier": "lapin_cornu_transparent.webp",
+			"avant": {
+				"liseré_magenta": 45.8,
+				"liseré_vert": 1.3,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"leucrocotta_transparent": {
+			"fichier": "leucrocotta_transparent.webp",
+			"avant": {
+				"liseré_magenta": 50.5,
+				"liseré_vert": 1.5,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"liche_transparent01": {
+			"fichier": "liche_transparent01.webp",
+			"avant": {
+				"liseré_magenta": 0.7,
+				"liseré_vert": 0.4,
+				"trous_magenta": 0,
+				"trous_vert": 66
+			},
+			"apres": {
+				"liseré_magenta": 4.1,
+				"liseré_vert": 1.7,
+				"trous_magenta": 0,
+				"trous_vert": 103
+			}
+		},
+		"licorne_transparent": {
+			"fichier": "licorne_transparent.webp",
+			"avant": {
+				"liseré_magenta": 40.9,
+				"liseré_vert": 2.6,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"lion_des_enfers_transparent": {
+			"fichier": "lion_des_enfers_transparent.webp",
+			"avant": {
+				"liseré_magenta": 40.6,
+				"liseré_vert": 1.7,
+				"trous_magenta": 5,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"louve_maigre_transparent": {
+			"fichier": "louve_maigre_transparent.webp",
+			"avant": {
+				"liseré_magenta": 16.0,
+				"liseré_vert": 5.4,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.4,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"lycaon_transparent": {
+			"fichier": "lycaon_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.2,
+				"liseré_vert": 12.7,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.1,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"malebranche_transparent": {
+			"fichier": "malebranche_transparent.webp",
+			"avant": {
+				"liseré_magenta": 14.4,
+				"liseré_vert": 0.4,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"mammouth_transparent": {
+			"fichier": "mammouth_transparent.webp",
+			"avant": {
+				"liseré_magenta": 50.7,
+				"liseré_vert": 0.9,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"manticore_transparent": {
+			"fichier": "manticore_transparent.webp",
+			"avant": {
+				"liseré_magenta": 50.2,
+				"liseré_vert": 0.8,
+				"trous_magenta": 12,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"mapinguari_transparent": {
+			"fichier": "mapinguari_transparent.webp",
+			"avant": {
+				"liseré_magenta": 53.7,
+				"liseré_vert": 0.4,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"marid_transparent": {
+			"fichier": "marid_transparent.webp",
+			"avant": {
+				"liseré_magenta": 24.5,
+				"liseré_vert": 2.8,
+				"trous_magenta": 8,
+				"trous_vert": 2
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.1,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"minos_transparent": {
+			"fichier": "minos_transparent.webp",
+			"avant": {
+				"liseré_magenta": 13.9,
+				"liseré_vert": 2.6,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"mngwa_transparent": {
+			"fichier": "mngwa_transparent.webp",
+			"avant": {
+				"liseré_magenta": 37.8,
+				"liseré_vert": 1.5,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"mokele_mbembe_transparent": {
+			"fichier": "mokele_mbembe_transparent.webp",
+			"avant": {
+				"liseré_magenta": 46.1,
+				"liseré_vert": 0.6,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"momie_transparent": {
+			"fichier": "momie_transparent.webp",
+			"avant": {
+				"liseré_magenta": 48.3,
+				"liseré_vert": 0.7,
+				"trous_magenta": 6,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"monopode_transparent": {
+			"fichier": "monopode_transparent.webp",
+			"avant": {
+				"liseré_magenta": 62.8,
+				"liseré_vert": 1.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"monture_squelette_transparent": {
+			"fichier": "monture_squelette_transparent.webp",
+			"avant": {
+				"liseré_magenta": 23.7,
+				"liseré_vert": 0.2,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.1,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"murene_geante_transparent01": {
+			"fichier": "murene_geante_transparent01.webp",
+			"avant": {
+				"liseré_magenta": 16.3,
+				"liseré_vert": 1.3,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"mushhushshu_transparent": {
+			"fichier": "mushhushshu_transparent.webp",
+			"avant": {
+				"liseré_magenta": 1.5,
+				"liseré_vert": 1.0,
+				"trous_magenta": 0,
+				"trous_vert": 14
+			},
+			"apres": {
+				"liseré_magenta": 0.4,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"nopperabo_transparent": {
+			"fichier": "nopperabo_transparent.webp",
+			"avant": {
+				"liseré_magenta": 25.0,
+				"liseré_vert": 1.5,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"nuckelavee_transparent": {
+			"fichier": "nuckelavee_transparent.webp",
+			"avant": {
+				"liseré_magenta": 1.9,
+				"liseré_vert": 25.5,
+				"trous_magenta": 0,
+				"trous_vert": 11
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"nuee_de_scarabees_transparent": {
+			"fichier": "nuee_de_scarabees_transparent.webp",
+			"avant": {
+				"liseré_magenta": 15.2,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.3,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"oiseau_tonnerre_transparent": {
+			"fichier": "oiseau_tonnerre_transparent.webp",
+			"avant": {
+				"liseré_magenta": 10.7,
+				"liseré_vert": 3.2,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.2,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"oiseaux_de_proies_transparent": {
+			"fichier": "oiseaux_de_proies_transparent.webp",
+			"avant": {
+				"liseré_magenta": 51.3,
+				"liseré_vert": 0.4,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"parandrus_transparent": {
+			"fichier": "parandrus_transparent.webp",
+			"avant": {
+				"liseré_magenta": 55.8,
+				"liseré_vert": 1.8,
+				"trous_magenta": 6,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"pard_transparent": {
+			"fichier": "pard_transparent.webp",
+			"avant": {
+				"liseré_magenta": 32.4,
+				"liseré_vert": 0.3,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"penanggalan_transparent": {
+			"fichier": "penanggalan_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 26.6,
+				"trous_magenta": 0,
+				"trous_vert": 17
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"petit_dragon_transparent": {
+			"fichier": "petit_dragon_transparent.webp",
+			"avant": {
+				"liseré_magenta": 10.7,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"phlegyas_transparent": {
+			"fichier": "phlegyas_transparent.webp",
+			"avant": {
+				"liseré_magenta": 39.0,
+				"liseré_vert": 1.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"phoques_et_morses_transparent": {
+			"fichier": "phoques_et_morses_transparent.webp",
+			"avant": {
+				"liseré_magenta": 17.2,
+				"liseré_vert": 2.9,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"plutus_transparent": {
+			"fichier": "plutus_transparent.webp",
+			"avant": {
+				"liseré_magenta": 15.0,
+				"liseré_vert": 3.2,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"poissons_mammiferes_marins_transparent": {
+			"fichier": "poissons_mammiferes_marins_transparent.webp",
+			"avant": {
+				"liseré_magenta": 20.0,
+				"liseré_vert": 2.8,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"polar_kraken_transparent": {
+			"fichier": "polar_kraken_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.4,
+				"liseré_vert": 3.0,
+				"trous_magenta": 0,
+				"trous_vert": 72
+			},
+			"apres": {
+				"liseré_magenta": 0.6,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"pontianak_transparent": {
+			"fichier": "pontianak_transparent.webp",
+			"avant": {
+				"liseré_magenta": 11.1,
+				"liseré_vert": 1.5,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"pontianak_transparent01": {
+			"fichier": "pontianak_transparent01.webp",
+			"avant": {
+				"liseré_magenta": 0.7,
+				"liseré_vert": 54.3,
+				"trous_magenta": 0,
+				"trous_vert": 79
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"prince_demon_transparent": {
+			"fichier": "prince_demon_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.6,
+				"liseré_vert": 21.0,
+				"trous_magenta": 0,
+				"trous_vert": 32
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"reine_lhamia_transparent": {
+			"fichier": "reine_lhamia_transparent.webp",
+			"avant": {
+				"liseré_magenta": 53.9,
+				"liseré_vert": 0.3,
+				"trous_magenta": 16,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"rejeton_demoniaque_transparent": {
+			"fichier": "rejeton_demoniaque_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.7,
+				"liseré_vert": 25.7,
+				"trous_magenta": 0,
+				"trous_vert": 36
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"rennes_transparent": {
+			"fichier": "rennes_transparent.webp",
+			"avant": {
+				"liseré_magenta": 51.8,
+				"liseré_vert": 0.4,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"revenant_transparent": {
+			"fichier": "revenant_transparent.webp",
+			"avant": {
+				"liseré_magenta": 47.8,
+				"liseré_vert": 0.4,
+				"trous_magenta": 24,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.1,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"roc_transparent": {
+			"fichier": "roc_transparent.webp",
+			"avant": {
+				"liseré_magenta": 49.5,
+				"liseré_vert": 0.1,
+				"trous_magenta": 3,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"roi_liche_transparent": {
+			"fichier": "roi_liche_transparent.webp",
+			"avant": {
+				"liseré_magenta": 11.6,
+				"liseré_vert": 5.0,
+				"trous_magenta": 0,
+				"trous_vert": 1
+			},
+			"apres": {
+				"liseré_magenta": 0.1,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"salamandre_de_braise_transparent": {
+			"fichier": "salamandre_de_braise_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.5,
+				"liseré_vert": 11.8,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"satyre_transparent": {
+			"fichier": "satyre_transparent.webp",
+			"avant": {
+				"liseré_magenta": 12.4,
+				"liseré_vert": 2.6,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.7,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"scorpion_geant_transparent": {
+			"fichier": "scorpion_geant_transparent.webp",
+			"avant": {
+				"liseré_magenta": 20.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.2,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"serpopard_transparent": {
+			"fichier": "serpopard_transparent.webp",
+			"avant": {
+				"liseré_magenta": 38.4,
+				"liseré_vert": 0.5,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"silat_transparent": {
+			"fichier": "silat_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 10.2,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"singes_transparent": {
+			"fichier": "singes_transparent.webp",
+			"avant": {
+				"liseré_magenta": 25.1,
+				"liseré_vert": 1.6,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"sirene_transparent": {
+			"fichier": "sirene_transparent.webp",
+			"avant": {
+				"liseré_magenta": 15.7,
+				"liseré_vert": 3.8,
+				"trous_magenta": 0,
+				"trous_vert": 1
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"spectre_transparent": {
+			"fichier": "spectre_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 16.7,
+				"trous_magenta": 0,
+				"trous_vert": 369
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.2,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"taureau_transparent": {
+			"fichier": "taureau_transparent.webp",
+			"avant": {
+				"liseré_magenta": 49.0,
+				"liseré_vert": 0.2,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"tengu_transparent": {
+			"fichier": "tengu_transparent.webp",
+			"avant": {
+				"liseré_magenta": 1.4,
+				"liseré_vert": 24.8,
+				"trous_magenta": 0,
+				"trous_vert": 10
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"tokoloshe_transparent": {
+			"fichier": "tokoloshe_transparent.webp",
+			"avant": {
+				"liseré_magenta": 20.5,
+				"liseré_vert": 1.7,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"tortues_marines_transparent": {
+			"fichier": "tortues_marines_transparent.webp",
+			"avant": {
+				"liseré_magenta": 1.6,
+				"liseré_vert": 6.3,
+				"trous_magenta": 0,
+				"trous_vert": 123
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"twrch_trwyth_transparent": {
+			"fichier": "twrch_trwyth_transparent.webp",
+			"avant": {
+				"liseré_magenta": 20.4,
+				"liseré_vert": 1.8,
+				"trous_magenta": 0,
+				"trous_vert": 1
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"vers_des_sables_transparent": {
+			"fichier": "vers_des_sables_transparent.webp",
+			"avant": {
+				"liseré_magenta": 46.1,
+				"liseré_vert": 0.5,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.1,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"wendigo_transparent": {
+			"fichier": "wendigo_transparent.webp",
+			"avant": {
+				"liseré_magenta": 11.3,
+				"liseré_vert": 2.1,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"xiuhcoatl_transparent": {
+			"fichier": "xiuhcoatl_transparent.webp",
+			"avant": {
+				"liseré_magenta": 0.3,
+				"liseré_vert": 3.0,
+				"trous_magenta": 0,
+				"trous_vert": 775
+			},
+			"apres": {
+				"liseré_magenta": 0.2,
+				"liseré_vert": 0.1,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"xiuhcoatl_transparent01": {
+			"fichier": "xiuhcoatl_transparent01.webp",
+			"avant": {
+				"liseré_magenta": 0.9,
+				"liseré_vert": 1.6,
+				"trous_magenta": 0,
+				"trous_vert": 46
+			},
+			"apres": {
+				"liseré_magenta": 0.7,
+				"liseré_vert": 0.2,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		},
+		"yacks_transparent": {
+			"fichier": "yacks_transparent.webp",
+			"avant": {
+				"liseré_magenta": 19.1,
+				"liseré_vert": 3.7,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			},
+			"apres": {
+				"liseré_magenta": 0.0,
+				"liseré_vert": 0.0,
+				"trous_magenta": 0,
+				"trous_vert": 0
+			}
+		}
+	},
+	"echecs": []
+}

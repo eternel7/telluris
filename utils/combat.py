@@ -5319,6 +5319,7 @@ def create_combat_doc(
 		# Gabarit relu sur l'ESPÈCE, jamais recopié sur le doc monture : une retouche du
 		# bestiaire vaut tout de suite pour les bêtes déjà achetées (aucune migration).
 		espece_monture = get_doc(m["espece"]) if m.get("espece") else None
+		snap["image"] = montures_util.image_de(m, espece_monture)  # relue sur l'espèce, comme le gabarit
 		jeton = jetons.jeton_espece(espece_monture) if espece_monture else None
 		if jeton:
 			snap["jeton"] = jeton

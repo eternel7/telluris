@@ -82,7 +82,7 @@ def _monture_view(m: dict) -> dict:
 		"nom": m.get("nom", "Monture"),
 		"prenom": "",           # la carte affiche « prenom nom » : une bête n'a qu'un nom
 		"espece": m.get("espece", ""),
-		"image": m.get("image", ""),
+		"image": montures.image_de(m, None if montures.est_guide(m) or not m.get("espece") else get_doc(m["espece"])),
 		# Une monture est illustrée par l'image de son ESPÈCE, servie par le mount
 		# /monsters — pas par /characters comme un portrait de personnage.
 		"image_base": "/monsters",

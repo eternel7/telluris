@@ -20,7 +20,9 @@ Un Oni se reconnaît à ses cornes : une seule au milieu du front, deux, ou plus
 
 Leur peau a les teints de toutes les Lignées, clair, mat, brun, cuivré, souvent relevé d'une nuance rougeâtre, parfois bleutée ou grise. Plus rarement, elle est verdâtre, d'un blanc immaculé, ou noire, d'un gris si foncé qu'il se confond avec le noir. Leurs cheveux prennent toutes les couleurs ; certains ont de longues canines. Leur carrure varie comme celle des humains, du maigre au massif. Un Oni n'est pas un ogre : l'ogre dépasse la foule d'une tête et n'a pas de cornes, l'Oni a la taille de tout le monde. Il vit aussi longtemps qu'un humain.
 
-Les oni des estampes de l'archipel, géants rouges ou bleus qui dévorent les voyageurs, sont des Oni grandis par les récits, mêlés peut-être à des ogres ou à des créatures de donjon. Les Oni ne sont pas des démons.
+Les Oni ne sont pas des démons. Mais les démons cornus des estampes existent bel et bien : dans l'archipel on les appelle **akki**, les oni démons, une race de monstres des montagnes, deux fois plus hauts qu'un homme, qui pillent, enlèvent et dévorent. Leur ressemblance avec les Oni leur a valu le même nom, et l'étranger s'y trompe encore ; pas les gens de l'archipel, qui vivent avec les deux depuis toujours. Tout est dans le visage. Celui d'un Oni est un visage d'anthrope, qui rit, se renfrogne ou s'étonne comme tous les autres. Celui d'un akki est le masque qu'on accroche aux portes à la fin de l'hiver : sourcils noués au-dessus d'yeux qui roulent, bouche fendue jusqu'aux oreilles sur des crocs, un rictus que rien ne fait bouger. L'akki a trois doigts griffus, ne porte qu'un pagne de peau de tigre, et ne parle pas. Les akki hantent surtout l'archipel ; ?{d'autres démons cornus du même genre, ailleurs en Orient, restent à décrire.}?
+
+?{Les ogres connaîtraient la même confusion avec les trolls : une race de monstres assez proche pour que l'étranger les mélange, que ceux qui vivent à côté distinguent au premier regard.}?
 
 ## Les unions mêlées
 
@@ -29,5 +31,5 @@ Comme entre toutes les Lignées, l'enfant d'une union mêlée naît de la Ligné
 ## 🗂 Échanges de travail
 
 - **Sources :** séances ChatGPT « Proposer des Lignées anthropes » et « Lignée féline » (22/11/2026) ; fiche ChatGPT « Lignée Oni » (déposée en décembre 2026).
-- **Créée :** 22/11/2026 · **fusionnée** le 24/11/2026 · **Félins et Oni au canon** le 11/12/2026 (trois questionnaires de l'Auteur).
+- **Créée :** 22/11/2026 · **fusionnée** le 24/11/2026 · **Félins et Oni au canon** le 11/12/2026 (trois questionnaires de l'Auteur) · **akki** (oni démons, `espece:oni`) race de monstres distincte des Oni, reconnue au visage-masque, le 13/12/2026 (questionnaire de l'Auteur).
 - **Séances complètes :** archivées dans `docs/archives/lore/monde/` (`20261122_lignee_feline.md`, `20261122_autres_lignees_anthropes.md`, `20261211_lignees_de_l_archipel.md` — fiche Oni et arbitrage du 11/12).

@@ -154,12 +154,25 @@ def test_creation_champs_miroirs(monde):
 	assert m["espece"] == "espece:ane"
 	assert m["acquise_par"] == "character:u_1"
 	assert m["giver"] == "lieu:etable" and m["lieu_parent"] == "lieu:ville"
-	assert m["nom"] == "Âne" and m["image"] == "ane_transparent.png"
+	assert m["nom"] == "Âne"
+	assert "image" not in m  # relue sur l'espèce (`image_de`), jamais recopiée
 	# Le sous-ensemble de champs qui rend le moteur du character opérant.
 	for champ in ("caracteristiques_current", "inventaire", "slots", "equipment_bonus",
 				  "effets_actifs", "combats_recompenses"):
 		assert champ in m
 	assert m["jouable"] is False
+
+
+def test_image_relue_sur_l_espece():
+	"""Une monture achetée avant la conversion garde `cheval_transparent.png` sur son doc :
+	l'image de l'ESPÈCE l'emporte ; le doc ne sert que de repli ; un guide garde son portrait."""
+	ancienne = {"type": "monture", "espece": "espece:cheval", "image": "cheval_transparent.png"}
+	espece = {"_id": "espece:cheval", "image": "cheval_transparent.webp"}
+	assert montures.image_de(ancienne, espece) == "cheval_transparent.webp"
+	assert montures.image_de(ancienne, None) == "cheval_transparent.png"
+	assert montures.image_de({"type": "monture", "espece": "espece:cheval"}, espece) == "cheval_transparent.webp"
+	guide = {"type": "monture", "guide": {"metier": "routes"}, "image": "guide_routes_m_humain01.jpg"}
+	assert montures.image_de(guide, espece) == "guide_routes_m_humain01.jpg"
 
 
 def test_creation_pv_pm_au_max(monde):

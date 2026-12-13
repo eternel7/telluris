@@ -1,0 +1,1898 @@
+{
+	"abhartach_transparent": {
+		"liseré_magenta": 13.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"adze_transparent": {
+		"liseré_magenta": 8.0,
+		"liseré_vert": 6.6,
+		"trous_magenta": 0,
+		"trous_vert": 141
+	},
+	"agneau_vegetal_de_tartarie_transparent": {
+		"liseré_magenta": 9.4,
+		"liseré_vert": 2.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ahuizotl_transparent": {
+		"liseré_magenta": 17.7,
+		"liseré_vert": 1.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"aicha_kandicha_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"aigle_geant_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ammit_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ane_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ange_de_la_connaissance_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 1.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ange_de_la_justice_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 1.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ange_dechu_transparent": {
+		"liseré_magenta": 17.7,
+		"liseré_vert": 1.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"antee_transparent": {
+		"liseré_magenta": 48.3,
+		"liseré_vert": 0.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"antilopes_transparent": {
+		"liseré_magenta": 44.7,
+		"liseré_vert": 0.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"apep_transparent": {
+		"liseré_magenta": 46.0,
+		"liseré_vert": 0.3,
+		"trous_magenta": 8,
+		"trous_vert": 0
+	},
+	"araignee_geante_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 29.7,
+		"trous_magenta": 0,
+		"trous_vert": 7
+	},
+	"araignee_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"archange_de_l_ordre_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 2.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"archange_du_savoir_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 11.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"autruches_transparent": {
+		"liseré_magenta": 30.6,
+		"liseré_vert": 3.5,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"avatar_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 11.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"baku_transparent": {
+		"liseré_magenta": 0.3,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"balaur_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"banshee_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"barghest_transparent": {
+		"liseré_magenta": 64.1,
+		"liseré_vert": 0.2,
+		"trous_magenta": 1,
+		"trous_vert": 0
+	},
+	"basilic_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"besien_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"bete_de_l_apocalypse_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"bete_de_l_apocalypse_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"bete_du_gevaudan_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"bete_glatissante_transparent": {
+		"liseré_magenta": 6.6,
+		"liseré_vert": 1.5,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"bisons_transparent": {
+		"liseré_magenta": 57.4,
+		"liseré_vert": 0.6,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"blemmye_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"boeufs_musques_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"bonnacon_transparent": {
+		"liseré_magenta": 31.6,
+		"liseré_vert": 10.1,
+		"trous_magenta": 0,
+		"trous_vert": 27
+	},
+	"boukhnoun_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"buffles_transparent": {
+		"liseré_magenta": 52.6,
+		"liseré_vert": 0.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"bunyip_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"camazotz_transparent": {
+		"liseré_magenta": 9.0,
+		"liseré_vert": 5.7,
+		"trous_magenta": 0,
+		"trous_vert": 4
+	},
+	"cath_palug_transparent": {
+		"liseré_magenta": 10.9,
+		"liseré_vert": 2.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"centaure_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"centaure_transparent_arc": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"cerbere_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"cerf_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"charon_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"chauve_souris_geante_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"chauve_souris_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"cheval_de_trait_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"cheval_normand_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"cheval_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"cheval_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"chevalier_du_sang_transparent": {
+		"liseré_magenta": 0.3,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"chienne_noire_transparent": {
+		"liseré_magenta": 1.9,
+		"liseré_vert": 7.4,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"chimere_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ciacco_transparent": {
+		"liseré_magenta": 22.1,
+		"liseré_vert": 2.7,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"cockatrice_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"comte_vampire_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"corneille_noire_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"coursier_elfique_transparent": {
+		"liseré_magenta": 12.9,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"coursier_persan_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"crocodile_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"cu_sidhe_transparent": {
+		"liseré_magenta": 6.2,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"cupidon_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"cwn_annwn_transparent": {
+		"liseré_magenta": 0.2,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"cyclope_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 1.6,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"cynocephale_transparent": {
+		"liseré_magenta": 44.7,
+		"liseré_vert": 4.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"dearg_due_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"demon_guerrier_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"demon_majeur_de_la_destinee_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 36.4,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"demon_majeur_de_la_destruction_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 8.5,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"demon_mineur_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.6,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"demon_servant_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"djinn_des_ruines_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"dobhar_chu_transparent": {
+		"liseré_magenta": 5.5,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"doppleganger_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.6,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"dragnard_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"dragon_blanc_transparent": {
+		"liseré_magenta": 8.1,
+		"liseré_vert": 0.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"dragon_de_sang_transparent": {
+		"liseré_magenta": 2.4,
+		"liseré_vert": 8.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"dragon_empereur_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"dragon_hydre_transparent": {
+		"liseré_magenta": 4.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"dragon_rouge_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"dragon_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 2.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"dragon_zombie_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"draugr_transparent": {
+		"liseré_magenta": 21.5,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"dryade_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"dullahan_transparent": {
+		"liseré_magenta": 1.3,
+		"liseré_vert": 4.8,
+		"trous_magenta": 0,
+		"trous_vert": 42
+	},
+	"each_uisge_transparent": {
+		"liseré_magenta": 11.5,
+		"liseré_vert": 6.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"each_uisge_transparent01": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"eale_transparent": {
+		"liseré_magenta": 22.4,
+		"liseré_vert": 1.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"echidna_transparent": {
+		"liseré_magenta": 0.7,
+		"liseré_vert": 3.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ecureuil_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 1.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"elementaux_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 5.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"elephants_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"elephants_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"failinis_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 24.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"familier_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"familier_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"familier_transparent02": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 2.0,
+		"trous_magenta": 0,
+		"trous_vert": 16
+	},
+	"familier_transparent03": {
+		"liseré_magenta": 3.6,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"fanany_transparent": {
+		"liseré_magenta": 0.3,
+		"liseré_vert": 1.4,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"fantome_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"faoladh_transparent": {
+		"liseré_magenta": 16.5,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"fauves_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"fauves_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"fauves_transparent02": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"fee_transparent": {
+		"liseré_magenta": 11.6,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"fils_de_muspell_transparent": {
+		"liseré_magenta": 0.9,
+		"liseré_vert": 15.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"fils_de_muspell_transparent01": {
+		"liseré_magenta": 2.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"fils_de_sobek_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"flamants_transparent": {
+		"liseré_magenta": 1.1,
+		"liseré_vert": 13.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"furie_alecto_transparent": {
+		"liseré_magenta": 1.2,
+		"liseré_vert": 0.9,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"furie_megere_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 9.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"furie_tisiphone_transparent": {
+		"liseré_magenta": 2.7,
+		"liseré_vert": 3.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"gargouille_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"gashadokuro_transparent": {
+		"liseré_magenta": 18.5,
+		"liseré_vert": 1.6,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"geant_de_ad_transparent": {
+		"liseré_magenta": 22.7,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"geant_du_mont_saint_michel_transparent": {
+		"liseré_magenta": 10.4,
+		"liseré_vert": 0.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"geant_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 2.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"geant_transparent01": {
+		"liseré_magenta": 5.2,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"genie_transparent": {
+		"liseré_magenta": 1.4,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"geryon_transparent": {
+		"liseré_magenta": 23.5,
+		"liseré_vert": 0.6,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ghul_des_sables_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"gnome_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 3.7,
+		"trous_magenta": 0,
+		"trous_vert": 6
+	},
+	"gobelin_chamanique_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"gobelin_des_marais_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"gobelin_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"gobelin_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"golem_de_chair_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"golem_de_fer_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"golem_de_pierre_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"golem_de_pierre_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 20.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"gorgone_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"gorgone_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"goule_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"grand_dragon_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"grand_faucon_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"grand_phenix_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"grand_sanglier_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"grand_sanglier_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"grands_singes_transparent": {
+		"liseré_magenta": 56.2,
+		"liseré_vert": 1.2,
+		"trous_magenta": 3,
+		"trous_vert": 0
+	},
+	"griffon_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 7.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"grootslang_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"gwyn_ap_nudd_transparent": {
+		"liseré_magenta": 13.6,
+		"liseré_vert": 2.4,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"harpie_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"hippogriffe_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"hippopotames_transparent": {
+		"liseré_magenta": 44.7,
+		"liseré_vert": 0.9,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"hircocerf_transparent": {
+		"liseré_magenta": 14.8,
+		"liseré_vert": 10.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"homme_arbre_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 1.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"homme_au_sac_transparent": {
+		"liseré_magenta": 29.2,
+		"liseré_vert": 1.7,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"horreur_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"hrimthurs_transparent": {
+		"liseré_magenta": 37.0,
+		"liseré_vert": 2.8,
+		"trous_magenta": 4,
+		"trous_vert": 0
+	},
+	"hrimthurs_transparent01": {
+		"liseré_magenta": 1.6,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"hydre_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 1.4,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"hydre_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"hydrus_transparent": {
+		"liseré_magenta": 10.5,
+		"liseré_vert": 13.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"hyenes_transparent": {
+		"liseré_magenta": 45.0,
+		"liseré_vert": 1.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ichneumon_transparent": {
+		"liseré_magenta": 44.9,
+		"liseré_vert": 0.4,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ifrit_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"illuyanka_transparent": {
+		"liseré_magenta": 0.2,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"impundulu_transparent": {
+		"liseré_magenta": 21.5,
+		"liseré_vert": 1.4,
+		"trous_magenta": 2,
+		"trous_vert": 0
+	},
+	"incube_transparent": {
+		"liseré_magenta": 0.3,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"inkanyamba_transparent": {
+		"liseré_magenta": 11.7,
+		"liseré_vert": 5.3,
+		"trous_magenta": 0,
+		"trous_vert": 1
+	},
+	"jorogumo_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"jorogumo_transparent01": {
+		"liseré_magenta": 0.9,
+		"liseré_vert": 38.7,
+		"trous_magenta": 0,
+		"trous_vert": 4
+	},
+	"kalanoro_transparent": {
+		"liseré_magenta": 0.2,
+		"liseré_vert": 0.5,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"kappa_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"kappa_transparent01": {
+		"liseré_magenta": 38.7,
+		"liseré_vert": 0.5,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"kelpie_transparent": {
+		"liseré_magenta": 27.8,
+		"liseré_vert": 2.9,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"kelpie_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 1.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"kongamato_transparent": {
+		"liseré_magenta": 18.7,
+		"liseré_vert": 0.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"kraken_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ladon_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"lalomena_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 14.0,
+		"trous_magenta": 0,
+		"trous_vert": 5
+	},
+	"lamie_transparent": {
+		"liseré_magenta": 0.8,
+		"liseré_vert": 20.7,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"lapin_cornu_transparent": {
+		"liseré_magenta": 45.8,
+		"liseré_vert": 1.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"lapin_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"leprechaun_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 1.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"leucrocotta_transparent": {
+		"liseré_magenta": 50.5,
+		"liseré_vert": 1.5,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"leviathan_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"lhamia_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"liche_transparent": {
+		"liseré_magenta": 0.3,
+		"liseré_vert": 0.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"liche_transparent01": {
+		"liseré_magenta": 0.7,
+		"liseré_vert": 0.4,
+		"trous_magenta": 0,
+		"trous_vert": 66
+	},
+	"liche_transparent02": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 1.4,
+		"trous_magenta": 0,
+		"trous_vert": 1
+	},
+	"liche_transparent03": {
+		"liseré_magenta": 0.2,
+		"liseré_vert": 0.5,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"liche_transparent04": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"licorne_transparent": {
+		"liseré_magenta": 40.9,
+		"liseré_vert": 2.6,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"lievre_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"lion_des_enfers_transparent": {
+		"liseré_magenta": 40.6,
+		"liseré_vert": 1.7,
+		"trous_magenta": 5,
+		"trous_vert": 0
+	},
+	"lonza_transparent": {
+		"liseré_magenta": 3.4,
+		"liseré_vert": 4.9,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"loup_garou_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"loup_geant_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"loup_geant_transparent_monture": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"loup_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"loup_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"louve_maigre_transparent": {
+		"liseré_magenta": 16.0,
+		"liseré_vert": 5.4,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"lycaon_transparent": {
+		"liseré_magenta": 0.2,
+		"liseré_vert": 12.7,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"malacoda_transparent": {
+		"liseré_magenta": 8.2,
+		"liseré_vert": 2.9,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"malandhir_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"malebranche_transparent": {
+		"liseré_magenta": 14.4,
+		"liseré_vert": 0.4,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"mammouth_transparent": {
+		"liseré_magenta": 50.7,
+		"liseré_vert": 0.9,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"manticore_transparent": {
+		"liseré_magenta": 50.2,
+		"liseré_vert": 0.8,
+		"trous_magenta": 12,
+		"trous_vert": 0
+	},
+	"mapinguari_transparent": {
+		"liseré_magenta": 53.7,
+		"liseré_vert": 0.4,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"marid_transparent": {
+		"liseré_magenta": 24.5,
+		"liseré_vert": 2.8,
+		"trous_magenta": 8,
+		"trous_vert": 2
+	},
+	"mere_gelee_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.4,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"mimique_transparent": {
+		"liseré_magenta": 7.9,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"minos_transparent": {
+		"liseré_magenta": 13.9,
+		"liseré_vert": 2.6,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"minotaure_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"mngwa_transparent": {
+		"liseré_magenta": 37.8,
+		"liseré_vert": 1.5,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"mokele_mbembe_transparent": {
+		"liseré_magenta": 46.1,
+		"liseré_vert": 0.6,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"momie_transparent": {
+		"liseré_magenta": 48.3,
+		"liseré_vert": 0.7,
+		"trous_magenta": 6,
+		"trous_vert": 0
+	},
+	"monoceros_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"monopode_transparent": {
+		"liseré_magenta": 62.8,
+		"liseré_vert": 1.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"monture_angelique_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"monture_demoniaque_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.7,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"monture_squelette_transparent": {
+		"liseré_magenta": 23.7,
+		"liseré_vert": 0.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"mulet_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"murene_geante_transparent": {
+		"liseré_magenta": 0.2,
+		"liseré_vert": 6.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"murene_geante_transparent01": {
+		"liseré_magenta": 16.3,
+		"liseré_vert": 1.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"mushhushshu_transparent": {
+		"liseré_magenta": 1.5,
+		"liseré_vert": 1.0,
+		"trous_magenta": 0,
+		"trous_vert": 14
+	},
+	"naga_transparent": {
+		"liseré_magenta": 5.7,
+		"liseré_vert": 7.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"nahual_transparent": {
+		"liseré_magenta": 0.9,
+		"liseré_vert": 2.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"naiade_transparent": {
+		"liseré_magenta": 0.2,
+		"liseré_vert": 2.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"nasnas_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"nereide_transparent": {
+		"liseré_magenta": 43.4,
+		"liseré_vert": 1.0,
+		"trous_magenta": 53,
+		"trous_vert": 0
+	},
+	"nereide_transparent02": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"nopperabo_transparent": {
+		"liseré_magenta": 25.0,
+		"liseré_vert": 1.5,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"nosferatu_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"nuckelavee_transparent": {
+		"liseré_magenta": 1.9,
+		"liseré_vert": 25.5,
+		"trous_magenta": 0,
+		"trous_vert": 11
+	},
+	"nuee_de_scarabees_transparent": {
+		"liseré_magenta": 15.2,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"oceanide_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"oiseau_tonnerre_transparent": {
+		"liseré_magenta": 10.7,
+		"liseré_vert": 3.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"oiseaux_de_proies_transparent": {
+		"liseré_magenta": 51.3,
+		"liseré_vert": 0.4,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ondin_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"orc_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"orc_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"oreade_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 1.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ours_polaire_transparent": {
+		"liseré_magenta": 2.3,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"ours_transparent": {
+		"liseré_magenta": 8.4,
+		"liseré_vert": 1.4,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"parandrus_transparent": {
+		"liseré_magenta": 55.8,
+		"liseré_vert": 1.8,
+		"trous_magenta": 6,
+		"trous_vert": 0
+	},
+	"pard_transparent": {
+		"liseré_magenta": 32.4,
+		"liseré_vert": 0.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"pegase_transparent": {
+		"liseré_magenta": 2.5,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"penanggalan_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 26.6,
+		"trous_magenta": 0,
+		"trous_vert": 17
+	},
+	"petit_dragon_transparent": {
+		"liseré_magenta": 10.7,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"phenix_transparent": {
+		"liseré_magenta": 0.7,
+		"liseré_vert": 0.3,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"phlegyas_transparent": {
+		"liseré_magenta": 39.0,
+		"liseré_vert": 1.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"phoque_demoniaque_transparent": {
+		"liseré_magenta": 1.7,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"phoques_et_morses_transparent": {
+		"liseré_magenta": 17.2,
+		"liseré_vert": 2.9,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"plutus_transparent": {
+		"liseré_magenta": 15.0,
+		"liseré_vert": 3.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"poissons_mammiferes_marins_transparent": {
+		"liseré_magenta": 20.0,
+		"liseré_vert": 2.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"polar_kraken_transparent": {
+		"liseré_magenta": 0.4,
+		"liseré_vert": 3.0,
+		"trous_magenta": 0,
+		"trous_vert": 72
+	},
+	"poney_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"pontianak_transparent": {
+		"liseré_magenta": 11.1,
+		"liseré_vert": 1.5,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"pontianak_transparent01": {
+		"liseré_magenta": 0.7,
+		"liseré_vert": 54.3,
+		"trous_magenta": 0,
+		"trous_vert": 79
+	},
+	"prince_demon_transparent": {
+		"liseré_magenta": 0.6,
+		"liseré_vert": 21.0,
+		"trous_magenta": 0,
+		"trous_vert": 32
+	},
+	"qilin_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 2.7,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"qudar_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"rapaces_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"rat_geant_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"rat_geant_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"reine_lhamia_transparent": {
+		"liseré_magenta": 53.9,
+		"liseré_vert": 0.3,
+		"trous_magenta": 16,
+		"trous_vert": 0
+	},
+	"rejeton_demoniaque_transparent": {
+		"liseré_magenta": 0.7,
+		"liseré_vert": 25.7,
+		"trous_magenta": 0,
+		"trous_vert": 36
+	},
+	"renard_transparent01": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"rennes_transparent": {
+		"liseré_magenta": 51.8,
+		"liseré_vert": 0.4,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"revenant_transparent": {
+		"liseré_magenta": 47.8,
+		"liseré_vert": 0.4,
+		"trous_magenta": 24,
+		"trous_vert": 0
+	},
+	"roc_transparent": {
+		"liseré_magenta": 49.5,
+		"liseré_vert": 0.1,
+		"trous_magenta": 3,
+		"trous_vert": 0
+	},
+	"roi_des_tombes_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"roi_liche_transparent": {
+		"liseré_magenta": 11.6,
+		"liseré_vert": 5.0,
+		"trous_magenta": 0,
+		"trous_vert": 1
+	},
+	"salamandre_de_braise_transparent": {
+		"liseré_magenta": 0.5,
+		"liseré_vert": 11.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"salamandre_de_braise_transparent01": {
+		"liseré_magenta": 0.3,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"sanglier_apprivoise_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"sanglier_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"satyre_transparent": {
+		"liseré_magenta": 12.4,
+		"liseré_vert": 2.6,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"scorpion_geant_transparent": {
+		"liseré_magenta": 20.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"scorpion_geant_transparent01": {
+		"liseré_magenta": 2.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"seigneur_du_sang_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"seraphin_transparent": {
+		"liseré_magenta": 3.6,
+		"liseré_vert": 0.7,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"serpent_de_marcel_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.7,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"serpent_geant_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"serpent_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"serpopard_transparent": {
+		"liseré_magenta": 38.4,
+		"liseré_vert": 0.5,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"silat_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 10.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"singes_transparent": {
+		"liseré_magenta": 25.1,
+		"liseré_vert": 1.6,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"sirene_transparent": {
+		"liseré_magenta": 15.7,
+		"liseré_vert": 3.8,
+		"trous_magenta": 0,
+		"trous_vert": 1
+	},
+	"slime_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"songomby_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"spectre_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 16.7,
+		"trous_magenta": 0,
+		"trous_vert": 369
+	},
+	"sphinx_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"squelette_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"strigoi_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"succube_transparent": {
+		"liseré_magenta": 2.6,
+		"liseré_vert": 0.8,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"tarasque_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"taureau_transparent": {
+		"liseré_magenta": 49.0,
+		"liseré_vert": 0.2,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"tengu_transparent": {
+		"liseré_magenta": 1.4,
+		"liseré_vert": 24.8,
+		"trous_magenta": 0,
+		"trous_vert": 10
+	},
+	"teryel_transparent": {
+		"liseré_magenta": 5.5,
+		"liseré_vert": 2.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"titan_transparent": {
+		"liseré_magenta": 0.4,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"tokantongotra_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"tokoloshe_transparent": {
+		"liseré_magenta": 20.5,
+		"liseré_vert": 1.7,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"tortues_marines_transparent": {
+		"liseré_magenta": 1.6,
+		"liseré_vert": 6.3,
+		"trous_magenta": 0,
+		"trous_vert": 123
+	},
+	"trimobe_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 2.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"triton_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"troglodyte_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"troll_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"twrch_trwyth_transparent": {
+		"liseré_magenta": 20.4,
+		"liseré_vert": 1.8,
+		"trous_magenta": 0,
+		"trous_vert": 1
+	},
+	"ulfhedinn_transparent": {
+		"liseré_magenta": 6.6,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"uturuncu_transparent": {
+		"liseré_magenta": 0.4,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"vampire_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"vers_des_sables_transparent": {
+		"liseré_magenta": 46.1,
+		"liseré_vert": 0.5,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"vouivre_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"wendigo_transparent": {
+		"liseré_magenta": 11.3,
+		"liseré_vert": 2.1,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"wyvern_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"wyvern_transparent01": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"xiuhcoatl_transparent": {
+		"liseré_magenta": 0.3,
+		"liseré_vert": 3.0,
+		"trous_magenta": 0,
+		"trous_vert": 775
+	},
+	"xiuhcoatl_transparent01": {
+		"liseré_magenta": 0.9,
+		"liseré_vert": 1.6,
+		"trous_magenta": 0,
+		"trous_vert": 46
+	},
+	"yacks_transparent": {
+		"liseré_magenta": 19.1,
+		"liseré_vert": 3.7,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"yamata_no_orochi_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"zmey_gorynych_transparent": {
+		"liseré_magenta": 0.1,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	},
+	"zombie_transparent": {
+		"liseré_magenta": 0.0,
+		"liseré_vert": 0.0,
+		"trous_magenta": 0,
+		"trous_vert": 0
+	}
+}

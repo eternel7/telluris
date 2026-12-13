@@ -1,0 +1,68 @@
+[
+	{
+		"_id": "espece:oni",
+		"type": "espece",
+		"nom": "Akki (Oni démon)",
+		"genre": "m",
+		"image": "oni_transparent.webp",
+		"description": "Démon cornu des montagnes de l'archipel, deux fois haut comme un homme, à la peau d'un rouge ou d'un bleu cru et à la crinière hirsute. Son visage est celui des masques qu'on accroche aux portes à la fin de l'hiver : sourcils noués au-dessus d'yeux jaunes qui roulent, bouche fendue jusqu'aux oreilles sur des crocs, un rictus que rien ne fait bouger. Trois doigts griffus à chaque main, un pagne de peau de tigre pour tout vêtement, une massue de fer cloutée à l'épaule ; il ne dit pas un mot. Il pille, enlève et dévore. L'étranger le confond parfois avec un Oni, jamais les gens de l'archipel : l'Oni a un visage, l'akki un masque. Les uns le disent né de la colère des morts, les autres d'un portail de l'autre monde ; les haricots grillés qu'on lui jette, eux, n'ont jamais rien prouvé.",
+		"base_attributes": {
+			"V": {
+				"min": 6,
+				"max": 6
+			},
+			"F": {
+				"min": 60,
+				"max": 80
+			},
+			"R": {
+				"min": 55,
+				"max": 75
+			},
+			"Ag": {
+				"min": 25,
+				"max": 40
+			},
+			"Vol": {
+				"min": 35,
+				"max": 50
+			},
+			"Int": {
+				"min": 15,
+				"max": 30
+			},
+			"Cha": {
+				"min": 0,
+				"max": 10
+			},
+			"Ch": {
+				"min": 15,
+				"max": 30
+			}
+		},
+		"tags": [
+			"monstre",
+			"humanoide",
+			"guerrier",
+			"predateur",
+			"ia_berserker"
+		],
+		"items": [
+			"item:Kanabo",
+			"item:Tetsubo",
+			"item:Braies_fourrure",
+			"item:Etole_de_fourrure",
+			"item:Bracelets_os"
+		],
+		"proprietes": {},
+		"competences": [
+			"competence:monstre_hurlement_terrifiant"
+		],
+		"effectif": [
+			3,
+			6
+		],
+		"armure_naturelle": 1,
+		"animation": "animation:son_ogre_03"
+	}
+]
