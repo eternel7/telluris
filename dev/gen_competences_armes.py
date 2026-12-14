@@ -99,6 +99,7 @@ EXCEPTIONS = {
 	"garde_absolue": (CAC, "« il détourne toutes les lames »"),
 	"fleche": (CAC, "course pointe en avant"),
 	"poignet_souple": (CAC, "« la lame tourne dans sa main »"),
+	"il_de_l_escrimeur": (CAC, "riposte : il répond à l'arme"),
 	"lame_vivante": (CAC, "« l'épée … pare d'elle-même »"),
 	"maitre_d_armes": (CAC, "« l'arme … c'est le bout de son bras »"),
 	# ── Forestier ──

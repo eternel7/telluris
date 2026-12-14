@@ -55,6 +55,10 @@ function _sortEffetsLabel(e, prefixeDegats) {
 	// Partage de soin : la part des PV rendus aux AUTRES qui revient au lanceur.
 	if (e.partage_soin) parts.push(`↺ ${_fx(e, 'partage_soin', e.partage_soin)} % au lanceur`);
 	for (const [k, v] of Object.entries(e.buffs || {})) parts.push(`${_fx(e, 'buffs.' + k, (v > 0 ? '+' : '') + v)} ${k}`);
+	// Buff du LANCEUR d'une capacité qui vise un ennemi (combat._buff_du_lanceur).
+	for (const [k, v] of Object.entries(e.buffs_lanceur || {})) {
+		parts.push(`soi : ${_fx(e, 'buffs_lanceur.' + k, (v > 0 ? '+' : '') + v)} ${k}`);
+	}
 	if (e.regen_pv) parts.push(_regenFx(e, 'regen_pv', 'PV'));
 	if (e.regen_pm) parts.push(_regenFx(e, 'regen_pm', 'PM'));
 	if (e.esquive) parts.push(`esquive +${_fx(e, 'esquive', e.esquive)}`);
@@ -89,6 +93,8 @@ function _sortEffetsLabel(e, prefixeDegats) {
 	if (e.ambidextre) parts.push('⚔️ seconde arme sans malus');
 	// Passive : nomme l'espèce et le grade des traces relevées (utils/traces.pisteur).
 	if (e.pistage) parts.push('🐾 lit les traces (espèce et grade)');
+	// Passive : contre-attaque après un coup de mêlée raté (combat._riposter).
+	if (e.riposte) parts.push('↩️ riposte (1×/round, après un coup de mêlée raté)');
 	if (e.lien_vie) {
 		parts.push(`🔗 lien de vie ${_fx(e, 'lien_vie.part', e.lien_vie.part)} %`
 			+ (e.lien_vie.reduction ? ` (−${e.lien_vie.reduction} % absorbés)` : ''));

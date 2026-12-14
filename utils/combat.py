@@ -2887,6 +2887,27 @@ def _payer_cout_pv(combat_doc: dict, joueur: dict, source: dict, cout_pv: int) -
 	}, joueur))
 
 
+def _buff_du_lanceur(combat_doc: dict, joueur: dict, source: dict, effets: dict) -> None:
+	"""BUFF DU LANCEUR (`effets.buffs_lanceur`, RÉSOLU) d'une capacité qui vise un ENNEMI :
+	posé sur le lanceur au lancement, touche ou non (comme `cout_pv`), pour la `duree` de
+	la capacité — Défi d'honneur du duelliste : il provoque ET il s'échauffe. Entrée à part
+	(`source_id` suffixé) : ne remplace pas le debuff que la même capacité pose sur sa cible."""
+	buffs = {c: v for c, v in ((effets or {}).get("buffs_lanceur") or {}).items() if v}
+	if not buffs or (effets or {}).get("duree", 0) in (0, None) or not _debout(joueur):
+		return
+	src = dict(source or {}, id=f"{identite_source(source)}:lanceur")
+	entree = _empiler_effet_combat(joueur, src, {"buffs": buffs, "duree": effets["duree"]},
+								   combat_doc["tour"])
+	if entree:
+		combat_doc.setdefault("log", []).append(_avec_etat({
+			"tour": int(combat_doc.get("tour", 0) or 0), "acteur": joueur.get("nom", "?"),
+			"kind": "sys",
+			"texte": f"{(source or {}).get('icon', '✨')} {joueur.get('nom', '?')} s'échauffe : "
+					 + ", ".join(f"{c} {v:+d}" for c, v in buffs.items())
+					 + f" ({entree['restants']} tour(s)).",
+		}, joueur))
+
+
 def _armer_incantation(combat_doc: dict, joueur: dict, sdoc: dict, effets: dict,
 					   cible_id: str | None, dx, dy, kind: str = "sort",
 					   camp: str = "joueur") -> dict:
@@ -4107,6 +4128,9 @@ def build_joueur_snapshot(character: dict, joueur_index: int = 0) -> dict:
 		# AMBIDEXTRE (passive) : pas de malus de précision à la seconde arme
 		# (`coups_du_profil`). Absent (agrégat d'avant, monstre) ⇒ malus.
 		"ambidextre": _eff_int((character.get("competences_bonus") or {}).get("ambidextre")),
+		# RIPOSTE (passive, exigence d'arme déjà tranchée par l'agrégat) : contre-attaque
+		# après un coup de mêlée raté (`_riposter`). Absent (agrégat d'avant) ⇒ jamais.
+		"riposte": _eff_int((character.get("competences_bonus") or {}).get("riposte")),
 		# Outils de crochetage du SAC (meilleur en tête) : ils n'augmentent le seuil que de qui
 		# sait déjà désamorcer — sans la compétence, inutile de relire l'inventaire.
 		"outils_desamorcage": (pieges_util.outils_desamorcage(character.get("inventaire"), get_doc)
@@ -6448,8 +6472,9 @@ def _do_attack_on(combat_doc: dict, attaquant: dict, defenseur: dict,
 		coups = [c for c in coups if int(c[0].get("portee", 1) or 1) >= dist] or coups
 	fumble = False
 	for n, (sous, skill, notation) in enumerate(coups):
+		# … ni s'il est tombé lui-même sur une RIPOSTE au premier (`_riposter`).
 		if n and (defenseur.get("currentPV", 0) <= 0 or defenseur.get("vivant") is False
-				  or combat_doc.get("status") != "active"):
+				  or attaquant.get("vivant") is False or combat_doc.get("status") != "active"):
 			break
 		fumble = _coup_sur(combat_doc, attaquant, defenseur, sous, skill, notation) or fumble
 	if fumble:
@@ -6561,7 +6586,41 @@ def _coup_sur(combat_doc: dict, attaquant: dict, defenseur: dict, profil: dict,
 			),
 		}, "fumble" if jet["fumble"] else "miss", defenseur.get("id", ""),
 			acteur_id=attaquant.get("id", "")), attaquant))
+		if est_joueur:
+			_riposter(combat_doc, defenseur, attaquant, profil)
 	return bool(jet["fumble"])
+
+
+# ── Riposte (passive `riposte`, duelliste) ────────────────────────────────────────
+# Un coup de MÊLÉE d'un monstre qui RATE un acteur du camp du joueur portant la passive lui
+# ouvre une contre-attaque : son arme de mêlée, jet de toucher NORMAL (aucune touche
+# automatique), mêmes dégâts et journal qu'une attaque (`_frapper_monstre`), sans action
+# décomptée — un échec critique coûte quand même, comme le coup d'opportunité. Une fois par
+# round (`riposte_tour`), sur un attaquant à l'allonge de son arme et pas dans son dos.
+
+def _riposter(combat_doc: dict, defenseur: dict, attaquant: dict, profil_attaque: dict | None) -> None:
+	if (_eff_int(defenseur.get("riposte")) <= 0
+			or (profil_attaque or {}).get("mode", "cac") != "cac"
+			or combat_doc.get("status") != "active"
+			or not _debout(defenseur) or not _debout(attaquant)
+			or defenseur.get("riposte_tour") == combat_doc.get("tour")
+			or not defenseur.get("pos") or not attaquant.get("pos")):
+		return
+	profil = _profil_attaque(defenseur, "cac")
+	if (profil.get("mode") != "cac"
+			or _cheby(defenseur, attaquant) > max(1, int(profil.get("portee", 1) or 1))
+			or _dans_le_dos(defenseur, attaquant)):
+		return
+	defenseur["riposte_tour"] = combat_doc.get("tour")
+	combat_doc["log"].append(_avec_etat({
+		"tour": combat_doc["tour"], "acteur": defenseur.get("nom", "?"), "kind": "sys",
+		"texte": f"↩️ {defenseur.get('nom', '?')} pare et riposte !",
+	}, defenseur))
+	_result, jet = _frapper_monstre(combat_doc, defenseur, attaquant, profil)   # ne décompte rien
+	if jet.get("fumble"):
+		_appliquer_fumble(combat_doc, defenseur)
+	if not attaquant.get("vivant", True):
+		_check_victory(combat_doc)
 
 
 def _joueurs_vivants(combat_doc: dict) -> list:
@@ -9537,6 +9596,7 @@ def _resoudre_action_joueur(
 			if "error" in result:
 				return result   # rien n'a été payé : le sort n'est jamais parti
 			_payer_cout_pv(combat_doc, joueur, sdoc, cout_pv)
+			_buff_du_lanceur(combat_doc, joueur, sdoc, effets)
 
 		# Les composants consommés quittent le sac → la charge portée baisse.
 		poids_consommes = float(sort.get("poids_consommes", 0) or 0)
@@ -9609,6 +9669,7 @@ def _resoudre_action_joueur(
 			if "error" in result:
 				return result   # rien n'a été payé : la compétence n'est jamais partie
 			_payer_cout_pv(combat_doc, joueur, competence, cout_pv)
+			_buff_du_lanceur(combat_doc, joueur, competence, effets)
 
 		result["currentPM"] = joueur["currentPM"]
 		# ⚠️ Une incantation LONGUE ne passe pas par ce compteur : ses PA sont déjà décomptés

@@ -194,8 +194,8 @@ def _fusionner_formules(a: dict, b: dict) -> dict:
 	"""Deux sous-blocs `formules` réunis : même clé ⇒ formules concaténées (`+`)."""
 	out = {k: (dict(v) if isinstance(v, dict) else v) for k, v in (a or {}).items()}
 	for k, v in (b or {}).items():
-		if k == "buffs":
-			buffs = out.setdefault("buffs", {})
+		if k in ("buffs", "buffs_lanceur"):
+			buffs = out.setdefault(k, {})
 			for c, f in (v or {}).items():
 				buffs[c] = concat_degats(buffs.get(c, ""), f)
 		else:
@@ -220,10 +220,14 @@ def resoudre_effets(effets: dict, caracts: dict, des_fn=None) -> dict:
 			eff[cle] = resoudre_notation(eff[cle], caracts)
 	if formules:
 		buffs = dict(eff.get("buffs") or {})
+		buffs_lanceur = dict(eff.get("buffs_lanceur") or {})
 		for cle, texte in formules.items():
 			if cle == "buffs":
 				for c, f in (texte or {}).items():
 					buffs[c] = int(buffs.get(c, 0) or 0) + evaluer_formule(f, caracts)
+			elif cle == "buffs_lanceur":
+				for c, f in (texte or {}).items():
+					buffs_lanceur[c] = int(buffs_lanceur.get(c, 0) or 0) + evaluer_formule(f, caracts)
 			elif cle in FORMULE_CLES_ENTIERES:
 				eff[cle] = int(eff.get(cle, 0) or 0) + evaluer_formule(texte, caracts)
 			elif cle == FORMULE_LIEN_VIE_PART:
@@ -233,6 +237,8 @@ def resoudre_effets(effets: dict, caracts: dict, des_fn=None) -> dict:
 				# Part résolue à 0 : lien INERTE, donc absent (même règle que `_lien_vie_dict`).
 				eff["lien_vie"] = lien if lien["part"] > 0 else None
 		eff["buffs"] = {c: v for c, v in buffs.items() if v}
+		if buffs_lanceur or "buffs_lanceur" in eff:
+			eff["buffs_lanceur"] = {c: v for c, v in buffs_lanceur.items() if v}
 		for cle in FORMULE_CLES_ENTIERES:
 			if cle in eff and cle not in ("regen_pv", "regen_pm"):
 				eff[cle] = max(0, int(eff[cle] or 0))
@@ -265,8 +271,8 @@ def apercu_effets(effets: dict, caracts: dict) -> dict:
 	eff = dict(effets or {})
 	brut = {k: eff[k] for k in ("degats", "degats_pm", "soin") if est_formule(eff.get(k))}
 	for k, v in (eff.get("formules") or {}).items():
-		if k == "buffs":
-			brut.update({f"buffs.{c}": f for c, f in (v or {}).items()})
+		if k in ("buffs", "buffs_lanceur"):
+			brut.update({f"{k}.{c}": f for c, f in (v or {}).items()})
 		elif k == FORMULE_LIEN_VIE_PART:
 			brut["lien_vie.part"] = v
 		else:
@@ -374,6 +380,8 @@ def _bonus_dict(raw) -> dict:
 	- `ambidextre` : PASSIVE de compétence — pas de malus de précision à la seconde arme,
 	  qui retrouve toute la part de F (dé et bonus).
 	- `pistage` : PASSIVE de compétence — lit l'espèce et le grade des traces (utils/traces.py).
+	- `riposte` : PASSIVE de compétence — une fois par round, un coup de MÊLÉE d'un monstre
+	  qui le RATE lui ouvre une contre-attaque à l'arme, jet de toucher NORMAL (combat._riposter).
 
 	⚠️ Toutes les clés neuves sont ≥ 0 par nature : le clamp d'`_as_int` reste valide, et
 	un doc déjà en base les reçoit à leur valeur neutre (aucune migration, CLAUDE.md §4)."""
@@ -396,6 +404,16 @@ def _bonus_dict(raw) -> dict:
 			continue
 		try:
 			buffs[str(k)] = int(v)
+		except (TypeError, ValueError):
+			continue
+	# BUFF DU LANCEUR : même lecture que `buffs` (entier ou formule), sous-bloc à part.
+	buffs_lanceur = {}
+	for k, v in (raw.get("buffs_lanceur") or {}).items():
+		if est_formule(v):
+			formules.setdefault("buffs_lanceur", {})[str(k)] = str(v).strip()
+			continue
+		try:
+			buffs_lanceur[str(k)] = int(v)
 		except (TypeError, ValueError):
 			continue
 	out = {
@@ -429,6 +447,9 @@ def _bonus_dict(raw) -> dict:
 		# le force à viser le lanceur (cf. combat `_cible_joueur`). Part à durée à part
 		# entière (`part_durative`) : une provocation pure est un debuff.
 		"provocation": _as_int(raw.get("provocation")),
+		# BUFF DU LANCEUR ({carac: Δ}) d'une capacité qui vise un ENNEMI : posé sur le lanceur
+		# au lancement, pour la même `duree` (combat `_buff_du_lanceur`). Défi d'honneur.
+		"buffs_lanceur": buffs_lanceur,
 		# ÉCHANGE DE PLACE (1) : le lanceur et la cible désignée — allié, ou ENNEMI touché par
 		# le jet — permutent leurs cases (cf. combat `_echanger`). Aucune limite de distance dans le moteur : la
 		# PORTÉE de la capacité en décide — « Attention, messire ! » s'écrit `portee: 1`.
@@ -465,6 +486,8 @@ def _bonus_dict(raw) -> dict:
 		# PISTAGE (1, passive) : le porteur, dans le groupe, nomme l'espèce et le grade des
 		# traces relevées à chaque pas (cf. utils/traces.pisteur).
 		"pistage": min(1, _as_int(raw.get("pistage"))),
+		# RIPOSTE (1, passive) : contre-attaque après un coup de mêlée raté (combat._riposter).
+		"riposte": min(1, _as_int(raw.get("riposte"))),
 	}
 	# Champ entier à formule : il ne garde que sa part constante (0) — la formule fait foi.
 	for k in formules:
