@@ -98,10 +98,15 @@ def derivees_affichees(character: dict, derived: dict) -> dict:
 								  max(0, consommables.canalisation_bonus(character)))
 	avec_degats_par_arme(character, derived)
 	derived["detail"] = derivees_detail(character, derived)
+	derived.pop("degats_par_arme", None)
 	return derived
 
 
 # ── Origine des dérivées (bulle d'aide de la fiche) ──────────────────────────────
+
+_NOTE_DEGATS = ("Dés de l'arme : dés de dégâts propres à l'arme — ceux de son modèle et ceux "
+				"qu'ajoutent sa matière et ses qualités (mithril, démoniaque…). Bonus fixe : ce "
+				"qu'elle ajoute au total du jet.")
 
 # Champ d'`EquipmentBonus.derivees_sources` lu par chaque dérivée.
 _CHAMP_OBJET = {
@@ -181,15 +186,27 @@ def derivees_detail(character: dict, derived: dict) -> dict:
 		return [{"lib": f"(F {F} × {wf} + Ag {Ag} × {wag}) ÷ 4",
 				 "val": character_stats.precision_typologie(F, Ag, typo)}] + objets("cc_bonus")
 
-	def degats(code, val):
-		de = character_stats._caract_to_dice_(val)
-		t = [{"lib": f"Dé de {code} {val}", "val": f"1D{de}"},
-			 {"lib": f"{code} {val} ÷ {fac}", "val": val // fac}]
-		if eq.get("degats_dice"):
-			t.append({"lib": "Dés d'arme", "val": eq["degats_dice"]})
-		if e("degats_bonus"):
-			t.append({"lib": "Bonus d'arme", "val": e("degats_bonus")})
+	def degats(code, val, des=None, plat=None, force=True):
+		"""Termes d'UN jet de dégâts : part de la caract (si elle revient à ce jet), puis les
+		dés et le bonus fixe de l'arme (ou, sans `des`/`plat`, de tout l'équipement)."""
+		t = []
+		if force:
+			t += [{"lib": f"Dé de {code} {val}", "val": f"1D{character_stats._caract_to_dice_(val)}"},
+				  {"lib": f"Bonus de {code} : {code} {val} ÷ {fac}", "val": val // fac}]
+		des = character_stats.grouper_des(eq.get("degats_dice", "") if des is None else des)
+		plat = e("degats_bonus") if plat is None else plat
+		if des:
+			t.append({"lib": "Dés de l'arme", "val": des})
+		if plat:
+			t.append({"lib": "Bonus fixe de l'arme", "val": plat})
 		return t
+
+	# Deux armes : un jet par arme, chacune avec SES dés (`fiche.avec_degats_par_arme`).
+	par_arme = derived.get("degats_par_arme") or []
+	groupes_cc = [{"titre": f"{a['label']} → {a['notation']}",
+				   "termes": degats("F", F, a["des"], a["plat"], a["force"])
+				   + ([] if a["force"] else [{"lib": "Seconde arme : sans la part de la Force"}])}
+				  for a in par_arme]
 
 	esq = derived.get("esquive_bonus", 0) or 0
 	regen = consommables.regen_bonus(character)
@@ -235,7 +252,8 @@ def derivees_detail(character: dict, derived: dict) -> dict:
 		"charge_max": "Les bonus de Force n'augmentent jamais la charge portable.",
 		"cc_deux_armes_affiche": "Précision du bras droit / du bras gauche "
 								 "(malus de seconde arme, typologies).",
-		"degats_cc": "Deux armes en main : un jet par arme." if derived.get("degats_cc_affiche") else None,
+		"degats_cc": ("Deux armes en main : un jet par arme. " if par_arme else "") + _NOTE_DEGATS,
+		"degats_cd": _NOTE_DEGATS,
 		"pa": "Seule la pièce qui couvre la zone frappée protège ; l'armure naturelle et le "
 			  "bouclier protègent partout.",
 	}
@@ -248,7 +266,7 @@ def derivees_detail(character: dict, derived: dict) -> dict:
 			for s in objets_nommes:
 				v = s.get(champ)
 				if champ == "degats" and s.get("degats_dice"):
-					v = f"+{s['degats_dice']}" + (f"{int(v):+d}" if v else "")
+					v = f"+{character_stats.grouper_des(s['degats_dice'])}" + (f"{int(v):+d}" if v else "")
 				if v:
 					sources.append({"origine": "equipement", "nom": s.get("nom", "?"),
 									"icon": s.get("icon", "⚔"), "delta": v, "actif": True})
@@ -257,6 +275,12 @@ def derivees_detail(character: dict, derived: dict) -> dict:
 		caracts = [{"code": k, "base": int(brut.get(k, 0) or 0), "total": g(k)}
 				   for k in _CARACTS_DE.get(cle, ()) if g(k) != int(brut.get(k, 0) or 0)]
 		out[cle] = {"termes": t, "sources": sources, "caracts": caracts, "note": notes.get(cle)}
+	if groupes_cc:
+		out["degats_cc"]["termes"] = []
+		out["degats_cc"]["groupes"] = groupes_cc
+		# Les armes sont dites dans leur groupe : ne restent que les autres objets.
+		armes = {a["label"] for a in par_arme}
+		out["degats_cc"]["sources"] = [s for s in out["degats_cc"]["sources"] if s["nom"] not in armes]
 	return out
 
 
@@ -272,8 +296,11 @@ def avec_degats_par_arme(character: dict, derived: dict) -> dict:
 	coups = combat_util.coups_par_arme(character, base, derived)
 	derived.pop("degats_cc_affiche", None)
 	derived.pop("cc_deux_armes_affiche", None)
+	derived.pop("degats_par_arme", None)
 	if coups:
-		derived["degats_cc_affiche"] = " / ".join(n for _, n in coups)
+		derived["degats_cc_affiche"] = " / ".join(n for _, n, _ in coups)
+		# Lu par `derivees_detail` (un calcul par arme), retiré par `derivees_affichees`.
+		derived["degats_par_arme"] = [{**info, "notation": n} for _, n, info in coups]
 		droite, gauche = coups[0][0], coups[1][0]
 		if droite != gauche:
 			derived["cc_deux_armes_affiche"] = f"D {droite} / G {gauche}"

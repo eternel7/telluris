@@ -53,10 +53,18 @@ function lignesDerivee(lbl, valeur, det, origineLbl, caractNoms) {
 	const lignes = [{texte: `${lbl} : ${valeur}`, cls: 'titre'}];
 	if (!det) return lignes;
 	if (det.note) lignes.push({texte: det.note, cls: 'note'});
+	// Un terme sans `val` est une précision du calcul (ex. seconde arme sans la Force).
+	const termes = ts => ts.forEach((t, i) => lignes.push(t.val === undefined
+		? {texte: t.lib, cls: 'note'}
+		: {texte: `${i ? '+ ' : ''}${t.lib} → ${t.val}`, cls: 'terme'}));
 	if ((det.termes || []).length) {
 		lignes.push({texte: 'Calcul', cls: 'section'});
-		det.termes.forEach((t, i) => lignes.push({
-			texte: `${i ? '+ ' : ''}${t.lib} → ${t.val}`, cls: 'terme'}));
+		termes(det.termes);
+	}
+	// Plusieurs jets (deux armes) : un calcul par arme, titré par l'arme et son résultat.
+	for (const g of det.groupes || []) {
+		lignes.push({texte: g.titre, cls: 'groupe'});
+		termes(g.termes || []);
 	}
 	const src = _bulleSources(det.sources, origineLbl);
 	if (src.length) lignes.push({texte: 'Apporté par', cls: 'section'}, ...src);

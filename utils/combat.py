@@ -3937,7 +3937,9 @@ def coups_par_arme(character: dict, base: BaseStats, derived: dict) -> list | No
 	"""Coups AFFICHÉS d'un combattant à deux armes, main droite d'abord : `[(précision,
 	notation)]` par `coups_du_profil` — l'affichage ne peut pas diverger du jet (malus de
 	seconde arme, part de F, ambidextrie compris). None avec une seule arme : les dérivées
-	disent déjà le vrai. `base` = caracts BUFFÉES, `derived` = les dérivées qui en sortent."""
+	disent déjà le vrai. `base` = caracts BUFFÉES, `derived` = les dérivées qui en sortent.
+	Chaque coup rend aussi `{label, des, plat, force}` — l'arme, ses propres dés et bonus, et si
+	la part de F lui revient — pour l'infobulle de la fiche (`fiche.derivees_detail`)."""
 	cac = next((a for a in _weapon_attacks(character, base) if a.get("mode") == "cac"), None)
 	if not cac or len(cac.get("coups") or []) < 2:
 		return None
@@ -3945,7 +3947,12 @@ def coups_par_arme(character: dict, base: BaseStats, derived: dict) -> list | No
 	acteur["degats_cc"] = derived.get("degats_cc") or "1D4"
 	acteur["caracts_base"] = {"F": base.f}
 	acteur["ambidextre"] = _eff_int((character.get("competences_bonus") or {}).get("ambidextre"))
-	return [(skill, notation) for _, skill, notation in coups_du_profil(acteur, cac)]
+	# Même règle que `coups_du_profil` : la part de F ne revient qu'à la 1ʳᵉ arme, sauf ambidextrie.
+	return [(skill, notation, {"label": sous.get("label", "Arme"), "des": coup.get("des", ""),
+							   "plat": int(coup.get("plat", 0) or 0),
+							   "force": i == 0 or acteur["ambidextre"] > 0})
+			for i, ((sous, skill, notation), coup)
+			in enumerate(zip(coups_du_profil(acteur, cac), cac["coups"]))]
 
 
 def _profil_arme_monstre(monstre: dict) -> dict:
