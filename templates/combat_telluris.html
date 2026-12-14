@@ -698,21 +698,23 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
    `flex: none` : sinon la colonne flex la ramènerait à la taille du calque.
    `pointer-events: none` : le débord ne vole pas le clic des cases voisines — la cible
    reste l'emprise (`.jt-forme`). */
+/* TOUTES les formes (triangle d'abord, 12/12/2026 ; étendu le 14/12/2026 — un démon 2×2 en
+   1408 × 768 n'occupait qu'une case de haut) : boîte 1,6 × plus LARGE que haute. En `contain`,
+   une image large n'emplissait qu'environ 55 % d'un carré ; elle grandit jusqu'à 1,6 ×, alors
+   qu'une image carrée ou haute, bornée par la hauteur, ne change pas. Toujours posée en bas : la
+   barre de PV reste dessous, jamais couverte. La colonne flex centre le débord des deux côtés.
+   Monstres ET alliés (monture, invocation). Halo blanc + ombre : ceux de la figurine 1×1. */
 .gabarit .jt-portrait[style*="background-image"] {
 	flex: none;
-	width: calc(var(--step) * var(--jm, 1));
+	width: calc(var(--step) * var(--jm, 1) * 1.6);
 	height: calc(var(--step) * var(--jm, 1));
 	background-size: contain !important;
 	background-position: center bottom !important;
+	filter:
+		drop-shadow(0 0 1px rgba(255,255,255,.95))
+		drop-shadow(0 0 3px rgba(255,255,255,.6))
+		drop-shadow(0 2px 3px rgba(0,0,0,.8));
 	pointer-events: none;
-}
-/* Triangle (oiseaux, dragons, anges) : boîte 1,6 × plus LARGE, même hauteur. En `contain`, une
-   image large (griffon 1408 × 768) n'emplissait qu'environ 55 % d'un carré ; elle grandit
-   jusqu'à 1,6 ×, alors qu'une image carrée ou haute (dragon, séraphin), bornée par la hauteur,
-   ne change pas. Toujours posée en bas : la barre de PV reste dessous, jamais couverte. La
-   colonne flex centre le débord des deux côtés. Monstres ET alliés (monture, invocation). */
-.gabarit:has(.jt-forme.triangle) .jt-portrait[style*="background-image"] {
-	width: calc(var(--step) * var(--jm, 1) * 1.6);
 }
 /* Barre de PV d'un grand jeton : `flex: none`, sinon la colonne flex de `.jt-debout` (portrait en
    `flex: none` aussi haut qu'elle) l'écrasait à 0 px — aucun grand monstre à image n'avait de barre. */
