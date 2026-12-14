@@ -62,7 +62,7 @@ globalThis.VOCAB = {
 	conditions_structurees: ['relation_min', 'intro_raison', 'quete_reussie', 'quete_active'],
 };
 
-for (const f of ['_dlgEntrees', '_dlgAtteignables', '_dlgNextMorts',
+for (const f of ['_dlgEntrees', '_dlgSuites', '_dlgAtteignables', '_dlgNextMorts',
 	'_dlgFusionChoix', '_dlgFusionNoeud', '_dlgFusionDoc',
 	'_dlgPoserTexte', '_dlgPoserNombre', '_dlgPoserBooleen', '_dlgPoserRecompenses',
 	'_dlgOffreTransport', '_dlgOffreEscorte',

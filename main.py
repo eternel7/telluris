@@ -97,6 +97,7 @@ from utils import motdepasse as motdepasse_util
 from utils import journal as journal_util
 from utils import animations as animations_util
 from utils import lint_dialogues
+from utils import exigence_caract
 from utils import banc_test as banc_test_util
 from utils import dev_tools
 from utils import serveur as serveur_util
@@ -1766,6 +1767,8 @@ def _vocabulaire_dialogues() -> dict:
 		# Échelle des rangs de guilde, DANS L'ORDRE (sélecteurs de l'aperçu pas à pas).
 		"rangs": acces.vocabulaire_conditions()["rangs"],
 		"fin": lint_dialogues.FIN,
+		# Jet de caractéristique d'un choix (`pnj.jet_de`) : stats lançables.
+		"stats": list(exigence_caract.STATS),
 		# Nœuds de résultat par service : tout ce que `routers/pnj.py` va chercher par sa
 		# clé. Le transport n'est pas dans `NOEUDS_REQUIS` (ses deux rôles ne sont pas
 		# exigés du même PNJ), on le reconstitue depuis ses trois ensembles.

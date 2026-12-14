@@ -399,10 +399,13 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 	# seulement quand une commission court.
 	com = donjon.commission_active(character)
 	don_com = donjon.donjon_de_lieu((com or {}).get("objectif", {}).get("lieu"), find_docs) if com else None
-	return pnj.contexte_dialogue(character, pnj_doc, _rel, flags, placeholders,
-								 quetes.quetes_reussies(character),
-								 quetes.quetes_actives_ids(character),
-								 {don_com["_id"]} if don_com and don_com.get("_id") else None)
+	contexte = pnj.contexte_dialogue(character, pnj_doc, _rel, flags, placeholders,
+									 quetes.quetes_reussies(character),
+									 quetes.quetes_actives_ids(character),
+									 {don_com["_id"]} if don_com and don_com.get("_id") else None)
+	# Horloge des jets de caractéristique (`retenter_apres`, `pnj.jet_acquis`).
+	contexte["now"] = quetes.now_epoch()
+	return contexte
 
 
 def marque_pnj(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
@@ -1397,6 +1400,18 @@ async def pnj_dialogue_choix(
 			suggestions_direction = transport.choix_confirmation_type(
 				type_propose, noeud_id, body.get("choix_id"))
 		contexte["placeholders"].update(dits)
+	elif pnj.jet_de(choix):
+		# JET DE CARACTÉRISTIQUE : d100 sur la caract BRUTE, issue mémorisée sur le personnage
+		# (rouvrir le dialogue rejoue la même issue) — la suite est `succes` ou `echec`.
+		resultat = pnj.lancer_jet(character, pnj_doc.get("_id"), noeud_id, choix, quetes.now_epoch())
+		if not resultat["deja"] and save_doc(character) is None:
+			raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+		suivant = resultat.pop("suivant")
+		reponse["jet"] = resultat
+		# Le libellé du choix rejoué doit dire « déjà tenté » : contexte relu après le tirage.
+		dits_courants = dict(contexte.get("placeholders") or {})
+		contexte = _contexte(character, pnj_doc, lieu_doc, entree)
+		contexte["placeholders"].update(dits_courants)
 	else:
 		suivant = choix.get("next")
 

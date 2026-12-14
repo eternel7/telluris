@@ -2352,6 +2352,8 @@
 							<button type="button" role="menuitemcheckbox" class="affichage-item" id="affichage-aide" aria-checked="true" onclick="basculerAideMenu()">❓ Bouton d'aide</button>
 							{# Porte de rempart franchie d'un geste : `passe_muraille` de `moveTo` (utils/passe_muraille.py). #}
 							<button type="button" role="menuitemcheckbox" class="affichage-item" id="affichage-passe-muraille" aria-checked="false" title="Une porte de rempart mène directement de l'autre côté du mur, sans passer par ses deux postes de garde" onclick="basculerPasseMurailleMenu()">🧱 Passe-muraille</button>
+							{# Écriture progressive des répliques (scripts/conversation.js) : un clic l'achève de toute façon. #}
+							<button type="button" role="menuitemcheckbox" class="affichage-item" id="affichage-defilement" aria-checked="true" onclick="basculerDefilementMenu()">💬 Répliques écrites au fil</button>
 							<button type="button" role="menuitem" class="affichage-item" id="affichage-fs" aria-pressed="false" hidden onclick="fermerMenuAffichage()"><span id="affichage-fs-ico" aria-hidden="true">⛶</span> <span id="affichage-fs-txt">Plein écran</span></button>
 							{# Sorties de /play : mêmes gestes que ⟵ du bandeau de titre (allerEmbleme), plus la
 							   déconnexion. Ici, aucune garde : ouvrir le menu est déjà un geste délibéré. #}
@@ -3779,6 +3781,41 @@
 		}
 		.pnj-saisie .sub-loc-btn { flex: 0 0 auto; width: auto; }
 		.pnj-ambiance { font-style: italic; opacity: .85; font-size: .9rem; margin-bottom: .6rem; }
+		/* ── Couche commune des dialogues (scripts/conversation.js) ────────────────────────
+		   Fil : répliques passées, estompées ; la réponse du joueur, en écho, à droite. */
+		.dlg-fil {
+			max-height: 30vh; overflow-y: auto; margin-bottom: .7rem; padding-bottom: .4rem;
+			border-bottom: 1px solid rgba(220, 200, 160, .18); max-width: 65ch;
+		}
+		.dlg-fil p { margin: .25rem 0; font-size: .92rem; line-height: 1.5; }
+		.dlg-fil-pnj { opacity: .6; }
+		.dlg-fil-joueur { text-align: right; font-style: italic; color: var(--accent, #b98c4a); opacity: .85; }
+		.dlg-fil-jet { text-align: right; font-size: .85rem !important; opacity: .9; }
+		/* Jet de caractéristique d'un choix : « 🎲 Cha · 63 % ». */
+		.pnj-jet { font-size: .85em; opacity: .85; margin-right: .2em; white-space: nowrap; }
+		/* Écriture progressive : la partie non encore dite garde sa place (rendu stable, §17). */
+		.dlg-ecrit { cursor: pointer; }
+		.dlg-reste { visibility: hidden; }
+		/* Choix tenus en attente pendant l'écriture (place gardée, aucun clic), puis entrée décalée. */
+		.dlg-choix-attente { visibility: hidden; }
+		.dlg-choix-entree > * { animation: dlg-entree .28s ease-out both; }
+		.dlg-choix-entree > :nth-child(2) { animation-delay: .05s; }
+		.dlg-choix-entree > :nth-child(3) { animation-delay: .1s; }
+		.dlg-choix-entree > :nth-child(4) { animation-delay: .15s; }
+		.dlg-choix-entree > :nth-child(n+5) { animation-delay: .2s; }
+		@keyframes dlg-entree { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+		/* Numéro de touche (1–9) devant un choix. */
+		[data-dlg-num]::before {
+			content: attr(data-dlg-num); display: inline-block; min-width: 1.25em; margin-right: .45em;
+			padding: 0 .25em; border-radius: 4px; font-size: .8em; text-align: center; line-height: 1.4;
+			border: 1px solid rgba(220, 200, 160, .35); opacity: .75;
+		}
+		/* Le portrait « parle » pendant l'écriture. */
+		.dlg-parle { animation: dlg-parle 1.6s ease-in-out infinite; }
+		@keyframes dlg-parle { 50% { filter: brightness(1.08) drop-shadow(0 0 6px rgba(240, 200, 120, .35)); } }
+		@media (prefers-reduced-motion: reduce) {
+			.dlg-choix-entree > *, .dlg-parle { animation: none; }
+		}
 		/* ⚠️ SOURCE UNIQUE de la bulle de réplique : le panneau PNJ l'adresse par son id,
 		   les dialogues rendus en overlay (conditions d'engagement d'une recrue) par la
 		   classe. Un PNJ et une recrue qui posent leurs conditions doivent se ressembler. */
@@ -4282,7 +4319,9 @@
 				   partagé par tout le métier et ne peut décrire personne en particulier) ; une
 				   boutique qui veut la sienne la pose sur son entrée `pnj`. #}
 				<div class="pnj-ambiance" id="pnj-ambiance" style="display:none"></div>
-				<div id="pnj-noeud-texte"></div>
+				{# Fil de la conversation (scripts/conversation.js) : dernières répliques + réponses en écho. #}
+				<div id="pnj-fil" class="dlg-fil" hidden aria-live="off"></div>
+				<div id="pnj-noeud-texte" aria-live="polite"></div>
 				<ul id="pnj-choix" class="sub-locations-list" style="list-style:none;padding:0;margin:0"></ul>
 			</div>
 		</div>
@@ -4664,6 +4703,7 @@
 <script src="{{ script_url('colonisation.js') }}"></script>
 {# Menu « ⇄ Transmettre » (sac, contenant, sol → tout emplacement du groupe), posé au clic. #}
 <script src="{{ script_url('transmettre.js') }}"></script>
+<script src="{{ script_url('conversation.js') }}"></script>
 {# Panneau d'énigme (`ouvrirEnigme`), ouvert par un choix de dialogue `enigme` ; le serveur tranche. #}
 <script src="{{ script_url('enigmes.js') }}"></script>
 {# Antichambre d'une personnalité d'influence (`ouvrirInfluence`), ouverte par un choix de dialogue `influence`. #}
@@ -4698,6 +4738,24 @@
 	// Marque « [Int] » d'un choix de dialogue ouvert par une condition `caract_min` : `stats` =
 	// clés DÉRIVÉES de la condition par le serveur (`pnj.stats_de_condition`), jamais les seuils.
 	// Échappées par principe, bien qu'elles viennent d'une liste fermée.
+	// Jet de caractéristique d'un choix (`pnj.jet_client`) : stat et chance, ou l'issue déjà
+	// acquise (le serveur rejoue la même : rouvrir le dialogue ne relance pas le dé).
+	function _marqueJet(j) {
+		if (!j || !j.stat) return '';
+		const stat = escapeHtml(String(j.stat));
+		const issue = j.acquis === true ? ' ✓' : j.acquis === false ? ' ✗' : ' · ' + (+j.chance || 0) + ' %';
+		const titre = j.acquis === null || j.acquis === undefined
+			? `Jet de ${stat} : ${+j.chance || 0} % de chances` : `Jet de ${stat} déjà tenté`;
+		return `<span class="pnj-jet" title="${titre}">🎲 ${stat}${issue}</span> `;
+	}
+	// Ligne du fil après un jet : tirage, seuil et issue.
+	function _texteJet(j) {
+		if (!j) return '';
+		const issue = j.reussi ? 'réussite' : 'échec';
+		return j.deja
+			? `🎲 ${j.stat} — ${issue} (déjà tenté)`
+			: `🎲 ${j.stat} : ${j.tirage} pour ${j.seuil} ou moins — ${issue}`;
+	}
 	function _marqueCaract(stats) {
 		if (!Array.isArray(stats) || !stats.length) return '';
 		return `<span class="pnj-caract">[${stats.map(s => escapeHtml(String(s))).join(' · ')}]</span>`;
@@ -5669,6 +5727,17 @@
 		fermerMenuAffichage();
 	}
 	_majMenuPasseMuraille();
+	// Écriture progressive des répliques (scripts/conversation.js) : préférence locale.
+	function _majMenuDefilement() {
+		const b = document.getElementById('affichage-defilement');
+		if (b) b.setAttribute('aria-checked', conversationDefilementActif(window) ? 'true' : 'false');
+	}
+	function basculerDefilementMenu() {
+		conversationRegler(!conversationDefilementActif(window));
+		_majMenuDefilement();
+		fermerMenuAffichage();
+	}
+	_majMenuDefilement();
 
 	// ── Aide au démarrage (#aide-overlay) ──────────────────────────────────────
 	// Section 0 = sommaire en tuiles ; 1..N = une section à la fois. Rouvrir l'aide repart
@@ -7194,6 +7263,18 @@ async function spendXp(statKey, useMaxBonus = false) {
 	// (`_musiqueFonduSortie` = `fondu_sortie`, 0 pour l'intro) avant de recharger.
 	if (PAGE_MUSIQUE) _musiqueFonduSortie = PAGE_MUSIQUE.fondu_sortie || 0;
 	demarrerMusique(PAGE_MUSIQUE);
+	// Couche commune des dialogues (scripts/conversation.js) : texte écrit au fil, raisons
+	// numérotées (touches 1–9) et tenues en attente jusqu'à la fin du texte.
+	function _introEcrire(texte) {
+		const raisons = document.getElementById('intro-raisons');
+		conversationNumeroter(raisons.querySelectorAll('button'));
+		conversationReveler(document.getElementById('intro-texte'), texte || '', { choix: raisons });
+	}
+	{
+		const ov = document.getElementById('intro-overlay');
+		conversationActiver('intro', ov, () => document.querySelectorAll('#intro-raisons button'));
+		if (!ov.classList.contains('intro-hidden')) _introEcrire(document.getElementById('intro-texte').textContent);
+	}
 	async function choisirRaisonIntro(raisonId) {
 		try {
 			const res = await fetch('api/intro/raison', {
@@ -7202,13 +7283,14 @@ async function spendXp(statKey, useMaxBonus = false) {
 			});
 			const data = await res.json();
 			if (!res.ok) { showToast('Erreur : ' + data.detail); return; }
-			document.getElementById('intro-texte').textContent = data.texte_suite || '';
 			document.getElementById('intro-raisons').innerHTML =
 				'<li><button class="sub-loc-btn" onclick="fermerIntro()">🛤 Prendre la route</button></li>';
+			_introEcrire(data.texte_suite);
 			taireIntro();   // l'écran change : la lecture du texte précédent s'arrête
 		} catch (err) { console.error('Erreur intro', err); }
 	}
 	function fermerIntro() {
+		conversationTerminer(document.getElementById('intro-texte'));
 		document.getElementById('intro-overlay').classList.add('intro-hidden');
 		taireIntro();
 		// La conclusion fermée, la scène est finie : fondu de la musique de l'intro.
@@ -7221,10 +7303,10 @@ async function spendXp(statKey, useMaxBonus = false) {
 		const ov = document.getElementById('intro-overlay');
 		if (!ov) return;
 		document.getElementById('intro-titre').textContent = evt.titre || '';
-		document.getElementById('intro-texte').textContent = evt.texte || '';
 		document.getElementById('intro-raisons').innerHTML =
 			'<li><button class="sub-loc-btn" onclick="fermerIntro()">✔ Continuer</button></li>';
 		ov.classList.remove('intro-hidden');
+		_introEcrire(evt.texte);
 		_introConclue = true;
 		taireIntro();
 	}
@@ -14362,13 +14444,14 @@ async function congedierGuide() {
 	showToast('🧭 Votre guide reprend sa route.');
 }
 function closeGuide() {
+	conversationDesactiver('guide');
+	conversationTerminer(document.getElementById('guide-replique'));
 	document.getElementById('guide-overlay').classList.add('clauses-hidden');
 }
 function _rendreGuide(data) {
 	const g = data.guide;
 	if (!g) { closeGuide(); return; }
 	document.getElementById('guide-titre').textContent = `🗣️ ${g.prenom} ${g.nom}`;
-	document.getElementById('guide-replique').textContent = data.replique || '';
 	const sujets = document.getElementById('guide-sujets');
 	sujets.replaceChildren();
 	(data.sujets || []).forEach(s => {
@@ -14388,12 +14471,18 @@ function _rendreGuide(data) {
 		sujets.appendChild(b);
 	});
 	document.getElementById('guide-demander-btn').textContent = `Demander (${_prixTexte(g.question_cuivre)})`;
+	// Couche commune des dialogues (scripts/conversation.js) : réplique écrite au fil, sujets
+	// numérotés (touches 1–9) et tenus en attente jusqu'à la fin de la réplique.
+	conversationNumeroter(sujets.querySelectorAll('button'));
+	conversationReveler(document.getElementById('guide-replique'), data.replique || '', { choix: sujets });
 }
 async function ouvrirGuide() {
 	const data = await _aubFetch('api/guides/dialogue');
 	if (!data) return;
+	const overlay = document.getElementById('guide-overlay');
+	overlay.classList.remove('clauses-hidden');
+	conversationActiver('guide', overlay, () => document.querySelectorAll('#guide-sujets button'));
 	_rendreGuide(data);
-	document.getElementById('guide-overlay').classList.remove('clauses-hidden');
 }
 async function guideDemander(corps) {
 	const data = await _aubFetch('api/guides/demander', corps);
@@ -15145,6 +15234,14 @@ let _pnjChoix = [];
 // À QUI l'on parle : les présences étant CUMULABLES, plusieurs boutons 🗣 coexistent et chaque
 // requête nomme son interlocuteur (sans quoi le serveur retomberait sur le premier présent).
 let _pnjCourant = null;
+// Fil de la conversation (scripts/conversation.js) : réplique affichée, et réponse du joueur
+// en attente du nœud suivant. ⚠️ `_pnjReponse` n'est posée QUE par un choix envoyé : un
+// rafraîchissement du même nœud (seuils du portail) ne doit ni l'allonger ni réécrire la réplique.
+let _pnjFil = [];
+let _pnjTexteAffiche = '';
+let _pnjReponse = null;
+// Jet de caractéristique du dernier choix (`data.jet`), versé au fil avec la réponse.
+let _pnjJet = null;
 // Racine du mount des portraits (`/pnj`). L'identité du panneau est rendue en JS, pas en
 // Jinja : elle dépend du PNJ qu'on vient d'ouvrir.
 const PNJ_PORTRAIT_BASE = "{{ url_for('pnj', path='') }}";
@@ -15240,11 +15337,22 @@ async function _pnjSeuilsRafraichir() {
 
 function renderPnjNoeud(noeud) {
 	_pnjReboursArreter();
+	const memeNoeud = !!noeud && noeud.id === _pnjNoeudCourant && (noeud.texte || '') === _pnjTexteAffiche
+		&& _pnjReponse === null;
+	// Réponse envoyée : la réplique d'avant et la réponse passent dans le fil.
+	if (_pnjReponse !== null) {
+		_pnjFil = conversationFilAjouter(_pnjFil, { qui: 'pnj', texte: _pnjTexteAffiche }, CONVERSATION_FIL_MAX);
+		_pnjFil = conversationFilAjouter(_pnjFil, { qui: 'joueur', texte: _pnjReponse }, CONVERSATION_FIL_MAX);
+		if (_pnjJet) _pnjFil = conversationFilAjouter(_pnjFil, { qui: 'jet', texte: _texteJet(_pnjJet) }, CONVERSATION_FIL_MAX);
+		_pnjReponse = null;
+		_pnjJet = null;
+	}
+	conversationRendreFil(document.getElementById('pnj-fil'), _pnjFil);
 	_pnjNoeudCourant = noeud ? noeud.id : null;
+	_pnjTexteAffiche = noeud ? (noeud.texte || '') : '';
 	const texte = document.getElementById('pnj-noeud-texte');
 	const liste = document.getElementById('pnj-choix');
-	if (!noeud) { texte.textContent = ''; liste.innerHTML = ''; return; }
-	texte.textContent = noeud.texte || '';
+	if (!noeud) { conversationTerminer(texte); texte.textContent = ''; liste.innerHTML = ''; return; }
 	// La pastille « ! »/« ? » précède le ✨ existant : les deux sémantiques coexistent —
 	// ✨ dit « ce choix déclenche une action », la pastille dit « il y a là quelque chose
 	// pour toi ». Elle est dérivée de la CONDITION du choix côté serveur, donc exacte.
@@ -15269,15 +15377,33 @@ function renderPnjNoeud(noeud) {
 		// Choix qui ne fait que clore (`ferme`, utils/pnj.choix_ferme) : aucune requête — le PNJ a
 		// pu partir entre-temps (une escorte acceptée l'emmène), le POST tomberait en 404.
 		? `<li><button class="sub-loc-btn" onclick="closePnjPanel()">${_marquePastille(c.marque)}${_marqueCaract(c.caract)}${c.label}</button></li>`
-		: `<li><button class="sub-loc-btn" onclick="choisirPnj('${c.id}')">${_marquePastille(c.marque)}${c.action ? '✨ ' : ''}${_marqueCaract(c.caract)}${c.label}</button></li>`
+		: `<li><button class="sub-loc-btn" onclick="choisirPnj('${c.id}')">${_marquePastille(c.marque)}${c.action ? '✨ ' : ''}${_marqueCaract(c.caract)}${_marqueJet(c.jet)}${c.label}</button></li>`
 	).join('') || '<li><button class="sub-loc-btn" onclick="closePnjPanel()">✕ Prendre congé</button></li>';
 	if (typeof noeud.seuils_dans_s === 'number') _pnjSeuilsEcheance = recu + noeud.seuils_dans_s * 1000;
 	if (_pnjSeuilsEcheance !== null || liste.querySelector('button[data-echeance]')) {
 		_pnjReboursMinuteur = setInterval(_pnjReboursTick, 1000);
 		_pnjReboursTick();
 	}
+	conversationNumeroter(liste.querySelectorAll('button'));
+	// Le champ de saisie ne prend le focus qu'une fois la réplique dite : avant, les choix sont cachés.
 	const champ = liste.querySelector('.pnj-saisie input');
-	if (champ) champ.focus();
+	conversationReveler(texte, noeud.texte || '', {
+		choix: liste, parle: document.getElementById('pnj-portrait'), instantane: memeNoeud,
+		fin: () => { if (champ) champ.focus(); },
+	});
+}
+
+// Libellé de la réponse envoyée, pour l'écho du fil : la saisie libre si elle existe, sinon le
+// libellé du choix (texte servi par le serveur, rendu ensuite en `textContent`).
+function _pnjLibelleReponse(choixId, extra) {
+	if (extra && typeof extra.saisie === 'string' && extra.saisie.trim()) return extra.saisie.trim();
+	const c = _pnjChoix.find(x => x.id === choixId);
+	return c ? _pnjTexteBrut(c.label) : '';
+}
+// Le libellé part en `innerHTML` dans la liste des choix : pour l'écho, son texte seul (DOMParser,
+// document inerte — aucun script, aucune image chargée).
+function _pnjTexteBrut(html) {
+	return new DOMParser().parseFromString(String(html || ''), 'text/html').body.textContent || '';
 }
 
 // Aide à la saisie d'un choix `saisie` (service `direction`) : `c.aide` = types de lieux puis
@@ -15303,7 +15429,8 @@ function choisirPnjSaisie(choixId) {
 async function choisirRecherche(index) {
 	const c = _pnjChoix[index];
 	if (!c || !c.recherche) return;
-	// « Autre chose… » : retour au nœud de départ du même interlocuteur.
+	_pnjReponse = _pnjTexteBrut(c.label);
+	// « Autre chose… » : retour au nœud de départ du même interlocuteur (le fil est gardé).
 	if (c.recherche.retour) { openPnjDialogue({ dataset: { pnj: _pnjCourant } }); return; }
 	try {
 		const res = await fetch('api/pnj/recherche', {
@@ -15311,11 +15438,11 @@ async function choisirRecherche(index) {
 			body: JSON.stringify({ pnj_id: _pnjCourant, personne: c.recherche.personne || null })
 		});
 		const data = await res.json();
-		if (!res.ok) { showToast('Erreur : ' + data.detail); return; }
+		if (!res.ok) { _pnjReponse = null; showToast('Erreur : ' + data.detail); return; }
 		renderPnjNoeud(data.noeud);
 		// Réponse « sous forme de carte » : croquis APPROXIMATIF (cercle), rien n'est gardé.
 		if (data.croquis) afficherCarteQuete(data.croquis);
-	} catch (err) { console.error('Erreur recherche de personne', err); }
+	} catch (err) { _pnjReponse = null; console.error('Erreur recherche de personne', err); }
 }
 
 function choisirPnjRejouer(index) {
@@ -15329,11 +15456,18 @@ function choisirPnjRejouer(index) {
 // retombe sur le premier PNJ présent.
 async function openPnjDialogue(btn) {
 	const pnjId = (btn && btn.dataset) ? btn.dataset.pnj : null;
+	const panneau = document.getElementById('pnj-panel');
+	// Nouvelle conversation (panneau fermé ou autre interlocuteur) : fil vide. Un retour au nœud
+	// de départ du MÊME PNJ (« Autre chose… ») garde le fil.
+	if (panneau.classList.contains('panel-hidden') || (pnjId && pnjId !== _pnjCourant)) {
+		_pnjFil = []; _pnjTexteAffiche = ''; _pnjNoeudCourant = null;
+		if (_pnjReponse !== null && panneau.classList.contains('panel-hidden')) _pnjReponse = null;
+	}
 	try {
 		const res = await fetch('api/pnj/dialogue'
 			+ (pnjId ? '?pnj_id=' + encodeURIComponent(pnjId) : ''));
 		const data = await res.json();
-		if (!res.ok) { showToast('Erreur : ' + data.detail); return; }
+		if (!res.ok) { _pnjReponse = null; showToast('Erreur : ' + data.detail); return; }
 		// Une course a pu périmer à l'ouverture du dialogue (expiration paresseuse) : le serveur
 		// renvoie alors les relations à jour, sanction comprise. Un nœud d'accueil peut aussi
 		// porter une récompense de réputation (versée une seule fois, cf. `relation_gain`).
@@ -15347,15 +15481,20 @@ async function openPnjDialogue(btn) {
 		// à la fermeture — elle doit être juste avant, pas après.
 		_majPnjMarque(data.pnj_marque);
 		if (_majLieuxMarques(data)) buildLocationslist();
-		renderPnjNoeud(data.noeud);
 		document.getElementById('game-container').classList.add('panel-hidden');
-		document.getElementById('pnj-panel').classList.remove('panel-hidden');
+		panneau.classList.remove('panel-hidden');
+		// Choix au clavier (1–9) : le panneau visible les reçoit, sauf boîte modale par-dessus.
+		conversationActiver('pnj', panneau, () => document.querySelectorAll('#pnj-choix button'));
+		renderPnjNoeud(data.noeud);
 		window.scrollTo({ top: 0, behavior: 'instant' });
-	} catch(err) { console.error('Erreur dialogue PNJ', err); }
+	} catch(err) { _pnjReponse = null; console.error('Erreur dialogue PNJ', err); }
 }
 
 function closePnjPanel() {
 	_pnjReboursArreter();
+	_pnjReponse = null;
+	conversationDesactiver('pnj');
+	conversationTerminer(document.getElementById('pnj-noeud-texte'));
 	document.getElementById('game-container').classList.remove('panel-hidden');
 	document.getElementById('pnj-panel').classList.add('panel-hidden');
 	window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -15363,6 +15502,8 @@ function closePnjPanel() {
 
 async function choisirPnj(choixId, extra) {
 	if (!_pnjNoeudCourant) return;
+	_pnjReponse = _pnjLibelleReponse(choixId, extra);
+	_pnjJet = null;
 	try {
 		const res = await fetch('api/pnj/dialogue/choix', {
 			method: 'POST', headers: {'Content-Type': 'application/json'},
@@ -15370,15 +15511,18 @@ async function choisirPnj(choixId, extra) {
 				{ noeud: _pnjNoeudCourant, choix_id: choixId, pnj_id: _pnjCourant }, extra || {}))
 		});
 		const data = await res.json();
-		if (!res.ok) { showToast('Erreur : ' + data.detail); return; }
+		if (!res.ok) { _pnjReponse = null; showToast('Erreur : ' + data.detail); return; }
 		// Seuil de portail avec un guide : il prévient, rien n'a bougé ; le dialogue reste ouvert.
 		if (data.guide_avertissement) {
+			_pnjReponse = null;
 			_ouvrirGuideDepart(data.guide_avertissement,
 				() => choisirPnj(choixId, Object.assign({}, extra || {}, { guide_adieu: true })));
 			return;
 		}
 		if (data.vitals) updateVitals(data.vitals);
 		if (data.purse) updatePurse(data.purse);
+		// Jet de caractéristique : versé au fil au rendu du nœud suivant (`renderPnjNoeud`).
+		if (data.jet) _pnjJet = data.jet;
 		// Une course livrée/rapportée fait monter la relation du donneur : l'onglet 🤝 est rendu
 		// client, il ne se met à jour que si le serveur renvoie le payload complet.
 		if (Array.isArray(data.relations_lieux)) renderFicheRelations(data.relations_lieux);
@@ -15526,7 +15670,7 @@ async function choisirPnj(choixId, extra) {
 		// Hook d'influence (`influence` sur un choix) : l'antichambre s'ouvre par-dessus le dialogue ;
 		// le serveur revérifie lieu et présence de l'intermédiaire (routers/influence.py).
 		if (data.influence) ouvrirInfluence(data.influence);
-	} catch(err) { console.error('Erreur choix de dialogue', err); }
+	} catch(err) { _pnjReponse = null; console.error('Erreur choix de dialogue', err); }
 }
 </script>
 {% if a_ligne_actions %}
