@@ -427,6 +427,36 @@ def test_affichage_ambidextre_degats_avec_la_force_et_ligne_d_g_si_les_precision
 	assert derived["cc_deux_armes_affiche"] == f"D {coups[0][1]} / G {coups[1][1]}"
 
 
+@pytest.mark.parametrize("ambidextre", [0, 1])
+def test_infobulle_des_degats_un_calcul_par_arme_qui_retombe_sur_son_jet(ambidextre):
+	"""Bulle de la fiche (`fiche.derivees_detail`) : un groupe par arme, ses termes
+	recomposent EXACTEMENT le jet affiché — aucun dé ni bonus de l'autre arme."""
+	perso = _character(DAISHO)
+	perso["competences_bonus"] = {"ambidextre": ambidextre}
+	derived = fiche.derived_de(perso)
+	detail = derived["detail"]["degats_cc"]
+	assert "degats_par_arme" not in derived          # transitoire : jamais dans le payload
+	assert detail["termes"] == []
+	jets = derived["degats_cc_affiche"].split(" / ")
+	assert [g["titre"] for g in detail["groupes"]] == [
+		f"{KATANA['nom']} → {jets[0]}", f"{WAKIZASHI['nom']} → {jets[1]}"]
+	for groupe, jet in zip(detail["groupes"], jets):
+		vals = [t["val"] for t in groupe["termes"] if "val" in t]
+		des = "+".join(v for v in vals if isinstance(v, str))
+		plat = sum(v for v in vals if isinstance(v, int))
+		assert cs.retirer_des_arme(f"{des}{plat:+d}") == cs.retirer_des_arme(jet)
+	# Sans ambidextrie, la seconde arme le dit : la Force ne frappe qu'une fois.
+	seconde = [t["lib"] for t in detail["groupes"][1]["termes"]]
+	assert any("sans la part de la Force" in lib for lib in seconde) is (not ambidextre)
+	# Les armes sont dites dans leur groupe, pas une seconde fois en « Apporté par ».
+	assert detail["sources"] == []
+
+
+def test_grouper_des():
+	assert cs.grouper_des("1D8+1D6+1D6") == "1D8+2D6"
+	assert cs.grouper_des("") == ""
+
+
 def test_pas_de_ligne_d_g_quand_les_deux_precisions_sont_egales():
 	perso = _character({"main_droite": "item:Wakizashi", "main_gauche": "item:Wakizashi"})
 	perso["competences_bonus"] = {"ambidextre": 1}

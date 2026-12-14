@@ -2480,6 +2480,15 @@ def part_de_force_cc(f: int) -> tuple[str, int]:
 	return f"1D{_caract_to_dice_(f)}", f // facteur_degats_armure()
 
 
+def grouper_des(des: str) -> str:
+	"""Dés d'une notation regroupés par taille, dans l'ordre : « 1D8+1D6+1D6 » → « 1D8+2D6 »
+	(affichage : infobulle des dégâts de la fiche). Vide ⇒ vide."""
+	dice: dict[int, int] = {}
+	for n, faces in _DICE_RE.findall(des or ""):
+		dice[int(faces)] = dice.get(int(faces), 0) + int(n or "1")
+	return "+".join(f"{c}D{f}" for f, c in dice.items() if c > 0)
+
+
 def retirer_des_arme(notation: str, des: str = "", plat: int = 0) -> str:
 	"""Retire d'une notation de dégâts les dés et le plat d'UNE arme.
 
