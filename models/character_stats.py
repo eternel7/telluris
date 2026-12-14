@@ -2160,6 +2160,10 @@ class EquipmentBonus(BaseModel):
 	buffs:		 dict[str, int] = Field(default_factory=dict)
 	# Détail nommé du même agrégat, pour le tooltip de la fiche : [{nom, icon, buffs}].
 	buffs_sources: list[dict] = Field(default_factory=list)
+	# Détail nommé des bonus qui pèsent DIRECTEMENT sur une dérivée (PV, PM, PA, précision,
+	# initiative, dégâts, régén, esquive, canalisation) : [{nom, icon, <champ>: Δ…}], un
+	# objet (ou une panoplie) par entrée — l'infobulle des dérivées (fiche.derivees_detail).
+	derivees_sources: list[dict] = Field(default_factory=list)
 	# Régénération PERMANENTE conférée par les objets PORTÉS (champ item `effets`, cf.
 	# utils/characters.recompute_equipment_bonus). Repliée par
 	# utils/consommables._sources_de_buffs comme n'importe quelle source de régén : elle

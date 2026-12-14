@@ -999,7 +999,41 @@
 			padding: 5px 0;
 			border-bottom: 1px solid rgba(74,74,90,0.3);
 			font-size: 0.95rem;
+			cursor: help;
 		}
+		/* Bulle d'aide de la fiche (scripts/bulle_fiche.js) : caracts ET dérivées. Hauteur
+		   bornée, défilement INTERNE — une longue liste de sources reste lisible au tactile. */
+		.bulle-fiche {
+			position: fixed; z-index: 9500;
+			width: min(22rem, calc(100vw - 16px));
+			max-height: min(60vh, 30rem);
+			display: flex; flex-direction: column;
+			background: #2c2c38; color: var(--text);
+			border: 1px solid var(--accent); border-radius: 8px;
+			box-shadow: 0 6px 24px rgba(0,0,0,.55);
+			font-size: .9rem;
+		}
+		.bulle-fiche[hidden] { display: none; }
+		.bulle-fiche-x {
+			position: absolute; top: 2px; right: 4px;
+			background: none; border: 0; color: var(--muted);
+			font-size: 1rem; padding: .3rem .5rem; cursor: pointer;
+		}
+		.bulle-fiche-corps {
+			overflow-y: auto; overscroll-behavior: contain;
+			padding: .6rem 2rem .7rem .9rem;
+		}
+		.bulle-ligne { padding: .08rem 0; overflow-wrap: anywhere; }
+		.bulle-ligne.titre { font-weight: bold; color: var(--accent); }
+		.bulle-ligne.section {
+			margin-top: .45rem; font-size: .72rem; letter-spacing: .08em;
+			text-transform: uppercase; color: var(--muted);
+		}
+		.bulle-ligne.note, .bulle-ligne.vide { color: var(--muted); font-style: italic; }
+		.bulle-ligne.terme { font-variant-numeric: tabular-nums; }
+		.bulle-ligne.pos { color: #8fd18f; }
+		.bulle-ligne.neg { color: #e08a8a; }
+		.bulle-ligne.ignore { color: var(--muted); text-decoration: line-through; }
 		.sh-derived-lbl { color: var(--muted); }
 		.sh-derived-val { font-weight: bold; color: var(--text-color); }
 		/* Points d'attribut à répartir : UNE seule couleur, partagée par les endroits qui
@@ -2725,11 +2759,9 @@
 						] %}
 						{# « CàC deux armes » : bras droit / bras gauche, malus de seconde arme compris —
 						   rendue même absente (masquée) pour que `_refreshDerivedStats` l'allume. #}
-						<div class="sh-derived-row" id="sh-drv-row-{{ key }}"{% if key in ("cc_deux_armes_affiche", "canalisation") and not d.get(key) %} style="display:none"{% endif %}
-							 {% if key == "cc_deux_armes_affiche" %}title="Précision du bras droit / du bras gauche (malus de seconde arme, typologies)"{% endif %}
-							 {% if key == "canalisation" %}title="Part retranchée à la pénalité de charge sur le lancement des sorts (objets, passives, effets actifs), plafonnée"{% endif %}
-							 {% if key == "actions_tour" %}title="Actions par tour de combat, tirées de l'Agilité et de la Vitesse"{% endif %}
-							 {% if key == "defense_physique" %}title="Difficulté à vous toucher au corps à corps et à distance : Ag + bonus d'esquive{% if d.get('esquive_bonus') %} (+{{ d.get('esquive_bonus') }}){% endif %}. La magie se résout sur la défense magique."{% endif %}>
+						{# Origine de la valeur : bulle commune aux caracts (scripts/bulle_fiche.js), nourrie
+						   par `derived_stats.detail` (fiche.derivees_detail) ; title posé par _refreshDerivedStats. #}
+						<div class="sh-derived-row" id="sh-drv-row-{{ key }}" data-drv="{{ key }}" onclick="showDeriveeTooltip(this)"{% if key in ("cc_deux_armes_affiche", "canalisation") and not d.get(key) %} style="display:none"{% endif %}>
 							<span class="sh-derived-lbl">{{ lbl }}</span>
 							<span class="sh-derived-val" id="sh-drv-{{ key }}">{{ (d.get("degats_cc_affiche") if key == "degats_cc" else None) or d.get(key,"—") }}{{ unit }}</span>
 						</div>
@@ -4700,6 +4732,7 @@
 {# Libellés d'une capacité connue (onglet ⚡), partagés avec /admin/sorts et /admin/competences.
    APRÈS zones_effet.js (`libelleZone`) ; `_coutPmCharge` est défini plus bas. #}
 <script src="{{ script_url('capacites_texte.js') }}"></script>
+<script src="{{ script_url('bulle_fiche.js') }}"></script>
 <script src="{{ script_url('colonisation.js') }}"></script>
 {# Menu « ⇄ Transmettre » (sac, contenant, sol → tout emplacement du groupe), posé au clic. #}
 <script src="{{ script_url('transmettre.js') }}"></script>
@@ -6717,34 +6750,33 @@ function _refreshStatBoxes() {
 	}
 }
 
-// Texte de l'infobulle d'une caract : valeur de base, plafond/max racial, puis chaque source
-// nommée (objet équipé, compétence passive, consommable/sort en cours). Servi au survol (title)
-// ET au clic (toast) — le tactile n'a pas de survol, cf. showCaractTooltip.
+// Lignes de la bulle d'une caract : base, max racial, puis chaque source nommée (objet
+// équipé, compétence passive, consommable/sort en cours) — rendu commun aux dérivées
+// (scripts/bulle_fiche.js). Servi au survol (title) ET au clic (bulle ancrée, seul canal
+// au tactile).
 function _caractTooltipLignes(code, nom) {
-	const d = _caractsDetail[code] || {base: 0, total: 0, delta: 0, sources: []};
-	const lignes = [`${nom} : ${d.base}`,
-					`Max racial : ${_RACE_MAX[code] || 0} \nCourant : ${d.total || d.base}`];
-	// Sources regroupées par origine, dans l'ordre Équipement/Compétences/Effets/Auras.
-	// `actif === false` = effet à durée DOMINÉ par un autre sur cette caract (non-cumul :
-	// seuls le meilleur bonus et le pire malus s'appliquent) — listé, mais dit ignoré,
-	// sinon le joueur chercherait dans son total un Δ qui n'y est pas.
-	for (const origine of ['equipement', 'competence', 'effet', 'aura']) {
-		for (const s of (d.sources || []).filter(s => s.origine === origine)) {
-			const sd = s.delta > 0 ? '+' + s.delta : '−' + Math.abs(s.delta);
-			const ignore = s.actif === false ? ' (ignoré)' : '';
-			lignes.push(`${_ORIGINE_LBL[origine]} · ${s.icon} ${s.nom} ${sd}${ignore}`);
-		}
-	}
-	if (!d.delta) lignes.push('Aucun modificateur');
-	return lignes;
+	return lignesCaract(nom, _caractsDetail[code], _RACE_MAX[code], _ORIGINE_LBL);
 }
 
-// Clic sur une boîte de caract : même contenu que le title, mais en toast — seul canal
-// disponible au tactile. Le bouton de dépense d'XP garde son propre clic.
+// Clic sur une boîte de caract : la bulle ancrée. Le bouton de dépense d'XP garde son clic.
 function showCaractTooltip(ev, code) {
 	if (ev.target.closest('.sh-xp-btn')) return;
 	const paire = _CARACT_NOMS.find(([c]) => c === code);
-	if (paire) showToast(_caractTooltipLignes(code, paire[1]).join('\n'));
+	if (paire) ouvrirBulleFiche(ev.currentTarget, _caractTooltipLignes(code, paire[1]));
+}
+
+// Lignes de la bulle d'une dérivée : libellé et valeur LUS sur la ligne affichée, origine
+// dans `_derivedCur.detail` (fiche.derivees_detail, resynchronisé avec derived_stats).
+function _deriveeLignes(row) {
+	const key = row.dataset.drv;
+	const lbl = row.querySelector('.sh-derived-lbl').textContent;
+	const val = row.querySelector('.sh-derived-val').textContent;
+	const det = (_derivedCur && _derivedCur.detail) ? _derivedCur.detail[key] : null;
+	return lignesDerivee(lbl, val, det, _ORIGINE_LBL, _CARACT_NOMS);
+}
+
+function showDeriveeTooltip(row) {
+	ouvrirBulleFiche(row, _deriveeLignes(row));
 }
 
 // Valeur courante de chaque caract, tous modificateurs compris, avec un tooltip qui
@@ -6762,7 +6794,7 @@ function _renderCaractsMod(detail) {
 		el.innerHTML = `<span class="sh-stat-delta ${cls}">${signe}</span>${d.total}`;
 		const box = el.closest('.sh-stat-box');
 		if (box) {
-			box.title = _caractTooltipLignes(code, nom).join('\n');
+			box.title = texteLignes(_caractTooltipLignes(code, nom));
 			box.classList.toggle('buffed', !!delta);
 		}
 		// Échelle = plafond du personnage affiché : _RACE_MAX suit le compagnon en mode
@@ -6789,13 +6821,6 @@ function _refreshDerivedStats(d) {
 	// Aide à la canalisation : ligne masquée à 0, comme « CàC deux armes ».
 	const rowCan = document.getElementById('sh-drv-row-canalisation');
 	if (rowCan && d.canalisation !== undefined) rowCan.style.display = d.canalisation ? '' : 'none';
-	// Esquive : l'infobulle dit la part hors Ag (passives, objets, effets actifs).
-	const rowEsq = document.getElementById('sh-drv-row-defense_physique');
-	if (rowEsq && d.defense_physique !== undefined) {
-		rowEsq.title = "Difficulté à vous toucher au corps à corps et à distance : Ag + bonus d'esquive"
-			+ (d.esquive_bonus ? ' (+' + d.esquive_bonus + ')' : '')
-			+ '. La magie se résout sur la défense magique.';
-	}
 	for (const key of ['pv_max','pm_max','initiative','deplacement','cc_lourde','cc_equilibree','cc','cd','pa','defense_physique','pm_def','degats_cc','degats_cd','charge_max',
 			'toucher_magique','actions_tour','regen_pv_tour','regen_pm_tour','canalisation']) {
 		// Deux armes : un terme par arme (« X / Y », fiche.avec_degats_par_arme) plutôt que la somme.
@@ -6816,6 +6841,10 @@ function _refreshDerivedStats(d) {
 			if (pmm && d.pm_max !== undefined) pmm.textContent = d.pm_max;
 		});
 	}
+	// Survol : même texte que la bulle (valeurs fraîches, posées ci-dessus).
+	document.querySelectorAll('.sh-derived-row[data-drv]').forEach(row => {
+		row.title = texteLignes(_deriveeLignes(row));
+	});
 }
 
 async function spendXpVocation() {

@@ -525,6 +525,24 @@ def _cumuler_item(bonus: EquipmentBonus, item: dict, item_id: str, slot, vitesse
 		bonus.regen_pm += _effet_int(effets_portes.get("regen_pm"))
 		bonus.esquive  += _effet_int(effets_portes.get("esquive"))
 		bonus.canalisation += _effet_int(effets_portes.get("canalisation"))
+	else:
+		effets_portes = {}
+
+	# Infobulle des dérivées : ce que CET objet apporte directement à une dérivée, nommé.
+	propres = {
+		"pv": item.get("bonus_pv", 0), "pm": item.get("bonus_pm", 0), "pa": pa_item,
+		"cc": item.get("bonus_cc", 0), "cd": item.get("bonus_cd", 0),
+		"initiative": item.get("bonus_initiative", 0), "degats": item.get("bonus_degats", 0),
+		"degats_dice": dice,
+		"regen_pv": _effet_int(effets_portes.get("regen_pv")),
+		"regen_pm": _effet_int(effets_portes.get("regen_pm")),
+		"esquive": _effet_int(effets_portes.get("esquive")),
+		"canalisation": _effet_int(effets_portes.get("canalisation")),
+	}
+	propres = {k: v for k, v in propres.items() if v}
+	if propres:
+		bonus.derivees_sources.append(
+			{"nom": item.get("nom", item_id), "icon": item.get("icon", "⚔"), **propres})
 
 
 # Code de la Vitesse dans `bonus` / `caracteristiques_current`.
