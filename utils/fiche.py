@@ -96,7 +96,168 @@ def derivees_affichees(character: dict, derived: dict) -> dict:
 	# réellement) ; 0 ⇒ la fiche masque la ligne.
 	derived["canalisation"] = min(int(character_stats.CANALISATION_REDUCTION_MAX),
 								  max(0, consommables.canalisation_bonus(character)))
-	return avec_degats_par_arme(character, derived)
+	avec_degats_par_arme(character, derived)
+	derived["detail"] = derivees_detail(character, derived)
+	return derived
+
+
+# ── Origine des dérivées (bulle d'aide de la fiche) ──────────────────────────────
+
+# Champ d'`EquipmentBonus.derivees_sources` lu par chaque dérivée.
+_CHAMP_OBJET = {
+	"pv_max": "pv", "pm_max": "pm", "initiative": "initiative", "pa": "pa",
+	"cc": "cc", "cc_lourde": "cc", "cc_equilibree": "cc", "cd": "cd",
+	"degats_cc": "degats", "degats_cd": "degats", "defense_physique": "esquive",
+	"regen_pv_tour": "regen_pv", "regen_pm_tour": "regen_pm", "canalisation": "canalisation",
+}
+# Champ des passives / effets à durée / auras (format `consommables`) par dérivée.
+_CHAMP_EFFET = {
+	"defense_physique": "esquive", "regen_pv_tour": "regen_pv",
+	"regen_pm_tour": "regen_pm", "canalisation": "canalisation",
+}
+# Caractéristiques lues par chaque dérivée (rappel de leur part modifiée).
+_CARACTS_DE = {
+	"pv_max": ("R", "F"), "pm_max": ("Vol", "Int"), "initiative": ("Ag", "V"),
+	"deplacement": ("V",), "cc": ("F", "Ag"), "cc_lourde": ("F", "Ag"),
+	"cc_equilibree": ("F", "Ag"), "cc_deux_armes_affiche": ("F", "Ag"), "cd": ("Ag", "V"),
+	"pa": ("R",), "pm_def": ("Vol", "Int"), "toucher_magique": ("Int", "Vol"),
+	"degats_cc": ("F",), "degats_cd": ("Ag",), "defense_physique": ("Ag",),
+	"actions_tour": ("Ag", "V"), "regen_pv_tour": ("R",), "regen_pm_tour": ("Vol",),
+}
+
+
+def _sources_effets(character: dict, champ: str) -> list:
+	"""Passives (agrégat), effets à durée et auras qui portent `champ` (esquive, régén,
+	canalisation). Entre effets à durée, seul le meilleur (et, pour la régén, le pire malus)
+	compte — mêmes règles que `consommables.cumul_effets` ; les autres sont dits ignorés."""
+	sources = []
+	passif = consommables._as_signed_int(
+		consommables.competences_bonus_resolu(character).get(champ))
+	if passif:
+		sources.append({"origine": "competence", "nom": "Compétences passives", "icon": "✨",
+						"delta": passif, "actif": True})
+	temporaires = []
+	for origine, eff in consommables._sources_de_buffs_detaillees(character):
+		if origine in consommables.ORIGINES_TEMPORAIRES:
+			v = consommables._as_signed_int(eff.get(champ))
+			if v:
+				temporaires.append((origine, eff, v))
+	meilleur = max([v for *_, v in temporaires if v > 0], default=None)
+	pire = min([v for *_, v in temporaires if v < 0], default=None)
+	vus = set()
+	for origine, eff, v in temporaires:
+		borne = meilleur if v > 0 else pire
+		actif = v == borne and (v > 0) not in vus
+		if actif:
+			vus.add(v > 0)
+		sources.append({"origine": origine, "nom": eff.get("nom", "?"),
+						"icon": eff.get("icon", "✨"), "delta": v, "actif": actif})
+	return sources
+
+
+def derivees_detail(character: dict, derived: dict) -> dict:
+	"""Origine de chaque dérivée affichée par la fiche : {clé: {termes, sources, caracts,
+	note}} — le pendant de `consommables.caracts_detail`, servi DANS `derived_stats`.
+
+	- `termes` = [{lib, val}] : la formule chiffrée ; pour une dérivée numérique leur somme
+	  vaut la valeur affichée (verrouillé par tests/test_fiche_derivees_detail.py) ;
+	- `sources` = [{origine, nom, icon, delta, actif}] : qui apporte la part hors
+	  caractéristiques (objet porté, passive, effet, aura) ;
+	- `caracts` = [{code, base, total}] : caractéristiques lues qui sont elles-mêmes
+	  modifiées (leur détail est dans la bulle de la caractéristique) ;
+	- `note` : la règle en clair quand la formule ne suffit pas.
+	Fonction PURE : lit les agrégats déjà dénormalisés (`equipment_bonus`, passives)."""
+	c = consommables.caracts_avec_buffs(character)
+	brut = (character or {}).get("caracteristiques_current") or {}
+	g = lambda k: max(0, int(c.get(k, 0) or 0))
+	V, F, R, Ag, Vol, Int = g("V"), g("F"), g("R"), g("Ag"), g("Vol"), g("Int")
+	eq = (character or {}).get("equipment_bonus") or {}
+	e = lambda k: int(eq.get(k, 0) or 0)
+	fac = character_stats.facteur_degats_armure()
+	objets = lambda k: [{"lib": "Objets", "val": e(k)}] if e(k) else []
+
+	def precision(typo):
+		wf, wag = character_stats.TYPOLOGIE_CC[typo]
+		return [{"lib": f"(F {F} × {wf} + Ag {Ag} × {wag}) ÷ 4",
+				 "val": character_stats.precision_typologie(F, Ag, typo)}] + objets("cc_bonus")
+
+	def degats(code, val):
+		de = character_stats._caract_to_dice_(val)
+		t = [{"lib": f"Dé de {code} {val}", "val": f"1D{de}"},
+			 {"lib": f"{code} {val} ÷ {fac}", "val": val // fac}]
+		if eq.get("degats_dice"):
+			t.append({"lib": "Dés d'arme", "val": eq["degats_dice"]})
+		if e("degats_bonus"):
+			t.append({"lib": "Bonus d'arme", "val": e("degats_bonus")})
+		return t
+
+	esq = derived.get("esquive_bonus", 0) or 0
+	regen = consommables.regen_bonus(character)
+	termes = {
+		"pv_max": [{"lib": f"R {R} × 3", "val": R * 3}, {"lib": f"F {F}", "val": F}] + objets("pv"),
+		"pm_max": [{"lib": f"Vol {Vol} × 2", "val": Vol * 2},
+				   {"lib": f"Int {Int} × 2", "val": Int * 2}] + objets("pm"),
+		"initiative": [{"lib": f"(Ag {Ag} + V {V} × 20) ÷ 3", "val": (Ag + V * 20) // 3}]
+					  + objets("initiative"),
+		"deplacement": [{"lib": f"V {V} (1 au moins)", "val": max(1, V)}],
+		"cc_lourde": precision("lourde"), "cc_equilibree": precision("equilibree"),
+		"cc": precision("legere"),
+		"cd": [{"lib": f"(Ag {Ag} × 3 + V {V} × 10) ÷ 4", "val": (Ag * 3 + V * 10) // 4}]
+			  + objets("cd_bonus"),
+		"pa": [{"lib": f"R {R} ÷ {fac}", "val": R // fac}] + objets("pa"),
+		"defense_physique": [{"lib": f"Ag {Ag}", "val": Ag}]
+							+ ([{"lib": "Bonus d'esquive", "val": esq}] if esq else []),
+		"pm_def": [{"lib": f"Vol {Vol} ÷ 2", "val": Vol // 2}, {"lib": f"Int {Int} ÷ 4", "val": Int // 4}],
+		"toucher_magique": [{"lib": f"(Int {Int} × 3 + Vol {Vol}) ÷ 4", "val": (Int * 3 + Vol) // 4}],
+		"degats_cc": degats("F", F), "degats_cd": degats("Ag", Ag),
+		"actions_tour": [{"lib": f"⌈Ag {Ag} ÷ 40 + V {V} ÷ 2⌉ (1 au moins)",
+						  "val": combat_util._compute_actions_max(Ag, V)}],
+		"regen_pv_tour": [{"lib": f"⌈R {R} ÷ 20⌉", "val": -(-R // 20)}]
+						 + ([{"lib": "Bonus de régénération", "val": regen[0]}] if regen[0] else []),
+		"regen_pm_tour": [{"lib": f"⌈Vol {Vol} ÷ 20⌉", "val": -(-Vol // 20)}]
+						 + ([{"lib": "Bonus de régénération", "val": regen[1]}] if regen[1] else []),
+		"canalisation": [{"lib": "Aides cumulées (plafonnées à "
+							f"{int(character_stats.CANALISATION_REDUCTION_MAX)} %)",
+						  "val": derived.get("canalisation", 0)}],
+		"charge_max": [{"lib": f"F {int(brut.get('F', 0) or 0)} (sans bonus) × 5",
+						"val": derived.get("charge_max", 0)}],
+		"cc_deux_armes_affiche": [],
+	}
+	notes = {
+		"deplacement": "Cases par tour de combat ; au-delà de la moitié de la charge max, divisé par deux.",
+		"actions_tour": "Actions par tour de combat.",
+		"defense_physique": "Difficulté à vous toucher au corps à corps et à distance. "
+							"La magie se résout sur la défense magique.",
+		"pm_def": "Difficulté opposée aux sorts qui vous visent.",
+		"toucher_magique": "Précision de vos sorts, opposée à la défense magique de la cible.",
+		"cc": "Armes légères, mains nues et attaques naturelles.",
+		"canalisation": "Part retranchée à la pénalité de charge sur le lancement des sorts.",
+		"charge_max": "Les bonus de Force n'augmentent jamais la charge portable.",
+		"cc_deux_armes_affiche": "Précision du bras droit / du bras gauche "
+								 "(malus de seconde arme, typologies).",
+		"degats_cc": "Deux armes en main : un jet par arme." if derived.get("degats_cc_affiche") else None,
+		"pa": "Seule la pièce qui couvre la zone frappée protège ; l'armure naturelle et le "
+			  "bouclier protègent partout.",
+	}
+	objets_nommes = eq.get("derivees_sources") or []
+	out = {}
+	for cle, t in termes.items():
+		sources = []
+		champ = _CHAMP_OBJET.get(cle)
+		if champ:
+			for s in objets_nommes:
+				v = s.get(champ)
+				if champ == "degats" and s.get("degats_dice"):
+					v = f"+{s['degats_dice']}" + (f"{int(v):+d}" if v else "")
+				if v:
+					sources.append({"origine": "equipement", "nom": s.get("nom", "?"),
+									"icon": s.get("icon", "⚔"), "delta": v, "actif": True})
+		if cle in _CHAMP_EFFET:
+			sources += _sources_effets(character, _CHAMP_EFFET[cle])
+		caracts = [{"code": k, "base": int(brut.get(k, 0) or 0), "total": g(k)}
+				   for k in _CARACTS_DE.get(cle, ()) if g(k) != int(brut.get(k, 0) or 0)]
+		out[cle] = {"termes": t, "sources": sources, "caracts": caracts, "note": notes.get(cle)}
+	return out
 
 
 def avec_degats_par_arme(character: dict, derived: dict) -> dict:
