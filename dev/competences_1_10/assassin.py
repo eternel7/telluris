@@ -53,7 +53,7 @@ ENTREES = [
 	A(6, "Marque de mort", "💀", "entrave", "marque", "La cible sait qu'elle est condamnée, et ses forces la quittent.", malus=("Vol", "Ag")),
 	# passive rééquilibrée entre vocations (médiane de son palier)
 	L(6, "Maître des ombres", "🌑", None, "Souplesse et grâce poussées au point où le regard glisse sur lui sans accrocher.",
-	  {"effets": {"buffs": {"Ag": 10}, "esquive": 7}},
+	  {"effets": {"buffs": {"Ag": 5, "F": 2}, "esquive": 7}},
 	  remplace="maitre_des_ombres", mode="passive"),
 	# ── Niveau 7 ──
 	P(7, "Ombre parmi les ombres", "🌑", "p_furtif", "Dans les souterrains, il est l'obscurité même.", terrains=OMBRE),
@@ -87,6 +87,6 @@ ENTREES = [
 	A(10, "Disparition", "💨", "esquive_soi", "furtif", "Il n'était jamais là."),
 	# passive rééquilibrée entre vocations (médiane de son palier)
 	L(10, "Ombre incarnée", "👤", None, "Il n'entre pas dans un combat : il y est déjà, et personne ne sait où.",
-	  {"effets": {"furtivite": 20, "buffs": {"Ag": 12}, "esquive": 10}},
+	  {"effets": {"furtivite": 20, "buffs": {"Ag": 5, "F": 5}, "esquive": 10}},
 	  remplace="ombre_incarnee", mode="passive"),
 ]

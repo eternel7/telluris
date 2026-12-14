@@ -33,7 +33,7 @@ ENTREES = [
 	# ── Niveau 4 ──
 	# même F que « Poigne d'acier » (niv 1) : des épaules qui encaissent aussi
 	L(4, "Carrure", "🏋️", None, "Des épaules faites pour porter l'acier et ceux qui tombent.",
-	  {"effets": {"buffs": {"F": 3, "R": 1}}},
+	  {"effets": {"buffs": {"F": 4, "R": 1}}},
 	  remplace="carrure", mode="passive"),
 	P(4, "Œil du vétéran", "👁️", "p_esquive", "Il voit venir le coup avant que l'autre ne le sache."),
 	A(4, "Coup de bélier", "🐏", "entrave", "coup_lourd", "Tout le corps derrière l'épaule : l'ennemi recule et s'essouffle.", malus=("F", "Ag")),
@@ -44,7 +44,7 @@ ENTREES = [
 	# ── Niveau 5 ──
 	P(5, "Nerfs d'acier", "🧠", "p_carac", "Le fracas autour de lui ne fait plus trembler sa main.", stats=("Vol",)),
 	L(5, "Cuir épais", "🐗", None, "La volonté endurcit la peau : plus il serre les dents, moins les coups l'entament.",
-	  {"effets": {"buffs": {"R": "{Vol/15}"}}},
+	  {"effets": {"buffs": {"R": "{Vol/14}", "F": 1}}},
 	  remplace="cuir_epais", mode="passive"),
 	A(5, "Fauchage", "🌾", "zone_rect", "balayage", "Trois adversaires, un seul geste, aucun ne reste debout indemne."),
 	A(5, "Brise-garde", "🔨", "entrave", "coup_lourd", "Il frappe l'arme plutôt que l'homme, et l'arme cède.", malus=("Ag", "R")),
@@ -69,7 +69,7 @@ ENTREES = [
 	  remplace="garde_de_fer"),
 	# passive rééquilibrée entre vocations (médiane de son palier)
 	L(6, "Protecteur", "🩹", None, "Ses cicatrices se comptent par dizaines. Chacune est une leçon que son corps a retenue.",
-	  {"zone": {"forme": "carre", "origine": "lanceur", "rayon": 1}, "effets": {"buffs": {"R": 9}}},
+	  {"zone": {"forme": "carre", "origine": "lanceur", "rayon": 1}, "effets": {"buffs": {"R": 5, "F": 2}}},
 	  remplace="protecteur", mode="passive"),
 	# ── Niveau 7 ──
 	P(7, "Force tranquille", "🗿", "p_carac", "Il ne se presse jamais, et pourtant rien ne lui résiste.", stats=("F",)),
@@ -82,7 +82,7 @@ ENTREES = [
 	# ── Niveau 8 ──
 	# même R que « Peau tannée » (niv 1) : les coups glissent
 	L(8, "Ossature de chêne", "🌳", None, "Les coups glissent sur lui comme la pluie sur l'écorce.",
-	  {"effets": {"buffs": {"R": 4}, "esquive": 3}},
+	  {"effets": {"buffs": {"R": 5, "F": 4}, "esquive": 3}},
 	  remplace="ossature_de_chene", mode="passive"),
 	P(8, "Volonté de fer", "🔩", "p_carac", "Ni la peur ni la fatigue n'entrent plus sous son casque.", stats=("Vol",)),
 	A(8, "Tranche-armure", "⚔️", "frappe", "lame", "La lame cherche la jointure et la trouve."),

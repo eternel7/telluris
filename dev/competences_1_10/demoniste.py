@@ -69,6 +69,6 @@ ENTREES = [
 	  remplace="invocation_majeure"),
 	# passive rééquilibrée entre vocations (médiane de son palier)
 	L(10, "Âme gagée", "😈", None, "Elle ne lui appartient plus depuis longtemps. Le loyer qu'on lui verse est confortable ; celui qu'il paie se prélève goutte à goutte.",
-	  {"effets": {"buffs": {"Int": 9, "Vol": 4}, "regen_pm": 6, "regen_pv": -1}},
+	  {"effets": {"buffs": {"Int": 5, "Vol": 5}, "regen_pm": 6, "regen_pv": -1}},
 	  remplace="ame_gagee", mode="passive"),
 ]

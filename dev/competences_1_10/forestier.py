@@ -16,7 +16,7 @@ ENTREES = [
 	  remplace="baume_de_campagne"),
 	# ── Niveau 2 ──
 	P(2, "Pas de velours", "🍂", "p_furtif", "Il marche sur les feuilles mortes sans en froisser une.", terrains=BOIS),
-	L(2, "Tir à longue portée", "🏹", "tir", "Une flèche qui file plus loin que l'œil ne suit — pour qui a la main assez sûre.",
+	L(2, "Tir à longue portée", "🏹", "tir", "Un trait qui file plus loin que l'œil ne suit — pour qui a la main assez sûre.",
 	  {"cible": "ennemi", "jet": "cd", "portee": "6+{Ag/10}", "cout_pm": 12, "effets": {"degats": "1D8+3"}},
 	  remplace="double_fleche"),
 	A(2, "Flèche barbelée", "🩸", "poison", "tir", "La pointe accroche les chairs, et la plaie saigne."),
@@ -78,7 +78,7 @@ ENTREES = [
 	# ── Niveau 10 ──
 	# passive rééquilibrée entre vocations (médiane de son palier)
 	L(10, "Seigneur des bois", "🦌", None, "La forêt le reconnaît comme l'un des siens.",
-	  {"effets": {"buffs": {"Ag": 12, "Ch": 6, "R": 5}}},
+	  {"effets": {"buffs": {"Ag": 5, "Ch": 5}}},
 	  remplace="seigneur_des_bois", mode="passive"),
 	A(10, "Flèche de légende", "🌠", "frappe", "tir", "La flèche dont parlent les chansons de chasse."),
 	A(10, "Ciel de flèches", "🌧️", "zone_cercle", "tir", "Il assombrit le ciel, et la pluie qui tombe est d'acier.", rayon=2),

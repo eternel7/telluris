@@ -13,7 +13,7 @@ ENTREES = [
 	# ── Niveau 2 ──
 	# même R que « Sang chaud » (niv 0) : la fourrure fait glisser les coups
 	L(2, "Peau de bête", "🐻", None, "Sous les fourrures, une peau qui ne craint ni lame ni griffe.",
-	  {"effets": {"buffs": {"R": 2}, "esquive": 2}},
+	  {"effets": {"buffs": {"R": 3}, "esquive": 2}},
 	  remplace="peau_de_bete", mode="passive"),
 	P(2, "Fureur latente", "😠", "p_regen", "La colère qui couve répare ce que les coups défont."),
 	A(2, "Fracas", "💥", "frappe", "coup_lourd", "Le métal hurle contre le métal."),
@@ -30,7 +30,7 @@ ENTREES = [
 	  remplace="saignee_furieuse"),
 	# passive rééquilibrée entre vocations (médiane de son palier)
 	L(3, "Conquérant", "🏔️", None, "Il a dormi dans la neige et bu l'eau des flaques. Son corps a pris l'habitude de se refaire tout seul.",
-	  {"effets": {"buffs": {"R": 5}, "regen_pv": 1}},
+	  {"effets": {"buffs": {"R": 4}, "regen_pv": 1}},
 	  remplace="conquerant", mode="passive"),
 	# ── Niveau 4 ──
 	P(4, "Indomptable", "🐺", "p_carac", "Rien ne l'arrête, rien ne le plie.", stats=("Vol",)),
@@ -46,7 +46,7 @@ ENTREES = [
 	P(5, "Cuir de troll", "🧌", "p_carac", "On dit qu'un troll a été son père. On ne le dit pas devant lui.", stats=("R",)),
 	# même F que « Sang chaud des clans » (niv 3) : un corps endurci avec
 	L(5, "Muscles d'airain", "🏋️", None, "Il porte sa hache à une main, comme une branche morte.",
-	  {"effets": {"buffs": {"F": 3, "R": 1}}},
+	  {"effets": {"buffs": {"F": 5, "R": 1}}},
 	  remplace="muscles_d_airain", mode="passive"),
 	A(5, "Brise-os", "🦴", "frappe", "coup_lourd", "Le bruit de l'os qui casse couvre le fracas des armes."),
 	A(5, "Charge du sanglier", "🐗", "entrave", "griffe", "Il renverse tout sur son passage.", malus=("Ag",)),
@@ -65,7 +65,7 @@ ENTREES = [
 	  remplace="annonce_de_sang"),
 	# ── Niveau 7 ──
 	L(7, "Colosse", "🗿", None, "Sa masse fait sa force : plus le corps encaisse, plus le bras frappe.",
-	  {"effets": {"buffs": {"F": "{R/12}"}}},
+	  {"effets": {"buffs": {"F": "{R/10}", "R": 3}}},
 	  remplace="colosse", mode="passive"),
 	P(7, "Volonté du clan", "🪶", "p_carac", "Le clan entier tient debout dans sa poitrine.", stats=("Vol",)),
 	A(7, "Fendoir des montagnes", "⛰️", "frappe", "coup_lourd", "Un coup à fendre la roche, porté sur un homme."),

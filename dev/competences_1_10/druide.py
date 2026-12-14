@@ -76,6 +76,6 @@ ENTREES = [
 	  remplace="homme_tempete"),
 	# passive rééquilibrée entre vocations (médiane de son palier)
 	L(10, "Fils de la nature", "🌳", None, "Un état de symbiose que la nature lui rend bien, et dont il ne parle jamais.",
-	  {"zone": {"forme": "cercle", "origine": "lanceur", "rayon": 2}, "effets": {"buffs": {"R": 8}, "regen_pv": 2}},
+	  {"zone": {"forme": "cercle", "origine": "lanceur", "rayon": 2}, "effets": {"buffs": {"Vol": 5, "R": 5}, "regen_pv": 2}},
 	  remplace="fils_de_la_nature", mode="passive"),
 ]

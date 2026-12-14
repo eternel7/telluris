@@ -43,10 +43,10 @@ ENTREES = [
 	# ── Niveau 5 ──
 	# même Ag que « Grâce naturelle » (niv 3) : l'autorité du maître en plus
 	L(5, "Main du prévôt", "✋", None, "La main de celui qui enseigne : jamais crispée, jamais lâche, et la salle se tait quand elle se lève.",
-	  {"effets": {"buffs": {"Ag": 3, "Cha": 1}}},
+	  {"effets": {"buffs": {"Ag": 5, "Cha": 1}}},
 	  remplace="main_du_prevot", mode="passive"),
 	L(5, "Prestance", "🎭", None, "La grâce du geste fait l'aura de l'homme : plus il est vif, plus on le regarde.",
-	  {"effets": {"buffs": {"Cha": "{Ag/15}"}}},
+	  {"effets": {"buffs": {"Cha": "{Ag/12}", "Ag": 1}}},
 	  remplace="prestance", mode="passive"),
 	A(5, "Coup de pointe", "📍", "frappe", "lame", "La pointe trouve le cœur de la cible comme une aiguille son chas."),
 	A(5, "Liement", "🔗", "entrave", "garde", "Il enroule sa lame autour de l'autre et l'emporte.", malus=("Ag", "F")),
@@ -64,7 +64,7 @@ ENTREES = [
 	# ── Niveau 7 ──
 	# même Ag que « Poignet souple » (niv 1) : la lame pare d'elle-même
 	L(7, "Lame vivante", "🗡️", None, "L'épée n'est plus un outil : elle est le prolongement de son bras, et pare d'elle-même.",
-	  {"effets": {"buffs": {"Ag": 4}, "esquive": 3}},
+	  {"effets": {"buffs": {"Ag": 5, "Cha": 3}, "esquive": 3}},
 	  remplace="lame_vivante", mode="passive"),
 	P(7, "Panache", "🪶", "p_carac", "Il ne recule jamais sans un mot d'esprit.", stats=("Vol",)),
 	A(7, "Botte secrète", "🤫", "frappe", "saignee", "Un coup transmis de maître à élève, jamais écrit."),

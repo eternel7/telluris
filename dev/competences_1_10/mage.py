@@ -78,6 +78,6 @@ ENTREES = [
 	  remplace="rupture_arcanique"),
 	# passive rééquilibrée entre vocations (médiane de son palier)
 	L(10, "Cœur de Nexus", "💠", None, "La magie ne le traverse plus : elle s'y arrête un instant, puis repart plus nombreuse.",
-	  {"effets": {"buffs": {"Vol": 8, "Int": 4}, "regen_pm": 5}},
+	  {"effets": {"buffs": {"Vol": 5, "Int": 5}, "regen_pm": 5}},
 	  remplace="coeur_de_nexus", mode="passive"),
 ]

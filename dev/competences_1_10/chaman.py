@@ -70,6 +70,6 @@ ENTREES = [
 	  remplace="esprit_antique"),
 	# passive rééquilibrée entre vocations (médiane de son palier)
 	L(10, "Gardien des esprits", "👻", None, "Il en contrôle plus qu'aucun autre chaman n'en a jamais tenu, et la plupart du temps sans y penser.",
-	  {"zone": {"forme": "cercle", "origine": "lanceur", "rayon": 2}, "effets": {"buffs": {"Vol": 10, "Int": 5}}},
+	  {"zone": {"forme": "cercle", "origine": "lanceur", "rayon": 2}, "effets": {"buffs": {"Vol": 5, "Int": 5}}},
 	  remplace="gardien_des_esprits", mode="passive"),
 ]

@@ -66,6 +66,13 @@ SECONDAIRES = {
 PRINCIPALES = {
 	"fils_de_la_nature": "Vol",   # druide : la Volonté d'abord, la Résistance en secondaire (18/11)
 }
+# Passives dont les `buffs` ont été FIXÉS à la main par l'Auteur après l'équilibrage : le barème
+# ne les réécrit plus (la base fait foi). Vérifiée contre le dump : un slug absent fait échouer.
+#   · 13/12/2026 (#523) : différencier deux passives d'un même niveau.
+BUFFS_FIXES = {
+	"aura_de_champion", "avatar_de_la_rage", "cur_de_glace",
+	"legende_des_champs_de_bataille", "main_invisible", "perfection_du_geste",
+}
 # Plafond humain de la carac SOURCE d'un bonus formulé (diviseur recalculé dessus).
 PLAFOND_SOURCE = {"F": 50, "R": 50, "Ag": 60, "Ch": 60, "Vol": 70, "Int": 70, "Cha": 80}
 
@@ -253,7 +260,7 @@ def main():
 	docs = json.load(open(chemin, encoding="utf-8"))["docs"]
 	comps = [d for d in docs if d.get("type") == "competence" and d.get("vocation") not in (None, "monstre")]
 	neufs = {d["_id"]: copy.deepcopy(d) for d in comps}
-	orphelins = [k for k in PRINCIPALES if f"competence:{k}" not in neufs]
+	orphelins = [k for k in list(PRINCIPALES) + sorted(BUFFS_FIXES) if f"competence:{k}" not in neufs]
 	if orphelins:
 		sys.exit(f"PRINCIPALES cite des compétences absentes du dump : {orphelins}")
 
@@ -264,7 +271,7 @@ def main():
 			continue
 		eff = d.get("effets") or {}
 		avant = {k: eff[k] for k in ("buffs", "esquive") if k in eff}
-		b = reecrire_passive(d)
+		b = None if d["_id"].split(":", 1)[1] in BUFFS_FIXES else reecrire_passive(d)
 		if b is not None:
 			eff["buffs"] = b
 		e = plafond_esquive(d)
