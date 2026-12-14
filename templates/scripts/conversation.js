@@ -38,13 +38,13 @@ function conversationDelais(morceaux, base) {
 	});
 }
 
-/** Fil augmenté d'une entrée `{qui:'pnj'|'joueur', texte}` (copie, plafonnée à `max`). Une entrée
- *  sans texte est ignorée. */
+/** Fil augmenté d'une entrée `{qui:'pnj'|'joueur'|'jet', texte}` (copie, plafonnée à `max`). Une
+ *  entrée sans texte est ignorée ; un `qui` inconnu vaut 'pnj'. */
 function conversationFilAjouter(fil, entree, max) {
 	const base = Array.isArray(fil) ? fil.slice() : [];
 	const texte = entree && typeof entree.texte === 'string' ? entree.texte.trim() : '';
 	if (!texte) return base;
-	base.push({ qui: entree.qui === 'joueur' ? 'joueur' : 'pnj', texte });
+	base.push({ qui: entree.qui === 'joueur' || entree.qui === 'jet' ? entree.qui : 'pnj', texte });
 	const plafond = max > 0 ? max : CONVERSATION_FIL_MAX;
 	return base.slice(-plafond);
 }
@@ -138,7 +138,7 @@ function conversationRendreFil(el, fil, nomJoueur) {
 	if (!el) return;
 	const lignes = (fil || []).map(e => {
 		const p = document.createElement('p');
-		p.className = e.qui === 'joueur' ? 'dlg-fil-joueur' : 'dlg-fil-pnj';
+		p.className = e.qui === 'joueur' ? 'dlg-fil-joueur' : e.qui === 'jet' ? 'dlg-fil-jet' : 'dlg-fil-pnj';
 		p.textContent = e.qui === 'joueur' ? '— ' + e.texte : e.texte;
 		if (e.qui === 'joueur' && nomJoueur) p.title = nomJoueur;
 		return p;

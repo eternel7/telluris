@@ -458,6 +458,10 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 		# Lu par la condition `caract_min` : caractéristiques BRUTES (convention 3 — un buff
 		# n'ouvre jamais une réplique).
 		"caracts_brutes": dict((character or {}).get("caracteristiques_current") or {}),
+		# Lus par les JETS de caractéristique d'un choix (`jet`) : résultats déjà tirés, clés
+		# `cle_jet` — la chance et le « déjà tenté » du libellé en dépendent.
+		"pnj_id": (pnj_doc or {}).get("_id"),
+		"jets_dialogue": dict((character or {}).get("jets_dialogue") or {}),
 	}
 
 
@@ -754,11 +758,112 @@ def _substituer(texte: str, contexte: dict, soin: dict | None) -> str:
 	return _espaces_insecables(texte)
 
 
+# ---------------------------------------------------------------------------
+# Jets de caractéristique d'un choix
+# ---------------------------------------------------------------------------
+# Un choix peut porter `jet` = {"stat", "difficulte", "succes", "echec", "retenter_apres"?} :
+# le joueur TENTE (persuader, intimider, mentir…), le serveur tire un d100 sur la
+# caractéristique BRUTE du personnage (convention 3 : un buff ne fait pas réussir), et la
+# suite est le nœud `succes` ou `echec` — jamais `next`.
+#   • seuil = 50 + caract − difficulté, borné à [5, 95] : l'idiome des jets d100 du jeu
+#     (`pieges.seuil_detection`) ; jet ≤ seuil = réussite ;
+#   • le résultat est MÉMORISÉ sur le personnage (`jets_dialogue[cle_jet]`) : rouvrir le
+#     dialogue rejoue la même issue, sans nouveau tirage — sinon tenter jusqu'à réussir
+#     viderait le risque de son sens. `retenter_apres` (secondes) rouvre un nouveau tirage
+#     une fois ce délai passé ; absent, la première issue est définitive ;
+#   • le client ne reçoit que la stat, la chance (%) et l'issue déjà acquise, jamais la
+#     difficulté ni les nœuds.
+JET_SEUIL_BASE = 50
+JET_SEUIL_MIN, JET_SEUIL_MAX = 5, 95          # idiome des jets d100 (pieges.seuil_detection)
+JET_CLES = frozenset({"stat", "difficulte", "succes", "echec", "retenter_apres"})
+
+
+def jet_de(choix: dict | None) -> dict | None:
+	"""Bloc `jet` normalisé d'un choix, None s'il est absent ou mal formé (FAIL-CLOSED : le
+	linter le signale, et le choix retombe alors sur `next`)."""
+	brut = (choix or {}).get("jet")
+	if not isinstance(brut, dict):
+		return None
+	stat, succes, echec = brut.get("stat"), brut.get("succes"), brut.get("echec")
+	if stat not in exigence_caract.STATS or not isinstance(succes, str) or not succes \
+			or not isinstance(echec, str) or not echec:
+		return None
+	diff = brut.get("difficulte", 0)
+	if isinstance(diff, bool) or not isinstance(diff, int):
+		return None
+	retenter = brut.get("retenter_apres")
+	if retenter is not None and (isinstance(retenter, bool) or not isinstance(retenter, int) or retenter < 0):
+		return None
+	return {"stat": stat, "difficulte": diff, "succes": succes, "echec": echec, "retenter_apres": retenter}
+
+
+def seuil_jet(jet: dict, caracts_brutes: dict | None) -> int:
+	"""Seuil d100 du jet : 50 + caract BRUTE − difficulté, borné à [5, 95]."""
+	try:
+		valeur = int((caracts_brutes or {}).get(jet["stat"], 0) or 0)
+	except (TypeError, ValueError):
+		valeur = 0
+	return max(JET_SEUIL_MIN, min(JET_SEUIL_MAX, JET_SEUIL_BASE + valeur - int(jet["difficulte"])))
+
+
+def cle_jet(pnj_id, noeud_id, choix_id) -> str:
+	return f"{pnj_id}|{noeud_id}|{choix_id}"
+
+
+def jet_acquis(jets: dict | None, cle: str, jet: dict, now: int | None) -> dict | None:
+	"""Résultat mémorisé encore valable, None sinon. Sans `retenter_apres`, il l'est toujours ;
+	avec, jusqu'à ce délai après le tirage (`now` None ⇒ toujours valable)."""
+	memo = (jets or {}).get(cle)
+	if not isinstance(memo, dict) or not isinstance(memo.get("reussi"), bool):
+		return None
+	if jet.get("retenter_apres") is not None and now is not None:
+		try:
+			if int(now) - int(memo.get("at", 0)) >= int(jet["retenter_apres"]):
+				return None
+		except (TypeError, ValueError):
+			return None
+	return memo
+
+
+def lancer_jet(character: dict, pnj_id, noeud_id: str, choix: dict, now: int,
+			   rand_fn=random.randint) -> dict | None:
+	"""Résout le jet d'un choix : issue mémorisée si elle vaut encore, sinon tirage d100
+	(`rand_fn(1, 100)`, injecté) MÉMORISÉ sur `character` (muté, non sauvé — l'appelant
+	persiste). Renvoie {stat, seuil, tirage, reussi, deja, suivant}, None sans jet valide."""
+	jet = jet_de(choix)
+	if not jet:
+		return None
+	cle = cle_jet(pnj_id, noeud_id, choix.get("id"))
+	jets = character.setdefault("jets_dialogue", {})
+	memo = jet_acquis(jets, cle, jet, now)
+	if memo:
+		reussi, tirage, seuil, deja = memo["reussi"], memo.get("tirage"), memo.get("seuil"), True
+	else:
+		seuil = seuil_jet(jet, character.get("caracteristiques_current"))
+		tirage = int(rand_fn(1, 100))
+		reussi, deja = tirage <= seuil, False
+		jets[cle] = {"reussi": reussi, "tirage": tirage, "seuil": seuil, "at": int(now)}
+	return {"stat": jet["stat"], "seuil": seuil, "tirage": tirage, "reussi": reussi,
+			"deja": deja, "suivant": jet["succes"] if reussi else jet["echec"]}
+
+
+def jet_client(choix: dict, noeud_id: str, contexte: dict) -> dict | None:
+	"""Vue client du jet d'un choix : stat, chance en %, et issue déjà acquise (`acquis` :
+	True / False, None si le jet reste à tenter). Jamais la difficulté ni les nœuds."""
+	jet = jet_de(choix)
+	if not jet:
+		return None
+	memo = jet_acquis(contexte.get("jets_dialogue"), cle_jet(contexte.get("pnj_id"), noeud_id, choix.get("id")),
+					  jet, contexte.get("now"))
+	return {"stat": jet["stat"], "chance": seuil_jet(jet, contexte.get("caracts_brutes")),
+			"acquis": memo["reussi"] if memo else None}
+
+
 def choix_ferme(choix: dict) -> bool:
 	"""Le choix ne fait que fermer le dialogue : aucune `action`, aucun hook (`deplacer`,
-	`enigme`, `saisie`, `rejouer`), et sa suite est `fin` ou absente. Le serveur n'y attache aucun
-	effet (`fin` n'est pas un nœud : rien à armer)."""
-	if any(choix.get(k) for k in ("action", "deplacer", "enigme", "influence", "saisie", "rejouer")):
+	`enigme`, `saisie`, `rejouer`), aucun `jet`, et sa suite est `fin` ou absente. Le serveur
+	n'y attache aucun effet (`fin` n'est pas un nœud : rien à armer)."""
+	if any(choix.get(k) for k in ("action", "deplacer", "enigme", "influence", "saisie", "rejouer", "jet")):
 		return False
 	return choix.get("next") in (None, "", "fin")
 
@@ -787,6 +892,8 @@ def noeud_client(pnj_doc: dict, noeud_id: str, contexte: dict, soin: dict | None
 			# Stats d'une condition `caract_min` (« [Int] » devant le libellé) : seules les clés,
 			# jamais les seuils.
 			"caract": stats_de_condition(choix.get("condition")),
+			# Jet de caractéristique (`jet`) : stat, chance %, issue déjà acquise — rien d'autre.
+			"jet": jet_client(choix, noeud_id, contexte),
 			# Choix à SAISIE LIBRE : le client affiche un champ texte et envoie sa valeur en
 			# `saisie` avec le `choix_id`.
 			"saisie": bool(choix.get("saisie")),

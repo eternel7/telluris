@@ -427,6 +427,17 @@ function _dlgEntrees(doc) {
 // Fermeture transitive des `next` depuis les entrées. ⚠️ Miroir de
 // `lint_dialogues._atteignables`. Les cycles (`retour → accueil`) sont très fréquents en
 // base : le `vus` est ce qui empêche la boucle infinie.
+// Nœuds où un choix peut mener : `next`, ou les deux issues de son `jet` (jet de
+// caractéristique, utils/pnj.lancer_jet — la suite n'est alors jamais `next`).
+// ⚠️ Miroir de `lint_dialogues.suites_choix`.
+function _dlgSuites(choix) {
+	const jet = (choix || {}).jet;
+	if (jet && typeof jet === 'object' && !Array.isArray(jet)) {
+		return [jet.succes, jet.echec].filter(c => typeof c === 'string' && c);
+	}
+	return (choix || {}).next ? [choix.next] : [];
+}
+
 function _dlgAtteignables(noeudsDoc, entrees) {
 	const vus = new Set();
 	const pile = [...entrees];
@@ -436,8 +447,9 @@ function _dlgAtteignables(noeudsDoc, entrees) {
 		vus.add(nid);
 		const noeud = noeudsDoc[nid] || {};
 		for (const choix of noeud.choix || []) {
-			const cible = choix.next;
-			if (cible && Object.prototype.hasOwnProperty.call(noeudsDoc, cible)) pile.push(cible);
+			for (const cible of _dlgSuites(choix)) {
+				if (Object.prototype.hasOwnProperty.call(noeudsDoc, cible)) pile.push(cible);
+			}
 		}
 	}
 	return vus;
@@ -449,10 +461,11 @@ function _dlgNextMorts(noeudsDoc) {
 	const morts = [];
 	for (const nid of Object.keys(noeudsDoc)) {
 		for (const choix of (noeudsDoc[nid] || {}).choix || []) {
-			const cible = choix.next;
-			if (!cible || cible === VOCAB.fin) continue;
-			if (!Object.prototype.hasOwnProperty.call(noeudsDoc, cible)) {
-				morts.push({ noeud: nid, choix: choix.id || '', cible: cible });
+			for (const cible of _dlgSuites(choix)) {
+				if (cible === VOCAB.fin) continue;
+				if (!Object.prototype.hasOwnProperty.call(noeudsDoc, cible)) {
+					morts.push({ noeud: nid, choix: choix.id || '', cible: cible });
+				}
 			}
 		}
 	}
@@ -490,6 +503,21 @@ function _dlgFusionChoix(ancien, champs) {
 	if (champs.deplacer) choix.deplacer = champs.deplacer; else delete choix.deplacer;
 	// Hook d'énigme (utils/enigmes.py) : ouvre le panneau d'énigme après le choix.
 	if (champs.enigme) choix.enigme = champs.enigme; else if ('enigme' in champs) delete choix.enigme;
+	// Jet de caractéristique (utils/pnj.lancer_jet) : ses deux issues REMPLACENT `next`, d'où
+	// sa suppression. Sous-clés non modélisées (`retenter_apres`) gardées depuis l'ancien jet.
+	if ('jet' in champs) {
+		const j = champs.jet;
+		if (j && j.stat) {
+			const diff = parseInt(j.difficulte, 10);
+			choix.jet = Object.assign({}, (ancien || {}).jet || {}, {
+				stat: j.stat, difficulte: Number.isFinite(diff) ? diff : 0,
+				succes: j.succes || VOCAB.fin, echec: j.echec || VOCAB.fin
+			});
+			delete choix.next;
+		} else {
+			delete choix.jet;
+		}
+	}
 	return choix;
 }
 
@@ -735,9 +763,10 @@ function _dlgLayoutGraphe(noeudsDoc, entrees) {
 		const suivante = [];
 		for (const nid of file) {
 			for (const choix of (noeudsDoc[nid] || {}).choix || []) {
-				const cible = choix.next;
-				if (!cible || !Object.prototype.hasOwnProperty.call(noeudsDoc, cible)) continue;
-				if (rang[cible] === undefined) { rang[cible] = rang[nid] + 1; suivante.push(cible); }
+				for (const cible of _dlgSuites(choix)) {
+					if (!Object.prototype.hasOwnProperty.call(noeudsDoc, cible)) continue;
+					if (rang[cible] === undefined) { rang[cible] = rang[nid] + 1; suivante.push(cible); }
+				}
 			}
 		}
 		file = suivante;
@@ -769,13 +798,15 @@ function _dlgLayoutGraphe(noeudsDoc, entrees) {
 	const liens = [];
 	for (const nid of Object.keys(noeudsDoc)) {
 		for (const choix of (noeudsDoc[nid] || {}).choix || []) {
-			const cible = choix.next;
-			if (!cible || cible === VOCAB.fin) continue;
-			liens.push({
-				de: nid, vers: cible,
-				conditionne: !!(choix.condition && Object.keys(choix.condition).length),
-				mort: !Object.prototype.hasOwnProperty.call(noeudsDoc, cible)
-			});
+			for (const cible of _dlgSuites(choix)) {
+				if (cible === VOCAB.fin) continue;
+				liens.push({
+					de: nid, vers: cible,
+					// Une issue de jet est conditionnée par le hasard : tracée comme une condition.
+					conditionne: !!(choix.jet || (choix.condition && Object.keys(choix.condition).length)),
+					mort: !Object.prototype.hasOwnProperty.call(noeudsDoc, cible)
+				});
+			}
 		}
 	}
 	return { noeuds: placés, liens: liens, index: index };
@@ -905,7 +936,8 @@ function apercuRendreNoeud(data) {
 		else if (c.condition) meta.push('si ' + JSON.stringify(c.condition));
 		if (c.action) meta.push('action ' + JSON.stringify(c.action) + ' (non exécutée)');
 		if (c.hooks.length) meta.push('hook ' + c.hooks.join(', '));
-		meta.push('→ ' + (c.next || VOCAB.fin));
+		if (c.jet) meta.push('🎲 ' + c.jet.stat + ' (' + c.jet.chance + ' %) → ' + c.jet.succes + ' / ' + c.jet.echec);
+		else meta.push('→ ' + (c.next || VOCAB.fin));
 		return `<button type="button" class="apercu-c${c.visible ? '' : ' masque'}" data-i="${i}">`
 			+ `${c.marque ? e(c.marque) + ' ' : ''}${(c.caract || []).length ? '[' + e(c.caract.join(' · ')) + '] ' : ''}${e(c.label || c.id)}<span class="meta">${e(meta.join(' · '))}</span></button>`;
 	}).join('') || '<span class="hint">Aucun choix : le joueur reste bloqué.</span>';
@@ -1181,6 +1213,11 @@ function rendreChoix(choix) {
 			VOCAB.flags.map(f => `<option value="${escapeHtml(f)}"${condCle === f ? ' selected' : ''}>${escapeHtml(f)}</option>`)
 		).join('');
 		const structuree = VOCAB.conditions_structurees.indexOf(condCle) >= 0;
+		const jet = c.jet || {};
+		const optsStat = ['<option value="">— aucun —</option>'].concat((VOCAB.stats || []).map(
+			s => `<option value="${escapeHtml(s)}"${jet.stat === s ? ' selected' : ''}>${escapeHtml(s)}</option>`)).join('');
+		const optsIssue = v => [`<option value="${escapeHtml(VOCAB.fin)}"${!v || v === VOCAB.fin ? ' selected' : ''}>${escapeHtml(VOCAB.fin)}</option>`]
+			.concat(idsNoeuds.map(n => `<option value="${escapeHtml(n)}"${v === n ? ' selected' : ''}>${escapeHtml(n)}</option>`)).join('');
 		return `<div class="choix-item" data-i="${i}">`
 			+ `<div class="choix-head"><span class="choix-num">#${i + 1}</span>`
 			+ `<button class="btn mini" type="button" data-monter="${i}" title="Monter">▲</button>`
@@ -1206,6 +1243,13 @@ function rendreChoix(choix) {
 				? `<div class="hint warn" style="margin-top:6px">Condition structurée <code>${escapeHtml(condCle)}</code> : `
 					+ `conservée telle quelle, éditable seulement dans le JSON (${escapeHtml(JSON.stringify(cond[condCle]))}).</div>`
 				: '')
+			// Jet de caractéristique : d100 ≤ 50 + caract brute − difficulté (borné 5–95).
+			+ `<div class="grid" style="margin-top:8px">`
+			+ `<div class="field"><label>🎲 jet (stat — remplace le next)</label><select data-c="jetstat">${optsStat}</select></div>`
+			+ `<div class="field"><label>difficulté</label><input type="number" data-c="jetdiff" value="${escapeHtml(String(jet.difficulte != null ? jet.difficulte : 0))}"></div>`
+			+ `<div class="field"><label>réussite →</label><select data-c="jetsucces">${optsIssue(jet.succes)}</select></div>`
+			+ `<div class="field"><label>échec →</label><select data-c="jetechec">${optsIssue(jet.echec)}</select></div>`
+			+ `</div>`
 			+ `</div>`;
 	});
 	$('ov-choix').innerHTML = html.join('');
@@ -1266,7 +1310,8 @@ function appliquerNoeud() {
 		champsChoix.push({
 			id: lire('id').trim(), label: lire('label'), next: lire('next'),
 			action: action, condition: condition, deplacer: lire('deplacer').trim(),
-			enigme: lire('enigme').trim()
+			enigme: lire('enigme').trim(),
+			jet: { stat: lire('jetstat'), difficulte: lire('jetdiff'), succes: lire('jetsucces'), echec: lire('jetechec') }
 		});
 	});
 

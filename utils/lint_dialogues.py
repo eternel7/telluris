@@ -350,10 +350,41 @@ def _atteignables(noeuds: dict, entrees: set) -> set:
 			continue
 		vus.add(nid)
 		for choix in noeuds[nid].get("choix") or []:
-			cible = choix.get("next")
-			if cible and cible in noeuds:
-				pile.append(cible)
+			for cible in suites_choix(choix):
+				if cible in noeuds:
+					pile.append(cible)
 	return vus
+
+
+def suites_choix(choix: dict) -> list:
+	"""Nœuds où un choix peut mener : `next`, ou les deux issues de son `jet`
+	(`pnj.lancer_jet` — la suite n'est alors jamais `next`)."""
+	jet = (choix or {}).get("jet")
+	if isinstance(jet, dict):
+		return [c for c in (jet.get("succes"), jet.get("echec")) if isinstance(c, str) and c]
+	cible = (choix or {}).get("next")
+	return [cible] if cible else []
+
+
+def fautes_jet(jet) -> list:
+	"""Ce qui rend un bloc `jet` inopérant (`pnj.jet_de` → None : le choix retombe sur `next`)."""
+	if not isinstance(jet, dict):
+		return [f"doit être un objet `{{stat, difficulte, succes, echec}}`, reçu {jet!r}"]
+	fautes = []
+	if jet.get("stat") not in exigence_caract.STATS:
+		fautes.append(f"`stat` {jet.get('stat')!r} inconnue (attendu : {', '.join(exigence_caract.STATS)})")
+	for cle in ("succes", "echec"):
+		if not isinstance(jet.get(cle), str) or not jet.get(cle):
+			fautes.append(f"`{cle}` manquant : il faut un nœud pour chaque issue")
+	diff = jet.get("difficulte", 0)
+	if isinstance(diff, bool) or not isinstance(diff, int):
+		fautes.append(f"`difficulte` doit être un entier, reçu {diff!r}")
+	ret = jet.get("retenter_apres")
+	if ret is not None and (isinstance(ret, bool) or not isinstance(ret, int) or ret < 0):
+		fautes.append(f"`retenter_apres` doit être un entier de secondes ≥ 0, reçu {ret!r}")
+	for sous in sorted(set(jet) - pnj_util.JET_CLES):
+		fautes.append(f"sous-clé `{sous}` inconnue, ignorée")
+	return fautes
 
 
 def analyser_doc(doc: dict) -> list:
@@ -525,9 +556,9 @@ def analyser_doc(doc: dict) -> list:
 		for choix in noeud.get("choix") or []:
 			cles = set(choix.get("condition") or {})
 			gardes[nid] |= cles
-			cible = choix.get("next")
-			if cible in gardes:
-				gardes[cible] |= cles
+			for cible in suites_choix(choix):
+				if cible in gardes:
+					gardes[cible] |= cles
 
 	for nid, noeud in noeuds.items():
 		choix_list = noeud.get("choix") or []
@@ -548,7 +579,26 @@ def analyser_doc(doc: dict) -> list:
 			cible = choix.get("next")
 			if cible and cible != FIN and cible not in noeuds:
 				erreur(f"choix `{cid}` mène à `{cible}`, qui n'existe pas.", nid)
-			if not cible and not choix.get("action"):
+			# Jet de caractéristique (`pnj.lancer_jet`) : deux issues, qui REMPLACENT `next`.
+			jet_valide = False
+			if "jet" in choix:
+				fautes = fautes_jet(choix["jet"])
+				for faute in fautes:
+					erreur(f"choix `{cid}` : `jet` {faute} — le jet est IGNORÉ, le choix "
+						   f"retombe sur `next`.", nid)
+				if not fautes:
+					for issue in ("succes", "echec"):
+						ic = choix["jet"][issue]
+						if ic != FIN and ic not in noeuds:
+							erreur(f"choix `{cid}` : `jet.{issue}` mène à `{ic}`, qui n'existe pas.", nid)
+					if choix.get("action"):
+						erreur(f"choix `{cid}` : `jet` et `action` sur le même choix — l'action "
+							   f"l'emporte, le jet n'est jamais lancé.", nid)
+					if cible:
+						avertir(f"choix `{cid}` : `next` est ignoré quand le choix porte un `jet` "
+								f"(la suite est `succes` ou `echec`).", nid)
+					jet_valide = True
+			if not cible and not choix.get("action") and not jet_valide:
 				avertir(f"choix `{cid}` n'a ni `next` ni `action` : il ferme le dialogue "
 						f"(comme `{FIN}`). L'écrire explicitement lèverait le doute.", nid)
 

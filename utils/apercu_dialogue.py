@@ -127,9 +127,19 @@ def noeud_apercu(pnj_doc: dict, noeud_id: str, contexte: dict) -> dict | None:
 			"condition": c.get("condition") or None,
 			"next": c.get("next") or None,
 			"action": c.get("action") or None,
+			# Jet de caractéristique : stat, chance du personnage fictif, et ses deux issues.
+			"jet": _jet_apercu(c, noeud_id, contexte),
 			"hooks": [h for h in ("deplacer", "enigme", "saisie", "rejouer") if c.get(h)],
 		})
 	return {"id": noeud_id, "texte": vue["texte"], "choix": choix}
+
+
+def _jet_apercu(choix: dict, noeud_id: str, contexte: dict) -> dict | None:
+	jet = pnj.jet_de(choix)
+	if not jet:
+		return None
+	vue = pnj.jet_client(choix, noeud_id, contexte)
+	return {"stat": jet["stat"], "chance": vue["chance"], "succes": jet["succes"], "echec": jet["echec"]}
 
 
 def depart(pnj_doc: dict) -> dict:

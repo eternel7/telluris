@@ -90,8 +90,9 @@ t('fil : ajout, plafond, entrées vides ignorées, original intact', () => {
 	fil = conversationFilAjouter(fil, { qui: 'autre', texte: 'B' }, 3);
 	assert.strictEqual(fil[1].qui, 'pnj', 'qui inconnu ⇒ pnj');
 	fil = conversationFilAjouter(fil, { qui: 'joueur', texte: 'C' }, 3);
-	fil = conversationFilAjouter(fil, { qui: 'pnj', texte: 'D' }, 3);
+	fil = conversationFilAjouter(fil, { qui: 'jet', texte: 'D' }, 3);
 	assert.deepStrictEqual(fil.map(e => e.texte), ['B', 'C', 'D']);
+	assert.strictEqual(fil[2].qui, 'jet', 'ligne de jet de caractéristique');
 	assert.strictEqual(conversationFilAjouter(null, null, 3).length, 0);
 });
 
