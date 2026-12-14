@@ -372,6 +372,26 @@ def _meme_competence(a, b):
 	return all(a.get(k) == b.get(k) for k in ("vocation", "niveau", "mode"))
 
 
+# Champs d'un doc que D'AUTRES générateurs posent après ce lot : un REMPLACEMENT les reprend
+# du doc en base au lieu de les effacer (PUT complet, CLAUDE.md §11).
+#   · `arme`      — dev/gen_competences_armes.py (exigence d'arme) ;
+#   · `exigences` — dev/gen_equilibrage_competences.py (compétences hors norme).
+# Le `cout_pm` d'une active, lui, est REPRIS de l'évaluateur commun (utils/cout_pm.py, celui
+# de dev/gen_cout_pm.py) : il suit les effets écrits ici, et la base fait foi s'il ne sait pas.
+CHAMPS_HERITES = ("arme", "exigences")
+
+
+def heriter_de_la_base(doc, existant):
+	"""Aligne un REMPLACEMENT sur la base : champs des autres générateurs repris, coût en PM
+	de l'évaluateur commun (repli : le coût en base). Mute `doc`."""
+	for cle in CHAMPS_HERITES:
+		if cle in existant:
+			doc[cle] = copy.deepcopy(existant[cle])
+	if doc.get("mode") == "active" and doc.get("cout_pm"):
+		prix = cout_pm.evaluer(doc, "competence")
+		doc["cout_pm"] = prix if prix is not None else existant.get("cout_pm", doc["cout_pm"])
+
+
 # ── Construction + gardes ─────────────────────────────────────────────────────────
 
 def construire(ref=None):
@@ -440,6 +460,10 @@ def construire(ref=None):
 			erreurs.extend(check.verifier_competence(
 				doc, prefixe, ids_existants, set(vocations), niveaux=tuple(NIVEAUX),
 				zone_persistante=bool(e["options"].get("zone_persistante"))))
+			# Après les gardes (qui ne connaissent que les champs de CE lot) : un remplacement
+			# reprend de la base ce que les autres générateurs y ont posé.
+			if existant is not None and e["options"].get("remplace") and _meme_competence(existant, doc):
+				heriter_de_la_base(doc, existant)
 			lot.append(doc)
 			if existant is None:
 				a_emettre.append(doc)

@@ -22,7 +22,7 @@ ENTREES = [
 	  remplace="main_du_guerisseur"),
 	# passive rééquilibrée entre vocations (médiane de son palier)
 	L(3, "Clerc", "📖", None, "Des années à lire et à recopier des piles de livres. Le savoir des grimoires lui vient plus vite qu'aux autres.",
-	  {"effets": {"buffs": {"Int": 4}}},
+	  {"effets": {"buffs": {"Int": 5}}},
 	  remplace="clerc", mode="passive"),
 	# ── Niveau 4 ──
 	L(4, "Voile sacré", "⛪", "soin_sacre", "Une lueur enveloppe un compagnon : les coups glissent sur lui.",
@@ -79,6 +79,6 @@ ENTREES = [
 	  remplace="oracle"),
 	# passive rééquilibrée entre vocations (médiane de son palier)
 	L(10, "Thaumaturge", "✨", None, "Le nombre de gens morts sous ses mains se compte sur les doigts d'une seule. Il les connaît tous par leur nom.",
-	  {"effets": {"buffs": {"Vol": 6, "Int": 4}, "regen_pv": 4}},
+	  {"effets": {"buffs": {"Vol": 5, "Int": 5}, "regen_pv": 4}},
 	  remplace="thaumaturge", mode="passive"),
 ]

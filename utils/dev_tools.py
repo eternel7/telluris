@@ -312,6 +312,17 @@ CATALOGUE = [
 			"docs absents du dump le plus récent ou qui en diffèrent : régénération idempotente.",
 	},
 	{
+		"id": "gen_differenciation_assassin_duelliste",
+		"label": "🤺 Différencier assassin et duelliste",
+		"argv": _py("gen_differenciation_assassin_duelliste.py"),
+		"ecrit": "Écrit jsons/differenciation_assassin_duelliste_a_importer.json et "
+			"docs/competences_vocations_1_10.md.",
+		"description": "Enchaîne gen_competences_1_10 (entrées remplacées de l'assassin et du duelliste), "
+			"l'exigence d'arme et l'équilibrage des hors-norme : provocations du duelliste, riposte, "
+			"entraves au lieu des saignements, furtivité de l'assassin, burst Int / usure Cha. "
+			"N'écrit que les docs qui diffèrent du dump le plus récent.",
+	},
+	{
 		"id": "gen_competences_armes",
 		"label": "🗡 Exigence d'arme des compétences",
 		"argv": _py("gen_competences_armes.py"),

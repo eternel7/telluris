@@ -296,7 +296,7 @@ def bonus_passifs(character: dict, get_doc) -> dict:
 	sources: list = []
 	auras: list = []
 	regen_pv = regen_pm = esquive = 0
-	detection_pieges = desamorcage = ambidextre = pistage = 0
+	detection_pieges = desamorcage = ambidextre = pistage = riposte = 0
 	armes = _ArmesPortees(character, get_doc)
 	for comp in competences_connues_docs(character, get_doc):
 		if not est_passive(comp) or comp.get("condition"):
@@ -340,6 +340,7 @@ def bonus_passifs(character: dict, get_doc) -> dict:
 		desamorcage += _as_int(eff.get("desamorcage"))
 		ambidextre = max(ambidextre, min(1, _as_int(eff.get("ambidextre"))))
 		pistage = max(pistage, min(1, _as_int(eff.get("pistage"))))
+		riposte = max(riposte, min(1, _as_int(eff.get("riposte"))))
 	# Pièges, ambidextrie : clés lues `.get(…, 0)` partout (snapshot de combat) — un agrégat
 	# d'avant ne les porte pas, et n'en a pas besoin : apprendre la compétence le recalcule.
 	bonus = {"buffs": buffs, "regen_pv": regen_pv, "regen_pm": regen_pm, "esquive": esquive,
@@ -351,6 +352,8 @@ def bonus_passifs(character: dict, get_doc) -> dict:
 		bonus["ambidextre"] = ambidextre
 	if pistage:
 		bonus["pistage"] = pistage
+	if riposte:
+		bonus["riposte"] = riposte
 	return bonus
 
 

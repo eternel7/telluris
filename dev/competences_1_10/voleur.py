@@ -35,7 +35,7 @@ ENTREES = [
 	A(4, "Gouaille", "😏", "buff_soi", "chant", "Un bon mot lancé au bon moment : il reprend confiance.", stats=("Cha", "Ch")),
 	# ── Niveau 5 ──
 	L(5, "Chance insolente", "🎲", None, "La chance sourit aux doigts rapides : plus il est vif, plus elle tourne en sa faveur.",
-	  {"effets": {"buffs": {"Ch": "{Ag/15}"}}},
+	  {"effets": {"buffs": {"Ch": "{Ag/12}", "Ag": 1}}},
 	  remplace="chance_insolente", mode="passive"),
 	A(5, "Coup du lapin", "🐇", "frappe", "coup_lourd", "Un coup sec à la nuque."),
 	A(5, "Vol à l'arraché", "🫳", "siphon", "furtif", "Il arrache à sa victime ce qui lui restait de forces."),

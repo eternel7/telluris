@@ -66,6 +66,6 @@ ENTREES = [
 	  remplace="theatre_des_ombres"),
 	# passive rééquilibrée entre vocations (médiane de son palier)
 	L(10, "Présence effacée", "👻", None, "Il n'est pas caché : il est simplement difficile de soutenir l'idée qu'il soit là.",
-	  {"effets": {"furtivite": 18, "esquive": 10, "buffs": {"Int": 8}}},
+	  {"effets": {"furtivite": 18, "esquive": 10, "buffs": {"Int": 5, "Ag": 5}}},
 	  remplace="presence_effacee", mode="passive"),
 ]

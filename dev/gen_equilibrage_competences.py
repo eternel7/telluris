@@ -66,6 +66,13 @@ SECONDAIRES = {
 PRINCIPALES = {
 	"fils_de_la_nature": "Vol",   # druide : la Volonté d'abord, la Résistance en secondaire (18/11)
 }
+# Passives dont les `buffs` ont été FIXÉS à la main par l'Auteur après l'équilibrage : le barème
+# ne les réécrit plus (la base fait foi). Vérifiée contre le dump : un slug absent fait échouer.
+#   · 13/12/2026 (#523) : différencier deux passives d'un même niveau.
+BUFFS_FIXES = {
+	"aura_de_champion", "avatar_de_la_rage", "cur_de_glace",
+	"legende_des_champs_de_bataille", "main_invisible", "perfection_du_geste",
+}
 # Plafond humain de la carac SOURCE d'un bonus formulé (diviseur recalculé dessus).
 PLAFOND_SOURCE = {"F": 50, "R": 50, "Ag": 60, "Ch": 60, "Vol": 70, "Int": 70, "Cha": 80}
 
@@ -248,12 +255,13 @@ def exigences_de(doc: dict, ratio: float) -> dict:
 	return out
 
 
-def main():
-	chemin = dernier_dump()
-	docs = json.load(open(chemin, encoding="utf-8"))["docs"]
+def equilibrer(docs: list) -> tuple:
+	"""Passives au barème + exigences des hors-norme sur `docs` (contenu d'un dump, ou d'un
+	dump où un autre générateur a substitué ses docs) → `(ecrits, passives, hors_norme)` :
+	`ecrits` = docs qui CHANGENT, sans `_rev`. Ne lit ni n'écrit aucun fichier."""
 	comps = [d for d in docs if d.get("type") == "competence" and d.get("vocation") not in (None, "monstre")]
 	neufs = {d["_id"]: copy.deepcopy(d) for d in comps}
-	orphelins = [k for k in PRINCIPALES if f"competence:{k}" not in neufs]
+	orphelins = [k for k in list(PRINCIPALES) + sorted(BUFFS_FIXES) if f"competence:{k}" not in neufs]
 	if orphelins:
 		sys.exit(f"PRINCIPALES cite des compétences absentes du dump : {orphelins}")
 
@@ -264,7 +272,7 @@ def main():
 			continue
 		eff = d.get("effets") or {}
 		avant = {k: eff[k] for k in ("buffs", "esquive") if k in eff}
-		b = reecrire_passive(d)
+		b = None if d["_id"].split(":", 1)[1] in BUFFS_FIXES else reecrire_passive(d)
 		if b is not None:
 			eff["buffs"] = b
 		e = plafond_esquive(d)
@@ -304,6 +312,13 @@ def main():
 	ecrits.sort(key=lambda d: d["_id"])
 	ids = [d["_id"] for d in ecrits]
 	assert len(ids) == len(set(ids)), "collision d'_id"
+	return ecrits, passives, hors_norme
+
+
+def main():
+	chemin = dernier_dump()
+	docs = json.load(open(chemin, encoding="utf-8"))["docs"]
+	ecrits, passives, hors_norme = equilibrer(docs)
 
 	with open(os.path.join(RACINE, SORTIE), "w", encoding="utf-8") as f:
 		json.dump(ecrits, f, ensure_ascii=False, indent=1)

@@ -99,6 +99,7 @@ EXCEPTIONS = {
 	"garde_absolue": (CAC, "« il détourne toutes les lames »"),
 	"fleche": (CAC, "course pointe en avant"),
 	"poignet_souple": (CAC, "« la lame tourne dans sa main »"),
+	"il_de_l_escrimeur": (CAC, "riposte : il répond à l'arme"),
 	"lame_vivante": (CAC, "« l'épée … pare d'elle-même »"),
 	"maitre_d_armes": (CAC, "« l'arme … c'est le bout de son bras »"),
 	# ── Forestier ──
@@ -118,6 +119,8 @@ EXCEPTIONS = {
 	"lame_enchantee": (CAC, "« il enchante sa propre arme »"),
 	# ── Ménestrel ──
 	"coup_de_luth": ({"mode": "cac", "tags": ["instrument"]}, "le luth"),
+	**{s: ({"mode": "cac", "tags": ["instrument"]}, "chant joué sur l'instrument") for s in (
+		"chant_de_la_lorelei", "charivari", "air_du_joueur_de_flute")},
 	"lame_du_conteur": (LAME, "une dague"),
 	# ── Moine : mains nues admises, donc aucune exigence ──
 	**{s: (None, "moine : mains nues ou bâton") for s in (

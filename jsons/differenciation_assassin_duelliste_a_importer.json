@@ -1,0 +1,669 @@
+[
+	{
+		"_id": "competence:assassinat",
+		"type": "competence",
+		"nom": "Assassinat",
+		"icon": "💀",
+		"animation": "animation:capa_saignee",
+		"description": "Un seul coup, celui pour lequel on l'a payé.",
+		"vocation": "assassin",
+		"niveau": 7,
+		"mode": "active",
+		"cout_pm": 34,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "3D10+{Ag/8}+{Int/12}"
+		}
+	},
+	{
+		"_id": "competence:botte_secrete",
+		"type": "competence",
+		"nom": "Botte secrète",
+		"icon": "🤫",
+		"animation": "animation:capa_saignee",
+		"description": "Un coup transmis de maître à élève, jamais écrit.",
+		"vocation": "duelliste",
+		"niveau": 7,
+		"mode": "active",
+		"cout_pm": 25,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "3D8+{Cha/8}"
+		}
+	},
+	{
+		"_id": "competence:coup_dans_le_dos",
+		"type": "competence",
+		"nom": "Coup dans le dos",
+		"icon": "🔪",
+		"animation": "animation:capa_saignee",
+		"description": "La lame entre là où la victime ne regardait pas.",
+		"vocation": "assassin",
+		"niveau": 2,
+		"mode": "active",
+		"cout_pm": 16,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "2D6+{Ag/12}+{Int/12}"
+		},
+		"exigences": {
+			"Ag": 38
+		}
+	},
+	{
+		"_id": "competence:coup_de_dague",
+		"type": "competence",
+		"nom": "Coup de dague",
+		"icon": "🗡️",
+		"animation": "animation:capa_lame",
+		"description": "Rapide, discret, précis.",
+		"vocation": "assassin",
+		"niveau": 1,
+		"mode": "active",
+		"cout_pm": 13,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac",
+			"tags": [
+				"tranchant"
+			]
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "1D8+{Ag/10}+{Int/12}"
+		},
+		"exigences": {
+			"Ag": 29
+		}
+	},
+	{
+		"_id": "competence:coup_de_l_executeur",
+		"type": "competence",
+		"nom": "Coup de l'Exécuteur",
+		"icon": "⚰️",
+		"animation": "animation:capa_saignee",
+		"description": "Il choisit sa blessure avant de frapper : le coup ne tue pas, il laisse l'adversaire sans jambes, sans bras et sans courage.",
+		"vocation": "duelliste",
+		"niveau": 10,
+		"mode": "active",
+		"cout_pm": 42,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "3D10+{Ag/8}",
+			"buffs": {
+				"Ag": "-8-{Cha/8}",
+				"F": -8,
+				"Vol": -8
+			},
+			"duree": 3
+		}
+	},
+	{
+		"_id": "competence:coup_de_maitre",
+		"type": "competence",
+		"nom": "Coup de maître",
+		"icon": "🏅",
+		"animation": "animation:capa_lame",
+		"description": "Un coup qu'on ne voit qu'une fois par vie.",
+		"vocation": "duelliste",
+		"niveau": 6,
+		"mode": "active",
+		"cout_pm": 21,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "3D6+{Cha/8}"
+		}
+	},
+	{
+		"_id": "competence:coup_de_pointe",
+		"type": "competence",
+		"nom": "Coup de pointe",
+		"icon": "📍",
+		"animation": "animation:capa_lame",
+		"description": "La pointe trouve le cœur de la cible comme une aiguille son chas.",
+		"vocation": "duelliste",
+		"niveau": 5,
+		"mode": "active",
+		"cout_pm": 17,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "3D6+{Cha/12}"
+		}
+	},
+	{
+		"_id": "competence:coup_droit",
+		"type": "competence",
+		"nom": "Coup droit",
+		"icon": "🗡️",
+		"animation": "animation:capa_lame",
+		"description": "La première leçon de toute salle d'armes, exécutée à la perfection.",
+		"vocation": "duelliste",
+		"niveau": 1,
+		"mode": "active",
+		"cout_pm": 9,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "1D6+{Cha/10}"
+		}
+	},
+	{
+		"_id": "competence:coup_du_cobra",
+		"type": "competence",
+		"nom": "Coup du cobra",
+		"icon": "🐍",
+		"animation": "animation:capa_lame",
+		"description": "Une détente fulgurante, sans prévenir.",
+		"vocation": "assassin",
+		"niveau": 8,
+		"mode": "active",
+		"cout_pm": 39,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "4D10+{Ag/10}+{Int/12}"
+		},
+		"exigences": {
+			"Ag": 50,
+			"Int": 45
+		}
+	},
+	{
+		"_id": "competence:coup_du_roi",
+		"type": "competence",
+		"nom": "Coup du roi",
+		"icon": "👑",
+		"animation": "animation:capa_lame",
+		"description": "Le coup réservé aux adversaires dignes de lui.",
+		"vocation": "duelliste",
+		"niveau": 9,
+		"mode": "active",
+		"cout_pm": 32,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "4D8+{Cha/7}"
+		}
+	},
+	{
+		"_id": "competence:coup_parfait",
+		"type": "competence",
+		"nom": "Coup parfait",
+		"icon": "💎",
+		"animation": "animation:capa_lame",
+		"description": "Le coup que tout bretteur cherche, et que lui seul a trouvé.",
+		"vocation": "duelliste",
+		"niveau": 10,
+		"mode": "active",
+		"cout_pm": 34,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "5D8+{Cha/6}"
+		}
+	},
+	{
+		"_id": "competence:defi_d_honneur",
+		"type": "competence",
+		"nom": "Défi d'honneur",
+		"icon": "🧤",
+		"animation": "animation:capa_aura_bataille",
+		"description": "Il jette le gant : l'adversaire ne voit plus que lui, et son propre sang s'échauffe.",
+		"vocation": "duelliste",
+		"niveau": 2,
+		"mode": "active",
+		"cout_pm": 12,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"portee": "2+{Cha/30}",
+		"effets": {
+			"provocation": 1,
+			"buffs_lanceur": {
+				"Ag": "4+{Cha/7}",
+				"Cha": 4
+			},
+			"duree": 4
+		}
+	},
+	{
+		"_id": "competence:double_attaque",
+		"type": "competence",
+		"nom": "Double attaque",
+		"icon": "⚔️",
+		"animation": "animation:capa_lame",
+		"description": "Deux coups si proches qu'on n'en voit qu'un.",
+		"vocation": "duelliste",
+		"niveau": 3,
+		"mode": "active",
+		"cout_pm": 12,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "2D6+{Cha/12}"
+		}
+	},
+	{
+		"_id": "competence:egorgement",
+		"type": "competence",
+		"nom": "Égorgement",
+		"icon": "🔪",
+		"animation": "animation:capa_saignee",
+		"description": "Un geste, et la gorge s'ouvre.",
+		"vocation": "assassin",
+		"niveau": 5,
+		"mode": "active",
+		"cout_pm": 26,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "3D8+{Ag/12}+{Int/12}"
+		},
+		"exigences": {
+			"Ag": 41
+		}
+	},
+	{
+		"_id": "competence:estafilade",
+		"type": "competence",
+		"nom": "Estafilade",
+		"icon": "🩸",
+		"animation": "animation:capa_saignee",
+		"description": "Une entaille fine au bras armé : la garde adverse se fait lente et lourde.",
+		"vocation": "duelliste",
+		"niveau": 2,
+		"mode": "active",
+		"cout_pm": 11,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "1D6",
+			"buffs": {
+				"Ag": "-3-{Ag/10}",
+				"F": -2
+			},
+			"duree": 3
+		}
+	},
+	{
+		"_id": "competence:execution_silencieuse",
+		"type": "competence",
+		"nom": "Exécution silencieuse",
+		"icon": "🤫",
+		"animation": "animation:capa_saignee",
+		"description": "La victime meurt sans avoir crié.",
+		"vocation": "assassin",
+		"niveau": 9,
+		"mode": "active",
+		"cout_pm": 43,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "4D10+{Ag/7}+{Int/12}"
+		}
+	},
+	{
+		"_id": "competence:feinte_double",
+		"type": "competence",
+		"nom": "Humiliation",
+		"icon": "😏",
+		"animation": "animation:capa_lame",
+		"description": "Un coup du plat de la lame et un bon mot : l'adversaire perd la face, puis le courage, et ne voit plus que lui.",
+		"vocation": "duelliste",
+		"niveau": 6,
+		"mode": "active",
+		"cout_pm": 15,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "1D6",
+			"buffs": {
+				"Vol": "-2-{Cha/8}"
+			},
+			"provocation": 1,
+			"duree": 3
+		}
+	},
+	{
+		"_id": "competence:fente_basse",
+		"type": "competence",
+		"nom": "Fente basse",
+		"icon": "🗡️",
+		"animation": "animation:capa_lame",
+		"description": "Il plonge sous la garde et pique au flanc.",
+		"vocation": "duelliste",
+		"niveau": 4,
+		"mode": "active",
+		"cout_pm": 15,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "2D6+{Cha/8}"
+		}
+	},
+	{
+		"_id": "competence:il_de_l_escrimeur",
+		"type": "competence",
+		"nom": "Œil de l'escrimeur",
+		"icon": "👁️",
+		"description": "Il lit l'épaule avant que la lame ne parte, et répond avant qu'elle ne revienne.",
+		"vocation": "duelliste",
+		"niveau": 2,
+		"mode": "passive",
+		"effets": {
+			"esquive": 3,
+			"riposte": 1
+		},
+		"arme": {
+			"mode": "cac"
+		}
+	},
+	{
+		"_id": "competence:insaisissable",
+		"type": "competence",
+		"nom": "Insaisissable",
+		"icon": "💨",
+		"description": "Un instant on le voit, l'instant d'après on le cherche.",
+		"vocation": "assassin",
+		"niveau": 8,
+		"mode": "passive",
+		"effets": {
+			"furtivite": 8
+		}
+	},
+	{
+		"_id": "competence:lame_dans_les_reins",
+		"type": "competence",
+		"nom": "Lame dans les reins",
+		"icon": "🗡️",
+		"animation": "animation:capa_lame",
+		"description": "Un coup sous la cuirasse, là où elle ne protège pas.",
+		"vocation": "assassin",
+		"niveau": 6,
+		"mode": "active",
+		"cout_pm": 30,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "3D8+{Ag/8}+{Int/12}"
+		}
+	},
+	{
+		"_id": "competence:mort_certaine",
+		"type": "competence",
+		"nom": "Mort certaine",
+		"icon": "⚰️",
+		"animation": "animation:capa_saignee",
+		"description": "Il n'a jamais raté un contrat.",
+		"vocation": "assassin",
+		"niveau": 10,
+		"mode": "active",
+		"cout_pm": 44,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "5D10+{Ag/6}+{Int/12}"
+		},
+		"exigences": {
+			"Ag": 50,
+			"Int": 45
+		}
+	},
+	{
+		"_id": "competence:oubli_de_la_douleur",
+		"type": "competence",
+		"nom": "Oubli de la douleur",
+		"icon": "💉",
+		"animation": "animation:capa_rage",
+		"description": "Une drogue qui fait oublier ses blessures le temps d'un coup.",
+		"vocation": "assassin",
+		"niveau": 8,
+		"mode": "active",
+		"cout_pm": 26,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "4D10+{Ag/6}",
+			"cout_pv": 12
+		}
+	},
+	{
+		"_id": "competence:perce_cur",
+		"type": "competence",
+		"nom": "Perce-cœur",
+		"icon": "❤️",
+		"animation": "animation:capa_lame",
+		"description": "La lame cherche le cœur entre deux côtes.",
+		"vocation": "assassin",
+		"niveau": 3,
+		"mode": "active",
+		"cout_pm": 19,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "2D8+{Ag/12}+{Int/12}"
+		},
+		"exigences": {
+			"Ag": 41
+		}
+	},
+	{
+		"_id": "competence:pointe_au_cur",
+		"type": "competence",
+		"nom": "Pointe au cœur",
+		"icon": "❤️",
+		"animation": "animation:capa_lame",
+		"description": "La pointe entre entre deux côtes.",
+		"vocation": "duelliste",
+		"niveau": 8,
+		"mode": "active",
+		"cout_pm": 28,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "4D8+{Cha/10}"
+		}
+	},
+	{
+		"_id": "competence:saignee_d_artere",
+		"type": "competence",
+		"nom": "Coup au jarret",
+		"icon": "🩸",
+		"animation": "animation:capa_saignee",
+		"description": "La pointe cherche l'arrière du genou : l'adversaire chancelle et frappe sans appui.",
+		"vocation": "duelliste",
+		"niveau": 8,
+		"mode": "active",
+		"cout_pm": 33,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "2D8+2",
+			"buffs": {
+				"Ag": "-7-{Ag/8}",
+				"F": -5
+			},
+			"duree": 4
+		}
+	},
+	{
+		"_id": "competence:saignees_multiples",
+		"type": "competence",
+		"nom": "Piqûres répétées",
+		"icon": "🩸",
+		"animation": "animation:capa_saignee",
+		"description": "Dix touches légères aux bras et aux jambes, et l'adversaire ne sait plus où parer.",
+		"vocation": "duelliste",
+		"niveau": 5,
+		"mode": "active",
+		"cout_pm": 21,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "1D8+2",
+			"buffs": {
+				"F": "-5-{Ag/10}",
+				"Ag": -3
+			},
+			"duree": 4
+		}
+	},
+	{
+		"_id": "competence:silhouette_effacee",
+		"type": "competence",
+		"nom": "Silhouette effacée",
+		"icon": "🌫️",
+		"description": "On le regarde sans le voir.",
+		"vocation": "assassin",
+		"niveau": 2,
+		"mode": "passive",
+		"effets": {
+			"furtivite": 3
+		}
+	},
+	{
+		"_id": "competence:taille_en_tierce",
+		"type": "competence",
+		"nom": "Taille en tierce",
+		"icon": "⚔️",
+		"animation": "animation:capa_lame",
+		"description": "Un coup haut, porté avec la grâce d'une révérence.",
+		"vocation": "duelliste",
+		"niveau": 2,
+		"mode": "active",
+		"cout_pm": 10,
+		"sensibilite_charge": 0,
+		"cible": "ennemi",
+		"jet": "cc",
+		"arme": {
+			"mode": "cac"
+		},
+		"portee": 1,
+		"effets": {
+			"degats": "2D4+{Cha/12}"
+		}
+	}
+]

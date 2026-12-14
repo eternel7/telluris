@@ -128,8 +128,24 @@ def test_un_remplacement_est_reemis_tant_que_la_base_differe(gen, construit):
 	emis = {d["_id"] for d in construit["a_emettre"]}
 	for voc, e in _entrees_libres(gen):
 		doc = gen.construire_doc(e, voc)
-		if e["options"].get("remplace") and gen._sans_rev(base.get(doc["_id"], {})) != doc:
-			assert doc["_id"] in emis, doc["_id"]
+		existant = base.get(doc["_id"])
+		if e["options"].get("remplace") and existant is not None:
+			gen.heriter_de_la_base(doc, existant)
+			if gen._sans_rev(existant) != doc:
+				assert doc["_id"] in emis, doc["_id"]
+
+
+def test_un_remplacement_garde_les_champs_des_autres_generateurs(gen):
+	"""`arme` (gen_competences_armes) et `exigences` (gen_equilibrage_competences) posés en
+	base survivent au remplacement ; le coût en PM suit l'évaluateur commun."""
+	from utils import cout_pm
+	doc = {"_id": "competence:x", "vocation": "duelliste", "niveau": 1, "mode": "active",
+		   "cout_pm": 99, "cible": "ennemi", "jet": "cc", "portee": 1,
+		   "effets": {"degats": "1D8+{Ag/10}"}}
+	existant = dict(doc, arme={"mode": "cac"}, exigences={"Ag": 30}, cout_pm=7)
+	gen.heriter_de_la_base(doc, existant)
+	assert doc["arme"] == {"mode": "cac"} and doc["exigences"] == {"Ag": 30}
+	assert doc["cout_pm"] == cout_pm.evaluer(doc, "competence")
 
 
 def test_zone_persistante_seulement_si_declaree(gen, construit):
@@ -175,6 +191,8 @@ def test_une_provocation_du_lot_provoque_vraiment(construit, monkeypatch):
 	from utils.combat import _cible_joueur, resolve_action
 	from utils.competences import normaliser_competence
 	defi = next(d for d in construit["lot"] if d["effets"].get("provocation") and not d.get("zone"))
+	# L'exigence d'arme héritée de la base (bouclier du Défi) n'est pas l'objet de ce test.
+	defi = {k: v for k, v in defi.items() if k != "arme"}
 	garde = joueur(0, x=5, y=5, nom="Garde")
 	mage = joueur(1, x=7, y=5, nom="Mage")
 	loup = monstre(x=6, y=4)   # devant le garde (orienté au Nord)
