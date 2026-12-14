@@ -73,6 +73,18 @@ t('dérivée : delta textuel (dés d\'arme) rendu tel quel, malus en négatif', 
 	assert.ok(l.some(x => x.texte === 'Force 26 (base 30 −4)' && x.cls === 'neg'));
 });
 
+t('dérivée à plusieurs jets (deux armes) : un calcul titré par arme, précision sans valeur en note', () => {
+	const l = lignesDerivee('Dégâts CàC', '1D10+1D8+2D6+8 / 2D6+5', {termes: [], sources: [], caracts: [],
+		groupes: [
+			{titre: 'Katana → 1D10+1D8+2D6+8', termes: [{lib: 'Dé de F 51', val: '1D10'}, {lib: 'Dés de l\'arme', val: '1D8+2D6'}]},
+			{titre: 'Wakizashi → 2D6+5', termes: [{lib: 'Seconde arme : sans la part de la Force'}, {lib: 'Dés de l\'arme', val: '2D6'}]},
+		]}, LBL, NOMS);
+	assert.deepStrictEqual(l.map(x => [x.texte, x.cls]), [
+		['Dégâts CàC : 1D10+1D8+2D6+8 / 2D6+5', 'titre'],
+		['Katana → 1D10+1D8+2D6+8', 'groupe'], ['Dé de F 51 → 1D10', 'terme'], ['+ Dés de l\'arme → 1D8+2D6', 'terme'],
+		['Wakizashi → 2D6+5', 'groupe'], ['Seconde arme : sans la part de la Force', 'note'], ['+ Dés de l\'arme → 2D6', 'terme']]);
+});
+
 t('dérivée sans détail (payload ancien) : le seul titre', () => {
 	assert.deepStrictEqual(lignesDerivee('Initiative', '40', null, LBL, NOMS).map(x => x.texte),
 		['Initiative : 40']);
