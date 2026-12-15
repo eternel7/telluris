@@ -158,7 +158,7 @@ Verrouillé par `tests/test_secours.py`.
 - Endpoints **stateless** `GET /api/pnj/dialogue` et `POST /api/pnj/dialogue/choix`, logique pure `utils/pnj.py`. UI `#pnj-panel`, portraits par le mount `/pnj`.
 - **Origine d'une quête + « Je cherche quelqu'un… »** (`utils/recherche_personne.py`, Auteur 13/12) :
   - `q["donneur"]` = le PNJ, posé par `routers/pnj._noter_donneur` sur toute quête apparue pendant l'action d'un choix (second save best-effort) ; snapshot d'avant ⇒ relu (giver `pnj:*` d'influence, sinon offre écrite d'id égal chez un PNJ du lieu `giver`). Ligne « 📍 Donnée par … — lieu, cité » de l'onglet 📜 (`quete_detail` → `origine`, client `_origineQuete`).
-  - Choix SYNTHÉTIQUE `__recherche` ajouté au nœud de DÉPART (GET et retour au départ par POST) dès qu'une quête active cite un donneur autre que l'interlocuteur ; hors de l'arbre et du linter, résolu par `POST /api/pnj/recherche` (`{pnj_id, personne?}`, rien n'est sauvé ni gardé).
+  - Choix SYNTHÉTIQUE `__recherche` ajouté au nœud de DÉPART (GET et retour au départ par POST) des SEULS PNJ qui savent indiquer un lieu (`services.direction`, `peut_indiquer` ; sinon `/pnj/recherche` → 422) dès qu'une quête active cite un donneur autre que l'interlocuteur ; hors de l'arbre et du linter, résolu par `POST /api/pnj/recherche` (`{pnj_id, personne?}`, rien n'est sauvé ni gardé).
   - Réponse selon la distance au lieu HABITUEL (lieu de la quête, jamais la position du moment) : ici (présent ou « revenez ») / même cité (ancêtre juste sous le pays) / même pays / « Connais pas. ». Croquis = `afficherCarteQuete` avec `rayon` (cercle, centre décalé ≤ 1 case par un hachage stable). Verrouillé par `tests/test_recherche_personne.py`.
 
 ### Leçons tirées du contenu écrit
