@@ -358,6 +358,31 @@ PORTRAIT = {
 		("une tablette de cire", "tunique simple", "tablettes, stylets, élèves"),
 		("un grimoire fermé par un fermoir", "robe sombre brodée", "grimoires sous clé, cristaux"),
 	]),
+	# Bibliothèques (lot de Lutecia, 15/12) : on y vend et on y consulte, on n'y écrit pas.
+	"bibliotheque": ("tient une bibliothèque", [
+		("un gros livre relié de cuir, tenu à deux mains", "robe longue de lettré, bésicles au bout du nez", "rayonnages jusqu'aux poutres, échelle roulant sur son rail"),
+		("un livre ouvert posé sur l'avant-bras", "habit sobre de laine sombre, trousseau de petites clés à la ceinture", "lutrins alignés, lecteurs penchés, chandelles"),
+		("une pile de trois livres serrés contre la poitrine", "gilet de drap, manches de lustrine", "tables de lecture, livres empilés, lampes à huile"),
+		("un livre enchaîné à son pupitre, chaîne soulevée de la main", "robe ample, chaperon rabattu", "livres enchaînés aux pupitres, bancs de bois"),
+		("un registre épais aux pages cornées", "tablier de relieur, plume derrière l'oreille", "fichiers de bois, registres, boîtes à fiches"),
+		("un rouleau déroulé entre ses deux mains", "cape de voyage jetée sur une tunique claire", "casiers à rouleaux, étiquettes pendantes sans écriture lisible"),
+		("un petit livre d'images ouvert", "habit soigné, gants fins de lecteur", "vitrines de livres précieux, coussins de lecture"),
+		("une loupe au-dessus d'une page", "robe de savant, loupe pendue au cou", "pupitre incliné, fenêtre à meneaux, poussière dorée dans la lumière"),
+		("une boîte de bois pleine de feuillets", "chemise de lin, manches retroussées", "caisses de livres à ranger, échelles, chariot à livres"),
+		("un livre fermé tendu au lecteur, prêt à être prêté", "pourpoint de bon drap, bourse à la ceinture", "comptoir de prêt, livres en attente, sablier"),
+	]),
+	"grande_bibliotheque": ("dirige une grande bibliothèque", [
+		("un manuscrit enluminé ouvert sur un coussin", "longue robe de maître brodée de fil d'argent", "salle immense voûtée, galeries de rayonnages sur plusieurs étages"),
+		("un rouleau ancien dans son étui de cuir", "toge sombre, médaille de maître au cou", "niches à rouleaux par milliers, chacun pendu à son étiquette"),
+		("un globe céleste de bronze", "robe de savant, compas à la ceinture", "globes, sphères armillaires, cartes déroulées sur de grandes tables"),
+		("un énorme volume relié de fer", "manteau de velours, clés de bronze à la ceinture", "armoires ferrées de livres précieux, gardes à la porte"),
+		("un registre des prêts ouvert", "habit sobre de lettré, plume à la main", "longue salle de lecture, lecteurs en silence, copistes au travail"),
+		("une tablette d'argile couverte de signes anciens", "robe ample, gants de coton", "vitrines de tablettes, papyrus et parchemins anciens"),
+		("un livre de cartes ouvert sur un lutrin", "gilet de voyage, besace de cuir", "cartes de pays lointains aux murs, échelles roulantes"),
+		("un cristal pâle qui éclaire une page", "robe de mage sobre, cheveux noués", "lumières douces de cristaux suspendus au-dessus des tables"),
+		("une liasse de feuillets liée d'un ruban", "pourpoint de bon drap, bésicles", "commis qui portent des piles de livres, chariots, escaliers à vis"),
+		("un livre ouvert présenté à deux mains", "longue robe claire, ceinture tressée", "coupole percée d'une verrière, rayonnages en hémicycle"),
+	]),
 	"tabletterie": ("tient une tabletterie", [
 		("un jeu d'échecs en os et ivoire", "tablier fin, loupe", "petits objets d'os et d'ivoire, peignes, dés, boîtes"),
 		("un peigne d'os sculpté", "gilet, mains délicates", "peignes, épingles, petits outils"),
@@ -858,6 +883,30 @@ FACADE = {
 		"wax tablets, styluses, pupils",
 		"locked grimoires, crystals",
 	]),
+	"bibliotheque": ("library and book lender", [
+		"shelves of leather-bound books up to the beams, a ladder rolling on its rail",
+		"rows of lecterns with readers bent over open books, candles",
+		"reading tables piled with books, oil lamps",
+		"books chained to their desks, wooden benches",
+		"wooden card drawers, thick registers, boxes of slips",
+		"pigeonholes of rolled scrolls with blank hanging tags",
+		"glass cases of precious illuminated books, reading cushions",
+		"a slanted desk under a mullioned window, golden dust in the light",
+		"crates of books being shelved, ladders, a book trolley",
+		"a lending counter with books waiting, an hourglass",
+	]),
+	"grande_bibliotheque": ("great library", [
+		"a vaulted reading hall with galleries of shelves on several floors",
+		"thousands of scrolls in wall niches, each hanging from its blank tag",
+		"bronze celestial globes, armillary spheres, maps spread on long tables",
+		"iron-bound cabinets of precious books, guards at the door",
+		"a long silent reading room, copyists at work",
+		"glass cases of clay tablets, papyri and old parchments",
+		"maps of distant lands on the walls, rolling ladders",
+		"soft light from pale crystals hanging above the tables",
+		"clerks carrying stacks of books, trolleys, spiral staircases",
+		"a glazed dome over shelves arranged in a half-circle",
+	]),
 	"tabletterie": ("bone and ivory carver's shop", [
 		"carved combs, dice, chess sets, small bone boxes",
 		"combs, pins, small tools",
@@ -1041,4 +1090,8 @@ BATIMENT_GRANDE_MAISON = {
 		"a vast covered market hall with a huge steep tiled roof carried on rows of massive timber posts, "
 		"open on its sides, sheltering dozens of stalls under one roof — far larger than any house "
 		"around it, the houses of the square looking small beside it"),
+	"grande_bibliotheque": (
+		"a great library hall of pale stone, much bigger than the houses around, with tall arched windows "
+		"on two storeys through which galleries of bookshelves can be seen, a broad stair up to a wide "
+		"open doorway, and scholars in long robes coming and going with books under their arms"),
 }

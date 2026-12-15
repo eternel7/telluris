@@ -1,0 +1,84 @@
+[
+	{
+		"_id": "lieu:le_lutrin_des_ecoles",
+		"type": "lieu",
+		"label": "Le Lutrin des Écoles",
+		"image": "bibliotheque_europe_lutecia01.webp",
+		"categorie": "bibliotheque",
+		"lieu_parent": "lieu:lutecia",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_bibliotheque",
+				"portrait": "marchand_nain_f_bibliotheque01.webp",
+				"nom": "Ingrid Brise-Mine"
+			}
+		]
+	},
+	{
+		"_id": "link:bibliotheque01_to_lutecia",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:lutecia",
+				"pos": [
+					62,
+					6
+				]
+			},
+			{
+				"lieu": "lieu:le_lutrin_des_ecoles",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "bibliotheque",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_grande_bibliotheque_du_palais",
+		"type": "lieu",
+		"label": "La Grande Bibliothèque du Palais",
+		"image": "grande_bibliotheque_europe_lutecia01.webp",
+		"categorie": "grande_bibliotheque",
+		"lieu_parent": "lieu:lutecia",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grande_bibliotheque",
+				"portrait": "marchand_humain_f_grande_bibliotheque01.webp",
+				"nom": "Delphine de Valois"
+			}
+		]
+	},
+	{
+		"_id": "link:grande_bibliotheque01_to_lutecia",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:lutecia",
+				"pos": [
+					7,
+					27
+				]
+			},
+			{
+				"lieu": "lieu:la_grande_bibliotheque_du_palais",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grande_bibliotheque",
+			"status": "ouvert"
+		}
+	}
+]

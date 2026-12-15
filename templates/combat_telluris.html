@@ -540,6 +540,13 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
 	filter: drop-shadow(0 0 2px rgba(0,0,0,.9));
 }
 .monster-token.dead .mt-regard { display: none; }
+/* Membre actif : le chevron tourne autour du CENTRE du portrait rond (inset 10 %), pointe juste
+   au-delà de son anneau de vitalité. */
+.player-token .mt-regard {
+	left: 50%; top: 50%; bottom: auto;
+	width: calc(var(--step) * 0.9); height: calc(var(--step) * 0.9);
+	margin: calc(var(--step) * -0.45) 0 0 calc(var(--step) * -0.45);
+}
 /* Grand jeton : le chevron se pose au centre de l'emprise et pointe au-delà de son bord avant. */
 .monster-token.gabarit .mt-regard {
 	left: 50%; top: 50%; bottom: auto; margin: 0;
@@ -1729,6 +1736,8 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 				<!-- Portrait du MEMBRE ACTIF (posé en JS via applyPlayerPortrait, re-appliqué
 				     au changement d'acteur — plus de condition Jinja sur joueurs[0]). -->
 				<div class="pt-img" id="token-portrait"></div>
+				<!-- Regard : même chevron que les monstres (`_poserRegardJoueur`). -->
+				<div class="mt-regard" aria-hidden="true"></div>
 				<svg class="vit-ring" viewBox="0 0 42 42" aria-hidden="true">
 					<path class="vit-track" d="M21 38 A17 17 0 0 1 21 4"></path>
 					<path class="vit-track" d="M21 38 A17 17 0 0 0 21 4"></path>
@@ -3017,9 +3026,18 @@ function _placerGabarit(tok, a, j) {
 // quart de tour, pas de trois.
 const REGARD_DEG = { haut: 0, droite: 90, bas: 180, gauche: 270 };
 function _poserRegard(tok, m, gabarit) {
-	const el = tok.querySelector('.mt-regard');
+	_tournerRegard(tok.querySelector('.mt-regard'), REGARD_DEG[capDe(m)] + (gabarit ? 0 : angleCamera()), gabarit);
+}
+
+// Regard du MEMBRE ACTIF (jeton fixe `.player-token`) : même chevron, son cap est son `facing`
+// (0 = Nord, comme `_axe_acteur` côté serveur). Le monde tourne sous lui, donc la pointe reste
+// « devant » à l'écran : en haut, à droite en vue portrait.
+function _poserRegardJoueur() {
+	_tournerRegard(document.querySelector('.player-token .mt-regard'), facingDeg() + angleCamera(), false);
+}
+
+function _tournerRegard(el, cible, gabarit) {
 	if (!el) return;
-	const cible = REGARD_DEG[capDe(m)] + (gabarit ? 0 : angleCamera());
 	const avant = el.dataset.ang === undefined ? cible : Number(el.dataset.ang);
 	let d = (cible - avant) % 360;
 	if (d > 180) d -= 360; else if (d <= -180) d += 360;
@@ -3365,6 +3383,7 @@ function renderTokens() {
 	// L'aperçu de zone est recalculé au survol : tout ce qui est peint ici devient faux
 	// dès que quelqu'un bouge ou que la caméra pivote.
 	effacerApercuZone();
+	_poserRegardJoueur();
 	peindrePassages(layer, j);
 	peindreTresor(layer, j);
 	peindreZonesPersistantes(layer, j);
