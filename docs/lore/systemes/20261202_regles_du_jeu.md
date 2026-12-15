@@ -18,6 +18,7 @@ Le joueur n'a pas à connaître le troisième niveau.
 - **[Jeu] La défaite** relève le groupe sur place, à 1 PV. Côté monde : personne ne se souvient d'être tombé (cahier, § Les questions fondamentales).
 - **[Technique] Le retour du joueur.** C'est la réapparition du joueur, que Jésus, Révélateur, a dû vulgariser sous le nom de Résurrection. Cette vérité ne s'écrit jamais au niveau du monde avant la fin de la trame.
 - **[Technique] Le temps.** Le jeu garde une seule horloge, même là où le monde dit que le temps s'écoule autrement (derrière un portail de donjon).
+- **[Technique] L'année** (Auteur, 15/12/2026). Une année de Telluris dure **un mois réel** ; ses mois portent leur nom réel, sans millésime ; une fête qui revient tous les N ans garde ce rythme en années de Telluris. Mise en place : [Les fêtes en jeu](20261215_fetes_en_jeu.md).
 
 ### Le joueur et les autres
 
