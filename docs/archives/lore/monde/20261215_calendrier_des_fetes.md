@@ -359,4 +359,32 @@ aventuriers, ni aux monstres, ni aux portails.
 | Mois | **Noms réels**, sans millésime |
 | Fêtes rares (tous les N ans) | Rythme gardé **en années de Telluris** (Aix tous les 7 ans de Telluris = 7 mois réels) |
 
-Non tranché (propositions dans le récit) : les dates précises de chaque fête (sauf le 8 mai d'Orléans, déjà canon), la fréquence de la Grande Procession, et les fêtes des autres cités.
+Non tranché à ce stade : les dates précises de chaque fête (sauf le 8 mai d'Orléans, déjà canon), la fréquence de la Grande Procession, et les fêtes des autres cités.
+
+------------------------------------------------------------------------
+
+# Second arbitrage — les dates (Auteur, 15/12/2026, cinq questionnaires)
+
+## ✍️ Auteur
+
+> Tranche les dates des fêtes par questionnaire
+
+Au premier questionnaire (Lupercales, carnaval, jour du soleil, Akitu et egersis), l'Auteur a répondu : « Inclut les villes citées comme Tokyo, Pékin, villes d'Amérique, ... » — les fêtes des cités au bout des portes ont donc été arbitrées avant les dates.
+
+| Question | Réponse de l'Auteur |
+|---|---|
+| Tokyo, Pékin | Sanja Matsuri · Setsubun · feux de Ryōgoku · fête des Lanternes |
+| Amériques | Teotihuacan : Feu nouveau (52 ans), jeu de balle · Pichao : Inti Raymi |
+| Sud et Inde | Sydney : fête des trois frères · Melbourne : nuit du premier portail · Muziris : Onam |
+| Nord et Est | Uppsala : grand blót (9 ans) + Disting · Novgorod et Kiev : Kupala · Novgorod : Maslenitsa (Nidaros : Jól non retenu) |
+| Lyon, Londres | Lyon : quatre foires + **fête des lumières** (ajout de l'Auteur) · Londres : cortège du maire, foire de Smithfield |
+| Athènes, Antioche | Panathénées (Grandes tous les 4 ans) · Grandes Dionysies · jeux de Daphné (4 ans) |
+| Est | Bucarest : nuit des Sânziene · Jérusalem : fête des cabanes · Caffa et Trébizonde : foire de la soie |
+| Maghreb, Rhin | Fès : pioche d'or · Tolède : foire de l'acier · Rhin : foire du vin nouveau |
+| Dates de l'hiver, du printemps, de l'été, de l'automne | Les **dates proposées** (dates réelles), validées telles quelles, saison par saison |
+| Lutècia | Fête du portail le 1er janvier · Curiosités des Arches du 1er au 10 octobre |
+| Grande Procession | Tous les quatre ans, du 1er au 3 janvier |
+| Fêtes rares | Dates réelles : Atlantis 21-23 juin · Feu nouveau nuit du 15 au 16 novembre · grand blót 21-29 mars |
+| Fès, Tolède | 4 janvier · 15-30 avril |
+
+Les Lupercales, le carnaval et le Corso, le jour du soleil, l'Akitu et l'egersis, sans réponse au premier questionnaire, sont tranchés par le tableau de l'hiver et du printemps validé ensuite (15 février ; Venise 1er-28 février, Corso 21-28 février ; 22 février et 22 octobre ; Akitu 21 mars - 1er avril ; egersis 1er-3 mars).

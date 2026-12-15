@@ -38,7 +38,8 @@
 ```
 
 - `categorie` : une des quatorze du référentiel de l'Auteur (carnaval, moissons, tournoi, pèlerinage, foire, festival, curiosités, commémoration, vendanges, printemps, lumières, unions, animaux, solstice).
-- **Fêtes rares** (Auteur : rythme en années de Telluris) : `periode_annees` + `decalage_annees` — Aix `7`, Atlantis alternance 5 / 6 ?{(deux docs de période 11 décalés de 5)}?, Grande Procession ?{`4`}?. Aix tous les 7 ans de Telluris = tous les 7 mois réels.
+- **Fêtes rares** (Auteur : rythme en années de Telluris ; périodes et dates tranchées le 15/12/2026) : `periode_annees` + `decalage_annees` — Grande Procession, Grandes Panathénées, jeux de Daphné `4` · Aix `7` · grand blót d'Uppsala `9` · Feu nouveau de Teotihuacan `52` (≈ 4 ans réels) · Atlantis alternance 5 / 6 ?{(deux docs de période 11 décalés de 5)}?. Aix tous les 7 ans de Telluris = tous les 7 mois réels.
+- **Dates** : toutes tranchées (Auteur, 15/12/2026), tableau du [récit](../monde/20261215_calendrier_des_fetes.md#l-annee-des-cites). ?{Un 31 n'existe pas dans un mois de 30 jours : aucune fête retenue n'en a besoin.}?
 - Une fête qui chevauche deux années (Brumalia, Makahiki) se lit par `debut` + `duree_jours`, sans cas particulier.
 - `lieux` : la cité et ses sous-lieux concernés (le Lendit = la plaine de Saint-Denis, la Cour de la merveille = Camelot). ?{Absent ⇒ la cité et tous les lieux dont elle est parente.}?
 
@@ -73,7 +74,7 @@ L'Auteur a retenu quatre familles d'effets pour le premier lot. Toutes sont lues
 
 ## 4. Ce que le lot de contenu apporterait
 
-- ?{Un générateur `dev/gen_fetes.py` → `jsons/fetes_a_importer.json` : les docs `fete:*` des fêtes **retenues** par l'Auteur (Lutècia, Rome, Venise, Camelot, Constantinople, Alexandrie, Abou Simbel, Mu, Atlantis, Chartres, Aix, Cordoue, Reykjavik, plus Orléans, Babylone, Tyr déjà canon), avec leurs dates une fois tranchées ; seulement celles dont la cité existe au dump (`lieu:*`), les autres attendent la cité.}?
+- ?{Un générateur `dev/gen_fetes.py` → `jsons/fetes_a_importer.json` : les docs `fete:*` des fêtes **retenues** par l'Auteur (les capitales, les rendez-vous inter-cités, les cités au bout des portes, plus Orléans, Babylone, Tyr déjà canon), avec leurs dates ; seulement celles dont la cité existe au dump (`lieu:*`), les autres attendent la cité.}?
 - ?{Les PNJ de fête, les offres et les images au fil des lots suivants : une fête peut exister en jeu avec ses seuls textes d'ambiance et son annonce.}?
 
 ## 5. Tests prévus
@@ -85,4 +86,4 @@ L'Auteur a retenu quatre familles d'effets pour le premier lot. Toutes sont lues
 
 - La durée exacte de l'année (30 jours réels) et du jour de Telluris (2 h).
 - Le nom et la forme du doc `fete:*`, l'ajout de la condition `fete`.
-- Les dates de chaque fête (voir le récit), puis l'ordre des cités à équiper en premier.
+- L'ordre des cités à équiper en premier.

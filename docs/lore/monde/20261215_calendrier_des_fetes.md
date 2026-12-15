@@ -8,33 +8,80 @@ On compte les jours par mois, sans millésime : Orléans fête Jeanne le 8 mai, 
 
 ## L'année des cités
 
-| Mois | Fête | Cité | Ce qu'on y fait |
+| Date | Fête | Cité | Ce qu'on y fait |
 |---|---|---|---|
-| ?{Février}? | Lupercales | Rome | La course des Luperques, mémoire de la Louve |
-| ?{Février}? | Carnaval | Venise | Masques, bals, intrigues |
-| ?{Février}? | Courses du Corso | Rome | Chevaux sans cavalier, nuit des chandelles |
-| ?{22 février et 22 octobre}? | Jour du soleil | Abou Simbel | La lumière touche le fond du sanctuaire |
-| Printemps | Akitu | Babylone | Le roi rend ses insignes au grand prêtre de Marduk |
-| Printemps | Egersis | Tyr | Le réveil de Melqart |
+| **Janvier** | | | |
+| 1er janvier | Fête du portail | Lutècia | Le frère à la bolas raconté sur le parvis |
+| 1er – 3 janvier | Grande Procession *(tous les quatre ans)* | Alexandrie | Bêtes rares, automates, découvertes du Musée |
+| 1er – 15 janvier | Foire d'hiver | Lyon | Première des quatre foires de la confluence |
+| 4 janvier | Fête de la pioche d'or | Fès | La fondation, les tanneurs en cortège |
+| **Février** | | | |
+| 1er – 7 février | Disting | Uppsala | Foire et assemblée d'hiver |
+| 1er – 28 février | Carnaval | Venise | Masques, bals, intrigues |
+| 3 février | Setsubun | Tokyo | Haricots jetés contre les akki |
+| 15 février | Lupercales | Rome | La course des Luperques, mémoire de la Louve |
+| 15 février | Fête des Lanternes | Pékin | Lanternes, énigmes, automates |
+| 21 – 28 février | Courses du Corso | Rome | Chevaux sans cavalier, nuit des chandelles |
+| 22 février | Jour du soleil | Abou Simbel | La lumière touche le fond du sanctuaire |
+| 22 – 28 février | Maslenitsa | Novgorod | L'hiver brûlé en effigie, entrepôts ouverts |
+| **Mars** | | | |
+| 1er – 3 mars | Egersis | Tyr | Le réveil de Melqart |
+| 21 – 29 mars | Grand blót *(tous les neuf ans)* | Uppsala | Offrandes au temple d'or et au puits |
+| 21 mars – 1er avril | Akitu | Babylone | Le roi rend ses insignes au grand prêtre de Marduk |
+| 24 – 30 mars | Grandes Dionysies | Athènes | Concours de tragédies et de comédies |
+| **Avril** | | | |
+| 1er – 15 avril | Foire de printemps | Lyon | Deuxième foire de la confluence |
+| 15 – 30 avril | Foire de l'acier | Tolède | Lames des forgerons, livres des traducteurs |
+| **Mai** | | | |
+| 1er – 3 mai | Jeux floraux | Cordoue | Joutes de poésie et d'art |
 | 8 mai | Fête de Jeanne | Orléans | Mémoire des Tourelles |
-| ?{11 mai}? | Fête de la fondation | Constantinople | Courses à l'Hippodrome |
-| ?{Mai}? | Épousailles de la mer | Venise | L'anneau du doge jeté à l'Adriatique |
-| ?{Mai}? | Jeux floraux | Cordoue | Joutes de poésie et d'art |
-| ?{Mai}? | Belle fête de la Vallée | Abou Simbel | Les vivants festoient avec leurs morts |
-| ?{Juin}? | Foire du Lendit | Lutècia | La grande foire de la plaine de Saint-Denis |
-| ?{Juin}? | Althing | Reykjavik | La loi récitée, la foire, la lutte |
-| ?{Juin}? | Cour de la merveille | Camelot | Nul ne mange avant qu'une merveille soit contée |
-| ?{Fin juin}? | Matariki | Mu | Le nouvel an sous le dôme |
-| ?{Juillet}? | Grand Tournoi | Camelot | Joutes, pas d'armes, tir à l'arc |
-| ?{Août}? | Fête de la Crue | Alexandrie | La digue coupée quand le Nil monte |
-| ?{Septembre}? | Jeux du Colisée | Rome | Gladiateurs et aventuriers contre les monstres |
-| ?{Septembre}? | Régate de l'Arsenal | Venise | Gondoles, galères et prouesse de l'Arsenal |
-| ?{Automne}? | Assemblée de Chartres | Chartres | Les sages des cités arbitrent leurs différends |
-| ?{Automne, quatre mois}? | Makahiki | Mu | Récoltes de la bulle, jeux, nul différend porté |
-| ?{24 novembre – 17 décembre}? | Brumalia | Constantinople | Banquets de l'hiver |
-| ?{17 – 23 décembre}? | Saturnales | Rome | Les maîtres servent, les serviteurs commandent |
+| 11 mai | Fête de la fondation | Constantinople | Courses à l'Hippodrome |
+| 15 – 29 mai | Épousailles de la mer, puis la foire | Venise | L'anneau du doge jeté à l'Adriatique le 15 |
+| 15 – 17 mai | Sanja Matsuri | Tokyo | Sanctuaires portés dans les rues d'Asakusa |
+| 20 – 22 mai | Belle fête de la Vallée | Abou Simbel | Les vivants festoient avec leurs morts |
+| **Juin** | | | |
+| 1er – 3 juin | Cour de la merveille | Camelot | Nul ne mange avant qu'une merveille soit contée |
+| 11 – 24 juin | Foire du Lendit | Lutècia | La grande foire de la plaine de Saint-Denis |
+| 18 – 30 juin | Althing | Reykjavik | La loi récitée, la foire, la lutte |
+| 21 juin | Inti Raymi | Pichao | Le Soleil salué au temple sans cité |
+| 21 – 23 juin | Conseil des dix rois *(cinquième et sixième année, tour à tour)* | Atlantis | La chasse du taureau, le jugement de nuit |
+| 23 juin | Kupala | Novgorod, Kiev | Feux sautés, couronnes sur l'eau |
+| 24 juin | Nuit des Sânziene | Bucarest | Couronnes de fleurs, danse des fées |
+| 28 – 30 juin | Matariki | Mu | Le nouvel an sous le dôme |
+| **Juillet** | | | |
+| 1er – 10 juillet | Grand Tournoi | Camelot | Joutes, pas d'armes, tir à l'arc |
+| 10 – 24 juillet | Pèlerinage *(tous les sept ans)* | Aix-la-Chapelle | Les reliques montrées, les cornes d'argile |
+| 28 juillet | Panathénées *(Grandes : 23 – 30 juillet, tous les quatre ans)* | Athènes | Le péplos monté à l'Acropole |
+| 28 juillet | Feux de Ryōgoku | Tokyo | Feux d'artifice sur la Sumida |
+| **Août** | | | |
+| 1er – 15 août | Foire d'été | Lyon | Troisième foire de la confluence |
+| 1er – 15 août | Jeux de Daphné *(tous les quatre ans)* | Antioche | Courses, lutte, concours au bois de Daphné |
+| 15 août | Fête de la Crue | Alexandrie | La digue coupée quand le Nil monte |
+| 24 – 27 août | Foire de Smithfield | Londres | Draps, bétail, bateleurs |
+| 25 août – 4 septembre | Onam | Muziris | Courses de barques, foire du poivre |
+| **Septembre** | | | |
+| 1er – 15 septembre | Foire de la soie | Caffa, Trébizonde | Les caravanes de la steppe et de la Colchide |
+| 4 – 19 septembre | Jeux du Colisée | Rome | Gladiateurs et aventuriers contre les monstres |
+| 6 septembre | Régate de l'Arsenal | Venise | Gondoles, galères et prouesse de l'Arsenal |
+| 20 – 22 septembre | Jeu de balle | Teotihuacan | Gardiens-jaguars contre gardiens-aigles |
+| **Octobre** | | | |
+| 1er – 7 octobre | Fête des cabanes | Jérusalem | Sept jours sous les branchages |
+| 1er – 10 octobre | Curiosités des Arches | Lutècia | Les trouvailles des donjons montrées au peuple |
+| 15 – 25 octobre | Assemblée de Chartres | Chartres | Les sages des cités arbitrent leurs différends |
+| 22 octobre | Jour du soleil | Abou Simbel | La lumière touche le fond du sanctuaire |
+| 25 octobre – 25 février | Makahiki | Mu | Récoltes de la bulle, jeux, nul différend porté |
+| **Novembre** | | | |
+| 1er – 15 novembre | Foire d'automne | Lyon | Dernière foire de la confluence |
+| 9 novembre | Cortège du maire | Londres | Le nouveau maître de la cité prête serment |
+| 11 – 13 novembre | Foire du vin nouveau | Cologne, Mayence, Trèves, Ratisbonne | Les cités du Rhin se rendent visite |
+| nuit du 15 au 16 novembre | Feu nouveau *(tous les cinquante-deux ans)* | Teotihuacan | Tous les feux éteints, un seul rallumé |
+| 24 novembre – 17 décembre | Brumalia | Constantinople | Banquets de l'hiver |
+| **Décembre** | | | |
+| 8 décembre | Fête des lumières | Lyon | Lumignons à toutes les fenêtres |
+| 17 – 23 décembre | Saturnales | Rome | Les maîtres servent, les serviteurs commandent |
+| 21 décembre | Fête des trois frères | Sydney, Melbourne | Les deux bouts du premier portail en fête |
 
-Certaines ne reviennent pas chaque année : le **pèlerinage d'Aix** tous les **sept ans**, le **conseil des dix rois** d'Atlantis tour à tour la **cinquième** et la **sixième** année, la **Grande Procession** d'Alexandrie ?{tous les quatre ans, comme la procession réelle des Ptolémées}?. D'autres n'ont pas encore de jour fixé : la **Fête du portail** de Lutècia ?{au début de l'année}?, les **Curiosités des Arches** ?{à l'automne, quand les aventuriers rentrent des donjons}?.
+Les fêtes marquées *(tous les N ans)* ne reviennent pas chaque année. L'année où elles manquent, on en parle quand même dans les auberges : de la dernière, ou de la prochaine.
 
 ## Lutècia
 
@@ -108,7 +155,7 @@ Avant le cœur de l'hiver, la cité banquette pendant près d'un mois. Chaque jo
 
 ### La Grande Procession d'Alexandrie
 
-Pendant tout un jour, la procession du Musée et de la Bibliothèque traverse Alexandrie. On y voit des éléphants attelés à des chars, des bêtes rapportées des confins du monde et des donjons, vivantes en cage ou naturalisées, des cristaux grands comme une tête, et des automates : une statue assise se lève d'elle-même, verse une libation, puis se rassoit. Les savants marchent derrière, chacun avec sa découverte. Les visiteurs repartent persuadés qu'Alexandrie sait tout ; Alexandrie ne les détrompe pas. *(Modèle : la Grande Procession de Ptolémée II, décrite par Callixène.)*
+Tous les quatre ans, pendant trois jours, la procession du Musée et de la Bibliothèque traverse Alexandrie. On y voit des éléphants attelés à des chars, des bêtes rapportées des confins du monde et des donjons, vivantes en cage ou naturalisées, des cristaux grands comme une tête, et des automates : une statue assise se lève d'elle-même, verse une libation, puis se rassoit. Les savants marchent derrière, chacun avec sa découverte. Les visiteurs repartent persuadés qu'Alexandrie sait tout ; Alexandrie ne les détrompe pas. *(Modèle : la Grande Procession de Ptolémée II, décrite par Callixène.)*
 
 ### La fête de la Crue
 
@@ -136,7 +183,7 @@ Sous le dôme doré, nul ne voit plus le ciel. Mu célèbre pourtant toujours so
 
 ### Le conseil des dix rois
 
-Tour à tour la cinquième et la sixième année, les **dix rois** d'Atlantis se réunissent au temple de Poséidon. Des taureaux errent en liberté dans l'enceinte sacrée ; les rois, seuls, sans arme de fer, avec des bâtons et des lacets, doivent en prendre un et le sacrifier sur la colonne d'orichalque où sont gravées les lois. Puis ils revêtent des robes d'un bleu sombre et, de nuit, près des braises, ils se jugent les uns les autres. Aucun étranger n'y assiste. La guilde du port extérieur sait seulement que le conseil siège, parce que les conques sonnent toute la nuit sur les anneaux. *(Modèle : le Critias de Platon.)*
+Tour à tour la cinquième et la sixième année, au solstice d'été, les **dix rois** d'Atlantis se réunissent pour trois nuits au temple de Poséidon. Des taureaux errent en liberté dans l'enceinte sacrée ; les rois, seuls, sans arme de fer, avec des bâtons et des lacets, doivent en prendre un et le sacrifier sur la colonne d'orichalque où sont gravées les lois. Puis ils revêtent des robes d'un bleu sombre et, de nuit, près des braises, ils se jugent les uns les autres. Aucun étranger n'y assiste. La guilde du port extérieur sait seulement que le conseil siège, parce que les conques sonnent toute la nuit sur les anneaux. *(Modèle : le Critias de Platon.)*
 
 ## Les rendez-vous de toutes les cités
 
@@ -155,6 +202,136 @@ Au printemps, à Madinat al-Zahra, poètes, musiciens, peintres et mages s'affro
 ### L'Althing
 
 Au cœur de l'été, l'Islande se rassemble. On dresse des loges de tourbe et de toile autour du rocher de la Loi, où le diseur de la loi récite chaque année une part de la loi, de mémoire. Akureyri y envoie les siens, on y tient foire, on y règle les litiges, on y lutte à la **glíma**, et l'on y élit le gouverneur. Personne ne sait que certains votes ont été rêvés avant d'être pris. *(Modèle : l'Althing de Þingvellir.)*
+
+## Lyon
+
+### Les quatre foires
+
+Quatre fois l'an, une par saison, Lyon ouvre ses foires franches : pendant quinze jours, on y entre et on en sort sans payer de droit, et l'on y vend ce qu'on veut. Les marchands arrivent par le Rhône, par la Saône et par les deux portails de la cité. Les banquiers génois tiennent leurs tables sur la place du Change et prêtent à tout le monde ; à chaque foire, ils réclament un privilège de plus, et à chaque foire, les consuls de Lyon trouvent une raison polie de le leur refuser. *(Modèle : les quatre foires franches de Lyon, à partir de 1463.)*
+
+### La fête des lumières
+
+Le 8 décembre, à la nuit, chaque maison de Lyon pose des lumignons sur le rebord de ses fenêtres. De la colline, la ville entière semble tenir des chandelles. Les anciens disent qu'on le faisait déjà avant eux, et ceux d'avant aussi ; personne ne sait plus quel jour on remercie.
+
+## Londres
+
+### Le cortège du maire
+
+Chaque automne, le nouveau maître de la cité traverse Londres jusqu'à la salle où il prête serment, au son des trompes, derrière les bannières des métiers. La Guilde de Londres y défile en bonne place et porte, sur un brancard tendu de velours, ce qu'elle présente comme une pièce de l'héritage de la Table ronde. À Camelot, on demande poliment laquelle ; à Lutècia, on rit. *(Modèle : le cortège du lord-maire de Londres, depuis 1215.)*
+
+### La foire de Smithfield
+
+À la fin de l'été, le champ de Smithfield, hors des murs, se couvre de parcs à bétail et d'étals de drap. Montreurs d'ours, funambules, cracheurs de feu et coupeurs de bourses y trouvent chacun leur public. *(Modèle : la grande foire de Smithfield, XIIe-XIXe siècles.)*
+
+## Tokyo
+
+### Le Sanja Matsuri
+
+Trois pêcheurs, dit-on, ont tiré de la Sumida la statue autour de laquelle s'élève le Sensō-ji, et Asakusa les fête depuis. Trois jours durant, des sanctuaires portatifs dorés, lourds comme des chariots, sont portés à bras d'hommes dans les rues, secoués, levés, rabaissés, au rythme des cris des porteurs. Les voyageurs venus par la porte d'Aix remarquent qu'il y a encore trois hommes à l'origine d'une porte ; les gens d'Asakusa haussent les épaules. *(Modèle : le Sanja Matsuri d'Asakusa.)*
+
+### Setsubun
+
+Au début de février, la veille du printemps, chaque maison jette des haricots grillés par la porte en criant : « Dehors les oni ! Dedans le bonheur ! » Ce sont les **akki** qu'on chasse, les oni démons au visage de masque. Les Oni de la Lignée lancent les haricots comme tout le monde, et plus fort que les autres ; les étrangers qui les montrent du doigt ce jour-là s'en souviennent longtemps. *(Modèle : le Setsubun.)*
+
+### Les feux de Ryōgoku
+
+À la fin de juillet, on tire des feux d'artifice au-dessus de la Sumida, depuis les barques et le grand pont. La coutume est née d'une année de famine et de fièvres, pour apaiser les morts et chasser le malheur ; elle ouvre désormais la saison du fleuve. *(Modèle : les feux de Ryōgoku, depuis 1733.)*
+
+## Pékin
+
+### La fête des Lanternes
+
+Le soir de la fête, Pékin s'allume de milliers de lanternes de papier, en forme de lotus, de poissons ou de dragons. Sur beaucoup, on a écrit une énigme : qui la résout gagne un petit présent du propriétaire. Les astronomes-Architectes en accrochent aux portes de l'Observatoire et y montrent leurs automates ; leurs énigmes à eux, personne ne les résout jamais du premier coup. *(Modèle : la fête des Lanternes, quinzième jour du premier mois.)*
+
+## Teotihuacan
+
+### Le Feu nouveau
+
+Tous les cinquante-deux ans, quand les deux comptes du temps se rejoignent, on éteint tous les feux de la Cité des dieux. On brise la vaisselle, on balaie les maisons, et l'on attend dans le noir. Au milieu de la nuit, quand les Pléiades passent le plus haut du ciel, des prêtres font naître un feu au sommet d'une colline avec un foret de bois. Si le feu prend, des coureurs le portent aux temples, puis à chaque foyer. S'il ne prenait pas, dit-on, le soleil ne se lèverait plus. Il a toujours pris. *(Modèle : la cérémonie aztèque du Feu nouveau.)*
+
+### Le jeu de balle
+
+À la fin de l'été, les **gardiens-jaguars** de la forêt et les **gardiens-aigles** du ciel s'affrontent au jeu de balle, sur le terrain entre deux murs en talus. On frappe une lourde balle de gomme de la hanche, jamais de la main, et l'on tente de la faire passer dans un anneau de pierre scellé au mur. Les deux ordres se disputent les points, la foule parie ; le perdant paie le banquet. *(Modèle : le jeu de balle méso-américain.)*
+
+## Pichao
+
+### Inti Raymi
+
+Pichao n'a pas de cité : seulement le temple du Soleil, sur sa montagne, et la porte d'Aix qui y mène. Au solstice, pourtant, des pèlerins y montent. À l'aube, ils attendent le premier rayon dans une fenêtre de pierre taillée pour le recevoir, et chantent quand il passe. Puis ils repartent, et le temple retrouve son silence. *(Modèle : l'Inti Raymi inca.)*
+
+## Sydney et Melbourne
+
+### La fête des trois frères
+
+Au plus long jour de l'année, les deux bouts du premier portail des frères sont en fête. À Sydney, on se rassemble autour du temple blanc de la baie pour un grand corroboree : chants, danses, corps peints, et des conteurs qui font tourner une bolas jusqu'à ce qu'elle siffle. À Melbourne, au pays de Bunjil l'aigle, on veille de nuit autour du cercle de la première porte. Les deux cités se rendent visite par le portail ce jour-là, et chacune soutient que la fête a commencé chez elle. *(Modèle : le corroboree.)*
+
+## Muziris
+
+### Onam
+
+À la fin de l'été, Muziris fête ses récoltes et son roi d'autrefois, **Mahabali**, si juste qu'un dieu le relégua sous la terre, mais qui obtint de revenir chaque année voir son peuple. Pour l'accueillir, chaque maison dessine devant sa porte un tapis de fleurs ; les longues barques de cent rameurs font la course sur les eaux de la côte ; on sert le banquet sur des feuilles de bananier. Et la grande foire du poivre attire les navires de tout l'océan. *(Modèle : Onam, au Kerala.)*
+
+## Uppsala
+
+### Le grand blót et le Disting
+
+Tous les neuf ans, à l'équinoxe de printemps, Uppsala célèbre le **grand blót** au temple d'or : neuf jours d'offrandes, neuf de chaque espèce, et l'on noie les dernières dans le puits au pied de l'arbre toujours vert. Nul ne peut s'en dispenser, ni le roi ni le plus pauvre. Chaque hiver, plus modestement, le **Disting** réunit l'assemblée et la foire sur la glace. *(Modèle : la fête d'Uppsala décrite par Adam de Brême, et le Disting.)*
+
+## Novgorod et Kiev
+
+### Kupala
+
+La nuit du solstice, on allume des feux au bord du Volkhov et du Dniepr et l'on saute par-dessus, par deux, main dans la main. Les jeunes filles posent des couronnes de fleurs sur l'eau et regardent où le courant les mène ; les plus hardis cherchent dans les bois la fleur de fougère, qui ne fleurit que cette nuit-là et que personne n'a jamais trouvée. On remarque, à Novgorod, que les grandes dames qui ne sortent qu'à la nuit ne paraissent jamais aux feux de Kupala ; et qu'on ne demande pas pourquoi. *(Modèle : la nuit de Kupala.)*
+
+### Maslenitsa
+
+La dernière semaine de l'hiver, Novgorod mange des crêpes du matin au soir, dévale les collines de glace en traîneau et brûle, le dernier jour, une grande poupée de paille : l'hiver. Le Kontor de la Hanse ouvre ses entrepôts pour la semaine et vend ce que les glaces ont retenu. *(Modèle : la Maslenitsa.)*
+
+## Bucarest
+
+### La nuit des Sânziene
+
+La nuit la plus courte, les fées Sânziene dansent dans les champs, dit-on, et les jeunes filles tressent des couronnes de gaillet jaune qu'elles lancent sur les toits. Cette nuit-là, on assure que les créatures du château de Bran se terrent. Les gardes de la cité, eux, doublent quand même les rondes. *(Modèle : les Sânziene roumaines.)*
+
+## Athènes
+
+### Les Panathénées et les Grandes Dionysies
+
+Chaque été, un cortège monte à l'Acropole porter à la déesse le péplos neuf tissé par les jeunes filles de la cité. Tous les quatre ans, les **Grandes Panathénées** y ajoutent des jeux, et les vainqueurs repartent avec des amphores pleines de l'huile des oliviers sacrés. Au printemps, les **Grandes Dionysies** remplissent le théâtre : tragédies et comédies concourent pendant des jours, et les écoles d'Athènes passent l'année suivante à disputer du verdict. *(Modèle : les Panathénées et les Dionysies.)*
+
+## Antioche
+
+### Les jeux de Daphné
+
+Tous les quatre ans, Antioche donne ses jeux au bois de Daphné, parmi les cyprès et les sources : courses, lutte, concours de chant. Les athlètes viennent de tout l'Orient, et les Antiochiens jurent que leurs jeux valent ceux d'Olympie. *(Modèle : les jeux olympiques d'Antioche.)*
+
+## Jérusalem
+
+### La fête des cabanes
+
+À l'automne, quand les récoltes sont rentrées, Jérusalem vit sept jours sous des cabanes de branchages dressées dans les cours et sur les toits ; on y mange, on y dort, on y regarde les étoiles à travers les feuilles. Les gardiens du Temple ouvrent les parvis, et les pèlerins y portent des bouquets de palme, de myrte et de saule. *(Modèle : la fête des Cabanes.)*
+
+## Caffa et Trébizonde
+
+### La foire de la soie
+
+À la fin de l'été, les caravanes de la steppe atteignent Caffa et celles de la Colchide atteignent Trébizonde. Les deux ports tiennent foire en même temps : soie, fourrures, épices, or des rivières. Les comptoirs génois de Caffa y font leurs plus belles affaires de l'année ; les marchands de Trébizonde affirment que la meilleure soie passe chez eux.
+
+## Fès et Tolède
+
+### La fête de la pioche d'or
+
+Fès célèbre le jour de sa fondation, quand, en creusant les premières tranchées, on trouva dans la terre une pioche d'or, qui donna son nom à la ville. Les tanneurs ouvrent le cortège, suivis de chaque corporation sous sa bannière. Où est la pioche aujourd'hui, personne ne le sait. *(Modèle : la légende de fondation de Fès.)*
+
+### La foire de l'acier
+
+Au printemps, Tolède tient la foire de ses deux savoirs : les forgerons exposent leurs lames, qu'on essaie en les ployant jusqu'à la garde, et les traducteurs vendent leurs livres, copiés de toutes les langues du monde connu.
+
+## Les cités du Rhin
+
+### La foire du vin nouveau
+
+Au milieu de novembre, Cologne, Mayence, Trèves et Ratisbonne goûtent le vin de l'année. Les marchés aux vins de Mayence et de Trèves sont les plus courus, les convois de Cologne descendent le fleuve chargés de tonneaux, et les cités sœurs se rendent visite par les portails de l'Hôtel de Ville d'Aix.
 
 ## Les fêtes déjà racontées
 
@@ -186,6 +363,6 @@ Les catégories qui n'ont pas encore leur cité (fête du printemps, des lumièr
 
 - **Source :** document remis par l'Auteur (« Événements festifs récurrents dans Telluris » : huit catégories de fêtes et leurs modèles d'avant 1800), demande de rattacher des fêtes aux cités existantes.
 - **Créée :** 15/12/2026
-- **Arbitrage :** quatre questionnaires (15/12/2026) — fêtes chrétiennes écartées ; fêtes des capitales et inter-cités retenues ; année de Telluris d'un mois réel, mois aux noms réels, fêtes rares au rythme des années de Telluris (mise en place : [Les fêtes en jeu](../systemes/20261215_fetes_en_jeu.md)).
-- **Reste proposé :** les dates (sauf le 8 mai), le rythme de la Grande Procession, le jury des Curiosités des Arches, les fêtes des autres cités.
+- **Arbitrage :** quatre questionnaires (15/12/2026) — fêtes chrétiennes écartées ; fêtes des capitales et inter-cités retenues ; année de Telluris d'un mois réel, mois aux noms réels, fêtes rares au rythme des années de Telluris (mise en place : [Les fêtes en jeu](../systemes/20261215_fetes_en_jeu.md)) ; puis cinq questionnaires (15/12/2026) — fêtes des cités au bout des portes (Lyon, Londres, Tokyo, Pékin, Teotihuacan, Pichao, Sydney, Melbourne, Muziris, Uppsala, Novgorod, Kiev, Bucarest, Athènes, Antioche, Jérusalem, Caffa, Trébizonde, Fès, Tolède, cités du Rhin) et toutes les dates du calendrier, tirées des dates réelles.
+- **Reste proposé :** le jury des Curiosités des Arches, les fêtes d'Auxerre, Rhemi, Chartres (moissons), Gênes, Bruges, Petra, Aksoum, Carthage et Akureyri, et leurs dates.
 - **Séance complète :** archivée dans `docs/archives/lore/monde/20261215_calendrier_des_fetes.md`.
