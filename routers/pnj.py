@@ -44,6 +44,7 @@ from utils import portails
 from utils import fiche as fiche_util
 from utils import sorts as sorts_util
 from utils import recherche_personne
+from utils import calendrier
 from utils.combat import (
 	instantiate_monsters, build_monster_snapshot, create_combat_doc,
 	resolve_first_turns, finalize_combat,
@@ -399,10 +400,35 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 	# seulement quand une commission court.
 	com = donjon.commission_active(character)
 	don_com = donjon.donjon_de_lieu((com or {}).get("objectif", {}).get("lieu"), find_docs) if com else None
+	# Condition `event` : état de chaque événement des cités à cet instant (calculé, rien de
+	# stocké ; forçage du banc 🧪 pour le seul personnage de test).
+	now_ev = quetes.now_epoch()
+	events_monde = calendrier.events_du_monde(find_docs)
+	# Service `evenements` (aubergistes, réceptionnistes, crieurs) : ce que le PNJ dit des
+	# fêtes de SA cité — en cours ou dans l'horizon `EVENT_HORIZON_JOURS`. Cité = celle du lieu
+	# où il se tient (ancêtres par `lieu_parent`), ou `services.evenements.cite`.
+	# Réplique de RECONNAISSANCE : le personnage porte un souvenir d'une fête de la cité où se
+	# tient ce PNJ (sac ou équipement, `calendrier.bonus_relation_souvenir`). Un flag, comme
+	# `cristal_jaune_porte` : aucun opérateur de condition nouveau.
+	_refs_portees = list(character.get("inventaire") or []) + [
+		v for v in (character.get("slots") or {}).values() if v]
+	flags["souvenir_porte"] = any(
+		calendrier.bonus_relation_souvenir(_refs_portees, c, get_doc)
+		for c in [(lieu_doc or {}).get("_id")] + calendrier.ancetres(lieu_doc, get_doc) if c)
+	conf_ev = (pnj_doc.get("services") or {}).get("evenements")
+	if conf_ev is not None:
+		cites_ev = {conf_ev.get("cite")} if isinstance(conf_ev, dict) and conf_ev.get("cite") else (
+			set(calendrier.ancetres(lieu_doc, get_doc)) | {(lieu_doc or {}).get("_id")})
+		prochains = calendrier.prochains_events(events_monde, now_ev, cites=cites_ev)
+		flags["evenements_a_venir"] = bool(prochains)
+		flags["evenements_en_cours"] = any(p["en_cours"] for p in prochains)
+		placeholders["evenements"] = calendrier.texte_evenements(prochains, now_ev) or "—"
 	contexte = pnj.contexte_dialogue(character, pnj_doc, _rel, flags, placeholders,
 									 quetes.quetes_reussies(character),
 									 quetes.quetes_actives_ids(character),
-									 {don_com["_id"]} if don_com and don_com.get("_id") else None)
+									 {don_com["_id"]} if don_com and don_com.get("_id") else None,
+									 calendrier.etats_events(events_monde, now_ev,
+															 calendrier.events_forces(character)))
 	# Horloge des jets de caractéristique (`retenter_apres`, `pnj.jet_acquis`).
 	contexte["now"] = quetes.now_epoch()
 	return contexte

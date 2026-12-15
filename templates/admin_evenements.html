@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
+	<script src="{{ script_url('session.js') }}"></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Telluris — {{ title }}</title>
+	<link rel="icon" type="image/png" href="{{ url_for('icons', path='favicon.svg') }}" sizes="any">
+	<style>
+		:root {
+			--bg: #0d0f14;
+			--panel: #141720;
+			--border: #2a3040;
+			--accent: #c8a84b;
+			--accent2: #4b8fc8;
+			--danger: #c84b4b;
+			--ok: #6fbf73;
+			--text: #fff;
+			--muted: #9aa3b2;
+		}
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		body {
+			background: var(--bg); color: var(--text);
+			font-family: 'Share Tech Mono', monospace;
+			min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+		}
+		header {
+			width: 100%; padding: 18px 32px; border-bottom: 1px solid var(--border);
+			background: linear-gradient(90deg, #0d0f14 0%, #141a24 100%);
+			display: flex; align-items: center; justify-content: space-between; gap: 16px;
+		}
+		header h1 { font-size: 1.3rem; letter-spacing: 0.12em; color: var(--accent); }
+		header a { color: var(--muted); font-size: 0.8rem; text-decoration: none; }
+		header a:hover { color: var(--accent); }
+		.main { width: 100%; max-width: 1200px; padding: 24px; }
+		.card {
+			background: var(--panel); border: 1px solid var(--border);
+			border-radius: 8px; padding: 20px; margin-bottom: 16px;
+		}
+		.card h2 { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+		.card-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+		.aujourdhui { font-size: 1.1rem; }
+		.aujourdhui strong { color: var(--accent); }
+		.defile { overflow-x: auto; }
+		table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+		th, td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+		th { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+		tr:last-child td { border-bottom: none; }
+		tr.en-cours td:first-child { border-left: 3px solid var(--ok); }
+		.sec { display: block; margin-top: 3px; font-size: 0.74rem; color: var(--muted); }
+		.badge {
+			display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px;
+			font-size: 0.7rem; white-space: nowrap; border: 1px solid;
+		}
+		.badge.ok { color: var(--ok); border-color: var(--ok); }
+		.manques { list-style: none; color: var(--danger); font-size: 0.75rem; }
+		.manques li::before { content: '⚠ '; }
+		.complet { color: var(--ok); font-size: 0.75rem; }
+		.vide { font-size: 0.85rem; color: var(--muted); }
+		@media (max-width: 600px) {
+			header { padding: 14px 16px; }
+			header h1 { font-size: 1rem; }
+			.main { padding: 16px; }
+			.card { padding: 14px; }
+			thead { display: none; }
+			table, tbody, tr, td { display: block; }
+			tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
+			td { padding: 3px 0; border-bottom: none; }
+		}
+	</style>
+	{% include "part-defilement.html" %}
+</head>
+<body>
+	<header>
+		<h1>🎉 Événements des cités</h1>
+		{% include 'part-admin-retour.html' %}
+	</header>
+	<div class="main">
+		<div class="card">
+			<p class="aujourdhui">Aujourd'hui dans Telluris : <strong>{{ t.date }}</strong>, an {{ t.annee }}.</p>
+			<p class="card-desc">
+				Un jour de Telluris dure {{ '%g' % t.heures_par_jour }} h réelles ; le jour suivant commence
+				<time data-epoch="{{ t.jour_suivant_epoch }}">{{ t.jour_suivant_epoch }}</time>.
+				Rechargez la page pour actualiser.
+			</p>
+		</div>
+
+		<div class="card">
+			<h2>En cours</h2>
+			{% if t.en_cours %}
+			<ul>
+				{% for l in t.en_cours %}
+				<li>🎉 {{ l.nom }} — {{ l.cite }} <span class="sec">jusqu'à <time data-epoch="{{ l.fin_epoch }}">{{ l.fin_epoch }}</time></span></li>
+				{% endfor %}
+			</ul>
+			{% else %}
+			<div class="vide">Aucune fête en cours.</div>
+			{% endif %}
+		</div>
+
+		<div class="card">
+			<h2>À venir</h2>
+			{% if t.a_venir %}
+			<ul>
+				{% for l in t.a_venir %}
+				<li>{{ l.nom }} — {{ l.cite }}
+					<span class="sec">{{ l.date }}, dans {{ l.jours_avant }} jour{{ 's' if l.jours_avant != 1 }} de Telluris ·
+					<time data-epoch="{{ l.prochain_epoch }}">{{ l.prochain_epoch }}</time></span></li>
+				{% endfor %}
+			</ul>
+			{% else %}
+			<div class="vide">Rien à venir.</div>
+			{% endif %}
+		</div>
+
+		<div class="card">
+			<h2>L'année des cités</h2>
+			<p class="card-desc">
+				{{ t.lignes|length }} événement{{ 's' if t.lignes|length != 1 }} en base ;
+				{{ t.nb_manques }} avec des manques (inertes en partie ou en tout).
+			</p>
+			{% if t.lignes %}
+			<div class="defile">
+				<table>
+					<thead>
+						<tr><th>Date</th><th>Événement</th><th>Rythme</th><th>Manques</th></tr>
+					</thead>
+					<tbody>
+						{% for l in t.lignes %}
+						<tr class="{{ 'en-cours' if l.en_cours }}">
+							<td>{{ l.date }}<span class="sec">{{ l.duree }} jour{{ 's' if l.duree != 1 }}</span></td>
+							<td>{{ l.nom }}{% if l.en_cours %}<span class="badge ok">en cours</span>{% endif %}
+								<span class="sec">{{ l.cite }} · {{ l.categorie }} · {{ l.id }}</span></td>
+							<td>{{ l.recurrence }}</td>
+							<td>
+								{% if l.manques %}
+								<ul class="manques">{% for m in l.manques %}<li>{{ m }}</li>{% endfor %}</ul>
+								{% else %}<span class="complet">✓ complet</span>{% endif %}
+							</td>
+						</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+			{% else %}
+			<div class="vide">Aucun événement en base (docs <code>event:*</code>).</div>
+			{% endif %}
+		</div>
+	</div>
+	<script>
+		document.querySelectorAll('time[data-epoch]').forEach((el) => {
+			const n = Number(el.dataset.epoch);
+			if (!Number.isFinite(n) || n <= 0) return;
+			const date = new Date(n * 1000);
+			el.dateTime = date.toISOString();
+			el.textContent = date.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+		});
+	</script>
+</body>
+</html>

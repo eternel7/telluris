@@ -23,6 +23,7 @@ from utils.auth import get_current_user
 from utils.characters import get_selected_character, cuivre_to_purse, money_to_cuivre
 from utils.marche import debit_character, tick_atelier, appro_leaves_lieu, flux_cite, persister_flux
 from utils import auberge
+from utils import calendrier
 from utils import recrutement
 from utils import mercenaires
 from utils import banc_test
@@ -74,7 +75,7 @@ def _acces_nuit(current_user: dict) -> tuple[dict, dict, int]:
 		raise HTTPException(status_code=403, detail="Il n'y a pas de salle commune ici.")
 	# Auberge d'une implantation : prix de faveur pour son fondateur et ses associés (§ 10).
 	remise = colonisation.remise_auberge(character, lieu_doc, get_doc) if lieu_doc.get("colonie") else 0.0
-	return character, lieu_doc, int(round(auberge.cout_nuit(lieu_doc) * (1 - remise)))
+	return character, lieu_doc, int(round(auberge.cout_nuit(lieu_doc, _facteur_fete(character, lieu_doc)) * (1 - remise)))
 
 
 def _ecrivain(character: dict, body: dict) -> tuple[dict, list]:
@@ -109,6 +110,12 @@ def _ecrivain(character: dict, body: dict) -> tuple[dict, list]:
 		raise HTTPException(status_code=403,
 							detail="Ce compagnon n'écrit pas pour vous.")
 	return membre, membres
+
+
+def _facteur_fete(character: dict, lieu_doc: dict | None) -> float:
+	"""Auberges pleines pendant une grande fête de la cité (utils/calendrier.py)."""
+	return calendrier.facteur_auberge(lieu_doc, calendrier.events_du_monde(find_docs),
+									  auberge.now_epoch(), get_doc, calendrier.events_forces(character))
 
 
 def _message_view(m: dict, character_id: str) -> dict:
@@ -181,6 +188,10 @@ def _payload(character: dict, lieu_doc: dict, tables=None, messages=None,
 		"ma_table": (auberge.table_du_personnage(tables, char_id) or {}).get("_id"),
 		"tableau": [_message_view(m, char_id)
 					for m in auberge.de_support(messages, auberge.SUPPORT_TABLEAU)],
+		# Affiches des fêtes du pays (utils/calendrier.py) : DÉRIVÉES à chaque lecture, jamais
+		# écrites en base, au-dessus des avis des joueurs ; ni auteur ni bouton pour les décrocher.
+		"affiches": calendrier.affiches(calendrier.events_du_monde(find_docs), auberge.now_epoch(),
+										lieu_doc, get_doc),
 		"annonce_max": int(character_stats.AUBERGE_ANNONCE_LONGUEUR_MAX),
 		"messages_max": int(character_stats.AUBERGE_TABLE_MESSAGES_MAX),
 		# Qui peut prendre la plume — le principal puis ses compagnons, chacun avec SON
@@ -194,7 +205,7 @@ def _payload(character: dict, lieu_doc: dict, tables=None, messages=None,
 		# Conservé à côté : le relevé du PRINCIPAL, tel qu'avant l'arrivée du choix d'écrivain.
 		"fournitures": auberge.fournitures_presentes(get_doc, [character]),
 		"purse": cuivre_to_purse(money_to_cuivre(character)),
-		"cout_nuit": auberge.cout_nuit(lieu_doc),
+		"cout_nuit": auberge.cout_nuit(lieu_doc, _facteur_fete(character, lieu_doc)),
 		# ⚠️ Le log part AVEC la salle, et pas seulement dans la réponse de la nuit : le
 		# client doit l'avoir EN MAIN au moment du clic pour l'égrener PENDANT que le POST
 		# est en vol. Le recevoir après coup ne couvrirait plus rien — or c'est justement

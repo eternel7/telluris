@@ -89,7 +89,7 @@ def now_epoch() -> int:
 # `conditions_invalides` (signalée par le linter) ET `conditions_remplies` (fail-closed).
 CONDITIONS_CONNUES = {"quete_active", "quete_reussie", "quete_reussie_cite", "item",
 					  "rang_min", "combat_gagne", "gardien_a_son_poste", "lieu_visite", "passages",
-					  "enigme_resolue", "ou"}
+					  "enigme_resolue", "event", "ou"}
 
 # Sous-filtres reconnus par condition. ⚠️ Les valider AUSSI : une clé de premier niveau
 # inconnue refuse (fail-closed, donc visible en jeu), mais un SOUS-filtre inconnu était
@@ -114,6 +114,9 @@ SOUS_FILTRES_CONNUS = {
 	"lieu_visite": {"lieu", "attendu"},
 	# Une énigme NOMMÉE résolue (utils/enigmes.py) — même `attendu` que partout ailleurs.
 	"enigme_resolue": {"id", "attendu"},
+	# Un ÉVÉNEMENT des cités en cours (utils/calendrier.py) : `dans_jours` l'annonce, `enigme`
+	# ouvre l'énigme de l'édition ; même `attendu` que partout ailleurs.
+	"event": {"id", "attendu", "dans_jours", "enigme"},
 	# Nombre d'ENTRÉES dans un lieu, bornes incluses — prédicat partagé avec les dialogues
 	# (`utils/pnj.passages_ok`), qui en tient la liste des sous-clés.
 	"passages": set(PASSAGES_CLES),
@@ -268,6 +271,18 @@ def _condition_item(character: dict, filtre: dict, get_doc_fn=None) -> bool:
 			continue
 		return True
 	return False
+
+
+def _condition_event(character: dict, filtre, get_doc_fn) -> bool:
+	"""Un événement des cités en cours (ou annoncé, ou son énigme de l'édition) — prédicat
+	PARTAGÉ avec les dialogues (`calendrier.event_ok`). Le doc est lu ici, l'heure aussi :
+	aucun état stocké, la condition se recalcule à chaque lecture. Fail-closed."""
+	from utils import calendrier
+	if not calendrier.filtre_event_valide(filtre):
+		return False
+	doc = get_doc_fn(filtre["id"]) if get_doc_fn else None
+	etat = calendrier.etat_event(doc, now_epoch(), calendrier.events_forces(character))
+	return calendrier.event_ok(filtre, etat)
 
 
 def _condition_lieu_visite(character: dict, filtre: dict) -> bool:
@@ -483,6 +498,8 @@ def _clause_remplie(character: dict, condition, get_doc_fn) -> bool:
 		return passages_ok((character or {}).get("passages"), filtre)
 	if cle == "enigme_resolue":
 		return enigme_resolue_ok(character, filtre)
+	if cle == "event":
+		return _condition_event(character, filtre, get_doc_fn)
 	if cle == "ou":
 		if not isinstance(filtre, list) or not filtre:
 			return False

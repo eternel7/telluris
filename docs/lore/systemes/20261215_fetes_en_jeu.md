@@ -1,7 +1,7 @@
 # Les fêtes en jeu — calendrier de Telluris et événements des cités
 
 - **Rédigé le :** 15/12/2026, avec le récit [Le calendrier des fêtes des Cités-États](../monde/20261215_calendrier_des_fetes.md).
-- **Statut :** **décidé** en entier par l'Auteur (15/12/2026, questionnaires) ; aucune proposition ne reste ouverte. Rien n'est encore en jeu.
+- **Statut :** **décidé** en entier par l'Auteur (15/12/2026, questionnaires) ; aucune proposition ne reste ouverte. **En jeu** depuis le 15/12/2026 : moteur (`utils/calendrier.py`, `utils/fetes.py`, `/admin/evenements`) et premier lot, la France (`dev/gen_events.py` → `jsons/events_a_importer.json`) ; écarts de mise en œuvre au § 10.
 - **Séance complète :** archivée dans `docs/archives/lore/monde/20261215_calendrier_des_fetes.md`.
 
 ## 1. L'horloge de l'année
@@ -109,3 +109,11 @@ Nouvel opérateur de condition **`event`**, accepté **partout** — barrières 
 - **Page `/admin/evenements`** : le calendrier de l'année, ce qui est en cours, ce qui vient avec son heure réelle, et les manques (cité, sous-lieu, PNJ, image, énigme absents du dump).
 - **Générateur** `dev/gen_events.py` → **un seul** `jsons/events_a_importer.json` par demande (convention 18) : docs `event:*`, sous-lieux et connexions, PNJ et offres, énigmes, souvenirs — delta seul contre le dump le plus récent, idempotent.
 - **Tests** : `tests/test_calendrier.py` (date à un instant fixé, bornes de mois et d'année, récurrence `annees` et `cycle`, événement à cheval sur deux années, `dans_jours`, tirage déterministe de l'énigme) ; condition `event` (barrière, présence, dialogue, `attendu`, fail-closed, linter, banc 🧪) ; souvenir non cumulatif ; facteurs routes et auberges ; harnais Node si du JS bouge (date de /play, bulle d'annonce).
+
+## 10. Mise en œuvre — ce qui s'écarte de la conception
+
+- **Reconnaissance du souvenir** : un **flag** `souvenir_porte` (le personnage porte un souvenir de la cité du PNJ), posé par le router comme `cristal_jaune_porte`, plutôt que la condition `item` des barrières, qui n'existe pas dans les dialogues ; aucun opérateur neuf.
+- **Routes plus sûres** : une carte de **pays** n'est jamais traversée par la recherche des deux connexions (elle jouxte toutes ses cités : une fête de Lutècia apaiserait toute la France), même règle que le voisinage des secours.
+- **Épreuves du premier lot** : des offres d'**apport** répétables (une par fête), plus les deux **énigmes** de la Fête du portail ; aucun combat d'arène ni escorte dans ce lot (ni Colisée ni lices en France).
+- **Ceux qui parlent des fêtes** : les cinq réceptionnistes de guilde de France, l'aubergiste du Coq de Lutèce et le négociant générique de toutes les cités (service `evenements`) ; les tavernes sans tenancier affichent les fêtes au tableau.
+- **Images d'événement** : aucune n'est encore livrée ; la plaine du Lendit et ses étals empruntent des images existantes. La porte de la plaine (Lutècia, case (52, 4)) est **provisoire**, à recaler dans l'éditeur.

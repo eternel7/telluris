@@ -41,6 +41,7 @@ from utils import combat_arrivee
 from utils.zones import resolve_zone_event, load_zone_defs_for_lieu, resolve_recolte, peupler_lieu
 from utils import zones as zones_util
 from utils import quetes
+from utils import calendrier
 from utils import bois
 from utils import carcasse
 from utils import consommables
@@ -576,8 +577,21 @@ def _evenement_de_zone(character: dict, lieu_doc: dict, pos: dict) -> tuple:
 	zone_event = resolve_zone_event(
 		pos["x"], pos["y"], lieu_peuple["zone_influences"], zone_defs,
 		boost=focalisation.boost_zone_event(character, lieu_peuple, get_doc),
-		facteur_combat=_facteur_combat_bruit(character, lieu_doc, pos))
+		facteur_combat=_facteur_combat_bruit(character, lieu_doc, pos) * _facteur_combat_fete(character, lieu_doc))
 	return zone_event, lieu_peuple
+
+
+def _facteur_combat_fete(character: dict, lieu_doc: dict) -> float:
+	"""Routes plus sûres pendant une fête (utils/calendrier.py) : `EVENT_ROUTES_FACTEUR` sur la
+	cité en fête et jusqu'à `EVENT_ROUTES_PAS` connexions, 1 ailleurs. Une erreur de lecture ne
+	bloque jamais un pas : facteur neutre."""
+	try:
+		return calendrier.facteur_routes(lieu_doc, calendrier.events_du_monde(find_docs),
+										 quetes.now_epoch(), get_doc, connexions_du_lieu,
+										 calendrier.events_forces(character))
+	except Exception as e:
+		print(f"[fetes] facteur des routes illisible ({(lieu_doc or {}).get('_id')}) : {e}")
+		return 1.0
 
 
 def _bruit_portee(character: dict, lieu_doc: dict | None, pos: dict | None = None) -> dict:

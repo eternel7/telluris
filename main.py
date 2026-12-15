@@ -55,6 +55,9 @@ from utils import superposition_monde as superposition_monde_util
 from utils import aide as aide_util
 from utils import enigmes as enigmes_util
 from utils import images_lieu as images_lieu_util
+from utils import calendrier as calendrier_util
+from utils import fetes as fetes_util
+from utils import evenements_admin as evenements_admin_util
 from utils import filtres_boutique
 from utils.statiques import PortraitsStatic
 from utils import quetes
@@ -968,7 +971,20 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# (utils/images_lieu.py) : un rafraîchissement ne retire pas, une nouvelle entrée si.
 	_image_servable = lambda f: any(os.path.exists(os.path.join(d, f))
 									for d in (TOWNS_IMAGES_PATH, MAPS_IMAGES_PATH, BATTLE_MAPS_IMAGES_PATH))
-	change |= images_lieu_util.poser_image_tiree(character, grid_doc, _image_servable, entree_lieu)
+	# Événements des cités (utils/calendrier.py, utils/fetes.py) : fêtes EN COURS qui concernent
+	# ce lieu ou sa cité (forçage du banc 🧪 pour le seul personnage de test). L'image propre à
+	# l'événement se tire sur une VUE du lieu ; l'ambiance à l'entrée ; l'annonce une fois par
+	# édition. Rien de stocké hors du personnage : la date se calcule.
+	now_fete = quetes.now_epoch()
+	events_monde = calendrier_util.events_du_monde(find_docs)
+	events_lieu = fetes_util.events_ici(
+		events_monde, now_fete, grid_doc.get("_id"), calendrier_util.ancetres(grid_doc, get_doc),
+		calendrier_util.events_forces(character))
+	doc_image = fetes_util.vue_image(grid_doc, events_lieu, _image_servable) or grid_doc
+	change |= images_lieu_util.poser_image_tiree(character, doc_image, _image_servable, entree_lieu)
+	change |= fetes_util.poser_ambiance(character, grid_doc.get("_id"), events_lieu, entree_lieu)
+	annonces_fete, _vus_change = fetes_util.annonces_a_montrer(character, events_lieu, now_fete, events_monde)
+	change |= _vus_change
 	# Informateur de taverne (🔎 renseignement) : même sémantique de tirage à l'entrée. Index
 	# vide : la méthode d'informateur s'exerce sur des prédicats sans géographie (taverne).
 	change |= renseignement_util.poser_informateur(
@@ -1089,7 +1105,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	links = get_lieu_links(current_user)
 	# Gestion de la grille
 	dimensions = grid_doc.get("dimensions",None)
-	image = images_lieu_util.image_effective(character, grid_doc, _image_servable)
+	image = images_lieu_util.image_effective(character, doc_image, _image_servable)
 	# PNJ présent : l'entrée du lieu peut fournir une variante d'image AVEC le PNJ visible
 	# (repli silencieux sur l'image de base — ex. version « _vide » — si absente du disque).
 	# ⚠️ Une seule image de fond pour le lieu : le PREMIER présent qui en propose une la donne
@@ -1302,7 +1318,8 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	proprietes_offre = proprietes_util.offre_ici(
 		grid_doc, character.get("position"), est_auberge, _cat_proprietes, get_doc)
 	auberge_nuit = ({
-		"cout": 0 if dort_chez_soi else auberge_util.cout_nuit(grid_doc),
+		"cout": 0 if dort_chez_soi else auberge_util.cout_nuit(grid_doc, calendrier_util.facteur_auberge(
+			grid_doc, events_monde, now_fete, get_doc, calendrier_util.events_forces(character))),
 		"log": auberge_util.messages_nuit(colonisation_util.lieu_de_nuit(grid_doc, get_doc), auberge_util.NUIT_LOG_LIGNES,
 										   chez_soi=dort_chez_soi),
 	} if (est_auberge or dort_chez_soi or est_implantation) else None)
@@ -1346,7 +1363,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 		intro_util.musique(character, grid_doc),
 		auberge_util.musique_taverne(grid_doc, lambda dossier: os.listdir(
 			os.path.join(SOUNDS_PATH, dossier)), region_taverne),
-		donjon_util.musique_du_donjon(grid_doc))
+		donjon_util.musique_du_donjon(fetes_util.musique(events_lieu) or grid_doc))
 
 	return templates.TemplateResponse(
 		request=request,
@@ -1462,6 +1479,13 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 				{"titre": q.get("titre", "—")} for q in transports_echoues
 			],
 			"chambres_reprises": chambres_reprises,
+			# Événements des cités : date de Telluris (en-tête), fêtes en cours ici, ambiance
+			# tirée à l'entrée, annonces à montrer en bulle (une fois par édition).
+			"date_telluris": fetes_util.date_payload(now_fete),
+			"fetes_ici": [{"id": e["_id"], "nom": e.get("nom", "")} for e in events_lieu],
+			# Montrée en bulle à l'ENTRÉE seulement (un rafraîchissement ne la répète pas).
+			"ambiance_fete": fetes_util.ambiance(character, grid_doc.get("_id")) if entree_lieu else None,
+			"annonces_fete": annonces_fete,
 			"intro": intro_payload,
 			"page_musique": page_musique,
 			"ressource_recoltable": ressource_recoltable,
@@ -1968,6 +1992,28 @@ def admin_personnages_recents(request: Request, current_user: Annotated[User, De
 		context={
 			"title": "Derniers personnages joués",
 			"lignes": derniers_joues_util.derniers_joues(personnages, get_doc, combats),
+		},
+	)
+
+
+@app.get("/admin/evenements", response_class=HTMLResponse)
+def admin_evenements(request: Request, current_user: Annotated[User, Depends(get_current_user)]):
+	"""Calendrier de Telluris : l'année des fêtes, ce qui est en cours, ce qui vient (heure
+	réelle), et ce qui manque à chaque événement pour exister en jeu (utils/evenements_admin.py)."""
+	redirect = _require_admin_page(request, current_user)
+	if redirect:
+		return redirect
+	events = find_docs({"type": "event"}) or []
+	pnjs = find_docs({"type": "pnj"}, fields=["_id", "services"]) or []
+	_image_servable = lambda f: any(os.path.exists(os.path.join(d, f))
+									for d in (TOWNS_IMAGES_PATH, MAPS_IMAGES_PATH, BATTLE_MAPS_IMAGES_PATH))
+	return templates.TemplateResponse(
+		request=request,
+		name="admin_evenements.html",
+		context={
+			"title": "Événements des cités",
+			"t": evenements_admin_util.tableau(events, quetes.now_epoch(), get_doc, _image_servable,
+											   evenements_admin_util.quetes_offertes(pnjs)),
 		},
 	)
 

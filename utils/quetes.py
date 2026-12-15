@@ -983,7 +983,34 @@ def appliquer_recompenses(character: dict, q: dict, compagnons: list | None = No
 	# soit le chemin du turn-in (antichambre, livraison chez le destinataire d'une course). Pur, sans DB.
 	from utils.influence import appliquer_reussite
 	influence = appliquer_reussite(character, q, get_doc_fn or get_doc)
-	return {"xp": xp_info, "purse": purse, "compagnie": compagnie, "rang": rang, "influence": influence}
+	# Épreuve d'une FÊTE (`event.quetes`, utils/calendrier.py) : souvenir au premier succès à
+	# cette fête, ligne de carnet à chaque succès. Même chokepoint que tout le reste.
+	fete = _recompense_de_fete(character, q)
+	return {"xp": xp_info, "purse": purse, "compagnie": compagnie, "rang": rang, "influence": influence,
+			"fete": fete}
+
+
+def _recompense_de_fete(character: dict, q: dict) -> dict | None:
+	from utils import calendrier, journal
+	try:
+		events = calendrier.events_du_monde(find_docs)
+	except Exception:
+		return None
+	fete = calendrier.recompense_de_fete(character, q.get("id"), events)
+	if not fete:
+		return None
+	if fete["souvenir"]:
+		inv = character.get("inventaire", [])
+		inv.append({"item": fete["souvenir"], "poids": _poids_souvenir(fete["souvenir"])})
+		character["inventaire"] = inv
+	if fete["carnet"]:
+		journal.nouvelle_entree(character, fete["carnet"])
+	return fete
+
+
+def _poids_souvenir(item_id: str) -> float:
+	from utils.characters import poids_bounds
+	return poids_bounds(get_doc(item_id) or {})[0]
 
 
 # ── Renoncement : la maison du donneur encaisse d'un bloc ────────────────────────

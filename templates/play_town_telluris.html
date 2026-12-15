@@ -136,6 +136,10 @@
 			font-size: 1.1rem;
 			line-height: 1;
 		}
+		/* Date de Telluris : discrète, à droite du titre, sur la même ligne (aucune hauteur). */
+		.date-telluris { font-size: .8rem; color: var(--muted, #b9a98a); white-space: nowrap; margin-left: .4em; }
+		.date-telluris .fete-ici { color: var(--accent-color); }
+		@media (max-width: 768px) { .date-telluris .fete-ici { display: none; } }
 
 		/* CARTE */
 		.map-area {
@@ -2328,6 +2332,10 @@
 	<div id="game-container" class="panel-frame">
 		<header class="location-desc" aria-label="Fiche personnage">
 			<h2>{{title}}</h2>
+			{# Date de Telluris (utils/calendrier.py) et fêtes en cours ici ; l'heure réelle du jour
+			   suivant est posée en infobulle par `_dateTellurisTitre` (heure locale du navigateur). #}
+			{% if date_telluris %}<span id="date-telluris" class="date-telluris"
+				data-jour-suivant="{{ date_telluris.jour_suivant_epoch }}">{{ date_telluris.libelle }}{% for f in fetes_ici or [] %}<span class="fete-ici"> · 🎉 {{ f.nom }}</span>{% endfor %}</span>{% endif %}
 			{# Dernier cran de « ⟵ Retour » : la liste des personnages. Fait partie du titre (calé
 			   à gauche, à l'opposé des « ⟵ Retour » des panneaux), inerte un instant après la fermeture d'un panneau (allerEmbleme). #}
 			<button type="button" id="retour-embleme" class="retour-embleme" onclick="allerEmbleme(this)"
@@ -3763,6 +3771,8 @@
 			display: flex; gap: .6rem; align-items: flex-start;
 		}
 		.aub-annonce-corps { flex: 1 1 auto; min-width: 0; }
+		/* Affiche d'une fête (dérivée du calendrier) : teinte dorée, distincte des avis. */
+		.aub-affiche { border-color: var(--accent-color); background: rgba(120, 90, 20, .18); }
 		/* Le calque de la nuit : même facture que les autres décisions bloquantes. */
 		#aub-nuit-overlay {
 			position: fixed; inset: 0; z-index: 9400;
@@ -11233,6 +11243,22 @@ async function commanderSurMesure(btn) {
 // marchandage). Un seul intervalle pour tous les chronos, arrêté dès qu'il n'y en a plus.
 let _questTimer = null;
 
+// Événements des cités : bulles d'annonce (déjà filtrées par le serveur : une fois par
+// édition) puis l'ambiance tirée à l'entrée. ⚠️ `showToast` écrit en textContent.
+function _notifierFete(annonces, ambiance) {
+	(annonces || []).forEach(t => showToast(t));
+	if (ambiance) showToast(ambiance);
+}
+
+// Infobulle de la date de Telluris : l'heure RÉELLE (locale) à laquelle le jour change.
+function _dateTellurisTitre(el) {
+	if (!el) return;
+	const t = Number(el.dataset.jourSuivant);
+	if (!Number.isFinite(t) || t <= 0) return;
+	const d = new Date(t * 1000);
+	el.title = 'Jour suivant à ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+
 // Une course dont le délai a expiré est soldée par le serveur au premier point de passage
 // (rendu de la page, déplacement, dialogue) : on ne fait qu'en informer le joueur.
 function _notifierTransportsEchoues(rep) {
@@ -11475,6 +11501,9 @@ renderFicheQuetes({
 });
 // Courses échues pendant l'absence du joueur : le serveur les a déjà soldées au rendu.
 _notifierTransportsEchoues({ transports_echoues: {{ transports_echoues | tojson | safe }} });
+// Événements des cités : annonce (une fois par édition) puis ambiance (à l'entrée seulement).
+_notifierFete({{ annonces_fete | default([]) | tojson | safe }}, {{ ambiance_fete | default(none) | tojson | safe }});
+_dateTellurisTitre(document.getElementById('date-telluris'));
 // Chambres d'auberge délaissées : reprises par le serveur au rendu.
 _notifierChambresReprises({ chambres_reprises: {{ chambres_reprises | tojson | safe }} });
 // Implantation : ce qui s'est passé depuis le dernier passage (rattrapage paresseux).
@@ -13124,8 +13153,10 @@ function renderAuberge(data) {
 	const tab = document.getElementById('aub-tableau-list');
 	if (tab) {
 		clearCharacterCards(tab);
+		// Affiches des fêtes du pays (dérivées par le serveur) : en tête, sans auteur ni ✕.
+		(data.affiches || []).forEach(a => tab.appendChild(_aubAfficheNode(a)));
 		if (!(data.tableau || []).length) {
-			tab.appendChild(_aubMsgVide('Le tableau est nu.'));
+			if (!(data.affiches || []).length) tab.appendChild(_aubMsgVide('Le tableau est nu.'));
 		} else {
 			for (const m of data.tableau) {
 				const avis = _aubDiv('aub-annonce');
@@ -13142,6 +13173,16 @@ function renderAuberge(data) {
 			}
 		}
 	}
+}
+
+// Affiche d'une fête (tableau des auberges). ⚠️ textContent : le texte vient du contenu,
+// jamais d'innerHTML (Convention §9).
+function _aubAfficheNode(a) {
+	const avis = _aubDiv('aub-annonce aub-affiche');
+	const corps = _aubDiv('aub-annonce-corps');
+	corps.textContent = (a && a.texte) || '';
+	avis.appendChild(corps);
+	return avis;
 }
 
 // ── Compagnons-joueurs : offres de services ──────────────────────────────────────

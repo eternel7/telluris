@@ -162,6 +162,17 @@ Contenu : `dev/gen_influence_auxerre.py` → **un seul** `jsons/influence_auxerr
 
 Verrouillé par `tests/test_influence_auxerre.py`.
 
+### Fêtes des cités — premier lot, la France
+Contenu : `dev/gen_events.py` → **un seul** `jsons/events_a_importer.json` (delta seul). Conception : `docs/lore/systemes/20261215_fetes_en_jeu.md` ; dates : récit `docs/lore/monde/20261215_calendrier_des_fetes.md`.
+- Neuf `event:*` : Lutècia (Fête du portail, Lendit, Curiosités des Arches), Auxerre (premier convoi, vendanges), Rhemi (Ampoule), Chartres (moissons, Assemblée), Orléans (Jeanne).
+- Lieux neufs : la plaine du Lendit (porte PROVISOIRE en (52, 4) de Lutècia, hors des murs au nord) et deux étals étrangers (`portee_origine` Bruges, Alexandrie), fermés hors foire par une barrière `event`.
+- Un PNJ de fête par événement (présence `event`, épreuve d'apport répétable, réplique de reconnaissance `souvenir_porte`), posé en FIN de liste du lieu relu ; Villard de Honnecourt = jury des Curiosités (offre d'apport ajoutée au doc relu).
+- Service `evenements` (« Il se prépare quelque chose, en ville ? ») chez les cinq réceptionnistes de France, l'aubergiste du Coq de Lutèce et le négociant générique (toutes les cités).
+- Deux énigmes de la Fête du portail (`crans`, une par édition) ; neuf souvenirs `item:souvenir_*`.
+- Images d'événement (`event.images`) : aucune encore — la plaine et les étals empruntent des images existantes.
+
+Verrouillé par `tests/test_gen_events.py`.
+
 ### Escortes de progéniture
 - Contenu : `dev/retires/gen_escorte_marchands.py`, `dev/gen_progeniture.py`, `dev/retires/gen_escorte_guilde.py`, `jsons/escorte_aline_varnepierre_a_importer.json`. ⚠️ Aline Varnepierre est dans les DEUX canaux et partage le même id — renommer le lieu ou corriger son prénom ferait diverger les ids **en silence** : `gen_progeniture.py` et cet import se retouchent ensemble.
 
@@ -169,6 +180,7 @@ Verrouillé par `tests/test_influence_auxerre.py`.
 Un générateur par entrée (non exhaustif — `ls dev/gen_*.py`) ; règles d'écriture : compétence `telluris-admin-tools` § Générateurs de contenu.
 
 - `gen_marchands.py` — tenanciers génériques `pnj:marchand_*` (une catégorie à recettes = un tenancier).
+- `gen_events.py` — fêtes des cités, premier lot (France) : événements, plaine du Lendit et étals, PNJ de fête, service `evenements`, énigmes, souvenirs.
 - `gen_magasins_auxerre.py` — boutiques d'Auxerre (même forme que le lot de lieux de l'éditeur).
 - `gen_magasins.py --dump --spec` — la version GÉNÉRIQUE : ville, métiers, enseignes et cases dans une spec JSON ; refuse TOUT le lot sur un `_id` pris ou une case ≠ 1 (`tests/test_gen_magasins.py`).
 - `gen_spec_caves_negoces.py` — AJOUT à des cités peuplées (`LOT` : caves ×4 cités, négoces à Lutecia) : specs `jsons/specs/<cité>_caves_negoces_spec.json` validées par `gen_magasins.construire`, un seul import ; cases hors seuils et loin d'eux (`etaler(..., deja)`), Auxerre sur des seuils de boutiques ; lignée à chances égales ; images ensuite par `gen_images_magasins.py preparer --lot` (`tests/test_gen_spec_caves_negoces.py`).
