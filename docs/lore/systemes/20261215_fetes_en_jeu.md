@@ -74,7 +74,7 @@ L'Auteur a retenu quatre familles d'effets pour le premier lot. Toutes sont lues
 
 ## 4. Ce que le lot de contenu apporterait
 
-- ?{Un générateur `dev/gen_fetes.py` → `jsons/fetes_a_importer.json` : les docs `fete:*` des fêtes **retenues** par l'Auteur (les capitales, les rendez-vous inter-cités, les cités au bout des portes, plus Orléans, Babylone, Tyr déjà canon), avec leurs dates ; seulement celles dont la cité existe au dump (`lieu:*`), les autres attendent la cité.}?
+- ?{Un générateur `dev/gen_fetes.py` → `jsons/fetes_a_importer.json` : les docs `fete:*` des fêtes **retenues** par l'Auteur (les capitales, les rendez-vous inter-cités, les cités au bout des portes, les autres cités, plus Orléans, Babylone, Tyr déjà canon), avec leurs dates ; seulement celles dont la cité existe au dump (`lieu:*`), les autres attendent la cité.}?
 - ?{Les PNJ de fête, les offres et les images au fil des lots suivants : une fête peut exister en jeu avec ses seuls textes d'ambiance et son annonce.}?
 
 ## 5. Tests prévus

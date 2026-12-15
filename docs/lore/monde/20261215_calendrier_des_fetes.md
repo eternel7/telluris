@@ -15,9 +15,11 @@ On compte les jours par mois, sans millésime : Orléans fête Jeanne le 8 mai, 
 | 1er – 3 janvier | Grande Procession *(tous les quatre ans)* | Alexandrie | Bêtes rares, automates, découvertes du Musée |
 | 1er – 15 janvier | Foire d'hiver | Lyon | Première des quatre foires de la confluence |
 | 4 janvier | Fête de la pioche d'or | Fès | La fondation, les tanneurs en cortège |
+| 20 – 22 janvier | Þorrablót | Akureyri | Festin du cœur de l'hiver |
 | **Février** | | | |
 | 1er – 7 février | Disting | Uppsala | Foire et assemblée d'hiver |
 | 1er – 28 février | Carnaval | Venise | Masques, bals, intrigues |
+| 1er – 8 février | Foire des changes | Gênes | Les lettres de change de toutes les cités |
 | 3 février | Setsubun | Tokyo | Haricots jetés contre les akki |
 | 15 février | Lupercales | Rome | La course des Luperques, mémoire de la Louve |
 | 15 février | Fête des Lanternes | Pékin | Lanternes, énigmes, automates |
@@ -26,14 +28,20 @@ On compte les jours par mois, sans millésime : Orléans fête Jeanne le 8 mai, 
 | 22 – 28 février | Maslenitsa | Novgorod | L'hiver brûlé en effigie, entrepôts ouverts |
 | **Mars** | | | |
 | 1er – 3 mars | Egersis | Tyr | Le réveil de Melqart |
+| 15 – 17 mars | Fête des sources | Petra | Les citernes rouvertes |
 | 21 – 29 mars | Grand blót *(tous les neuf ans)* | Uppsala | Offrandes au temple d'or et au puits |
 | 21 mars – 1er avril | Akitu | Babylone | Le roi rend ses insignes au grand prêtre de Marduk |
 | 24 – 30 mars | Grandes Dionysies | Athènes | Concours de tragédies et de comédies |
 | **Avril** | | | |
 | 1er – 15 avril | Foire de printemps | Lyon | Deuxième foire de la confluence |
+| 1er avril | Premier convoi | Auxerre | Les premiers cristaux de l'année vers Lutècia |
+| 1er – 3 avril | Fête de la peau de bœuf | Carthage | L'enceinte de Byrsa mesurée à la lanière |
 | 15 – 30 avril | Foire de l'acier | Tolède | Lames des forgerons, livres des traducteurs |
 | **Mai** | | | |
 | 1er – 3 mai | Jeux floraux | Cordoue | Joutes de poésie et d'art |
+| 1er mai | Tir au papegai | Bruges | L'oiseau de bois des arbalétriers |
+| 1er – 8 mai | Foire des changes | Gênes | Les lettres de change de toutes les cités |
+| 3 – 17 mai | Foire de mai | Bruges | Le drap sur le Markt |
 | 8 mai | Fête de Jeanne | Orléans | Mémoire des Tourelles |
 | 11 mai | Fête de la fondation | Constantinople | Courses à l'Hippodrome |
 | 15 – 29 mai | Épousailles de la mer, puis la foire | Venise | L'anneau du doge jeté à l'Adriatique le 15 |
@@ -41,6 +49,7 @@ On compte les jours par mois, sans millésime : Orléans fête Jeanne le 8 mai, 
 | 20 – 22 mai | Belle fête de la Vallée | Abou Simbel | Les vivants festoient avec leurs morts |
 | **Juin** | | | |
 | 1er – 3 juin | Cour de la merveille | Camelot | Nul ne mange avant qu'une merveille soit contée |
+| 10 juin | Fête de l'Ampoule | Rhemi | L'Ampoule portée jusqu'à la Porte de Mars |
 | 11 – 24 juin | Foire du Lendit | Lutècia | La grande foire de la plaine de Saint-Denis |
 | 18 – 30 juin | Althing | Reykjavik | La loi récitée, la foire, la lutte |
 | 21 juin | Inti Raymi | Pichao | Le Soleil salué au temple sans cité |
@@ -56,6 +65,8 @@ On compte les jours par mois, sans millésime : Orléans fête Jeanne le 8 mai, 
 | **Août** | | | |
 | 1er – 15 août | Foire d'été | Lyon | Troisième foire de la confluence |
 | 1er – 15 août | Jeux de Daphné *(tous les quatre ans)* | Antioche | Courses, lutte, concours au bois de Daphné |
+| 1er – 3 août | Moissons de la Beauce | Chartres | La dernière gerbe au Tertre |
+| 1er – 8 août | Foire des changes | Gênes | Les lettres de change de toutes les cités |
 | 15 août | Fête de la Crue | Alexandrie | La digue coupée quand le Nil monte |
 | 24 – 27 août | Foire de Smithfield | Londres | Draps, bétail, bateleurs |
 | 25 août – 4 septembre | Onam | Muziris | Courses de barques, foire du poivre |
@@ -63,7 +74,9 @@ On compte les jours par mois, sans millésime : Orléans fête Jeanne le 8 mai, 
 | 1er – 15 septembre | Foire de la soie | Caffa, Trébizonde | Les caravanes de la steppe et de la Colchide |
 | 4 – 19 septembre | Jeux du Colisée | Rome | Gladiateurs et aventuriers contre les monstres |
 | 6 septembre | Régate de l'Arsenal | Venise | Gondoles, galères et prouesse de l'Arsenal |
+| 11 – 13 septembre | Fête du haras royal | Aksoum | Les pégases présentés à la reine |
 | 20 – 22 septembre | Jeu de balle | Teotihuacan | Gardiens-jaguars contre gardiens-aigles |
+| 25 – 30 septembre | Vendanges de l'Auxerrois | Auxerre | Foulage et cortège des vignerons |
 | **Octobre** | | | |
 | 1er – 7 octobre | Fête des cabanes | Jérusalem | Sept jours sous les branchages |
 | 1er – 10 octobre | Curiosités des Arches | Lutècia | Les trouvailles des donjons montrées au peuple |
@@ -72,6 +85,7 @@ On compte les jours par mois, sans millésime : Orléans fête Jeanne le 8 mai, 
 | 25 octobre – 25 février | Makahiki | Mu | Récoltes de la bulle, jeux, nul différend porté |
 | **Novembre** | | | |
 | 1er – 15 novembre | Foire d'automne | Lyon | Dernière foire de la confluence |
+| 1er – 8 novembre | Foire des changes | Gênes | Les lettres de change de toutes les cités |
 | 9 novembre | Cortège du maire | Londres | Le nouveau maître de la cité prête serment |
 | 11 – 13 novembre | Foire du vin nouveau | Cologne, Mayence, Trèves, Ratisbonne | Les cités du Rhin se rendent visite |
 | nuit du 15 au 16 novembre | Feu nouveau *(tous les cinquante-deux ans)* | Teotihuacan | Tous les feux éteints, un seul rallumé |
@@ -91,7 +105,7 @@ Chaque année, la plaine de Saint-Denis se couvre de loges de planches et de toi
 
 ### Les Curiosités des Arches
 
-Une fois l'an, la Cour des Arches ouvre ses salles à qui veut voir. Les Architectes y montrent ce que les aventuriers ont rapporté des donjons : une plante qui ne pousse que derrière un portail, un cristal d'une couleur qu'aucun ne sait nommer, une bête naturalisée dont on se dispute encore le nom, un objet dont personne ne comprend l'usage. Les aventuriers présentent eux-mêmes leurs trouvailles, et les maîtres de l'institut décernent un prix à la plus étrange. Ce qui intrigue l'institut ne repart pas toujours : il arrive qu'on rachète une pièce pour les Archives des Seuils. ?{Maître Villard de Honnecourt préside le jury.}? *(Modèle : les cabinets de curiosités des XVIe-XVIIIe siècles.)*
+Une fois l'an, la Cour des Arches ouvre ses salles à qui veut voir. Les Architectes y montrent ce que les aventuriers ont rapporté des donjons : une plante qui ne pousse que derrière un portail, un cristal d'une couleur qu'aucun ne sait nommer, une bête naturalisée dont on se dispute encore le nom, un objet dont personne ne comprend l'usage. Les aventuriers présentent eux-mêmes leurs trouvailles, et les maîtres de l'institut décernent un prix à la plus étrange. Ce qui intrigue l'institut ne repart pas toujours : il arrive qu'on rachète une pièce pour les Archives des Seuils. Maître Villard de Honnecourt préside le jury. *(Modèle : les cabinets de curiosités des XVIe-XVIIIe siècles.)*
 
 ### La Fête du portail
 
@@ -341,15 +355,15 @@ Au milieu de novembre, Cologne, Mayence, Trèves et Ratisbonne goûtent le vin d
 
 ## Les fêtes des autres cités
 
-- ?{**Auxerre** — la fête des vendanges de l'Auxerrois (coteaux d'Irancy et de Chablis : foulage, cortège des vignerons) ; et le jour du premier convoi, quand la mine du temple rouvre et que les Paladins partent vers Lutècia sous les vivats.}?
-- ?{**Rhemi** — la fête de l'Ampoule, anniversaire du premier Sacre : l'Ampoule sort de la cathédrale et traverse la ville jusqu'à la Porte de Mars.}?
-- ?{**Chartres** — la fête des moissons de la Beauce : la dernière gerbe est portée au Tertre, et le premier pain de la récolte part pour Lutècia avec le convoi.}?
-- ?{**Gênes** — la foire des changes de la Banque de Saint-Georges, où se règlent les lettres de change de toutes les cités (sur le modèle des foires de change génoises de Besançon puis de Plaisance).}?
-- ?{**Bruges** — le tir au papegai des gildes d'arbalétriers, un oiseau de bois au sommet d'une perche, et la foire de mai sur le Markt.}?
-- ?{**Petra** — la fête des sources, quand les gardiens rouvrent les citernes après l'hiver et que les caravanes campent sous les falaises.}?
-- ?{**Aksoum** — la fête du haras royal, où l'on présente à la reine les pégases dressés dans l'année.}?
-- ?{**Carthage** — la fête de la peau de bœuf, où l'on mesure de nouveau, à la lanière, l'enceinte de Byrsa tracée par Élissa.}?
-- ?{**Akureyri** — le Þorrablót, festin du cœur de l'hiver.}?
+- **Auxerre** — Le **1er avril**, jour du **premier convoi** : quand la mine du temple a rouvert, les Paladins partent vers Lutècia avec les premiers cristaux de l'année, sous les vivats de toute la ville massée le long de la route. Du **25 au 30 septembre**, les **vendanges de l'Auxerrois** : les coteaux d'Irancy et de Chablis se vident dans les cuves, on foule le raisin aux pieds, et le cortège des vignerons remonte jusqu'au temple.
+- **Rhemi** — Le **10 juin**, la **fête de l'Ampoule**, anniversaire du premier Sacre : l'Ampoule sort de la cathédrale et traverse la ville jusqu'à la Porte de Mars, qui ne s'allume pas plus ce jour-là que les autres.
+- **Chartres** — Du **1er au 3 août**, les **moissons de la Beauce** : la dernière gerbe est portée au Tertre, et le premier pain de la récolte part pour Lutècia avec le convoi du grain. *(Modèle : Lammas, la fête du premier pain.)*
+- **Gênes** — Quatre fois l'an, du **1er au 8 février, mai, août et novembre**, la **foire des changes** de la Banque de Saint-Georges : les banquiers de toutes les cités y règlent leurs lettres de change, sans qu'une seule pièce change de main ou presque. *(Modèle : les foires de change génoises de Besançon puis de Plaisance.)*
+- **Bruges** — Le **1er mai**, le **tir au papegai** : les gildes d'arbalétriers visent un oiseau de bois perché au sommet d'une haute perche, et celui qui l'abat est roi de la gilde pour un an. Du **3 au 17 mai**, la **foire de mai** couvre le Markt d'étals de drap. *(Modèle : les gildes d'arbalétriers et la foire annuelle de Bruges.)*
+- **Petra** — Du **15 au 17 mars**, la **fête des sources** : après l'hiver, les gardiens rouvrent les citernes l'une après l'autre, et l'on boit la première eau en silence ; les caravanes campent sous les falaises.
+- **Aksoum** — Du **11 au 13 septembre**, la **fête du haras royal** : on présente à la reine les pégases dressés dans l'année. C'est aussi, dit-on, le jour où la reine de Saba revint de Jérusalem, et où les chefs l'accueillirent de présents. *(Modèle : Enkutatash, le nouvel an éthiopien.)*
+- **Carthage** — Du **1er au 3 avril**, la **fête de la peau de bœuf** : on mesure de nouveau, à la lanière, l'enceinte de Byrsa tracée par Élissa.
+- **Akureyri** — Du **20 au 22 janvier**, le **Þorrablót**, festin du cœur de l'hiver : viande séchée, poisson fermenté et bière, pour fêter le mois de Þorri et tenir jusqu'au printemps. *(Modèle : le festin du mois de Þorri.)*
 
 Les catégories qui n'ont pas encore leur cité (fête du printemps, des lumières, des unions, des animaux, du solstice) attendent la cité qui les portera.
 
@@ -364,5 +378,6 @@ Les catégories qui n'ont pas encore leur cité (fête du printemps, des lumièr
 - **Source :** document remis par l'Auteur (« Événements festifs récurrents dans Telluris » : huit catégories de fêtes et leurs modèles d'avant 1800), demande de rattacher des fêtes aux cités existantes.
 - **Créée :** 15/12/2026
 - **Arbitrage :** quatre questionnaires (15/12/2026) — fêtes chrétiennes écartées ; fêtes des capitales et inter-cités retenues ; année de Telluris d'un mois réel, mois aux noms réels, fêtes rares au rythme des années de Telluris (mise en place : [Les fêtes en jeu](../systemes/20261215_fetes_en_jeu.md)) ; puis cinq questionnaires (15/12/2026) — fêtes des cités au bout des portes (Lyon, Londres, Tokyo, Pékin, Teotihuacan, Pichao, Sydney, Melbourne, Muziris, Uppsala, Novgorod, Kiev, Bucarest, Athènes, Antioche, Jérusalem, Caffa, Trébizonde, Fès, Tolède, cités du Rhin) et toutes les dates du calendrier, tirées des dates réelles.
-- **Reste proposé :** le jury des Curiosités des Arches, les fêtes d'Auxerre, Rhemi, Chartres (moissons), Gênes, Bruges, Petra, Aksoum, Carthage et Akureyri, et leurs dates.
+- **Propositions acceptées d'office** (Auteur, 15/12/2026) : le jury des Curiosités des Arches et les fêtes d'Auxerre, Rhemi, Chartres (moissons), Gênes, Bruges, Petra, Aksoum, Carthage et Akureyri, avec les dates proposées.
+- **Reste proposé :** rien dans ce récit ; la mise en place en jeu garde ses propositions.
 - **Séance complète :** archivée dans `docs/archives/lore/monde/20261215_calendrier_des_fetes.md`.

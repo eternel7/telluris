@@ -388,3 +388,26 @@ Au premier questionnaire (Lupercales, carnaval, jour du soleil, Akitu et egersis
 | Fès, Tolède | 4 janvier · 15-30 avril |
 
 Les Lupercales, le carnaval et le Corso, le jour du soleil, l'Akitu et l'egersis, sans réponse au premier questionnaire, sont tranchés par le tableau de l'hiver et du printemps validé ensuite (15 février ; Venise 1er-28 février, Corso 21-28 février ; 22 février et 22 octobre ; Akitu 21 mars - 1er avril ; egersis 1er-3 mars).
+
+------------------------------------------------------------------------
+
+# Troisième arbitrage — les autres cités (Auteur, 15/12/2026)
+
+## ✍️ Auteur
+
+> Tranche aussi les fêtes des autres cités en acceptant automatiquement les propositions.
+
+Toutes les propositions restantes du récit sont acceptées telles quelles, avec des dates proposées par Claude Code d'après les modèles réels :
+
+| Cité | Fête | Date |
+|---|---|---|
+| Lutècia | Maître Villard de Honnecourt préside le jury des Curiosités des Arches | 1er – 10 octobre |
+| Auxerre | Premier convoi · vendanges de l'Auxerrois | 1er avril · 25 – 30 septembre |
+| Rhemi | Fête de l'Ampoule | 10 juin |
+| Chartres | Moissons de la Beauce (modèle : Lammas) | 1er – 3 août |
+| Gênes | Foire des changes, quatre fois l'an (modèle : foires de Besançon et de Plaisance) | 1er – 8 février, mai, août, novembre |
+| Bruges | Tir au papegai · foire de mai | 1er mai · 3 – 17 mai |
+| Petra | Fête des sources | 15 – 17 mars |
+| Aksoum | Fête du haras royal, jour du retour de la reine de Saba (modèle : Enkutatash) | 11 – 13 septembre |
+| Carthage | Fête de la peau de bœuf | 1er – 3 avril |
+| Akureyri | Þorrablót | 20 – 22 janvier |
