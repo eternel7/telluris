@@ -11,7 +11,8 @@
 #         (transport / escorte / apport, forme seule ou `offres`) porte l'id de la quête.
 #    Sans donneur identifiable (tableau de guilde, course générée), seul le lieu est dit.
 #
-# 2. RECHERCHE d'une personne citée (`repondre`) : n'importe quel PNJ répond selon la DISTANCE
+# 2. RECHERCHE d'une personne citée (`repondre`) : seul un PNJ qui sait INDIQUER UN LIEU (service
+#    `direction`, `peut_indiquer` — Auteur, 15/12/2026) la propose ; il répond selon la DISTANCE
 #    entre son lieu et l'endroit HABITUEL de la personne (le lieu où elle a donné la quête — sa
 #    position du moment n'est jamais connue : elle peut être absente) :
 #      ici   → même lieu ;
@@ -80,6 +81,11 @@ def _enfant_sous(ch: list, cadre: str) -> str | None:
 
 
 # ── Donneur ──────────────────────────────────────────────────────────────────────
+
+def peut_indiquer(pnj_doc: dict | None) -> bool:
+	"""Ce PNJ sait-il indiquer un lieu (service `direction`) ? Seul lui renseigne sur une personne."""
+	return bool(((pnj_doc or {}).get("services") or {}).get("direction"))
+
 
 def _ids_offres(pnj_doc: dict | None) -> set:
 	ids = set()

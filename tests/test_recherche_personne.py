@@ -204,3 +204,20 @@ def test_router_rien_de_neuf_rien_de_sauve(monkeypatch):
 	perso = {"quetes_actives": [{"id": "quete:ancienne"}]}
 	rp._noter_donneur(perso, {"_id": THORIR}, {"quete:ancienne"}, {})
 	assert sauves == [] and "donneur" not in perso["quetes_actives"][0]
+
+
+# ── Qui renseigne : seul un PNJ qui sait indiquer un lieu (Auteur, 15/12/2026) ─────
+
+def test_seul_un_pnj_a_service_direction_peut_indiquer():
+	assert R.peut_indiquer({"services": {"direction": {"noeuds": {}}}})
+	assert not R.peut_indiquer({"services": {"transport": {}}})
+	assert not R.peut_indiquer(None)
+
+
+def test_router_pas_de_recherche_chez_qui_n_indique_pas_de_lieu(monkeypatch):
+	from routers import pnj as rp
+	monkeypatch.setattr(rp.recherche_personne, "personnes_citees", lambda *a, **k: [{"pnj": THORIR}])
+	muet, guide = {"id": "accueil", "choix": []}, {"id": "accueil", "choix": []}
+	rp._ajouter_recherche({}, {"_id": "pnj:muet"}, muet, "accueil")
+	rp._ajouter_recherche({}, {"_id": "pnj:guide", "services": {"direction": {"noeuds": {}}}}, guide, "accueil")
+	assert muet["choix"] == [] and guide["choix"][0]["id"] == R.CHOIX_RECHERCHE

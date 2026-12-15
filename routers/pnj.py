@@ -1146,9 +1146,10 @@ def _noter_donneur(character: dict, pnj_doc: dict, ids_avant: set, reponse: dict
 
 
 def _ajouter_recherche(character: dict, pnj_doc: dict, noeud: dict | None, depart: str) -> None:
-	"""« Je cherche quelqu'un… » sur le nœud de DÉPART, dès qu'une quête active cite un donneur
-	autre que l'interlocuteur. Choix SYNTHÉTIQUE : hors de l'arbre, résolu par /pnj/recherche."""
-	if not noeud or noeud.get("id") != depart:
+	"""« Je cherche quelqu'un… » sur le nœud de DÉPART d'un PNJ qui sait indiquer un lieu (service
+	`direction`), dès qu'une quête active cite un donneur autre que l'interlocuteur. Choix
+	SYNTHÉTIQUE : hors de l'arbre, résolu par /pnj/recherche."""
+	if not noeud or noeud.get("id") != depart or not recherche_personne.peut_indiquer(pnj_doc):
 		return
 	if recherche_personne.personnes_citees(character, get_doc, exclure=pnj_doc.get("_id")):
 		recherche_personne.ajouter_choix(noeud)
@@ -1166,6 +1167,8 @@ def pnj_recherche(current_user: Annotated[dict, Depends(get_current_user)],
 	if not character:
 		raise HTTPException(status_code=406, detail="Aucun personnage sélectionné")
 	_entree, pnj_doc, _lieu_doc = _pnj_du_lieu(character, body.get("pnj_id"))
+	if not recherche_personne.peut_indiquer(pnj_doc):
+		raise HTTPException(status_code=422, detail="Ce personnage ne sait pas vous indiquer de chemin.")
 	personnes = recherche_personne.personnes_citees(character, get_doc, exclure=pnj_doc.get("_id"))
 	cle = body.get("personne")
 	if not cle:
