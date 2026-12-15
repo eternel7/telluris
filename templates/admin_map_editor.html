@@ -2743,7 +2743,12 @@ canvas.addEventListener('mousedown', e => {
 	if (entreesVisee !== null) { e.preventDefault(); _entreesViser(e); return; }
 	if (modeDeplacement && !editionPendantTest()) return;
 	// Grille lue sur un modèle : le premier coup de pinceau (terrain / nav) demande confirmation.
-	if ((editMode === 'terrain' || editMode === 'nav') && !_accorderModele()) return;
+	// ⚠️ Ce clic-là ne peint PAS, même accordé : le `mouseup` part dans la fenêtre du `confirm()`,
+	// jamais au canvas, et `isPainting` resterait vrai — le pinceau suivrait la souris bouton relâché.
+	if (editMode === 'terrain' || editMode === 'nav') {
+		const demandait = !!lieuModele && !modeleAccorde;
+		if (!_accorderModele() || demandait) return;
+	}
 	isPainting = true;
 	paintEtTest(e);
 });
@@ -2755,6 +2760,8 @@ canvas.addEventListener('mousemove', e => {
 	if (grid.length && (!prev || !c || prev.cx !== c.cx || prev.cy !== c.cy)) {
 		renderGrid();
 	}
+	// Bouton relâché hors du canvas (ou dans une fenêtre modale) : le `mouseup` n'est jamais arrivé ici.
+	if (isPainting && !(e.buttons & 1)) isPainting = false;
 	if (!isPainting) {
 		// Le survol RENSEIGNE, il n'agit pas — et pendant le test de déplacement, la barre de
 		// statut appartient au jeton : on garde le surlignage de case (rendu plus haut) et on se
