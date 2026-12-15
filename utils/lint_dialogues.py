@@ -55,6 +55,8 @@ PLACEHOLDERS_CONNUS = {
 	"type",
 	# Quête d'APPORT ({objet}, {xp}, {prime} partagés) : quantité demandée, reste à remettre.
 	"quantite", "reste",
+	# Service `evenements` : la réplique calculée sur les fêtes de la cité du PNJ.
+	"evenements",
 	# Traversée maritime (service `traversee`) : port d'arrivée, prix pour CE groupe, têtes.
 	"port_arrivee", "tarif", "passagers",
 	# Portail de Notre-Dame (service `portail`) : fin de la tranche courante, seuils de la
@@ -75,7 +77,7 @@ PLACEHOLDERS_CONNUS = {
 # clé de trop laisserait passer une vraie faute.
 CONDITIONS_STRUCTUREES = {
 	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
-	"offre", "commission_donjon", "enigme_resolue", "caract_min"}
+	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event"}
 
 # Les conditions qui NOMMENT une quête. ⚠️ Miroir de `utils.pnj.CONDITIONS_QUETE` : elles
 # partagent la forme `{id, attendu}` et le même prédicat côté moteur, donc le même contrôle.
@@ -142,6 +144,10 @@ def fautes_rang_min(filtre) -> list:
 
 
 FLAGS_CONNUS = {
+	# Service `evenements` : une fête de la cité en cours ou dans l'horizon / en cours.
+	"evenements_a_venir", "evenements_en_cours",
+	# Le personnage porte un souvenir d'une fête de la cité où se tient le PNJ.
+	"souvenir_porte",
 	"transport_offert", "transport_a_livrer", "transport_a_rapporter",
 	"transport_en_cours", "transport_accompli", "transport_mefiance",
 	"rang_offert", "rang_a_rapporter", "rang_max",
@@ -633,6 +639,15 @@ def analyser_doc(doc: dict) -> list:
 				if "attendu" in filtre and not isinstance(filtre["attendu"], bool):
 					erreur(f"choix `{cid}` : `{cq}.attendu` doit être un "
 						   f"booléen (`true`/`false`).", nid)
+
+			# `event` : un événement des cités (`calendrier.filtre_event_valide`) — id `event:…`,
+			# sous-clés `attendu`, `dans_jours`, `enigme`. Fail-closed : mal formé ⇒ jamais affiché.
+			if "event" in conditions:
+				from utils import calendrier
+				if not calendrier.filtre_event_valide((choix.get("condition") or {}).get("event")):
+					erreur(f"choix `{cid}` : `event` doit être `{{\"id\": \"event:...\"}}` avec "
+						   f"au plus `attendu` (booléen), `dans_jours` (entier ≥ 0), `enigme` "
+						   f"(`enigme:...`) — fail-closed, le choix ne s'affichera JAMAIS.", nid)
 
 			# `enigme_resolue` : même forme `{id, attendu}` que les quêtes nommées, id `enigme:…`.
 			if "enigme_resolue" in conditions:

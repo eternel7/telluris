@@ -14,7 +14,7 @@
 from utils import pnj
 
 # Clés de condition structurées dont la valeur porte un IDENTIFIANT à inventorier.
-_IDS = ("quete_reussie", "quete_active", "enigme_resolue")
+_IDS = ("quete_reussie", "quete_active", "enigme_resolue", "event")
 
 
 def _conditions(pnj_doc: dict):
@@ -36,7 +36,7 @@ def inventaire_conditions(pnj_doc: dict) -> dict:
 	"""Ce que les conditions de cet arbre testent — de quoi bâtir les cases de l'aperçu."""
 	inv = {"flags": [], "quete_reussie": [], "quete_active": [], "enigme_resolue": [],
 		   "rang_min": [], "relation_min": [], "intro_raison": [], "passages": [],
-		   "offre": [], "commission_donjon": [], "caract_min": []}
+		   "offre": [], "commission_donjon": [], "caract_min": [], "event": []}
 	for cond in _conditions(pnj_doc):
 		for cle, val in cond.items():
 			if cle in _IDS:
@@ -57,7 +57,7 @@ def inventaire_conditions(pnj_doc: dict) -> dict:
 					_ajouter(inv["caract_min"], stat if isinstance(stat, str) else None)
 			elif cle not in pnj.CONDITIONS_STRUCTUREES:
 				_ajouter(inv["flags"], cle)
-	for cle in ("flags", "quete_reussie", "quete_active", "enigme_resolue", "relation_min",
+	for cle in ("flags", "quete_reussie", "quete_active", "enigme_resolue", "event", "relation_min",
 				"intro_raison", "passages", "offre", "commission_donjon", "caract_min"):
 		inv[cle].sort(key=str)
 	return inv
@@ -67,7 +67,8 @@ def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 	"""Le contexte de `condition_ok` pour l'état coché. `etat` :
 	`{flags: [..], quetes_reussies: [..], quetes_actives: [..], enigmes_resolues: [..],
 	rangs_guilde: {cite: rang}, relations: {lieu: n}, intro_raison: str, passages: {lieu: n},
-	offres_retenues: [..], donjons_commission: [..], caracts: {stat: n}, prenom: str}` — tout
+	offres_retenues: [..], donjons_commission: [..], events_en_cours: [..], caracts: {stat: n},
+	prenom: str}` — tout
 	est facultatif."""
 	# ⚠️ `etat` vient du client : chaque champ est RELU à sa forme (dict de nombres, liste de
 	# textes), un champ d'une autre forme vaut vide — jamais une erreur 500.
@@ -103,6 +104,8 @@ def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 		quetes_reussies=set(textes("quetes_reussies")),
 		quetes_actives=set(textes("quetes_actives")),
 		donjons_commission=set(textes("donjons_commission")),
+		# Événements cochés « en cours » (sans énigme d'édition : `enigme` reste masqué).
+		events_etat={e: {"jours": 0, "enigme": None} for e in textes("events_en_cours")},
 	)
 
 

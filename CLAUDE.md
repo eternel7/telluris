@@ -29,7 +29,7 @@ node dev/check_js.js               # syntaxe du JS inline des templates ET de te
 node dev/test_<x>_client.js        # EXÉCUTION du JS client, sans dépendance, code 1 en échec
 ```
 
-Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde` · `banc` · `transaction` · `butin_tout` · `influence` · `attente` · `matieres` · `conversation` · `bulle_fiche`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
+Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde` · `banc` · `transaction` · `butin_tout` · `influence` · `attente` · `matieres` · `conversation` · `bulle_fiche` · `fetes`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
 
 - ⚠️ **Aucune règle de marche côté serveur** (`move_character` ne valide que les bornes) : `scripts/deplacement.js` EST la règle, `test_deplacement_client.js` son seul test.
 - **Environnement local de l'agent** : Node (`C:\Program Files\nodejs\`) et Python (`C:\Python314\`) souvent **hors `PATH`** — `"/c/Program Files/nodejs/node.exe"` depuis Bash, `python -m pytest`. CouchDB injoignable en local ; Docker et l'app tournent côté utilisateur.
@@ -43,7 +43,8 @@ La CouchDB live est distante, NON joignable en local. Valeurs réelles des docs 
 ```
 main.py                  # FastAPI app, page routes (/play, /combat/{id}, /reinitialisation, /admin*, /admin/simulateur, /admin/recettes-graphe,
                          #   /admin/sorts, /admin/competences, /admin/matieres, /admin/zones, /admin/lore (+ /chronologie, /encyclopedie,
-                         #   /carte, /livre(.epub), /recherche), /admin/personnages-recents, /admin/cartes-monde), static mounts
+                         #   /carte, /livre(.epub), /recherche), /admin/personnages-recents, /admin/cartes-monde,
+                         #   /admin/evenements), static mounts
 routers/
   user.py                # /api/* : auth (dont sceau oublié : mot-de-passe/oubli + /reinitialiser),
                          #   character CRUD (dont renommer_personnage), movement, equip/unequip, drop/pickup, spend_xp
@@ -301,6 +302,14 @@ utils/
                          #   d'arrivée), tiré par tranche de l'epoch (`PORTAIL_FENETRE_MINUTES`), cristal jaune par passage
   traversee.py           # traversées maritimes (pur) : route `traversee:*`, chemin case à case, danger
                          #   par segment, embarquer/avancer/débarquer, lieu « vu du navire » pour start_combat
+  calendrier.py          # calendrier de Telluris + événements des cités (pur) : une année = un mois réel (12 × 30 jours,
+                         #   jour = `CALENDRIER_HEURES_PAR_JOUR` h), date CALCULÉE (aucun tick), doc `event:*` (récurrence
+                         #   annees / cycle / ponctuel), condition `event` PARTAGÉE barrières + dialogues (`event_ok` :
+                         #   attendu, dans_jours, enigme de l'édition), forçage banc 🧪 (`events_forces`), service PNJ
+                         #   `evenements`, affiches des tavernes, routes plus sûres, auberges pleines, souvenirs
+  fetes.py               # habillage d'un lieu en fête (pur) : image de l'événement sur une VUE du lieu, musique,
+                         #   ambiance tirée à l'entrée, bulle d'annonce une fois par édition, date de /play
+  evenements_admin.py    # /admin/evenements (pur) : calendrier, en cours, à venir (heure réelle), manques d'un événement
   passe_muraille.py      # réglage 🧱 du menu ⚙️ de /play (pur) : lien vers une porte de rempart (PAIRE ; une connexion
                          #   interne dehors ↔ dedans, préférée, n'en a pas besoin) ⇒ case de la cité
                          #   au bout de la paire (lue dans les connexions, indécidable ⇒ pas ordinaire) ; les deux portes restent éprouvées

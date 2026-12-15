@@ -20,6 +20,8 @@ La guilde de Lutècia siège au **Grand Relais des Frontières**. Sa maîtresse,
 
 Lutècia est gouvernée par un **conseil des institutions** : la Guilde, les Architectes, les Templiers, les Paladins et les marchands y siègent, sous la présidence d'un **prévôt** sacré à Rhemi.
 
+**Ses fêtes.** Lutècia ouvre l'année le **1er janvier** avec la **Fête du portail** : les Templiers ouvrent le parvis de Notre-Dame, un conteur raconte le frère venu du bout du monde qui fit tourner sa bolas jusqu'à ce que l'arche s'allume, et les enfants font tourner des pierres au bout d'une ficelle en criant le nom des cités qu'ils voudraient voir. Du **11 au 24 juin**, la **foire du Lendit** couvre la plaine de Saint-Denis de loges de planches : drapiers de Bruges, cristalliers d'Auxerre, marchands venus par les portails ; les maîtres des écoles y descendent en cortège choisir le parchemin de l'année, et les Paladins de Montmartre tiennent la route jour et nuit. Du **1er au 10 octobre**, quand les aventuriers rentrent des donjons, la Cour des Arches ouvre les **Curiosités des Arches** : plantes de derrière les portails, cristaux d'une couleur sans nom, bêtes naturalisées, objets dont nul ne comprend l'usage ; un jury que préside Maître Villard de Honnecourt couronne la trouvaille la plus étrange.
+
 ### Auxerre, la ville du départ
 
 Auxerre n'a pas de portail transversal. On y arrive par la route, à travers des forêts denses. Son plus grand monument est son **temple**. Les **Templiers** y gardent le portail ; les **Paladins** y entreposent les marchandises et en font partir les convois vers Lutècia.
@@ -29,6 +31,8 @@ Le portail du temple mène à un **donjon-mine** de cristaux et de minéraux rar
 La guilde d'Auxerre se nomme le **Bastion de l'Yonne**. Son maître est **Gautier de Valcroix**, et c'est le nain **Borin Barbe-de-Jais** qui accueille les nouveaux venus.
 
 Auxerre a un comte, mais il ne gouverne pas seul. Le conseil de la ville réunit les échevins, les Templiers du temple de la mine, les Paladins qui mènent les convois vers Lutècia et le maître de la Guilde, Gautier de Valcroix : sans les aventuriers qui nettoient la mine à chaque réinitialisation, il n'y aurait ni cristaux ni convois, et le comte le sait. Son titre se transmet ; ses pouvoirs se négocient au conseil.
+
+**Ses fêtes.** Le **1er avril**, la ville entière se masse le long de la route pour le **premier convoi** de l'année : la mine du temple a rouvert, et les Paladins partent vers Lutècia avec ses premiers cristaux. Du **25 au 30 septembre**, les **vendanges de l'Auxerrois** vident les coteaux d'Irancy et de Chablis dans les cuves, et le cortège des vignerons remonte jusqu'au temple.
 
 ### Rhemi, la cité du Sacre
 
@@ -46,6 +50,8 @@ Aujourd'hui, les crayères gardent le vin et les cristaux à l'abri du mana. Le 
 
 Rhemi ne règne sur personne : elle reconnaît. Le collège des gardiens de l'Ampoule sacre les dirigeants des cités voisines, le prévôt de Lutècia comme les héritiers de Charlemagne, et partage la cité avec un conseil d'échevins où siègent crayeurs et vignerons.
 
+**Sa fête.** Le **10 juin**, pour l'anniversaire du premier Sacre, l'**Ampoule** sort de la cathédrale et traverse la ville jusqu'à la Porte de Mars, qui ne s'allume pas plus ce jour-là que les autres.
+
 ### Chartres, le labyrinthe, l'école et le grenier
 
 Chartres non plus n'est pas une capitale. Elle juge et elle enseigne.
@@ -61,6 +67,8 @@ Après Charlemagne naît l'**école de Chartres**, dont la devise veut que ses �
 Aujourd'hui, le **bleu de Chartres**, un verre teinté de poudre de cristal, a perdu son secret. Ses deux flèches servent de vigies. La **Beauce** nourrit Lutècia, et les convois de grain partent sous escorte par la porte de Lutècia. Les pèlerins de toutes croyances parcourent le labyrinthe, et les tanneurs travaillent dans la Basse-Ville, au bord de l'Eure.
 
 Chartres est gouvernée par le chapitre de ses maîtres, maîtres de l'école et sages arbitres, auxquels se joignent les Templiers du puits et les marchands de grain de la Beauce. La cité reste un terrain neutre, où la parole tient lieu d'armes.
+
+**Ses fêtes.** Du **1er au 3 août**, les **moissons de la Beauce** : la dernière gerbe est portée au Tertre, et le premier pain de la récolte part pour Lutècia avec le convoi du grain. Du **15 au 25 octobre**, l'**Assemblée de Chartres** perpétue la plus vieille coutume de la cité : les sages des cités viennent y arbitrer leurs différends en terrain neutre, par la parole. Les délégations arrivent escortées, les auberges de la Basse-Ville débordent, les pèlerins parcourent le labyrinthe, et ce qui se décide sous les voûtes concerne parfois une cité à l'autre bout du monde connu.
 
 ### Orléans, la cité du fleuve et des passages
 
@@ -96,6 +104,8 @@ Deux portails transversaux la relient au monde : le **Panthéon**, le plus ancie
 
 Rome a deux maîtres qui se surveillent. Le Sénat, où siège l'aristocratie des jeux et des orgies, tient la ville, ses jeux et le portail du Panthéon. La papauté tient Saint-Pierre et le Château Saint-Ange, bâti justement pour ne plus dépendre de cette aristocratie. Aucun des deux ne commande à l'autre : tout ce qui touche aux portails se négocie entre eux.
 
+**Ses fêtes.** Rome a deux visages, et ses fêtes aussi. Le **15 février**, aux **Lupercales**, les Luperques courent autour du Palatin, des lanières de peau de chèvre à la main, en mémoire de la garde de la porte que Rémus fonda et de la Louve qui la tenait avant lui. Du **21 au 28 février**, les **courses du Corso** lâchent des chevaux sans cavalier dans la grande rue ; la dernière nuit, chacun tente d'éteindre la chandelle des autres. Du **4 au 19 septembre**, les **Jeux du Colisée** opposent gladiateurs et aventuriers aux pires monstres de l'année, et l'aristocratie y parie et y noue ses alliances. Du **17 au 23 décembre**, aux **Saturnales**, la Rome pécheresse se retourne comme un gant : les maîtres servent leurs serviteurs, un roi des Saturnales tiré au sort donne des ordres absurdes, et le huitième jour chacun reprend sa place sans parler de ce qu'il a dû faire.
+
 ### Venise, la Sérénissime
 
 Venise est une république stable : un **Doge** élu à vie, un Grand Conseil, et le **Conseil des Dix**, dont on ne prononce le nom qu'à voix basse. Elle domine le commerce de la Méditerranée orientale et détient tout le savoir sur les mœurs des monstres marins.
@@ -103,6 +113,8 @@ Venise est une république stable : un **Doge** élu à vie, un Grand Conseil, e
 Son **Arsenal** produit une galère complète en quelques heures, grâce au travail à la chaîne, aux magiciens élémentaires et à des spécialistes dont on ne dit rien. Les paladins maritimes y résident. Au sud de la lagune, des protections magiques retiennent les monstres et les flux erratiques de l'Adriatique.
 
 La **basilique Saint-Marc** abrite un portail diplomatique ; les Frari et San Zanipolo, des portails commerçants et voyageurs. Venise est le pont entre l'Occident et Byzance, et la rivale de Gênes.
+
+**Ses fêtes.** Du **1er au 28 février**, Venise vit masquée : sous la bauta ou la moretta, plus de Lignée ni de rang, et le Conseil des Dix porte les mêmes masques que tout le monde. Le **15 mai**, aux **Épousailles de la mer**, le doge sort sur le Bucentaure, escorté des paladins maritimes de l'Arsenal, et jette un anneau d'or à l'Adriatique ; les marins disent que la mer l'accepte et retient ses monstres, et une foire de deux semaines suit. Le **6 septembre**, la **Régate de l'Arsenal** vide le Grand Canal pour les courses, et l'Arsenal y assemble une galère entière entre le premier plat d'un banquet et le dernier.
 
 ### Gênes, la Superba
 
@@ -114,6 +126,8 @@ La rivalité avec Venise est purement commerciale, et elle est rude : le Conseil
 
 Gênes élit un doge pour deux ans, et le choisit faible. Le vrai pouvoir loge dans la Banque de Saint-Georges, née du commerce des cristaux, dont les Doria, les Fieschi, les Spinola et les Grimaldi se partagent les parts. Seul le portail de San Lorenzo échappe aux familles : les Templiers le tiennent.
 
+**Sa fête.** Quatre fois l'an, du **1er au 8 février, mai, août et novembre**, la Banque de Saint-Georges tient la **foire des changes** : les banquiers de toutes les cités y règlent leurs lettres de change, sans qu'une seule pièce change de main ou presque.
+
 ## Au nord
 
 ### Bruges, la Venise du Nord
@@ -124,6 +138,8 @@ Du haut du **Beffroi**, les cloches sonnent l'alerte contre les attaques aérien
 
 Bruges est gouvernée par ses échevins, et les métiers y ont conquis leurs sièges : drapiers, tanneurs de cuirs monstrueux, navigateurs du Zwin. Le Kontor de la Hanse est une puissance étrangère tolérée : il négocie, il prête, il ne vote pas.
 
+**Ses fêtes.** Le **1er mai**, les gildes d'arbalétriers tirent au **papegai**, un oiseau de bois perché au sommet d'une haute perche : celui qui l'abat est roi de la gilde pour un an. Du **3 au 17 mai**, la **foire de mai** couvre le Markt d'étals de drap.
+
 ### Aix-la-Chapelle, le cœur carolingien
 
 Un siècle après la Vague, **Charlemagne** fit d'Aix sa résidence et la tête d'un réseau de cités germaniques qui se portent secours. Plus de trente rois y ont été couronnés, et l'on vient de loin pour ses thermes sulfurés et ses reliques, dont des nécromants ont validé la plupart.
@@ -131,6 +147,8 @@ Un siècle après la Vague, **Charlemagne** fit d'Aix sa résidence et la tête 
 La **Chapelle Palatine** abrite cinq portails en pentagramme, l'œuvre d'un des frères, restés intacts après la Vague. Les portails de l'**Hôtel de Ville**, plus récents, relient les cités sœurs ; aucun ne mène à un donjon. La tour Granus guette le ciel.
 
 Les héritiers de Charlemagne règnent sur Aix : sacrés à Rhemi, couronnés dans la chapelle Palatine. Les cités carolingiennes du réseau suivent la dynastie par tradition plus que par obligation, et c'est elle qui coordonne le secours mutuel quand un donjon déborde chez l'une d'elles.
+
+**Sa fête.** Tous les **sept ans**, du **10 au 24 juillet**, Aix montre ses reliques. Les cortèges viennent de toutes les cités carolingiennes par les portails de l'Hôtel de Ville et par les routes, sous l'escorte des Paladins ; quand les reliques paraissent au haut de la chapelle Palatine, la foule souffle dans de petites cornes d'argile, et l'on dit que le vacarme s'entend jusqu'aux thermes.
 
 ### Reykjavik et Akureyri, l'Islande des dragons
 
@@ -140,12 +158,16 @@ L'Islande regorge de dragons et de grands monstres volants. Reykjavik est guidé
 
 Le gouverneur de Reykjavik est élu par l'Althing, l'assemblée des libres de l'île, qui vote aussi les lois. Nul ne sait que les élus font parfois les mêmes rêves avant de voter. Akureyri tient son propre thing, plus petit que l'Althing de Reykjavik : ses habitants y choisissent ceux qui la gouvernent.
 
+**Leurs fêtes.** Du **20 au 22 janvier**, Akureyri tient le **Þorrablót**, le festin du cœur de l'hiver. Du **18 au 30 juin**, l'île se rassemble à l'**Althing** : autour du rocher de la Loi, le diseur de la loi récite de mémoire une part de la loi, on tient foire, on lutte à la glíma, on règle les litiges et l'on élit le gouverneur. Personne ne sait que certains votes ont été rêvés avant d'être pris.
+
 ### Camelot, la cité de la Table ronde
 
 Avant Arthur, il n'y avait rien à Camelot : un carrefour de l'île où les donjons s'étaient déréglés, plus nombreux qu'ailleurs. Juste après la Vague, **Arthur** s'y installe, **fonde Camelot** et crée **la Table ronde** pour tenter de maîtriser ces donjons. Winchester n'est pas un autre nom de la cité, mais le bourg voisin. Autour de Camelot, des **portails naturels** surgissent et s'éteignent, la plupart vers **Annwn**, l'Autre Monde ; certaines nuits, la **Chasse sauvage** de Gwyn ap Nudd en sort. Camelot n'a **aucun portail** dans ses murs.
 
 La Table ronde est un **troisième ordre**, ni Templiers ni Paladins : elle intervient partout où un donjon déborde, gouverne Camelot et sert de table d'arbitrage aux cités de l'île. Les **douze batailles d'Arthur** furent douze **débordements de donjons**, et ce récit n'a jamais été altéré. La treizième, **Camlann**, fut fatale ; Arthur fut emporté à **Avalon**, mort ou endormi, nul ne sait. Merlin, Architecte ou fils d'un incube : on en débat encore. **Excalibur** repose dans la cathédrale, intouchable. Il n'y a pas de Graal sur Telluris, mais le **chaudron d'Annwn**. On aborde l'île par Douvres ; on y vend des **licornes** et des **pégases**.
 
+**Ses fêtes.** Du **1er au 3 juin**, la Table ronde tient sa **Cour de la merveille**, selon une coutume plus vieille que tous les chevaliers vivants : on n'y mange pas avant qu'une merveille ait été contée ou montrée, et les aventuriers y viennent raconter un débordement maîtrisé ou déposer la dépouille d'une bête sans nom. Du **1er au 10 juillet**, le **Grand Tournoi** réunit les trois ordres de l'île, les délégations des guildes et les combattants libres : joutes à armes émoussées, pas d'armes, tir à l'arc, épreuves de magie ; le bourg de Winchester tient la foire autour des lices.
+
 ---
 
-Sources : [Lutècia](../cites/20260820_decrire_l_histoire_de_lutecia.md) · [Bastion paladin aérien](../cites/20260917_bastion_paladin_aerien.md) · [La Cour des Arches](../cites/20261010_cour_des_arches_lutecia.md) · [Quêtes d'Auxerre à Lutècia](../personnages/20260821_quetes_d_auxerre_a_lutecia.md) · [Rome](../cites/20260820_decrire_rome_dans_telluris.md) · [Camelot](../cites/20261021_camelot_winchester.md) · [Venise](../cites/20260822_decrire_venise_dans_telluris.md) · [Gênes](../cites/20260822_decrire_l_histoire_de_genes.md) · [Bruges](../cites/20260823_decrire_bruges_telluris.md) · [Aix-la-Chapelle](../cites/20260824_decrire_aix_la_chapelle.md) · [Reykjavik](../cites/20260820_decrire_l_histoire_de_reykjavik.md) · [Akureyri](../cites/20260820_decrire_akureyri_fortifiee.md) · [Orléans](../cites/20261111_histoire_d_orleans.md) · [Maisons de guilde des cités](../cites/20261029_maisons_de_guilde_des_cites.md) · [Rhemi et Chartres](../cites/20261011_rhemi_et_chartres.md) · [Frise chronologique fusionnée](../monde/20261011_frise_chronologique_fusionnee.md)
+Sources : [Lutècia](../cites/20260820_decrire_l_histoire_de_lutecia.md) · [Bastion paladin aérien](../cites/20260917_bastion_paladin_aerien.md) · [La Cour des Arches](../cites/20261010_cour_des_arches_lutecia.md) · [Quêtes d'Auxerre à Lutècia](../personnages/20260821_quetes_d_auxerre_a_lutecia.md) · [Rome](../cites/20260820_decrire_rome_dans_telluris.md) · [Camelot](../cites/20261021_camelot_winchester.md) · [Venise](../cites/20260822_decrire_venise_dans_telluris.md) · [Gênes](../cites/20260822_decrire_l_histoire_de_genes.md) · [Bruges](../cites/20260823_decrire_bruges_telluris.md) · [Aix-la-Chapelle](../cites/20260824_decrire_aix_la_chapelle.md) · [Reykjavik](../cites/20260820_decrire_l_histoire_de_reykjavik.md) · [Akureyri](../cites/20260820_decrire_akureyri_fortifiee.md) · [Orléans](../cites/20261111_histoire_d_orleans.md) · [Maisons de guilde des cités](../cites/20261029_maisons_de_guilde_des_cites.md) · [Rhemi et Chartres](../cites/20261011_rhemi_et_chartres.md) · [Frise chronologique fusionnée](../monde/20261011_frise_chronologique_fusionnee.md) · [Le calendrier des fêtes](../monde/20261215_calendrier_des_fetes.md)

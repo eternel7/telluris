@@ -77,7 +77,7 @@ TYPES_AVANCABLES = ("kill", "collect", "visite", "chasse")
 
 # Conditions forçables : la clé est celle de `utils/acces` / des dialogues.
 CONDITIONS_FORCABLES = ("rang_min", "quete_reussie", "enigme_resolue", "lieu_visite",
-						"combat_gagne", "laissez_passer")
+						"combat_gagne", "laissez_passer", "event")
 
 
 # ── Garde ──────────────────────────────────────────────────────────────────────
@@ -363,6 +363,17 @@ def forcer_condition(character: dict, cle: str, filtre: dict, valeur: bool, get_
 		else:
 			character["battle_maps_gagnees"] = [
 				v for v in character.get("battle_maps_gagnees") or [] if v != ident]
+	elif cle == "event":
+		# Un événement des cités déclaré EN COURS pour ce seul personnage de test
+		# (`calendrier.events_forces`, ignoré hors personnage de test) : rien ne change pour
+		# les autres joueurs, l'horloge du monde ne bouge pas.
+		if not ident.startswith("event:") or not get_doc_fn(ident):
+			raise ValueError(f"Événement introuvable : {ident}")
+		forces = character.setdefault("events_forces", [])
+		if valeur and ident not in forces:
+			forces.append(ident)
+		elif not valeur:
+			forces[:] = [f for f in forces if f != ident]
 	elif cle == "laissez_passer":
 		# Lu en base : seulement un LIEU (jamais un doc `user:*` ou autre, même pour en tester
 		# l'existence).

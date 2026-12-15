@@ -905,6 +905,22 @@ CLIC_PORTEE_MAX: int = 0
 PORTAIL_FENETRE_MINUTES: int = 2
 PORTAIL_SEUILS_OUVERTS: int = 3
 
+# --- Calendrier de Telluris et événements des cités (utils/calendrier.py) ---
+# Une année de Telluris = un mois réel (Auteur, 15/12/2026) : 12 mois de 30 jours, un jour de
+#   Telluris = CALENDRIER_HEURES_PAR_JOUR heures réelles (2 ⇒ 720 h = 30 jours réels).
+#   CALENDRIER_ORIGINE = instant (epoch UTC) du 1er janvier de l'an 1 ; le changer décale tout
+#   le calendrier, sans migration. Aucun tick : la date se CALCULE à chaque lecture.
+# EVENT_HORIZON_JOURS : jours de Telluris d'avance avec lesquels PNJ et tableaux d'auberge
+#   annoncent une fête. EVENT_ROUTES_FACTEUR : facteur des combats de zone autour d'une cité
+#   en fête (lieux à ≤ EVENT_ROUTES_PAS connexions). EVENT_AUBERGE_FACTEUR : prix de la nuit et
+#   des services de taverne pendant les grandes fêtes de la cité.
+CALENDRIER_ORIGINE: int = 1767225600   # 2026-01-01T00:00:00Z
+CALENDRIER_HEURES_PAR_JOUR: float = 2.0
+EVENT_HORIZON_JOURS: int = 10
+EVENT_ROUTES_FACTEUR: float = 0.7
+EVENT_ROUTES_PAS: int = 2
+EVENT_AUBERGE_FACTEUR: float = 1.5
+
 # --- Marée d'un contenant (utils/contenants.py, Sac de Manannán) ---
 # Temps RÉEL, aucune horloge (comme le portail) : marée haute toutes les PERIODE_S (vraie
 #   période semi-diurne lunaire, 12 h 25 min 12 s), fenêtre de FENETRE_S centrée sur la
@@ -1498,6 +1514,12 @@ def current_world_variables() -> dict:
 		"TRAVERSEE_NAVIGATION_FACTEUR": TRAVERSEE_NAVIGATION_FACTEUR,
 		"CLIC_PORTEE_MAX": CLIC_PORTEE_MAX,
 		"PORTAIL_FENETRE_MINUTES": PORTAIL_FENETRE_MINUTES,
+		"CALENDRIER_ORIGINE": CALENDRIER_ORIGINE,
+		"CALENDRIER_HEURES_PAR_JOUR": CALENDRIER_HEURES_PAR_JOUR,
+		"EVENT_HORIZON_JOURS": EVENT_HORIZON_JOURS,
+		"EVENT_ROUTES_FACTEUR": EVENT_ROUTES_FACTEUR,
+		"EVENT_ROUTES_PAS": EVENT_ROUTES_PAS,
+		"EVENT_AUBERGE_FACTEUR": EVENT_AUBERGE_FACTEUR,
 		"PORTAIL_SEUILS_OUVERTS": PORTAIL_SEUILS_OUVERTS,
 		"MAREE_PERIODE_S": MAREE_PERIODE_S,
 		"MAREE_FENETRE_S": MAREE_FENETRE_S,
@@ -1633,6 +1655,8 @@ def load_world_variables() -> dict:
 	global AUBERGE_NUIT_COUT_CUIVRE, AUBERGE_NUIT_PASSES_ATELIER, TRAVERSEE_PAS_MS, CLIC_PORTEE_MAX
 	global TRAVERSEE_NAVIGATION_TAG, TRAVERSEE_NAVIGATION_FACTEUR
 	global PORTAIL_FENETRE_MINUTES, PORTAIL_SEUILS_OUVERTS
+	global CALENDRIER_ORIGINE, CALENDRIER_HEURES_PAR_JOUR, EVENT_HORIZON_JOURS
+	global EVENT_ROUTES_FACTEUR, EVENT_ROUTES_PAS, EVENT_AUBERGE_FACTEUR
 	global MAREE_PERIODE_S, MAREE_FENETRE_S, MAREE_REFERENCE_EPOCH
 	global AUBERGE_MESSAGE_DUREE_SECONDES, AUBERGE_TABLE_MESSAGES_MAX
 	global AUBERGE_TABLES_MAX, AUBERGE_ANNONCE_LONGUEUR_MAX
@@ -2048,6 +2072,13 @@ def load_world_variables() -> dict:
 	CLIC_PORTEE_MAX = max(0, int(v.get("CLIC_PORTEE_MAX", CLIC_PORTEE_MAX)))   # 0 = toute la carte
 	PORTAIL_FENETRE_MINUTES = max(1, int(v.get("PORTAIL_FENETRE_MINUTES", PORTAIL_FENETRE_MINUTES)))
 	PORTAIL_SEUILS_OUVERTS = max(1, int(v.get("PORTAIL_SEUILS_OUVERTS", PORTAIL_SEUILS_OUVERTS)))
+	CALENDRIER_ORIGINE = int(v.get("CALENDRIER_ORIGINE", CALENDRIER_ORIGINE))
+	# Plancher : un jour de Telluris d'au moins 6 minutes réelles (zéro diviserait par zéro).
+	CALENDRIER_HEURES_PAR_JOUR = max(0.1, float(v.get("CALENDRIER_HEURES_PAR_JOUR", CALENDRIER_HEURES_PAR_JOUR)))
+	EVENT_HORIZON_JOURS = max(0, int(v.get("EVENT_HORIZON_JOURS", EVENT_HORIZON_JOURS)))
+	EVENT_ROUTES_FACTEUR = min(1.0, max(0.0, float(v.get("EVENT_ROUTES_FACTEUR", EVENT_ROUTES_FACTEUR))))
+	EVENT_ROUTES_PAS = max(0, int(v.get("EVENT_ROUTES_PAS", EVENT_ROUTES_PAS)))
+	EVENT_AUBERGE_FACTEUR = max(1.0, float(v.get("EVENT_AUBERGE_FACTEUR", EVENT_AUBERGE_FACTEUR)))
 	# Planchers : une période nulle diviserait par zéro ; la fenêtre reste dans la période.
 	MAREE_PERIODE_S = max(3600, int(v.get("MAREE_PERIODE_S", MAREE_PERIODE_S)))
 	MAREE_FENETRE_S = min(MAREE_PERIODE_S, max(60, int(v.get("MAREE_FENETRE_S", MAREE_FENETRE_S))))

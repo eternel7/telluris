@@ -715,9 +715,11 @@ def retirer_fournitures(get_doc_fn, character: dict, sous_categories=None) -> tu
 
 # ── La nuit ─────────────────────────────────────────────────────────────────────
 
-def cout_nuit(lieu_doc: dict | None = None) -> int:
-	"""Prix de la chambre. `AUBERGE_NUIT_COUT_CUIVRE` — 0 = gratuit, sans toucher au code."""
-	return max(0, int(character_stats.AUBERGE_NUIT_COUT_CUIVRE))
+def cout_nuit(lieu_doc: dict | None = None, facteur: float = 1.0) -> int:
+	"""Prix de la chambre. `AUBERGE_NUIT_COUT_CUIVRE` — 0 = gratuit, sans toucher au code.
+	`facteur` : auberges pleines pendant une grande fête de la cité
+	(`calendrier.facteur_auberge`, calculé par l'appelant qui lit les événements)."""
+	return max(0, int(round(int(character_stats.AUBERGE_NUIT_COUT_CUIVRE) * max(1.0, float(facteur)))))
 
 
 def messages_nuit(lieu_doc: dict | None, nombre: int = 6, rand_fn=None,

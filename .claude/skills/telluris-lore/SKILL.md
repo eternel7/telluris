@@ -190,6 +190,13 @@ Arbitrage de l'Auteur (26/11, trois questionnaires) — `docs/lore/monde/2026112
 - **Quatre degrés** : légendaires **B** · interdites **A** (Templiers) · vestiges des Révélateurs **S** · artefacts méta **S+**. Altération mentale = **récit seulement**. Le Necronomicon **suggère** que les dieux n'ont pas créé Telluris, sans trancher.
 - Propositions : classement par nature, renvois croisés, Miroir qui observe à l'insu, priorités ; rang et lieu de chaque relique à trancher.
 
+### Fêtes des cités
+Arbitrage de l'Auteur (15/12, quatre questionnaires) — récit `docs/lore/monde/20261215_calendrier_des_fetes.md`, mise en place `docs/lore/systemes/20261215_fetes_en_jeu.md` ; reportées dans le rédigé (`05`, `06` : paragraphe « Ses fêtes » de chaque cité, fêtes des cités au bout des portes) ; premier lot en jeu (France).
+
+- Fêtes **non guerrières**, sur un modèle réel d'avant 1800 ; **fêtes chrétiennes écartées** (Saint-Jean, fête des fous, Saint-Sang, Rédempteur, Pentecôte).
+- Retenues : Lutècia (Lendit, Curiosités des Arches, Fête du portail) · Rome (Lupercales, Saturnales, Corso, Jeux du Colisée) · Venise (carnaval, Épousailles de la mer, Régate de l'Arsenal) · Camelot (Grand Tournoi, Cour de la merveille) · Constantinople (fondation à l'Hippodrome, Brumalia) · Alexandrie (Grande Procession, Crue) · Abou Simbel (Belle fête de la Vallée, jour du soleil) · Mu (Matariki, Makahiki) · Atlantis (conseil des dix rois) · inter-cités : Assemblée de Chartres, pèlerinage d'Aix (7 ans), Jeux floraux de Cordoue, Althing. Cités au bout des portes (Auteur, 15/12, cinq questionnaires de plus) : Lyon (quatre foires, fête des lumières), Londres, Tokyo, Pékin, Teotihuacan (Feu nouveau 52 ans), Pichao, Sydney et Melbourne, Muziris, Uppsala (blót 9 ans), Novgorod et Kiev, Bucarest, Athènes, Antioche, Jérusalem, Caffa et Trébizonde, Fès, Tolède, Rhin. Déjà canon : 8 mai d'Orléans, Akitu, egersis.
+- **[Technique]** une année de Telluris = **un mois réel**, mois aux noms réels, fêtes rares au rythme des années de Telluris. **Toutes les dates tranchées** (dates réelles, tableau du récit). Autres cités (Auxerre, Rhemi, Chartres, Gênes, Bruges, Petra, Aksoum, Carthage, Akureyri) acceptées d'office le 15/12. En jeu depuis le 15/12 : moteur (`utils/calendrier.py`, `utils/fetes.py`, `/admin/evenements`) et premier lot, la France (`dev/gen_events.py`) — détail dans la séance `systemes/`.
+
 ### Contradictions ouvertes
 À signaler si un texte en dépend, jamais à trancher seul :
 

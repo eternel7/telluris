@@ -409,7 +409,8 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 					  flags: dict | None = None, placeholders: dict | None = None,
 					  quetes_reussies: set | None = None,
 					  quetes_actives: set | None = None,
-					  donjons_commission: set | None = None) -> dict:
+					  donjons_commission: set | None = None,
+					  events_etat: dict | None = None) -> dict:
 	"""Contexte d'évaluation des conditions : relations du personnage avec les lieux
 	cités par l'arbre/les services (`relation_value_fn(lieu_id) -> int`, injectée par le
 	router) + raison d'intro éventuelle. Ajoute aussi `prenom` pour les placeholders.
@@ -458,6 +459,9 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 		# Lu par la condition `caract_min` : caractéristiques BRUTES (convention 3 — un buff
 		# n'ouvre jamais une réplique).
 		"caracts_brutes": dict((character or {}).get("caracteristiques_current") or {}),
+		# Lu par la condition `event` : {event_id: {jours, enigme}} (`calendrier.etats_events`),
+		# INJECTÉ par le router, qui seul lit les docs et l'heure (même seam que les quêtes).
+		"events": dict(events_etat or {}),
 		# Lus par les JETS de caractéristique d'un choix (`jet`) : résultats déjà tirés, clés
 		# `cle_jet` — la chance et le « déjà tenté » du libellé en dépendent.
 		"pnj_id": (pnj_doc or {}).get("_id"),
@@ -471,7 +475,7 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 # linter serait signalée comme flag inconnu, et l'inverse ferait passer une faute en silence.
 CONDITIONS_STRUCTUREES = frozenset({
 	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
-	"offre", "commission_donjon", "enigme_resolue", "caract_min"})
+	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event"})
 
 
 def _seuils_caract(filtre) -> dict | None:
@@ -609,6 +613,13 @@ def condition_ok(condition: dict | None, contexte: dict) -> bool:
 			return False
 	if "caract_min" in condition and not caract_min_ok(condition["caract_min"], contexte.get("caracts_brutes")):
 		return False
+	if "event" in condition:
+		# Un événement des cités : prédicat PARTAGÉ avec les barrières (`calendrier.event_ok`).
+		from utils import calendrier
+		filtre = condition["event"]
+		eid = filtre.get("id") if isinstance(filtre, dict) else None
+		if not calendrier.event_ok(filtre, (contexte.get("events") or {}).get(eid)):
+			return False
 	flags = contexte.get("flags") or {}
 	for cle, attendu in condition.items():
 		if cle in CONDITIONS_STRUCTUREES:

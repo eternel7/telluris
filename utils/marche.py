@@ -563,6 +563,25 @@ def portees_lieu(lieu_doc: dict, get_doc_fn=None) -> tuple:
 		get_doc_fn = get_doc_fn or get_doc
 		ordre, vus = [], set()
 		courant = lieu_doc
+		# ÉTAL ÉTRANGER d'une foire (`portee_origine`, utils/calendrier.py) : le marchand vient
+		# d'ailleurs, ses recettes sont celles de SA région — le lieu lui-même, puis la chaîne
+		# de chaque origine (un id ou une liste), au lieu de celle de la cité qui l'accueille.
+		origines = lieu_doc.get("portee_origine")
+		if origines:
+			ordre.append(lieu_id)
+			vus.add(lieu_id)
+			for oid in ([origines] if isinstance(origines, str) else list(origines)):
+				courant = get_doc_fn(oid) if isinstance(oid, str) and oid not in vus else None
+				while courant:
+					cid = courant.get("_id")
+					if not cid or cid in vus:
+						break
+					vus.add(cid)
+					ordre.append(cid)
+					parent_id = courant.get("lieu_parent")
+					courant = get_doc_fn(parent_id) if parent_id and parent_id not in vus else None
+			_portees_memo[lieu_id] = tuple(ordre)
+			return _portees_memo[lieu_id]
 		while courant:
 			cid = courant.get("_id")
 			if not cid or cid in vus:
@@ -977,7 +996,8 @@ def prix_courant(relation_doc: dict, item_id: str, pmin: int, pmax: int, sens: s
 	neg = prix_negocie(relation_doc, item_id, sens, pmin, pmax)
 	if neg is not None:
 		return max(1, neg)
-	valeur = max(relation_value(relation_doc), int((relation_doc or {}).get("faveur") or 0))
+	valeur = max(min(100, relation_value(relation_doc) + int((relation_doc or {}).get("bonus_souvenir") or 0)),
+				 int((relation_doc or {}).get("faveur") or 0))
 	return prix_base_cuivre(pmin, pmax, valeur, sens)
 
 
@@ -1089,6 +1109,7 @@ def _avec_faveur(relation_doc: dict, character: dict, lieu_doc: dict, get_doc_fn
 	fondateur et ses associés achètent et vendent comme avec la relation `faveur` au moins.
 	RECALCULÉ à chaque lecture (posé ou retiré) : une valeur restée en base après une exclusion
 	ne vaut rien. Seul `prix_courant` le lit — la relation elle-même (`value`) ne bouge pas."""
+	_avec_souvenir(relation_doc, character, lieu_doc, get_doc_fn)
 	if not (lieu_doc or {}).get("colonie"):
 		return relation_doc
 	from utils import colonisation
@@ -1098,6 +1119,25 @@ def _avec_faveur(relation_doc: dict, character: dict, lieu_doc: dict, get_doc_fn
 	else:
 		relation_doc.pop("faveur", None)
 	return relation_doc
+
+
+def _avec_souvenir(relation_doc: dict, character: dict, lieu_doc: dict, get_doc_fn=None) -> None:
+	"""SOUVENIR d'une fête porté (utils/calendrier.py) : un cran de relation de plus chez les
+	marchands de SA cité, non cumulatif. RECALCULÉ à chaque lecture (posé ou retiré), comme la
+	faveur ; seul `prix_courant` le lit — la relation (`value`) ne bouge pas (convention 3 :
+	aucun plafond, aucun tarif d'XP)."""
+	from utils import calendrier
+	refs = list((character or {}).get("inventaire") or []) + [
+		v for v in ((character or {}).get("slots") or {}).values() if v]
+	bonus = 0
+	for cite in portees_lieu(lieu_doc, get_doc_fn):
+		bonus = calendrier.bonus_relation_souvenir(refs, cite, get_doc_fn or get_doc)
+		if bonus:
+			break
+	if bonus:
+		relation_doc["bonus_souvenir"] = bonus
+	else:
+		relation_doc.pop("bonus_souvenir", None)
 
 
 def relation_value(relation_doc: dict) -> int:
