@@ -432,3 +432,26 @@ Toutes les propositions restantes du récit sont acceptées telles quelles, avec
 | Effets sur le monde | **Routes plus sûres** · **auberges pleines** |
 | Premier lot | **France entière** (Lutècia, Auxerre, Rhemi, Chartres, Orléans) |
 | Outils d'essai | **Banc 🧪 : forcer** · **page /admin/evenements** |
+
+------------------------------------------------------------------------
+
+# Cinquième arbitrage — points restants de la mise en place (Auteur, 15/12/2026, trois questionnaires)
+
+## ✍️ Auteur
+
+> Tranche les points restants par questionnaire. Le Colisée est accessible hors fête. Un même lieu peut avoir une image spécifique à l'événement.
+
+| Question | Réponse de l'Auteur |
+|---|---|
+| Durée | 30 jours réels, un jour de Telluris = 2 h |
+| Routes plus sûres | −30 % de combats de zone jusqu'à deux connexions de la cité |
+| Auberges pleines | +50 % pendant les grandes fêtes (foire, pèlerinage, tournoi, carnaval) |
+| Horizon des annonces | 10 jours de Telluris |
+| Colisée hors fête | Épreuves des Jeux sous condition `event`, image des Jeux ; combats ordinaires le reste de l'année |
+| Image propre à l'événement | Sur le doc `event:*` |
+| Énigmes | Une par édition, tirée de façon déterministe dans une liste |
+| Relation | Comme une quête du même rang |
+| Textes | Claude, sans relecture |
+| Atlantis | `recurrence: {cycle: [5, 6]}` |
+| Souvenir | « 1 et 2 » : relation +1 porté (non cumulatif) **et** réplique de reconnaissance (condition `item`) ; un par fête, une seule fois |
+| Autres détails techniques | Tous acceptés |
