@@ -411,3 +411,24 @@ Toutes les propositions restantes du récit sont acceptées telles quelles, avec
 | Aksoum | Fête du haras royal, jour du retour de la reine de Saba (modèle : Enkutatash) | 11 – 13 septembre |
 | Carthage | Fête de la peau de bœuf | 1er – 3 avril |
 | Akureyri | Þorrablót | 20 – 22 janvier |
+
+------------------------------------------------------------------------
+
+# Quatrième arbitrage — la mise en place en jeu (Auteur, 15/12/2026, quatre questionnaires)
+
+## ✍️ Auteur
+
+> Fait des propositions pour la mise en place de ces événements dans le jeu.
+
+| Question | Réponse de l'Auteur |
+|---|---|
+| Donnée | « Doc event:* pour une vision plus générique. Ou periodic_event:*. » → puis **`event:*`** retenu |
+| Manifestation | **Sous-lieux ouverts par la fête** + habillage de la cité |
+| Nouvelle condition | « Event au lieu de fete » → condition **`event`**, acceptée **partout** (barrières, présence, dialogues) |
+| Épreuves | **Services existants + énigmes** |
+| Récompenses | Relation de lieu · souvenirs · entrée au carnet · bourse et objets |
+| Annonces | Bulle à l'arrivée · tableau des auberges · date dans /play (pas d'onglet calendrier) |
+| Marché de foire | Première réponse : « Les PNJ parlent des fêtes à venir dans leur ville » (retenu à part) ; questionnaire redonné à la demande de l'Auteur : **étals étrangers** |
+| Effets sur le monde | **Routes plus sûres** · **auberges pleines** |
+| Premier lot | **France entière** (Lutècia, Auxerre, Rhemi, Chartres, Orléans) |
+| Outils d'essai | **Banc 🧪 : forcer** · **page /admin/evenements** |
