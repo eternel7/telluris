@@ -23,6 +23,9 @@
 # dernier dump (seuls `services` / les choix / `rencontres` bougent), le reste neuf. Les
 # positions des portes sur les cartes de cité sont APPROCHÉES (case praticable la plus proche
 # d'une cible), à recaler dans /admin/editor. Régénération idempotente.
+# ⚠️ Lot importé : un doc DÉJÀ EN BASE n'est jamais réécrit (`a_importer`), la base fait foi — grille et
+# murs du labyrinthe retouchés dans l'éditeur, portes recalées, dialogues et services enrichis par d'autres
+# générateurs, musique du donjon (dump du 16/12 : 13 docs auraient reculé). Seuls les docs absents partent.
 #
 # Usage : python dev/gen_missions_rang_b_a_lutecia.py [jsons/telluris-dump-….json]
 
@@ -164,6 +167,8 @@ def apres(q):
 # Les alcôves que la peinture mure (litières de droite, bout de couloir en haut) sont à 0 :
 # une seule région praticable, sinon le placement pourrait y ouvrir le combat.
 # '#' / 'o' (puits) → 0 · '.' → 1 · 'p' → 3
+# Grille d'ORIGINE seulement : celle en base, retouchée dans l'éditeur (murs nav compris), est la bonne —
+# jamais réécrite (`a_importer`).
 GRILLE_LABY = [
 	"####..##.#####################",  # 0
 	"###..##..#########..##########",  # 1
@@ -1195,13 +1200,22 @@ def generer(par_id):
 	return [maelys(par_id[MAELYS]), france(par_id[FRANCE])] + lieux_neufs(par_id)
 
 
+def a_importer(docs, par_id):
+	"""PURE. (docs à écrire, ids gardés) : un doc déjà en base n'est jamais réécrit — l'import est un PUT
+	complet, il effacerait ce que l'éditeur ou un autre générateur y a posé depuis."""
+	gardes = [d["_id"] for d in docs if d["_id"] in par_id]
+	return [d for d in docs if d["_id"] not in par_id], gardes
+
+
 def main(argv):
 	dump = charger(dernier_dump(argv))
 	par_id = {d["_id"]: d for d in dump["docs"]}
-	docs = generer(par_id)
-	collisions = [d["_id"] for d in docs[2:] if d["_id"] in par_id]
-	if collisions:
-		print("⚠️ ids déjà présents au dump (écrasés par l'import) :", ", ".join(collisions))
+	docs, gardes = a_importer(generer(par_id), par_id)
+	if gardes:
+		print(f"{len(gardes)} doc(s) déjà en base, gardés tels quels :", ", ".join(gardes))
+	if not docs:
+		print("Rien à importer : tout le lot est en base.")
+		return
 	ecrire(SORTIE, docs)
 	print(f"{len(docs)} docs → {os.path.relpath(SORTIE, RACINE)}")
 
