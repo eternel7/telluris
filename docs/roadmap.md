@@ -196,6 +196,23 @@ Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
   types pointent `chambre.jpg`…`domaine.jpg`, plus 30 images régionales (§ 7 de `prompts_images.md`).
 - Lot Gemini des deux images ci-dessus : `dev/gen_images_provisoires.py` (`appliquer` → fichier à importer).
 
+Relevé du 16/12 (dump `20261216-192940`, 899 lieux) : aucun lieu sans image, aucun fichier introuvable.
+
+- [ ] **Portes de rempart** : 99 des 114 tirent leur image du fonds générique `porte_de_ville_*` (seules Chartres
+  et Lutècia ont des portes à leur nom) ; neuf fichiers servent à deux portes de cités différentes (Aix ↔ Douvres ×2,
+  Aix ↔ Alexandrie, Bucarest ↔ Calais ×3, Bucarest ↔ Camelot, Alexandrie ↔ Camelot) ou à trois (Aix, Bucarest,
+  Camelot) ; `porte_de_ville_douves_exterieur01` (Auxerre) sert aussi à deux portes de Lutècia, et
+  `porte_de_ville_route_interieur01` à deux de Lutècia.
+- [ ] **Emprunts d'un autre lieu** : `la_penne_du_parvis` (empenneur) et `le_cierge_du_parvis` (cirier) ←
+  `atelier_d_artisan_europe_lutecia04/02` ; `temple_portail_de_saint_austrelin` ← `temple_europe01` ; étals du
+  Lendit (§ 1).
+- [ ] **Quais de Calais et de Douvres** : une image pour trois quais par port.
+- [ ] **Caravansérail des seuils** (Petra) : comptoir et intérieur sur la même image.
+- [ ] **Portraits partagés** : gardes templiers des temples-portails (Notre-Dame, Orléans ×4, Petra ×4 sur quatre
+  portraits), marchands du Lendit (portraits de deux boutiques), prêtre ogre des deux temples de Malakor.
+- Voulu, à laisser : salles de combat de l'Enfer sur l'image de leur lieu (modèle `lieu → lieu`) ; cartes de combat
+  génériques des rencontres (`map00NN`, `catacombes000N`) ; portraits d'un même PNJ dans plusieurs lieux (Aélis…).
+
 ## 11. Outils et moteur
 
 - [ ] Grille d'une cité **lue par matières** (`gen_grille_image.py --matieres --sans-nav`) : ligne de commande

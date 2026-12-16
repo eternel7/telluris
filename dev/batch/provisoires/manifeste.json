@@ -2,11 +2,26 @@
 	"modele": "gemini-3.1-flash-lite-image",
 	"batch": null,
 	"lots": [
-		"batches/r6jkhat5pq44o8ypp4c6n4nmfpis0ctw1klp"
+		"batches/r6jkhat5pq44o8ypp4c6n4nmfpis0ctw1klp",
+		"batches/hvfbclcd3i72grvxpooxpr629f2np5zbjp1m"
 	],
 	"images": {
 		"porte_scellee": "devant_la_porte_scellee01.webp",
-		"nidaros": "sanctuaire_portail_de_nidaros01.webp"
+		"nidaros": "sanctuaire_portail_de_nidaros01.webp",
+		"lendit_plaine": "lendit_plaine01.webp",
+		"lendit_drapier": "lendit_etal_drapier_de_bruges01.webp",
+		"lendit_epicier": "lendit_etal_epicier_d_alexandrie01.webp",
+		"lendit_drapier_portrait": "marchand_nain_m_lendit_drapier01.webp",
+		"lendit_epicier_portrait": "marchand_felin_m_lendit_epicier01.webp",
+		"caravanserail_comptoir": "guilde_petra_comptoir01.webp",
+		"templier_archambaud": "templier_ogre_m_orleans_saint_jean_le_blanc01.webp",
+		"templier_florent": "templier_nain_m_orleans_saint_loup01.webp",
+		"templier_jamet": "templier_ogre_m_orleans_sainte_croix01.webp",
+		"templier_raoul": "templier_humain_m_orleans_tourelles01.webp",
+		"templier_wailu": "templier_ogre_m_petra_corinthien01.webp",
+		"templier_aslah": "templier_ogre_m_petra_palais01.webp",
+		"templier_abd_obodas": "templier_oni_m_petra_soie01.webp",
+		"templier_natiru": "templier_nain_m_petra_urne01.webp"
 	},
 	"echecs": []
 }
