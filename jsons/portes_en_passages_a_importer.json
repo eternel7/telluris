@@ -1,0 +1,968 @@
+[
+  {
+    "_id": "link:abou_simbel_25_57_to_abou_simbel_25_47",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:abou_simbel",
+        "pos": [
+          25,
+          47
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:abou_simbel",
+        "pos": [
+          25,
+          57
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:aix_la_chapelle_73_23_to_aix_la_chapelle_71_22",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          71,
+          22
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          73,
+          23
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:aix_la_chapelle_27_23_to_aix_la_chapelle_29_23",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          29,
+          23
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          27,
+          23
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:aix_la_chapelle_69_13_to_aix_la_chapelle_67_14",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          67,
+          14
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          69,
+          13
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:aix_la_chapelle_51_5_to_aix_la_chapelle_51_8",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          51,
+          8
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          51,
+          5
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:aix_la_chapelle_34_11_to_aix_la_chapelle_37_12",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          37,
+          12
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          34,
+          11
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:aix_la_chapelle_67_32_to_aix_la_chapelle_64_30",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          64,
+          30
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          67,
+          32
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:aix_la_chapelle_34_32_to_aix_la_chapelle_36_30",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          36,
+          30
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          34,
+          32
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:aix_la_chapelle_55_37_to_aix_la_chapelle_54_34",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          54,
+          34
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:aix_la_chapelle",
+        "pos": [
+          55,
+          37
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:alexandrie_18_19_to_alexandrie_20_20",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:alexandrie",
+        "pos": [
+          20,
+          20
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:alexandrie",
+        "pos": [
+          18,
+          19
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:alexandrie_15_24_to_alexandrie_17_25",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:alexandrie",
+        "pos": [
+          17,
+          25
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:alexandrie",
+        "pos": [
+          15,
+          24
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:alexandrie_20_38_to_alexandrie_23_37",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:alexandrie",
+        "pos": [
+          23,
+          37
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:alexandrie",
+        "pos": [
+          20,
+          38
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:alexandrie_49_35_to_alexandrie_48_33",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:alexandrie",
+        "pos": [
+          48,
+          33
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:alexandrie",
+        "pos": [
+          49,
+          35
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:bucarest_46_23_to_bucarest_49_20",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:bucarest",
+        "pos": [
+          49,
+          20
+        ],
+        "label": "Entrer dans le Palais"
+      },
+      {
+        "lieu": "lieu:bucarest",
+        "pos": [
+          46,
+          23
+        ],
+        "label": "Sortir du Palais"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:bucarest_68_34_to_bucarest_65_32",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:bucarest",
+        "pos": [
+          65,
+          32
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:bucarest",
+        "pos": [
+          68,
+          34
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:bucarest_21_34_to_bucarest_26_31",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:bucarest",
+        "pos": [
+          26,
+          31
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:bucarest",
+        "pos": [
+          21,
+          34
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:camelot_57_34_to_camelot_52_31",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:camelot",
+        "pos": [
+          52,
+          31
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:camelot",
+        "pos": [
+          57,
+          34
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:camelot_21_31_to_camelot_25_28",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:camelot",
+        "pos": [
+          25,
+          28
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:camelot",
+        "pos": [
+          21,
+          31
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:douvres_20_39_to_douvres_25_34",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:douvres",
+        "pos": [
+          25,
+          34
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:douvres",
+        "pos": [
+          20,
+          39
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:petra_60_22_to_petra_57_25",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:petra",
+        "pos": [
+          57,
+          25
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:petra",
+        "pos": [
+          60,
+          22
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:petra_40_44_to_petra_40_40",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:petra",
+        "pos": [
+          40,
+          40
+        ],
+        "label": "entrer dans la fortification"
+      },
+      {
+        "lieu": "lieu:petra",
+        "pos": [
+          40,
+          44
+        ],
+        "label": "au-delà des remparts"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "lieu:abou_simbel_porte_la_porte_d_abou_simbel_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:abou_simbel_porte_la_porte_d_abou_simbel_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_est_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_est_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_francois_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_francois_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_nord_est_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_nord_est_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_nord_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_nord_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_ouest_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_ouest_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_sud_est_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_sud_est_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_sud_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_sud_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_sud_ouest_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:aix_la_chapelle_porte_sud_ouest_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:alexandrie_porte_ouest_des_gardes_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:alexandrie_porte_ouest_des_gardes_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:alexandrie_porte_ouest_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:alexandrie_porte_ouest_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:alexandrie_porte_sud_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:alexandrie_porte_sud_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:alexandrie_porte_sud_ouest_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:alexandrie_porte_sud_ouest_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:bucarest_porte_du_palais_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:bucarest_porte_du_palais_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:bucarest_porte_sud_est_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:bucarest_porte_sud_est_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:bucarest_porte_sud_ouest_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:bucarest_porte_sud_ouest_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:camelot_porte_de_winchester_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:camelot_porte_de_winchester_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:camelot_porte_ouest_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:camelot_porte_ouest_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:douvres_porte_sud_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:douvres_porte_sud_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:petra_porte_du_siq_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:petra_porte_du_siq_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:petra_porte_du_sud_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "lieu:petra_porte_du_sud_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:abou_simbel_porte_la_porte_d_abou_simbel_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:abou_simbel_porte_la_porte_d_abou_simbel_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:abou_simbel_porte_la_porte_d_abou_simbel_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_est_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_est_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_est_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_francois_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_francois_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_francois_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_nord_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_nord_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_nord_est_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_nord_est_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_nord_est_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_nord_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_ouest_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_ouest_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_ouest_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_sud_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_sud_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_sud_est_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_sud_est_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_sud_est_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_sud_ouest_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_sud_ouest_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_sud_ouest_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:aix_la_chapelle_porte_sud_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:alexandrie_porte_ouest_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:alexandrie_porte_ouest_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:alexandrie_porte_ouest_des_gardes_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:alexandrie_porte_ouest_des_gardes_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:alexandrie_porte_ouest_des_gardes_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:alexandrie_porte_ouest_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:alexandrie_porte_sud_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:alexandrie_porte_sud_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:alexandrie_porte_sud_ouest_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:alexandrie_porte_sud_ouest_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:alexandrie_porte_sud_ouest_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:alexandrie_porte_sud_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:bucarest_porte_du_palais_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:bucarest_porte_du_palais_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:bucarest_porte_du_palais_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:bucarest_porte_sud_est_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:bucarest_porte_sud_est_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:bucarest_porte_sud_est_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:bucarest_porte_sud_ouest_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:bucarest_porte_sud_ouest_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:bucarest_porte_sud_ouest_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:camelot_porte_de_winchester_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:camelot_porte_de_winchester_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:camelot_porte_de_winchester_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:camelot_porte_ouest_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:camelot_porte_ouest_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:camelot_porte_ouest_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:douvres_porte_sud_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:douvres_porte_sud_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:douvres_porte_sud_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:petra_porte_du_siq_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:petra_porte_du_siq_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:petra_porte_du_siq_passage",
+    "_deleted": true
+  },
+  {
+    "_id": "link:petra_porte_du_sud_carte_exterieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:petra_porte_du_sud_carte_interieur",
+    "_deleted": true
+  },
+  {
+    "_id": "link:petra_porte_du_sud_passage",
+    "_deleted": true
+  }
+]
