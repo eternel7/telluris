@@ -103,9 +103,12 @@ def test_les_pnj_de_fete_ne_sont_la_que_pendant_leur_fete(monkeypatch):
 		assert pid in pnj.tirer_pnjs_presents(lieu, lambda: 0.0, None, cond), pid
 		monkeypatch.setattr(acces, "now_epoch", lambda: int(debut + 200 * 2 * 3600))
 		assert pid not in pnj.tirer_pnjs_presents(lieu, lambda: 0.0, None, cond), pid
-		# L'entrée est ajoutée en FIN de liste : le tenancier en tête reste le même.
+		# L'entrée est ajoutée en FIN de liste, une seule fois : le tenancier en tête reste le même.
+		# ⚠️ Comparé à la base PRIVÉE de cette entrée : le dump le plus récent peut déjà contenir le lot.
 		assert lieu["pnj"][-1]["character"] == pid
-		assert [e for e in lieu["pnj"][:-1]] == (BASE[lid].get("pnj") or [])
+		assert [e["character"] for e in lieu["pnj"]].count(pid) == 1, pid
+		autres = [e for e in (BASE[lid].get("pnj") or []) if e.get("character") != pid]
+		assert lieu["pnj"][:-1] == autres
 
 
 def test_la_plaine_et_les_etals_sont_fermes_hors_foire(monkeypatch):
@@ -128,8 +131,9 @@ def test_ceux_qui_parlent_des_fetes_le_font_avant_et_pendant():
 		assert "fetes" in {c["id"] for c in pnj._choix_visibles(doc, depart, ctx)}, pid
 		ctx["flags"]["evenements_a_venir"] = False
 		assert "fetes" not in {c["id"] for c in pnj._choix_visibles(doc, depart, ctx)}, pid
-		# Tout ce que le PNJ savait faire avant est intact.
-		avant = BASE[pid]["dialogue"]["noeuds"][depart]["choix"]
+		# Tout ce que le PNJ savait faire avant est intact (base privée du choix `fetes` : le dump le
+		# plus récent peut déjà contenir le lot).
+		avant = [c for c in BASE[pid]["dialogue"]["noeuds"][depart]["choix"] if c["id"] != "fetes"]
 		apres = [c for c in doc["dialogue"]["noeuds"][depart]["choix"] if c["id"] != "fetes"]
 		assert apres == avant, pid
 

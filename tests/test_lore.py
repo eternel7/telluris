@@ -159,3 +159,19 @@ def test_resumes_relus_du_readme():
 	avec_resume = [e for e in lore.lister() if e["resume"]]
 	assert avec_resume  # le README en porte ; chaque résumé appartient à un fichier listé
 	assert all(e["section"] != lore.REFERENCE for e in avec_resume)
+
+
+# ── Cases à cocher (page /admin/roadmap) ───────────────────────────────────────
+
+def test_cases_a_cocher_de_la_roadmap():
+	html = lore.cases_a_cocher(_html("- [ ] **à faire**\n- [x] fait\n- [X] fait aussi\n- sans case\n- [y] autre"))
+	assert html.count('class="tache"') == 1 and html.count('class="tache fait"') == 2
+	assert "☐</span> <strong>à faire</strong>" in html
+	assert html.count("☑") == 2
+	assert "<li>\nsans case" in html or "<li>sans case" in html
+	assert "[y] autre" in html  # seuls `[ ]`, `[x]` et `[X]` sont des cases
+
+
+def test_cases_a_cocher_garde_l_echappement():
+	html = lore.cases_a_cocher(_html("- [ ] <script>alert(1)</script>"))
+	assert "<script>" not in html and "&lt;script&gt;" in html

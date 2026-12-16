@@ -2451,6 +2451,10 @@ def _portes_praticables(par_id):
 	return [f"porte de {lid} {pos} injoignable depuis le seuil" for lid, pos in portes.items() if tuple(pos) not in vus]
 
 
+# Docs du dump que `generer` RELIT et retouche (le reste du lot est écrit ici). Les tests en ont besoin :
+# « le lot privé de ses relus » reste vrai avant comme après l'import (CLAUDE.md § 14 bis), `not in BASE` non.
+RELUS = (AUBERGISTE, MARCHANDE, TEMPLIER, AELIS_MU, AUBERGE, MARCHE, "link:fare_des_marees_to_mu")
+
 REQUIS = (MU, SEUIL, AUBERGE, MARCHE, AELIS_MU, TEMPLIER, AUBERGISTE, MARCHANDE, "link:fare_des_marees_to_mu",
 		  )
 
@@ -2466,6 +2470,7 @@ def generer(par_id, rangs_fn=None):
 		sys.exit("ERREUR :\n  " + "\n  ".join(fautes))
 	relus = [moana(par_id[AUBERGISTE]), kahu(par_id[MARCHANDE]), hemi(par_id[TEMPLIER]), aelis_mu(par_id[AELIS_MU]),
 			 lieu_auberge(par_id[AUBERGE]), lieu_marche(par_id[MARCHE]), lien_auberge(par_id["link:fare_des_marees_to_mu"])]
+	assert tuple(d["_id"] for d in relus) == RELUS
 	neufs = (lieux_ville() + objets() + quete_eaux(par_id) + quete_service(par_id) + quete_confiance()
 			 + quete_descente() + quete_echidna(par_id) + affaire_chant() + affaire_marchand() + affaire_enfants()
 			 + affaire_poissons() + affaire_cartographes() + affaire_gardien() + affaire_nom())

@@ -1,11 +1,69 @@
-# Roadmap — manques de contenu
+# Roadmap
 
-Ce qui manque en jeu, relevé dans le code, les fichiers d'images et le dump. Une ligne = un constat
-vérifiable ; la cocher quand le dump le dément.
+Une ligne = un constat vérifiable ; la cocher quand le dump ou le code le dément.
 
-- **Dernier relevé :** 15/12/2026, dump `telluris-dump-20261215-201633.json`.
-- **Méthode :** lieux, PNJ, espèces et `event:*` du dump, fichiers de `templates/resources/`, récits de
-  `docs/lore/`. Les manques techniques (tests, outils) n'y sont pas.
+- **Dernier relevé :** 16/12/2026, dump `telluris-dump-20261216-071325.json`.
+- **Méthode :** lieux, PNJ, espèces et `event:*` du dump, fichiers de `templates/resources/`, `jsons/`,
+  récits de `docs/lore/`, documents de conception et de plan (`docs/*.md`), limites notées dans les
+  compétences `.claude/skills/`.
+- **Cinq parties :** 0. plan initial · A. manques de contenu · B. fait mais pas fini · C. évoqué, jamais
+  réalisé · D. long terme.
+- **Page :** `/admin/roadmap` (carte 🧭 Roadmap de `/admin`, après le lore).
+
+# 0. Plan initial — état des cinq phases
+
+Le plan large d'origine de Telluris, case par case. ✅ en jeu · 🟡 en partie, autrement que prévu ·
+◻️ absent.
+
+## Phases 1 à 3 — fondations, boucle de jeu, profondeur : ✅ toutes
+
+- **1.1 Progression** : stats dérivées, XP, dépense de points, rangs, changement de vocation.
+- **1.2 Inventaire et équipement** : modèle d'item, inventaire, effets sur les stats, interface.
+- **1.3 Économie de base** : cuivre / argent / or, marchands des lieux, achat-vente, prix.
+- **2.1 Quêtes** : modèle, tableau de la guilde par rang, accepter / suivre / rendre, objectifs simples.
+- **2.2 Rencontres** : tables par zone, tirage au déplacement, combat / événement / ressource / rien.
+- **2.3 Combat** : initiative, actions par vocation et équipement, jets, récompenses, grille.
+- **3.1 Donjons** : salles, connexions, entrée, portes, pièges, coffres, boss.
+- **3.2 PNJ et dialogues** : modèle, choix, marchands, maîtres de guilde, donneurs, aubergistes.
+- **3.3 Magie et ressources** : consommables, sorts à PM et composants, récolte, fabrication par recettes.
+
+## Phase 4 — social et méta-jeu
+
+| Case | État | Où on en est |
+|---|---|---|
+| 4.1 Créer / rejoindre une guilde (Duo → Légion) | 🟡 | La guilde du joueur existe **dans une implantation** (colonisation § 9 : cinq échelons du Village à la Ville, rejoindre, quitter, coffre). Il n'y a ni guilde hors implantation, ni tailles Duo → Légion. |
+| 4.1 Tableau de bord de guilde | 🟡 | L'onglet de l'implantation : membres, recrues, expéditions, matériel commun. |
+| 4.1 Quêtes de guilde SSS+ | ◻️ | Les rangs s'arrêtent à S+ ; aucune quête de guilde du joueur. |
+| 4.1 Réputation collective | ◻️ | Les relations de lieu et l'influence restent individuelles. |
+| 4.2 Affinité −100 / +100 | ✅ | Recrues et compagnons. |
+| 4.2 Compagnons temporaires | ✅ | Contrat de mission, compagnons-joueurs. |
+| 4.2 Synergie en combat selon l'affinité | ◻️ | L'affinité règle les départs, les parts et le négociateur, rien en combat. |
+| 4.3 Acheter / louer une propriété | ✅ | Chambre → Domaine, location d'auberge. |
+| 4.3 Revenus passifs | ✅ | Ateliers et caisse, échanges avec la cité. |
+| 4.3 QG de guilde | 🟡 | La maison de la guilde du joueur, dans une implantation seulement. |
+
+## Phase 5 — monde vivant
+
+| Case | État | Où on en est |
+|---|---|---|
+| 5.1 Événements globaux du serveur (invasion, épidémie, festival) | 🟡 | Les **fêtes** suivent le calendrier, sans tick, et seule la France en a. Ni invasion, ni épidémie, ni événement de serveur ; menace locale des implantations. |
+| 5.1 Réactions des lieux | 🟡 | Lieux en fête, routes plus sûres, auberges pleines (fêtes seulement). |
+| 5.1 Quêtes générées en réponse | 🟡 | Épreuves d'apport des fêtes, secours autour des cités ; rien en réponse à une crise. |
+| 5.2 Prix selon l'offre et la demande | ✅ | Marché, stocks, tick d'atelier. |
+| 5.2 Routes commerciales entre cités | 🟡 | Quêtes de transport et portée des recettes ; ni route marchande, ni flux entre cités (les échanges restent à l'intérieur d'une cité). |
+| 5.2 Impact des joueurs sur l'économie locale | ✅ | Relations de lieu, ateliers, ventes. |
+| 5.3 Choisir un emplacement | ✅ | Voie de colonisation : case de pays, fiche de site, charte. |
+| 5.3 Bâtiments fondateurs | ✅ | Bâtiments posés, chantiers, fortifications (images et grilles des modèles provisoires, § 7). |
+| 5.3 Attirer des colons | ✅ | Colons escortés, population comptée. |
+| 5.3 Gérer la cité | 🟡 | Stocks, sécurité, moral, menace, paliers jusqu'à la Ville. Valeurs jamais réglées sur des parties réelles ; aucun portail propre (« perspective lointaine »). |
+
+## Au-delà du plan initial (en jeu)
+
+Écoles de magie et compétences de vocation, renseignement 🔎, montures, recrutement et compagnie, influence
+politique, énigmes, fêtes et calendrier, colonisation, propriétés à ateliers, commandes sur mesure, traversées,
+portails de Notre-Dame, banc de quête 🧪, lore consultable et écoutable.
+
+# A. Manques de contenu
 
 ## 1. Fêtes des cités (`event:*`)
 
@@ -46,10 +104,9 @@ Fès et Tolède, cités du Rhin.
 ## 2. Bibliothèques
 
 Catégories `bibliotheque` / `grande_bibliotheque` en jeu depuis le 22/11 (tenanciers, enseignes, icône 📚,
-gabarits d'images depuis le 15/12) — aucun lieu jusqu'ici.
+gabarits d'images depuis le 15/12) — deux lieux, à Lutècia.
 
-- [ ] **Lutècia** : « Le Lutrin des Écoles » et « La Grande Bibliothèque du Palais » prêts, images
-  comprises — `jsons/bibliotheques_lutecia_a_importer.json`, **à importer** (images à pousser d'abord).
+- [x] **Lutècia** : « Le Lutrin des Écoles » et « La Grande Bibliothèque du Palais » en base (16/12).
 - [ ] **Alexandrie** : aucune bibliothèque, alors que la Grande Bibliothèque est au cœur de son lore
   (gouvernement du Musée et de la Bibliothèque).
 - [ ] **Villes à scriptorium sans bibliothèque** : Auxerre (2), Chartres (2), Rhemi (2), Orléans (1),
@@ -60,12 +117,13 @@ gabarits d'images depuis le 15/12) — aucun lieu jusqu'ici.
 
 ## 3. Cités presque vides
 
-Sous-lieux par cité (Lutècia : 132, Auxerre : 91, Rhemi : 90, Chartres : 85, Orléans : 59). Une fête a
-besoin de lieux où se poser ; ces cités n'en ont presque pas :
+Sous-lieux par cité (Lutècia : 134, Auxerre : 91, Rhemi : 90, Chartres : 85, Orléans : 59, Reykjavik : 43,
+Mu : 27, Aix : 22). Une fête, une personnalité ou un arc ont besoin de lieux où se poser ; ces cités n'en
+ont presque pas :
 
-- [ ] Aksoum 0 · Rome 4 · Atlantis 4 · Bruges 4 · Lyon 4 · Pékin 4 · Melbourne 4.
-- [ ] Tokyo 5 · Akureyri 5 · Teotihuacan 5 · Sydney 5 · Camelot 8 · Abou Simbel 8 · Bucarest 10 ·
-  Alexandrie 12 · Petra 14.
+- [ ] Aksoum 0 · Rome 4 · Atlantis 4 · Bruges 4 · Lyon 4 · Pékin 4 · Melbourne 4 · Le Caire 4 · Londres 4.
+- [ ] Tokyo 5 · Akureyri 5 · Teotihuacan 5 · Sydney 5 · Camelot 8 · Abou Simbel 8 · Douvres 9 ·
+  Bucarest 10 · Alexandrie 12 · Calais 13 · Petra 14.
 
 ## 4. Portraits
 
@@ -73,3 +131,139 @@ besoin de lieux où se poser ; ces cités n'en ont presque pas :
 - [ ] PNJ sans portrait : `pnj:grand_coesre` (peut-être voulu : personne ne le décrit pareil),
   `pnj:le_courant`, `pnj:le_fort_du_hraun`, `pnj:le_maitre_de_la_vente`, `pnj:ra_mu`.
 - Espèces : les 318 ont leur image (aucun manque).
+
+## 5. Fichiers à importer en attente (`jsons/` comparé au dump)
+
+- [ ] `musique_donjon_mp3_a_importer.json` : `donjon:devant_la_porte_scellee` porte encore le `.wav` au dump.
+- [x] Les onze fichiers déjà en base sont supprimés (16/12).
+
+# B. Fait, mais pas fini ou pas appliqué partout
+
+## 6. Influence politique
+
+En jeu depuis le 08/12 (offres kill / collect / visite / transport, antichambre, opinions cachées).
+Personnalités : Reykjavik 10, Mu 8, Lutècia 7, Auxerre 7.
+
+- [ ] **Choix au rendu** (`conception_interactions_influence.md` § 4, « ressort principal ») : absent.
+- [ ] **Faveurs débloquées par l'étape** (§ 5) et **dette consommée** par une faveur : absentes.
+- [ ] **Horloge politique par cité** (canon `20261201_influence_politique.md` § 14) : absente.
+- [ ] **Milieux** et paliers de milieu (pègre : inconnu → client → obligé → initié) : absents.
+- [ ] Objectifs **escorte, secours, chasse, énigme** : non branchés sur les offres d'influence.
+- [ ] Mu : Cristalliers pilotés par l'étape de Rongo, mémoire de la voie suivie face à Échidna
+  (`conception_influence_mu.md`).
+- [ ] Cités sans personnalité : Rhemi, Chartres, Orléans, Aix et toutes les cités hors de France, sauf
+  Reykjavik et Mu.
+
+## 7. Colonisation
+
+Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
+
+- [ ] Sept modèles génériques `lieu:modele_colonie_<palier>` : **images provisoires**
+  (`colonie_*_generique01.jpg`) et **grilles ouvertes sans mur** ; aucun modèle régional ni propre à un pays.
+- [ ] Valeurs de départ de `rules:colonisation` (prix, production, consommation, barèmes, menace) jamais
+  réglées sur des parties réelles.
+
+## 8. Donjons, accès, énigmes
+
+- [ ] Objectif **`eradication` multi-espèces** : absent (« dette assumée », `telluris-quetes-pnj`).
+- [ ] **Cycle de reset** d'un donjon : crochet en place, non câblé.
+- [ ] Énigme ouverte depuis un **passage de donjon** : impossible (dialogue et bouton de lieu seulement).
+- [ ] Énigmes : générateur seul, pas d'éditeur dans `/admin` (prévu « plus tard », `conception_enigmes.md`).
+
+## 9. Reliques et contenants
+
+- [ ] Dix reliques et objets du lore en base (sac de Manannán, sac de Rhiannon, coquille d'Oduduwa,
+  carquois d'Arjuna, pot d'Anansi, coffres de Thot, tente de Pari Banou, outre d'Éole, gourde de
+  Li Tieguai, kibisis) : **aucune source**. Aucune quête, aucun coffre, aucune vente ne les cite. Seules
+  les copies (besace, urne, coffre de retrait, sac de Grendel, havresac de mimique) se vendent, chez Villard.
+- [ ] Règle « une relique par personnage » : à poser avec la première source.
+- Sac de Manannán : source **conçue** le 16/12 (`docs/plan_sac_de_manannan.md`, port neuf, traversée à marée,
+  Enbarr), rien en jeu ; elle apporte la condition réutilisable `cycle` (marée, nuit).
+
+## 10. Images et grilles provisoires
+
+- [ ] Combat **devant la porte scellée** (Mu) : image de l'antre (`IMAGE_COMBAT_PORTE`) et `grille_antre`.
+- [ ] **Sanctuaire-portail de Nidaros** : portail générique (`portail_de_temple_europe02.png`).
+- [ ] **Puits de Chartres** (Minotaure) : grille du labyrinthe provisoire, portes à recaler.
+- [ ] Types de propriété **auberge, maison des arts, chemin** : images provisoires.
+
+## 11. Outils et moteur
+
+- [ ] Grille d'une cité **lue par matières** (`gen_grille_image.py --matieres --sans-nav`) : ligne de commande
+  seule, pas dans l'éditeur (🔍).
+- [ ] Combat : les chips d'effets ne s'affichent que pour le joueur ; un ennemi affaibli ne se voit qu'au journal.
+- [ ] Magie : l'exigence d'arme ne garde pas les capacités des monstres ; auras hostiles et aura à
+  `condition` non prises en charge.
+- [ ] Traversées maritimes : la seule mer en jeu est la Manche (6 routes Calais ↔ Douvres).
+- [x] Doc périmée de `telluris-social-ui` (CORS, plafond de débit) corrigée (16/12).
+- [ ] Aucun jeton CSRF (cookies `SameSite=Lax` seuls) ; le plafond par IP ne garde que la demande de
+  réinitialisation du mot de passe, pas les écritures publiques des tavernes.
+
+# C. Évoqué ou décidé, jamais réalisé
+
+- [ ] **Affaires disputées entre joueurs** (Auteur, 08/12, `conception_interactions_influence.md` § 9) : doc
+  partagé `dispute:*`, rival PNJ après 24 h, accords de taverne, gêne par la pègre ; aucune ligne de code.
+- [ ] **Soulèvements** à l'intérieur des remparts (canon de l'influence, 04/12) : dépend de l'horloge politique.
+- [ ] **Mandats, fonctions, élections** (`systeme_politique_telluris.md` § 5, § 8.3) : proposition, jamais arbitrée.
+- [ ] **Compétences demandant un moteur neuf** (`propositions_competences_vocations.md`) : active selon
+  le terrain, bonus selon les PV, repousser ou attirer une cible, invocation par compétence, canalisation
+  par compétence, munition spéciale.
+- [ ] **Quêtes de tableau en sept points** : « non retenu pour l'instant » (Auteur, 05/12), à cadrer à part.
+- [ ] **Obtention des reliques** : Annwn (rang S), carquois d'Arjuna à Muziris (île de Man : conçue, § 9).
+- [ ] **Treize Trésors** de Bretagne : reportés.
+- [ ] Lore à écrire : le prix et les suites du passage de Cerbère (`20261124_de_mu_aux_mondes_divins.md`).
+
+# D. Long terme — les étapes suivantes
+
+## 12. Trame principale (rangs A → S+)
+
+| Rang | Arc | État |
+|---|---|---|
+| D → B | catacombes, route de Saint-Denis, la porte qui ne devait pas s'ouvrir | en jeu |
+| A | Mu, *Le serpent sous la cité* | en jeu (26/11) |
+| A | *L'Hekla* | en jeu (28/11) |
+| **S** | ***Rome, vers le Paradis*** | **conçu** (`plan_paradis.md`, 11/12), rien en jeu |
+| S | *Yggdrasil* (Uppsala) | une ligne de trame ; Uppsala absente du dump |
+| S+ | *Celui qui était avant* | une ligne de trame |
+
+- [ ] **Paradis — préalables** : Rome n'a que 4 sous-lieux. Manquent les lieux de surface (Château
+  Saint-Ange, Panthéon, Colisée, bibliothèque du Sénat, grotte de la Louve, porte du Capitole, Saint-Pierre et
+  sa nécropole), Marozia et le Sénat (acte I, adossé à l'influence), l'archiviste de la commanderie de
+  Reykjavik.
+- [ ] **Paradis — production** : `dev/gen_quetes_du_paradis.py` (absent), images en lot Gemini, deux donjons
+  (grades 5 et 6).
+- [ ] **Yggdrasil** : cadrage (phase A de `telluris-scenarios`), puis `docs/plan_yggdrasil.md` ; ensuite la
+  cité d'Uppsala.
+- [ ] **S+** : cadrage, une fois Yggdrasil arbitré.
+
+## 13. Le monde
+
+- [ ] **Cités dont le lore est écrit mais absentes du dump** : Venise, Gênes, Constantinople, Cordoue,
+  Babylone, Carthage, Tyr. Elles débloquent leurs fêtes (§ 1) et leurs bibliothèques (§ 2).
+- [ ] **Étoffer les cités presque vides** (§ 3) avant d'y poser fêtes, personnalités ou arcs ; Rome d'abord
+  (Paradis).
+- [ ] **Asie et Amériques** : leurs monstres existent déjà, mais ces régions restent dormantes. Tokyo, Pékin
+  et Teotihuacan n'ont que 4 à 5 sous-lieux.
+- [ ] **Mers** : d'autres traversées après la Manche (Venise, Gênes, Méditerranée), une fois leurs ports en base.
+
+## 14. Les systèmes, dans l'ordre de leurs dépendances
+
+1. Influence : choix au rendu → faveurs → horloge politique → milieux → affaires disputées → soulèvements.
+2. Influence : personnalités des autres cités, à mesure qu'elles s'étoffent.
+3. Fêtes : un lot par cité existante, puis les épreuves d'arène et d'escorte (Colisée, lices de Camelot).
+4. Colonisation : images et grilles définitives des modèles, modèles régionaux, puis équilibrage sur des
+   parties réelles.
+5. Reliques : une source par relique, avec les arcs de rang A et S qui les portent.
+6. Guilde du joueur (plan initial 4.1) : hors implantation, tailles Duo → Légion, puis réputation
+   collective et quêtes de guilde.
+7. Synergie d'affinité en combat (plan initial 4.2).
+8. Monde vivant (plan initial 5.1, 5.2) : événements de crise (invasion, épidémie) sur le modèle paresseux des
+   fêtes, avec quêtes en réponse ; routes marchandes entre cités, une fois les mers ouvertes (§ 13).
+
+## 15. Ordre proposé (à arbitrer par l'Auteur)
+
+1. **Court** : importer la musique en attente (§ 5), remplacer les images
+   provisoires (§ 10).
+2. **Rome** : étoffer la cité, puis l'arc du Paradis (§ 12).
+3. **Influence** : le choix au rendu et les faveurs (§ 6).
+4. **Cadrage d'Yggdrasil**, en parallèle d'une nouvelle cité au lore écrit (§ 13).

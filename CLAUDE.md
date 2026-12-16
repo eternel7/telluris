@@ -43,7 +43,7 @@ La CouchDB live est distante, NON joignable en local. Valeurs réelles des docs 
 ```
 main.py                  # FastAPI app, page routes (/play, /combat/{id}, /reinitialisation, /admin*, /admin/simulateur, /admin/recettes-graphe,
                          #   /admin/sorts, /admin/competences, /admin/matieres, /admin/zones, /admin/lore (+ /chronologie, /encyclopedie,
-                         #   /carte, /livre(.epub), /recherche), /admin/personnages-recents, /admin/cartes-monde,
+                         #   /carte, /livre(.epub), /recherche), /admin/roadmap (docs/roadmap.md), /admin/personnages-recents, /admin/cartes-monde,
                          #   /admin/evenements), static mounts
 routers/
   user.py                # /api/* : auth (dont sceau oublié : mot-de-passe/oubli + /reinitialiser),
@@ -459,6 +459,8 @@ Règles qui valent **partout** ; les compétences ne répètent que ce qui leur 
 **13 bis. Avis demandé ⇒ questionnaire interactif.** Dès que l'utilisateur demande un avis, une proposition ou des choix à trancher, passer PAR DÉFAUT par l'outil de questionnaire (`AskUserQuestion`, 4 questions max par appel, enchaîner les appels), option recommandée en tête — jamais une liste de questions en prose.
 
 **14. La suite de tests clôt la tâche.** Après toute modification du moteur, du simulateur ou d'un payload client, relancer `pytest` (et les harnais Node concernés si du JS a bougé) et annoncer le nombre de tests passés — passe par défaut, **sans les `lent`** ; `-m ""` seulement si la modif touche ce qu'ils couvrent (`utils/lore.py`, `utils/chronologie.py`, `docs/lore/`, `utils/serveur.py`) ; si le comportement change, les tests sont mis à jour dans la même passe. ⚠️ Pièges déjà pris : un `random` non contrôlé dans un test (le hasard passe par un `rand_fn`/`des_fn` injecté), un compagnon de fixture sans `caracteristiques_current`, et un test de générateur qui lit sa sortie hors `tests/vue_generee.py` (`VueGeneree`) — il casse dès l'import, le doc ayant quitté le delta. ⚠️ **Aucune valeur en dur sans justification** : une taille de catalogue, un seuil ou un compte dérivé du contenu se RELIT depuis le module (`len(enseignes.TOURNURES[…])`) — sinon enrichir le contenu casse le test, ou pire le fait passer à vide ; une constante voulue porte son commentaire.
+
+**14 bis. ⛔ RÈGLE ABSOLUE — l'import d'un lot ne casse JAMAIS un test.** Un test qui porte sur un générateur ou un fichier à importer passe **avant comme après** l'import de son lot et l'export du dump suivant. Le dump le plus récent peut déjà contenir le lot : jamais de comparaison à lui comme à l'« avant », jamais `delta == X` ; affirmer l'état final (dump + lot), comparer l'intact au dump **privé de ce que le lot ajoute**, vérifier les deux états avant de livrer. Rappelé à plusieurs reprises par l'utilisateur (11/12 Auxerre, 16/12 fêtes). Méthode : `telluris-tests` § Tester un générateur.
 
 **15. Vérifier le rendu après une modif template/CSS/JS**, pas seulement la relire. Pièges déjà pris : un calque `pointer-events:none` qui avale les clics d'un enfant (`telluris-combat` § Sur un ALLIÉ) ; un `const` capturé par `getElementById` avant que son markup existe (`telluris-map-movement` § mode test de déplacement) ; un sondage qui redessine un champ en cours de frappe (`telluris-social-ui` § Tavernes).
 

@@ -106,7 +106,9 @@ def test_aucun_dialogue_ne_porte_d_erreur_ni_d_avertissement():
 
 def test_toute_quete_nommee_existe():
 	"""Un id de quête mal recopié masquerait un choix en silence (fail-closed)."""
-	neufs = [d for i, d in DOCS.items() if i not in BASE or i in (G.AUBERGISTE, G.MARCHANDE, G.TEMPLIER, G.AELIS_MU)]
+	# Le lot privé de ses relus SANS PNJ, et non `not in BASE` : vide une fois le lot importé (CLAUDE.md § 14 bis).
+	neufs = [d for i, d in DOCS.items() if i not in G.RELUS or i in (G.AUBERGISTE, G.MARCHANDE, G.TEMPLIER, G.AELIS_MU)]
+	assert neufs
 	nommees = set(re.findall(r'"(quete:[a-z0-9_]+)"', json.dumps(neufs, ensure_ascii=False)))
 	assert nommees <= set(G.QUETES) | {G.PARTIR}
 	offres = set()
@@ -449,11 +451,16 @@ RESSOURCES = os.path.join(RACINE, "templates", "resources")
 
 def test_toutes_les_images_livrees_sont_presentes():
 	"""Lieux, portraits, cartes de combat et monstres : sur disque sous le nom que porte la donnée."""
-	for d in DOCS.values():
-		if d.get("type") == "lieu" and d.get("categorie") != "battle_map" and d["_id"] not in BASE:
+	# Lieux et portraits : le lot privé de ses relus, et non `not in BASE` : vide une fois le lot importé
+	# (CLAUDE.md § 14 bis).
+	ecrits = [d for i, d in DOCS.items() if i not in G.RELUS]
+	assert any(d.get("type") == "lieu" for d in ecrits) and any(d.get("type") == "pnj" for d in ecrits)
+	for d in ecrits:
+		if d.get("type") == "lieu" and d.get("categorie") != "battle_map":
 			assert os.path.exists(os.path.join(RESSOURCES, "towns", d["image"])), d["_id"]
-		if d.get("type") == "pnj" and d["_id"] not in BASE:
+		if d.get("type") == "pnj":
 			assert os.path.exists(os.path.join(RESSOURCES, "pnj", d["portrait"])), d["_id"]
+	for d in DOCS.values():
 		if d.get("categorie") == "battle_map":
 			assert os.path.exists(os.path.join(RESSOURCES, "battle_maps", d["image"])), d["_id"]
 		if d.get("type") == "espece":

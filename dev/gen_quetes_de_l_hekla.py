@@ -1640,6 +1640,10 @@ def controler_portes(docs, par_id):
 	return fautes
 
 
+# Docs du dump que `generer` RELIT et retouche (le reste du lot est écrit ici). Les tests en ont besoin :
+# « le lot privé de ses relus » reste vrai avant comme après l'import (CLAUDE.md § 14 bis), `not in BASE` non.
+RELUS = (AELIS_MU,)
+
 REQUIS = (REYKJAVIK, ISLANDE, BRUGES, SCANDINAVIE, AELIS_MU, COPIE, "pnj:echidna", "espece:goule", "espece:centaure",
 		  "espece:harpie", "espece:serpent_geant", "espece:demon_guerrier")
 
@@ -1649,6 +1653,7 @@ def generer(par_id, rangs_fn=None):
 		if requis not in par_id:
 			sys.exit(f"ERREUR : {requis} absent du dump")
 	relus = [aelis_mu(par_id[AELIS_MU])]
+	assert tuple(d["_id"] for d in relus) == RELUS
 	neufs = (surface(par_id) + [gizurr(), saemundr(), demon_captif(), enigme_demon(), enigme_traces(), aelis_hekla(),
 								 lucifer()]
 			 + les_gardiens() + les_detenus() + les_ombres_des_limbes() + les_lieux_de_l_enfer() + les_salles_et_donjons() + liens_de_l_enfer()

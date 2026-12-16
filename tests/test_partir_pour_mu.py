@@ -63,7 +63,9 @@ def test_le_generateur_ne_produit_aucune_faute():
 
 def test_toute_quete_nommee_est_l_offre_ou_les_vestiges():
 	"""Un id de quête mal recopié masquerait un choix en silence (fail-closed)."""
-	ajouts = [d for i, d in DOCS.items() if i not in BASE]
+	# Le lot privé de ses relus, et non `not in BASE` : vide une fois le lot importé (CLAUDE.md § 14 bis).
+	ajouts = [d for i, d in DOCS.items() if i not in G.RELUS]
+	assert ajouts
 	for i in (G.AELIS_ARCHIVES, G.MAELYS, G.AENOR, G.ARCHIVES):
 		d = DOCS[i]
 		ajouts += [c for c in d.get("dialogue", {}).get("noeuds", {}).get("accueil", {}).get("choix", [])

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Telluris — {{ title }}</title>
+	<link rel="icon" type="image/png" href="{{ url_for('icons', path='favicon.svg') }}" sizes="any">
+	{#
+	  docs/roadmap.md rendu (route /admin/roadmap). ⚠️ `corps` est le HTML de utils/lore.py `rendre`,
+	  qui ÉCHAPPE tout le texte du .md avant balisage : `|safe` ne rouvre rien. Cases `[ ]` / `[x]` :
+	  `lore.cases_a_cocher`. Styles de lecture repris, en plus court, de admin_lore.html.
+	#}
+	{% include 'part-lore-base-css.html' %}
+	<style>
+		.main { max-width: 980px; margin: 0 auto; padding: 14px 16px 60px; display: grid; gap: 14px; }
+		.sommaire { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 0.8rem; }
+		.sommaire summary { cursor: pointer; color: var(--muted); min-height: var(--tap); display: flex; align-items: center; }
+		.sommaire ul { list-style: none; padding: 0; margin: 6px 0 0; columns: 2 260px; }
+		.sommaire li { break-inside: avoid; padding: 2px 0; }
+		.sommaire li.n2 { padding-left: 1em; }
+		.sommaire a { color: var(--muted); text-decoration: none; }
+		.sommaire a:hover { color: var(--accent); }
+		article.md {
+			background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+			padding: 22px 28px; color: var(--lecture);
+			font-family: var(--police-lecture); font-size: 1rem; line-height: 1.6; overflow-wrap: break-word;
+		}
+		.md > * + * { margin-top: 0.8em; }
+		.md h1, .md h2, .md h3 { font-family: var(--police-ui); color: var(--accent); line-height: 1.3; margin-top: 1.4em; scroll-margin-top: 12px; font-weight: normal; letter-spacing: 0.04em; }
+		.md h1 { font-size: 1.4rem; border-bottom: 1px solid var(--accent); padding-bottom: 4px; }
+		.md > h1:first-child { margin-top: 0; }
+		.md h2 { font-size: 1.15rem; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+		.md h3 { font-size: 1rem; color: var(--h3); }
+		.md strong { color: var(--fort); }
+		.md em { color: var(--em); }
+		.md ul, .md ol { padding-left: 1.6em; }
+		.md li + li, .md li > ul, .md li > ol { margin-top: 0.25em; }
+		.md li.tache { list-style: none; margin-left: -1.3em; }
+		.md li.tache .case { color: var(--accent); font-family: var(--police-ui); }
+		.md li.tache.fait { color: var(--muted); }
+		.md li.tache.fait .case { color: var(--accent2); }
+		.md code { background: var(--panel2); border-radius: 4px; padding: 0 4px; font-size: 0.85em; color: var(--lecture); }
+		.md table { border-collapse: collapse; font-size: 0.86rem; display: block; overflow-x: auto; }
+		.md th, .md td { border: 1px solid var(--border); padding: 5px 9px; vertical-align: top; text-align: left; }
+		.md th { background: var(--panel2); color: var(--accent); font-family: var(--police-ui); font-weight: normal; }
+		.md tbody tr:nth-child(even) { background: var(--accent-doux); }
+		@media (max-width: 600px) { article.md { padding: 16px 14px; } }
+	</style>
+	{% include "part-defilement.html" %}
+</head>
+<body>
+	<header class="lore-tete">
+		<h1>🧭 {{ title }}</h1>
+		<nav aria-label="Navigation">
+			<a href="/admin/lore">📚 Lore</a>
+			<a href="/admin">← Administration</a>
+		</nav>
+	</header>
+	<main class="main">
+		{% if sommaire %}
+		<details class="sommaire">
+			<summary>Sommaire</summary>
+			<ul>
+				{% for t in sommaire if t.niveau <= 2 %}
+				<li class="n{{ t.niveau }}"><a href="#{{ t.id }}">{{ t.texte }}</a></li>
+				{% endfor %}
+			</ul>
+		</details>
+		{% endif %}
+		<article class="md">{{ corps|safe }}</article>
+	</main>
+</body>
+</html>
