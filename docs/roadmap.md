@@ -123,6 +123,8 @@ Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
   Li Tieguai, kibisis) : **aucune source**. Aucune quête, aucun coffre, aucune vente ne les cite. Seules
   les copies (besace, urne, coffre de retrait, sac de Grendel, havresac de mimique) se vendent, chez Villard.
 - [ ] Règle « une relique par personnage » : à poser avec la première source.
+- Sac de Manannán : source **conçue** le 16/12 (`docs/plan_sac_de_manannan.md`, port neuf, traversée à marée,
+  Enbarr), rien en jeu ; elle apporte la condition réutilisable `cycle` (marée, nuit).
 
 ## 10. Images et grilles provisoires
 
@@ -153,7 +155,7 @@ Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
   le terrain, bonus selon les PV, repousser ou attirer une cible, invocation par compétence, canalisation
   par compétence, munition spéciale.
 - [ ] **Quêtes de tableau en sept points** : « non retenu pour l'instant » (Auteur, 05/12), à cadrer à part.
-- [ ] **Obtention des reliques** : île de Man (rang A), Annwn (rang S), carquois d'Arjuna à Muziris.
+- [ ] **Obtention des reliques** : Annwn (rang S), carquois d'Arjuna à Muziris (île de Man : conçue, § 9).
 - [ ] **Treize Trésors** de Bretagne : reportés.
 - [ ] Lore à écrire : le prix et les suites du passage de Cerbère (`20261124_de_mu_aux_mondes_divins.md`).
 
