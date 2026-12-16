@@ -447,6 +447,20 @@ def sans_echanges(corps: str) -> str:
 	return corps[:m.start()].rstrip() if m else corps
 
 
+# Cases à cocher d'une liste de suivi (`- [ ]` / `- [x]`, docs/roadmap.md) : `rendre` les laisse
+# en texte ; la page de la roadmap les remplace par une case lisible.
+_RE_CASE = re.compile(r"<li>(\n?)\[( |x|X)\] ")
+
+
+def cases_a_cocher(corps: str) -> str:
+	"""HTML de `rendre` où chaque élément de liste ouvert par `[ ]` / `[x]` devient une case."""
+	def case(m):
+		fait = m.group(2) != " "
+		return (f'<li class="tache{" fait" if fait else ""}">{m.group(1)}'
+				f'<span class="case" aria-label="{"fait" if fait else "à faire"}">{"☑" if fait else "☐"}</span> ')
+	return _RE_CASE.sub(case, corps)
+
+
 def rendre_fichier(chemin: str, racine: Path = RACINE):
 	"""(html, sommaire) d'un fichier du périmètre (chemin relatif à docs/, cf. `chemin_de`)."""
 	return rendre((racine / chemin).read_text(encoding="utf-8"), lien_lore(chemin))

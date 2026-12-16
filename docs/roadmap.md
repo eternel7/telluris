@@ -6,8 +6,62 @@ Une ligne = un constat vérifiable ; la cocher quand le dump ou le code le déme
 - **Méthode :** lieux, PNJ, espèces et `event:*` du dump, fichiers de `templates/resources/`, `jsons/`,
   récits de `docs/lore/`, documents de conception et de plan (`docs/*.md`), limites notées dans les
   compétences `.claude/skills/`.
-- **Quatre parties :** A. manques de contenu · B. fait mais pas fini · C. évoqué, jamais réalisé ·
-  D. long terme.
+- **Cinq parties :** 0. plan initial · A. manques de contenu · B. fait mais pas fini · C. évoqué, jamais
+  réalisé · D. long terme.
+- **Page :** `/admin/roadmap` (carte 🧭 Roadmap de `/admin`, après le lore).
+
+# 0. Plan initial — état des cinq phases
+
+Le plan large d'origine de Telluris, case par case. ✅ en jeu · 🟡 en partie, autrement que prévu ·
+◻️ absent.
+
+## Phases 1 à 3 — fondations, boucle de jeu, profondeur : ✅ toutes
+
+- **1.1 Progression** : stats dérivées, XP, dépense de points, rangs, changement de vocation.
+- **1.2 Inventaire et équipement** : modèle d'item, inventaire, effets sur les stats, interface.
+- **1.3 Économie de base** : cuivre / argent / or, marchands des lieux, achat-vente, prix.
+- **2.1 Quêtes** : modèle, tableau de la guilde par rang, accepter / suivre / rendre, objectifs simples.
+- **2.2 Rencontres** : tables par zone, tirage au déplacement, combat / événement / ressource / rien.
+- **2.3 Combat** : initiative, actions par vocation et équipement, jets, récompenses, grille.
+- **3.1 Donjons** : salles, connexions, entrée, portes, pièges, coffres, boss.
+- **3.2 PNJ et dialogues** : modèle, choix, marchands, maîtres de guilde, donneurs, aubergistes.
+- **3.3 Magie et ressources** : consommables, sorts à PM et composants, récolte, fabrication par recettes.
+
+## Phase 4 — social et méta-jeu
+
+| Case | État | Où on en est |
+|---|---|---|
+| 4.1 Créer / rejoindre une guilde (Duo → Légion) | 🟡 | La guilde du joueur existe **dans une implantation** (colonisation § 9 : cinq échelons du Village à la Ville, rejoindre, quitter, coffre). Il n'y a ni guilde hors implantation, ni tailles Duo → Légion. |
+| 4.1 Tableau de bord de guilde | 🟡 | L'onglet de l'implantation : membres, recrues, expéditions, matériel commun. |
+| 4.1 Quêtes de guilde SSS+ | ◻️ | Les rangs s'arrêtent à S+ ; aucune quête de guilde du joueur. |
+| 4.1 Réputation collective | ◻️ | Les relations de lieu et l'influence restent individuelles. |
+| 4.2 Affinité −100 / +100 | ✅ | Recrues et compagnons. |
+| 4.2 Compagnons temporaires | ✅ | Contrat de mission, compagnons-joueurs. |
+| 4.2 Synergie en combat selon l'affinité | ◻️ | L'affinité règle les départs, les parts et le négociateur, rien en combat. |
+| 4.3 Acheter / louer une propriété | ✅ | Chambre → Domaine, location d'auberge. |
+| 4.3 Revenus passifs | ✅ | Ateliers et caisse, échanges avec la cité. |
+| 4.3 QG de guilde | 🟡 | La maison de la guilde du joueur, dans une implantation seulement. |
+
+## Phase 5 — monde vivant
+
+| Case | État | Où on en est |
+|---|---|---|
+| 5.1 Événements globaux du serveur (invasion, épidémie, festival) | 🟡 | Les **fêtes** suivent le calendrier, sans tick, et seule la France en a. Ni invasion, ni épidémie, ni événement de serveur ; menace locale des implantations. |
+| 5.1 Réactions des lieux | 🟡 | Lieux en fête, routes plus sûres, auberges pleines (fêtes seulement). |
+| 5.1 Quêtes générées en réponse | 🟡 | Épreuves d'apport des fêtes, secours autour des cités ; rien en réponse à une crise. |
+| 5.2 Prix selon l'offre et la demande | ✅ | Marché, stocks, tick d'atelier. |
+| 5.2 Routes commerciales entre cités | 🟡 | Quêtes de transport et portée des recettes ; ni route marchande, ni flux entre cités (les échanges restent à l'intérieur d'une cité). |
+| 5.2 Impact des joueurs sur l'économie locale | ✅ | Relations de lieu, ateliers, ventes. |
+| 5.3 Choisir un emplacement | ✅ | Voie de colonisation : case de pays, fiche de site, charte. |
+| 5.3 Bâtiments fondateurs | ✅ | Bâtiments posés, chantiers, fortifications (images et grilles des modèles provisoires, § 7). |
+| 5.3 Attirer des colons | ✅ | Colons escortés, population comptée. |
+| 5.3 Gérer la cité | 🟡 | Stocks, sécurité, moral, menace, paliers jusqu'à la Ville. Valeurs jamais réglées sur des parties réelles ; aucun portail propre (« perspective lointaine »). |
+
+## Au-delà du plan initial (en jeu)
+
+Écoles de magie et compétences de vocation, renseignement 🔎, montures, recrutement et compagnie, influence
+politique, énigmes, fêtes et calendrier, colonisation, propriétés à ateliers, commandes sur mesure, traversées,
+portails de Notre-Dame, banc de quête 🧪, lore consultable et écoutable.
 
 # A. Manques de contenu
 
@@ -200,6 +254,11 @@ Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
 4. Colonisation : images et grilles définitives des modèles, modèles régionaux, puis équilibrage sur des
    parties réelles.
 5. Reliques : une source par relique, avec les arcs de rang A et S qui les portent.
+6. Guilde du joueur (plan initial 4.1) : hors implantation, tailles Duo → Légion, puis réputation
+   collective et quêtes de guilde.
+7. Synergie d'affinité en combat (plan initial 4.2).
+8. Monde vivant (plan initial 5.1, 5.2) : événements de crise (invasion, épidémie) sur le modèle paresseux des
+   fêtes, avec quêtes en réponse ; routes marchandes entre cités, une fois les mers ouvertes (§ 13).
 
 ## 15. Ordre proposé (à arbitrer par l'Auteur)
 

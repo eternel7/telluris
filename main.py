@@ -2386,6 +2386,20 @@ def admin_lore(request: Request, current_user: Annotated[User, Depends(get_curre
 	)
 
 
+@app.get("/admin/roadmap", response_class=HTMLResponse)
+def admin_roadmap(request: Request, current_user: Annotated[User, Depends(get_current_user)]):
+	"""docs/roadmap.md rendu (même rendu échappé que le lore, utils/lore.py), cases à cocher lisibles."""
+	redirect = _require_admin_page(request, current_user)
+	if redirect:
+		return redirect
+	corps, sommaire = lore_util.rendre_fichier("roadmap.md")
+	return templates.TemplateResponse(
+		request=request,
+		name="admin_roadmap.html",
+		context={"title": "Roadmap", "corps": lore_util.cases_a_cocher(corps), "sommaire": sommaire}
+	)
+
+
 def _exiger_admin_api(current_user):
 	if (not current_user or "admin" not in current_user or current_user["admin"] != 1):
 		raise HTTPException(status_code=403, detail="Admin only")

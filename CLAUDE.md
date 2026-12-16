@@ -43,7 +43,7 @@ La CouchDB live est distante, NON joignable en local. Valeurs réelles des docs 
 ```
 main.py                  # FastAPI app, page routes (/play, /combat/{id}, /reinitialisation, /admin*, /admin/simulateur, /admin/recettes-graphe,
                          #   /admin/sorts, /admin/competences, /admin/matieres, /admin/zones, /admin/lore (+ /chronologie, /encyclopedie,
-                         #   /carte, /livre(.epub), /recherche), /admin/personnages-recents, /admin/cartes-monde,
+                         #   /carte, /livre(.epub), /recherche), /admin/roadmap (docs/roadmap.md), /admin/personnages-recents, /admin/cartes-monde,
                          #   /admin/evenements), static mounts
 routers/
   user.py                # /api/* : auth (dont sceau oublié : mot-de-passe/oubli + /reinitialiser),
