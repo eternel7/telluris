@@ -103,6 +103,7 @@ from utils import lint_dialogues
 from utils import exigence_caract
 from utils import banc_test as banc_test_util
 from utils import dev_tools
+from utils import imports_dispo
 from utils import serveur as serveur_util
 from utils import journal_serveur
 from utils import grimoires as grimoires_util
@@ -1740,6 +1741,34 @@ def admin_import_bulk(
 		media_type="application/x-ndjson",
 		headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
 	)
+
+
+@app.get("/admin/imports-disponibles")
+def admin_imports_disponibles(current_user: Annotated[User, Depends(get_current_user)]):
+	"""Fichiers `jsons/*_a_importer.json` que la base ne reflète pas encore (menu ⋮ de la carte
+	d'import) : non importés d'abord, importés mais différents ensuite. Appelé par le client
+	APRÈS le chargement de /admin — une lecture par doc, jamais sur le chemin de la page."""
+	if (not current_user or "admin" not in current_user or current_user["admin"] != 1):
+		raise HTTPException(status_code=403, detail="Admin only")
+	dossier = os.path.join(dev_tools.RACINE, "jsons")
+	return {"fichiers": imports_dispo.disponibles(dossier, db_config._db_get)}
+
+
+@app.get("/admin/imports-disponibles/contenu")
+def admin_imports_disponibles_contenu(
+	current_user: Annotated[User, Depends(get_current_user)],
+	fichier: str = Query(...),
+):
+	"""Texte d'un fichier de la liste, tel quel, pour remplir la zone d'import. Nom vérifié
+	contre la liste du dossier (jamais un chemin du client)."""
+	if (not current_user or "admin" not in current_user or current_user["admin"] != 1):
+		raise HTTPException(status_code=403, detail="Admin only")
+	chemin = imports_dispo.chemin_sur(os.path.join(dev_tools.RACINE, "jsons"), fichier)
+	if not chemin:
+		raise HTTPException(status_code=404, detail="Fichier inconnu.")
+	with open(chemin, encoding="utf-8") as f:
+		return Response(f.read(), media_type="application/json",
+						headers={"Cache-Control": "no-store"})
 
 
 @app.post("/admin/lint-dialogues")

@@ -349,6 +349,11 @@
 				<button class="btn secondary" id="import-file-btn">📁 Import file</button>
 				<button class="btn secondary" id="import-lint">🔍 Vérifier les dialogues</button>
 				<button class="btn" id="import-save">💾 Save</button>
+				<div class="menu-rapide" id="import-dispo" hidden>
+					<button class="dl-btn menu-rapide-btn" type="button" title="Fichiers à importer disponibles"
+						aria-label="Fichiers à importer disponibles" aria-haspopup="menu" aria-expanded="false">⋮</button>
+					<div class="menu-rapide-liste" role="menu" id="import-dispo-liste" hidden></div>
+				</div>
 			</div>
 			<div class="progress" id="import-progress"><div class="progress-bar" id="import-bar"></div></div>
 			<div class="status" id="import-status"></div>
@@ -894,6 +899,7 @@ importSave.addEventListener('click', async () => {
 		if (done.failed) msg += ' ' + done.failed + ' échec(s).';
 		setStatusOn(importStatus, msg, done.failed ? 'err' : 'ok');
 		if (lotContientSort(res.value)) chargerGrimoiresManquants();
+		chargerImportsDispo();
 	} catch (e) {
 		setStatusOn(importStatus, 'Erreur réseau : ' + e.message, 'err');
 		progressHide();
@@ -911,6 +917,46 @@ function lotContientSort(valeur) {
 	return docs.some(d => d && (d.type === 'sort' || String(d._id || '').startsWith('sort:')
 		|| d.sous_categorie === 'grimoire'));
 }
+
+// ── Fichiers à importer disponibles (menu ⋮ de la carte d'import) ─────────────
+// `jsons/*_a_importer.json` que la base ne reflète pas : non importés, puis importés mais
+// différents (en fin de liste). Calcul serveur lancé APRÈS le chargement, sans l'attendre ;
+// menu masqué tant qu'il n'y a rien à proposer. Choisir un fichier = remplir la zone d'import.
+const importDispo      = document.getElementById('import-dispo');
+const importDispoListe = document.getElementById('import-dispo-liste');
+
+async function chargerImportsDispo() {
+	let fichiers = [];
+	try {
+		const r = await fetch('/admin/imports-disponibles', { headers: { 'x-attente': 'non' } });
+		if (r.ok) fichiers = (await r.json()).fichiers || [];
+	} catch (e) { /* menu simplement absent */ }
+	importDispoListe.replaceChildren(...fichiers.map(f => {
+		const b = document.createElement('button');
+		b.type = 'button';
+		b.setAttribute('role', 'menuitem');
+		b.dataset.fichier = f.fichier;
+		b.textContent = (f.statut === 'nouveau' ? '⇪ ' : '≠ ') + f.fichier + ' — ' + (f.statut === 'nouveau'
+			? f.absents + '/' + f.total + ' doc(s) absent(s)'
+			: 'importé, ' + f.differents + '/' + f.total + ' doc(s) différent(s)');
+		return b;
+	}));
+	importDispo.hidden = !fichiers.length;
+}
+
+importDispoListe.addEventListener('click', async e => {
+	const b = e.target.closest('button[data-fichier]');
+	if (!b) return;
+	menusRapidesFermer();
+	try {
+		const r = await fetch('/admin/imports-disponibles/contenu?fichier=' + encodeURIComponent(b.dataset.fichier));
+		if (!r.ok) { setStatusOn(importStatus, 'Lecture de ' + b.dataset.fichier + ' impossible (' + r.status + ').', 'err'); return; }
+		importEditor.value = await r.text();
+		importEditor.dispatchEvent(new Event('input'));  // validation visuelle, rapport de lint vidé
+	} catch (err) {
+		setStatusOn(importStatus, 'Erreur réseau : ' + err.message, 'err');
+	}
+});
 
 async function chargerGrimoiresManquants() {
 	const bloc = document.getElementById('grimoires-alerte');
@@ -1479,6 +1525,7 @@ document.getElementById('dump-local-btn').addEventListener('click', async () => 
 loadVariables();
 loadCodeDefaults();
 chargerGrimoiresManquants();
+chargerImportsDispo();
 bancCharger();
 </script>
 </body>
