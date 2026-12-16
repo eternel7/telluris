@@ -94,9 +94,12 @@ def test_aucun_dialogue_ne_porte_d_erreur_ni_d_avertissement():
 
 def test_toute_quete_nommee_existe():
 	"""Un id de quête mal recopié masquerait un choix en silence (fail-closed)."""
-	neufs = [d for i, d in DOCS.items() if i not in BASE or i == G.AELIS_MU]
+	# Tout le lot, relus compris, et non `not in BASE` : vide une fois le lot importé (CLAUDE.md § 14 bis).
+	neufs = list(DOCS.values())
+	assert set(G.RELUS) <= set(DOCS)
 	nommees = set(re.findall(r'"(quete:[a-z0-9_]+)"', json.dumps(neufs, ensure_ascii=False)))
-	assert nommees <= set(G.QUETES) | {G.Q_PAROLE} | {q for q in nommees if q in json.dumps(BASE[G.AELIS_MU])}
+	# Quêtes d'autres arcs, citées exprès : la voie de la parole (Mu), le convoi d'Auxerre (ombre de Milo aux Limbes).
+	assert nommees <= set(G.QUETES) | {G.Q_PAROLE, G.CONVOI_LUTECIA} | {q for q in nommees if q in json.dumps(BASE[G.AELIS_MU])}
 	offres = {serv["offre"]["id"] for d in DOCS.values() for serv in (d.get("services") or {}).values()
 			  if isinstance(serv, dict) and isinstance(serv.get("offre"), dict)}
 	assert set(G.QUETES) <= offres
@@ -451,11 +454,14 @@ def test_les_ombres_ne_touchent_pas_aux_pnj_vivants():
 
 
 def test_toutes_les_images_sont_presentes():
-	for d in DOCS.values():
-		if d.get("type") == "lieu" and d["_id"] not in BASE:
+	# Le lot privé de ses relus, et non `not in BASE` : vide une fois le lot importé (CLAUDE.md § 14 bis).
+	ecrits = [d for i, d in DOCS.items() if i not in G.RELUS]
+	assert any(d.get("type") == "lieu" for d in ecrits) and any(d.get("type") == "pnj" for d in ecrits)
+	for d in ecrits:
+		if d.get("type") == "lieu":
 			dossier = "battle_maps" if G.grille_de(DOCS, d["_id"]).get("cells") else "towns"
 			assert os.path.exists(os.path.join(RESSOURCES, dossier, d["image"])), d["_id"]
-		if d.get("type") == "pnj" and d["_id"] not in BASE:
+		if d.get("type") == "pnj":
 			assert os.path.exists(os.path.join(RESSOURCES, "pnj", d["portrait"])), d["_id"]
 		if d.get("type") == "espece":
 			assert os.path.exists(os.path.join(RESSOURCES, "monsters", d["image"])), d["_id"]

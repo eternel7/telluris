@@ -525,6 +525,10 @@ def pnj_neufs():
 # Contrôles et écriture
 # ---------------------------------------------------------------------------------------------
 
+# Docs du dump que `generer` RELIT et retouche (le reste du lot est écrit ici). Les tests en ont besoin :
+# « le lot privé de ses relus » reste vrai avant comme après l'import (CLAUDE.md § 14 bis), `not in BASE` non.
+RELUS = (AELIS_ARCHIVES, ARCHIVES, MAELYS, AENOR)
+
 REQUIS = (AELIS_ARCHIVES, ARCHIVES, MAELYS, AENOR, ANCRAGE, MU, CRISTAL, LUTECIA,
 		  "item:perles", "item:Nacre", "item:Corail", "item:Sel")
 
@@ -539,6 +543,7 @@ def generer(par_id):
 			sys.exit(f"ERREUR : porte du {nom} ({x}, {y}) sur une case non praticable de Mu")
 	relus = [aelis_archives(par_id[AELIS_ARCHIVES]), lieu_archives(par_id[ARCHIVES]),
 			 maelys(par_id[MAELYS]), aenor(par_id[AENOR])]
+	assert tuple(d["_id"] for d in relus) == RELUS
 	return relus + lieux_neufs() + pnj_neufs()
 
 
