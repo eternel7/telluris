@@ -134,7 +134,9 @@ ont presque pas :
 
 ## 5. Fichiers à importer en attente (`jsons/` comparé au dump)
 
-- [ ] `musique_donjon_mp3_a_importer.json` : `donjon:devant_la_porte_scellee` porte encore le `.wav` au dump.
+- [x] `musique_donjon_mp3_a_importer.json` : `donjon:devant_la_porte_scellee` porte le `.mp3` au dump
+  `20261216-192940`.
+- [x] `images_provisoires_a_importer.json` (§ 10) : en base au même dump. Les deux fichiers sont supprimés (16/12).
 - [x] Les onze fichiers déjà en base sont supprimés (16/12).
 
 # B. Fait, mais pas fini ou pas appliqué partout
@@ -184,9 +186,9 @@ Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
 
 - [x] Combat **devant la porte scellée** (Mu) : image de l'antre (`IMAGE_COMBAT_PORTE`) et `grille_antre` —
   remplacées le 16/12 (`devant_la_porte_scellee01.webp`, `grille_porte` relevée à l'œil, à retoucher dans
-  l'éditeur au besoin) ; `jsons/images_provisoires_a_importer.json` à importer.
+  l'éditeur au besoin) ; en base au dump `20261216-192940`.
 - [x] **Sanctuaire-portail de Nidaros** : portail générique (`portail_de_temple_europe02.png`) — remplacé le 16/12
-  (`sanctuaire_portail_de_nidaros01.webp`, même fichier à importer). La Hallgrímskirkja a ses images depuis le 11/12.
+  (`sanctuaire_portail_de_nidaros01.webp`, en base au même dump). La Hallgrímskirkja a ses images depuis le 11/12.
 - [ ] **Puits de Chartres** (Minotaure) : grille du labyrinthe provisoire, portes à recaler.
 - [x] Types de propriété **auberge, maison des arts, chemin** : images provisoires — périmé (16/12) : les cinq
   types pointent `chambre.jpg`…`domaine.jpg`, plus 30 images régionales (§ 7 de `prompts_images.md`).
