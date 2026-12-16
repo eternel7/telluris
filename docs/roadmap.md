@@ -261,8 +261,6 @@ Relevé du 16/12 (dump `20261216-205828`) : aucun lieu sans image, aucun fichier
 
 ## 15. Ordre proposé (à arbitrer par l'Auteur)
 
-1. **Court** : importer la musique en attente (§ 5), remplacer les images
-   provisoires (§ 10).
-2. **Rome** : étoffer la cité, puis l'arc du Paradis (§ 12).
-3. **Influence** : le choix au rendu et les faveurs (§ 6).
-4. **Cadrage d'Yggdrasil**, en parallèle d'une nouvelle cité au lore écrit (§ 13).
+1. **Rome** : étoffer la cité, puis l'arc du Paradis (§ 12).
+2. **Influence** : le choix au rendu et les faveurs (§ 6).
+3. **Cadrage d'Yggdrasil**, en parallèle d'une nouvelle cité au lore écrit (§ 13).
