@@ -2,7 +2,7 @@
 
 Une ligne = un constat vérifiable ; la cocher quand le dump ou le code le dément.
 
-- **Dernier relevé :** 16/12/2026, dump `telluris-dump-20261215-201633.json`.
+- **Dernier relevé :** 16/12/2026, dump `telluris-dump-20261216-071325.json`.
 - **Méthode :** lieux, PNJ, espèces et `event:*` du dump, fichiers de `templates/resources/`, `jsons/`,
   récits de `docs/lore/`, documents de conception et de plan (`docs/*.md`), limites notées dans les
   compétences `.claude/skills/`.
@@ -50,10 +50,9 @@ Fès et Tolède, cités du Rhin.
 ## 2. Bibliothèques
 
 Catégories `bibliotheque` / `grande_bibliotheque` en jeu depuis le 22/11 (tenanciers, enseignes, icône 📚,
-gabarits d'images depuis le 15/12) — aucun lieu jusqu'ici.
+gabarits d'images depuis le 15/12) — deux lieux, à Lutècia.
 
-- [ ] **Lutècia** : « Le Lutrin des Écoles » et « La Grande Bibliothèque du Palais » prêts, images
-  comprises — `jsons/bibliotheques_lutecia_a_importer.json`, **à importer** (images à pousser d'abord).
+- [x] **Lutècia** : « Le Lutrin des Écoles » et « La Grande Bibliothèque du Palais » en base (16/12).
 - [ ] **Alexandrie** : aucune bibliothèque, alors que la Grande Bibliothèque est au cœur de son lore
   (gouvernement du Musée et de la Bibliothèque).
 - [ ] **Villes à scriptorium sans bibliothèque** : Auxerre (2), Chartres (2), Rhemi (2), Orléans (1),
@@ -64,7 +63,7 @@ gabarits d'images depuis le 15/12) — aucun lieu jusqu'ici.
 
 ## 3. Cités presque vides
 
-Sous-lieux par cité (Lutècia : 132, Auxerre : 91, Rhemi : 90, Chartres : 85, Orléans : 59, Reykjavik : 43,
+Sous-lieux par cité (Lutècia : 134, Auxerre : 91, Rhemi : 90, Chartres : 85, Orléans : 59, Reykjavik : 43,
 Mu : 27, Aix : 22). Une fête, une personnalité ou un arc ont besoin de lieux où se poser ; ces cités n'en
 ont presque pas :
 
@@ -81,11 +80,8 @@ ont presque pas :
 
 ## 5. Fichiers à importer en attente (`jsons/` comparé au dump)
 
-- [ ] `bibliotheques_lutecia_a_importer.json` : 4 docs absents du dump (§ 2).
 - [ ] `musique_donjon_mp3_a_importer.json` : `donjon:devant_la_porte_scellee` porte encore le `.wav` au dump.
-- [ ] Les huit autres `*_a_importer.json` sont en base à l'identique ; les deux du vallon des Gelées n'en
-  diffèrent que par les grilles et les nœuds, retouchés depuis dans l'éditeur (à ne pas réimporter). Ces dix
-  fichiers sont à supprimer.
+- [x] Les onze fichiers déjà en base sont supprimés (16/12).
 
 # B. Fait, mais pas fini ou pas appliqué partout
 
@@ -143,9 +139,9 @@ Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
 - [ ] Magie : l'exigence d'arme ne garde pas les capacités des monstres ; auras hostiles et aura à
   `condition` non prises en charge.
 - [ ] Traversées maritimes : la seule mer en jeu est la Manche (6 routes Calais ↔ Douvres).
-- [ ] Doc périmée : `telluris-social-ui` (§ Tavernes, deux fois) dit `allow_origins=["*"]` et « aucune limitation
-  de débit ». Le CORS est pourtant limité à `APP_BASE_URL` et `utils/cadence.py` fixe un plafond. Seule
-  l'absence de jeton CSRF reste à vérifier (cookies `SameSite=Lax`).
+- [x] Doc périmée de `telluris-social-ui` (CORS, plafond de débit) corrigée (16/12).
+- [ ] Aucun jeton CSRF (cookies `SameSite=Lax` seuls) ; le plafond par IP ne garde que la demande de
+  réinitialisation du mot de passe, pas les écritures publiques des tavernes.
 
 # C. Évoqué ou décidé, jamais réalisé
 
@@ -205,7 +201,7 @@ Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
 
 ## 15. Ordre proposé (à arbitrer par l'Auteur)
 
-1. **Court** : vider les imports en attente (§ 5), corriger la doc périmée (§ 11), remplacer les images
+1. **Court** : importer la musique en attente (§ 5), remplacer les images
    provisoires (§ 10).
 2. **Rome** : étoffer la cité, puis l'arc du Paradis (§ 12).
 3. **Influence** : le choix au rendu et les faveurs (§ 6).
