@@ -25,8 +25,11 @@ Annoncer le nombre de tests passés avant de clore (CLAUDE.md §14).
 
 
 ### Tester un générateur `dev/gen_*.py` lancé contre le dump
-- ⚠️ Un générateur n'émet que le **DELTA** : un doc déjà au dump à l'identique (espèce, butin, lieu…) n'est pas ressorti. Après l'import du fichier puis un nouvel export, il quitte la sortie, et un test qui le lisait casse en `KeyError` alors que rien n'a changé (pris le 28/11 : Mu, Hekla, `item:naga`, `espece:malebranche`).
-- **Toujours** `DOCS = VueGeneree(BASE, G.generer(BASE, …))` (`tests/vue_generee.py`), jamais `{d["_id"]: d for d in G.generer(…)}`. Lecture (`DOCS[k]`, `.get`) : la sortie prime, le dump en repli. Appartenance (`in`, itération, `==`) : la sortie seule, donc « le générateur émet-il ce doc ? » et le contrôle d'idempotence gardent leur sens.
+⛔ **RÈGLE ABSOLUE (CLAUDE.md § 14 bis) : un test de générateur passe AVANT comme APRÈS l'import de son lot.** `BASE` = le dump le plus récent, qui **peut déjà contenir le lot** : ce n'est jamais l'état « d'avant ».
+- **Interdit** : comparer à `BASE` comme à l'avant (`apres[:-1] == BASE[x]["pnj"]`, `avant = BASE[pid][…]["choix"]`), affirmer `delta == X`, lire la sortie brute de `G.generer` (un doc déjà au dump n'y est plus ⇒ `KeyError`).
+- **Toujours** : `DOCS = VueGeneree(BASE, G.generer(BASE))` (`tests/vue_generee.py`) et `MONDE = dict(BASE, **lot)` ; affirmer l'**état final** dans `MONDE`. Ce qui doit rester intact se compare à `BASE` **privé de ce que le lot ajoute** (filtrer l'entrée, le choix, la clé du lot). Delta : `⊆ X`, jamais `== X`.
+- **Vérifier les deux états avant de livrer** : contre un dump qui n'a pas le lot (antérieur), et contre `BASE + lot` (le test d'idempotence `delta(generer(BASE + lot), BASE + lot) == []` est obligatoire).
+- ⚠️ `not in BASE` sélectionne les docs neufs : après l'import, la sélection est vide et le test passe **à vide**. La remplacer par la liste des docs que le lot écrit.
 - Un contrôle « aucune autre source de X » qui cherche l'id dans le texte des docs ne compte pas une recette qui **consomme** X (`matieres_premieres`) : seule celle qui le **produit** (`objet_final`) en est une source (`test_le_cristal_jaune_ne_vient_que_des_coffres_de_donjon`).
 
 
