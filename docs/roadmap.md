@@ -182,10 +182,15 @@ Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
 
 ## 10. Images et grilles provisoires
 
-- [ ] Combat **devant la porte scellée** (Mu) : image de l'antre (`IMAGE_COMBAT_PORTE`) et `grille_antre`.
-- [ ] **Sanctuaire-portail de Nidaros** : portail générique (`portail_de_temple_europe02.png`).
+- [x] Combat **devant la porte scellée** (Mu) : image de l'antre (`IMAGE_COMBAT_PORTE`) et `grille_antre` —
+  remplacées le 16/12 (`devant_la_porte_scellee01.webp`, `grille_porte` relevée à l'œil, à retoucher dans
+  l'éditeur au besoin) ; `jsons/images_provisoires_a_importer.json` à importer.
+- [x] **Sanctuaire-portail de Nidaros** : portail générique (`portail_de_temple_europe02.png`) — remplacé le 16/12
+  (`sanctuaire_portail_de_nidaros01.webp`, même fichier à importer). La Hallgrímskirkja a ses images depuis le 11/12.
 - [ ] **Puits de Chartres** (Minotaure) : grille du labyrinthe provisoire, portes à recaler.
-- [ ] Types de propriété **auberge, maison des arts, chemin** : images provisoires.
+- [x] Types de propriété **auberge, maison des arts, chemin** : images provisoires — périmé (16/12) : les cinq
+  types pointent `chambre.jpg`…`domaine.jpg`, plus 30 images régionales (§ 7 de `prompts_images.md`).
+- Lot Gemini des deux images ci-dessus : `dev/gen_images_provisoires.py` (`appliquer` → fichier à importer).
 
 ## 11. Outils et moteur
 

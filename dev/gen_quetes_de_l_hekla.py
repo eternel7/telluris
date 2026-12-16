@@ -36,7 +36,8 @@
 # ⚠️ UN SEUL FICHIER À IMPORTER : jsons/quetes_de_l_hekla_a_importer.json, DELTA seul (CLAUDE.md §18) :
 # espèces (dev/gen_monstres_hekla.py), Aélis de Mu et la carte de Bruges RELUES du dump, docs neufs COMPLETS.
 # Images : dev/gen_images_hekla.py (manifeste dev/batch/hekla/manifeste.json) ; portraits des gardiens copiés de
-# leur image de monstre (`pnj/<slug>_hekla01.webp`). Hallgrímskirkja et Nidaros : portails génériques PROVISOIRES.
+# leur image de monstre (`pnj/<slug>_hekla01.webp`). Hallgrímskirkja et Nidaros : images propres (`IMG`) ;
+# l'image déjà en base fait foi (`CHAMPS_LIEU_DE_LA_BASE`).
 #
 # Usage : python dev/gen_quetes_de_l_hekla.py [jsons/telluris-dump-….json]
 
@@ -151,8 +152,8 @@ PORTRAITS = {
 }
 
 IMG = {
-	HALLGRIM: "portail_de_temple_europe01.webp",      # PROVISOIRE : aucune image de la Hallgrímskirkja
-	NIDAROS: "portail_de_temple_europe02.png",       # PROVISOIRE : aucune image de Nidaros
+	HALLGRIM: "portail_hallgrimskirkja01.webp",       # dev/gen_images_reykjavik.py (en base depuis le 11/12, + 02)
+	NIDAROS: "sanctuaire_portail_de_nidaros01.webp",  # dev/gen_images_provisoires.py (16/12)
 	COMMANDERIE: "commanderie_de_reykjavik01.webp",
 	FORTERESSE: "forteresse_de_l_hekla01.webp",
 	COUR: "cour_de_la_forteresse_de_l_hekla01.webp",

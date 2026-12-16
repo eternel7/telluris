@@ -191,9 +191,9 @@ E_PASSAGE = "enigme:passage_de_cerbere"
 E_NAGA, E_MURENE, E_ECHIDNA = "espece:naga", "espece:murene_geante", "espece:echidna"
 D_CONDUITES, D_LISIERE, D_ANTRE = "donjon:conduites_de_la_lisiere", "donjon:lisiere_des_jardins", "donjon:antre_d_echidna"
 COMBAT_PORTE, D_PORTE = "lieu:combat_devant_la_porte_scellee", "donjon:devant_la_porte_scellee"
-# Carte de la défense de la porte : PROVISOIRE, celle de l'antre (même grille) en attendant l'image de
-# l'Auteur (`devant_la_porte_scellee.webp`, prompt donné le 29/11) — remplacer l'image ET la grille.
-IMAGE_COMBAT_PORTE = "antre_d_echidna.webp"
+# Carte de la défense de la porte : image propre depuis le 16/12 (lot `dev/gen_images_provisoires.py`, 1376 × 768),
+# grille `grille_porte` relevée à l'œil — l'antre lui prêtait image et grille jusque-là.
+IMAGE_COMBAT_PORTE = "devant_la_porte_scellee01.webp"
 # Musiques de lieu (`musique` du doc, utils/musique.py) — Auteur, 29/11.
 MUSIQUE_ANTRE = "Iwan Gabovitch - Dark Ambience Loop.ogg"
 MUSIQUE_CHAMBRE = "Mystical Theme.mp3"
@@ -258,11 +258,28 @@ def grille_antre():
 	return _grille(praticable, eau)
 
 
+def grille_porte():
+	"""Chambre du sceau vue de dessus : mur du fond et dispositif de la porte en haut (0), bassin noir profond en
+	haut à gauche et sa margelle (0), deux canaux peu profonds en diagonale (5), escalier d'entrée au milieu du bas
+	entre les piliers de l'arche (0) ; décombres et colonnes couchées laissés praticables."""
+	murs = ({(x, y) for x in range(L_CARTE) for y in (0, 1)}
+			| {(0, y) for y in range(H_CARTE)} | {(L_CARTE - 1, y) for y in range(H_CARTE)}
+			| {(x, H_CARTE - 1) for x in range(L_CARTE) if x not in (14, 15)}
+			| {(x, y) for x in range(13, 26) for y in (2, 3, 4)}                  # dispositif de la porte
+			| {(x, 2) for x in range(10)} | {(x, 3) for x in range(9)} | {(x, 4) for x in range(8)}
+			| {(x, 5) for x in range(6)} | {(x, 6) for x in range(7)} | {(x, 7) for x in range(5)}  # bassin, margelle
+			| {(13, 14), (13, 15), (16, 14), (16, 15)})                             # piliers de l'arche
+	canaux = {(6, 5), (7, 5), (7, 6), (8, 6), (9, 6), (9, 7), (10, 7), (11, 7), (11, 8), (12, 8), (12, 9), (13, 9),
+			  (20, 10), (21, 10), (20, 11), (21, 11), (22, 11), (23, 11), (23, 12), (24, 12), (25, 12), (25, 13),
+			  (26, 13), (27, 13), (27, 14), (28, 14), (28, 15)}
+	return _grille(lambda x, y: (x, y) not in murs, lambda x, y: (x, y) in canaux)
+
+
 CARTES_COMBAT = {
 	CONDUITES: ("conduites_de_la_lisiere.webp", grille_conduites),
 	LISIERE: ("lisiere_des_jardins.webp", grille_lisiere),
 	COMBAT_ANTRE: ("antre_d_echidna.webp", grille_antre),
-	COMBAT_PORTE: (IMAGE_COMBAT_PORTE, grille_antre),
+	COMBAT_PORTE: (IMAGE_COMBAT_PORTE, grille_porte),
 }
 
 # ── Images des lieux (Auteur, 27/11, en WebP) ──

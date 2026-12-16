@@ -1,0 +1,12 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/r6jkhat5pq44o8ypp4c6n4nmfpis0ctw1klp"
+	],
+	"images": {
+		"porte_scellee": "devant_la_porte_scellee01.webp",
+		"nidaros": "sanctuaire_portail_de_nidaros01.webp"
+	},
+	"echecs": []
+}
