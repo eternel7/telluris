@@ -1,8 +1,8 @@
 # Roadmap
 
-Une ligne = un constat vérifiable ; la cocher quand le dump ou le code le dément.
+Une ligne = un constat vérifiable ; la RETIRER quand le dump ou le code le dément (rien de fait ne reste ici).
 
-- **Dernier relevé :** 16/12/2026, dump `telluris-dump-20261216-071325.json`.
+- **Dernier relevé :** 16/12/2026, dump `telluris-dump-20261216-205828.json`.
 - **Méthode :** lieux, PNJ, espèces et `event:*` du dump, fichiers de `templates/resources/`, `jsons/`,
   récits de `docs/lore/`, documents de conception et de plan (`docs/*.md`), limites notées dans les
   compétences `.claude/skills/`.
@@ -76,8 +76,6 @@ Moteur et premier lot (France, 9 fêtes) en jeu depuis le 15/12 — `docs/lore/s
 - [ ] **Aucune musique d'événement** : 0 des 9 ne porte `musique`.
 - [ ] `/admin/evenements` ne signale pas une image ABSENTE du doc, seulement un fichier introuvable
   (`evenements_admin.manques`) : ses « 0 manque » ne disent rien des images.
-- [ ] **Foire du Lendit** : la plaine (`grandes_halles_alimentaires_europe02.jpg`) et ses deux étals
-  (`negoce_europe_lutecia02/03.webp`) empruntent des images d'autres lieux.
 - [ ] Porte de la plaine du Lendit (Lutècia, case (52, 4)) **provisoire**, à recaler dans l'éditeur.
 
 ### Fêtes décidées, cité en base, sans `event:*`
@@ -106,7 +104,6 @@ Fès et Tolède, cités du Rhin.
 Catégories `bibliotheque` / `grande_bibliotheque` en jeu depuis le 22/11 (tenanciers, enseignes, icône 📚,
 gabarits d'images depuis le 15/12) — deux lieux, à Lutècia.
 
-- [x] **Lutècia** : « Le Lutrin des Écoles » et « La Grande Bibliothèque du Palais » en base (16/12).
 - [ ] **Alexandrie** : aucune bibliothèque, alors que la Grande Bibliothèque est au cœur de son lore
   (gouvernement du Musée et de la Bibliothèque).
 - [ ] **Villes à scriptorium sans bibliothèque** : Auxerre (2), Chartres (2), Rhemi (2), Orléans (1),
@@ -134,10 +131,7 @@ ont presque pas :
 
 ## 5. Fichiers à importer en attente (`jsons/` comparé au dump)
 
-- [x] `musique_donjon_mp3_a_importer.json` : `donjon:devant_la_porte_scellee` porte le `.mp3` au dump
-  `20261216-192940`.
-- [x] `images_provisoires_a_importer.json` (§ 10) : en base au même dump. Les deux fichiers sont supprimés (16/12).
-- [x] Les onze fichiers déjà en base sont supprimés (16/12).
+- Aucun au dump `20261216-205828`.
 
 # B. Fait, mais pas fini ou pas appliqué partout
 
@@ -184,34 +178,14 @@ Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
 
 ## 10. Images et grilles provisoires
 
-- [x] Combat **devant la porte scellée** (Mu) : image de l'antre (`IMAGE_COMBAT_PORTE`) et `grille_antre` —
-  remplacées le 16/12 (`devant_la_porte_scellee01.webp`, `grille_porte` relevée à l'œil, à retoucher dans
-  l'éditeur au besoin) ; en base au dump `20261216-192940`.
-- [x] **Sanctuaire-portail de Nidaros** : portail générique (`portail_de_temple_europe02.png`) — remplacé le 16/12
-  (`sanctuaire_portail_de_nidaros01.webp`, en base au même dump). La Hallgrímskirkja a ses images depuis le 11/12.
-- [x] **Puits de Chartres** (Minotaure) : grille du labyrinthe provisoire, portes à recaler — périmé (16/12) :
-  grille et murs retouchés dans l'éditeur (81 révisions), portes recalées, jouée par l'Auteur.
-  `dev/gen_missions_rang_b_a_lutecia.py` ne réécrit plus aucun doc déjà en base (`a_importer`).
-- [x] Types de propriété **auberge, maison des arts, chemin** : images provisoires — périmé (16/12) : les cinq
-  types pointent `chambre.jpg`…`domaine.jpg`, plus 30 images régionales (§ 7 de `prompts_images.md`).
-- Lot Gemini des deux images ci-dessus : `dev/gen_images_provisoires.py` (`appliquer` → fichier à importer).
+Relevé du 16/12 (dump `20261216-205828`) : aucun lieu sans image, aucun fichier introuvable.
 
-Relevé du 16/12 (dump `20261216-192940`, 899 lieux) : aucun lieu sans image, aucun fichier introuvable.
-
-- [ ] **Portes de rempart** : 99 des 114 tirent leur image du fonds générique `porte_de_ville_*` (seules Chartres
-  et Lutècia ont des portes à leur nom) ; neuf fichiers servent à deux portes de cités différentes (Aix ↔ Douvres ×2,
-  Aix ↔ Alexandrie, Bucarest ↔ Calais ×3, Bucarest ↔ Camelot, Alexandrie ↔ Camelot) ou à trois (Aix, Bucarest,
-  Camelot) ; `porte_de_ville_douves_exterieur01` (Auxerre) sert aussi à deux portes de Lutècia, et
-  `porte_de_ville_route_interieur01` à deux de Lutècia.
 - [ ] **Emprunts d'un autre lieu** : `la_penne_du_parvis` (empenneur) et `le_cierge_du_parvis` (cirier) ←
-  `atelier_d_artisan_europe_lutecia04/02` ; `temple_portail_de_saint_austrelin` ← `temple_europe01` ; étals du
-  Lendit (§ 1).
+  `atelier_d_artisan_europe_lutecia04/02` ; `temple_portail_de_saint_austrelin` ← `temple_europe01`.
 - [ ] **Quais de Calais et de Douvres** : une image pour trois quais par port.
-- [ ] **Caravansérail des seuils** (Petra) : comptoir et intérieur sur la même image.
-- [ ] **Portraits partagés** : gardes templiers des temples-portails (Notre-Dame, Orléans ×4, Petra ×4 sur quatre
-  portraits), marchands du Lendit (portraits de deux boutiques), prêtre ogre des deux temples de Malakor.
 - Voulu, à laisser : salles de combat de l'Enfer sur l'image de leur lieu (modèle `lieu → lieu`) ; cartes de combat
-  génériques des rencontres (`map00NN`, `catacombes000N`) ; portraits d'un même PNJ dans plusieurs lieux (Aélis…).
+  génériques des rencontres (`map00NN`, `catacombes000N`) ; portraits d'un même PNJ dans plusieurs lieux (Aélis,
+  le prêtre de Malakor qui se déplace…) ; images génériques des portes de rempart de France.
 
 ## 11. Outils et moteur
 
@@ -221,7 +195,6 @@ Relevé du 16/12 (dump `20261216-192940`, 899 lieux) : aucun lieu sans image, au
 - [ ] Magie : l'exigence d'arme ne garde pas les capacités des monstres ; auras hostiles et aura à
   `condition` non prises en charge.
 - [ ] Traversées maritimes : la seule mer en jeu est la Manche (6 routes Calais ↔ Douvres).
-- [x] Doc périmée de `telluris-social-ui` (CORS, plafond de débit) corrigée (16/12).
 - [ ] Aucun jeton CSRF (cookies `SameSite=Lax` seuls) ; le plafond par IP ne garde que la demande de
   réinitialisation du mot de passe, pas les écritures publiques des tavernes.
 
