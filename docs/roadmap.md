@@ -189,7 +189,9 @@ Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
   l'éditeur au besoin) ; en base au dump `20261216-192940`.
 - [x] **Sanctuaire-portail de Nidaros** : portail générique (`portail_de_temple_europe02.png`) — remplacé le 16/12
   (`sanctuaire_portail_de_nidaros01.webp`, en base au même dump). La Hallgrímskirkja a ses images depuis le 11/12.
-- [ ] **Puits de Chartres** (Minotaure) : grille du labyrinthe provisoire, portes à recaler.
+- [x] **Puits de Chartres** (Minotaure) : grille du labyrinthe provisoire, portes à recaler — périmé (16/12) :
+  grille et murs retouchés dans l'éditeur (81 révisions), portes recalées, jouée par l'Auteur.
+  `dev/gen_missions_rang_b_a_lutecia.py` ne réécrit plus aucun doc déjà en base (`a_importer`).
 - [x] Types de propriété **auberge, maison des arts, chemin** : images provisoires — périmé (16/12) : les cinq
   types pointent `chambre.jpg`…`domaine.jpg`, plus 30 images régionales (§ 7 de `prompts_images.md`).
 - Lot Gemini des deux images ci-dessus : `dev/gen_images_provisoires.py` (`appliquer` → fichier à importer).

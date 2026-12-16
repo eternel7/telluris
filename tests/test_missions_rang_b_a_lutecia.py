@@ -69,6 +69,25 @@ def test_regeneration_idempotente():
 	assert {d["_id"]: d for d in GEN.generer(apres_import)} == DOCS
 
 
+def test_aucun_doc_deja_en_base_nest_reecrit():
+	"""La base fait foi (grille et murs du labyrinthe retouchés, portes recalées…) : avant comme après l'import,
+	rien de ce qui est en base ne repart."""
+	genere = GEN.generer(DUMP)
+	docs, gardes = GEN.a_importer(genere, DUMP)
+	assert not {d["_id"] for d in docs} & set(DUMP)
+	assert sorted(gardes) == sorted(d["_id"] for d in genere if d["_id"] in DUMP)
+	apres_import = dict(DUMP)
+	apres_import.update(DOCS)
+	assert GEN.a_importer(GEN.generer(apres_import), apres_import)[0] == []
+
+
+def test_un_doc_absent_de_la_base_part():
+	genere = GEN.generer(DUMP)
+	sans_labyrinthe = {i: d for i, d in DUMP.items() if i != GEN.LABYRINTHE}
+	docs, _ = GEN.a_importer(genere, sans_labyrinthe)
+	assert GEN.LABYRINTHE in {d["_id"] for d in docs}
+
+
 def test_les_ids_de_quete_sont_ceux_des_offres():
 	ids = {e["offre"]["id"] for s in offres.SERVICES_LISTABLES for e in MAELYS["services"][s]["offres"]}
 	assert set(GEN.QUETES_B) | set(GEN.QUETES_A) | {GEN.LETTRE_C} == ids
