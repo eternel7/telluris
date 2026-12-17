@@ -38,20 +38,6 @@ function initializeMap(data) {
 	console.groupEnd();
 }
 
-async function loadMapData(lieuId) {
-    try {
-        const response = await fetch(`/api/map-data/${lieuId}`);
-        const data = await response.json();
-        
-        initializeMap(data);
-    } catch (error) {
-        console.error("Erreur lors du chargement :", error);
-    }
-}
-
-// Appeler la fonction au démarrage
-loadMapData(CURRENT_LOCATION);
-
 document.documentElement.style.setProperty('--max-height', MAX_HEIGHT);
 document.documentElement.style.setProperty('--blur-dist',  BLUR_DIST);
 

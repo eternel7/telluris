@@ -18,9 +18,7 @@ RACINE = pathlib.Path(__file__).resolve().parent.parent
 VERBES = {"get", "post", "put", "delete", "patch", "head", "options", "api_route", "websocket"}
 
 # URL appelées par du code client MORT, sans route : à retirer d'ici si le code client disparaît.
-URLS_SANS_ROUTE = {
-	"/api/map-data/X",   # battle_map.js : `loadMapData` jamais appelé (route seulement dans dev/test.py)
-}
+URLS_SANS_ROUTE: set = set()
 
 
 def _source(path: pathlib.Path) -> str:
