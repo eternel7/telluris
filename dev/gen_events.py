@@ -289,6 +289,27 @@ EVENTS = [
 		   "s'est brisée. Personne ne la touche de la journée."]),
 ]
 
+# Musique de chaque fête (demande du 17/12/2026) : morceaux CC0 d'OpenGameArt, à plat dans
+# templates/resources/sounds (crédits : license.txt). Choisis sur leur ambiance, ⚠️ volume NON
+# mesuré (défaut prudent des musiques de l'Enfer) — à régler à l'oreille.
+MUSIQUE_VOLUME = 0.4
+MUSIQUES = {
+	E_PORTAIL: "the_bards_tale.mp3",          # on raconte le frère à la bolas
+	E_LENDIT: "medieval_fair_loop.ogg",       # la foire
+	E_CURIOSITES: "medieval_11.ogg",
+	E_CONVOI: "medieval_exploration.mp3",     # le convoi prend la route
+	E_VENDANGES: "harvest_season.mp3",
+	E_AMPOULE: "medieval_theme.mp3",          # procession, percussions
+	E_MOISSONS: "harvest_season.mp3",
+	E_ASSEMBLEE: "greyarms.ogg",
+	E_JEANNE: "crowded_pub.mp3",              # fête populaire sur le pont
+}
+SONS = os.path.join(RACINE, "templates", "resources", "sounds")
+for _e in EVENTS:
+	if _e["_id"] in MUSIQUES:
+		_e["musique"] = MUSIQUES[_e["_id"]]
+		_e["musique_volume"] = MUSIQUE_VOLUME
+
 
 # ─── PNJ de fête ────────────────────────────────────────────────────────────────────────
 
@@ -726,6 +747,8 @@ def generer(par_id: dict) -> list:
 		fautes = calendrier.fautes_event(e)
 		if fautes:
 			sys.exit(f"ERREUR : {e['_id']} : {fautes}")
+		if e.get("musique") and not os.path.isfile(os.path.join(SONS, e["musique"])):
+			sys.exit(f"ERREUR : {e['_id']} : musique absente de la sonothèque : {e['musique']}")
 	docs += copy.deepcopy(EVENTS)
 	docs += copy.deepcopy(SOUVENIRS)
 	for e in ENIGMES:

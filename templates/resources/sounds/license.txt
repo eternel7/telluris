@@ -369,6 +369,48 @@ Tribal Hangout (Afrique)
   Fichier : taverne/afrique/tribal_hangout_mastered_2_0.mp3
   Source  : https://opengameart.org/content/tribal-hangout
 
+--- Musiques des fêtes des cités (événements `event:*`) ---
+
+Medieval fair [Loop]
+  Auteur  : Woli34
+  Fichier : medieval_fair_loop.ogg
+  Source  : https://opengameart.org/content/medieval-fair-loop
+
+Medieval: Harvest Season
+  Auteur  : RandomMind
+  Fichier : harvest_season.mp3
+  Source  : https://opengameart.org/content/medieval-harvest-season
+
+Crowded Pub
+  Auteur  : Bobjt
+  Fichier : crowded_pub.mp3
+  Source  : https://opengameart.org/content/crowded-pub
+
+Medieval: The Bard's Tale
+  Auteur  : RandomMind
+  Fichier : the_bards_tale.mp3 (copie à la racine de taverne/The_Bards_Tale.mp3)
+  Source  : https://opengameart.org/content/medieval-the-bards-tale
+
+Medieval Theme
+  Auteur  : Umplix
+  Fichier : medieval_theme.mp3 (fourni en WAV, converti en MP3)
+  Source  : https://opengameart.org/content/medieval-theme
+
+Medieval 11
+  Auteur  : Tozan
+  Fichier : medieval_11.ogg
+  Source  : https://opengameart.org/content/medieval-11
+
+Greyarms
+  Auteur  : Tozan
+  Fichier : greyarms.ogg
+  Source  : https://opengameart.org/content/greyarms
+
+Medieval: Exploration
+  Auteur  : RandomMind
+  Fichier : medieval_exploration.mp3
+  Source  : https://opengameart.org/content/medieval-exploration
+
 #####################################################################
 BRUITAGES (SFX)
 #####################################################################
