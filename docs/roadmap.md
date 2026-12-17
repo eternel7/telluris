@@ -2,7 +2,7 @@
 
 Une ligne = un constat vérifiable ; la RETIRER quand le dump ou le code le dément (rien de fait ne reste ici).
 
-- **Dernier relevé :** 16/12/2026, dump `telluris-dump-20261216-205828.json`.
+- **Dernier relevé :** 17/12/2026 (jour / nuit), 16/12/2026, dump `telluris-dump-20261216-205828.json`.
 - **Méthode :** lieux, PNJ, espèces et `event:*` du dump, fichiers de `templates/resources/`, `jsons/`,
   récits de `docs/lore/`, documents de conception et de plan (`docs/*.md`), limites notées dans les
   compétences `.claude/skills/`.
@@ -47,7 +47,7 @@ Le plan large d'origine de Telluris, case par case. ✅ en jeu · 🟡 en partie
 | Case | État | Où on en est |
 |---|---|---|
 | 5.1 Événements globaux du serveur (invasion, épidémie, festival) | 🟡 | Les **fêtes** suivent le calendrier, sans tick, et seule la France en a. Ni invasion, ni épidémie, ni événement de serveur ; menace locale des implantations. |
-| 5.1 Réactions des lieux | 🟡 | Lieux en fête, routes plus sûres, auberges pleines (fêtes seulement). |
+| 5.1 Réactions des lieux | 🟡 | Lieux en fête, routes plus sûres, auberges pleines (fêtes seulement) ; jour / nuit affiché, sans effet ni contenu (§ 10 bis). |
 | 5.1 Quêtes générées en réponse | 🟡 | Épreuves d'apport des fêtes, secours autour des cités ; rien en réponse à une crise. |
 | 5.2 Prix selon l'offre et la demande | ✅ | Marché, stocks, tick d'atelier. |
 | 5.2 Routes commerciales entre cités | 🟡 | Quêtes de transport et portée des recettes ; ni route marchande, ni flux entre cités (les échanges restent à l'intérieur d'une cité). |
@@ -60,7 +60,7 @@ Le plan large d'origine de Telluris, case par case. ✅ en jeu · 🟡 en partie
 ## Au-delà du plan initial (en jeu)
 
 Écoles de magie et compétences de vocation, renseignement 🔎, montures, recrutement et compagnie, influence
-politique, énigmes, fêtes et calendrier, colonisation, propriétés à ateliers, commandes sur mesure, traversées,
+politique, énigmes, fêtes et calendrier, cycle jour / nuit, colonisation, propriétés à ateliers, commandes sur mesure, traversées,
 portails de Notre-Dame, banc de quête 🧪, lore consultable et écoutable.
 
 # A. Manques de contenu
@@ -187,6 +187,32 @@ Relevé du 16/12 (dump `20261216-205828`) : aucun lieu sans image, aucun fichier
   génériques des rencontres (`map00NN`, `catacombes000N`) ; portraits d'un même PNJ dans plusieurs lieux (Aélis,
   le prêtre de Malakor qui se déplace…) ; images génériques des portes de rempart de France.
 
+## 10 bis. Cycle jour / nuit (en jeu depuis le 17/12)
+
+Moteur : `utils/calendrier.py` (nuit = 1/3 du jour, 20:00 → 04:00), condition `periode`, en-tête ☀/🌙,
+voile de nuit, aube et crépuscule visuels sur /play. Reste à faire :
+
+- [ ] **Aucun contenu n'emploie `periode`** : ni PNJ de nuit, ni barrière nocturne, ni réplique `{moment}`.
+- [ ] Un PNJ de nuit n'**apparaît** qu'à la prochaine entrée dans le lieu (tirage à l'entrée) ; un PNJ de
+  jour, lui, s'efface bien à 20:00.
+- [ ] **Quêtes** (spec § 6.3) : aucun objectif ni délai lié à la période (rencontre de nuit, escorte à
+  finir avant la nuit, attendre l'aube).
+- [ ] **Aucun effet de jeu** de la nuit : rencontres, routes, donjons inchangés (spec § 6.4, § 6.5).
+- [ ] Aube et crépuscule absents de **/combat** (voile tout-ou-rien) ; aucun voile sur un lieu sans grille.
+- [ ] **Condition `cycle:*`** du sac de Manannán (`plan_sac_de_manannan.md`) : son `cycle:nuit` doit lire
+  `calendrier.periode_journee`, jamais refaire le calcul.
+
+**Propositions (à arbitrer par l'Auteur)** :
+
+- [ ] Nuit plus dangereuse hors des cités : facteur des combats de zone la nuit (variable de monde, comme
+  `EVENT_ROUTES_FACTEUR`), et espèces `nocturne` qui ne sortent ou ne se multiplient que la nuit.
+- [ ] Couvre-feu : portes de rempart fermées la nuit sauf laissez-passer ; gardes de nuit aux portes.
+- [ ] Boutiques fermées la nuit (tenancier absent), tavernes et receleurs ouverts ; 🔎 de la pègre la nuit.
+- [ ] Furtivité : bonus de dissimulation la nuit à ciel ouvert, lanterne ou torche qui l'annule.
+- [ ] Fêtes nocturnes (feux de la Saint-Jean, Lumières) : `periode` sur une ambiance ou une image d'événement.
+- [ ] Nuit à l'auberge : on se réveille à l'aube, réplique de l'aubergiste selon `{moment}`.
+- [ ] Habillage : musique de nuit, fenêtres éclairées, ciel étoilé sur les cartes de pays.
+
 ## 11. Outils et moteur
 
 - [ ] Grille d'une cité **lue par matières** (`gen_grille_image.py --matieres --sans-nav`) : ligne de commande
@@ -256,7 +282,8 @@ Relevé du 16/12 (dump `20261216-205828`) : aucun lieu sans image, aucun fichier
 6. Guilde du joueur (plan initial 4.1) : hors implantation, tailles Duo → Légion, puis réputation
    collective et quêtes de guilde.
 7. Synergie d'affinité en combat (plan initial 4.2).
-8. Monde vivant (plan initial 5.1, 5.2) : événements de crise (invasion, épidémie) sur le modèle paresseux des
+8. Jour / nuit : contenu `periode` (PNJ, barrières, répliques), puis les effets arbitrés (§ 10 bis).
+9. Monde vivant (plan initial 5.1, 5.2) : événements de crise (invasion, épidémie) sur le modèle paresseux des
    fêtes, avec quêtes en réponse ; routes marchandes entre cités, une fois les mers ouvertes (§ 13).
 
 ## 15. Ordre proposé (à arbitrer par l'Auteur)
