@@ -427,6 +427,9 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 	# {periode} / {moment} — jamais d'heure chiffrée dans la bouche d'un PNJ. Forçage du banc 🧪.
 	periode_ici = calendrier.periode_effective(character, now_ev)
 	placeholders.setdefault("periode", periode_ici)
+	# Comptoir clos la nuit (utils/horaires.py) : flag pour des répliques « à la porte ».
+	from utils import horaires
+	flags["boutique_fermee"] = periode_ici == "nuit" and horaires.ferme_la_nuit(lieu_doc)
 	placeholders.setdefault("moment", calendrier.moment_effectif(character, now_ev))
 	contexte = pnj.contexte_dialogue(character, pnj_doc, _rel, flags, placeholders,
 									 quetes.quetes_reussies(character),

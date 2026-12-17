@@ -310,6 +310,9 @@ utils/
                          #   CYCLE JOUR / NUIT calculé (`CYCLE_NUIT_FRACTION` du jour, centré sur minuit : 20:00 → 04:00) :
                          #   `etat_journee`, condition `periode: "jour"|"nuit"` PARTAGÉE dialogues + accès + présence PNJ,
                          #   placeholders {periode}/{moment}, forçage banc 🧪 (`periode_forcee`), voile des lieux à ciel ouvert
+  horaires.py            # boutiques et nuit (pur) : comptoir CLOS la nuit (achat, vente, marchandage, commandes ;
+                         #   `routers/user._comptoir_ouvert`), commerces de garde + tags `ouvert_nuit`/`ferme_nuit`,
+                         #   image `images_nuit` (fête > nuit > ordinaire), marqueur `ferme_nuit` grisé par cycle.js
   fetes.py               # habillage d'un lieu en fête (pur) : image de l'événement sur une VUE du lieu, musique,
                          #   ambiance tirée à l'entrée, bulle d'annonce une fois par édition, date de /play
   evenements_admin.py    # /admin/evenements (pur) : calendrier, en cours, à venir (heure réelle), manques d'un événement

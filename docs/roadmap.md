@@ -199,6 +199,9 @@ voile de nuit, aube et crépuscule visuels sur /play. Reste à faire :
   finir avant la nuit, attendre l'aube).
 - [ ] **Aucun effet de jeu** de la nuit : rencontres, routes, donjons inchangés (spec § 6.4, § 6.5).
 - [ ] Aube et crépuscule absents de **/combat** (voile tout-ou-rien) ; aucun voile sur un lieu sans grille.
+- [ ] **Boutiques la nuit** (comptoir clos, en jeu) : aucune `images_nuit` produite ; l'annonce d'une boutique
+  proche ne dit pas qu'elle est fermée ; écriture au scriptorium et service PNJ `vente` restent ouverts la nuit ;
+  le bouton 🏷️ « volets clos » ne change qu'au rechargement (le serveur tranche).
 - [ ] **Condition `cycle:*`** du sac de Manannán (`plan_sac_de_manannan.md`) : son `cycle:nuit` doit lire
   `calendrier.periode_journee`, jamais refaire le calcul.
 
@@ -207,7 +210,7 @@ voile de nuit, aube et crépuscule visuels sur /play. Reste à faire :
 - [ ] Nuit plus dangereuse hors des cités : facteur des combats de zone la nuit (variable de monde, comme
   `EVENT_ROUTES_FACTEUR`), et espèces `nocturne` qui ne sortent ou ne se multiplient que la nuit.
 - [ ] Couvre-feu : portes de rempart fermées la nuit sauf laissez-passer ; gardes de nuit aux portes.
-- [ ] Boutiques fermées la nuit (tenancier absent), tavernes et receleurs ouverts ; 🔎 de la pègre la nuit.
+- [ ] 🔎 de la pègre la nuit (receleurs, informateurs nocturnes).
 - [ ] Furtivité : bonus de dissimulation la nuit à ciel ouvert, lanterne ou torche qui l'annule.
 - [ ] Fêtes nocturnes (feux de la Saint-Jean, Lumières) : `periode` sur une ambiance ou une image d'événement.
 - [ ] Nuit à l'auberge : on se réveille à l'aube, réplique de l'aubergiste selon `{moment}`.

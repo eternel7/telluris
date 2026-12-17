@@ -237,7 +237,7 @@ def test_compagnon_range_dans_son_propre_sac(db, monkeypatch):
 	assert compagnon["inventaire"][0]["contenu"] == ["item:pomme"] and principal["inventaire"] == []
 
 
-def test_vendre_un_contenant_plein_refuse(db, monkeypatch):
+def test_vendre_un_contenant_plein_refuse(db, monkeypatch, en_plein_jour):
 	perso = _perso([{"item": "item:besace", "poids": 0.5, "contenu": ["item:pomme"]}])
 	monkeypatch.setattr(ru, "_acteur", lambda _u, _b: (perso, perso))
 	monkeypatch.setattr(ru, "_current_lieu_doc", lambda p: {"_id": "lieu:echoppe"})
@@ -339,6 +339,27 @@ def boutique(db, monkeypatch):
 	monkeypatch.setattr(ru, "_inventory_payload", lambda c, p=None: {})
 	monkeypatch.setattr(ru, "_fiche_payload", lambda c: None)
 	monkeypatch.setattr(ru.recrutement, "porteurs_effectifs", lambda *a: [])
+	# En plein jour : `now_epoch` figé à 0 tombe à minuit de Telluris, où le comptoir est clos.
+	from utils import calendrier
+	monkeypatch.setattr(calendrier, "periode_effective", lambda c, n: "jour")   # = en_plein_jour
+
+
+def test_la_nuit_le_comptoir_est_clos(boutique, monkeypatch):
+	"""Une échoppe ordinaire refuse vente, achat, marchandage et liste la nuit (utils/horaires.py)."""
+	from utils import calendrier, horaires
+	monkeypatch.setattr(calendrier, "periode_effective", lambda c, n: "nuit")
+	perso = _perso(["item:pomme"])
+	monkeypatch.setattr(ru, "_acteur", lambda _u, _b: (perso, perso))
+	monkeypatch.setattr(ru, "get_selected_character", lambda _u: perso)
+	appels = [lambda: asyncio.run(ru.sell_item({"_id": "user:a"}, {"index": 0, "item_id": "item:pomme"})),
+			  lambda: asyncio.run(ru.buy_item({"_id": "user:a"}, {"item_id": "item:pomme"})),
+			  lambda: asyncio.run(ru.marchander_item({"_id": "user:a"}, {"sens": "achat", "item_id": "item:pomme"})),
+			  lambda: ru.marchand_quotes({"_id": "user:a"})]
+	for appel in appels:
+		with pytest.raises(HTTPException) as e:
+			appel()
+		assert e.value.status_code == 403 and e.value.detail == horaires.REFUS
+	assert perso["inventaire"] == ["item:pomme"]
 
 
 def test_vendables_listent_le_contenu_des_contenants(boutique, maree, monkeypatch):

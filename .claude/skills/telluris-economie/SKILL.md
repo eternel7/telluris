@@ -56,6 +56,12 @@ Conception arbitrée : `docs/conception_contenants.md` ; lore : `docs/lore/monde
 
 
 
+### Comptoir clos la nuit (`utils/horaires.py`, Auteur 17/12/2026)
+- La NUIT (`calendrier.periode_effective`, banc 🧪 compris), une boutique ordinaire garde sa porte ouverte mais son **comptoir est clos** : `routers/user._comptoir_ouvert` → 403 `horaires.REFUS` (préfixe 🌙, dit tel quel par le client) sur `marchand/quotes`, `sell_item`, `buy_item`, `marchander` et TOUTES les routes de commande (`routers/commande._acces`). Stocks, prix, ateliers, commandes en cours, échanges avec la cité : inchangés. Le tenancier reste présent pour les REMISES (course, apport) « à la porte » ; flag de dialogue `boutique_fermee`.
+- **Ouverts la nuit** : capacités taverne / étable, `CATEGORIES_OUVERTES_NUIT` (temples, apothicaires, Cour des miracles, quais) ; tags `ouvert_nuit` / `ferme_nuit` (prioritaire). Le négociant ordinaire FERME. L'atelier d'une propriété suit sa catégorie (coffre, caisse, personnel restent accessibles).
+- **Image de nuit** : liste EXPLICITE `images_nuit` du lieu (`horaires.vue_nuit`, même grille que l'image ordinaire), priorité fête > nuit > ordinaire ; la nuit, aucune variante « avec le PNJ » (`image_lieu`).
+- **Carte** : marqueur `ferme_nuit` (`lieux.passages_carte`) grisé en direct par `cycle.js` (`racine` → `.cycle-nuit`), infobulle « fermée jusqu'à l'aube » ; bouton 🏷️ « volets clos » au rendu. Tests d'endpoint marchand : fixture `en_plein_jour` (tests/conftest.py). Verrouillé par `tests/test_horaires.py`, `test_contenants::test_la_nuit_le_comptoir_est_clos`.
+
 ### Négociant — le « marchand pur » (`utils/negoce.py`)
 Catégorie de lieu `negociant` (`CATEGORIES_NEGOCE`, prédicat `marche.est_negociant`) : **aucune recette**, il achète **tout** (`lieu_buys`) — sauf un `marche.item_invendable` (`SOUS_CATEGORIES_INVENDABLES` : la carte d'aventurier, Auteur 11/11), refusé par `lieu_buys` partout, donc absent de tout panneau de vente. Boutique de ville posée à l'éditeur (`creation_options` la propose) ou employé au poste `bureau_marchand` d'une propriété (cf. `telluris-proprietes`). Verrouillé par `tests/test_negoce.py` et `tests/test_proprietes_endpoints.py` § Négociant.
 - **Rachat** = `V × (1 − commission)`, `V` = pmin, commission **linéaire** en relation (`NEGOCE_COMMISSION_MAX` 30 % à 0 → `_MIN` 10 % à 100). Ni stock ni marchandage : `/marchander` sens vente → 403. Chokepoint `routers/user._prix_vente_joueur` (affiché = appliqué). Toujours < V : anti-arbitrage.

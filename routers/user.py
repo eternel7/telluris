@@ -2374,6 +2374,14 @@ def _current_lieu_doc(character: dict) -> dict | None:
 	return proprietes.atelier_actif(character, lieu, get_doc) or lieu
 
 
+def _comptoir_ouvert(character: dict, lieu_doc: dict | None) -> None:
+	"""403 si le comptoir de ce lieu est CLOS (nuit, boutique ordinaire — `utils/horaires.py`) :
+	achat, vente, marchandage et commandes. Le lieu se visite, le tenancier prend les remises."""
+	from utils import calendrier, horaires
+	if horaires.comptoir_clos(lieu_doc, calendrier.periode_effective(character, now_epoch())):
+		raise HTTPException(status_code=403, detail=horaires.REFUS)
+
+
 def _find_ref(refs: list, idx, item_id):
 	"""Comme _take_ref mais sans retirer : renvoie la réf ciblée (index vérifié item_id,
 	repli premier exemplaire), ou None. Utilisé par le marchandage (lecture seule)."""
@@ -2487,6 +2495,7 @@ def marchand_quotes(
 	if not character:
 		raise HTTPException(status_code=404, detail="Personnage introuvable")
 	lieu_doc = _current_lieu_doc(character)
+	_comptoir_ouvert(character, lieu_doc)
 	relation = get_relation(character, lieu_doc)
 	porteurs = recrutement.porteurs_effectifs(character, get_doc)
 	return {
@@ -2558,6 +2567,7 @@ async def sell_item(
 		raise HTTPException(status_code=403, detail=banc_test_util.REFUS_MONDE_PARTAGE)
 
 	lieu_doc = _current_lieu_doc(principal)
+	_comptoir_ouvert(principal, lieu_doc)
 	if proprietes.vend_au_proprietaire(principal, lieu_doc, get_doc):
 		raise HTTPException(status_code=403, detail="Vos affaires avec lui se règlent au 📦 Coffre.")
 	relation = get_relation(principal, lieu_doc)
@@ -2648,6 +2658,7 @@ async def buy_item(
 		raise HTTPException(status_code=404, detail="Personnage introuvable")
 
 	lieu_doc = _current_lieu_doc(character) or {}
+	_comptoir_ouvert(character, lieu_doc)
 	relation = get_relation(character, lieu_doc)
 	if relation_value(relation) <= 0:
 		raise HTTPException(status_code=403, detail="Ce marchand refuse de traiter avec vous.")
@@ -2742,6 +2753,7 @@ async def marchander_item(
 		raise HTTPException(status_code=422, detail="Sens de marchandage invalide")
 
 	lieu_doc = _current_lieu_doc(character) or {}
+	_comptoir_ouvert(character, lieu_doc)
 	relation = get_relation(character, lieu_doc)
 	if relation_value(relation) <= 0:
 		raise HTTPException(status_code=403, detail="Ce marchand refuse de traiter avec vous.")

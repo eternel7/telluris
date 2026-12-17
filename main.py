@@ -56,6 +56,7 @@ from utils import aide as aide_util
 from utils import enigmes as enigmes_util
 from utils import images_lieu as images_lieu_util
 from utils import calendrier as calendrier_util
+from utils import horaires as horaires_util
 from utils import fetes as fetes_util
 from utils import evenements_admin as evenements_admin_util
 from utils import filtres_boutique
@@ -981,7 +982,12 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	events_lieu = fetes_util.events_ici(
 		events_monde, now_fete, grid_doc.get("_id"), calendrier_util.ancetres(grid_doc, get_doc),
 		calendrier_util.events_forces(character))
-	doc_image = fetes_util.vue_image(grid_doc, events_lieu, _image_servable) or grid_doc
+	# Image : fête > NUIT (`images_nuit` du lieu, utils/horaires.py) > ordinaire. La période est
+	# celle du personnage (forçage du banc 🧪 compris).
+	periode_ici = calendrier_util.periode_effective(character, now_fete)
+	vue_fete = fetes_util.vue_image(grid_doc, events_lieu, _image_servable)
+	vue_nuit = None if vue_fete else horaires_util.vue_nuit(grid_doc, periode_ici, _image_servable)
+	doc_image = vue_fete or vue_nuit or grid_doc
 	change |= images_lieu_util.poser_image_tiree(character, doc_image, _image_servable, entree_lieu)
 	change |= fetes_util.poser_ambiance(character, grid_doc.get("_id"), events_lieu, entree_lieu)
 	annonces_fete, _vus_change = fetes_util.annonces_a_montrer(character, events_lieu, now_fete, events_monde)
@@ -1111,7 +1117,8 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# (repli silencieux sur l'image de base — ex. version « _vide » — si absente du disque).
 	# ⚠️ Une seule image de fond pour le lieu : le PREMIER présent qui en propose une la donne
 	# (deux variantes ne se superposent pas, il n'y a qu'un décor).
-	for _p in pnjs_presents:
+	# La nuit, une image de nuit EST la scène (volets clos) : aucune variante « avec le PNJ ».
+	for _p in ([] if vue_nuit else pnjs_presents):
 		if _p["ici"] and _p.get("image_lieu") and os.path.exists(
 				os.path.join(TOWNS_IMAGES_PATH, _p["image_lieu"])):
 			image = _p["image_lieu"]
@@ -1488,6 +1495,10 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 			# Cycle jour / nuit : paramètres du calendrier pour l'horloge de l'en-tête et le voile
 			# de nuit d'un lieu à ciel ouvert (`scripts/cycle.js` refait le calcul, sans requête).
 			"cycle": calendrier_util.cycle_payload(now_fete, grid_doc, character),
+			# Comptoir clos la nuit (boutique ordinaire, utils/horaires.py) : le bouton 🏷️ le dit ;
+			# le serveur refuse achat, vente, marchandage et commandes.
+			"comptoir_clos": horaires_util.comptoir_clos(
+				proprietes_util.atelier_actif(character, grid_doc, get_doc) or grid_doc, periode_ici),
 			# Montrée en bulle à l'ENTRÉE seulement (un rafraîchissement ne la répète pas).
 			"ambiance_fete": fetes_util.ambiance(character, grid_doc.get("_id")) if entree_lieu else None,
 			"annonces_fete": annonces_fete,

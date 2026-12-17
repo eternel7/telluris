@@ -119,6 +119,7 @@ def voile_hors_pays(cells) -> list[str]:
 def passages_carte(connexions, lieu_id: str, est_fermee, get_doc_fn=get_doc) -> list[dict]:
 	"""Marqueurs de passage d'une carte : `[{x, y, link_id, type, label, categorie, famille,
 	rgb, icone, metier}]`, un par nœud de `connexions` posé sur `lieu_id` avec un `pos`.
+	`ferme_nuit` (posé seulement quand vrai) : la destination est une boutique qui ferme la nuit.
 	`label` = celui du nœud DESTINATION (`noeud_destination`, vu depuis la case du marqueur),
 	sinon le libellé de son lieu ; `type` = `metadata.type` (ville, chemin, pays…) ;
 	`categorie` et le bloc `enseignes_icones.icone_lieu` = ceux du lieu DESTINATION (couleur,
@@ -148,6 +149,11 @@ def passages_carte(connexions, lieu_id: str, est_fermee, get_doc_fn=get_doc) -> 
 				"type": (conn.get("metadata") or {}).get("type"), "label": label,
 				"categorie": None if interne else doc_dest.get("categorie")}
 			marque.update(enseignes_icones.ROUTE if interne else enseignes_icones.icone_lieu(doc_dest))
+			# Boutique qui ferme la nuit (utils/horaires.py) : le client grise le marqueur la nuit.
+			if not interne:
+				from utils import horaires
+				if horaires.ferme_la_nuit(doc_dest):
+					marque["ferme_nuit"] = True
 			out.append(marque)
 	return out
 
