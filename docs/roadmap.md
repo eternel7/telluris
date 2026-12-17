@@ -199,8 +199,15 @@ voile de nuit, aube et crépuscule visuels sur /play. Reste à faire :
   finir avant la nuit, attendre l'aube).
 - [ ] **Aucun effet de jeu** de la nuit : rencontres, routes, donjons inchangés (spec § 6.4, § 6.5).
 - [ ] Aube et crépuscule absents de **/combat** (voile tout-ou-rien) ; aucun voile sur un lieu sans grille.
-- [ ] **Boutiques la nuit** (comptoir clos, en jeu) : aucune `images_nuit` produite ; l'annonce d'une boutique
-  proche ne dit pas qu'elle est fermée ; écriture au scriptorium et service PNJ `vente` restent ouverts la nuit ;
+- [ ] **Images de nuit des boutiques** (`images_nuit`, aucune produite) : 331 boutiques fermées la nuit dans
+  9 cités (Lutecia 72, Reims 62, Auxerre 60, Chartres 60, Orléans 43, Reykjavik 28…), une image chacune, aucune
+  partagée (dump du 16/12). À prévoir : un générateur `dev/gen_images_nuit.py` sur le modèle de
+  `gen_images_mu.py` (préparer → compter → avancer), lot Gemini batch (`gen_images_magasins`, `MODELE_GEMINI`),
+  image du jour jointe en référence (« même scène, de nuit, volets clos »), MÊME cadrage (la grille ne change
+  pas) ; sortie `templates/resources/towns/<image>_nuit.webp`, puis UN fichier à importer qui n'ajoute que
+  `images_nuit` (régénération idempotente). Coût estimé ≈ 6,60 € en lot (0,02 €/image) ; une cité d'abord
+  (Lutecia) pour juger le gabarit. Les ouvertes la nuit (tavernes, temples…) : plus tard, au choix.
+- [ ] **Boutiques la nuit** (comptoir clos, en jeu) : l'annonce d'une boutique proche ne dit pas qu'elle est fermée ; écriture au scriptorium et service PNJ `vente` restent ouverts la nuit ;
   le bouton 🏷️ « volets clos » ne change qu'au rechargement (le serveur tranche).
 - [ ] **Condition `cycle:*`** du sac de Manannán (`plan_sac_de_manannan.md`) : son `cycle:nuit` doit lire
   `calendrier.periode_journee`, jamais refaire le calcul.
