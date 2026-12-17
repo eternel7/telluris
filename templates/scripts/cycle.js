@@ -8,7 +8,11 @@
 // dev/test_cycle_client.js contre les valeurs de tests/test_cycle_jour_nuit.py.
 //   • nuit = `fraction_nuit` du jour, CENTRÉE sur minuit ; jour = [début du jour, début de la nuit[ ;
 //   • `forcee` (banc 🧪, personnage de test) impose la période affichée et le voile ;
-//   • `exterieur` : le lieu se voile de bleu la nuit (catégories / tags lus au serveur).
+//   • `exterieur` : le lieu se voile de bleu la nuit (catégories / tags lus au serveur) ;
+//   • AUBE et CRÉPUSCULE (/play seulement, option `progressif`) : PUREMENT visuels — le
+//     voile bleu monte / descend sur `transition_heures` de part et d'autre de 20:00 / 04:00 et une
+//     lueur chaude (rose-or à l'aube, orangée au crépuscule) culmine à la transition. La période
+//     des conditions et de l'en-tête reste binaire ; /combat garde le voile tout-ou-rien.
 //
 // Fonctions PURES en tête (testées), installation ensuite.
 
@@ -66,6 +70,39 @@ function cycleVoile(etat, cfg) {
 	return !!cfg.exterieur && cyclePeriodeAffichee(etat, cfg) === 'nuit';
 }
 
+// Ambiance visuelle à l'instant `nowSec` : {phase: jour|aube|crepuscule|nuit, nuit: 0..1 (opacité
+// du voile bleu), chaud: 0..1 (lueur de l'aube / du crépuscule)}. Période forcée (banc 🧪) : plein
+// jour ou pleine nuit, sans lueur.
+function cycleAmbiance(nowSec, cfg) {
+	if (cfg.forcee === 'jour' || cfg.forcee === 'nuit') {
+		return { phase: cfg.forcee, nuit: cfg.forcee === 'nuit' ? 1 : 0, chaud: 0 };
+	}
+	const spj = Number(cfg.secondes_par_jour);
+	const h = cycleModulo(Number(nowSec) - Number(cfg.origine), spj) * 24 / spj;
+	const f = Number(cfg.fraction_nuit);
+	const debutJour = 24 * f / 2, debutNuit = 24 - debutJour;
+	// Fenêtre bornée : elle ne déborde jamais sur la moitié du jour ou de la nuit.
+	const w = Math.max(0, Math.min(Number(cfg.transition_heures) || 0, debutJour, (debutNuit - debutJour) / 2));
+	const dans = centre => {
+		if (!(w > 0)) return null;
+		const d = cycleModulo(h - centre + 12, 24) - 12;          // écart signé à la transition
+		return (d >= -w && d < w) ? (d + w) / (2 * w) : null;     // 0 → 1 à travers la fenêtre
+	};
+	const tc = dans(debutNuit);
+	if (tc !== null) return { phase: 'crepuscule', nuit: tc, chaud: Math.sin(Math.PI * tc) };
+	const ta = dans(debutJour);
+	if (ta !== null) return { phase: 'aube', nuit: 1 - ta, chaud: Math.sin(Math.PI * ta) };
+	const p = cycleEtat(nowSec, cfg).periode;
+	return { phase: p, nuit: p === 'nuit' ? 1 : 0, chaud: 0 };
+}
+
+// Icône de l'en-tête : 🌅 à l'aube, 🌇 au crépuscule (forme seule : la période reste binaire).
+function cycleIcone(amb, periode) {
+	if (amb && amb.phase === 'aube') return '🌅';
+	if (amb && amb.phase === 'crepuscule') return '🌇';
+	return periode === 'nuit' ? '🌙' : '☀';
+}
+
 // « 21:40 » — heure LOCALE du navigateur d'un instant epoch (infobulles).
 function cycleHeureLocale(sec) {
 	const d = new Date(sec * 1000);
@@ -80,26 +117,49 @@ function cycleTitre(etat, cfg) {
 
 // ── Installation ────────────────────────────────────────────────────────────
 
-// `el` : {heure, date, dateLibelle, voile} (chacun facultatif). Rafraîchi toutes les 5 s, sans
-// requête ; chaque nœud n'est réécrit que si son contenu CHANGE (rendu stable, Convention §17).
+// `el` : {heure, date, dateLibelle, voile, ciel, progressif} (chacun facultatif). `progressif` (/play) :
+// icône 🌅/🌇, voile PROGRESSIF et lueur d'aube / de crépuscule (`ciel`) ; sinon (/combat) : voile
+// tout-ou-rien (classe `nuit`).
+// Rafraîchi toutes les 5 s, sans requête ; chaque nœud n'est réécrit que si son contenu CHANGE
+// (rendu stable, Convention §17) — opacités arrondies au centième.
 function installerCycle(cfg, el) {
 	if (!cfg || !(Number(cfg.secondes_par_jour) > 0)) return null;
 	const e = el || {};
 	const ecrire = (noeud, prop, val) => { if (noeud && noeud[prop] !== val) noeud[prop] = val; };
 	const maj = () => {
-		const etat = cycleEtat(Date.now() / 1000, cfg);
-		ecrire(e.heure, 'textContent', cycleTexteHeure(etat, cfg));
+		const maintenant = Date.now() / 1000;
+		const etat = cycleEtat(maintenant, cfg);
+		const amb = e.progressif ? cycleAmbiance(maintenant, cfg) : null;
+		ecrire(e.heure, 'textContent', amb
+			? cycleIcone(amb, cyclePeriodeAffichee(etat, cfg)) + ' ' + etat.heure : cycleTexteHeure(etat, cfg));
 		ecrire(e.heure, 'title', cycleTitre(etat, cfg));
 		ecrire(e.dateLibelle, 'textContent', cycleLibelleDate(etat, cfg.mois));
 		if (e.date) {
 			ecrire(e.date.dataset, 'jourSuivant', String(Math.floor(etat.jourSuivantSec)));
 			ecrire(e.date, 'title', 'Jour suivant à ' + cycleHeureLocale(etat.jourSuivantSec));
 		}
-		if (e.voile) {
+		if (amb) {
+			const voile = cfg.exterieur ? Math.round(amb.nuit * 100) / 100 : 0;
+			const chaud = cfg.exterieur ? Math.round(amb.chaud * 100) / 100 : 0;
+			if (e.voile) ecrire(e.voile.style, 'opacity', String(voile));
+			if (e.ciel) ecrire(e.ciel.style, 'opacity', String(chaud));
+			const classe = amb.phase === 'aube' ? 'aube' : 'crepuscule';   // teinte gardée hors fenêtre
+			if (e.ciel && chaud > 0 && !e.ciel.classList.contains(classe)) {
+				e.ciel.classList.remove('aube', 'crepuscule');
+				e.ciel.classList.add(classe);
+			}
+		} else if (e.voile) {
 			const v = cycleVoile(etat, cfg);
 			if (e.voile.classList.contains('nuit') !== v) e.voile.classList.toggle('nuit', v);
 		}
 	};
+	// Premier rendu SANS fondu : la page s'ouvre sur l'ambiance du moment, pas sur un lever de rideau.
+	const couches = [e.voile, e.ciel].filter(Boolean);
+	couches.forEach(c => { c.style.transition = 'none'; });
 	maj();
+	if (couches.length) {
+		void couches[0].offsetWidth;   // applique l'état initial avant de rendre le fondu
+		couches.forEach(c => { c.style.transition = ''; });
+	}
 	return setInterval(maj, 5000);
 }

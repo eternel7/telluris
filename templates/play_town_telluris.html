@@ -1937,7 +1937,12 @@
 		.voile-nuit { position: absolute; inset: 0; pointer-events: none; background: rgba(12, 26, 78, .42);
 			opacity: 0; transition: opacity 6s ease; }
 		.voile-nuit.nuit { opacity: 1; }
-		@media (prefers-reduced-motion: reduce) { .voile-nuit { transition: none; } }
+		/* Aube et crépuscule (purement visuels) : le voile bleu prend une opacité PROGRESSIVE posée par
+		   cycle.js, et cette lueur chaude culmine à 04:00 / 20:00 — rose-or à l'aube, orangée au crépuscule. */
+		.voile-ciel { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 6s ease; }
+		.voile-ciel.aube { background: linear-gradient(to bottom, rgba(255, 176, 150, .38), rgba(255, 214, 150, .2)); }
+		.voile-ciel.crepuscule { background: linear-gradient(to bottom, rgba(255, 112, 40, .4), rgba(170, 60, 96, .28)); }
+		@media (prefers-reduced-motion: reduce) { .voile-nuit, .voile-ciel { transition: none; } }
 		/* Déplacement au clic : cases joignables surlignées quelques secondes (`_surlignerJoignables`),
 		   1 px par case comme le voile ; apparaît/s'efface en fondu. */
 		#carte-joignables {
@@ -2355,7 +2360,7 @@
 			<div class="grid-placeholder">
 				<div class="viewport" id="swipe-zone">
 					<img id="bg-image" src="{{ url_for(image_route, path=image) }}">
-					<div id="carte-calque">{% if carte_voile is not none %}<canvas id="carte-voile"></canvas>{% endif %}{% if carte_clic %}<canvas id="carte-joignables"></canvas>{% endif %}{% if cycle and cycle.exterieur %}<div id="voile-nuit" class="voile-nuit{{ ' nuit' if (cycle.forcee or cycle.periode) == 'nuit' else '' }}"></div>{% endif %}</div>
+					<div id="carte-calque">{% if carte_voile is not none %}<canvas id="carte-voile"></canvas>{% endif %}{% if carte_clic %}<canvas id="carte-joignables"></canvas>{% endif %}{% if cycle and cycle.exterieur %}<div id="voile-nuit" class="voile-nuit{{ ' nuit' if (cycle.forcee or cycle.periode) == 'nuit' else '' }}"></div><div id="voile-ciel" class="voile-ciel"></div>{% endif %}</div>
 					<div class="token"></div>
 					<!-- Pavé de déplacement : markup et CSS viennent de part-move-panel.html, partagés
 					     avec la page de combat et le mode test de l'éditeur. Ici il est posé SUR la
@@ -11514,10 +11519,11 @@ _notifierTransportsEchoues({ transports_echoues: {{ transports_echoues | tojson 
 // Événements des cités : annonce (une fois par édition) puis ambiance (à l'entrée seulement).
 _notifierFete({{ annonces_fete | default([]) | tojson | safe }}, {{ ambiance_fete | default(none) | tojson | safe }});
 _dateTellurisTitre(document.getElementById('date-telluris'));
-// Cycle jour / nuit : heure de Telluris et voile de nuit, avancés sans requête (scripts/cycle.js).
+// Cycle jour / nuit : heure de Telluris, voile de nuit progressif, aube et crépuscule, sans requête (scripts/cycle.js).
 installerCycle({{ cycle | default(none) | tojson | safe }}, {
 	heure: document.getElementById('heure-telluris'), date: document.getElementById('date-telluris'),
 	dateLibelle: document.getElementById('date-telluris-libelle'), voile: document.getElementById('voile-nuit'),
+	ciel: document.getElementById('voile-ciel'), progressif: true,
 });
 // Chambres d'auberge délaissées : reprises par le serveur au rendu.
 _notifierChambresReprises({ chambres_reprises: {{ chambres_reprises | tojson | safe }} });

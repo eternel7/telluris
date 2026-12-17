@@ -387,7 +387,7 @@ templates/
                          #   conversation.js (couche commune des dialogues de /play — PNJ, guide, intro : réplique écrite au fil
                          #     en rendu stable, fil des répliques + écho de la réponse, choix numérotés au clavier 1–9 ; ⚙️ 💬)
                          #   banc_test.js (panneau 🧪 de /play, bouton 🏆 de /combat ; part-banc-test.html, sous `{% if banc_test %}`)
-                         #   cycle.js (jour / nuit : heure ☀/🌙 de l'en-tête de /play et voile de nuit /play ↔ /combat, refait le
+                         #   cycle.js (jour / nuit : heure ☀/🌙 de l'en-tête de /play, aube 🌅 / crépuscule 🌇 visuels de /play, voile de nuit /play ↔ /combat, refait le
                          #     calcul de `calendrier.cycle_payload` sans requête ; miroir verrouillé par test_cycle_client)
   resources/sounds/      # sonothèque À PLAT (mount /sounds, URL par `urlSon`) sauf `taverne/` (musiques tirées au hasard,
                          #   sous-dossier par région de `rules:regions`) ; crédits `license.txt` affichés sur /mentions ;

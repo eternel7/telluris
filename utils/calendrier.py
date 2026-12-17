@@ -113,6 +113,10 @@ MOMENTS = {"jour": ("au petit matin", "dans la matinée", "dans l'après-midi", 
 # ajouter un, `interieur` pour en retirer un. Boutiques, donjons, grottes : jamais.
 CATEGORIES_EXTERIEUR = frozenset({"ville", "pays", "chemin", "Porte de rempart", "quai",
 								  "guilde_aventurier_exterieur"})
+# Aube et crépuscule : PUREMENT VISUELS (/play, `scripts/cycle.js`), de part et d'autre de chaque
+# transition, en heures de Telluris (1 ⇒ crépuscule 19:00 → 21:00, aube 03:00 → 05:00). La période
+# des conditions reste binaire.
+CYCLE_TRANSITION_HEURES = 1.0
 # Tolérance des comparaisons aux transitions : 1/3 n'est pas exact en flottant.
 _EPS = 1e-6
 
@@ -232,6 +236,7 @@ def cycle_payload(now: float, lieu_doc: dict | None = None, character: dict | No
 	return {"origine": float(character_stats.CALENDRIER_ORIGINE),
 			"secondes_par_jour": secondes_par_jour(), "fraction_nuit": fraction_nuit(),
 			"mois": list(MOIS), "heure": etat["heure"], "periode": etat["periode"],
+			"transition_heures": CYCLE_TRANSITION_HEURES,
 			"forcee": periode_forcee(character), "exterieur": lieu_exterieur(lieu_doc)}
 
 
