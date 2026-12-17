@@ -1485,6 +1485,9 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 			# tirée à l'entrée, annonces à montrer en bulle (une fois par édition).
 			"date_telluris": fetes_util.date_payload(now_fete),
 			"fetes_ici": [{"id": e["_id"], "nom": e.get("nom", "")} for e in events_lieu],
+			# Cycle jour / nuit : paramètres du calendrier pour l'horloge de l'en-tête et le voile
+			# de nuit d'un lieu à ciel ouvert (`scripts/cycle.js` refait le calcul, sans requête).
+			"cycle": calendrier_util.cycle_payload(now_fete, grid_doc, character),
 			# Montrée en bulle à l'ENTRÉE seulement (un rafraîchissement ne la répète pas).
 			"ambiance_fete": fetes_util.ambiance(character, grid_doc.get("_id")) if entree_lieu else None,
 			"annonces_fete": annonces_fete,
@@ -1614,6 +1617,11 @@ def get_combat_page(
 			"banc_test": banc_test_util.actif(current_user, character) and combat_doc.get("status") == "active",
 			# ⚠️ `vue_client` et jamais le doc brut : il contient les pièges CACHÉS.
 			"combat": vue_client(combat_doc),
+			# Cycle jour / nuit : voile de nuit si le combat se tient à ciel ouvert (lieu du
+			# personnage — la battle map n'en est que le décor), avancé sans requête (cycle.js).
+			"cycle": calendrier_util.cycle_payload(quetes.now_epoch(),
+												   get_doc(character.get("lieu")) if character.get("lieu") else None,
+												   character),
 			"character": character,
 			"portrait_largeur": portrait_largeur,
 			"portrait_hauteur": portrait_hauteur,

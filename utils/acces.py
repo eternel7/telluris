@@ -89,7 +89,7 @@ def now_epoch() -> int:
 # `conditions_invalides` (signalée par le linter) ET `conditions_remplies` (fail-closed).
 CONDITIONS_CONNUES = {"quete_active", "quete_reussie", "quete_reussie_cite", "item",
 					  "rang_min", "combat_gagne", "gardien_a_son_poste", "lieu_visite", "passages",
-					  "enigme_resolue", "event", "ou"}
+					  "enigme_resolue", "event", "periode", "ou"}
 
 # Sous-filtres reconnus par condition. ⚠️ Les valider AUSSI : une clé de premier niveau
 # inconnue refuse (fail-closed, donc visible en jeu), mais un SOUS-filtre inconnu était
@@ -117,6 +117,9 @@ SOUS_FILTRES_CONNUS = {
 	# Un ÉVÉNEMENT des cités en cours (utils/calendrier.py) : `dans_jours` l'annonce, `enigme`
 	# ouvre l'énigme de l'édition ; même `attendu` que partout ailleurs.
 	"event": {"id", "attendu", "dans_jours", "enigme"},
+	# Jour ou nuit de Telluris (utils/calendrier.py) : une CHAÎNE « jour » | « nuit », pas un dict —
+	# validée par `conditions_invalides` à part.
+	"periode": set(),
 	# Nombre d'ENTRÉES dans un lieu, bornes incluses — prédicat partagé avec les dialogues
 	# (`utils/pnj.passages_ok`), qui en tient la liste des sous-clés.
 	"passages": set(PASSAGES_CLES),
@@ -183,6 +186,11 @@ def _invalides_des_clauses(conditions, invalides: list, prefixe: str = "") -> No
 						invalides.append(nom)
 					continue
 				_invalides_des_clauses(filtre, invalides, f"{nom}.")
+				continue
+			if cle == "periode":
+				from utils import calendrier
+				if not calendrier.filtre_periode_valide(filtre) and nom not in invalides:
+					invalides.append(nom)
 				continue
 			connus = SOUS_FILTRES_CONNUS.get(cle, set())
 			for sous in (filtre if isinstance(filtre, dict) else {}):
@@ -283,6 +291,14 @@ def _condition_event(character: dict, filtre, get_doc_fn) -> bool:
 	doc = get_doc_fn(filtre["id"]) if get_doc_fn else None
 	etat = calendrier.etat_event(doc, now_epoch(), calendrier.events_forces(character))
 	return calendrier.event_ok(filtre, etat)
+
+
+def _condition_periode(character: dict, filtre) -> bool:
+	"""Jour ou nuit de Telluris — prédicat PARTAGÉ avec les dialogues (`calendrier.periode_ok`).
+	L'heure est lue ici : rien de stocké, la condition se recalcule à chaque lecture (un PNJ de
+	jour quitte la présence au prochain tirage d'entrée). Forçage du banc 🧪 compris."""
+	from utils import calendrier
+	return calendrier.periode_ok(filtre, calendrier.periode_effective(character, now_epoch()))
 
 
 def _condition_lieu_visite(character: dict, filtre: dict) -> bool:
@@ -500,6 +516,8 @@ def _clause_remplie(character: dict, condition, get_doc_fn) -> bool:
 		return enigme_resolue_ok(character, filtre)
 	if cle == "event":
 		return _condition_event(character, filtre, get_doc_fn)
+	if cle == "periode":
+		return _condition_periode(character, filtre)
 	if cle == "ou":
 		if not isinstance(filtre, list) or not filtre:
 			return False

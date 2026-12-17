@@ -561,6 +561,7 @@ t('aperçu : les cases cochées deviennent l\'état du serveur, les champs vides
 		rangs_guilde: { 'lieu:cite': 'C' }, relations: { 'lieu:cite': 7 }, passages: { 'lieu:cite': 2 },
 		caracts: { Int: 45 },
 		intro_raison: null,
+		periode: null,
 	});
 	assert.deepStrictEqual(_apEtat(undefined).flags, []);
 });

@@ -77,7 +77,7 @@ TYPES_AVANCABLES = ("kill", "collect", "visite", "chasse")
 
 # Conditions forçables : la clé est celle de `utils/acces` / des dialogues.
 CONDITIONS_FORCABLES = ("rang_min", "quete_reussie", "enigme_resolue", "lieu_visite",
-						"combat_gagne", "laissez_passer", "event")
+						"combat_gagne", "laissez_passer", "event", "periode")
 
 
 # ── Garde ──────────────────────────────────────────────────────────────────────
@@ -374,6 +374,16 @@ def forcer_condition(character: dict, cle: str, filtre: dict, valeur: bool, get_
 			forces.append(ident)
 		elif not valeur:
 			forces[:] = [f for f in forces if f != ident]
+	elif cle == "periode":
+		# Jour ou nuit IMPOSÉ à ce seul personnage de test (`calendrier.periode_effective`, ignoré
+		# hors personnage de test) : l'horloge commune ne bouge pas. Une seule période à la fois.
+		from utils import calendrier
+		if ident not in calendrier.PERIODES:
+			raise ValueError("periode exige « jour » ou « nuit ».")
+		if valeur:
+			character[calendrier.CHAMP_PERIODE_FORCEE] = ident
+		elif character.get(calendrier.CHAMP_PERIODE_FORCEE) == ident:
+			character.pop(calendrier.CHAMP_PERIODE_FORCEE, None)
 	elif cle == "laissez_passer":
 		# Lu en base : seulement un LIEU (jamais un doc `user:*` ou autre, même pour en tester
 		# l'existence).

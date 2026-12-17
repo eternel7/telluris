@@ -22,6 +22,7 @@ const BANC_CHAMPS_CONDITION = {
 	combat_gagne: ['ident'],
 	laissez_passer: ['ident'],
 	event: ['ident'],
+	periode: ['ident'],
 };
 const BANC_INDICE_IDENT = {
 	quete_reussie: 'quete:…',
@@ -30,6 +31,7 @@ const BANC_INDICE_IDENT = {
 	combat_gagne: 'lieu:… (salle gardée)',
 	laissez_passer: 'lieu:… (lieu gardé)',
 	event: 'event:… (forcé en cours)',
+	periode: 'jour | nuit (imposée à ce personnage)',
 };
 
 function bancChampsDeCondition(cle) {

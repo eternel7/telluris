@@ -29,7 +29,7 @@ node dev/check_js.js               # syntaxe du JS inline des templates ET de te
 node dev/test_<x>_client.js        # EXÉCUTION du JS client, sans dépendance, code 1 en échec
 ```
 
-Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde` · `banc` · `transaction` · `butin_tout` · `influence` · `attente` · `matieres` · `conversation` · `bulle_fiche` · `fetes`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
+Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde` · `banc` · `transaction` · `butin_tout` · `influence` · `attente` · `matieres` · `conversation` · `bulle_fiche` · `fetes` · `cycle`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
 
 - ⚠️ **Aucune règle de marche côté serveur** (`move_character` ne valide que les bornes) : `scripts/deplacement.js` EST la règle, `test_deplacement_client.js` son seul test.
 - **Environnement local de l'agent** : Node (`C:\Program Files\nodejs\`) et Python (`C:\Python314\`) souvent **hors `PATH`** — `"/c/Program Files/nodejs/node.exe"` depuis Bash, `python -m pytest`. CouchDB injoignable en local ; Docker et l'app tournent côté utilisateur.
@@ -306,7 +306,10 @@ utils/
                          #   jour = `CALENDRIER_HEURES_PAR_JOUR` h), date CALCULÉE (aucun tick), doc `event:*` (récurrence
                          #   annees / cycle / ponctuel), condition `event` PARTAGÉE barrières + dialogues (`event_ok` :
                          #   attendu, dans_jours, enigme de l'édition), forçage banc 🧪 (`events_forces`), service PNJ
-                         #   `evenements`, affiches des tavernes, routes plus sûres, auberges pleines, souvenirs
+                         #   `evenements`, affiches des tavernes, routes plus sûres, auberges pleines, souvenirs ;
+                         #   CYCLE JOUR / NUIT calculé (`CYCLE_NUIT_FRACTION` du jour, centré sur minuit : 20:00 → 04:00) :
+                         #   `etat_journee`, condition `periode: "jour"|"nuit"` PARTAGÉE dialogues + accès + présence PNJ,
+                         #   placeholders {periode}/{moment}, forçage banc 🧪 (`periode_forcee`), voile des lieux à ciel ouvert
   fetes.py               # habillage d'un lieu en fête (pur) : image de l'événement sur une VUE du lieu, musique,
                          #   ambiance tirée à l'entrée, bulle d'annonce une fois par édition, date de /play
   evenements_admin.py    # /admin/evenements (pur) : calendrier, en cours, à venir (heure réelle), manques d'un événement
@@ -384,6 +387,8 @@ templates/
                          #   conversation.js (couche commune des dialogues de /play — PNJ, guide, intro : réplique écrite au fil
                          #     en rendu stable, fil des répliques + écho de la réponse, choix numérotés au clavier 1–9 ; ⚙️ 💬)
                          #   banc_test.js (panneau 🧪 de /play, bouton 🏆 de /combat ; part-banc-test.html, sous `{% if banc_test %}`)
+                         #   cycle.js (jour / nuit : heure ☀/🌙 de l'en-tête de /play, aube 🌅 / crépuscule 🌇 visuels de /play, voile de nuit /play ↔ /combat, refait le
+                         #     calcul de `calendrier.cycle_payload` sans requête ; miroir verrouillé par test_cycle_client)
   resources/sounds/      # sonothèque À PLAT (mount /sounds, URL par `urlSon`) sauf `taverne/` (musiques tirées au hasard,
                          #   sous-dossier par région de `rules:regions`) ; crédits `license.txt` affichés sur /mentions ;
                          #   détail : telluris-social-ui § Sons

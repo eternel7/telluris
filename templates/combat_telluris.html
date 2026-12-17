@@ -132,6 +132,11 @@
 }
 /* Tokens monstres positionnés relativement au joueur (centré) */
 #tokens-layer { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+/* Voile de NUIT (cycle jour / nuit, scripts/cycle.js) : même teinte que /play, n'intercepte rien. */
+.voile-nuit { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: rgba(12, 26, 78, .42);
+	opacity: 0; transition: opacity 6s ease; }
+.voile-nuit.nuit { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .voile-nuit { transition: none; } }
 
 /* ── Vue PORTRAIT (classe posée en JS, cf. tailleVuePortrait) ───────────────────────────
    La vue paysage DEBOUT : --vue-lignes (17) rangées de haut sur PROFONDEUR_PORTRAIT cases de
@@ -1710,6 +1715,8 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 			<div id="rotation-pivot">
 				<img id="bg-image" src="{{ url_for(combat.map_route or 'battle_maps', path=combat.map_image) }}" alt="Carte de combat">
 			</div>
+			{# Voile de NUIT d'un combat à ciel ouvert (scripts/cycle.js), sous les jetons (9). #}
+			{% if cycle and cycle.exterieur %}<div id="voile-nuit" class="voile-nuit{{ ' nuit' if (cycle.forcee or cycle.periode) == 'nuit' else '' }}"></div>{% endif %}
 			<div id="tokens-layer"></div>
 			{# Découpes des jetons TRIANGLE, CROIX, CHEVRON (une par cap) et LOSANGE (symétrique) : en unités de la BOÎTE
 			   (objectBoundingBox), donc une seule figure par cap quelle que soit la taille. Pointe
@@ -1970,6 +1977,8 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 <script src="{{ script_url('deplacable.js') }}"></script>
 {# Sons d'interface, coupe-son partagé avec /play, musique du donjon en boucle. #}
 <script src="{{ script_url('sons.js') }}"></script>
+{# Cycle jour / nuit : voile de nuit d'un combat à ciel ouvert, avancé sans requête. #}
+<script src="{{ script_url('cycle.js') }}"></script>
 <script>
 // ─── State ────────────────────────────────────────────────────────
 const SERVER_DATA = {
@@ -5836,6 +5845,8 @@ else {
 	if ((state.tour || 0) <= 1) jouerSonUi('degainer');
 }
 installerSonsApi(SONS_API);
+// Cycle jour / nuit : le voile d'un combat à ciel ouvert suit la nuit, sans requête.
+installerCycle({{ cycle | default(none) | tojson | safe }}, { voile: document.getElementById('voile-nuit') });
 // Épreuve de rang : narration d'ambiance avant le premier tour (non bloquante).
 if (state.chasse_narration) {
 	document.getElementById('chasse-txt').textContent = state.chasse_narration;

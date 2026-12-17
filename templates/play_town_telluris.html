@@ -139,6 +139,8 @@
 		/* Date de Telluris : discrète, à droite du titre, sur la même ligne (aucune hauteur). */
 		.date-telluris { font-size: .8rem; color: var(--muted, #b9a98a); white-space: nowrap; margin-left: .4em; }
 		.date-telluris .fete-ici { color: var(--accent-color); }
+		/* Chiffres à chasse fixe : l'heure qui avance ne fait pas bouger la ligne (Convention §17). */
+		.date-telluris .heure-telluris { font-variant-numeric: tabular-nums; }
 		@media (max-width: 768px) { .date-telluris .fete-ici { display: none; } }
 
 		/* CARTE */
@@ -1930,6 +1932,17 @@
 		/* Sous le jeton (10) et le pavé (20) ; n'intercepte rien (survol de la carte). */
 		#carte-calque { z-index: 5; pointer-events: none; }
 		#carte-voile { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+		/* Voile de NUIT (cycle jour / nuit, scripts/cycle.js) : lieu à ciel ouvert seulement ; sous les
+		   jetons, n'intercepte rien. Fondu lent : la nuit tombe, elle ne claque pas. */
+		.voile-nuit { position: absolute; inset: 0; pointer-events: none; background: rgba(12, 26, 78, .42);
+			opacity: 0; transition: opacity 6s ease; }
+		.voile-nuit.nuit { opacity: 1; }
+		/* Aube et crépuscule (purement visuels) : le voile bleu prend une opacité PROGRESSIVE posée par
+		   cycle.js, et cette lueur chaude culmine à 04:00 / 20:00 — rose-or à l'aube, orangée au crépuscule. */
+		.voile-ciel { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 6s ease; }
+		.voile-ciel.aube { background: linear-gradient(to bottom, rgba(255, 176, 150, .38), rgba(255, 214, 150, .2)); }
+		.voile-ciel.crepuscule { background: linear-gradient(to bottom, rgba(255, 112, 40, .4), rgba(170, 60, 96, .28)); }
+		@media (prefers-reduced-motion: reduce) { .voile-nuit, .voile-ciel { transition: none; } }
 		/* Déplacement au clic : cases joignables surlignées quelques secondes (`_surlignerJoignables`),
 		   1 px par case comme le voile ; apparaît/s'efface en fondu. */
 		#carte-joignables {
@@ -2332,10 +2345,11 @@
 	<div id="game-container" class="panel-frame">
 		<header class="location-desc" aria-label="Fiche personnage">
 			<h2>{{title}}</h2>
-			{# Date de Telluris (utils/calendrier.py) et fêtes en cours ici ; l'heure réelle du jour
-			   suivant est posée en infobulle par `_dateTellurisTitre` (heure locale du navigateur). #}
+			{# Date de Telluris (utils/calendrier.py), heure et période (☀ / 🌙, avancées sans requête par
+			   scripts/cycle.js) et fêtes en cours ici ; l'heure réelle du jour suivant est posée en
+			   infobulle par `_dateTellurisTitre` (heure locale du navigateur). #}
 			{% if date_telluris %}<span id="date-telluris" class="date-telluris"
-				data-jour-suivant="{{ date_telluris.jour_suivant_epoch }}">{{ date_telluris.libelle }}{% for f in fetes_ici or [] %}<span class="fete-ici"> · 🎉 {{ f.nom }}</span>{% endfor %}</span>{% endif %}
+				data-jour-suivant="{{ date_telluris.jour_suivant_epoch }}"><span id="date-telluris-libelle">{{ date_telluris.libelle }}</span>{% if cycle %} · <span id="heure-telluris" class="heure-telluris">{{ '🌙' if (cycle.forcee or cycle.periode) == 'nuit' else '☀' }} {{ cycle.heure }}</span>{% endif %}{% for f in fetes_ici or [] %}<span class="fete-ici"> · 🎉 {{ f.nom }}</span>{% endfor %}</span>{% endif %}
 			{# Dernier cran de « ⟵ Retour » : la liste des personnages. Fait partie du titre (calé
 			   à gauche, à l'opposé des « ⟵ Retour » des panneaux), inerte un instant après la fermeture d'un panneau (allerEmbleme). #}
 			<button type="button" id="retour-embleme" class="retour-embleme" onclick="allerEmbleme(this)"
@@ -2346,7 +2360,7 @@
 			<div class="grid-placeholder">
 				<div class="viewport" id="swipe-zone">
 					<img id="bg-image" src="{{ url_for(image_route, path=image) }}">
-					<div id="carte-calque">{% if carte_voile is not none %}<canvas id="carte-voile"></canvas>{% endif %}{% if carte_clic %}<canvas id="carte-joignables"></canvas>{% endif %}</div>
+					<div id="carte-calque">{% if carte_voile is not none %}<canvas id="carte-voile"></canvas>{% endif %}{% if carte_clic %}<canvas id="carte-joignables"></canvas>{% endif %}{% if cycle and cycle.exterieur %}<div id="voile-nuit" class="voile-nuit{{ ' nuit' if (cycle.forcee or cycle.periode) == 'nuit' else '' }}"></div><div id="voile-ciel" class="voile-ciel"></div>{% endif %}</div>
 					<div class="token"></div>
 					<!-- Pavé de déplacement : markup et CSS viennent de part-move-panel.html, partagés
 					     avec la page de combat et le mode test de l'éditeur. Ici il est posé SUR la
@@ -4754,6 +4768,7 @@
 <script src="{{ script_url('influence.js') }}"></script>
 {# Sons d'action (chokepoint `installerSonsApi`), coupe-son partagé avec le combat. #}
 <script src="{{ script_url('sons.js') }}"></script>
+<script src="{{ script_url('cycle.js') }}"></script>
 {# Lecture à voix haute des livres (▶ Lire de la fiche d'objet), partagée avec /admin/lore. #}
 <script src="{{ script_url('lecture.js') }}"></script>
 <script>
@@ -11504,6 +11519,12 @@ _notifierTransportsEchoues({ transports_echoues: {{ transports_echoues | tojson 
 // Événements des cités : annonce (une fois par édition) puis ambiance (à l'entrée seulement).
 _notifierFete({{ annonces_fete | default([]) | tojson | safe }}, {{ ambiance_fete | default(none) | tojson | safe }});
 _dateTellurisTitre(document.getElementById('date-telluris'));
+// Cycle jour / nuit : heure de Telluris, voile de nuit progressif, aube et crépuscule, sans requête (scripts/cycle.js).
+installerCycle({{ cycle | default(none) | tojson | safe }}, {
+	heure: document.getElementById('heure-telluris'), date: document.getElementById('date-telluris'),
+	dateLibelle: document.getElementById('date-telluris-libelle'), voile: document.getElementById('voile-nuit'),
+	ciel: document.getElementById('voile-ciel'), progressif: true,
+});
 // Chambres d'auberge délaissées : reprises par le serveur au rendu.
 _notifierChambresReprises({ chambres_reprises: {{ chambres_reprises | tojson | safe }} });
 // Implantation : ce qui s'est passé depuis le dernier passage (rattrapage paresseux).

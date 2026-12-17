@@ -410,7 +410,8 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 					  quetes_reussies: set | None = None,
 					  quetes_actives: set | None = None,
 					  donjons_commission: set | None = None,
-					  events_etat: dict | None = None) -> dict:
+					  events_etat: dict | None = None,
+					  periode: str | None = None) -> dict:
 	"""Contexte d'évaluation des conditions : relations du personnage avec les lieux
 	cités par l'arbre/les services (`relation_value_fn(lieu_id) -> int`, injectée par le
 	router) + raison d'intro éventuelle. Ajoute aussi `prenom` pour les placeholders.
@@ -462,6 +463,9 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 		# Lu par la condition `event` : {event_id: {jours, enigme}} (`calendrier.etats_events`),
 		# INJECTÉ par le router, qui seul lit les docs et l'heure (même seam que les quêtes).
 		"events": dict(events_etat or {}),
+		# Lu par la condition `periode` : « jour » / « nuit » (`calendrier.periode_effective`),
+		# INJECTÉE par le router comme les événements ; absente ⇒ toute condition `periode` est fausse.
+		"periode": periode,
 		# Lus par les JETS de caractéristique d'un choix (`jet`) : résultats déjà tirés, clés
 		# `cle_jet` — la chance et le « déjà tenté » du libellé en dépendent.
 		"pnj_id": (pnj_doc or {}).get("_id"),
@@ -475,7 +479,7 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 # linter serait signalée comme flag inconnu, et l'inverse ferait passer une faute en silence.
 CONDITIONS_STRUCTUREES = frozenset({
 	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
-	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event"})
+	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event", "periode"})
 
 
 def _seuils_caract(filtre) -> dict | None:
@@ -619,6 +623,11 @@ def condition_ok(condition: dict | None, contexte: dict) -> bool:
 		filtre = condition["event"]
 		eid = filtre.get("id") if isinstance(filtre, dict) else None
 		if not calendrier.event_ok(filtre, (contexte.get("events") or {}).get(eid)):
+			return False
+	if "periode" in condition:
+		# Jour ou nuit de Telluris : prédicat PARTAGÉ avec les barrières (`calendrier.periode_ok`).
+		from utils import calendrier
+		if not calendrier.periode_ok(condition["periode"], contexte.get("periode")):
 			return False
 	flags = contexte.get("flags") or {}
 	for cle, attendu in condition.items():
