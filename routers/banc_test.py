@@ -135,6 +135,8 @@ def banc_supprimer(current_user: Annotated[dict, Depends(get_current_user)], bod
 	delete_doc(c)
 	return {"personnages": _personnages(current_user)}
 
+
+@banc_router.post("/api/banc/jouer")
 def banc_jouer(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
 	c = _perso_admin(current_user, body, test_requis=True)
 	user = get_doc(current_user["_id"])

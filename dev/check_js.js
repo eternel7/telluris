@@ -32,7 +32,7 @@ function neutraliserJinja(src) {
 }
 
 // ⚠️ `templates/scripts/*.js` en PLUS des templates. Les `<script src="…">` sont sautés
-// ci-dessous (ils n'ont pas de corps dans la page), si bien que `nav.js`, `battle_map.js` et
+// ci-dessous (ils n'ont pas de corps dans la page), si bien que `nav.js` et
 // `deplacement.js` — la RÈGLE DE MARCHE du jeu, qui n'existe nulle part côté serveur —
 // n'étaient contrôlés par rien. Rien d'autre à changer : `neutraliserJinja` est inerte sur du
 // JS pur, et `new vm.Script` marche tel quel.

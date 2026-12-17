@@ -364,7 +364,7 @@ templates/
                          #    part-defilement : barre de défilement UNIQUE, dans le <head> de CHAQUE page — n'en redéfinir aucune)
   scripts/               # JS partagé, servi par le mount /scripts — ⚠️ toujours `{{ script_url('x.js') }}`
                          #   (URL versionnée par mtime : sinon Chrome garde l'ancien fichier en cache)
-                         #   battle_map.js · nav.js (bitmask nav) · deplacement.js (règles de marche)
+                         #   nav.js (bitmask nav) · deplacement.js (règles de marche)
                          #   voies.js (tracé des voies de l'éditeur : régions, goulots, passage)
                          #   voies_monde.js (voies du MONDE : cartes de pays + liens orientés + traversées, trous, chemin A→B ; après voies.js)
                          #   zones_effet.js (géométrie des zones d'effet : APERÇU, le serveur tranche)

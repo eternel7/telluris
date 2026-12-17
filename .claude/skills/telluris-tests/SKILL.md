@@ -33,6 +33,11 @@ Annoncer le nombre de tests passés avant de clore (CLAUDE.md §14).
 - Un contrôle « aucune autre source de X » qui cherche l'id dans le texte des docs ne compte pas une recette qui **consomme** X (`matieres_premieres`) : seule celle qui le **produit** (`objet_final`) en est une source (`test_le_cristal_jaune_ne_vient_que_des_coffres_de_donjon`).
 
 
+### `tests/test_routes.py` — routes HTTP (lecture `ast`, rien n'est importé)
+- Fonction à `Depends(...)` sans décorateur de route (hors dépendances) ; route déclarée deux fois ; URL `/api/…` / `/admin/…` littérale du client qui n'est le début d'aucune route.
+- ⚠️ Une URL **concaténée** (`'/api/banc/' + action`) n'est vue qu'en préfixe : seul le contrôle du décorateur la couvre. Code client mort sans route : `URLS_SANS_ROUTE`, commenté.
+
+
 ### `dev/check_js.js` — syntaxe
 - Neutralise les expressions Jinja en **`(0)`**, pas `0` : `{{ liste | tojson }}.forEach(...)` deviendrait `0.forEach(...)`, faux positif garanti.
 - Contrôle aussi **`templates/scripts/*.js`**, fichier entier = un bloc : les `<script src=…>` n'ont pas de corps dans la page, ces fichiers n'étaient couverts par rien.
