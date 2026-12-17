@@ -9,8 +9,8 @@
 # Ce que le lot pose :
 #   · les docs `event:*` (dates du récit, épreuves `quetes`, souvenir, annonce, rumeurs, ambiances) ;
 #   · la plaine du Lendit et deux ÉTALS ÉTRANGERS (`portee_origine`), fermés hors foire par une
-#     barrière `event`, et leurs connexions (porte de la plaine posée PROVISOIREMENT au nord de
-#     Lutècia, case (52, 4), hors des murs près de la porte nord : à recaler dans l'éditeur) ;
+#     barrière `event`, et leurs connexions (porte de la plaine au nord de Lutècia,
+#     case (15, 6), recalée dans l'éditeur ; images et portraits relus au dump du 16/12/2026) ;
 #   · un PNJ de fête par événement (présence conditionnée par `event`), qui propose son épreuve
 #     (service `apport`, répétable), parle de la fête et reconnaît le souvenir (`souvenir_porte`) ;
 #     Maître Villard de Honnecourt tient le jury des Curiosités des Arches ;
@@ -49,7 +49,7 @@ ETAL_DRAPIER = "lieu:lendit_etal_drapier_de_bruges"
 ETAL_EPICES = "lieu:lendit_etal_epicier_d_alexandrie"
 # Case de la porte de la plaine sur la carte de Lutècia : hors des murs, au nord, sur la route de
 # Saint-Denis (rangée de terre ouverte au-dessus de la porte nord). PROVISOIRE.
-PORTE_PLAINE = [52, 4]
+PORTE_PLAINE = [15, 6]  # recalée dans l'éditeur (dump du 16/12/2026)
 
 E_PORTAIL = "event:lutecia_fete_du_portail"
 E_LENDIT = "event:lutecia_lendit"
@@ -70,22 +70,22 @@ def lieux_lendit() -> list:
 	refus = "Il n'y a ici qu'un champ piétiné et des piquets sans toile : la foire n'est pas ouverte."
 	return [
 		{"_id": PLAINE, "type": "lieu", "label": "La plaine du Lendit", "categorie": "foire",
-		 "lieu_parent": LUTECIA, "image": "grandes_halles_alimentaires_europe02.jpg",
+		 "lieu_parent": LUTECIA, "image": "lendit_plaine01.webp",
 		 "tags": ["fete"], "acces": acces_event(E_LENDIT, refus),
 		 "pnj": [{"character": "pnj:crieur_du_lendit", "probabilite": 1,
 				  "conditions": [{"event": {"id": E_LENDIT}}]}]},
 		{"_id": ETAL_DRAPIER, "type": "lieu", "label": "L'étal du drapier de Bruges",
 		 "categorie": "tissage", "lieu_parent": PLAINE, "portee_origine": "lieu:bruges",
-		 "image": "negoce_europe_lutecia02.webp", "tags": ["fete", "etal_etranger"],
+		 "image": "lendit_etal_drapier_de_bruges01.webp", "tags": ["fete", "etal_etranger"],
 		 "acces": acces_event(E_LENDIT, "L'étal est replié sous sa bâche, ficelé pour la route."),
 		 "pnj": [{"character": "pnj:marchand_tissage", "nom": "Maître Wouter van den Berghe",
-				  "portrait": "marchand_nain_f_tissage01.jpg"}]},
+				  "portrait": "marchand_nain_m_lendit_drapier01.webp"}]},
 		{"_id": ETAL_EPICES, "type": "lieu", "label": "L'étal de l'épicier d'Alexandrie",
 		 "categorie": "apothicairerie", "lieu_parent": PLAINE, "portee_origine": "lieu:alexandrie",
-		 "image": "negoce_europe_lutecia03.webp", "tags": ["fete", "etal_etranger"],
+		 "image": "lendit_etal_epicier_d_alexandrie01.webp", "tags": ["fete", "etal_etranger"],
 		 "acces": acces_event(E_LENDIT, "Les jarres sont scellées et l'auvent est roulé."),
 		 "pnj": [{"character": "pnj:marchand_apothicairerie", "nom": "Ptolémée l'épicier",
-				  "portrait": "marchand_elfe_f_apothicairerie02.jpg"}]},
+				  "portrait": "marchand_felin_m_lendit_epicier01.webp"}]},
 	]
 
 
@@ -288,6 +288,27 @@ EVENTS = [
 		   "Un vieil homme pose une fleur sur le parapet, à l'endroit où, dit-on, la dernière vague de bêtes "
 		   "s'est brisée. Personne ne la touche de la journée."]),
 ]
+
+# Musique de chaque fête (demande du 17/12/2026) : morceaux CC0 d'OpenGameArt, à plat dans
+# templates/resources/sounds (crédits : license.txt). Choisis sur leur ambiance, ⚠️ volume NON
+# mesuré (défaut prudent des musiques de l'Enfer) — à régler à l'oreille.
+MUSIQUE_VOLUME = 0.4
+MUSIQUES = {
+	E_PORTAIL: "the_bards_tale.mp3",          # on raconte le frère à la bolas
+	E_LENDIT: "medieval_fair_loop.ogg",       # la foire
+	E_CURIOSITES: "medieval_11.ogg",
+	E_CONVOI: "medieval_exploration.mp3",     # le convoi prend la route
+	E_VENDANGES: "harvest_season.mp3",
+	E_AMPOULE: "medieval_theme.mp3",          # procession, percussions
+	E_MOISSONS: "harvest_season.mp3",
+	E_ASSEMBLEE: "greyarms.ogg",
+	E_JEANNE: "crowded_pub.mp3",              # fête populaire sur le pont
+}
+SONS = os.path.join(RACINE, "templates", "resources", "sounds")
+for _e in EVENTS:
+	if _e["_id"] in MUSIQUES:
+		_e["musique"] = MUSIQUES[_e["_id"]]
+		_e["musique_volume"] = MUSIQUE_VOLUME
 
 
 # ─── PNJ de fête ────────────────────────────────────────────────────────────────────────
@@ -726,6 +747,8 @@ def generer(par_id: dict) -> list:
 		fautes = calendrier.fautes_event(e)
 		if fautes:
 			sys.exit(f"ERREUR : {e['_id']} : {fautes}")
+		if e.get("musique") and not os.path.isfile(os.path.join(SONS, e["musique"])):
+			sys.exit(f"ERREUR : {e['_id']} : musique absente de la sonothèque : {e['musique']}")
 	docs += copy.deepcopy(EVENTS)
 	docs += copy.deepcopy(SOUVENIRS)
 	for e in ENIGMES:

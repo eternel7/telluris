@@ -51,7 +51,7 @@ Un document **générique** par événement : la périodicité n'est qu'un champ
 - **Sous-lieux ouverts par la fête** : de vrais docs `lieu:*` (la plaine du Lendit, les lices de Camelot, la salle des Curiosités aux Arches, le parvis de Notre-Dame…), reliés à la cité par une connexion ordinaire, fermés hors fête par une **barrière d'accès** `{"event": {"id": "event:…"}}`. Éditeur de carte, connexions, présence des PNJ : rien de neuf.
 - **Lieux permanents** : un lieu qui existe toute l'année reste ouvert hors fête — le **Colisée** est accessible en tout temps (§ 6).
 - **Image propre à l'événement** : un même lieu peut changer d'image pendant un événement. Elle s'écrit sur le doc `event:*` (`images: {lieu_id: [fichiers]}`), jamais sur le lieu ; `images_lieu.poser_image_tiree` y tire à l'entrée quand l'événement est en cours (liste explicite, fichier absent écarté), sinon l'image ordinaire du lieu.
-- **Musique** : `musique.musique_de_page` prend `event.musique` avant celle du lieu (intro et taverne gardent la priorité).
+- **Musique** : `musique.musique_de_page` prend `event.musique` avant la taverne et le lieu ; seule l'intro garde la priorité (décision du 17/12/2026 : trois fêtes ont lieu dans une auberge).
 - **Ambiance** : un texte de `event.ambiances` tiré à l'entrée, chacun autonome, écrit en montrant plutôt qu'en disant.
 - **Marché de foire** : les foires ouvrent des **étals étrangers**, sous-lieux marchands ouverts par la fête, tenus par des PNJ d'autres régions ; leur catalogue se lit dans la portée de leur région d'origine (`marche.portees_lieu` sur un champ `portee_origine` de l'étal) au lieu de la portée locale. Prix et stock : règles ordinaires du marché ; le stock invendu repart avec l'étal.
 

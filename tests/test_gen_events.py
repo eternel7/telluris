@@ -63,6 +63,15 @@ def test_les_neuf_fetes_de_france_sont_lisibles_aux_dates_du_recit():
 			assert lid in MONDE, (e["_id"], lid)
 
 
+def test_chaque_fete_a_sa_musique_servable():
+	from utils import donjon, fetes
+	for e in G.EVENTS:
+		ev = MONDE[e["_id"]]
+		jouee = donjon.musique_du_donjon(fetes.musique([ev]))
+		assert jouee and jouee["fichier"] == G.MUSIQUES[e["_id"]], e["_id"]
+		assert os.path.isfile(os.path.join(G.SONS, jouee["fichier"])), e["_id"]
+
+
 def test_enigmes_solubles_et_une_par_edition():
 	for e in G.ENIGMES:
 		assert enigmes.valider_enigme(e) == [], e["_id"]

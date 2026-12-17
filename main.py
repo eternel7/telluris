@@ -1355,7 +1355,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# choisie) — le bloc de personnalisation vit sur le doc lieu de la cité.
 	intro_payload = intro_util.payload_overlay(character, grid_doc)
 	# UNE musique par page (utils/musique.py) : l'intro (écran-seuil → conclusion, rechargements
-	# compris), sinon la taverne (un morceau au hasard de `sounds/taverne/<région>`, sinon de
+	# compris), sinon la FÊTE en cours (même dans une taverne), sinon la taverne (un morceau au hasard de `sounds/taverne/<région>`, sinon de
 	# `sounds/taverne`), sinon celle du LIEU (`musique` du doc, même contrat que le donjon :
 	# l'antre d'Échidna, la chambre du sceau). Région lue pour une taverne seulement.
 	region_taverne = (zones_util.region_de(grid_doc, get_doc(zones_util.REGLES_REGIONS), get_doc)
@@ -1364,7 +1364,8 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 		intro_util.musique(character, grid_doc),
 		auberge_util.musique_taverne(grid_doc, lambda dossier: os.listdir(
 			os.path.join(SOUNDS_PATH, dossier)), region_taverne),
-		donjon_util.musique_du_donjon(fetes_util.musique(events_lieu) or grid_doc))
+		donjon_util.musique_du_donjon(grid_doc),
+		donjon_util.musique_du_donjon(fetes_util.musique(events_lieu)))
 
 	return templates.TemplateResponse(
 		request=request,
