@@ -24,6 +24,9 @@ from utils.characters import item_ref_id
 from utils import marche
 from utils import proprietes
 
+# La nuit, le comptoir des boutiques est clos (utils/horaires.py) : ces endpoints se testent de jour.
+pytestmark = pytest.mark.usefixtures("en_plein_jour")
+
 
 with open(os.path.join(os.path.dirname(__file__), "donnees", "proprietes.json"),
 		  encoding="utf-8") as _f:

@@ -40,7 +40,7 @@ from utils.marche import (
 	debit_character, get_relation, relation_value, prix_range_cuivre,
 	prix_marche, stock_cible_pour, resolve_stock_vente,
 )
-from routers.user import _inventory_payload, _marchand_vendables, _fiche_payload
+from routers.user import _inventory_payload, _marchand_vendables, _fiche_payload, _comptoir_ouvert
 
 commande_router = APIRouter()
 
@@ -60,6 +60,8 @@ def _acces(current_user: dict) -> tuple[dict, dict]:
 	lieu_doc = proprietes.atelier_actif(character, lieu_doc, get_doc) or lieu_doc
 	if not lieu_doc or not commande_util.lieu_prend_commandes(lieu_doc, get_doc, _voisins(lieu_doc)):
 		raise HTTPException(status_code=403, detail="On ne prend pas de commande ici.")
+	# La nuit, le comptoir est clos : ni devis, ni commande, ni retrait (`utils/horaires.py`).
+	_comptoir_ouvert(character, lieu_doc)
 	return character, lieu_doc
 
 

@@ -201,6 +201,34 @@ t('installerCycle progressif (/play) : opacités au centième, réécrites seule
 	}
 });
 
+t('racine et surPeriode : classe cycle-nuit et rappel au seul changement de période', () => {
+	const classes = new Set();
+	const racine = { classList: { toggle: (c, v) => { v ? classes.add(c) : classes.delete(c); } } };
+	const appels = [];
+	const minuteries = [];
+	const vraiSet = globalThis.setInterval, vraiNow = Date.now;
+	globalThis.setInterval = fn => { minuteries.push(fn); return 1; };
+	Date.now = () => at(60) * 1000;                     // midi
+	try {
+		installerCycle(CFG, { racine, surPeriode: p => appels.push(p) });
+		assert.deepStrictEqual(appels, ['jour']);
+		assert.ok(!classes.has('cycle-nuit'));
+		minuteries[0]();
+		assert.deepStrictEqual(appels, ['jour'], 'même période : aucun rappel');
+		Date.now = () => at(100) * 1000;                // 20:00
+		minuteries[0]();
+		assert.deepStrictEqual(appels, ['jour', 'nuit']);
+		assert.ok(classes.has('cycle-nuit'));
+		// Période forcée (banc 🧪) : elle fait foi.
+		appels.length = 0;
+		installerCycle(Object.assign({}, CFG, { forcee: 'jour' }), { racine, surPeriode: p => appels.push(p) });
+		assert.deepStrictEqual(appels, ['jour']);
+	} finally {
+		globalThis.setInterval = vraiSet;
+		Date.now = vraiNow;
+	}
+});
+
 t('/play et /combat chargent cycle.js et l\'installent', () => {
 	for (const page of ['play_town_telluris.html', 'combat_telluris.html']) {
 		const src = fs.readFileSync(path.join(RACINE, 'templates', page), 'utf8');
@@ -208,6 +236,9 @@ t('/play et /combat chargent cycle.js et l\'installent', () => {
 		assert.ok(src.includes('installerCycle({{ cycle'), page);
 		assert.ok(src.includes('id="voile-nuit"'), page);
 	}
+	const play = fs.readFileSync(path.join(RACINE, 'templates', 'play_town_telluris.html'), 'utf8');
+	assert.ok(play.includes('surPeriode: _majMarquesNuit'), 'marqueurs des boutiques fermées branchés');
+	assert.ok(play.includes('.cycle-nuit .passage-marque.ferme-nuit'), 'gris des marqueurs fermés');
 });
 
 console.log(`\n${passes} réussi(s), ${echecs} échec(s)`);

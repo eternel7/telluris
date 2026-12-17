@@ -1,0 +1,69 @@
+# utils/horaires.py
+# Boutiques et cycle jour / nuit (logique PURE) — Auteur, 17/12/2026.
+#
+# La NUIT (`calendrier.periode_effective`), le COMPTOIR d'une boutique ordinaire est CLOS : on
+# entre toujours (aucune barrière), mais ni achat, ni vente, ni marchandage, ni commande (devis,
+# passer, relancer, retirer, annuler). Rien d'autre ne change : stocks, prix, ateliers des
+# propriétés, commandes en cours et échanges avec la cité tournent comme avant (rattrapage
+# paresseux) ; le tenancier reste là pour une REMISE (course, apport) « à la porte ».
+#
+# OUVERTS LA NUIT : tavernes et étables (capacités `taverne` / `montures`, catégorie OU tag),
+# temples, apothicaires, pègre (Cour des miracles), quais — `CATEGORIES_OUVERTES_NUIT`. Tags du
+# lieu pour déroger : `ouvert_nuit` (une boutique de nuit), `ferme_nuit` (une taverne qui ferme).
+# L'atelier d'une PROPRIÉTÉ suit la même règle par sa catégorie (le propriétaire garde son coffre,
+# sa caisse et son personnel, qui ne passent pas par le comptoir).
+#
+# Image de NUIT : liste EXPLICITE `images_nuit` du lieu (jamais lue dans le dossier), sur une VUE
+# du lieu comme l'image d'une fête ; priorité fête > nuit > ordinaire (main.py).
+
+CATEGORIES_OUVERTES_NUIT = frozenset({
+	"temple", "temple_portail", "temple_templier", "cathedral", "chapelle_palatine",
+	"apothicairerie", "grande_apothicairerie", "cour_des_miracles", "quai",
+})
+TAG_OUVERT = "ouvert_nuit"
+TAG_FERME = "ferme_nuit"
+CHAMP_IMAGES_NUIT = "images_nuit"
+# Dit par le serveur (refus 403) et par le client : le préfixe 🌙 le distingue d'une erreur.
+REFUS = "🌙 Volets clos : le comptoir rouvre au petit matin."
+
+
+def ouvert_la_nuit(lieu_doc: dict | None) -> bool:
+	"""Ce lieu tient-il comptoir la nuit ? Tag `ferme_nuit` > tag `ouvert_nuit` > taverne /
+	étable (capacités) > catégorie de garde."""
+	from utils import capacites    # recopie pure des prédicats de capacité (aucun cycle d'import)
+	tags = (lieu_doc or {}).get("tags") or []
+	if TAG_FERME in tags:
+		return False
+	if TAG_OUVERT in tags:
+		return True
+	caps = capacites.capacites_de(lieu_doc or {})
+	if caps.get("taverne") or caps.get("montures"):
+		return True
+	return (lieu_doc or {}).get("categorie") in CATEGORIES_OUVERTES_NUIT
+
+
+def comptoir_clos(lieu_doc: dict | None, periode: str | None) -> bool:
+	"""Le comptoir de ce lieu est-il clos à cette période ? Jamais de jour, jamais sans lieu."""
+	return periode == "nuit" and bool(lieu_doc) and not ouvert_la_nuit(lieu_doc)
+
+
+def ferme_la_nuit(lieu_doc: dict | None) -> bool:
+	"""Pour la CARTE : la destination est une boutique (aux yeux du joueur) qui ferme la nuit —
+	son marqueur se grise quand la nuit tombe (`scripts/cycle.js`)."""
+	from utils import transport    # paresseux : tire `marche`
+	return bool(lieu_doc) and transport.tient_boutique(lieu_doc) and not ouvert_la_nuit(lieu_doc)
+
+
+def vue_nuit(lieu_doc: dict | None, periode: str | None, existe_fn) -> dict | None:
+	"""Une VUE du lieu dont les images sont ses `images_nuit` SERVABLES, la nuit ; None sinon
+	(l'image ordinaire reste). Fichier absent écarté : jamais de 404."""
+	if periode != "nuit" or not lieu_doc:
+		return None
+	vus, fichiers = set(), []
+	for f in lieu_doc.get(CHAMP_IMAGES_NUIT) or []:
+		if isinstance(f, str) and f and f not in vus and existe_fn(f):
+			vus.add(f)
+			fichiers.append(f)
+	if not fichiers:
+		return None
+	return dict(lieu_doc, images=fichiers, image=fichiers[0])

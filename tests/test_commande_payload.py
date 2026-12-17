@@ -24,6 +24,9 @@ import pytest  # noqa: E402
 from routers import commande as rc  # noqa: E402
 from utils import characters, commande as commande_util, fabrication, marche  # noqa: E402
 
+# La nuit, le comptoir des boutiques est clos (utils/horaires.py) : ces endpoints se testent de jour.
+pytestmark = pytest.mark.usefixtures("en_plein_jour")
+
 
 CATEGORIE_SUR_MESURE = "grand_arsenal"   # une des `LIEU_CATEGORIES_FUSION`
 

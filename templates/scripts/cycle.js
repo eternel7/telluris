@@ -117,7 +117,9 @@ function cycleTitre(etat, cfg) {
 
 // ── Installation ────────────────────────────────────────────────────────────
 
-// `el` : {heure, date, dateLibelle, voile, ciel, progressif} (chacun facultatif). `progressif` (/play) :
+// `el` : {heure, date, dateLibelle, voile, ciel, progressif, racine, surPeriode} (chacun facultatif).
+// `racine` reçoit la classe `cycle-nuit` pendant la nuit AFFICHÉE ; `surPeriode(periode)` est appelé
+// au premier rendu puis à chaque changement de période (marqueurs des boutiques fermées). `progressif` (/play) :
 // icône 🌅/🌇, voile PROGRESSIF et lueur d'aube / de crépuscule (`ciel`) ; sinon (/combat) : voile
 // tout-ou-rien (classe `nuit`).
 // Rafraîchi toutes les 5 s, sans requête ; chaque nœud n'est réécrit que si son contenu CHANGE
@@ -126,10 +128,17 @@ function installerCycle(cfg, el) {
 	if (!cfg || !(Number(cfg.secondes_par_jour) > 0)) return null;
 	const e = el || {};
 	const ecrire = (noeud, prop, val) => { if (noeud && noeud[prop] !== val) noeud[prop] = val; };
+	let periodeVue = null;
 	const maj = () => {
 		const maintenant = Date.now() / 1000;
 		const etat = cycleEtat(maintenant, cfg);
 		const amb = e.progressif ? cycleAmbiance(maintenant, cfg) : null;
+		const periode = cyclePeriodeAffichee(etat, cfg);
+		if (periode !== periodeVue) {
+			periodeVue = periode;
+			if (e.racine) e.racine.classList.toggle('cycle-nuit', periode === 'nuit');
+			if (typeof e.surPeriode === 'function') e.surPeriode(periode);
+		}
 		ecrire(e.heure, 'textContent', amb
 			? cycleIcone(amb, cyclePeriodeAffichee(etat, cfg)) + ' ' + etat.heure : cycleTexteHeure(etat, cfg));
 		ecrire(e.heure, 'title', cycleTitre(etat, cfg));

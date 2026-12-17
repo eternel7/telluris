@@ -22,6 +22,9 @@ from fastapi import HTTPException  # noqa: E402
 from routers import commande as rc  # noqa: E402
 from utils import characters, commande as commande_util, marche  # noqa: E402
 
+# La nuit, le comptoir des boutiques est clos (utils/horaires.py) : ces endpoints se testent de jour.
+pytestmark = pytest.mark.usefixtures("en_plein_jour")
+
 
 MAISON = "grand_arsenal"   # une des `LIEU_CATEGORIES_FUSION` : elle fabrique sur mesure
 TETE = "item:tete_de_test"

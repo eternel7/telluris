@@ -139,6 +139,7 @@
 		/* Date de Telluris : discrète, à droite du titre, sur la même ligne (aucune hauteur). */
 		.date-telluris { font-size: .8rem; color: var(--muted, #b9a98a); white-space: nowrap; margin-left: .4em; }
 		.date-telluris .fete-ici { color: var(--accent-color); }
+		.sub-loc-btn.comptoir-clos { opacity: .7; }
 		/* Chiffres à chasse fixe : l'heure qui avance ne fait pas bouger la ligne (Convention §17). */
 		.date-telluris .heure-telluris { font-variant-numeric: tabular-nums; }
 		@media (max-width: 768px) { .date-telluris .fete-ici { display: none; } }
@@ -1939,6 +1940,8 @@
 		.voile-nuit.nuit { opacity: 1; }
 		/* Aube et crépuscule (purement visuels) : le voile bleu prend une opacité PROGRESSIVE posée par
 		   cycle.js, et cette lueur chaude culmine à 04:00 / 20:00 — rose-or à l'aube, orangée au crépuscule. */
+		/* Boutique qui ferme la nuit (utils/horaires.py) : marqueur éteint tant qu'il fait nuit. */
+		.cycle-nuit .passage-marque.ferme-nuit { filter: grayscale(1) brightness(.6); }
 		.voile-ciel { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 6s ease; }
 		.voile-ciel.aube { background: linear-gradient(to bottom, rgba(255, 176, 150, .38), rgba(255, 214, 150, .2)); }
 		.voile-ciel.crepuscule { background: linear-gradient(to bottom, rgba(255, 112, 40, .4), rgba(170, 60, 96, .28)); }
@@ -2428,7 +2431,8 @@
 					{% endif %}
 					{# Une étable n'a aucun besoin : elle revend le harnachement (marche.puiser_revente). #}
 					{% if achat_sous_categories or est_negociant or est_etable %}
-					<li><button class="sub-loc-btn" onclick="openSellPanel()">🏷️ Achat-Vente</button></li>
+					{# La nuit, comptoir clos (utils/horaires.py) : le bouton le dit, le serveur refuse. #}
+					<li><button class="sub-loc-btn{{ ' comptoir-clos' if comptoir_clos else '' }}" onclick="openSellPanel()"{% if comptoir_clos %} title="Volets clos jusqu'au petit matin"{% endif %}>🏷️ Achat-Vente{% if comptoir_clos %} · 🌙 volets clos{% endif %}</button></li>
 					{% endif %}
 					{% if est_guilde %}
 					<li><button class="sub-loc-btn" onclick="openQuetesBoard()">📜 Tableau des quêtes</button></li>
@@ -5427,6 +5431,11 @@
 			if (p.rgb) m.style.setProperty('--passage-rgb', p.rgb);
 			// propriétés DOM (`title`, `textContent`) : rien à échapper
 			m.title = p.metier && p.label ? `${p.label} — ${p.metier}` : (p.label || '');
+			// Boutique qui ferme la nuit : grisée et dite « fermée » par `_majMarquesNuit` (cycle.js).
+			if (p.ferme_nuit) {
+				m.classList.add('ferme-nuit');
+				m.dataset.titre = m.title;
+			}
 			if (p.icone) {
 				const ic = document.createElement('span');
 				ic.className = 'passage-icone';
@@ -10583,7 +10592,8 @@ async function openSellPanel() {
 		const res  = await fetch('api/marchand/quotes');
 		const data = await res.json();
 		// Le panneau est déjà ouvert : sur échec on le referme, comme quand il ne s'ouvrait pas.
-		if (!res.ok) { showToast('Erreur : ' + data.detail); closeSellPanel(); return; }
+		// Comptoir clos la nuit : le refus du serveur (préfixé 🌙) est une réplique, pas une erreur.
+		if (!res.ok) { showToast(String(data.detail || '').startsWith('🌙') ? data.detail : 'Erreur : ' + data.detail); closeSellPanel(); return; }
 		setMarchandState(data);
 		updatePurse(data.purse);
 		renderSellList(data);
@@ -11274,6 +11284,15 @@ function _dateTellurisTitre(el) {
 	el.title = 'Jour suivant à ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 }
 
+// Marqueurs des boutiques qui ferment la nuit : infobulle « fermée jusqu'à l'aube » tant qu'il
+// fait nuit (le gris vient de la classe `cycle-nuit` posée par cycle.js sur #game-container).
+function _majMarquesNuit(periode) {
+	document.querySelectorAll('.passage-marque.ferme-nuit').forEach(m => {
+		const base = m.dataset.titre || '';
+		m.title = periode === 'nuit' ? (base ? base + ' — fermée jusqu\'à l\'aube' : 'fermée jusqu\'à l\'aube') : base;
+	});
+}
+
 // Une course dont le délai a expiré est soldée par le serveur au premier point de passage
 // (rendu de la page, déplacement, dialogue) : on ne fait qu'en informer le joueur.
 function _notifierTransportsEchoues(rep) {
@@ -11524,6 +11543,7 @@ installerCycle({{ cycle | default(none) | tojson | safe }}, {
 	heure: document.getElementById('heure-telluris'), date: document.getElementById('date-telluris'),
 	dateLibelle: document.getElementById('date-telluris-libelle'), voile: document.getElementById('voile-nuit'),
 	ciel: document.getElementById('voile-ciel'), progressif: true,
+	racine: document.getElementById('game-container'), surPeriode: _majMarquesNuit,
 });
 // Chambres d'auberge délaissées : reprises par le serveur au rendu.
 _notifierChambresReprises({ chambres_reprises: {{ chambres_reprises | tojson | safe }} });
