@@ -847,6 +847,7 @@ function _apEtat(saisies) {
 		passages: nombres(s.passages),
 		caracts: nombres(s.caracts),
 		intro_raison: s.intro || null,
+		periode: s.periode || null,
 	};
 }
 
@@ -874,8 +875,10 @@ function apercuSaisies() {
 		return out;
 	};
 	const intro = $('ap-intro');
+	const periode = $('ap-periode');
 	return { coches, rangs: lire('[data-ap-rang]'), relations: lire('[data-ap-rel]'),
-		passages: lire('[data-ap-pass]'), caracts: lire('[data-ap-car]'), intro: intro ? intro.value : '' };
+		passages: lire('[data-ap-pass]'), caracts: lire('[data-ap-car]'), intro: intro ? intro.value : '',
+		periode: periode ? periode.value : '' };
 }
 
 function apercuRendreConditions(inv) {
@@ -918,6 +921,10 @@ function apercuRendreConditions(inv) {
 	if ((inv.intro_raison || []).length) {
 		blocs.push('<h4>Raison d\'intro</h4><label><select id="ap-intro"><option value="">—</option>'
 			+ inv.intro_raison.map(r => `<option value="${e(r)}">${e(r)}</option>`).join('') + '</select></label>');
+	}
+	if ((inv.periode || []).length) {
+		blocs.push('<h4>Jour / nuit</h4><label><select id="ap-periode"><option value="">—</option>'
+			+ '<option value="jour">☀ jour</option><option value="nuit">🌙 nuit</option></select></label>');
 	}
 	$('apercu-conds').innerHTML = blocs.join('') || '<span class="hint">Aucune condition dans cet arbre.</span>';
 }

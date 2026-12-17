@@ -92,6 +92,149 @@ def libelle_ecart(jours: int) -> str:
 	return f"dans {_NOMBRES[jours] if jours < len(_NOMBRES) else jours} jours"
 
 
+# ─── Cycle jour / nuit ──────────────────────────────────────────────────────────────────
+# Propriété CALCULÉE du calendrier (Auteur, 17/12/2026) : ni état en base, ni tick, ni
+# notification ; `now` injecté. La NUIT = `CYCLE_NUIT_FRACTION` du jour de Telluris, CENTRÉE
+# sur minuit (1/3 ⇒ 20:00 → 04:00, 40 min réelles sur un jour de 2 h). Deux états seulement,
+# sans crépuscule. Intervalles SEMI-OUVERTS : le jour = [début du jour, début de la nuit[, tout
+# le reste est nuit (04:00 pile = jour, 20:00 pile = nuit, minuit = nuit et nouvelle date).
+# Indépendant des événements, du portail, de la marée et de tout autre temps du jeu.
+
+PERIODES = ("jour", "nuit")
+MINUTES_PAR_JOUR = 24 * 60
+# Personnage de TEST seulement (banc 🧪) : période imposée à ce seul personnage, l'horloge du
+# monde ne bouge pas (`periode_effective`, même garde que `events_forces`).
+CHAMP_PERIODE_FORCEE = "periode_forcee"
+# Moments DITS par un PNJ (placeholder {moment}) : la période découpée à parts égales — jamais
+# d'heure chiffrée dans la bouche d'un PNJ.
+MOMENTS = {"jour": ("au petit matin", "dans la matinée", "dans l'après-midi", "en fin de journée"),
+		   "nuit": ("à la nuit tombée", "au cœur de la nuit", "avant l'aube")}
+# Lieux à ciel ouvert, voilés de bleu la nuit (/play et /combat) ; tag `exterieur` pour en
+# ajouter un, `interieur` pour en retirer un. Boutiques, donjons, grottes : jamais.
+CATEGORIES_EXTERIEUR = frozenset({"ville", "pays", "chemin", "Porte de rempart", "quai",
+								  "guilde_aventurier_exterieur"})
+# Tolérance des comparaisons aux transitions : 1/3 n'est pas exact en flottant.
+_EPS = 1e-6
+
+
+def fraction_nuit() -> float:
+	return min(0.95, max(0.05, float(character_stats.CYCLE_NUIT_FRACTION)))
+
+
+def bornes_jour() -> tuple[float, float]:
+	"""(début du jour, début de la nuit) en secondes RÉELLES depuis minuit de Telluris."""
+	spj = secondes_par_jour()
+	demi = spj * fraction_nuit() / 2
+	return demi, spj - demi
+
+
+def position_dans_le_jour(now: float) -> float:
+	"""Secondes réelles écoulées depuis minuit de Telluris, dans [0, durée du jour[."""
+	return (float(now) - float(character_stats.CALENDRIER_ORIGINE)) % secondes_par_jour()
+
+
+def _periode_a(pos: float) -> str:
+	debut_jour, debut_nuit = bornes_jour()
+	return "jour" if debut_jour - _EPS <= pos < debut_nuit - _EPS else "nuit"
+
+
+def periode_journee(now: float) -> str:
+	"""« jour » ou « nuit » à l'instant `now` — la même pour tous les joueurs."""
+	return _periode_a(position_dans_le_jour(now))
+
+
+def heure_telluris(now: float) -> dict:
+	"""{heure, minute, libelle « HH:MM »} de Telluris (horloge de 24 h) à l'instant `now`."""
+	minutes = math.floor(position_dans_le_jour(now) * MINUTES_PAR_JOUR / secondes_par_jour() + _EPS)
+	minutes = min(MINUTES_PAR_JOUR - 1, max(0, minutes))
+	h, m = divmod(minutes, 60)
+	return {"heure": h, "minute": m, "libelle": f"{h:02d}:{m:02d}"}
+
+
+def _moment_a(pos: float, periode: str) -> str:
+	spj = secondes_par_jour()
+	debut_jour, debut_nuit = bornes_jour()
+	if periode == "jour":
+		part = (pos - debut_jour) / max(_EPS, debut_nuit - debut_jour)
+	else:
+		part = ((pos - debut_nuit) % spj) / max(_EPS, spj - (debut_nuit - debut_jour))
+	moments = MOMENTS[periode]
+	return moments[min(len(moments) - 1, max(0, int(part * len(moments))))]
+
+
+def etat_journee(now: float) -> dict:
+	"""Tout ce que le jeu sait du moment : date (`date_telluris`), heure, période, moment dit,
+	`ecoule_s` depuis minuit de Telluris, `reste_s` avant le prochain changement de période,
+	son instant réel (`changement_epoch`) et la période qui suivra (`periode_suivante`)."""
+	pos = position_dans_le_jour(now)
+	periode = _periode_a(pos)
+	debut_jour, debut_nuit = bornes_jour()
+	if periode == "jour":
+		prochain = debut_nuit
+	elif pos < debut_jour - _EPS:
+		prochain = debut_jour
+	else:
+		prochain = secondes_par_jour() + debut_jour
+	heure = heure_telluris(now)
+	return {"date": date_telluris(now), "heure": heure["libelle"], "heure_h": heure["heure"],
+			"minute": heure["minute"], "periode": periode, "moment": _moment_a(pos, periode),
+			"ecoule_s": pos, "reste_s": prochain - pos,
+			"changement_epoch": float(now) + (prochain - pos),
+			"periode_suivante": "nuit" if periode == "jour" else "jour"}
+
+
+def periode_forcee(character: dict | None) -> str | None:
+	"""Période imposée par le banc 🧪 — jamais pour un personnage qui n'est pas de test."""
+	if not (character or {}).get("test"):
+		return None
+	v = (character or {}).get(CHAMP_PERIODE_FORCEE)
+	return v if v in PERIODES else None
+
+
+def periode_effective(character: dict | None, now: float) -> str:
+	"""Période lue par les conditions : celle du monde, sauf forçage du banc 🧪."""
+	return periode_forcee(character) or periode_journee(now)
+
+
+def moment_effectif(character: dict | None, now: float) -> str:
+	"""Le moment dit (placeholder {moment}) ; période forcée par le banc 🧪 ⇒ son moment médian."""
+	force = periode_forcee(character)
+	if force and force != periode_journee(now):
+		moments = MOMENTS[force]
+		return moments[len(moments) // 2]
+	return etat_journee(now)["moment"]
+
+
+def filtre_periode_valide(filtre) -> bool:
+	return isinstance(filtre, str) and filtre in PERIODES
+
+
+def periode_ok(filtre, periode: str | None) -> bool:
+	"""La condition `periode: "jour" | "nuit"`, PARTAGÉE dialogues + accès + présence de PNJ.
+	Fail-closed : valeur inconnue ⇒ faux ; période inconnue (contexte sans heure) ⇒ faux."""
+	return filtre_periode_valide(filtre) and filtre == periode
+
+
+def lieu_exterieur(lieu_doc: dict | None) -> bool:
+	"""Le lieu est-il à ciel ouvert ? Tag `interieur` > tag `exterieur` > catégorie."""
+	tags = (lieu_doc or {}).get("tags") or []
+	if "interieur" in tags:
+		return False
+	return "exterieur" in tags or (lieu_doc or {}).get("categorie") in CATEGORIES_EXTERIEUR
+
+
+def cycle_payload(now: float, lieu_doc: dict | None = None, character: dict | None = None) -> dict:
+	"""Ce que le client (`scripts/cycle.js`) lit pour avancer l'horloge SANS requête : les
+	paramètres du calendrier, l'état calculé au rendu, la période forcée (banc 🧪) et si le
+	lieu se voile la nuit. Le client ne reçoit aucune horloge propre : il refait le même calcul
+	sur l'heure réelle, commune à tous."""
+	etat = etat_journee(now)
+	return {"origine": float(character_stats.CALENDRIER_ORIGINE),
+			"secondes_par_jour": secondes_par_jour(), "fraction_nuit": fraction_nuit(),
+			"mois": list(MOIS), "heure": etat["heure"], "periode": etat["periode"],
+			"forcee": periode_forcee(character), "exterieur": lieu_exterieur(lieu_doc)}
+
+
 # ─── Lecture d'un événement ─────────────────────────────────────────────────────────────
 
 def _jour_an_debut(event: dict) -> int | None:

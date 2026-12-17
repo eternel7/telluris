@@ -77,7 +77,7 @@ PLACEHOLDERS_CONNUS = {
 # clé de trop laisserait passer une vraie faute.
 CONDITIONS_STRUCTUREES = {
 	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
-	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event"}
+	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event", "periode"}
 
 # Les conditions qui NOMMENT une quête. ⚠️ Miroir de `utils.pnj.CONDITIONS_QUETE` : elles
 # partagent la forme `{id, attendu}` et le même prédicat côté moteur, donc le même contrôle.
@@ -648,6 +648,13 @@ def analyser_doc(doc: dict) -> list:
 					erreur(f"choix `{cid}` : `event` doit être `{{\"id\": \"event:...\"}}` avec "
 						   f"au plus `attendu` (booléen), `dans_jours` (entier ≥ 0), `enigme` "
 						   f"(`enigme:...`) — fail-closed, le choix ne s'affichera JAMAIS.", nid)
+
+			# `periode` : « jour » ou « nuit » (`calendrier.filtre_periode_valide`). Fail-closed.
+			if "periode" in conditions:
+				from utils import calendrier
+				if not calendrier.filtre_periode_valide((choix.get("condition") or {}).get("periode")):
+					erreur(f"choix `{cid}` : `periode` doit valoir \"jour\" ou \"nuit\" — "
+						   f"fail-closed, le choix ne s'affichera JAMAIS.", nid)
 
 			# `enigme_resolue` : même forme `{id, attendu}` que les quêtes nommées, id `enigme:…`.
 			if "enigme_resolue" in conditions:
