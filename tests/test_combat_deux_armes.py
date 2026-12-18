@@ -477,6 +477,40 @@ def test_infobulle_de_la_precision_deux_armes_compte_les_objets_portes():
 	assert [s["nom"] for s in detail["sources"]] == ["Anneau de visée"]
 
 
+@pytest.mark.parametrize("gauche, bonus_gauche", [("item:DagueA", 4), ("item:DagueB", 2)])
+def test_lignes_cac_sans_le_bonus_de_l_arme_de_main_gauche(gauche, bonus_gauche):
+	"""Deux armes en main : la ligne CàC d'une typologie ne compte que le bonus de précision
+	de l'arme de main droite — celui de l'autre ne joue que sur son coup. Deux armes légères
+	et ambidextrie : la ligne « CàC arme légère » vaut le coup de main droite."""
+	dague_a = {"_id": "item:DagueA", "nom": "Dague", "categorie": "arme",
+			   "slots": ["main_droite", "main_gauche"], "tags": ["cac", "legere"],
+			   "portee": 1, "bonus_cc": 4}
+	dague_b = dict(dague_a, _id="item:DagueB", nom="Dague fine", bonus_cc=2)
+	DOCS.update({d["_id"]: d for d in (dague_a, dague_b)})
+	try:
+		seule = _character({"main_droite": "item:DagueA"})
+		perso = _character({"main_droite": "item:DagueA", "main_gauche": gauche})
+		perso["competences_bonus"] = {"ambidextre": 1}
+		derived_seule = fiche.derived_de(seule)
+		derived = fiche.derived_de(perso)
+		joueur = build_joueur_snapshot(perso)
+	finally:
+		for d in (dague_a, dague_b):
+			DOCS.pop(d["_id"])
+	coups = combat_mod.coups_du_profil(joueur, _profil_cac(joueur))
+	for cle in ("cc", "cc_equilibree", "cc_lourde"):
+		assert derived[cle] == derived_seule[cle]
+		detail = derived["detail"][cle]
+		assert sum(t["val"] for t in detail["termes"]) == derived[cle]
+		assert [s["delta"] for s in detail["sources"]] == [dague_a["bonus_cc"]]
+	assert derived["cc"] == coups[0][1]
+	if coups[1][1] == coups[0][1]:
+		assert "cc_deux_armes_affiche" not in derived
+	else:
+		assert coups[0][1] - coups[1][1] == dague_a["bonus_cc"] - bonus_gauche
+		assert derived["cc_deux_armes_affiche"] == f"D {coups[0][1]} / G {coups[1][1]}"
+
+
 def test_grouper_des():
 	assert cs.grouper_des("1D8+1D6+1D6") == "1D8+2D6"
 	assert cs.grouper_des("") == ""
