@@ -207,7 +207,7 @@ voile de nuit, aube et crépuscule visuels sur /play. Reste à faire :
   pas) ; sortie `templates/resources/towns/<image>_nuit.webp`, puis UN fichier à importer qui n'ajoute que
   `images_nuit` (régénération idempotente). Coût estimé ≈ 6,60 € en lot (0,02 €/image) ; une cité d'abord
   (Lutecia) pour juger le gabarit. Les ouvertes la nuit (tavernes, temples…) : plus tard, au choix.
-- [ ] **Boutiques la nuit** (comptoir clos, en jeu) : l'annonce d'une boutique proche ne dit pas qu'elle est fermée ; écriture au scriptorium et service PNJ `vente` restent ouverts la nuit ;
+- [ ] **Boutiques la nuit** (comptoir clos, en jeu ; négociants ouverts et service PNJ `vente` clos depuis le 18/12) : l'annonce d'une boutique proche ne dit pas qu'elle est fermée ; l'écriture au scriptorium reste ouverte la nuit (voulu : écrire n'est pas commercer) ;
   le bouton 🏷️ « volets clos » ne change qu'au rechargement (le serveur tranche).
 - [ ] **Condition `cycle:*`** du sac de Manannán (`plan_sac_de_manannan.md`) : son `cycle:nuit` doit lire
   `calendrier.periode_journee`, jamais refaire le calcul.

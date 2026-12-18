@@ -139,3 +139,40 @@ def test_replique_generique_a_la_porte_sauf_dialogue_ecrit_pour_la_nuit():
 		{"id": "nuit", "label": "…", "condition": {"boutique_fermee": True}, "next": "porte"})
 	assert horaires.ecrit_pour_la_nuit(ecrit) and not horaires.ecrit_pour_la_nuit(doc)
 	assert horaires.replique_porte("Bonjour.", nuit, ecrit) == "Bonjour."
+
+
+# ─── Négociants et service `vente` hors boutique (Auteur, 18/12/2026) ───────────────────
+
+def test_le_negociant_reste_ouvert_la_nuit():
+	"""On revend toujours son butin : le négociant est un commerce de garde."""
+	neg = _boutique("negociant")
+	assert horaires.ouvert_la_nuit(neg) and not horaires.comptoir_clos(neg, "nuit")
+	assert not horaires.ferme_la_nuit(neg)
+	assert horaires.comptoir_clos(_boutique("negociant", tags=[horaires.TAG_FERME]), "nuit")
+
+
+def test_vente_close_ferme_le_seul_service_vente():
+	vente = {"action": {"service": "vente"}}
+	rachat = {"action": {"service": "rachat"}}
+	transport = {"action": {"service": "transport"}}
+	close = {horaires.FLAG_VENTE_CLOSE: True}
+	assert horaires.choix_clos(vente, close)
+	assert not horaires.choix_clos(rachat, close) and not horaires.choix_clos(transport, close)
+	assert horaires.FLAG_VENTE_CLOSE in lint_dialogues.FLAGS_CONNUS
+
+
+def test_vente_d_un_marche_suit_le_comptoir_du_lieu():
+	"""Le marché du Dôme n'est pas une boutique (aucun « judas ») mais son comptoir ferme la nuit ;
+	un lieu de garde ou tagué `ouvert_nuit` garde sa vente."""
+	marche_ = _boutique("marche")
+	assert not horaires.ferme_la_nuit(marche_)
+	assert horaires.comptoir_clos(marche_, "nuit") and not horaires.comptoir_clos(marche_, "jour")
+	assert not horaires.comptoir_clos(_boutique("marche", tags=[horaires.TAG_OUVERT]), "nuit")
+
+
+def test_la_nuit_la_vente_disparait_hors_boutique_sans_replique_a_la_porte():
+	doc = _pnj_marchand()
+	close = {horaires.FLAG_VENTE_CLOSE: True}
+	ids = _ids_visibles(doc, close)
+	assert "acheter" not in ids and "bye" in ids
+	assert horaires.replique_porte("Bonjour.", close, doc) == "Bonjour."
