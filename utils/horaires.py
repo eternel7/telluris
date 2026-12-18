@@ -26,6 +26,48 @@ CHAMP_IMAGES_NUIT = "images_nuit"
 # Dit par le serveur (refus 403) et par le client : le préfixe 🌙 le distingue d'une erreur.
 REFUS = "🌙 Volets clos : le comptoir rouvre au petit matin."
 
+# DIALOGUE « à la porte » (Auteur, 18/12/2026) : la nuit, le PNJ d'une boutique close parle encore
+# (courses, escortes, quêtes, renseignement : rien ne s'arrête, aucun délai ne court contre le
+# joueur), mais ses choix de COMMERCE (`SERVICES_COMPTOIR`) disparaissent et sont refusés (REFUS).
+# Sans réplique de nuit écrite (aucune condition sur `FLAG_DIALOGUE` dans ses docs), sa réplique
+# d'ouverture est précédée de `REPLIQUE_PORTE`.
+FLAG_DIALOGUE = "boutique_fermee"
+SERVICES_COMPTOIR = frozenset({"vente", "rachat"})
+REPLIQUE_PORTE = "(Volets clos : on vous répond par le judas.)"
+
+
+def choix_de_comptoir(choix: dict | None) -> bool:
+	"""Ce choix de dialogue fait-il du commerce (vente / rachat) ?"""
+	return ((choix or {}).get("action") or {}).get("service") in SERVICES_COMPTOIR
+
+
+def choix_clos(choix: dict | None, flags: dict | None) -> bool:
+	"""Choix de commerce d'une boutique close (flag de dialogue posé par routers/pnj)."""
+	return bool((flags or {}).get(FLAG_DIALOGUE)) and choix_de_comptoir(choix)
+
+
+def _mentionne_flag(noeud) -> bool:
+	if isinstance(noeud, dict):
+		return FLAG_DIALOGUE in noeud or any(_mentionne_flag(v) for v in noeud.values())
+	if isinstance(noeud, list):
+		return any(_mentionne_flag(v) for v in noeud)
+	return False
+
+
+def ecrit_pour_la_nuit(pnj_doc: dict | None) -> bool:
+	"""Le dialogue de ce PNJ a-t-il ses propres répliques de boutique close (une condition sur
+	`boutique_fermee`, dans l'arbre ou ses services) ? Alors pas de réplique générique."""
+	doc = pnj_doc or {}
+	return _mentionne_flag(doc.get("dialogue")) or _mentionne_flag(doc.get("services"))
+
+
+def replique_porte(texte: str, flags: dict | None, pnj_doc: dict | None) -> str:
+	"""Réplique d'ouverture, précédée de `REPLIQUE_PORTE` si la boutique est close et que le
+	dialogue n'a rien d'écrit pour la nuit."""
+	if not (flags or {}).get(FLAG_DIALOGUE) or ecrit_pour_la_nuit(pnj_doc):
+		return texte
+	return REPLIQUE_PORTE + ("\n\n" + texte if texte else "")
+
 
 def ouvert_la_nuit(lieu_doc: dict | None) -> bool:
 	"""Ce lieu tient-il comptoir la nuit ? Tag `ferme_nuit` > tag `ouvert_nuit` > taverne /

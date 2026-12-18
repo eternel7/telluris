@@ -698,9 +698,12 @@ def _choix_visibles(pnj_doc: dict, noeud_id: str, contexte: dict) -> list:
 	noeud = (((pnj_doc or {}).get("dialogue") or {}).get("noeuds") or {}).get(noeud_id)
 	if not noeud:
 		return []
+	from utils import horaires    # boutique close la nuit : commerce masqué (dialogue « à la porte »)
+	flags = contexte.get("flags") or {}
 	return [
 		choix for choix in (noeud.get("choix") or [])
 		if choix.get("id") and condition_ok(choix.get("condition"), contexte)
+		and not horaires.choix_clos(choix, flags)
 	]
 
 

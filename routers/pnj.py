@@ -1155,6 +1155,11 @@ async def pnj_dialogue(current_user: Annotated[dict, Depends(get_current_user)],
 	reponse["pnj"] = pnj.pnj_payload(entree, pnj_doc)
 	reponse["noeud"] = pnj.noeud_client(pnj_doc, depart, contexte,
 										pnj.soin_effectif(pnj_doc, contexte))
+	if reponse["noeud"]:
+		# Boutique close la nuit, sans réplique de nuit écrite : on parle « par le judas ».
+		from utils import horaires
+		reponse["noeud"]["texte"] = horaires.replique_porte(
+			reponse["noeud"]["texte"], contexte.get("flags"), pnj_doc)
 	_ajouter_recherche(character, pnj_doc, reponse["noeud"], depart)
 	_choix_portail(character, pnj_doc, reponse["noeud"])
 	_aide_saisie_direction(pnj_doc, lieu_doc, reponse["noeud"])
@@ -1265,6 +1270,10 @@ async def pnj_dialogue_choix(
 	choix = pnj.choix_valide(pnj_doc, noeud_id, body.get("choix_id"), contexte)
 	if not choix:
 		raise HTTPException(status_code=422, detail="Choix de dialogue invalide.")
+	from utils import horaires
+	if horaires.choix_clos(choix, contexte.get("flags")):
+		# Vente / rachat d'une boutique close la nuit : même refus que le comptoir.
+		raise HTTPException(status_code=403, detail=horaires.REFUS)
 
 	soin = pnj.soin_effectif(pnj_doc, contexte)
 	reponse: dict = {}
