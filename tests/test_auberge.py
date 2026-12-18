@@ -523,6 +523,38 @@ def test_le_log_ne_demande_jamais_plus_que_la_source():
 	assert auberge.messages_nuit(lieu, 10) == ["seule"]
 
 
+# ── Une nuit par jour de Telluris ───────────────────────────────────────────────
+
+@pytest.fixture
+def jour_de_2h(monkeypatch):
+	"""Calendrier maîtrisé : origine 0, jour de Telluris de 2 h réelles. Renvoie sa durée (s)."""
+	monkeypatch.setattr(character_stats, "CALENDRIER_ORIGINE", 0)
+	monkeypatch.setattr(character_stats, "CALENDRIER_HEURES_PAR_JOUR", 2.0)
+	return 2 * 3600
+
+
+def test_une_seule_nuit_par_jour_de_telluris(jour_de_2h):
+	perso = {}
+	midi = jour_de_2h * 10 + jour_de_2h // 2
+	assert auberge.nuit_permise(perso, midi) and auberge.nuit_attente_s(perso, midi) == 0
+	auberge.noter_nuit(perso, midi)
+	assert not auberge.nuit_permise(perso, midi)
+	assert not auberge.nuit_permise(perso, jour_de_2h * 11 - 1)       # même jour, juste avant minuit
+	assert auberge.nuit_attente_s(perso, midi) == jour_de_2h // 2       # secondes jusqu'à minuit
+	assert auberge.nuit_permise(perso, jour_de_2h * 11)                 # minuit : nouveau jour
+
+
+def test_le_monde_d_une_cite_ne_tourne_qu_une_fois_par_jour(jour_de_2h):
+	t = jour_de_2h * 3 + 60
+	assert auberge.monde_a_tourner(None, t)
+	etat = auberge.noter_monde(None, "lieu:ville", t)
+	assert etat["_id"] == "nuit_cite:ville" and etat["cite"] == "lieu:ville"
+	assert not auberge.monde_a_tourner(etat, t + 600)
+	assert auberge.monde_a_tourner(etat, jour_de_2h * 4)
+	# Le `_rev` du doc relu est conservé (écriture d'un doc d'état existant).
+	assert auberge.noter_monde({**etat, "_rev": "1-x"}, "lieu:ville", jour_de_2h * 4)["_rev"] == "1-x"
+
+
 # ── Le repos ─────────────────────────────────────────────────────────────────────
 
 def test_reposer_remet_pv_et_pm_au_maximum():

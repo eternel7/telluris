@@ -211,6 +211,8 @@ def _payload(character: dict, lieu_doc: dict, tables=None, messages=None,
 		# est en vol. Le recevoir après coup ne couvrirait plus rien — or c'est justement
 		# l'attente des dizaines d'étals qu'il est là pour habiller.
 		"nuit_log": auberge.messages_nuit(lieu_doc, auberge.NUIT_LOG_LIGNES),
+		# Secondes réelles avant la prochaine nuit permise (0 = permise) : bouton grisé côté client.
+		"nuit_attente_s": auberge.nuit_attente_s(character, auberge.now_epoch()),
 		# Compagnons-JOUEURS : offres libres de CE tableau (hors celles de mon compte, que je
 		# ne peux pas engager) + l'état de la mienne.
 		**_services_payload(character, lieu_id),
@@ -580,9 +582,16 @@ async def passer_la_nuit(current_user: Annotated[dict, Depends(get_current_user)
 
 	⚠️ `async def` DÉLIBÉRÉMENT : cet endpoint écrit une soixantaine de docs lieu, et du
 	parallélisme réel ouvrirait une fenêtre où deux joueurs approvisionnent le même étal.
-	⚠️ Aucune horloge n'avance : rien n'est partagé, rien n'est écrit sur le monde qu'un
-	autre joueur n'aurait pas pu déclencher en visitant les mêmes boutiques."""
+	⚠️ Aucune horloge n'avance (calendrier calculé, le même pour tous) : une nuit par jour de
+	Telluris et par personnage, et le monde partagé (étals, recrues) ne tourne qu'à la
+	première nuit du jour dans la cité (`auberge.monde_a_tourner`)."""
 	character, lieu_doc, cout = _acces_nuit(current_user)
+	now = auberge.now_epoch()
+	# 0. Une nuit par jour de Telluris (`calendrier.jour_absolu`) : le calendrier est le même pour
+	#    tous, une nuit ne l'avance pas — elle ne peut donc pas se répéter dans le même jour.
+	if not auberge.nuit_permise(character, now):
+		raise HTTPException(status_code=409, detail="Vous avez déjà dormi aujourd'hui : "
+							"une nouvelle nuit sera possible après minuit de Telluris.")
 
 	# 1. Le débit passe APRÈS toutes les gardes : on ne prend l'argent que si la nuit a lieu.
 	if cout and debit_character(character, cout) is None:
@@ -628,11 +637,20 @@ async def passer_la_nuit(current_user: Annotated[dict, Depends(get_current_user)
 	# l'une revient en matière chez celles dont une recette en a l'usage. Le doc de la ville est
 	# lu une fois et sauvé au plus une fois — un `find_docs` de voisins par écoulement aurait
 	# coûté ~60 × N requêtes sur cet endpoint, déjà le plus lourd du jeu.
-	flux = flux_cite(get_doc(parent_id) if parent_id else None)
+	# ⚠️ Le monde PARTAGÉ (étals, recrues) ne tourne qu'à la PREMIÈRE nuit d'un jour de Telluris
+	# dans cette cité : sinon chaque dormeur ferait tourner l'économie de tous. L'état est
+	# RÉCLAMÉ avant le travail : un échec d'écriture (un autre dormeur l'a pris) ⇒ on s'abstient.
+	monde_tourne = False
+	if parent_id:
+		etat_id = auberge.etat_nuit_cite_id(parent_id)
+		etat = get_doc(etat_id)
+		if auberge.monde_a_tourner(etat, now):
+			monde_tourne = save_doc(auberge.noter_monde(etat, parent_id, now)) is not None
+	flux = flux_cite(get_doc(parent_id) if parent_id else None) if monde_tourne else None
 	# Les étals qui ont bougé partent en UNE écriture groupée (`save_docs`) : un `save_doc` par
 	# boutique faisait l'essentiel des ~15 s de la nuit. Best-effort, comme avant.
 	a_sauver = []
-	for boutique in voisins:
+	for boutique in (voisins if monde_tourne else []):
 		if not (boutique.get("stock_matieres") or boutique.get("stock_vente")
 				or appro_leaves_lieu(boutique) or montures.lieu_vend_montures(boutique)):
 			continue
@@ -670,7 +688,7 @@ async def passer_la_nuit(current_user: Annotated[dict, Depends(get_current_user)
 	#    au lieu d'être détruit — son doc porte l'affinité mémorisée, le supprimer romprait
 	#    le lien. Les tableaux de QUÊTES ne tournent pas ici : ils gardent leur péremption.
 	recrues = 0
-	for voisin in voisins:
+	for voisin in (voisins if monde_tourne else []):
 		if not recrutement.lieu_recrute(voisin):
 			continue
 		perimees = recrutement.recrues_du_giver(voisin.get("_id", ""))
@@ -689,6 +707,7 @@ async def passer_la_nuit(current_user: Annotated[dict, Depends(get_current_user)
 
 	# 6. Le personnage est AUTORITATIF (il porte la bourse et les PV) ; tout le reste est
 	#    annexe, best-effort — au pire une table garde un dormeur une minute de plus.
+	auberge.noter_nuit(character, now)
 	if save_doc(character) is None:
 		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 	for porteur in compagnons + betes:

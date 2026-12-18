@@ -548,6 +548,45 @@ def test_la_nuit_renvoie_un_recit_NEUF_pour_la_suivante(monde, monkeypatch):
 	assert len(data["nuit_log"]) == min(ra.auberge.NUIT_LOG_LIGNES, len(ra.auberge.MESSAGES_NUIT))
 
 
+def test_une_seconde_nuit_le_meme_jour_est_refusee_SANS_DEBIT(monde):
+	"""Le calendrier est le même pour tous et la nuit ne l'avance pas : elle ne se répète pas
+	dans le même jour de Telluris. Le refus passe avant le débit."""
+	from fastapi import HTTPException
+	ra = monde["ra"]
+	char = _perso()
+	data = _appel(monde, char, ra.passer_la_nuit, None)
+	assert data["nuit_attente_s"] > 0
+	bourse = (char["or"], char["argent"], char["cuivre"])
+	char["currentPV"] = 1
+	with pytest.raises(HTTPException) as e:
+		_appel(monde, char, ra.passer_la_nuit, None)
+	assert e.value.status_code == 409
+	assert (char["or"], char["argent"], char["cuivre"]) == bourse and char["currentPV"] == 1
+	# Le lendemain (de Telluris), la nuit est de nouveau permise.
+	char[auberge.CHAMP_NUIT] -= 1
+	assert _appel(monde, char, ra.passer_la_nuit, None)["vitals"]
+
+
+def test_le_monde_de_la_cite_ne_tourne_qu_a_la_PREMIERE_nuit_du_jour(monde, monkeypatch):
+	"""Un second dormeur, le même jour, dans la même cité : soigné, mais ni étals ni recrues."""
+	ra = monde["ra"]
+	monde["docs"]["lieu:forge"] = {"_id": "lieu:forge", "type": "lieu", "categorie": "armurerie",
+								   "lieu_parent": "lieu:ville",
+								   "stock_vente": [{"item": "item:Papier", "qty": 1}]}
+	appels = []
+	monkeypatch.setattr(ra, "tick_atelier", lambda doc, rec, flux=None: appels.append(doc["_id"]) or True)
+	monkeypatch.setattr(ra.scriptorium, "recettes_effectives", lambda lieu, fd, gd, sd: [])
+	monkeypatch.setattr(ra, "appro_leaves_lieu", lambda lieu_doc: [])
+
+	premier = _appel(monde, _perso(_id="character:u_1"), ra.passer_la_nuit, None)
+	assert premier["magasins"] and appels
+	assert monde["docs"][auberge.etat_nuit_cite_id("lieu:ville")]["cite"] == "lieu:ville"
+	appels.clear()
+	second = _appel(monde, _perso(_id="character:u_2", currentPV=1), ra.passer_la_nuit, None)
+	assert second["magasins"] == 0 and second["recrues"] == 0 and appels == []
+	assert second["vitals"]["currentPV"] > 1
+
+
 def test_sans_argent_la_nuit_est_refusee_ET_NE_SOIGNE_PAS(monde):
 	"""⚠️ Le débit passe après les gardes : un refus ne doit rien laisser derrière lui."""
 	from fastapi import HTTPException
