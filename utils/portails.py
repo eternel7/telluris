@@ -24,6 +24,7 @@ import hashlib
 import random
 
 from models import character_stats
+from utils import calendrier
 
 TYPE_PORTAIL = "portail"
 
@@ -130,6 +131,21 @@ def texte_duree(secondes: int) -> str:
 	if not m:
 		return f"{s} s"
 	return f"{m} min {s:02d}" if s else f"{m} min"
+
+
+# Ce que DIT un PNJ ({fermeture}) : la durée RÉELLE de la tranche convertie en temps du MONDE
+# (1 h de Telluris = 5 min réelles sur un jour de 2 h), dite sans chiffre — un PNJ ne donne
+# jamais de durée réelle (CLAUDE.md § 5 bis). Le compte à rebours chiffré reste aux boutons
+# (`texte_duree`, interface). Bornes hautes EXCLUES, en minutes de Telluris.
+DUREES_DITES = ((2, "un instant à peine"), (8, "quelques minutes"), (15, "une dizaine de minutes"),
+				(30, "une vingtaine de minutes"), (50, "une demi-heure"), (100, "une heure"))
+DUREE_DITE_LONGUE = "quelques heures"
+
+
+def texte_duree_monde(secondes_reelles) -> str:
+	"""« une vingtaine de minutes » : `secondes_reelles` dites en temps de Telluris."""
+	minutes = max(0.0, float(secondes_reelles)) * calendrier.MINUTES_PAR_JOUR / calendrier.secondes_par_jour()
+	return next((texte for borne, texte in DUREES_DITES if minutes < borne), DUREE_DITE_LONGUE)
 
 
 def libelles_distincts(bases: list, vers: list) -> list:

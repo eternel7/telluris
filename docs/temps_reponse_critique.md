@@ -40,13 +40,13 @@ Pour un jour de 2 h : 1 h de Telluris = 5 min réelles, la nuit dure 40 min rée
 ### 1.3 La nuit ne coupe aucune action en cours
 
 - **Une transaction n'est jamais « en cours »** : un achat ou une vente est une seule requête. Elle est validée ou refusée d'après la période au moment où elle arrive.
-- **Ce que la nuit referme** : de nouveaux engagements au comptoir d'une boutique ordinaire (achat, vente, marchandage, et devis / passer / relancer / retirer / annuler une commande).
+- **Ce que la nuit referme** : de nouveaux engagements au comptoir d'une boutique ordinaire (achat, vente, marchandage, et devis / passer / relancer / annuler une commande).
 - **Ce qui continue** :
   - les commandes déjà payées continuent leur fabrication ;
   - stocks, ateliers et échanges avec la cité tournent ;
   - le PNJ parle toujours « à la porte » : courses, escortes, quêtes et renseignement restent possibles ;
   - aucune quête ne devient impossible et aucun délai ne court contre le joueur à cause de la nuit.
-- **Seule friction réelle** : **le retrait d'une commande terminée** est refusé la nuit. L'objet attend sur l'établi jusqu'au matin.
+- **Retrait de nuit (corrigé le 18/12/2026)** : le retrait d'une commande terminée était refusé la nuit. Un **guichet** le permet désormais (`horaires.GESTES_GUICHET`) : chez un artisan, 🏷️ n'ouvre alors que « Vos commandes », avec « Retirer » seul.
 
 ### 1.4 Le monde partagé ne dépend pas du sommeil (je l'avais mal exprimé)
 
@@ -119,11 +119,9 @@ Déjà couverts par `tests/test_calendrier.py`, `test_cycle_jour_nuit.py`, `test
 - même instant, même résultat pour tous ;
 - forçage du banc 🧪 ;
 - concordance entre le calcul client et le calcul serveur ;
-- horloge client décalée (depuis le recalage du § 1.8).
-
-Non couverts :
-- deux nuits simultanées dans une même cité (un seul renouvellement) ;
-- effet d'un changement d'origine sur la limite de nuit.
+- horloge client décalée (depuis le recalage du § 1.8) ;
+- deux nuits simultanées dans une même cité : un seul renouvellement (`test_auberge_endpoints`, 18/12/2026) ;
+- effet d'un réglage du calendrier sur la limite de nuit (`test_auberge`, 18/12/2026).
 
 ---
 
@@ -134,20 +132,20 @@ Classées de la plus utile à la moins urgente. Chacune garde le principe « cal
 ### À faire (corrige un défaut réel)
 
 1. ✅ **Recaler l'horloge du client sur le serveur** (§ 9.1) — **fait le 18/12/2026**, voir § 1.8.
-2. **Unités explicites dans les noms de paramètres** (§ 9.2). Par exemple : `CYCLE_TRANSITION_HEURES` → préciser « heures de Telluris » dans la variable de monde et dans la documentation, ou renommer avec un repli de lecture (convention 4). Appliquer la même règle à toute nouvelle durée (`_S`, `_MIN`, `_H`, `_JOURS_TELLURIS`).
+2. ✅ (règle écrite le 18/12/2026, CLAUDE.md § 5 bis ; aucun renommage) **Unités explicites dans les noms de paramètres** (§ 9.2). Par exemple : `CYCLE_TRANSITION_HEURES` → préciser « heures de Telluris » dans la variable de monde et dans la documentation, ou renommer avec un repli de lecture (convention 4). Appliquer la même règle à toute nouvelle durée (`_S`, `_MIN`, `_H`, `_JOURS_TELLURIS`).
 3. **Changer `CALENDRIER_ORIGINE` ou `CALENDRIER_HEURES_PAR_JOUR` = opération majeure** (§ 2.2).
    - Afficher, dans `/admin/dev-tools`, un aperçu avant validation : date actuelle → nouvelle date, fêtes qui s'ouvrent ou se ferment, limite de nuit rouverte.
    - Les délais, eux, sont protégés par construction (epoch réel).
-4. **Écrire la règle des unités de délai** (§ 2.2, § 7.3). Choisir et documenter : « délais de jeu en temps réel ; calendrier pour la date, la période et les fêtes ». C'est déjà le cas, mais ce n'est écrit nulle part, d'où mon erreur.
+4. ✅ (CLAUDE.md § 5 bis, 18/12/2026) **Écrire la règle des unités de délai** (§ 2.2, § 7.3). Choisir et documenter : « délais de jeu en temps réel ; calendrier pour la date, la période et les fêtes ». C'est déjà le cas, mais ce n'est écrit nulle part, d'où mon erreur.
 
 ### À adopter comme règles de conception (peu ou pas de code)
 
-5. **La période décide des engagements, sans interrompre l'action en cours** (§ 2.1). Le moteur respecte déjà cette règle. L'inscrire et revoir sa seule exception : **autoriser la nuit le retrait d'une commande terminée** (un guichet de retrait). C'est aussi l'exemple de la critique en § 4.1.
+5. ✅ (guichet de nuit, 18/12/2026) **La période décide des engagements, sans interrompre l'action en cours** (§ 2.1). Le moteur respecte déjà cette règle. L'inscrire et revoir sa seule exception : **autoriser la nuit le retrait d'une commande terminée** (un guichet de retrait). C'est aussi l'exemple de la critique en § 4.1.
 6. **Disponibilité par service, et non par établissement seul** (§ 4.1), avec **deux comportements par défaut** (§ 4.2). Le code a déjà commencé : `SERVICES_COMPTOIR` sépare vente/rachat du reste. À n'étendre que pour un besoin réel (réparations de nuit, retrait).
-7. **Les répliques fonctionnelles des PNJ ne passent pas par `{moment}`** (§ 3.2). « Mon comptoir ferme à la tombée de la nuit » plutôt que « revenez demain matin ». C'est une règle d'écriture pour le lore et les dialogues ; le linter pourrait signaler un `{moment}` dans un nœud de service.
+7. ✅ (avertissement du linter, 18/12/2026) **Les répliques fonctionnelles des PNJ ne passent pas par `{moment}`** (§ 3.2). « Mon comptoir ferme à la tombée de la nuit » plutôt que « revenez demain matin ». C'est une règle d'écriture pour le lore et les dialogues ; le linter pourrait signaler un `{moment}` dans un nœud de service.
 8. **Garder le jour/nuit binaire** pour les règles et les nuances pour le récit (§ 3.1). C'est déjà le cas ; à acter.
-9. **Trois domaines de temps nommés** : temps du monde, temps réel, temps local (§ 7.3). À poser dans la documentation (compétence et CLAUDE.md) : cela évite d'autres confusions comme la mienne.
-10. **Distinguer clairement le portail et l'heure de Telluris dans l'interface** (§ 7.1).
+9. ✅ (CLAUDE.md § 5 bis, 18/12/2026) **Trois domaines de temps nommés** : temps du monde, temps réel, temps local (§ 7.3). À poser dans la documentation (compétence et CLAUDE.md) : cela évite d'autres confusions comme la mienne.
+10. ✅ (18/12/2026) **Distinguer clairement le portail et l'heure de Telluris dans l'interface** (§ 7.1). Aénor dit `{fermeture}` en temps du monde, sans chiffre (« une vingtaine de minutes ») ; seuls les boutons gardent le compte à rebours réel.
 
 ### À prévoir dans l'architecture, sans le construire maintenant
 
@@ -155,7 +153,7 @@ Classées de la plus utile à la moins urgente. Chacune garde le principe « cal
 12. **Saisons locales selon l'hémisphère, et météo régionale** (§ 6.3, § 10.1). Calendrier commun, saison lue d'après la latitude de la cité. Les cartes de pays sont déjà géoréférencées (`georef:*`). Rien à coder avant une décision de l'Auteur.
 13. **Date d'annonce distincte de la date de début, avec propagation géographique possible** (§ 6.1) : à garder en tête. Aujourd'hui, `EVENT_HORIZON_JOURS` est une annonce uniforme.
 14. **Pas de vieillissement calé sur le calendrier accéléré** (§ 10.2) : décision à acter, aucun code.
-15. **Tests de la grille § 13 qui manquent** : deux nuits simultanées dans une cité (un seul `nuit_cite:*` effectif), effet d'un changement d'origine sur `nuit_permise`. L'horloge client décalée est couverte depuis le point 1.
+15. ✅ (18/12/2026) **Tests de la grille § 13 qui manquent** : deux nuits simultanées dans une cité (un seul `nuit_cite:*` effectif), effet d'un changement d'origine sur `nuit_permise`. L'horloge client décalée est couverte depuis le point 1.
 
 ### Propositions déjà satisfaites (rien à faire)
 
