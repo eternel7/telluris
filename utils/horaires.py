@@ -35,7 +35,7 @@ REFUS = "🌙 Volets clos : le comptoir rouvre au petit matin."
 FLAG_DIALOGUE = "boutique_fermee"
 SERVICES_COMPTOIR = frozenset({"vente", "rachat"})
 REPLIQUE_PORTE = "(Volets clos : on vous répond par le judas.)"
-# Service PNJ `vente` (prix fixe) HORS boutique — marché, commanderie, institut… (Auteur, 18/12/2026) :
+# Services PNJ `vente` (prix fixe) et `rachat` HORS boutique — marché, commanderie, institut… (Auteur, 18/12/2026) :
 # la nuit, il suit la règle du comptoir du LIEU (`comptoir_clos`, tags `ouvert_nuit` / `ferme_nuit`
 # compris), sans réplique « à la porte » ; posé par routers/pnj comme `FLAG_DIALOGUE`.
 FLAG_VENTE_CLOSE = "vente_close"
@@ -47,12 +47,10 @@ def choix_de_comptoir(choix: dict | None) -> bool:
 
 
 def choix_clos(choix: dict | None, flags: dict | None) -> bool:
-	"""Choix de commerce d'une boutique close, ou service `vente` d'un lieu clos la nuit (flags
+	"""Choix de commerce (vente / rachat) d'une boutique close, ou d'un lieu clos la nuit (flags
 	de dialogue posés par routers/pnj)."""
 	flags = flags or {}
-	if flags.get(FLAG_DIALOGUE) and choix_de_comptoir(choix):
-		return True
-	return bool(flags.get(FLAG_VENTE_CLOSE)) and ((choix or {}).get("action") or {}).get("service") == "vente"
+	return bool(flags.get(FLAG_DIALOGUE) or flags.get(FLAG_VENTE_CLOSE)) and choix_de_comptoir(choix)
 
 
 def _mentionne_flag(noeud) -> bool:

@@ -151,13 +151,13 @@ def test_le_negociant_reste_ouvert_la_nuit():
 	assert horaires.comptoir_clos(_boutique("negociant", tags=[horaires.TAG_FERME]), "nuit")
 
 
-def test_vente_close_ferme_le_seul_service_vente():
+def test_vente_close_ferme_vente_et_rachat():
 	vente = {"action": {"service": "vente"}}
 	rachat = {"action": {"service": "rachat"}}
 	transport = {"action": {"service": "transport"}}
 	close = {horaires.FLAG_VENTE_CLOSE: True}
-	assert horaires.choix_clos(vente, close)
-	assert not horaires.choix_clos(rachat, close) and not horaires.choix_clos(transport, close)
+	assert horaires.choix_clos(vente, close) and horaires.choix_clos(rachat, close)
+	assert not horaires.choix_clos(transport, close) and not horaires.choix_clos({}, close)
 	assert horaires.FLAG_VENTE_CLOSE in lint_dialogues.FLAGS_CONNUS
 
 
@@ -170,9 +170,9 @@ def test_vente_d_un_marche_suit_le_comptoir_du_lieu():
 	assert not horaires.comptoir_clos(_boutique("marche", tags=[horaires.TAG_OUVERT]), "nuit")
 
 
-def test_la_nuit_la_vente_disparait_hors_boutique_sans_replique_a_la_porte():
+def test_la_nuit_le_commerce_disparait_hors_boutique_sans_replique_a_la_porte():
 	doc = _pnj_marchand()
 	close = {horaires.FLAG_VENTE_CLOSE: True}
 	ids = _ids_visibles(doc, close)
-	assert "acheter" not in ids and "bye" in ids
+	assert "acheter" not in ids and "vendre" not in ids and "bye" in ids
 	assert horaires.replique_porte("Bonjour.", close, doc) == "Bonjour."
