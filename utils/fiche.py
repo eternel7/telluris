@@ -111,7 +111,7 @@ _NOTE_DEGATS = ("Dés de l'arme : dés de dégâts propres à l'arme — ceux de
 # Champ d'`EquipmentBonus.derivees_sources` lu par chaque dérivée.
 _CHAMP_OBJET = {
 	"pv_max": "pv", "pm_max": "pm", "initiative": "initiative", "pa": "pa",
-	"cc": "cc", "cc_lourde": "cc", "cc_equilibree": "cc", "cd": "cd",
+	"cc": "cc", "cc_lourde": "cc", "cc_equilibree": "cc", "cc_deux_armes_affiche": "cc", "cd": "cd",
 	"degats_cc": "degats", "degats_cd": "degats", "defense_physique": "esquive",
 	"regen_pv_tour": "regen_pv", "regen_pm_tour": "regen_pm", "canalisation": "canalisation",
 }
@@ -180,11 +180,17 @@ def derivees_detail(character: dict, derived: dict) -> dict:
 	e = lambda k: int(eq.get(k, 0) or 0)
 	fac = character_stats.facteur_degats_armure()
 	objets = lambda k: [{"lib": "Objets", "val": e(k)}] if e(k) else []
+	# Deux armes : un jet par arme, chacune avec SES dés (`fiche.avec_degats_par_arme`).
+	par_arme = derived.get("degats_par_arme") or []
+	# Bonus de précision des armes autres que celle de la main droite : hors des lignes CàC.
+	armes_secondes = [a["label"] for a in par_arme[1:]]
+	cc_objets = e("cc_bonus") - (par_arme[0]["bonus_cc_autres"] if par_arme else 0)
 
 	def precision(typo):
 		wf, wag = character_stats.TYPOLOGIE_CC[typo]
-		return [{"lib": f"(F {F} × {wf} + Ag {Ag} × {wag}) ÷ 4",
-				 "val": character_stats.precision_typologie(F, Ag, typo)}] + objets("cc_bonus")
+		return ([{"lib": f"(F {F} × {wf} + Ag {Ag} × {wag}) ÷ 4",
+				  "val": character_stats.precision_typologie(F, Ag, typo)}]
+				+ ([{"lib": "Objets", "val": cc_objets}] if cc_objets else []))
 
 	def degats(code, val, des=None, plat=None, force=True):
 		"""Termes d'UN jet de dégâts : part de la caract (si elle revient à ce jet), puis les
@@ -201,12 +207,28 @@ def derivees_detail(character: dict, derived: dict) -> dict:
 			t.append({"lib": "Bonus fixe de l'arme", "val": plat})
 		return t
 
-	# Deux armes : un jet par arme, chacune avec SES dés (`fiche.avec_degats_par_arme`).
-	par_arme = derived.get("degats_par_arme") or []
 	groupes_cc = [{"titre": f"{a['label']} → {a['notation']}",
 				   "termes": degats("F", F, a["des"], a["plat"], a["force"])
 				   + ([] if a["force"] else [{"lib": "Seconde arme : sans la part de la Force"}])}
 				  for a in par_arme]
+
+	# Précision à deux armes : un calcul par arme, qui retombe sur « D x / G y » — formule de
+	# SA typologie, objets portés hors armes, son propre bonus (celui de l'autre arme ne compte
+	# pas), malus de seconde arme (`combat.coups_du_profil`).
+	def precision_arme(a):
+		t = precision(a["typologie"])[:1]
+		hors_armes = e("cc_bonus") - a["bonus_cc"] - a["bonus_cc_autres"]
+		if hors_armes:
+			t.append({"lib": "Objets portés (hors armes)", "val": hors_armes})
+		if a["bonus_cc"]:
+			t.append({"lib": "Bonus de précision de l'arme", "val": a["bonus_cc"]})
+		reste = a["precision"] - sum(x["val"] for x in t)
+		if reste:
+			t.append({"lib": "Seconde arme : malus", "val": reste})
+		return t
+	groupes_cc_deux = [{"titre": f"{'Main droite' if i == 0 else 'Main gauche'} — {a['label']} → "
+								 f"{a['precision']}", "termes": precision_arme(a)}
+					   for i, a in enumerate(par_arme)]
 
 	esq = derived.get("esquive_bonus", 0) or 0
 	regen = consommables.regen_bonus(character)
@@ -270,11 +292,25 @@ def derivees_detail(character: dict, derived: dict) -> dict:
 				if v:
 					sources.append({"origine": "equipement", "nom": s.get("nom", "?"),
 									"icon": s.get("icon", "⚔"), "delta": v, "actif": True})
+		if cle in character_stats.CLE_PRECISION_TYPOLOGIE.values():
+			# Une source par arme secondaire, la DERNIÈRE de ce nom (deux armes identiques :
+			# celle de la main droite reste dite).
+			for nom in armes_secondes:
+				i = next((j for j in range(len(sources) - 1, -1, -1)
+						  if sources[j]["nom"] == nom), None)
+				if i is not None:
+					sources.pop(i)
 		if cle in _CHAMP_EFFET:
 			sources += _sources_effets(character, _CHAMP_EFFET[cle])
 		caracts = [{"code": k, "base": int(brut.get(k, 0) or 0), "total": g(k)}
 				   for k in _CARACTS_DE.get(cle, ()) if g(k) != int(brut.get(k, 0) or 0)]
 		out[cle] = {"termes": t, "sources": sources, "caracts": caracts, "note": notes.get(cle)}
+	if groupes_cc_deux and derived.get("cc_deux_armes_affiche"):
+		out["cc_deux_armes_affiche"]["groupes"] = groupes_cc_deux
+		# Les armes sont dites dans leur groupe : ne restent que les autres objets.
+		armes = {a["label"] for a in par_arme}
+		out["cc_deux_armes_affiche"]["sources"] = [
+			s for s in out["cc_deux_armes_affiche"]["sources"] if s["nom"] not in armes]
 	if groupes_cc:
 		out["degats_cc"]["termes"] = []
 		out["degats_cc"]["groupes"] = groupes_cc
@@ -289,7 +325,8 @@ def avec_degats_par_arme(character: dict, derived: dict) -> dict:
 	- `degats_cc_affiche` — « X / Y », un terme par arme (ambidextrie comprise) ;
 	- `cc_deux_armes_affiche` — « D x / G y », la précision du bras droit et du bras gauche,
 	  dès que les deux valeurs DIFFÈRENT (malus de seconde arme, typologies distinctes).
-	`degats_cc` et les `cc*` restent intacts ; le client affiche les clés neuves si elles
+	Les `cc*` par typologie perdent le bonus de précision des armes autres que celle de la main
+	droite ; `degats_cc` reste intact ; le client affiche les clés neuves si elles
 	sont là (absentes ⇒ retirées). Mute et rend."""
 	buffs = consommables.caracts_avec_buffs(character)
 	base = BaseStats(f=max(0, int(buffs.get("F", 0) or 0)))
@@ -300,7 +337,15 @@ def avec_degats_par_arme(character: dict, derived: dict) -> dict:
 	if coups:
 		derived["degats_cc_affiche"] = " / ".join(n for _, n, _ in coups)
 		# Lu par `derivees_detail` (un calcul par arme), retiré par `derivees_affichees`.
-		derived["degats_par_arme"] = [{**info, "notation": n} for _, n, info in coups]
+		derived["degats_par_arme"] = [{**info, "notation": n, "precision": p} for p, n, info in coups]
+		# Lignes CàC par typologie : seule l'arme de la main droite y apporte son bonus de
+		# précision — celui de l'autre arme ne joue que sur SON coup (`combat.coups_du_profil`).
+		# Retiré APRÈS `coups_par_arme`, qui part du total de tous les objets.
+		autres = coups[0][2]["bonus_cc_autres"]
+		if autres:
+			for cle in character_stats.CLE_PRECISION_TYPOLOGIE.values():
+				if cle in derived:
+					derived[cle] -= autres
 		droite, gauche = coups[0][0], coups[1][0]
 		if droite != gauche:
 			derived["cc_deux_armes_affiche"] = f"D {droite} / G {gauche}"
