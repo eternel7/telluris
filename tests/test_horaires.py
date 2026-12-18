@@ -3,7 +3,7 @@ tag, image de nuit, marqueurs de carte, flag de dialogue. Aucune base."""
 
 import pytest
 
-from utils import auberge, horaires, lint_dialogues, lieux, montures
+from utils import auberge, horaires, lint_dialogues, lieux, montures, pnj
 
 
 def _boutique(categorie="boulangerie", **kw):
@@ -76,3 +76,66 @@ def test_marqueur_d_une_boutique_qui_ferme_la_nuit(monkeypatch):
 
 def test_le_flag_de_dialogue_est_connu_du_linter():
 	assert "boutique_fermee" in lint_dialogues.FLAGS_CONNUS
+	assert horaires.FLAG_DIALOGUE in lint_dialogues.FLAGS_CONNUS
+
+
+# ─── Dialogue « à la porte » ────────────────────────────────────────────────────────────
+
+def _pnj_marchand(**noeuds_extra):
+	noeuds = {
+		"debut": {"texte": "Bonjour.", "choix": [
+			{"id": "acheter", "label": "Acheter",
+			 "action": {"service": "vente", "op": "acheter", "item": "item:pain"}},
+			{"id": "vendre", "label": "Vendre", "action": {"service": "rachat", "op": "vendre"}},
+			{"id": "course", "label": "Une course ?", "condition": {"transport_offert": True},
+			 "action": {"service": "transport", "op": "accepter"}},
+			{"id": "bye", "label": "Au revoir", "next": "fin"},
+		]},
+	}
+	noeuds.update(noeuds_extra)
+	return {"_id": "pnj:m", "dialogue": {"noeud_depart": "debut", "noeuds": noeuds}}
+
+
+def _ids_visibles(pnj_doc, flags):
+	ctx = pnj.contexte_dialogue({}, pnj_doc, lambda _l: 0, flags)
+	return [c["id"] for c in pnj.noeud_client(pnj_doc, "debut", ctx)["choix"]]
+
+
+def test_la_nuit_le_commerce_disparait_mais_le_reste_du_dialogue_demeure():
+	doc = _pnj_marchand()
+	jour = {"transport_offert": True}
+	nuit = dict(jour, boutique_fermee=True)
+	assert _ids_visibles(doc, jour) == ["acheter", "vendre", "course", "bye"]
+	# La course reste proposée la nuit (choix de l'Auteur) : seul le commerce s'efface.
+	assert _ids_visibles(doc, nuit) == ["course", "bye"]
+
+
+def test_choix_clos_seulement_le_commerce_et_seulement_boutique_fermee():
+	vente = {"action": {"service": "vente"}}
+	rachat = {"action": {"service": "rachat"}}
+	transport = {"action": {"service": "transport"}}
+	nuit = {horaires.FLAG_DIALOGUE: True}
+	assert horaires.choix_clos(vente, nuit) and horaires.choix_clos(rachat, nuit)
+	assert not horaires.choix_clos(transport, nuit) and not horaires.choix_clos({}, nuit)
+	assert not horaires.choix_clos(vente, {}) and not horaires.choix_clos(vente, None)
+
+
+def test_choix_valide_rend_le_choix_de_commerce_pour_que_le_router_refuse_en_clair():
+	# `choix_valide` ne masque pas : le router renvoie le refus 🌙 (403) plutôt qu'un 422 muet.
+	doc = _pnj_marchand()
+	ctx = pnj.contexte_dialogue({}, doc, lambda _l: 0, {"boutique_fermee": True})
+	choix = pnj.choix_valide(doc, "debut", "acheter", ctx)
+	assert choix and horaires.choix_clos(choix, ctx["flags"])
+
+
+def test_replique_generique_a_la_porte_sauf_dialogue_ecrit_pour_la_nuit():
+	nuit = {horaires.FLAG_DIALOGUE: True}
+	doc = _pnj_marchand()
+	assert horaires.replique_porte("Bonjour.", nuit, doc) == horaires.REPLIQUE_PORTE + "\n\nBonjour."
+	assert horaires.replique_porte("", nuit, doc) == horaires.REPLIQUE_PORTE
+	assert horaires.replique_porte("Bonjour.", {}, doc) == "Bonjour."
+	ecrit = _pnj_marchand(porte={"texte": "Qui frappe ?", "choix": []})
+	ecrit["dialogue"]["noeuds"]["debut"]["choix"].append(
+		{"id": "nuit", "label": "…", "condition": {"boutique_fermee": True}, "next": "porte"})
+	assert horaires.ecrit_pour_la_nuit(ecrit) and not horaires.ecrit_pour_la_nuit(doc)
+	assert horaires.replique_porte("Bonjour.", nuit, ecrit) == "Bonjour."
