@@ -8,7 +8,8 @@
 # paresseux) ; le tenancier reste là pour une REMISE (course, apport) « à la porte ».
 #
 # OUVERTS LA NUIT : tavernes et étables (capacités `taverne` / `montures`, catégorie OU tag),
-# temples, apothicaires, pègre (Cour des miracles), quais — `CATEGORIES_OUVERTES_NUIT`. Tags du
+# temples, apothicaires, pègre (Cour des miracles), quais, négociants (on revend toujours son
+# butin, Auteur 18/12/2026) — `CATEGORIES_OUVERTES_NUIT`. Tags du
 # lieu pour déroger : `ouvert_nuit` (une boutique de nuit), `ferme_nuit` (une taverne qui ferme).
 # L'atelier d'une PROPRIÉTÉ suit la même règle par sa catégorie (le propriétaire garde son coffre,
 # sa caisse et son personnel, qui ne passent pas par le comptoir).
@@ -18,7 +19,7 @@
 
 CATEGORIES_OUVERTES_NUIT = frozenset({
 	"temple", "temple_portail", "temple_templier", "cathedral", "chapelle_palatine",
-	"apothicairerie", "grande_apothicairerie", "cour_des_miracles", "quai",
+	"apothicairerie", "grande_apothicairerie", "cour_des_miracles", "quai", "negociant",
 })
 TAG_OUVERT = "ouvert_nuit"
 TAG_FERME = "ferme_nuit"
@@ -34,6 +35,10 @@ REFUS = "🌙 Volets clos : le comptoir rouvre au petit matin."
 FLAG_DIALOGUE = "boutique_fermee"
 SERVICES_COMPTOIR = frozenset({"vente", "rachat"})
 REPLIQUE_PORTE = "(Volets clos : on vous répond par le judas.)"
+# Services PNJ `vente` (prix fixe) et `rachat` HORS boutique — marché, commanderie, institut… (Auteur, 18/12/2026) :
+# la nuit, il suit la règle du comptoir du LIEU (`comptoir_clos`, tags `ouvert_nuit` / `ferme_nuit`
+# compris), sans réplique « à la porte » ; posé par routers/pnj comme `FLAG_DIALOGUE`.
+FLAG_VENTE_CLOSE = "vente_close"
 
 
 def choix_de_comptoir(choix: dict | None) -> bool:
@@ -42,8 +47,10 @@ def choix_de_comptoir(choix: dict | None) -> bool:
 
 
 def choix_clos(choix: dict | None, flags: dict | None) -> bool:
-	"""Choix de commerce d'une boutique close (flag de dialogue posé par routers/pnj)."""
-	return bool((flags or {}).get(FLAG_DIALOGUE)) and choix_de_comptoir(choix)
+	"""Choix de commerce (vente / rachat) d'une boutique close, ou d'un lieu clos la nuit (flags
+	de dialogue posés par routers/pnj)."""
+	flags = flags or {}
+	return bool(flags.get(FLAG_DIALOGUE) or flags.get(FLAG_VENTE_CLOSE)) and choix_de_comptoir(choix)
 
 
 def _mentionne_flag(noeud) -> bool:
