@@ -67,7 +67,15 @@ PLACEHOLDERS_CONNUS = {
 	# Vente à prix fixe (service `vente`) : prix de l'article, morceau de monstre laissé en
 	# échange ({objet} partagé).
 	"prix", "trophee",
+	# Cycle jour / nuit (routers/pnj.py, `calendrier`) : « jour » / « nuit » et le moment DIT
+	# (« dans la matinée »…) — jamais d'heure chiffrée.
+	"periode", "moment",
 }
+
+# Placeholders qui ne valent QUE pour l'instant de la réplique : dans un nœud de SERVICE, une
+# consigne (horaire, rendez-vous, « revenez… ») doit rester vraie quand la période change —
+# avertissement (`analyser_doc`), écrire « à la tombée de la nuit » plutôt que « {moment} ».
+PLACEHOLDERS_DE_L_INSTANT = {"moment"}
 
 # Clés de `condition` : deux formes structurées, tout le reste est traité comme un FLAG
 # booléen du contexte (utils/pnj.condition_ok). Un flag inconnu vaut False → le choix
@@ -568,6 +576,13 @@ def analyser_doc(doc: dict) -> list:
 				if cible in gardes:
 					gardes[cible] |= cles
 
+	# Nœuds de SERVICE : ceux où le router saute après une action, et ceux dont un choix en
+	# déclenche une (`action.service`).
+	noeuds_service = {nid for _, conf in services_deplies(doc)
+					  for nid in ((conf or {}).get("noeuds") or {}).values() if nid}
+	noeuds_service |= {nid for nid, noeud in noeuds.items()
+					   if any((c.get("action") or {}).get("service") for c in noeud.get("choix") or [])}
+
 	for nid, noeud in noeuds.items():
 		choix_list = noeud.get("choix") or []
 		if not choix_list:
@@ -754,6 +769,10 @@ def analyser_doc(doc: dict) -> list:
 			for cle in re.findall(r"\{(\w+)\}", texte):
 				if cle not in PLACEHOLDERS_CONNUS:
 					erreur(f"placeholder `{{{cle}}}` inconnu : il restera affiché tel quel.", nid)
+				elif cle in PLACEHOLDERS_DE_L_INSTANT and nid in noeuds_service:
+					avertir(f"`{{{cle}}}` dans un nœud de service : il ne dit que l'instant de la "
+							f"réplique. Une consigne (horaire, rendez-vous) doit rester vraie quand la "
+							f"période change — écrire « à la tombée de la nuit », pas « revenez {{{cle}}} ».", nid)
 			for nom in noms_interdits:
 				if re.search(rf"\b{re.escape(nom)}\b", texte):
 					erreur(f"le nom « {nom} » est écrit en dur. Ce document est générique et "

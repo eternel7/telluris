@@ -3,13 +3,16 @@
 #
 # La NUIT (`calendrier.periode_effective`), le COMPTOIR d'une boutique ordinaire est CLOS : on
 # entre toujours (aucune barrière), mais ni achat, ni vente, ni marchandage, ni commande (devis,
-# passer, relancer, retirer, annuler). Rien d'autre ne change : stocks, prix, ateliers des
+# passer, relancer, annuler ; le RETRAIT reste ouvert, cf. GUICHET DE NUIT). Rien d'autre ne change : stocks, prix, ateliers des
 # propriétés, commandes en cours et échanges avec la cité tournent comme avant (rattrapage
 # paresseux) ; le tenancier reste là pour une REMISE (course, apport) « à la porte ».
 #
 # OUVERTS LA NUIT : tavernes et étables (capacités `taverne` / `montures`, catégorie OU tag),
 # temples, apothicaires, pègre (Cour des miracles), quais — `CATEGORIES_OUVERTES_NUIT`. Tags du
 # lieu pour déroger : `ouvert_nuit` (une boutique de nuit), `ferme_nuit` (une taverne qui ferme).
+# GUICHET DE NUIT (18/12/2026) : comptoir clos, on CONSULTE encore ses commandes et on RETIRE une
+# pièce payée et terminée (`GESTES_GUICHET`, routers/commande.py) — la nuit ferme les nouveaux
+# engagements, pas le résultat d'un engagement payé. Devis, passer, relancer, annuler : refusés.
 # L'atelier d'une PROPRIÉTÉ suit la même règle par sa catégorie (le propriétaire garde son coffre,
 # sa caisse et son personnel, qui ne passent pas par le comptoir).
 #
@@ -20,6 +23,8 @@ CATEGORIES_OUVERTES_NUIT = frozenset({
 	"temple", "temple_portail", "temple_templier", "cathedral", "chapelle_palatine",
 	"apothicairerie", "grande_apothicairerie", "cour_des_miracles", "quai",
 })
+# Gestes de commande permis comptoir clos (cf. GUICHET DE NUIT ci-dessus).
+GESTES_GUICHET = frozenset({"consulter", "retirer"})
 TAG_OUVERT = "ouvert_nuit"
 TAG_FERME = "ferme_nuit"
 CHAMP_IMAGES_NUIT = "images_nuit"

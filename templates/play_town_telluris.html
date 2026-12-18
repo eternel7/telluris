@@ -10581,6 +10581,7 @@ async function openSellPanel() {
 	if (_sellLoading) return;
 	_sellLoading = true;
 	_fbEffacer();   // par sûreté : une visite = des filtres neufs (effacés aussi en sortant)
+	_sellGuichetNuit(false);   // par sûreté aussi : chaque ouverture repart du comptoir entier
 	_sellChargement();
 	document.getElementById('game-container').classList.add('panel-hidden');
 	document.getElementById('sell-panel').classList.remove('panel-hidden');
@@ -10593,7 +10594,12 @@ async function openSellPanel() {
 		const data = await res.json();
 		// Le panneau est déjà ouvert : sur échec on le referme, comme quand il ne s'ouvrait pas.
 		// Comptoir clos la nuit : le refus du serveur (préfixé 🌙) est une réplique, pas une erreur.
-		if (!res.ok) { showToast(String(data.detail || '').startsWith('🌙') ? data.detail : 'Erreur : ' + data.detail); closeSellPanel(); return; }
+		// Chez un artisan, le GUICHET reste ouvert : on y retire une pièce terminée.
+		if (!res.ok) {
+			const nuit = String(data.detail || '').startsWith('🌙');
+			if (nuit && CMD_ACTIVE && await _ouvrirGuichetNuit(data.detail)) return;
+			showToast(nuit ? data.detail : 'Erreur : ' + data.detail); closeSellPanel(); return;
+		}
 		setMarchandState(data);
 		updatePurse(data.purse);
 		renderSellList(data);
@@ -10609,10 +10615,47 @@ async function openSellPanel() {
 	} finally { _sellLoading = false; }
 }
 
+// ── Guichet de nuit ───────────────────────────────────────────────────────────
+// Comptoir clos (🌙) : on ne voit que « Vos commandes », et seul « Retirer » y reste — le
+// serveur refuse tout autre geste (`horaires.GESTES_GUICHET`). Les sections masquées gardent
+// leur affichage d'avant (`data-avant-guichet`) : un marchand employé en masque déjà certaines.
+function _sellGuichetNuit(actif) {
+	['vente', 'achat', 'commande'].forEach(s => {
+		const head = document.getElementById('acc-head-' + s);
+		const section = head && head.closest('.acc-section');
+		if (!section) return;
+		if (actif) {
+			if (section.dataset.avantGuichet === undefined) section.dataset.avantGuichet = section.style.display;
+			section.style.display = 'none';
+		} else if (section.dataset.avantGuichet !== undefined) {
+			section.style.display = section.dataset.avantGuichet;
+			delete section.dataset.avantGuichet;
+		}
+	});
+}
+
+// Vrai si le guichet s'ouvre (au moins une commande chez cet artisan) ; faux sinon : l'appelant
+// dit alors le refus et referme le panneau.
+async function _ouvrirGuichetNuit(refus) {
+	try {
+		const res = await fetch('api/commande');
+		const data = await res.json();
+		if (!res.ok || !data.clos || !(data.commandes || []).length) return false;
+		_sellGuichetNuit(true);
+		_accAppliquer(SELL_SECTIONS, 'mes-commandes');
+		renderCmdCatalogue(data);
+		renderCmdEnCours(data);
+		_sellOmbres();
+		showToast(refus + ' Le guichet remet les pièces terminées.');
+		return true;
+	} catch (err) { console.error('Erreur guichet', err); return false; }
+}
+
 function closeSellPanel() {
 	// ⚠️ AVANT de retirer `panel-hidden` : le rendu différé écrit dans le sac / le sol /
 	// la silhouette, qui redeviennent visibles juste après (cf. _renderInventaireDiffere).
 	_viderRenduInventaireDiffere();
+	_sellGuichetNuit(false);
 	_arreterCmdTimer();   // plus rien à décompter une fois le comptoir refermé
 	fermerFiltresBoutique();
 	_fbEffacer();         // quitter la boutique efface ses filtres
@@ -10931,8 +10974,10 @@ function renderCmdEnCours(data) {
 		const attente = c.statut === 'en_attente_materiaux';
 		const relancer = attente
 			? `<button class="sh-drop-btn" data-cmd="${escapeHtml(c.id)}" onclick="relancerCommande(this)" title="Reprendre la commande">Relancer</button>` : '';
+		// Guichet de nuit (`data.clos`) : « Retirer » seul — relancer et annuler attendent le jour.
 		const actions = pret
 			? `<button class="sh-drop-btn" data-cmd="${escapeHtml(c.id)}" onclick="retirerCommande(this)" title="Retirer">Retirer</button>`
+			: data.clos ? ''
 			: relancer + `<button class="sh-drop-btn" data-cmd="${escapeHtml(c.id)}" onclick="annulerCommande(this)" title="${(perdu || attente) ? 'Écarter' : 'Annuler (matières et prix perdus)'}">${(perdu || attente) ? 'Écarter' : 'Annuler'}</button>`;
 		return `<li class="sh-inv-item">
 		<span class="sh-inv-open">${c.icon || '🛠️'}</span>

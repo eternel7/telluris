@@ -587,6 +587,43 @@ def test_le_monde_de_la_cite_ne_tourne_qu_a_la_PREMIERE_nuit_du_jour(monde, monk
 	assert second["vitals"]["currentPV"] > 1
 
 
+def test_deux_nuits_SIMULTANEES_dans_une_cite_un_seul_tour_du_monde(monde, monkeypatch):
+	"""Deux dormeurs dont les requêtes se croisent : chacun lit `nuit_cite:*` AVANT que l'autre
+	l'écrive, et chacun croit être le premier. CouchDB refuse la seconde écriture (`_rev`
+	périmée ⇒ 409 ⇒ `save_doc` rend None) : un seul tour d'étals et de recrues, deux dormeurs
+	soignés."""
+	ra = monde["ra"]
+	monde["docs"]["lieu:forge"] = {"_id": "lieu:forge", "type": "lieu", "categorie": "armurerie",
+								   "lieu_parent": "lieu:ville",
+								   "stock_vente": [{"item": "item:Papier", "qty": 1}]}
+	appels = []
+	monkeypatch.setattr(ra, "tick_atelier", lambda doc, rec, flux=None: appels.append(doc["_id"]) or True)
+	monkeypatch.setattr(ra.scriptorium, "recettes_effectives", lambda lieu, fd, gd, sd: [])
+	monkeypatch.setattr(ra, "appro_leaves_lieu", lambda lieu_doc: [])
+
+	etat_id = auberge.etat_nuit_cite_id("lieu:ville")
+	lire, ecrire = ra.get_doc, ra.save_doc
+	# Lecture croisée : chaque requête voit l'état d'AVANT toute nuit.
+	monkeypatch.setattr(ra, "get_doc", lambda i: None if i == etat_id else lire(i))
+
+	def save_rev(doc):
+		"""Sémantique CouchDB pour le doc d'état : écrire par-dessus un doc existant exige sa `_rev`."""
+		if doc.get("_id") == etat_id:
+			existant = monde["docs"].get(etat_id)
+			if existant is not None and doc.get("_rev") != existant.get("_rev"):
+				return None
+			return ecrire({**doc, "_rev": "1-nuit"})
+		return ecrire(doc)
+	monkeypatch.setattr(ra, "save_doc", save_rev)
+
+	premier = _appel(monde, _perso(_id="character:u_1"), ra.passer_la_nuit, None)
+	tours = list(appels)
+	second = _appel(monde, _perso(_id="character:u_2", currentPV=1), ra.passer_la_nuit, None)
+	assert premier["magasins"] and tours
+	assert second["magasins"] == 0 and second["recrues"] == 0 and appels == tours
+	assert second["vitals"]["currentPV"] > 1
+
+
 def test_sans_argent_la_nuit_est_refusee_ET_NE_SOIGNE_PAS(monde):
 	"""⚠️ Le débit passe après les gardes : un refus ne doit rien laisser derrière lui."""
 	from fastapi import HTTPException

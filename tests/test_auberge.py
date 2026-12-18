@@ -544,6 +544,28 @@ def test_une_seule_nuit_par_jour_de_telluris(jour_de_2h):
 	assert auberge.nuit_permise(perso, jour_de_2h * 11)                 # minuit : nouveau jour
 
 
+def test_regler_le_calendrier_rouvre_ou_bloque_la_nuit(jour_de_2h, monkeypatch):
+	"""Le seul effet d'un réglage du calendrier sur une limite de jeu (docs/temps_reponse_critique.md
+	§ 1.1) : `nuit_permise` compare des `jour_absolu`, que l'origine et la vitesse déplacent. Les
+	délais en epoch réel, eux, ne bougent pas."""
+	midi = jour_de_2h * 10 + jour_de_2h // 2
+	perso = {}
+	auberge.noter_nuit(perso, midi)                                     # dormi le jour 10
+	lendemain = midi + jour_de_2h                                       # jour 11 : permise
+	assert not auberge.nuit_permise(perso, midi) and auberge.nuit_permise(perso, lendemain)
+	# Origine avancée d'un jour : le même instant retombe la veille.
+	monkeypatch.setattr(character_stats, "CALENDRIER_ORIGINE", jour_de_2h)
+	assert auberge.nuit_permise(perso, midi)                            # rouverte (jour 9)
+	assert not auberge.nuit_permise(perso, lendemain)                   # bloquée (jour 10 de nouveau)
+	# Décalage qui ne franchit pas minuit : rien ne change.
+	monkeypatch.setattr(character_stats, "CALENDRIER_ORIGINE", 600)
+	assert not auberge.nuit_permise(perso, midi)
+	# Vitesse : un jour de 4 h, le même instant n'est plus le jour 10.
+	monkeypatch.setattr(character_stats, "CALENDRIER_ORIGINE", 0)
+	monkeypatch.setattr(character_stats, "CALENDRIER_HEURES_PAR_JOUR", 4.0)
+	assert auberge.nuit_permise(perso, midi)
+
+
 def test_le_monde_d_une_cite_ne_tourne_qu_une_fois_par_jour(jour_de_2h):
 	t = jour_de_2h * 3 + 60
 	assert auberge.monde_a_tourner(None, t)

@@ -47,9 +47,12 @@ commande_router = APIRouter()
 
 # ── Accès ───────────────────────────────────────────────────────────────────────
 
-def _acces(current_user: dict) -> tuple[dict, dict]:
+def _acces(current_user: dict, guichet: bool = False) -> tuple[dict, dict]:
 	"""`(personnage, lieu)` pour toute opération de commande : personnage sélectionné (404),
-	atelier capable d'en prendre une (403). Miroir de `_acces_scriptorium`."""
+	atelier capable d'en prendre une (403). Miroir de `_acces_scriptorium`.
+
+	`guichet` : geste permis COMPTOIR CLOS (consulter ses commandes, retirer une pièce
+	terminée — `horaires.GESTES_GUICHET`) ; tout autre geste reste refusé la nuit."""
 	character = get_selected_character(current_user)
 	if not character:
 		raise HTTPException(status_code=404, detail="Personnage introuvable")
@@ -60,9 +63,17 @@ def _acces(current_user: dict) -> tuple[dict, dict]:
 	lieu_doc = proprietes.atelier_actif(character, lieu_doc, get_doc) or lieu_doc
 	if not lieu_doc or not commande_util.lieu_prend_commandes(lieu_doc, get_doc, _voisins(lieu_doc)):
 		raise HTTPException(status_code=403, detail="On ne prend pas de commande ici.")
-	# La nuit, le comptoir est clos : ni devis, ni commande, ni retrait (`utils/horaires.py`).
-	_comptoir_ouvert(character, lieu_doc)
+	# La nuit, le comptoir est clos : ni devis, ni commande, ni relance, ni annulation
+	# (`utils/horaires.py`). Le guichet, lui, reste ouvert.
+	if not guichet:
+		_comptoir_ouvert(character, lieu_doc)
 	return character, lieu_doc
+
+
+def _clos(character: dict, lieu_doc: dict) -> bool:
+	"""Comptoir clos (nuit, boutique ordinaire) : la vue se réduit au guichet."""
+	from utils import calendrier, horaires
+	return horaires.comptoir_clos(lieu_doc, calendrier.periode_effective(character, commande_util.now_epoch()))
 
 
 def _voisins(lieu_doc: dict) -> list | None:
@@ -273,13 +284,16 @@ def comptoir_commande(current_user: Annotated[dict, Depends(get_current_user)]):
 	⚠️ `def` et non `async def` : lecture PURE (comme `marchand_quotes`), donc FastAPI la
 	bascule sur le threadpool et la boucle d'événements n'est pas bloquée pendant les
 	lectures. Les endpoints qui écrivent restent `async def`."""
-	character, lieu_doc = _acces(current_user)
+	character, lieu_doc = _acces(current_user, guichet=True)
 	relation = get_relation(character, lieu_doc)
 	sur_mesure = commande_util.lieu_fabrique_sur_mesure(lieu_doc)
+	clos = _clos(character, lieu_doc)
 	return {
 		"lieu_label": lieu_label(lieu_doc),
 		"sur_mesure": sur_mesure,
-		"catalogue": _catalogue_vue(lieu_doc, relation),
+		# Guichet de nuit : ses commandes seules, aucun catalogue (rien ne se commande).
+		"clos": clos,
+		"catalogue": [] if clos else _catalogue_vue(lieu_doc, relation),
 		# ⚠️ Pas de `matieres` ici : ce que la maison accepte dépend de la PIÈCE
 		# (`fabrication_<categorie>`), que le comptoir ne connaît pas encore. L'overlay les
 		# demande à l'ouverture (`/api/commande/matieres`).
@@ -739,8 +753,10 @@ def retirer_commande(
 ):
 	"""Retire une pièce terminée. L'exemplaire est une RÉFÉRENCE d'inventaire enrichie
 	(`fabrique_par`, `commande_at`), jamais un document : `resolve_item_ref` sait déjà
-	l'afficher, et tout le jeu (sac, sol, combat, marché) le voit sans rien changer."""
-	character, lieu_doc = _acces(current_user)
+	l'afficher, et tout le jeu (sac, sol, combat, marché) le voit sans rien changer.
+
+	Permis la nuit (guichet, `horaires.GESTES_GUICHET`) : la pièce est payée et terminée."""
+	character, lieu_doc = _acces(current_user, guichet=True)
 	now = commande_util.now_epoch()
 
 	cmd = commande_util.trouver(character, (body or {}).get("commande_id"))
@@ -835,16 +851,19 @@ def _payload_commande(character: dict, lieu_doc: dict, relation, now: int,
 	L'overlay la demande à son ouverture (`/api/commande/matieres`). La servir depuis ce
 	payload-ci faisait lever `_matieres_vue` — donc **500 après l'écriture** : l'action
 	passait en base, le client n'en voyait qu'une erreur et ne se redessinait jamais."""
+	clos = _clos(character, lieu_doc)
 	payload = {
 		"commandes": _vue_commandes(character, now, lieu_doc.get("_id", "")),
-		"catalogue": _catalogue_vue(lieu_doc, relation),
+		"clos": clos,
+		"catalogue": [] if clos else _catalogue_vue(lieu_doc, relation),
 		"inventaire_payload": _inventory_payload(character),
-		"achetables": resolve_stock_vente(lieu_doc, relation),
-		"vendables": _marchand_vendables(character, lieu_doc, relation,
-										 recrutement.porteurs_effectifs(character, get_doc)),
 		"purse": purse if purse is not None else cuivre_to_purse(money_to_cuivre(character)),
 		"now": now,
 	}
+	if not clos:   # guichet de nuit : le rayon reste derrière les volets
+		payload["achetables"] = resolve_stock_vente(lieu_doc, relation)
+		payload["vendables"] = _marchand_vendables(character, lieu_doc, relation,
+												   recrutement.porteurs_effectifs(character, get_doc))
 	if message:
 		payload["message"] = message
 	return payload
