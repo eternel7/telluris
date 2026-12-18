@@ -249,6 +249,7 @@ def test_cycle_payload():
 	p = calendrier.cycle_payload(t(110), {"categorie": "chemin"}, {"test": True, "periode_forcee": "jour"})
 	assert p["periode"] == "nuit" and p["heure"] == "22:00" and p["forcee"] == "jour" and p["exterieur"]
 	assert p["origine"] == ORIGINE and p["secondes_par_jour"] == JOUR
+	assert p["serveur_s"] == t(110)        # horloge de référence du client (cycle.js)
 	assert p["fraction_nuit"] == pytest.approx(1 / 3) and len(p["mois"]) == calendrier.MOIS_PAR_AN
 	assert p["transition_heures"] == calendrier.CYCLE_TRANSITION_HEURES
 	assert calendrier.cycle_payload(t(110))["forcee"] is None
