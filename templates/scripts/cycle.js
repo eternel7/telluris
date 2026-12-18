@@ -61,8 +61,11 @@ function cyclePeriodeAffichee(etat, cfg) {
 	return (cfg.forcee === 'jour' || cfg.forcee === 'nuit') ? cfg.forcee : etat.periode;
 }
 
-function cycleTexteHeure(etat, cfg) {
-	return (cyclePeriodeAffichee(etat, cfg) === 'nuit' ? '🌙 ' : '☀ ') + etat.heure;
+// `sans_icone` (lieu tagué `interieur`) : l'heure seule, sans ☀ / 🌙 / 🌅 / 🌇.
+function cycleTexteHeure(etat, cfg, amb) {
+	if (cfg.sans_icone) return etat.heure;
+	const periode = cyclePeriodeAffichee(etat, cfg);
+	return (amb ? cycleIcone(amb, periode) : (periode === 'nuit' ? '🌙' : '☀')) + ' ' + etat.heure;
 }
 
 // Le voile bleuté : lieu à ciel ouvert ET nuit (affichée).
@@ -139,8 +142,7 @@ function installerCycle(cfg, el) {
 			if (e.racine) e.racine.classList.toggle('cycle-nuit', periode === 'nuit');
 			if (typeof e.surPeriode === 'function') e.surPeriode(periode);
 		}
-		ecrire(e.heure, 'textContent', amb
-			? cycleIcone(amb, cyclePeriodeAffichee(etat, cfg)) + ' ' + etat.heure : cycleTexteHeure(etat, cfg));
+		ecrire(e.heure, 'textContent', cycleTexteHeure(etat, cfg, amb));
 		ecrire(e.heure, 'title', cycleTitre(etat, cfg));
 		ecrire(e.dateLibelle, 'textContent', cycleLibelleDate(etat, cfg.mois));
 		if (e.date) {

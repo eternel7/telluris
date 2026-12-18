@@ -85,6 +85,11 @@ t('période forcée par le banc et voile d\'un lieu à ciel ouvert', () => {
 	assert.strictEqual(cycleVoile(midi, CFG), false);
 	const force = Object.assign({}, CFG, { forcee: 'nuit' });
 	assert.strictEqual(cycleTexteHeure(midi, force), '🌙 12:00');
+	// Lieu tagué `interieur` : l'heure seule, même à l'aube ou au crépuscule.
+	const sansIcone = Object.assign({}, CFG, { sans_icone: true });
+	assert.strictEqual(cycleTexteHeure(midi, sansIcone), '12:00');
+	assert.strictEqual(cycleTexteHeure(midi, sansIcone, { phase: 'aube' }), '12:00');
+	assert.strictEqual(cycleTexteHeure(midi, CFG, { phase: 'aube' }), '🌅 12:00');
 	assert.strictEqual(cycleVoile(midi, force), true);
 	assert.ok(cycleTitre(midi, force).includes('banc'));
 	const dedans = Object.assign({}, force, { exterieur: false });
