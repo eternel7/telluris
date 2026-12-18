@@ -2352,7 +2352,7 @@
 			   scripts/cycle.js) et fêtes en cours ici ; l'heure réelle du jour suivant est posée en
 			   infobulle par `_dateTellurisTitre` (heure locale du navigateur). #}
 			{% if date_telluris %}<span id="date-telluris" class="date-telluris"
-				data-jour-suivant="{{ date_telluris.jour_suivant_epoch }}"><span id="date-telluris-libelle">{{ date_telluris.libelle }}</span>{% if cycle %} · <span id="heure-telluris" class="heure-telluris">{{ '🌙' if (cycle.forcee or cycle.periode) == 'nuit' else '☀' }} {{ cycle.heure }}</span>{% endif %}{% for f in fetes_ici or [] %}<span class="fete-ici"> · 🎉 {{ f.nom }}</span>{% endfor %}</span>{% endif %}
+				data-jour-suivant="{{ date_telluris.jour_suivant_epoch }}"><span id="date-telluris-libelle">{{ date_telluris.libelle }}</span>{% if cycle %} · <span id="heure-telluris" class="heure-telluris">{% if not cycle.sans_icone %}{{ '🌙' if (cycle.forcee or cycle.periode) == 'nuit' else '☀' }} {% endif %}{{ cycle.heure }}</span>{% endif %}{% for f in fetes_ici or [] %}<span class="fete-ici"> · 🎉 {{ f.nom }}</span>{% endfor %}</span>{% endif %}
 			{# Dernier cran de « ⟵ Retour » : la liste des personnages. Fait partie du titre (calé
 			   à gauche, à l'opposé des « ⟵ Retour » des panneaux), inerte un instant après la fermeture d'un panneau (allerEmbleme). #}
 			<button type="button" id="retour-embleme" class="retour-embleme" onclick="allerEmbleme(this)"

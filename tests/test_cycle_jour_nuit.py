@@ -252,3 +252,6 @@ def test_cycle_payload():
 	assert p["fraction_nuit"] == pytest.approx(1 / 3) and len(p["mois"]) == calendrier.MOIS_PAR_AN
 	assert p["transition_heures"] == calendrier.CYCLE_TRANSITION_HEURES
 	assert calendrier.cycle_payload(t(110))["forcee"] is None
+	assert not p["sans_icone"]
+	assert calendrier.cycle_payload(t(110), {"categorie": "chemin", "tags": ["enfer", "interieur"]})["sans_icone"]
+	assert not calendrier.cycle_payload(t(110), {"categorie": "boulangerie"})["sans_icone"]

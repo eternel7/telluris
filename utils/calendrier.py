@@ -227,6 +227,11 @@ def lieu_exterieur(lieu_doc: dict | None) -> bool:
 	return "exterieur" in tags or (lieu_doc or {}).get("categorie") in CATEGORIES_EXTERIEUR
 
 
+def lieu_sans_icone(lieu_doc: dict | None) -> bool:
+	"""Lieu tagué `interieur` : l'en-tête de /play n'affiche que l'heure, sans ☀ / 🌙 / 🌅 / 🌇."""
+	return "interieur" in ((lieu_doc or {}).get("tags") or [])
+
+
 def cycle_payload(now: float, lieu_doc: dict | None = None, character: dict | None = None) -> dict:
 	"""Ce que le client (`scripts/cycle.js`) lit pour avancer l'horloge SANS requête : les
 	paramètres du calendrier, l'état calculé au rendu, la période forcée (banc 🧪) et si le
@@ -237,7 +242,8 @@ def cycle_payload(now: float, lieu_doc: dict | None = None, character: dict | No
 			"secondes_par_jour": secondes_par_jour(), "fraction_nuit": fraction_nuit(),
 			"mois": list(MOIS), "heure": etat["heure"], "periode": etat["periode"],
 			"transition_heures": CYCLE_TRANSITION_HEURES,
-			"forcee": periode_forcee(character), "exterieur": lieu_exterieur(lieu_doc)}
+			"forcee": periode_forcee(character), "exterieur": lieu_exterieur(lieu_doc),
+			"sans_icone": lieu_sans_icone(lieu_doc)}
 
 
 # ─── Lecture d'un événement ─────────────────────────────────────────────────────────────
