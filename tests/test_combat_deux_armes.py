@@ -452,6 +452,31 @@ def test_infobulle_des_degats_un_calcul_par_arme_qui_retombe_sur_son_jet(ambidex
 	assert detail["sources"] == []
 
 
+def test_infobulle_de_la_precision_deux_armes_compte_les_objets_portes():
+	"""Bulle « CàC deux armes » : un calcul par main qui retombe sur « D x / G y » — objets
+	portés hors armes (anneau), bonus propre de l'arme, malus de seconde arme."""
+	anneau = {"_id": "item:Anneau", "nom": "Anneau de visée", "categorie": "bijou",
+			  "slots": ["anneau_1"], "bonus_cc": 10}
+	DOCS[anneau["_id"]] = anneau
+	try:
+		sans = fiche.derived_de(_character(DAISHO))
+		avec = fiche.derived_de(_character(dict(DAISHO, anneau_1="item:Anneau")))
+	finally:
+		DOCS.pop(anneau["_id"])
+	d_sans, g_sans = sans["cc_deux_armes_affiche"][2:].split(" / G ")
+	d_avec, g_avec = avec["cc_deux_armes_affiche"][2:].split(" / G ")
+	assert (int(d_avec) - int(d_sans), int(g_avec) - int(g_sans)) == (10, 10)
+	detail = avec["detail"]["cc_deux_armes_affiche"]
+	for groupe, val in zip(detail["groupes"], (d_avec, g_avec)):
+		assert groupe["titre"].endswith(f"→ {val}")
+		assert sum(t["val"] for t in groupe["termes"]) == int(val)
+		assert {"lib": "Objets portés (hors armes)", "val": 10} in groupe["termes"]
+	malus = [t["val"] for t in detail["groupes"][1]["termes"] if "malus" in t["lib"]]
+	assert malus == [-cs.DEUX_ARMES_MALUS_SECOND]
+	# L'anneau est nommé ; les armes le sont dans leur groupe, pas en « Apporté par ».
+	assert [s["nom"] for s in detail["sources"]] == ["Anneau de visée"]
+
+
 def test_grouper_des():
 	assert cs.grouper_des("1D8+1D6+1D6") == "1D8+2D6"
 	assert cs.grouper_des("") == ""
