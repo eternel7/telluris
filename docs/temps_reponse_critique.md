@@ -78,12 +78,19 @@ La limite est d'une nuit par jour de Telluris, soit au plus 12 par jour réel. C
 
 `facteur_routes` et `facteur_auberge` ne multiplient pas les fêtes entre elles. Si au moins une fête concernée est en cours, ils renvoient **un seul facteur** (`EVENT_ROUTES_FACTEUR`, `EVENT_AUBERGE_FACTEUR`), sinon 1. Trois fêtes simultanées donnent le même effet qu'une seule : rien ne peut s'emballer.
 
-### 1.8 Horloge du client (la critique a raison)
+### 1.8 Horloge du client (la critique avait raison — corrigé le 18/12/2026)
 
-`scripts/cycle.js` calcule l'heure à partir de `Date.now()`, **sans correction d'écart avec le serveur**. Une horloge de PC décalée affiche donc une mauvaise période : boutique montrée ouverte alors que le serveur refuse, voile de nuit à contretemps.
+Le client se cale désormais sur l'heure du serveur. Une horloge de PC décalée n'affiche plus une autre période que celle que le serveur applique.
+- `calendrier.cycle_payload` envoie `serveur_s`, l'heure du serveur au rendu de la page.
+- `scripts/cycle.js` mesure, au chargement, l'écart entre l'horloge du PC et celle du serveur (`cycleDecalage`). Il calcule ensuite heure, période, voile, aube et crépuscule sur `Date.now()` + écart.
+- Les infobulles « … à HH:MM (heure locale) » retirent l'écart pour rester justes sur la montre du joueur.
+- Si `serveur_s` est absent, l'écart vaut zéro : comportement d'avant (convention 4).
+- **Limites** :
+  - l'écart n'est mesuré qu'au chargement de `/play` et de `/combat`. Si le système corrige l'horloge du PC en cours de session, l'affichage se décale jusqu'au prochain chargement de page ;
+  - la précision dépend du temps de chargement de la page, en général moins d'une seconde.
 - Le serveur reste seul juge : le refus « 🌙 Volets clos » est décidé côté serveur.
-- Seul l'affichage peut être faux.
 - Le fuseau horaire et l'heure d'été n'ont aucun effet : le calcul se fait en UTC (verrouillé par `test_independant_du_fuseau_local`).
+- Verrouillé par `dev/test_cycle_client.js` (PC en retard de 50 min réelles) et par `test_cycle_payload`.
 
 ### 1.9 La marée : déjà sur la voie d'une généralisation
 
@@ -111,10 +118,10 @@ Déjà couverts par `tests/test_calendrier.py`, `test_cycle_jour_nuit.py`, `test
 - indépendance au fuseau horaire ;
 - même instant, même résultat pour tous ;
 - forçage du banc 🧪 ;
-- concordance entre le calcul client et le calcul serveur.
+- concordance entre le calcul client et le calcul serveur ;
+- horloge client décalée (depuis le recalage du § 1.8).
 
 Non couverts :
-- horloge client décalée (rien à tester tant que la correction n'existe pas) ;
 - deux nuits simultanées dans une même cité (un seul renouvellement) ;
 - effet d'un changement d'origine sur la limite de nuit.
 
@@ -126,11 +133,7 @@ Classées de la plus utile à la moins urgente. Chacune garde le principe « cal
 
 ### À faire (corrige un défaut réel)
 
-1. **Recaler l'horloge du client sur le serveur** (§ 9.1).
-   - Ajouter l'heure serveur (`now`) dans `cycle_payload`.
-   - `cycle.js` en déduit l'écart et l'applique à `Date.now()`.
-   - Recaler à chaque réponse qui renvoie le bloc.
-   - Faible coût, et supprime la seule incohérence visible entre client et serveur.
+1. ✅ **Recaler l'horloge du client sur le serveur** (§ 9.1) — **fait le 18/12/2026**, voir § 1.8.
 2. **Unités explicites dans les noms de paramètres** (§ 9.2). Par exemple : `CYCLE_TRANSITION_HEURES` → préciser « heures de Telluris » dans la variable de monde et dans la documentation, ou renommer avec un repli de lecture (convention 4). Appliquer la même règle à toute nouvelle durée (`_S`, `_MIN`, `_H`, `_JOURS_TELLURIS`).
 3. **Changer `CALENDRIER_ORIGINE` ou `CALENDRIER_HEURES_PAR_JOUR` = opération majeure** (§ 2.2).
    - Afficher, dans `/admin/dev-tools`, un aperçu avant validation : date actuelle → nouvelle date, fêtes qui s'ouvrent ou se ferment, limite de nuit rouverte.
@@ -152,7 +155,7 @@ Classées de la plus utile à la moins urgente. Chacune garde le principe « cal
 12. **Saisons locales selon l'hémisphère, et météo régionale** (§ 6.3, § 10.1). Calendrier commun, saison lue d'après la latitude de la cité. Les cartes de pays sont déjà géoréférencées (`georef:*`). Rien à coder avant une décision de l'Auteur.
 13. **Date d'annonce distincte de la date de début, avec propagation géographique possible** (§ 6.1) : à garder en tête. Aujourd'hui, `EVENT_HORIZON_JOURS` est une annonce uniforme.
 14. **Pas de vieillissement calé sur le calendrier accéléré** (§ 10.2) : décision à acter, aucun code.
-15. **Tests de la grille § 13 qui manquent** : deux nuits simultanées dans une cité (un seul `nuit_cite:*` effectif), effet d'un changement d'origine sur `nuit_permise`, puis horloge client décalée une fois le point 1 fait.
+15. **Tests de la grille § 13 qui manquent** : deux nuits simultanées dans une cité (un seul `nuit_cite:*` effectif), effet d'un changement d'origine sur `nuit_permise`. L'horloge client décalée est couverte depuis le point 1.
 
 ### Propositions déjà satisfaites (rien à faire)
 
