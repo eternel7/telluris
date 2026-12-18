@@ -208,7 +208,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
   pas) ; sortie `templates/resources/towns/<image>_nuit.webp`, puis UN fichier à importer qui n'ajoute que
   `images_nuit` (régénération idempotente). Coût estimé ≈ 6,60 € en lot (0,02 €/image) ; une cité d'abord
   (Lutecia) pour juger le gabarit. Les ouvertes la nuit (tavernes, temples…) : plus tard, au choix.
-- [ ] **Boutiques la nuit** (comptoir clos, en jeu) : l'annonce d'une boutique proche ne dit pas qu'elle est fermée ; écriture au scriptorium et service PNJ `vente` restent ouverts la nuit ;
+- [ ] **Boutiques la nuit** (comptoir clos, en jeu ; négociants ouverts et services PNJ `vente` / `rachat` clos depuis le 18/12) : l'annonce d'une boutique proche ne dit pas qu'elle est fermée ; l'écriture au scriptorium reste ouverte la nuit (voulu : écrire n'est pas commercer) ;
   le bouton 🏷️ « volets clos » ne change qu'au rechargement (le serveur tranche).
 - [ ] **Guichet de nuit** (18/12, « Vos commandes » seule, « Retirer » seul) : rendu jamais vu dans un
   navigateur, seule la logique des sections est testée.

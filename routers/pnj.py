@@ -431,6 +431,8 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 	# Comptoir clos la nuit (utils/horaires.py) : flag pour des répliques « à la porte ».
 	from utils import horaires
 	flags["boutique_fermee"] = periode_ici == "nuit" and horaires.ferme_la_nuit(lieu_doc)
+	# Services `vente` / `rachat` hors boutique (marché, commanderie…) : clos avec le comptoir du lieu.
+	flags[horaires.FLAG_VENTE_CLOSE] = horaires.comptoir_clos(lieu_doc, periode_ici)
 	placeholders.setdefault("moment", calendrier.moment_effectif(character, now_ev))
 	contexte = pnj.contexte_dialogue(character, pnj_doc, _rel, flags, placeholders,
 									 quetes.quetes_reussies(character),
@@ -1273,7 +1275,7 @@ async def pnj_dialogue_choix(
 		raise HTTPException(status_code=422, detail="Choix de dialogue invalide.")
 	from utils import horaires
 	if horaires.choix_clos(choix, contexte.get("flags")):
-		# Vente / rachat d'une boutique close la nuit : même refus que le comptoir.
+		# Vente / rachat d'une boutique ou d'un lieu clos la nuit : même refus que le comptoir.
 		raise HTTPException(status_code=403, detail=horaires.REFUS)
 
 	soin = pnj.soin_effectif(pnj_doc, contexte)

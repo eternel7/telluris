@@ -158,6 +158,8 @@ FLAGS_CONNUS = {
 	"souvenir_porte",
 	# La nuit, comptoir clos (utils/horaires.py) : le tenancier ne prend que les remises « à la porte ».
 	"boutique_fermee",
+	# La nuit, services `vente` / `rachat` d'un lieu clos (marché, commanderie… — utils/horaires.py).
+	"vente_close",
 	"transport_offert", "transport_a_livrer", "transport_a_rapporter",
 	"transport_en_cours", "transport_accompli", "transport_mefiance",
 	"rang_offert", "rang_a_rapporter", "rang_max",
