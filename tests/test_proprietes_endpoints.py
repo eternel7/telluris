@@ -742,6 +742,7 @@ def test_nuit_chez_soi_pose_le_reveil_et_resynchronise_la_fiche(monde):
 	assert data["reveil"][0]["id"] == char["_id"] and data["reveil"][0]["effets"]
 	assert data["fiches"][0]["id"] == char["_id"]
 	assert any(e.get("source_id") == "amenagement:salon" for e in data["fiches"][0]["effets_actifs"])
+	char.pop("nuit_jour")                  # le lendemain : une nuit par jour de Telluris
 	_appel(monde, char, monde["ra"].passer_la_nuit, None, module="ra")
 	assert len(char["effets_actifs"]) == 1
 

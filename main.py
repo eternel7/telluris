@@ -1330,6 +1330,8 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 			grid_doc, events_monde, now_fete, get_doc, calendrier_util.events_forces(character))),
 		"log": auberge_util.messages_nuit(colonisation_util.lieu_de_nuit(grid_doc, get_doc), auberge_util.NUIT_LOG_LIGNES,
 										   chez_soi=dort_chez_soi),
+		# Une nuit par jour de Telluris : secondes réelles avant la prochaine (0 = permise).
+		"attente_s": auberge_util.nuit_attente_s(character, auberge_util.now_epoch()),
 	} if (est_auberge or dort_chez_soi or est_implantation) else None)
 
 	# Ressource récoltable (événement de zone « ressource ») : résolue pour l'affichage initial

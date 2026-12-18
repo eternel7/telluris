@@ -3687,7 +3687,7 @@
 		@media (prefers-reduced-motion: reduce) { .rens-attente::after { animation: none; content: '…'; } }
 		/* ── Salle commune d'une taverne ──────────────────────────────────────────
 		   Tables (chatrooms) + tableau d'information. */
-		.aub-nuit-cout { opacity: .7; font-size: .9em; }
+		.aub-nuit-cout, .aub-nuit-attente { opacity: .7; font-size: .9em; }
 		.aub-tables { display: flex; flex-direction: column; gap: .5rem; }
 		.aub-table {
 			border: 1px solid rgba(220, 200, 160, .28); border-radius: 10px;
@@ -13062,6 +13062,44 @@ function _aubMajCoutNuit(cout) {
 }
 _aubMajCoutNuit(AUBERGE_NUIT.cout);
 
+// Une nuit par jour de Telluris (`auberge.nuit_attente_s`, secondes RÉELLES servies par le
+// serveur) : bouton grisé « dès minuit », réarmé tout seul au changement de jour. Le délai
+// restant est relu au survol (titre), jamais réécrit dans le libellé : rendu stable (§17).
+let _aubNuitReveil = null;
+let _aubNuitFin = 0;
+function _aubMajNuitAttente(attente) {
+	const btn = document.getElementById('aub-nuit-btn');
+	if (!btn) return;
+	const s = Math.max(0, Math.round(Number(attente) || 0));
+	if (_aubNuitReveil) { clearTimeout(_aubNuitReveil); _aubNuitReveil = null; }
+	let el = btn.querySelector('.aub-nuit-attente');
+	if (!s) {
+		_aubNuitFin = 0;
+		if (el) el.remove();
+		btn.disabled = false;
+		btn.removeAttribute('title');
+		return;
+	}
+	_aubNuitFin = Date.now() + s * 1000;
+	if (!el) {
+		el = document.createElement('span');
+		el.className = 'aub-nuit-attente';
+		btn.appendChild(el);
+	}
+	el.textContent = ' · dès minuit';
+	btn.disabled = true;
+	_aubNuitTitre(btn);
+	_aubNuitReveil = setTimeout(() => _aubMajNuitAttente(0), s * 1000);
+}
+function _aubNuitTitre(btn) {
+	if (!_aubNuitFin) return;
+	const min = Math.max(1, Math.ceil((_aubNuitFin - Date.now()) / 60000));
+	const delai = min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}`;
+	btn.title = `Vous avez déjà dormi aujourd'hui. Prochaine nuit à minuit de Telluris, dans environ ${delai}.`;
+}
+document.getElementById('aub-nuit-btn')?.addEventListener('pointerenter', e => _aubNuitTitre(e.currentTarget));
+_aubMajNuitAttente(AUBERGE_NUIT.attente_s);
+
 // Qui tient la plume — l'id du compagnon choisi, `''` pour le personnage principal (même
 // convention que `compagnon_id`, absent ⇒ le principal). ⚠️ Mémorisé HORS de `_aubEtat` :
 // `renderAuberge` est rejoué après chaque écriture et écraserait le choix du joueur, qui
@@ -13131,6 +13169,7 @@ function renderAuberge(data) {
 	if (!data) return;
 	_aubEtat = data;
 	_aubMajCoutNuit(data.cout_nuit);
+	_aubMajNuitAttente(data.nuit_attente_s);
 	const compte = document.getElementById('aub-tables-compte');
 	// ⚠️ `tables_total` et non `tables.length` : les tables où ce personnage a dormi ne
 	// lui sont plus montrées, mais elles occupent la salle tout de même.
@@ -13918,6 +13957,8 @@ function fermerNuit() {
 	const btn = document.getElementById('aub-nuit-btn');
 	if (btn) btn.disabled = false;
 	if (!data) return;
+	// La nuit vient d'être prise : bouton grisé jusqu'à minuit de Telluris.
+	_aubMajNuitAttente(data.nuit_attente_s);
 	if (data.purse) updatePurse(data.purse);
 	// Effets du réveil chez soi (Convention §10) : chaque bloc ne s'applique qu'à SA fiche.
 	// AVANT les vitaux : un buff de Résistance relève le max que ces vitaux remplissent.

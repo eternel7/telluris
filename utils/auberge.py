@@ -7,8 +7,10 @@
 # BORNÉ ici et ÉCHAPPÉ au rendu — Convention §9. ⚠️ `nettoyer_ligne`/`nettoyer_texte`
 # n'échappent RIEN : échapper au serveur ET au client produirait un double échappement.
 #
-# ⚠️ AUCUNE horloge, AUCUN temps partagé : « passer la nuit » est un geste LOCAL au
-# personnage, sans le moindre lien avec `waitTurn()`. Les messages périment PARESSEUSEMENT
+# ⚠️ La nuit n'AVANCE aucune horloge : le calendrier est CALCULÉ sur l'epoch réel, le même
+# pour tous (`utils/calendrier.py`). Elle est en revanche BORNÉE par lui : une nuit par jour
+# de Telluris et par personnage, et le monde partagé (étals, recrues) ne tourne qu'à la
+# PREMIÈRE nuit d'un jour dans une cité (doc d'état `nuit_cite:*`). Les messages périment PARESSEUSEMENT
 # sur l'epoch réel, comme les offres de quêtes — aucun tick de fond, ici pas plus qu'ailleurs.
 #
 # Logique pure : accès base injectés (`find_docs_fn`/`get_doc_fn`/`delete_doc_fn`), on MUTE
@@ -24,6 +26,7 @@ from models.character_stats import BaseStats, compute_derived_stats
 from utils.characters import sync_equipment_bonus, item_ref_id, item_sous_categorie
 from utils.consommables import caracts_avec_buffs
 from utils import expedition
+from utils import calendrier
 from utils.animations import est_son
 
 TYPE_TABLE = "table"
@@ -743,6 +746,47 @@ def messages_nuit(lieu_doc: dict | None, nombre: int = 6, rand_fn=None,
 	# de la salle qui se vide aux chariots d'avant l'aube. Les rendre dans l'ordre du tirage
 	# casserait le récit — on tire QUOI montrer, pas DANS QUEL ORDRE.
 	return [m for m in source if m in retenus]
+
+
+# ── Une nuit par jour de Telluris ───────────────────────────────────────────────
+# Personnage : jour absolu de sa dernière nuit, sur son doc. Cité : jour absolu de la dernière
+# nuit qui a fait tourner son monde, sur un doc d'ÉTAT à part — jamais sur le doc de la cité,
+# que d'autres écritures (flux marchand) touchent dans la même requête.
+CHAMP_NUIT = "nuit_jour"
+PREFIXE_NUIT_CITE = "nuit_cite:"
+
+
+def nuit_permise(character: dict | None, now: float) -> bool:
+	"""Ce personnage n'a-t-il pas encore dormi en ce jour de Telluris ? Champ absent ⇒ oui."""
+	return (character or {}).get(CHAMP_NUIT) != calendrier.jour_absolu(now)
+
+
+def noter_nuit(character: dict, now: float) -> None:
+	character[CHAMP_NUIT] = calendrier.jour_absolu(now)
+
+
+def nuit_attente_s(character: dict | None, now: float) -> int:
+	"""0 si la nuit est permise, sinon les secondes RÉELLES avant minuit de Telluris."""
+	if nuit_permise(character, now):
+		return 0
+	return max(1, int(calendrier.date_telluris(now)["jour_suivant_epoch"]) - int(now))
+
+
+def etat_nuit_cite_id(cite_id: str) -> str:
+	return PREFIXE_NUIT_CITE + str(cite_id or "").split(":", 1)[-1]
+
+
+def monde_a_tourner(etat: dict | None, now: float) -> bool:
+	"""Aucune nuit n'a encore fait tourner cette cité en ce jour de Telluris ?"""
+	return (etat or {}).get("jour_abs") != calendrier.jour_absolu(now)
+
+
+def noter_monde(etat: dict | None, cite_id: str, now: float) -> dict:
+	"""Doc d'état à sauver (copie mutée, `_rev` conservé)."""
+	doc = dict(etat or {})
+	doc.update({"_id": etat_nuit_cite_id(cite_id), "type": "nuit_cite", "cite": cite_id,
+				"jour_abs": calendrier.jour_absolu(now)})
+	return doc
 
 
 def reposer(porteur: dict) -> dict:
