@@ -236,9 +236,10 @@ def cycle_payload(now: float, lieu_doc: dict | None = None, character: dict | No
 	"""Ce que le client (`scripts/cycle.js`) lit pour avancer l'horloge SANS requête : les
 	paramètres du calendrier, l'état calculé au rendu, la période forcée (banc 🧪) et si le
 	lieu se voile la nuit. Le client ne reçoit aucune horloge propre : il refait le même calcul
-	sur l'heure réelle, commune à tous."""
+	sur l'heure réelle, commune à tous. `serveur_s` = l'instant du serveur au rendu : le client
+	en tire l'écart avec l'horloge du PC et s'y recale (un PC déréglé ne change pas la période)."""
 	etat = etat_journee(now)
-	return {"origine": float(character_stats.CALENDRIER_ORIGINE),
+	return {"origine": float(character_stats.CALENDRIER_ORIGINE), "serveur_s": float(now),
 			"secondes_par_jour": secondes_par_jour(), "fraction_nuit": fraction_nuit(),
 			"mois": list(MOIS), "heure": etat["heure"], "periode": etat["periode"],
 			"transition_heures": CYCLE_TRANSITION_HEURES,

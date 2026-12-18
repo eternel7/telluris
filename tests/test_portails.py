@@ -111,6 +111,25 @@ def test_texte_duree():
 	assert portails.texte_duree(120) == "2 min"
 
 
+@pytest.mark.parametrize("heures_par_jour, secondes, dit", [
+	# Jour de 2 h : 1 min de Telluris = 5 s réelles.
+	(2.0, 5, "un instant à peine"),            # 1 min de Telluris
+	(2.0, 30, "quelques minutes"),             # 6 min
+	(2.0, 60, "une dizaine de minutes"),       # 12 min
+	(2.0, 100, "une vingtaine de minutes"),    # 20 min — « 1 min 40 » aux boutons
+	(2.0, 120, "une vingtaine de minutes"),    # 24 min : la tranche entière (2 min réelles)
+	(2.0, 200, "une demi-heure"),              # 40 min
+	(2.0, 400, "une heure"),                   # 80 min
+	(2.0, 3600, "quelques heures"),            # 12 h
+	# La vitesse du calendrier change ce qui est DIT, pas le compte à rebours réel.
+	(24.0, 100, "un instant à peine"),         # jour de 24 h : 1 min 40 = 1 min 40 de Telluris
+])
+def test_aenor_dit_la_duree_en_temps_du_monde_sans_chiffre(monkeypatch, heures_par_jour, secondes, dit):
+	monkeypatch.setattr(character_stats, "CALENDRIER_HEURES_PAR_JOUR", heures_par_jour)
+	assert portails.texte_duree_monde(secondes) == dit
+	assert not any(ch.isdigit() for ch in dit)
+
+
 # ── Service `portail` (routers/pnj.py) ──────────────────────────────────────
 
 CONF = {"ancrage": ANCRAGE, "cout": {"item": CRISTAL, "quantite": 1}, "choix": "franchir",
@@ -263,7 +282,7 @@ def _contexte_seuils(rp, cristal=True):
 
 def _texte_seuils(rp, now):
 	suivants = ", ".join(rp._labels_arrivees(portails.seuils_suivants(ARRIVEES, ANCRAGE, now)))
-	return f"Encore {portails.texte_duree(portails.ferme_dans_s(now))}. Ensuite {suivants}."
+	return f"Encore {portails.texte_duree_monde(portails.ferme_dans_s(now))}. Ensuite {suivants}."
 
 
 def test_le_noeud_des_seuils_se_rafraichit_sur_la_tranche_courante(rp, monkeypatch):

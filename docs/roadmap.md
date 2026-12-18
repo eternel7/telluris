@@ -2,7 +2,7 @@
 
 Une ligne = un constat vérifiable ; la RETIRER quand le dump ou le code le dément (rien de fait ne reste ici).
 
-- **Dernier relevé :** 17/12/2026 (jour / nuit), 16/12/2026, dump `telluris-dump-20261216-205828.json`.
+- **Dernier relevé :** 18/12/2026 (temps : critique du système, `docs/temps_reponse_critique.md`), 17/12/2026 (jour / nuit), 16/12/2026, dump `telluris-dump-20261216-205828.json`.
 - **Méthode :** lieux, PNJ, espèces et `event:*` du dump, fichiers de `templates/resources/`, `jsons/`,
   récits de `docs/lore/`, documents de conception et de plan (`docs/*.md`), limites notées dans les
   compétences `.claude/skills/`.
@@ -190,7 +190,8 @@ Relevé du 16/12 (dump `20261216-205828`) : aucun lieu sans image, aucun fichier
 ## 10 bis. Cycle jour / nuit (en jeu depuis le 17/12)
 
 Moteur : `utils/calendrier.py` (nuit = 1/3 du jour, 20:00 → 04:00), condition `periode`, en-tête ☀/🌙,
-voile de nuit, aube et crépuscule visuels sur /play. Reste à faire :
+voile de nuit, aube et crépuscule visuels sur /play ; horloge du client recalée sur le serveur, guichet de
+retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). Reste à faire :
 
 - [ ] **Aucun contenu n'emploie `periode`** : ni PNJ de nuit, ni barrière nocturne, ni réplique `{moment}`.
 - [ ] Un PNJ de nuit n'**apparaît** qu'à la prochaine entrée dans le lieu (tirage à l'entrée) ; un PNJ de
@@ -209,6 +210,10 @@ voile de nuit, aube et crépuscule visuels sur /play. Reste à faire :
   (Lutecia) pour juger le gabarit. Les ouvertes la nuit (tavernes, temples…) : plus tard, au choix.
 - [ ] **Boutiques la nuit** (comptoir clos, en jeu ; négociants ouverts et services PNJ `vente` / `rachat` clos depuis le 18/12) : l'annonce d'une boutique proche ne dit pas qu'elle est fermée ; l'écriture au scriptorium reste ouverte la nuit (voulu : écrire n'est pas commercer) ;
   le bouton 🏷️ « volets clos » ne change qu'au rechargement (le serveur tranche).
+- [ ] **Guichet de nuit** (18/12, « Vos commandes » seule, « Retirer » seul) : rendu jamais vu dans un
+  navigateur, seule la logique des sections est testée.
+- [ ] L'horloge du client n'est recalée qu'au chargement de /play et /combat : une correction de l'heure du PC
+  en cours de session décale l'affichage jusqu'au rechargement.
 - [ ] **Condition `cycle:*`** du sac de Manannán (`plan_sac_de_manannan.md`) : son `cycle:nuit` doit lire
   `calendrier.periode_journee`, jamais refaire le calcul.
 
@@ -222,6 +227,18 @@ voile de nuit, aube et crépuscule visuels sur /play. Reste à faire :
 - [ ] Fêtes nocturnes (feux de la Saint-Jean, Lumières) : `periode` sur une ambiance ou une image d'événement.
 - [ ] Nuit à l'auberge : on se réveille à l'aube, réplique de l'aubergiste selon `{moment}`.
 - [ ] Habillage : musique de nuit, fenêtres éclairées, ciel étoilé sur les cartes de pays.
+
+**Temps du monde — suites de la critique du 18/12** (`docs/temps_reponse_critique.md`, partie 2) :
+
+- [ ] **Aperçu avant de régler le calendrier** (`/admin/dev-tools`) : date avant/après, fêtes qui s'ouvrent ou
+  se ferment, limite « une nuit par jour » rouverte ou bloquée ; rappel que les délais réels ne bougent pas.
+- [ ] `CYCLE_TRANSITION_HEURES` ne porte pas son unité (heures de Telluris) : renommage avec repli de lecture,
+  ou laissé tel quel (CLAUDE.md § 5 bis ne vise que les nouvelles variables).
+- [ ] **Saisons locales** selon la latitude de la cité (hémisphère), puis **météo régionale** : rien en jeu,
+  décision de l'Auteur avant tout code (cartes déjà géoréférencées, `georef:*`).
+- [ ] **Annonce d'une fête** distincte de son début, propagée aux cités voisines avec un délai :
+  `EVENT_HORIZON_JOURS` est aujourd'hui uniforme.
+- [ ] **Vieillissement** : à acter qu'aucun personnage ne vieillit au rythme du calendrier accéléré.
 
 ## 11. Outils et moteur
 
@@ -247,6 +264,8 @@ voile de nuit, aube et crépuscule visuels sur /play. Reste à faire :
 - [ ] **Obtention des reliques** : Annwn (rang S), carquois d'Arjuna à Muziris (île de Man : conçue, § 9).
 - [ ] **Treize Trésors** de Bretagne : reportés.
 - [ ] Lore à écrire : le prix et les suites du passage de Cerbère (`20261124_de_mu_aux_mondes_divins.md`).
+- [ ] Lore à écrire : pourquoi la marée du sac de Manannán suit le temps RÉEL (12 h 25) et non le calendrier
+  accéléré de Telluris (critique du 18/12, § 7.2).
 
 # D. Long terme — les étapes suivantes
 

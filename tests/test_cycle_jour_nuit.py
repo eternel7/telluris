@@ -198,6 +198,41 @@ def test_le_linter_connait_periode():
 	assert lint_dialogues.analyser([doc({"periode": "soir"})])["erreurs"] == 1
 
 
+def _doc_moment(texte, services=None, action=None):
+	choix = {"id": "x", "label": "…", "next": "fin"}
+	if action:
+		choix["action"] = action
+	return {"_id": "pnj:garde", "type": "pnj", "services": services or {}, "dialogue": {
+		"noeud_depart": "a", "noeuds": {
+			"a": {"texte": texte, "choix": [choix]},
+			"fin": {"texte": "…", "choix": [{"id": "q", "label": "Au revoir", "next": "a"}]}}}}
+
+
+def _alertes_moment(doc):
+	return [t for t in lint_dialogues.analyser([doc])["trouvailles"] if "{moment}" in t["message"]]
+
+
+def test_le_linter_connait_periode_et_moment():
+	# Posés par routers/pnj.py : ni l'un ni l'autre n'est un placeholder inconnu.
+	assert {"periode", "moment"} <= lint_dialogues.PLACEHOLDERS_CONNUS
+	r = lint_dialogues.analyser([_doc_moment("Il fait {periode}, {moment}.")])
+	assert r["erreurs"] == 0 and r["avertissements"] == 0
+
+
+@pytest.mark.parametrize("services, action", [
+	(None, {"service": "transport", "op": "accepter"}),     # un choix déclenche un service
+	({"transport": {"noeuds": {"accepte": "a"}}}, None),     # le router y saute après l'action
+])
+def test_moment_dans_un_noeud_de_service_avertit(services, action):
+	alertes = _alertes_moment(_doc_moment("Revenez {moment}.", services, action))
+	assert [(a["niveau"], a["noeud"]) for a in alertes] == [("avertissement", "a")]
+
+
+def test_periode_dans_un_noeud_de_service_ne_dit_rien():
+	doc = _doc_moment("Il fait {periode}.", action={"service": "transport", "op": "accepter"})
+	assert lint_dialogues.analyser([doc])["avertissements"] == 0
+
+
 def test_apercu_des_dialogues():
 	d = {"dialogue": {"noeuds": {"a": {"choix": [{"id": "x", "condition": {"periode": "nuit"}}]}}}}
 	assert apercu_dialogue.inventaire_conditions(d)["periode"] == ["nuit"]
@@ -249,6 +284,7 @@ def test_cycle_payload():
 	p = calendrier.cycle_payload(t(110), {"categorie": "chemin"}, {"test": True, "periode_forcee": "jour"})
 	assert p["periode"] == "nuit" and p["heure"] == "22:00" and p["forcee"] == "jour" and p["exterieur"]
 	assert p["origine"] == ORIGINE and p["secondes_par_jour"] == JOUR
+	assert p["serveur_s"] == t(110)        # horloge de référence du client (cycle.js)
 	assert p["fraction_nuit"] == pytest.approx(1 / 3) and len(p["mois"]) == calendrier.MOIS_PAR_AN
 	assert p["transition_heures"] == calendrier.CYCLE_TRANSITION_HEURES
 	assert calendrier.cycle_payload(t(110))["forcee"] is None

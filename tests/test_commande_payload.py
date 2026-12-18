@@ -266,3 +266,76 @@ def test_deux_parties_d_une_meme_creature_sont_refusees(atelier, monkeypatch):
 			{"item": "item:fer", "quantite": 1}, {"item": "item:gemme", "quantite": 1}]})
 	assert "même créature" in e.value.detail
 	assert character["commandes"] == []
+
+
+# ── Guichet de nuit : comptoir clos, on retire encore une pièce terminée ────────
+# La nuit ferme les NOUVEAUX engagements (devis, passer, relancer, annuler), pas le résultat
+# d'un engagement payé (`horaires.GESTES_GUICHET`).
+
+@pytest.fixture
+def de_nuit(atelier, monkeypatch):
+	from utils import calendrier
+	monkeypatch.setattr(calendrier, "periode_effective", lambda character, now: "nuit")
+	monkeypatch.setattr(rc, "get_relation", lambda *a, **k: {"value": 50})
+	monkeypatch.setattr(rc, "save_doc", lambda doc: doc)
+	monkeypatch.setattr(rc, "_fiche_payload", lambda c: {})
+	monkeypatch.setattr(rc, "carried_weight", lambda c: 0)
+	monkeypatch.setattr(rc, "charge_max_of", lambda c: 100)
+
+
+def _terminee(monkeypatch):
+	"""Une commande payée, TERMINÉE à l'instant du test (`pret_at` dépassé, non périmée)."""
+	cmd = commande_util.nouvelle_commande(LIEU, "item:Epee_longue", {"total": 12}, now=1000)
+	cmd["statut"] = commande_util.ETAT_EN_FABRICATION
+	monkeypatch.setattr(commande_util, "now_epoch", lambda: int(cmd["pret_at"]) + 1)
+	assert commande_util.statut(cmd, int(cmd["pret_at"]) + 1) == commande_util.ETAT_TERMINEE
+	return cmd
+
+
+def test_la_boutique_de_la_fixture_ferme_la_nuit():
+	# Garde-fou : sans lui, les tests de nuit passeraient sur un comptoir toujours ouvert.
+	from utils import horaires
+	assert horaires.comptoir_clos(LIEU, "nuit") and not horaires.comptoir_clos(LIEU, "jour")
+
+
+def test_de_nuit_le_guichet_montre_ses_commandes_sans_catalogue(de_nuit, monkeypatch):
+	cmd = _terminee(monkeypatch)
+	character = _character([cmd])
+	monkeypatch.setattr(rc, "get_selected_character", lambda u: character)
+	vue = rc.comptoir_commande({"_id": "user:j"})
+	assert vue["clos"] is True and vue["catalogue"] == []
+	assert [c["id"] for c in vue["commandes"]] == [cmd["id"]]
+
+
+def test_de_nuit_on_retire_une_piece_terminee(de_nuit, monkeypatch):
+	cmd = _terminee(monkeypatch)
+	character = _character([cmd])
+	monkeypatch.setattr(rc, "get_selected_character", lambda u: character)
+	payload = rc.retirer_commande({"_id": "user:j"}, {"commande_id": cmd["id"]})
+	assert len(character["inventaire"]) == 1                 # la pièce est au sac
+	assert payload["retire"]["nom"] == "Épée longue"
+	# Payload du guichet : le rayon reste derrière les volets.
+	assert payload["clos"] is True and payload["catalogue"] == []
+	assert "achetables" not in payload and "vendables" not in payload
+
+
+@pytest.mark.parametrize("geste", ["annuler", "passer"])
+def test_de_nuit_les_autres_gestes_restent_refuses(de_nuit, monkeypatch, geste):
+	from fastapi import HTTPException
+	from utils import horaires
+	cmd = _terminee(monkeypatch)
+	character = _character([cmd])
+	monkeypatch.setattr(rc, "get_selected_character", lambda u: character)
+	with pytest.raises(HTTPException) as exc:
+		if geste == "annuler":
+			rc.annuler_commande({"_id": "user:j"}, {"commande_id": cmd["id"]})
+		else:
+			asyncio.run(rc.passer_commande({"_id": "user:j"}, {"item_id": "item:Epee_longue"}))
+	assert exc.value.status_code == 403 and exc.value.detail == horaires.REFUS
+	assert character["commandes"][0]["statut"] != commande_util.ETAT_ANNULEE
+
+
+def test_de_jour_le_payload_garde_catalogue_et_rayon(atelier):
+	payload = _payload(_character())
+	assert payload["clos"] is False and payload["catalogue"]
+	assert "achetables" in payload and "vendables" in payload

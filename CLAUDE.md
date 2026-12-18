@@ -311,7 +311,8 @@ utils/
                          #   `etat_journee`, condition `periode: "jour"|"nuit"` PARTAGÉE dialogues + accès + présence PNJ,
                          #   placeholders {periode}/{moment}, forçage banc 🧪 (`periode_forcee`), voile des lieux à ciel ouvert
   horaires.py            # boutiques et nuit (pur) : comptoir CLOS la nuit (achat, vente, marchandage, commandes ;
-                         #   `routers/user._comptoir_ouvert`), commerces de garde + tags `ouvert_nuit`/`ferme_nuit`,
+                         #   `routers/user._comptoir_ouvert`) — sauf le GUICHET (`GESTES_GUICHET` : consulter ses
+                         #   commandes, retirer une pièce terminée), commerces de garde + tags `ouvert_nuit`/`ferme_nuit`,
                          #   dialogue « à la porte » : choix vente/rachat masqués et refusés (`vente`/`rachat` hors boutique :
                          #   flag `vente_close`, comptoir du lieu), négociants ouverts, réplique générique
                          #   sauf dialogue écrit pour `boutique_fermee` (courses, escortes, quêtes inchangées),
@@ -446,6 +447,13 @@ Règles qui valent **partout** ; les compétences ne répètent que ce qui leur 
 **4. Aucune migration de base.** Champ absent ⇒ comportement d'avant ; une forme neuve est reconstruite **À LA LECTURE** (`slots_effectifs`, `_slots_derives`, replis `.get(..., 0)` sur les snapshots). Un doc déjà en base doit toujours continuer de tourner.
 
 **5. Péremption et vérification PARESSEUSES** — **aucun tick de fond n'existe**. Tout ce qui expire est contrôlé au passage : tableaux de quêtes et de recrues (`purger_*`), délais de course (`traiter_expirations` : `/play`, les **deux** branches de `move_character`, entrée du dialogue PNJ), départs volontaires de compagnons, laissez-passer. ⚠️ Un sort appris ne se purge JAMAIS (changement de vocation compris) : seul l'apprentissage suit la vocation courante.
+
+**5 bis. Trois domaines de temps — toute mécanique annonce le sien.** Référence unique : l'heure réelle UTC.
+- **Temps réel** (PAR DÉFAUT pour tout délai) : échéance en epoch — commandes, courses, secours, renseignement, réapparitions, portail, marée. Un réglage du calendrier ne la déplace jamais.
+- **Temps du monde** (`utils/calendrier.py`) : date, période jour/nuit, fêtes, limites « par jour de Telluris » (une nuit à l'auberge, `nuit_cite:*`). Seul ce domaine bouge avec `CALENDRIER_ORIGINE` / `CALENDRIER_HEURES_PAR_JOUR`.
+- **Temps local** : PA et tours de combat, mécanismes propres à une instance.
+- ⚠️ **Unité dans le nom** de toute nouvelle variable de durée : `_S`, `_MIN`, `_H` (réel), `_JOURS_TELLURIS`, `_HEURES_TELLURIS` (calendrier). Ex. `CYCLE_TRANSITION_HEURES` est en heures DE TELLURIS (1 h = 5 min réelles sur un jour de 2 h).
+- ⚠️ La `_rev` CouchDB protège UN document : un traitement qui en écrit plusieurs n'est pas atomique (porteur autoritatif d'abord, le reste au mieux, convention 1) ; un traitement collectif se RÉCLAME par l'écriture d'un doc d'état avant le travail (`nuit_cite:*`).
 
 **6. Champs transitoires du personnage** : `pnj_present`, `transport_offert`, `rang_offert`, `ressource_recoltable`, `objets_au_sol`. Tirés à l'**ENTRÉE** dans le lieu et persistés (un refresh ne re-tire pas ; ressortir/rentrer re-tire), vidés dès un déplacement réel.
 

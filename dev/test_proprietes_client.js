@@ -467,7 +467,7 @@ t('atelier : un visiteur ne confie rien', () => {
 function sectionsMarchand() {
 	const dom = {};
 	for (const s of ['vente', 'achat', 'commande', 'mes-commandes']) {
-		const section = { style: { display: '' }, ouverte: false };
+		const section = { style: { display: '' }, ouverte: false, dataset: {} };
 		section.classList = { toggle(_c, on) { section.ouverte = !!on; } };
 		dom['acc-head-' + s] = { closest: () => section, parentElement: section };
 	}
@@ -475,7 +475,7 @@ function sectionsMarchand() {
 }
 vm.runInThisContext(extraireConst('SELL_SECTIONS'));
 for (const f of ['_sellSectionsVisibles', '_sellSectionsPresentes', '_sellRestaurerSection',
-	'_accAppliquer', '_accRestaurer']) {
+	'_accAppliquer', '_accRestaurer', '_sellGuichetNuit']) {
 	vm.runInThisContext(extraire(f));
 }
 
@@ -505,6 +505,20 @@ t('marchand employé : un visiteur garde Vente et Achat, et sa section mémoris�
 		assert.deepStrictEqual(_sellSectionsPresentes(), ['vente', 'achat']);
 		_sellRestaurerSection();
 		assert.deepStrictEqual(ouverte(dom), ['achat']);
+	});
+});
+
+t('guichet de nuit : « Vos commandes » seule, puis l\'affichage d\'avant restauré', () => {
+	avecSections(null, () => {
+		_sellSectionsVisibles({ vente: false, achat: false, commande: true });   // marchand employé
+		_sellGuichetNuit(true);
+		_sellGuichetNuit(true);                       // deux fois : l'état d'avant n'est pas écrasé
+		assert.deepStrictEqual(_sellSectionsPresentes(), ['mes-commandes']);
+		_sellGuichetNuit(false);
+		assert.deepStrictEqual(_sellSectionsPresentes(), ['commande', 'mes-commandes'],
+			'le masquage du marchand employé survit au guichet');
+		_sellGuichetNuit(false);                      // sans guichet ouvert : rien ne bouge
+		assert.deepStrictEqual(_sellSectionsPresentes(), ['commande', 'mes-commandes']);
 	});
 });
 

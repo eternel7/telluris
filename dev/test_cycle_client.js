@@ -234,6 +234,44 @@ t('racine et surPeriode : classe cycle-nuit et rappel au seul changement de pér
 	}
 });
 
+t('cycleDecalage : écart serveur − PC, nul sans `serveur_s`', () => {
+	assert.strictEqual(cycleDecalage({ serveur_s: 1000 }, 400), 600);
+	assert.strictEqual(cycleDecalage({ serveur_s: 1000 }, 1300), -300);
+	assert.strictEqual(cycleDecalage(CFG, 1300), 0);
+	assert.strictEqual(cycleDecalage({ serveur_s: 'x' }, 1300), 0);
+	assert.strictEqual(cycleDecalage(null, 1300), 0);
+});
+
+t('installerCycle : PC déréglé ⇒ période et heure du SERVEUR, infobulles en heure du PC', () => {
+	const heure = { textContent: '', title: '' };
+	const date = { dataset: {}, title: '' };
+	const classes = new Set();
+	const voile = { style: {}, classList: { contains: c => classes.has(c), toggle: (c, v) => { v ? classes.add(c) : classes.delete(c); } } };
+	const minuteries = [];
+	const vraiSet = globalThis.setInterval, vraiNow = Date.now;
+	globalThis.setInterval = fn => { minuteries.push(fn); return 1; };
+	// Serveur à 22:00 (nuit) ; le PC retarde de 50 min réelles : il croit être à 12:00 (jour).
+	const retard = at(110) - at(60);
+	Date.now = () => (at(110) - retard) * 1000;
+	try {
+		installerCycle(Object.assign({}, CFG, { serveur_s: at(110) }), { heure, date, voile });
+		assert.ok(heure.textContent.startsWith('🌙 22:00'), heure.textContent);
+		assert.ok(classes.has('nuit'));
+		// Le jour se lève à at(140) côté serveur = at(140) − retard sur l'horloge du PC.
+		assert.ok(heure.title.includes(cycleHeureLocale(at(140) - retard)), heure.title);
+		assert.ok(date.title.endsWith(cycleHeureLocale(at(120) - retard)), date.title);
+		assert.strictEqual(date.dataset.jourSuivant, String(at(120)), 'instant serveur conservé');
+		// L'écart est gardé : 30 min réelles plus tard (PC), le serveur est à 04:00 du lendemain.
+		Date.now = () => (at(140) - retard) * 1000;
+		minuteries[0]();
+		assert.ok(heure.textContent.startsWith('☀ 04:00'), heure.textContent);
+		assert.ok(!classes.has('nuit'));
+	} finally {
+		globalThis.setInterval = vraiSet;
+		Date.now = vraiNow;
+	}
+});
+
 t('/play et /combat chargent cycle.js et l\'installent', () => {
 	for (const page of ['play_town_telluris.html', 'combat_telluris.html']) {
 		const src = fs.readFileSync(path.join(RACINE, 'templates', page), 'utf8');

@@ -379,7 +379,8 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 		flags["cristal_jaune_porte"] = not cout.get("item") or quetes.compter_sacs(
 			_sacs_portail(character), cout["item"]) >= int(cout.get("quantite", 1) or 1)
 		flags["seuils_ouverts"] = bool(ouverts) or bool(_portes_de_l_ancrage(character, conf_p))
-		placeholders["fermeture"] = (portails.texte_duree(ouverts[0]["ferme_dans_s"])
+		# Dit par Aénor en temps du MONDE, sans chiffre (le compte à rebours réel reste aux boutons).
+		placeholders["fermeture"] = (portails.texte_duree_monde(ouverts[0]["ferme_dans_s"])
 									 if ouverts and not fixe else "—")
 		placeholders["seuils_suivants"] = "—" if fixe else ", ".join(
 			_labels_arrivees(portails.seuils_suivants(arrivees, conf_p.get("ancrage"), now))) or "—"

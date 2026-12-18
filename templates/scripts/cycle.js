@@ -6,6 +6,11 @@
 // propre au joueur : le client refait le calcul de `utils/calendrier.py` sur l'heure réelle,
 // commune à tous (aucune requête, aucun fuseau : epoch UTC). Miroir verrouillé par
 // dev/test_cycle_client.js contre les valeurs de tests/test_cycle_jour_nuit.py.
+//   • HORLOGE RECALÉE : `serveur_s` (epoch du serveur au rendu) donne, à l'installation, l'écart
+//     entre l'horloge du PC et celle du serveur (`cycleDecalage`) ; le calcul tourne ensuite sur
+//     `Date.now() + écart` — un PC déréglé ne montre plus une autre période que celle que le
+//     serveur applique. Les infobulles « à HH:MM (heure locale) » retranchent l'écart. Bloc sans
+//     `serveur_s` ⇒ écart nul (comportement d'avant). Le serveur reste SEUL juge des règles.
 //   • nuit = `fraction_nuit` du jour, CENTRÉE sur minuit ; jour = [début du jour, début de la nuit[ ;
 //   • `forcee` (banc 🧪, personnage de test) impose la période affichée et le voile ;
 //   • `exterieur` : le lieu se voile de bleu la nuit (catégories / tags lus au serveur) ;
@@ -21,6 +26,14 @@ const CYCLE_MINUTES_PAR_JOUR = 24 * 60;
 
 function cycleModulo(x, m) {
 	return ((x % m) + m) % m;
+}
+
+// Écart (s) à AJOUTER à l'horloge locale pour lire celle du serveur : `serveur_s` − `localSec`.
+// Bloc sans `serveur_s` (ou illisible) ⇒ 0.
+function cycleDecalage(cfg, localSec) {
+	const serveur = Number((cfg || {}).serveur_s);
+	const local = Number(localSec);
+	return (Number.isFinite(serveur) && serveur > 0 && Number.isFinite(local)) ? serveur - local : 0;
 }
 
 // État du cycle à l'instant `nowSec` (secondes epoch) : {jourAbs, heure « HH:MM », periode,
@@ -112,10 +125,12 @@ function cycleHeureLocale(sec) {
 	return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 }
 
-function cycleTitre(etat, cfg) {
+// `decalage` : écart serveur − PC (`cycleDecalage`) ; l'instant, en heure du serveur, est ramené
+// sur l'horloge du PC avant d'être dit en heure locale.
+function cycleTitre(etat, cfg, decalage) {
 	if (cfg.forcee === 'jour' || cfg.forcee === 'nuit') return 'Période imposée par le banc de test : ' + cfg.forcee;
-	return (etat.periode === 'jour' ? 'La nuit tombe à ' : 'Le jour se lève à ') + cycleHeureLocale(etat.changementSec)
-		+ ' (heure locale)';
+	return (etat.periode === 'jour' ? 'La nuit tombe à ' : 'Le jour se lève à ')
+		+ cycleHeureLocale(etat.changementSec - (Number(decalage) || 0)) + ' (heure locale)';
 }
 
 // ── Installation ────────────────────────────────────────────────────────────
@@ -132,8 +147,10 @@ function installerCycle(cfg, el) {
 	const e = el || {};
 	const ecrire = (noeud, prop, val) => { if (noeud && noeud[prop] !== val) noeud[prop] = val; };
 	let periodeVue = null;
+	// Recalage sur le serveur, mesuré UNE fois : le bloc vient du rendu de la page.
+	const decalage = cycleDecalage(cfg, Date.now() / 1000);
 	const maj = () => {
-		const maintenant = Date.now() / 1000;
+		const maintenant = Date.now() / 1000 + decalage;
 		const etat = cycleEtat(maintenant, cfg);
 		const amb = e.progressif ? cycleAmbiance(maintenant, cfg) : null;
 		const periode = cyclePeriodeAffichee(etat, cfg);
@@ -143,11 +160,11 @@ function installerCycle(cfg, el) {
 			if (typeof e.surPeriode === 'function') e.surPeriode(periode);
 		}
 		ecrire(e.heure, 'textContent', cycleTexteHeure(etat, cfg, amb));
-		ecrire(e.heure, 'title', cycleTitre(etat, cfg));
+		ecrire(e.heure, 'title', cycleTitre(etat, cfg, decalage));
 		ecrire(e.dateLibelle, 'textContent', cycleLibelleDate(etat, cfg.mois));
 		if (e.date) {
 			ecrire(e.date.dataset, 'jourSuivant', String(Math.floor(etat.jourSuivantSec)));
-			ecrire(e.date, 'title', 'Jour suivant à ' + cycleHeureLocale(etat.jourSuivantSec));
+			ecrire(e.date, 'title', 'Jour suivant à ' + cycleHeureLocale(etat.jourSuivantSec - decalage));
 		}
 		if (amb) {
 			const voile = cfg.exterieur ? Math.round(amb.nuit * 100) / 100 : 0;
