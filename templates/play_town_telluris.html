@@ -2427,7 +2427,7 @@
 						</span>
 					</span>
 				</h3>
-				<ul class="sub-locations-list">
+				<ul class="sub-locations-list" id="actions-lieu-liste">
 					{% if dimensions %}
 					{# Ex-case centrale du pavé. Comme avant, `verrouillerFleches` ne le touche pas
 					   (pas de `data-sdx`) : un double clic est absorbé par la garde `isMoving`. #}
@@ -4906,6 +4906,7 @@
 			updateControls();
 		}
 		if (Array.isArray(data.enigmes_ici) && typeof _majEnigmesIci === 'function') _majEnigmesIci(data.enigmes_ici);
+		_ajouterLignesPnj(data.pnjs_noms);
 		_majPnjsIci(data.pnjs_ici);
 		_majPnjMarques(data.pnj_marques);
 		_majVoixProteges(data.voix_proteges);
@@ -4922,6 +4923,24 @@
 		const bloc = document.getElementById('voix-proteges-bloc');
 		if (!bloc || !Array.isArray(voix)) return;
 		bloc.innerHTML = voixProtegesHtml(voix);
+	}
+	// PNJ tiré APRÈS le rendu de /play (énigme résolue sur place, `pnj.tirage_appoint_enigme`) :
+	// sa ligne 🗣 n'existe pas encore — créée ici, masquée, miroir du `<li class="pnj-talk-li">`
+	// Jinja ; `_majPnjsIci` / `_majPnjMarques` la basculent ensuite. Nom et id ÉCHAPPÉS (innerHTML).
+	// ⚠️ Sans `#actions-lieu-liste` (lieu rendu sans aucune ligne d'action), rien n'est ajouté.
+	function _ajouterLignesPnj(noms) {
+		const ul = document.getElementById('actions-lieu-liste');
+		if (!ul || !noms || typeof noms !== 'object') return;
+		const deja = new Set([...ul.querySelectorAll('.pnj-talk-btn')].map(b => b.dataset.pnj));
+		for (const [id, nom] of Object.entries(noms)) {
+			if (deja.has(id)) continue;
+			const li = document.createElement('li');
+			li.className = 'pnj-talk-li';
+			li.hidden = true;
+			li.style.display = 'none';
+			li.innerHTML = `<button class="sub-loc-btn pnj-talk-btn" data-pnj="${escapeHtml(id)}" onclick="openPnjDialogue(this)"><span class="pnj-talk-marque"></span>🗣 Parler à ${escapeHtml(nom)}</button>`;
+			ul.appendChild(li);
+		}
 	}
 	function _majPnjsIci(ids) {
 		if (!Array.isArray(ids)) return;

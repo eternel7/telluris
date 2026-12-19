@@ -24,6 +24,8 @@ from utils import escorte
 from utils import journal
 from utils import recrutement
 from utils import indicateurs
+from utils import pnj as pnj_util
+from utils import transport
 from routers.pnj import pnjs_presents_resync
 
 enigmes_router = APIRouter()
@@ -80,6 +82,13 @@ def enigme_action(current_user: Annotated[dict, Depends(get_current_user)], body
 		raise HTTPException(status_code=422, detail=str(exc))
 	# XP de résolution (10 du premier coup, 5 du deuxième, rien ensuite — enigmes.pex_resolution).
 	gain_xp = grant_xp(character, resultat["pex"]) if resultat.get("pex") else None
+	# PNJ conditionnés par CETTE énigme : tirés maintenant, sans attendre de ressortir (le Púca
+	# dans l'alcôve des cinq arches) — avant la sauvegarde, `pnj_present` étant persisté.
+	if resultat["resolue"] and not deja:
+		pnj_util.tirage_appoint_enigme(
+			character, get_doc(character.get("lieu", "")) or {}, doc["_id"],
+			marchand_fn=transport.entree_marchand,
+			condition_fn=lambda conds: acces.clauses_remplies(character, conds, get_doc))
 	# Déjà résolue : rien ne bouge, sauf une note prise en réexaminant une déduction.
 	if (not deja or resultat.get("note_ajoutee")) and save_doc(character) is None:
 		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")

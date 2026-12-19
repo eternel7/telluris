@@ -1004,3 +1004,53 @@ def test_lint_departs_fautifs():
     assert any("departs[1]" in m and "acces_vaincus" in m for m in msgs)
     assert any("departs[2]" in m and "disparu" in m for m in msgs)
 
+
+# ---------------------------------------------------------------------------
+# Tirage d'appoint à la résolution d'une énigme sur place
+# ---------------------------------------------------------------------------
+
+_RESOLUE = {"enigme_resolue": {"id": "enigme:arches"}}
+
+
+def _cave():
+    return _lieu([
+        _entree("pnj:aelis", 1.0),
+        _entree("pnj:puca", 1.0, conditions=[_RESOLUE]),
+        _entree("pnj:ou", 1.0, conditions=[{"ou": [{"quete_active": {}}, _RESOLUE]}]),
+        _entree("pnj:autre", 1.0, conditions=[{"enigme_resolue": {"id": "enigme:autre"}}]),
+        _entree("pnj:rare", 0.3, conditions=[_RESOLUE]),
+    ], _id="lieu:cave")
+
+
+def _cond(resolues):
+    """Évaluateur témoin : une clause `enigme_resolue` tient si l'énigme est dans `resolues`,
+    un `ou` dès qu'une sous-clause tient, toute autre clause est fausse."""
+    def clause(c):
+        if "ou" in c:
+            return any(clause(s) for s in c["ou"])
+        return "enigme_resolue" in c and c["enigme_resolue"]["id"] in resolues
+    return lambda conds: all(clause(c) for c in conds)
+
+
+def test_appoint_tire_les_seuls_pnj_conditionnes_par_l_enigme():
+    lieu = _cave()
+    perso = {"pnj_present": {"lieu": "lieu:cave", "characters": ["pnj:aelis"]}}
+    tirages = iter([0.5, 0.5, 0.5])   # pnj:puca, pnj:ou, pnj:rare (0.5 ≥ 0.3 : manqué)
+    ajoutes = pnj.tirage_appoint_enigme(perso, lieu, "enigme:arches", rand_fn=lambda: next(tirages),
+                                        condition_fn=_cond({"enigme:arches"}))
+    assert ajoutes == ["pnj:puca", "pnj:ou"]
+    assert perso["pnj_present"] == {"lieu": "lieu:cave", "characters": ["pnj:aelis", "pnj:puca", "pnj:ou"]}
+    assert next(tirages, None) is None   # pnj:autre (autre énigme, condition fausse) jamais tiré
+
+
+def test_appoint_ne_retire_pas_un_present_ni_un_autre_lieu():
+    lieu = _cave()
+    perso = {"pnj_present": {"lieu": "lieu:cave", "characters": ["pnj:aelis", "pnj:puca"]}}
+    pnj.tirage_appoint_enigme(perso, lieu, "enigme:arches", rand_fn=lambda: 0.0,
+                              condition_fn=_cond({"enigme:arches"}))
+    assert perso["pnj_present"]["characters"] == ["pnj:aelis", "pnj:puca", "pnj:ou", "pnj:rare"]
+    ailleurs = {"pnj_present": {"lieu": "lieu:autre", "characters": []}}
+    assert pnj.tirage_appoint_enigme(ailleurs, lieu, "enigme:arches", rand_fn=lambda: 0.0,
+                                     condition_fn=_cond({"enigme:arches"})) == []
+    assert ailleurs["pnj_present"] == {"lieu": "lieu:autre", "characters": []}
+

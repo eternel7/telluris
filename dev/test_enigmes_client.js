@@ -177,7 +177,7 @@ t('une résolution applique le resync du lieu de /play (portes, énigmes, 🗣)'
 	const play = fs.readFileSync(path.join(RACINE, 'templates', 'play_town_telluris.html'), 'utf8');
 	const corps = play.slice(play.indexOf('function _appliquerResyncLieu'));
 	for (const appel of ['LINKS = data.links', 'buildLocationslist()', '_majEnigmesIci(data.enigmes_ici)',
-		'_majPnjsIci(data.pnjs_ici)', '_majPnjMarques(data.pnj_marques)']) {
+		'_ajouterLignesPnj(data.pnjs_noms)', '_majPnjsIci(data.pnjs_ici)', '_majPnjMarques(data.pnj_marques)']) {
 		assert.ok(corps.slice(0, 1200).includes(appel), appel);
 	}
 });

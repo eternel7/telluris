@@ -171,6 +171,49 @@ def poser_pnj_present(character: dict, lieu_doc: dict, rand_fn=random.random,
 	return True
 
 
+def _conditions_citent_enigme(conditions, enigme_id: str) -> bool:
+	"""Une clause `enigme_resolue` de CETTE énigme figure-t-elle dans `conditions` (sous-clauses
+	`ou` comprises) ?"""
+	for clause in conditions if isinstance(conditions, list) else []:
+		if not isinstance(clause, dict):
+			continue
+		filtre = clause.get("enigme_resolue")
+		if isinstance(filtre, dict) and filtre.get("id") == enigme_id:
+			return True
+		if _conditions_citent_enigme(clause.get("ou"), enigme_id):
+			return True
+	return False
+
+
+def tirage_appoint_enigme(character: dict, lieu_doc: dict, enigme_id: str,
+						  rand_fn=random.random, marchand_fn=None, condition_fn=None) -> list:
+	"""Résoudre une énigme sur place fait paraître les PNJ qu'elle conditionne, sans ressortir :
+	seules les entrées dont les `conditions` CITENT cette énigme, désormais remplies et absentes
+	du tirage d'entrée, sont tirées (`probabilite` comprise) et ajoutées à `pnj_present`. Les
+	autres présences ne sont pas retirées (convention 6). Mute sans save ; renvoie les ids ajoutés.
+	⚠️ No-op si le tirage d'entrée porte sur un autre lieu (il sera refait à l'entrée)."""
+	present = (character or {}).get("pnj_present") or {}
+	lieu_id = (lieu_doc or {}).get("_id")
+	if not lieu_id or present.get("lieu") != lieu_id:
+		return []
+	presents = _ids_presents(character)
+	ajoutes = []
+	for entree in entrees_pnj(lieu_doc, marchand_fn, condition_fn):
+		pnj_id = entree.get("character")
+		if (not pnj_id or pnj_id in presents or pnj_id in ajoutes
+				or not _conditions_citent_enigme(entree.get("conditions"), enigme_id)):
+			continue
+		try:
+			proba = float(entree.get("probabilite", 1.0))
+		except (TypeError, ValueError):
+			proba = 1.0
+		if rand_fn() < proba:
+			ajoutes.append(pnj_id)
+	if ajoutes:
+		character["pnj_present"] = {"lieu": lieu_id, "characters": presents + ajoutes}
+	return ajoutes
+
+
 # ---------------------------------------------------------------------------
 # Passages dans un lieu
 # ---------------------------------------------------------------------------

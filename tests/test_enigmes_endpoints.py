@@ -10,7 +10,10 @@ LIEU = "lieu:atelier_test"
 LIEU_DOC = {"_id": LIEU, "type": "lieu", "categorie": "maison",
 			"pnj": [{"character": "pnj:puca", "label": "Le Púca"},
 					{"character": "pnj:enfant", "label": "L'enfant",
-					 "conditions": [{"enigme_resolue": {"id": "enigme:crans", "attendu": False}}]}]}
+					 "conditions": [{"enigme_resolue": {"id": "enigme:crans", "attendu": False}}]},
+					# Absente du tirage d'entrée (condition fausse) : la résolution la fait paraître.
+					{"character": "pnj:gardien", "nom": "Le gardien",
+					 "conditions": [{"enigme_resolue": {"id": "enigme:crans"}}]}]}
 CRANS = {"_id": "enigme:crans", "type": "enigme", "nom": "Les tiroirs", "famille": "crans",
 		 "lieux": [LIEU], "bouton": True,
 		 "elements": {"pieces": [{"id": "a", "label": "Tiroir A", "crans": 4, "depart": 0}]},
@@ -21,7 +24,8 @@ SUITE = {"_id": "enigme:suite", "type": "enigme", "nom": "La plaque", "famille":
 		 "elements": {"pieces": [{"id": "a", "label": "Plaque", "crans": 2, "depart": 0}]},
 		 "solution": {"positions": {"a": 1}}, "reussite": "Ouvert.", "echec": "Rien."}
 PNJS = [{"_id": "pnj:puca", "type": "pnj", "nom": "Le Púca"},
-		{"_id": "pnj:enfant", "type": "pnj", "nom": "L'enfant"}]
+		{"_id": "pnj:enfant", "type": "pnj", "nom": "L'enfant"},
+		{"_id": "pnj:gardien", "type": "pnj", "nom": "Gardien générique"}]
 
 
 @pytest.fixture
@@ -61,16 +65,19 @@ def test_un_essai_faux_ne_resynchronise_pas_le_lieu(monde):
 
 
 def test_la_resolution_resynchronise_portes_enigmes_et_pnj(monde):
-	re, _ = monde
+	re, docs = monde
 	rep = _essayer(re, 3)
 	assert rep["resultat"]["resolue"]
 	assert rep["links"] == [{"nodes": []}] and "lieux_marques" in rep
 	# ✓ devant l'énigme résolue, et la suivante (prérequis) apparaît.
 	assert rep["enigmes_ici"] == [{"id": "enigme:crans", "nom": "Les tiroirs", "resolue": True},
 								  {"id": "enigme:suite", "nom": "La plaque", "resolue": False}]
-	# L'enfant (condition `attendu: false`) s'efface ; le Púca reste, avec sa marque.
-	assert rep["pnjs_ici"] == ["pnj:puca"]
-	assert rep["pnj_marques"] == {"pnj:puca": "!"}
+	# L'enfant (condition `attendu: false`) s'efface ; le Púca reste, avec sa marque ; le gardien,
+	# conditionné par l'énigme, est tiré sur place (`pnj.tirage_appoint_enigme`) et persisté.
+	assert rep["pnjs_ici"] == ["pnj:puca", "pnj:gardien"]
+	assert rep["pnj_marques"] == {"pnj:puca": "!", "pnj:gardien": None}
+	assert rep["pnjs_noms"] == {"pnj:puca": "Le Púca", "pnj:gardien": "Le gardien"}
+	assert docs["character:u_1"]["pnj_present"]["characters"] == ["pnj:puca", "pnj:enfant", "pnj:gardien"]
 
 
 def test_rejouer_une_enigme_deja_resolue_ne_resynchronise_rien(monde):

@@ -475,23 +475,27 @@ def pnjs_presents_resync(character: dict) -> dict:
 	"""Lignes 🗣 de /play recalculées SANS recharger la page, après un changement d'état qui
 	peut jouer sur les `conditions` d'une entrée ou d'un choix (énigme résolue, …) :
 	`pnjs_ici` (ids dont la ligne est visible — client `_majPnjsIci`) et `pnj_marques`
-	({pnj_id: "!"|"?"|None} — client `_majPnjMarques`). Mêmes calculs que le rendu de /play
-	(main.py), en LECTURE SEULE : aucun tirage, ni d'offre ni de présence (convention 6 —
-	un PNJ non tiré à l'entrée n'apparaît qu'à la prochaine)."""
+	({pnj_id: "!"|"?"|None} — client `_majPnjMarques`), `pnjs_noms` ({pnj_id: nom} des présents,
+	toutes cases — client `_ajouterLignesPnj`). Mêmes calculs que le rendu de /play (main.py), en
+	LECTURE SEULE : aucun tirage, ni d'offre ni de présence (convention 6). Seule exception, faite
+	AVANT par l'appelant : la résolution d'une énigme (`pnj.tirage_appoint_enigme`)."""
 	lieu_doc = get_doc(character.get("lieu", "")) or {}
 	conds = lambda c: acces.clauses_remplies(character, c, get_doc)
 	ici = [e.get("character") for e in pnj.entrees_pnj_actives(
 		character, lieu_doc, transport.entree_marchand, conds)]
-	marques = {}
+	marques, noms = {}, {}
 	for e in pnj.entrees_pnj_actives(character, lieu_doc, transport.entree_marchand, conds,
 									 toutes_cases=True):
 		d = offres.vue_pnj(get_doc(e.get("character")), character, lieu_doc)
+		# Nom de chaque présent : le client CRÉE la ligne 🗣 d'un PNJ que /play n'a pas rendu
+		# (tiré après coup, `pnj.tirage_appoint_enigme`) — client `_majPnjsIci`.
+		noms[e["character"]] = pnj.nom_effectif(e, d)
 		if d:
 			marques[e["character"]] = marque_pnj(character, d, lieu_doc, e)
 	# Voix des personnes escortées : une escorte acceptée dans ce dialogue fait paraître la
 	# sienne, une dépose la retire (client `_majVoixProteges`).
 	voix = escorte.voix_payload(escorte.voix_des_proteges(character, get_doc, find_docs))
-	return {"pnjs_ici": ici, "pnj_marques": marques, "voix_proteges": voix}
+	return {"pnjs_ici": ici, "pnj_marques": marques, "pnjs_noms": noms, "voix_proteges": voix}
 
 
 def _lien_vers(current_user: dict, lieu_courant: str, destination: str) -> str | None:
