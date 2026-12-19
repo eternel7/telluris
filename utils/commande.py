@@ -259,7 +259,9 @@ def matieres_disponibles(lieu_doc: dict, base_doc: dict, porteurs, get_doc_fn) -
 	def _admise(item_id: str) -> bool:
 		if item_id not in admises:
 			doc = get_doc_fn(item_id)
-			admises[item_id] = bool(doc) and matiere_acceptee(lieu_doc, doc, base_doc)
+			# Proposée seulement si elle donne à la pièce un bonus ou un malus.
+			admises[item_id] = (bool(doc) and matiere_acceptee(lieu_doc, doc, base_doc)
+								and fabrication.change_la_piece(base_doc, doc))
 		return admises[item_id]
 
 	def _ligne(item_id: str) -> dict:

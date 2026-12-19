@@ -52,7 +52,11 @@ _DB = {
 	"item:gemmes": {"_id": "item:gemmes", "nom": "Gemme", "categorie": "composant",
 					"sous_categorie": "gemme", "poids": 0.1,
 					"tags": ["fabrication_arme", "fabrication_bijou"],
-					"fabrication": _fab("serti d'une gemme", bonus_pm=4)},
+					"fabrication": _fab("serti d'une gemme", bonus_pm=4, bonus_cc=1)},
+	# Tag d'arme, mais un +PM seul qu'une épée ne retient pas (règle de famille).
+	"item:perle_pm": {"_id": "item:perle_pm", "nom": "Perle", "categorie": "composant",
+					  "sous_categorie": "perle", "poids": 0.1, "tags": ["fabrication_arme"],
+					  "fabrication": _fab("perlé", bonus_pm=4)},
 	# Le tag sans le bloc : la matière reste hors du sur-mesure.
 	"item:sable": {"_id": "item:sable", "nom": "Sable", "categorie": "composant",
 				   "sous_categorie": "sable", "poids": 0.2, "tags": ["fabrication_arme"]},
@@ -369,6 +373,16 @@ def test_le_catalogue_nouvre_rien_sans_apport(index_semes):
 	assert "fabrication_arme" in _DB["item:sable"]["tags"]
 	assert "item:sable" not in marche.matieres_fabrication()
 	assert "item:sable" not in _ids(_dispo(ARTISAN, []))
+
+
+def test_matiere_sans_bonus_ni_malus_pour_la_piece_non_proposee(index_semes):
+	"""Une perle à +PM porte `fabrication_arme`, mais une épée ne retient pas les PM : la
+	façonner ne donnerait ni bonus ni malus, elle n'est pas proposée — même dans le sac."""
+	perle = _DB["item:perle_pm"]
+	assert fabrication.change_la_piece(_DB["item:Epee_longue"], perle) is False
+	assert fabrication.change_la_piece(_DB["item:Epee_longue"], _DB["item:gemmes"]) is True
+	joueur = {"_id": "character:j", "inventaire": ["item:perle_pm"]}
+	assert "item:perle_pm" not in _ids(_dispo(ARTISAN, [joueur]))
 
 
 def test_le_catalogue_respecte_le_tour_de_main(index_semes):

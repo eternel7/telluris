@@ -200,6 +200,22 @@ def apporte(item_doc) -> bool:
 	return bool(props["nom"] or props["modificateurs"])
 
 
+# Ce qui n'est ni bonus ni malus : le prix, le poids et la rareté suivent la matière mais ne
+# changent pas ce que fait la pièce.
+_HORS_BONUS_MALUS = ("_facteurs", "rarete")
+
+
+def change_la_piece(base_doc, item_doc) -> bool:
+	"""Cette matière donne-t-elle à CETTE pièce au moins un bonus ou un malus ? Comparaison de
+	la pièce façonnée (une unité) à la pièce nue, règle de famille comprise
+	(`borner_hors_famille`) : une gemme à +PM sur une épée sans PM ne change rien.
+	Prix, poids et rareté ne comptent pas (`_HORS_BONUS_MALUS`)."""
+	def _vue(matieres):
+		vals = appliquer_modificateurs(base_doc or {}, matieres)
+		return {k: v for k, v in vals.items() if k not in _HORS_BONUS_MALUS}
+	return _vue([(item_doc, 1)]) != _vue([])
+
+
 # ── Un seul métal par pièce ──────────────────────────────────────────────────────
 # Les lingots et l'acier plissé (« damasquiné ») ne se COMBINENT pas : une pièce sur mesure
 # reçoit au plus un métal. Le métal se lit sur le tag `metal` de la DONNÉE (choix de
