@@ -35,6 +35,11 @@ Conception arbitrée : `docs/conception_contenants.md` ; lore : `docs/lore/monde
 **Coût des 4 endpoints du marchand** — chemin le plus lourd du jeu : `marchand_quotes` est `def` (lecture pure, threadpool) tandis que `sell_item`/`buy_item`/`marchander` restent `async def` et donc **sérialisés** (écriture, `save_doc(lieu_doc)` best-effort). ⚠️ **`relations_lieux` n'est renvoyé QUE par ce qui fait bouger une relation** — ce payload relit tous les docs `relation` et un doc lieu COMPLET par lieu connu. Côté client, le panneau s'ouvre **avant** le fetch, les boutons se désactivent pendant la requête, et le rendu du sac/sol/silhouette est différé tant que `#sell-panel` masque la fiche.
 
 
+**Achat groupé** (Auteur 19/12/2026) — ⋮ à côté de « Acheter » / « Commander » (catalogue ET overlay sur mesure) : « Acheter 1 … n », le chiffre choisi valide. `quantite` (1..`marche.LOT_ACHAT_MAX` = 10, `marche.quantite_lot`) sur `buy_item` et `commande/passer`, absente ⇒ 1.
+- Rayon : TOUT ou RIEN ; coûts cumulés `prix_lot` (`marche.prix_lot_achat` : chaque exemplaire au stock restant) servis par `resolve_stock_vente` et appliqués par `buy_item` ; poids tiré par exemplaire ; fidélité comptée n fois ; un seul tick.
+- Commande : n commandes distinctes, re-résolues une à une (`_passer_une`) ; total payable d'avance sinon 422 ; une suivante qui échoue arrête la boucle sans défaire les précédentes ; pièce apportée ⇒ 1 seule (`prix_lot` vide).
+- Client : n = ce que la bourse paie (`_lotAtteignable`, relue à l'ouverture), ⋮ absent sous 2. Le poids n'est PAS filtré (refus serveur). Verrouillé par `tests/test_achat_groupe.py`, `test_commande_payload` § Commande groupée, `test_transaction_client`.
+
 ### Armement & matières premières (contenu)
 **Un modèle d'arme = UN doc.** ⚠️ Ne pas recréer de paliers de qualité en documents (`item:X_2`…`_7`) : une échelle de qualité devra être une **mécanique** (modificateur d'instance), jamais un clone de doc.
 

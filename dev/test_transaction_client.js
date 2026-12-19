@@ -38,7 +38,7 @@ function extraire(nom, source) {
 }
 
 ['_purseEnCuivre', '_prixTexte', 'formatPrix', '_fideliteSuffixe', '_bourseDeltaTexte',
- '_txCleVente', '_txGardeAchat', '_txToastAchat', '_txToastVente']
+ '_txCleVente', '_txGardeAchat', '_txToastAchat', '_txToastVente', '_lotAtteignable']
 	.forEach(n => vm.runInThisContext(extraire(n, js)));
 
 let ok = 0;
@@ -79,6 +79,20 @@ test('toast d\'achat : charge, stock restant DE CET objet, rayon vidé', () => {
 	data.achetables = [{ item_id: 'autre', qty: 9 }];
 	assert.ok(_txToastAchat(data, 'epee').endsWith('plus rien en rayon'));
 	assert.strictEqual(_txToastAchat({}, 'epee'), '');
+});
+
+test('achat groupé : seuls les lots que la bourse paie, cumuls du serveur lus tels quels', () => {
+	const cumuls = [10, 21, 33, 46];                     // prix montant à mesure que le rayon se vide
+	assert.strictEqual(_lotAtteignable(cumuls, 33), 3);   // pile le coût de 3
+	assert.strictEqual(_lotAtteignable(cumuls, 32), 2);
+	assert.strictEqual(_lotAtteignable(cumuls, 9), 0);
+	assert.strictEqual(_lotAtteignable(cumuls, OR), cumuls.length);   // borné par le rayon (serveur)
+	assert.strictEqual(_lotAtteignable(undefined, OR), 0);
+});
+
+test('toast d\'achat groupé : quantité annoncée', () => {
+	const data = { achete: { nom: 'Flèche', prix: { cuivre: 30 }, quantite: 3 }, achetables: [] };
+	assert.ok(_txToastAchat(data, 'fleche').startsWith('Acheté : Flèche ×3 (−'));
 });
 
 test('toast de vente : porteur annoncé pour un compagnon ou un contenant seulement', () => {

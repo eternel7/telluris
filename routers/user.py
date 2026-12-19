@@ -32,7 +32,7 @@ from utils.marche import (
 	get_relation, relation_value, marchandage_bloque, appliquer_marchandage,
 	compter_transaction, ingredients_sorts_monde, items_issus_trophee,
 	prix_courant, prix_marche, stock_cible_pour, _relation_seuil_bonus, now_epoch,
-	relations_lieux_payload,
+	relations_lieux_payload, prix_lot_achat, quantite_lot, LOT_ACHAT_MAX,
 )
 from utils.lieux import get_lieu_links, get_lieu_directions, est_cite_de_depart, connexions_du_lieu, noeud_destination, lieu_est_ville_image
 from utils import donjon
@@ -2536,14 +2536,19 @@ def _negociateur(character: dict) -> tuple[dict, int, bool]:
 	return expedition.meilleur_negociateur(character, membres[1:])
 
 
-def _appliquer_fidelite(character: dict, relation: dict, payload: dict) -> None:
+def _appliquer_fidelite(character: dict, relation: dict, payload: dict, n: int = 1) -> None:
 	"""Compte la transaction dans la fidélité du marchand et resynchronise le payload.
 	Chokepoint unique de sell_item/buy_item. Le doc relation est ANNEXE → écrit en
 	best-effort (comme lieu_doc) et SEULEMENT s'il a bougé.
 	⚠️ À appeler APRÈS le calcul du prix (la transaction se règle à la cote d'avant) et
 	AVANT `_marchand_vendables`/`resolve_stock_vente`, pour que les listes renvoyées
-	reflètent la nouvelle cote (Conventions §10)."""
-	fid = compter_transaction(relation)
+	reflètent la nouvelle cote (Conventions §10).
+	`n` : achat groupé — autant de transactions que d'exemplaires, comme achetés un à un."""
+	gain = modifie = False
+	for _ in range(max(1, int(n))):
+		fid = compter_transaction(relation)
+		gain, modifie = gain or fid["gain"], modifie or fid["modifie"]
+	fid = {**fid, "gain": gain, "modifie": modifie}
 	if fid["modifie"]:
 		save_doc(relation)
 	payload["fidelite"] = fid
@@ -2707,20 +2712,28 @@ async def buy_item(
 	if entry is None:
 		raise HTTPException(status_code=422, detail="Objet indisponible à la vente ici")
 
+	# Achat groupé (⋮ de la ligne) : `quantite` de 1 à LOT_ACHAT_MAX, TOUT ou RIEN.
+	n = quantite_lot(body.get("quantite"))
+	if n is None:
+		raise HTTPException(status_code=422, detail="Pas plus de %d exemplaires d'un coup." % LOT_ACHAT_MAX)
+	if n > int(entry.get("qty", 0)):
+		raise HTTPException(status_code=422, detail="Il n'en reste que %d en rayon." % int(entry.get("qty", 0)))
+
 	item = resolve_item_ref(item_id)
 	if not item:
 		raise HTTPException(status_code=422, detail="Objet introuvable")
 
 	# Prix marché à l'achat (relation/marchandage modulé par le stock en rayon de ce produit),
-	# calculé avant le décrément du stock.
+	# calculé avant le décrément du stock — chaque exemplaire au stock restant (`prix_lot`).
 	pmin, pmax = prix_achat_lieu(lieu_doc, item, item_id)
 	cible = stock_cible_pour(lieu_doc, item)
-	prix = prix_marche(relation, item_id, pmin, pmax, "achat", int(entry.get("qty", 0)), cible)
+	prix = prix_lot_achat(relation, item_id, pmin, pmax, int(entry.get("qty", 0)), cible, n)[-1]
 
 	# Poids d'instance tiré dans les bornes du doc (fixe ⇒ sans tirage), contrôlé puis stocké.
-	poids = tirer_poids(item)
-	if carried_weight(character) + poids > charge_max_of(character):
-		raise HTTPException(status_code=422, detail="Trop chargé pour porter cet objet")
+	poids_lot = [tirer_poids(item) for _ in range(n)]
+	if carried_weight(character) + sum(poids_lot) > charge_max_of(character):
+		raise HTTPException(status_code=422, detail="Trop chargé pour porter cet objet"
+							if n == 1 else "Trop chargé pour porter ces %d objets" % n)
 
 	purse = debit_character(character, prix)
 	if purse is None:
@@ -2729,11 +2742,11 @@ async def buy_item(
 	# Décrément du stock du lieu + ajout à l'inventaire. Réf `{item, poids}` pour un doc à
 	# fourchette (le poids tiré voyage avec l'exemplaire) ; sinon la réf nue d'avant — poids
 	# fixe et objets virtuels du scriptorium gardent exactement leur forme.
-	entry["qty"] = int(entry.get("qty", 0)) - 1
+	entry["qty"] = int(entry.get("qty", 0)) - n
 	lieu_doc["stock_vente"] = [e for e in stock_vente if int(e.get("qty", 0)) > 0]
 	pmin, pmax = poids_bounds(item)
-	character.setdefault("inventaire", []).append(
-		{"item": item_id, "poids": poids} if pmax > pmin else item_id)
+	character.setdefault("inventaire", []).extend(
+		{"item": item_id, "poids": poids} if pmax > pmin else item_id for poids in poids_lot)
 
 	# Marchand employé d'une propriété : le prix va dans SA caisse (le propriétaire la relève).
 	atelier = proprietes.est_atelier(lieu_doc)
@@ -2759,11 +2772,11 @@ async def buy_item(
 	persister_flux(flux, save_doc)
 
 	payload = _inventory_payload(character)
-	_appliquer_fidelite(character, relation, payload)
+	_appliquer_fidelite(character, relation, payload, n)
 	payload["purse"] = purse
 	payload["vendables"] = _marchand_vendables(character, lieu_doc, relation, recrutement.porteurs_effectifs(character, get_doc))
 	payload["achetables"] = resolve_stock_vente(lieu_doc, relation)
-	payload["achete"] = {"nom": item.get("nom"), "prix": cuivre_to_purse(prix)}
+	payload["achete"] = {"nom": item.get("nom"), "prix": cuivre_to_purse(prix), "quantite": n}
 	# Un grimoire acheté ouvre son sort à l'apprentissage (`grimoire_ok`) : sans ce bloc,
 	# « 📖 Apprendre » resterait grisé jusqu'au prochain /play.
 	payload["fiche"] = _fiche_payload(character)

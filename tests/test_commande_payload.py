@@ -339,3 +339,54 @@ def test_de_jour_le_payload_garde_catalogue_et_rayon(atelier):
 	payload = _payload(_character())
 	assert payload["clos"] is False and payload["catalogue"]
 	assert "achetables" in payload and "vendables" in payload
+
+
+# ── Commande groupée (⋮ du bouton) : `quantite` pièces, chacune sa commande ─────
+
+def _lot(monkeypatch, body):
+	"""Passe une commande groupée sur une copie du rayon de la fixture (que `passer` entame)."""
+	stock = [dict(e) for e in LIEU["stock_vente"]]
+	character = _character()
+	try:
+		rep = _passer(monkeypatch, character, body)
+	finally:
+		LIEU["stock_vente"] = stock
+	return character, rep
+
+
+def test_une_commande_groupee_inscrit_une_commande_par_piece(atelier, monkeypatch):
+	avant = characters.money_to_cuivre(_character())
+	character, rep = _lot(monkeypatch, {"item_id": "item:Epee_longue", "quantite": 2})
+	assert len(character["commandes"]) == 2
+	paye = sum(c["paye"] for c in character["commandes"])
+	assert paye > 0 and characters.money_to_cuivre(character) == avant - paye
+	assert len(rep["commandes"]) == 2
+
+
+def test_une_commande_groupee_sans_matieres_attend_piece_par_piece(atelier, monkeypatch):
+	LIEU["stock_vente"] = []
+	try:
+		character, _rep = _lot(monkeypatch, {"item_id": "item:Epee_longue", "quantite": 3})
+	finally:
+		LIEU["stock_vente"] = [{"item_id": "item:fer", "qty": 4}]
+	assert [c["statut"] for c in character["commandes"]] == [commande_util.ETAT_ATTENTE_MATERIAUX] * 3
+
+
+@pytest.mark.parametrize("quantite", [0, marche.LOT_ACHAT_MAX + 1, "beaucoup"])
+def test_une_quantite_hors_lot_est_refusee_avant_tout_ecrit(atelier, monkeypatch, quantite):
+	from fastapi import HTTPException
+	character = _character()
+	with pytest.raises(HTTPException) as e:
+		_passer(monkeypatch, character, {"item_id": "item:Epee_longue", "quantite": quantite})
+	assert e.value.status_code == 422 and character["commandes"] == []
+
+
+def test_une_commande_groupee_trop_chere_ne_passe_pas_du_tout(atelier, monkeypatch):
+	from fastapi import HTTPException
+	un = _lot(monkeypatch, {"item_id": "item:Epee_longue"})[0]["commandes"][0]["paye"]
+	character = dict(_character(), **characters.cuivre_to_purse(2 * un))
+	stock = [dict(e) for e in LIEU["stock_vente"]]
+	with pytest.raises(HTTPException) as e:
+		_passer(monkeypatch, character, {"item_id": "item:Epee_longue", "quantite": 3})
+	LIEU["stock_vente"] = stock
+	assert e.value.status_code == 422 and character["commandes"] == []

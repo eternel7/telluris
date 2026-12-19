@@ -104,6 +104,12 @@ def _consommer(lieu_doc: dict, resolu: dict) -> None:
 	marche.persister_flux(resolu["flux"], save_doc)
 
 
+def _prix_lot(prix: int) -> list:
+	"""Coûts cumulés d'une commande groupée de 1 à `LOT_ACHAT_MAX` pièces : chacune est une
+	commande à part, au prix du devis (le client n'en montre que ce que la bourse paie)."""
+	return [int(prix) * k for k in range(1, marche.LOT_ACHAT_MAX + 1)]
+
+
 def _garde_relation(character: dict, lieu_doc: dict) -> dict:
 	"""Même refus que les trois endpoints mutants du marché : un marchand banni ne traite pas."""
 	relation = get_relation(character, lieu_doc)
@@ -213,6 +219,7 @@ def _catalogue_vue(lieu_doc: dict, relation, voisins=None) -> list:
 			**commande_util.poids_catalogue(item),
 			"prix_cuivre": prix,
 			"prix": cuivre_to_purse(prix),
+			"prix_lot": _prix_lot(prix),   # ⋮ commande groupée
 			# ⚠️ Drapeau calculé ICI, jamais redérivé côté client (Convention §10) : une pièce
 			# remise au catalogue par le tag `commandable` reste une MATIÈRE, et ne doit pas
 			# afficher le bouton « ✨ Sur mesure ».
@@ -560,6 +567,8 @@ def devis_commande(
 		"achetees": source["achetees"],
 		"manquantes": source["manquantes"],
 		"base_apportee": bool(resolu.get("exemplaire")),
+		# ⋮ commande groupée : aucune quand la pièce est apportée (il n'y en a qu'une).
+		"prix_lot": [] if resolu.get("exemplaire") else _prix_lot(resolu["detail"]["total"]),
 		"apercu": apercu,
 		"purse": cuivre_to_purse(money_to_cuivre(character)),
 	}
@@ -583,11 +592,51 @@ async def passer_commande(
 	`en_attente_materiaux`, rien n'est prélevé et rien n'est débité."""
 	character, lieu_doc = _acces(current_user)
 	relation = _garde_relation(character, lieu_doc)
+	# Commande groupée (⋮ du bouton) : `quantite` pièces identiques, chacune sa commande.
+	n = marche.quantite_lot((body or {}).get("quantite"))
+	if n is None:
+		raise HTTPException(status_code=422,
+							detail="Pas plus de %d pièces d'un coup." % marche.LOT_ACHAT_MAX)
+	if n > 1 and (body or {}).get("base"):
+		raise HTTPException(status_code=422, detail="Vous n'apportez qu'une pièce à façonner.")
 	resolu = _resoudre(character, lieu_doc, relation, body)
-	source = resolu["source"]
 	now = commande_util.now_epoch()
 
 	commande_util.purger_commandes(character, now)
+
+	# Toutes payables d'avance, sinon rien (le prix d'une pièce suivante peut encore bouger
+	# d'un rien — matières achetées au rayon — : la boucle s'arrête alors à la dernière payée).
+	if n > 1 and not resolu["source"]["manquantes"] \
+			and resolu["detail"]["total"] * n > money_to_cuivre(character):
+		raise HTTPException(status_code=422, detail="Fonds insuffisants pour %d pièces." % n)
+
+	faites, attente, nom = 0, 0, resolu["base_doc"].get("nom") or resolu["item_id"]
+	for k in range(n):
+		try:
+			if k:
+				resolu = _resoudre(character, lieu_doc, relation, body)
+			nom, en_attente = _passer_une(character, lieu_doc, relation, resolu, now)
+		except HTTPException:
+			if not k:
+				raise
+			break   # une pièce suivante ne passe plus (fonds, matières) : les précédentes tiennent
+		faites += 1
+		attente += int(en_attente)
+	if attente == faites:
+		message = "Il manque de quoi la faire — l'artisan la garde en attente." if n == 1 else \
+			"Il manque de quoi les faire — l'artisan garde %d commande(s) en attente." % faites
+	elif n == 1:
+		message = "Commande passée : %s." % nom
+	else:
+		message = "%s%d commandes passées : %s%s." % (
+			"" if faites == n else "Seulement ", faites, nom,
+			" (%d en attente de matières)" % attente if attente else "")
+	return _payload_commande(character, lieu_doc, relation, now, message=message)
+
+
+def _passer_une(character: dict, lieu_doc: dict, relation, resolu: dict, now: int) -> tuple:
+	"""UNE pièce de `passer_commande`, personnage sauvé : `(nom de la pièce, en attente ?)`."""
+	source = resolu["source"]
 
 	# ⚠️ Pièce apportée : pas de mise en attente. L'intention devrait désigner UN exemplaire
 	# par sa position dans un sac, qui aura bougé à la relance ; on refuse donc tant que les
@@ -614,8 +663,7 @@ async def passer_commande(
 		character.setdefault("commandes", []).append(enr)
 		if save_doc(character) is None:
 			raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
-		return _payload_commande(character, lieu_doc, relation, now,
-								 message="Il manque de quoi la faire — l'artisan la garde en attente.")
+		return resolu["base_doc"].get("nom") or resolu["item_id"], True
 
 	# La variante n'est créée QU'ICI, au moment où le joueur engage son argent.
 	item_id, base_item = resolu["item_id"], ""
@@ -655,9 +703,7 @@ async def passer_commande(
 	mutes = {id(f["porteur"]): f["porteur"] for f in source["fournies"]}
 	_save_porteurs(character, list(mutes.values()))
 	_consommer(lieu_doc, resolu)
-
-	return _payload_commande(character, lieu_doc, relation, now, purse=purse,
-							 message="Commande passée : %s." % (item_doc.get("nom") or item_id))
+	return item_doc.get("nom") or item_id, False
 
 
 # ── POST : relancer une commande en attente de matériaux ────────────────────────
