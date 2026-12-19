@@ -990,7 +990,9 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	vue_nuit = None if vue_fete else horaires_util.vue_nuit(grid_doc, periode_ici, _image_servable)
 	doc_image = vue_fete or vue_nuit or grid_doc
 	change |= images_lieu_util.poser_image_tiree(character, doc_image, _image_servable, entree_lieu)
-	change |= fetes_util.poser_ambiance(character, grid_doc.get("_id"), events_lieu, entree_lieu)
+	# Ambiance et musique : les seuls `lieux` de l'événement ; l'annonce, toute la cité.
+	events_ses_lieux = fetes_util.dans_ses_lieux(events_lieu, grid_doc.get("_id"))
+	change |= fetes_util.poser_ambiance(character, grid_doc.get("_id"), events_ses_lieux, entree_lieu)
 	annonces_fete, _vus_change = fetes_util.annonces_a_montrer(character, events_lieu, now_fete, events_monde)
 	change |= _vus_change
 	# Informateur de taverne (🔎 renseignement) : même sémantique de tirage à l'entrée. Index
@@ -1377,7 +1379,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 		auberge_util.musique_taverne(grid_doc, lambda dossier: os.listdir(
 			os.path.join(SOUNDS_PATH, dossier)), region_taverne),
 		donjon_util.musique_du_donjon(grid_doc),
-		donjon_util.musique_du_donjon(fetes_util.musique(events_lieu)))
+		donjon_util.musique_du_donjon(fetes_util.musique(events_ses_lieux)))
 
 	return templates.TemplateResponse(
 		request=request,

@@ -52,7 +52,7 @@ Un document **générique** par événement : la périodicité n'est qu'un champ
 - **Lieux permanents** : un lieu qui existe toute l'année reste ouvert hors fête — le **Colisée** est accessible en tout temps (§ 6).
 - **Image propre à l'événement** : un même lieu peut changer d'image pendant un événement. Elle s'écrit sur le doc `event:*` (`images: {lieu_id: [fichiers]}`), jamais sur le lieu ; `images_lieu.poser_image_tiree` y tire à l'entrée quand l'événement est en cours (liste explicite, fichier absent écarté), sinon l'image ordinaire du lieu.
 - **Musique** : `musique.musique_de_page` prend `event.musique` avant la taverne et le lieu ; seule l'intro garde la priorité (décision du 17/12/2026 : trois fêtes ont lieu dans une auberge).
-- **Ambiance** : un texte de `event.ambiances` tiré à l'entrée, chacun autonome, écrit en montrant plutôt qu'en disant.
+- **Ambiance** : un texte de `event.ambiances` tiré à l'entrée **dans les seuls `lieux` de l'événement** (ni la cité, ni ses autres sous-lieux ; la musique de même — Auteur, 19/12/2026), chacun autonome, écrit en montrant plutôt qu'en disant. L'annonce, elle, vaut pour toute la cité.
 - **Marché de foire** : les foires ouvrent des **étals étrangers**, sous-lieux marchands ouverts par la fête, tenus par des PNJ d'autres régions ; leur catalogue se lit dans la portée de leur région d'origine (`marche.portees_lieu` sur un champ `portee_origine` de l'étal) au lieu de la portée locale. Prix et stock : règles ordinaires du marché ; le stock invendu repart avec l'étal.
 
 ## 4. La condition `event`
@@ -104,6 +104,7 @@ Nouvel opérateur de condition **`event`**, accepté **partout** — barrières 
 ## 9. Premier lot, outils, contenu et tests
 
 - **Premier lot : la France entière** — Lutècia (Fête du portail, Lendit, Curiosités des Arches), Auxerre (premier convoi, vendanges), Rhemi (fête de l'Ampoule), Chartres (moissons de la Beauce, Assemblée), Orléans (fête de Jeanne), toutes complètes : sous-lieux, étals, épreuves, PNJ qui en parlent, annonces. Ensuite, seuls les événements dont la cité existe au dump ; les autres attendent leur cité.
+- **Curiosités des Arches étoffées** (19/12/2026, `dev/gen_curiosites_des_arches.py`) : la salle des Curiosités ouverte pendant la fête, quatre PNJ — Athanasius Kircher, Ole Worm, Gabriel Naudé, la petite Bertille —, le jury qui tire une trouvaille parmi quatre et décerne le prix à la tête du Gévaudan, le rachat des Archives des Seuils, huit ambiances.
 - **Textes** (annonces, rumeurs, ambiances, carnet) : écrits par Claude Code selon les règles d'écriture, directement dans le lot, **sans relecture préalable**.
 - **Banc 🧪** : « forcer un événement en cours » pour le seul personnage de test (`banc_test.forcer_condition`, vocabulaire de `acces`), noté au carnet ; aucun effet sur les autres joueurs.
 - **Page `/admin/evenements`** : le calendrier de l'année, ce qui est en cours, ce qui vient avec son heure réelle, et les manques (cité, sous-lieu, PNJ, image, énigme absents du dump).

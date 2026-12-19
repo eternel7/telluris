@@ -170,8 +170,18 @@ Contenu : `dev/gen_events.py` → **un seul** `jsons/events_a_importer.json` (de
 - Service `evenements` (« Il se prépare quelque chose, en ville ? ») chez les cinq réceptionnistes de France, l'aubergiste du Coq de Lutèce et le négociant générique (toutes les cités).
 - Deux énigmes de la Fête du portail (`crans`, une par édition) ; neuf souvenirs `item:souvenir_*`.
 - Images d'événement (`event.images`) : aucune encore — la plaine et les étals empruntent des images existantes.
+- ⚠️ `gen_events.py` ne se rejoue plus pour l'import : il rebâtit les `event:*` sans leurs images ni les Curiosités étoffées.
 
 Verrouillé par `tests/test_gen_events.py`.
+
+### Curiosités des Arches étoffées (19/12/2026)
+Contenu : `dev/gen_curiosites_des_arches.py` → `jsons/curiosites_des_arches_a_importer.json` (delta seul) ; images : `dev/gen_images_curiosites.py` (lot Gemini).
+- `lieu:salle_des_curiosites`, sous-lieu de la Cour des Arches, fermée hors fête (barrière `event`), parmi les `lieux` de la fête.
+- PNJ de la salle, pendant la fête seulement : Athanasius Kircher (elfe, théories souvent fausses), Ole Worm (ogre, la « corne de licorne » est une dent), Gabriel Naudé (hobbit, service `rachat` des Archives des Seuils, 1,5 × le plus haut du marché et du jury), Bertille (enfant Félin).
+- Concours de Villard : `services.apport.offres` — gargouille (offre d'avant, en tête), Gévaudan (le PRIX, `item:souvenir_prix_des_curiosites`, unique), mimique, corne de licorne ; réplique d'ouverture par trouvaille (condition `offre`).
+- Choix du joueur : jury (XP, souvenir, prix) ou Archives (plus de cuivre, pièce jamais revue).
+
+Verrouillé par `tests/test_gen_curiosites_des_arches.py`.
 
 ### Escortes de progéniture
 - Contenu : `dev/retires/gen_escorte_marchands.py`, `dev/gen_progeniture.py`, `dev/retires/gen_escorte_guilde.py`, `jsons/escorte_aline_varnepierre_a_importer.json`. ⚠️ Aline Varnepierre est dans les DEUX canaux et partage le même id — renommer le lieu ou corriger son prénom ferait diverger les ids **en silence** : `gen_progeniture.py` et cet import se retouchent ensemble.
@@ -181,6 +191,7 @@ Un générateur par entrée (non exhaustif — `ls dev/gen_*.py`) ; règles d'é
 
 - `gen_marchands.py` — tenanciers génériques `pnj:marchand_*` (une catégorie à recettes = un tenancier).
 - `gen_events.py` — fêtes des cités, premier lot (France) : événements, plaine du Lendit et étals, PNJ de fête, service `evenements`, énigmes, souvenirs.
+- `gen_curiosites_des_arches.py` — Curiosités des Arches étoffées : salle, quatre PNJ, concours du jury, rachat des Archives, ambiances.
 - `gen_magasins_auxerre.py` — boutiques d'Auxerre (même forme que le lot de lieux de l'éditeur).
 - `gen_magasins.py --dump --spec` — la version GÉNÉRIQUE : ville, métiers, enseignes et cases dans une spec JSON ; refuse TOUT le lot sur un `_id` pris ou une case ≠ 1 (`tests/test_gen_magasins.py`).
 - `gen_spec_caves_negoces.py` — AJOUT à des cités peuplées (`LOT` : caves ×4 cités, négoces à Lutecia) : specs `jsons/specs/<cité>_caves_negoces_spec.json` validées par `gen_magasins.construire`, un seul import ; cases hors seuils et loin d'eux (`etaler(..., deja)`), Auxerre sur des seuils de boutiques ; lignée à chances égales ; images ensuite par `gen_images_magasins.py preparer --lot` (`tests/test_gen_spec_caves_negoces.py`).

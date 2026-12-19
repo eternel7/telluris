@@ -36,6 +36,22 @@ def test_events_ici_couvre_la_cite_ses_sous_lieux_et_le_forcage():
 	assert fetes.events_ici([PORTAIL], t, "lieu:lutecia", [], {PORTAIL["_id"]}) == [PORTAIL]
 
 
+def test_ambiance_et_musique_dans_les_seuls_lieux_de_l_evenement():
+	# L'annonce vaut pour la cité (`events_ici`) ; ambiance et musique pour les `lieux` écrits
+	# seulement : ni la cité, ni ses autres sous-lieux (le Seuil de la boîte, une boutique).
+	t = instant(6, 12)
+	for ailleurs, ancetres in (("lieu:boutique", ["lieu:lutecia"]), ("lieu:lutecia", [])):
+		ici = fetes.events_ici([LENDIT, PORTAIL], t, ailleurs, ancetres)
+		assert ici and fetes.dans_ses_lieux(ici, ailleurs) == []
+		perso = {}
+		assert not fetes.poser_ambiance(perso, ailleurs, fetes.dans_ses_lieux(ici, ailleurs), True)
+		assert fetes.musique(fetes.dans_ses_lieux(ici, ailleurs)) is None
+		assert fetes.annonces_a_montrer({}, ici, t)[0]
+	plaine = fetes.events_ici([LENDIT, PORTAIL], t, "lieu:lendit_plaine", ["lieu:lutecia"])
+	assert fetes.dans_ses_lieux(plaine, "lieu:lendit_plaine") == [LENDIT]
+	assert fetes.musique(fetes.dans_ses_lieux(plaine, "lieu:lendit_plaine")) == {"musique": "foire.mp3"}
+
+
 def test_image_propre_a_l_evenement_sur_une_vue_du_lieu():
 	lieu = {"_id": "lieu:lutecia", "image": "lutecia.png"}
 	vue = fetes.vue_image(lieu, [LENDIT], EXISTE)

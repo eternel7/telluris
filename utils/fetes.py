@@ -13,6 +13,9 @@
 #     éditions finies à la lecture).
 # Un lieu est « en fête » s'il est un des `lieux` de l'événement ou si sa cité l'est
 # (`calendrier.concerne`, ancêtres par `lieu_parent`).
+# ⚠️ Deux portées (Auteur, 19/12/2026) : l'ANNONCE (et la date, `fetes_ici`) vaut pour toute la
+# cité ; l'AMBIANCE et la MUSIQUE ne valent que dans les `lieux` de l'événement (`dans_ses_lieux`)
+# — sinon le Seuil de la boîte ou une boutique de Lutècia tiraient les ambiances des Curiosités.
 
 import random
 
@@ -30,6 +33,12 @@ def events_ici(events: list, now: float, lieu_id: str | None, ancetres: list | t
 		   and calendrier.concerne(e, lieu_id, ancetres)]
 	out.sort(key=lambda e: e.get("_id") or "")
 	return out
+
+
+def dans_ses_lieux(events: list, lieu_id: str | None) -> list:
+	"""Les événements dont ce lieu est un des `lieux` écrits (ni la cité, ni ses autres sous-lieux) :
+	portée de l'ambiance et de la musique."""
+	return [e for e in events or [] if lieu_id and lieu_id in ((e or {}).get("lieux") or [])]
 
 
 def vue_image(lieu_doc: dict, events: list, existe_fn) -> dict | None:

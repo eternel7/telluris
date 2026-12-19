@@ -94,8 +94,12 @@ def test_libelles_des_liens_a_l_endroit():
 
 
 def test_chaque_epreuve_est_l_offre_d_un_pnj_et_chaque_objet_existe():
-	offertes = {((d.get("services") or {}).get("apport") or {}).get("offre", {}).get("id")
-				for d in MONDE.values() if d.get("type") == "pnj"}
+	offertes = set()
+	for d in MONDE.values():
+		if d.get("type") == "pnj":
+			ap = (d.get("services") or {}).get("apport") or {}
+			# Forme seule ou liste `offres` (le concours des Curiosités, dev/gen_curiosites_des_arches.py).
+			offertes |= {(o.get("offre") or {}).get("id") for o in (ap.get("offres") or [ap])}
 	for e in G.EVENTS:
 		assert set(e["quetes"]) <= offertes, e["_id"]
 		assert e["souvenir"] in MONDE

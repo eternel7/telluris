@@ -25,6 +25,10 @@
 # chose, PNJ ou lieu cité absent du dump, quête d'épreuve que personne ne propose).
 #
 #   python dev/gen_events.py [dump.json]   → jsons/events_a_importer.json
+#
+# ⚠️ Ne plus rejouer pour l'import (19/12/2026) : les `event:*` sont bâtis de zéro, sans leurs `images`
+# (dev/gen_images_nuit_fetes.py) ni ce qu'ajoute dev/gen_curiosites_des_arches.py (salle, trouvailles,
+# ambiances) — l'importer les effacerait. Le test du lot (tests/test_gen_events.py) reste valable.
 
 import copy
 import glob
@@ -717,13 +721,17 @@ def avec_service_evenements(doc: dict, texte: str) -> dict:
 def avec_jury(doc: dict) -> dict:
 	doc = sans_rev(doc)
 	services = doc.setdefault("services", {})
-	if "apport" in services and (services["apport"].get("offre") or {}).get("id") != Q_CURIOSITES:
+	apport = services.get("apport") or {}
+	premiere = (apport.get("offres") or [apport])[0] if apport else {}
+	if apport and (premiere.get("offre") or {}).get("id") != Q_CURIOSITES:
 		sys.exit(f"ERREUR : {VILLARD} porte déjà une autre offre d'apport")
-	services["apport"] = {"offre": copy.deepcopy(OFFRE_CURIOSITES),
-						  "noeuds": {"accepte": "curiosites_accepte", "partiel": "curiosites_partiel",
-									 "remis": "curiosites_remis"}}
+	if not apport.get("offres"):  # le concours (dev/gen_curiosites_des_arches.py) garde sa liste
+		services["apport"] = {"offre": copy.deepcopy(OFFRE_CURIOSITES),
+							  "noeuds": {"accepte": "curiosites_accepte", "partiel": "curiosites_partiel",
+										 "remis": "curiosites_remis"}}
 	dl = doc["dialogue"]
-	dl["noeuds"].update(copy.deepcopy(NOEUDS_VILLARD))
+	for nid, noeud in NOEUDS_VILLARD.items():  # nœuds relus gardés (le concours retouche `curiosites`)
+		dl["noeuds"].setdefault(nid, copy.deepcopy(noeud))
 	depart = dl["noeuds"][dl["noeud_depart"]]
 	for c in CHOIX_VILLARD:
 		_inserer_choix(depart, copy.deepcopy(c))
@@ -776,7 +784,10 @@ def generer(par_id: dict) -> list:
 		if ancien and ancien.get("type") not in (None, next(d for d in docs if d["_id"] == did).get("type")):
 			sys.exit(f"ERREUR : collision d'_id : {did}")
 	# Chaque épreuve de fête est proposée par quelqu'un (sinon le souvenir ne viendrait jamais).
-	offertes = {((d.get("services") or {}).get("apport") or {}).get("offre", {}).get("id") for d in docs}
+	offertes = set()
+	for d in docs:
+		ap = (d.get("services") or {}).get("apport") or {}
+		offertes |= {(o.get("offre") or {}).get("id") for o in (ap.get("offres") or [ap])}
 	for e in EVENTS:
 		for q in e["quetes"]:
 			if q not in offertes:

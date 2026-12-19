@@ -2,7 +2,7 @@
 
 Une ligne = un constat vérifiable ; la RETIRER quand le dump ou le code le dément (rien de fait ne reste ici).
 
-- **Dernier relevé :** 18/12/2026 (temps : critique du système, `docs/temps_reponse_critique.md`), 17/12/2026 (jour / nuit), 16/12/2026, dump `telluris-dump-20261216-205828.json`.
+- **Dernier relevé :** 19/12/2026 (images de nuit et de fête, modèles de colonie, icônes des cités, JPG → WebP), dump `telluris-dump-20261219-134050.json` ; 18/12/2026 (temps : critique du système, `docs/temps_reponse_critique.md`), 17/12/2026 (jour / nuit).
 - **Méthode :** lieux, PNJ, espèces et `event:*` du dump, fichiers de `templates/resources/`, `jsons/`,
   récits de `docs/lore/`, documents de conception et de plan (`docs/*.md`), limites notées dans les
   compétences `.claude/skills/`.
@@ -71,9 +71,6 @@ Moteur et premier lot (France, 9 fêtes) en jeu depuis le 15/12 — `docs/lore/s
 
 ### Images et musique
 
-- [ ] **Images d'événement — reste l'import** (produites le 19/12, `dev/gen_images_nuit_fetes.py`) : une image par lieu des 9 `event:*`
-  (11 images), scène écrite d'après leurs `ambiances`, à importer avec les nuits (§ 10 bis).
-- [ ] **Aucune musique d'événement** : 0 des 9 ne porte `musique`.
 - [ ] `/admin/evenements` ne signale pas une image ABSENTE du doc, seulement un fichier introuvable
   (`evenements_admin.manques`) : ses « 0 manque » ne disent rien des images.
 - [ ] Porte de la plaine du Lendit (Lutècia, case (52, 4)) **provisoire**, à recaler dans l'éditeur.
@@ -131,7 +128,7 @@ ont presque pas :
 
 ## 5. Fichiers à importer en attente (`jsons/` comparé au dump)
 
-- Aucun au dump `20261216-205828`.
+- Aucun au dump `20261219-134050` (images de nuit et de fête, modèles de colonie et noms WebP importés le 19/12).
 
 # B. Fait, mais pas fini ou pas appliqué partout
 
@@ -154,12 +151,10 @@ Personnalités : Reykjavik 10, Mu 8, Lutècia 7, Auxerre 7.
 
 Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
 
-- [ ] **Modèles de milieu — reste l'import et les grilles** (images du 19/12, `dev/gen_images_colonies.py`) :
-  campement, hameau, bourgade × forêt, montagne, désert, côte, neige (`lieu:modele_colonie_<palier>_<milieu>`,
-  `jsons/modeles_colonie_milieux_a_importer.json`). Hameau et bourgade reprennent la grille du générique, le
-  campement une grille ouverte : toutes à refaire dans `/admin/lieux` (mer, oasis, rochers). Village → ville :
-  génériques seuls ; aucun modèle propre à un pays.
-- [x] Icônes de carte de tous les paliers (`<palier>_icon_generique.webp`, bourgade → ville le 19/12).
+- [ ] **Grilles des 15 modèles de milieu** (en jeu le 19/12, `lieu:modele_colonie_<palier>_<milieu>` : campement,
+  hameau, bourgade × forêt, montagne, désert, côte, neige) : hameau et bourgade reprennent la grille du générique,
+  le campement une grille ouverte sans mur — toutes à refaire dans `/admin/lieux` (mer, oasis, rochers).
+- [ ] Village → ville : modèles génériques seuls ; aucun modèle propre à un pays.
 - [ ] Valeurs de départ de `rules:colonisation` (prix, production, consommation, barèmes, menace) jamais
   réglées sur des parties réelles.
 
@@ -182,11 +177,18 @@ Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
 
 ## 10. Images et grilles provisoires
 
-Relevé du 16/12 (dump `20261216-205828`) : aucun lieu sans image, aucun fichier introuvable.
+Relevé du 19/12 (dump `20261219-134050`) : aucun lieu sans image, aucune image de nuit ni de fête introuvable.
 
 - [ ] **Emprunts d'un autre lieu** : `la_penne_du_parvis` (empenneur) et `le_cierge_du_parvis` (cirier) ←
   `atelier_d_artisan_europe_lutecia04/02` ; `temple_portail_de_saint_austrelin` ← `temple_europe01`.
 - [ ] **Quais de Calais et de Douvres** : une image pour trois quais par port.
+- [ ] **Quatre paires JPG / WebP de même nom mais d'images différentes** (conversion du 19/12,
+  `dev/convertir_jpg_webp.py`) : `towns/armurerie_europe02`, `towns/armurerie_europe03`,
+  `pnj/diseur_de_loi_hobbit_m_reykjavik01`, `pnj/gouverneur_nain_m_reykjavik01`. La base cite le WebP ; le JPG
+  est à supprimer ou à renommer s'il doit servir.
+- [ ] **Treize portraits en double** dans les tirages (recrues, guides) : leur JPG, restauré parce qu'un doc
+  d'état le cite, coexiste avec son WebP. Les quelque 290 JPG gardés pour les docs d'état ne passeront en WebP
+  qu'avec une réécriture de ces docs.
 - Voulu, à laisser : salles de combat de l'Enfer sur l'image de leur lieu (modèle `lieu → lieu`) ; cartes de combat
   génériques des rencontres (`map00NN`, `catacombes000N`) ; portraits d'un même PNJ dans plusieurs lieux (Aélis,
   le prêtre de Malakor qui se déplace…) ; images génériques des portes de rempart de France.
@@ -204,11 +206,6 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
   finir avant la nuit, attendre l'aube).
 - [ ] **Aucun effet de jeu** de la nuit : rencontres, routes, donjons inchangés (spec § 6.4, § 6.5).
 - [ ] Aube et crépuscule absents de **/combat** (voile tout-ou-rien) ; aucun voile sur un lieu sans grille.
-- [ ] **Images de nuit des lieux — reste l'import** (produites le 19/12, `dev/gen_images_nuit_fetes.py`, ≈ 7 € en lot) : 327 images pour
-  332 lieux — 242 boutiques closes (volets clos) et 90 lieux ouverts la nuit (auberges, étables, temples,
-  négociants, quais…) ; image du jour jointe, même cadrage ; scènes, ciels et Lignées tirés par image (Félins et
-  Oni en minorité). À importer : `jsons/images_nuit_fetes_a_importer.json` (avec les images des fêtes, § 1).
-  Plumasserie de Reims n° 2 : angle différent après trois essais, gardée. Ligne à retirer au dump suivant.
 - [ ] **Boutiques la nuit** (comptoir clos, en jeu ; négociants ouverts et services PNJ `vente` / `rachat` clos depuis le 18/12) : l'annonce d'une boutique proche ne dit pas qu'elle est fermée ; l'écriture au scriptorium reste ouverte la nuit (voulu : écrire n'est pas commercer) ;
   le bouton 🏷️ « volets clos » ne change qu'au rechargement (le serveur tranche).
 - [ ] **Guichet de nuit** (18/12, « Vos commandes » seule, « Retirer » seul) : rendu jamais vu dans un
