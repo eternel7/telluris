@@ -312,6 +312,9 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 8. Jour / nuit : contenu `periode` (PNJ, barrières, répliques), puis les effets arbitrés (§ 10 bis).
 9. Monde vivant (plan initial 5.1, 5.2) : événements de crise (invasion, épidémie) sur le modèle paresseux des
    fêtes, avec quêtes en réponse ; routes marchandes entre cités, une fois les mers ouvertes (§ 13).
+10. *Potentiel, non décidé* — musique sans coupure : page cadre `/jeu` (iframe) qui garde la musique
+    pendant les rechargements de `/play` et `/combat` ; plan `docs/plan_cadre_musique.md`. Au-delà : zéro
+    rechargement (changement de lieu reconstruit par requêtes), bien plus lourd.
 
 ## 15. Ordre proposé (à arbitrer par l'Auteur)
 
