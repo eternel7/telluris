@@ -1,0 +1,15 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/cvzj1s338rdfldeqo50jbvqi5ojsb6q7dv7b"
+	],
+	"images": {
+		"salle_des_curiosites_lutecia01.webp": "salle_des_curiosites_lutecia01.webp",
+		"architecte_elfe_m_curiosites01.webp": "architecte_elfe_m_curiosites01.webp",
+		"savant_ogre_m_curiosites01.webp": "savant_ogre_m_curiosites01.webp",
+		"archiviste_hobbit_m_curiosites01.webp": "archiviste_hobbit_m_curiosites01.webp",
+		"enfant_felin_f_curiosites01.webp": "enfant_felin_f_curiosites01.webp"
+	},
+	"echecs": []
+}

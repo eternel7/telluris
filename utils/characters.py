@@ -154,6 +154,30 @@ def renommer_ref(ref, nom: str, poids=None) -> dict:
 	return ref
 
 
+# ── Objet GARDÉ (🔒, « ne pas vendre ») ──────────────────────────────────────────
+# Choix du joueur sur UN exemplaire, porté par la RÉFÉRENCE comme `nom_perso` : il suit l'objet
+# partout (sac, compagnon, contenant). Effet : le marchand ne le voit plus comme vendable — ni
+# « Vendre » ni « Marchander » au panneau, refus serveur (`/sell_item`, `/marchander`). Rien
+# d'autre ne le lit : un objet gardé s'équipe, se pose, se transmet comme avant.
+CLE_GARDE = "garde"
+
+
+def ref_gardee(ref) -> bool:
+	return isinstance(ref, dict) and ref.get(CLE_GARDE) is True
+
+
+def garder_ref(ref, garde: bool, poids=None) -> dict:
+	"""La référence gardée ou rendue vendable (mutée si dict, convertie si chaîne legacy ; `poids`
+	fige le poids effectif à la conversion, comme `renommer_ref`). Pur, sans DB."""
+	if not isinstance(ref, dict):
+		ref = {"item": ref} if poids is None else {"item": ref, "poids": poids}
+	if garde:
+		ref[CLE_GARDE] = True
+	else:
+		ref.pop(CLE_GARDE, None)
+	return ref
+
+
 def item_label(nom: str, lieu_doc: dict | None) -> str:
 	"""« Carte d'aventurier (Auxerre) » — le nom du doc, suffixé du lieu de l'instance."""
 	label = (lieu_doc or {}).get("label") or (lieu_doc or {}).get("nom")

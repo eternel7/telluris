@@ -21,6 +21,7 @@ from utils.characters import (
 	restriction_satisfaite,
 	main_occupee_par_deux_mains, liberer_pour_deux_mains, equiper_au_depart,
 	item_ref_id, item_ref_weight, resolve_item_ref, poids_bounds, tirer_poids, lieu_label,
+	ref_gardee, garder_ref,
 	money_to_cuivre, cuivre_to_purse, credit_character,
 	nettoyer_nom_objet, renommer_ref, marquer_joue,
 )
@@ -2465,6 +2466,7 @@ def _marchand_vendables(character: dict, lieu_doc: dict, relation: dict | None =
 				"prix_min_purse": cuivre_to_purse(pmin),
 				"prix_max_purse": cuivre_to_purse(pmax),
 				"negocie": negocie,
+				"garde": ref_gardee(ref),
 				**fiche_item_fields(item),
 			})
 			if ingredients is None:
@@ -2551,6 +2553,40 @@ def _appliquer_fidelite(character: dict, relation: dict, payload: dict) -> None:
 		payload["relations_lieux"] = relations_lieux_payload(character)
 
 
+REFUS_GARDE = "Objet gardé 🔒 : rendez-le vendable (⋮) pour le céder."
+
+
+@user_router.post("/garder_objet")
+def garder_objet(
+	current_user: Annotated[User, Depends(get_current_user)],
+	body: dict = Body(...),
+):
+	"""Garde 🔒 (ou rend vendable) UN exemplaire du panneau de vente : `garde` vit sur la
+	référence (`characters.garder_ref`). Adressage de `/sell_item` : `index` + `item_id`, porteur
+	par `_acteur` (`compagnon_id`), contenant par `index_contenant` / `item_id_contenant`.
+	Seul le PORTEUR change (le contenant est dans son sac) ; renvoie `vendables` recalculé."""
+	porteur, principal = _acteur(current_user, body)
+	refs, _ref_c, refus = contenants.sac_vise(porteur, body.get("index_contenant"),
+											  body.get("item_id_contenant"), get_doc, now_epoch())
+	if refus:
+		raise HTTPException(status_code=refus[0], detail=refus[1])
+	ref = _find_ref(refs, body.get("index"), body.get("item_id"))
+	if ref is None:
+		raise HTTPException(status_code=422, detail="Objet absent de l'inventaire")
+	pos = next(i for i, r in enumerate(refs) if r is ref)
+	refs[pos] = garder_ref(ref, bool(body.get("garde")), item_ref_weight(ref))
+	if save_doc(porteur) is None:
+		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+	lieu_doc = _current_lieu_doc(principal)
+	relation = get_relation(principal, lieu_doc)
+	payload = _inventory_payload(principal)
+	payload["vendables"] = ([] if proprietes.vend_au_proprietaire(principal, lieu_doc, get_doc)
+							else _marchand_vendables(principal, lieu_doc, relation,
+													 recrutement.porteurs_effectifs(principal, get_doc)))
+	payload["achetables"] = resolve_stock_vente(lieu_doc, relation)   # le panneau redessine les deux listes
+	return payload
+
+
 @user_router.post("/sell_item")
 async def sell_item(
 	current_user: Annotated[User, Depends(get_current_user)],
@@ -2588,6 +2624,8 @@ async def sell_item(
 	# voir (Auteur, 02/11). Même remarque : `pop` sans save, sans effet sur le doc.
 	if not contenants.est_vide(ref):
 		raise HTTPException(status_code=409, detail=contenants.REFUS_PLEIN)
+	if ref_gardee(ref):
+		raise HTTPException(status_code=409, detail=REFUS_GARDE)
 	item = resolve_item_ref(ref)
 	if not item or not lieu_buys(lieu_doc, item):
 		# On a `pop` la ref mais on raise avant tout save_doc : sans effet sur le doc.
@@ -2777,6 +2815,8 @@ async def marchander_item(
 		ref = _find_ref(refs, body.get("index"), item_id)
 		if ref is None:
 			raise HTTPException(status_code=422, detail="Objet absent de l'inventaire")
+		if ref_gardee(ref):
+			raise HTTPException(status_code=409, detail=REFUS_GARDE)
 		item = resolve_item_ref(ref)
 		if not item or not lieu_buys(lieu_doc, item):
 			raise HTTPException(status_code=422, detail="Le marchand n'achète pas cet objet")

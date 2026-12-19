@@ -666,6 +666,17 @@
 		#groupe-panel .sh-inv-box { max-height: none; flex: 1 1 auto; min-height: 0; }
 		@media (max-width: 720px) { #groupe-panel .grp-inv-wrap { grid-template-rows: repeat(2, minmax(0, 1fr)); } }
 		.sell-prix { font-weight: bold; color: var(--accent-color); white-space: nowrap; }
+		/* Objet GARDÉ 🔒 (⋮ de la ligne de vente) : ni Vendre ni Marchander. */
+		.sell-menu-btn { background: none; border: none; color: var(--muted, #aaa); cursor: pointer;
+			font-size: 1.1em; line-height: 1; padding: 2px 4px; border-radius: 4px; }
+		.sell-menu-btn:hover, .sell-menu-btn[aria-expanded="true"] { color: var(--text-color, #eee); background: rgba(255,255,255,0.08); }
+		.sell-garde { font-size: 0.95em; opacity: 0.85; }
+		#sell-menu { position: fixed; z-index: 4000; background: var(--panel-bg, #2a2420);
+			border: 1px solid var(--border-color, #5a4a3a); border-radius: 6px; padding: 4px;
+			box-shadow: 0 4px 14px rgba(0,0,0,0.45); }
+		#sell-menu button { display: block; width: 100%; text-align: left; background: none; border: none;
+			color: inherit; padding: 6px 10px; cursor: pointer; border-radius: 4px; white-space: nowrap; }
+		#sell-menu button:hover { background: rgba(255,255,255,0.08); }
 		/* ── Retour d'une transaction (sellItem / buyItem) ── */
 		#sell-panel .sh-inv-item { position: relative; }
 		.sh-inv-item.tx-encours { background: rgba(255,255,255,0.06); }
@@ -8399,11 +8410,12 @@ function _renderMarchandDetail(st) {
 		html += `<div class="item-detail-actions">${acts.join('')}</div>`;
 		return html;
 	}
-	if (st.sens === 'vente') acts.push(`<button class="sh-drop-btn" onclick="_cardSell(${it.index},'${it.item_id}',${_cgArg(it.compagnon_id)},${_ctnArg(it.contenant)})">Vendre</button>`);
+	if (st.sens === 'vente' && it.garde) acts.push(`<span class="sell-garde" title="Objet gardé : rendez-le vendable (⋮) dans la liste">🔒 Gardé</span>`);
+	else if (st.sens === 'vente') acts.push(`<button class="sh-drop-btn" onclick="_cardSell(${it.index},'${it.item_id}',${_cgArg(it.compagnon_id)},${_ctnArg(it.contenant)})">Vendre</button>`);
 	else                     acts.push(`<button class="sh-equip-btn" onclick="_cardBuy('${it.item_id}')">Acheter</button>`);
 	const mIdx = st.sens === 'vente' ? it.index : 'null';
 	// Négociant : sa commission suit la relation, il ne marchande pas ce qu'il rachète.
-	if (!(st.sens === 'vente' && MARCHAND.negociant)) acts.push(`<button class="sh-marchander-btn" ${isMarchBlocked() ? 'disabled' : ''} onclick="_cardMarch(${mIdx},'${it.item_id}','${st.sens}',${_cgArg(it.compagnon_id)},${_ctnArg(st.sens === 'vente' ? it.contenant : null)})" title="Marchander">🤝 Marchander</button>`);
+	if (!(st.sens === 'vente' && (MARCHAND.negociant || it.garde))) acts.push(`<button class="sh-marchander-btn" ${isMarchBlocked() ? 'disabled' : ''} onclick="_cardMarch(${mIdx},'${it.item_id}','${st.sens}',${_cgArg(it.compagnon_id)},${_ctnArg(st.sens === 'vente' ? it.contenant : null)})" title="Marchander">🤝 Marchander</button>`);
 	html += `<div class="item-detail-actions">${acts.join('')}</div>`;
 	return html;
 }
@@ -10514,8 +10526,10 @@ function renderSellList(data) {
 		<span class="sh-inv-poids">${(+v.poids).toFixed(1)} kg</span>
 		<span class="sell-prix">${v.negocie ? '🤝 ' : ''}${formatPrix(v.prix)}</span>
 		<span class="sh-inv-actions">
-			<button class="sh-drop-btn" onclick="sellItem(${v.index},'${v.item_id}',${_cgArg(v.compagnon_id)},this,${_ctnArg(v.contenant)})" title="Vendre">Vendre</button>
-			${MARCHAND.negociant ? '' : marchBtn(v.index, v.item_id, 'vente', v.compagnon_id, v.contenant)}
+			${v.garde ? '<span class="sell-garde" title="Objet gardé : il ne se vend pas">🔒</span>'
+				: `<button class="sh-drop-btn" onclick="sellItem(${v.index},'${v.item_id}',${_cgArg(v.compagnon_id)},this,${_ctnArg(v.contenant)})" title="Vendre">Vendre</button>
+			${MARCHAND.negociant ? '' : marchBtn(v.index, v.item_id, 'vente', v.compagnon_id, v.contenant)}`}
+			<button class="sell-menu-btn" aria-haspopup="true" aria-expanded="false" onclick="_sellMenuOuvrir(this,${idx})" title="Plus d'options">⋮</button>
 		</span>
 	</li>`;
 	}).join('');
@@ -10846,6 +10860,61 @@ function _txTampon(listId, ancienLi, pos, attr, cle, texte) {
 		fantome.classList.add('tx-replie');
 		setTimeout(() => fantome.remove(), 400);
 	}, 900);
+}
+
+// ⋮ d'une ligne de vente : garder 🔒 l'objet (plus de Vendre ni de Marchander) ou le rendre
+// vendable. Menu en `position: fixed` sur <body> (la liste défile et rognerait un menu inclus) ;
+// ✕ / Échap / clic ailleurs = fermer sans rien changer. Le serveur pose `garde` sur la
+// référence (`/api/garder_objet`) et renvoie `vendables` recalculé.
+function _sellMenuFermer() {
+	const m = document.getElementById('sell-menu');
+	if (m) m.remove();
+	document.querySelectorAll('#sell-list .sell-menu-btn[aria-expanded="true"]')
+		.forEach(b => b.setAttribute('aria-expanded', 'false'));
+	document.removeEventListener('pointerdown', _sellMenuDehors, true);
+	document.removeEventListener('keydown', _sellMenuEchap, true);
+}
+function _sellMenuDehors(e) { const m = document.getElementById('sell-menu'); if (m && !m.contains(e.target)) _sellMenuFermer(); }
+function _sellMenuEchap(e) { if (e.key === 'Escape') { e.stopPropagation(); _sellMenuFermer(); } }
+function _sellMenuOuvrir(btn, idx) {
+	const dejaOuvert = btn.getAttribute('aria-expanded') === 'true';
+	_sellMenuFermer();
+	const v = (MARCHAND.vendables || [])[idx];
+	if (dejaOuvert || !v) return;
+	const m = document.createElement('div');
+	m.id = 'sell-menu';
+	m.setAttribute('role', 'menu');
+	const choix = document.createElement('button');
+	choix.setAttribute('role', 'menuitem');
+	choix.textContent = v.garde ? '🔓 Rendre vendable' : '🔒 Garder (ne pas vendre)';
+	choix.onclick = () => { _sellMenuFermer(); garderObjet(v, !v.garde); };
+	m.appendChild(choix);
+	document.body.appendChild(m);
+	const r = btn.getBoundingClientRect();
+	const w = m.offsetWidth, h = m.offsetHeight;
+	m.style.left = Math.max(4, Math.min(r.right - w, window.innerWidth - w - 4)) + 'px';
+	m.style.top = (r.bottom + h + 4 <= window.innerHeight ? r.bottom + 2 : Math.max(4, r.top - h - 2)) + 'px';
+	btn.setAttribute('aria-expanded', 'true');
+	document.addEventListener('pointerdown', _sellMenuDehors, true);
+	document.addEventListener('keydown', _sellMenuEchap, true);
+}
+async function garderObjet(v, garde) {
+	const ctn = v.contenant ? {index_contenant: v.contenant.index, item_id_contenant: v.contenant.item_id} : null;
+	const body = _ctnBody({index: v.index, item_id: v.item_id, garde}, ctn);
+	if (v.compagnon_id) body.compagnon_id = v.compagnon_id;
+	try {
+		const res = await fetch('api/garder_objet', {
+			method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+		});
+		const data = await res.json();
+		if (!res.ok) { showToast(typeof data.detail === 'string' ? data.detail : 'Impossible pour le moment.'); return; }
+		_applyInventoryPayload(data);
+		_txRedessiner(data);
+		showToast(garde ? `🔒 ${v.nom || 'Objet'} : gardé, il ne se vendra pas.` : `🔓 ${v.nom || 'Objet'} : de nouveau vendable.`);
+	} catch (err) {
+		console.error('Erreur garde', err);
+		showToast('Le marchand ne répond pas.');
+	}
 }
 
 async function sellItem(index, itemId, compagnonId, btn, ctn) {
