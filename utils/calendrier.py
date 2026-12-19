@@ -110,9 +110,10 @@ CHAMP_PERIODE_FORCEE = "periode_forcee"
 MOMENTS = {"jour": ("au petit matin", "dans la matinée", "dans l'après-midi", "en fin de journée"),
 		   "nuit": ("à la nuit tombée", "au cœur de la nuit", "avant l'aube")}
 # Lieux à ciel ouvert, voilés de bleu la nuit (/play et /combat) ; tag `exterieur` pour en
-# ajouter un, `interieur` pour en retirer un. Boutiques, donjons, grottes : jamais.
+# ajouter un, `interieur` pour en retirer un. Boutiques, donjons, grottes : jamais. Implantation
+# (`colonisation.CATEGORIE`) : la colonie elle-même, ses bâtiments gardant leur catégorie propre.
 CATEGORIES_EXTERIEUR = frozenset({"ville", "pays", "chemin", "Porte de rempart", "quai",
-								  "guilde_aventurier_exterieur"})
+								  "guilde_aventurier_exterieur", "implantation"})
 # Aube et crépuscule : PUREMENT VISUELS (/play, `scripts/cycle.js`), de part et d'autre de chaque
 # transition, en heures de Telluris (1 ⇒ crépuscule 19:00 → 21:00, aube 03:00 → 05:00). La période
 # des conditions reste binaire.
