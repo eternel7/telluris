@@ -1,0 +1,283 @@
+[
+  {
+    "_id": "item:Miao_dao",
+    "type": "item",
+    "nom": "Miao dao",
+    "icon": "🗡️",
+    "rarete": "peu_commun",
+    "categorie": "arme",
+    "sous_categorie": "",
+    "slots": [
+      "main_droite",
+      "main_gauche"
+    ],
+    "poids": 1.4,
+    "tags": [
+      "cac",
+      "tranchant",
+      "legere"
+    ],
+    "portee": 1,
+    "restriction": {
+      "Ag": 18,
+      "F": 12
+    },
+    "bonus_degats": 2,
+    "bonus_degats_dice": 8,
+    "bonus_cc": 3,
+    "deux_mains": true,
+    "description": "Long sabre à la lame fine et légèrement courbe, dont la poignée prend les deux mains. Son nom dit « jeune pousse » : on le manie comme une lance courte, en reculant d'un pas à chaque coup."
+  },
+  {
+    "_id": "item:Jo",
+    "type": "item",
+    "nom": "Jō",
+    "icon": "🥢",
+    "rarete": "commun",
+    "categorie": "arme",
+    "sous_categorie": "",
+    "slots": [
+      "main_droite",
+      "main_gauche"
+    ],
+    "poids": 0.6,
+    "tags": [
+      "cac",
+      "legere"
+    ],
+    "portee": 1,
+    "restriction": {
+      "Ag": 16
+    },
+    "bonus_degats": 1,
+    "bonus_degats_dice": 4,
+    "bonus_cc": 4,
+    "deux_mains": true,
+    "description": "Bâton de chêne blanc, à peine plus haut qu'une épaule, qu'on fait glisser entre les mains. On raconte que Musō Gonnosuke, battu au sabre par Musashi, le tailla pour lui rendre sa défaite ; ceux qui le racontent ne s'accordent pas sur l'issue.",
+    "bonus_initiative": 2
+  },
+  {
+    "_id": "item:Sanjiegun",
+    "type": "item",
+    "nom": "Sanjiegun",
+    "icon": "🥋",
+    "rarete": "peu_commun",
+    "categorie": "arme",
+    "sous_categorie": "",
+    "slots": [
+      "main_droite",
+      "main_gauche"
+    ],
+    "poids": 1.8,
+    "tags": [
+      "cac",
+      "legere"
+    ],
+    "portee": 2,
+    "restriction": {
+      "Ag": 20
+    },
+    "bonus_degats": 2,
+    "bonus_degats_dice": 6,
+    "bonus_cc": 2,
+    "deux_mains": true,
+    "description": "Trois bâtons de bois dur reliés par des anneaux de fer. Replié entre les mains, il pare ; lâché d'un bout, il passe par-dessus la garde et frappe à deux pas."
+  },
+  {
+    "_id": "item:Epee_longue_a_deux_mains",
+    "type": "item",
+    "nom": "Épée longue à deux mains",
+    "icon": "⚔️",
+    "rarete": "peu_commun",
+    "categorie": "arme",
+    "sous_categorie": "",
+    "slots": [
+      "main_droite",
+      "main_gauche"
+    ],
+    "poids": 1.4,
+    "tags": [
+      "cac",
+      "tranchant",
+      "legere"
+    ],
+    "portee": 1,
+    "restriction": {
+      "Ag": 17,
+      "F": 13
+    },
+    "bonus_degats": 3,
+    "bonus_degats_dice": 8,
+    "bonus_cc": 3,
+    "deux_mains": true,
+    "description": "Lame droite dont la fusée laisse la place des deux poings. Les élèves de Liechtenauer en apprennent les coups par des vers obscurs, que chaque maître d'armes explique autrement ; ceux de Fiore les retiennent en images. Tous parlent de la feinte, du fer qui colle au fer, du coup qui arrive là où la garde n'est plus."
+  },
+  {
+    "_id": "item:Baton_a_deux_bouts",
+    "type": "item",
+    "nom": "Bâton à deux bouts",
+    "icon": "🪵",
+    "rarete": "commun",
+    "categorie": "arme",
+    "sous_categorie": "",
+    "slots": [
+      "main_droite",
+      "main_gauche"
+    ],
+    "poids": 1.8,
+    "tags": [
+      "cac",
+      "legere"
+    ],
+    "portee": 2,
+    "restriction": {
+      "Ag": 17
+    },
+    "bonus_degats": 1,
+    "bonus_degats_dice": 6,
+    "bonus_cc": 3,
+    "deux_mains": true,
+    "description": "Long bâton de frêne tenu à deux mains, qui frappe des deux bouts et pare du milieu. Sur un tronc jeté en travers d'un ruisseau, Petit Jean en aurait envoyé Robin des Bois à l'eau ; c'est depuis ce jour, dit la chanson, qu'ils marchent ensemble."
+  },
+  {
+    "_id": "recette:armurerie_miao_dao",
+    "type": "recette",
+    "lieu_categorie": "armurerie",
+    "lieu_portee": [
+      "lieu:chine_du_nord",
+      "lieu:chine_du_sud",
+      "lieu:pekin"
+    ],
+    "objet_final": "Miao_dao",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "sous_categorie": "acier",
+        "quantite": 2
+      },
+      {
+        "sous_categorie": "manche",
+        "quantite": 1
+      },
+      {
+        "sous_categorie": "cuir",
+        "quantite": 1
+      }
+    ]
+  },
+  {
+    "_id": "recette:armurerie_jo",
+    "type": "recette",
+    "lieu_categorie": "armurerie",
+    "lieu_portee": [
+      "lieu:japon",
+      "lieu:tokyo"
+    ],
+    "objet_final": "Jo",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "sous_categorie": "manche",
+        "quantite": 2
+      }
+    ]
+  },
+  {
+    "_id": "recette:armurerie_sanjiegun",
+    "type": "recette",
+    "lieu_categorie": "armurerie",
+    "lieu_portee": [
+      "lieu:chine_du_nord",
+      "lieu:chine_du_sud",
+      "lieu:pekin"
+    ],
+    "objet_final": "Sanjiegun",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "sous_categorie": "manche",
+        "quantite": 3
+      },
+      {
+        "sous_categorie": "fer",
+        "quantite": 1
+      }
+    ]
+  },
+  {
+    "_id": "recette:armurerie_epee_longue_a_deux_mains",
+    "type": "recette",
+    "lieu_categorie": "armurerie",
+    "lieu_portee": [
+      "lieu:europe",
+      "lieu:france",
+      "lieu:angleterre",
+      "lieu:italie",
+      "lieu:espagne",
+      "lieu:plaine_europeenne",
+      "lieu:roumanie",
+      "lieu:islande",
+      "lieu:scandinavie_meridionale",
+      "lieu:laponie",
+      "lieu:balkans",
+      "lieu:pannonie",
+      "lieu:pologne_ruthenie",
+      "lieu:baltique_orientale",
+      "lieu:moscovie"
+    ],
+    "objet_final": "Epee_longue_a_deux_mains",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "sous_categorie": "fer",
+        "quantite": 3
+      },
+      {
+        "sous_categorie": "cuir",
+        "quantite": 1
+      },
+      {
+        "sous_categorie": "tendons",
+        "quantite": 1
+      },
+      {
+        "sous_categorie": "manche",
+        "quantite": 2
+      }
+    ]
+  },
+  {
+    "_id": "recette:armurerie_baton_a_deux_bouts",
+    "type": "recette",
+    "lieu_categorie": "armurerie",
+    "lieu_portee": [
+      "lieu:europe",
+      "lieu:france",
+      "lieu:angleterre",
+      "lieu:italie",
+      "lieu:espagne",
+      "lieu:plaine_europeenne",
+      "lieu:roumanie",
+      "lieu:islande",
+      "lieu:scandinavie_meridionale",
+      "lieu:laponie",
+      "lieu:balkans",
+      "lieu:pannonie",
+      "lieu:pologne_ruthenie",
+      "lieu:baltique_orientale",
+      "lieu:moscovie"
+    ],
+    "objet_final": "Baton_a_deux_bouts",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "sous_categorie": "manche",
+        "quantite": 2
+      },
+      {
+        "sous_categorie": "fer",
+        "quantite": 1
+      }
+    ]
+  }
+]

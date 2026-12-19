@@ -677,6 +677,22 @@ def test_une_seule_matiere_legendaire_carcasse_comprise():
 	assert c["cle"] == "legendaire"
 
 
+# Un seul cristal par objet (Auteur, 19/12/2026) : la sous-catégorie `cristal` est une famille.
+CRISTAL_AURORE = {"_id": "item:cristal_compose_d_aurore", "nom": "Aurore", "sous_categorie": "cristal",
+				  "rarete": "tres_rare"}
+CRISTAL_CONCORDE = {"_id": "item:cristal_de_concorde", "nom": "Concorde", "sous_categorie": "cristal",
+					"rarete": "legendaire"}
+
+
+def test_un_seul_cristal_par_objet():
+	assert fabrication.familles_matiere(CRISTAL_AURORE) == ["cristal"]
+	assert fabrication.familles_matiere(CRISTAL_CONCORDE) == ["cristal", "legendaire"]
+	(c,) = fabrication.conflits_combinaison([(CRISTAL_AURORE, 1), (CRISTAL_CONCORDE, 1)])
+	assert c["motif"] == "famille" and c["cle"] == "cristal"
+	assert fabrication.LIBELLES_FAMILLE["cristal"]
+	assert fabrication.conflits_combinaison([(CRISTAL_AURORE, 1), (LINGOT_FER, 1), (QUEUE, 1)]) == []
+
+
 def test_une_seule_partie_par_creature():
 	(c,) = fabrication.conflits_combinaison([(QUEUE, 1), (ECAILLES, 1)])
 	assert c["motif"] == "creature" and c["cle"] == "espece:dragon_rouge"

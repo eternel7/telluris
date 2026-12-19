@@ -245,16 +245,19 @@ def metaux_combines(matieres_docs: list) -> list:
 # dans la DONNÉE, aucune matière nommée ici :
 #   - tags `metal` / `cuir` / `tissu` / `gemme` (posés par `dev/gen_bareme_fabrication.py`) ;
 #   - `carcasse` : la sous-catégorie des parties de créatures ;
+#   - `cristal` : la sous-catégorie des cristaux (Auteur, 19/12/2026 : un seul cristal par objet) ;
 #   - `legendaire` : la rareté EFFECTIVE de la matière (`rarete_matiere`) — une patte de dragon
 #     légendaire est donc à la fois carcasse ET légendaire.
 # La créature se lit sur `source_espece` (parties de carcasse, matières nommées légendaires).
 TAGS_FAMILLE = (TAG_METAL, "cuir", "tissu", "gemme")
 FAMILLE_CARCASSE = "carcasse"
+FAMILLE_CRISTAL = "cristal"
 FAMILLE_LEGENDAIRE = "legendaire"
 MATIERES_PAR_FAMILLE_MAX = 1   # règle de jeu voulue, comme `MATIERES_METAL_MAX`
 LIBELLES_FAMILLE = {
 	TAG_METAL: "métal", "cuir": "cuir", "tissu": "tissu", "gemme": "gemme ou perle",
-	FAMILLE_CARCASSE: "partie de créature", FAMILLE_LEGENDAIRE: "matière légendaire",
+	FAMILLE_CARCASSE: "partie de créature", FAMILLE_CRISTAL: "cristal",
+	FAMILLE_LEGENDAIRE: "matière légendaire",
 }
 
 
@@ -263,8 +266,8 @@ def familles_matiere(item_doc) -> list:
 	doc = item_doc or {}
 	tags = set(doc.get("tags") or [])
 	familles = {t for t in TAGS_FAMILLE if t in tags}
-	if doc.get("sous_categorie") == FAMILLE_CARCASSE:
-		familles.add(FAMILLE_CARCASSE)
+	if doc.get("sous_categorie") in (FAMILLE_CARCASSE, FAMILLE_CRISTAL):
+		familles.add(doc["sous_categorie"])
 	if rarete_matiere(doc) == FAMILLE_LEGENDAIRE:
 		familles.add(FAMILLE_LEGENDAIRE)
 	return [f for f in LIBELLES_FAMILLE if f in familles]
