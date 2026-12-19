@@ -1,0 +1,41 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/sho368yf6sme983mk1honmu00s1wjywlnrwg"
+	],
+	"images": {
+		"cite_icon_abou_simbel": "cite_icon_abou_simbel.webp",
+		"cite_icon_aix_la_chapelle": "cite_icon_aix_la_chapelle.webp",
+		"cite_icon_aksoum": "cite_icon_aksoum.webp",
+		"cite_icon_akureyri": "cite_icon_akureyri.webp",
+		"cite_icon_alexandrie": "cite_icon_alexandrie.webp",
+		"cite_icon_auxerre": "cite_icon_auxerre.webp",
+		"cite_icon_bruges": "cite_icon_bruges.webp",
+		"cite_icon_bucarest": "cite_icon_bucarest.webp",
+		"cite_icon_cairo": "cite_icon_cairo.webp",
+		"cite_icon_calais": "cite_icon_calais.webp",
+		"cite_icon_camelot": "cite_icon_camelot.webp",
+		"cite_icon_chartres": "cite_icon_chartres.webp",
+		"cite_icon_douvres": "cite_icon_douvres.webp",
+		"cite_icon_london": "cite_icon_london.webp",
+		"cite_icon_lutecia": "cite_icon_lutecia.webp",
+		"cite_icon_lyon": "cite_icon_lyon.webp",
+		"cite_icon_melbourne": "cite_icon_melbourne.webp",
+		"cite_icon_orleans": "cite_icon_orleans.webp",
+		"cite_icon_petra": "cite_icon_petra.webp",
+		"cite_icon_reykjavik": "cite_icon_reykjavik.webp",
+		"cite_icon_rhemi": "cite_icon_rhemi.webp",
+		"cite_icon_rome": "cite_icon_rome.webp",
+		"cite_icon_sydney": "cite_icon_sydney.webp",
+		"cite_capitale_icon_europe": "cite_capitale_icon_europe.webp",
+		"cite_capitale_icon_afrique_du_nord": "cite_capitale_icon_afrique_du_nord.webp",
+		"cite_capitale_icon_grand_nord": "cite_capitale_icon_grand_nord.webp",
+		"cite_capitale_icon_afrique": "cite_capitale_icon_afrique.webp",
+		"cite_capitale_icon_oceanie": "cite_capitale_icon_oceanie.webp",
+		"cite_ville_icon_europe": "cite_ville_icon_europe.webp",
+		"cite_ville_icon_grand_nord": "cite_ville_icon_grand_nord.webp",
+		"cite_ville_icon_oceanie": "cite_ville_icon_oceanie.webp"
+	},
+	"echecs": []
+}
