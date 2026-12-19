@@ -120,7 +120,7 @@ from utils.marche import (tick_atelier, reset_prix_cache, besoins_lieu, appro_le
 						  est_negociant)
 from utils import graphe_recettes
 from utils.lieux import (get_lieu_links, get_lieu_directions, get_lieux_ids, cites_de_depart, lieu_router,
-						 connexions_du_lieu, noeud_ferme, passages_carte, voile_hors_pays,
+						 connexions_du_lieu, passages_du_lieu, voile_hors_pays,
 						 lieu_est_ville_image)
 from utils.grille_image import CATEGORIE_PAYS
 from models import character_stats
@@ -1154,9 +1154,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	carte_voile = None
 	if grid_doc.get("categorie") == CATEGORIE_PAYS and grid_doc.get("cells"):
 		carte_voile = voile_hors_pays(grid_doc["cells"])
-	passages = passages_carte(connexions_du_lieu(lieu), lieu,
-		lambda conn: any(noeud_ferme(character, lieu, n.get("lieu"), get_doc(n.get("lieu")))
-			for n in conn.get("nodes") or []))
+	passages = passages_du_lieu(character, lieu)
 	# Bâtiments posés d'une implantation : pictogramme et halo des REPÈRES (on n'y entre pas).
 	passages += colonie_reperes
 	# Icônes des implantations du pays (choisies par leur fondateur, imposées dès le Bourg) :

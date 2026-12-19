@@ -261,6 +261,13 @@ Réalise l'image d'une petite ville fortifiée dans une plaine tempérée, au fo
 Réalise l'image d'une ville fortifiée dans une plaine tempérée, au format 5:4. Un système défensif complet l'entoure : double enceinte de pierre aux tours massives, chemin de ronde, et douves en eau au pied du mur extérieur ; quatre grandes portes fortifiées, chacune avec un pont sur les douves, percent les murailles au milieu de chacun des quatre bords de l'image. Dedans, une grande place centrale, des rues pavées hiérarchisées, des quartiers denses entrecoupés de places, de jardins et d'esplanades dégagées, et une vaste cour libre devant une grande bâtisse à plusieurs ailes. Vue parfaitement verticale, vue du dessus, sans perspective, pour qu'une grille de cases se pose sur la carte : les zones où l'on marche (terre battue, herbe rase, pavés) se distinguent nettement des bâtiments, des murs et des obstacles. De larges espaces dégagés restent libres entre les constructions. Aucun lieu de culte : ni église, ni chapelle, ni clocher. Aucun portail magique. Le lieu et la campagne autour sont entièrement vides de personnages, de cavaliers et d'animaux de trait. Illustration de fantasy médiévale semi-réaliste, dans le style d'un RPG narratif 2D haut de gamme : peinture numérique détaillée, lumière naturelle, palette chaude et terreuse, proportions crédibles. Aucun texte, aucune lettre, aucune inscription, aucun panneau lisible, aucun logo, aucune signature, aucun filigrane. La vue est aérienne. C'est une battlemap.
 ```
 
+### 6.8 Milieux et icônes (19/12/2026)
+
+Générés par `dev/gen_images_colonies.py` (prompts complets : `dev/batch/colonies/prompts.md`).
+
+- **Cartes de milieu** `colonie_<palier>_<milieu>01.jpg` (campement, hameau, bourgade × foret, montagne, desert, cote, neige) : la carte générique du palier jointe en image 1, « EXACTEMENT le plan de l'image 1 … Seul le milieu change », puis le milieu. ⚠️ Campement : retirer la phrase « Les constructions sont… » du milieu et redire « aucune maison, aucune cabane, aucune palissade » (sinon un hameau). Forêt : « aucun arbre ni buisson à l'intérieur de l'enceinte » (sinon un bosquet bouche les rues). Côte : la mer dans un coin, jamais devant une porte.
+- **Icônes** `<palier>_icon_generique.webp` : icône du hameau jointe en image 1 (posée sur le magenta), vue isométrique, socle de terre et d'herbe, fond magenta uni, puis `detourer_image.detourer` et retrait du liseré magenta (`sans_magenta`).
+
 ---
 
 ## 7. Logements des joueurs (Chambre → Domaine) par région

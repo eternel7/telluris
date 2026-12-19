@@ -1409,6 +1409,13 @@ def construire(imp: dict, reg: dict, type_id, now: int | None = None, categorie=
 	return b
 
 
+def famille_metier(categorie) -> str | None:
+	"""Famille d'enseigne d'un métier (`enseignes_icones.METIERS`, relue) : regroupe les boutiques
+	dans l'accordéon de l'onglet Bâtiments ; inconnue ⇒ None."""
+	from utils import enseignes_icones
+	return (enseignes_icones.METIERS.get(categorie) or (None,))[0]
+
+
 def catalogue_achats(imp: dict, reg: dict, disponibles=()) -> list:
 	"""Ce qui s'achète, une ligne par achat : chaque bâtiment, et — pour la boutique — chaque
 	métier de cité (Auteur, 13/11 : « on les achète un par un »), avec le pictogramme de son
@@ -1431,10 +1438,13 @@ def catalogue_achats(imp: dict, reg: dict, disponibles=()) -> list:
 					continue
 				out.append({**base, "categorie": c, "label": libelle_metier(c),
 							"icone": (enseignes_icones.METIERS.get(c) or (None, d.get("icone")))[1] or d.get("icone"),
+							"famille": famille_metier(c),
 							"grande": est_grande_maison(c), "prix": prix_batiment(d, c),
 							"refus": peut_construire(imp, reg, d.get("id"), c, disponibles)[1]})
 		else:
+			# Auberge, étable : le métier est celui du TYPE (`categorie` du bâtiment).
 			out.append({**base, "categorie": None, "label": d.get("label"), "icone": d.get("icone"),
+						"famille": famille_metier(d.get("categorie")) if d.get("nature") == SOUS_LIEU else None,
 						"grande": False, "prix": prix_batiment(d), "refus": peut_construire(imp, reg, d.get("id"))[1]})
 	return out
 
@@ -3106,6 +3116,10 @@ def vue(imp: dict, reg: dict, role: str, site: dict, employes: list, cat_proprie
 			"label": (batiment_def(reg, b.get("type")) or {}).get("label", "")
 			+ (f" — {libelle_metier(b['categorie'])}" if b.get("categorie") and _choisit_metier(batiment_def(reg, b.get("type")) or {}) else ""),
 			"nature": (batiment_def(reg, b.get("type")) or {}).get("nature"),
+			# Regroupement de l'onglet Bâtiments (accordéon) : le type, et pour une boutique la famille du métier.
+			"groupe": (batiment_def(reg, b.get("type")) or {}).get("label", ""),
+			"famille": famille_metier(b.get("categorie") or (batiment_def(reg, b.get("type")) or {}).get("categorie"))
+			if (batiment_def(reg, b.get("type")) or {}).get("nature") == SOUS_LIEU else None,
 			"icone": (batiment_def(reg, b.get("type")) or {}).get("icone", ""),
 			"postes": [{"metier": m, "label": (metier_def(reg, cat_proprietes, m) or {}).get("label", m), "places": n,
 						"tenus": [{"id": e["_id"], "nom": proprietes.nom_personnage(e),

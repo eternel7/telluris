@@ -385,6 +385,8 @@ templates/
                          #   partage.js (bouton `data-partager`, icône SVG sans libellé, couleur `--muted` de la page : partage natif, sinon copie de l'URL ; pages du lore)
                          #   conflit.js (409 « Conflit de sauvegarde » dit en douceur : bulle unique via `showToast`, /play ↔ /combat)
                          #   colonisation.js (panneau de l'implantation : fonder, onglets Site / Population / Bâtiments / Défense)
+                         #   accordeon.js (accordéon PARTAGÉ, avant colonisation.js : sections titrées d'un onglet → volets, un seul ouvert,
+                         #     mémorisé par onglet, `data-alerte` ouvre d'office ; groupes triés d'une liste longue — bâtiments par type)
                          #   transmettre.js (menu contextuel ⇄ Transmettre au point du clic : remplace « Poser », le 🤝 du sol, le ⬇ des contenants ;
                          #     sacs de la fiche, fiche d'objet, panneau 👥, fenêtre 👜, colonne gauche des rangements)
                          #   enigmes.js (panneau d'énigme de /play : scène illustrée `/enigmes` + commandes parchemin/SVG ; hook `enigme` d'un choix)

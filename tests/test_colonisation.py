@@ -1131,6 +1131,11 @@ def test_chaque_boutique_de_cite_s_achete_une_par_une():
 	assert set(par_cat) == {c for c in col.categories_possibles(reg, "boutique", DISPONIBLES) if not col.est_grande_maison(c)}
 	assert par_cat["boulangerie"]["prix"] == boutique["prix_cuivre"] and par_cat["boulangerie"]["refus"] == ""
 	assert par_cat["boulangerie"]["bois"] == par_cat["boulangerie"]["materiaux"] == 0   # acheté, sans stock
+	# famille d'enseigne (accordéon de l'onglet Bâtiments) : celle du métier, l'auberge par son TYPE
+	from utils import enseignes_icones
+	assert par_cat["boulangerie"]["famille"] == enseignes_icones.METIERS["boulangerie"][0]
+	auberge = next((l for l in lignes if l["id"] == "auberge"), None)
+	assert auberge is None or auberge["famille"] == enseignes_icones.METIERS["auberge"][0] == "vivres"
 	assert "palier" in col.peut_construire(imp, reg, "boutique", "grande_boulangerie", DISPONIBLES)[1]
 	bourg = _imp(reg, boutique["palier_grande_maison"])
 	grande = {l["categorie"]: l for l in col.catalogue_achats(bourg, reg, DISPONIBLES) if l["id"] == "boutique"}["grande_boulangerie"]

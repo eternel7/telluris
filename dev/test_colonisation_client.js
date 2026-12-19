@@ -28,6 +28,8 @@ globalThis.showToast = t => toasts.push(t);
 globalThis.updatePurse = () => {};
 globalThis.document = { getElementById: () => ({}), querySelector: () => null };
 
+vm.runInThisContext(fs.readFileSync(path.join(__dirname, '..', 'templates', 'scripts', 'accordeon.js'), 'utf8'),
+	{ filename: 'accordeon.js' });
 vm.runInThisContext(fs.readFileSync(path.join(__dirname, '..', 'templates', 'scripts', 'colonisation.js'), 'utf8'),
 	{ filename: 'colonisation.js' });
 
@@ -207,7 +209,7 @@ test('boutiques : une ligne « Acheter » par métier, sans bois ni matériaux, 
 		{ id: 'boutique', nature: 'sous_lieu', label: 'Grande boulangerie', icone: '🍞', description: '', prix: 200000, bois: 0, materiaux: 0, refus: 'palier', categorie: 'grande_boulangerie', grande: true }],
 		purse: { cuivre: 999999 } });
 	const html = colOngletBatimentsHtml(d);
-	assert.ok(!html.includes('<script>') && html.includes('Boutiques — comme en ville'));
+	assert.ok(!html.includes('<script>') && html.includes('<h3>🏪 Boutiques</h3>'));
 	assert.strictEqual((html.match(/>Acheter</g) || []).length, 2);
 	assert.ok(html.includes('data-categorie="boulangerie"') && html.includes('grande maison'));
 	assert.ok(/data-categorie="grande_boulangerie" disabled/.test(html), 'la grande maison attend son palier');
@@ -376,6 +378,48 @@ test('vente du surplus : un interrupteur au libellé fixe, au fondateur seul', (
 	assert.ok(/type="checkbox" role="switch" data-id="employe:x" checked/.test(oui) && !/data-id="employe:x" checked/.test(non));
 	assert.ok(!colOngletBatimentsHtml(Object.assign({}, d(true), { role: 'associe' })).includes('role="switch"'), 'associé : lecture');
 	assert.ok(!colOngletBatimentsHtml(gerant('fondateur')).includes('role="switch"'), 'PNJ non producteur (vend absent) : rien');
+});
+
+test('bâtiments : un groupe accordéon par type (boutiques par famille), tri automatique, groupe ouvert gardé', () => {
+	const b = (id, type, groupe, label, extra) => Object.assign({ id, type, groupe, label, icone: '🏠', pos: [1, 1], postes: [] }, extra);
+	const d = gerant('fondateur', { purse: { cuivre: 100 }, batiments: [
+		b('e2', 'entrepot', 'Entrepôt', 'Entrepôt', { pos: [5, 2] }),
+		b('g1', 'poste_garde', 'Poste de garde', 'Poste de garde'),
+		b('e1', 'entrepot', 'Entrepôt', 'Entrepôt', { pos: null }),
+		b('e3', 'entrepot', 'Entrepôt', 'Entrepôt', { endommage: true }),
+		b('s1', 'boutique', 'Boutique', 'Boutique — Boucherie', { famille: 'vivres' }),
+		b('s2', 'boutique', 'Boutique', 'Boutique — Forge', { famille: 'armes' }),
+		b('s3', 'boutique', 'Boutique', 'Boutique — Auberge', { famille: 'vivres' })],
+		catalogue: [
+			{ id: 'boutique', nature: 'sous_lieu', categorie: 'tannerie', famille: 'artisanat', label: 'Tannerie', prix: 10 },
+			{ id: 'boutique', nature: 'sous_lieu', categorie: 'boulangerie', famille: 'vivres', label: 'Boulangerie', prix: 10 },
+			{ id: 'boutique', nature: 'sous_lieu', categorie: 'boucherie', famille: 'vivres', label: 'Boucherie', prix: 10, refus: 'déjà là' },
+			{ id: 'tour', nature: 'batiment', label: 'Tour', prix: 10 },
+			{ id: 'abri', nature: 'batiment', label: 'Abri', prix: 10 }] });
+	const h = colOngletBatimentsHtml(d);
+	const groupes = [...h.matchAll(/<details class="acc-groupe" name="acc-batiments" data-liste="batiments" data-cle="([^"]+)"/g)].map(m => m[1]);
+	assert.deepStrictEqual(groupes, ['boutique:armes', 'boutique:vivres', 'type:entrepot', 'type:poste_garde'], 'un groupe par type, triés par titre');
+	const entrepots = h.slice(h.indexOf('data-cle="type:entrepot"'), h.indexOf('data-cle="type:poste_garde"'));
+	assert.ok(entrepots.includes('<span class="acc-n">3</span>') && entrepots.includes('1 à poser · 1 endommagé'));
+	const ordre = [...entrepots.matchAll(/data-batiment="(e\d)" onclick="colPoser/g)].map(m => m[1]);
+	assert.deepStrictEqual(ordre, ['e1', 'e3', 'e2'], 'à poser, endommagé, puis en service');
+	const vivres = h.slice(h.indexOf('data-cle="boutique:vivres"'));
+	assert.ok(vivres.indexOf('Auberge') < vivres.indexOf('Boucherie'), 'boutiques triées par nom');
+	assert.ok(!/ open ontoggle/.test(h), 'tout fermé au départ');
+	// Catalogue : construire trié (payable d'abord, puis nom) ; boutiques en groupes par famille.
+	assert.ok(h.indexOf('🏠 Abri') < h.indexOf('🏠 Tour') || h.indexOf('> Abri') < h.indexOf('> Tour'));
+	const cat = [...h.matchAll(/name="acc-boutiques" data-liste="boutiques" data-cle="([^"]+)"/g)].map(m => m[1]);
+	assert.deepStrictEqual(cat, ['artisanat', 'vivres']);
+	const cv = h.slice(h.indexOf('data-cle="vivres"'));
+	assert.ok(cv.indexOf('Boulangerie') < cv.indexOf('Boucherie'), 'achetable avant refusé');
+	// Le groupe ouvert est gardé au redessin.
+	accordeonBascule({ open: true, dataset: { liste: 'batiments', cle: 'type:entrepot' } });
+	assert.ok(colOngletBatimentsHtml(d).includes('data-cle="type:entrepot" open ontoggle'));
+	accordeonBascule({ open: false, dataset: { liste: 'batiments', cle: 'type:poste_garde' } });
+	assert.ok(colOngletBatimentsHtml(d).includes('data-cle="type:entrepot" open ontoggle'), 'la fermeture d’un autre groupe ne touche pas l’ouvert');
+	accordeonBascule({ open: false, dataset: { liste: 'batiments', cle: 'type:entrepot' } });
+	assert.ok(!/ open ontoggle/.test(colOngletBatimentsHtml(d)));
+	assert.ok(!h.includes('<script>'));
 });
 
 console.log(`OK — ${n} tests du panneau de colonisation.`);

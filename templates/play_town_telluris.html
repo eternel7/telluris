@@ -3583,6 +3583,21 @@
 		.col-modele input:checked ~ img { outline: 2px solid currentColor; }
 		/* Pastille d'alerte d'un onglet (⚠️ : attaque, chantier prêt, stock sous le seuil). */
 		.col-onglets .col-alerte { margin-left: .3rem; color: #ff9f43; }
+		/* Accordéon partagé (scripts/accordeon.js) : volets des sections d'un onglet (.acc-section) et
+		   groupes d'une liste (.acc-groupe) — un seul ouvert par liste. */
+		details.acc-section > summary, .acc-groupe > summary { display: flex; align-items: center; gap: .5rem; cursor: pointer; list-style: none; }
+		details.acc-section > summary::-webkit-details-marker, .acc-groupe > summary::-webkit-details-marker { display: none; }
+		details.acc-section > summary::before, .acc-groupe > summary::before { content: '▸'; transition: transform .15s; }
+		details.acc-section[open] > summary::before, .acc-groupe[open] > summary::before { transform: rotate(90deg); }
+		details.acc-section > summary { font-size: 1.05em; font-weight: 600; padding: .15rem 0; }
+		details.acc-section > .acc-corps { margin-top: .4rem; }
+		.acc-groupe { border: 1px solid rgba(255,255,255,.15); border-radius: 6px; margin: .35rem 0; }
+		.acc-groupe > summary { padding: .35rem .6rem; }
+		.acc-titre { flex: 1 1 auto; }
+		.acc-groupe .acc-titre { font-weight: 600; }
+		.acc-n { min-width: 1.6rem; text-align: center; border-radius: 999px; padding: 0 .4rem; background: rgba(255,255,255,.08); }
+		.acc-alerte { color: #ff9f43; font-size: .85em; }
+		.acc-groupe > .prop-liste { padding: 0 .5rem .5rem; }
 		/* Jauges des réserves et du chantier : barre, repère du seuil bas, texte dessous. */
 		.col-jauges { display: flex; flex-direction: column; gap: .5rem; }
 		.col-jauge { display: flex; flex-direction: column; gap: .15rem; }
@@ -4762,6 +4777,7 @@
    APRÈS zones_effet.js (`libelleZone`) ; `_coutPmCharge` est défini plus bas. #}
 <script src="{{ script_url('capacites_texte.js') }}"></script>
 <script src="{{ script_url('bulle_fiche.js') }}"></script>
+<script src="{{ script_url('accordeon.js') }}"></script>
 <script src="{{ script_url('colonisation.js') }}"></script>
 {# Menu « ⇄ Transmettre » (sac, contenant, sol → tout emplacement du groupe), posé au clic. #}
 <script src="{{ script_url('transmettre.js') }}"></script>
@@ -5454,6 +5470,15 @@
 			}
 			calque.appendChild(m);
 		});
+	}
+	// Marqueurs redessinés SANS recharger (« Poser ici » d'une implantation : `passages` de la
+	// réponse, même forme que ceux de /play) — le panneau ouvert reste sur son onglet.
+	function _majPassagesCarte(liste) {
+		if (!Array.isArray(liste)) return;
+		PASSAGES.splice(0, PASSAGES.length, ...liste);
+		document.querySelectorAll('#carte-calque .passage-marque').forEach(m => m.remove());
+		_poserPassages();
+		_majHaloPassages();
 	}
 	const _passagesAnnonces = new Set();
 	function _majHaloPassages() {

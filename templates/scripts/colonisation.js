@@ -48,9 +48,13 @@ function closeColonie() {
 	window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function _colEcrire(titre, html) {
+// `liste` nomme l'onglet pour l'accordéon partagé (scripts/accordeon.js) : chaque section titrée
+// devient un volet, un seul ouvert, mémorisé par onglet.
+function _colEcrire(titre, html, liste) {
 	document.getElementById('colonie-titre').textContent = titre;
-	document.getElementById('colonie-contenu').innerHTML = html;
+	const contenu = document.getElementById('colonie-contenu');
+	contenu.innerHTML = html;
+	if (typeof accordeoniser === 'function') accordeoniser(contenu, 'colonie:' + (liste || titre));
 }
 
 // ── Fiche de site (pure) ────────────────────────────────────────────────────────────
@@ -179,7 +183,7 @@ function colEnteteHtml(d) {
 
 function colBesoinsHtml(d) {
 	const b = (d.besoins || []).map(x => `<span>⚠️ ${_colE(x.label)}</span>`).join('');
-	return `<section class="prop-section"><h3>📋 Tableau des besoins</h3>
+	return `<section class="prop-section"${b ? ' data-alerte="Une réserve est sous le seuil bas"' : ''}><h3>📋 Tableau des besoins</h3>
 		${b ? `<div class="prop-caps">${b}</div>` : '<div class="sell-empty">Le lieu ne manque de rien.</div>'}</section>`;
 }
 
@@ -348,7 +352,7 @@ function colOngletPopulationHtml(d) {
 	const s = d.palier_suivant;
 	if (s) {
 		const conds = s.conditions.map(c => `<span>${c.ok ? '✅' : '⬜'} ${_colE(c.label)}${c.cible !== null && c.cible !== undefined ? ` : ${_colE(c.valeur)} / ${_colE(c.cible)}` : ''}</span>`).join('');
-		html += `<section class="prop-section"><h3>⬆️ Vers ${_colE(s.palier.label)}</h3><div class="prop-caps">${conds}</div>
+		html += `<section class="prop-section"${d.role === 'fondateur' && !d.chantier && s.pret ? ' data-alerte="Le chantier de statut peut s\'ouvrir"' : ''}><h3>⬆️ Vers ${_colE(s.palier.label)}</h3><div class="prop-caps">${conds}</div>
 			<div class="prop-ligne"><div class="prop-txt"><span class="sell-prix">💰 Aménagement de statut : ${_prixTexte(s.prix)}</span></div>
 			${d.role === 'fondateur' && !d.chantier ? `<button class="sh-drop-btn" data-genre="statut" ${s.pret ? '' : 'disabled'} onclick="colChantier(this)">Ouvrir le chantier</button>` : ''}</div></section>`;
 	}
@@ -389,7 +393,7 @@ function colApproHtml(d) {
 function colChantierHtml(d) {
 	const c = d.chantier;
 	if (!c) return '';
-	let html = `<section class="prop-section"><h3>🏗️ Chantier : ${_colE(c.label)}</h3>
+	let html = `<section class="prop-section"${!c.reste && c.genre === 'statut' && d.role === 'fondateur' ? ' data-alerte="Le chantier de statut attend votre décision"' : ''}><h3>🏗️ Chantier : ${_colE(c.label)}</h3>
 		${_colBarre(+c.verse || 0, +c.cout || 0, 0, 'Chantier : ' + (c.label || ''))}
 		<div class="prop-ligne"><div class="prop-txt">
 		<span class="q-desc">Versé : ${_prixTexte(c.verse)} sur ${_prixTexte(c.cout)} (${c.cout ? Math.floor(Math.min(1, c.verse / c.cout) * 100) : 100} %)${c.reste ? ` — reste ${_prixTexte(c.reste)}` : ''}</span></div>`;
@@ -418,9 +422,30 @@ function _colEtatBatiment(b) {
 	return '🟢 en service';
 }
 
+// Famille d'enseigne (`enseignes_icones.FAMILLES`) → titre du groupe de boutiques.
+const COL_FAMILLES = { vivres: '🍺 Vivres et taverne', armes: '⚔️ Armes et armures', soins: '🌿 Soins',
+	savoir: '📚 Savoir', artisanat: '🔨 Artisanat', pouvoir: '🏛️ Pouvoir', ordres: '✨ Ordres', marges: '🎭 En marge', route: '🐴 Route' };
+
+// Rang de tri d'un bâtiment (pur) : ce qui demande un geste d'abord.
+function _colRangBatiment(b) {
+	if (!b.pos) return 0;
+	if (b.endommage) return 1;
+	return (b.postes || []).some(p => p.tenus.length < (+p.places || 0)) ? 2 : 3;
+}
+// Clé et titre du groupe d'un bâtiment : son type ; une boutique, par famille de métier.
+function _colGroupeBatiment(b) {
+	if (b.famille) return 'boutique:' + b.famille;
+	return 'type:' + (b.type || b.groupe || b.label);
+}
+function _colTitreBatiment(b) {
+	// Titre FIXE du groupe (boutique, auberge et étable d'une même famille s'y côtoient).
+	if (b.famille) return `🏪 Boutiques — ${_colE((COL_FAMILLES[b.famille] || b.famille).replace(/^\S+\s/, ''))}`;
+	return `${_colE(b.icone)} ${_colE(b.groupe || b.label)}`;
+}
+
 function colOngletBatimentsHtml(d) {
 	const peutPoser = _colGere(d);
-	const bat = (d.batiments || []).map(b => {
+	const ligneBat = b => {
 		const tenu = t => _colE(t.nom);
 		// PNJ producteurs (`vend` non nul) : une ligne chacun, l'interrupteur au fondateur seul.
 		const ventes = d.role !== 'fondateur' ? '' : (b.postes || []).flatMap(p => p.tenus.filter(t => t.vend !== null && t.vend !== undefined)
@@ -435,24 +460,43 @@ function colOngletBatimentsHtml(d) {
 			${vacants && d.role === 'fondateur' ? '<button class="sh-drop-btn" onclick="colOuvrirEmbauche()">Engager</button>' : ''}
 			${b.endommage && d.role === 'fondateur' ? `<button class="sh-drop-btn" data-batiment="${_colE(b.id)}" onclick="colReparer(this)">Réparer</button>` : ''}
 		</div>`;
-	}).join('');
-	let html = colPlanHtml(d) + `<section class="prop-section"><h3>🏘️ Bâtiments</h3>
+	};
+	// Tri automatique : dans un groupe, à poser → endommagé → poste vacant → en service, puis par nom et case.
+	const triBat = (a, b) => _colRangBatiment(a) - _colRangBatiment(b) || accordeonTri(a.label, b.label)
+		|| ((a.pos || [0, 0])[1] - (b.pos || [0, 0])[1]) || ((a.pos || [0, 0])[0] - (b.pos || [0, 0])[0]);
+	const groupesBat = accordeonRegrouper(d.batiments || [], _colGroupeBatiment, _colTitreBatiment).map(g => {
+		const items = g.items.slice().sort(triBat);
+		const aPoser = items.filter(b => !b.pos).length, abimes = items.filter(b => b.pos && b.endommage).length;
+		const alerte = [aPoser ? `${aPoser} à poser` : '', abimes ? `${abimes} endommagé${abimes > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+		return { cle: g.cle, titre: g.titre, n: items.length, alerte, html: items.map(ligneBat).join('') };
+	});
+	const aFaire = groupesBat.some(g => g.alerte);
+	let html = colPlanHtml(d) + `<section class="prop-section"${aFaire ? ' data-alerte="Un bâtiment est à poser ou endommagé"' : ''}><h3>🏘️ Bâtiments</h3>
 		<span class="q-desc">« Poser ici » pose le bâtiment sous vos pieds (case ${_colE((d.position || {}).x)}, ${_colE((d.position || {}).y)}).</span>
-		<div class="prop-liste">${bat || '<div class="sell-empty">Aucun bâtiment.</div>'}</div></section>`;
+		${groupesBat.length ? accordeonGroupesHtml('batiments', groupesBat) : '<div class="prop-liste"><div class="sell-empty">Aucun bâtiment.</div></div>'}</section>`;
 	if (d.role === 'fondateur') {
 		const bourse = _purseEnCuivre(d.purse);
+		const refuse = c => !!(c.refus || c.prix > bourse);
 		// Une ligne par achat (Auteur, 13/11) : chaque bâtiment, puis chaque boutique de cité.
 		const ligne = c => `<div class="prop-ligne"><div class="prop-txt">
 			<strong>${_colE(c.icone)} ${_colE(c.label)}${c.grande ? ' — grande maison' : ''}</strong>${c.categorie ? '' : `<span class="q-desc">${_colE(c.description)}</span>`}
 			<span class="sell-prix">💰 ${_prixTexte(c.prix)}${c.bois || c.materiaux ? ` · 🪵 ${_colE(c.bois)} · 🧱 ${_colE(c.materiaux)}` : ''}</span>
 			${c.refus ? `<span class="q-desc">⚠️ ${_colE(c.refus)}</span>` : ''}</div>
-			<button class="sh-drop-btn" data-type="${_colE(c.id)}" data-categorie="${_colE(c.categorie || '')}" ${c.refus || c.prix > bourse ? 'disabled' : ''} onclick="colConstruire(this)">${c.nature === 'sous_lieu' ? 'Acheter' : 'Construire'}</button></div>`;
-		const batiments = (d.catalogue || []).filter(c => c.nature !== 'sous_lieu');
+			<button class="sh-drop-btn" data-type="${_colE(c.id)}" data-categorie="${_colE(c.categorie || '')}" ${refuse(c) ? 'disabled' : ''} onclick="colConstruire(this)">${c.nature === 'sous_lieu' ? 'Acheter' : 'Construire'}</button></div>`;
+		// Tri automatique des achats : ce qu'on peut payer d'abord, puis par nom.
+		const triAchat = (a, b) => refuse(a) - refuse(b) || accordeonTri(a.label, b.label) || (a.grande - b.grande);
+		const batiments = (d.catalogue || []).filter(c => c.nature !== 'sous_lieu').sort(triAchat);
 		const boutiques = (d.catalogue || []).filter(c => c.nature === 'sous_lieu');
 		html += `<section class="prop-section"><h3>🛠️ Construire</h3><div class="prop-liste">${batiments.map(ligne).join('')}</div></section>`;
-		if (boutiques.length) html += `<section class="prop-section"><h3>🏪 Boutiques — comme en ville</h3>
-			<span class="q-desc">Achetées une par une, posées sous vos pieds ; leur marchand les tient aussitôt.</span>
-			<div class="prop-liste">${boutiques.map(ligne).join('')}</div></section>`;
+		if (boutiques.length) {
+			const groupes = accordeonRegrouper(boutiques, c => c.famille || 'autres', c => _colE(COL_FAMILLES[c.famille] || '🏪 Autres métiers')).map(g => {
+				const items = g.items.slice().sort(triAchat);
+				return { cle: g.cle, titre: g.titre, n: items.length, alerte: '', html: items.map(ligne).join('') };
+			});
+			html += `<section class="prop-section"><h3>🏪 Boutiques</h3>
+			<span class="q-desc">Comme en ville : achetées une par une, posées sous vos pieds ; leur marchand les tient aussitôt.</span>
+			${accordeonGroupesHtml('boutiques', groupes)}</section>`;
+		}
 		html += colNegoceHtml(d);
 	}
 	return html;
@@ -494,7 +538,7 @@ function colNegoceHtml(d) {
 
 function colOngletDefenseHtml(d) {
 	let html = `<section class="prop-section"><h3>🛡️ Sécurité : ${_colE(d.securite.mot)} (${_colE(d.securite.valeur)})</h3><div class="prop-caps">${_colFacteurs(d.securite)}</div></section>
-		<section class="prop-section"><h3>🐺 Menace</h3><div class="prop-ligne"><div class="prop-txt"><div class="prop-caps"><span>${_colE(d.menace.mot)}</span><span>${_colE(d.palier.menace)}</span></div></div>
+		<section class="prop-section"${d.attaque_en_cours ? ' data-alerte="Le lieu est attaqué"' : d.menace.taniere ? ' data-alerte="La tanière peut être vidée"' : ''}><h3>🐺 Menace</h3><div class="prop-ligne"><div class="prop-txt"><div class="prop-caps"><span>${_colE(d.menace.mot)}</span><span>${_colE(d.palier.menace)}</span></div></div>
 			${d.attaque_en_cours ? '<button class="sh-drop-btn" onclick="colDefendre()">⚔️ Repousser l\'attaque</button>' : ''}
 			${d.menace.taniere ? '<button class="sh-drop-btn" onclick="colTaniere()">🐺 Vider la tanière</button>' : ''}</div></section>
 		<section class="prop-section"><h3>🧱 Fortifications</h3><div class="prop-liste">`;
@@ -618,7 +662,7 @@ function colRendre(d) {
 	// changer d'onglet repart en haut.
 	const avant = document.querySelector('#colonie-contenu > .col-corps');
 	const garde = avant && avant.dataset.onglet === _colOnglet ? avant.scrollTop : 0;
-	_colEcrire('🏕️ ' + (d.label || 'Implantation'), colImplantationHtml(d, _colOnglet));
+	_colEcrire('🏕️ ' + (d.label || 'Implantation'), colImplantationHtml(d, _colOnglet), (_colGere(d) ? _colOnglet : 'visiteur'));
 	const apres = garde && document.querySelector('#colonie-contenu > .col-corps');
 	if (apres) apres.scrollTop = garde;
 }
@@ -688,8 +732,12 @@ function colNegociant(seance) {
 	_colAction('api/colonisation/negociant/' + seance, {}, () => showToast('Le négociant progresse.'));
 }
 function colPoser(btn) {
-	// La carte porte les repères : on recharge pour voir l'icône à sa case.
-	_colAction('api/colonisation/poser', { batiment: btn.dataset.batiment }, () => { window.location.reload(); });
+	// Aucun rechargement : le panneau reste ouvert sur son onglet (volet et groupe ouverts compris),
+	// la carte redessine ses marqueurs (`passages`) et la liste des sous-lieux (`links`) sur place.
+	_colAction('api/colonisation/poser', { batiment: btn.dataset.batiment }, d => {
+		if (typeof _majPassagesCarte === 'function') _majPassagesCarte(d.passages);
+		if (typeof _majLiens === 'function') _majLiens(d);
+	});
 }
 function colIcone(btn) {
 	if (btn.getAttribute('aria-pressed') === 'true') return;

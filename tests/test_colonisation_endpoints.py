@@ -115,6 +115,7 @@ def monde(monkeypatch):
 		copy.deepcopy(d) for d in docs.values() if d.get("type") == "connection"
 		and any(n.get("lieu") == lieu_id for n in d.get("nodes") or [])])
 	monkeypatch.setattr(rc, "get_lieu_links", lambda _u: ["liens"])
+	monkeypatch.setattr(rc, "passages_du_lieu", lambda _c, lieu_id: [{"x": 0, "y": 0, "link_id": "link:pays", "label": "Pays"}])
 	yield {"docs": docs, "rc": rc, "get": get_doc_fn}
 
 
@@ -379,6 +380,8 @@ def test_construire_poser_engager_puis_changer_de_palier(monde):
 	fondateur["position"] = {"x": 3, "y": 3}
 	rep = _appel(monde, fondateur, rc.poser, None, {"batiment": bid})
 	assert [(r["x"], r["y"]) for r in rep["reperes"]] == [(3, 3)]
+	# carte redessinée sans recharger : passages du lieu PUIS repères posés (comme /play)
+	assert [(p["x"], p["y"]) for p in rep["passages"]] == [(0, 0), (3, 3)] and "links" in rep
 	# le tableau d'embauche offre un candidat par poste ; engager crée l'employé
 	tableau = _appel(monde, fondateur, rc.embauche, None)
 	assert len(tableau["candidats"]) == len(bdef["postes"])

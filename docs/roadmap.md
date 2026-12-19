@@ -154,8 +154,12 @@ Personnalités : Reykjavik 10, Mu 8, Lutècia 7, Auxerre 7.
 
 Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
 
-- [ ] Sept modèles génériques `lieu:modele_colonie_<palier>` : **images provisoires**
-  (`colonie_*_generique01.jpg`) et **grilles ouvertes sans mur** ; aucun modèle régional ni propre à un pays.
+- [ ] **Modèles de milieu — reste l'import et les grilles** (images du 19/12, `dev/gen_images_colonies.py`) :
+  campement, hameau, bourgade × forêt, montagne, désert, côte, neige (`lieu:modele_colonie_<palier>_<milieu>`,
+  `jsons/modeles_colonie_milieux_a_importer.json`). Hameau et bourgade reprennent la grille du générique, le
+  campement une grille ouverte : toutes à refaire dans `/admin/lieux` (mer, oasis, rochers). Village → ville :
+  génériques seuls ; aucun modèle propre à un pays.
+- [x] Icônes de carte de tous les paliers (`<palier>_icon_generique.webp`, bourgade → ville le 19/12).
 - [ ] Valeurs de départ de `rules:colonisation` (prix, production, consommation, barèmes, menace) jamais
   réglées sur des parties réelles.
 

@@ -1,0 +1,31 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/uh3jnwvioc2yesqud5bnuj285l4wn5pjuor0",
+		"batches/y47e5yfx5pt0yolu4asrr0aetbdx10uo9ub4"
+	],
+	"images": {
+		"bourgade_icon_generique": "bourgade_icon_generique.webp",
+		"village_icon_generique": "village_icon_generique.webp",
+		"bourg_icon_generique": "bourg_icon_generique.webp",
+		"petite_ville_icon_generique": "petite_ville_icon_generique.webp",
+		"ville_icon_generique": "ville_icon_generique.webp",
+		"colonie_hameau_montagne01": "colonie_hameau_montagne01.jpg",
+		"colonie_hameau_desert01": "colonie_hameau_desert01.jpg",
+		"colonie_hameau_cote01": "colonie_hameau_cote01.jpg",
+		"colonie_hameau_neige01": "colonie_hameau_neige01.jpg",
+		"colonie_bourgade_foret01": "colonie_bourgade_foret01.jpg",
+		"colonie_bourgade_montagne01": "colonie_bourgade_montagne01.jpg",
+		"colonie_bourgade_desert01": "colonie_bourgade_desert01.jpg",
+		"colonie_bourgade_cote01": "colonie_bourgade_cote01.jpg",
+		"colonie_bourgade_neige01": "colonie_bourgade_neige01.jpg",
+		"colonie_campement_foret01": "colonie_campement_foret01.jpg",
+		"colonie_campement_montagne01": "colonie_campement_montagne01.jpg",
+		"colonie_campement_desert01": "colonie_campement_desert01.jpg",
+		"colonie_campement_cote01": "colonie_campement_cote01.jpg",
+		"colonie_campement_neige01": "colonie_campement_neige01.jpg",
+		"colonie_hameau_foret01": "colonie_hameau_foret01.jpg"
+	},
+	"echecs": []
+}

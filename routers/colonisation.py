@@ -35,7 +35,7 @@ from utils import montures
 from utils import escorte
 from utils import traces
 from utils.zones import load_zone_defs_for_lieu, peupler_lieu
-from utils.lieux import connexions_du_lieu, get_lieu_links, ORIGINES_IMAGE_LIEU, TOWNS_IMAGES_PATH
+from utils.lieux import connexions_du_lieu, get_lieu_links, passages_du_lieu, ORIGINES_IMAGE_LIEU, TOWNS_IMAGES_PATH
 # Sens d'import : `routers/colonisation` → `routers/user`, jamais l'inverse.
 from routers.user import _inventory_payload
 
@@ -601,7 +601,11 @@ async def poser(current_user: Annotated[dict, Depends(get_current_user)], body: 
 			if lien and colonisation.deplacer_sous_lieu(lien, imp["_id"], b["pos"]):
 				annexes = [lien]
 	_sauver(*annexes, imp)
-	return _payload(character, imp, reg, role, extra={"pose": body["batiment"], "links": get_lieu_links(current_user)})
+	# Carte redessinée SUR PLACE (le panneau reste ouvert, sur son onglet) : liste des sous-lieux,
+	# marqueurs des portes et repères des bâtiments posés — ceux de `/play` (main.py).
+	return _payload(character, imp, reg, role, extra={
+		"pose": body["batiment"], "links": get_lieu_links(current_user),
+		"passages": passages_du_lieu(character, imp["_id"]) + colonisation.reperes_carte(imp, reg)})
 
 
 @colonisation_router.post("/colonisation/reparer")
