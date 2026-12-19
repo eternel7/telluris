@@ -671,7 +671,8 @@
 			font-size: 1.1em; line-height: 1; padding: 2px 4px; border-radius: 4px; }
 		.sell-menu-btn:hover, .sell-menu-btn[aria-expanded="true"] { color: var(--text-color, #eee); background: rgba(255,255,255,0.08); }
 		.sell-garde { font-size: 0.95em; opacity: 0.85; }
-		#sell-menu { position: fixed; z-index: 4000; background: var(--panel-bg, #2a2420);
+		/* z-index au-dessus de l'overlay « sur mesure » (9400) : le ⋮ de commande groupée y vit aussi. */
+		#sell-menu { position: fixed; z-index: 9600; background: var(--panel-bg, #2a2420);
 			border: 1px solid var(--border-color, #5a4a3a); border-radius: 6px; padding: 4px;
 			box-shadow: 0 4px 14px rgba(0,0,0,0.45); }
 		#sell-menu button { display: block; width: 100%; text-align: left; background: none; border: none;
@@ -10571,7 +10572,7 @@ function renderBuyList(data) {
 		<span class="sh-inv-poids">${lourd}${(+v.poids).toFixed(1)} kg</span>
 		<span class="sell-prix">${v.negocie ? '🤝 ' : ''}${formatPrix(v.prix)}</span>
 		<span class="sh-inv-actions">
-			${btn}
+			${btn}${g.manque ? '' : _lotBtn(v.prix_lot, bourse, `_buyLot(this,${idx})`)}
 			${marchBtn(null, v.item_id, 'achat')}
 		</span>
 	</li>`;
@@ -10776,7 +10777,7 @@ function _txGardeAchat(v, bourseCuivre, charge, chargeMax) {
 function _txToastAchat(data, itemId) {
 	const a = data && data.achete;
 	if (!a) return '';
-	const parts = ['Acheté : ' + a.nom + ' (−' + formatPrix(a.prix) + ')'];
+	const parts = ['Acheté : ' + a.nom + (a.quantite > 1 ? ' ×' + a.quantite : '') + ' (−' + formatPrix(a.prix) + ')'];
 	if (typeof data.charge === 'number' && data.charge_max) parts.push('🎒 ' + data.charge.toFixed(1) + ' / ' + data.charge_max + ' kg');
 	const reste = +(((data.achetables || []).find(e => e.item_id === itemId) || {}).qty || 0);
 	parts.push(reste ? 'reste ' + reste + ' en rayon' : 'plus rien en rayon');
@@ -10869,7 +10870,7 @@ function _txTampon(listId, ancienLi, pos, attr, cle, texte) {
 function _sellMenuFermer() {
 	const m = document.getElementById('sell-menu');
 	if (m) m.remove();
-	document.querySelectorAll('#sell-list .sell-menu-btn[aria-expanded="true"]')
+	document.querySelectorAll('.sell-menu-btn[aria-expanded="true"]')
 		.forEach(b => b.setAttribute('aria-expanded', 'false'));
 	document.removeEventListener('pointerdown', _sellMenuDehors, true);
 	document.removeEventListener('keydown', _sellMenuEchap, true);
@@ -10889,6 +10890,10 @@ function _sellMenuOuvrir(btn, idx) {
 	choix.textContent = v.garde ? '🔓 Rendre vendable' : '🔒 Garder (ne pas vendre)';
 	choix.onclick = () => { _sellMenuFermer(); garderObjet(v, !v.garde); };
 	m.appendChild(choix);
+	_menuPoser(m, btn);
+}
+// Pose le menu flottant sous (ou au-dessus de) son bouton ⋮, et arme sa fermeture.
+function _menuPoser(m, btn) {
 	document.body.appendChild(m);
 	const r = btn.getBoundingClientRect();
 	const w = m.offsetWidth, h = m.offsetHeight;
@@ -10897,6 +10902,62 @@ function _sellMenuOuvrir(btn, idx) {
 	btn.setAttribute('aria-expanded', 'true');
 	document.addEventListener('pointerdown', _sellMenuDehors, true);
 	document.addEventListener('keydown', _sellMenuEchap, true);
+}
+
+// ⋮ d'achat / de commande GROUPÉ : « Acheter 1 … n » (« Commander » pour un artisan), n =
+// ce que la bourse paie. `cumuls` = coûts CUMULÉS en cuivre servis par le serveur (`prix_lot`,
+// déjà bornés au rayon et à 10) — rien n'est redérivé ici (pur, testé par test_transaction_client).
+function _lotAtteignable(cumuls, bourseCuivre) {
+	let n = 0;
+	for (const c of (cumuls || [])) { if (+c > bourseCuivre) break; n++; }
+	return n;
+}
+// Le bouton ⋮ n'apparaît que si la bourse paie au moins deux exemplaires.
+function _lotBtn(cumuls, bourseCuivre, onclick, dataItem) {
+	if (_lotAtteignable(cumuls, bourseCuivre) < 2) return '';
+	const data = dataItem != null ? ` data-item="${escapeHtml(dataItem)}"` : '';
+	return `<button class="sell-menu-btn"${data} aria-haspopup="true" aria-expanded="false" onclick="${onclick}" title="Achat groupé">⋮</button>`;
+}
+// Le choix d'un chiffre VALIDE l'achat. Bourse relue à l'ouverture (elle a pu bouger).
+function _lotMenuOuvrir(btn, cumuls, verbe, choisir) {
+	const dejaOuvert = btn.getAttribute('aria-expanded') === 'true';
+	_sellMenuFermer();
+	if (dejaOuvert) return;
+	const n = _lotAtteignable(cumuls, _purseEnCuivre(_bourse));
+	const m = document.createElement('div');
+	m.id = 'sell-menu';
+	m.setAttribute('role', 'menu');
+	if (!n) {
+		const vide = document.createElement('div');
+		vide.style.padding = '6px 10px';
+		vide.textContent = 'Bourse insuffisante';
+		m.appendChild(vide);
+	}
+	for (let k = 1; k <= n; k++) {
+		const choix = document.createElement('button');
+		choix.setAttribute('role', 'menuitem');
+		choix.textContent = verbe + ' ' + k + ' — ' + _prixTexte(+cumuls[k - 1] || 0);
+		choix.onclick = () => { _sellMenuFermer(); choisir(k); };
+		m.appendChild(choix);
+	}
+	_menuPoser(m, btn);
+}
+function _buyLot(btn, idx) {
+	const v = (MARCHAND.achetables || [])[idx];
+	if (!v) return;
+	const li = btn.closest('li');
+	_lotMenuOuvrir(btn, v.prix_lot, 'Acheter', k => buyItem(v.item_id, li && li.querySelector('.sh-drop-btn'), k));
+}
+function commanderLot(btn) {
+	const v = (MARCHAND.catalogue || []).find(c => c.item_id === btn.dataset.item);
+	if (!v) return;
+	const li = btn.closest('li');
+	const principal = li && Array.from(li.querySelectorAll('.sh-drop-btn'))
+		.find(b => (b.getAttribute('onclick') || '').includes('commanderItem'));
+	_lotMenuOuvrir(btn, v.prix_lot, 'Commander', k => commanderItem(principal || btn, k));
+}
+function _smLot(btn) {
+	_lotMenuOuvrir(btn, _smEtat.prixLot, 'Commander', k => _smValider(k));
 }
 async function garderObjet(v, garde) {
 	const ctn = v.contenant ? {index_contenant: v.contenant.index, item_id_contenant: v.contenant.item_id} : null;
@@ -10955,7 +11016,8 @@ async function sellItem(index, itemId, compagnonId, btn, ctn) {
 	}
 }
 
-async function buyItem(itemId, btn) {
+async function buyItem(itemId, btn, quantite) {
+	const n = Math.max(1, +quantite || 1);   // achat groupé (⋮) : 1 à 10
 	const trouver = () => document.querySelector(`#buy-list li[data-item="${CSS.escape(itemId)}"]`);
 	const li = (btn && btn.closest('li')) || trouver();
 	if (li && li.classList.contains('tx-encours')) return;
@@ -10966,7 +11028,7 @@ async function buyItem(itemId, btn) {
 	try {
 		const res  = await fetch('api/buy_item', {
 			method: 'POST', headers: {'Content-Type': 'application/json'},
-			body: JSON.stringify({item_id: itemId})
+			body: JSON.stringify(n > 1 ? {item_id: itemId, quantite: n} : {item_id: itemId})
 		});
 		const data = await res.json();
 		if (!res.ok) {
@@ -10981,7 +11043,7 @@ async function buyItem(itemId, btn) {
 		updatePurse(data.purse, {anime: true});
 		_txRedessiner(data);
 		_appliquerFiche(data.fiche);   // grimoire acheté : « 📖 Apprendre » suit
-		_txTampon('buy-list', ligne, pos, 'data-item', itemId, 'Acquis ✓');
+		_txTampon('buy-list', ligne, pos, 'data-item', itemId, n > 1 ? `Acquis ×${n} ✓` : 'Acquis ✓');
 		const msg = _txToastAchat(data, itemId);
 		if (msg) showToast(msg);
 	} catch(err) {
@@ -11052,6 +11114,7 @@ function renderCmdCatalogue(data) {
 		if (scrollEl) scrollEl.classList.remove('scrollable');
 		return;
 	}
+	const bourse = _purseEnCuivre(_bourse);
 	list.innerHTML = ordre.map(idx => {
 		const v = cat[idx];
 		// ⚠️ L'item_id voyage en data-* lu en JS, JAMAIS dans un onclick="…('${x}')" :
@@ -11072,7 +11135,7 @@ function renderCmdCatalogue(data) {
 		<span class="sh-inv-poids">${v.poids_max != null ? `${(+v.poids).toFixed(1)}–${(+v.poids_max).toFixed(1)}` : (+v.poids).toFixed(1)} kg</span>
 		<span class="sell-prix">${formatPrix(v.prix)}</span>
 		<span class="sh-inv-actions">
-			<button class="sh-drop-btn" data-item="${escapeHtml(v.item_id)}" onclick="commanderItem(this)" title="Commander">Commander</button>
+			<button class="sh-drop-btn" data-item="${escapeHtml(v.item_id)}" onclick="commanderItem(this)" title="Commander">Commander</button>${_lotBtn(v.prix_lot, bourse, 'commanderLot(this)', v.item_id)}
 			${sm}
 		</span>
 	</li>`;
@@ -11239,9 +11302,11 @@ async function _cmdAction(url, body, btn) {
 	return data;
 }
 
-function commanderItem(btn) {
+function commanderItem(btn, quantite) {
+	const n = Math.max(1, +quantite || 1);   // commande groupée (⋮) : 1 à 10
 	_cmdLigneProvisoire(btn.dataset.item);
-	return _cmdAction('api/commande/passer', { item_id: btn.dataset.item }, btn);
+	return _cmdAction('api/commande/passer',
+		n > 1 ? { item_id: btn.dataset.item, quantite: n } : { item_id: btn.dataset.item }, btn);
 }
 function retirerCommande(btn) {
 	_cmdLigneOccupee(btn, '📦 retrait…');
@@ -11261,14 +11326,15 @@ function relancerCommande(btn) {
 // promesse est RÉSOLUE À NULL — sinon la commande resterait suspendue et son bouton
 // désactivé pour toujours (Convention §8).
 let _smResolve = null;
-let _smEtat = { itemId: null, choisies: [], baseIdx: -1 };
+let _smEtat = { itemId: null, choisies: [], baseIdx: -1, quantite: 1, prixLot: [] };
 
 function closeSurMesure() {
 	document.getElementById('sur-mesure-overlay').classList.add('clauses-hidden');
 	if (_smResolve) { const r = _smResolve; _smResolve = null; r(null); }
 }
 
-function _smValider() {
+function _smValider(quantite) {
+	_smEtat.quantite = Math.max(1, +quantite || 1);   // ⋮ du bouton Commander : 1 à 10
 	document.getElementById('sur-mesure-overlay').classList.add('clauses-hidden');
 	if (_smResolve) { const r = _smResolve; _smResolve = null; r(_smEtat.choisies.slice()); }
 }
@@ -11365,7 +11431,7 @@ function _smRender() {
 		<div class="sm-devis" id="sm-devis">${_smDevisVide()}</div>
 		<div style="display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem">
 			<button class="sh-drop-btn" onclick="closeSurMesure()">Annuler</button>
-			<button class="sh-drop-btn" id="sm-valider" onclick="_smValider()" ${_smEtat.choisies.length ? '' : 'disabled'}>Commander</button>
+			<button class="sh-drop-btn" id="sm-valider" onclick="_smValider()" ${_smEtat.choisies.length ? '' : 'disabled'}>Commander</button><span id="sm-lot"></span>
 		</div>`;
 }
 
@@ -11379,6 +11445,10 @@ function _smDevisVide() {
 async function _smRafraichirDevis() {
 	const box = document.getElementById('sm-devis');
 	if (!box) return;
+	// ⋮ de commande groupée : posé seulement par un devis réussi (prix connu).
+	_smEtat.prixLot = [];
+	const lot = document.getElementById('sm-lot');
+	if (lot) lot.innerHTML = '';
 	if (!_smEtat.choisies.length) { box.innerHTML = _smDevisVide(); return; }
 	box.innerHTML = '<p class="cmd-aide">Calcul du devis…</p>';
 	try {
@@ -11389,6 +11459,8 @@ async function _smRafraichirDevis() {
 		const data = await res.json();
 		if (!res.ok) { box.innerHTML = `<p class="sm-manque">${escapeHtml(data.detail || 'Devis impossible.')}</p>`; return; }
 		const d = data.devis || {};
+		_smEtat.prixLot = data.prix_lot || [];
+		if (lot) lot.innerHTML = _lotBtn(_smEtat.prixLot, _purseEnCuivre(_bourse), '_smLot(this)');
 		const ligne = (l, v) => `<div class="sm-devis-ligne"><span>${l}</span><span>${v} cu</span></div>`;
 		const manque = (data.manquantes || []).length
 			? `<p class="sm-manque">Il manque ${data.manquantes.map(_cmdManque).join(', ')} — la commande sera mise en attente.</p>` : '';
@@ -11426,7 +11498,7 @@ async function _chargerMatieresSurMesure(itemId) {
 
 async function commanderSurMesure(btn) {
 	if (btn) btn.disabled = true;
-	_smEtat = { itemId: btn.dataset.item, choisies: [], baseIdx: -1 };
+	_smEtat = { itemId: btn.dataset.item, choisies: [], baseIdx: -1, quantite: 1, prixLot: [] };
 	const offre = await _chargerMatieresSurMesure(_smEtat.itemId);
 	MARCHAND.cmdMatieres = offre.matieres || [];
 	MARCHAND.cmdExemplaires = offre.exemplaires || [];
@@ -11439,7 +11511,8 @@ async function commanderSurMesure(btn) {
 	// provisoire dit tout de suite où la commande est partie.
 	_cmdLigneProvisoire(_smEtat.itemId);
 	await _cmdAction('api/commande/passer',
-		{ item_id: _smEtat.itemId, matieres: choisies.map(id => ({ item: id, quantite: 1 })), base: _smBase() }, btn);
+		{ item_id: _smEtat.itemId, matieres: choisies.map(id => ({ item: id, quantite: 1 })), base: _smBase(),
+		  ...(_smEtat.quantite > 1 ? { quantite: _smEtat.quantite } : {}) }, btn);
 }
 
 // ── Tableau des quêtes (guilde) ───────────────────────────────────────

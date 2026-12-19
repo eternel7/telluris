@@ -2298,6 +2298,34 @@ def absorber_achat(lieu_doc: dict, item_doc: dict, recettes: list | None = None,
 			stock_mat[cle] = int(stock_mat.get(cle, 0)) + q
 
 
+# Achat groupé : jusqu'à LOT_ACHAT_MAX exemplaires en un geste (rayon ET commande).
+LOT_ACHAT_MAX = 10
+
+
+def quantite_lot(valeur) -> int | None:
+	"""`quantite` d'une requête d'achat groupé : absente ⇒ 1 (comportement d'avant) ;
+	hors de `1..LOT_ACHAT_MAX` ou illisible ⇒ None (l'appelant refuse)."""
+	if valeur is None:
+		return 1
+	try:
+		n = int(valeur)
+	except (TypeError, ValueError):
+		return None
+	return n if 1 <= n <= LOT_ACHAT_MAX and not isinstance(valeur, bool) else None
+
+
+def prix_lot_achat(relation_doc: dict | None, item_id: str, pmin: int, pmax: int,
+				   qty: int, cible: int, n_max: int = LOT_ACHAT_MAX) -> list[int]:
+	"""Coûts CUMULÉS en cuivre d'un achat groupé : `[prix de 1, de 2, …]`, au plus
+	`min(n_max, qty)` entrées. Chaque exemplaire se paie au prix du rayon RESTANT (comme
+	s'il était acheté seul, l'un après l'autre) : la même source sert la liste et `buy_item`."""
+	out, total = [], 0
+	for k in range(max(0, min(int(n_max), int(qty)))):
+		total += prix_marche(relation_doc, item_id, pmin, pmax, "achat", int(qty) - k, cible)
+		out.append(total)
+	return out
+
+
 def resolve_stock_vente(lieu_doc: dict, relation_doc: dict | None = None) -> list[dict]:
 	"""Stock de vente du lieu résolu en lignes affichables : item résolu + qty + prix
 	courant à l'achat (négocié ou base pondéré relation) + fourchette min–max.
@@ -2333,6 +2361,8 @@ def resolve_stock_vente(lieu_doc: dict, relation_doc: dict | None = None) -> lis
 			"prix_min_purse": cuivre_to_purse(pmin),
 			"prix_max_purse": cuivre_to_purse(pmax),
 			"negocie": negocie,
+			# Achat groupé (⋮ de la ligne) : coût cumulé de 1, 2, … exemplaires.
+			"prix_lot": prix_lot_achat(relation_doc, item_id, pmin, pmax, qty, cible),
 			**fiche_item_fields(item),
 		}
 		if ingredients is None:
