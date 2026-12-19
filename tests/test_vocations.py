@@ -138,10 +138,10 @@ def test_retour_reprend_le_niveau_acquis(prix_auteur):
 
 def test_compagnon_recrute_specialite_suit_portrait_reste(prix_auteur):
 	av = _perso(niveaux={"guerrier": 4}, points=30, type="aventurier",
-				specialite="Pilier.", image="guerrier_m_humain01.jpg")
+				specialite="Pilier.", image="guerrier_m_humain01.webp")
 	av["_id"] = "aventurier:g_1"
 	vocations.appliquer_changement(av, "templier", RULES_VOCS, TRANSITIONS)
-	assert av["specialite"] == "Gardien." and av["image"] == "guerrier_m_humain01.jpg"
+	assert av["specialite"] == "Gardien." and av["image"] == "guerrier_m_humain01.webp"
 
 
 # ── Endpoints ─────────────────────────────────────────────────────────────────

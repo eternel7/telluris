@@ -392,8 +392,8 @@ ENTREES = [
 # Image jointe à la requête (prompts_images § 0.5 : pour REPRODUIRE ce sujet, jamais pour un style), chemin
 # relatif à templates/resources/.
 REFERENCES = {"pnj_lucifer": "towns/coeur_du_cocyte02.jpg",
-			  "pnj_ombre_de_milo": "pnj/cartographe_Milo_hobbit_m.jpg",
-			  "pnj_ombre_d_elise": "pnj/herboriste_Elise_naine_f.jpg"}
+			  "pnj_ombre_de_milo": "pnj/cartographe_Milo_hobbit_m.webp",
+			  "pnj_ombre_d_elise": "pnj/herboriste_Elise_naine_f.webp"}
 
 
 def entrees():

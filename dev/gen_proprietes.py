@@ -28,7 +28,7 @@ types = [
 	{"id": M, "label": "Maison", "rang": 3, "image": "maison.jpg",
 	 "description": "Habitation individuelle : plusieurs pièces, un véritable foyer, du personnel en nombre limité.",
 	 "prix_cuivre": 80000, "revente_facteur": 0.6, "occupants_max": 5, "personnel_max": 4, "stockage_kg": 150},
-	{"id": D, "label": "Demeure", "rang": 4, "image": "demeure.jpg",
+	{"id": D, "label": "Demeure", "rang": 4, "image": "demeure.webp",
 	 "description": "Propriété importante : nombreuses pièces, personnel domestique, accueil d'invités.",
 	 "prix_cuivre": 300000, "revente_facteur": 0.6, "occupants_max": 10, "personnel_max": 10, "stockage_kg": 400},
 	{"id": Do, "label": "Domaine", "rang": 5, "image": "domaine.jpg",

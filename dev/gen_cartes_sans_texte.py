@@ -2,7 +2,7 @@
 # dev/gen_cartes_sans_texte.py
 # Cartes de pays (templates/resources/maps) débarrassées de leurs TEXTES, VILLES et FORTIFICATIONS, en LOT Gemini
 # (batch, -50 %), modèle Nano Banana 3 — demandé explicitement par l'auteur le 12/12/2026 (CLAUDE.md règle 22).
-# Prompt validé à la main par l'auteur sur france.webp, baltique_orientale.jpg et plaine_europeenne.jpg (déjà faites,
+# Prompt validé à la main par l'auteur sur france.webp, baltique_orientale.webp et plaine_europeenne.webp (déjà faites,
 # hors liste). Liste tirée d'une revue visuelle des 108 fichiers (12/12) : globes, hameau_3D, fortifications.webp,
 # atlantique_nord et islande (déjà propres) écartés.
 #
@@ -44,31 +44,31 @@ USD_PAR_IMAGE_LOT = 0.0168 + 1300 * 0.75e-6 + 1000 * 3.75e-6
 A_TRAITER = {
 	# texte seulement
 	**{f: "T" for f in (
-		"afrique.jpg", "alaska_yukon.webp", "amazonie.webp", "amerique_du_nord.webp", "amerique_du_sud.webp",
+		"afrique.webp", "alaska_yukon.webp", "amazonie.webp", "amerique_du_nord.webp", "amerique_du_sud.webp",
 		"anahuac.webp", "anatolie.webp", "antarctique.webp", "aotearoa.webp", "appalaches_floride.webp",
 		"arabie.webp", "arctique_canadien.webp", "asie.webp", "atacama_calchaqui.webp", "atlantique_sud.webp",
 		"baie_d_hudson_labrador.webp", "baikal.webp", "bresil_atlantique.webp", "californie_grand_bassin.webp",
 		"caraibes.webp", "chine_du_nord.webp", "chine_du_sud.webp", "cote_nord_ouest.webp", "deccan_lanka.webp",
 		"detroit_de_bering.webp", "gange_himalaya.webp", "grandes_plaines.webp", "grands_lacs_americains.webp",
 		"groenland.webp", "iakoutie.webp", "indochine.webp", "indus_cachemire.webp", "insulinde.webp",
-		"japon.webp", "kamtchatka.webp", "madagascar.jpg", "mandchourie_coree.webp", "mesopotamie.webp",
-		"mexique_du_nord.webp", "mongolie.webp", "namib_kalahari.jpg", "nouvelle_grenade.webp",
+		"japon.webp", "kamtchatka.webp", "madagascar.webp", "mandchourie_coree.webp", "mesopotamie.webp",
+		"mexique_du_nord.webp", "mongolie.webp", "namib_kalahari.webp", "nouvelle_grenade.webp",
 		"nouvelle_guinee_melanesie.webp", "ocean_indien.webp", "oceanie.webp", "pacifique_nord.webp",
 		"pacifique_sud.webp", "pampa_parana.webp", "patagonie.webp", "pays_maya.webp", "perou_andes.webp",
 		"perse.webp", "philippines_moluques.webp", "siberie_occidentale.webp", "steppe_kazakhe.webp",
 		"tibet_tarim.webp", "transoxiane.webp", "world.webp")},
 	# texte + villes
 	**{f: "TV" for f in (
-		"abyssinie.jpg", "afrique_du_nord.webp", "basse_volga.jpg", "europe.webp", "ifriqiya.jpg", "italie.webp",
-		"laponie.jpg", "nubie.jpg", "steppe_pontique.jpg")},
+		"abyssinie.webp", "afrique_du_nord.webp", "basse_volga.webp", "europe.webp", "ifriqiya.webp", "italie.webp",
+		"laponie.webp", "nubie.webp", "steppe_pontique.webp")},
 	# texte + villes + fortifications
 	**{f: "TVF" for f in (
-		"angleterre.webp", "angola.jpg", "australie.webp", "balkans.jpg", "caucase.jpg", "egypte.webp",
-		"espagne.webp", "germanie_du_sud.jpg", "grand_nord.jpg", "grands_lacs.jpg", "lac_tchad.jpg", "le_cap.jpg",
-		"levant.webp", "manche.jpg", "maroc.jpg", "moscovie.jpg", "pannonie.jpg", "pologne_ruthenie.jpg",
-		"roumanie.webp", "scandinavie_meridionale.jpg", "senegambie.jpg", "volga_oural.jpg", "zambeze.jpg")},
+		"angleterre.webp", "angola.webp", "australie.webp", "balkans.webp", "caucase.webp", "egypte.webp",
+		"espagne.webp", "germanie_du_sud.webp", "grand_nord.webp", "grands_lacs.webp", "lac_tchad.webp", "le_cap.webp",
+		"levant.webp", "manche.webp", "maroc.webp", "moscovie.webp", "pannonie.webp", "pologne_ruthenie.webp",
+		"roumanie.webp", "scandinavie_meridionale.webp", "senegambie.webp", "volga_oural.webp", "zambeze.webp")},
 	# villes + fortifications, sans texte
-	**{f: "VF" for f in ("bassin_du_congo.jpg", "cote_de_guinee.jpg")},
+	**{f: "VF" for f in ("bassin_du_congo.webp", "cote_de_guinee.webp")},
 }
 
 # Rapports acceptés par `imageConfig.aspectRatio` : on prend le plus proche de l'original, puis on remet l'image

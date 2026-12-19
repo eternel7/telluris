@@ -38,7 +38,7 @@ VOCATIONS = {
 }
 EPEE = {"_id": "item:Epee_courte", "type": "item", "nom": "Épée courte", "categorie": "arme",
 		"slots": ["main_droite"], "poids": 2, "portee": 1}
-PORTRAITS = ["guerrier_m_humain01.jpg", "guerrier_f_humain01.jpg", "assassin_m_elfe01.jpg"]
+PORTRAITS = ["guerrier_m_humain01.webp", "guerrier_f_humain01.webp", "assassin_m_elfe01.jpg"]
 
 
 @pytest.fixture
@@ -98,7 +98,7 @@ def recrue(rid="aventurier:guilde_abc", statut="offert", **champs):
 	base = {
 		"_id": rid, "type": "aventurier", "statut": statut, "giver": "lieu:guilde",
 		"prenom": "Aldric", "nom": "Ferrant", "sex": "M", "race": "humain",
-		"voc": "guerrier", "image": "guerrier_m_humain01.jpg", "rang": "F",
+		"voc": "guerrier", "image": "guerrier_m_humain01.webp", "rang": "F",
 		"exigences": {"part_butin_pct": 20, "clauses": []},
 		"or": 0, "argent": 0, "cuivre": 0,
 		"genere_at": 1000, "expire_at": 9000,
@@ -215,12 +215,12 @@ def test_pivot_build_joueur_snapshot(monde):
 
 
 def test_choisir_portrait_sexe_et_race_stricts():
-	pool = ["assassin_f_elfe01.jpg", "assassin_m_nain01.jpg", "voleur_m_humain01.jpg",
-			"voleur_m_nain01.jpg"]
-	assert recrutement.choisir_portrait("assassin", "F", "elfe", pool) == "assassin_f_elfe01.jpg"
+	pool = ["assassin_f_elfe01.webp", "assassin_m_nain01.webp", "voleur_m_humain01.webp",
+			"voleur_m_nain01.webp"]
+	assert recrutement.choisir_portrait("assassin", "F", "elfe", pool) == "assassin_f_elfe01.webp"
 	# Repli de VOCATION seulement : pas de voleur nain M ? si → sinon même sexe + race.
 	assert recrutement.choisir_portrait("barbare", "M", "nain", pool) in (
-		"assassin_m_nain01.jpg", "voleur_m_nain01.jpg")
+		"assassin_m_nain01.webp", "voleur_m_nain01.webp")
 	# Aucun portrait de la race (ou du sexe) demandé ⇒ RIEN, jamais une autre race.
 	assert recrutement.choisir_portrait("assassin", "F", "nain", pool) == ""
 	assert recrutement.choisir_portrait("assassin", "M", "ogre", pool) == ""

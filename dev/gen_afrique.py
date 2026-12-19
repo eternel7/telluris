@@ -30,21 +30,21 @@ RACINE = moteur.RACINE
 SORTIE = os.path.join(RACINE, "jsons", "afrique_a_importer.json")
 
 CARTES = {
-	"afrique": ("afrique.jpg", "Afrique"),
-	"maroc": ("maroc.jpg", "Maroc et Canaries"),
-	"ifriqiya": ("ifriqiya.jpg", "Ifriqiya et Tripolitaine"),
-	"senegambie": ("senegambie.jpg", "Sénégambie et Niger"),
-	"cote_de_guinee": ("cote_de_guinee.jpg", "Côte de Guinée"),
-	"lac_tchad": ("lac_tchad.jpg", "Lac Tchad et Cameroun"),
-	"nubie": ("nubie.jpg", "Nubie"),
-	"abyssinie": ("abyssinie.jpg", "Abyssinie et Corne"),
-	"bassin_du_congo": ("bassin_du_congo.jpg", "Bassin du Congo"),
-	"grands_lacs": ("grands_lacs.jpg", "Grands Lacs et côte swahilie"),
-	"angola": ("angola.jpg", "Angola et Katanga"),
-	"zambeze": ("zambeze.jpg", "Zambèze"),
-	"namib_kalahari": ("namib_kalahari.jpg", "Namib et Kalahari"),
-	"le_cap": ("le_cap.jpg", "Le Cap"),
-	"madagascar": ("madagascar.jpg", "Madagascar"),
+	"afrique": ("afrique.webp", "Afrique"),
+	"maroc": ("maroc.webp", "Maroc et Canaries"),
+	"ifriqiya": ("ifriqiya.webp", "Ifriqiya et Tripolitaine"),
+	"senegambie": ("senegambie.webp", "Sénégambie et Niger"),
+	"cote_de_guinee": ("cote_de_guinee.webp", "Côte de Guinée"),
+	"lac_tchad": ("lac_tchad.webp", "Lac Tchad et Cameroun"),
+	"nubie": ("nubie.webp", "Nubie"),
+	"abyssinie": ("abyssinie.webp", "Abyssinie et Corne"),
+	"bassin_du_congo": ("bassin_du_congo.webp", "Bassin du Congo"),
+	"grands_lacs": ("grands_lacs.webp", "Grands Lacs et côte swahilie"),
+	"angola": ("angola.webp", "Angola et Katanga"),
+	"zambeze": ("zambeze.webp", "Zambèze"),
+	"namib_kalahari": ("namib_kalahari.webp", "Namib et Kalahari"),
+	"le_cap": ("le_cap.webp", "Le Cap"),
+	"madagascar": ("madagascar.webp", "Madagascar"),
 }
 SOUS_CATEGORIES = {"afrique": "continent"}
 

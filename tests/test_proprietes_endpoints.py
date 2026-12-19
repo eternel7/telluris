@@ -260,17 +260,17 @@ def test_visiteur_ne_gere_pas(monde):
 def test_changer_image_au_seul_proprietaire(monde, monkeypatch):
 	rp = monde["rp"]
 	monde["docs"]["rules:regions"] = {"_id": "rules:regions", "regions": {"europe": {"nom": "Europe"}}}
-	monkeypatch.setattr(rp, "_fichiers_images", lambda: ["maison.jpg", "maison_europe01.jpg", "demeure_europe01.jpg"])
+	monkeypatch.setattr(rp, "_fichiers_images", lambda: ["maison.jpg", "maison_europe01.webp", "demeure_europe01.webp"])
 	char = _perso()
 	prop = _entrer(monde, char)
 	vue = _appel(monde, char, rp.ici, None)
-	assert [c["fichier"] for c in vue["images"]["choix"]] == ["maison.jpg", "maison_europe01.jpg"]
-	data = _appel(monde, char, rp.changer_image, None, {"image": "maison_europe01.jpg"})
-	assert prop["image"] == "maison_europe01.jpg" and data["images"]["courante"] == "maison_europe01.jpg"
+	assert [c["fichier"] for c in vue["images"]["choix"]] == ["maison.jpg", "maison_europe01.webp"]
+	data = _appel(monde, char, rp.changer_image, None, {"image": "maison_europe01.webp"})
+	assert prop["image"] == "maison_europe01.webp" and data["images"]["courante"] == "maison_europe01.webp"
 	assert prop["type_propriete"] == "maison"
 	with pytest.raises(HTTPException) as e:
-		_appel(monde, char, rp.changer_image, None, {"image": "demeure_europe01.jpg"})
-	assert e.value.status_code == 409 and prop["image"] == "maison_europe01.jpg"
+		_appel(monde, char, rp.changer_image, None, {"image": "demeure_europe01.webp"})
+	assert e.value.status_code == 409 and prop["image"] == "maison_europe01.webp"
 	visiteur = _perso(_id="character:b", lieu=prop["_id"])
 	assert _appel(monde, visiteur, rp.ici, None)["images"] is None
 	with pytest.raises(HTTPException) as e:

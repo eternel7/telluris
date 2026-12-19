@@ -93,7 +93,7 @@ SOCLE = {
 # La grille grandit avec le palier (§ 12.1) ; ses proportions suivent celles de l'image.
 # Proportions = celles des prompts (docs/prompts_images.md § 6) : 16:9, 3:2, puis 5:4.
 MODELES = [
-	("campement", "clairiere_du_charbonnier.jpg", 22, 12),
+	("campement", "clairiere_du_charbonnier.webp", 22, 12),
 	("hameau", "hameau.png", 21, 14),
 	("bourgade", "hameau.png", 27, 18),
 	("village", "hameau.png", 33, 22),

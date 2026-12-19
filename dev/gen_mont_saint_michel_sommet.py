@@ -16,7 +16,7 @@
 # Seigneur quel que soit le profil tiré (fourchette posée sur l'espèce) : le grade ne joue que
 # sur son XP.
 #
-# IMAGE : `templates/resources/battle_maps/mont_saint_michel_sommet.jpg` (1408 × 768, Auteur
+# IMAGE : `templates/resources/battle_maps/mont_saint_michel_sommet.webp` (1408 × 768, Auteur
 # 16/11, vue trois-quarts) ; grille 30 × 17 RELEVÉE À L'ŒIL sur cette image (`PLATEAU`, rangée par
 # rangée, moins `obstacles()`) : plateau d'herbe et de granit praticable, chapelle, foyer et
 # rochers bloquants, escalier taillé en diagonale (de la grève (13,15) au plateau (16,11)).
@@ -63,7 +63,7 @@ LIEU_ID = "lieu:sommet_du_mont_saint_michel"
 LINK_ID = "link:sommet_du_mont_saint_michel_to_france"
 FRANCE = "lieu:france"
 MONT_FRANCE = (23, 14)          # l'îlot dessiné sur la carte de France
-IMAGE = "mont_saint_michel_sommet.jpg"
+IMAGE = "mont_saint_michel_sommet.webp"
 IMAGE_TAILLE = (1408, 768)
 COLS, ROWS = 30, 17
 ARRIVEE = (15, 11)              # haut de l'escalier taillé, au sud

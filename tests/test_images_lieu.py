@@ -47,3 +47,14 @@ def test_une_seule_variante_servable_vaut_l_image_du_lieu():
 	assert images_lieu.poser_image_tiree(perso, lieu, existe, True)
 	assert "image_tiree" not in perso
 	assert images_lieu.image_effective(perso, lieu, existe) == "a01.jpg"
+
+def test_variante_pnj_jamais_sur_une_scene_de_fete_ou_de_nuit():
+	"""Vendanges d'Auxerre (19/12/2026) : la variante « avec Milo » écrasait l'image de la fête."""
+	pnjs = [{"ici": False, "image_lieu": "absent_ailleurs.jpg"},
+			{"ici": True, "image_lieu": "manquante.jpg"},
+			{"ici": True, "image_lieu": "milo.jpg"},
+			{"ici": True, "image_lieu": "second.jpg"}]
+	existe = lambda f: f in ("milo.jpg", "second.jpg", "absent_ailleurs.jpg")
+	assert images_lieu.variante_pnj(pnjs, False, existe) == "milo.jpg", "le premier présent servable"
+	assert images_lieu.variante_pnj(pnjs, True, existe) is None, "fête ou nuit : la scène reste"
+	assert images_lieu.variante_pnj([], False, existe) is None

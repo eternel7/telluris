@@ -18,7 +18,7 @@ Matières (couleur Lab moyenne de la sous-case + écart-type de sa clarté, la �
   ⚠️ L'ombre bleutée d'une tour ou d'un toit d'ardoise a la couleur de l'eau : une tache d'eau
   n'est gardée que si la VÉGÉTATION en borde la plus grande part (`eau_bord_vegetal`).
 
-Seuils dans `REGLES_MATIERES`, calibrés sur towns/camelot_capital.jpg (illustration peinte à
+Seuils dans `REGLES_MATIERES`, calibrés sur towns/camelot_capital.webp (illustration peinte à
 dominante chaude) ; la clarté L va de 0 à 100, a et b sont les axes vert-rouge et bleu-jaune.
 """
 

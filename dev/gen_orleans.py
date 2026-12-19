@@ -155,7 +155,7 @@ def grille(spec: dict) -> list:
 # ── Temples et donjons ────────────────────────────────────────────────────────────────────
 # slug → lieu du temple, donjon, rang, grades, espèces, nombre de monstres, Templier.
 TEMPLES = {
-	"saint_loup": {"label": "Le temple de Saint-Loup", "image": "temple_orleans_saint_loup.jpg",
+	"saint_loup": {"label": "Le temple de Saint-Loup", "image": "temple_orleans_saint_loup.webp",
 		"salle": "foret", "rang": "D", "grades": (2, 3), "nb": 3,
 		"especes": ["espece:loup_geant", "espece:grand_sanglier", "espece:araignee_geante", "espece:homme_arbre"],
 		"donjon": "La forêt de Saint-Loup",
@@ -164,7 +164,7 @@ TEMPLES = {
 			"en sont sorties jusqu'aux murs d'Orléans. C'était la première des vagues que Jeanne a brisées.",
 		"salle_label": "La clairière de Saint-Loup", "tags": ["donjon", "foret"],
 		"templier": "florent_d_illiers"},
-	"tourelles": {"label": "Le temple des Tourelles", "image": "temple_orleans_tourelles.jpg",
+	"tourelles": {"label": "Le temple des Tourelles", "image": "temple_orleans_tourelles.webp",
 		"salle": "crue", "rang": "C", "grades": (3, 4), "nb": 4,
 		"especes": ["espece:marid", "espece:ondin", "espece:naiade", "espece:serpent_geant"],
 		"donjon": "La Crue des Tourelles",
@@ -174,7 +174,7 @@ TEMPLES = {
 		"salle_label": "L'aval de la Crue", "tags": ["donjon", "fleuve", "eau"],
 		"templier": "raoul_de_gaucourt", "reinfestation": True},
 	"saint_jean_le_blanc": {"label": "Le temple de Saint-Jean-le-Blanc",
-		"image": "temple_orleans_saint_jean_le_blanc.jpg",
+		"image": "temple_orleans_saint_jean_le_blanc.webp",
 		"salle": "ciel", "rang": "B", "grades": (4, 5), "nb": 4,
 		"especes": ["espece:harpie", "espece:wyvern", "espece:griffon", "espece:gargouille"],
 		"donjon": "Le ciel de Saint-Jean-le-Blanc",
@@ -183,7 +183,7 @@ TEMPLES = {
 			"Jeanne abattit de sa Lance. Les Paladins s'y exercent encore au-dessus de la Loire.",
 		"salle_label": "Les falaises des nuées", "tags": ["donjon", "montagne", "ciel"],
 		"templier": "archambaud_de_villars"},
-	"sainte_croix": {"label": "La cathédrale Sainte-Croix", "image": "temple_orleans_sainte_croix.jpg",
+	"sainte_croix": {"label": "La cathédrale Sainte-Croix", "image": "temple_orleans_sainte_croix.webp",
 		"salle": "croix", "rang": "B", "grades": (4, 5), "nb": 5,
 		"especes": ["espece:doppleganger", "espece:revenant", "espece:spectre", "espece:demon_mineur"],
 		"donjon": "La Croix",
@@ -216,7 +216,7 @@ TEMPLIERS = {
 		"pont. » Il regarde l'arche murée. « Derrière, un fleuve en crue, et des marids qui la mènent. Les "
 		"Architectes disent que c'est le même monde qu'au tombeau de l'Urne, à Petra : avant la Vague, ce seuil "
 		"y menait. Le vieux Charles dit qu'il a vu la source, là-bas. Moi, j'ai vu ce qui en remonte. »"),
-	"archambaud_de_villars": ("Archambaud de Villars", "ogre", "templier_ogre_m_garde_temple01.jpg",
+	"archambaud_de_villars": ("Archambaud de Villars", "ogre", "templier_ogre_m_garde_temple01.webp",
 		"Templier ogre de la garde de Saint-Jean-le-Blanc. Il partage ses murs avec les Paladins du guet, qui "
 		"regardent le ciel pendant qu'il regarde la porte.",
 		"Sous la tour sans toit de Saint-Jean-le-Blanc, des plumes grandes comme des rames jonchent la cour. "
@@ -226,7 +226,7 @@ TEMPLIERS = {
 		"Il désigne les terrasses où guettent les Paladins. « Jeanne les a abattues avec un trait que personne "
 		"ne savait lancer : le Rayon, qu'on apprenait dans les livres, devenu Lance. Elle l'a appris aux "
 		"Paladins de Lutecia, et ceux de Montmartre le transmettent encore de maître à élève. »"),
-	"jamet_du_tillay": ("Jamet du Tillay", "ogre", "templier_ogre_m_garde_temple02.jpg",
+	"jamet_du_tillay": ("Jamet du Tillay", "ogre", "templier_ogre_m_garde_temple02.webp",
 		"Templier ogre de la garde de Sainte-Croix. Il ne quitte pas des yeux la borne du parvis, comme s'il "
 		"craignait qu'elle change de place.",
 		"Les portes de la cathédrale Sainte-Croix sont closes et barrées ; seule la poterne du parvis s'ouvre. "
@@ -281,7 +281,7 @@ def templier(slug: str, temple: dict) -> dict:
 
 # ── PNJ propres à Orléans ─────────────────────────────────────────────────────────────────
 def charles() -> dict:
-	return pnj_doc("charles_d_orleans", "Charles d'Orléans", "humain", "noble", "pnj_humain_m_charles_d_orleans01.jpg",
+	return pnj_doc("charles_d_orleans", "Charles d'Orléans", "humain", "noble", "pnj_humain_m_charles_d_orleans01.webp",
 		"Héritier d'une vieille famille d'Orléans, sans charge ni siège au conseil. Poète. Emporté par la Crue "
 		"des Tourelles, il en est revenu vingt-cinq ans plus tard, le manteau encore taché de limon. Il passe ses "
 		"journées sur le pont à regarder l'eau.",
@@ -336,7 +336,7 @@ def charles() -> dict:
 
 def architecte() -> dict:
 	return pnj_doc("ermengarde_des_arches", "Maîtresse Ermengarde des Arches", "nain", "architecte",
-		"architecte_nain_f_orleans01.jpg",
+		"architecte_nain_f_orleans01.webp",
 		"Architecte des portails de l'institut de Lutecia, en résidence à Orléans au port du Châtelet, selon le "
 		"pacte de Jeanne. Une naine aux tresses rousses et aux lunettes relevées, qui parle au portail de Lyon "
 		"comme à une mule têtue.",
@@ -455,15 +455,15 @@ def natiru(dump_doc: dict) -> dict:
 
 # ── Assemblage ────────────────────────────────────────────────────────────────────────────
 PORTAILS = {
-	"chatelet": {"label": "Le port du Châtelet", "image": "orleans_chatelet_portail.jpg", "vers": LYON,
+	"chatelet": {"label": "Le port du Châtelet", "image": "orleans_chatelet_portail.webp", "vers": LYON,
 		"texte": "Sous la halle du port du Châtelet, une arche ancienne aux motifs usés encadre un voile dont la "
 			"couleur hésite entre le bleu et le jaune. Des cristaux jaunes le tiennent ; il mène à Lyon, où la "
 			"Saône rejoint le Rhône.",
 		"arrivee": "Orléans — par le port du Châtelet",
 		"pnj": [{"character": "pnj:ermengarde_des_arches", "nom": "Maîtresse Ermengarde des Arches",
-			"portrait": "architecte_nain_f_orleans01.jpg", "probabilite": 1,
+			"portrait": "architecte_nain_f_orleans01.webp", "probabilite": 1,
 			"description": "Une naine en tablier de cuir règle un cristal jaune au pied de l'arche."}]},
-	"bourgogne": {"label": "La porte de Bourgogne", "image": "orleans_bourgogne_portail.jpg", "vers": BRUGES,
+	"bourgogne": {"label": "La porte de Bourgogne", "image": "orleans_bourgogne_portail.webp", "vers": BRUGES,
 		"texte": "Dans la cour de la porte de Bourgogne, entre deux tours rondes, un voile d'un bleu limpide tient "
 			"sans faiblir. Les charrettes de grain et de vin y partent pour Bruges ; les draps de Flandre en "
 			"arrivent.",
@@ -513,7 +513,7 @@ def docs_orleans(par_id: dict, erreurs: list) -> list:
 			"description": tpl["description"].split(".")[0] + "."}]
 		if slug == "tourelles":
 			pnj.append({"character": "pnj:charles_d_orleans", "nom": "Charles d'Orléans",
-				"portrait": "pnj_humain_m_charles_d_orleans01.jpg", "probabilite": 0.7,
+				"portrait": "pnj_humain_m_charles_d_orleans01.webp", "probabilite": 0.7,
 				"description": "Un vieil homme en velours passé regarde l'arche murée, une liasse de feuillets contre lui."})
 		docs.append({"_id": tid, "type": "lieu", "label": t["label"], "image": t["image"],
 			"categorie": "temple_portail", "sous_categorie": "temple", "lieu_parent": CITE, "pnj": pnj})

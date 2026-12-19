@@ -78,7 +78,7 @@ PORTRAIT_COMMANDEUR = "templier_humain_m_commandeur_enclos01.png"
 # Images à livrer par l'Auteur (prompts dans la séance, § Prompts d'image des vestiges).
 IMAGE_GALERIE = "galerie_du_commandeur01.webp"
 IMAGE_ANTICHAMBRE = "antichambre_de_l_arche01.webp"
-IMAGE_SALLE = "salle_de_l_arche_eteinte.jpg"
+IMAGE_SALLE = "salle_de_l_arche_eteinte.webp"
 
 # Présences et conditions — les trois états (AVANT · PENDANT · APRÈS, telluris-quetes-pnj).
 ESCORTE_ACTIVE = {"quete_active": {"types": ["escorte"], "cible": RETOUR}}
@@ -338,7 +338,7 @@ def lieux_neufs():
 				  "refus": "La porte de l'antichambre ne s'ouvre que de l'intérieur, et pas encore.",
 				  "conditions": [{"enigme_resolue": {"id": E_RETOUR}}]},
 	}
-	# Battle map : grille LUE sur `battle_maps/salle_de_l_arche_eteinte.jpg` (1232×864, 20 × 14
+	# Battle map : grille LUE sur `battle_maps/salle_de_l_arche_eteinte.webp` (1232×864, 20 × 14
 	# cases de 61,6 px) : dallage colonnes 2-17 / lignes 2-11, murs de roche tout autour ; le
 	# massif de pierre de l'arche (x ≈ 445-785 px, jusqu'à y ≈ 250 px) ferme les colonnes 7-12 des
 	# lignes 2-3 ; les piliers du chambranle de la porte avancent dans la salle (8,11 et 11,11) ;

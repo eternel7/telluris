@@ -143,7 +143,7 @@ def _lieu(sujet, peuple=True):
 	return f"Réalise l'image {sujet} {FOULE + ' ' if peuple else ''}Aucun portail magique. {STYLE}"
 
 
-ZAYDU_PORTRAIT = "pnj/guilde_hobbit_m_petra01.jpg"
+ZAYDU_PORTRAIT = "pnj/guilde_hobbit_m_petra01.webp"
 
 # (clé, genre, base du fichier, titre, prompt) — même forme que le lot 1.
 ENTREES += [

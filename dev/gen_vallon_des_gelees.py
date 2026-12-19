@@ -12,7 +12,7 @@
 #   · Espèces existantes (`espece:lapin_cornu`, `espece:slime`, `espece:mere_gelee`) : rien de neuf au bestiaire.
 #
 # Images : cartes de combat déjà au dépôt, inutilisées par tout lieu, recopiées en .webp sous le nom des étages
-# (map0024.jpg → prairie, foret_riviere0001.png → sous-bois, map0001.jpg réduite à 1260 px → creux).
+# (map0024.webp → prairie, foret_riviere0001.png → sous-bois, map0001.webp réduite à 1260 px → creux).
 # ⚠️ Grilles PROVISOIRES : prairie et sous-bois = première passe de `dev/gen_grille_image.py --profil=foret
 # --connexite`, creux = clairière tracée à la main (ellipse). À recaler dans l'éditeur : une grille, une case de
 # passage déjà en base y font foi, le générateur ne les écrase pas.

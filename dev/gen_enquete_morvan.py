@@ -56,9 +56,9 @@ BERGERE = "pnj:bergere_margot_gueneau"
 CHARBONNIER = "pnj:charbonnier_pierre_chaumereuil"
 MENEUSE = "pnj:meneuse_de_loups_jacotte"
 PORTRAITS = {
-	BERGERE: "bergere_Margot_Gueneau_hobbit_f.jpg",
-	CHARBONNIER: "charbonnier_Pierre_Chaumereuil_ogre_m.jpg",
-	MENEUSE: "meneuse_de_loups_Jacotte_elfe_f.jpg",
+	BERGERE: "bergere_Margot_Gueneau_hobbit_f.webp",
+	CHARBONNIER: "charbonnier_Pierre_Chaumereuil_ogre_m.webp",
+	MENEUSE: "meneuse_de_loups_Jacotte_elfe_f.webp",
 }
 # Carte de France : Auxerre occupe (50,18)-(50,19), Escolives (50,21). Dun-les-Places est à
 # une douzaine de lieues au sud-est, dans le Morvan (≈ 0,2° de latitude par case).
@@ -416,7 +416,7 @@ def docs_neufs() -> list:
 			"_id": VILLAGE,
 			"type": "lieu",
 			"label": "Dun-les-Places",
-			"image": "dun_les_places.jpg",
+			"image": "dun_les_places.webp",
 			"categorie": "chemin",
 			"lieu_parent": "lieu:france",
 			"pnj": [
@@ -446,7 +446,7 @@ def docs_neufs() -> list:
 			"_id": CLAIRIERE,
 			"type": "lieu",
 			"label": "La clairière du charbonnier",
-			"image": "clairiere_du_charbonnier.jpg",
+			"image": "clairiere_du_charbonnier.webp",
 			"categorie": "battle_map",
 			"dimensions": {"x": len(GRILLE_CLAIRIERE[0]), "y": len(GRILLE_CLAIRIERE)},
 			"cells": cells_clairiere(),

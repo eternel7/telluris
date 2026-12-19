@@ -4,7 +4,7 @@ Bibliothèque de `dev/gen_voisins_france.py` (fichier à importer unique) ; mêm
 `gen_plaine_europeenne` : le territoire du voisin que montre une carte est mis à 0, la
 connexion se pose SUR la frontière, du côté accessible.
 
-  · PANNONIE (`maps/pannonie.jpg` : Alpes orientales, Adriatique, plaine du Danube,
+  · PANNONIE (`maps/pannonie.webp` : Alpes orientales, Adriatique, plaine du Danube,
     Carpates) — lieu de pays créé s'il est absent, grille du profil `pays` repartie d'un nav
     VIDE. ⚠️ `masque_eau` y lit aussi le vert pâle de la plaine hongroise et les neiges des
     Alpes comme de l'eau : seuls les murs du cadre de l'Adriatique (`NAV_ADRIATIQUE`) sont
@@ -42,7 +42,7 @@ from dev.gen_plaine_europeenne import (  # noqa: E402
 	libelles_de, sans_rev, zone_de)
 from dev.gen_villes_images import poser_grille  # noqa: E402
 
-IMAGE_PANNONIE = "pannonie.jpg"
+IMAGE_PANNONIE = "pannonie.webp"
 PANNONIE = "lieu:pannonie"
 ITALIE = "lieu:italie"
 ROUMANIE = "lieu:roumanie"

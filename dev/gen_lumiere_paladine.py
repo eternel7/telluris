@@ -117,7 +117,7 @@ MAITRES = [
 		"lieu": "lieu:montmartre",
 		"nom": "Dame Geneviève",
 		"race": "humain",
-		"portrait": "paladin_humain_f_montmartre01.jpg",
+		"portrait": "paladin_humain_f_montmartre01.webp",
 		"presence": "Une paladine aux cheveux gris coupés court, descendue des terrasses de la "
 					"basilique, qui regarde le ciel plus souvent que les convois.",
 		"description": "Maîtresse de guet du Sacré-Cœur. Les vieux de Lutecia disent qu'une "
@@ -150,7 +150,7 @@ MAITRES = [
 		"cases": [[50, 8]],
 		"nom": "Sœur Marguerite",
 		"race": "elfe",
-		"portrait": "paladin_elfe_f_bruges01.jpg",
+		"portrait": "paladin_elfe_f_bruges01.webp",
 		"presence": "Une sœur de Bataille du Béguinage, en manteau gris, descendue du Beffroi. "
 					"Elle compte les coups de cloche sans y penser.",
 		"description": "Sœur de Bataille du Béguinage de Bruges, maîtresse de tir du Beffroi. "
@@ -182,7 +182,7 @@ MAITRES = [
 		"cases": [[44, 24]],
 		"nom": "Turpin",
 		"race": "ogre",
-		"portrait": "paladin_ogre_m_aix01.jpg",
+		"portrait": "paladin_ogre_m_aix01.webp",
 		"presence": "Un paladin ogre d'un âge indéfinissable, descendu du Granusturm, le "
 					"manteau rapiécé aux épaules.",
 		"description": "Maître de guet du Granusturm. Il se dit l'un des pairs de la cour de "
@@ -212,7 +212,7 @@ MAITRES = [
 		"cases": [[57, 19]],
 		"nom": "Auðr",
 		"race": "elfe",
-		"portrait": "paladin_elfe_f_reykjavik01.jpg",
+		"portrait": "paladin_elfe_f_reykjavik01.webp",
 		"presence": "Une paladine elfe au manteau doublé de fourrure, descendue de "
 					"Hallgrímskirkja, qui garde les yeux sur les montagnes.",
 		"description": "Paladine de Hallgrímskirkja, sur les voies terrestres de l'Islande. Les "

@@ -32,7 +32,7 @@ Dix rois gouvernent Atlantis, un par lignée des anneaux. Tous les cinq ou six a
 
 ## 🗂 Échanges de travail
 
-- **Source :** séance Claude Code des 11 et 12/10/2026. L'Auteur fournit l'image d'Atlantis (`templates/resources/towns/atlantis_capital.jpg`), demande une description, retient des pistes, apporte ses propres décisions, puis valide en mode plan une histoire et un état actuel proposés par Claude Code.
+- **Source :** séance Claude Code des 11 et 12/10/2026. L'Auteur fournit l'image d'Atlantis (`templates/resources/towns/atlantis_capital.webp`), demande une description, retient des pistes, apporte ses propres décisions, puis valide en mode plan une histoire et un état actuel proposés par Claude Code.
 - **Créée :** 12/10/2026
 - **Statut :** **adoptée par l'Auteur**. Pas de `lieu:*` correspondant au dump. Les ères sont celles du découpage en quatre ([frise fusionnée](../monde/20261011_frise_chronologique_fusionnee.md) § 1).
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20261012_histoire_d_atlantis.md`.

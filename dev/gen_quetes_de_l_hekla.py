@@ -79,7 +79,7 @@ Q_PAROLE = "quete:la_mere_des_serpents"            # Mu : la voie de la parole
 E_SCELLEMENT = "enigme:scellement_de_la_porte"     # Mu : la chambre du sceau comprise
 COPIE = "item:copie_partielle_du_releve_des_seuils"
 PORTRAIT_AELIS = "architecte_Aélis_de_Montfaucon_souriante_transparent.webp"
-PORTRAIT_SAEMUNDR = "maitre_saemundr_d_akureyri01.jpg"
+PORTRAIT_SAEMUNDR = "maitre_saemundr_d_akureyri01.webp"
 
 # ── Surface ──
 NIDAROS = "lieu:sanctuaire_portail_de_nidaros"

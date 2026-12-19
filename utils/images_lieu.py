@@ -2,8 +2,8 @@
 # Image d'un lieu TIRÉE AU SORT parmi ses variantes (pur) — demande de l'Auteur, 19/11/2026 :
 # « comme pour les monstres », mais déclarée sur le lieu (Auteur, même jour) :
 #
-#   "image": "ateliers_de_convergence01.jpg",             # image par défaut (inchangée)
-#   "images": ["ateliers_de_convergence01.jpg", "ateliers_de_convergence02.jpg"]
+#   "image": "ateliers_de_convergence01.webp",             # image par défaut (inchangée)
+#   "images": ["ateliers_de_convergence01.webp", "ateliers_de_convergence02.webp"]
 #
 # ⚠️ Liste EXPLICITE, jamais lue dans le dossier : beaucoup d'images de boutiques sont
 # numérotées et partagées entre lieux (`fletcher_europe01…05`) — une convention de nommage
@@ -47,6 +47,19 @@ def poser_image_tiree(character: dict, lieu_doc: dict, existe_fn, nouvelle_entre
 		return False
 	character["image_tiree"] = {"lieu": lieu_id, "image": choix_fn(choix)}
 	return True
+
+
+def variante_pnj(pnjs_presents, scene_propre: bool, existe_fn) -> str | None:
+	"""Image « avec le PNJ visible » du PREMIER présent qui en propose une servable (un seul
+	décor : deux variantes ne se superposent pas), ou None. Jamais sur une SCÈNE PROPRE — image
+	de fête (`fetes.vue_image`) ou de nuit (`horaires.vue_nuit`) : la variante montre le décor
+	ordinaire et l'écraserait (vendanges d'Auxerre cachées par Milo, 19/12/2026)."""
+	if scene_propre:
+		return None
+	for p in pnjs_presents or []:
+		if p.get("ici") and p.get("image_lieu") and existe_fn(p["image_lieu"]):
+			return p["image_lieu"]
+	return None
 
 
 def image_effective(character: dict, lieu_doc: dict, existe_fn) -> str | None:

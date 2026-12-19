@@ -68,7 +68,7 @@ def test_cartes_du_monde_sources_ecarts_et_ordre():
 		{"_id": "lieu:hyperboree", "label": "Hyperborée", "categorie": "pays", "sous_categorie": "continent", "image": "h.jpg"},
 		{"_id": "lieu:sans_image", "label": "Sans image", "categorie": "pays", "image": "absente.jpg"},
 		{"_id": "lieu:muette", "label": "Muette", "categorie": "pays", "image": "m.jpg"},
-		{"_id": "lieu:manche", "label": "Manche", "categorie": "mer", "image": "manche.jpg"},
+		{"_id": "lieu:manche", "label": "Manche", "categorie": "mer", "image": "manche.webp"},
 	]
 	reperes = {"lieu:petite": _reperes_lineaires()}
 	cadres = {

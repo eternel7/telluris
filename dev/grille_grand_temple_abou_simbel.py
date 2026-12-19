@@ -1,5 +1,5 @@
 """Grille DESSINÉE de l'intérieur du Grand Temple d'Abou Simbel
-(`towns/grand_temple_abou_simbel.jpg`, 1408 × 768 px → 88 × 48 cases de 16 px), bibliothèque
+(`towns/grand_temple_abou_simbel.webp`, 1408 × 768 px → 88 × 48 cases de 16 px), bibliothèque
 de `gen_villes_pays.py`.
 
 POURQUOI À LA MAIN : la carte est une COUPE — salles éclairées reliées par des galeries et des

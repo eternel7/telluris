@@ -1983,6 +1983,10 @@
 			pointer-events: none;
 			filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
 		}
+		/* Icônes des cités (`CITE_ICONES`) : même pose que celles des colonies, taille selon le type. */
+		.cite-icone.cite-capitale { --colonie-cases: 2.6; }
+		.cite-icone.cite-ville { --colonie-cases: 2.1; }
+		.cite-icone.cite-village { --colonie-cases: 1.6; }
 		/* Seuls les passages à ≤ RAYON_PASSAGE (2 en ville, 1 ailleurs) du personnage sont montrés (`.proche`). */
 		.passage-marque:not(.proche) { display: none; }
 		.passage-marque::before {
@@ -5350,6 +5354,9 @@
 	const PASSAGES = {{ passages | tojson | safe }} || [];
 	// Icônes des implantations du pays (`colonisation.icones_carte`) : `[{x, y, fichier, label}]`.
 	const COLONIE_ICONES = {{ colonie_icones | default([]) | tojson | safe }} || [];
+	// Icônes des cités reliées au pays (`utils/icones_cites.py`) : `[{x, y, fichier, label, type}]`,
+	// x, y = barycentre (décimal) de leurs points de connexion ; sous les marqueurs, sans clic.
+	const CITE_ICONES = {{ cite_icones | default([]) | tojson | safe }} || [];
 	// Rayon de VISIBILITÉ d'un passage, en cases (Tchebychev) : un marqueur n'apparaît (et ne
 	// pulse) que sur les cases voisines du personnage — le joueur découvre les passages en
 	// longeant la frontière, la carte n'en est pas constellée. 2 dans une ville, 1 ailleurs
@@ -5570,7 +5577,22 @@
 			calque.appendChild(img);
 		});
 	}
+	function _poserIconesCites() {
+		const calque = document.getElementById('carte-calque');
+		if (!calque) return;
+		CITE_ICONES.forEach(c => {
+			const img = document.createElement('img');
+			img.className = 'colonie-icone cite-icone cite-' + (c.type || 'ville');
+			img.src = '/towns/' + encodeURIComponent(c.fichier);
+			img.alt = c.label || '';
+			img.decoding = 'async';
+			img.style.setProperty('--px', c.x);
+			img.style.setProperty('--py', c.y);
+			calque.appendChild(img);
+		});
+	}
 	_dessinerVoile();
+	_poserIconesCites();
 	_poserIconesColonies();
 	_poserPassages();
 	// Après le chargement : `showToast` est défini dans un script plus bas.

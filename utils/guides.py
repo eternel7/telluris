@@ -331,13 +331,16 @@ def nom_cite_quittee(lieu_id: str, get_doc_fn) -> str:
 
 def image_adieu(guide: dict, existe_fn=os.path.isfile) -> str:
 	"""URL de sa version « full » (le guide dans son décor), à défaut de son portrait : un guide
-	au portrait de repli (`portrait_voc`) n'a pas de version full."""
+	au portrait de repli (`portrait_voc`) n'a pas de version full. La version full peut être dans un
+	autre format que le portrait (portrait JPG gardé par un doc d'état, full passé en WebP)."""
 	image = (guide or {}).get("image", "")
 	if not image:
 		return ""
-	route, dossier = escorte.image_protege(f"full_{image}", existe_fn)
-	if existe_fn(os.path.join(dossier, f"full_{image}")):
-		return f"{route}/full_{image}"
+	base, ext = os.path.splitext(image)
+	for full in dict.fromkeys([f"full_{image}"] + [f"full_{base}{e}" for e in (".webp", ".png", ".jpg", ".jpeg")]):
+		route, dossier = escorte.image_protege(full, existe_fn)
+		if existe_fn(os.path.join(dossier, full)):
+			return f"{route}/{full}"
 	route, _ = escorte.image_protege(image, existe_fn)
 	return f"{route}/{image}"
 

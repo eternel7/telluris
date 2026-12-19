@@ -16,7 +16,7 @@ Optionnel : une ENCEINTE (polygone en cases posé sur la crête du mur). Son ann
 (`anneau_et_interieur`) est le rempart — une case intérieure n'a que des voisines
 intérieures, aucun pas n'en sort — et seule la partie intérieure est relue.
 
-Réglages mesurés sur `calais_city.jpg` (1408×768, 16 px la case) : traits ~2 px gris < 60 ;
+Réglages mesurés sur `calais_city.webp` (1408×768, 16 px la case) : traits ~2 px gris < 60 ;
 rue grise 150-190, saturée 0,19-0,27 ; pierre des murs et du château 0,12-0,14 ; herbe 0,19.
 
 Utilisé par `dev/gen_grille_traits.py` (toute ville) et `dev/gen_calais_remparts.py`.

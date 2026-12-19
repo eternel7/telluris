@@ -1,5 +1,6 @@
 """Guides locaux d'auberge (utils/guides.py) — logique pure, sans DB."""
 
+import os
 import random
 
 import pytest
@@ -262,8 +263,8 @@ def test_lien_portail_lit_le_type_de_la_connexion():
 
 
 def test_image_adieu_prefere_la_version_full_puis_le_portrait():
-	g = {"image": "guide_routes_m_humain01.jpg"}
-	assert guides.image_adieu(g, lambda p: True) == "/pnj/full_guide_routes_m_humain01.jpg"
+	g = {"image": "guide_routes_m_humain01.webp"}
+	assert guides.image_adieu(g, lambda p: True) == "/pnj/full_guide_routes_m_humain01.webp"
 	assert guides.image_adieu({"image": "forestier.jpg"}, lambda p: "full_" not in p and "pnj" in p) == "/pnj/forestier.jpg"
 	assert guides.image_adieu({}) == ""
 
@@ -272,7 +273,7 @@ def test_chaque_portrait_de_guide_a_sa_version_full():
 	"""Un portrait `guide_*` sans `full_guide_*` retomberait en silence sur le portrait."""
 	for nom in guides.portraits_guide_disponibles():
 		if nom.lower().startswith("guide_"):
-			assert guides.image_adieu({"image": nom}).endswith(f"/full_{nom}"), nom
+			assert f"/full_{os.path.splitext(nom)[0]}." in guides.image_adieu({"image": nom}), nom
 
 
 def test_congedier_part_avec_son_sac_et_retire_le_cap():

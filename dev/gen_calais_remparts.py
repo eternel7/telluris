@@ -70,7 +70,7 @@ CITE = "lieu:calais"
 ANCRE_DEDANS = (48, 21)
 ANCRE_DEHORS = (80, 44)
 
-# Tracés du rempart, lus sur `calais_city.jpg` : du rocher de la grande tour du port à la
+# Tracés du rempart, lus sur `calais_city.webp` : du rocher de la grande tour du port à la
 # tour ronde (y = 26), le long du mur jusqu'à la porte sud-ouest, puis le rempart sud jusqu'à
 # la porte sud-est ; les deux colonnes de tour où l'ancienne grille passait (x = 37, x = 63).
 # (L'anneau de l'enceinte ferme déjà tout ; ces tracés interdisent en plus d'y rouvrir une rue.)

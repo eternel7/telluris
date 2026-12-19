@@ -710,23 +710,23 @@ console.log('\n── Portraits : le filtre par catégorie ──');
 // Noms réels de templates/resources/pnj/ : les deux conventions, avec et sans numéro
 // de variante. `creationOptions` est la globale que sert /api/lieux/creation_options.
 const PORTRAITS = [
-	'marchand_elfe_f_boulangerie.jpg',
-	'marchand_elfe_f_boulangerie01.jpg',
-	'marchand_nain_f_boulangerie01.jpg',
-	'marchand_ogre_m_boulangerie.jpg',
+	'marchand_elfe_f_boulangerie.webp',
+	'marchand_elfe_f_boulangerie01.webp',
+	'marchand_nain_f_boulangerie01.webp',
+	'marchand_ogre_m_boulangerie.webp',
 	'marchand_elfe_f_bijouterie01.png',
 	'marchand_clement_varnepierre_laboratoire_d_alchimie.png',
 	'marchand_elfe_f_laboratoire_d_alchimie.png',
-	'Gaspard_Briselame.jpg',
+	'Gaspard_Briselame.webp',
 ];
 globalThis.creationOptions = { portraits: PORTRAITS };
 
 t('le numéro de variante ne fait pas écarter un portrait', () => {
 	assert.deepStrictEqual(_portraitsPourCategorie('boulangerie'), [
-		'marchand_elfe_f_boulangerie.jpg',
-		'marchand_elfe_f_boulangerie01.jpg',
-		'marchand_nain_f_boulangerie01.jpg',
-		'marchand_ogre_m_boulangerie.jpg',
+		'marchand_elfe_f_boulangerie.webp',
+		'marchand_elfe_f_boulangerie01.webp',
+		'marchand_nain_f_boulangerie01.webp',
+		'marchand_ogre_m_boulangerie.webp',
 	]);
 });
 
@@ -743,8 +743,8 @@ t('un filtre sans résultat rend la liste complète, jamais vide', () => {
 });
 
 t('le numéro de variante tombe avec le suffixe de catégorie', () => {
-	assert.strictEqual(_nomDepuisPortrait('marchand_elfe_f_boulangerie01.jpg', 'boulangerie'), '');
-	assert.strictEqual(_nomDepuisPortrait('marchand_elfe_f_boulangerie.jpg', 'boulangerie'), '');
+	assert.strictEqual(_nomDepuisPortrait('marchand_elfe_f_boulangerie01.webp', 'boulangerie'), '');
+	assert.strictEqual(_nomDepuisPortrait('marchand_elfe_f_boulangerie.webp', 'boulangerie'), '');
 });
 
 t('le tenancier nommé garde son nom', () => {

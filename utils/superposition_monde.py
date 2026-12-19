@@ -45,7 +45,7 @@ def _cadre(lon_min, lon_max, lat_min, lat_max):
 # Cadre lu à l'œil sur l'image (29/11/2026) ; au-delà de l'antiméridien la longitude continue.
 FONDS = {
 	"world": ("world.webp", "Monde", (88, 48), _cadre(-180, 180, -72, 85)),
-	"afrique": ("afrique.jpg", "Afrique", (86, 48), _cadre(-45, 85, -40, 42)),
+	"afrique": ("afrique.webp", "Afrique", (86, 48), _cadre(-45, 85, -40, 42)),
 	"europe": ("europe.webp", "Europe", (88, 48), _cadre(-30, 60, 34, 72)),
 	"asie": ("asie.webp", "Asie", (86, 48), _cadre(25, 170, -5, 78)),
 	"oceanie": ("oceanie.webp", "Océanie", (86, 48), _cadre(90, 250, -50, 25)),

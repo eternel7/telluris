@@ -1,4 +1,4 @@
-"""Grille DESSINÉE d'Abou Simbel (`towns/abou_simbel_capital.jpg`, 800 × 1306 px → 50 × 82
+"""Grille DESSINÉE d'Abou Simbel (`towns/abou_simbel_capital.webp`, 800 × 1306 px → 50 × 82
 cases de 16 px), bibliothèque de `gen_villes_pays.py`.
 
 POURQUOI À LA MAIN : la carte est une vue CAVALIÈRE — façades, faces de murs et de terrasse

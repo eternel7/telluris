@@ -64,8 +64,8 @@ from utils import composition_rencontre as composition
 from utils import combat_arrivee
 
 BATTLE_MAPS = [
-	"map0001.jpg", "map0002.jpg", "map0003.jpg", "map0004.jpg",
-	"map0005.jpg", "map0006.jpg", "map0007.jpg", "abandonned_church01.webp",
+	"map0001.webp", "map0002.webp", "map0003.webp", "map0004.webp",
+	"map0005.webp", "map0006.webp", "map0007.jpg", "abandonned_church01.webp",
 ]
 
 # Tag qui retire une battle map du tirage de décor ordinaire (`select_battle_map`) :

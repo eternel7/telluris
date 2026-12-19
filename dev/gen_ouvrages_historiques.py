@@ -264,7 +264,7 @@ def docs_ouvrages() -> list:
 
 # Tenanciers des bibliothèques : (catégorie, race, portrait). Nom et ambiance : METIERS.
 TENANCIERS = [
-	("bibliotheque", "nain", "personnel_lettre_f_nain01.jpg"),
+	("bibliotheque", "nain", "personnel_lettre_f_nain01.webp"),
 	("grande_bibliotheque", "elfe", "personnel_lettre_m_elfe01.jpg"),
 ]
 MODELE_TENANCIER = "pnj:marchand_grand_scriptorium"

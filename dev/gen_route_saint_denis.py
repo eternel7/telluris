@@ -80,14 +80,14 @@ POS_CHEMIN = [45, 11]
 POS_RELAIS = [45, 10]
 
 # Images livrées le 08/11 (prompts : réponse de la séance du 08/11).
-IMAGE_COUDE = "coude_du_chemin_du_saint.jpg"
-IMAGE_CHEMIN = "chemin_du_saint.jpg"
-IMAGE_RELAIS = "relais_de_saint_denis.jpg"
+IMAGE_COUDE = "coude_du_chemin_du_saint.webp"
+IMAGE_CHEMIN = "chemin_du_saint.webp"
+IMAGE_RELAIS = "relais_de_saint_denis.webp"
 IMAGE_SERPENT = "serpent_de_marcel_transparent.png"
-PORTRAIT_BOUCHARD = "paladin_Bouchard_de_Clignancourt_nain_m.jpg"
-IMAGE_BOUCHARD = "pnj_paladin_Bouchard_de_Clignancourt_nain_m_montmartre.jpg"
+PORTRAIT_BOUCHARD = "paladin_Bouchard_de_Clignancourt_nain_m.webp"
+IMAGE_BOUCHARD = "pnj_paladin_Bouchard_de_Clignancourt_nain_m_montmartre.webp"
 PORTRAIT_PERRINE = "marchande_de_cire_Perrine_Lenoir_humain_f.jpg"
-PORTRAIT_HILDUIN = "frere_portier_Hilduin_elfe_m.jpg"
+PORTRAIT_HILDUIN = "frere_portier_Hilduin_elfe_m.webp"
 
 # ── Grille du coude (image 1376×733, quadrillage de 30 × 16 cases) ─────────────────────────
 # L'image livrée (1376×768) a été rognée de 20 px en haut et 15 px en bas : son quadrillage

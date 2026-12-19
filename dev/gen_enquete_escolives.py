@@ -55,9 +55,9 @@ FOSSOYEUR = "pnj:fossoyeur_gaspard_fouquet"
 GUERISSEUSE = "pnj:guerisseuse_ysolde_vernier"
 VEUVE = "pnj:veuve_perrine_vaudin"
 PORTRAITS = {
-	FOSSOYEUR: "fossoyeur_Gaspard_Fouquet_nain_m.jpg",
-	GUERISSEUSE: "guerisseuse_Ysolde_Vernier_elfe_f.jpg",
-	VEUVE: "veuve_Perrine_Vaudin_hobbit_f.jpg",
+	FOSSOYEUR: "fossoyeur_Gaspard_Fouquet_nain_m.webp",
+	GUERISSEUSE: "guerisseuse_Ysolde_Vernier_elfe_f.webp",
+	VEUVE: "veuve_Perrine_Vaudin_hobbit_f.webp",
 }
 # Carte de France : Auxerre occupe (50,18)-(50,19) ; Escolives est à deux lieues au sud,
 # sur l'Yonne — une case libre plus bas.
@@ -394,7 +394,7 @@ def docs_neufs() -> list:
 			"_id": VILLAGE,
 			"type": "lieu",
 			"label": "Escolives",
-			"image": "escolives.jpg",
+			"image": "escolives.webp",
 			"categorie": "chemin",
 			"lieu_parent": "lieu:france",
 			"pnj": [
@@ -422,7 +422,7 @@ def docs_neufs() -> list:
 			"_id": CRYPTE,
 			"type": "lieu",
 			"label": "La crypte de la nécropole d'Escolives",
-			"image": "crypte_de_la_necropole_d_escolives.jpg",
+			"image": "crypte_de_la_necropole_d_escolives.webp",
 			"categorie": "battle_map",
 			"dimensions": {"x": len(GRILLE_CRYPTE[0]), "y": len(GRILLE_CRYPTE)},
 			"cells": cells_crypte(),

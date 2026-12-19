@@ -831,7 +831,7 @@ CATALOGUE = [
 		"sortie": "jsons/aksoum_a_importer.json",
 		"ecrit": "Régénère un dump, écrit jsons/aksoum_a_importer.json (+ un aperçu PNG si "
 			"la cité est créée). Rien en base avant 📥 Importer.",
-		"description": "Un seul fichier : `lieu:aksoum` (towns/aksoum_capital.jpg, première "
+		"description": "Un seul fichier : `lieu:aksoum` (towns/aksoum_capital.webp, première "
 			"passe de grille, parent Afrique du Nord) et ses trois sorties (est, sud, ouest) "
 			"vers le coin sud-est de la carte d'Afrique du Nord, sur les hauts plateaux. "
 			"N'émet que ce qui diffère du dump. Requiert Pillow.",

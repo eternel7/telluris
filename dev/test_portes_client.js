@@ -441,24 +441,24 @@ t('un côté indécidable refuse la paire plutôt que de deviner', () => {
 const IMAGES_PORTES = [
 	'porte_de_ville_douves_exterieur01.png', 'porte_de_ville_pont_exterieur02.png',
 	'porte_de_ville_route_interieur01.png', 'porte_de_ville_lutece_exterieur.jpg',
-	'porte_de_ville_exterieur01.jpg', 'porte_de_ville_interieure02.jpg',
+	'porte_de_ville_exterieur01.webp', 'porte_de_ville_interieure02.webp',
 	'porte_de_ville_douves_interieur03.png', 'auxerre.png', 'grande_porte_exterieur.png',
 ];
 
 t('toutes les images porte_de_ville* du bon côté, SANS filtre de famille', () => {
 	assert.deepStrictEqual(_ptImagesLibres(IMAGES_PORTES, 'exterieur', []), [
 		'porte_de_ville_douves_exterieur01.png', 'porte_de_ville_pont_exterieur02.png',
-		'porte_de_ville_lutece_exterieur.jpg', 'porte_de_ville_exterieur01.jpg',
+		'porte_de_ville_lutece_exterieur.jpg', 'porte_de_ville_exterieur01.webp',
 	]);
 	assert.deepStrictEqual(_ptImagesLibres(IMAGES_PORTES, 'interieur', []), [
-		'porte_de_ville_route_interieur01.png', 'porte_de_ville_interieure02.jpg',
+		'porte_de_ville_route_interieur01.png', 'porte_de_ville_interieure02.webp',
 		'porte_de_ville_douves_interieur03.png',
 	], 'la graphie « interieure » est reconnue');
 });
 
 t('les images déjà prises sont écartées ; hors porte_de_ville*, rien n’est proposé', () => {
 	assert.deepStrictEqual(
-		_ptImagesLibres(IMAGES_PORTES, 'exterieur', ['porte_de_ville_douves_exterieur01.png', 'porte_de_ville_exterieur01.jpg']),
+		_ptImagesLibres(IMAGES_PORTES, 'exterieur', ['porte_de_ville_douves_exterieur01.png', 'porte_de_ville_exterieur01.webp']),
 		['porte_de_ville_pont_exterieur02.png', 'porte_de_ville_lutece_exterieur.jpg']);
 	assert.ok(!_ptImagesLibres(IMAGES_PORTES, 'exterieur', []).includes('grande_porte_exterieur.png'));
 });
@@ -467,7 +467,7 @@ t('les images déjà prises sont écartées ; hors porte_de_ville*, rien n’est
 t('des images libres restent : seules elles sont proposées, sans repli', () => {
 	const r = _ptImagesProposees(IMAGES_PORTES, 'interieur', ['porte_de_ville_route_interieur01.png']);
 	assert.deepStrictEqual(r, {
-		liste: ['porte_de_ville_interieure02.jpg', 'porte_de_ville_douves_interieur03.png'],
+		liste: ['porte_de_ville_interieure02.webp', 'porte_de_ville_douves_interieur03.png'],
 		repli: false,
 	});
 });

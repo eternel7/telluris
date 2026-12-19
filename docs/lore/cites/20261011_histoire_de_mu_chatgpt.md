@@ -56,6 +56,6 @@ Sur Terre, Mu n'est pas un mythe antique : c'est un récit né d'une lecture fau
 
 ## 🗂 Échanges de travail
 
-- **Sources :** texte de l'Auteur (10/10/2026, la civilisation engloutie) ; deux réponses de ChatGPT transmises par l'Auteur (11/10/2026, l'histoire) ; séances ChatGPT « Description de Mu » et « Résumer le mythe de Mu », arbitrées par l'Auteur le 22/11/2026. Image de la Mu actuelle : `templates/resources/towns/mu_capital.jpg`. Pas de `lieu:*` correspondant au dump.
+- **Sources :** texte de l'Auteur (10/10/2026, la civilisation engloutie) ; deux réponses de ChatGPT transmises par l'Auteur (11/10/2026, l'histoire) ; séances ChatGPT « Description de Mu » et « Résumer le mythe de Mu », arbitrées par l'Auteur le 22/11/2026. Image de la Mu actuelle : `templates/resources/towns/mu_capital.webp`. Pas de `lieu:*` correspondant au dump.
 - **Créée :** 11/10/2026 · **fusionnée** le 24/11/2026 avec « Mu — La civilisation engloutie », « Mu — vivre sous la mer » et « Mu — le mythe terrestre ».
 - **Séances complètes :** archivées dans `docs/archives/lore/cites/` (`20261010_mu_civilisation_engloutie.md`, `20261011_histoire_de_mu_chatgpt.md`, `20261122_description_de_mu.md`, `20261122_mythe_de_mu.md`).

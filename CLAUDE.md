@@ -279,6 +279,8 @@ utils/
   traces.py              # traces de monstres (pur) : pire menace possible à la position (pool et grades du combat
                          #   de zone), libellé de rang ; forestier du groupe ⇒ espèce + grade
   enseignes.py           # noms d'enseigne (pur) : tournures par métier × toponymes de cité
+  icones_cites.py        # icône d'une cité sur la carte d'un PAYS (pur) : au barycentre de ses points de connexion,
+                         #   `cite_icon_<slug>` puis `cite_<sous_categorie>_icon_<region>` (images : dev/gen_images_cites.py)
   enseignes_icones.py    # marqueur d'une connexion sur la carte de /play (pur) : famille (couleur du halo),
                          #   pictogramme et métier (« une boucherie », toast) du lieu destination
   capacites.py           # capacités d'un lieu (pur) : catalogue taverne/étable/scriptorium/recrutement/guilde

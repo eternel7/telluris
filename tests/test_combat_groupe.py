@@ -18,7 +18,7 @@ def character(cid="character:u_1", **champs):
 	base = {
 		"_id": cid, "type": "character", "user_id": "user:u",
 		"prenom": "Test", "nom": "Héros", "voc": "guerrier", "race": "humain",
-		"image": "guerrier_m_humain01.jpg",
+		"image": "guerrier_m_humain01.webp",
 		"caracteristiques_current": {"V": 5, "F": 30, "R": 30, "Ag": 30,
 									 "Vol": 20, "Int": 20, "Cha": 20, "Ch": 20},
 		"currentPV": 50, "currentPM": 20,

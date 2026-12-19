@@ -283,12 +283,17 @@ async def get_lieu(
 	except Exception as e:
 		raise HTTPException(status_code=500, detail=f"Erreur CouchDB : {str(e)}")
 
+def connexion_cachee(character: dict, lieu_id: str):
+	"""`est_fermee(conn)` des marqueurs d'une carte : un de ses nœuds est caché à ce personnage
+	(`noeud_ferme`) — partagé par les passages et les icônes des cités (`utils/icones_cites`)."""
+	return lambda conn: any(noeud_ferme(character, lieu_id, n.get("lieu"), get_doc(n.get("lieu")))
+		for n in conn.get("nodes") or [])
+
+
 def passages_du_lieu(character: dict, lieu_id: str) -> list[dict]:
 	"""Marqueurs de passage de la carte `lieu_id` vus par ce personnage : ceux de `/play` et des
 	réponses qui redessinent la carte sans recharger (« Poser ici » d'une implantation)."""
-	return passages_carte(connexions_du_lieu(lieu_id), lieu_id,
-		lambda conn: any(noeud_ferme(character, lieu_id, n.get("lieu"), get_doc(n.get("lieu")))
-			for n in conn.get("nodes") or []))
+	return passages_carte(connexions_du_lieu(lieu_id), lieu_id, connexion_cachee(character, lieu_id))
 
 
 def connexions_du_lieu(lieu_id: str) -> list:

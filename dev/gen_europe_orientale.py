@@ -47,18 +47,18 @@ METADATA = {"type": "chemin", "status": "ouvert"}
 
 # Slug → (image, libellé). Tous `categorie: pays`, `sous_categorie: region`.
 CARTES = {
-	"scandinavie_meridionale": ("scandinavie_meridionale.jpg", "Scandinavie méridionale"),
-	"laponie": ("laponie.jpg", "Laponie"),
-	"germanie_du_sud": ("germanie_du_sud.jpg", "Germanie du Sud"),
-	"baltique_orientale": ("baltique_orientale.jpg", "Baltique orientale"),
-	"pologne_ruthenie": ("pologne_ruthenie.jpg", "Pologne et Ruthénie"),
-	"balkans": ("balkans.jpg", "Balkans"),
-	"steppe_pontique": ("steppe_pontique.jpg", "Steppe pontique"),
-	"moscovie": ("moscovie.jpg", "Moscovie"),
-	"grand_nord": ("grand_nord.jpg", "Grand Nord"),
-	"volga_oural": ("volga_oural.jpg", "Volga et Oural"),
-	"basse_volga": ("basse_volga.jpg", "Basse-Volga"),
-	"caucase": ("caucase.jpg", "Caucase"),
+	"scandinavie_meridionale": ("scandinavie_meridionale.webp", "Scandinavie méridionale"),
+	"laponie": ("laponie.webp", "Laponie"),
+	"germanie_du_sud": ("germanie_du_sud.webp", "Germanie du Sud"),
+	"baltique_orientale": ("baltique_orientale.webp", "Baltique orientale"),
+	"pologne_ruthenie": ("pologne_ruthenie.webp", "Pologne et Ruthénie"),
+	"balkans": ("balkans.webp", "Balkans"),
+	"steppe_pontique": ("steppe_pontique.webp", "Steppe pontique"),
+	"moscovie": ("moscovie.webp", "Moscovie"),
+	"grand_nord": ("grand_nord.webp", "Grand Nord"),
+	"volga_oural": ("volga_oural.webp", "Volga et Oural"),
+	"basse_volga": ("basse_volga.webp", "Basse-Volga"),
+	"caucase": ("caucase.webp", "Caucase"),
 }
 
 # Rectangles (x_min, x_max, y_min, y_max) mis à 0 que le calage ne lit pas (aucun pour l'Europe :

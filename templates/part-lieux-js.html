@@ -986,7 +986,7 @@ function _imagesPourCategorie(cat, source) {
 
 // Le suffixe des portraits, lui, est fiable : marchand_<prenom>_<nom>_<categorie>.png
 // ⚠️ La catégorie peut porter un NUMÉRO DE VARIANTE avant l'extension
-// (marchand_elfe_f_boulangerie01.jpg) : sans le `\d*`, ces fichiers étaient écartés
+// (marchand_elfe_f_boulangerie01.webp) : sans le `\d*`, ces fichiers étaient écartés
 // et la boulangerie n'avait plus qu'à cocher « tous les portraits ».
 function _portraitsPourCategorie(cat) {
 	const tous = (creationOptions && creationOptions.portraits) || [];
@@ -1003,7 +1003,7 @@ function _portraitsPourCategorie(cat) {
 // porte pas de nom : on rend '' pour laisser nom_effectif retomber sur le doc PNJ,
 // plutôt que d'écrire « Elfe F » dans le lieu.
 // Le numéro de variante fait partie du suffixe de catégorie et tombe avec lui : sinon
-// marchand_elfe_f_boulangerie01.jpg nommerait le tenancier « Elfe F Boulangerie01 ».
+// marchand_elfe_f_boulangerie01.webp nommerait le tenancier « Elfe F Boulangerie01 ».
 function _nomDepuisPortrait(fichier, cat) {
 	let base = String(fichier || '').replace(/\.[^.]+$/, '').replace(/^marchand_/, '');
 	const c = String(cat || '').toLowerCase();

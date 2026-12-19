@@ -16,7 +16,7 @@ images déposées et tout ce qui les rend jouables :
     tient le capitaine (`probabilite: 1`) ;
   · les CAPITAINES `pnj:capitaine_calais` / `pnj:capitaine_douvres` : dialogue + service
     `traversee` (chacun vend SA route) ;
-  · `lieu:manche` (catégorie `mer`, image `maps/manche.jpg`), SANS connexion : on n'y est que
+  · `lieu:manche` (catégorie `mer`, image `maps/manche.webp`), SANS connexion : on n'y est que
     sur un navire. Grille à 1 partout (le navire ne la lit pas) ;
   · les routes `traversee:calais_douvres` et `traversee:douvres_calais` : points de passage sur
     l'eau de la Manche, danger gradué par segment (côtier au départ et à l'arrivée, haute mer
@@ -70,7 +70,7 @@ SORTIE = os.path.join(ggi.DOSSIER_JSONS, "ports_manche_a_importer.json")
 # Sur la carte du PAYS : `pays`, la case de la cité (ses voisines portent les autres sorties).
 CITES = {
 	"lieu:calais": {
-		"image": "calais_city.jpg",
+		"image": "calais_city.webp",
 		"parent": "lieu:france",
 		# Pas de Calais, au plus près du Kent : sur la carte de France, au sud-ouest du départ de
 		# sa frontière nord (45, 2) — la case (15, 34) de la plaine européenne, où la cité était
@@ -86,7 +86,7 @@ CITES = {
 		"quai": (36, 19),
 	},
 	"lieu:douvres": {
-		"image": "douvres_city.jpg",
+		"image": "douvres_city.webp",
 		"parent": "lieu:angleterre",
 		# Pointe du Kent, la bourgade au bord de l'eau (carte d'Angleterre).
 		"pays": (78, 38),
@@ -105,19 +105,19 @@ CITES = {
 # de dialogue se tasse en une colonne étroite).
 QUAIS = {
 	"lieu:calais": {"_id": "lieu:calais_quais", "label": "Les quais de Calais",
-		"image": "quai_europe_calais01.jpg", "capitaine": "pnj:capitaine_calais",
-		"nom": "Mahaut Lestrade", "portrait": "marchand_humain_f_negociant02.jpg"},
+		"image": "quai_europe_calais01.webp", "capitaine": "pnj:capitaine_calais",
+		"nom": "Mahaut Lestrade", "portrait": "marchand_humain_f_negociant02.webp"},
 	"lieu:douvres": {"_id": "lieu:douvres_quais", "label": "Les quais de Douvres",
-		"image": "quai_europe_douvres01.jpg", "capitaine": "pnj:capitaine_douvres",
-		"nom": "Godwin Hale", "portrait": "marchand_ogre_m_salaison01.jpg"},
+		"image": "quai_europe_douvres01.webp", "capitaine": "pnj:capitaine_douvres",
+		"nom": "Godwin Hale", "portrait": "marchand_ogre_m_salaison01.webp"},
 }
 
 # ── La Manche et ses routes ─────────────────────────────────────────────────────────────────
 MANCHE = "lieu:manche"
-IMAGE_MANCHE = "manche.jpg"
+IMAGE_MANCHE = "manche.webp"
 DIMS_MANCHE = {"x": 88, "y": 48}
 
-# Points de passage sur l'eau de `manche.jpg` (88×48, 16 px) : le bassin de Calais est à
+# Points de passage sur l'eau de `manche.webp` (88×48, 16 px) : le bassin de Calais est à
 # droite (~58, 27), les falaises de Douvres en haut à gauche (~25, 6). Le navire longe la côte
 # au départ, traverse le Pas en haute mer, et longe les falaises à l'arrivée.
 CHEMIN_CALAIS_DOUVRES = [[54, 27], [51, 25], [46, 21], [40, 17], [35, 13], [31, 10], [29, 8]]
@@ -142,10 +142,10 @@ PRIX = {"passager_cuivre": 150, "monture_cuivre": 100}
 
 # ── Ponts de navire (cartes de combat) ──────────────────────────────────────────────────────
 PONTS = {
-	"pont_de_navire0001.jpg": "Sur le pont d'un navire assailli par des serpents de mer",
-	"pont_de_navire0002.jpg": "Sur le pont d'un navire étreint par une bête à tentacules",
-	"pont_de_navire0003.jpg": "Sur le pont d'un drakkar battu par l'orage",
-	"pont_de_navire0004.jpg": "Sur le pont d'un galion pris dans les bras d'un kraken",
+	"pont_de_navire0001.webp": "Sur le pont d'un navire assailli par des serpents de mer",
+	"pont_de_navire0002.webp": "Sur le pont d'un navire étreint par une bête à tentacules",
+	"pont_de_navire0003.webp": "Sur le pont d'un drakkar battu par l'orage",
+	"pont_de_navire0004.webp": "Sur le pont d'un galion pris dans les bras d'un kraken",
 }
 TAGS_PONT = ["mer", "eau", "navire", "pont", "en_mer"]  # en_mer : hors traversée, jamais tirée (combat.TAG_BATTLE_MAP_EN_MER)
 DIMS_PONT = {"x": 32, "y": 18}

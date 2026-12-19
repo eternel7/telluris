@@ -4,7 +4,7 @@ et un Templier gardien — UN fichier à importer (CLAUDE.md §18).
 Lore : docs/lore/cites/20260824_decrire_aix_la_chapelle.md et docs/lore/systemes/20260826_completer_le_tableau.md
 (Auteur) — cinq portes en pentagramme, œuvre d'un frère venu en Europe, à DESTINATION FIXE,
 intactes après la Vague : Sydney, Tokyo, Teotihuacan, Pichao (Machu Picchu), Abou Simbel.
-Les fenêtres de `towns/chapelle_palatine.jpg` fixent ce qu'on voit de l'autre côté : falaises
+Les fenêtres de `towns/chapelle_palatine.webp` fixent ce qu'on voit de l'autre côté : falaises
 ocre, toits de bois sous les cerisiers, pyramide au bout d'une allée, terrasses dans les nuages,
 colosses assis au bord d'un fleuve.
 
@@ -72,12 +72,12 @@ TEMPLES = [
 	{
 		"slug": "sydney", "cite": "lieu:sydney", "porte": "la porte de Sydney",
 		"lieu": "lieu:sanctuaire_de_baiame", "label": "Le Sanctuaire de Baiame",
-		"image": "sanctuaire_de_baiame_sydney.jpg",
+		"image": "sanctuaire_de_baiame_sydney.webp",
 		"texte": "Sur le promontoire de grès ocre qui garde l'entrée de la baie, la roche plate est couverte de "
 			"gravures : des baleines, des poissons, des chasseurs, et une grande silhouette aux bras ouverts. "
 			"Les Templiers ont élevé autour une enceinte basse de pierre sèche, sans toit : le ciel en est la "
 			"voûte. Au centre, une arche de grès nu encadre un voile de lumière tranquille — la porte d'Aix.",
-		"templier": ("templiere_barangaroo_sydney", "Barangaroo", "humain", "templier_humain_f_sydney01.jpg",
+		"templier": ("templiere_barangaroo_sydney", "Barangaroo", "humain", "templier_humain_f_sydney01.webp",
 			"Templière du Sanctuaire de Baiame, gardienne de la porte d'Aix à Sydney. Pêcheuse avant d'être "
 			"Templière, elle lit la mer mieux que les registres, et ne laisse personne marcher sur les gravures."),
 		"accueil": "Le vent de la mer couche l'herbe rase du promontoire. Au bord de l'enceinte de pierre "
@@ -96,13 +96,13 @@ TEMPLES = [
 	{
 		"slug": "tokyo", "cite": "lieu:tokyo", "porte": "la porte de Tokyo",
 		"lieu": "lieu:temple_de_senso_ji", "label": "Le temple de Sensō-ji",
-		"image": "temple_de_senso_ji_tokyo.jpg",
+		"image": "temple_de_senso_ji_tokyo.webp",
 		"texte": "Au nord-est du château, au bord de la rivière Sumida, le temple de Sensō-ji dresse sa "
 			"pagode à cinq toits au-dessus des cerisiers. Passé la grande porte de bois laqué de rouge, la "
 			"salle principale ne garde ni autel ni statue visible : seulement, au fond, une arche de bois "
 			"sombre où tremble un voile de lumière — la porte d'Aix.",
 		"templier": ("templier_haji_no_nakatomo_tokyo", "Haji no Nakatomo", "nain",
-			"templier_nain_m_tokyo01.jpg",
+			"templier_nain_m_tokyo01.webp",
 			"Templier gardien de Sensō-ji, à Tokyo. Il porte le nom du chef de village qui bâtit le premier "
 			"sanctuaire, et balaie lui-même les pétales devant la porte d'Aix."),
 		"accueil": "Des pétales de cerisier glissent sur le plancher ciré. Un nain en manteau blanc passé "
@@ -121,12 +121,12 @@ TEMPLES = [
 	{
 		"slug": "teotihuacan", "cite": "lieu:teotihuacan", "porte": "la porte de Teotihuacan",
 		"lieu": "lieu:temple_du_serpent_a_plumes", "label": "Le temple du Serpent à plumes",
-		"image": "temple_du_serpent_a_plumes_teotihuacan.jpg",
+		"image": "temple_du_serpent_a_plumes_teotihuacan.webp",
 		"texte": "Au fond de la Ciudadela, la grande place carrée à l'est de l'allée, le temple du Serpent à "
 			"plumes monte en degrés ornés de têtes de serpents emplumés. Sous lui, un long tunnel creusé dans "
 			"la roche descend vers une salle où des flaques de métal liquide brillent comme des lacs "
 			"minuscules ; au bout, une arche de pierre noire encadre un voile de lumière — la porte d'Aix.",
-		"templier": ("templier_ocelotl_teotihuacan", "Ocelotl", "ogre", "templier_ogre_m_teotihuacan01.jpg",
+		"templier": ("templier_ocelotl_teotihuacan", "Ocelotl", "ogre", "templier_ogre_m_teotihuacan01.webp",
 			"Templier gardien du temple du Serpent à plumes, à Teotihuacan. Il porte une peau de jaguar sur "
 			"son manteau blanc, en signe d'alliance avec les guerriers-jaguars qui gardent la forêt."),
 		"accueil": "Le tunnel sent la pierre froide et le métal. Dans la lueur des flaques argentées, un ogre "
@@ -143,13 +143,13 @@ TEMPLES = [
 	{
 		"slug": "pichao", "cite": None, "porte": "la porte de Pichao",
 		"lieu": "lieu:temple_du_soleil_de_pichao", "label": "Le temple du Soleil de Pichao",
-		"image": "temple_du_soleil_de_pichao.jpg",
+		"image": "temple_du_soleil_de_pichao.webp",
 		"texte": "Accroché aux terrasses de Pichao, sur la montagne verte noyée de nuages, le temple du Soleil "
 			"est une tour de pierre courbe aux blocs ajustés sans mortier. Sous elle, une grotte taillée garde "
 			"une arche de granit où flotte un voile de lumière — la porte d'Aix. Plus haut, sur la crête, la "
 			"pierre où l'on attache le soleil projette son ombre sur les nuages.",
 		"templier": ("templiere_cusi_coyllur_pichao", "Cusi Coyllur", "hobbit",
-			"templier_hobbit_f_pichao01.jpg",
+			"templier_hobbit_f_pichao01.webp",
 			"Templière gardienne du temple du Soleil, à Pichao. Elle connaît chaque marche des terrasses et "
 			"compte les nuages comme d'autres comptent les passants."),
 		"accueil": "L'air est rare et froid. Une hobbit en manteau blanc, un châle de laine aux couleurs vives "
@@ -166,12 +166,12 @@ TEMPLES = [
 	{
 		"slug": "abou_simbel", "cite": "lieu:abou_simbel", "porte": "la porte d'Abou Simbel",
 		"lieu": "lieu:petit_temple_d_abou_simbel", "label": "Le Petit Temple d'Abou Simbel",
-		"image": "petit_temple_d_abou_simbel.jpg",
+		"image": "petit_temple_d_abou_simbel.webp",
 		"texte": "Au pied de la falaise, à l'écart du Grand Temple, le Petit Temple ouvre sa façade taillée dans "
 			"le grès : six colosses debout, Néfertiti et Akhénaton tour à tour, encadrent une porte basse. "
 			"Dans la salle hypostyle, des piliers à visage de femme aux oreilles de vache veillent sur une "
 			"arche de pierre où tremble un voile de lumière — la porte d'Aix.",
-		"templier": ("templier_nakhtmin_abou_simbel", "Nakhtmin", "elfe", "templier_elfe_m_abou_simbel01.jpg",
+		"templier": ("templier_nakhtmin_abou_simbel", "Nakhtmin", "elfe", "templier_elfe_m_abou_simbel01.webp",
 			"Templier gardien du Petit Temple d'Abou Simbel. Mort depuis longtemps et fort bien conservé, il "
 			"sert la porte d'Aix comme il servait la cour, sans hâte et sans fatigue."),
 		"accueil": "La salle est fraîche, presque froide, et sent la résine et le lin. Un elfe en manteau blanc "

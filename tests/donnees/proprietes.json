@@ -50,7 +50,7 @@
 						"id": "demeure",
 						"label": "Demeure",
 						"rang": 4,
-						"image": "demeure.jpg",
+						"image": "demeure.webp",
 						"description": "Propriété importante : nombreuses pièces, personnel domestique, accueil d'invités.",
 						"prix_cuivre": 300000,
 						"revente_facteur": 0.6,

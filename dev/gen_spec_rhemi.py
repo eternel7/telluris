@@ -93,7 +93,7 @@ ALIAS_METIER = {
 	"negoce": "negociant",
 }
 ALIAS_RACE = {"humaine": "humain"}
-PORTRAIT_GENERIQUE = re.compile(r"^marchand_(elfe|hobbit|humaine?|nain|ogre)_([mf])_(.+?)(\d*)\.(png|jpe?g)$")
+PORTRAIT_GENERIQUE = re.compile(r"^marchand_(elfe|hobbit|humaine?|nain|ogre)_([mf])_(.+?)(\d*)\.(png|jpe?g|webp)$")
 
 # Image de lieu d'un métier qui n'a pas de fichier `<categorie>_europeNN` à son nom.
 PREFIXE_IMAGE = {

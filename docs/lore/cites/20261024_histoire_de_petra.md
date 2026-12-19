@@ -47,7 +47,7 @@ La guilde, **le Caravansérail des Seuils**, occupe les coursives d'un ancien ca
 
 ## 🗂 Échanges de travail
 
-- **Source :** séance Claude Code du 24/10/2026. L'Auteur apporte une histoire de Petra rédigée par ChatGPT, comme base de réflexion pour le lore et pour une cité-État en jeu ; il fournit la carte (`templates/resources/towns/petra_city.jpg`) et exige que tout l'échange se fasse **sous forme de questionnaire**. Cinq questionnaires (dont trois en formulaire à réponses multiples).
+- **Source :** séance Claude Code du 24/10/2026. L'Auteur apporte une histoire de Petra rédigée par ChatGPT, comme base de réflexion pour le lore et pour une cité-État en jeu ; il fournit la carte (`templates/resources/towns/petra_city.webp`) et exige que tout l'échange se fasse **sous forme de questionnaire**. Cinq questionnaires (dont trois en formulaire à réponses multiples).
 - **Créée :** 24/10/2026
 - **Statut :** **arbitrée par l'Auteur**. Le texte de ChatGPT n'est qu'une **proposition** : seul ce que l'arbitrage retient fait foi. Pas encore de `lieu:petra` au dump.
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20261024_histoire_de_petra.md`.

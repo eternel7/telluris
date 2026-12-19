@@ -355,7 +355,7 @@ def offre(qid, titre, description, item, quantite, xp, cuivre) -> dict:
 
 PNJ_FETE = [
 	pnj_de_fete(
-		"pnj:conteur_du_parvis", "Mahaut la Conteuse", "ogre", "menestrel", "full_personnel_lettre_f_ogre01.jpg",
+		"pnj:conteur_du_parvis", "Mahaut la Conteuse", "ogre", "menestrel", "full_personnel_lettre_f_ogre01.webp",
 		"Conteuse de la Fête du portail, sur le parvis de Notre-Dame.", E_PORTAIL,
 		offre(Q_PORTAIL, "Trois cierges pour le parvis",
 			  "Mahaut la Conteuse raconte le frère à la bolas sur le parvis de Notre-Dame ; la nuit tombe et "
@@ -381,7 +381,7 @@ PNJ_FETE = [
 		 "remis": "Elle allume les cierges un à un à la flamme du premier. Les enfants se rapprochent. « Où "
 				  "j'en étais… Ah. Le frère tournait. » Elle ferme les yeux, et reprend."}),
 	pnj_de_fete(
-		"pnj:crieur_du_lendit", "Guillot le Crieur", "hobbit", "marchand", "full_personnel_service_m_hobbit01.jpg",
+		"pnj:crieur_du_lendit", "Guillot le Crieur", "hobbit", "marchand", "full_personnel_service_m_hobbit01.webp",
 		"Crieur de la foire du Lendit.", E_LENDIT,
 		offre(Q_LENDIT, "Le parchemin des écoles",
 			  "Au Lendit, les maîtres des écoles de Lutècia achètent le parchemin de l'année avant tout le "
@@ -408,7 +408,7 @@ PNJ_FETE = [
 		 "remis": "Il court jusqu'à la bâche du marchand, y glisse les feuilles, et revient en secouant la "
 				  "cloche à toute volée. Au bout de l'allée, les robes sombres des maîtres apparaissent."}),
 	pnj_de_fete(
-		"pnj:capitaine_du_premier_convoi", "Aude de Venoy", "elfe", "paladin", "paladin_elfe_f01.jpg",
+		"pnj:capitaine_du_premier_convoi", "Aude de Venoy", "elfe", "paladin", "paladin_elfe_f01.webp",
 		"Paladine, capitaine du premier convoi de l'année entre Auxerre et Lutècia.", E_CONVOI,
 		offre(Q_CONVOI, "Les sceaux du premier convoi",
 			  "Le premier convoi de cristaux part aujourd'hui d'Auxerre pour Lutècia. Aude de Venoy, sa "
@@ -434,7 +434,7 @@ PNJ_FETE = [
 		 "remis": "Elle chauffe la cire à la flamme d'une lanterne et presse son anneau sur chaque caisse. "
 				  "Puis elle lève le bras. Les fouets claquent, et la foule le long de la route se met à crier."}),
 	pnj_de_fete(
-		"pnj:vigneronne_d_irancy", "Perrette d'Irancy", "nain", "artisan", "full_personnel_atelier_f_nain01.jpg",
+		"pnj:vigneronne_d_irancy", "Perrette d'Irancy", "nain", "artisan", "full_personnel_atelier_f_nain01.webp",
 		"Vigneronne d'Irancy, qui fait fouler la vendange à la Tour de l'Horloge.", E_VENDANGES,
 		offre(Q_VENDANGES, "La cuve de la Tour de l'Horloge",
 			  "Pendant les vendanges, Perrette d'Irancy fait fouler le raisin dans une cuve installée à "
@@ -459,7 +459,7 @@ PNJ_FETE = [
 		 "remis": "Elle vide les grappes dans la cuve, et les fouleuses reprennent en chantant. Perrette vous "
 				  "tend un gobelet de moût trouble. « Bois. Dans un an, ce sera du vin. »"}),
 	pnj_de_fete(
-		"pnj:porteur_de_l_ampoule", "Gaucher le Gardien", "elfe", "pretre", "full_personnel_lettre_m_elfe01.jpg",
+		"pnj:porteur_de_l_ampoule", "Gaucher le Gardien", "elfe", "pretre", "full_personnel_lettre_m_elfe01.webp",
 		"Gardien de l'Ampoule, qui conduit la procession jusqu'à la Porte de Mars.", E_AMPOULE,
 		offre(Q_AMPOULE, "La cire des flambeaux",
 			  "La procession de l'Ampoule va de la cathédrale de Rhemi à la Porte de Mars, à la lueur des "
@@ -485,7 +485,7 @@ PNJ_FETE = [
 		 "remis": "Il trempe les torches une à une dans la cire fondue. La procession s'allume au loin, au "
 				  "bout de la rue, et descend lentement vers l'arche."}),
 	pnj_de_fete(
-		"pnj:glaneuse_de_beauce", "Ermengarde la Glaneuse", "humain", "artisan", "full_personnel_bouche_f_humain01.jpg",
+		"pnj:glaneuse_de_beauce", "Ermengarde la Glaneuse", "humain", "artisan", "full_personnel_bouche_f_humain01.webp",
 		"Boulangère de la Beauce, qui pétrit le premier pain des moissons au Grenier de Beauce.", E_MOISSONS,
 		offre(Q_MOISSONS, "Le premier pain",
 			  "Au Grenier de Beauce, Ermengarde pétrit le premier pain de la moisson, celui qui part pour "
@@ -511,7 +511,7 @@ PNJ_FETE = [
 		 "remis": "Elle verse les sacs, pétrit longtemps, puis pose les deux mains à plat sur la pâte. « Là. » "
 				  "Toute l'auberge s'est tue pour la regarder faire."}),
 	pnj_de_fete(
-		"pnj:greffier_de_l_assemblee", "Maître Ancelin", "hobbit", "lettre", "full_personnel_lettre_m_hobbit01.jpg",
+		"pnj:greffier_de_l_assemblee", "Maître Ancelin", "hobbit", "lettre", "full_personnel_lettre_m_hobbit01.webp",
 		"Greffier de l'Assemblée de Chartres, qui loge aux Deux Flèches pendant les séances.", E_ASSEMBLEE,
 		offre(Q_ASSEMBLEE, "L'encre du greffe",
 			  "Pendant l'Assemblée de Chartres, Maître Ancelin, greffier des sages, consigne tout ce qui se "
@@ -537,7 +537,7 @@ PNJ_FETE = [
 		 "remis": "Il aligne les flacons comme des soldats et se remet à écrire, plus vite. Sans lever la tête, "
 				  "il pousse vers vous une empreinte de cire verte."}),
 	pnj_de_fete(
-		"pnj:heraut_des_tourelles", "Jacquette du Pont", "ogre", "guerrier", "full_personnel_garde_f_ogre01.jpg",
+		"pnj:heraut_des_tourelles", "Jacquette du Pont", "ogre", "guerrier", "full_personnel_garde_f_ogre01.webp",
 		"Héraut de la fête de Jeanne, au fort des Tourelles.", E_JEANNE,
 		offre(Q_JEANNE, "Le vin du pont",
 			  "Le 8 mai, Orléans dresse des tables sur le vieux pont jusqu'aux Tourelles. Jacquette, le héraut "

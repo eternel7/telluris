@@ -219,6 +219,17 @@ def sans_magenta(chemin, ecart=28):
 	return n
 
 
+LARGEUR_ICONE = 640   # px : l'icône s'affiche sur 1,5 à 2,6 cases ; brute, ~1,6 Mo pièce
+
+
+def alleger_icone(chemin, largeur=LARGEUR_ICONE, qualite=90):
+	"""Ramène une icône détourée à `largeur` px (ratio gardé), WebP avec transparence."""
+	im = Image.open(chemin).convert("RGBA")
+	if im.width > largeur:
+		im = im.resize((largeur, round(im.height * largeur / im.width)), Image.LANCZOS)
+	im.save(chemin, "WEBP", quality=qualite, alpha_quality=100, method=6)
+
+
 def preparer():
 	tout = toutes()
 	os.makedirs(DOSSIER, exist_ok=True)
@@ -289,6 +300,7 @@ def _recuperer(man, tout):
 			_ranger_ancienne(cible)
 			detourer(brute, cible)
 			sans_magenta(cible)
+			alleger_icone(cible)
 		else:
 			cible = os.path.join(TOWNS, cle + (".jpg" if jpeg else ".png"))
 			_ranger_ancienne(cible)

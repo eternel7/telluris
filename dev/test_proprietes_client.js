@@ -132,15 +132,15 @@ t('toute chaîne saisie est échappée', () => {
 });
 
 t('🖼️ apparence : vignettes du type, la courante pressée, noms échappés', () => {
-	const images = { courante: 'maison_europe01.jpg', choix: [
+	const images = { courante: 'maison_europe01.webp', choix: [
 		{ fichier: 'maison.jpg', region: '', label: "Image d'origine" },
-		{ fichier: 'maison_europe01.jpg', region: 'europe', label: 'Europe 1' },
+		{ fichier: 'maison_europe01.webp', region: 'europe', label: 'Europe 1' },
 		{ fichier: 'maison_x"01.jpg', region: 'europe', label: XSS }] };
 	renderPropriete(ici('proprietaire', { images }));
 	const h = cible.innerHTML;
 	assert.ok(h.includes('Apparence du bien'));
 	assert.strictEqual((h.match(/onclick="propChoisirImage\(this\)"/g) || []).length, 3);
-	assert.ok(/data-img="maison_europe01\.jpg"\s+aria-pressed="true"/.test(h), 'courante non marquée');
+	assert.ok(/data-img="maison_europe01\.webp"\s+aria-pressed="true"/.test(h), 'courante non marquée');
 	assert.ok(/data-img="maison\.jpg"\s+aria-pressed="false"/.test(h));
 	assert.ok(!h.includes(XSS) && h.includes('maison_x&quot;01.jpg'), 'libellé ou fichier non échappé');
 	// Une seule image (ou visiteur : `images` null) : rien à choisir, pas de section.

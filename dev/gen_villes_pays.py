@@ -27,19 +27,19 @@ relu est gardé tel quel (une retouche faite depuis dans l'éditeur survit au re
 règle que France ↔ plaine européenne ; les cités d'Égypte sont posées sur la carte d'Égypte
 TELLE QU'ELLE SERA ÉCRITE.
 
-ABOU SIMBEL : `lieu:abou_simbel` créé depuis `towns/abou_simbel_capital.jpg` (même voie
+ABOU SIMBEL : `lieu:abou_simbel` créé depuis `towns/abou_simbel_capital.webp` (même voie
 qu'Atlantis), mais sa grille est DESSINÉE (`GRILLES_DESSINEES`, `dev/grille_abou_simbel.py` :
 la vue cavalière trompe la proposition, dont seule l'eau est reprise), puis posé sur la carte
 d'Afrique du Nord — le temple sur le Nil, au sud de l'Égypte —, sortie par le pont.
 
 GRAND TEMPLE D'ABOU SIMBEL (`INTERIEURS`) : `lieu:grand_temple_d_abou_simbel`, l'intérieur du
-temple (`towns/grand_temple_abou_simbel.jpg`, une COUPE : salle hypostyle, tombeaux, chambres,
+temple (`towns/grand_temple_abou_simbel.webp`, une COUPE : salle hypostyle, tombeaux, chambres,
 salle du trône), catégorie `temple`, parent Abou Simbel, grille DESSINÉE
 (`dev/grille_grand_temple_abou_simbel.py`) ; relié à la porte du temple sur l'esplanade
 (`grille_abou_simbel.PORTE_DU_TEMPLE`) ↔ la porte du fond de la salle hypostyle (`ENTREE`, en
 haut de l'image). Créé UNE fois : un lieu déjà en base garde sa grille (retouches de l'éditeur).
 
-ATLANTIS ET MU : `lieu:*` minimaux depuis `towns/atlantis_capital.jpg` et `towns/mu_capital.jpg`
+ATLANTIS ET MU : `lieu:*` minimaux depuis `towns/atlantis_capital.webp` et `towns/mu_capital.webp`
 (`gen_villes_images.villes_a_creer`, grille de `gen_grille_image.proposer_pour_image`), SANS
 connexion : aucune carte de pays ne les montre, et le lore n'y mène que par la mer (Atlantis,
 dès le rang A) ou par le portail de Notre-Dame (Mu) — c'est à l'Auteur de les relier.
@@ -74,7 +74,7 @@ RACINE = ggi.RACINE
 SORTIE = os.path.join(ggi.DOSSIER_JSONS, "villes_pays_a_importer.json")
 
 # Cartes de cité sans lieu à créer (Atlantis et Mu sans connexion, cf. docstring).
-IMAGES_NOUVELLES = ("abou_simbel_capital.jpg", "atlantis_capital.jpg", "mu_capital.jpg")
+IMAGES_NOUVELLES = ("abou_simbel_capital.webp", "atlantis_capital.webp", "mu_capital.webp")
 
 # Cités NEUVES dont la grille est dessinée : `fn(cells proposées) -> (cells, nav)`.
 GRILLES_DESSINEES = {"lieu:abou_simbel": grille_abou_simbel.grille}
@@ -84,7 +84,7 @@ GRILLES_DESSINEES = {"lieu:abou_simbel": grille_abou_simbel.grille}
 INTERIEURS = {
 	"lieu:grand_temple_d_abou_simbel": {
 		"label": "Le Grand Temple d'Abou Simbel",
-		"image": "grand_temple_abou_simbel.jpg",
+		"image": "grand_temple_abou_simbel.webp",
 		"categorie": "temple",
 		"dimensions": dict(grand_temple.DIMS),
 		"grille": grand_temple.grille,

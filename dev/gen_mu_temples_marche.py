@@ -83,7 +83,7 @@ TANGAROA = "lieu:temple_de_tangaroa_de_mu"
 FORGE = "lieu:forge_de_resonance_de_mu"
 ARTEFACTS = "lieu:atelier_d_artefacts_de_mu"
 
-# Portes sur la grille de Mu (16 px par case sur mu_capital.jpg, 1408 × 768) : la case praticable
+# Portes sur la grille de Mu (16 px par case sur mu_capital.webp, 1408 × 768) : la case praticable
 # reliée au seuil la plus proche du pied de chaque édifice sur l'image.
 PORTES = {
 	INSTITUT: (34, 23),      # géant de gauche (anciennement (44, 20), au pied du temple du fond)

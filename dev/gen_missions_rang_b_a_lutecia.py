@@ -120,20 +120,20 @@ LOCALISATION_BETE = {"lieu": FRANCE, "position": {"x": 55, "y": 32},
 # 20261025_missions_rang_b_a_lutecia.md § 4) ; chancelier, gardienne, gardien de la Porte de
 # Mars et Hugues gardent un portrait du stock, qui n'est porté par personne d'autre.
 PORTRAITS = {
-	CHANCELIER: "Set442-Lepidstadt-School of Law and Civic Dean Cassian Ornel.jpg",
-	GARDIENNE: "templier_elfe_f_chapelle_palatine01.jpg",
+	CHANCELIER: "Set442-Lepidstadt-School of Law and Civic Dean Cassian Ornel.webp",
+	GARDIENNE: "templier_elfe_f_chapelle_palatine01.webp",
 	COMMANDEUR: "templier_humain_m_commandeur_enclos01.png",
-	GARDE_MARS: "Set346-Male-Dwarf-Oread-Torag-08.jpg",
+	GARDE_MARS: "Set346-Male-Dwarf-Oread-Torag-08.webp",
 	HUGUES: "Set437-Magister Othmar Vey.jpg",
 	TEMPLIER_CRYPTE: "templier_nain_m_crypte_chartres01.png",
 }
 IMAGES = {
-	HOTEL: "hotel_de_ville_d_aix_la_chapelle.jpg",
-	CHAPELLE: "chapelle_palatine.jpg",
+	HOTEL: "hotel_de_ville_d_aix_la_chapelle.webp",
+	CHAPELLE: "chapelle_palatine.webp",
 	PORTE_MARS: "porte_de_mars_rhemi.webp",
 	ENCLOS: "enclos_du_temple_lutecia.webp",
 	CRYPTE: "crypte_de_chartres.webp",
-	LABYRINTHE: "labyrinthe_du_puits_de_chartres.jpg",
+	LABYRINTHE: "labyrinthe_du_puits_de_chartres.webp",
 }
 
 # Cibles approchées des portes sur les cartes de cité (x, y) : la case praticable libre la

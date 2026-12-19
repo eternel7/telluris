@@ -105,6 +105,7 @@ from utils import exigence_caract
 from utils import banc_test as banc_test_util
 from utils import dev_tools
 from utils import imports_dispo
+from utils import icones_cites as icones_cites_util
 from utils import serveur as serveur_util
 from utils import journal_serveur
 from utils import grimoires as grimoires_util
@@ -120,7 +121,7 @@ from utils.marche import (tick_atelier, reset_prix_cache, besoins_lieu, appro_le
 						  est_negociant)
 from utils import graphe_recettes
 from utils.lieux import (get_lieu_links, get_lieu_directions, get_lieux_ids, cites_de_depart, lieu_router,
-						 connexions_du_lieu, passages_du_lieu, voile_hors_pays,
+						 connexions_du_lieu, connexion_cachee, passages_du_lieu, voile_hors_pays,
 						 lieu_est_ville_image)
 from utils.grille_image import CATEGORIE_PAYS
 from models import character_stats
@@ -772,7 +773,7 @@ def get_embleme(request: Request, current_user: Annotated[User, Depends(get_curr
 			full_path = os.path.join(CHARACTERS_IMAGES_PATH, filename)
 			if (os.path.isfile(full_path) and filename.lower().endswith(valid_extensions)):
 				file_url = request.url_for("characters", path=filename).path
-				race = filename[filename.rfind("_")+1:-6]
+				race = os.path.splitext(filename)[0].rsplit("_", 1)[-1].rstrip("0123456789")  # `…_<race>NN.<ext>`, webp compris
 				characters_images.append({
 					"name": filename,
 					"sex": "F" if "_f_" in filename else "M",
@@ -1117,12 +1118,10 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# (repli silencieux sur l'image de base — ex. version « _vide » — si absente du disque).
 	# ⚠️ Une seule image de fond pour le lieu : le PREMIER présent qui en propose une la donne
 	# (deux variantes ne se superposent pas, il n'y a qu'un décor).
-	# La nuit, une image de nuit EST la scène (volets clos) : aucune variante « avec le PNJ ».
-	for _p in ([] if vue_nuit else pnjs_presents):
-		if _p["ici"] and _p.get("image_lieu") and os.path.exists(
-				os.path.join(TOWNS_IMAGES_PATH, _p["image_lieu"])):
-			image = _p["image_lieu"]
-			break
+	# Une image de fête ou de nuit EST la scène : aucune variante « avec le PNJ » (`variante_pnj`).
+	image = images_lieu_util.variante_pnj(
+		pnjs_presents, bool(vue_fete or vue_nuit),
+		lambda f: os.path.exists(os.path.join(TOWNS_IMAGES_PATH, f))) or image
 	if os.path.exists(os.path.join(TOWNS_IMAGES_PATH, image)):
 		image_path = os.path.join(TOWNS_IMAGES_PATH, image)
 		image_route = "towns"
@@ -1160,7 +1159,13 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# Icônes des implantations du pays (choisies par leur fondateur, imposées dès le Bourg) :
 	# toujours visibles, au-dessus de leur case — elles localisent la colonie de loin.
 	colonie_icones = []
+	cite_icones = []
 	if grid_doc.get("categorie") == CATEGORIE_PAYS:
+		# Icônes des cités reliées au pays, au barycentre de leurs points de connexion
+		# (`utils/icones_cites.py`) : propre à la cité, sinon celle de son type dans sa région.
+		cite_icones = icones_cites_util.icones_cites(
+			connexions_du_lieu(lieu), lieu, get_doc, connexion_cachee(character, lieu),
+			get_doc("rules:regions"), colonisation_routes.fichiers_towns())
 		_imps = find_docs({"type": colonisation_util.TYPE_DOC, "lieu_parent": lieu},
 						  ["_id", "label", "palier", "icone_carte", "origine"]) or []
 		if _imps:
@@ -1400,6 +1405,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 			"carte_voile": carte_voile,
 			"passages": passages,
 			"colonie_icones": colonie_icones,
+			"cite_icones": cite_icones,
 			"rayon_passage": rayon_passage,
 			# Déplacement au clic (mode ⚙️) : la grille ENTIÈRE, car le client calcule chemin et
 			# cases joignables (aucune règle de marche côté serveur, scripts/deplacement.js).

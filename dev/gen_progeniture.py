@@ -133,7 +133,7 @@ FAMILLES = {
 		"nom": "de Cravant",
 		"race": "nain",
 		"enfants": [
-			{"prenom": "Durand", "sex": "M", "image": "forestier_m_nain01.jpg",
+			{"prenom": "Durand", "sex": "M", "image": "forestier_m_nain01.webp",
 			 "description": "Il suit les pèlerins sur la route pour leur vendre des semelles, "
 							"et pousse chaque fois un peu plus loin."},
 		],
@@ -151,7 +151,7 @@ FAMILLES = {
 		"nom": "Chantepie",
 		"race": "hobbit",
 		"enfants": [
-			{"prenom": "Robinet", "sex": "M", "image": "druide_m_hobbit01.jpg",
+			{"prenom": "Robinet", "sex": "M", "image": "druide_m_hobbit01.webp",
 			 "description": "Il cherche des champignons pour la marmite et ne sait pas encore "
 							"lesquels cherchent le promeneur."},
 		],
@@ -162,7 +162,7 @@ FAMILLES = {
 		"nom": "de Bourgogne",
 		"race": "humain",
 		"enfants": [
-			{"prenom": "Marguet", "sex": "F", "image": "druide_f_humain07.jpg",
+			{"prenom": "Marguet", "sex": "F", "image": "druide_f_humain07.webp",
 			 "description": "L'aînée de la bouchère. Elle mène les bêtes au pré et ne compte "
 							"plus les heures."},
 			{"prenom": "Guyot", "sex": "M", "image": "menestrel_m_humain02.jpg",

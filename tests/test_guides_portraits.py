@@ -22,19 +22,19 @@ def _charger(nom):
 	return module
 
 
-PORTRAITS = ["guide_routes_f_nain01.jpg", "guide_routes_m_nain01.jpg", "guide_routes_f_elfe01.jpg",
-			 "guide_peau_de_loup_f_nain02.jpg", "guide_routes_f_nain.txt", "autre.jpg"]
+PORTRAITS = ["guide_routes_f_nain01.webp", "guide_routes_m_nain01.jpg", "guide_routes_f_elfe01.webp",
+			 "guide_peau_de_loup_f_nain02.webp", "guide_routes_f_nain.txt", "autre.jpg"]
 
 
 def test_le_type_le_sexe_et_la_lignee_sont_stricts():
 	choix = guides.choisir_portrait_guide("guide_des_routes", {"portrait": "routes"}, "F", "nain",
 										  PORTRAITS, random.Random(1))
-	assert choix == "guide_routes_f_nain01.jpg"
+	assert choix == "guide_routes_f_nain01.webp"
 
 
 def test_un_type_a_underscores_se_lit_entier():
 	assert (guides.choisir_portrait_guide("peau_de_loup", {}, "F", "nain", PORTRAITS, random.Random(1))
-			== "guide_peau_de_loup_f_nain02.jpg")
+			== "guide_peau_de_loup_f_nain02.webp")
 
 
 def test_aucun_portrait_du_type_rend_vide():
@@ -70,12 +70,12 @@ def test_generer_prefere_le_portrait_du_type_et_garde_le_repli():
 	lieu = INDEX["lieu:auberge"]
 	sexes = {"F": "f", "M": "m"}
 	propres = [f"guide_routes_{s}_nain01.jpg" for s in sexes.values()]
-	avec = guides.generer_guide("routes", lieu, INDEX, _regles(), RACES, ["forestier_f_nain01.jpg", "forestier_m_nain01.jpg"],
+	avec = guides.generer_guide("routes", lieu, INDEX, _regles(), RACES, ["forestier_f_nain01.webp", "forestier_m_nain01.webp"],
 								random.Random(1), None, propres)
 	assert avec["image"] == f"guide_routes_{sexes[avec['sex']]}_nain01.jpg"
-	sans = guides.generer_guide("routes", lieu, INDEX, _regles(), RACES, ["forestier_f_nain01.jpg", "forestier_m_nain01.jpg"],
+	sans = guides.generer_guide("routes", lieu, INDEX, _regles(), RACES, ["forestier_f_nain01.webp", "forestier_m_nain01.webp"],
 								random.Random(1))
-	assert sans["image"] == f"forestier_{sexes[sans['sex']]}_nain01.jpg"
+	assert sans["image"] == f"forestier_{sexes[sans['sex']]}_nain01.webp"
 
 
 def test_characters_sert_un_portrait_de_guide_depuis_pnj(tmp_path):
@@ -83,13 +83,13 @@ def test_characters_sert_un_portrait_de_guide_depuis_pnj(tmp_path):
 	chars.mkdir()
 	pnj.mkdir()
 	(chars / "guerrier_m_nain01.jpg").write_bytes(b"perso")
-	(pnj / "guide_routes_f_nain01.jpg").write_bytes(b"guide")
+	(pnj / "guide_routes_f_nain01.webp").write_bytes(b"guide")
 	(pnj / "tenancier.jpg").write_bytes(b"secret")
 	app = FastAPI()
 	app.mount("/characters", PortraitsStatic(directory=str(chars), dossier_guides=str(pnj)))
 	client = TestClient(app)
 	assert client.get("/characters/guerrier_m_nain01.jpg").content == b"perso"
-	assert client.get("/characters/guide_routes_f_nain01.jpg").content == b"guide"
+	assert client.get("/characters/guide_routes_f_nain01.webp").content == b"guide"
 	assert client.get("/characters/tenancier.jpg").status_code == 404
 	assert client.get("/characters/guide_inconnu.jpg").status_code == 404
 

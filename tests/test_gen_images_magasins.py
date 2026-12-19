@@ -179,7 +179,7 @@ def test_facade_d_une_boutique_attend_son_portrait():
 	assert [c for c, _, _ in requetes_faisables(man)] == [
 		"image|lieu:aux_deux_fleches", "portrait|lieu:la_lame_du_tertre"]
 	man["images"]["lieu:aux_deux_fleches"] = "auberge_europe_chartres01.jpg"
-	man["portraits"]["lieu:la_lame_du_tertre"] = "marchand_humain_m_armurerie01.jpg"
+	man["portraits"]["lieu:la_lame_du_tertre"] = "marchand_humain_m_armurerie01.webp"
 	assert [c for c, _, _ in requetes_faisables(man)] == ["image|lieu:la_lame_du_tertre"]
 	man["images"]["lieu:la_lame_du_tertre"] = "armurerie_europe_chartres01.jpg"
 	assert requetes_faisables(man) == []
@@ -251,7 +251,7 @@ def test_refaire_portrait_seulement_s_il_n_est_pas_un_marchand():
 	"""Revue de l'auteur (10/10) : façade toujours refaite ; portrait refait s'il vient du fonds des
 	personnages (guerrier, clerc) — un portrait de marchand est gardé et joint à la façade."""
 	lieux = {d["_id"]: d for d in (
-		_boutique("lieu:guerrier", "lieu:lutecia", "j01.png", "Gaspard_Briselame.jpg", "jardinier",
+		_boutique("lieu:guerrier", "lieu:lutecia", "j01.png", "Gaspard_Briselame.webp", "jardinier",
 				  "pnj:marchand_jardinier"),
 		_boutique("lieu:marchand", "lieu:lutecia", "a01.png", "marchand_hobbit_m_atelier_d_artisan.png",
 				  "atelier_d_artisan", "pnj:marchand_atelier_d_artisan"),
@@ -276,7 +276,7 @@ def test_facade_une_seule_vitrine_sans_enseigne_et_a_l_echelle():
 
 
 def test_image_deja_localisee_ne_double_pas_la_cite():
-	assert base_image("atelier_d_artisan_europe_lutecia01.jpg", "lieu:lutecia") == "atelier_d_artisan_europe_lutecia"
+	assert base_image("atelier_d_artisan_europe_lutecia01.webp", "lieu:lutecia") == "atelier_d_artisan_europe_lutecia"
 	assert base_image("archerie_europe01.png", "lieu:rhemi") == "archerie_europe_rhemi"
 
 
@@ -290,7 +290,7 @@ def test_portrait_dans_la_boutique_pas_dans_la_rue():
 def test_noms_manquants_selon_la_lignee_et_jamais_un_nom_pris():
 	lieux = {d["_id"]: d for d in (
 		_boutique("lieu:a", "lieu:lutecia", "x.png", "marchand_nain_f_boucherie01.png"),
-		_boutique("lieu:b", "lieu:lutecia", "y.png", "Gaspard_Briselame.jpg"),
+		_boutique("lieu:b", "lieu:lutecia", "y.png", "Gaspard_Briselame.webp"),
 		_boutique("lieu:c", "lieu:lutecia", "z.png", "marchand_elfe_m_cuisine.png"),
 		_boutique("lieu:d", "lieu:auxerre", "w.png", "marchand_elfe_m_cuisine.png"),
 	)}
@@ -370,13 +370,13 @@ def test_l_age_tire_est_redit_pour_ne_pas_vieillir_le_tenancier():
 def test_ecraser_refait_portrait_et_facade_sous_leurs_noms():
 	"""Demande de l'auteur (10/10) : naine barbue, hobbit à taille humaine — on remplace les fichiers."""
 	lieux = {d["_id"]: d for d in (
-		_boutique("lieu:m", "lieu:chartres", "maroquinerie_europe_chartres01.jpg", "marchand_nain_f_maroquinerie03.jpg",
+		_boutique("lieu:m", "lieu:chartres", "maroquinerie_europe_chartres01.jpg", "marchand_nain_f_maroquinerie03.webp",
 				  "maroquinerie", "pnj:marchand_maroquinerie"),
 	)}
 	(e,), conserves, _ = entrees_a_refaire(lieux, "lieu:chartres", "Chartres", {"lieu:m"}, ecraser=True)
 	assert e["doublon"] == ["portrait", "image"] and conserves == {"portraits": {}, "images": {}}
 	assert (e["race"], e["sexe"]) == ("nain", "F")   # lignée relue sur le fichier écrasé
-	assert e["ecrase"] == {"portrait": "marchand_nain_f_maroquinerie03.jpg", "image": "maroquinerie_europe_chartres01.jpg"}
+	assert e["ecrase"] == {"portrait": "marchand_nain_f_maroquinerie03.webp", "image": "maroquinerie_europe_chartres01.jpg"}
 	assert "sans aucune barbe" in e["portrait"]["prompt"] and "no beard at all" in e["image"]["prompt"]
 	(e2,), _, _ = entrees_a_refaire(lieux, "lieu:chartres", "Chartres", {"lieu:m"})
 	assert "ecrase" not in e2 and e2["doublon"] == ["image"]
@@ -387,7 +387,7 @@ def test_relais_hors_les_murs_refait_sans_ecraser():
 	l'image existante est gardée (nouvelle façade au prochain nom libre, rien d'écrasé)."""
 	lieux = {"lieu:le_relais_de_l_eure": {"_id": "lieu:le_relais_de_l_eure", "type": "lieu",
 										  "lieu_parent": "lieu:chartres", "categorie": "auberge",
-										  "label": "Le Relais de l'Eure", "image": "auberge_europe_chartres04.jpg"}}
+										  "label": "Le Relais de l'Eure", "image": "auberge_europe_chartres04.webp"}}
 	(e,), conserves, ignores = entrees_a_refaire(lieux, "lieu:chartres", "Chartres", {"lieu:le_relais_de_l_eure"})
 	assert ignores == [] and e["portrait"] is None and "ecrase" not in e
 	assert e["image"]["base"] == "auberge_europe_chartres"
@@ -422,11 +422,11 @@ def test_boutique_hors_les_murs_facade_seule_ecrasee():
 	"""Demande de l'auteur (10/10) : « Le Sabot Ferré de la Basse-Ville » — tenancière naine peinte en
 	géante ; façade refaite dans le hameau du Relais de l'Eure, portrait gardé, fichier écrasé."""
 	lid = "lieu:le_sabot_ferre_de_la_basse_ville"
-	lieux = {lid: _boutique(lid, "lieu:chartres", "etable_europe_chartres02.jpg", "marchand_nain_f_etable07.jpg",
+	lieux = {lid: _boutique(lid, "lieu:chartres", "etable_europe_chartres02.jpg", "marchand_nain_f_etable07.webp",
 							"etable", "pnj:marchand_etable")}
 	(e,), conserves, _ = entrees_a_refaire(lieux, "lieu:chartres", "Chartres", {lid}, ecraser=True, facade_seule=True)
 	assert e["doublon"] == ["image"] and e["ecrase"] == {"image": "etable_europe_chartres02.jpg"}
-	assert conserves["portraits"] == {lid: "marchand_nain_f_etable07.jpg"}
+	assert conserves["portraits"] == {lid: "marchand_nain_f_etable07.webp"}
 	p = e["image"]["prompt"]
 	assert "same small hamlet outside the walls of Chartres" in p and "in the city of Chartres" not in p
 	assert "small size inside the shop" in p and "no beard at all" in p

@@ -1,7 +1,7 @@
 """Camelot en jeu, et Londres recalée sur sa forteresse : UN fichier à importer.
 
 Lore : docs/lore/cites/20261021_camelot_winchester.md (cité fondée par Arthur, Winchester
-bourg voisin au sud, accès tôt par Douvres). Image : towns/camelot_capital.jpg.
+bourg voisin au sud, accès tôt par Douvres). Image : towns/camelot_capital.webp.
 
 Camelot — grille (règle de l'Auteur, 22/10/2026 : d'abord les cases 0 / 1 / 5, ensuite les
 nav, seulement là où un passage non voulu reste ouvert)
@@ -46,7 +46,7 @@ from dev import gen_villes_images as gvi  # noqa: E402
 from utils import grille_matieres  # noqa: E402
 from utils.lieux import nav_allows  # noqa: E402
 
-IMAGE = "camelot_capital.jpg"
+IMAGE = "camelot_capital.webp"
 CITE = "lieu:camelot"
 PAYS = "lieu:angleterre"
 LONDRES = "lieu:london"
@@ -97,7 +97,7 @@ PORTES = (
 	 "porte_de_ville_pont_exterieur04.png", "porte_de_ville_pont_interieur04.png",
 	 ((21, 31), (25, 28))),
 	("Porte de Winchester", "de_winchester", (56.5, 32, 0, -1),
-	 "porte_de_ville_exterieure08.jpg", "porte_de_ville_interieur16.png",
+	 "porte_de_ville_exterieure08.webp", "porte_de_ville_interieur16.png",
 	 ((57, 34), (52, 31))),
 )
 PORTE_TYPE = "poste de garde"

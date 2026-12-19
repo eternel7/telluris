@@ -46,8 +46,8 @@ SORTIE = os.path.join(ggi.DOSSIER_JSONS, "quais_manche_a_importer.json")
 META = {"type": "quai", "status": "ouvert"}
 
 # Portraits des capitaines d'origine (fichiers de templates/resources/pnj/).
-PORTRAITS = {"pnj:capitaine_calais": "capitaine_humain_f_calais01.jpg",
-			 "pnj:capitaine_douvres": "capitaine_ogre_m_douvres01.jpg"}
+PORTRAITS = {"pnj:capitaine_calais": "capitaine_humain_f_calais01.webp",
+			 "pnj:capitaine_douvres": "capitaine_ogre_m_douvres01.webp"}
 
 
 def _dialogue(accueil, danger, a_bord):

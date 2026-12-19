@@ -37,7 +37,7 @@ M = _missions()
 
 ANCRAGE = "lieu:notre_dame_portail"
 AENOR = "pnj:aenor_de_sully"
-PORTRAIT_AENOR = "templier_elfe_f_magicienne_notre_dame01.jpg"
+PORTRAIT_AENOR = "templier_elfe_f_magicienne_notre_dame01.webp"
 ARCHIVES = "lieu:les_archives_des_seuils"
 AELIS_ARCHIVES = "pnj:aelis_de_montfaucon_archives"
 PORTRAIT_AELIS_INVALIDES = "architecte_Aélis_de_Montfaucon_dans_les_invalides.jpg"

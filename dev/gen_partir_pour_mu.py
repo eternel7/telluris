@@ -74,14 +74,14 @@ MARCHANDE = "pnj:kahu_rehua"
 PORTRAIT_AELIS = V.PORTRAIT_AELIS
 PORTRAIT_AELIS_DIALOGUE = V.PORTRAIT_AELIS_DIALOGUE
 # Images à livrer par l'Auteur (prompts dans la séance, § 7 quater).
-IMAGE_SEUIL = "seuil_de_mu01.jpg"
-IMAGE_AUBERGE = "fare_des_marees01.jpg"
-IMAGE_MARCHE = "marche_du_dome01.jpg"
-PORTRAIT_TEMPLIER = "templier_ogre_m_seuil_de_mu01.jpg"
-PORTRAIT_AUBERGISTE = "aubergiste_nain_f_fare_des_marees01.jpg"
-PORTRAIT_MARCHANDE = "marchande_hobbit_f_marche_du_dome01.jpg"
+IMAGE_SEUIL = "seuil_de_mu01.webp"
+IMAGE_AUBERGE = "fare_des_marees01.webp"
+IMAGE_MARCHE = "marche_du_dome01.webp"
+PORTRAIT_TEMPLIER = "templier_ogre_m_seuil_de_mu01.webp"
+PORTRAIT_AUBERGISTE = "aubergiste_nain_f_fare_des_marees01.webp"
+PORTRAIT_MARCHANDE = "marchande_hobbit_f_marche_du_dome01.webp"
 
-# Portes sur la carte de Mu-la-Centrale (88 × 48 cases de 16 px, `towns/mu_capital.jpg`) : la place
+# Portes sur la carte de Mu-la-Centrale (88 × 48 cases de 16 px, `towns/mu_capital.webp`) : la place
 # dorée au centre du dôme, les canaux du sud-ouest, les quais de l'est. Cases praticables vérifiées
 # sur la grille du dump (⚠️ grille à repeindre : elle ne suit pas encore le dôme).
 POS_SEUIL = (45, 24)

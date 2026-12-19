@@ -18,7 +18,7 @@ from dev.gen_voisins_france import a_emettre  # noqa: E402
 
 
 def _taille(nom):
-	return (800, 1306) if nom == "abou_simbel_capital.jpg" else (1408, 768)
+	return (800, 1306) if nom == "abou_simbel_capital.webp" else (1408, 768)
 
 
 def _proposer(doc, _options=frozenset()):
@@ -81,7 +81,9 @@ def test_atlantis_et_mu_creees_sans_connexion(dump, construit):
 	par_id = {d["_id"]: d for d in dump if d.get("_id") in ("lieu:atlantis", "lieu:mu")}
 	par_id.update({d["_id"]: d for d in lieux if d["_id"] in ("lieu:atlantis", "lieu:mu")})
 	assert set(par_id) == {"lieu:atlantis", "lieu:mu"}
-	assert {d["image"] for d in par_id.values()} == {"atlantis_capital.jpg", "mu_capital.jpg"}
+	# .jpg au dump d'avant `webp_jpg_restants_a_importer.json`, .webp après (règle 14 bis).
+	assert {d["image"] for d in par_id.values()} in ({"atlantis_capital.jpg", "mu_capital.jpg"},
+													{"atlantis_capital.webp", "mu_capital.webp"})
 	assert all(d["categorie"] == "ville" and d["cells"] for d in par_id.values())
 	assert not any(n["lieu"] in par_id for l in liens for n in l["nodes"])
 

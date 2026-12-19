@@ -38,10 +38,10 @@ from dev.gen_cartes_pays import cartes_a_creer  # noqa: E402
 from dev.gen_villes_images import poser_grille, villes_a_creer  # noqa: E402
 from utils import grille_image  # noqa: E402
 
-IMAGE_PLAINE = "plaine_europeenne.jpg"
+IMAGE_PLAINE = "plaine_europeenne.webp"
 PLAINE = "lieu:plaine_europeenne"
 FRANCE = "lieu:france"
-IMAGES_CITES = ("bruges_city.jpg", "aix_la_chapelle_city.jpg")
+IMAGES_CITES = ("bruges_city.webp", "aix_la_chapelle_city.webp")
 
 # Un point de TERRE par carte de pays : la zone qui le contient est celle où l'on marche.
 ANCRE_PLAINE = (41, 29)    # Aix-la-Chapelle

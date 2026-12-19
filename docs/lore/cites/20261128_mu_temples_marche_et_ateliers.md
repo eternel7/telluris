@@ -1,6 +1,6 @@
 # Mu — les cinq temples, le marché du Dôme et les grands ateliers
 
-Cette note donne un rôle à chacun des cinq grands édifices que l'on voit sur l'image de Mu-la-Centrale (`templates/resources/towns/mu_capital.jpg`), peuple le marché du Dôme et y introduit un nouveau métier, celui des **Cristalliers**, qui travaillent le corail de mana abyssal et fabriquent des cristaux de couleur. Elle s'appuie sur [Mu, la cité du continent englouti](20261011_histoire_de_mu_chatgpt.md) et sur [De Mu aux mondes divins](20261124_de_mu_aux_mondes_divins.md). Tout ce qui est marqué `?{…}?` est proposé.
+Cette note donne un rôle à chacun des cinq grands édifices que l'on voit sur l'image de Mu-la-Centrale (`templates/resources/towns/mu_capital.webp`), peuple le marché du Dôme et y introduit un nouveau métier, celui des **Cristalliers**, qui travaillent le corail de mana abyssal et fabriquent des cristaux de couleur. Elle s'appuie sur [Mu, la cité du continent englouti](20261011_histoire_de_mu_chatgpt.md) et sur [De Mu aux mondes divins](20261124_de_mu_aux_mondes_divins.md). Tout ce qui est marqué `?{…}?` est proposé.
 
 ## Les cinq grands édifices
 
@@ -153,7 +153,7 @@ Les fiches portent d'abord les PNJ déjà écrits, puis les nouveaux, tous propo
 
 ## 🗂 Échanges de travail
 
-- **Sources :** image `templates/resources/towns/mu_capital.jpg` ; [Mu, la cité du continent englouti](20261011_histoire_de_mu_chatgpt.md) ; [De Mu aux mondes divins](20261124_de_mu_aux_mondes_divins.md) ; [Évolution des lieux de production](../systemes/20260827_evolution_des_lieux_de_production.md) ; séance Claude Code du 28/11/2026 (questionnaires de l'Auteur).
+- **Sources :** image `templates/resources/towns/mu_capital.webp` ; [Mu, la cité du continent englouti](20261011_histoire_de_mu_chatgpt.md) ; [De Mu aux mondes divins](20261124_de_mu_aux_mondes_divins.md) ; [Évolution des lieux de production](../systemes/20260827_evolution_des_lieux_de_production.md) ; séance Claude Code du 28/11/2026 (questionnaires de l'Auteur).
 - **Créée :** 28/11/2026.
 - **Arbitrages de l'Auteur (28/11/2026) :** Institut des Architectes (géant de gauche) ; Conseil et Templiers (géant de droite) ; Siège d'Uanna (fond) ; Siège d'Enmebulugga et Cristalliers (droite) ; Temple de Tangaroa (petit temple aux deux bassins) ; guilde fermée avec un seul stand ; marchands : alimentation, armuriers et bijoutiers, changeurs et courtiers ; grands ateliers : forge de résonance, atelier d'artefacts des Architectes, atelier de verre et de vasques.
 - **Statut :** les noms des PNJ nouveaux, les couleurs, les compositions de la Salle des Harmoniques et les prix sont **proposés**. Rien en jeu.

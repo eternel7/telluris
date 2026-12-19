@@ -383,7 +383,7 @@ def test_normaliser_entrees_refuse_ce_qui_ecarterait_le_modele():
 
 def test_icones_du_palier_generique_en_tete_un_format_par_nom():
 	fichiers = ["hameau_icon.png", "hameau_icon.webp", "hameau_icon_europe02.png", "hameau_icon_feu.jpg",
-				"hameau_europe01.jpg", "campement_icon_generique.webp", "hameau_icon.gif"]
+				"hameau_europe01.webp", "campement_icon_generique.webp", "hameau_icon.gif"]
 	regions = {"europe": {"nom": "Europe"}}
 	assert col.icones_du_palier("hameau", fichiers, regions) == [
 		{"fichier": "hameau_icon.webp", "label": "Générique", "generique": True},   # webp avant png
@@ -1776,9 +1776,9 @@ def test_l_image_definitive_d_un_modele_remplace_la_provisoire(monkeypatch):
 	dump = {d["_id"]: copy.deepcopy(d) for d in DOCS}
 	for palier_id, provisoire, _w, _h in gen.MODELES:
 		dump[f"lieu:{col.TAG_MODELE}_{palier_id}"]["image"] = provisoire
-	monkeypatch.setattr(gen, "image_definitive", lambda p: "colonie_hameau_generique01.jpg" if p == "hameau" else None)
+	monkeypatch.setattr(gen, "image_definitive", lambda p: "colonie_hameau_generique01.webp" if p == "hameau" else None)
 	[maj] = gen.generer(dump)
-	assert maj["_id"] == "lieu:modele_colonie_hameau" and maj["image"] == "colonie_hameau_generique01.jpg"
+	assert maj["_id"] == "lieu:modele_colonie_hameau" and maj["image"] == "colonie_hameau_generique01.webp"
 	assert maj["cells"] == dump[maj["_id"]]["cells"]                         # seul le champ `image` change
 	dump[maj["_id"]]["image"] = "retouchee.jpg"                              # posée à la main : on n'y touche pas
 	assert gen.generer(dump) == []

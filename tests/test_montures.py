@@ -171,8 +171,8 @@ def test_image_relue_sur_l_espece():
 	assert montures.image_de(ancienne, espece) == "cheval_transparent.webp"
 	assert montures.image_de(ancienne, None) == "cheval_transparent.png"
 	assert montures.image_de({"type": "monture", "espece": "espece:cheval"}, espece) == "cheval_transparent.webp"
-	guide = {"type": "monture", "guide": {"metier": "routes"}, "image": "guide_routes_m_humain01.jpg"}
-	assert montures.image_de(guide, espece) == "guide_routes_m_humain01.jpg"
+	guide = {"type": "monture", "guide": {"metier": "routes"}, "image": "guide_routes_m_humain01.webp"}
+	assert montures.image_de(guide, espece) == "guide_routes_m_humain01.webp"
 
 
 def test_creation_pv_pm_au_max(monde):

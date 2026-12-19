@@ -2,7 +2,7 @@
 
 Lore : docs/lore/cites/20261101_histoire_d_aksoum.md (cité de la reine, des éleveurs de
 pégases ; enceinte ouverte à l'ouest VOULUE : palais, haras, bassin hors des murs).
-Image : towns/aksoum_capital.jpg (retenue par l'Auteur, 01/11/2026).
+Image : towns/aksoum_capital.webp (retenue par l'Auteur, 01/11/2026).
 
 - `lieu:aksoum` : doc minimal de `gen_villes_images.villes_a_creer` (forme de `lieu:rhemi`),
   PREMIÈRE PASSE de grille de `gen_grille_image.proposer_pour_image`, à retoucher dans
@@ -41,7 +41,7 @@ from dev.gen_voisins_france import a_emettre  # noqa: E402
 RACINE = ggi.RACINE
 SORTIE = os.path.join(ggi.DOSSIER_JSONS, "aksoum_a_importer.json")
 
-IMAGE = "aksoum_capital.jpg"
+IMAGE = "aksoum_capital.webp"
 CITE = "lieu:aksoum"
 PAYS = "lieu:afrique_du_nord"
 # Point de terre de la carte du pays (celui de `gen_villes_pays.ANCRES_PAYS`) : Sahara.

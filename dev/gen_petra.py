@@ -4,7 +4,7 @@ UN fichier à importer (CLAUDE.md §18).
 Lore : docs/lore/cites/20261024_histoire_de_petra.md (arbitrage de l'Auteur, 24/10/2026).
 - Pays : `lieu:levant` sur `maps/levant.jpg`, grille au profil `pays` (`gen_cartes_pays`) :
   cases toutes à 1, côte murée.
-- Cité : `lieu:petra` sur `towns/petra_city.jpg`. Grille relevée À LA MAIN (vue cavalière,
+- Cité : `lieu:petra` sur `towns/petra_city.webp`. Grille relevée À LA MAIN (vue cavalière,
   falaises partout : la lecture par matières ne lit rien — même précédent que le cœur de
   Camelot). `DEDANS` / `DEHORS` = polygones praticables, `EAU` = canaux et bassins (5), tout le
   reste à 0. Le dedans et le dehors ne se rejoignent que par les deux portes (Siq, sud).
@@ -79,9 +79,9 @@ OBSTACLES = (((23.5, 33.5), (25, 33.5), (25, 35), (23.5, 35)), ((23.5, 36.5), (2
 # Portes de rempart : (nom, slug, case DEHORS, case DEDANS, image extérieure, image intérieure).
 PORTES = (
 	("Porte du Siq", "du_siq", (60, 21), (56, 26),
-	 "porte_de_ville_petra_siq_exterieur01.jpg", "porte_de_ville_petra_siq_interieur01.jpg"),
+	 "porte_de_ville_petra_siq_exterieur01.webp", "porte_de_ville_petra_siq_interieur01.webp"),
 	("Porte du sud", "du_sud", (40, 45), (40, 40),
-	 "porte_de_ville_petra_sud_exterieur01.jpg", "porte_de_ville_petra_sud_interieur01.jpg"),
+	 "porte_de_ville_petra_sud_exterieur01.webp", "porte_de_ville_petra_sud_interieur01.webp"),
 )
 PORTE_TYPE = "poste de garde"
 PORTE_LABEL_DEHORS = "au-delà des remparts"
@@ -392,7 +392,7 @@ RETOUR = choix("retour", "Une autre question…", "accueil")
 
 def zaydu() -> dict:
 	return pnj_doc("zaydu_caravanserail_des_seuils", "Zaydu", "hobbit", "receptionniste",
-		"guilde_hobbit_m_petra01.jpg",
+		"guilde_hobbit_m_petra01.webp",
 		"Réceptionniste du Caravansérail des Seuils, la maison de la Guilde des Aventuriers de Petra. "
 		"Un jeune hobbit au sourire franc, fils d'un gardien des sources, qui sert de l'eau à tout arrivant "
 		"avant même de lui demander son nom. À sa ceinture pend la clé de bronze d'une citerne : une seule, "
@@ -472,7 +472,7 @@ def zaydu() -> dict:
 
 
 def shaqilath() -> dict:
-	return pnj_doc("shaqilath", "Shaqilath", "ogre", "maitre_de_guilde", "guilde_ogre_f_petra01.jpg",
+	return pnj_doc("shaqilath", "Shaqilath", "ogre", "maitre_de_guilde", "guilde_ogre_f_petra01.webp",
 		"Maîtresse de la Guilde des Aventuriers de Petra, au Caravansérail des Seuils. Une ogresse d'âge mûr, "
 		"la peau hâlée par trente ans de pistes, les cheveux noirs striés de gris tressés sous un foulard "
 		"indigo. Ancienne cheffe d'escorte de caravanes, on l'appelle « la Caravanière » ; elle porte le nom "
@@ -573,7 +573,7 @@ TEMPLIERS = {
 		"la porte. « Depuis la Vague, ce seuil ouvre sur l'endroit où ils se retrouvent : un palais de fumée. "
 		"Sur Telluris ou ailleurs, personne n'a pu le dire. Ce que je sais, c'est que les dalles y mentent : "
 		"une sur trois cache un piège, et les ifrits ne les déclenchent jamais. »"),
-	"wailu": ("Wa'ilu", "ogre", "templier_ogre_m_garde_temple01.jpg",
+	"wailu": ("Wa'ilu", "ogre", "templier_ogre_m_garde_temple01.webp",
 		"Templier ogre de la garde du tombeau Corinthien. Il a vu descendre plus de chercheurs de trésor qu'il "
 		"n'en a vu remonter, et ne s'en étonne plus.",
 		"Devant le tombeau Corinthien, des colonnes taillées dans la roche encadrent une porte basse cerclée de "
@@ -584,7 +584,7 @@ TEMPLIERS = {
 		"par un sphinx. À qui il appartient, ce trésor ? Le sphinx ne l'a jamais dit, et ceux qui lui ont posé "
 		"la question ne sont pas remontés me répondre. » Il désigne la porte. « Il vous faut un mandat de "
 		"Shaqilath et le rang S. Le seuil fait le reste. »"),
-	"aslah": ("Aslah", "ogre", "templier_ogre_m_garde_temple02.jpg",
+	"aslah": ("Aslah", "ogre", "templier_ogre_m_garde_temple02.webp",
 		"Templier ogre de la garde du tombeau du Palais, le plus haut des tombeaux royaux. Il parle peu, et "
 		"jamais de ce qu'il a vu derrière sa porte.",
 		"Le tombeau du Palais domine la terrasse de ses étages de colonnes. Du sable fin coule sous sa porte, "
@@ -760,7 +760,7 @@ def docs_petra(par_id: dict, levant: dict, erreurs: list) -> list:
 	for nom, _s, c_dehors, c_dedans, _e, _i in PORTES:
 		if c_dehors not in dehors or c_dedans not in dedans:
 			erreurs.append(f"{nom} : case dehors {c_dehors} ou dedans {c_dedans} du mauvais côté")
-	docs = [{"_id": CITE, "type": "lieu", "label": "Petra", "image": "petra_city.jpg", "categorie": "ville",
+	docs = [{"_id": CITE, "type": "lieu", "label": "Petra", "image": "petra_city.webp", "categorie": "ville",
 		"sous_categorie": "capitale", "dimensions": {"x": COLS, "y": ROWS}, "cells": cells, "nav": {},
 		"tags": [], "lieu_parent": PAYS}]
 	docs += portes_docs(PORTES)
@@ -783,21 +783,21 @@ def docs_petra(par_id: dict, levant: dict, erreurs: list) -> list:
 	# Guilde.
 	docs += [
 		{"_id": INTERIEUR, "type": "lieu", "label": "Le Caravansérail des Seuils - coursives",
-		 "image": "guilde_petra_coursives.jpg", "categorie": "guilde_aventurier", "lieu_parent": CITE,
+		 "image": "guilde_petra_coursives.webp", "categorie": "guilde_aventurier", "lieu_parent": CITE,
 		 "sous_categorie": "guilde_aventurier", "tags": ["recrutement"], "relation_lieu": COMPTOIR},
 		{"_id": COMPTOIR, "type": "lieu", "label": "Le Caravansérail des Seuils - comptoir",
-		 "image": "guilde_petra_coursives.jpg", "categorie": "guilde_aventurier_comptoir", "lieu_parent": CITE,
+		 "image": "guilde_petra_coursives.webp", "categorie": "guilde_aventurier_comptoir", "lieu_parent": CITE,
 		 "sous_categorie": "guilde_aventurier", "rang_max": "S+",
 		 "pnj": [{"character": "pnj:zaydu_caravanserail_des_seuils", "nom": "Zaydu",
-			"portrait": "guilde_hobbit_m_petra01.jpg", "probabilite": 1,
+			"portrait": "guilde_hobbit_m_petra01.webp", "probabilite": 1,
 			"description": "Derrière le long comptoir de pierre, un jeune hobbit verse de l'eau à chaque arrivant."}]},
 		{"_id": BUREAU, "type": "lieu", "label": "Le Caravansérail des Seuils - bureau de la maîtresse",
-		 "image": "guilde_petra_bureau.jpg", "categorie": "bureau_maitre_guilde", "lieu_parent": CITE,
+		 "image": "guilde_petra_bureau.webp", "categorie": "bureau_maitre_guilde", "lieu_parent": CITE,
 		 "relation_lieu": COMPTOIR,
 		 "acces": {"gardien": "pnj:zaydu_caravanserail_des_seuils",
 			"refus": "Zaydu barre la coursive d'angle d'un sourire désolé : la maîtresse ne reçoit que les "
 				"aventuriers de rang A de Petra.", "cycle": 1, "conditions": [rang_min("A")]},
-		 "pnj": [{"character": "pnj:shaqilath", "nom": "Shaqilath", "portrait": "guilde_ogre_f_petra01.jpg",
+		 "pnj": [{"character": "pnj:shaqilath", "nom": "Shaqilath", "portrait": "guilde_ogre_f_petra01.webp",
 			"probabilite": 1, "description": "Une ogresse au foulard indigo, penchée sur une carte des pistes."}]},
 		connexion("link:petra_to_le_caravanserail_des_seuils_interieur", CITE, case("guilde"), INTERIEUR, (0, 0),
 			"guilde_aventurier", "sortir dans la rue", "entrer dans le caravansérail"),
@@ -812,9 +812,9 @@ def docs_petra(par_id: dict, levant: dict, erreurs: list) -> list:
 	porte_monde = {"refus": "Un Architecte vous arrête au bord du seuil : on ne le franchit qu'avec le rang A "
 		"de la Guilde de Lutecia.", "cycle": 1, "conditions": [{"rang_min": {"cite": LUTECIA, "rang": "A"}}]}
 	for slug, label, image, vers in (
-			("khazneh", "La Khazneh", "petra_khazneh_portail.jpg", ALEXANDRIE),
-			("ad_deir", "Ad-Deir", "petra_ad_deir_portail.jpg", BUCAREST),
-			("qasr_al_bint", "Le Qasr al-Bint", "petra_qasr_al_bint_portail.jpg", None)):
+			("khazneh", "La Khazneh", "petra_khazneh_portail.webp", ALEXANDRIE),
+			("ad_deir", "Ad-Deir", "petra_ad_deir_portail.webp", BUCAREST),
+			("qasr_al_bint", "Le Qasr al-Bint", "petra_qasr_al_bint_portail.webp", None)):
 		lid = f"lieu:petra_{slug}"
 		doc = {"_id": lid, "type": "lieu", "label": label, "image": image, "categorie": "portail",
 			"sous_categorie": "temple", "lieu_parent": CITE, "texte": TEXTES[slug]}
@@ -922,7 +922,7 @@ def main() -> int:
 		json.dump(sortie, f, ensure_ascii=False, indent=2)
 		f.write("\n")
 	if "--apercu" in args:
-		ggi.ecrire_apercu(ggi.trouver_image("petra_city.jpg"), sortie[1]["cells"] if sortie[1]["_id"] == CITE else
+		ggi.ecrire_apercu(ggi.trouver_image("petra_city.webp"), sortie[1]["cells"] if sortie[1]["_id"] == CITE else
 			next(d for d in sortie if d["_id"] == CITE)["cells"], os.path.join(ggi.DOSSIER_JSONS, "petra_grille_apercu.png"))
 		ggi.ecrire_apercu(chemin_levant, levant["cells"], os.path.join(ggi.DOSSIER_JSONS, "levant_grille_apercu.png"),
 			levant["nav"])

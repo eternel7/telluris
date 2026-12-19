@@ -70,7 +70,7 @@ def test_etaler_fuit_les_seuils_deja_poses():
 
 @pytest.mark.parametrize("fichier,attendu", [
 	("marchand_elfe_f_apothicairerie.png", ("elfe", "F", "apothicairerie")),
-	("marchand_humaine_f_negoce.jpg", ("humain", "F", "negociant")),
+	("marchand_humaine_f_negoce.webp", ("humain", "F", "negociant")),
 	("marchand_hobbit_m_archerie02.png", ("hobbit", "M", "fletcher")),
 	("marchand_elfe_f_tanerie.png", ("elfe", "F", "tannerie")),
 	("marchand_nain_m_cirier.png", ("nain", "M", "atelier_de_cirier")),
@@ -84,7 +84,7 @@ def test_decoder_portrait_generique(fichier, attendu):
 @pytest.mark.parametrize("fichier", [
 	"marchand_george_dubois_armurerie.png",       # nominatif : appartient à un PNJ précis
 	"marchand_3_fées_cuisine.png",
-	"cartographe_Milo_hobbit_m.jpg",
+	"cartographe_Milo_hobbit_m.webp",
 ])
 def test_portrait_nominatif_ou_hors_motif_exclu(fichier):
 	assert g.decoder_portrait(fichier) is None

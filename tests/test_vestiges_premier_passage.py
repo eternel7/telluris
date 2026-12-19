@@ -144,7 +144,7 @@ def test_aelis_est_dans_la_salle_du_combat():
 
 
 def test_grille_de_la_salle_lue_sur_l_image():
-	# Relevé sur battle_maps/salle_de_l_arche_eteinte.jpg (1232×864 → 20 × 14 cases de 61,6 px).
+	# Relevé sur battle_maps/salle_de_l_arche_eteinte.webp (1232×864 → 20 × 14 cases de 61,6 px).
 	salle = DOCS[G.SALLE]
 	cells = salle["cells"]
 	assert (salle["dimensions"]["x"], salle["dimensions"]["y"]) == (20, 14)
