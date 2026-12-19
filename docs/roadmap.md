@@ -71,8 +71,8 @@ Moteur et premier lot (France, 9 fêtes) en jeu depuis le 15/12 — `docs/lore/s
 
 ### Images et musique
 
-- [ ] **Aucune image d'événement** : 0 des 9 `event:*` ne porte `images` (`{lieu: [fichiers]}`, lu par
-  `fetes.vue_image`). Les lieux en fête gardent leur image ordinaire.
+- [ ] **Images d'événement — reste l'import** (produites le 19/12, `dev/gen_images_nuit_fetes.py`) : une image par lieu des 9 `event:*`
+  (11 images), scène écrite d'après leurs `ambiances`, à importer avec les nuits (§ 10 bis).
 - [ ] **Aucune musique d'événement** : 0 des 9 ne porte `musique`.
 - [ ] `/admin/evenements` ne signale pas une image ABSENTE du doc, seulement un fichier introuvable
   (`evenements_admin.manques`) : ses « 0 manque » ne disent rien des images.
@@ -200,14 +200,11 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
   finir avant la nuit, attendre l'aube).
 - [ ] **Aucun effet de jeu** de la nuit : rencontres, routes, donjons inchangés (spec § 6.4, § 6.5).
 - [ ] Aube et crépuscule absents de **/combat** (voile tout-ou-rien) ; aucun voile sur un lieu sans grille.
-- [ ] **Images de nuit des boutiques** (`images_nuit`, aucune produite) : 331 boutiques fermées la nuit dans
-  9 cités (Lutecia 72, Reims 62, Auxerre 60, Chartres 60, Orléans 43, Reykjavik 28…), une image chacune, aucune
-  partagée (dump du 16/12). À prévoir : un générateur `dev/gen_images_nuit.py` sur le modèle de
-  `gen_images_mu.py` (préparer → compter → avancer), lot Gemini batch (`gen_images_magasins`, `MODELE_GEMINI`),
-  image du jour jointe en référence (« même scène, de nuit, volets clos »), MÊME cadrage (la grille ne change
-  pas) ; sortie `templates/resources/towns/<image>_nuit.webp`, puis UN fichier à importer qui n'ajoute que
-  `images_nuit` (régénération idempotente). Coût estimé ≈ 6,60 € en lot (0,02 €/image) ; une cité d'abord
-  (Lutecia) pour juger le gabarit. Les ouvertes la nuit (tavernes, temples…) : plus tard, au choix.
+- [ ] **Images de nuit des lieux — reste l'import** (produites le 19/12, `dev/gen_images_nuit_fetes.py`, ≈ 7 € en lot) : 327 images pour
+  332 lieux — 242 boutiques closes (volets clos) et 90 lieux ouverts la nuit (auberges, étables, temples,
+  négociants, quais…) ; image du jour jointe, même cadrage ; scènes, ciels et Lignées tirés par image (Félins et
+  Oni en minorité). À importer : `jsons/images_nuit_fetes_a_importer.json` (avec les images des fêtes, § 1).
+  Plumasserie de Reims n° 2 : angle différent après trois essais, gardée. Ligne à retirer au dump suivant.
 - [ ] **Boutiques la nuit** (comptoir clos, en jeu ; négociants ouverts et services PNJ `vente` / `rachat` clos depuis le 18/12) : l'annonce d'une boutique proche ne dit pas qu'elle est fermée ; l'écriture au scriptorium reste ouverte la nuit (voulu : écrire n'est pas commercer) ;
   le bouton 🏷️ « volets clos » ne change qu'au rechargement (le serveur tranche).
 - [ ] **Guichet de nuit** (18/12, « Vos commandes » seule, « Retirer » seul) : rendu jamais vu dans un
