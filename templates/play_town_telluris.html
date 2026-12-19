@@ -82,7 +82,7 @@
 			--portraitW: 100;
 			--portraitH: 100;
 			--dist-view: 15;   /* cases visibles par côté de la carte d'exploration ; impair : le joueur au centre, 7 cases ENTIÈRES de chaque côté */
-			--map-anim: 600ms;   /* glissement de la carte à chaque pas */
+			--map-anim: 260ms;   /* glissement de la carte à chaque pas */
 			--bg: #0e0e0e;
 			--surface: #181818;
 			--border: #2a2a2a;
@@ -1925,7 +1925,7 @@
 		   ⚠️ Jamais en permanence : `--cell` suit la taille de la zone (cq*), qui bouge pendant le
 		   chargement — la caméra traversait alors la carte jusqu'au joueur à l'arrivée. */
 		.viewport.carte-glisse img#bg-image, .viewport.carte-glisse #carte-calque {
-			transition: transform var(--map-anim, 600ms) ease-out, opacity 0.5s ease-out;
+			transition: transform var(--map-anim, 260ms) ease-out, opacity 0.5s ease-out;
 		}
 		@media (prefers-reduced-motion: reduce) {
 			.viewport img#bg-image, .viewport #carte-calque { transition: none; }
@@ -5073,7 +5073,7 @@
 		if (vue) {
 			vue.classList.add('carte-glisse');
 			clearTimeout(_carteGlisseTimer);
-			const ms = parseFloat(getComputedStyle(root).getPropertyValue('--map-anim')) || 600;
+			const ms = parseFloat(getComputedStyle(root).getPropertyValue('--map-anim')) || 260;
 			_carteGlisseTimer = setTimeout(() => vue.classList.remove('carte-glisse'), ms + 100);
 		}
 		root.style.setProperty('--x', x);
@@ -5255,15 +5255,18 @@
 	async function _allerVers(chemin) {
 		const id = ++_trajetId;
 		while (isMoving) await _attendre(50);
-		const ms = parseFloat(getComputedStyle(root).getPropertyValue('--map-anim')) || 600;
+		const ms = parseFloat(getComputedStyle(root).getPropertyValue('--map-anim')) || 260;
 		for (const p of chemin) {
 			if (id !== _trajetId) return;
 			// Revérifié avec l'accès CONFIRMÉ du pas précédent (un vol peut finir en route).
 			const a = ACCESS && ACCESS.access;
 			if (!Array.isArray(a) || !accesExploration(a[p.dy + 1][p.dx + 1], VOLANT)
 				|| (ACCESS.nav & DIR_BIT[`${p.dx},${p.dy}`]) === 0) return;
+			// Le glissement part avec la requête (animation optimiste de `move`) : l'attente court
+			// EN MÊME TEMPS qu'elle — un pas coûte max(RTT, --map-anim), jamais leur somme.
+			const glissement = _attendre(ms);
 			if (!(await move(p.dx, p.dy))) return;
-			await _attendre(ms);
+			await glissement;
 		}
 	}
 	function _surClicCarte(ev) {
