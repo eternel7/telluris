@@ -278,6 +278,9 @@ def test_lieu_exterieur():
 	assert calendrier.lieu_exterieur({"categorie": "grotte", "tags": ["exterieur"]})
 	assert not calendrier.lieu_exterieur({"categorie": "ville", "tags": ["interieur", "exterieur"]})
 	assert not calendrier.lieu_exterieur(None)
+	# Une colonie est à ciel ouvert (sa catégorie est celle du doc `implantation:*`).
+	from utils import colonisation
+	assert calendrier.lieu_exterieur({"categorie": colonisation.CATEGORIE})
 
 
 def test_cycle_payload():
