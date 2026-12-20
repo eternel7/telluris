@@ -317,6 +317,24 @@ def test_le_tag_suit_la_sous_categorie_aussi(index_semes):
 	assert commande.matiere_acceptee(ARTISAN, _DB["item:gemmes"], _DB["item:Bague"]) is True
 
 
+def test_le_bois_cible_hast_et_bouclier_jamais_lepee_ni_le_capuchon():
+	"""Auteur, 20/12/2026 : le tag `hast` d'une ARME ouvre `fabrication_hast` ; la sous-catégorie
+	`bouclier` ouvre `fabrication_bouclier`. Un bois tagué ainsi n'entre ni dans une épée ni dans
+	une armure de tête (« capuchon de cèdre »)."""
+	cedre = {"_id": "item:cedre", "type": "item", "tags": ["bois", "fabrication_hast", "fabrication_bouclier"],
+			 "fabrication": {"nom": "de cèdre", "modificateurs": {"bonus_pa": 1}}}
+	lance = {"categorie": "arme", "tags": ["cac", "hast"]}
+	epee = {"categorie": "arme", "tags": ["cac", "tranchant"]}
+	ecu = {"categorie": "armure", "sous_categorie": "bouclier", "slots": ["main_gauche"], "tags": ["armure_cuir"]}
+	capuchon = {"categorie": "armure", "slots": ["tete"], "tags": ["armure_tissu"]}
+	assert "fabrication_hast" in commande.tags_fabrication(lance)
+	# Le tag de forme ne vaut que pour une arme : une armure taguée `hast` n'ouvre rien.
+	assert "fabrication_hast" not in commande.tags_fabrication({"categorie": "armure", "tags": ["hast"]})
+	acceptee = lambda piece: commande.matiere_acceptee({}, cedre, piece)
+	assert acceptee(lance) and acceptee(ecu)
+	assert not acceptee(epee) and not acceptee(capuchon)
+
+
 def test_sans_piece_le_tag_nouvre_rien(index_semes):
 	# ⚠️ Hors du contexte d'une pièce, la seconde porte reste fermée : on ne sait pas quelle
 	# famille s'applique. C'est ce qui oblige les appelants du sur-mesure à passer l'objet.

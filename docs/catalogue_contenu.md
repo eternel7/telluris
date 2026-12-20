@@ -271,6 +271,7 @@ Un générateur par entrée (non exhaustif — `ls dev/gen_*.py`) ; règles d'é
 
 Autres scripts : `gen_grille_image.py` (propose les `cells` d'un lieu depuis son image, Pillow ; `--nav-vide` pour mesurer un profil contre les murs peints sans les recopier), `lint_dialogues.py` (CLI du linter), `export_bestiaire.py` (export d'équilibrage), `purge_connexions_orphelines.py` (🧹 SIMULATION / APPLIQUER : supprime les `type: connection` dont un nœud ne mène à aucun lieu ; règle dans `utils/connexions_orphelines.py`, partagée avec `/admin/table` ; fail-closed si l'existence des lieux est illisible).
 - `dev/gen_trophees_legendaires.py` → `jsons/trophees_legendaires_a_importer.json` : chasses légendaires (blocs des parties rare+, matières nommées, matériau d'armure, trophées, panoplies, mur, collectionneur) ; données partagées avec `gen_fabrication_matieres` dans `dev/legendaires_table.py`. Détail : `telluris-economie` § Chasses légendaires.
+- `dev/gen_bois_fabrication.py` → `jsons/bois_fabrication_a_importer.json` (rareté `peu commun` corrigée, rondins peu communs et rares, 24 bois des légendes) (Auteur 20/12, `docs/plan_bois.md`) ; table partagée `dev/bois_table.py`, entrée dans `gen_fabrication_matieres`.
 
 ## Économie
 
