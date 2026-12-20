@@ -656,7 +656,12 @@ CENDRE_LEGENDE = {"_id": "item:cendre", "nom": "Cendre", "sous_categorie": "mati
 def test_familles_lues_dans_la_donnee():
 	assert fabrication.familles_matiere(LINGOT_FER) == ["metal"]
 	assert fabrication.familles_matiere(CUIR_A) == ["cuir"]
-	assert fabrication.familles_matiere(PATTE_LEGENDE) == ["carcasse", "monstre"]
+	assert fabrication.familles_matiere(PATTE_LEGENDE) == ["monstre"]
+	# Une carcasse sans créature d'origine reste une matière de monstre (sous-catégorie).
+	assert fabrication.familles_matiere({"sous_categorie": "carcasse"}) == ["monstre"]
+	# Un sous-produit générique (sang, os…) sans créature n'en est pas (Auteur 20/12).
+	assert fabrication.familles_matiere({"_id": "item:sang", "nom": "Sang"}) == []
+	assert fabrication.familles_matiere({"tags": ["bois"]}) == ["bois"]
 	assert fabrication.familles_matiere(CENDRE_LEGENDE) == []      # légendaire sans créature : aucune place
 	assert fabrication.familles_matiere(ECAILLES) == ["monstre"]
 	assert fabrication.familles_matiere(GRENAILLE) == []
@@ -706,6 +711,6 @@ def test_un_seul_cristal_par_objet():
 def test_une_seule_partie_par_creature():
 	(c,) = fabrication.conflits_combinaison([(QUEUE, 1), (ECAILLES, 1)])
 	assert c["cle"] == "monstre" and c["docs"] == [QUEUE, ECAILLES]
-	# Deux carcasses : refus d'abord comme « partie de créature » (ordre de LIBELLES_FAMILLE).
-	assert fabrication.conflits_combinaison([(QUEUE, 1), (PATTE_LEGENDE, 1)])[0]["cle"] == "carcasse"
+	(c,) = fabrication.conflits_combinaison([(QUEUE, 1), (PATTE_LEGENDE, 1)])
+	assert c["cle"] == "monstre"
 	assert fabrication.creature_matiere(CUIR_A) == ""

@@ -242,26 +242,27 @@ def metaux_combines(matieres_docs: list) -> list:
 # ── Une matière par FAMILLE ──────────────────────────────────────────────────────
 # Règle de l'Auteur (15/11) : au plus UNE matière de chaque famille dans une pièce. Familles lues
 # dans la DONNÉE, aucune matière nommée ici :
-#   - tags `metal` / `cuir` / `tissu` / `gemme` (posés par `dev/gen_bareme_fabrication.py`) ;
-#   - `carcasse` : la sous-catégorie des parties de créatures ;
+#   - tags `metal` / `cuir` / `tissu` / `gemme` (posés par `dev/gen_bareme_fabrication.py`),
+#     et `bois` (Auteur, 20/12/2026 : famille ouverte, aucun bois ne la porte encore) ;
 #   - `cristal` : la sous-catégorie des cristaux (Auteur, 19/12/2026 : un seul cristal par objet) ;
-#   - `monstre` : toute matière issue d'une créature (`source_espece` : carcasses, écailles,
-#     peaux, plumes, cendres…), quelle que soit sa rareté (Auteur, 20/12/2026 : une seule
-#     matière de monstre par pièce). Elle CONTIENT l'ancienne règle « une partie par créature ».
+#   - `monstre` : toute matière issue d'une créature (`source_espece` : écailles, peaux, plumes,
+#     cendres…) OU partie de carcasse (sous-catégorie `carcasse`), quelle que soit sa rareté
+#     (Auteur, 20/12/2026 : un seul item d'origine monstre par pièce). Elle CONTIENT les
+#     anciennes règles « une partie de créature » et « une partie par créature ». ⚠️ Un
+#     sous-produit générique sans créature (sang, os, crocs, Fragments d'âme…) n'en est PAS
+#     (Auteur, 20/12/2026 : il reste libre).
 # ⚠️ La rareté n'est PAS une famille (Auteur, 20/12/2026 : « une seule légendaire » retirée) :
 # une relique de monstre prend la place `monstre`, un cristal légendaire la place `cristal` —
 # au plus une relique de monstre et un cristal légendaires dans une pièce.
-TAGS_FAMILLE = (TAG_METAL, "cuir", "tissu", "gemme")
-FAMILLE_CARCASSE = "carcasse"
+TAGS_FAMILLE = (TAG_METAL, "cuir", "tissu", "gemme", "bois")
+SOUS_CATEGORIE_CARCASSE = "carcasse"
 FAMILLE_CRISTAL = "cristal"
 FAMILLE_MONSTRE = "monstre"
 MATIERES_PAR_FAMILLE_MAX = 1   # règle de jeu voulue, comme `MATIERES_METAL_MAX`
-# ⚠️ L'ordre est celui du message de refus (1ʳᵉ famille en conflit) : `monstre`, plus large,
-# en dernier — deux carcasses se refusent comme « partie de créature ».
+# L'ordre est celui de l'affichage et du message de refus (1ʳᵉ famille en conflit).
 LIBELLES_FAMILLE = {
 	TAG_METAL: "métal", "cuir": "cuir", "tissu": "tissu", "gemme": "gemme ou perle",
-	FAMILLE_CARCASSE: "partie de créature", FAMILLE_CRISTAL: "cristal",
-	FAMILLE_MONSTRE: "matière de monstre",
+	"bois": "bois", FAMILLE_CRISTAL: "cristal", FAMILLE_MONSTRE: "matière de monstre",
 }
 
 
@@ -270,9 +271,9 @@ def familles_matiere(item_doc) -> list:
 	doc = item_doc or {}
 	tags = set(doc.get("tags") or [])
 	familles = {t for t in TAGS_FAMILLE if t in tags}
-	if doc.get("sous_categorie") in (FAMILLE_CARCASSE, FAMILLE_CRISTAL):
-		familles.add(doc["sous_categorie"])
-	if creature_matiere(doc):
+	if doc.get("sous_categorie") == FAMILLE_CRISTAL:
+		familles.add(FAMILLE_CRISTAL)
+	if creature_matiere(doc) or doc.get("sous_categorie") == SOUS_CATEGORIE_CARCASSE:
 		familles.add(FAMILLE_MONSTRE)
 	return [f for f in LIBELLES_FAMILLE if f in familles]
 

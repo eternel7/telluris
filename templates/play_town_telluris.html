@@ -11444,7 +11444,7 @@ function _smRender() {
 	const cat = (MARCHAND.catalogue || []).find(c => c.item_id === _smEtat.itemId);
 	document.getElementById('sur-mesure-body').innerHTML =
 		`<h3 style="margin:.1rem 0 .2rem">✨ ${escapeHtml((cat && cat.nom) || 'Sur mesure')}</h3>
-		<p class="cmd-aide">Jusqu'à ${MARCHAND.cmdMatieresMax} matières, une seule par famille (métal ⚒️, cuir, tissu, gemme, partie de créature, cristal, matière de monstre). Ce que vous avez dans vos sacs (🎒) est pris d'abord ; ce qui est en rayon est acheté à l'artisan ; ce qui reste à trouver (🔎) met la commande en attente.</p>
+		<p class="cmd-aide">Jusqu'à ${MARCHAND.cmdMatieresMax} matières, une seule par famille (métal ⚒️, cuir, tissu, gemme, bois, cristal, matière issue d'un monstre). Ce que vous avez dans vos sacs (🎒) est pris d'abord ; ce qui est en rayon est acheté à l'artisan ; ce qui reste à trouver (🔎) met la commande en attente.</p>
 		${_smChoixBase()}
 		<div class="sm-liste">${
 			mats.length ? mats.map(m => `<button type="button" class="sm-matiere${_smEtat.choisies.includes(m.item_id) ? ' choisie' : ''}"
