@@ -239,25 +239,29 @@ def metaux_combines(matieres_docs: list) -> list:
 	return [doc for doc, _q in metaux] if total > MATIERES_METAL_MAX else []
 
 
-# ── Une matière par FAMILLE, une partie par CRÉATURE ─────────────────────────────
-# Règle de l'Auteur (15/11) : au plus UNE matière de chaque famille dans une pièce, et jamais
-# deux parties d'une même créature (`queue` + `queue_morceau`, `patte` + `queue`). Familles lues
+# ── Une matière par FAMILLE ──────────────────────────────────────────────────────
+# Règle de l'Auteur (15/11) : au plus UNE matière de chaque famille dans une pièce. Familles lues
 # dans la DONNÉE, aucune matière nommée ici :
 #   - tags `metal` / `cuir` / `tissu` / `gemme` (posés par `dev/gen_bareme_fabrication.py`) ;
 #   - `carcasse` : la sous-catégorie des parties de créatures ;
 #   - `cristal` : la sous-catégorie des cristaux (Auteur, 19/12/2026 : un seul cristal par objet) ;
-#   - `legendaire` : la rareté EFFECTIVE de la matière (`rarete_matiere`) — une patte de dragon
-#     légendaire est donc à la fois carcasse ET légendaire.
-# La créature se lit sur `source_espece` (parties de carcasse, matières nommées légendaires).
+#   - `monstre` : toute matière issue d'une créature (`source_espece` : carcasses, écailles,
+#     peaux, plumes, cendres…), quelle que soit sa rareté (Auteur, 20/12/2026 : une seule
+#     matière de monstre par pièce). Elle CONTIENT l'ancienne règle « une partie par créature ».
+# ⚠️ La rareté n'est PAS une famille (Auteur, 20/12/2026 : « une seule légendaire » retirée) :
+# une relique de monstre prend la place `monstre`, un cristal légendaire la place `cristal` —
+# au plus une relique de monstre et un cristal légendaires dans une pièce.
 TAGS_FAMILLE = (TAG_METAL, "cuir", "tissu", "gemme")
 FAMILLE_CARCASSE = "carcasse"
 FAMILLE_CRISTAL = "cristal"
-FAMILLE_LEGENDAIRE = "legendaire"
+FAMILLE_MONSTRE = "monstre"
 MATIERES_PAR_FAMILLE_MAX = 1   # règle de jeu voulue, comme `MATIERES_METAL_MAX`
+# ⚠️ L'ordre est celui du message de refus (1ʳᵉ famille en conflit) : `monstre`, plus large,
+# en dernier — deux carcasses se refusent comme « partie de créature ».
 LIBELLES_FAMILLE = {
 	TAG_METAL: "métal", "cuir": "cuir", "tissu": "tissu", "gemme": "gemme ou perle",
 	FAMILLE_CARCASSE: "partie de créature", FAMILLE_CRISTAL: "cristal",
-	FAMILLE_LEGENDAIRE: "matière légendaire",
+	FAMILLE_MONSTRE: "matière de monstre",
 }
 
 
@@ -268,8 +272,8 @@ def familles_matiere(item_doc) -> list:
 	familles = {t for t in TAGS_FAMILLE if t in tags}
 	if doc.get("sous_categorie") in (FAMILLE_CARCASSE, FAMILLE_CRISTAL):
 		familles.add(doc["sous_categorie"])
-	if rarete_matiere(doc) == FAMILLE_LEGENDAIRE:
-		familles.add(FAMILLE_LEGENDAIRE)
+	if creature_matiere(doc):
+		familles.add(FAMILLE_MONSTRE)
 	return [f for f in LIBELLES_FAMILLE if f in familles]
 
 
@@ -280,22 +284,20 @@ def creature_matiere(item_doc) -> str:
 
 def conflits_combinaison(matieres_docs: list) -> list:
 	"""Règles de combinaison enfreintes par `[(item_doc, quantite), …]` :
-	`[{"motif": "famille"|"creature", "cle": str, "docs": [item_doc, …]}, …]`, vide si la pièce
-	est permise. La quantité compte (deux exemplaires = deux matières), comme pour le métal."""
+	`[{"motif": "famille", "cle": str, "docs": [item_doc, …]}, …]` dans l'ordre de
+	`LIBELLES_FAMILLE`, vide si la pièce est permise. La quantité compte (deux exemplaires =
+	deux matières), comme pour le métal. Deux parties d'une même créature tombent sous la
+	famille `monstre` (plus de motif `creature` à part)."""
 	par_famille: dict = {}
-	par_creature: dict = {}
 	for doc, q in (matieres_docs or []):
 		n = max(0, int(q or 0))
 		for f in familles_matiere(doc):
 			par_famille.setdefault(f, []).append((doc, n))
-		creature = creature_matiere(doc)
-		if creature:
-			par_creature.setdefault(creature, []).append((doc, n))
 	conflits = []
-	for motif, groupes in (("famille", par_famille), ("creature", par_creature)):
-		for cle, lignes in groupes.items():
-			if sum(n for _d, n in lignes) > MATIERES_PAR_FAMILLE_MAX:
-				conflits.append({"motif": motif, "cle": cle, "docs": [d for d, _n in lignes]})
+	for cle in LIBELLES_FAMILLE:
+		lignes = par_famille.get(cle) or []
+		if sum(n for _d, n in lignes) > MATIERES_PAR_FAMILLE_MAX:
+			conflits.append({"motif": "famille", "cle": cle, "docs": [d for d, _n in lignes]})
 	return conflits
 
 

@@ -656,8 +656,9 @@ CENDRE_LEGENDE = {"_id": "item:cendre", "nom": "Cendre", "sous_categorie": "mati
 def test_familles_lues_dans_la_donnee():
 	assert fabrication.familles_matiere(LINGOT_FER) == ["metal"]
 	assert fabrication.familles_matiere(CUIR_A) == ["cuir"]
-	assert fabrication.familles_matiere(PATTE_LEGENDE) == ["carcasse", "legendaire"]
-	assert fabrication.familles_matiere(CENDRE_LEGENDE) == ["legendaire"]
+	assert fabrication.familles_matiere(PATTE_LEGENDE) == ["carcasse", "monstre"]
+	assert fabrication.familles_matiere(CENDRE_LEGENDE) == []      # légendaire sans créature : aucune place
+	assert fabrication.familles_matiere(ECAILLES) == ["monstre"]
 	assert fabrication.familles_matiere(GRENAILLE) == []
 	assert set(fabrication.LIBELLES_FAMILLE) >= set(fabrication.TAGS_FAMILLE)
 
@@ -672,9 +673,18 @@ def test_deux_exemplaires_d_une_famille_comptent_deux():
 	assert fabrication.conflits_combinaison([(CUIR_A, fabrication.MATIERES_PAR_FAMILLE_MAX + 1)])
 
 
-def test_une_seule_matiere_legendaire_carcasse_comprise():
-	(c,) = fabrication.conflits_combinaison([(PATTE_LEGENDE, 1), (CENDRE_LEGENDE, 1)])
-	assert c["cle"] == "legendaire"
+def test_la_rarete_n_est_pas_une_famille():
+	# Auteur 20/12 : « une seule légendaire » retirée — une relique de monstre et un cristal
+	# légendaire tiennent ensemble, chacun à sa place.
+	assert fabrication.conflits_combinaison([(PATTE_LEGENDE, 1), (CENDRE_LEGENDE, 1)]) == []
+	assert fabrication.conflits_combinaison([(PATTE_LEGENDE, 1), (CRISTAL_CONCORDE, 1)]) == []
+
+
+def test_une_seule_matiere_de_monstre_quelle_que_soit_la_creature():
+	peau = {"_id": "item:peau_kraken", "nom": "Peau", "rarete": "tres_rare",
+			"source_espece": "espece:kraken"}
+	(c,) = fabrication.conflits_combinaison([(ECAILLES, 1), (peau, 1)])
+	assert c == {"motif": "famille", "cle": "monstre", "docs": [ECAILLES, peau]}
 
 
 # Un seul cristal par objet (Auteur, 19/12/2026) : la sous-catégorie `cristal` est une famille.
@@ -686,7 +696,7 @@ CRISTAL_CONCORDE = {"_id": "item:cristal_de_concorde", "nom": "Concorde", "sous_
 
 def test_un_seul_cristal_par_objet():
 	assert fabrication.familles_matiere(CRISTAL_AURORE) == ["cristal"]
-	assert fabrication.familles_matiere(CRISTAL_CONCORDE) == ["cristal", "legendaire"]
+	assert fabrication.familles_matiere(CRISTAL_CONCORDE) == ["cristal"]
 	(c,) = fabrication.conflits_combinaison([(CRISTAL_AURORE, 1), (CRISTAL_CONCORDE, 1)])
 	assert c["motif"] == "famille" and c["cle"] == "cristal"
 	assert fabrication.LIBELLES_FAMILLE["cristal"]
@@ -695,5 +705,7 @@ def test_un_seul_cristal_par_objet():
 
 def test_une_seule_partie_par_creature():
 	(c,) = fabrication.conflits_combinaison([(QUEUE, 1), (ECAILLES, 1)])
-	assert c["motif"] == "creature" and c["cle"] == "espece:dragon_rouge"
+	assert c["cle"] == "monstre" and c["docs"] == [QUEUE, ECAILLES]
+	# Deux carcasses : refus d'abord comme « partie de créature » (ordre de LIBELLES_FAMILLE).
+	assert fabrication.conflits_combinaison([(QUEUE, 1), (PATTE_LEGENDE, 1)])[0]["cle"] == "carcasse"
 	assert fabrication.creature_matiere(CUIR_A) == ""

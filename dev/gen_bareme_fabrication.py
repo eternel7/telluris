@@ -6,7 +6,7 @@
 #   - dégâts et PA d'une matière au barème de sa RARETÉ (`BAREME_DEGATS`, `BAREME_PA`), lus à la
 #     lecture : les matières elles-mêmes ne sont PAS réécrites ;
 #   - dés des matières AJOUTÉS à ceux de la pièce (« 1D8+1D6 ») ;
-#   - une matière par FAMILLE et une partie par CRÉATURE (`conflits_combinaison`).
+#   - une matière par FAMILLE, `monstre` compris (`conflits_combinaison`).
 #
 # Ce script pose ce que le moteur lit et que la donnée n'a pas encore :
 #   1. tags de famille `cuir` / `gemme` sur les matières d'échoppe (`FAMILLES_ECHOPPE`), `cuir` /

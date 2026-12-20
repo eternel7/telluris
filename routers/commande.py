@@ -235,8 +235,8 @@ def _catalogue_vue(lieu_doc: dict, relation, voisins=None) -> list:
 def _message_conflit(conflit: dict) -> str:
 	"""Refus lisible d'une combinaison interdite (`fabrication.conflits_combinaison`)."""
 	noms = ", ".join(dict.fromkeys(d.get("nom") or d.get("_id") or "?" for d in conflit["docs"]))
-	if conflit["motif"] == "creature":
-		return "Une seule partie d'une même créature par pièce (%s)." % noms
+	if conflit["cle"] == fabrication.FAMILLE_MONSTRE:
+		return "Une seule matière issue d'un monstre par pièce (%s)." % noms
 	if conflit["cle"] == fabrication.TAG_METAL:
 		return "Un seul métal par pièce (%s) : les métaux ne se combinent pas." % noms
 	return "Une seule matière de la famille « %s » par pièce (%s)." % (
@@ -271,8 +271,8 @@ def _matieres_vue(lieu_doc: dict, base_doc: dict, porteurs: list) -> list:
 			"qty_sac": entree["qty_sac"],
 			"apporte": apporte["nom"],
 			"modificateurs": apporte["modificateurs"],
-			# Calculés ICI (§10) : le client refuse une seconde matière de la même famille ou
-			# de la même créature sans redériver la règle (le serveur revérifie au devis).
+			# Calculés ICI (§10) : le client refuse une seconde matière de la même famille
+			# (`monstre` compris) sans redériver la règle (le serveur revérifie au devis).
 			"metal": fabrication.est_metal(item),
 			"familles": [{"cle": f, "libelle": fabrication.LIBELLES_FAMILLE[f]}
 						 for f in fabrication.familles_matiere(item)],
@@ -506,7 +506,7 @@ def _resoudre(character: dict, lieu_doc: dict, relation, body: dict) -> dict:
 			raise HTTPException(status_code=422, detail="Matière introuvable")
 		matieres_docs.append((doc, entree["quantite"]))
 
-	# Une matière par famille, une partie par créature (`fabrication.conflits_combinaison`) —
+	# Une matière par famille, `monstre` compris (`fabrication.conflits_combinaison`) —
 	# tenu ICI, donc pour `devis`, `passer` et « Relancer » : le client refuse déjà la seconde,
 	# une requête forgée aussi. Sur la pièce FINALE (retouche comprise).
 	conflits = fabrication.conflits_combinaison(matieres_docs)
