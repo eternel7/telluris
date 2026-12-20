@@ -639,25 +639,31 @@ def analyser_doc(doc: dict) -> list:
 			# quête, donc les seules dont une faute de frappe passe inaperçue en jeu — le
 			# choix reste simplement caché pour toujours (ou s'affiche toujours, dans la
 			# forme `attendu: false`). Même forme, même prédicat moteur, même contrôle.
+			# Une LISTE de filtres = ET (`pnj._quete_nommee_ok`) : chacun est contrôlé à part.
 			for cq in sorted(conditions & CONDITIONS_QUETE):
-				filtre = (choix.get("condition") or {}).get(cq)
-				if not isinstance(filtre, dict):
-					erreur(f"choix `{cid}` : `{cq}` doit être un objet "
-						   f"`{{\"id\": \"quete:...\", \"attendu\": true|false}}` — "
-						   f"fail-closed, le choix ne s'affichera JAMAIS.", nid)
-					continue
-				qid = filtre.get("id")
-				if not isinstance(qid, str) or not qid.startswith("quete:"):
-					erreur(f"choix `{cid}` : `{cq}.id` doit être un id de quête "
-						   f"(`quete:...`) — fail-closed, le choix ne s'affichera "
-						   f"JAMAIS.", nid)
-				for sous in set(filtre) - QUETE_REUSSIE_CLES:
-					erreur(f"choix `{cid}` : `{cq}.{sous}` inconnue. Une "
-						   f"sous-clé fautive est IGNORÉE en silence — la condition "
-						   f"redevient positive et le choix s'affiche à tort.", nid)
-				if "attendu" in filtre and not isinstance(filtre["attendu"], bool):
-					erreur(f"choix `{cid}` : `{cq}.attendu` doit être un "
-						   f"booléen (`true`/`false`).", nid)
+				valeur = (choix.get("condition") or {}).get(cq)
+				if isinstance(valeur, list) and not valeur:
+					erreur(f"choix `{cid}` : `{cq}` est une liste vide — fail-closed, le "
+						   f"choix ne s'affichera JAMAIS.", nid)
+				filtres = valeur if isinstance(valeur, list) else [valeur]
+				for filtre in filtres:
+					if not isinstance(filtre, dict):
+						erreur(f"choix `{cid}` : `{cq}` doit être un objet "
+							   f"`{{\"id\": \"quete:...\", \"attendu\": true|false}}` (ou une liste "
+							   f"de tels objets) — fail-closed, le choix ne s'affichera JAMAIS.", nid)
+						continue
+					qid = filtre.get("id")
+					if not isinstance(qid, str) or not qid.startswith("quete:"):
+						erreur(f"choix `{cid}` : `{cq}.id` doit être un id de quête "
+							   f"(`quete:...`) — fail-closed, le choix ne s'affichera "
+							   f"JAMAIS.", nid)
+					for sous in set(filtre) - QUETE_REUSSIE_CLES:
+						erreur(f"choix `{cid}` : `{cq}.{sous}` inconnue. Une "
+							   f"sous-clé fautive est IGNORÉE en silence — la condition "
+							   f"redevient positive et le choix s'affiche à tort.", nid)
+					if "attendu" in filtre and not isinstance(filtre["attendu"], bool):
+						erreur(f"choix `{cid}` : `{cq}.attendu` doit être un "
+							   f"booléen (`true`/`false`).", nid)
 
 			# `event` : un événement des cités (`calendrier.filtre_event_valide`) — id `event:…`,
 			# sous-clés `attendu`, `dans_jours`, `enigme`. Fail-closed : mal formé ⇒ jamais affiché.
@@ -1008,11 +1014,13 @@ def scenes_coupees(docs) -> list:
 			continue
 		for nid, n in noeuds.items():
 			for c in n.get("choix") or []:
-				q = ((c.get("condition") or {}).get("quete_reussie") or {}).get("id")
-				if q and all(any(q in _ids_quete_active(cl, offres) for cl in (e.get("conditions") or []))
-							 for _, e in entrees):
-					fautes.append(({pid} | {l for l, _ in entrees}, pid, f"{pid} : le choix « {c.get('id')} » ({nid}) exige {q} réussie, mais le PNJ "
-								  f"n'est présent que {q} en cours — choix jamais visible"))
+				qr = (c.get("condition") or {}).get("quete_reussie")
+				for f in (qr if isinstance(qr, list) else [qr]):
+					q = f.get("id") if isinstance(f, dict) and f.get("attendu", True) is not False else None
+					if q and all(any(q in _ids_quete_active(cl, offres) for cl in (e.get("conditions") or []))
+								 for _, e in entrees):
+						fautes.append(({pid} | {l for l, _ in entrees}, pid, f"{pid} : le choix « {c.get('id')} » ({nid}) exige {q} réussie, mais le PNJ "
+									  f"n'est présent que {q} en cours — choix jamais visible"))
 	return fautes
 
 

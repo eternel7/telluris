@@ -40,7 +40,9 @@ def inventaire_conditions(pnj_doc: dict) -> dict:
 	for cond in _conditions(pnj_doc):
 		for cle, val in cond.items():
 			if cle in _IDS:
-				_ajouter(inv[cle], (val or {}).get("id") if isinstance(val, dict) else None)
+				# Une quête nommée peut porter une LISTE de filtres (ET, `pnj._quete_nommee_ok`).
+				for f in (val if isinstance(val, list) else [val]):
+					_ajouter(inv[cle], f.get("id") if isinstance(f, dict) else None)
 			elif cle == "rang_min" and isinstance(val, dict):
 				_ajouter(inv["rang_min"], {"cite": val.get("cite"), "rang": val.get("rang")})
 			elif cle == "relation_min" and isinstance(val, dict):

@@ -190,6 +190,12 @@ Contenu : `dev/gen_traces_grigori.py` → `jsons/traces_grigori_a_importer.json`
 - D · Philibert (catacombes) : la pierre gravée de l'ossuaire, recopiée jadis par Maëlys. C · Aélis des Archives (Jumièges réussie) : la ligne du chœur. C · Villard (la pièce réussie) : le signe de la plaque, éludé. B · Aélis et Maëlys (vestiges réussis) : deux lignes superposées, la liasse du tiroir.
 - ⚠️ Un générateur qui RÉÉCRIT ensuite l'un de ces PNJ en entier (`gen_vestiges_premier_passage`, `gen_maitres_ecoles`…) efface les traces : relancer celui-ci après lui.
 
+### Correctif : amorces de « La pièce derrière le mur » (20/12/2026)
+Contenu : `dev/gen_correctif_piece_maelys.py` → `jsons/correctif_piece_maelys_a_importer.json` (delta seul ; seule la `condition` de deux choix change).
+- Maëlys `piece_villard` et Éléonore `piece_institut` : pièce ni active ni réussie ET Jumièges réussie, via `quete_reussie` en LISTE (ET). Le générateur retiré écrasait la négation (`dict(AVANT, quete_reussie=…)`).
+
+Verrouillé par `tests/test_correctif_piece_maelys.py`.
+
 Verrouillé par `tests/test_traces_grigori.py`.
 
 ### Escortes de progéniture

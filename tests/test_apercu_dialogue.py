@@ -123,3 +123,12 @@ def test_l_apercu_ne_mute_pas_le_doc():
 	avant = repr(doc)
 	apercu_dialogue.apercu(doc, None, {"offres_retenues": ["quete:x"]})
 	assert repr(doc) == avant
+
+
+def test_inventaire_releve_chaque_quete_d_une_liste_de_filtres():
+	doc = _doc()
+	doc["dialogue"]["noeuds"]["accueil"]["choix"].insert(0, {
+		"id": "deux", "label": "Deux.", "next": "fin",
+		"condition": {"quete_reussie": [{"id": "quete:b"}, {"id": "quete:c", "attendu": False}]}})
+	inv = apercu_dialogue.inventaire_conditions(doc)
+	assert inv["quete_reussie"] == ["quete:a", "quete:b", "quete:c"]

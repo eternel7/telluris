@@ -597,7 +597,14 @@ def _quete_nommee_ok(filtre, ids) -> bool:
 	⚠️ FAIL-CLOSED : un filtre mal formé (pas un dict, `id` absent ou non textuel) masque le
 	choix au lieu de l'afficher. Même arbitrage que pour un flag inconnu, et pour la même
 	raison : le garde-fou contre le contenu muet est le LINTER, pas une permissivité du
-	moteur — un choix qui s'affiche à tort révélerait l'intrigue, un choix masqué se voit."""
+	moteur — un choix qui s'affiche à tort révélerait l'intrigue, un choix masqué se voit.
+
+	LISTE de filtres = ET : chacun doit tenir. Seul moyen de nommer DEUX quêtes sous la même clé
+	(« Jumièges réussie ET la pièce pas encore réussie ») — un dict n'a qu'une clé `quete_reussie`,
+	et `dict(AVANT, quete_reussie=…)` en écrasait la négation (choix rouvert pour toujours).
+	Liste vide ⇒ faux (fail-closed, comme un filtre mal formé)."""
+	if isinstance(filtre, list):
+		return bool(filtre) and all(_quete_nommee_ok(f, ids) for f in filtre)
 	if not isinstance(filtre, dict):
 		return False
 	quete_id = filtre.get("id")
