@@ -12,9 +12,13 @@ L'un de leurs enseignements était une question : qu'est-ce qui dure au-delà de
 
 ## Leur fin
 
-Nul ne sait ce que sont devenus les Grigori. Pour les uns, ils se sont dispersés, et leurs leçons sont devenues des mythes. Pour d'autres, on les a enchaînés sous la terre. D'autres encore disent qu'ils veillent toujours. Personne ne sait qui les aurait punis, ni pourquoi. À Rhemi, certains voient dans l'Ange au Sourire de la cathédrale le portrait de l'un d'eux, et d'autres croient l'Ampoule du Sacre venue de leurs mains.
+Nul ne sait ce que sont devenus les Grigori. Pour les uns, ils se sont dispersés, et leurs leçons sont devenues des mythes. Pour d'autres, on les a enchaînés sous la terre. Certains disent qu'ils ont choisi de disparaître. D'autres encore disent qu'ils veillent toujours. Personne ne sait qui les aurait punis, ni pourquoi, et rien ne permet d'en accuser les dieux. Ils ont observé et posé des questions ; cela ne veut pas dire qu'ils connaissaient les réponses. À Rhemi, certains voient dans l'Ange au Sourire de la cathédrale le portrait de l'un d'eux, et d'autres croient l'Ampoule du Sacre venue de leurs mains.
 
 ?{Les Grigori seraient les premiers à avoir soupçonné une structure cachée du monde. Leurs observations, dispersées, seraient devenues des philosophies puis des religions, et la chaîne mènerait jusqu'aux Révélateurs, et à une question : qui a créé ceux qui nous ont créés ? Les trois frères auraient tiré des inscriptions hénochiennes l'idée qu'un lieu peut être relié à un autre ; ce serait faire des Grigori la cause des portails, et rien de tel n'est tranché.}?
+
+## Ceux qui se disent leurs héritiers
+
+L'héritage des Grigori n'appartient à personne, et beaucoup le revendiquent. Les **conservateurs** veulent garder fermé ce qu'ils ont lu. Les **chercheurs** veulent comprendre, prudemment ou non. Les **dissidents** voudraient tout rendre lisible. Les **héritiers autoproclamés** sont sincères ou opportunistes. Enfin, des **Architectes** ne cherchent que ce qu'une inscription change à une porte. Aucun de ces courants n'est un ordre : ce sont des voix au sein des Templiers, des temples, de la Guilde et de l'Institut, et elles s'opposent par l'influence, jamais par les armes. Posséder une inscription ne veut pas dire la comprendre. Le fil qu'elles tracent dans le chemin de l'aventurier est raconté dans [La trame en trois fils](../personnages/20261220_trame_principale_trois_fils.md).
 
 Les Nephilim, les géants que le Livre d'Hénoch fait naître des Veilleurs, n'existent pas sur Telluris : en faire les ancêtres des ogres ferait d'une Lignée une descendance à part.
 

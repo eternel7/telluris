@@ -6,7 +6,7 @@ Ce chapitre rassemble ce que Telluris cache. Une partie relève de la vérité d
 
 Les portails ne mènent pas tous à des lieux de Telluris. Certains ouvrent sur des mondes que nos mythes ont nommés, et chaque région du monde a les siens, adaptés à sa culture.
 
-Le **Paradis** est le monde des anges, qui ne sont pas tous de doux agneaux. On y accède par Saint-Pierre, à Rome. L'**Enfer** abrite la cohorte des démons, menée par **Lucifer**, l'ancien ange de lumière ; sa porte est le gouffre de l'Hekla, en Islande. Les **Enfers d'Hadès** sont un autre monde ; leur porte, sous Mu, est scellée. Un monde peut avoir plusieurs portes : celles que l'on connaît ne sont peut-être pas les seules. Anges et démons se disputent les âmes des Anthropes. Plus au nord, **Yggdrasil** relie de multiples mondes, et chacune de ses portes est un donjon.
+Le **Paradis** est le monde des anges, qui ne sont pas tous de doux agneaux. On y accède par Saint-Pierre, à Rome. L'**Enfer** abrite la cohorte des démons, menée par **Lucifer**, l'ancien ange de lumière ; sa porte est le gouffre de l'Hekla, en Islande. Les **Enfers d'Hadès** sont un autre monde ; leur porte, sous Mu, est scellée. Un monde peut avoir plusieurs portes : celles que l'on connaît ne sont peut-être pas les seules. Près du trône du Paradis se tient **Métatron**, la Voix de Dieu, scribe céleste et intermédiaire entre Dieu et les Anthropes ; Dieu n'est pas là, et Métatron ne L'a pas vu depuis des éons : il applique les derniers ordres restés gravés en lui. Anges et démons se disputent les âmes des Anthropes. Plus au nord, **Yggdrasil** relie de multiples mondes, et chacune de ses portes est un donjon.
 
 ## Échidna
 
@@ -18,7 +18,7 @@ On l'accuse d'être à l'origine de tous les monstres, et l'on dit qu'elle s'est
 
 Ils ont enseigné aux cités ce qui leur permettait de tenir derrière leurs murs : lire le ciel pour connaître les saisons, travailler le métal, écrire, soigner par les racines. Ils observaient plus qu'ils ne créaient : ils n'ont ouvert aucun portail. L'une de leurs questions, celle de ce qui dure au-delà de la mort, a gagné les bords du Nil, où une lignée pharaonique y a consacré des siècles, jusqu'au don que porte Néfertiti.
 
-Leur fin reste ouverte. Les uns disent qu'ils se sont dispersés et que leurs leçons sont devenues des mythes. D'autres, qu'ils sont enchaînés sous la terre. D'autres encore, qu'ils veillent toujours. Il reste d'eux des inscriptions dans une langue que l'on dit celle des anges, l'**hénochien**, que plus personne ne lit. On en retrouve dans certains donjons.
+Leur fin reste ouverte. Les uns disent qu'ils se sont dispersés et que leurs leçons sont devenues des mythes. D'autres, qu'ils sont enchaînés sous la terre. D'autres, qu'ils ont choisi de disparaître. D'autres encore, qu'ils veillent toujours. Rien ne permet d'en accuser les dieux. Leur héritage, beaucoup le revendiquent sans le comprendre : des conservateurs qui veulent garder fermé ce qu'ils ont lu, des chercheurs, des dissidents, des héritiers sincères ou non, des Architectes. Ce ne sont pas des ordres, seulement des voix au sein des institutions. Il reste d'eux des inscriptions dans une langue que l'on dit celle des anges, l'**hénochien**, que plus personne ne lit. On en retrouve dans certains donjons.
 
 ## Les Archives akashiques
 
@@ -47,9 +47,10 @@ Certaines questions restent volontairement ouvertes. On peut les placer dans la 
 - ce qui change un portail en donjon, et comment on stabilise une porte ;
 - le lien entre le mana, les cristaux et la magie de chacun ;
 - le père des jumeaux de Rome, la nature de la Louve, la fin de Romulus ;
-- la fin des Grigori ;
+- la fin des Grigori, et ce qu'ils ont vraiment vu ;
+- si les dieux sont soumis à des rôles, et si Métatron se trompe sur lui-même ;
 - si les êtres dont les Archives gardent la trace observent le monde ou l'écrivent.
 
 ---
 
-Sources : [Monde médiéval fantastique](../monde/20260812_monde_medieval_fantastique.md) · [Introduit les Grigori](../monde/20261004_introduit_les_grigori.md) · [Les Archives akashiques](../monde/20261125_archives_akashiques.md) · [Portail des profondeurs](../cites/20260820_decrire_akureyri_fortifiee.md) · [Histoire de Babylone](../cites/20260819_histoire_de_babylone.md) · [De Mu aux mondes divins](../cites/20261124_de_mu_aux_mondes_divins.md) · [Frise chronologique fusionnée](../monde/20261011_frise_chronologique_fusionnee.md) · [Document maître](../../Telluris_Document_Maitre.md)
+Sources : [Monde médiéval fantastique](../monde/20260812_monde_medieval_fantastique.md) · [Introduit les Grigori](../monde/20261004_introduit_les_grigori.md) · [Les Archives akashiques](../monde/20261125_archives_akashiques.md) · [Portail des profondeurs](../cites/20260820_decrire_akureyri_fortifiee.md) · [Histoire de Babylone](../cites/20260819_histoire_de_babylone.md) · [De Mu aux mondes divins](../cites/20261124_de_mu_aux_mondes_divins.md) · [Frise chronologique fusionnée](../monde/20261011_frise_chronologique_fusionnee.md) · [La trame en trois fils](../personnages/20261220_trame_principale_trois_fils.md) · [Document maître](../../Telluris_Document_Maitre.md)

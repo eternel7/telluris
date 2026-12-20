@@ -184,6 +184,13 @@ Contenu : `dev/gen_curiosites_des_arches.py` → `jsons/curiosites_des_arches_a_
 
 Verrouillé par `tests/test_gen_curiosites_des_arches.py`.
 
+### Traces des Grigori, rangs D à B (20/12/2026)
+Contenu : `dev/gen_traces_grigori.py` → `jsons/traces_grigori_a_importer.json` (delta seul ; PNJ RELUS du dump, un choix glissé avant le congé + ses nœuds, idempotent). Conception : `docs/plan_traces_grigori.md`.
+- D · Philibert (catacombes) : la pierre gravée de l'ossuaire, recopiée jadis par Maëlys. C · Aélis des Archives (Jumièges réussie) : la ligne du chœur. C · Villard (la pièce réussie) : le signe de la plaque, éludé. B · Aélis et Maëlys (vestiges réussis) : deux lignes superposées, la liasse du tiroir.
+- ⚠️ Un générateur qui RÉÉCRIT ensuite l'un de ces PNJ en entier (`gen_vestiges_premier_passage`, `gen_maitres_ecoles`…) efface les traces : relancer celui-ci après lui.
+
+Verrouillé par `tests/test_traces_grigori.py`.
+
 ### Escortes de progéniture
 - Contenu : `dev/retires/gen_escorte_marchands.py`, `dev/gen_progeniture.py`, `dev/retires/gen_escorte_guilde.py`, `jsons/escorte_aline_varnepierre_a_importer.json`. ⚠️ Aline Varnepierre est dans les DEUX canaux et partage le même id — renommer le lieu ou corriger son prénom ferait diverger les ids **en silence** : `gen_progeniture.py` et cet import se retouchent ensemble.
 

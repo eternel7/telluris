@@ -38,6 +38,9 @@
 # Images : dev/gen_images_hekla.py (manifeste dev/batch/hekla/manifeste.json) ; portraits des gardiens copiés de
 # leur image de monstre (`pnj/<slug>_hekla01.webp`). Hallgrímskirkja et Nidaros : images propres (`IMG`) ;
 # l'image déjà en base fait foi (`CHAMPS_LIEU_DE_LA_BASE`).
+# Base qui fait foi : ce que d'autres générateurs ou l'éditeur posent ensuite sur les lieux et donjons de l'Enfer
+# (musiques, gardiens de zone et escortes durcis, zones peintes, tag `interieur`) est RELU, jamais réécrit
+# (`CHAMPS_LIEU_DE_LA_BASE`, `CHAMPS_DONJON_DE_LA_BASE`, tags unis).
 #
 # Usage : python dev/gen_quetes_de_l_hekla.py [jsons/telluris-dump-….json]
 
@@ -595,7 +598,8 @@ def gardien(cle, nom, race, description, accueil, combattre_label, ouvre, extra_
 			refus="Le passage est derrière vous."):
 	"""PNJ gardien posté sur sa carte : quelques répliques, puis le combat (service `acces` de sa salle).
 	Vaincu, il revient à la visite suivante et ouvre sur `retour` (sa réplique de SOUVENIRS[cle]) : le défier de
-	nouveau, ou passer — le passage qu'il gardait reste ouvert."""
+	nouveau, ou passer — le passage qu'il gardait reste ouvert. On peut aussi l'interroger sur son retour
+	(`revenu`, REVENUS[cle]) : chacun s'explique autrement, rien ne tranche (Auteur, 20/12/2026)."""
 	sid = GARDIENS[cle][0]
 	noeuds = {
 		"accueil": noeud(accueil, *extra_choix,
@@ -605,9 +609,11 @@ def gardien(cle, nom, race, description, accueil, combattre_label, ouvre, extra_
 		"ouvre": noeud(ouvre, choix("arme", "Lever votre arme.", "fin")),
 		"refus": noeud(refus, choix("ok", "Revenir.", "accueil")),
 		"retour": noeud(SOUVENIRS[cle],
+						choix("revenu", "« Je vous ai vaincu. Comment êtes-vous ici ? »", "revenu"),
 						choix("defier", "Le défier de nouveau.", condition={"acces_ouvrable": True},
 							  action={"service": "acces", "op": "passer"}),
 						choix("passer", "(Passer sans combattre.)", "fin")),
+		"revenu": noeud(REVENUS[cle], choix("ok", "Revenir.", "retour")),
 	}
 	noeuds.update(extra_noeuds or {})
 	doc = pnj_doc(GARDIENS[cle][2], nom, race, description, PORTRAITS[GARDIENS[cle][2]], noeuds, vocation="monstre",
@@ -1049,6 +1055,37 @@ def aelis_hekla():
 # L'Enfer — les espaces, les gardiens, les détenus, Lucifer
 # ---------------------------------------------------------------------------------------------
 
+# Ce que répond chaque gardien revenu quand on lui demande comment il est là (Auteur, 20/12/2026) : corps,
+# mémoire ou fonction — chacun à sa façon, aucune réponse ne s'accorde avec une autre, aucune ne tranche.
+REVENUS = {
+	"charon": "Charon trempe sa perche dans l'eau noire et la ressort, ruisselante. « La barque n'a qu'un passeur. "
+			  "Tu as frappé celui qui tenait la rame ; la rame, elle, n'a pas bougé. » Il crache. « Demande au fleuve "
+			  "s'il a vu la différence. »",
+	"minos": "« Un juge tombe, le banc reste. » La queue se déroule lentement sur la pierre. « Tu crois avoir vaincu "
+			 "Minos. Tu as vaincu celui qui siégeait ce jour-là. Lequel des deux te parle ? » Il tourne une page que "
+			 "vous ne voyez pas. « Je ne le sais pas mieux que toi. »",
+	"ciacco": "Ciacco rit, la bouche pleine de rien. « Revenu ? Je n'ai jamais quitté la table ! Ce que tu as laissé "
+			  "par terre, la fange l'a mangé, et la fange me rend toujours. » Il tend une main grasse vers votre sac. "
+			  "« Tu gardes encore ma peau, là-dedans ? Garde-la. J'en ai une autre. »",
+	"plutus": "« Papè… » Plutus porte la main à ses cadenas et les compte, un à un, du bout d'un ongle noir. Il "
+			  "s'arrête, en cherche un, recommence. À la fin du compte, il ne manque rien. Il vous regarde comme si "
+			  "c'était à vous de lui expliquer.",
+	"phlegyas": "« Le signal m'appelle, j'arrive. Mort ou pas, ça ne change rien au signal. » Sa mâchoire se serre. "
+				"« Ne me demande pas si je suis le même. Je me souviens de ton coup. Pour moi, ça suffit. »",
+	"furies": "« Nous étions trois. Nous sommes trois », dit Tisiphone. Mégère hausse les épaules : « Le nombre se "
+			  "tient, peu importe qui le tient. » Alecto abaisse sa torche. « Moi, je ne sais pas si je suis celle "
+			  "d'avant. » Les deux autres se tournent vers elle, et plus personne ne parle.",
+	"geryon": "Le visage juste vous sourit. « Mon visage est le même. Pour le reste… » Derrière lui, la queue de "
+			  "scorpion se lève, hésite, retombe. « Vous ne regardez jamais que le visage. C'est pour cela qu'il est "
+			  "là. »",
+	"malacoda": "Malacoda s'incline. « Une dépouille ? Mes garçons en ramassent tous les jours dans la poix. Ce qui "
+				"revient, c'est le poste, l'habit et la politesse. Le reste est… négociable. » Il sourit. Il n'attend "
+				"pas que vous le croyiez.",
+	"antee": "« La terre me rend. » Antée presse ses paumes contre la roche, et la glace de sa barbe craque. « Tant "
+			 "que mes pieds touchent le fond, je reviens. » Il regarde votre sac. « Ce que tu portes là, c'est ce que "
+			 "la terre n'a pas voulu garder. »",
+}
+
 # Ce que dit chaque gardien quand il revient à son poste après sa défaite : il s'en souvient (Auteur, 11/12/2026).
 SOUVENIRS = {
 	"charon": "Charon ne lève pas la rame. Il vous regarde monter sur le ponton comme on regarde revenir la pluie. "
@@ -1112,7 +1149,9 @@ def les_gardiens():
 				choix("refuser", "« Je ne veux pas l'entendre. »", "exil_refus")),
 			"exil_02": noeud(
 				"La queue s'enroule, une fois, deux fois, sept fois. « Le septième cercle. » Il ne nomme aucun "
-				"acte. « C'est tout ce que je dis. Le reste, c'est toi qui le portes. »",
+				"acte. « C'est tout ce que je dis. Le reste, c'est toi qui le portes. » Il referme le registre. « Ta "
+				"sentence m'est venue d'en haut, comme les autres. Lue à voix haute. Pas écrite par celui qui la "
+				"lisait. »",
 				choix("ok", "Revenir.", "accueil")),
 			"exil_refus": noeud("« Sage, ou lâche. Je ne juge pas cela. » La queue se déroule.",
 								choix("ok", "Revenir.", "accueil")),
@@ -1322,7 +1361,20 @@ def lucifer():
 			"« Ceux qui étaient avant. » Il ne dit pas avant quoi. « Ils ont conservé mon nom. Ils ont conservé mon "
 			"trône. Ils ont conservé mes geôliers. Mais rien de tout cela ne leur appartient davantage qu'à moi. » "
 			"Il penche la tête. « Et toi, qui t'a jeté sur la route ? »",
+			choix("moi", "« Et moi, qui m'a jeté ? »", "voix"),
 			choix("ok", "(Ne rien répondre.)", "accueil")),
+		# La piste vers le Paradis (Auteur, 20/12/2026) : il semble confirmer un coupable, puis le défait.
+		"voix": noeud(
+			"Il lève les yeux vers la voûte de glace, comme s'il voyait au travers. « Là-haut, une Voix lit ce qui a "
+			"été gravé. Elle n'en change pas un mot. Ta ligne y est, comme la mienne. » La glace craque autour de "
+			"ses chaînes. « Tu crois tenir ton coupable. Elle ne l'a pas écrite. Tu crois qu'elle sait qui l'a "
+			"fait ? »",
+			choix("ou", "« Où est-elle ? »", "voix_ou"),
+			choix("ok", "(Se taire.)", "accueil")),
+		"voix_ou": noeud(
+			"« Là où l'on prononce ce qu'ici on applique. Il y a une autre porte. Ceux qui la gardent ne l'ont "
+			"jamais franchie. » Il ferme les yeux. « Va lui demander. Écoute bien ce qu'elle ne sait pas. »",
+			choix("ok", "Revenir.", "accueil")),
 		"secret": noeud(
 			"Il vous tutoie, avec la voix de la route, au tout début. « Tu as refusé de le dire. Même à toi ? » Il "
 			"attend. Rien ne vous oblige à répondre.",
@@ -1692,17 +1744,37 @@ def garder_portes_de_la_base(docs, par_id):
 	return docs
 
 
-# Champs d'un lieu déjà en base qui y font foi : posés ensuite par l'Auteur ou d'autres générateurs (PNJ postés,
-# images livrées). Sans cela, rejouer le générateur les effacerait (Auteur, 09/12 : Hallgrímskirkja, commanderie).
-CHAMPS_LIEU_DE_LA_BASE = ("pnj", "image", "images")
+# Champs d'un lieu déjà en base qui y font foi : posés ensuite par l'Auteur ou d'autres générateurs. Sans cela,
+# rejouer le générateur les effacerait (Auteur, 09/12 : Hallgrímskirkja, commanderie ; 20/12 : musiques et
+# gardiens de zone de tout l'Enfer).
+#   pnj, image, images                       — PNJ postés, images livrées
+#   musique, musique_volume                  — dev/gen_musiques_enfer.py
+#   combat_arrivee                           — dev/gen_durcissement_hekla.py (variantes infernales, grades, comparses)
+#   rencontres, profil_weights, zone_influences — zones peintes dans l'éditeur (champ des tombeaux)
+CHAMPS_LIEU_DE_LA_BASE = ("pnj", "image", "images", "musique", "musique_volume", "combat_arrivee", "rencontres",
+						  "profil_weights", "zone_influences")
+# Champs d'un donjon de gardien déjà en base qui y font foi : niveaux et escorte de la composition
+# (dev/gen_durcissement_hekla.py), musique de combat (dev/gen_musiques_enfer.py).
+CHAMPS_DONJON_DE_LA_BASE = ("battle_maps", "niveau_min", "niveau_max", "musique", "musique_volume")
 
 
 def garder_lieux_de_la_base(docs, par_id):
-	"""Un lieu déjà en base garde ses `CHAMPS_LIEU_DE_LA_BASE` : présents en base, ils remplacent ceux d'ici."""
+	"""Un lieu déjà en base garde ses `CHAMPS_LIEU_DE_LA_BASE`, un donjon ses `CHAMPS_DONJON_DE_LA_BASE` :
+	présents en base, ils remplacent ceux d'ici. Les `tags` d'un lieu s'UNISSENT : ceux de la base d'abord
+	(`interieur` posé ensuite, voile de nuit), puis ceux d'ici qui y manquent."""
 	for d in docs:
 		base = par_id.get(d["_id"])
-		if d.get("type") == "lieu" and base:
+		if not base:
+			continue
+		if d.get("type") == "lieu":
 			for cle in CHAMPS_LIEU_DE_LA_BASE:
+				if cle in base:
+					d[cle] = copy.deepcopy(base[cle])
+			if "tags" in base:
+				tags = list(base["tags"])
+				d["tags"] = tags + [t for t in d.get("tags") or [] if t not in tags]
+		elif d["_id"].startswith("donjon:"):
+			for cle in CHAMPS_DONJON_DE_LA_BASE:
 				if cle in base:
 					d[cle] = copy.deepcopy(base[cle])
 	return reposter_gardiens(docs)

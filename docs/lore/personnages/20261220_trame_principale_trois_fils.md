@@ -1,0 +1,60 @@
+# La trame en trois fils — ce que l'aventurier croit, ce que les Veilleurs ont vu, ce qu'il y a derrière les dieux
+
+Le chemin de l'aventurier ne se contente pas d'aller d'une porte à la suivante. Trois fils y courent ensemble, se croisent et ne se confondent jamais.
+
+## Le fil personnel : l'histoire qu'on se raconte
+
+Tout aventurier part avec une explication. Le village a brûlé, le grain a manqué, une sentence l'a chassé, ou il a quelque chose à taire. Ces faits sont vrais. Le sens qu'il leur donne l'est peut-être moins.
+
+La prison de l'Hekla est le premier lieu qui touche à ce récit. Elle tient registre : Minos sait quand l'aventurier a quitté les siens, un détenu doute des pillards, Ciacco dit que le grain va toujours quelque part. Au fond du Cocyte, Lucifer retourne la question qu'on lui pose : « Et toi, qui t'a jeté sur la route ? » Si on la lui renvoie, il parle d'une **Voix**, là-haut, qui lit ce qui a été gravé sans en changer un mot. D'abord, cela ressemble à un aveu : quelqu'un, au-dessus, a prononcé la sentence. Puis il ajoute qu'elle ne l'a pas écrite, et il demande si l'on croit qu'elle sait qui l'a fait. L'aventurier remonte avec un nom à chercher, et rien de sûr.
+
+Ce nom l'attend au **Paradis**. Près du trône se tient **Métatron**, la Voix de Dieu : l'intermédiaire suprême entre Dieu et les Anthropes, le scribe céleste, le gardien le plus proche du siège. Dieu n'est pas là. Métatron ne L'a pas vu depuis des éons. Il continue d'appliquer les derniers ordres, ceux qui sont restés gravés dans son être, et ne se demande plus s'ils valent encore. Quand l'aventurier vient chercher celui qui a écrit son histoire, il trouve celui qui la lit. Les faits restent ce qu'ils étaient. Leur sens, lui, ne tient plus.
+
+## Ceux qui reviennent à leur poste
+
+Dans l'Enfer de l'Hekla, un gardien vaincu reprend son poste à la visite suivante, et il se souvient de sa défaite. L'aventurier peut porter sa dépouille dans son sac et le retrouver debout au même endroit. On peut l'interroger là-dessus. Chacun répond à sa façon, et aucune réponse ne s'accorde avec une autre : pour l'un, le poste ne connaît qu'un passeur ; pour un autre, la fonction demande un juge, et peu importe qui l'occupe ; un troisième dit que la terre le rend. Ce qui fait qu'un être reste le même (son corps, sa mémoire ou sa place), la prison ne le dit pas.
+
+## Le fil des Veilleurs
+
+Les **Grigori** ont vu une structure sous les flux de mana. Cela ne veut pas dire qu'ils l'ont comprise. Leur fin reste ouverte : dispersés, enchaînés sous la terre, punis par on ne sait qui, partis d'eux-mêmes, ou veillant encore. Personne ne tient l'une de ces fins pour sûre, et rien ne permet d'en accuser les dieux.
+
+Leur héritage n'appartient à personne, et beaucoup le revendiquent. Il y a des **conservateurs**, qui veulent garder fermé ce qu'ils ont lu, chez les Templiers, dans les temples, à la Guilde comme chez les Architectes ; des **chercheurs**, prudents ou téméraires ; des **dissidents**, qui voudraient tout rendre lisible ; des **héritiers autoproclamés**, sincères ou non ; et des Architectes qui ne s'intéressent qu'à ce qu'une inscription change à une porte. Aucun de ces courants n'est un ordre à part. Ce sont des voix au sein des institutions qui existent déjà, et l'on s'y oppose comme on s'oppose sur Telluris : par l'influence, jamais par les armes.
+
+L'**hénochien** suit l'aventurier dès ses premiers rangs. On en trouve une ligne au fond d'une crypte des catacombes, une autre près du portail de Jumièges, d'autres sur les gravures de la boîte de Villard. Personne ne les lit. On les remarque, on les recopie, on les oublie, et elles reviennent.
+
+Le **même lieu** que Maëlys a vu au fond de donjons ouverts par des portails différents (une tour inclinée, un arbre mort, une porte rouge, une inscription en hénochien) devient le fil qui relie les rangs. Chaque fois qu'il reparaît, il change de sens.
+
+## Le fil des mondes
+
+Chaque monde divin rend l'explication précédente insuffisante :
+
+- **Mu** : les dieux jouent avec les Lignées, et les Enfers d'Hadès sont vides ;
+- **l'Hekla** : la prison applique une loi dont nul ne connaît l'auteur ;
+- **le Paradis** : ceux qui prononcent ne sont pas ceux qui ont décidé, et les dieux peuvent n'être qu'une fonction ;
+- **Yggdrasil** : les mondes sont peut-être plus anciens que les dieux qui les gouvernent ;
+- **Celui qui était avant** : dieux et mondes dépendent peut-être d'une structure plus vaste.
+
+Aucune de ces étapes ne prouve que Telluris est le terrain de jeu d'êtres venus d'ailleurs. Elles le rendent seulement de plus en plus difficile à écarter.
+
+## Ce qui reste ouvert
+
+- Les Grigori ont-ils découvert une structure extérieure au monde, ou seulement des régularités sous le mana ?
+- Leur disparition.
+- Métatron est-il impliqué dans les malheurs de l'aventurier, et comment ?
+- Les dieux sont-ils soumis à des rôles, ou Métatron se trompe-t-il sur lui-même ?
+
+## Propositions
+
+- ?{Métatron serait Hénoch, un Anthrope enlevé au ciel selon le Livre d'Hénoch : un Veilleur d'en bas devenu la Voix d'en haut, ce qui relierait le fil des Grigori au Paradis sans rien expliquer.}?
+- ?{Au Paradis, Métatron parle en hénochien, et c'est la première fois que l'aventurier entend lue à voix haute la langue des inscriptions.}?
+- ?{Le mur rouge de la nécropole, sous Saint-Pierre, serait la porte rouge de Maëlys, vue enfin de l'autre côté ; une trace gravée y montre un arbre mort, et mène vers Yggdrasil.}?
+- ?{La chaîne de transmission : Grigori, puis traditions anciennes, philosophies et religions, puis Révélateurs, jusqu'à la question « qui a créé ceux qui nous ont créés ? » ; une circulation possible, jamais une généalogie sûre.}?
+- ?{Métatron lirait au joueur la ligne de son départ (pillage, famine, exil, secret) dans les mots exacts de l'ordre gravé, et l'on verrait que l'ordre ne nommait pas l'aventurier : il visait autre chose, ou personne.}?
+- ?{Les conservateurs du savoir seraient l'opposant principal du rang S : à Rome, une part des Templiers de la porte voudrait que l'aventurier ne remonte jamais.}?
+
+## 🗂 Échanges de travail
+
+- **Source :** document « Trame principale de Telluris — propositions et philosophie de conception », remis par l'Auteur ; séance Claude Code.
+- **Créée :** 20/12/2026
+- **Statut :** l'arbitrage de l'Auteur **fait foi** (questionnaire : Métatron, gardiens qui reviennent, Grigori, portée) ; le reste du document et les ajouts sont **proposés**. Hekla en jeu par `dev/gen_quetes_de_l_hekla.py` (gardiens interrogeables, Voix de Lucifer).
+- **Séance complète :** archivée dans `docs/archives/lore/personnages/20261220_trame_principale_trois_fils.md`.

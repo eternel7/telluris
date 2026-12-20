@@ -22,7 +22,8 @@
 - **Triade des mondes divins** :
   - la demeure **vide** d'Hadès (Mu) ;
   - la prison **qui applique** (Hekla) ;
-  - le tribunal **qui décide** (Paradis), dont personne ne voit qui siège au sommet.
+  - le tribunal **qui prononce** (Paradis) : près du trône, **Métatron** lit les ordres gravés, et Dieu n'est pas là.
+- **Fil personnel** (Auteur, 20/12/2026 ; `docs/lore/personnages/20261220_trame_principale_trois_fils.md`) : l'aventurier vient confronter celui qu'il croit l'auteur de ses malheurs (la « Voix » dont parle Lucifer). Il trouve celui qui les **lit** sans les avoir écrits. Les faits restent vrais, leur sens se défait.
 
 ## 2. Pourquoi Rome, pourquoi Saint-Pierre
 
@@ -52,6 +53,7 @@
 | **Raphaël** | — | « Dieu guérit ». Il répond sur les ombres des Limbes. |
 | **Uriel** | — | Gardien de la lumière de la cité. Il parle des Veilleurs comme de « regardants ». |
 | **Michel** | — | « Qui est comme Dieu ? ». Il répond à « qui jette ? ». |
+| **Métatron** | — | La **Voix de Dieu** : intermédiaire suprême entre Dieu et les Anthropes, scribe céleste, gardien le plus proche du trône. Dieu n'est pas là ; Métatron ne L'a pas vu depuis des éons et applique les derniers ordres restés **gravés dans son être**. Le suspect que l'aventurier vient confronter (Auteur, 20/12/2026). |
 | **Aélis de Montfaucon** | humaine | Elle attend à Saint-Ange, ne descend pas et **vouvoie** l'aventurier. |
 
 ## 4. Acte I — Rome, les deux maîtres (fin du rang A)
@@ -83,7 +85,7 @@ La prison de l'Hekla exécute les sentences ; ici, on les prononce.
 |---|---|---|---|
 | 1 | **recevoir**, **peser** | Gabriel, Raphaël | 5 |
 | 2 | **inscrire**, **envoyer** | Uriel, Michel | 6 |
-| Sommet | le siège | personne ne le voit | dialogue seul |
+| Sommet | le trône | **Métatron** ; Dieu absent | dialogue seul |
 
 - **Donjons à étages** : chacun est un seul combat (`utils/donjon.py`). On passe du premier au second par une barrière d'accès qui s'ouvre pour toujours une fois le premier vaincu, comme les seuils de l'Hekla.
 - **Pas tous de doux agneaux** : les combats viennent des instances qui refusent l'intrus non inscrit.
@@ -93,7 +95,11 @@ La prison de l'Hekla exécute les sentences ; ici, on les prononce.
   - **Uriel** : des Veilleurs d'en bas ont regardé par la porte sans la franchir, et il ne dit pas ce qu'ils ont vu. Cela reste compatible avec le canon : sur Telluris, les Grigori sont des Anthropes, jamais des anges ;
   - **Michel** : « Personne ne l'a jeté. Il est tombé. » C'est contraire à Lucifer.
 - **La loi de la prison** : certains anges disent l'avoir écrite, d'autres ne faire que la recopier. Rien ne tranche.
-- **Le sommet** : un siège que personne ne voit. Les anges jurent qu'il est occupé.
+- **Le sommet, Métatron** (Auteur, 20/12/2026) : le trône est là, Dieu n'y est pas. Les anges jurent qu'il est occupé ; Métatron, lui, ne L'a pas vu depuis des éons. Voix contradictoires, rien n'est tranché.
+  - **Le face-à-face** : l'aventurier vient chercher l'auteur de son histoire. Métatron lit l'ordre gravé qui touche à son départ (`intro.raison`, comme le livre de Pierre § 7) et s'arrête là : « Je ne l'ai pas écrit. Je le dis. »
+  - Il distingue ce qu'il **sait** (le texte gravé), ce qu'il **croit** (que l'ordre vaut encore) et ce qu'il **tait** (depuis quand il n'a plus reçu d'ordre). Sincère, trompé ou trompeur : rien ne permet de trancher.
+  - Il ne fait pas un exposé de la cosmologie. Il répond à « qui jette ? » par la loi, jamais par l'auteur de la loi.
+  - Proposé : Métatron serait Hénoch, un Veilleur d'en bas devenu la Voix d'en haut ; il parlerait en hénochien.
 
 ### Le choix définitif
 
@@ -125,11 +131,12 @@ Dans les deux cas, les dialogues changent, une entrée s'ajoute au carnet, et ri
 - **Aélis, à Saint-Ange** : l'aventurier raconte ce qu'il a vu. Dès qu'il approche de **ce que fait l'ordre de la porte**, une chaleur lui monte à la gorge et il se tait. Il **n'en meurt jamais**. Aélis n'aura que des fragments, et elle remarque les silences.
 - **Ouvertures** :
   - le livre de Pierre, le registre de Minos et la Tablette des destins forment-ils une même mémoire ? C'est la piste des fragments des Archives akashiques (S+) ;
-  - les mondes précèdent-ils les récits ? C'est la piste d'Yggdrasil.
+  - les mondes précèdent-ils les récits ? C'est la piste d'Yggdrasil ;
+  - proposé : au mur rouge de la nécropole, une trace gravée en hénochien montre un arbre mort, le « même lieu » de Maëlys vu de l'autre côté, et mène vers Yggdrasil (Grigori, fil transversal).
 
 ## 9. Règles de cohérence
 
-- **Mystère** : rien ne tranche entre « ceux qui étaient avant » et « il est tombé ». Personne ne voit qui siège. La malédiction ne s'explique ni par les anges ni par les démons. Le Révélateur n'est jamais nommé.
+- **Mystère** : rien ne tranche entre « ceux qui étaient avant » et « il est tombé ». Nul ne sait si Dieu siège encore, ni si les ordres gravés valent toujours. La malédiction ne s'explique ni par les anges ni par les démons. Le Révélateur n'est jamais nommé.
 - **Aucun christianisme** : on juge selon une loi, jamais selon une foi. Les figures gardent leur nom réel et prennent une fonction tellurienne.
 - **Institutions** : les Templiers et le Sénat ne sont jamais des ennemis. Leur rivalité est politique, sans confrontation armée.
 - **Mythes adaptés** : Dante (le Paradis, l'examen par Pierre), Pseudo-Denys, la chute de Lucifer (Isaïe), l'Hénoch (Uriel, les Veilleurs), Grégoire le Grand, Marozia, la nécropole du Vatican.
@@ -157,3 +164,4 @@ Dans les deux cas, les dialogues changent, une entrée s'ajoute au carnet, et ri
 | Livre ouvert ou refermé (`secret`) | Acte II | Saint Pierre | Carnet | — |
 | Sceller ou non l'issue du Cocyte | Acte III | Michel, Gizurr | Issue fermée, ou jugé par contumace | Dialogues de Gizurr, d'Aélis, des anges et de Lucifer |
 | Ce qu'on tait à Aélis | Acte IV | Aélis | Fragments seulement | Yggdrasil, S+ |
+| Ce que Métatron a lu | Acte III | Métatron | Carnet | Le récit personnel ne tient plus : Yggdrasil, S+ |

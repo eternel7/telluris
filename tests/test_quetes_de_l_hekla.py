@@ -4,6 +4,7 @@
 # des entrées (`intro_raison`), issue du Cocyte à sens unique, Furies en trois espèces. Docs rebâtis sur le
 # dump le PLUS RÉCENT (glob, CLAUDE.md §20) — jamais sur le fichier à importer.
 
+import copy
 import glob
 import importlib.util
 import json
@@ -271,10 +272,33 @@ def test_le_gardien_revenu_se_souvient_et_propose_le_defi(cle):
 	assert pnj.noeud_depart_effectif(doc, 0, {"flags": {"acces_vaincu": True}}) == "retour"
 	assert pnj.noeud_depart_effectif(doc, 0, {"flags": {"acces_vaincu": False}}) == "accueil"
 	assert G.SOUVENIRS[cle] in doc["dialogue"]["noeuds"]["retour"]["texte"]
-	assert _visibles(doc["_id"], "retour", flags={"acces_ouvrable": True}) == {"defier", "passer"}
-	assert _visibles(doc["_id"], "retour", flags={"acces_ouvrable": False}) == {"passer"}
+	assert _visibles(doc["_id"], "retour", flags={"acces_ouvrable": True}) == {"revenu", "defier", "passer"}
+	assert _visibles(doc["_id"], "retour", flags={"acces_ouvrable": False}) == {"revenu", "passer"}
 	defi = next(c for c in doc["dialogue"]["noeuds"]["retour"]["choix"] if c["id"] == "defier")
 	assert defi["action"] == {"service": "acces", "op": "passer"}
+
+
+@pytest.mark.parametrize("cle", list(G.GARDIENS))
+def test_le_gardien_revenu_s_explique_et_ramene_au_retour(cle):
+	"""Auteur, 20/12/2026 : on l'interroge sur son retour ; chacun s'explique à sa façon, sans mécanique."""
+	noeuds = DOCS[G.GARDIENS[cle][2]]["dialogue"]["noeuds"]
+	revenu = next(c for c in noeuds["retour"]["choix"] if c["id"] == "revenu")
+	assert revenu["next"] == "revenu" and "action" not in revenu and "condition" not in revenu
+	assert noeuds["revenu"]["texte"] == G.REVENUS[cle]
+	assert [c["next"] for c in noeuds["revenu"]["choix"]] == ["retour"]
+
+
+def test_chaque_gardien_s_explique_autrement():
+	assert set(G.REVENUS) == set(G.GARDIENS)
+	assert len(set(G.REVENUS.values())) == len(G.REVENUS)
+
+
+def test_lucifer_renvoie_la_question_vers_la_voix_d_en_haut():
+	noeuds = DOCS[G.LUCIFER]["dialogue"]["noeuds"]
+	assert "moi" in {c["id"] for c in noeuds["jette"]["choix"]}
+	assert _visibles(G.LUCIFER, "jette") >= {"moi", "ok"}
+	assert {c["next"] for c in noeuds["voix"]["choix"]} == {"voix_ou", "accueil"}
+	assert [c["next"] for c in noeuds["voix_ou"]["choix"]] == ["accueil"]
 
 
 def test_un_gardien_de_la_base_reprend_la_presence_neuve():
@@ -326,7 +350,12 @@ def test_chaque_gardien_ouvre_sa_salle(cle):
 	sid, eid, pid, compo, *_ = G.GARDIENS[cle]
 	assert DOCS[pid]["services"]["acces"]["lieu"] == sid
 	donjon = DOCS["donjon:" + sid.split(":", 1)[1]]
-	assert donjon["portail"] == eid and donjon["battle_maps"][0]["composition"] == compo
+	assert donjon["portail"] == eid
+	# Le gardien (1re espèce de sa composition) mène le combat. `dev/gen_durcissement_hekla.py` change ensuite
+	# l'escorte (comparses en plus, variantes infernales des espèces partagées), que la base garde
+	# (`CHAMPS_DONJON_DE_LA_BASE`) : seul le gardien se vérifie, avant comme après le durcissement.
+	gardien_espece = next(iter(compo))
+	assert donjon["battle_maps"][0]["composition"].get(gardien_espece, 0) >= compo[gardien_espece]
 
 
 def test_les_furies_sont_trois_especes_au_role_tenu_par_leur_kit():
@@ -497,7 +526,48 @@ def test_un_lieu_deja_en_base_garde_ses_pnj_et_ses_images():
 	neuf = {"_id": G.HALLGRIM, "type": "lieu", "image": "provisoire.png", "nom": "Ici"}
 	base = {G.HALLGRIM: {**neuf, "image": "livree.jpg", "images": ["livree.jpg"], "pnj": [{"character": "pnj:x"}]}}
 	doc = G.garder_lieux_de_la_base([neuf], base)[0]
-	assert {k: doc.get(k) for k in G.CHAMPS_LIEU_DE_LA_BASE} == {k: base[G.HALLGRIM][k] for k in G.CHAMPS_LIEU_DE_LA_BASE}
+	assert {k: doc[k] for k in ("pnj", "image", "images")} == {k: base[G.HALLGRIM][k] for k in ("pnj", "image", "images")}
 	assert doc["nom"] == "Ici"
 	nouveau = {"_id": "lieu:nouveau_test", "type": "lieu", "image": "a.png"}
 	assert G.garder_lieux_de_la_base([dict(nouveau)], base)[0] == nouveau
+
+
+def test_un_lieu_de_l_enfer_garde_musique_gardien_de_zone_zones_et_tags_de_la_base():
+	"""20/12/2026 : rejouer le générateur effaçait la musique (gen_musiques_enfer), le gardien de zone durci
+	(gen_durcissement_hekla), les zones peintes et le tag `interieur` posés ensuite en base."""
+	neuf = {"_id": "lieu:x_enfer", "type": "lieu", "tags": ["enfer", "boue"],
+			"combat_arrivee": {"espece": "espece:goule", "nb_accompagnants": 3}}
+	en_base = {"_id": neuf["_id"], "type": "lieu", "tags": ["enfer", "boue", "interieur"],
+			   "musique": "m.mp3", "musique_volume": 0.4, "rencontres": [{"espece": "espece:y"}],
+			   "profil_weights": {"profil:z": 1}, "zone_influences": [{"x": 1}],
+			   "combat_arrivee": {"espece": "espece:goule_de_la_fange", "nb_accompagnants": 4}}
+	doc = G.garder_lieux_de_la_base([copy.deepcopy(neuf)], {neuf["_id"]: en_base})[0]
+	for cle in ("musique", "musique_volume", "rencontres", "profil_weights", "zone_influences", "combat_arrivee"):
+		assert doc[cle] == en_base[cle]
+	assert doc["tags"] == ["enfer", "boue", "interieur"]
+	ajoute = G.garder_lieux_de_la_base([{**copy.deepcopy(neuf), "tags": ["enfer", "neuf"]}], {neuf["_id"]: en_base})[0]
+	assert ajoute["tags"] == ["enfer", "boue", "interieur", "neuf"]
+
+
+def test_un_donjon_de_gardien_garde_niveaux_escorte_et_musique_de_la_base():
+	neuf = {"_id": "donjon:combat_x", "niveau_min": 4, "niveau_max": 4, "battle_maps": [{"especes": ["espece:a"]}],
+			"musique": "Ambience_Cave_00.mp3", "musique_volume": 0.45, "nom": "Ici"}
+	en_base = {**neuf, "niveau_min": 5, "niveau_max": 6, "battle_maps": [{"especes": ["espece:a", "espece:b"]}],
+			   "musique": "demonium.mp3", "musique_volume": 0.4, "nom": "Là"}
+	doc = G.garder_lieux_de_la_base([copy.deepcopy(neuf)], {neuf["_id"]: en_base})[0]
+	assert {k: doc[k] for k in G.CHAMPS_DONJON_DE_LA_BASE} == {k: en_base[k] for k in G.CHAMPS_DONJON_DE_LA_BASE}
+	assert doc["nom"] == "Ici"
+
+
+def test_le_lot_ne_retouche_aucun_lieu_ni_donjon_sur_le_seul_travail_des_autres_generateurs():
+	"""Sur le dump le plus récent, aucun lieu ni donjon de l'Enfer ne diffère de la base par un champ que la base
+	fait foi : un écart ne peut venir que d'un vrai changement de ce générateur."""
+	for d in G.generer(BASE, lambda docs: RANGS):
+		base = BASE.get(d["_id"])
+		if not base:
+			continue
+		if d.get("type") == "lieu":
+			assert all(d.get(k) == base.get(k) for k in G.CHAMPS_LIEU_DE_LA_BASE if k in base), d["_id"]
+			assert set(base.get("tags") or []) <= set(d.get("tags") or []), d["_id"]
+		elif d["_id"].startswith("donjon:"):
+			assert all(d.get(k) == base.get(k) for k in G.CHAMPS_DONJON_DE_LA_BASE if k in base), d["_id"]
