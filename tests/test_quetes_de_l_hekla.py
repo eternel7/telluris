@@ -271,10 +271,33 @@ def test_le_gardien_revenu_se_souvient_et_propose_le_defi(cle):
 	assert pnj.noeud_depart_effectif(doc, 0, {"flags": {"acces_vaincu": True}}) == "retour"
 	assert pnj.noeud_depart_effectif(doc, 0, {"flags": {"acces_vaincu": False}}) == "accueil"
 	assert G.SOUVENIRS[cle] in doc["dialogue"]["noeuds"]["retour"]["texte"]
-	assert _visibles(doc["_id"], "retour", flags={"acces_ouvrable": True}) == {"defier", "passer"}
-	assert _visibles(doc["_id"], "retour", flags={"acces_ouvrable": False}) == {"passer"}
+	assert _visibles(doc["_id"], "retour", flags={"acces_ouvrable": True}) == {"revenu", "defier", "passer"}
+	assert _visibles(doc["_id"], "retour", flags={"acces_ouvrable": False}) == {"revenu", "passer"}
 	defi = next(c for c in doc["dialogue"]["noeuds"]["retour"]["choix"] if c["id"] == "defier")
 	assert defi["action"] == {"service": "acces", "op": "passer"}
+
+
+@pytest.mark.parametrize("cle", list(G.GARDIENS))
+def test_le_gardien_revenu_s_explique_et_ramene_au_retour(cle):
+	"""Auteur, 20/12/2026 : on l'interroge sur son retour ; chacun s'explique à sa façon, sans mécanique."""
+	noeuds = DOCS[G.GARDIENS[cle][2]]["dialogue"]["noeuds"]
+	revenu = next(c for c in noeuds["retour"]["choix"] if c["id"] == "revenu")
+	assert revenu["next"] == "revenu" and "action" not in revenu and "condition" not in revenu
+	assert noeuds["revenu"]["texte"] == G.REVENUS[cle]
+	assert [c["next"] for c in noeuds["revenu"]["choix"]] == ["retour"]
+
+
+def test_chaque_gardien_s_explique_autrement():
+	assert set(G.REVENUS) == set(G.GARDIENS)
+	assert len(set(G.REVENUS.values())) == len(G.REVENUS)
+
+
+def test_lucifer_renvoie_la_question_vers_la_voix_d_en_haut():
+	noeuds = DOCS[G.LUCIFER]["dialogue"]["noeuds"]
+	assert "moi" in {c["id"] for c in noeuds["jette"]["choix"]}
+	assert _visibles(G.LUCIFER, "jette") >= {"moi", "ok"}
+	assert {c["next"] for c in noeuds["voix"]["choix"]} == {"voix_ou", "accueil"}
+	assert [c["next"] for c in noeuds["voix_ou"]["choix"]] == ["accueil"]
 
 
 def test_un_gardien_de_la_base_reprend_la_presence_neuve():

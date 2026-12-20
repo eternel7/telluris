@@ -20,6 +20,7 @@ Sources brutes sorties de `docs/lore/` : **hors canon** et hors de `/admin/lore`
 | `monde/20261008_generer_documentation_maitre.md` | — (histoire du corpus ; la synthèse est `docs/Telluris_Document_Maitre.md`) |
 | `systemes/20260826_completer_le_tableau.md`, `systemes/20260827_evolution_des_lieux_de_production.md`, `systemes/20260915_sorts_maintenus_et_lancement.md`, `systemes/20260917_reformulation_des_mecaniques_magiques.md`, `systemes/20260924_progression_des_lieux_de_guilde.md` | la séance de même nom, redites d'une réponse à l'autre retirées (01/12/2026) |
 | `systemes/20261201_influence_politique.md` | la séance de même nom : état du 01/12/2026, complément brut de l'Auteur (« Gouvernance des Cités-États et rôle des personnalités influentes », 04/12/2026), critique et arbitrage (04/12/2026) |
+| `personnages/20261220_trame_principale_trois_fils.md` | `personnages/20261220_trame_principale_trois_fils.md` : document de l'Auteur (« Trame principale de Telluris — propositions et philosophie de conception ») et son arbitrage (20/12/2026) |
 | `contenu/` (listes de noms, recettes, prompts) | — (contenu de jeu, pas du lore) |
 
 `docs/lore/chronologie.json` : une source dont la citation n'est plus dans le lore porte `archive`, chemin relatif à ce dossier.

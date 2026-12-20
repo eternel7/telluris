@@ -9,6 +9,7 @@ Relevé du 20/12/2026 : lore (`docs/lore/redige/21_le_chemin_de_l_aventurier.md`
 - **Arc du personnage** : survie → compétence → réputation → richesse → exploration → renommée → influence.
 - **Parcours** : fuite du village → remparts d'**Auxerre** (Guilde, vocation) → la capitale **Lutècia** → la France par les escortes de Montmartre → **le monde au rang A**, par les portails (Notre-Dame).
 - **À partir du rang A**, les quêtes quittent Lutècia et deviennent le **miroir des mythologies** : chacune répond à une question et en ouvre deux.
+- **Trois fils** (20/12, `docs/lore/personnages/20261220_trame_principale_trois_fils.md`) : personnel (les faits vécus sont vrais, le sens que le héros leur donne vacille), Grigori (fin ouverte, courants d'héritiers, hénochien dès D–C), mondes (fonction → mondes avant les dieux → structure plus vaste).
 - **Fil caché** : les dieux jouent avec les Lignées. Plus loin encore, dieux et aventuriers sont les marionnettes des **joueurs** (Jésus était un joueur qui a fini le jeu en Révélateur). Le joueur ne doit pas l'apprendre tôt, et le jeu ne tranche jamais.
 
 ## 2. La trame, rang par rang
@@ -51,12 +52,14 @@ Relevé du 20/12/2026 : lore (`docs/lore/redige/21_le_chemin_de_l_aventurier.md`
 - **Enfer de Lucifer** : une **prison habitée et fonctionnelle**, pas une demeure. Neuf cercles de Dante déformés en fautes carcérales, trois donjons à étages enchaînés, puis le Cocyte.
 - **Lucifer**, parole seule : « ceux qui étaient avant ». Il renvoie la question : « Et toi, qui t'a jeté sur la route ? »
 - Aux **Limbes**, les ombres de Milo et d'Élise, s'ils sont morts.
+- Les gardiens vaincus reprennent leur poste ; interrogés, chacun explique autrement son retour (20/12).
+- Lucifer, à qui l'on renvoie « qui m'a jeté ? », parle d'une **Voix** d'en haut qui lit sans avoir écrit (20/12).
 - Sortie à sens unique par le Cocyte ; retour par Mu.
 
 ### Rome, vers le Paradis (S) 🟡 — conçu le 11/12, rien en jeu
 - **Déclencheur** : la **convocation papale**. Gizurr rend compte de l'issue oubliée du Cocyte, l'aventurier en est le seul témoin.
 - **Acte I, Rome** : audience au Château Saint-Ange devant le pape **Grégoire** (elfe, n'a jamais franchi la porte), jeu politique avec **Marozia**, *senatrix*. Épreuve au choix : **Colisée** ou **antichambre**. Le mur rouge est une énigme d'association.
-- **Cité céleste** : elle **juge** ce que l'Hekla applique, et nul ne voit qui siège. On y rencontre saint Pierre, Gabriel, Raphaël, Uriel et Michel (« il est tombé »), ainsi que la trace d'un Révélateur jamais nommé.
+- **Cité céleste** : elle **juge** ce que l'Hekla applique. Près du trône, **Métatron**, la Voix de Dieu : Dieu n'est pas là, et il applique les derniers ordres gravés en lui. C'est le suspect que l'aventurier vient confronter ; il lit son histoire, il ne l'a pas écrite (20/12). On y rencontre saint Pierre, Gabriel, Raphaël, Uriel et Michel (« il est tombé »), ainsi que la trace d'un Révélateur jamais nommé.
 - **Choix définitif** : **sceller l'issue du Cocyte**, c'est-à-dire croire les anges ou croire Lucifer. Refuser vaut un jugement par contumace.
 - Au retour, la **malédiction de Saint-Pierre** frappe en partie : on se tait dès qu'on approche de ce que fait l'ordre.
 - Aélis attend à Saint-Ange, sans entrer.
@@ -68,7 +71,7 @@ Relevé du 20/12/2026 : lore (`docs/lore/redige/21_le_chemin_de_l_aventurier.md`
 
 ### Yggdrasil (S) ◻️
 - Par **Uppsala** : l'arbre-monde ouvre sur Asgard, Midgard, Jötunheim et Hel. Les mondes des dieux souverains s'atteignent par des **portes naturelles endormies**.
-- **Manque** : le cadrage (`telluris-scenarios`, phase A), `docs/plan_yggdrasil.md`, puis la cité d'Uppsala (absente du dump).
+- **Manque** : le cadrage (`telluris-scenarios`, phase A) depuis l'amorce `docs/plan_yggdrasil.md`, puis la cité d'Uppsala (absente du dump).
 
 ### Celui qui était avant (S+) ◻️
 - Hors de toute mythologie : quatre hypothèses, et le jeu ne tranche pas.

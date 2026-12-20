@@ -273,9 +273,9 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 |---|---|---|
 | D → B | catacombes, route de Saint-Denis, la porte qui ne devait pas s'ouvrir | en jeu |
 | A | Mu, *Le serpent sous la cité* | en jeu (26/11) |
-| A | *L'Hekla* | en jeu (28/11) |
+| A | *L'Hekla* | en jeu (28/11) ; gardiens interrogeables et Voix de Lucifer (lot du 20/12) |
 | **S** | ***Rome, vers le Paradis*** | **conçu** (`plan_paradis.md`, 11/12), rien en jeu |
-| S | *Yggdrasil* (Uppsala) | une ligne de trame ; Uppsala absente du dump |
+| S | *Yggdrasil* (Uppsala) | amorce (`plan_yggdrasil.md`, 20/12) ; Uppsala absente du dump |
 | S+ | *Celui qui était avant* | une ligne de trame |
 
 - [ ] **Paradis — préalables** : Rome n'a que 4 sous-lieux. Manquent les lieux de surface (Château
@@ -284,7 +284,9 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
   Reykjavik.
 - [ ] **Paradis — production** : `dev/gen_quetes_du_paradis.py` (absent), images en lot Gemini, deux donjons
   (grades 5 et 6).
-- [ ] **Yggdrasil** : cadrage (phase A de `telluris-scenarios`), puis `docs/plan_yggdrasil.md` ; ensuite la
+- [ ] **Paradis — Métatron** (Auteur, 20/12) : face-à-face au sommet, lecture de l'ordre gravé selon `intro.raison`.
+- [ ] **Traces des Grigori D → B** (`docs/plan_traces_grigori.md`) : ajouts aux quêtes en jeu, à valider puis produire.
+- [ ] **Yggdrasil** : cadrage (phase A de `telluris-scenarios`) à partir de l'amorce `docs/plan_yggdrasil.md` ; ensuite la
   cité d'Uppsala.
 - [ ] **S+** : cadrage, une fois Yggdrasil arbitré.
 

@@ -41,7 +41,7 @@ Rebelle contre les dieux, accusée d'être à l'origine de tous les monstres. **
 	- Comme la Vérité philosophique de Platon, que l'homme ne peut saisir directement, la vérité du Divin a dû être **vulgarisée** pour les Anthropes.
 	- Fils de charpentier ou plus haut dignitaire de Jérusalem ? Question posée ; la synthèse retient le **fils de charpentier**.
 - **Le Déluge** (11/10, adopté) : clôt l'antédiluvien ; nature **inconnue**, comme la Vague. **Utnapishtim** y survit (où il vit, s'il vit encore : nul ne sait). Théories portées par des personnages : le Déluge était déjà une vague de mana, la Grande Vague en serait la seconde — d'autres le nient. **Gilgamesh**, premier roi d'après le Déluge, bâtit les remparts d'**Uruk** et ouvre l'Âge des Remparts ; sa quête d'immortalité échoue (le serpent), en écho à la dynastie du Nil et à la question des Grigori (frise fusionnée § 11). Le Déluge **n'a pas** englouti Mu, qui sombre à la Vague (Auteur, 11/10).
-- **Grigori** (« les Veilleurs », *egrḗgoroi*) : « les éveillés de **bien avant JC** » (04/10), placés à l'**Âge des Remparts**, peut-être à l'époque de la dynastie dont émergera Néfertiti (11/10). Proposition **adoptée** le 11/10 (Hermon, hénochien, question de l'immortalité transmise au Nil, fin ouverte) : `docs/lore/monde/20261011_frise_chronologique_fusionnee.md` § 9.
+- **Grigori** (« les Veilleurs », *egrḗgoroi*) : « les éveillés de **bien avant JC** » (04/10), placés à l'**Âge des Remparts**, peut-être à l'époque de la dynastie dont émergera Néfertiti (11/10). Proposition **adoptée** le 11/10 (Hermon, hénochien, question de l'immortalité transmise au Nil, fin ouverte) ; **fin laissée ouverte** (dispersés, enchaînés, punis, partis, veillent encore — jamais confirmée, jamais imputée d'office aux dieux) et **courants d'héritiers** (conservateurs, chercheurs, dissidents, héritiers autoproclamés, Architectes) comme voix INTERNES aux institutions, par l'influence (Auteur, 20/12) : `docs/lore/monde/20261011_frise_chronologique_fusionnee.md` § 9.
 
 ### Archives akashiques (Auteur, 25/11, questionnaire)
 Séance `docs/lore/monde/20261125_archives_akashiques.md`.
@@ -70,7 +70,7 @@ Séance `docs/lore/monde/20261125_archives_akashiques.md`.
 - **Grigori** (04/10) :
 	- un **état de conscience**, pas une Lignée ;
 	- les premiers à soupçonner une structure cachée du monde ; **observateurs**, pas créateurs de portails ;
-	- disparus en se dispersant ; leurs observations sont devenues mythes et religions ;
+	- leurs observations seraient devenues mythes et religions ;
 	- chaîne : Grigori → philosophes → religions → Révélateurs (Jésus) → « Qui a créé ceux qui nous ont créés ? ».
 - **Hārūt et Mārūt** (10/09) — leur **venue à Babylone au temps de Salomon** et les Nosferatu pour élèves sont **canon** (Auteur, 03/12 ; récit de `cites/20260819_histoire_de_babylone.md`) ; reste proposé :
 	- ils enseignent une magie dangereuse comme une **épreuve** (« Nous ne sommes qu'une épreuve. Ne renonce pas à ta sagesse. ») ;
