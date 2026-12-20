@@ -11343,16 +11343,33 @@ function _smToggle(btn) {
 	const id = btn.dataset.item;
 	const i = _smEtat.choisies.indexOf(id);
 	if (i >= 0) _smEtat.choisies.splice(i, 1);
-	else if (_smEtat.choisies.length >= MARCHAND.cmdMatieresMax) {
-		showToast('Pas plus de ' + MARCHAND.cmdMatieresMax + ' matières dans une même pièce.');
-		return;
-	} else {
-		const refus = _smConflit(id, _smEtat.choisies);
+	else {
+		const refus = _smRefus(id, _smEtat.choisies);
 		if (refus) { showToast(refus); return; }
 		_smEtat.choisies.push(id);
 	}
 	_smRender();
 	_smRafraichirDevis();
+}
+
+// Matières déjà façonnées dans la pièce apportée (RETOUCHE d'une variante) — servies par le
+// serveur avec familles / créature / métal, comme `MARCHAND.cmdMatieres` (Convention §10).
+function _smIncorporees() {
+	const e = (MARCHAND.cmdExemplaires || [])[_smEtat.baseIdx];
+	return (e && e.incorporees) || [];
+}
+
+// Refus d'ajouter `id` à `choisies` : doublon d'une matière déjà façonnée, plafond de matières
+// de la pièce FINALE (incorporées comprises), puis conflits de famille/créature. '' si permis.
+// Le serveur revérifie tout à `devis`/`passer`.
+function _smRefus(id, choisies) {
+	const inc = _smIncorporees();
+	if (inc.some(m => m.item_id === id)) return 'Cette matière est déjà façonnée dans la pièce.';
+	if (inc.length + choisies.length >= MARCHAND.cmdMatieresMax) {
+		return 'Pas plus de ' + MARCHAND.cmdMatieresMax + ' matières dans une même pièce'
+			+ (inc.length ? ' (dont ' + inc.length + ' déjà façonnée' + (inc.length > 1 ? 's' : '') + ').' : '.');
+	}
+	return _smConflit(id, choisies);
 }
 
 function _smMatiere(id) {
@@ -11364,7 +11381,7 @@ function _smMatiere(id) {
 function _smConflit(id, choisies) {
 	const m = _smMatiere(id);
 	if (!m) return '';
-	const autres = choisies.map(_smMatiere).filter(Boolean);
+	const autres = choisies.map(_smMatiere).filter(Boolean).concat(_smIncorporees());
 	for (const f of (m.familles || [])) {
 		if (autres.some(a => (a.familles || []).some(g => g.cle === f.cle))) {
 			return f.cle === 'metal'
@@ -11398,6 +11415,12 @@ function _smBase() {
 
 function _smChoisirBase(sel) {
 	_smEtat.baseIdx = +sel.value;
+	// Une pièce retouchée change ce qui reste permis : on ne garde, dans l'ordre, que les
+	// matières encore admises à côté de celles qu'elle porte déjà.
+	const gardees = [];
+	_smEtat.choisies.forEach(id => { if (!_smRefus(id, gardees)) gardees.push(id); });
+	_smEtat.choisies = gardees;
+	_smRender();
 	_smRafraichirDevis();
 }
 
@@ -11406,8 +11429,16 @@ function _smChoixBase() {
 	if (!ex.length) return '';
 	return `<label class="cmd-aide sm-base">Pièce : <select id="sm-base" onchange="_smChoisirBase(this)">
 		<option value="-1">🛠️ Neuve, fabriquée par l'artisan</option>
-		${ex.map((e, i) => `<option value="${i}"${_smEtat.baseIdx === i ? ' selected' : ''}>🎒 Votre ${escapeHtml(e.nom)}${e.chez ? ' (porté par ' + escapeHtml(e.chez) + ')' : ''}</option>`).join('')}
-	</select></label>`;
+		${ex.map((e, i) => `<option value="${i}"${_smEtat.baseIdx === i ? ' selected' : ''}>${e.incorporees ? '✨' : '🎒'} Votre ${escapeHtml(e.nom)}${e.chez ? ' (porté par ' + escapeHtml(e.chez) + ')' : ''}</option>`).join('')}
+	</select></label>${_smRetouche()}`;
+}
+
+// Pièce déjà façonnée choisie : on nomme ce qu'elle porte, et ce qui reste ajoutable.
+function _smRetouche() {
+	const inc = _smIncorporees();
+	if (!inc.length) return '';
+	const reste = Math.max(0, MARCHAND.cmdMatieresMax - inc.length);
+	return `<p class="cmd-aide">Retouche — déjà façonnée : ${inc.map(m => escapeHtml(m.nom)).join(', ')}. Encore ${reste} matière${reste > 1 ? 's' : ''} possible${reste > 1 ? 's' : ''}, une matière nouvelle seulement.</p>`;
 }
 
 function _smRender() {
@@ -11419,7 +11450,7 @@ function _smRender() {
 		${_smChoixBase()}
 		<div class="sm-liste">${
 			mats.length ? mats.map(m => `<button type="button" class="sm-matiere${_smEtat.choisies.includes(m.item_id) ? ' choisie' : ''}"
-				data-item="${escapeHtml(m.item_id)}" onclick="_smToggle(this)">
+				data-item="${escapeHtml(m.item_id)}" onclick="_smToggle(this)"${_smIncorporees().some(x => x.item_id === m.item_id) ? ' disabled title="Déjà façonnée dans cette pièce"' : ''}>
 				<span>${m.icon || '🧱'}</span>
 				<span class="sm-matiere-nom">${escapeHtml(m.nom)}</span>
 				${m.metal ? '<span class="sm-source" title="Métal — un seul par pièce">⚒️</span>' : ''}

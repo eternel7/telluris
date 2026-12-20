@@ -365,30 +365,63 @@ def emplacements_fournis(besoins, porteurs, get_doc_fn, retenus=None) -> tuple:
 # ingrédients de la recette ne sont plus demandés (trophée compris) et la pièce entière est
 # remise sur le prix. Son nom propre (`nom_perso`) passe à la variante livrée.
 #
-# ⚠️ Seul l'objet de base EXACT est admis (`item_ref_id(ref) == item_id`) : une variante a
-# son propre id, et l'item commandé est toujours un produit du catalogue, jamais une variante
-# (`sur_commande` la sort de `produits`). Sans cette égalité stricte, façonner une variante
-# déjà façonnée empilerait les valeurs à chaque passage.
+# Admis : l'objet de base EXACT (`item_ref_id(ref) == item_id`) OU une VARIANTE de cet objet
+# (`fabrication.base_item == item_id`, avec `get_doc_fn`) — la RETOUCHE : on ajoute une
+# matière à une pièce déjà façonnée. ⚠️ La retouche ne façonne JAMAIS la variante elle-même :
+# la pièce livrée est refaite depuis le BASE avec ses matières déjà incorporées PLUS les
+# nouvelles (`matieres_incorporees`), donc exactement la variante qu'une commande unique
+# aurait donnée — rien ne s'empile d'un passage à l'autre, et toutes les limites de
+# fabrication portent sur la pièce FINALE (cf. `routers/commande._resoudre`).
+# L'item commandé, lui, reste toujours un produit du catalogue (`sur_commande` sort les
+# variantes de `produits`).
 
-def exemplaires_base(porteurs, item_id: str) -> list:
+def matieres_incorporees(ref_id: str, item_id: str, get_doc_fn=None) -> list | None:
+	"""Matières déjà façonnées dans la pièce `ref_id` vue comme exemplaire de `item_id` :
+	`[]` pour le base exact, la liste normalisée `fabrication.matieres` pour une variante de
+	ce base, `None` si ce n'est ni l'un ni l'autre (ou sans `get_doc_fn` pour le vérifier).
+
+	Pré-filtre par le PRÉFIXE de `fabrication.variante_id` (`item:<base>_<signature>`) : un sac
+	ne déclenche aucune lecture pour ce qui ne peut pas être une variante du base."""
+	if not item_id or not ref_id:
+		return None
+	if ref_id == item_id:
+		return []
+	if get_doc_fn is None or not ref_id.startswith("item:%s_" % fabrication._slug(item_id)):
+		return None
+	bloc = (get_doc_fn(ref_id) or {}).get("fabrication") or {}
+	if bloc.get("base_item") != item_id:
+		return None
+	matieres = fabrication.normaliser_matieres(bloc.get("matieres"))
+	return matieres or None
+
+
+def exemplaires_base(porteurs, item_id: str, get_doc_fn=None) -> list:
 	"""Les exemplaires de `item_id` dans les sacs de l'expédition, dans l'ordre des porteurs
-	(principal en tête) : `[{"porteur": id, "index": i, "nom_perso": "…"}]`. Les pièces
-	ÉQUIPÉES n'y sont pas — il faut les ôter d'abord."""
+	(principal en tête) : `[{"porteur": id, "index": i, "nom_perso": "…"}]`, plus
+	`variante` (son id) et `matieres` (déjà incorporées) pour une variante du base — admise
+	seulement avec `get_doc_fn`. Les pièces ÉQUIPÉES n'y sont pas — il faut les ôter d'abord."""
 	out = []
 	for porteur in porteurs or ():
 		pid = (porteur or {}).get("_id") or ""
 		for index, ref in enumerate((porteur or {}).get("inventaire", []) or []):
-			if item_id and item_ref_id(ref) == item_id:
-				out.append({"porteur": pid, "index": index,
-							"nom_perso": (ref.get("nom_perso") or "") if isinstance(ref, dict) else ""})
+			rid = item_ref_id(ref)
+			incorporees = matieres_incorporees(rid, item_id, get_doc_fn)
+			if incorporees is None:
+				continue
+			e = {"porteur": pid, "index": index,
+				 "nom_perso": (ref.get("nom_perso") or "") if isinstance(ref, dict) else ""}
+			if incorporees:
+				e.update(variante=rid, matieres=incorporees)
+			out.append(e)
 	return out
 
 
-def exemplaire_base(porteurs, item_id: str, choix) -> dict | None:
+def exemplaire_base(porteurs, item_id: str, choix, get_doc_fn=None) -> dict | None:
 	"""L'exemplaire désigné par `choix` (`{"porteur": id, "index": i}`), sous la forme d'une
 	entrée d'`emplacements_fournis` (donc retirable par `retirer_fournitures`) plus son
-	`nom_perso` — ou None si la position ne porte plus EXACTEMENT `item_id` (le sac a bougé
-	entre l'affichage et l'envoi : on ne prend pas une autre pièce à la place)."""
+	`nom_perso` et ses `incorporees` (`[]` pour le base) — ou None si la position ne porte plus
+	`item_id` ni une variante de lui (le sac a bougé entre l'affichage et l'envoi : on ne prend
+	pas une autre pièce à la place)."""
 	if not isinstance(choix, dict) or not item_id:
 		return None
 	try:
@@ -399,11 +432,16 @@ def exemplaire_base(porteurs, item_id: str, choix) -> dict | None:
 		if ((porteur or {}).get("_id") or "") != (choix.get("porteur") or ""):
 			continue
 		inventaire = porteur.get("inventaire", []) or []
-		if not 0 <= index < len(inventaire) or item_ref_id(inventaire[index]) != item_id:
+		if not 0 <= index < len(inventaire):
 			return None
 		ref = inventaire[index]
-		return {"cle": item_id, "porteur": porteur, "index": index, "item_id": item_id,
-				"nom_perso": (ref.get("nom_perso") or "") if isinstance(ref, dict) else ""}
+		rid = item_ref_id(ref)
+		incorporees = matieres_incorporees(rid, item_id, get_doc_fn)
+		if incorporees is None:
+			return None
+		return {"cle": rid, "porteur": porteur, "index": index, "item_id": rid,
+				"nom_perso": (ref.get("nom_perso") or "") if isinstance(ref, dict) else "",
+				"incorporees": incorporees}
 	return None
 
 
