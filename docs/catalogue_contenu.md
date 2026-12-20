@@ -181,6 +181,7 @@ Contenu : `dev/gen_curiosites_des_arches.py` → `jsons/curiosites_des_arches_a_
 - PNJ de la salle, pendant la fête seulement : Athanasius Kircher (elfe, théories souvent fausses), Ole Worm (ogre, la « corne de licorne » est une dent), Gabriel Naudé (hobbit, service `rachat` des Archives des Seuils, 1,5 × le plus haut du marché et du jury), Bertille (enfant Félin).
 - Concours de Villard : `services.apport.offres` — gargouille (offre d'avant, en tête), Gévaudan (le PRIX, `item:souvenir_prix_des_curiosites`, unique), mimique, corne de licorne ; réplique d'ouverture par trouvaille (condition `offre`).
 - Choix du joueur : jury (XP, souvenir, prix) ou Archives (plus de cuivre, pièce jamais revue).
+- La base fait foi (20/12) : salle, connexion, ruban et PNJ déjà importés sont relus tels quels (`de_la_base`), seul le rachat de Naudé suit le marché ; Villard et l'événement sont relus puis complétés. Fichier supprimé une fois importé.
 
 Verrouillé par `tests/test_gen_curiosites_des_arches.py`.
 
