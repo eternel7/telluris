@@ -243,7 +243,8 @@ def metaux_combines(matieres_docs: list) -> list:
 # Règle de l'Auteur (15/11) : au plus UNE matière de chaque famille dans une pièce. Familles lues
 # dans la DONNÉE, aucune matière nommée ici :
 #   - tags `metal` / `cuir` / `tissu` / `gemme` (posés par `dev/gen_bareme_fabrication.py`),
-#     et `bois` (Auteur, 20/12/2026 : famille ouverte, aucun bois ne la porte encore) ;
+#     et `bois` (Auteur, 20/12/2026 : tag déjà posé sur les bois — filtre de boutique, stock de
+#     colonisation — mais aucun n'a encore de bloc `fabrication` ; plan : docs/plan_bois.md) ;
 #   - `cristal` : la sous-catégorie des cristaux (Auteur, 19/12/2026 : un seul cristal par objet) ;
 #   - `monstre` : toute matière issue d'une créature (`source_espece` : écailles, peaux, plumes,
 #     cendres…) OU partie de carcasse (sous-catégorie `carcasse`), quelle que soit sa rareté
