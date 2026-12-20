@@ -38,6 +38,9 @@
 # Images : dev/gen_images_hekla.py (manifeste dev/batch/hekla/manifeste.json) ; portraits des gardiens copiés de
 # leur image de monstre (`pnj/<slug>_hekla01.webp`). Hallgrímskirkja et Nidaros : images propres (`IMG`) ;
 # l'image déjà en base fait foi (`CHAMPS_LIEU_DE_LA_BASE`).
+# Base qui fait foi : ce que d'autres générateurs ou l'éditeur posent ensuite sur les lieux et donjons de l'Enfer
+# (musiques, gardiens de zone et escortes durcis, zones peintes, tag `interieur`) est RELU, jamais réécrit
+# (`CHAMPS_LIEU_DE_LA_BASE`, `CHAMPS_DONJON_DE_LA_BASE`, tags unis).
 #
 # Usage : python dev/gen_quetes_de_l_hekla.py [jsons/telluris-dump-….json]
 
@@ -1741,17 +1744,37 @@ def garder_portes_de_la_base(docs, par_id):
 	return docs
 
 
-# Champs d'un lieu déjà en base qui y font foi : posés ensuite par l'Auteur ou d'autres générateurs (PNJ postés,
-# images livrées). Sans cela, rejouer le générateur les effacerait (Auteur, 09/12 : Hallgrímskirkja, commanderie).
-CHAMPS_LIEU_DE_LA_BASE = ("pnj", "image", "images")
+# Champs d'un lieu déjà en base qui y font foi : posés ensuite par l'Auteur ou d'autres générateurs. Sans cela,
+# rejouer le générateur les effacerait (Auteur, 09/12 : Hallgrímskirkja, commanderie ; 20/12 : musiques et
+# gardiens de zone de tout l'Enfer).
+#   pnj, image, images                       — PNJ postés, images livrées
+#   musique, musique_volume                  — dev/gen_musiques_enfer.py
+#   combat_arrivee                           — dev/gen_durcissement_hekla.py (variantes infernales, grades, comparses)
+#   rencontres, profil_weights, zone_influences — zones peintes dans l'éditeur (champ des tombeaux)
+CHAMPS_LIEU_DE_LA_BASE = ("pnj", "image", "images", "musique", "musique_volume", "combat_arrivee", "rencontres",
+						  "profil_weights", "zone_influences")
+# Champs d'un donjon de gardien déjà en base qui y font foi : niveaux et escorte de la composition
+# (dev/gen_durcissement_hekla.py), musique de combat (dev/gen_musiques_enfer.py).
+CHAMPS_DONJON_DE_LA_BASE = ("battle_maps", "niveau_min", "niveau_max", "musique", "musique_volume")
 
 
 def garder_lieux_de_la_base(docs, par_id):
-	"""Un lieu déjà en base garde ses `CHAMPS_LIEU_DE_LA_BASE` : présents en base, ils remplacent ceux d'ici."""
+	"""Un lieu déjà en base garde ses `CHAMPS_LIEU_DE_LA_BASE`, un donjon ses `CHAMPS_DONJON_DE_LA_BASE` :
+	présents en base, ils remplacent ceux d'ici. Les `tags` d'un lieu s'UNISSENT : ceux de la base d'abord
+	(`interieur` posé ensuite, voile de nuit), puis ceux d'ici qui y manquent."""
 	for d in docs:
 		base = par_id.get(d["_id"])
-		if d.get("type") == "lieu" and base:
+		if not base:
+			continue
+		if d.get("type") == "lieu":
 			for cle in CHAMPS_LIEU_DE_LA_BASE:
+				if cle in base:
+					d[cle] = copy.deepcopy(base[cle])
+			if "tags" in base:
+				tags = list(base["tags"])
+				d["tags"] = tags + [t for t in d.get("tags") or [] if t not in tags]
+		elif d["_id"].startswith("donjon:"):
+			for cle in CHAMPS_DONJON_DE_LA_BASE:
 				if cle in base:
 					d[cle] = copy.deepcopy(base[cle])
 	return reposter_gardiens(docs)
