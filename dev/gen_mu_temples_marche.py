@@ -198,6 +198,10 @@ CRISTAUX = {
 # Te Awhina ; ils NE SONT PAS en vente.
 EN_VENTE_ARIA = (BLEU, VERT, ROUGE)
 
+# Composés ouverts à la COMMANDE de la Salle (tag `commandable`, 20/12/2026 : delta seul
+# dev/gen_cristaux_composes_commandables.py) ; le doré reste fermé.
+COMMANDABLES = (INERTIE, MEMOIRE, AURORE, BRUME, CONCORDE)
+
 # Nom de l'item et fragment ajouté au nom d'une PIÈCE fabriquée (« Épée longue … au cristal rouge »).
 NOMS_ITEM = {
 	BLEU: ("Cristal de mana bleu", "au cristal bleu"),
@@ -227,7 +231,8 @@ def items_cristaux():
 		docs.append({
 			"_id": iid, "type": "item", "nom": NOMS_ITEM[iid][0], "icon": icone, "description": desc,
 			"categorie": "composant", "sous_categorie": "cristal", "rarete": F.PALIERS[palier]["rarete"],
-			"slots": [], "poids": 0.1, "tags": list(entree["tags"]), "valeur": [{"cu": prix}],
+			"slots": [], "poids": 0.1,
+			"tags": list(entree["tags"]) + (["commandable"] if iid in COMMANDABLES else []), "valeur": [{"cu": prix}],
 			"fabrication": F.bloc_fabrication(entree)})
 	docs.append({
 		"_id": VIVANT, "type": "item", "nom": "Branche de corail de mana vivant", "icon": "🪸",

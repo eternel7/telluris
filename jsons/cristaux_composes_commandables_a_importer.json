@@ -1,0 +1,196 @@
+[
+	{
+		"_id": "item:cristal_compose_d_inertie",
+		"type": "item",
+		"nom": "Cristal composé d'inertie",
+		"icon": "🔶",
+		"description": "Rouge et bleu fondus dans l'ordre : le cristal tient ce qu'on lui demande de tenir, et ne bouge plus que lorsqu'on le décide. Composé de la Salle des Harmoniques.",
+		"categorie": "composant",
+		"sous_categorie": "cristal",
+		"rarete": "tres_rare",
+		"slots": [],
+		"poids": 0.1,
+		"tags": [
+			"fabrication_arme",
+			"fabrication_armure",
+			"fabrication_catalyseur",
+			"commandable"
+		],
+		"valeur": [
+			{
+				"cu": 90000
+			}
+		],
+		"fabrication": {
+			"nom": "au cristal d'inertie",
+			"modificateurs": {
+				"bonus_degats": 3,
+				"bonus_pa": 3,
+				"bonus_pm": 4,
+				"bonus": {
+					"Vol": 2
+				},
+				"valeur": {
+					"facteur": 2.5
+				},
+				"rarete": "tres_rare"
+			}
+		}
+	},
+	{
+		"_id": "item:cristal_compose_de_memoire",
+		"type": "item",
+		"nom": "Cristal composé de mémoire",
+		"icon": "🔷",
+		"description": "Vert et blanc fondus dans l'ordre : le cristal se souvient de ce qu'on lui a fait, et le rend avec intérêts. Composé de la Salle des Harmoniques.",
+		"categorie": "composant",
+		"sous_categorie": "cristal",
+		"rarete": "tres_rare",
+		"slots": [],
+		"poids": 0.1,
+		"tags": [
+			"fabrication_armure",
+			"fabrication_catalyseur",
+			"commandable"
+		],
+		"valeur": [
+			{
+				"cu": 90000
+			}
+		],
+		"fabrication": {
+			"nom": "au cristal de mémoire",
+			"modificateurs": {
+				"bonus_pv": 8,
+				"bonus": {
+					"Int": 2,
+					"Vol": 2
+				},
+				"effets": {
+					"regen_pm": 1,
+					"canalisation": 1
+				},
+				"valeur": {
+					"facteur": 2.5
+				},
+				"rarete": "tres_rare"
+			}
+		}
+	},
+	{
+		"_id": "item:cristal_compose_d_aurore",
+		"type": "item",
+		"nom": "Cristal composé d'aurore",
+		"icon": "🔸",
+		"description": "Rouge et vert fondus dans l'ordre : un éclat chaud, qui blesse et referme à la fois. Composé de la Salle des Harmoniques.",
+		"categorie": "composant",
+		"sous_categorie": "cristal",
+		"rarete": "tres_rare",
+		"slots": [],
+		"poids": 0.1,
+		"tags": [
+			"fabrication_arme",
+			"fabrication_armure",
+			"commandable"
+		],
+		"valeur": [
+			{
+				"cu": 90000
+			}
+		],
+		"fabrication": {
+			"nom": "au cristal d'aurore",
+			"modificateurs": {
+				"bonus_degats": 3,
+				"bonus_cc": 2,
+				"bonus_pv": 6,
+				"bonus": {
+					"F": 1,
+					"V": 1
+				},
+				"valeur": {
+					"facteur": 2.5
+				},
+				"rarete": "tres_rare"
+			}
+		}
+	},
+	{
+		"_id": "item:cristal_compose_de_brume",
+		"type": "item",
+		"nom": "Cristal composé de brume",
+		"icon": "🔹",
+		"description": "Bleu et blanc fondus dans l'ordre : le cristal laisse passer ce qu'on lui jette. Composé de la Salle des Harmoniques.",
+		"categorie": "composant",
+		"sous_categorie": "cristal",
+		"rarete": "tres_rare",
+		"slots": [],
+		"poids": 0.1,
+		"tags": [
+			"fabrication_armure",
+			"fabrication_catalyseur",
+			"commandable"
+		],
+		"valeur": [
+			{
+				"cu": 90000
+			}
+		],
+		"fabrication": {
+			"nom": "au cristal de brume",
+			"modificateurs": {
+				"bonus_pm": 8,
+				"bonus": {
+					"Int": 2
+				},
+				"effets": {
+					"esquive": 2,
+					"canalisation": 2
+				},
+				"valeur": {
+					"facteur": 2.5
+				},
+				"rarete": "tres_rare"
+			}
+		}
+	},
+	{
+		"_id": "item:cristal_de_concorde",
+		"type": "item",
+		"nom": "Cristal de concorde",
+		"icon": "🔮",
+		"description": "Rouge, bleu et vert accordés d'un seul souffle. Les Maîtres de la Salle des Harmoniques n'en font qu'un par saison, et refusent de dire pourquoi.",
+		"categorie": "composant",
+		"sous_categorie": "cristal",
+		"rarete": "legendaire",
+		"slots": [],
+		"poids": 0.1,
+		"tags": [
+			"fabrication_arme",
+			"fabrication_armure",
+			"fabrication_catalyseur",
+			"commandable"
+		],
+		"valeur": [
+			{
+				"cu": 200000
+			}
+		],
+		"fabrication": {
+			"nom": "de concorde",
+			"modificateurs": {
+				"bonus_degats": 4,
+				"bonus_pa": 3,
+				"bonus_pm": 8,
+				"bonus_pv": 6,
+				"bonus": {
+					"Vol": 2
+				},
+				"valeur": {
+					"facteur": 3.5
+				},
+				"rarete": "legendaire"
+			}
+		}
+	}
+]
