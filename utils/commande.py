@@ -61,6 +61,9 @@ TAG_SUR_MESURE = "sur_mesure"
 TAG_FABRICATION_PREFIXE = "fabrication_"
 # Matériau d'une armure, posé par `dev/gen_trophees_legendaires.py`.
 TAGS_MATERIAU_ARMURE = ("armure_tissu", "armure_cuir", "armure_metal")
+# Forme d'une arme qui ouvre une famille à elle seule (Auteur, 20/12/2026) : le bois entre dans
+# une arme d'HAST (`fabrication_hast`), jamais dans une épée — `fabrication_arme` les ouvrirait toutes.
+TAGS_FORME_ARME = ("hast",)
 
 # États persistés sur la commande. Les états de DÉROULEMENT (`en_fabrication`, `terminee`,
 # `expiree`) ne sont jamais écrits : ils se lisent sur l'horloge.
@@ -201,6 +204,9 @@ def tags_fabrication(base_doc: dict) -> set:
 	# `fabrication_armure_metal` n'entre que dans le métal ; `fabrication_armure` reste
 	# ouverte à toutes les armures.
 	cles += [t for t in (base_doc.get("tags") or []) if str(t) in TAGS_MATERIAU_ARMURE]
+	# Forme d'une arme (`hast`) : une matière `fabrication_hast` n'entre que dans les armes d'hast.
+	if base_doc.get("categorie") == "arme":
+		cles += [t for t in (base_doc.get("tags") or []) if str(t) in TAGS_FORME_ARME]
 	return {TAG_FABRICATION_PREFIXE + str(c) for c in cles if c}
 
 

@@ -1,6 +1,7 @@
 # Bois en fabrication et bois magiques — plan
 
-**État :** cadrage. Seule la famille est en place (PR #559, 20/12/2026) ; aucun bois n'apporte encore rien à une pièce.
+**État :** lot prêt à importer (`jsons/bois_fabrication_a_importer.json`, 20/12/2026). Restent les sources des bois des légendes (§ 7).
+**Contenu :** table `dev/bois_table.py`, lot `dev/gen_bois_fabrication.py`.
 **Moteur :** `utils/fabrication.py` (`TAGS_FAMILLE`, `familles_matiere`, `conflits_combinaison`), `utils/bois.py` (découpe), `utils/commande.py` (`matiere_acceptee`).
 **Compétence :** `telluris-economie` § Une matière par FAMILLE.
 
@@ -10,6 +11,19 @@
 - Les familles en vigueur : métal, cuir, tissu, gemme ou perle, **bois**, cristal, matière de monstre.
 - **Place « monstre »** : toute matière à créature d'origine (`source_espece`) ou partie de carcasse, quelle que soit sa rareté. Les sous-produits génériques sans créature (sang, os, crocs…) restent libres.
 - La rareté n'est plus une famille (« une seule légendaire » retirée).
+
+### Questionnaires du 20/12/2026
+
+- **Bois des légendes retenus (24)**, chacun en **pièce unique** (aucune chaîne de découpe), tag `bois`, sans essence ni créature :
+  - Nord et monde celtique : Frêne d'Yggdrasil (légendaire), Chêne de Brocéliande (très rare), Pommier d'Avalon (légendaire), Sorbier (rare) ;
+  - Méditerranée et Proche-Orient : Cèdre de Humbaba (très rare), Olivier ardent de Melqart (légendaire), Chêne de Dodone (très rare), Laurier de Daphné (rare) ;
+  - Égypte et Déluge : Perséa d'Héliopolis (légendaire), Acacia de Shittim (rare), Bois de gopher (très rare), Sycomore de Nout (rare) ;
+  - Asie et Amériques : Pêcher de Xiwangmu (légendaire), Ashvattha (très rare), Fusang (légendaire), Yaxche (très rare) ;
+  - folklore : Sureau (peu commun), Aubépine des tertres (rare), Figuier Ruminal (rare), Saule de Huluppu (rare) ;
+  - nouveaux bois simples : Coudrier (peu commun), Cornouiller de Romulus, Houx, Buis (communs).
+- **Essences ordinaires** : seules les peu communes et rares apportent, par leur **rondin** (20 rondins).
+- **Familles de pièces, ciblage étroit** : arc, arbalète, catalyseur, instrument (bois de luthier), **bouclier** (`fabrication_bouclier`, sous-catégorie des boucliers) et **arme d'hast** (`fabrication_hast`, lu sur le tag `hast` de l'arme : `commande.TAGS_FORME_ARME`). Jamais `fabrication_arme` ni `fabrication_armure` : ni épée de cèdre, ni capuchon de cèdre.
+- **Place « monstre »** : aucun bois retenu ne vient d'une créature (le cèdre vient de la forêt que garde Humbaba, pas de lui). La question reste ouverte pour un futur bois de dryade.
 
 ## 2. État des lieux (dump du 19/12/2026)
 
@@ -21,7 +35,7 @@
 - Familles de pièces déjà ouvertes et presque vides : `fabrication_arc` et `fabrication_arbalete`, une matière chacune.
 - ⚠️ Piège : la sous-catégorie `planche` désigne les **planches de livres** (`planche_carte_…`), pas du bois.
 
-## 3. Anomalie à corriger d'abord : `peu commun`
+## 3. Anomalie `peu commun` (corrigée par le lot du 20/12/2026)
 
 - **81 items** ont la rareté `peu commun` (avec une espace) au lieu de `peu_commun`.
 - Essences : Arganier, Aulne, Caroubier, Châtaignier, Doum, If, Iroko, Merisier, Orme, Peuplier, Pin cembro, Saule, Sycomore, Tremble. Tous calibres : `arbre`, `tronc`, `gros_rondin`, `rondin`, `petit_rondin`, `branche`.
@@ -69,16 +83,13 @@
 
 ## 6. Questions ouvertes (à l'Auteur)
 
-1. Quelles essences mythiques, et d'où les tire-t-on (lieu, donjon, arc narratif) ?
-2. Quel calibre porte la matière ?
-3. Quelles familles de pièces accueillent le bois (arc, arbalète, bâton/catalyseur, hampe, bouclier, armure de bois ?) ?
-4. Les bois ordinaires apportent-ils quelque chose, ou seulement les rares et mythiques ?
-5. Un bois de créature occupe-t-il aussi la place « monstre » ?
+1. D'où tire-t-on chaque bois des légendes (lieu, donjon, arc narratif, marchand) ? Aujourd'hui, ils existent sans source : l'overlay ✨ les propose « ni ici ni sur vous ».
+2. Un bois de créature (dryade, arbre animé) occupe-t-il aussi la place « monstre » ?
 
 ## 7. Ordre de réalisation proposé
 
-1. Corriger `peu commun` (§ 3).
-2. Arbitrer les questions du § 6.
-3. Générateur de blocs `fabrication` + tags `fabrication_<pièce>` pour les bois retenus (dump, delta seul, un fichier à importer).
-4. Essences mythiques : contenu (`gen_essences_bois.py` ou générateur propre) et lore, en séance.
-5. Tests : famille, overlay ✨ (`matieres_disponibles`), barème.
+1. ✅ Corriger `peu commun` (§ 3).
+2. ✅ Arbitrer les essences, le calibre, les familles (§ 1).
+3. ✅ Lot `dev/gen_bois_fabrication.py` (dump, delta seul, un fichier).
+4. ✅ Bois des légendes créés (`bois_table.LEGENDES`). Reste : leurs sources et leur lore, en séance.
+5. ✅ Tests : `tests/test_gen_bois_fabrication.py`, `tests/test_commande.py` § bois.

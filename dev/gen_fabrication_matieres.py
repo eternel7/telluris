@@ -542,6 +542,15 @@ for _id, _entree in legendaires_table.entrees_fabrication(_partie, _matiere).ite
 	MATIERES.setdefault(_id, _entree)
 
 
+# ── Bois (dev/bois_table.py, Auteur 20/12/2026) ──────────────────────────────────
+# Rondins des essences peu communes et rares, bois des légendes (créés par
+# dev/gen_bois_fabrication.py). Même vérité pour les deux générateurs.
+import bois_table  # noqa: E402
+
+for _id, _entree in bois_table.entrees_fabrication(_matiere, bois_table.rarete_fixee).items():
+	MATIERES.setdefault(_id, _entree)
+
+
 # ── Boss des nouveaux lots (dump 25/11, Auteur 26/11) ─────────────────────────────
 # Parties seules : ni matière nommée, ni trophée 🏆 (ce serait une entrée de
 # `legendaires_table.ESPECES`, relue aussi par dev/gen_trophees_legendaires.py). Blocs calculés
