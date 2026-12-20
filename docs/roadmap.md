@@ -271,7 +271,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 
 | Rang | Arc | État |
 |---|---|---|
-| D → B | catacombes, route de Saint-Denis, la porte qui ne devait pas s'ouvrir | en jeu |
+| D → B | donjon des catacombes, route de Saint-Denis, la porte qui ne devait pas s'ouvrir, traces des Grigori (20/12) | en jeu, sauf la quête « Les rats de la crypte » |
 | A | Mu, *Le serpent sous la cité* | en jeu (26/11) |
 | A | *L'Hekla* | en jeu (28/11) ; gardiens interrogeables et Voix de Lucifer (lot du 20/12) |
 | **S** | ***Rome, vers le Paradis*** | **conçu** (`plan_paradis.md`, 11/12), rien en jeu |
@@ -285,7 +285,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 - [ ] **Paradis — production** : `dev/gen_quetes_du_paradis.py` (absent), images en lot Gemini, deux donjons
   (grades 5 et 6).
 - [ ] **Paradis — Métatron** (Auteur, 20/12) : face-à-face au sommet, lecture de l'ordre gravé selon `intro.raison`.
-- [ ] **Traces des Grigori D → B** (`docs/plan_traces_grigori.md`) : ajouts aux quêtes en jeu, à valider puis produire.
+- [ ] **Quête « Les rats de la crypte »** (rang D, trame) : absente du jeu ; seuls le donjon des catacombes et l'épreuve de Philibert existent.
 - [ ] **Yggdrasil** : cadrage (phase A de `telluris-scenarios`) à partir de l'amorce `docs/plan_yggdrasil.md` ; ensuite la
   cité d'Uppsala.
 - [ ] **S+** : cadrage, une fois Yggdrasil arbitré.

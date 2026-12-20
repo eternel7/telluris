@@ -1,6 +1,6 @@
-# Traces des Grigori, des rangs D à C — ajouts aux quêtes en jeu
+# Traces des Grigori, des rangs D à B — ajouts aux quêtes en jeu
 
-**État :** décidé (Auteur, 20/12/2026 : traces hénochiennes dès les rangs D à C, « même lieu » de Maëlys transversal). Le contenu reste à produire. **Rien en jeu.**
+**État :** décidé (Auteur, 20/12/2026 : traces hénochiennes dès les rangs D à C, « même lieu » de Maëlys transversal). **Produit** le 20/12/2026 : `dev/gen_traces_grigori.py` → `jsons/traces_grigori_a_importer.json` (en jeu après import).
 **Canon :** `docs/lore/personnages/20261220_trame_principale_trois_fils.md`, `docs/lore/monde/20261004_introduit_les_grigori.md`.
 
 ## Règles
@@ -10,14 +10,14 @@
 - Les Grigori ne sont jamais la cause : ni des portails, ni de la boîte de Villard, ni du portail de Jumièges.
 - Pour chaque générateur touché, on écrit le **delta seul**, et le test passe avant comme après l'import (CLAUDE.md § 14 bis, § 18).
 
-## Ajouts proposés (à valider)
+## Ajouts produits
 
 | Rang | Quête | Trace | Qui la remarque |
 |---|---|---|---|
-| D | Les rats de la crypte | Une ligne hénochienne sous le symbole du portail ancien, sur l'objet trouvé | Maëlys, au retour : elle se tait, puis demande une copie |
-| C | Jumièges (escorte d'Aélis) | Une inscription dans le chœur, autour du portail que personne n'a bâti | Aélis ; c'est l'une de ses trois théories |
+| D | Catacombes (« Les rats de la crypte » n'existe pas en jeu : la trace va à Philibert, le nécromancien des catacombes) | Une pierre gravée au fond de l'ossuaire | Philibert ; Maëlys l'a recopiée autrefois |
+| C | Jumièges (escorte d'Aélis) | Une ligne autour du portail du chœur | Aélis, aux Archives : ce n'est **pas** l'une de ses trois théories |
 | C | La pièce derrière le mur | Un signe sur la plaque de bronze de la boîte | Villard ne le reconnaît pas, ou le prétend |
-| B | Les vestiges du premier passage | La même ligne que dans la crypte, sur l'arche éteinte | Aélis rapproche les deux copies |
+| B | Les vestiges du premier passage | Une ligne sur le seuil de l'arche éteinte | Aélis superpose Jumièges et l'arche (trois signes communs) ; Maëlys sort sa liasse de copies (l'ossuaire, d'autres donjons) |
 | B | La porte qui ne devait pas s'ouvrir | Aucune trace : volontaire, tous les donjons n'en portent pas | — |
 
 **Même lieu de Maëlys** : la porte rouge reviendrait au Paradis (mur rouge de la nécropole) et l'arbre mort mènerait à Yggdrasil. Ce sont des propositions (`plan_paradis.md` § 8, `plan_yggdrasil.md`).

@@ -17,7 +17,7 @@ Relevé du 20/12/2026 : lore (`docs/lore/redige/21_le_chemin_de_l_aventurier.md`
 | Rang | Arc | Lieu | Question | État |
 |---|---|---|---|---|
 | F–E | Premiers pas, puis **Les bûcherons disparus** | Auxerre | survivre, être reconnu | ✅ |
-| D | **Les rats de la crypte** | catacombes de Lutècia | un objet au symbole d'un portail ancien | ✅ |
+| D | **Les rats de la crypte** | catacombes de Lutècia | un objet au symbole d'un portail ancien | ◻️ (le donjon des catacombes est en jeu, pas cette quête) |
 | C | **Jumièges** (épreuve de rang), **La route de Saint-Denis**, **La pièce derrière le mur** | Lutècia, Normandie, route du nord | qui a ouvert ce portail ? les monstres précèdent-ils les donjons ? | ✅ |
 | B | **La porte qui ne devait pas s'ouvrir**, **Les vestiges du premier passage**, épreuves B → A | Enclos du Temple, France | l'extraction des cristaux transforme un donjon | ✅ |
 | A | **Partir pour Mu**, puis **Le serpent sous la cité** (Échidna) | Mu | que s'est-il passé à Mu ? | ✅ |
@@ -33,7 +33,8 @@ Relevé du 20/12/2026 : lore (`docs/lore/redige/21_le_chemin_de_l_aventurier.md`
 
 ### Lutècia (D–B) ✅
 - Grand Relais des Frontières ; **Maëlys de Valombre**, maîtresse de guilde, rencontrée au rang D. Son secret : le **même lieu** au fond de donjons différents (tour inclinée, arbre mort, porte rouge, inscription en hénochien). Mystère ouvert.
-- **Rang D, Les rats de la crypte** : ouvriers disparus, crypte rouverte.
+- **Rang D, Les rats de la crypte** : ouvriers disparus, crypte rouverte. ⚠️ Quête **absente** du jeu : seuls le donjon des catacombes et l'épreuve de Philibert y sont.
+- **Traces des Grigori** (20/12, `dev/gen_traces_grigori.py`) : Philibert (pierre de l'ossuaire), Aélis (ligne de Jumièges, puis superposée à celle de l'arche éteinte), Villard (signe de la plaque, éludé), Maëlys (sa liasse de copies).
 - **Rang C** : escorte d'Aélis au portail de **Jumièges** (trois théories, aucune réponse) ; **La route de Saint-Denis** (4ᵉ escorte de Bouchard, serpent de Marcel) ; **La pièce derrière le mur** (boîte de Maître Villard, énigmes, Aélis escortée).
 - **Rang B** : **La porte qui ne devait pas s'ouvrir** (donjon des catacombes) ; **Les vestiges du premier passage** ; épreuves au choix pour passer A (Gargouille de la Seine, Gévaudan, Minotaure du puits de Chartres…).
 
