@@ -21,7 +21,9 @@
 # (plus de cuivre, et elle n'est jamais revue).
 #
 # Delta seul, contre le dump le plus récent : l'événement et Villard sont RELUS et reçoivent leur
-# ajout. ⚠️ dev/gen_events.py ne se rejoue plus sur les Curiosités : il réécrit l'événement de zéro
+# ajout ; la salle, sa connexion, le ruban et les quatre PNJ déjà en base y font foi (`de_la_base` :
+# seul le rachat de Naudé suit le marché). Une fois le lot importé, son fichier se supprime : réimporté
+# plus tard, il effacerait ce qu'on a ajouté depuis (la trace des Grigori de Villard, 20/12). ⚠️ dev/gen_events.py ne se rejoue plus sur les Curiosités : il réécrit l'événement de zéro
 # (sans ses images ni ce lot) et remet l'offre unique de Villard.
 #
 #   python dev/gen_curiosites_des_arches.py [dump.json]   → jsons/curiosites_des_arches_a_importer.json
@@ -395,6 +397,20 @@ def images_manquantes() -> list:
 	return out + [p for p in PORTRAITS.values() if not os.path.isfile(os.path.join(PNJ_DIR, p))]
 
 
+def de_la_base(doc: dict, par_id: dict) -> dict:
+	"""Un doc de ce lot DÉJÀ EN BASE y fait foi tout entier (20/12/2026) : porte de la salle recalée dans
+	l'éditeur, grille relevée, portraits, PNJ enrichis par d'autres générateurs — rejouer le générateur ne doit
+	rien en effacer. Seule exception : le RACHAT de Naudé, dont les prix se recalculent sur le marché du dump
+	(`prix_archives`). Pour changer un doc déjà importé, l'éditer dans /admin, ou le faire ici explicitement."""
+	base = par_id.get(doc["_id"])
+	if not base:
+		return doc
+	garde = sans_rev(base)
+	if doc["_id"] == NAUDE:
+		garde.setdefault("services", {})["rachat"] = copy.deepcopy(doc["services"]["rachat"])
+	return garde
+
+
 def generer(par_id: dict, marche) -> list:
 	"""Le lot COMPLET (avant le filtre du delta) — refuse sur toute faute."""
 	from utils import calendrier, lint_dialogues
@@ -410,6 +426,7 @@ def generer(par_id: dict, marche) -> list:
 		ancien = par_id.get(d["_id"])
 		if ancien and ancien.get("type") != d["type"]:
 			sys.exit(f"ERREUR : collision d'_id : {d['_id']}")
+	neufs = [de_la_base(d, par_id) for d in neufs]
 	event = avec_fete(par_id[E_CURIOSITES])
 	fautes = calendrier.fautes_event(event)
 	if fautes:

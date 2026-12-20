@@ -5,6 +5,7 @@
 # rachat des Archives au-dessus du jury, linter propre, aucune scène coupée, libellés à l'endroit,
 # régénération idempotente — et le premier lot (dev/gen_events.py) qui tourne encore sur l'état d'après.
 
+import copy
 import glob
 import importlib.util
 import json
@@ -153,3 +154,25 @@ def test_regeneration_idempotente_et_premier_lot_toujours_valide():
 	villard = next(d for d in E.generer(MONDE) if d["_id"] == G.VILLARD)
 	assert villard["services"]["apport"]["offres"] == MONDE[G.VILLARD]["services"]["apport"]["offres"]
 	assert villard["dialogue"]["noeuds"]["curiosites"] == MONDE[G.VILLARD]["dialogue"]["noeuds"]["curiosites"]
+
+
+def test_un_doc_deja_en_base_y_fait_foi():
+	"""20/12/2026 : rejouer le générateur n'efface ni la porte recalée dans l'éditeur, ni une réplique ajoutée
+	par un autre générateur (trace des Grigori de Villard) ; seul le rachat de Naudé suit le marché."""
+	lien = "link:la_cour_des_arches_to_salle_des_curiosites"
+	monde = copy.deepcopy(MONDE)
+	monde[lien]["nodes"][0]["pos"] = [12, 7]
+	monde[G.KIRCHER]["portrait"] = "retouche.webp"
+	monde[G.VILLARD]["dialogue"]["noeuds"]["etabli"]["choix"].insert(0, {"id": "autre", "label": "x", "next": "autre"})
+	monde[G.VILLARD]["dialogue"]["noeuds"]["autre"] = {"texte": "y", "choix": [{"id": "r", "label": "z", "next": "etabli"}]}
+	monde[G.NAUDE]["services"]["rachat"]["articles"] = []
+	lot = {d["_id"]: d for d in G.generer(monde, MARCHE)}
+	assert lot[lien]["nodes"][0]["pos"] == [12, 7]
+	assert lot[G.KIRCHER]["portrait"] == "retouche.webp"
+	assert "autre" in lot[G.VILLARD]["dialogue"]["noeuds"]
+	assert [a["item"] for a in lot[G.NAUDE]["services"]["rachat"]["articles"]] == list(G.RACHAT)
+
+
+def test_de_la_base_rend_le_doc_neuf_quand_il_est_absent():
+	neuf = {"_id": "lieu:absent_du_dump", "type": "lieu"}
+	assert G.de_la_base(neuf, {}) is neuf
