@@ -290,6 +290,37 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
   cité d'Uppsala.
 - [ ] **S+** : cadrage, une fois Yggdrasil arbitré.
 
+### 12 bis. Trame en trois fils — ce qui reste à faire
+
+Source : document de l'Auteur « Trame principale de Telluris — propositions et philosophie de conception »,
+archivé dans `docs/archives/lore/personnages/20261220_trame_principale_trois_fils.md` (§ cité entre crochets) ;
+arbitrage du 20/12/2026 et propositions dans la séance `docs/lore/personnages/20261220_trame_principale_trois_fils.md`.
+Fait le 20/12 : la séance et ses reports, les gardiens de l'Hekla interrogeables, la Voix de Lucifer,
+les traces des Grigori de D à B, l'amorce d'Yggdrasil.
+
+- [ ] **Indices personnels à Mu** [§ 8 Acte II, § 11.3] : rien, à Mu, ne touche encore aux malheurs initiaux
+  du héros (`intro.raison`) ; seule l'Hekla le fait (registre de Minos). Sans causalité certaine.
+- [ ] **Face-à-face avec Métatron** [§ 4.2, § 11.6] : écrire ce qu'il **sait**, ce qu'il **croit** et ce qu'il
+  **tait** (`plan_paradis.md` § 6), puis le produire avec l'arc du Paradis (§ 12).
+- [ ] **Révélation du Paradis** [§ 4.3] : la lecture de l'ordre gravé, une variante par raison de départ (pillage,
+  famine, exil, secret, aucune) — le fait reste vrai, le sens change. À écrire.
+- [ ] **Indice Paradis → Yggdrasil** [§ 5, § 11.7] : à trancher — mur rouge de la nécropole = porte rouge de
+  Maëlys, trace d'arbre mort en hénochien (proposition de la séance).
+- [ ] **Question propre d'Yggdrasil** [§ 5, § 11.8] : « les mondes précèdent-ils les dieux qui les gouvernent ? »
+  posée dans `plan_yggdrasil.md` ; le cadrage reste à faire (§ 12).
+- [ ] **Courants d'héritiers des Grigori** [§ 6.4, § 7] : conservateurs, chercheurs, dissidents, héritiers
+  autoproclamés — décidés, aucun en jeu. Forme et première voix à trancher (personnalité d'influence de Lutècia ?
+  `plan_traces_grigori.md`) ; opposition par l'influence seulement.
+- [ ] **Antagonistes institutionnels** [§ 7] : conservateurs du savoir, chercheurs, défenseurs de l'ordre divin —
+  à porter par le système d'influence (dépend du § 14.1) ; proposition : une part des Templiers de Rome contre
+  l'aventurier au rang S.
+- [ ] **Coût des révélations et conséquences différées** [§ 9.4, § 9.5] : aucune trace des Grigori n'a encore de
+  suite (Maëlys : « ne les montrer qu'à moi ») ; choix de Mu et de l'Hekla à faire peser sur Rome et Yggdrasil.
+- [ ] **Propositions de la séance, à arbitrer** : Métatron fut Hénoch ; Métatron parle hénochien ; chaîne de
+  transmission Grigori → Révélateurs ; Métatron lit un ordre qui ne nommait pas l'aventurier.
+- [ ] **Acte VI, S+** [§ 8 Acte VI] : Archives akashiques comme mémoire faillible, observateurs ou auteurs —
+  cadrage après Yggdrasil (§ 12).
+
 ## 13. Le monde
 
 - [ ] **Cités dont le lore est écrit mais absentes du dump** : Venise, Gênes, Constantinople, Cordoue,
