@@ -235,8 +235,8 @@ def _catalogue_vue(lieu_doc: dict, relation, voisins=None) -> list:
 def _message_conflit(conflit: dict) -> str:
 	"""Refus lisible d'une combinaison interdite (`fabrication.conflits_combinaison`)."""
 	noms = ", ".join(dict.fromkeys(d.get("nom") or d.get("_id") or "?" for d in conflit["docs"]))
-	if conflit["motif"] == "creature":
-		return "Une seule partie d'une même créature par pièce (%s)." % noms
+	if conflit["cle"] == fabrication.FAMILLE_MONSTRE:
+		return "Une seule matière issue d'un monstre par pièce (%s)." % noms
 	if conflit["cle"] == fabrication.TAG_METAL:
 		return "Un seul métal par pièce (%s) : les métaux ne se combinent pas." % noms
 	return "Une seule matière de la famille « %s » par pièce (%s)." % (
@@ -271,8 +271,8 @@ def _matieres_vue(lieu_doc: dict, base_doc: dict, porteurs: list) -> list:
 			"qty_sac": entree["qty_sac"],
 			"apporte": apporte["nom"],
 			"modificateurs": apporte["modificateurs"],
-			# Calculés ICI (§10) : le client refuse une seconde matière de la même famille ou
-			# de la même créature sans redériver la règle (le serveur revérifie au devis).
+			# Calculés ICI (§10) : le client refuse une seconde matière de la même famille
+			# (`monstre` compris) sans redériver la règle (le serveur revérifie au devis).
 			"metal": fabrication.est_metal(item),
 			"familles": [{"cle": f, "libelle": fabrication.LIBELLES_FAMILLE[f]}
 						 for f in fabrication.familles_matiere(item)],
@@ -368,13 +368,35 @@ def matieres_sur_mesure(
 def _exemplaires_vue(character: dict, base_doc: dict, porteurs: list) -> list:
 	"""Les exemplaires de la pièce que l'expédition peut CONFIER à l'artisan, résolus pour le
 	client : `{porteur, index}` à renvoyer tels quels dans `base`, et un libellé — nom propre
-	s'il y en a un, porteur s'il n'est pas le principal. Le serveur revérifie à l'envoi."""
+	s'il y en a un, porteur s'il n'est pas le principal. Le serveur revérifie à l'envoi.
+
+	Une VARIANTE du base (retouche) porte en plus `incorporees` : ses matières déjà façonnées,
+	résolues comme celles de `_matieres_vue` (familles, créature, métal) pour que le client
+	refuse doublon, conflit et dépassement sans redériver la règle (§10). Une variante qui a
+	déjà `COMMANDE_MATIERES_MAX` matières n'est pas proposée : elle ne se retouche plus."""
 	noms = {(p or {}).get("_id"): (p or {}).get("nom") or "" for p in porteurs}
+	maxi = int(character_stats.COMMANDE_MATIERES_MAX)
 	vue = []
-	for e in commande_util.exemplaires_base(porteurs, base_doc.get("_id")):
-		vue.append({"porteur": e["porteur"], "index": e["index"],
-					"nom": e["nom_perso"] or base_doc.get("nom") or base_doc.get("_id"),
-					"chez": "" if e["porteur"] == character.get("_id") else noms.get(e["porteur"], "")})
+	for e in commande_util.exemplaires_base(porteurs, base_doc.get("_id"), get_doc):
+		ligne = {"porteur": e["porteur"], "index": e["index"],
+				 "nom": e["nom_perso"] or base_doc.get("nom") or base_doc.get("_id"),
+				 "chez": "" if e["porteur"] == character.get("_id") else noms.get(e["porteur"], "")}
+		if e.get("variante"):
+			if len(e["matieres"]) >= maxi:
+				continue
+			if not e["nom_perso"]:
+				ligne["nom"] = (get_doc(e["variante"]) or {}).get("nom") or ligne["nom"]
+			ligne["incorporees"] = []
+			for m in e["matieres"]:
+				doc = get_doc(m["item"]) or {}
+				ligne["incorporees"].append({
+					"item_id": m["item"], "nom": doc.get("nom") or m["item"],
+					"metal": fabrication.est_metal(doc),
+					"familles": [{"cle": f, "libelle": fabrication.LIBELLES_FAMILLE[f]}
+								 for f in fabrication.familles_matiere(doc)],
+					"creature": fabrication.creature_matiere(doc),
+				})
+		vue.append(ligne)
 	return vue
 
 
@@ -418,14 +440,45 @@ def _resoudre(character: dict, lieu_doc: dict, relation, body: dict) -> dict:
 
 	if matieres_demandees:
 		_garde_sur_mesure(lieu_doc, base_doc)
-	if len(matieres_demandees) > int(character_stats.COMMANDE_MATIERES_MAX):
+
+	porteurs = _porteurs(character)
+	retenus = set()
+
+	# Pièce de base APPORTÉE (`body.base` = {porteur, index}) : sur mesure seulement. Elle
+	# tient lieu de toute la recette — trophée compris —, et elle est retenue pour qu'aucune
+	# passe ne la prenne une seconde fois. Une VARIANTE du base est admise (RETOUCHE) : ses
+	# matières déjà incorporées rejoignent les nouvelles dans la pièce finale.
+	exemplaire = None
+	if (body or {}).get("base"):
+		if not matieres_demandees:
+			raise HTTPException(status_code=422,
+								detail="On n'apporte sa pièce que pour la faire façonner sur mesure.")
+		exemplaire = commande_util.exemplaire_base(porteurs, item_id, body["base"], get_doc)
+		if exemplaire is None:
+			raise HTTPException(status_code=422, detail="Cette pièce n'est plus dans vos sacs.")
+		retenus.add((exemplaire["porteur"].get("_id") or "", exemplaire["index"]))
+	incorporees = (exemplaire or {}).get("incorporees") or []
+
+	# Retouche : on n'ajoute que du NOUVEAU — une matière déjà façonnée dans la pièce ne s'y
+	# remet pas (sinon « acier ×2 », puis ×3, à chaque passage).
+	deja = {e["item"] for e in incorporees}
+	for entree in matieres_demandees:
+		if entree["item"] in deja:
+			raise HTTPException(
+				status_code=422,
+				detail="%s est déjà façonné dans cette pièce."
+					   % ((get_doc(entree["item"]) or {}).get("nom") or entree["item"]))
+	# ⚠️ TOUTES les limites de fabrication portent sur la pièce FINALE (matières incorporées
+	# + nouvelles) : une retouche ne fait jamais ce qu'une commande unique interdit.
+	matieres_finales = fabrication.normaliser_matieres(incorporees + matieres_demandees)
+	if len(matieres_finales) > int(character_stats.COMMANDE_MATIERES_MAX):
 		raise HTTPException(
 			status_code=422,
 			detail="Pas plus de %d matières dans une même pièce."
 				   % int(character_stats.COMMANDE_MATIERES_MAX))
 	# ⚠️ L'apport additif d'une matière est multiplié par sa quantité : sans ce plafond, une
 	# requête forgée « acier ×20 » donnait +40 dégâts (le client envoie toujours 1).
-	if any(int(e["quantite"]) > int(character_stats.COMMANDE_QUANTITE_MAX) for e in matieres_demandees):
+	if any(int(e["quantite"]) > int(character_stats.COMMANDE_QUANTITE_MAX) for e in matieres_finales):
 		raise HTTPException(
 			status_code=422,
 			detail="Pas plus de %d exemplaire(s) d'une même matière dans une pièce."
@@ -445,10 +498,17 @@ def _resoudre(character: dict, lieu_doc: dict, relation, body: dict) -> dict:
 				detail="%s n'entre pas dans le tour de main de cette maison."
 					   % (doc.get("nom") or entree["item"]))
 		matieres_docs.append((doc, entree["quantite"]))
+	# Celles de la pièce retouchée : déjà façonnées, l'artisan n'a pas à les savoir travailler
+	# (`matiere_acceptee` ne vaut que pour ce qu'il ajoute), mais elles comptent dans la pièce.
+	for entree in incorporees:
+		doc = get_doc(entree["item"])
+		if not doc:
+			raise HTTPException(status_code=422, detail="Matière introuvable")
+		matieres_docs.append((doc, entree["quantite"]))
 
-	# Une matière par famille, une partie par créature (`fabrication.conflits_combinaison`) —
+	# Une matière par famille, `monstre` compris (`fabrication.conflits_combinaison`) —
 	# tenu ICI, donc pour `devis`, `passer` et « Relancer » : le client refuse déjà la seconde,
-	# une requête forgée aussi.
+	# une requête forgée aussi. Sur la pièce FINALE (retouche comprise).
 	conflits = fabrication.conflits_combinaison(matieres_docs)
 	if conflits:
 		raise HTTPException(status_code=422, detail=_message_conflit(conflits[0]))
@@ -467,22 +527,6 @@ def _resoudre(character: dict, lieu_doc: dict, relation, body: dict) -> dict:
 	# 3) le reste de la recette (que l'artisan trouve aussi de son côté). Recette d'abord, un
 	# seul croc en sac partait dans le Collier de crocs et le croc « sur mesure » manquait,
 	# alors que l'artisan avait de quoi fournir ceux de la recette.
-	porteurs = _porteurs(character)
-	retenus = set()
-
-	# Pièce de base APPORTÉE (`body.base` = {porteur, index}) : sur mesure seulement. Elle
-	# tient lieu de toute la recette — trophée compris —, et elle est retenue pour qu'aucune
-	# passe ne la prenne une seconde fois.
-	exemplaire = None
-	if (body or {}).get("base"):
-		if not matieres_demandees:
-			raise HTTPException(status_code=422,
-								detail="On n'apporte sa pièce que pour la faire façonner sur mesure.")
-		exemplaire = commande_util.exemplaire_base(porteurs, item_id, body["base"])
-		if exemplaire is None:
-			raise HTTPException(status_code=422, detail="Cette pièce n'est plus dans vos sacs.")
-		retenus.add((exemplaire["porteur"].get("_id") or "", exemplaire["index"]))
-
 	recette = None if exemplaire else commande_util.recette_pour(lieu_doc, item_id)
 	besoins_recette = list(marche.recette_matieres(recette)) if recette else []
 	# `atelier=True` : ce que le joueur n'apporte pas, l'artisan le prend dans SA réserve, dans
@@ -526,11 +570,13 @@ def _resoudre(character: dict, lieu_doc: dict, relation, body: dict) -> dict:
 		"credit_matieres": credit,
 	}
 
+	# Façon et complexité : les seules matières AJOUTÉES — on paie ce que l'artisan fait, pas
+	# ce qui était déjà fait (la pièce retouchée est remise en entier, comme un base apporté).
 	detail = commande_util.devis(prix_base, source["cout_matieres"], credit,
 								 len(matieres_demandees))
 	return {
 		"item_id": item_id, "base_doc": base_doc, "matieres_docs": matieres_docs,
-		"matieres": matieres_demandees, "source": source,
+		"matieres": matieres_finales, "source": source,
 		"detail": detail, "porteurs": porteurs, "flux": flux, "voisins": voisins,
 		"exemplaire": exemplaire,
 	}

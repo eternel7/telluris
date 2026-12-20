@@ -5,7 +5,13 @@ Contrats tenus ici :
 - la pièce tient lieu de toute la recette — un trophée n'est pas redemandé — et elle est
   remise en entier sur le prix (restent façon, complexité, matières sur mesure) ;
 - elle est retirée du sac au paiement, et son NOM PROPRE passe à la pièce livrée ;
-- seul l'objet de base EXACT est admis, à la position désignée — jamais une autre pièce ;
+- seul l'objet de base EXACT, ou une VARIANTE de lui (retouche), est admis, à la position
+  désignée — jamais une autre pièce ;
+- RETOUCHE : la pièce livrée est la variante « base + matières incorporées + nouvelles »,
+  celle qu'une commande unique aurait donnée ; toutes les limites de fabrication portent sur
+  cette pièce finale (plafond, quantité, familles), une matière déjà façonnée ne se remet pas,
+  l'artisan n'a à savoir travailler que ce qu'il ajoute, et façon + complexité ne comptent que
+  les matières ajoutées ;
 - jamais de mise en attente avec une pièce confiée (sa position aura bougé à la relance) ;
 - hors du sur-mesure, apporter sa pièce n'a pas de sens : 422.
 """
@@ -20,7 +26,7 @@ import pytest  # noqa: E402
 from fastapi import HTTPException  # noqa: E402
 
 from routers import commande as rc  # noqa: E402
-from utils import characters, commande as commande_util, marche  # noqa: E402
+from utils import characters, commande as commande_util, fabrication, marche  # noqa: E402
 
 # La nuit, le comptoir des boutiques est clos (utils/horaires.py) : ces endpoints se testent de jour.
 pytestmark = pytest.mark.usefixtures("en_plein_jour")
@@ -47,8 +53,20 @@ _DB = {
 				 "sous_categorie": "fer", "slots": [], "poids": 3.0},
 	"item:gemme": {"_id": "item:gemme", "nom": "Gemme", "categorie": "composant",
 				   "sous_categorie": "gemme", "slots": [], "poids": 0.1,
-				   "tags": ["fabrication_armure"],
+				   "tags": ["fabrication_armure", "gemme"],
 				   "fabrication": {"nom": "serti", "modificateurs": {"bonus_pv": 2}}},
+	"item:perle": {"_id": "item:perle", "nom": "Perle", "categorie": "composant",
+				   "sous_categorie": "gemme", "slots": [], "poids": 0.1,
+				   "tags": ["fabrication_armure", "gemme"],
+				   "fabrication": {"nom": "perlé", "modificateurs": {"bonus_pv": 1}}},
+	"item:cuir": {"_id": "item:cuir", "nom": "Cuir tanné", "categorie": "composant",
+				  "sous_categorie": "cuir", "slots": [], "poids": 1.0,
+				  "tags": ["fabrication_armure", "cuir"],
+				  "fabrication": {"nom": "doublé de cuir", "modificateurs": {"bonus_pv": 1}}},
+	# Matière que l'Arsenal ne travaille pas (ni tag de famille de pièce, ni métier).
+	"item:rune": {"_id": "item:rune", "nom": "Rune gravée", "categorie": "composant",
+				  "sous_categorie": "rune", "slots": [], "poids": 0.1,
+				  "fabrication": {"nom": "runique", "modificateurs": {"bonus_pv": 3}}},
 }
 
 LIEU = {"_id": "lieu:arsenal_de_test", "categorie": MAISON, "label": "L'Arsenal"}
@@ -197,3 +215,124 @@ def test_la_liste_des_matieres_offre_les_exemplaires(atelier, monkeypatch):
 	assert rep["exemplaires"] == [
 		{"porteur": "character:j", "index": 0, "nom": "Brise-Crâne", "chez": ""},
 		{"porteur": "character:j", "index": 1, "nom": "Casque cornu", "chez": ""}]
+
+
+# ── Retouche : une pièce déjà façonnée reçoit une matière de plus ───────────────
+
+CASQUE = _DB["item:Casque_de_test"]
+CUIR = {"item": "item:cuir", "poids": 1.0}
+PERLE = {"item": "item:perle", "poids": 0.1}
+
+
+def _variante(*matieres):
+	"""Variante du casque déjà en base (comme après une première commande)."""
+	doc = fabrication.variante_doc(CASQUE, [(_DB[m], 1) for m in matieres])
+	_ECRITS[doc["_id"]] = doc
+	return doc
+
+
+def _retouche(*matieres):
+	return {"item_id": "item:Casque_de_test", "base": {"porteur": "character:j", "index": 0},
+			"matieres": [{"item": m, "quantite": 1} for m in matieres]}
+
+
+def test_une_variante_du_base_est_un_exemplaire_avec_ses_matieres(atelier):
+	v = _variante("item:gemme")
+	porteur = _joueur({"item": v["_id"], "nom_perso": "Brise-Crâne"}, "item:fer")
+	assert commande_util.exemplaires_base([porteur], "item:Casque_de_test", _get) == [
+		{"porteur": "character:j", "index": 0, "nom_perso": "Brise-Crâne",
+		 "variante": v["_id"], "matieres": [{"item": "item:gemme", "quantite": 1}]}]
+	# Sans lecture de doc, rien ne prouve que c'est une variante de CE base : écartée.
+	assert commande_util.exemplaires_base([porteur], "item:Casque_de_test") == []
+	e = commande_util.exemplaire_base([porteur], "item:Casque_de_test",
+									  {"porteur": "character:j", "index": 0}, _get)
+	assert e["item_id"] == v["_id"] and e["incorporees"] == [{"item": "item:gemme", "quantite": 1}]
+
+
+def test_une_variante_d_un_autre_base_n_est_pas_un_exemplaire(atelier):
+	autre = dict(CASQUE, _id="item:Casque_de_test_bis")
+	doc = fabrication.variante_doc(autre, [(_DB["item:gemme"], 1)])
+	# Même préfixe d'id forcé : seul `fabrication.base_item` tranche.
+	doc["_id"] = "item:Casque_de_test_" + doc["_id"].rsplit("_", 1)[1]
+	_ECRITS[doc["_id"]] = doc
+	assert commande_util.exemplaires_base([_joueur(doc["_id"])], "item:Casque_de_test", _get) == []
+
+
+def test_la_retouche_livre_la_variante_d_une_commande_unique(atelier, monkeypatch):
+	v = _variante("item:gemme")
+	joueur = _joueur({"item": v["_id"], "nom_perso": "Brise-Crâne"}, CUIR, "item:fer")
+	_appel(monkeypatch, rc.passer_commande, joueur, _retouche("item:cuir"))
+	assert joueur["inventaire"] == ["item:fer"]                  # pièce ET cuir pris
+	cmd = joueur["commandes"][0]
+	attendu = fabrication.variante_id(CASQUE, [{"item": "item:gemme"}, {"item": "item:cuir"}])
+	assert cmd["item"] == attendu and cmd["base_item"] == "item:Casque_de_test"
+	assert cmd["matieres"] == fabrication.normaliser_matieres(["item:cuir", "item:gemme"])
+	assert _ECRITS[attendu]["fabrication"]["base_item"] == "item:Casque_de_test"
+	assert commande_util.ref_livree(cmd)["nom_perso"] == "Brise-Crâne"
+
+
+def test_la_retouche_ne_facture_que_les_matieres_ajoutees(atelier, monkeypatch):
+	v = _variante("item:gemme")
+	joueur = _joueur({"item": v["_id"]}, CUIR)
+	d = _appel(monkeypatch, rc.devis_commande, joueur, _retouche("item:cuir"))["devis"]
+	neuve = commande_util.devis(d["prix_base"], 0, d["prix_base"], 1)
+	assert d["credit_matieres"] == d["prix_base"]                # pièce remise en entier
+	assert d["supplement_complexite"] == neuve["supplement_complexite"] == 0
+	assert d["cout_fabrication"] == neuve["cout_fabrication"]
+
+
+def test_une_matiere_deja_faconnee_ne_se_remet_pas(atelier, monkeypatch):
+	v = _variante("item:gemme")
+	joueur = _joueur({"item": v["_id"]}, GEMME)
+	with pytest.raises(HTTPException) as e:
+		_appel(monkeypatch, rc.passer_commande, joueur, _retouche("item:gemme"))
+	assert e.value.status_code == 422 and "déjà façonné" in e.value.detail
+	assert joueur["inventaire"] == [{"item": v["_id"]}, GEMME] and joueur["commandes"] == []
+
+
+def test_les_familles_comptent_les_matieres_incorporees(atelier, monkeypatch):
+	v = _variante("item:gemme")
+	joueur = _joueur({"item": v["_id"]}, PERLE)
+	with pytest.raises(HTTPException) as e:
+		_appel(monkeypatch, rc.passer_commande, joueur, _retouche("item:perle"))
+	assert e.value.status_code == 422 and "famille" in e.value.detail
+	assert joueur["commandes"] == []
+
+
+def test_le_plafond_porte_sur_la_piece_finale(atelier, monkeypatch):
+	monkeypatch.setattr(rc.character_stats, "COMMANDE_MATIERES_MAX", 2)
+	v = _variante("item:gemme", "item:cuir")
+	joueur = _joueur({"item": v["_id"]}, {"item": "item:fer"})
+	monkeypatch.setattr(marche, "_matieres_fab_memo", ["item:gemme", "item:cuir", "item:perle"])
+	with pytest.raises(HTTPException) as e:
+		_appel(monkeypatch, rc.devis_commande, joueur, _retouche("item:perle"))
+	assert e.value.status_code == 422 and "Pas plus de 2" in e.value.detail
+	# Pleine, elle n'est même plus proposée à la retouche.
+	rep = _appel(monkeypatch, rc.matieres_sur_mesure, joueur, "item:Casque_de_test")
+	assert rep["exemplaires"] == []
+
+
+def test_l_artisan_ne_doit_savoir_travailler_que_ce_qu_il_ajoute(atelier, monkeypatch):
+	# La rune ne se commande pas ici…
+	with pytest.raises(HTTPException) as e:
+		_appel(monkeypatch, rc.devis_commande, _joueur({"item": "item:rune"}),
+			   {"item_id": "item:Casque_de_test", "matieres": [{"item": "item:rune", "quantite": 1}]})
+	assert e.value.status_code == 422
+	# … mais une pièce runique faite ailleurs se retouche, sa rune comprise.
+	v = _variante("item:rune")
+	joueur = _joueur({"item": v["_id"]}, CUIR)
+	rep = _appel(monkeypatch, rc.devis_commande, joueur, _retouche("item:cuir"))
+	assert rep["manquantes"] == [] and rep["base_apportee"] is True
+	assert rep["apercu"]["_id"] == fabrication.variante_id(
+		CASQUE, [{"item": "item:rune"}, {"item": "item:cuir"}])
+
+
+def test_la_liste_des_matieres_offre_la_piece_a_retoucher(atelier, monkeypatch):
+	v = _variante("item:gemme")
+	joueur = _joueur({"item": v["_id"]})
+	rep = _appel(monkeypatch, rc.matieres_sur_mesure, joueur, "item:Casque_de_test")
+	assert rep["exemplaires"] == [{
+		"porteur": "character:j", "index": 0, "nom": v["nom"], "chez": "",
+		"incorporees": [{"item_id": "item:gemme", "nom": "Gemme", "metal": False,
+						 "familles": [{"cle": "gemme", "libelle": fabrication.LIBELLES_FAMILLE["gemme"]}],
+						 "creature": ""}]}]

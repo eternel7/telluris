@@ -257,14 +257,21 @@ def test_deux_matieres_d_une_meme_famille_sont_refusees(atelier, monkeypatch):
 
 
 def test_deux_parties_d_une_meme_creature_sont_refusees(atelier, monkeypatch):
+	test_deux_matieres_de_monstres_differents_sont_refusees(atelier, monkeypatch,
+															("espece:dragon_rouge", "espece:dragon_rouge"))
+
+
+def test_deux_matieres_de_monstres_differents_sont_refusees(atelier, monkeypatch,
+															 especes=("espece:dragon_rouge", "espece:kraken")):
+	"""Auteur 20/12 : une seule matière issue d'un monstre par pièce, quel qu'il soit."""
 	from fastapi import HTTPException
-	for iid in ("item:fer", "item:gemme"):
-		monkeypatch.setitem(_MONDE, iid, dict(_DB[iid], source_espece="espece:dragon_rouge"))
+	for iid, espece in zip(("item:fer", "item:gemme"), especes):
+		monkeypatch.setitem(_MONDE, iid, dict(_DB[iid], source_espece=espece))
 	character = _character()
 	with pytest.raises(HTTPException) as e:
 		_passer(monkeypatch, character, {"item_id": "item:Epee_longue", "matieres": [
 			{"item": "item:fer", "quantite": 1}, {"item": "item:gemme", "quantite": 1}]})
-	assert "même créature" in e.value.detail
+	assert "issue d'un monstre" in e.value.detail
 	assert character["commandes"] == []
 
 
