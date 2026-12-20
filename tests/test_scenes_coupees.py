@@ -80,3 +80,14 @@ def test_le_linter_d_import_la_signale_comme_erreur():
 	assert any(t["niveau"] == "erreur" and t["doc_id"] == "pnj:p" and "« poser »" in t["message"]
 			   for t in r["trouvailles"])
 	assert not any("Personne à qui parler" in t["message"] for t in L.analyser(_monde(reste=True))["trouvailles"])
+
+
+def test_un_choix_apres_la_quete_en_LISTE_de_filtres_est_signale_aussi():
+	"""Liste de filtres (ET) : chaque quête exigée RÉUSSIE est contrôlée ; une négation n'exige rien."""
+	monde = _monde(issue_continue=False, condition_apres=True)
+	cond = monde[1]["dialogue"]["noeuds"]["accueil"]["choix"][-1]["condition"]
+	cond["quete_reussie"] = [{"id": "quete:autre", "attendu": False}, {"id": Q}]
+	fautes = L.fautes_scenes_coupees(monde)
+	assert len(fautes) == 1 and "« apres »" in fautes[0]
+	cond["quete_reussie"] = [{"id": Q, "attendu": False}]
+	assert L.fautes_scenes_coupees(monde) == []

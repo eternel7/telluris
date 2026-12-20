@@ -164,3 +164,32 @@ def test_le_linter_refuse_une_SOUS_cle_inconnue():
 	condition redevient positive et le choix s'affiche à tort — sans aucun symptôme."""
 	assert _erreurs({"quete_reussie": {"id": QID, "attendus": False}})
 	assert _erreurs({"quete_reussie": {"id": QID, "attendu": "false"}})
+
+
+# ── Liste de filtres = ET (deux quêtes nommées sous la même clé) ─────────────────
+
+AUTRE = "quete:piece_derriere_le_mur"
+
+
+def test_une_liste_de_filtres_exige_CHACUN():
+	"""« Jumièges réussie ET la pièce pas encore réussie » : un dict n'a qu'une clé
+	`quete_reussie` — `dict(AVANT, quete_reussie=…)` en écrasait la négation, et le choix de
+	Maëlys restait ouvert une fois la pièce rendue."""
+	cond = {"quete_reussie": [{"id": QID}, {"id": AUTRE, "attendu": False}]}
+	assert pnj.condition_ok(cond, _ctx(VIERGE)) is False                       # rien de réussi
+	assert pnj.condition_ok(cond, _ctx(REUSSIE)) is True                       # la 1ʳᵉ seule
+	deux = _perso([{"id": QID, "titre": "a"}, {"id": AUTRE, "titre": "b"}])
+	assert pnj.condition_ok(cond, _ctx(deux)) is False                         # la 2ᵉ aussi : refermé
+
+
+def test_une_liste_avec_un_filtre_mal_forme_est_FAIL_CLOSED():
+	for liste in ([{"id": QID}, {}], [{"id": QID}, "quete:x"], [{"id": QID}, None]):
+		assert pnj.condition_ok({"quete_reussie": liste}, _ctx(REUSSIE)) is False
+
+
+def test_le_linter_controle_chaque_filtre_d_une_liste():
+	assert _erreurs({"quete_reussie": [{"id": QID}, {"id": AUTRE, "attendu": False}]}) == []
+	assert _erreurs({"quete_reussie": []})
+	assert _erreurs({"quete_reussie": [{"id": QID}, {"id": "piece"}]})
+	assert _erreurs({"quete_reussie": [{"id": QID}, {"id": AUTRE, "attendus": False}]})
+	assert _erreurs({"quete_reussie": [{"id": QID}, "quete:x"]})

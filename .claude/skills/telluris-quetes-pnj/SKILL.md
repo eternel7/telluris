@@ -172,7 +172,7 @@ Le détail de chaque quête écrite (ids, fichiers, pièges propres) : **`docs/c
 **Ids et conditions — tout est fail-closed**
 - Renommer une quête masque **en silence** tout choix, présence ou barrière qui la nomme, et bloque toute quête qui exige sa réussite. Le linter ne vérifie pas que l'id existe : un test le fait (`test_les_ids_de_quete_sont_ceux_des_offres`, modèle).
 - Barrières, présences et `conditions` d'énigme parlent le vocabulaire `acces`, où `quete_active` ne connaît pas `id` (sous-filtre ignoré, donc PERMISSIF) : y écrire `types` + `cible`.
-- Un dict de condition ne porte qu'**une** `quete_reussie`, et un `ou` ne contient pas de ET : pour une seconde, `passages {lieu, max: 0}` ou deux `ou` liés par le ET implicite.
+- Un dict de condition ne porte qu'**une** clé `quete_reussie` : pour nommer deux quêtes dans un choix de dialogue, une **LISTE** de filtres (ET, fail-closed, liste vide ⇒ faux) — `"quete_reussie": [{"id": Q1}, {"id": Q2, "attendu": false}]`. ⚠️ Jamais `dict(AVANT, quete_reussie=…)` : la négation de AVANT est écrasée et le choix se rouvre pour toujours (Maëlys, corrigé 20/12). Barrières et présences (vocabulaire `acces`) : un `ou` ne contient pas de ET — `passages {lieu, max: 0}` ou deux `ou` liés par le ET implicite.
 - Un transport écrit sans `duree` expire en **une heure** réelle.
 
 **Présences et scènes**
