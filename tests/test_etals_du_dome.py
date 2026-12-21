@@ -115,7 +115,10 @@ def test_repliques_dans_leur_voix_avec_les_placeholders_du_generique(etats):
 def test_gen_mu_temples_marche_rejoue_les_boutiques_a_l_identique(etats):
 	_, final = etats
 	M = G.M
-	docs = [M.marche(final[M.MARCHE])] + M.boutiques_du_marche() + M.pnj_relus_au_dump(M.pnj_neufs(), final)
+	# Comme `generer` : rayon, réserve et images de nuit des boutiques repris du doc relu (posés par le jeu après
+	# l'import — un dump qui les contient ne doit pas faire diverger le rejeu).
+	docs = M.conserver_champs([M.marche(final[M.MARCHE])] + M.boutiques_du_marche()
+							  + M.pnj_relus_au_dump(M.pnj_neufs(), final), final)
 	for d in docs:
 		if d["_id"] == M.MARCHE or d["_id"] in M.BOUTIQUES_DU_MARCHE or d.get("type") in ("lieu", "connection") \
 				and any(d["_id"] == v[0] or d["_id"] == f"link:{v[0].split(':', 1)[1]}_to_marche_du_dome"
