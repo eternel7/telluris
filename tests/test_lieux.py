@@ -14,7 +14,7 @@ def test_origines_image_lieu_recopient_la_resolution_du_jeu():
 
 def test_images_de_lieu_couvre_toutes_les_origines_premier_dossier_gagnant(tmp_path, monkeypatch):
 	dossiers = {}
-	for route in ("towns", "maps", "battle_maps"):
+	for route, _ in lieux.ORIGINES_IMAGE_LIEU:
 		d = tmp_path / route
 		d.mkdir()
 		dossiers[route] = d
@@ -24,6 +24,8 @@ def test_images_de_lieu_couvre_toutes_les_origines_premier_dossier_gagnant(tmp_p
 	(dossiers["battle_maps"] / "donjon_salle1.png").write_bytes(b"")
 	(dossiers["battle_maps"] / "commun.png").write_bytes(b"")   # masqué par towns
 	(dossiers["battle_maps"] / "notes.md").write_bytes(b"")     # pas une image
+	(dossiers["pnj"] / "marchande01.webp").write_bytes(b"")    # scène de portrait, sans copie
+	(dossiers["pnj"] / "commun.png").write_bytes(b"")           # masqué par towns
 	monkeypatch.setattr(lieux, "ORIGINES_IMAGE_LIEU",
 		tuple((route, str(dossiers[route])) for route, _ in lieux.ORIGINES_IMAGE_LIEU))
 
@@ -32,6 +34,7 @@ def test_images_de_lieu_couvre_toutes_les_origines_premier_dossier_gagnant(tmp_p
 		"forge01.png": "towns",
 		"region.jpg": "maps",
 		"donjon_salle1.png": "battle_maps",
+		"marchande01.webp": "pnj",
 	}
 
 
@@ -61,3 +64,25 @@ def test_connexion_interne_mene_a_l_autre_case_dans_les_deux_sens():
 def test_connexion_interne_sur_une_seule_case_ne_mene_nulle_part():
 	conn = _conn(("lieu:tour", [2, 3]), ("lieu:tour", [2, 3]))
 	assert lieux.noeud_destination(conn, "lieu:tour", {"x": 2, "y": 3}) == (None, True)
+
+
+def test_portrait_de_pnj_en_dernier_recours_comme_image_de_lieu():
+	"""Une scène de portrait sert de décor SANS copie (boutiques du marché du Dôme) : dernière origine, après les
+	dossiers de lieux — un nom présent ailleurs reste servi par eux."""
+	assert lieux.ORIGINES_IMAGE_LIEU[-1] == ("pnj", lieux.PNJ_IMAGES_PATH)
+	assert [r for r, _ in lieux.ORIGINES_IMAGE_LIEU[:-1]] == ["towns", "maps", "battle_maps"]
+
+
+def test_decor_de_portrait_compte_comme_image_de_ville(tmp_path, monkeypatch):
+	towns, pnj, maps = tmp_path / "towns", tmp_path / "pnj", tmp_path / "maps"
+	for d in (towns, pnj, maps):
+		d.mkdir()
+	(towns / "rue01.webp").write_bytes(b"")
+	(pnj / "marchande01.webp").write_bytes(b"")
+	(maps / "region01.webp").write_bytes(b"")
+	monkeypatch.setattr(lieux, "TOWNS_IMAGES_PATH", str(towns))
+	monkeypatch.setattr(lieux, "PNJ_IMAGES_PATH", str(pnj))
+	assert lieux.lieu_est_ville_image({"image": "rue01.webp"})
+	assert lieux.lieu_est_ville_image({"image": "marchande01.webp"})
+	assert not lieux.lieu_est_ville_image({"image": "region01.webp"})
+	assert not lieux.lieu_est_ville_image({})

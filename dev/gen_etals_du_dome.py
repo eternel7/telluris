@@ -15,7 +15,7 @@
 #   (`gen_mu_temples_marche.VOIX_TENANCIERS`, source unique avec `BOUTIQUES_DU_MARCHE` et `greffer_tenancier`).
 #   Marché RELU : leurs entrées en sortent, ainsi que celle d'Aroha (lot précédent : l'importer seul après celui-ci
 #   la remettrait sinon). Tout est reporté dans gen_mu_temples_marche (rejouable).
-#   Images provisoires : celle du marché, jusqu'au lot de dev/gen_images_mu.py.
+#   Images : la scène du portrait de chaque marchande, servie depuis /pnj sans copie (gen_mu_temples_marche.IMAGES_LIEUX).
 #   DELTA seul (CLAUDE.md §18), régénération idempotente.
 #   ⚠️ Fichier à importer : celui de dev/gen_boutiques_du_dome.py, qui enchaîne ce lot avec les autres (21/12).
 #
@@ -42,7 +42,6 @@ A = _charger("gen_comptoir_d_aroha")
 M, V = A.M, A.V
 
 SORTIE = os.path.join(RACINE, "jsons", "etals_du_dome_a_importer.json")
-IMAGE_PROVISOIRE = A.IMAGE_PROVISOIRE
 
 # pnj → (lieu, label, libellé de la porte, catégorie, texte) — source unique : gen_mu_temples_marche (rejouable)
 ETALS = {pid: v[:5] for pid, v in M.BOUTIQUES_DU_MARCHE.items() if pid in M.VOIX_TENANCIERS}
@@ -60,11 +59,12 @@ def _entree(par_id, pid, lieu_id):
 
 def etal(par_id, pid):
 	lieu_id, label, _porte, categorie, texte = ETALS[pid]
-	doc = {"_id": lieu_id, "type": "lieu", "label": label, "image": IMAGE_PROVISOIRE, "categorie": categorie,
+	doc = {"_id": lieu_id, "type": "lieu", "label": label, "image": M.IMAGES_LIEUX[lieu_id], "categorie": categorie,
 		   "lieu_parent": M.MU, "texte": texte, "pnj": [_entree(par_id, pid, lieu_id)]}
 	if lieu_id in par_id:
 		# Rayon, réserve, image définitive… posés par le jeu ou l'éditeur : on ne les écrase pas.
-		doc = {**doc, **V.sans_rev(par_id[lieu_id]), "categorie": categorie, "lieu_parent": M.MU}
+		doc = {**doc, **V.sans_rev(par_id[lieu_id]), "categorie": categorie, "lieu_parent": M.MU,
+			   "image": M.IMAGES_LIEUX[lieu_id]}
 	return doc
 
 

@@ -607,7 +607,9 @@ def marche(doc):
 # ---------------------------------------------------------------------------------------------
 
 COMPTOIR_AROHA = "lieu:comptoir_d_aroha_de_mu"
-IMAGE_PROVISOIRE_ETAL = "marche_du_dome01.webp"   # jusqu'au lot de dev/gen_images_mu.py
+# Image d'une boutique = la scène du PORTRAIT de sa marchande, à son étal (demande du 21/12/2026 : plutôt que
+# l'image du marché), SANS copie : une image de lieu se cherche aussi dans le dossier des portraits
+# (`utils/lieux.ORIGINES_IMAGE_LIEU`, origine `pnj` en dernier recours).
 
 # pnj → (lieu, libellé, porte vue du marché, catégorie, texte du lieu, description de l'entrée `pnj`)
 BOUTIQUES_DU_MARCHE = {
@@ -633,7 +635,7 @@ BOUTIQUES_DU_MARCHE = {
 			"Une elfe aux bagues à tous les doigts, qui polit un talisman."),
 }
 for _pid, (_lid, *_r) in BOUTIQUES_DU_MARCHE.items():
-	IMAGES_LIEUX[_lid] = IMAGE_PROVISOIRE_ETAL
+	IMAGES_LIEUX[_lid] = PORTRAITS[_pid]
 
 
 def boutiques_du_marche():
