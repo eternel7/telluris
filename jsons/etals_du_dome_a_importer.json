@@ -152,7 +152,7 @@
           ]
         },
         "transport_propose": {
-          "texte": "« Justement ! {colis} colis, {poids} kg. Destination : {destination}. Il me les faut là-bas dans les {delai} minutes — après, la marchandise ne vaut plus rien. {xp} points d'expérience et {prime} pièces de cuivre à votre retour, et vous grimperez dans mon estime. »",
+          "texte": "Elle essuie ses mains sur son tablier mouillé. « Justement. {colis} colis, {poids} kg, pour {destination}. Dans les {delai} minutes : après, ça tourne, comme mes fougères. {xp} points d'expérience et {prime} pièces de cuivre à votre retour. »",
           "choix": [
             {
               "id": "transport_infos",
@@ -175,7 +175,7 @@
           ]
         },
         "transport_mefiance": {
-          "texte": "« Une course ? » Le regard se fait plus froid, la main reste posée sur le registre. « Je ne confie pas mes colis à n'importe qui, {prenom}. Revenez quand nous nous entendrons mieux — achetez, vendez, tenez parole — et nous en reparlerons. »",
+          "texte": "Elle ne lève pas les yeux du bac. « Une course ? Je ne confie pas ce que j'ai cueilli à quelqu'un que je ne connais pas, {prenom}. Achetez, revenez, tenez parole. Après, on verra. »",
           "choix": [
             {
               "id": "ok",
@@ -185,7 +185,7 @@
           ]
         },
         "transport_infos": {
-          "texte": "« {destination} ? C'est {direction}. Vous ne pouvez pas la manquer. {delai} minutes, {prenom}, pas une de plus. »",
+          "texte": "« {destination} ? C'est {direction}. » Elle pointe du menton. « {delai} minutes, {prenom}. Pas une de plus. »",
           "choix": [
             {
               "id": "transport_accepter",
@@ -203,7 +203,7 @@
           ]
         },
         "transport_accepte": {
-          "texte": "« Voilà la marchandise — {colis} colis, comptez-les. Destination : {destination}, dans les {delai} minutes. Ne me faites pas regretter. »",
+          "texte": "Elle pose les colis sur le bord de l'étal, encore humides. « {colis}, comptez-les. Pour {destination}, dans les {delai} minutes. Ne les laissez pas sécher en route. »",
           "choix": [
             {
               "id": "ok",
@@ -213,7 +213,7 @@
           ]
         },
         "transport_trop_charge": {
-          "texte": "« Vous ployez déjà sous votre barda, {prenom}. Délestez-vous et revenez : la marchandise ne s'envolera pas. »",
+          "texte": "Elle vous regarde ployer, sans un mot, puis : « Vous portez déjà trop, {prenom}. Posez quelque chose et revenez. Mes colis attendront. »",
           "choix": [
             {
               "id": "ok",
@@ -223,7 +223,7 @@
           ]
         },
         "transport_livre": {
-          "texte": "« Ah, enfin ! {colis} colis, le compte y est. Voici votre dû — {prime} pièces de cuivre. Je fais porter le mot à l'expéditeur : {expediteur} saura qu'on peut compter sur vous. »",
+          "texte": "Elle compte d'un doigt mouillé. « {colis} colis. Le compte y est. » Les pièces tombent dans votre main. « {prime} pièces de cuivre. Je ferai dire à {expediteur} que c'est arrivé frais. »",
           "choix": [
             {
               "id": "ok",
@@ -233,7 +233,7 @@
           ]
         },
         "transport_livre_retour": {
-          "texte": "« {colis} colis, le compte y est. » Un reçu est griffonné, séché d'un souffle, et vous atterrit dans la main. « Je ne vous dois rien : c'est {donneur} qui paie les siens. Rapportez-lui ce papier, il fait foi. »",
+          "texte": "« {colis} colis, le compte y est. » Elle griffonne un reçu sur une feuille d'algue séchée. « Je ne vous dois rien : c'est {donneur} qui paie les siens. Donnez-lui ça. »",
           "choix": [
             {
               "id": "ok",
@@ -243,7 +243,7 @@
           ]
         },
         "transport_incomplet": {
-          "texte": "« Il manque des colis, {prenom}. Je ne signe rien tant que le compte n'y est pas — et le temps court toujours. »",
+          "texte": "Elle recompte, une fois. « Il en manque, {prenom}. Je ne signe pas pour ce qui n'est pas là. Et le temps court, comme la sève. »",
           "choix": [
             {
               "id": "ok",
@@ -253,7 +253,7 @@
           ]
         },
         "escorte_propose": {
-          "texte": "« Vous tombez mal, {prenom}. » Le regard va vers la porte, puis revient sur vous. « Je suis sans nouvelles de {protege} depuis hier matin. Quelqu'un a vu partir mon enfant par le chemin qui sort de {lieu_rencontre}. Depuis, plus rien. »",
+          "texte": "Ses mains s'arrêtent dans le bac. « Vous tombez mal, {prenom}. » Un temps. « {protege} n'est pas rentré depuis hier matin. On a vu mon enfant partir par le chemin qui sort de {lieu_rencontre}. Depuis, rien. »",
           "choix": [
             {
               "id": "escorte_details",
@@ -268,7 +268,7 @@
           ]
         },
         "escorte_details": {
-          "texte": "« {direction}. » Un doigt trace une ligne sur le comptoir. « Ramenez-moi mon enfant en vie, {prenom}, et je ne l'oublierai pas. {xp} points d'expérience et {prime} pièces de cuivre — et cette maison vous sera toujours ouverte. »",
+          "texte": "Elle trace une ligne dans l'eau du bac, du bout du doigt. « {direction}. Ramenez-moi mon enfant vivant, {prenom}. {xp} points d'expérience, {prime} pièces de cuivre, et ce qui pousse contre la paroi sera à vous avant les autres. »",
           "choix": [
             {
               "id": "escorte_accepter",
@@ -286,7 +286,7 @@
           ]
         },
         "escorte_acceptee": {
-          "texte": "« Que les dieux vous entendent. » Une main serre la vôtre, un peu trop fort. « {protege} n'a pas d'arme et ne sait pas courir : s'il faut se battre, battez-vous à sa place. Ramenez-moi mon enfant ici, à : {destination}. »",
+          "texte": "Elle vous serre la main, une poigne de racine. « Que la mer vous laisse passer. {protege} n'a pas d'arme et ne sait pas courir : battez-vous à sa place. Ramenez-moi mon enfant ici, à : {destination}. »",
           "choix": [
             {
               "id": "partir",
@@ -301,7 +301,7 @@
           ]
         },
         "escorte_relance": {
-          "texte": "« Toujours rien ? » Les mains s'essuient machinalement sur le tablier. « Cherchez {direction}. Et si {protege} est déjà avec vous, ne perdez pas votre temps ici : ramenez-moi mon enfant. »",
+          "texte": "« Toujours rien ? » Elle arrache une feuille morte sans la regarder. « Cherchez {direction}. Et si {protege} est déjà avec vous, ne restez pas là : ramenez-moi mon enfant. »",
           "choix": [
             {
               "id": "retour",
@@ -316,7 +316,7 @@
           ]
         },
         "escorte_attente": {
-          "texte": "« La guilde m'a fait dire que quelqu'un s'en chargeait. C'est vous ? » Un silence. « Alors allez-y, {prenom}. Cherchez {direction}, et ramenez-moi {protege}. Je ne dors plus depuis que ce chemin existe. »",
+          "texte": "« La guilde a fait dire que quelqu'un s'en chargeait. C'est vous ? » Elle hoche la tête. « Alors allez, {prenom}. Cherchez {direction}, ramenez-moi {protege}. Je ne cueille plus rien de bon depuis. »",
           "choix": [
             {
               "id": "retour",
@@ -331,7 +331,7 @@
           ]
         },
         "escorte_merci": {
-          "texte": "« Vous ? » Le visage s'éclaire d'un coup, et l'ouvrage reste en plan. « Vous m'avez rendu mon enfant, {prenom}. Ici, vous êtes chez vous — et ce que vous cherchez, si je ne l'ai pas, je le trouverai. »",
+          "texte": "Elle lâche sa botte de fougères dans le bac. « Vous m'avez rendu mon enfant, {prenom}. » Un silence, puis, plus bas : « Ce que je cueille à l'aube, gardez-en toujours une part. »",
           "choix": [
             {
               "id": "retour",
@@ -346,7 +346,7 @@
           ]
         },
         "escorte_mefiance": {
-          "texte": "« Ce qui me tracasse ne vous regarde pas, {prenom}. » Le ton reste poli et la porte reste close. « On ne confie pas ces choses-là à un visage qu'on connaît mal. Revenez — achetez, vendez, tenez parole — et nous verrons. »",
+          "texte": "« Ce qui me tracasse pousse chez moi, {prenom}. » Elle retourne à ses bacs. « Je ne le confie pas à un visage que je connais mal. Achetez, revenez, tenez parole. »",
           "choix": [
             {
               "id": "ok",
@@ -356,7 +356,7 @@
           ]
         },
         "direction_demande": {
-          "texte": "« Je connais la ville comme ma poche, {prenom}. Quel lieu cherchez-vous ? Une enseigne, ou un genre d'endroit : un temple, une auberge, une boutique ? »",
+          "texte": "« Je connais Mu de la paroi au quai, {prenom}. Quel lieu ? Une enseigne, ou un genre d'endroit : un temple, une auberge, une boutique ? »",
           "choix": [
             {
               "id": "direction_chercher",
@@ -374,7 +374,7 @@
           ]
         },
         "direction_trouve": {
-          "texte": "« {lieu} ? C'est {direction}. Impossible de vous tromper. »",
+          "texte": "« {lieu} ? C'est {direction}. Vous ne pouvez pas le manquer. »",
           "choix": [
             {
               "id": "direction_encore",
@@ -389,7 +389,7 @@
           ]
         },
         "direction_proche": {
-          "texte": "« “{recherche}” ? Connais pas. » Un temps de réflexion. « Vous ne voulez pas plutôt dire {suggestions} ? »",
+          "texte": "« “{recherche}” ? Connais pas. » Elle plisse les yeux. « Vous voulez dire {suggestions} ? »",
           "choix": [
             {
               "id": "direction_encore",
@@ -404,7 +404,7 @@
           ]
         },
         "direction_inconnu": {
-          "texte": "« “{recherche}” ? » Une moue perplexe. « Je ne connais rien de ce nom-là par ici, {prenom}. »",
+          "texte": "« “{recherche}” ? » Elle secoue la tête. « Rien de ce nom-là, sous le dôme, {prenom}. »",
           "choix": [
             {
               "id": "direction_encore",
@@ -419,7 +419,7 @@
           ]
         },
         "direction_type_propose": {
-          "texte": "« “{recherche}” ? » Un temps de réflexion. « Vous cherchez : {type} ? »",
+          "texte": "« “{recherche}” ? » Elle réfléchit. « Vous cherchez : {type} ? »",
           "choix": [
             {
               "id": "direction_type_non",
@@ -429,7 +429,7 @@
           ]
         },
         "direction_type_inconnu": {
-          "texte": "« Alors je ne vois aucun endroit de ce genre en ville, {prenom}. »",
+          "texte": "« Alors il n'y a rien de ce genre sous le dôme, {prenom}. »",
           "choix": [
             {
               "id": "direction_encore",
@@ -643,7 +643,7 @@
           ]
         },
         "transport_propose": {
-          "texte": "« Justement ! {colis} colis, {poids} kg. Destination : {destination}. Il me les faut là-bas dans les {delai} minutes — après, la marchandise ne vaut plus rien. {xp} points d'expérience et {prime} pièces de cuivre à votre retour, et vous grimperez dans mon estime. »",
+          "texte": "Elle renifle un paquet avant de vous le désigner. « Justement. {colis} colis, {poids} kg, pour {destination}. Dans les {delai} minutes, ou les herbes perdent leur nez. {xp} points d'expérience et {prime} pièces de cuivre à votre retour. Bien. »",
           "choix": [
             {
               "id": "transport_infos",
@@ -666,7 +666,7 @@
           ]
         },
         "transport_mefiance": {
-          "texte": "« Une course ? » Le regard se fait plus froid, la main reste posée sur le registre. « Je ne confie pas mes colis à n'importe qui, {prenom}. Revenez quand nous nous entendrons mieux — achetez, vendez, tenez parole — et nous en reparlerons. »",
+          "texte": "Elle tourne vers vous son œil laiteux. « Une course ? Je ne sens pas encore qui vous êtes, {prenom}. Achetez, revenez, tenez parole. Je finirai par vous sentir. »",
           "choix": [
             {
               "id": "ok",
@@ -676,7 +676,7 @@
           ]
         },
         "transport_infos": {
-          "texte": "« {destination} ? C'est {direction}. Vous ne pouvez pas la manquer. {delai} minutes, {prenom}, pas une de plus. »",
+          "texte": "« {destination} ? C'est {direction}. » Elle tend la main dans la bonne direction sans regarder. « {delai} minutes, {prenom}. Pas une de plus. »",
           "choix": [
             {
               "id": "transport_accepter",
@@ -694,7 +694,7 @@
           ]
         },
         "transport_accepte": {
-          "texte": "« Voilà la marchandise — {colis} colis, comptez-les. Destination : {destination}, dans les {delai} minutes. Ne me faites pas regretter. »",
+          "texte": "Elle pose les colis un à un, du bout des doigts, en les comptant à voix basse. « {colis}. Pour {destination}, dans les {delai} minutes. Ne les secouez pas. »",
           "choix": [
             {
               "id": "ok",
@@ -704,7 +704,7 @@
           ]
         },
         "transport_trop_charge": {
-          "texte": "« Vous ployez déjà sous votre barda, {prenom}. Délestez-vous et revenez : la marchandise ne s'envolera pas. »",
+          "texte": "« Vous soufflez déjà, {prenom}. Je l'entends. » Elle repose le paquet. « Allégez-vous, puis revenez. »",
           "choix": [
             {
               "id": "ok",
@@ -714,7 +714,7 @@
           ]
         },
         "transport_livre": {
-          "texte": "« Ah, enfin ! {colis} colis, le compte y est. Voici votre dû — {prime} pièces de cuivre. Je fais porter le mot à l'expéditeur : {expediteur} saura qu'on peut compter sur vous. »",
+          "texte": "Elle tâte chaque colis, le porte à son nez. « {colis}. Bien. » Les pièces glissent sur la toile. « {prime} pièces de cuivre. {expediteur} saura que c'est arrivé sans s'éventer. »",
           "choix": [
             {
               "id": "ok",
@@ -724,7 +724,7 @@
           ]
         },
         "transport_livre_retour": {
-          "texte": "« {colis} colis, le compte y est. » Un reçu est griffonné, séché d'un souffle, et vous atterrit dans la main. « Je ne vous dois rien : c'est {donneur} qui paie les siens. Rapportez-lui ce papier, il fait foi. »",
+          "texte": "« {colis} colis. Bien. » Elle trempe un pouce dans la cire tiède et le presse sur un reçu. « Je ne vous dois rien : c'est {donneur} qui paie les siens. Ceci fait foi. »",
           "choix": [
             {
               "id": "ok",
@@ -734,7 +734,7 @@
           ]
         },
         "transport_incomplet": {
-          "texte": "« Il manque des colis, {prenom}. Je ne signe rien tant que le compte n'y est pas — et le temps court toujours. »",
+          "texte": "Elle compte du bout des doigts, puis s'arrête. « Il en manque, {prenom}. Je ne paie pas ce que je ne touche pas. Et le temps court. »",
           "choix": [
             {
               "id": "ok",
@@ -744,7 +744,7 @@
           ]
         },
         "escorte_propose": {
-          "texte": "« Vous tombez mal, {prenom}. » Le regard va vers la porte, puis revient sur vous. « Je suis sans nouvelles de {protege} depuis hier matin. Quelqu'un a vu partir mon enfant par le chemin qui sort de {lieu_rencontre}. Depuis, plus rien. »",
+          "texte": "Elle s'immobilise, le pilon en l'air. « Vous tombez mal, {prenom}. » Un temps. « {protege} n'est pas revenu depuis hier matin. On a vu mon enfant partir par le chemin qui sort de {lieu_rencontre}. Depuis, plus rien. Pas même une odeur. »",
           "choix": [
             {
               "id": "escorte_details",
@@ -759,7 +759,7 @@
           ]
         },
         "escorte_details": {
-          "texte": "« {direction}. » Un doigt trace une ligne sur le comptoir. « Ramenez-moi mon enfant en vie, {prenom}, et je ne l'oublierai pas. {xp} points d'expérience et {prime} pièces de cuivre — et cette maison vous sera toujours ouverte. »",
+          "texte": "Elle trace une ligne dans la poudre du mortier. « {direction}. Ramenez-moi mon enfant en vie, {prenom}. {xp} points d'expérience, {prime} pièces de cuivre, et mes flacons vous seront ouverts. »",
           "choix": [
             {
               "id": "escorte_accepter",
@@ -777,7 +777,7 @@
           ]
         },
         "escorte_acceptee": {
-          "texte": "« Que les dieux vous entendent. » Une main serre la vôtre, un peu trop fort. « {protege} n'a pas d'arme et ne sait pas courir : s'il faut se battre, battez-vous à sa place. Ramenez-moi mon enfant ici, à : {destination}. »",
+          "texte": "Sa main sèche trouve la vôtre et la serre trop fort. « Que Tangaroa vous garde. {protege} n'a pas d'arme et ne sait pas courir : battez-vous à sa place. Ramenez-moi mon enfant ici, à : {destination}. »",
           "choix": [
             {
               "id": "partir",
@@ -792,7 +792,7 @@
           ]
         },
         "escorte_relance": {
-          "texte": "« Toujours rien ? » Les mains s'essuient machinalement sur le tablier. « Cherchez {direction}. Et si {protege} est déjà avec vous, ne perdez pas votre temps ici : ramenez-moi mon enfant. »",
+          "texte": "« Toujours rien ? » Elle broie à vide. « Cherchez {direction}. Et si {protege} est déjà avec vous, ne perdez pas votre temps ici : ramenez-moi mon enfant. »",
           "choix": [
             {
               "id": "retour",
@@ -807,7 +807,7 @@
           ]
         },
         "escorte_attente": {
-          "texte": "« La guilde m'a fait dire que quelqu'un s'en chargeait. C'est vous ? » Un silence. « Alors allez-y, {prenom}. Cherchez {direction}, et ramenez-moi {protege}. Je ne dors plus depuis que ce chemin existe. »",
+          "texte": "« La guilde m'a fait dire que quelqu'un s'en chargeait. C'est vous ? » Elle renifle. « Oui. Alors allez, {prenom}. Cherchez {direction}, ramenez-moi {protege}. Je ne dors plus. »",
           "choix": [
             {
               "id": "retour",
@@ -822,7 +822,7 @@
           ]
         },
         "escorte_merci": {
-          "texte": "« Vous ? » Le visage s'éclaire d'un coup, et l'ouvrage reste en plan. « Vous m'avez rendu mon enfant, {prenom}. Ici, vous êtes chez vous — et ce que vous cherchez, si je ne l'ai pas, je le trouverai. »",
+          "texte": "Elle pose la main sur votre bras et respire longuement. « Vous m'avez rendu mon enfant, {prenom}. » Sa voix tremble à peine. « Ici, vous êtes chez vous. Ce que je n'ai pas, je le trouverai. »",
           "choix": [
             {
               "id": "retour",
@@ -837,7 +837,7 @@
           ]
         },
         "escorte_mefiance": {
-          "texte": "« Ce qui me tracasse ne vous regarde pas, {prenom}. » Le ton reste poli et la porte reste close. « On ne confie pas ces choses-là à un visage qu'on connaît mal. Revenez — achetez, vendez, tenez parole — et nous verrons. »",
+          "texte": "« Ce qui me tracasse ne vous regarde pas, {prenom}. » Elle reprend son pilon. « Je ne vous sens pas encore. Achetez, revenez, tenez parole. »",
           "choix": [
             {
               "id": "ok",
@@ -847,7 +847,7 @@
           ]
         },
         "direction_demande": {
-          "texte": "« Je connais la ville comme ma poche, {prenom}. Quel lieu cherchez-vous ? Une enseigne, ou un genre d'endroit : un temple, une auberge, une boutique ? »",
+          "texte": "« J'ai un œil de moins, {prenom}, pas la mémoire. Quel lieu ? Une enseigne, ou un genre d'endroit : un temple, une auberge, une boutique ? »",
           "choix": [
             {
               "id": "direction_chercher",
@@ -865,7 +865,7 @@
           ]
         },
         "direction_trouve": {
-          "texte": "« {lieu} ? C'est {direction}. Impossible de vous tromper. »",
+          "texte": "« {lieu} ? C'est {direction}. Bien. Vous trouverez. »",
           "choix": [
             {
               "id": "direction_encore",
@@ -880,7 +880,7 @@
           ]
         },
         "direction_proche": {
-          "texte": "« “{recherche}” ? Connais pas. » Un temps de réflexion. « Vous ne voulez pas plutôt dire {suggestions} ? »",
+          "texte": "« “{recherche}” ? Connais pas. » Elle tourne la tête, comme pour écouter. « Vous voulez dire {suggestions} ? »",
           "choix": [
             {
               "id": "direction_encore",
@@ -895,7 +895,7 @@
           ]
         },
         "direction_inconnu": {
-          "texte": "« “{recherche}” ? » Une moue perplexe. « Je ne connais rien de ce nom-là par ici, {prenom}. »",
+          "texte": "« “{recherche}” ? » Elle fronce le nez. « Rien de ce nom-là, ici, {prenom}. »",
           "choix": [
             {
               "id": "direction_encore",
@@ -910,7 +910,7 @@
           ]
         },
         "direction_type_propose": {
-          "texte": "« “{recherche}” ? » Un temps de réflexion. « Vous cherchez : {type} ? »",
+          "texte": "« “{recherche}” ? » Un silence. « Vous cherchez : {type} ? »",
           "choix": [
             {
               "id": "direction_type_non",
@@ -920,7 +920,7 @@
           ]
         },
         "direction_type_inconnu": {
-          "texte": "« Alors je ne vois aucun endroit de ce genre en ville, {prenom}. »",
+          "texte": "« Alors il n'y a rien de ce genre à Mu, {prenom}. »",
           "choix": [
             {
               "id": "direction_encore",
@@ -1134,7 +1134,7 @@
           ]
         },
         "transport_propose": {
-          "texte": "« Justement ! {colis} colis, {poids} kg. Destination : {destination}. Il me les faut là-bas dans les {delai} minutes — après, la marchandise ne vaut plus rien. {xp} points d'expérience et {prime} pièces de cuivre à votre retour, et vous grimperez dans mon estime. »",
+          "texte": "Elle ne lève pas les yeux du talisman. « Justement. {colis} colis, {poids} kg, pour {destination}. Dans les {delai} minutes : un bijou en retard est un bijou qu'on refuse. {xp} points d'expérience et {prime} pièces de cuivre à votre retour. »",
           "choix": [
             {
               "id": "transport_infos",
@@ -1157,7 +1157,7 @@
           ]
         },
         "transport_mefiance": {
-          "texte": "« Une course ? » Le regard se fait plus froid, la main reste posée sur le registre. « Je ne confie pas mes colis à n'importe qui, {prenom}. Revenez quand nous nous entendrons mieux — achetez, vendez, tenez parole — et nous en reparlerons. »",
+          "texte": "Elle continue de polir. « Une course ? On ne me confie pas un écrin sans me connaître, {prenom} ; je fais de même. Achetez, revenez, tenez parole. »",
           "choix": [
             {
               "id": "ok",
@@ -1167,7 +1167,7 @@
           ]
         },
         "transport_infos": {
-          "texte": "« {destination} ? C'est {direction}. Vous ne pouvez pas la manquer. {delai} minutes, {prenom}, pas une de plus. »",
+          "texte": "« {destination} ? C'est {direction}. » Une bague tinte contre le comptoir. « {delai} minutes, {prenom}. Pas une de plus. »",
           "choix": [
             {
               "id": "transport_accepter",
@@ -1185,7 +1185,7 @@
           ]
         },
         "transport_accepte": {
-          "texte": "« Voilà la marchandise — {colis} colis, comptez-les. Destination : {destination}, dans les {delai} minutes. Ne me faites pas regretter. »",
+          "texte": "Elle aligne les colis, scellés d'un fil de soie. « {colis}, comptez-les. Pour {destination}, dans les {delai} minutes. Et ne les ouvrez pas. »",
           "choix": [
             {
               "id": "ok",
@@ -1195,7 +1195,7 @@
           ]
         },
         "transport_trop_charge": {
-          "texte": "« Vous ployez déjà sous votre barda, {prenom}. Délestez-vous et revenez : la marchandise ne s'envolera pas. »",
+          "texte": "Elle vous jauge d'un regard par-dessus sa loupe. « Vous êtes déjà chargé comme une mule, {prenom}. Déposez quelque chose et revenez. »",
           "choix": [
             {
               "id": "ok",
@@ -1205,7 +1205,7 @@
           ]
         },
         "transport_livre": {
-          "texte": "« Ah, enfin ! {colis} colis, le compte y est. Voici votre dû — {prime} pièces de cuivre. Je fais porter le mot à l'expéditeur : {expediteur} saura qu'on peut compter sur vous. »",
+          "texte": "Elle vérifie chaque sceau à la loupe. « {colis} colis, intacts. » Les pièces sont posées sur un carré de velours. « {prime} pièces de cuivre. {expediteur} saura qu'on peut vous confier un écrin. »",
           "choix": [
             {
               "id": "ok",
@@ -1215,7 +1215,7 @@
           ]
         },
         "transport_livre_retour": {
-          "texte": "« {colis} colis, le compte y est. » Un reçu est griffonné, séché d'un souffle, et vous atterrit dans la main. « Je ne vous dois rien : c'est {donneur} qui paie les siens. Rapportez-lui ce papier, il fait foi. »",
+          "texte": "« {colis} colis, intacts. » Elle signe un reçu d'une plume fine et le plie en trois. « Je ne vous dois rien : c'est {donneur} qui paie les siens. Ceci fait foi. »",
           "choix": [
             {
               "id": "ok",
@@ -1225,7 +1225,7 @@
           ]
         },
         "transport_incomplet": {
-          "texte": "« Il manque des colis, {prenom}. Je ne signe rien tant que le compte n'y est pas — et le temps court toujours. »",
+          "texte": "Elle compte, et repose sa loupe. « Il en manque, {prenom}. Je ne signe rien d'incomplet. Et le temps court. »",
           "choix": [
             {
               "id": "ok",
@@ -1235,7 +1235,7 @@
           ]
         },
         "escorte_propose": {
-          "texte": "« Vous tombez mal, {prenom}. » Le regard va vers la porte, puis revient sur vous. « Je suis sans nouvelles de {protege} depuis hier matin. Quelqu'un a vu partir mon enfant par le chemin qui sort de {lieu_rencontre}. Depuis, plus rien. »",
+          "texte": "Pour la première fois, elle lève les yeux. « Vous tombez mal, {prenom}. » Elle tourne une bague autour de son doigt. « {protege} n'est pas rentré depuis hier matin. On a vu mon enfant partir par le chemin qui sort de {lieu_rencontre}. Depuis, rien. »",
           "choix": [
             {
               "id": "escorte_details",
@@ -1250,7 +1250,7 @@
           ]
         },
         "escorte_details": {
-          "texte": "« {direction}. » Un doigt trace une ligne sur le comptoir. « Ramenez-moi mon enfant en vie, {prenom}, et je ne l'oublierai pas. {xp} points d'expérience et {prime} pièces de cuivre — et cette maison vous sera toujours ouverte. »",
+          "texte": "Elle trace une ligne sur le comptoir de nacre, du bout d'un ongle. « {direction}. Ramenez-moi mon enfant en vie, {prenom}. {xp} points d'expérience, {prime} pièces de cuivre, et je sertirai pour vous ce que vous voudrez. »",
           "choix": [
             {
               "id": "escorte_accepter",
@@ -1268,7 +1268,7 @@
           ]
         },
         "escorte_acceptee": {
-          "texte": "« Que les dieux vous entendent. » Une main serre la vôtre, un peu trop fort. « {protege} n'a pas d'arme et ne sait pas courir : s'il faut se battre, battez-vous à sa place. Ramenez-moi mon enfant ici, à : {destination}. »",
+          "texte": "Elle vous prend la main, et ses bagues sont froides. « Que la mer vous laisse passer. {protege} n'a pas d'arme et ne sait pas courir : battez-vous à sa place. Ramenez-moi mon enfant ici, à : {destination}. »",
           "choix": [
             {
               "id": "partir",
@@ -1283,7 +1283,7 @@
           ]
         },
         "escorte_relance": {
-          "texte": "« Toujours rien ? » Les mains s'essuient machinalement sur le tablier. « Cherchez {direction}. Et si {protege} est déjà avec vous, ne perdez pas votre temps ici : ramenez-moi mon enfant. »",
+          "texte": "« Toujours rien ? » Le talisman reste immobile dans sa main. « Cherchez {direction}. Et si {protege} est déjà avec vous, ne perdez pas votre temps ici : ramenez-moi mon enfant. »",
           "choix": [
             {
               "id": "retour",
@@ -1298,7 +1298,7 @@
           ]
         },
         "escorte_attente": {
-          "texte": "« La guilde m'a fait dire que quelqu'un s'en chargeait. C'est vous ? » Un silence. « Alors allez-y, {prenom}. Cherchez {direction}, et ramenez-moi {protege}. Je ne dors plus depuis que ce chemin existe. »",
+          "texte": "« La guilde m'a fait dire que quelqu'un s'en chargeait. C'est vous ? » Elle pose sa loupe. « Alors allez, {prenom}. Cherchez {direction}, ramenez-moi {protege}. Je n'arrive plus à sertir droit. »",
           "choix": [
             {
               "id": "retour",
@@ -1313,7 +1313,7 @@
           ]
         },
         "escorte_merci": {
-          "texte": "« Vous ? » Le visage s'éclaire d'un coup, et l'ouvrage reste en plan. « Vous m'avez rendu mon enfant, {prenom}. Ici, vous êtes chez vous — et ce que vous cherchez, si je ne l'ai pas, je le trouverai. »",
+          "texte": "Elle repose le talisman, enfin. « Vous m'avez rendu mon enfant, {prenom}. » Elle sourit, pour la première fois. « Ici, vous êtes chez vous. Et ce qui se commande, pour vous, se choisira. »",
           "choix": [
             {
               "id": "retour",
@@ -1328,7 +1328,7 @@
           ]
         },
         "escorte_mefiance": {
-          "texte": "« Ce qui me tracasse ne vous regarde pas, {prenom}. » Le ton reste poli et la porte reste close. « On ne confie pas ces choses-là à un visage qu'on connaît mal. Revenez — achetez, vendez, tenez parole — et nous verrons. »",
+          "texte": "« Ce qui me tracasse ne vous regarde pas, {prenom}. » Elle reprend son polissage. « On ne confie pas ces choses-là à un visage qu'on connaît mal. Achetez, revenez, tenez parole. »",
           "choix": [
             {
               "id": "ok",
@@ -1338,7 +1338,7 @@
           ]
         },
         "direction_demande": {
-          "texte": "« Je connais la ville comme ma poche, {prenom}. Quel lieu cherchez-vous ? Une enseigne, ou un genre d'endroit : un temple, une auberge, une boutique ? »",
+          "texte": "« Je connais chaque porte de Mu, {prenom} : je livre à toutes. Quel lieu ? Une enseigne, ou un genre d'endroit : un temple, une auberge, une boutique ? »",
           "choix": [
             {
               "id": "direction_chercher",
@@ -1356,7 +1356,7 @@
           ]
         },
         "direction_trouve": {
-          "texte": "« {lieu} ? C'est {direction}. Impossible de vous tromper. »",
+          "texte": "« {lieu} ? C'est {direction}. » Elle repose sa loupe. « On y livre souvent. »",
           "choix": [
             {
               "id": "direction_encore",
@@ -1371,7 +1371,7 @@
           ]
         },
         "direction_proche": {
-          "texte": "« “{recherche}” ? Connais pas. » Un temps de réflexion. « Vous ne voulez pas plutôt dire {suggestions} ? »",
+          "texte": "« “{recherche}” ? Connais pas. » Elle penche la tête. « Vous voulez dire {suggestions} ? »",
           "choix": [
             {
               "id": "direction_encore",
@@ -1386,7 +1386,7 @@
           ]
         },
         "direction_inconnu": {
-          "texte": "« “{recherche}” ? » Une moue perplexe. « Je ne connais rien de ce nom-là par ici, {prenom}. »",
+          "texte": "« “{recherche}” ? » Un haussement de sourcil. « Rien de ce nom-là à Mu, {prenom}. »",
           "choix": [
             {
               "id": "direction_encore",
@@ -1401,7 +1401,7 @@
           ]
         },
         "direction_type_propose": {
-          "texte": "« “{recherche}” ? » Un temps de réflexion. « Vous cherchez : {type} ? »",
+          "texte": "« “{recherche}” ? » Elle réfléchit. « Vous cherchez : {type} ? »",
           "choix": [
             {
               "id": "direction_type_non",
@@ -1411,7 +1411,7 @@
           ]
         },
         "direction_type_inconnu": {
-          "texte": "« Alors je ne vois aucun endroit de ce genre en ville, {prenom}. »",
+          "texte": "« Alors il n'y a aucun endroit de ce genre à Mu, {prenom}. »",
           "choix": [
             {
               "id": "direction_encore",

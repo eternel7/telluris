@@ -41,13 +41,11 @@ V = M.V
 
 SORTIE = os.path.join(RACINE, "jsons", "comptoir_d_aroha_a_importer.json")
 
-COMPTOIR = "lieu:comptoir_d_aroha_de_mu"
+COMPTOIR = M.COMPTOIR_AROHA
 AROHA = M.AROHA
-LABEL = "Le comptoir d'Aroha"
-IMAGE_PROVISOIRE = "marche_du_dome01.webp"
-TEXTE = ("Un renfoncement du marché sous un auvent de toile pâle, encombré de caisses ficelées et de paquets "
-		 "étiquetés au nom d'autres. Une balance de laiton, deux carnets ouverts, et sur une étagère quelques pièces "
-		 "rares qui attendent la prochaine enchère.")
+_L, LABEL, PORTE, CATEGORIE, TEXTE, DESCRIPTION = M.BOUTIQUES_DU_MARCHE[AROHA]
+IMAGE_PROVISOIRE = M.IMAGE_PROVISOIRE_ETAL
+aroha_livreuse = M.aroha_livreuse   # source unique : gen_mu_temples_marche (rejouable)
 
 
 def entree_aroha(marche):
@@ -55,47 +53,12 @@ def entree_aroha(marche):
 	for e in marche.get("pnj") or []:
 		if isinstance(e, dict) and e.get("character") == AROHA:
 			return dict(e)
-	return M.present(AROHA, M.nom_de(AROHA), "Une hobbit vive, un carnet à chaque main, qui vous attrape le coude.")
+	return M.present(AROHA, M.nom_de(AROHA), DESCRIPTION)
 
 
 def marche_sans_aroha(marche):
 	doc = V.sans_rev(marche)
 	doc["pnj"] = [e for e in doc.get("pnj") or [] if not (isinstance(e, dict) and e.get("character") == AROHA)]
-	return doc
-
-
-# Un négociant peut être tiré comme DESTINATAIRE d'une course (`transport.tient_boutique`) : sans ce choix, la
-# remise serait impossible au comptoir (seul `pnj:marchand_negociant` le portait). Mêmes placeholders.
-CHOIX_LIVRAISON = V.choix("livraison", "« Je vous apporte une livraison. »",
-						  action={"service": "transport", "op": "livrer"}, condition={"transport_a_livrer": True})
-NOEUDS_LIVRAISON = {
-	"transport_livre": V.noeud(
-		"Elle pose chaque colis sur sa balance, coche un carnet, puis l'autre. « {colis} colis, le compte y est, "
-		"{prenom}. » Elle glisse les pièces sur l'étagère, entre deux paquets. « {prime} pièces de cuivre. {expediteur} "
-		"saura que c'est arrivé : je le lui fais dire, c'est mon métier. »",
-		V.choix("ok", "« Ce fut un plaisir. »", "fin")),
-	"transport_livre_retour": V.noeud(
-		"« {colis} colis, pesés, notés. » Elle détache un feuillet de son carnet et le scelle d'un peu de cire. "
-		"« Je ne vous dois rien : c'est {donneur} qui paie les siens. Rapportez-lui ça, il fait foi. »",
-		V.choix("ok", "« J'y retourne. »", "fin")),
-	"transport_incomplet": V.noeud(
-		"Elle compte deux fois, et referme son carnet. « Le compte n'y est pas, {prenom}. Je paie ce qu'on me "
-		"livre, pas ce qu'on me promet. Et le temps court. »",
-		V.choix("ok", "« Je vais arranger ça. »", "fin")),
-}
-
-
-def aroha_livreuse(doc):
-	"""Le doc d'Aroha RELU, avec le choix de livraison en tête de l'accueil et le service `transport`."""
-	doc = V.sans_rev(doc)
-	noeuds = doc["dialogue"]["noeuds"]
-	accueil = noeuds[doc["dialogue"].get("noeud_depart") or "accueil"]
-	accueil["choix"] = [CHOIX_LIVRAISON] + [c for c in accueil.get("choix") or [] if c.get("id") != "livraison"]
-	noeuds.update(NOEUDS_LIVRAISON)
-	services = doc.setdefault("services", {}) or {}
-	services["transport"] = {"noeuds": {"livre": "transport_livre", "livre_retour": "transport_livre_retour",
-										"incomplet": "transport_incomplet"}}
-	doc["services"] = services
 	return doc
 
 
@@ -106,12 +69,12 @@ def docs_lot(par_id):
 	deja = par_id.get(COMPTOIR)
 	entree = next((dict(e) for e in (deja or {}).get("pnj") or []
 				   if isinstance(e, dict) and e.get("character") == AROHA), None) or entree_aroha(marche)
-	comptoir = {"_id": COMPTOIR, "type": "lieu", "label": LABEL, "image": IMAGE_PROVISOIRE, "categorie": "negociant",
+	comptoir = {"_id": COMPTOIR, "type": "lieu", "label": LABEL, "image": IMAGE_PROVISOIRE, "categorie": CATEGORIE,
 				"lieu_parent": M.MU, "texte": TEXTE, "pnj": [entree]}
 	if deja:
 		# Rayon, réserve, image définitive… posés par le jeu ou l'éditeur : on ne les écrase pas.
 		comptoir = {**comptoir, **V.sans_rev(deja), "categorie": "negociant", "lieu_parent": M.MU}
-	lien = M.lien(M.MARCHE, (0, 0), "Revenir au marché du Dôme", COMPTOIR, "Entrer au comptoir d'Aroha")
+	lien = M.lien(M.MARCHE, (0, 0), "Revenir au marché du Dôme", COMPTOIR, PORTE)
 	return [comptoir, lien, marche_sans_aroha(marche), aroha_livreuse(par_id[AROHA])]
 
 

@@ -11,15 +11,15 @@
 #   PNJ RELUS : leur accueil et leurs sujets restent ; leurs ventes par dialogue partent (le rayon les remplace) ;
 #   on leur GREFFE les choix, nœuds et services du tenancier générique `pnj:marchand_<catégorie>` relus du dump
 #   (courses à confier et à recevoir, escortes, directions), sans quoi la boutique, tirée comme donneur ou
-#   destinataire d'une course, ne saurait ni l'offrir ni la recevoir.
+#   destinataire d'une course, ne saurait ni l'offrir ni la recevoir — répliques réécrites dans LEUR voix
+#   (`gen_mu_temples_marche.VOIX_TENANCIERS`, source unique avec `BOUTIQUES_DU_MARCHE` et `greffer_tenancier`).
 #   Marché RELU : leurs entrées en sortent, ainsi que celle d'Aroha (lot précédent : l'importer seul après celui-ci
-#   la remettrait sinon). Retrait reporté dans gen_mu_temples_marche.marche.
+#   la remettrait sinon). Tout est reporté dans gen_mu_temples_marche (rejouable).
 #   Images provisoires : celle du marché, jusqu'au lot de dev/gen_images_mu.py.
 #   DELTA seul (CLAUDE.md §18), régénération idempotente.
 #
 # Usage : python dev/gen_etals_du_dome.py [jsons/telluris-dump-….json]
 
-import copy
 import importlib.util
 import json
 import os
@@ -43,24 +43,9 @@ M, V = A.M, A.V
 SORTIE = os.path.join(RACINE, "jsons", "etals_du_dome_a_importer.json")
 IMAGE_PROVISOIRE = A.IMAGE_PROVISOIRE
 
-# pnj → (lieu, label, libellé de la porte, catégorie, texte)
-ETALS = {
-	M.NGAIO: ("lieu:etal_de_ngaio_de_mu", "L'étal de Ngaio", "Entrer à l'étal de Ngaio", "jardinier",
-			  "Un étal bas contre un pilier du marché, des bacs d'eau où trempent des algues, des fougères d'eau en "
-			  "bottes et des légumes encore mouillés de l'aube. Des cadres de corail mort servent de claies ; une odeur "
-			  "de vase propre et de feuille coupée."),
-	M.MAREIKURA: ("lieu:flacons_de_mareikura_de_mu", "Les flacons de Mareikura", "Entrer chez Mareikura",
-				  "apothicairerie",
-				  "Une alcôve tendue de toile sombre, des rangées de flacons bouchés de cire, des bouquets d'herbes d'eau "
-				  "qui sèchent à l'envers. Un tabouret, un mortier de pierre, et le silence d'une vieille femme qui "
-				  "écoute avant de servir."),
-	M.PANIA: ("lieu:ecrin_de_pania_de_mu", "L'écrin de Pania", "Entrer à l'écrin de Pania", "bijouterie",
-			  "Un comptoir de nacre sous une lampe basse, des talismans de deuil et de mariage pendus à des fils de "
-			  "soie, des coraux sertis sous verre. Un établi minuscule, des pinces fines, une loupe qui ne quitte "
-			  "jamais l'œil de la bijoutière."),
-}
-QUITTENT_LE_MARCHE = (*ETALS, A.AROHA)
-NOEUDS_VENTE = ("vendu", "sans_fonds", "trop_charge")
+# pnj → (lieu, label, libellé de la porte, catégorie, texte) — source unique : gen_mu_temples_marche (rejouable)
+ETALS = {pid: v[:5] for pid, v in M.BOUTIQUES_DU_MARCHE.items() if pid in M.VOIX_TENANCIERS}
+QUITTENT_LE_MARCHE = tuple(M.BOUTIQUES_DU_MARCHE)   # Aroha comprise : le marché de ce lot ne doit pas la remettre
 
 
 def _entree(par_id, pid, lieu_id):
@@ -82,27 +67,7 @@ def etal(par_id, pid):
 	return doc
 
 
-def tenancier(pnj_doc, generique):
-	"""Le PNJ RELU : ventes par dialogue retirées, choix et nœuds du tenancier générique greffés (idempotent)."""
-	doc = V.sans_rev(pnj_doc)
-	gen = generique["dialogue"]
-	noeuds = doc["dialogue"]["noeuds"]
-	accueil = noeuds[doc["dialogue"].get("noeud_depart") or "accueil"]
-	greffes = [copy.deepcopy(c) for c in gen["noeuds"][gen["noeud_depart"]]["choix"] if c.get("next") != "fin"]
-	ids_greffes = {c["id"] for c in greffes}
-	propres = [c for c in accueil.get("choix") or []
-			   if c["id"] not in ids_greffes and (c.get("action") or {}).get("service") != "vente"]
-	fin = [c for c in propres if c.get("next") == "fin"]
-	accueil["choix"] = [c for c in propres if c.get("next") != "fin"] + greffes + fin
-	for n in NOEUDS_VENTE:
-		noeuds.pop(n, None)
-	for nid, n in gen["noeuds"].items():
-		if nid != gen["noeud_depart"]:
-			noeuds[nid] = copy.deepcopy(n)
-	services = {k: v for k, v in (doc.get("services") or {}).items() if k != "vente"}
-	services.update(copy.deepcopy(generique.get("services") or {}))
-	doc["services"] = services
-	return doc
+tenancier = M.greffer_tenancier
 
 
 def marche_sans(marche):

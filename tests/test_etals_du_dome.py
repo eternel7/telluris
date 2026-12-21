@@ -31,8 +31,11 @@ G = _gen() if DUMPS else None
 def etats():
 	with open(DUMPS[-1], encoding="utf-8") as f:
 		base = {d["_id"]: d for d in json.load(f)["docs"]}
-	lot = G.delta(G.docs_lot(base), base)
-	return base, dict(base, **{d["_id"]: d for d in lot})
+	# Ordre d'import : le lot d'Aroha (dev/gen_comptoir_d_aroha.py), puis celui-ci.
+	final = dict(base)
+	for gen in (G.A, G):
+		final.update({d["_id"]: d for d in gen.delta(gen.docs_lot(final), final)})
+	return base, final
 
 
 def test_chaque_marchand_tient_sa_boutique_de_mu(etats):
@@ -90,3 +93,31 @@ def test_regeneration_idempotente(etats):
 	importe = copy.deepcopy(final)
 	assert G.delta(G.docs_lot(importe), importe) == []
 	assert G.fautes_du_lot(G.docs_lot(importe), importe) == []
+
+
+def test_repliques_dans_leur_voix_avec_les_placeholders_du_generique(etats):
+	import re
+	base, final = etats
+	ph = lambda t: sorted(set(re.findall(r"\{[a-z_]+\}", t)))  # noqa: E731
+	for pid, (_lieu, _l, _p, categorie, _t) in G.ETALS.items():
+		gen = base["pnj:marchand_" + categorie]["dialogue"]
+		noeuds = final[pid]["dialogue"]["noeuds"]
+		for nid, n in gen["noeuds"].items():
+			if nid == gen["noeud_depart"]:
+				continue
+			assert noeuds[nid]["texte"] != n["texte"], (pid, nid)
+			assert ph(noeuds[nid]["texte"]) == ph(n["texte"]), (pid, nid)
+			assert noeuds[nid]["choix"] == n["choix"], (pid, nid)
+		# Aucune voix en trop : chaque réplique écrite répond à un nœud du générique.
+		assert set(G.M.VOIX_TENANCIERS[pid]) == set(gen["noeuds"]) - {gen["noeud_depart"]}
+
+
+def test_gen_mu_temples_marche_rejoue_les_boutiques_a_l_identique(etats):
+	_, final = etats
+	M = G.M
+	docs = [M.marche(final[M.MARCHE])] + M.boutiques_du_marche() + M.pnj_relus_au_dump(M.pnj_neufs(), final)
+	for d in docs:
+		if d["_id"] == M.MARCHE or d["_id"] in M.BOUTIQUES_DU_MARCHE or d.get("type") in ("lieu", "connection") \
+				and any(d["_id"] == v[0] or d["_id"] == f"link:{v[0].split(':', 1)[1]}_to_marche_du_dome"
+						for v in M.BOUTIQUES_DU_MARCHE.values()):
+			assert d == M.sans_rev(final[d["_id"]]), d["_id"]
