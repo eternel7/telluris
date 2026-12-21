@@ -8,8 +8,11 @@ cueillir, prospecter, chercher des pierres), sans rapport obligé avec une quêt
 - Portée : le lieu où elle a été posée. Effacée à l'arrivée dans un autre lieu
   (`routers/user._effets_arrivee`), et INERTE si le lieu courant n'est plus le sien
   (défense en profondeur : débarquement, banc 🧪…).
-- Offre : seules les activités que le lieu PEUPLÉ (`zones.peupler_lieu`) rend possibles —
-  des rencontres pour la chasse, une ressource de la famille sinon.
+- Offre : seules les activités que la CASE rend possibles, dans le lieu PEUPLÉ
+  (`zones.peupler_lieu`) : une zone active à cette case dont la `table_evenements` porte le
+  type visé (`combat` / `ressource`, poids > 0) ET du contenu de l'activité dans les zones
+  actives (rencontres pour la chasse, ressource de la famille sinon). Au cœur d'une cité, hors
+  des zones de nature, rien. Recalculée à chaque pas (le menu suit la case).
 - Effet, à chaque tour (pas ET attente) : le poids des entrées `table_evenements` du type
   visé (`combat` / `ressource`) × `FOCUS_ACTIVITE_EVENEMENT_MULT` dans les zones où l'activité
   a de quoi s'exercer ; à la récolte, les ressources de la famille × `FOCUS_ACTIVITE_CIBLE_MULT`.
@@ -22,6 +25,7 @@ contre les clés de `ACTIVITES[*].familles` — jamais d'id d'item en dur.
 """
 
 import models.character_stats as character_stats
+from utils.zones import cles_actives, compute_zone_intensity, load_zone_defs_for_lieu
 
 # Ordre = ordre du menu. `evenement` = type d'entrée de `table_evenements` favorisé.
 # `familles` : clés comparées (en minuscules) à la catégorie, la sous-catégorie et aux tags
@@ -77,13 +81,35 @@ def _zones_de(lieu_peuple: dict, activite: dict, get_doc_fn) -> tuple:
 	return zones, items
 
 
-def activites_du_lieu(lieu_peuple: dict | None, get_doc_fn) -> list:
-	"""Entrées du menu ⋮ : `[{cle, icone, label}]`, dans l'ordre de `ACTIVITES`. Vide pour un
-	lieu sans zone d'influence (aucun événement n'y est jamais tiré)."""
-	if not (lieu_peuple or {}).get("zone_influences"):
+def _actifs_a(lieu_peuple: dict, position: dict | None, get_doc_fn) -> tuple:
+	"""(clés de localisation actives, zone-defs actives) à la case `position`."""
+	placements = (lieu_peuple or {}).get("zone_influences") or []
+	if not placements:
+		return set(), []
+	pos = position or {}
+	px, py = pos.get("x", 0), pos.get("y", 0)
+	zone_defs = load_zone_defs_for_lieu(lieu_peuple, get_doc_fn)
+	actifs = [p for p in placements
+			  if zone_defs.get(p.get("zone"))
+			  and compute_zone_intensity(px, py, p, zone_defs[p["zone"]]) > 0.0]
+	return cles_actives(actifs), [zone_defs[p["zone"]] for p in actifs]
+
+
+def _evenement_possible(zone_defs: list, type_evt: str) -> bool:
+	return any(e.get("type") == type_evt and (e.get("poids", 1) or 0) > 0
+			   for zd in zone_defs for e in (zd.get("table_evenements") or []))
+
+
+def activites_du_lieu(lieu_peuple: dict | None, get_doc_fn, position: dict | None) -> list:
+	"""Entrées du menu ⋮ à la case `position` : `[{cle, icone, label}]`, dans l'ordre de
+	`ACTIVITES`. Vide hors de toute zone d'influence active (cœur de cité, lieu sans zone)."""
+	cles, defs = _actifs_a(lieu_peuple, position, get_doc_fn)
+	if not cles:
 		return []
 	return [{"cle": a["cle"], "icone": a["icone"], "label": a["label"]}
-			for a in ACTIVITES if _zones_de(lieu_peuple, a, get_doc_fn)[0]]
+			for a in ACTIVITES
+			if _evenement_possible(defs, a["evenement"])
+			and _zones_de(lieu_peuple, a, get_doc_fn)[0] & cles]
 
 
 # ── État ──────────────────────────────────────────────────────────────────────

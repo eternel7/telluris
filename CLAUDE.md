@@ -274,7 +274,7 @@ utils/
                          #   et idempotents ; la recette porte `sur_commande` (hors tick)
   focalisation.py        # 🧭 lieu (BFS) / 🎯 quête (biais probabiliste)
   activites.py           # activité du moment (pur) : ⋮ d'« Attendre un tour » — chasser / bois / cueillir / prospecter /
-                         #   pierres, offre lue dans le lieu PEUPLÉ, propre au lieu, champ `activite` à part de la focalisation ;
+                         #   pierres, offre lue à la CASE (zones actives du lieu PEUPLÉ), propre au lieu, champ `activite` à part de la focalisation ;
                          #   biais combat/ressource puis famille (catégorie, sous-catégorie, tags), un seul par type, 🎯 d'abord
   renseignement.py       # 🔎 se renseigner (pur) : méthodes par vocation (`rules:renseignement`), pistes DÉRIVÉES
                          #   (rencontres/ressources + zones, donjons, rayons), jet d100 à 3 niveaux, rumeur fausse,
