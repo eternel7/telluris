@@ -95,6 +95,8 @@ def resolve_zone_event(
     `boost` (focalisation) : {"type": "combat"|"ressource", "mult": float, "zones": set}
     — multiplie le poids des entrées du type visé si l'une des `zones` (clés de
     localisation : zone_def ids, ou `<zone>@<i>` d'un placement à contenu propre) est active. Ne touche PAS à la probabilité de déclenchement.
+    Une LISTE de boosts est admise (🎯 quête puis activité du moment, `utils/activites.py`) :
+    un seul par type d'entrée, le premier ACTIF de la liste — jamais de multiplication.
 
     `rand_fn` : tirage de déclenchement injectable (tests) — `random.random` par défaut.
 
@@ -125,16 +127,17 @@ def resolve_zone_event(
     proba_globale = max(intensity for intensity, _ in active)
 
     # Composite weighted event table
-    boost_actif = bool(
-        boost and (boost.get("zones") or set()) & cles
-    )
+    mult_par_type: dict = {}
+    for b in (boost if isinstance(boost, list) else [boost]):
+        if b and (b.get("zones") or set()) & cles and b.get("type") not in mult_par_type:
+            mult_par_type[b.get("type")] = b["mult"]
     entries = []
     weights = []
     for intensity, zone_def in active:
         for entry in zone_def.get("table_evenements", []):
             w = entry.get("poids", 1) * intensity
-            if boost_actif and entry.get("type") == boost["type"]:
-                w *= boost["mult"]
+            if entry.get("type") in mult_par_type:
+                w *= mult_par_type[entry.get("type")]
             entries.append(entry)
             weights.append(w)
 
@@ -175,7 +178,8 @@ def resolve_zone_event(
 
 
 def resolve_recolte(event: dict | None, lieu_doc: dict, get_doc_fn,
-                    favori: str | None = None, favori_mult: float = 1.0) -> str | None:
+                    favori: str | None = None, favori_mult: float = 1.0,
+                    favoris: dict | None = None) -> str | None:
     """Ressource récoltable pour un événement de zone de type « ressource ».
 
     Candidats = items de `lieu_doc["ressources"]` dont les `zones` recoupent les clés
@@ -186,11 +190,17 @@ def resolve_recolte(event: dict | None, lieu_doc: dict, get_doc_fn,
 
     `favori`/`favori_mult` (focalisation) : l'item favori pèse `favori_mult` dans le
     tirage (1.0 pour les autres) — sans favori, tirage uniforme inchangé.
+    `favoris` (activité du moment) : `{item_id: mult}` de la famille, appliqué seulement
+    quand le favori de la quête n'est pas au pool (un seul biais par tirage).
     """
     def _choix_pondere(ids: list) -> str:
-        if favori is None or favori not in ids:
+        if favori is not None and favori in ids:
+            poids = {favori: favori_mult}
+        else:
+            poids = {i: m for i, m in (favoris or {}).items() if i in ids}
+        if not poids:
             return random.choice(ids)
-        weights = [max(0.0, favori_mult) if iid == favori else 1.0 for iid in ids]
+        weights = [max(0.0, poids.get(iid, 1.0)) for iid in ids]
         if sum(weights) <= 0:
             return random.choice(ids)  # repli uniforme (poids tous nuls)
         return random.choices(ids, weights=weights, k=1)[0]

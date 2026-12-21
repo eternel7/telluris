@@ -278,6 +278,8 @@ Une zone vaut pour **les trois `cible`**. La forme est toujours filtrée par le 
 ### Focalisation — 🧭 lieu / 🎯 quête
 Un personnage focalise **UNE seule chose à la fois** (`character["focalisation"]`). Guidage (lieu) par BFS sur le graphe de `connection` + direction A* ; biais (quête) sur le tirage d'événement/espèce (`FOCUS_EVENEMENT_MULT`/`FOCUS_CIBLE_MULT`) ; effacement automatique à l'arrivée, à la fin de quête ou à l'objectif atteint. Logique pure `utils/focalisation.py`, couverte par `tests/test_focalisation.py`. `POST /api/focaliser` → `{focalisation, guidage}`. UI : boutons 🧭 (onglet 🤝) et 🎯 (onglet 📜).
 
+**Activité du moment** (`utils/activites.py`, `POST /api/activite {cle|null}` → `{activite, activites}`) : ⋮ accolé à « ⌛ Attendre un tour ». Champ `character.activite = {cle, lieu}` À PART de la focalisation ; offre = activités que le lieu PEUPLÉ rend possibles (rencontres → 🏹, ressource de la famille sinon) ; effacée par `_effets_arrivee`, inerte hors de son lieu. Biais à chaque tour (pas et attente) : `resolve_zone_event` reçoit `[boost quête, boost activité]` — un seul par type, le premier actif ; `resolve_recolte(favoris=…)` n'agit que si le favori de quête n'est pas au pool. Couvert par `tests/test_activites.py`.
+
 
 ### Pouvoirs d'un objet porté — `utils/pouvoirs_objets.py`
 - Champ item `competences` : ids `sort:` / `competence:` EXISTANTS, ou `{id, restriction}`. Actif tant que l'objet est **équipé** ; rien n'est appris ni écrit (`sorts_connus` intact).

@@ -254,6 +254,18 @@
 		.sablier-attente.tourne { animation: sablier-retourne 0.7s ease-in-out infinite; }
 		@keyframes sablier-retourne { from { transform: rotate(0deg); } to { transform: rotate(180deg); } }
 		@media (prefers-reduced-motion: reduce) { .sablier-attente.tourne { animation-duration: 2s; } }
+		/* Activité du moment (utils/activites.py) : un ⋮ étroit RONGE le bout du bouton
+		   « Attendre un tour » et ouvre le menu (classes du menu ⚙️). Sans activité possible
+		   dans le lieu, pas de ⋮ : le bouton garde toute la largeur. */
+		.attendre-ligne { position: relative; display: flex; }
+		.attendre-ligne > #btn-attendre { flex: 1 1 auto; min-width: 0; width: auto; }
+		.attendre-ligne > .activite-btn {
+			flex: 0 0 30px; width: 30px; padding: 8px 0; text-align: center;
+			border-left-color: transparent; box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.12);
+		}
+		.attendre-ligne > .activite-btn[aria-expanded="true"] { border-color: var(--accent-color); }
+		.attendre-ligne > #btn-attendre:has(+ .activite-btn) { border-right-color: transparent; }
+		#activite-menu { right: 0; }
 		/* Récolte / Cap 🧭 : dépliage en hauteur + fondu (`_basculerDepliable`). Rendu ouvert
 		   par Jinja au chargement : aucune animation à l'arrivée, seulement en cours de jeu. */
 		.bloc-depliable {
@@ -2443,7 +2455,9 @@
 					{% if dimensions %}
 					{# Ex-case centrale du pavé. Comme avant, `verrouillerFleches` ne le touche pas
 					   (pas de `data-sdx`) : un double clic est absorbé par la garde `isMoving`. #}
-					<li><button class="sub-loc-btn" id="btn-attendre" onclick="waitTurn()"><span class="sablier-attente" aria-hidden="true">⌛</span> Attendre un tour</button></li>
+					<li class="attendre-ligne"><button class="sub-loc-btn" id="btn-attendre" onclick="waitTurn()"{% if activite %} title="Attendre en s'occupant : {{ activite.label }}"{% endif %}><span class="sablier-attente" aria-hidden="true">⌛</span> Attendre un tour<span id="attendre-activite">{% if activite %} · {{ activite.icone }}{% endif %}</span></button>
+					{%- if activites %}<button type="button" class="sub-loc-btn activite-btn" id="activite-btn" title="S'occuper en attendant : chasser, chercher du bois…" aria-label="Choisir une activité" aria-haspopup="menu" aria-expanded="false" aria-controls="activite-menu" onclick="basculerMenuActivite()">⋮</button>
+					<span class="affichage-menu" id="activite-menu" role="menu" hidden></span>{% endif %}</li>
 					{% endif %}
 					{# Une étable n'a aucun besoin : elle revend le harnachement (marche.puiser_revente). #}
 					{% if achat_sous_categories or est_negociant or est_etable %}
@@ -4587,7 +4601,7 @@
 					<h4>Explorer</h4>
 					<ul>
 						<li>Déplacez-vous avec les flèches (sur la carte, ou flottantes via le menu ⚙️). La liste des <strong>Lieux</strong> permet d'entrer dans un bâtiment ou de changer de zone.</li>
-						<li>Chaque pas fait passer un tour : vous regagnez un peu de PV et de PM, et les effets temporaires s'écoulent. « ⌛ Attendre un tour » fait de même sans bouger.</li>
+						<li>Chaque pas fait passer un tour : vous regagnez un peu de PV et de PM, et les effets temporaires s'écoulent. « ⌛ Attendre un tour » fait de même sans bouger ; son ⋮ choisit de quoi s'occuper dans le lieu (chasser, chercher du bois, cueillir…), ce qui rend ces rencontres plus fréquentes jusqu'à ce que vous le quittiez.</li>
 						<li>Hors des murs, les rencontres sont plus fréquentes et plus dangereuses. On découvre aussi des ressources à récolter.</li>
 						<li>Découvrir un nouveau lieu rapporte de l'expérience.</li>
 					</ul>
@@ -5040,6 +5054,66 @@
 		} catch (err) { console.error('Erreur focalisation', err); }
 	}
 	function focaliserLieu(lieuId) { _postFocaliser('lieu', lieuId); }
+
+	// ── Activité du moment (⋮ de « ⌛ Attendre un tour », utils/activites.py) ──────
+	// Une seule à la fois, propre au lieu (effacée au départ : la page se recharge). Le menu
+	// n'offre que ce que le lieu rend possible ; le serveur le revérifie (POST /api/activite).
+	let _activite = {{ activite | tojson | safe }};
+	let _activites = {{ activites | tojson | safe }};
+	function _rendreActivite() {
+		const marque = document.getElementById('attendre-activite');
+		if (marque) marque.textContent = _activite ? ' · ' + _activite.icone : '';
+		const btn = document.getElementById('btn-attendre');
+		if (btn) {
+			if (_activite) btn.title = "Attendre en s'occupant : " + _activite.label;
+			else btn.removeAttribute('title');
+		}
+		const menu = document.getElementById('activite-menu');
+		if (!menu) return;
+		const cle = _activite ? _activite.cle : '';
+		menu.innerHTML = [{ cle: '', icone: '', label: 'Rien de spécial' }].concat(_activites || []).map(a =>
+			`<button type="button" role="menuitemradio" class="affichage-item" data-activite="${escapeHtml(a.cle || '')}" aria-checked="${a.cle === cle}">${a.icone ? escapeHtml(a.icone) + ' ' : ''}${escapeHtml(a.label)}</button>`
+		).join('');
+	}
+	function basculerMenuActivite() {
+		const menu = document.getElementById('activite-menu');
+		if (!menu) return;
+		if (!menu.hidden) return fermerMenuActivite();
+		_rendreActivite();
+		menu.hidden = false;
+		document.getElementById('activite-btn').setAttribute('aria-expanded', 'true');
+	}
+	function fermerMenuActivite() {
+		const menu = document.getElementById('activite-menu');
+		if (!menu || menu.hidden) return;
+		menu.hidden = true;
+		const btn = document.getElementById('activite-btn');
+		if (btn) btn.setAttribute('aria-expanded', 'false');
+	}
+	async function choisirActivite(cle) {
+		fermerMenuActivite();
+		if ((_activite ? _activite.cle : '') === cle) return;
+		try {
+			const res = await fetch('api/activite', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ cle: cle || null }),
+			});
+			const data = await res.json().catch(() => ({}));
+			if (!res.ok) { showToast(data.detail || "Impossible de s'y mettre ici."); return; }
+			_activite = data.activite || null;
+			if (Array.isArray(data.activites)) _activites = data.activites;
+			_rendreActivite();
+			showToast(_activite ? _activite.icone + ' ' + _activite.label + ' en attendant' : 'Vous ne vous occupez de rien de particulier');
+		} catch (err) { console.error('Erreur activité', err); }
+	}
+	document.addEventListener('click', e => {
+		const choix = e.target.closest('#activite-menu [data-activite]');
+		if (choix) { choisirActivite(choix.dataset.activite); return; }
+		const ligne = document.querySelector('.attendre-ligne');
+		if (ligne && !ligne.contains(e.target)) fermerMenuActivite();
+	});
+	document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerMenuActivite(); });
 	function focaliserQuete(queteId) { _postFocaliser('quete', queteId); }
 	_refreshGuidage();
 	// DIRS (et VALID_MOVES / getFinalMask / navAllows) proviennent de scripts/nav.js (partagé).

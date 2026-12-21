@@ -644,6 +644,12 @@ CARCASSE_PRIX_EXPOSANT: float = 2.66
 # cible elle-même dans le tirage (espèce dans le pool de combat, item dans la récolte).
 FOCUS_EVENEMENT_MULT: float = 3.0
 FOCUS_CIBLE_MULT: float = 3.0
+# Activité du moment (⋮ de « ⌛ Attendre un tour », utils/activites.py) : chasser, bois,
+# cueillette… sans quête. Même mécanique, multiplicateurs propres : le type d'événement
+# visé, puis les ressources de la famille à la récolte. Un seul biais par type de tirage,
+# celui de la quête 🎯 d'abord.
+FOCUS_ACTIVITE_EVENEMENT_MULT: float = 2.0
+FOCUS_ACTIVITE_CIBLE_MULT: float = 3.0
 
 # ── Sorts (magie) ────────────────────────────────────────────────────────────────
 # Apprendre un sort coûte des points de caractéristique : (niveau_sort + 1) × SORT_COUT_COEFF
@@ -1446,6 +1452,8 @@ def current_world_variables() -> dict:
 		"CARCASSE_PRIX_EXPOSANT": CARCASSE_PRIX_EXPOSANT,
 		"FOCUS_EVENEMENT_MULT": FOCUS_EVENEMENT_MULT,
 		"FOCUS_CIBLE_MULT": FOCUS_CIBLE_MULT,
+		"FOCUS_ACTIVITE_EVENEMENT_MULT": FOCUS_ACTIVITE_EVENEMENT_MULT,
+		"FOCUS_ACTIVITE_CIBLE_MULT": FOCUS_ACTIVITE_CIBLE_MULT,
 		"SORT_COUT_COEFF": SORT_COUT_COEFF,
 		"CONCENTRATION_VOL_DIV": CONCENTRATION_VOL_DIV,
 		"SORT_VOCATIONS_DEPART": list(SORT_VOCATIONS_DEPART),
@@ -1632,6 +1640,7 @@ def load_world_variables() -> dict:
 	global QUETE_RANG_PART_NIVEAU, XP_MONSTRE_PART_NIVEAU
 	global CARCASSE_PRIX_REF_XP, CARCASSE_PRIX_REF_CUIVRE, CARCASSE_PRIX_EXPOSANT
 	global FOCUS_EVENEMENT_MULT, FOCUS_CIBLE_MULT
+	global FOCUS_ACTIVITE_EVENEMENT_MULT, FOCUS_ACTIVITE_CIBLE_MULT
 	global SORT_COUT_COEFF, MAGIE_ECOLE_COUT_COEFF, COMPETENCE_COUT_COEFF
 	global CHARGE_MAGIE_FRANCHISE, CHARGE_MAGIE_PEN_MAX, CHARGE_MAGIE_PENTE_SURCHARGE
 	global CHARGE_MAGIE_PEN_PLAFOND, SENSIBILITE_CHARGE_DEFAUT, CHARGE_MAGIQUE_COEF_MAX
@@ -1963,6 +1972,8 @@ def load_world_variables() -> dict:
 
 	FOCUS_EVENEMENT_MULT = float(v.get("FOCUS_EVENEMENT_MULT", FOCUS_EVENEMENT_MULT))
 	FOCUS_CIBLE_MULT     = float(v.get("FOCUS_CIBLE_MULT", FOCUS_CIBLE_MULT))
+	FOCUS_ACTIVITE_EVENEMENT_MULT = float(v.get("FOCUS_ACTIVITE_EVENEMENT_MULT", FOCUS_ACTIVITE_EVENEMENT_MULT))
+	FOCUS_ACTIVITE_CIBLE_MULT     = float(v.get("FOCUS_ACTIVITE_CIBLE_MULT", FOCUS_ACTIVITE_CIBLE_MULT))
 
 	SORT_COUT_COEFF = max(0, int(v.get("SORT_COUT_COEFF", SORT_COUT_COEFF)))
 	# Plancher à 1 : c'est un DIVISEUR (seuil_concentration divise la Volonté par lui).

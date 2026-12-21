@@ -76,6 +76,7 @@ from utils import traces as traces_util
 from utils import traversee as traversee_util
 from utils import bruit as bruit_util
 from utils import zones as zones_util
+from utils import activites as activites_util
 from utils import expedition as expedition_util
 from utils import pnj as pnj_util
 from utils import intro as intro_util
@@ -1358,6 +1359,9 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# initial (le changement de lieu recharge la page → l'état doit survivre au reload).
 	focalisation_payload = focalisation.payload_client(character, get_doc)
 	guidage_payload = focalisation.guidage(character, grid_doc, find_docs, get_doc)
+	# Activité du moment : menu ⋮ du bouton « ⌛ Attendre un tour » (utils/activites.py).
+	activites_payload = activites_util.activites_du_lieu(
+		zones_util.peupler_lieu(grid_doc, get_doc), get_doc) if grid_doc else []
 
 	# Intro narrative : overlay au premier rendu (tant qu'aucune raison de fuite n'est
 	# choisie) — le bloc de personnalisation vit sur le doc lieu de la cité.
@@ -1517,6 +1521,8 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 			"journal": journal_util.journal_payload(character, get_doc),
 			"focalisation": focalisation_payload,
 			"guidage": guidage_payload,
+			"activite": activites_util.payload(character),
+			"activites": activites_payload,
 			# Traversée maritime en cours (utils/traversee.py) : mode voyage — le navire avance
 			# seul, pavé et lieux masqués. None à terre.
 			"traversee": traversee_payload_play(character),

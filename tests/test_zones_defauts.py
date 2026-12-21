@@ -223,6 +223,7 @@ LECTEURS = {
 	"utils/renseignement.py": "index peuplé par routers/renseignement",
 	"routers/renseignement.py": "_index_chaine / _index_complet / _contexte peuplent",
 	"utils/focalisation.py": "boost_zone_event reçoit le lieu peuplé de routers/user._evenement_de_zone",
+	"utils/activites.py": "reçoit le lieu peuplé de routers/user (_evenement_de_zone, /api/activite) et de main.py (/play)",
 	"utils/guides.py": "index_lieux(…, get_doc_fn) peuple",
 	"utils/colonisation.py": "reçoit le pays peuplé de routers/colonisation",
 	"routers/colonisation.py": "lire_site / fonder peuplent",

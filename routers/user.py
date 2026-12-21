@@ -54,6 +54,7 @@ from utils import sorts as sorts_util
 from utils import competences as competences_util
 from utils import slots_actions
 from utils import focalisation
+from utils import activites
 from utils import guides
 from utils import intro
 from utils import transport
@@ -553,10 +554,12 @@ def _set_ressource_recoltable(character: dict, zone_event: dict | None, lieu_doc
 	"""Pose (ou efface) le champ transitoire `ressource_recoltable` selon l'événement de zone.
 	Si l'événement est de type « ressource » et qu'une ressource est récoltable, on stocke une
 	réf `{item, poids}` (poids d'instance tiré dans les bornes de l'item) ; sinon None.
-	`favori` (focalisation) = (item_id, mult) → pondère le tirage de récolte."""
+	`favori` (focalisation) = (item_id, mult) → pondère le tirage de récolte ; l'activité du
+	moment (`utils/activites.py`) pondère sa famille quand ce favori n'est pas au pool."""
 	item_id = resolve_recolte(zone_event, lieu_doc, get_doc,
 		favori=favori[0] if favori else None,
-		favori_mult=favori[1] if favori else 1.0)
+		favori_mult=favori[1] if favori else 1.0,
+		favoris=activites.favoris_recolte(character, lieu_doc, get_doc))
 	if not item_id:
 		character["ressource_recoltable"] = None
 		return
@@ -577,7 +580,9 @@ def _evenement_de_zone(character: dict, lieu_doc: dict, pos: dict) -> tuple:
 	zone_defs = load_zone_defs_for_lieu(lieu_peuple, get_doc)
 	zone_event = resolve_zone_event(
 		pos["x"], pos["y"], lieu_peuple["zone_influences"], zone_defs,
-		boost=focalisation.boost_zone_event(character, lieu_peuple, get_doc),
+		# 🎯 quête d'abord, puis l'activité du moment : un seul biais par type d'événement.
+		boost=[focalisation.boost_zone_event(character, lieu_peuple, get_doc),
+			   activites.boost_zone_event(character, lieu_peuple, get_doc)],
 		facteur_combat=_facteur_combat_bruit(character, lieu_doc, pos) * _facteur_combat_fete(character, lieu_doc))
 	return zone_event, lieu_peuple
 
@@ -756,6 +761,8 @@ def _effets_arrivee(character: dict, destination: str, destination_pos: dict,
 	quetes.maj_progress_visite(character, destination)
 	# Focalisation : arrivée au lieu guidé → effacée + toast côté client.
 	focus_atteint = focalisation.effacer_si_lieu_atteint(character, destination)
+	# Activité du moment (⋮ d'« Attendre un tour ») : propre au lieu quitté.
+	activites.effacer(character)
 	xp_gain = 0
 	niveau_up = False
 	niveau_new = compute_character_level(character.get("xp_total", 0))
@@ -1099,6 +1106,29 @@ def focaliser(
 		"focalisation": focalisation.payload_client(character, get_doc),
 		"guidage": focalisation.guidage(character, lieu_doc, find_docs, get_doc),
 	}
+
+
+@user_router.post("/activite")
+def choisir_activite(
+	current_user: Annotated[User, Depends(get_current_user)],
+	body: dict = Body(...)):
+	"""Pose (`{"cle": "bois"}`) ou retire (`{"cle": null}`) l'activité du moment dans le lieu
+	courant (`utils/activites.py`) — refusée si le lieu ne la rend pas possible. Distincte de
+	la focalisation. Réponse : {activite, activites} pour resync du menu ⋮."""
+	if not current_user:
+		raise HTTPException(status_code=401, detail="Invalid session credentials")
+	character = get_selected_character(current_user)
+	if not character:
+		raise HTTPException(status_code=406, detail="Aucun personnage sélectionné")
+	cle = (body or {}).get("cle") or None
+	lieu_doc = get_doc(character.get("lieu")) or {}
+	offertes = activites.activites_du_lieu(peupler_lieu(lieu_doc, get_doc), get_doc)
+	if cle is not None and cle not in {a["cle"] for a in offertes}:
+		raise HTTPException(status_code=422, detail="Rien de tel à faire ici.")
+	activites.poser(character, cle)
+	if save_doc(character) is None:
+		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+	return {"activite": activites.payload(character), "activites": offertes}
 
 
 _VALID_STATS = {"V", "F", "R", "Ag", "Vol", "Int", "Cha", "Ch"}
