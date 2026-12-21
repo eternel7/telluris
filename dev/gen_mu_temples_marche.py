@@ -41,6 +41,7 @@
 #
 # Usage : python dev/gen_mu_temples_marche.py [jsons/telluris-dump-….json]
 
+import copy
 import importlib.util
 import json
 import os
@@ -84,15 +85,16 @@ FORGE = "lieu:forge_de_resonance_de_mu"
 ARTEFACTS = "lieu:atelier_d_artefacts_de_mu"
 
 # Portes sur la grille de Mu (16 px par case sur mu_capital.webp, 1408 × 768) : la case praticable
-# reliée au seuil la plus proche du pied de chaque édifice sur l'image.
+# reliée au seuil la plus proche du pied de chaque édifice sur l'image. Alignées le 21/12/2026 sur les positions
+# retouchées en base depuis l'éditeur (entre parenthèses : celles d'origine de ce générateur).
 PORTES = {
-	INSTITUT: (34, 23),      # géant de gauche (anciennement (44, 20), au pied du temple du fond)
-	CONSEIL: (55, 22),       # géant de droite
-	UANNA: (44, 17),         # temple du fond
-	ENMEBULUGGA: (60, 29),   # dôme de droite, au bord de la bulle
-	TANGAROA: (25, 31),      # petit temple aux deux bassins, au bord de la bulle
-	FORGE: (50, 27),         # près du marché
-	ARTEFACTS: (56, 31),
+	INSTITUT: (37, 21),      # géant de gauche (34, 23) ; à l'origine (44, 20), au pied du temple du fond
+	CONSEIL: (50, 20),       # géant de droite (55, 22)
+	UANNA: (43, 16),         # temple du fond (44, 17)
+	ENMEBULUGGA: (61, 25),   # dôme de droite, au bord de la bulle (60, 29)
+	TANGAROA: (23, 27),      # petit temple aux deux bassins, au bord de la bulle (25, 31)
+	FORGE: (28, 24),         # (50, 27), près du marché
+	ARTEFACTS: (57, 30),     # (56, 31) d'avant : case isolée par l'eau du canal (21/12) ; quai du même édifice
 }
 
 IMAGES_LIEUX = {
@@ -321,12 +323,9 @@ def pnj_neufs():
 			"vous regarder. « Ce que je vends est cueilli à l'aube, contre la paroi. Après, ça tourne. »",
 			[("lisiere", "« La lisière, c'est loin ? »",
 			  "« Au bout du quai, là où l'or du dôme tourne au vert. Ne frappez pas contre la pierre, si vous n'y "
-			  "êtes pas obligé : mon équipe l'a fait toute une nuit, et ce sont des murènes qui ont répondu. »")],
-			vente=[("item:Feves_de_carreau", 6, "Acheter des fèves des marées."), ("item:Chou_pomme", 8, "Acheter un chou pommé."),
-				   ("item:Panais_de_sillon", 8, "Acheter des panais de sillon.")],
-			textes_vente=("Elle emballe {objet} dans une feuille humide. « {prix}. Vous les mangerez frais. »",
-						  "Elle compte, et vous rend ce que vous lui tendiez. « Pas assez, l'invité. »",
-						  "« Vous ne porterez pas ça en plus. » Elle repose {objet} dans son bac.")),
+			  "êtes pas obligé : mon équipe l'a fait toute une nuit, et ce sont des murènes qui ont répondu. »")]),
+		# (21/12) Ngaio, Mareikura et Pania vendent au rayon de leur étal (ETALS, plus bas) : plus de vente par
+		# dialogue ; `generer` leur greffe le tenancier de leur catégorie, dans leur voix (VOIX_TENANCIERS).
 		pnj(RURU, "Rūrū Aperahama", "humain",
 			"Poissonnier du marché du Dôme. Les prises sont rares, depuis que les eaux sont presque vides.",
 			"Un gros homme jovial devant un étal presque vide, qui a l'air d'un deuil en train de plaisanter. « Du "
@@ -345,12 +344,7 @@ def pnj_neufs():
 			  "« Du corail mort, jamais du vivant. Le vivant ne se broie pas, il s'écoute. L'Institut a des gens pour ça. »"),
 			 ("pression", "« Un remède contre la pression des grands fonds ? »",
 			  "« Les gens d'en haut ont la tête qui tourne les premiers jours. Du repos, de l'eau, une tisane. Rien de "
-			  "plus. Ceux qui vendent autre chose vous mentent. »")],
-			vente=[("item:Tisane_concentration", 25, "Acheter une tisane de concentration."),
-				   ("item:Hydromel_du_pelerin", 60, "Acheter de l'hydromel du pèlerin.")],
-			textes_vente=("Elle verse dans un flacon sans le regarder. « {prix}. Bien. »",
-						  "« Pas assez. Je sens le poids de votre bourse. »",
-						  "« Vous n'avez plus de place. Je ne vous vendrai pas de quoi vous encombrer. »")),
+			  "plus. Ceux qui vendent autre chose vous mentent. »")]),
 		# ── Marché : armuriers et bijoutiers ──
 		pnj(PANIA, "Pania Whetū", "elfe",
 			"Bijoutière du marché du Dôme : talismans de deuil et de mariage, bijoux sertis de corail.",
@@ -596,17 +590,274 @@ def marche(doc):
 	"""Étale le marché : sept stands de plus (Aria Kōpūtai est le seul stand de la guilde des Cristalliers)."""
 	doc = sans_rev(doc)
 	neufs = {
-		NGAIO: "Une naine sèche aux mains vertes, derrière des bacs de légumes d'eau.",
 		RURU: "Un gros homme jovial, devant un étal presque vide.",
-		MAREIKURA: "Une vieille femme à l'œil laiteux, parmi des flacons d'infusions.",
-		PANIA: "Une elfe aux bagues à tous les doigts, qui polit un talisman.",
 		IHAKA: "Un homme sec derrière un comptoir de pierre, un registre ouvert.",
-		AROHA: "Une hobbit vive, un carnet à chaque main, qui vous attrape le coude.",
+		# Aroha, Ngaio, Mareikura et Pania tiennent leur boutique (BOUTIQUES_DU_MARCHE, 21/12) : plus d'entrée au marché.
 		ARIA: "Une elfe au monocle de cristal, qui fait tourner un éclat sous une loupe.",
 	}
-	doc["pnj"] = [e for e in doc.get("pnj") or [] if e.get("character") not in neufs] + [
+	doc["pnj"] = [e for e in doc.get("pnj") or [] if e.get("character") not in (*neufs, *BOUTIQUES_DU_MARCHE)] + [
 		present(pid, nom_de(pid), desc) for pid, desc in neufs.items()]
 	return doc
+
+
+# ---------------------------------------------------------------------------------------------
+# Boutiques du marché (21/12/2026) : le panneau marchand est porté par un LIEU, le marché est un seul lieu `marche`
+# sans recette. Les marchands qui vendent au rayon tiennent un sous-lieu ouvert depuis le marché, (0, 0) ↔ (0, 0),
+# modèle de la boucherie des Failles. Deltas : dev/gen_comptoir_d_aroha.py (Aroha), dev/gen_etals_du_dome.py (les trois).
+# ---------------------------------------------------------------------------------------------
+
+COMPTOIR_AROHA = "lieu:comptoir_d_aroha_de_mu"
+IMAGE_PROVISOIRE_ETAL = "marche_du_dome01.webp"   # jusqu'au lot de dev/gen_images_mu.py
+
+# pnj → (lieu, libellé, porte vue du marché, catégorie, texte du lieu, description de l'entrée `pnj`)
+BOUTIQUES_DU_MARCHE = {
+	AROHA: (COMPTOIR_AROHA, "Le comptoir d'Aroha", "Entrer au comptoir d'Aroha", "negociant",
+			"Un renfoncement du marché sous un auvent de toile pâle, encombré de caisses ficelées et de paquets "
+			"étiquetés au nom d'autres. Une balance de laiton, deux carnets ouverts, et sur une étagère quelques pièces "
+			"rares qui attendent la prochaine enchère.",
+			"Une hobbit vive, un carnet à chaque main, qui vous attrape le coude."),
+	NGAIO: ("lieu:etal_de_ngaio_de_mu", "L'étal de Ngaio", "Entrer à l'étal de Ngaio", "jardinier",
+			"Un étal bas contre un pilier du marché, des bacs d'eau où trempent des algues, des fougères d'eau en "
+			"bottes et des légumes encore mouillés de l'aube. Des cadres de corail mort servent de claies ; une odeur "
+			"de vase propre et de feuille coupée.",
+			"Une naine sèche aux mains vertes, derrière des bacs de légumes d'eau."),
+	MAREIKURA: ("lieu:flacons_de_mareikura_de_mu", "Les flacons de Mareikura", "Entrer chez Mareikura", "apothicairerie",
+				"Une alcôve tendue de toile sombre, des rangées de flacons bouchés de cire, des bouquets d'herbes d'eau "
+				"qui sèchent à l'envers. Un tabouret, un mortier de pierre, et le silence d'une vieille femme qui "
+				"écoute avant de servir.",
+				"Une vieille femme à l'œil laiteux, parmi des flacons d'infusions."),
+	PANIA: ("lieu:ecrin_de_pania_de_mu", "L'écrin de Pania", "Entrer à l'écrin de Pania", "bijouterie",
+			"Un comptoir de nacre sous une lampe basse, des talismans de deuil et de mariage pendus à des fils de "
+			"soie, des coraux sertis sous verre. Un établi minuscule, des pinces fines, une loupe qui ne quitte "
+			"jamais l'œil de la bijoutière.",
+			"Une elfe aux bagues à tous les doigts, qui polit un talisman."),
+}
+for _pid, (_lid, *_r) in BOUTIQUES_DU_MARCHE.items():
+	IMAGES_LIEUX[_lid] = IMAGE_PROVISOIRE_ETAL
+
+
+def boutiques_du_marche():
+	"""Les sous-lieux et leurs portes, de zéro (le PNJ y passe avec l'entrée qu'il avait au marché)."""
+	docs = []
+	for pid, (lid, label, porte, categorie, texte, desc) in BOUTIQUES_DU_MARCHE.items():
+		docs.append(lieu(lid, label, texte, categorie=categorie, pnj_=[present(pid, nom_de(pid), desc)]))
+		docs.append(lien(MARCHE, (0, 0), "Revenir au marché du Dôme", lid, porte))
+	return docs
+
+
+# Aroha, négociante : un négociant peut être DESTINATAIRE d'une course (`transport.tient_boutique`) ; elle reçoit
+# la livraison dans sa voix (seul `pnj:marchand_negociant` le savait). Les mêmes placeholders.
+CHOIX_LIVRAISON_AROHA = choix("livraison", "« Je vous apporte une livraison. »",
+							  action={"service": "transport", "op": "livrer"}, condition={"transport_a_livrer": True})
+NOEUDS_LIVRAISON_AROHA = {
+	"transport_livre": noeud(
+		"Elle pose chaque colis sur sa balance, coche un carnet, puis l'autre. « {colis} colis, le compte y est, "
+		"{prenom}. » Elle glisse les pièces sur l'étagère, entre deux paquets. « {prime} pièces de cuivre. {expediteur} "
+		"saura que c'est arrivé : je le lui fais dire, c'est mon métier. »",
+		choix("ok", "« Ce fut un plaisir. »", "fin")),
+	"transport_livre_retour": noeud(
+		"« {colis} colis, pesés, notés. » Elle détache un feuillet de son carnet et le scelle d'un peu de cire. "
+		"« Je ne vous dois rien : c'est {donneur} qui paie les siens. Rapportez-lui ça, il fait foi. »",
+		choix("ok", "« J'y retourne. »", "fin")),
+	"transport_incomplet": noeud(
+		"Elle compte deux fois, et referme son carnet. « Le compte n'y est pas, {prenom}. Je paie ce qu'on me "
+		"livre, pas ce qu'on me promet. Et le temps court. »",
+		choix("ok", "« Je vais arranger ça. »", "fin")),
+}
+SERVICE_LIVRAISON_AROHA = {"noeuds": {"livre": "transport_livre", "livre_retour": "transport_livre_retour",
+									  "incomplet": "transport_incomplet"}}
+
+
+def aroha_livreuse(doc):
+	"""Le doc d'Aroha (relu ou neuf) : choix de livraison en tête de l'accueil, service `transport` (idempotent)."""
+	doc = sans_rev(doc)
+	noeuds = doc["dialogue"]["noeuds"]
+	accueil = noeuds[doc["dialogue"].get("noeud_depart") or "accueil"]
+	accueil["choix"] = [CHOIX_LIVRAISON_AROHA] + [c for c in accueil.get("choix") or [] if c.get("id") != "livraison"]
+	noeuds.update(copy.deepcopy(NOEUDS_LIVRAISON_AROHA))
+	services = dict(doc.get("services") or {})
+	services["transport"] = copy.deepcopy(SERVICE_LIVRAISON_AROHA)
+	doc["services"] = services
+	return doc
+
+
+# Les trois boutiques À RECETTES confient et reçoivent des courses, des escortes, indiquent un chemin : on greffe
+# au PNJ les choix, nœuds et services du tenancier générique `pnj:marchand_<catégorie>` (relu du dump), mais les
+# RÉPLIQUES sont réécrites dans sa voix. Mêmes placeholders que le générique, nœud par nœud (verrouillé par
+# tests/test_etals_du_dome.py) ; les libellés des choix restent ceux du générique.
+VOIX_TENANCIERS = {
+	NGAIO: {
+		"transport_propose": "Elle essuie ses mains sur son tablier mouillé. « Justement. {colis} colis, {poids} kg, pour "
+							 "{destination}. Dans les {delai} minutes : après, ça tourne, comme mes fougères. {xp} points "
+							 "d'expérience et {prime} pièces de cuivre à votre retour. »",
+		"transport_mefiance": "Elle ne lève pas les yeux du bac. « Une course ? Je ne confie pas ce que j'ai cueilli à "
+							  "quelqu'un que je ne connais pas, {prenom}. Achetez, revenez, tenez parole. Après, on verra. »",
+		"transport_infos": "« {destination} ? C'est {direction}. » Elle pointe du menton. « {delai} minutes, {prenom}. "
+						   "Pas une de plus. »",
+		"transport_accepte": "Elle pose les colis sur le bord de l'étal, encore humides. « {colis}, comptez-les. Pour "
+							 "{destination}, dans les {delai} minutes. Ne les laissez pas sécher en route. »",
+		"transport_trop_charge": "Elle vous regarde ployer, sans un mot, puis : « Vous portez déjà trop, {prenom}. Posez "
+								 "quelque chose et revenez. Mes colis attendront. »",
+		"transport_livre": "Elle compte d'un doigt mouillé. « {colis} colis. Le compte y est. » Les pièces tombent dans "
+						   "votre main. « {prime} pièces de cuivre. Je ferai dire à {expediteur} que c'est arrivé frais. »",
+		"transport_livre_retour": "« {colis} colis, le compte y est. » Elle griffonne un reçu sur une feuille d'algue "
+								  "séchée. « Je ne vous dois rien : c'est {donneur} qui paie les siens. Donnez-lui ça. »",
+		"transport_incomplet": "Elle recompte, une fois. « Il en manque, {prenom}. Je ne signe pas pour ce qui n'est "
+							   "pas là. Et le temps court, comme la sève. »",
+		"escorte_propose": "Ses mains s'arrêtent dans le bac. « Vous tombez mal, {prenom}. » Un temps. « {protege} n'est "
+						   "pas rentré depuis hier matin. On a vu mon enfant partir par le chemin qui sort de "
+						   "{lieu_rencontre}. Depuis, rien. »",
+		"escorte_details": "Elle trace une ligne dans l'eau du bac, du bout du doigt. « {direction}. Ramenez-moi mon "
+						   "enfant vivant, {prenom}. {xp} points d'expérience, {prime} pièces de cuivre, et ce qui pousse "
+						   "contre la paroi sera à vous avant les autres. »",
+		"escorte_acceptee": "Elle vous serre la main, une poigne de racine. « Que la mer vous laisse passer. {protege} "
+							"n'a pas d'arme et ne sait pas courir : battez-vous à sa place. Ramenez-moi mon enfant ici, à : "
+							"{destination}. »",
+		"escorte_relance": "« Toujours rien ? » Elle arrache une feuille morte sans la regarder. « Cherchez {direction}. "
+						   "Et si {protege} est déjà avec vous, ne restez pas là : ramenez-moi mon enfant. »",
+		"escorte_attente": "« La guilde a fait dire que quelqu'un s'en chargeait. C'est vous ? » Elle hoche la tête. "
+						   "« Alors allez, {prenom}. Cherchez {direction}, ramenez-moi {protege}. Je ne cueille plus rien "
+						   "de bon depuis. »",
+		"escorte_merci": "Elle lâche sa botte de fougères dans le bac. « Vous m'avez rendu mon enfant, {prenom}. » Un "
+						 "silence, puis, plus bas : « Ce que je cueille à l'aube, gardez-en toujours une part. »",
+		"escorte_mefiance": "« Ce qui me tracasse pousse chez moi, {prenom}. » Elle retourne à ses bacs. « Je ne le "
+							"confie pas à un visage que je connais mal. Achetez, revenez, tenez parole. »",
+		"direction_demande": "« Je connais Mu de la paroi au quai, {prenom}. Quel lieu ? Une enseigne, ou un genre "
+							 "d'endroit : un temple, une auberge, une boutique ? »",
+		"direction_trouve": "« {lieu} ? C'est {direction}. Vous ne pouvez pas le manquer. »",
+		"direction_proche": "« “{recherche}” ? Connais pas. » Elle plisse les yeux. « Vous voulez dire {suggestions} ? »",
+		"direction_inconnu": "« “{recherche}” ? » Elle secoue la tête. « Rien de ce nom-là, sous le dôme, {prenom}. »",
+		"direction_type_propose": "« “{recherche}” ? » Elle réfléchit. « Vous cherchez : {type} ? »",
+		"direction_type_inconnu": "« Alors il n'y a rien de ce genre sous le dôme, {prenom}. »",
+	},
+	MAREIKURA: {
+		"transport_propose": "Elle renifle un paquet avant de vous le désigner. « Justement. {colis} colis, {poids} kg, "
+							 "pour {destination}. Dans les {delai} minutes, ou les herbes perdent leur nez. {xp} points "
+							 "d'expérience et {prime} pièces de cuivre à votre retour. Bien. »",
+		"transport_mefiance": "Elle tourne vers vous son œil laiteux. « Une course ? Je ne sens pas encore qui vous "
+							  "êtes, {prenom}. Achetez, revenez, tenez parole. Je finirai par vous sentir. »",
+		"transport_infos": "« {destination} ? C'est {direction}. » Elle tend la main dans la bonne direction sans "
+						   "regarder. « {delai} minutes, {prenom}. Pas une de plus. »",
+		"transport_accepte": "Elle pose les colis un à un, du bout des doigts, en les comptant à voix basse. « {colis}. "
+							 "Pour {destination}, dans les {delai} minutes. Ne les secouez pas. »",
+		"transport_trop_charge": "« Vous soufflez déjà, {prenom}. Je l'entends. » Elle repose le paquet. « Allégez-vous, "
+								 "puis revenez. »",
+		"transport_livre": "Elle tâte chaque colis, le porte à son nez. « {colis}. Bien. » Les pièces glissent sur la "
+						   "toile. « {prime} pièces de cuivre. {expediteur} saura que c'est arrivé sans s'éventer. »",
+		"transport_livre_retour": "« {colis} colis. Bien. » Elle trempe un pouce dans la cire tiède et le presse sur un "
+								  "reçu. « Je ne vous dois rien : c'est {donneur} qui paie les siens. Ceci fait foi. »",
+		"transport_incomplet": "Elle compte du bout des doigts, puis s'arrête. « Il en manque, {prenom}. Je ne paie pas "
+							   "ce que je ne touche pas. Et le temps court. »",
+		"escorte_propose": "Elle s'immobilise, le pilon en l'air. « Vous tombez mal, {prenom}. » Un temps. « {protege} "
+						   "n'est pas revenu depuis hier matin. On a vu mon enfant partir par le chemin qui sort de "
+						   "{lieu_rencontre}. Depuis, plus rien. Pas même une odeur. »",
+		"escorte_details": "Elle trace une ligne dans la poudre du mortier. « {direction}. Ramenez-moi mon enfant en vie, "
+						   "{prenom}. {xp} points d'expérience, {prime} pièces de cuivre, et mes flacons vous seront "
+						   "ouverts. »",
+		"escorte_acceptee": "Sa main sèche trouve la vôtre et la serre trop fort. « Que Tangaroa vous garde. {protege} "
+							"n'a pas d'arme et ne sait pas courir : battez-vous à sa place. Ramenez-moi mon enfant ici, à : "
+							"{destination}. »",
+		"escorte_relance": "« Toujours rien ? » Elle broie à vide. « Cherchez {direction}. Et si {protege} est déjà avec "
+						   "vous, ne perdez pas votre temps ici : ramenez-moi mon enfant. »",
+		"escorte_attente": "« La guilde m'a fait dire que quelqu'un s'en chargeait. C'est vous ? » Elle renifle. « Oui. "
+						   "Alors allez, {prenom}. Cherchez {direction}, ramenez-moi {protege}. Je ne dors plus. »",
+		"escorte_merci": "Elle pose la main sur votre bras et respire longuement. « Vous m'avez rendu mon enfant, "
+						 "{prenom}. » Sa voix tremble à peine. « Ici, vous êtes chez vous. Ce que je n'ai pas, je le "
+						 "trouverai. »",
+		"escorte_mefiance": "« Ce qui me tracasse ne vous regarde pas, {prenom}. » Elle reprend son pilon. « Je ne vous "
+							"sens pas encore. Achetez, revenez, tenez parole. »",
+		"direction_demande": "« J'ai un œil de moins, {prenom}, pas la mémoire. Quel lieu ? Une enseigne, ou un genre "
+							 "d'endroit : un temple, une auberge, une boutique ? »",
+		"direction_trouve": "« {lieu} ? C'est {direction}. Bien. Vous trouverez. »",
+		"direction_proche": "« “{recherche}” ? Connais pas. » Elle tourne la tête, comme pour écouter. « Vous voulez dire "
+							"{suggestions} ? »",
+		"direction_inconnu": "« “{recherche}” ? » Elle fronce le nez. « Rien de ce nom-là, ici, {prenom}. »",
+		"direction_type_propose": "« “{recherche}” ? » Un silence. « Vous cherchez : {type} ? »",
+		"direction_type_inconnu": "« Alors il n'y a rien de ce genre à Mu, {prenom}. »",
+	},
+	PANIA: {
+		"transport_propose": "Elle ne lève pas les yeux du talisman. « Justement. {colis} colis, {poids} kg, pour "
+							 "{destination}. Dans les {delai} minutes : un bijou en retard est un bijou qu'on refuse. "
+							 "{xp} points d'expérience et {prime} pièces de cuivre à votre retour. »",
+		"transport_mefiance": "Elle continue de polir. « Une course ? On ne me confie pas un écrin sans me connaître, "
+							  "{prenom} ; je fais de même. Achetez, revenez, tenez parole. »",
+		"transport_infos": "« {destination} ? C'est {direction}. » Une bague tinte contre le comptoir. « {delai} "
+						   "minutes, {prenom}. Pas une de plus. »",
+		"transport_accepte": "Elle aligne les colis, scellés d'un fil de soie. « {colis}, comptez-les. Pour "
+							 "{destination}, dans les {delai} minutes. Et ne les ouvrez pas. »",
+		"transport_trop_charge": "Elle vous jauge d'un regard par-dessus sa loupe. « Vous êtes déjà chargé comme une "
+								 "mule, {prenom}. Déposez quelque chose et revenez. »",
+		"transport_livre": "Elle vérifie chaque sceau à la loupe. « {colis} colis, intacts. » Les pièces sont posées sur "
+						   "un carré de velours. « {prime} pièces de cuivre. {expediteur} saura qu'on peut vous confier "
+						   "un écrin. »",
+		"transport_livre_retour": "« {colis} colis, intacts. » Elle signe un reçu d'une plume fine et le plie en trois. "
+								  "« Je ne vous dois rien : c'est {donneur} qui paie les siens. Ceci fait foi. »",
+		"transport_incomplet": "Elle compte, et repose sa loupe. « Il en manque, {prenom}. Je ne signe rien d'incomplet. "
+							   "Et le temps court. »",
+		"escorte_propose": "Pour la première fois, elle lève les yeux. « Vous tombez mal, {prenom}. » Elle tourne une "
+						   "bague autour de son doigt. « {protege} n'est pas rentré depuis hier matin. On a vu mon enfant "
+						   "partir par le chemin qui sort de {lieu_rencontre}. Depuis, rien. »",
+		"escorte_details": "Elle trace une ligne sur le comptoir de nacre, du bout d'un ongle. « {direction}. Ramenez-moi "
+						   "mon enfant en vie, {prenom}. {xp} points d'expérience, {prime} pièces de cuivre, et je "
+						   "sertirai pour vous ce que vous voudrez. »",
+		"escorte_acceptee": "Elle vous prend la main, et ses bagues sont froides. « Que la mer vous laisse passer. "
+							"{protege} n'a pas d'arme et ne sait pas courir : battez-vous à sa place. Ramenez-moi mon "
+							"enfant ici, à : {destination}. »",
+		"escorte_relance": "« Toujours rien ? » Le talisman reste immobile dans sa main. « Cherchez {direction}. Et si "
+						   "{protege} est déjà avec vous, ne perdez pas votre temps ici : ramenez-moi mon enfant. »",
+		"escorte_attente": "« La guilde m'a fait dire que quelqu'un s'en chargeait. C'est vous ? » Elle pose sa loupe. "
+						   "« Alors allez, {prenom}. Cherchez {direction}, ramenez-moi {protege}. Je n'arrive plus à "
+						   "sertir droit. »",
+		"escorte_merci": "Elle repose le talisman, enfin. « Vous m'avez rendu mon enfant, {prenom}. » Elle sourit, pour "
+						 "la première fois. « Ici, vous êtes chez vous. Et ce qui se commande, pour vous, se choisira. »",
+		"escorte_mefiance": "« Ce qui me tracasse ne vous regarde pas, {prenom}. » Elle reprend son polissage. « On ne "
+							"confie pas ces choses-là à un visage qu'on connaît mal. Achetez, revenez, tenez parole. »",
+		"direction_demande": "« Je connais chaque porte de Mu, {prenom} : je livre à toutes. Quel lieu ? Une enseigne, ou "
+							 "un genre d'endroit : un temple, une auberge, une boutique ? »",
+		"direction_trouve": "« {lieu} ? C'est {direction}. » Elle repose sa loupe. « On y livre souvent. »",
+		"direction_proche": "« “{recherche}” ? Connais pas. » Elle penche la tête. « Vous voulez dire {suggestions} ? »",
+		"direction_inconnu": "« “{recherche}” ? » Un haussement de sourcil. « Rien de ce nom-là à Mu, {prenom}. »",
+		"direction_type_propose": "« “{recherche}” ? » Elle réfléchit. « Vous cherchez : {type} ? »",
+		"direction_type_inconnu": "« Alors il n'y a aucun endroit de ce genre à Mu, {prenom}. »",
+	},
+}
+
+
+def greffer_tenancier(doc, generique):
+	"""Le PNJ (relu ou neuf) : ventes par dialogue retirées, choix, nœuds et services du tenancier générique
+	greffés, répliques dans SA voix (`VOIX_TENANCIERS`). Idempotent."""
+	doc = sans_rev(doc)
+	gen = generique["dialogue"]
+	voix = VOIX_TENANCIERS[doc["_id"]]
+	noeuds = doc["dialogue"]["noeuds"]
+	accueil = noeuds[doc["dialogue"].get("noeud_depart") or "accueil"]
+	greffes = [copy.deepcopy(c) for c in gen["noeuds"][gen["noeud_depart"]]["choix"] if c.get("next") != "fin"]
+	ids_greffes = {c["id"] for c in greffes}
+	propres = [c for c in accueil.get("choix") or []
+			   if c["id"] not in ids_greffes and (c.get("action") or {}).get("service") != "vente"]
+	accueil["choix"] = ([c for c in propres if c.get("next") != "fin"] + greffes
+						+ [c for c in propres if c.get("next") == "fin"])
+	for n in ("vendu", "sans_fonds", "trop_charge"):
+		noeuds.pop(n, None)
+	for nid, n in gen["noeuds"].items():
+		if nid != gen["noeud_depart"]:
+			noeuds[nid] = dict(copy.deepcopy(n), texte=voix[nid])
+	services = {k: v for k, v in (doc.get("services") or {}).items() if k != "vente"}
+	services.update(copy.deepcopy(generique.get("services") or {}))
+	doc["services"] = services
+	return doc
+
+
+def pnj_relus_au_dump(docs, par_id):
+	"""Ce qui, dans les PNJ de `pnj_neufs`, dépend du dump : la greffe des tenanciers, la livraison d'Aroha."""
+	out = []
+	for d in docs:
+		if d["_id"] in VOIX_TENANCIERS:
+			d = greffer_tenancier(d, par_id["pnj:marchand_" + BOUTIQUES_DU_MARCHE[d["_id"]][3]])
+		elif d["_id"] == AROHA:
+			d = aroha_livreuse(d)
+		out.append(d)
+	return out
 
 
 NOMS = {NGAIO: "Ngaio", RURU: "Rūrū Aperahama", MAREIKURA: "Mareikura Tūhoe", PANIA: "Pania Whetū",
@@ -615,6 +866,11 @@ NOMS = {NGAIO: "Ngaio", RURU: "Rūrū Aperahama", MAREIKURA: "Mareikura Tūhoe",
 
 def nom_de(pid):
 	return NOMS[pid]
+
+
+def lien_vers_mu(lid):
+	"""Id du lien d'un édifice vers la place, tel que `lien(MU, …, lid, …)` l'écrit."""
+	return f"link:{lid.split(':', 1)[1]}_to_{MU.split(':', 1)[1]}"
 
 
 def porte_institut(doc):
@@ -630,7 +886,10 @@ def porte_institut(doc):
 # Contrôles et écriture
 # ---------------------------------------------------------------------------------------------
 
-def _portes_praticables(par_id):
+def portes_injoignables(par_id):
+	"""Portes posées sur une case que la marche à pied (cases à 1, 4-voisinage) ne relie pas au seuil. AVERTISSEMENT
+	seul (arbitrage du 21/12/2026) : Enmebulugga (61, 25) et Tangaroa (23, 27), retouchées en base sur la porte
+	dessinée, sont dans une poche coupée du seuil ; le générateur s'aligne sur la base, le défaut reste signalé."""
 	cells = par_id[MU].get("cells") or []
 	vus, pile = {SEUIL_POS}, [SEUIL_POS]
 	while pile:
@@ -639,8 +898,15 @@ def _portes_praticables(par_id):
 			if 0 <= ny < len(cells) and 0 <= nx < len(cells[ny]) and cells[ny][nx] == 1 and (nx, ny) not in vus:
 				vus.add((nx, ny))
 				pile.append((nx, ny))
-	fautes = [f"porte de {lid} {pos} injoignable depuis le seuil" for lid, pos in PORTES.items() if tuple(pos) not in vus]
-	ailleurs = {tuple(n["pos"]) for k, v in par_id.items() if k.startswith("link:") and k != LIEN_INSTITUT
+	return [f"porte de {lid} {pos} injoignable depuis le seuil" for lid, pos in PORTES.items() if tuple(pos) not in vus]
+
+
+def _portes_praticables(par_id):
+	"""Fautes BLOQUANTES des portes : case déjà prise par un autre lien, porte en double."""
+	fautes = []
+	# Les liens que CE générateur écrit ne comptent pas (rejeu après import : chaque porte retrouverait la sienne).
+	siens = {LIEN_INSTITUT} | {lien_vers_mu(lid) for lid in PORTES}
+	ailleurs = {tuple(n["pos"]) for k, v in par_id.items() if k.startswith("link:") and k not in siens
 				for n in v.get("nodes", []) if n.get("lieu") == MU}
 	fautes += [f"porte de {lid} {pos} déjà prise par un autre lien" for lid, pos in PORTES.items() if tuple(pos) in ailleurs]
 	doubles = list(PORTES.values())
@@ -649,19 +915,58 @@ def _portes_praticables(par_id):
 
 
 REQUIS = (MU, MARCHE, INSTITUT, LIEN_INSTITUT, JAUNE, "item:Nacre", "item:Corail", "item:perles", "item:sang",
-		  "item:Feves_de_carreau", "item:Chou_pomme", "item:Panais_de_sillon", "item:Tisane_concentration",
-		  "item:Hydromel_du_pelerin")
+		  "item:Feves_de_carreau",
+		  "pnj:marchand_jardinier", "pnj:marchand_apothicairerie", "pnj:marchand_bijouterie")
+
+
+# Champs que d'AUTRES outils posent sur les lieux de ce générateur, repris du doc relu (PUT complet : les omettre les
+# effacerait) : rayon et réserve écrits par le JEU (tick d'atelier), images de nuit du lot Gemini
+# (dev/gen_images_nuit_fetes.py `appliquer`, qui ne se rejoue pas comme une fonction).
+CHAMPS_CONSERVES = ("stock_matieres", "stock_vente", "images_nuit")
+
+# Générateurs qui RETOUCHENT ensuite des docs écrits ici, rejoués dans l'ordre sur l'état (dump + docs de ce
+# générateur) : le rejeu redonne le dump au lieu d'effacer leur travail (alignement du 21/12/2026).
+#   gen_siege_d_uanna : Tūwhare (offre de la pierre de séance), le siège d'Uanna (texte, accès, lectrice) ;
+#   gen_influence_mu  : personnalités et intermédiaires (Rongo, Tipene au Conseil, Kiri au temple, Aria au Siège),
+#                       livraisons (Hōhepa).
+RETOUCHES_APRES = ("gen_siege_d_uanna", "gen_influence_mu")
+
+
+def conserver_champs(docs, par_id):
+	for d in docs:
+		relu = par_id.get(d["_id"])
+		if d.get("type") == "lieu" and relu:
+			for k in CHAMPS_CONSERVES:
+				if k in relu and k not in d:
+					d[k] = copy.deepcopy(relu[k])
+	return docs
+
+
+def appliquer_retouches(docs, par_id):
+	"""Rejoue les générateurs de `RETOUCHES_APRES` sur l'état et reprend LEUR version des docs écrits ici (leurs
+	propres docs neufs restent à leur fichier). Chargés ici, à l'appel : ils chargent ce module à leur import."""
+	etat = dict(par_id, **{d["_id"]: d for d in docs})
+	ids = {d["_id"] for d in docs}
+	for nom in RETOUCHES_APRES:
+		sortie = _charger(nom).generer(etat)
+		sortie = sortie[0] if isinstance(sortie, tuple) else sortie   # gen_influence_mu : (docs, personnalités)
+		etat.update({d["_id"]: d for d in sortie if d["_id"] in ids})
+	return [sans_rev(etat[d["_id"]]) for d in docs]
 
 
 def generer(par_id):
 	for requis in REQUIS:
 		if requis not in par_id:
 			sys.exit(f"ERREUR : {requis} absent du dump")
+	for avert in portes_injoignables(par_id):
+		print("⚠️", avert)
 	fautes = _portes_praticables(par_id) + controler_cristaux()
 	if fautes:
 		sys.exit("ERREUR :\n  " + "\n  ".join(fautes))
 	relus = [marche(par_id[MARCHE]), porte_institut(par_id[LIEN_INSTITUT])]
-	return relus + lieux() + pnj_neufs() + items_cristaux() + recettes()
+	docs = (relus + lieux() + boutiques_du_marche() + pnj_relus_au_dump(pnj_neufs(), par_id) + items_cristaux()
+			+ recettes())
+	return appliquer_retouches(conserver_champs(docs, par_id), par_id)
 
 
 def main(argv):

@@ -225,6 +225,38 @@ LIEUX = {
 		"poissons, une raie, des méduses, en silhouettes douces, qui font comprendre que la cité est sous l'eau. Un "
 		"boucher et une cliente : un ogre au teint de peau humain, jamais vert, au billot, et une hobbit, sans autre "
 		"foule. " + ABRI + " " + STYLE_LIEU)),
+	# Comptoir de la courtière Aroha (dev/gen_comptoir_d_aroha.py) : image provisoire = celle du marché.
+	"comptoir_d_aroha_de_mu01": ("Le comptoir d'Aroha", (
+		"Réalise l'image du comptoir d'une courtière au marché du Dôme de Mu, vue de l'intérieur, en format paysage "
+		"large 16:9. Un renfoncement de pierre claire sous un auvent de toile pâle, encombré de caisses ficelées et de "
+		"paquets étiquetés, une balance de laiton sur un comptoir, deux carnets ouverts, une étagère où attendent "
+		"quelques pièces rares : un outil de laiton, une plaque gravée, un éclat de cristal sous cloche. Une arcade "
+		"ouverte au fond donne sur l'allée du marché, ses étals et ses auvents, sous un ciel lumineux d'un blanc doré, "
+		"sans soleil visible ni nuage ; dans ce ciel flottent des animaux marins, un banc de poissons, une raie, des "
+		"méduses, en silhouettes douces, qui font comprendre que la cité est sous l'eau. Une courtière hobbit, un "
+		"carnet à chaque main, et un client nain, sans autre foule. " + ABRI + " " + STYLE_LIEU)),
+	# Étals du marché du Dôme (dev/gen_etals_du_dome.py) : image provisoire = celle du marché.
+	"etal_de_ngaio_de_mu01": ("L'étal de Ngaio", (
+		"Réalise l'image de l'étal d'une jardinière au marché du Dôme de Mu, vue de l'intérieur, en format paysage large 16:9. "
+		"Un étal bas contre un pilier de pierre claire, des bacs d'eau où trempent des algues, des fougères d'eau en "
+		"bottes, des légumes encore mouillés posés sur des claies de corail mort. Une arcade "
+		"ouverte au fond donne sur l'allée du marché, ses étals et ses auvents, sous un ciel lumineux d'un blanc doré, "
+		"sans soleil visible ni nuage ; dans ce ciel flottent des animaux marins, un banc de poissons, une raie, des "
+		"méduses, en silhouettes douces, qui font comprendre que la cité est sous l'eau. Une jardinière naine aux mains vertes et un client humain, sans autre foule. " + ABRI + " " + STYLE_LIEU)),
+	"flacons_de_mareikura_de_mu01": ("Les flacons de Mareikura", (
+		"Réalise l'image de l'alcôve d'une herboriste au marché du Dôme de Mu, vue de l'intérieur, en format paysage large 16:9. "
+		"Une alcôve tendue de toile sombre, des rangées de flacons bouchés de cire, des bouquets d'herbes d'eau qui "
+		"sèchent à l'envers, un mortier de pierre sur un tabouret. Une arcade "
+		"ouverte au fond donne sur l'allée du marché, ses étals et ses auvents, sous un ciel lumineux d'un blanc doré, "
+		"sans soleil visible ni nuage ; dans ce ciel flottent des animaux marins, un banc de poissons, une raie, des "
+		"méduses, en silhouettes douces, qui font comprendre que la cité est sous l'eau. Une vieille herboriste humaine à l'œil laiteux et une cliente elfe, sans autre foule. " + ABRI + " " + STYLE_LIEU)),
+	"ecrin_de_pania_de_mu01": ("L'écrin de Pania", (
+		"Réalise l'image de l'écrin d'une bijoutière au marché du Dôme de Mu, vue de l'intérieur, en format paysage large 16:9. "
+		"Un comptoir de nacre sous une lampe basse, des talismans pendus à des fils de soie, des coraux sertis sous "
+		"verre, un établi minuscule, des pinces fines. Une arcade "
+		"ouverte au fond donne sur l'allée du marché, ses étals et ses auvents, sous un ciel lumineux d'un blanc doré, "
+		"sans soleil visible ni nuage ; dans ce ciel flottent des animaux marins, un banc de poissons, une raie, des "
+		"méduses, en silhouettes douces, qui font comprendre que la cité est sous l'eau. Une bijoutière elfe, une loupe à l'œil, et un client hobbit, sans autre foule. " + ABRI + " " + STYLE_LIEU)),
 }
 TOUT = {**ENTREES, **LIEUX, **MONSTRES_GEN}
 DOSSIER_DE = {b: (magasins.DOSSIER_TOWNS if b in LIEUX else DOSSIER_MONSTRES if b in MONSTRES_GEN else CIBLE) for b in TOUT}
