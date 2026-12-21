@@ -65,6 +65,8 @@ def fautes_du_lot(docs, par_id):
 	etat = dict(par_id, **{d["_id"]: d for d in docs})
 	fautes = V.controler(docs, par_id)
 	fautes += M._portes_praticables(etat)
+	# La porte que CE lot déplace doit être joignable à pied (les autres injoignables restent un avertissement).
+	fautes += [f for f in M.portes_injoignables(etat) if M.ARTEFACTS in f]
 	return fautes
 
 

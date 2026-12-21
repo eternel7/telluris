@@ -78,3 +78,22 @@ def test_regeneration_idempotente(etats):
 	importe = copy.deepcopy(final)
 	assert G.docs_lot(importe) == []
 	assert G.fautes_du_lot([], importe) == []
+
+
+def test_gen_mu_temples_marche_aligne_sur_l_etat_final(etats):
+	"""Rejoué sur dump + lot, le générateur complet de Mu redonne chaque doc à l'identique (alignement du 21/12) :
+	portes de la base, champs du jeu et des images conservés, retouches de gen_siege_d_uanna et gen_influence_mu."""
+	_, _, final = etats
+	M = G.M
+	docs = M.generer(copy.deepcopy(final))
+	ecarts = [d["_id"] for d in docs if d["_id"] in final and M.sans_rev(final[d["_id"]]) != d]
+	assert ecarts == []
+	assert [d["_id"] for d in docs if d["_id"] not in final] == []
+
+
+def test_portes_injoignables_signalees_sans_bloquer(etats):
+	_, _, final = etats
+	M = G.M
+	injoignables = M.portes_injoignables(final)
+	assert not [f for f in injoignables if M.ARTEFACTS in f]   # celle que ce lot a corrigée
+	assert M._portes_praticables(final) == []

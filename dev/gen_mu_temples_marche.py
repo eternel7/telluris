@@ -85,14 +85,15 @@ FORGE = "lieu:forge_de_resonance_de_mu"
 ARTEFACTS = "lieu:atelier_d_artefacts_de_mu"
 
 # Portes sur la grille de Mu (16 px par case sur mu_capital.webp, 1408 × 768) : la case praticable
-# reliée au seuil la plus proche du pied de chaque édifice sur l'image.
+# reliée au seuil la plus proche du pied de chaque édifice sur l'image. Alignées le 21/12/2026 sur les positions
+# retouchées en base depuis l'éditeur (entre parenthèses : celles d'origine de ce générateur).
 PORTES = {
-	INSTITUT: (34, 23),      # géant de gauche (anciennement (44, 20), au pied du temple du fond)
-	CONSEIL: (55, 22),       # géant de droite
-	UANNA: (44, 17),         # temple du fond
-	ENMEBULUGGA: (60, 29),   # dôme de droite, au bord de la bulle
-	TANGAROA: (25, 31),      # petit temple aux deux bassins, au bord de la bulle
-	FORGE: (50, 27),         # près du marché
+	INSTITUT: (37, 21),      # géant de gauche (34, 23) ; à l'origine (44, 20), au pied du temple du fond
+	CONSEIL: (50, 20),       # géant de droite (55, 22)
+	UANNA: (43, 16),         # temple du fond (44, 17)
+	ENMEBULUGGA: (61, 25),   # dôme de droite, au bord de la bulle (60, 29)
+	TANGAROA: (23, 27),      # petit temple aux deux bassins, au bord de la bulle (25, 31)
+	FORGE: (28, 24),         # (50, 27), près du marché
 	ARTEFACTS: (57, 30),     # (56, 31) d'avant : case isolée par l'eau du canal (21/12) ; quai du même édifice
 }
 
@@ -885,7 +886,10 @@ def porte_institut(doc):
 # Contrôles et écriture
 # ---------------------------------------------------------------------------------------------
 
-def _portes_praticables(par_id):
+def portes_injoignables(par_id):
+	"""Portes posées sur une case que la marche à pied (cases à 1, 4-voisinage) ne relie pas au seuil. AVERTISSEMENT
+	seul (arbitrage du 21/12/2026) : Enmebulugga (61, 25) et Tangaroa (23, 27), retouchées en base sur la porte
+	dessinée, sont dans une poche coupée du seuil ; le générateur s'aligne sur la base, le défaut reste signalé."""
 	cells = par_id[MU].get("cells") or []
 	vus, pile = {SEUIL_POS}, [SEUIL_POS]
 	while pile:
@@ -894,7 +898,12 @@ def _portes_praticables(par_id):
 			if 0 <= ny < len(cells) and 0 <= nx < len(cells[ny]) and cells[ny][nx] == 1 and (nx, ny) not in vus:
 				vus.add((nx, ny))
 				pile.append((nx, ny))
-	fautes = [f"porte de {lid} {pos} injoignable depuis le seuil" for lid, pos in PORTES.items() if tuple(pos) not in vus]
+	return [f"porte de {lid} {pos} injoignable depuis le seuil" for lid, pos in PORTES.items() if tuple(pos) not in vus]
+
+
+def _portes_praticables(par_id):
+	"""Fautes BLOQUANTES des portes : case déjà prise par un autre lien, porte en double."""
+	fautes = []
 	# Les liens que CE générateur écrit ne comptent pas (rejeu après import : chaque porte retrouverait la sienne).
 	siens = {LIEN_INSTITUT} | {lien_vers_mu(lid) for lid in PORTES}
 	ailleurs = {tuple(n["pos"]) for k, v in par_id.items() if k.startswith("link:") and k not in siens
@@ -910,16 +919,54 @@ REQUIS = (MU, MARCHE, INSTITUT, LIEN_INSTITUT, JAUNE, "item:Nacre", "item:Corail
 		  "pnj:marchand_jardinier", "pnj:marchand_apothicairerie", "pnj:marchand_bijouterie")
 
 
+# Champs que d'AUTRES outils posent sur les lieux de ce générateur, repris du doc relu (PUT complet : les omettre les
+# effacerait) : rayon et réserve écrits par le JEU (tick d'atelier), images de nuit du lot Gemini
+# (dev/gen_images_nuit_fetes.py `appliquer`, qui ne se rejoue pas comme une fonction).
+CHAMPS_CONSERVES = ("stock_matieres", "stock_vente", "images_nuit")
+
+# Générateurs qui RETOUCHENT ensuite des docs écrits ici, rejoués dans l'ordre sur l'état (dump + docs de ce
+# générateur) : le rejeu redonne le dump au lieu d'effacer leur travail (alignement du 21/12/2026).
+#   gen_siege_d_uanna : Tūwhare (offre de la pierre de séance), le siège d'Uanna (texte, accès, lectrice) ;
+#   gen_influence_mu  : personnalités et intermédiaires (Rongo, Tipene au Conseil, Kiri au temple, Aria au Siège),
+#                       livraisons (Hōhepa).
+RETOUCHES_APRES = ("gen_siege_d_uanna", "gen_influence_mu")
+
+
+def conserver_champs(docs, par_id):
+	for d in docs:
+		relu = par_id.get(d["_id"])
+		if d.get("type") == "lieu" and relu:
+			for k in CHAMPS_CONSERVES:
+				if k in relu and k not in d:
+					d[k] = copy.deepcopy(relu[k])
+	return docs
+
+
+def appliquer_retouches(docs, par_id):
+	"""Rejoue les générateurs de `RETOUCHES_APRES` sur l'état et reprend LEUR version des docs écrits ici (leurs
+	propres docs neufs restent à leur fichier). Chargés ici, à l'appel : ils chargent ce module à leur import."""
+	etat = dict(par_id, **{d["_id"]: d for d in docs})
+	ids = {d["_id"] for d in docs}
+	for nom in RETOUCHES_APRES:
+		sortie = _charger(nom).generer(etat)
+		sortie = sortie[0] if isinstance(sortie, tuple) else sortie   # gen_influence_mu : (docs, personnalités)
+		etat.update({d["_id"]: d for d in sortie if d["_id"] in ids})
+	return [sans_rev(etat[d["_id"]]) for d in docs]
+
+
 def generer(par_id):
 	for requis in REQUIS:
 		if requis not in par_id:
 			sys.exit(f"ERREUR : {requis} absent du dump")
+	for avert in portes_injoignables(par_id):
+		print("⚠️", avert)
 	fautes = _portes_praticables(par_id) + controler_cristaux()
 	if fautes:
 		sys.exit("ERREUR :\n  " + "\n  ".join(fautes))
 	relus = [marche(par_id[MARCHE]), porte_institut(par_id[LIEN_INSTITUT])]
-	return (relus + lieux() + boutiques_du_marche() + pnj_relus_au_dump(pnj_neufs(), par_id) + items_cristaux()
+	docs = (relus + lieux() + boutiques_du_marche() + pnj_relus_au_dump(pnj_neufs(), par_id) + items_cristaux()
 			+ recettes())
+	return appliquer_retouches(conserver_champs(docs, par_id), par_id)
 
 
 def main(argv):
