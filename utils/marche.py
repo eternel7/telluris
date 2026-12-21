@@ -1252,6 +1252,7 @@ _IMAGE_ROUTES = (
 	("towns", "templates/resources/towns"),
 	("maps", "templates/resources/maps"),
 	("battle_maps", "templates/resources/battle_maps"),
+	("pnj", "templates/resources/pnj"),
 )
 
 

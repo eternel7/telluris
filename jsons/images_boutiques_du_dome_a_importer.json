@@ -1,0 +1,78 @@
+[
+  {
+    "_id": "lieu:comptoir_d_aroha_de_mu",
+    "type": "lieu",
+    "label": "Le comptoir d'Aroha",
+    "image": "courtiere_hobbit_f_marche_du_dome01.webp",
+    "categorie": "negociant",
+    "lieu_parent": "lieu:mu",
+    "texte": "Un renfoncement du marché sous un auvent de toile pâle, encombré de caisses ficelées et de paquets étiquetés au nom d'autres. Une balance de laiton, deux carnets ouverts, et sur une étagère quelques pièces rares qui attendent la prochaine enchère.",
+    "pnj": [
+      {
+        "character": "pnj:aroha_tawhiri",
+        "nom": "Aroha Tāwhiri",
+        "portrait": "courtiere_hobbit_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une hobbit vive, un carnet à chaque main, qui vous attrape le coude."
+      }
+    ]
+  },
+  {
+    "_id": "lieu:etal_de_ngaio_de_mu",
+    "type": "lieu",
+    "label": "L'étal de Ngaio",
+    "image": "jardiniere_nain_f_marche_du_dome01.webp",
+    "categorie": "jardinier",
+    "lieu_parent": "lieu:mu",
+    "texte": "Un étal bas contre un pilier du marché, des bacs d'eau où trempent des algues, des fougères d'eau en bottes et des légumes encore mouillés de l'aube. Des cadres de corail mort servent de claies ; une odeur de vase propre et de feuille coupée.",
+    "pnj": [
+      {
+        "character": "pnj:ngaio_au_marche",
+        "nom": "Ngaio",
+        "portrait": "jardiniere_nain_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une naine sèche aux mains vertes, derrière des bacs de légumes d'eau."
+      }
+    ]
+  },
+  {
+    "_id": "lieu:flacons_de_mareikura_de_mu",
+    "type": "lieu",
+    "label": "Les flacons de Mareikura",
+    "image": "herboriste_humain_f_marche_du_dome01.webp",
+    "categorie": "apothicairerie",
+    "lieu_parent": "lieu:mu",
+    "texte": "Une alcôve tendue de toile sombre, des rangées de flacons bouchés de cire, des bouquets d'herbes d'eau qui sèchent à l'envers. Un tabouret, un mortier de pierre, et le silence d'une vieille femme qui écoute avant de servir.",
+    "pnj": [
+      {
+        "character": "pnj:mareikura_tuhoe",
+        "nom": "Mareikura Tūhoe",
+        "portrait": "herboriste_humain_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une vieille femme à l'œil laiteux, parmi des flacons d'infusions."
+      }
+    ]
+  },
+  {
+    "_id": "lieu:ecrin_de_pania_de_mu",
+    "type": "lieu",
+    "label": "L'écrin de Pania",
+    "image": "bijoutiere_elfe_f_marche_du_dome01.webp",
+    "categorie": "bijouterie",
+    "lieu_parent": "lieu:mu",
+    "texte": "Un comptoir de nacre sous une lampe basse, des talismans de deuil et de mariage pendus à des fils de soie, des coraux sertis sous verre. Un établi minuscule, des pinces fines, une loupe qui ne quitte jamais l'œil de la bijoutière.",
+    "pnj": [
+      {
+        "character": "pnj:pania_whetu",
+        "nom": "Pania Whetū",
+        "portrait": "bijoutiere_elfe_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une elfe aux bagues à tous les doigts, qui polit un talisman."
+      }
+    ]
+  }
+]

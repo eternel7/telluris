@@ -120,7 +120,7 @@ from utils.marche import (tick_atelier, reset_prix_cache, besoins_lieu, appro_le
 						  relations_lieux_payload, flux_cite, persister_flux, prix_range_cuivre,
 						  est_negociant)
 from utils import graphe_recettes
-from utils.lieux import (get_lieu_links, get_lieu_directions, get_lieux_ids, cites_de_depart, lieu_router,
+from utils.lieux import (ORIGINES_IMAGE_LIEU, get_lieu_links, get_lieu_directions, get_lieux_ids, cites_de_depart, lieu_router,
 						 connexions_du_lieu, connexion_cachee, passages_du_lieu, voile_hors_pays,
 						 lieu_est_ville_image)
 from utils.grille_image import CATEGORIE_PAYS
@@ -972,8 +972,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	change |= entree_lieu
 	# Image tirée au sort parmi les `images` du lieu, au même instant que la présence des PNJ
 	# (utils/images_lieu.py) : un rafraîchissement ne retire pas, une nouvelle entrée si.
-	_image_servable = lambda f: any(os.path.exists(os.path.join(d, f))
-									for d in (TOWNS_IMAGES_PATH, MAPS_IMAGES_PATH, BATTLE_MAPS_IMAGES_PATH))
+	_image_servable = lambda f: any(os.path.exists(os.path.join(d, f)) for _r, d in ORIGINES_IMAGE_LIEU)
 	# Événements des cités (utils/calendrier.py, utils/fetes.py) : fêtes EN COURS qui concernent
 	# ce lieu ou sa cité (forçage du banc 🧪 pour le seul personnage de test). L'image propre à
 	# l'événement se tire sur une VUE du lieu ; l'ambiance à l'entrée ; l'annonce une fois par
@@ -1124,16 +1123,11 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	image = images_lieu_util.variante_pnj(
 		pnjs_presents, bool(vue_fete or vue_nuit),
 		lambda f: os.path.exists(os.path.join(TOWNS_IMAGES_PATH, f))) or image
-	if os.path.exists(os.path.join(TOWNS_IMAGES_PATH, image)):
-		image_path = os.path.join(TOWNS_IMAGES_PATH, image)
-		image_route = "towns"
-	elif os.path.exists(os.path.join(MAPS_IMAGES_PATH, image)):
-		image_path = os.path.join(MAPS_IMAGES_PATH, image)
-		image_route = "maps"
-	elif os.path.exists(os.path.join(BATTLE_MAPS_IMAGES_PATH, image)):
-		image_path = os.path.join(BATTLE_MAPS_IMAGES_PATH, image)
-		image_route = "battle_maps"
-	else:
+	# Origines servables, dans l'ordre (utils/lieux.ORIGINES_IMAGE_LIEU) : towns, maps, battle_maps, puis pnj — la
+	# scène d'un portrait sert de décor sans copie (boutiques du marché du Dôme).
+	image_route, image_path = next(((r, os.path.join(d, image)) for r, d in ORIGINES_IMAGE_LIEU
+									if image and os.path.exists(os.path.join(d, image))), (None, None))
+	if not image_route:
 		raise HTTPException(status_code=404, detail=f"Image introuvable : {image}")
 	with Image.open(image_path) as img:
 		# Récupérer les dimensions (largeur, hauteur)
@@ -2062,8 +2056,7 @@ def admin_evenements(request: Request, current_user: Annotated[User, Depends(get
 		return redirect
 	events = find_docs({"type": "event"}) or []
 	pnjs = find_docs({"type": "pnj"}, fields=["_id", "services"]) or []
-	_image_servable = lambda f: any(os.path.exists(os.path.join(d, f))
-									for d in (TOWNS_IMAGES_PATH, MAPS_IMAGES_PATH, BATTLE_MAPS_IMAGES_PATH))
+	_image_servable = lambda f: any(os.path.exists(os.path.join(d, f)) for _r, d in ORIGINES_IMAGE_LIEU)
 	return templates.TemplateResponse(
 		request=request,
 		name="admin_evenements.html",

@@ -14,7 +14,7 @@
 #   pnj:aroha_tawhiri             RELU du dump : choix « livraison » + service `transport` (un négociant peut être
 #                                 destinataire d'une course ; seul `pnj:marchand_negociant` savait la recevoir)
 #
-#   Image provisoire : celle du marché, jusqu'au lot de dev/gen_images_mu.py (`comptoir_d_aroha_de_mu01`).
+#   Image : la scène du portrait d'Aroha, servie depuis /pnj sans copie (gen_mu_temples_marche.IMAGES_LIEUX).
 #   DELTA seul (CLAUDE.md §18) : un doc déjà au dump à l'identique n'est pas ressorti (régénération idempotente).
 #   ⚠️ Fichier à importer : celui de dev/gen_boutiques_du_dome.py, qui enchaîne ce lot avec les autres (21/12).
 #
@@ -45,7 +45,7 @@ SORTIE = os.path.join(RACINE, "jsons", "comptoir_d_aroha_a_importer.json")
 COMPTOIR = M.COMPTOIR_AROHA
 AROHA = M.AROHA
 _L, LABEL, PORTE, CATEGORIE, TEXTE, DESCRIPTION = M.BOUTIQUES_DU_MARCHE[AROHA]
-IMAGE_PROVISOIRE = M.IMAGE_PROVISOIRE_ETAL
+IMAGE = M.IMAGES_LIEUX[COMPTOIR]
 aroha_livreuse = M.aroha_livreuse   # source unique : gen_mu_temples_marche (rejouable)
 
 
@@ -70,11 +70,11 @@ def docs_lot(par_id):
 	deja = par_id.get(COMPTOIR)
 	entree = next((dict(e) for e in (deja or {}).get("pnj") or []
 				   if isinstance(e, dict) and e.get("character") == AROHA), None) or entree_aroha(marche)
-	comptoir = {"_id": COMPTOIR, "type": "lieu", "label": LABEL, "image": IMAGE_PROVISOIRE, "categorie": CATEGORIE,
+	comptoir = {"_id": COMPTOIR, "type": "lieu", "label": LABEL, "image": IMAGE, "categorie": CATEGORIE,
 				"lieu_parent": M.MU, "texte": TEXTE, "pnj": [entree]}
 	if deja:
 		# Rayon, réserve, image définitive… posés par le jeu ou l'éditeur : on ne les écrase pas.
-		comptoir = {**comptoir, **V.sans_rev(deja), "categorie": "negociant", "lieu_parent": M.MU}
+		comptoir = {**comptoir, **V.sans_rev(deja), "categorie": "negociant", "lieu_parent": M.MU, "image": IMAGE}
 	lien = M.lien(M.MARCHE, (0, 0), "Revenir au marché du Dôme", COMPTOIR, PORTE)
 	return [comptoir, lien, marche_sans_aroha(marche), aroha_livreuse(par_id[AROHA])]
 
