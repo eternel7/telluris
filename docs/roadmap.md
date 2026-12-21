@@ -264,6 +264,10 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 - [ ] Lore à écrire : le prix et les suites du passage de Cerbère (`20261124_de_mu_aux_mondes_divins.md`).
 - [ ] Lore à écrire : pourquoi la marée du sac de Manannán suit le temps RÉEL (12 h 25) et non le calendrier
   accéléré de Telluris (critique du 18/12, § 7.2).
+- [ ] **Les banques dans Telluris** (à trier, 21/12) : réponse ChatGPT `docs/a trier/les-banques-dans-telluris.md`,
+  toute en proposition — conservation, transferts par les portails, financement, réserves de cristaux, influence ;
+  Banque de Saint-Georges (Gênes, crypte de San Lorenzo). À arbitrer (questionnaire), puis séance de lore et, si
+  retenu, cadrage du système (services bancaires d'abord).
 
 # D. Long terme — les étapes suivantes
 
@@ -318,6 +322,10 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
   suite (Maëlys : « ne les montrer qu'à moi ») ; choix de Mu et de l'Hekla à faire peser sur Rome et Yggdrasil.
 - [ ] **Propositions de la séance, à arbitrer** : Métatron fut Hénoch ; Métatron parle hénochien ; chaîne de
   transmission Grigori → Révélateurs ; Métatron lit un ordre qui ne nommait pas l'aventurier.
+- [ ] **Trois priorités narratives** (à trier, 21/12) : `docs/a trier/propositions-trois-priorites-narratives.md`,
+  propositions à arbitrer — protagoniste acteur (décisions, pas destinée), matrice des révélations par arc,
+  fil des Grigori matériel et institutionnel (quête « Les copies divergentes », Aélis relais, Maëlys mémoire) ;
+  sept décisions à trancher en fin de document, puis report dans la séance des trois fils et les lignes ci-dessus.
 - [ ] **Acte VI, S+** [§ 8 Acte VI] : Archives akashiques comme mémoire faillible, observateurs ou auteurs —
   cadrage après Yggdrasil (§ 12).
 
