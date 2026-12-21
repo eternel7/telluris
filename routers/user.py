@@ -1061,7 +1061,7 @@ def move_character(
 				# docs relation + un doc lieu complet par lieu connu).
 				relations_lieux = (relations_lieux_payload(character_to_update)
 								   if (transports_echoues or escorte_maj["depose"]) else None)
-				return {"transports_echoues": _echecs_payload(transports_echoues), "escorte": escorte_maj, "relations_lieux": relations_lieux, "position": character_to_update["position"], "links": links, "lieux_marques": indicateurs.marques_lieux(character_to_update), "access": access, "volant": vol_util.vol_actif(character_to_update), "chute": chute, "zone_event": _zone_event_payload(zone_event), "vitals": _vitals_payload(character_to_update), "bruit": _bruit_payload(character_to_update, lieu_doc), "ground_cleared": ground_cleared, "ressource_recoltable": _recolte_payload(character_to_update), "effets_actifs": consommables.effets_actifs_payload(character_to_update), "caracts_detail": _caracts_payload(character_to_update), "affinites_detail": recrutement.affinites_detail_payload(character_to_update, get_doc), "guidage": focalisation.guidage(character_to_update, lieu_doc, find_docs, get_doc), "intro_terminee": intro_terminee, "intro_xp": intro_xp, "colonie_offre": colonisation.offre_fonder(character_to_update, lieu_doc, character_to_update["position"], get_doc, find_docs, connexions_du_lieu), "proprietes_offre": proprietes.offre_ici(lieu_doc, character_to_update["position"], auberge.lieu_est_taverne(lieu_doc), proprietes.catalogue(get_doc), get_doc), "pnjs_ici": _pnjs_ici(character_to_update, lieu_doc), "traces": traces_util.traces_ici(character_to_update, lieu_doc, get_doc, find_docs, expedition.membres(character_to_update, get_doc), lieu_est_ville_image(lieu_doc))}
+				return {"transports_echoues": _echecs_payload(transports_echoues), "escorte": escorte_maj, "relations_lieux": relations_lieux, "position": character_to_update["position"], "links": links, "lieux_marques": indicateurs.marques_lieux(character_to_update), "access": access, "volant": vol_util.vol_actif(character_to_update), "chute": chute, "zone_event": _zone_event_payload(zone_event), "activites": activites.activites_du_lieu(lieu_peuple, get_doc, character_to_update["position"]), "vitals": _vitals_payload(character_to_update), "bruit": _bruit_payload(character_to_update, lieu_doc), "ground_cleared": ground_cleared, "ressource_recoltable": _recolte_payload(character_to_update), "effets_actifs": consommables.effets_actifs_payload(character_to_update), "caracts_detail": _caracts_payload(character_to_update), "affinites_detail": recrutement.affinites_detail_payload(character_to_update, get_doc), "guidage": focalisation.guidage(character_to_update, lieu_doc, find_docs, get_doc), "intro_terminee": intro_terminee, "intro_xp": intro_xp, "colonie_offre": colonisation.offre_fonder(character_to_update, lieu_doc, character_to_update["position"], get_doc, find_docs, connexions_du_lieu), "proprietes_offre": proprietes.offre_ici(lieu_doc, character_to_update["position"], auberge.lieu_est_taverne(lieu_doc), proprietes.catalogue(get_doc), get_doc), "pnjs_ici": _pnjs_ici(character_to_update, lieu_doc), "traces": traces_util.traces_ici(character_to_update, lieu_doc, get_doc, find_docs, expedition.membres(character_to_update, get_doc), lieu_est_ville_image(lieu_doc))}
 	raise HTTPException(status_code=404, detail="Incorrect movement info")
 
 
@@ -1113,7 +1113,7 @@ def choisir_activite(
 	current_user: Annotated[User, Depends(get_current_user)],
 	body: dict = Body(...)):
 	"""Pose (`{"cle": "bois"}`) ou retire (`{"cle": null}`) l'activité du moment dans le lieu
-	courant (`utils/activites.py`) — refusée si le lieu ne la rend pas possible. Distincte de
+	courant (`utils/activites.py`) — refusée si la case ne la rend pas possible. Distincte de
 	la focalisation. Réponse : {activite, activites} pour resync du menu ⋮."""
 	if not current_user:
 		raise HTTPException(status_code=401, detail="Invalid session credentials")
@@ -1122,7 +1122,7 @@ def choisir_activite(
 		raise HTTPException(status_code=406, detail="Aucun personnage sélectionné")
 	cle = (body or {}).get("cle") or None
 	lieu_doc = get_doc(character.get("lieu")) or {}
-	offertes = activites.activites_du_lieu(peupler_lieu(lieu_doc, get_doc), get_doc)
+	offertes = activites.activites_du_lieu(peupler_lieu(lieu_doc, get_doc), get_doc, character.get("position"))
 	if cle is not None and cle not in {a["cle"] for a in offertes}:
 		raise HTTPException(status_code=422, detail="Rien de tel à faire ici.")
 	activites.poser(character, cle)

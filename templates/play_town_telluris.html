@@ -256,7 +256,7 @@
 		@media (prefers-reduced-motion: reduce) { .sablier-attente.tourne { animation-duration: 2s; } }
 		/* Activité du moment (utils/activites.py) : un ⋮ étroit RONGE le bout du bouton
 		   « Attendre un tour » et ouvre le menu (classes du menu ⚙️). Sans activité possible
-		   dans le lieu, pas de ⋮ : le bouton garde toute la largeur. */
+		   à la CASE (ni activité en cours), ⋮ masqué : le bouton garde toute la largeur. */
 		.attendre-ligne { position: relative; display: flex; }
 		.attendre-ligne > #btn-attendre { flex: 1 1 auto; min-width: 0; width: auto; }
 		.attendre-ligne > .activite-btn {
@@ -264,7 +264,8 @@
 			border-left-color: transparent; box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.12);
 		}
 		.attendre-ligne > .activite-btn[aria-expanded="true"] { border-color: var(--accent-color); }
-		.attendre-ligne > #btn-attendre:has(+ .activite-btn) { border-right-color: transparent; }
+		.attendre-ligne > #btn-attendre:has(+ .activite-btn:not([hidden])) { border-right-color: transparent; }
+		.affichage-item.activite-inerte { opacity: .6; }
 		#activite-menu { right: 0; }
 		/* Récolte / Cap 🧭 : dépliage en hauteur + fondu (`_basculerDepliable`). Rendu ouvert
 		   par Jinja au chargement : aucune animation à l'arrivée, seulement en cours de jeu. */
@@ -2456,8 +2457,8 @@
 					{# Ex-case centrale du pavé. Comme avant, `verrouillerFleches` ne le touche pas
 					   (pas de `data-sdx`) : un double clic est absorbé par la garde `isMoving`. #}
 					<li class="attendre-ligne"><button class="sub-loc-btn" id="btn-attendre" onclick="waitTurn()"{% if activite %} title="Attendre en s'occupant : {{ activite.label }}"{% endif %}><span class="sablier-attente" aria-hidden="true">⌛</span> Attendre un tour<span id="attendre-activite">{% if activite %} · {{ activite.icone }}{% endif %}</span></button>
-					{%- if activites %}<button type="button" class="sub-loc-btn activite-btn" id="activite-btn" title="S'occuper en attendant : chasser, chercher du bois…" aria-label="Choisir une activité" aria-haspopup="menu" aria-expanded="false" aria-controls="activite-menu" onclick="basculerMenuActivite()">⋮</button>
-					<span class="affichage-menu" id="activite-menu" role="menu" hidden></span>{% endif %}</li>
+					<button type="button" class="sub-loc-btn activite-btn" id="activite-btn"{% if not (activites or activite) %} hidden{% endif %} title="S'occuper en attendant : chasser, chercher du bois…" aria-label="Choisir une activité" aria-haspopup="menu" aria-expanded="false" aria-controls="activite-menu" onclick="basculerMenuActivite()">⋮</button>
+					<span class="affichage-menu" id="activite-menu" role="menu" hidden></span></li>
 					{% endif %}
 					{# Une étable n'a aucun besoin : elle revend le harnachement (marche.puiser_revente). #}
 					{% if achat_sous_categories or est_negociant or est_etable %}
@@ -5057,7 +5058,9 @@
 
 	// ── Activité du moment (⋮ de « ⌛ Attendre un tour », utils/activites.py) ──────
 	// Une seule à la fois, propre au lieu (effacée au départ : la page se recharge). Le menu
-	// n'offre que ce que le lieu rend possible ; le serveur le revérifie (POST /api/activite).
+	// n'offre que ce que la CASE rend possible (`activites`, renvoyé à chaque pas) ; le serveur
+	// le revérifie (POST /api/activite). Une activité en cours hors de portée reste listée
+	// (pour l'arrêter), marquée sans effet ici.
 	let _activite = {{ activite | tojson | safe }};
 	let _activites = {{ activites | tojson | safe }};
 	function _rendreActivite() {
@@ -5068,13 +5071,24 @@
 			if (_activite) btn.title = "Attendre en s'occupant : " + _activite.label;
 			else btn.removeAttribute('title');
 		}
+		const offertes = _activites || [];
+		const ici = !_activite || offertes.some(a => a.cle === _activite.cle);
+		if (marque) marque.style.opacity = ici ? '' : '.45';
+		const btnMenu = document.getElementById('activite-btn');
+		if (btnMenu) {
+			btnMenu.hidden = !offertes.length && !_activite;
+			if (btnMenu.hidden) fermerMenuActivite();
+		}
 		const menu = document.getElementById('activite-menu');
 		if (!menu) return;
 		const cle = _activite ? _activite.cle : '';
-		menu.innerHTML = [{ cle: '', icone: '', label: 'Rien de spécial' }].concat(_activites || []).map(a =>
-			`<button type="button" role="menuitemradio" class="affichage-item" data-activite="${escapeHtml(a.cle || '')}" aria-checked="${a.cle === cle}">${a.icone ? escapeHtml(a.icone) + ' ' : ''}${escapeHtml(a.label)}</button>`
+		const entrees = [{ cle: '', icone: '', label: 'Rien de spécial' }].concat(offertes);
+		if (!ici) entrees.push(Object.assign({}, _activite, { inerte: true }));
+		menu.innerHTML = entrees.map(a =>
+			`<button type="button" role="menuitemradio" class="affichage-item${a.inerte ? ' activite-inerte' : ''}" data-activite="${escapeHtml(a.cle || '')}" aria-checked="${a.cle === cle}"${a.inerte ? ' title="Rien de tel à faire sur cette case"' : ''}>${a.icone ? escapeHtml(a.icone) + ' ' : ''}${escapeHtml(a.label)}${a.inerte ? ' — rien ici' : ''}</button>`
 		).join('');
 	}
+	window.addEventListener('load', _rendreActivite);
 	function basculerMenuActivite() {
 		const menu = document.getElementById('activite-menu');
 		if (!menu) return;
@@ -5276,6 +5290,8 @@
 				// Guidage 🧭 : à jour AVANT buildLocationslist/updateControls (exergues flèche+lien).
 				_guidage = rep.guidage || null;
 				_refreshGuidage();
+				// Menu ⋮ d'« Attendre un tour » : il suit la case (rien au cœur d'une cité).
+				if (Array.isArray(rep.activites)) { _activites = rep.activites; _rendreActivite(); }
 				buildLocationslist();
 				_majHaloPassages();
 				_annoncerTraces(rep.traces);

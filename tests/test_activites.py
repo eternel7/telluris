@@ -20,13 +20,11 @@ _ITEMS = {
     # Famille portée par un TAG (aucune sous-catégorie reconnue).
     "item:Bolet": {"categorie": "composant", "sous_categorie": "", "tags": ["Champignon"]},
 }
-_get = _ITEMS.get
-
 
 def _lieu(rencontres=None, ressources=None, zones=True):
     return {
         "_id": "lieu:foret",
-        "zone_influences": [{"zone": "z1"}, {"zone": "z2"}] if zones else [],
+        "zone_influences": [{"zone": "z1", "x": 0}, {"zone": "z2", "x": 10}] if zones else [],
         "rencontres": rencontres or [],
         "ressources": ressources or [],
     }
@@ -49,6 +47,25 @@ def _char(activite=None, lieu="lieu:foret"):
     return c
 
 
+# Zones : z1 (combat + ressource) et z2 (ressource seule) ; z3 = cœur de cité, rien que des
+# événements « rien ». L'intensité est simulée : active si le placement est à la case (x).
+_DEFS = {
+    "z1": {"_id": "z1", "table_evenements": [{"type": "combat", "poids": 2}, {"type": "ressource", "poids": 2}]},
+    "z2": {"_id": "z2", "table_evenements": [{"type": "ressource", "poids": 1}, {"type": "combat", "poids": 0}]},
+    "z3": {"_id": "z3", "table_evenements": [{"type": "rien", "poids": 5}]},
+}
+_get = lambda i: _ITEMS.get(i) or _DEFS.get(i)
+
+
+def _intensite(monkeypatch):
+    monkeypatch.setattr("utils.activites.compute_zone_intensity",
+                        lambda px, py, p, zd: 1.0 if p.get("x") == px else 0.0)
+
+
+def _ici(x):
+    return {"x": x, "y": 0}
+
+
 # ── Familles et offre ────────────────────────────────────────────────────────────
 
 def test_famille_lue_dans_categorie_sous_categorie_et_tags():
@@ -62,16 +79,36 @@ def test_famille_lue_dans_categorie_sous_categorie_et_tags():
                    for a in act.ACTIVITES if a["evenement"] == "ressource")
 
 
-def test_offre_du_lieu_dans_l_ordre_du_menu():
-    cles = [a["cle"] for a in act.activites_du_lieu(_FORET, _get)]
-    assert cles == ["chasse", "bois", "cueillette"]
-    assert all({"cle", "icone", "label"} <= set(a) for a in act.activites_du_lieu(_FORET, _get))
+def test_offre_de_la_case_dans_l_ordre_du_menu(monkeypatch):
+    _intensite(monkeypatch)
+    offre = act.activites_du_lieu(_FORET, _get, _ici(0))
+    assert [a["cle"] for a in offre] == ["chasse", "bois"]          # z1 : loup + hêtre
+    assert all({"cle", "icone", "label"} <= set(a) for a in offre)
+    # z2 : bolet seul, et ses combats à poids nul ne comptent pas.
+    assert [a["cle"] for a in act.activites_du_lieu(_FORET, _get, _ici(10))] == ["cueillette"]
+
+
+def test_rien_a_faire_au_coeur_d_une_cite(monkeypatch):
+    """Le contenu des zones de nature d'une cité ne se propose pas hors de ces zones."""
+    _intensite(monkeypatch)
+    cite = dict(_FORET, zone_influences=[{"zone": "z1", "x": 0}, {"zone": "z3", "x": 5}])
+    assert act.activites_du_lieu(cite, _get, _ici(5)) == []          # cœur : z3 seule
+    assert act.activites_du_lieu(cite, _get, _ici(7)) == []          # aucune zone active
+    assert act.activites_du_lieu(cite, _get, _ici(0)) != []          # dehors, dans z1
+
+
+def test_contenu_sans_evenement_du_type_rien_a_proposer(monkeypatch):
+    _intensite(monkeypatch)
+    cite = _lieu(rencontres=[{"espece": "espece:loup", "zones": ["z3"]}],
+                 ressources=[{"ressource": "item:Hetre", "zones": ["z3"]}])
+    cite["zone_influences"] = [{"zone": "z3", "x": 0}]
+    assert act.activites_du_lieu(cite, _get, _ici(0)) == []
 
 
 def test_aucune_offre_sans_zone_d_influence():
     sans_zone = dict(_FORET, zone_influences=[])
-    assert act.activites_du_lieu(sans_zone, _get) == []
-    assert act.activites_du_lieu(None, _get) == []
+    assert act.activites_du_lieu(sans_zone, _get, _ici(0)) == []
+    assert act.activites_du_lieu(None, _get, _ici(0)) == []
 
 
 # ── État ─────────────────────────────────────────────────────────────────────────

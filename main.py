@@ -1361,7 +1361,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	guidage_payload = focalisation.guidage(character, grid_doc, find_docs, get_doc)
 	# Activité du moment : menu ⋮ du bouton « ⌛ Attendre un tour » (utils/activites.py).
 	activites_payload = activites_util.activites_du_lieu(
-		zones_util.peupler_lieu(grid_doc, get_doc), get_doc) if grid_doc else []
+		zones_util.peupler_lieu(grid_doc, get_doc), get_doc, character.get("position")) if grid_doc else []
 
 	# Intro narrative : overlay au premier rendu (tant qu'aucune raison de fuite n'est
 	# choisie) — le bloc de personnalisation vit sur le doc lieu de la cité.
