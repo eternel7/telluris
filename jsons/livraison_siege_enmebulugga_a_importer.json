@@ -110,8 +110,53 @@
               "next": "fin"
             }
           ]
+        },
+        "nuit": {
+          "texte": "Sous une seule lampe, Aria trie des éclats à la loupe, ses gants posés à côté d'elle. « Le Siège ne ferme pas, il ralentit. Les fours couvent, Keri ronfle, Marama écoute. » Elle range un éclat dans une boîte de nacre. « Moi, je taille. La nuit, la main tremble moins. »",
+          "choix": [
+            {
+              "id": "siege",
+              "label": "« Que fait-on, au Siège ? »",
+              "next": "siege"
+            },
+            {
+              "id": "sceau",
+              "label": "« Et le sceau, les Cristalliers en pensent quoi ? »",
+              "next": "sceau"
+            },
+            {
+              "id": "livrer",
+              "label": "« J'ai une livraison pour le Siège. »",
+              "condition": {
+                "transport_a_livrer": true
+              },
+              "action": {
+                "service": "transport",
+                "op": "livrer"
+              }
+            },
+            {
+              "id": "antichambre",
+              "label": "« Maître Rongo aurait-il une commande pour moi ? »",
+              "next": "antichambre",
+              "influence": "pnj:rongo_matiu"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
         }
-      }
+      },
+      "departs": [
+        {
+          "condition": {
+            "boutique_fermee": true
+          },
+          "noeud": "nuit"
+        }
+      ]
     },
     "services": {
       "transport": {
@@ -120,6 +165,360 @@
           "incomplet": "livraison_incomplete"
         }
       }
+    }
+  },
+  {
+    "_id": "pnj:rongo_matiu",
+    "type": "pnj",
+    "nom": "Rongo Matiu",
+    "race": "elfe",
+    "portrait": "maitre_cristallier_elfe_m_siege_enmebulugga01.webp",
+    "description": "Maître cristallier, titulaire du siège d'Enmebulugga : la matière et la cristallisation.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "couleurs": {
+          "texte": "« Les voix des sept Sages qui tiennent la bulle. Un cristal bleu, c'est Enmedugga qui a accepté de vous répondre. Un cristal rouge, An-Enlilda. » Il sourit. « Une couleur, c'est un Sage qui répond. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "dore": {
+          "texte": "« Une promesse faite à la bulle. On n'en fait pas pour les vivants. » Il se tait, puis : « Si un jour vous êtes digne d'entrer à la Salle des Harmoniques, vous comprendrez pourquoi on n'en vend pas. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Un très vieil elfe à la voix douce, assis sous une coupole d'or pâle, une loupe de cristal sur les genoux. « Vous avez été invité par l'Institut. Cela me suffit. Entrez, et ne touchez à rien. »",
+          "choix": [
+            {
+              "id": "couleurs",
+              "label": "« Que sont les couleurs, pour vous ? »",
+              "next": "couleurs"
+            },
+            {
+              "id": "dore",
+              "label": "« Et le doré ? »",
+              "next": "dore"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "nuit": {
+          "texte": "La coupole n'a gardé qu'un reste d'or pâle. Rongo est toujours là, la loupe sur les genoux, comme s'il n'avait pas bougé depuis le jour. « La nuit, les cristaux se taisent moins. On les entend mieux. » Il lève à peine les yeux. « Entrez, puisque vous êtes là. Et ne touchez à rien, la nuit non plus. »",
+          "choix": [
+            {
+              "id": "couleurs",
+              "label": "« Que sont les couleurs, pour vous ? »",
+              "next": "couleurs"
+            },
+            {
+              "id": "dore",
+              "label": "« Et le doré ? »",
+              "next": "dore"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      },
+      "departs": [
+        {
+          "condition": {
+            "boutique_fermee": true
+          },
+          "noeud": "nuit"
+        }
+      ]
+    },
+    "influence": {
+      "siege": "Guilde des Cristalliers (Enmebulugga)",
+      "cite": "lieu:mu",
+      "antichambre": "lieu:siege_d_enmebulugga_de_mu",
+      "intermediaire": "pnj:aria_koputai_siege",
+      "offres": [
+        {
+          "cle": "du_corail_de_recif_pour_la_taille",
+          "titre": "Du corail de récif pour la taille",
+          "description": "Les apprentis du Siège s'exercent sur du corail de récif avant de toucher au jaune : il casse de la même façon, et ne coûte rien quand on le manque. Aria en veut cinq branches.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:Corail",
+            "quantite": 5
+          },
+          "impacts": {
+            "dependance": "+"
+          },
+          "recompenses": {
+            "xp": 180,
+            "cuivre": 600
+          }
+        },
+        {
+          "cle": "des_vasques_payees_en_perles",
+          "titre": "Des vasques payées en perles",
+          "description": "Le Siège paie encore ses vasques en perles, comme avant les quotas, et Koro Hapai préfère les perles aux pièces de la surface. Portez-lui le paiement de trois vasques.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "transport",
+            "destination": "lieu:atelier_du_souffleur_de_vasques",
+            "cargaison": [
+              {
+                "item": "item:perles",
+                "quantite": 3
+              }
+            ],
+            "duree": 172800
+          },
+          "impacts": {
+            "interet": "+"
+          },
+          "recompenses": {
+            "xp": 200,
+            "cuivre": 600
+          }
+        },
+        {
+          "cle": "un_jaune_que_personne_ne_compte",
+          "titre": "Un jaune que personne ne compte",
+          "description": "Un cristal de mana jaune venu de la surface : le Conseil ne compte que ce qui sort de Mu, jamais ce qui y entre. Rapporté au Siège, il n'apparaîtra dans aucun quota.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:cristal_de_mana_jaune",
+            "quantite": 1
+          },
+          "impacts": {
+            "dette": "++"
+          },
+          "recompenses": {
+            "xp": 380,
+            "cuivre": 8000
+          },
+          "perdant": {
+            "personnalite": "pnj:ra_mu",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "conditions": [
+            {
+              "quete_reussie": "quete:confiance_qui_se_merite"
+            }
+          ]
+        }
+      ],
+      "souvenirs": [
+        {
+          "conditions": [
+            {
+              "marque_dialogue": "mu:hemo_institut"
+            }
+          ],
+          "impacts": {
+            "interet": "-"
+          }
+        },
+        {
+          "conditions": [
+            {
+              "marque_dialogue": "mu:hemo_templiers"
+            }
+          ],
+          "impacts": {
+            "crainte": "+"
+          }
+        },
+        {
+          "conditions": [
+            {
+              "marque_dialogue": "mu:hemo_restitution"
+            }
+          ],
+          "impacts": {
+            "dette": "++"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "_id": "pnj:keri_wharepapa",
+    "type": "pnj",
+    "nom": "Keri Wharepapa",
+    "race": "ogre",
+    "portrait": "fondeur_ogre_m_siege_enmebulugga01.webp",
+    "description": "Fondeur du Siège d'Enmebulugga : il fait fondre le jaune et le corail mort en cristaux de couleur.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "fusion": {
+          "texte": "« Un jaune, du corail mort, ce qu'il faut pour teinter. Du nacre pour le bleu, du sang pour le rouge, de la fève pour le vert. Pas de recette secrète : un bon feu, une bonne main, et la patience que vous n'avez pas. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "dore": {
+          "texte": "Il lève les mains, noires de suie. « Pas moi. Moi, je suis en retard sur mes commandes, et je veux le rester. Allez demander à la gardienne. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Un ogre barbu et enfumé, un tablier de cuir aux couleurs de dix fournées, vous salue d'un grognement. « En retard. Toujours en retard. Qu'est-ce que vous voulez ? »",
+          "choix": [
+            {
+              "id": "fusion",
+              "label": "« Comment fondez-vous les couleurs ? »",
+              "next": "fusion"
+            },
+            {
+              "id": "dore",
+              "label": "« Vous fabriquez du doré ? »",
+              "next": "dore"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "nuit": {
+          "texte": "Les fours ronds sont couverts ; un seul rougeoie encore sous sa cendre. Keri dort assis contre lui, le tablier sur les genoux, et se réveille sur un ronflement. « Hein ? Quoi ? » Il se frotte les yeux de ses gros doigts. « Un four, ça refroidit pas d'un coup, alors je reste. En retard, même la nuit. Qu'est-ce que vous voulez ? »",
+          "choix": [
+            {
+              "id": "fusion",
+              "label": "« Comment fondez-vous les couleurs ? »",
+              "next": "fusion"
+            },
+            {
+              "id": "dore",
+              "label": "« Vous fabriquez du doré ? »",
+              "next": "dore"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      },
+      "departs": [
+        {
+          "condition": {
+            "boutique_fermee": true
+          },
+          "noeud": "nuit"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "pnj:marama_turei",
+    "type": "pnj",
+    "nom": "Marama Tūrei",
+    "race": "humain",
+    "portrait": "accordeuse_humain_f_siege_enmebulugga01.webp",
+    "description": "Accordeuse du Siège d'Enmebulugga : elle accorde les cristaux à un lieu ou à un porteur.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accord": {
+          "texte": "« L'écouter jusqu'à ce qu'il réponde. Chaque pièce a son bruit ; le cristal doit s'y tenir. Ceux qui disent que c'est de la magie n'ont jamais attendu assez longtemps. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "instruments": {
+          "texte": "« Je les ai entendus avant tout le monde. Une structure sous la mer résonne avec le mana de Mu. Elle n'est pas hostile. Elle est… ancienne. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Une jeune femme discrète, les yeux mi-clos, vous écoute avant de vous parler. « Vous portez quelque chose qui bourdonne. Pas un cristal. Autre chose. »",
+          "choix": [
+            {
+              "id": "accord",
+              "label": "« Accorder un cristal, c'est quoi ? »",
+              "next": "accord"
+            },
+            {
+              "id": "instruments",
+              "label": "« Les instruments qui s'affolent, dans les eaux sans poissons ? »",
+              "next": "instruments"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "nuit": {
+          "texte": "Marama est seule près des vasques d'eau noire, une lampe posée à terre, un éclat contre l'oreille. Elle ne se retourne pas. « Chut. La nuit, la bulle respire plus bas : on entend tout. » Elle baisse enfin le cristal. « Vous bourdonnez toujours. Moins fort que le jour, mais toujours. »",
+          "choix": [
+            {
+              "id": "accord",
+              "label": "« Accorder un cristal, c'est quoi ? »",
+              "next": "accord"
+            },
+            {
+              "id": "instruments",
+              "label": "« Les instruments qui s'affolent, dans les eaux sans poissons ? »",
+              "next": "instruments"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      },
+      "departs": [
+        {
+          "condition": {
+            "boutique_fermee": true
+          },
+          "noeud": "nuit"
+        }
+      ]
     }
   }
 ]

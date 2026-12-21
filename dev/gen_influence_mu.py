@@ -30,6 +30,7 @@
 #
 #   python dev/gen_influence_mu.py [dump] [--images-attendues]  →  jsons/influence_mu_a_importer.json
 
+import copy
 import importlib.util
 import json
 import os
@@ -629,6 +630,39 @@ LIVRAISON_ARIA_SIEGE = (
 	"avec ce qu'on n'a pas. Revenez quand tout sera là. »")
 
 
+# Nuit au Siège (Auteur, 21/12/2026) : le Siège tient boutique et ferme la nuit (`horaires.ferme_la_nuit`), d'où le
+# flag `boutique_fermee`. Chacun ouvre alors sur SA réplique de nuit (départ conditionnel, `pnj.noeud_depart_effectif`)
+# au lieu de la réplique générique « Volets clos… » (`horaires.ecrit_pour_la_nuit`) ; mêmes choix que l'accueil.
+KERI, MARAMA = "pnj:keri_wharepapa", "pnj:marama_turei"
+NUITS_SIEGE = {
+	RONGO: "La coupole n'a gardé qu'un reste d'or pâle. Rongo est toujours là, la loupe sur les genoux, comme s'il "
+		   "n'avait pas bougé depuis le jour. « La nuit, les cristaux se taisent moins. On les entend mieux. » Il lève "
+		   "à peine les yeux. « Entrez, puisque vous êtes là. Et ne touchez à rien, la nuit non plus. »",
+	KERI: "Les fours ronds sont couverts ; un seul rougeoie encore sous sa cendre. Keri dort assis contre lui, le "
+		  "tablier sur les genoux, et se réveille sur un ronflement. « Hein ? Quoi ? » Il se frotte les yeux de ses "
+		  "gros doigts. « Un four, ça refroidit pas d'un coup, alors je reste. En retard, même la nuit. Qu'est-ce que "
+		  "vous voulez ? »",
+	MARAMA: "Marama est seule près des vasques d'eau noire, une lampe posée à terre, un éclat contre l'oreille. Elle "
+			"ne se retourne pas. « Chut. La nuit, la bulle respire plus bas : on entend tout. » Elle baisse enfin le "
+			"cristal. « Vous bourdonnez toujours. Moins fort que le jour, mais toujours. »",
+	ARIA_SIEGE: "Sous une seule lampe, Aria trie des éclats à la loupe, ses gants posés à côté d'elle. « Le Siège ne "
+				"ferme pas, il ralentit. Les fours couvent, Keri ronfle, Marama écoute. » Elle range un éclat dans une "
+				"boîte de nacre. « Moi, je taille. La nuit, la main tremble moins. »",
+}
+
+
+def avec_nuit(doc, texte):
+	"""Nœud `nuit` (texte écrit, choix de l'accueil recopiés tels qu'ils sont À LA FIN des retouches) et départ
+	conditionnel `boutique_fermee` ; idempotent (départ `nuit` remplacé)."""
+	dialogue = doc["dialogue"]
+	noeuds = dialogue["noeuds"]
+	accueil = noeuds[dialogue.get("noeud_depart") or "accueil"]
+	noeuds["nuit"] = {"texte": texte, "choix": copy.deepcopy(accueil.get("choix") or [])}
+	departs = [d for d in dialogue.get("departs") or [] if d.get("noeud") != "nuit"]
+	dialogue["departs"] = departs + [{"condition": {"boutique_fermee": True}, "noeud": "nuit"}]
+	return doc
+
+
 def avec_livraison(doc, label, livre, incomplet):
 	"""Réplique « livrer » (flag `transport_a_livrer`) + nœuds livre / incomplet ; services fusionnés."""
 	depart = doc["dialogue"]["noeud_depart"]
@@ -702,7 +736,7 @@ def doc_personnalite(par_id, pid, siege, lieu, interm, offres, depart, souvenirs
 def generer(par_id):
 	"""Tous les docs voulus (neufs ou relus), avant filtrage au delta. Refuse ce qui manque au dump."""
 	requis = (MU, CONSEIL, RESEAU, INSTITUT, SIEGE, TEMPLE, OUVRAGES, QUAI, JARDINS, SOUFFLEUR, ARTEFACTS, CARTES,
-			  MARCHE, NOTRE_DAME, PESEE, TUWHARE, RAWIRI, ARIA, RANGI, KORO, HOHEPA, AENOR, ANA) + RELUES
+			  MARCHE, NOTRE_DAME, PESEE, TUWHARE, RAWIRI, ARIA, RANGI, KORO, HOHEPA, AENOR, ANA, KERI, MARAMA) + RELUES
 	manquants = [i for i in requis if i not in par_id]
 	offres_dump = IM.offres_ecrites(par_id)
 	manquants += [q for q in QUETES_CITEES if q not in offres_dump]
@@ -745,6 +779,9 @@ def generer(par_id):
 		avec_presence(relu(lieu), presence)
 	avec_presence(relu(SIEGE), _presence(ARIA_SIEGE, "Aria Kōpūtai", par_id[ARIA]["portrait"],
 										 "Une elfe au monocle de cristal, gants posés, penchée sur une table de taille."))
+	# En dernier : le nœud de nuit recopie les choix d'accueil une fois toutes les retouches faites.
+	for i, texte in NUITS_SIEGE.items():
+		avec_nuit(neufs[i] if i in neufs else relu(i), texte)
 	return list(neufs.values()) + list(relus.values()), persos
 
 

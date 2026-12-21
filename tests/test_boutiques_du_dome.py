@@ -85,6 +85,9 @@ def test_gen_mu_temples_marche_aligne_sur_l_etat_final(etats):
 	portes de la base, champs du jeu et des images conservés, retouches de gen_siege_d_uanna et gen_influence_mu."""
 	_, _, final = etats
 	M = G.M
+	# Les retouches de gen_influence_mu ont leur propre lot (ex. les nuits du Siège, 21/12) : l'état final les compte,
+	# sinon le rejeu, qui les reprend, s'écarterait du dump tant que ce lot n'est pas importé.
+	final = dict(final, **{d["_id"]: d for d in M._charger("gen_influence_mu").generer(copy.deepcopy(final))[0]})
 	docs = M.generer(copy.deepcopy(final))
 	ecarts = [d["_id"] for d in docs if d["_id"] in final and M.sans_rev(final[d["_id"]]) != d]
 	assert ecarts == []
