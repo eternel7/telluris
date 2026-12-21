@@ -601,10 +601,10 @@ def marche(doc):
 		MAREIKURA: "Une vieille femme à l'œil laiteux, parmi des flacons d'infusions.",
 		PANIA: "Une elfe aux bagues à tous les doigts, qui polit un talisman.",
 		IHAKA: "Un homme sec derrière un comptoir de pierre, un registre ouvert.",
-		AROHA: "Une hobbit vive, un carnet à chaque main, qui vous attrape le coude.",
+		# Aroha tient son comptoir de négociant (dev/gen_comptoir_d_aroha.py, 21/12) : plus d'entrée au marché.
 		ARIA: "Une elfe au monocle de cristal, qui fait tourner un éclat sous une loupe.",
 	}
-	doc["pnj"] = [e for e in doc.get("pnj") or [] if e.get("character") not in neufs] + [
+	doc["pnj"] = [e for e in doc.get("pnj") or [] if e.get("character") not in (*neufs, AROHA)] + [
 		present(pid, nom_de(pid), desc) for pid, desc in neufs.items()]
 	return doc
 

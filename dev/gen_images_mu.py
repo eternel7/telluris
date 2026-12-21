@@ -225,6 +225,16 @@ LIEUX = {
 		"poissons, une raie, des méduses, en silhouettes douces, qui font comprendre que la cité est sous l'eau. Un "
 		"boucher et une cliente : un ogre au teint de peau humain, jamais vert, au billot, et une hobbit, sans autre "
 		"foule. " + ABRI + " " + STYLE_LIEU)),
+	# Comptoir de la courtière Aroha (dev/gen_comptoir_d_aroha.py) : image provisoire = celle du marché.
+	"comptoir_d_aroha_de_mu01": ("Le comptoir d'Aroha", (
+		"Réalise l'image du comptoir d'une courtière au marché du Dôme de Mu, vue de l'intérieur, en format paysage "
+		"large 16:9. Un renfoncement de pierre claire sous un auvent de toile pâle, encombré de caisses ficelées et de "
+		"paquets étiquetés, une balance de laiton sur un comptoir, deux carnets ouverts, une étagère où attendent "
+		"quelques pièces rares : un outil de laiton, une plaque gravée, un éclat de cristal sous cloche. Une arcade "
+		"ouverte au fond donne sur l'allée du marché, ses étals et ses auvents, sous un ciel lumineux d'un blanc doré, "
+		"sans soleil visible ni nuage ; dans ce ciel flottent des animaux marins, un banc de poissons, une raie, des "
+		"méduses, en silhouettes douces, qui font comprendre que la cité est sous l'eau. Une courtière hobbit, un "
+		"carnet à chaque main, et un client nain, sans autre foule. " + ABRI + " " + STYLE_LIEU)),
 }
 TOUT = {**ENTREES, **LIEUX, **MONSTRES_GEN}
 DOSSIER_DE = {b: (magasins.DOSSIER_TOWNS if b in LIEUX else DOSSIER_MONSTRES if b in MONSTRES_GEN else CIBLE) for b in TOUT}
