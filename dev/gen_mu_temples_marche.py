@@ -596,15 +596,13 @@ def marche(doc):
 	"""Étale le marché : sept stands de plus (Aria Kōpūtai est le seul stand de la guilde des Cristalliers)."""
 	doc = sans_rev(doc)
 	neufs = {
-		NGAIO: "Une naine sèche aux mains vertes, derrière des bacs de légumes d'eau.",
 		RURU: "Un gros homme jovial, devant un étal presque vide.",
-		MAREIKURA: "Une vieille femme à l'œil laiteux, parmi des flacons d'infusions.",
-		PANIA: "Une elfe aux bagues à tous les doigts, qui polit un talisman.",
 		IHAKA: "Un homme sec derrière un comptoir de pierre, un registre ouvert.",
-		# Aroha tient son comptoir de négociant (dev/gen_comptoir_d_aroha.py, 21/12) : plus d'entrée au marché.
+		# Aroha (négociant, dev/gen_comptoir_d_aroha.py), Ngaio, Mareikura et Pania (dev/gen_etals_du_dome.py) tiennent
+		# leur boutique depuis le 21/12 : plus d'entrée au marché.
 		ARIA: "Une elfe au monocle de cristal, qui fait tourner un éclat sous une loupe.",
 	}
-	doc["pnj"] = [e for e in doc.get("pnj") or [] if e.get("character") not in (*neufs, AROHA)] + [
+	doc["pnj"] = [e for e in doc.get("pnj") or [] if e.get("character") not in (*neufs, AROHA, NGAIO, MAREIKURA, PANIA)] + [
 		present(pid, nom_de(pid), desc) for pid, desc in neufs.items()]
 	return doc
 

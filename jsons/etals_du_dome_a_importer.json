@@ -1,0 +1,1509 @@
+[
+  {
+    "_id": "lieu:etal_de_ngaio_de_mu",
+    "type": "lieu",
+    "label": "L'étal de Ngaio",
+    "image": "marche_du_dome01.webp",
+    "categorie": "jardinier",
+    "lieu_parent": "lieu:mu",
+    "texte": "Un étal bas contre un pilier du marché, des bacs d'eau où trempent des algues, des fougères d'eau en bottes et des légumes encore mouillés de l'aube. Des cadres de corail mort servent de claies ; une odeur de vase propre et de feuille coupée.",
+    "pnj": [
+      {
+        "character": "pnj:ngaio_au_marche",
+        "nom": "Ngaio",
+        "portrait": "jardiniere_nain_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une naine sèche aux mains vertes, derrière des bacs de légumes d'eau."
+      }
+    ]
+  },
+  {
+    "_id": "link:etal_de_ngaio_de_mu_to_marche_du_dome",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:marche_du_dome",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Revenir au marché du Dôme"
+      },
+      {
+        "lieu": "lieu:etal_de_ngaio_de_mu",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Entrer à l'étal de Ngaio"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "pnj:ngaio_au_marche",
+    "type": "pnj",
+    "nom": "Ngaio",
+    "race": "nain",
+    "portrait": "jardiniere_nain_f_marche_du_dome01.webp",
+    "description": "Jardinière de la lisière : elle cultive les algues et les fougères d'eau contre la paroi de la bulle, et tient un étal le matin.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "lisiere": {
+          "texte": "« Au bout du quai, là où l'or du dôme tourne au vert. Ne frappez pas contre la pierre, si vous n'y êtes pas obligé : mon équipe l'a fait toute une nuit, et ce sont des murènes qui ont répondu. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Une naine sèche aux mains vertes tient un étal de légumes mouillés. Elle regarde l'eau d'un bac avant de vous regarder. « Ce que je vends est cueilli à l'aube, contre la paroi. Après, ça tourne. »",
+          "choix": [
+            {
+              "id": "lisiere",
+              "label": "« La lisière, c'est loin ? »",
+              "next": "lisiere"
+            },
+            {
+              "id": "course",
+              "label": "Vous auriez une course pour moi ?",
+              "next": "transport_propose",
+              "condition": {
+                "transport_offert": true
+              }
+            },
+            {
+              "id": "livraison",
+              "label": "Je vous apporte une livraison.",
+              "action": {
+                "service": "transport",
+                "op": "livrer"
+              },
+              "condition": {
+                "transport_a_livrer": true
+              }
+            },
+            {
+              "id": "course_refus",
+              "label": "Vous auriez une course pour moi ?",
+              "next": "transport_mefiance",
+              "condition": {
+                "transport_mefiance": true
+              }
+            },
+            {
+              "id": "escorte_offre",
+              "label": "Quelque chose vous tracasse ?",
+              "next": "escorte_propose",
+              "condition": {
+                "escorte_offerte": true
+              }
+            },
+            {
+              "id": "escorte_refus",
+              "label": "Quelque chose vous tracasse ?",
+              "next": "escorte_mefiance",
+              "condition": {
+                "escorte_mefiance": true
+              }
+            },
+            {
+              "id": "escorte_relance",
+              "label": "Au sujet de {protege}…",
+              "next": "escorte_relance",
+              "condition": {
+                "escorte_en_cours": true
+              }
+            },
+            {
+              "id": "escorte_attente",
+              "label": "Au sujet de {protege}…",
+              "next": "escorte_attente",
+              "condition": {
+                "escorte_progeniture_en_cours": true
+              }
+            },
+            {
+              "id": "escorte_merci",
+              "label": "Comment va votre famille ?",
+              "next": "escorte_merci",
+              "condition": {
+                "escorte_accomplie": true
+              }
+            },
+            {
+              "id": "direction",
+              "label": "Vous sauriez m'indiquer un lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_propose": {
+          "texte": "« Justement ! {colis} colis, {poids} kg. Destination : {destination}. Il me les faut là-bas dans les {delai} minutes — après, la marchandise ne vaut plus rien. {xp} points d'expérience et {prime} pièces de cuivre à votre retour, et vous grimperez dans mon estime. »",
+          "choix": [
+            {
+              "id": "transport_infos",
+              "label": "Où est-ce, exactement ?",
+              "next": "transport_infos"
+            },
+            {
+              "id": "transport_accepter",
+              "label": "C'est entendu, je m'en charge.",
+              "action": {
+                "service": "transport",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "transport_refuser",
+              "label": "Pas cette fois.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "transport_mefiance": {
+          "texte": "« Une course ? » Le regard se fait plus froid, la main reste posée sur le registre. « Je ne confie pas mes colis à n'importe qui, {prenom}. Revenez quand nous nous entendrons mieux — achetez, vendez, tenez parole — et nous en reparlerons. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "On en reparlera.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_infos": {
+          "texte": "« {destination} ? C'est {direction}. Vous ne pouvez pas la manquer. {delai} minutes, {prenom}, pas une de plus. »",
+          "choix": [
+            {
+              "id": "transport_accepter",
+              "label": "C'est entendu, je m'en charge.",
+              "action": {
+                "service": "transport",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "transport_refuser",
+              "label": "Pas cette fois.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "transport_accepte": {
+          "texte": "« Voilà la marchandise — {colis} colis, comptez-les. Destination : {destination}, dans les {delai} minutes. Ne me faites pas regretter. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "J'y vais de ce pas.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_trop_charge": {
+          "texte": "« Vous ployez déjà sous votre barda, {prenom}. Délestez-vous et revenez : la marchandise ne s'envolera pas. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Je reviendrai le sac plus léger.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_livre": {
+          "texte": "« Ah, enfin ! {colis} colis, le compte y est. Voici votre dû — {prime} pièces de cuivre. Je fais porter le mot à l'expéditeur : {expediteur} saura qu'on peut compter sur vous. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Ce fut un plaisir.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_livre_retour": {
+          "texte": "« {colis} colis, le compte y est. » Un reçu est griffonné, séché d'un souffle, et vous atterrit dans la main. « Je ne vous dois rien : c'est {donneur} qui paie les siens. Rapportez-lui ce papier, il fait foi. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "J'y retourne de ce pas.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_incomplet": {
+          "texte": "« Il manque des colis, {prenom}. Je ne signe rien tant que le compte n'y est pas — et le temps court toujours. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Je vais arranger ça.",
+              "next": "fin"
+            }
+          ]
+        },
+        "escorte_propose": {
+          "texte": "« Vous tombez mal, {prenom}. » Le regard va vers la porte, puis revient sur vous. « Je suis sans nouvelles de {protege} depuis hier matin. Quelqu'un a vu partir mon enfant par le chemin qui sort de {lieu_rencontre}. Depuis, plus rien. »",
+          "choix": [
+            {
+              "id": "escorte_details",
+              "label": "Où faut-il chercher ?",
+              "next": "escorte_details"
+            },
+            {
+              "id": "escorte_refuser",
+              "label": "Je ne peux rien pour vous.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "escorte_details": {
+          "texte": "« {direction}. » Un doigt trace une ligne sur le comptoir. « Ramenez-moi mon enfant en vie, {prenom}, et je ne l'oublierai pas. {xp} points d'expérience et {prime} pièces de cuivre — et cette maison vous sera toujours ouverte. »",
+          "choix": [
+            {
+              "id": "escorte_accepter",
+              "label": "J'y vais.",
+              "action": {
+                "service": "escorte",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "escorte_refuser",
+              "label": "Laissez-moi y réfléchir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "escorte_acceptee": {
+          "texte": "« Que les dieux vous entendent. » Une main serre la vôtre, un peu trop fort. « {protege} n'a pas d'arme et ne sait pas courir : s'il faut se battre, battez-vous à sa place. Ramenez-moi mon enfant ici, à : {destination}. »",
+          "choix": [
+            {
+              "id": "partir",
+              "label": "Je pars maintenant.",
+              "next": "fin"
+            },
+            {
+              "id": "retour",
+              "label": "Encore une chose…",
+              "next": "accueil"
+            }
+          ]
+        },
+        "escorte_relance": {
+          "texte": "« Toujours rien ? » Les mains s'essuient machinalement sur le tablier. « Cherchez {direction}. Et si {protege} est déjà avec vous, ne perdez pas votre temps ici : ramenez-moi mon enfant. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "J'y retourne.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "Je m'en occupe.",
+              "next": "fin"
+            }
+          ]
+        },
+        "escorte_attente": {
+          "texte": "« La guilde m'a fait dire que quelqu'un s'en chargeait. C'est vous ? » Un silence. « Alors allez-y, {prenom}. Cherchez {direction}, et ramenez-moi {protege}. Je ne dors plus depuis que ce chemin existe. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Je vous ramènerai {protege}.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "J'y vais.",
+              "next": "fin"
+            }
+          ]
+        },
+        "escorte_merci": {
+          "texte": "« Vous ? » Le visage s'éclaire d'un coup, et l'ouvrage reste en plan. « Vous m'avez rendu mon enfant, {prenom}. Ici, vous êtes chez vous — et ce que vous cherchez, si je ne l'ai pas, je le trouverai. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "C'était la moindre des choses.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "Portez-vous bien.",
+              "next": "fin"
+            }
+          ]
+        },
+        "escorte_mefiance": {
+          "texte": "« Ce qui me tracasse ne vous regarde pas, {prenom}. » Le ton reste poli et la porte reste close. « On ne confie pas ces choses-là à un visage qu'on connaît mal. Revenez — achetez, vendez, tenez parole — et nous verrons. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Comme vous voudrez.",
+              "next": "fin"
+            }
+          ]
+        },
+        "direction_demande": {
+          "texte": "« Je connais la ville comme ma poche, {prenom}. Quel lieu cherchez-vous ? Une enseigne, ou un genre d'endroit : un temple, une auberge, une boutique ? »",
+          "choix": [
+            {
+              "id": "direction_chercher",
+              "label": "Demander",
+              "saisie": true,
+              "action": {
+                "service": "direction"
+              }
+            },
+            {
+              "id": "direction_annuler",
+              "label": "Laissez, ce n'est rien.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "direction_trouve": {
+          "texte": "« {lieu} ? C'est {direction}. Impossible de vous tromper. »",
+          "choix": [
+            {
+              "id": "direction_encore",
+              "label": "Et un autre lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "direction_merci",
+              "label": "Merci bien.",
+              "next": "fin"
+            }
+          ]
+        },
+        "direction_proche": {
+          "texte": "« “{recherche}” ? Connais pas. » Un temps de réflexion. « Vous ne voulez pas plutôt dire {suggestions} ? »",
+          "choix": [
+            {
+              "id": "direction_encore",
+              "label": "Et un autre lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "direction_merci",
+              "label": "Merci bien.",
+              "next": "fin"
+            }
+          ]
+        },
+        "direction_inconnu": {
+          "texte": "« “{recherche}” ? » Une moue perplexe. « Je ne connais rien de ce nom-là par ici, {prenom}. »",
+          "choix": [
+            {
+              "id": "direction_encore",
+              "label": "Et un autre lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "direction_merci",
+              "label": "Merci bien.",
+              "next": "fin"
+            }
+          ]
+        },
+        "direction_type_propose": {
+          "texte": "« “{recherche}” ? » Un temps de réflexion. « Vous cherchez : {type} ? »",
+          "choix": [
+            {
+              "id": "direction_type_non",
+              "label": "Non, pas du tout.",
+              "next": "direction_type_inconnu"
+            }
+          ]
+        },
+        "direction_type_inconnu": {
+          "texte": "« Alors je ne vois aucun endroit de ce genre en ville, {prenom}. »",
+          "choix": [
+            {
+              "id": "direction_encore",
+              "label": "Et un autre lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "direction_merci",
+              "label": "Merci bien.",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "services": {
+      "transport": {
+        "noeuds": {
+          "propose": "transport_propose",
+          "infos": "transport_infos",
+          "accepte": "transport_accepte",
+          "trop_charge": "transport_trop_charge",
+          "livre": "transport_livre",
+          "livre_retour": "transport_livre_retour",
+          "incomplet": "transport_incomplet",
+          "mefiance": "transport_mefiance"
+        }
+      },
+      "escorte": {
+        "noeuds": {
+          "accepte": "escorte_acceptee",
+          "mefiance": "escorte_mefiance"
+        }
+      },
+      "direction": {
+        "noeuds": {
+          "trouve": "direction_trouve",
+          "proche": "direction_proche",
+          "inconnu": "direction_inconnu",
+          "type_propose": "direction_type_propose",
+          "type_inconnu": "direction_type_inconnu"
+        }
+      }
+    }
+  },
+  {
+    "_id": "lieu:flacons_de_mareikura_de_mu",
+    "type": "lieu",
+    "label": "Les flacons de Mareikura",
+    "image": "marche_du_dome01.webp",
+    "categorie": "apothicairerie",
+    "lieu_parent": "lieu:mu",
+    "texte": "Une alcôve tendue de toile sombre, des rangées de flacons bouchés de cire, des bouquets d'herbes d'eau qui sèchent à l'envers. Un tabouret, un mortier de pierre, et le silence d'une vieille femme qui écoute avant de servir.",
+    "pnj": [
+      {
+        "character": "pnj:mareikura_tuhoe",
+        "nom": "Mareikura Tūhoe",
+        "portrait": "herboriste_humain_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une vieille femme à l'œil laiteux, parmi des flacons d'infusions."
+      }
+    ]
+  },
+  {
+    "_id": "link:flacons_de_mareikura_de_mu_to_marche_du_dome",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:marche_du_dome",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Revenir au marché du Dôme"
+      },
+      {
+        "lieu": "lieu:flacons_de_mareikura_de_mu",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Entrer chez Mareikura"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "pnj:mareikura_tuhoe",
+    "type": "pnj",
+    "nom": "Mareikura Tūhoe",
+    "race": "humain",
+    "portrait": "herboriste_humain_f_marche_du_dome01.webp",
+    "description": "Herboriste du marché du Dôme, vieille, aveugle d'un œil.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "corail": {
+          "texte": "« Du corail mort, jamais du vivant. Le vivant ne se broie pas, il s'écoute. L'Institut a des gens pour ça. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "pression": {
+          "texte": "« Les gens d'en haut ont la tête qui tourne les premiers jours. Du repos, de l'eau, une tisane. Rien de plus. Ceux qui vendent autre chose vous mentent. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Une vieille femme au regard laiteux renifle l'air quand vous approchez. « Pas de mauvaise odeur. Bien. Asseyez-vous. »",
+          "choix": [
+            {
+              "id": "corail",
+              "label": "« Vous broyez du corail ? »",
+              "next": "corail"
+            },
+            {
+              "id": "pression",
+              "label": "« Un remède contre la pression des grands fonds ? »",
+              "next": "pression"
+            },
+            {
+              "id": "course",
+              "label": "Vous auriez une course pour moi ?",
+              "next": "transport_propose",
+              "condition": {
+                "transport_offert": true
+              }
+            },
+            {
+              "id": "livraison",
+              "label": "Je vous apporte une livraison.",
+              "action": {
+                "service": "transport",
+                "op": "livrer"
+              },
+              "condition": {
+                "transport_a_livrer": true
+              }
+            },
+            {
+              "id": "course_refus",
+              "label": "Vous auriez une course pour moi ?",
+              "next": "transport_mefiance",
+              "condition": {
+                "transport_mefiance": true
+              }
+            },
+            {
+              "id": "escorte_offre",
+              "label": "Quelque chose vous tracasse ?",
+              "next": "escorte_propose",
+              "condition": {
+                "escorte_offerte": true
+              }
+            },
+            {
+              "id": "escorte_refus",
+              "label": "Quelque chose vous tracasse ?",
+              "next": "escorte_mefiance",
+              "condition": {
+                "escorte_mefiance": true
+              }
+            },
+            {
+              "id": "escorte_relance",
+              "label": "Au sujet de {protege}…",
+              "next": "escorte_relance",
+              "condition": {
+                "escorte_en_cours": true
+              }
+            },
+            {
+              "id": "escorte_attente",
+              "label": "Au sujet de {protege}…",
+              "next": "escorte_attente",
+              "condition": {
+                "escorte_progeniture_en_cours": true
+              }
+            },
+            {
+              "id": "escorte_merci",
+              "label": "Comment va votre famille ?",
+              "next": "escorte_merci",
+              "condition": {
+                "escorte_accomplie": true
+              }
+            },
+            {
+              "id": "direction",
+              "label": "Vous sauriez m'indiquer un lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_propose": {
+          "texte": "« Justement ! {colis} colis, {poids} kg. Destination : {destination}. Il me les faut là-bas dans les {delai} minutes — après, la marchandise ne vaut plus rien. {xp} points d'expérience et {prime} pièces de cuivre à votre retour, et vous grimperez dans mon estime. »",
+          "choix": [
+            {
+              "id": "transport_infos",
+              "label": "Où est-ce, exactement ?",
+              "next": "transport_infos"
+            },
+            {
+              "id": "transport_accepter",
+              "label": "C'est entendu, je m'en charge.",
+              "action": {
+                "service": "transport",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "transport_refuser",
+              "label": "Pas cette fois.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "transport_mefiance": {
+          "texte": "« Une course ? » Le regard se fait plus froid, la main reste posée sur le registre. « Je ne confie pas mes colis à n'importe qui, {prenom}. Revenez quand nous nous entendrons mieux — achetez, vendez, tenez parole — et nous en reparlerons. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "On en reparlera.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_infos": {
+          "texte": "« {destination} ? C'est {direction}. Vous ne pouvez pas la manquer. {delai} minutes, {prenom}, pas une de plus. »",
+          "choix": [
+            {
+              "id": "transport_accepter",
+              "label": "C'est entendu, je m'en charge.",
+              "action": {
+                "service": "transport",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "transport_refuser",
+              "label": "Pas cette fois.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "transport_accepte": {
+          "texte": "« Voilà la marchandise — {colis} colis, comptez-les. Destination : {destination}, dans les {delai} minutes. Ne me faites pas regretter. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "J'y vais de ce pas.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_trop_charge": {
+          "texte": "« Vous ployez déjà sous votre barda, {prenom}. Délestez-vous et revenez : la marchandise ne s'envolera pas. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Je reviendrai le sac plus léger.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_livre": {
+          "texte": "« Ah, enfin ! {colis} colis, le compte y est. Voici votre dû — {prime} pièces de cuivre. Je fais porter le mot à l'expéditeur : {expediteur} saura qu'on peut compter sur vous. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Ce fut un plaisir.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_livre_retour": {
+          "texte": "« {colis} colis, le compte y est. » Un reçu est griffonné, séché d'un souffle, et vous atterrit dans la main. « Je ne vous dois rien : c'est {donneur} qui paie les siens. Rapportez-lui ce papier, il fait foi. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "J'y retourne de ce pas.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_incomplet": {
+          "texte": "« Il manque des colis, {prenom}. Je ne signe rien tant que le compte n'y est pas — et le temps court toujours. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Je vais arranger ça.",
+              "next": "fin"
+            }
+          ]
+        },
+        "escorte_propose": {
+          "texte": "« Vous tombez mal, {prenom}. » Le regard va vers la porte, puis revient sur vous. « Je suis sans nouvelles de {protege} depuis hier matin. Quelqu'un a vu partir mon enfant par le chemin qui sort de {lieu_rencontre}. Depuis, plus rien. »",
+          "choix": [
+            {
+              "id": "escorte_details",
+              "label": "Où faut-il chercher ?",
+              "next": "escorte_details"
+            },
+            {
+              "id": "escorte_refuser",
+              "label": "Je ne peux rien pour vous.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "escorte_details": {
+          "texte": "« {direction}. » Un doigt trace une ligne sur le comptoir. « Ramenez-moi mon enfant en vie, {prenom}, et je ne l'oublierai pas. {xp} points d'expérience et {prime} pièces de cuivre — et cette maison vous sera toujours ouverte. »",
+          "choix": [
+            {
+              "id": "escorte_accepter",
+              "label": "J'y vais.",
+              "action": {
+                "service": "escorte",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "escorte_refuser",
+              "label": "Laissez-moi y réfléchir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "escorte_acceptee": {
+          "texte": "« Que les dieux vous entendent. » Une main serre la vôtre, un peu trop fort. « {protege} n'a pas d'arme et ne sait pas courir : s'il faut se battre, battez-vous à sa place. Ramenez-moi mon enfant ici, à : {destination}. »",
+          "choix": [
+            {
+              "id": "partir",
+              "label": "Je pars maintenant.",
+              "next": "fin"
+            },
+            {
+              "id": "retour",
+              "label": "Encore une chose…",
+              "next": "accueil"
+            }
+          ]
+        },
+        "escorte_relance": {
+          "texte": "« Toujours rien ? » Les mains s'essuient machinalement sur le tablier. « Cherchez {direction}. Et si {protege} est déjà avec vous, ne perdez pas votre temps ici : ramenez-moi mon enfant. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "J'y retourne.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "Je m'en occupe.",
+              "next": "fin"
+            }
+          ]
+        },
+        "escorte_attente": {
+          "texte": "« La guilde m'a fait dire que quelqu'un s'en chargeait. C'est vous ? » Un silence. « Alors allez-y, {prenom}. Cherchez {direction}, et ramenez-moi {protege}. Je ne dors plus depuis que ce chemin existe. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Je vous ramènerai {protege}.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "J'y vais.",
+              "next": "fin"
+            }
+          ]
+        },
+        "escorte_merci": {
+          "texte": "« Vous ? » Le visage s'éclaire d'un coup, et l'ouvrage reste en plan. « Vous m'avez rendu mon enfant, {prenom}. Ici, vous êtes chez vous — et ce que vous cherchez, si je ne l'ai pas, je le trouverai. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "C'était la moindre des choses.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "Portez-vous bien.",
+              "next": "fin"
+            }
+          ]
+        },
+        "escorte_mefiance": {
+          "texte": "« Ce qui me tracasse ne vous regarde pas, {prenom}. » Le ton reste poli et la porte reste close. « On ne confie pas ces choses-là à un visage qu'on connaît mal. Revenez — achetez, vendez, tenez parole — et nous verrons. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Comme vous voudrez.",
+              "next": "fin"
+            }
+          ]
+        },
+        "direction_demande": {
+          "texte": "« Je connais la ville comme ma poche, {prenom}. Quel lieu cherchez-vous ? Une enseigne, ou un genre d'endroit : un temple, une auberge, une boutique ? »",
+          "choix": [
+            {
+              "id": "direction_chercher",
+              "label": "Demander",
+              "saisie": true,
+              "action": {
+                "service": "direction"
+              }
+            },
+            {
+              "id": "direction_annuler",
+              "label": "Laissez, ce n'est rien.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "direction_trouve": {
+          "texte": "« {lieu} ? C'est {direction}. Impossible de vous tromper. »",
+          "choix": [
+            {
+              "id": "direction_encore",
+              "label": "Et un autre lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "direction_merci",
+              "label": "Merci bien.",
+              "next": "fin"
+            }
+          ]
+        },
+        "direction_proche": {
+          "texte": "« “{recherche}” ? Connais pas. » Un temps de réflexion. « Vous ne voulez pas plutôt dire {suggestions} ? »",
+          "choix": [
+            {
+              "id": "direction_encore",
+              "label": "Et un autre lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "direction_merci",
+              "label": "Merci bien.",
+              "next": "fin"
+            }
+          ]
+        },
+        "direction_inconnu": {
+          "texte": "« “{recherche}” ? » Une moue perplexe. « Je ne connais rien de ce nom-là par ici, {prenom}. »",
+          "choix": [
+            {
+              "id": "direction_encore",
+              "label": "Et un autre lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "direction_merci",
+              "label": "Merci bien.",
+              "next": "fin"
+            }
+          ]
+        },
+        "direction_type_propose": {
+          "texte": "« “{recherche}” ? » Un temps de réflexion. « Vous cherchez : {type} ? »",
+          "choix": [
+            {
+              "id": "direction_type_non",
+              "label": "Non, pas du tout.",
+              "next": "direction_type_inconnu"
+            }
+          ]
+        },
+        "direction_type_inconnu": {
+          "texte": "« Alors je ne vois aucun endroit de ce genre en ville, {prenom}. »",
+          "choix": [
+            {
+              "id": "direction_encore",
+              "label": "Et un autre lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "direction_merci",
+              "label": "Merci bien.",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "services": {
+      "transport": {
+        "noeuds": {
+          "propose": "transport_propose",
+          "infos": "transport_infos",
+          "accepte": "transport_accepte",
+          "trop_charge": "transport_trop_charge",
+          "livre": "transport_livre",
+          "livre_retour": "transport_livre_retour",
+          "incomplet": "transport_incomplet",
+          "mefiance": "transport_mefiance"
+        }
+      },
+      "escorte": {
+        "noeuds": {
+          "accepte": "escorte_acceptee",
+          "mefiance": "escorte_mefiance"
+        }
+      },
+      "direction": {
+        "noeuds": {
+          "trouve": "direction_trouve",
+          "proche": "direction_proche",
+          "inconnu": "direction_inconnu",
+          "type_propose": "direction_type_propose",
+          "type_inconnu": "direction_type_inconnu"
+        }
+      }
+    }
+  },
+  {
+    "_id": "lieu:ecrin_de_pania_de_mu",
+    "type": "lieu",
+    "label": "L'écrin de Pania",
+    "image": "marche_du_dome01.webp",
+    "categorie": "bijouterie",
+    "lieu_parent": "lieu:mu",
+    "texte": "Un comptoir de nacre sous une lampe basse, des talismans de deuil et de mariage pendus à des fils de soie, des coraux sertis sous verre. Un établi minuscule, des pinces fines, une loupe qui ne quitte jamais l'œil de la bijoutière.",
+    "pnj": [
+      {
+        "character": "pnj:pania_whetu",
+        "nom": "Pania Whetū",
+        "portrait": "bijoutiere_elfe_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une elfe aux bagues à tous les doigts, qui polit un talisman."
+      }
+    ]
+  },
+  {
+    "_id": "link:ecrin_de_pania_de_mu_to_marche_du_dome",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:marche_du_dome",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Revenir au marché du Dôme"
+      },
+      {
+        "lieu": "lieu:ecrin_de_pania_de_mu",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Entrer à l'écrin de Pania"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "pnj:pania_whetu",
+    "type": "pnj",
+    "nom": "Pania Whetū",
+    "race": "elfe",
+    "portrait": "bijoutiere_elfe_f_marche_du_dome01.webp",
+    "description": "Bijoutière du marché du Dôme : talismans de deuil et de mariage, bijoux sertis de corail.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "couleurs": {
+          "texte": "« Quand on me les apporte. Je sais ce que valent les couleurs : le bleu pour qui porte, le vert pour qui soigne, le rouge pour qui frappe. Pour un cristal composé, voyez la forge : je ne fais pas les armes. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "rachat": {
+          "texte": "« Un cristal de rebut n'existe pas, il existe des cristaux mal sertis. Venez me le montrer. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "accueil": {
+          "texte": "Une elfe élégante, des bagues à tous les doigts, ne lève pas les yeux d'un talisman qu'elle polit. « Un bijou, ça se commande. Ça ne se choisit pas dans un panier. »",
+          "choix": [
+            {
+              "id": "couleurs",
+              "label": "« Vous sertissez les cristaux de couleur ? »",
+              "next": "couleurs"
+            },
+            {
+              "id": "rachat",
+              "label": "« Vous rachetez les cristaux de rebut ? »",
+              "next": "rachat"
+            },
+            {
+              "id": "course",
+              "label": "Vous auriez une course pour moi ?",
+              "next": "transport_propose",
+              "condition": {
+                "transport_offert": true
+              }
+            },
+            {
+              "id": "livraison",
+              "label": "Je vous apporte une livraison.",
+              "action": {
+                "service": "transport",
+                "op": "livrer"
+              },
+              "condition": {
+                "transport_a_livrer": true
+              }
+            },
+            {
+              "id": "course_refus",
+              "label": "Vous auriez une course pour moi ?",
+              "next": "transport_mefiance",
+              "condition": {
+                "transport_mefiance": true
+              }
+            },
+            {
+              "id": "escorte_offre",
+              "label": "Quelque chose vous tracasse ?",
+              "next": "escorte_propose",
+              "condition": {
+                "escorte_offerte": true
+              }
+            },
+            {
+              "id": "escorte_refus",
+              "label": "Quelque chose vous tracasse ?",
+              "next": "escorte_mefiance",
+              "condition": {
+                "escorte_mefiance": true
+              }
+            },
+            {
+              "id": "escorte_relance",
+              "label": "Au sujet de {protege}…",
+              "next": "escorte_relance",
+              "condition": {
+                "escorte_en_cours": true
+              }
+            },
+            {
+              "id": "escorte_attente",
+              "label": "Au sujet de {protege}…",
+              "next": "escorte_attente",
+              "condition": {
+                "escorte_progeniture_en_cours": true
+              }
+            },
+            {
+              "id": "escorte_merci",
+              "label": "Comment va votre famille ?",
+              "next": "escorte_merci",
+              "condition": {
+                "escorte_accomplie": true
+              }
+            },
+            {
+              "id": "direction",
+              "label": "Vous sauriez m'indiquer un lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_propose": {
+          "texte": "« Justement ! {colis} colis, {poids} kg. Destination : {destination}. Il me les faut là-bas dans les {delai} minutes — après, la marchandise ne vaut plus rien. {xp} points d'expérience et {prime} pièces de cuivre à votre retour, et vous grimperez dans mon estime. »",
+          "choix": [
+            {
+              "id": "transport_infos",
+              "label": "Où est-ce, exactement ?",
+              "next": "transport_infos"
+            },
+            {
+              "id": "transport_accepter",
+              "label": "C'est entendu, je m'en charge.",
+              "action": {
+                "service": "transport",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "transport_refuser",
+              "label": "Pas cette fois.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "transport_mefiance": {
+          "texte": "« Une course ? » Le regard se fait plus froid, la main reste posée sur le registre. « Je ne confie pas mes colis à n'importe qui, {prenom}. Revenez quand nous nous entendrons mieux — achetez, vendez, tenez parole — et nous en reparlerons. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "On en reparlera.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_infos": {
+          "texte": "« {destination} ? C'est {direction}. Vous ne pouvez pas la manquer. {delai} minutes, {prenom}, pas une de plus. »",
+          "choix": [
+            {
+              "id": "transport_accepter",
+              "label": "C'est entendu, je m'en charge.",
+              "action": {
+                "service": "transport",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "transport_refuser",
+              "label": "Pas cette fois.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "transport_accepte": {
+          "texte": "« Voilà la marchandise — {colis} colis, comptez-les. Destination : {destination}, dans les {delai} minutes. Ne me faites pas regretter. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "J'y vais de ce pas.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_trop_charge": {
+          "texte": "« Vous ployez déjà sous votre barda, {prenom}. Délestez-vous et revenez : la marchandise ne s'envolera pas. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Je reviendrai le sac plus léger.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_livre": {
+          "texte": "« Ah, enfin ! {colis} colis, le compte y est. Voici votre dû — {prime} pièces de cuivre. Je fais porter le mot à l'expéditeur : {expediteur} saura qu'on peut compter sur vous. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Ce fut un plaisir.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_livre_retour": {
+          "texte": "« {colis} colis, le compte y est. » Un reçu est griffonné, séché d'un souffle, et vous atterrit dans la main. « Je ne vous dois rien : c'est {donneur} qui paie les siens. Rapportez-lui ce papier, il fait foi. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "J'y retourne de ce pas.",
+              "next": "fin"
+            }
+          ]
+        },
+        "transport_incomplet": {
+          "texte": "« Il manque des colis, {prenom}. Je ne signe rien tant que le compte n'y est pas — et le temps court toujours. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Je vais arranger ça.",
+              "next": "fin"
+            }
+          ]
+        },
+        "escorte_propose": {
+          "texte": "« Vous tombez mal, {prenom}. » Le regard va vers la porte, puis revient sur vous. « Je suis sans nouvelles de {protege} depuis hier matin. Quelqu'un a vu partir mon enfant par le chemin qui sort de {lieu_rencontre}. Depuis, plus rien. »",
+          "choix": [
+            {
+              "id": "escorte_details",
+              "label": "Où faut-il chercher ?",
+              "next": "escorte_details"
+            },
+            {
+              "id": "escorte_refuser",
+              "label": "Je ne peux rien pour vous.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "escorte_details": {
+          "texte": "« {direction}. » Un doigt trace une ligne sur le comptoir. « Ramenez-moi mon enfant en vie, {prenom}, et je ne l'oublierai pas. {xp} points d'expérience et {prime} pièces de cuivre — et cette maison vous sera toujours ouverte. »",
+          "choix": [
+            {
+              "id": "escorte_accepter",
+              "label": "J'y vais.",
+              "action": {
+                "service": "escorte",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "escorte_refuser",
+              "label": "Laissez-moi y réfléchir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "escorte_acceptee": {
+          "texte": "« Que les dieux vous entendent. » Une main serre la vôtre, un peu trop fort. « {protege} n'a pas d'arme et ne sait pas courir : s'il faut se battre, battez-vous à sa place. Ramenez-moi mon enfant ici, à : {destination}. »",
+          "choix": [
+            {
+              "id": "partir",
+              "label": "Je pars maintenant.",
+              "next": "fin"
+            },
+            {
+              "id": "retour",
+              "label": "Encore une chose…",
+              "next": "accueil"
+            }
+          ]
+        },
+        "escorte_relance": {
+          "texte": "« Toujours rien ? » Les mains s'essuient machinalement sur le tablier. « Cherchez {direction}. Et si {protege} est déjà avec vous, ne perdez pas votre temps ici : ramenez-moi mon enfant. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "J'y retourne.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "Je m'en occupe.",
+              "next": "fin"
+            }
+          ]
+        },
+        "escorte_attente": {
+          "texte": "« La guilde m'a fait dire que quelqu'un s'en chargeait. C'est vous ? » Un silence. « Alors allez-y, {prenom}. Cherchez {direction}, et ramenez-moi {protege}. Je ne dors plus depuis que ce chemin existe. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Je vous ramènerai {protege}.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "J'y vais.",
+              "next": "fin"
+            }
+          ]
+        },
+        "escorte_merci": {
+          "texte": "« Vous ? » Le visage s'éclaire d'un coup, et l'ouvrage reste en plan. « Vous m'avez rendu mon enfant, {prenom}. Ici, vous êtes chez vous — et ce que vous cherchez, si je ne l'ai pas, je le trouverai. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "C'était la moindre des choses.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "Portez-vous bien.",
+              "next": "fin"
+            }
+          ]
+        },
+        "escorte_mefiance": {
+          "texte": "« Ce qui me tracasse ne vous regarde pas, {prenom}. » Le ton reste poli et la porte reste close. « On ne confie pas ces choses-là à un visage qu'on connaît mal. Revenez — achetez, vendez, tenez parole — et nous verrons. »",
+          "choix": [
+            {
+              "id": "ok",
+              "label": "Comme vous voudrez.",
+              "next": "fin"
+            }
+          ]
+        },
+        "direction_demande": {
+          "texte": "« Je connais la ville comme ma poche, {prenom}. Quel lieu cherchez-vous ? Une enseigne, ou un genre d'endroit : un temple, une auberge, une boutique ? »",
+          "choix": [
+            {
+              "id": "direction_chercher",
+              "label": "Demander",
+              "saisie": true,
+              "action": {
+                "service": "direction"
+              }
+            },
+            {
+              "id": "direction_annuler",
+              "label": "Laissez, ce n'est rien.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "direction_trouve": {
+          "texte": "« {lieu} ? C'est {direction}. Impossible de vous tromper. »",
+          "choix": [
+            {
+              "id": "direction_encore",
+              "label": "Et un autre lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "direction_merci",
+              "label": "Merci bien.",
+              "next": "fin"
+            }
+          ]
+        },
+        "direction_proche": {
+          "texte": "« “{recherche}” ? Connais pas. » Un temps de réflexion. « Vous ne voulez pas plutôt dire {suggestions} ? »",
+          "choix": [
+            {
+              "id": "direction_encore",
+              "label": "Et un autre lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "direction_merci",
+              "label": "Merci bien.",
+              "next": "fin"
+            }
+          ]
+        },
+        "direction_inconnu": {
+          "texte": "« “{recherche}” ? » Une moue perplexe. « Je ne connais rien de ce nom-là par ici, {prenom}. »",
+          "choix": [
+            {
+              "id": "direction_encore",
+              "label": "Et un autre lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "direction_merci",
+              "label": "Merci bien.",
+              "next": "fin"
+            }
+          ]
+        },
+        "direction_type_propose": {
+          "texte": "« “{recherche}” ? » Un temps de réflexion. « Vous cherchez : {type} ? »",
+          "choix": [
+            {
+              "id": "direction_type_non",
+              "label": "Non, pas du tout.",
+              "next": "direction_type_inconnu"
+            }
+          ]
+        },
+        "direction_type_inconnu": {
+          "texte": "« Alors je ne vois aucun endroit de ce genre en ville, {prenom}. »",
+          "choix": [
+            {
+              "id": "direction_encore",
+              "label": "Et un autre lieu ?",
+              "next": "direction_demande"
+            },
+            {
+              "id": "direction_merci",
+              "label": "Merci bien.",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "services": {
+      "transport": {
+        "noeuds": {
+          "propose": "transport_propose",
+          "infos": "transport_infos",
+          "accepte": "transport_accepte",
+          "trop_charge": "transport_trop_charge",
+          "livre": "transport_livre",
+          "livre_retour": "transport_livre_retour",
+          "incomplet": "transport_incomplet",
+          "mefiance": "transport_mefiance"
+        }
+      },
+      "escorte": {
+        "noeuds": {
+          "accepte": "escorte_acceptee",
+          "mefiance": "escorte_mefiance"
+        }
+      },
+      "direction": {
+        "noeuds": {
+          "trouve": "direction_trouve",
+          "proche": "direction_proche",
+          "inconnu": "direction_inconnu",
+          "type_propose": "direction_type_propose",
+          "type_inconnu": "direction_type_inconnu"
+        }
+      }
+    }
+  },
+  {
+    "_id": "lieu:marche_du_dome",
+    "type": "lieu",
+    "label": "Le marché du Dôme",
+    "image": "marche_du_dome01.webp",
+    "categorie": "marche",
+    "lieu_parent": "lieu:mu",
+    "pnj": [
+      {
+        "character": "pnj:kahu_rehua",
+        "nom": "Kahu Rehua",
+        "portrait": "marchande_hobbit_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "description": "Une hobbit assise sous un auvent de toile pâle, devant des paniers de nacre, de perles et de sel, et un coffret fermé qu'elle n'ouvre pas pour tout le monde."
+      },
+      {
+        "character": "pnj:tane_moerai",
+        "nom": "Tane Moerai",
+        "portrait": "marchand_nain_m_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un nain derrière un étal tendu de toile noire, où brillent des objets plus vieux que la cité."
+      },
+      {
+        "character": "pnj:ruru_aperahama",
+        "nom": "Rūrū Aperahama",
+        "portrait": "poissonnier_humain_m_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un gros homme jovial, devant un étal presque vide."
+      },
+      {
+        "character": "pnj:ihaka_pounamu",
+        "nom": "Ihaka Pounamu",
+        "portrait": "changeur_humain_m_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un homme sec derrière un comptoir de pierre, un registre ouvert."
+      },
+      {
+        "character": "pnj:aria_koputai",
+        "nom": "Aria Kōpūtai",
+        "portrait": "cristalliere_elfe_f_marche_du_dome01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une elfe au monocle de cristal, qui fait tourner un éclat sous une loupe."
+      }
+    ]
+  }
+]
