@@ -16,6 +16,7 @@
 #
 #   Image provisoire : celle du marché, jusqu'au lot de dev/gen_images_mu.py (`comptoir_d_aroha_de_mu01`).
 #   DELTA seul (CLAUDE.md §18) : un doc déjà au dump à l'identique n'est pas ressorti (régénération idempotente).
+#   ⚠️ Fichier à importer : celui de dev/gen_boutiques_du_dome.py, qui enchaîne ce lot avec les autres (21/12).
 #
 # Usage : python dev/gen_comptoir_d_aroha.py [jsons/telluris-dump-….json]
 

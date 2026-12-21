@@ -93,7 +93,7 @@ PORTES = {
 	ENMEBULUGGA: (60, 29),   # dôme de droite, au bord de la bulle
 	TANGAROA: (25, 31),      # petit temple aux deux bassins, au bord de la bulle
 	FORGE: (50, 27),         # près du marché
-	ARTEFACTS: (56, 31),
+	ARTEFACTS: (57, 30),     # (56, 31) d'avant : case isolée par l'eau du canal (21/12) ; quai du même édifice
 }
 
 IMAGES_LIEUX = {
@@ -867,6 +867,11 @@ def nom_de(pid):
 	return NOMS[pid]
 
 
+def lien_vers_mu(lid):
+	"""Id du lien d'un édifice vers la place, tel que `lien(MU, …, lid, …)` l'écrit."""
+	return f"link:{lid.split(':', 1)[1]}_to_{MU.split(':', 1)[1]}"
+
+
 def porte_institut(doc):
 	"""Le géant de gauche de l'image est l'Institut : sa porte quitte le temple du fond (devenu le siège d'Uanna)."""
 	doc = sans_rev(doc)
@@ -890,7 +895,9 @@ def _portes_praticables(par_id):
 				vus.add((nx, ny))
 				pile.append((nx, ny))
 	fautes = [f"porte de {lid} {pos} injoignable depuis le seuil" for lid, pos in PORTES.items() if tuple(pos) not in vus]
-	ailleurs = {tuple(n["pos"]) for k, v in par_id.items() if k.startswith("link:") and k != LIEN_INSTITUT
+	# Les liens que CE générateur écrit ne comptent pas (rejeu après import : chaque porte retrouverait la sienne).
+	siens = {LIEN_INSTITUT} | {lien_vers_mu(lid) for lid in PORTES}
+	ailleurs = {tuple(n["pos"]) for k, v in par_id.items() if k.startswith("link:") and k not in siens
 				for n in v.get("nodes", []) if n.get("lieu") == MU}
 	fautes += [f"porte de {lid} {pos} déjà prise par un autre lien" for lid, pos in PORTES.items() if tuple(pos) in ailleurs]
 	doubles = list(PORTES.values())

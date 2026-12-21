@@ -17,6 +17,7 @@
 #   la remettrait sinon). Tout est reporté dans gen_mu_temples_marche (rejouable).
 #   Images provisoires : celle du marché, jusqu'au lot de dev/gen_images_mu.py.
 #   DELTA seul (CLAUDE.md §18), régénération idempotente.
+#   ⚠️ Fichier à importer : celui de dev/gen_boutiques_du_dome.py, qui enchaîne ce lot avec les autres (21/12).
 #
 # Usage : python dev/gen_etals_du_dome.py [jsons/telluris-dump-….json]
 
