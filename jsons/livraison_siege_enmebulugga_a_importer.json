@@ -1,0 +1,125 @@
+[
+  {
+    "_id": "pnj:aria_koputai_siege",
+    "type": "pnj",
+    "nom": "Aria Kōpūtai",
+    "race": "elfe",
+    "portrait": "cristalliere_elfe_f_marche_du_dome01.webp",
+    "description": "Aria Kōpūtai, tailleuse de la Guilde des Cristalliers, au Siège d'Enmebulugga, où elle reçoit pour Maître Rongo Matiu.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Aria a quitté son stand pour une table de taille sous la coupole du Siège. Ses gants sont posés à côté d'elle, chose que vous ne lui aviez jamais vue au marché. « Ici, je n'ai rien à vendre. Ici, on travaille. »",
+          "choix": [
+            {
+              "id": "siege",
+              "label": "« Que fait-on, au Siège ? »",
+              "next": "siege"
+            },
+            {
+              "id": "sceau",
+              "label": "« Et le sceau, les Cristalliers en pensent quoi ? »",
+              "next": "sceau"
+            },
+            {
+              "id": "livrer",
+              "label": "« J'ai une livraison pour le Siège. »",
+              "condition": {
+                "transport_a_livrer": true
+              },
+              "action": {
+                "service": "transport",
+                "op": "livrer"
+              }
+            },
+            {
+              "id": "antichambre",
+              "label": "« Maître Rongo aurait-il une commande pour moi ? »",
+              "next": "antichambre",
+              "influence": "pnj:rongo_matiu"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "siege": {
+          "texte": "« On fond, on taille, on accorde. » Elle montre du menton les fours ronds, Keri qui jure devant l'un d'eux, Marama qui écoute un éclat comme on écoute un coquillage. « Au marché, je vends trois couleurs. Ici, on apprend pourquoi il n'y en a pas davantage au marché. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "sceau": {
+          "texte": "Elle pose un éclat bleu sur le velours, un rouge à côté, et les regarde sans les toucher. « Maître Rongo dit que chaque pierre du sceau a sa voix. » Elle remet ses gants, lentement. « Si l'on brise une pierre du sceau pour le doubler, laquelle se tait ? Les Templiers ne se posent pas la question. Lui, il ne se pose que celle-là. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "livraison_recue": {
+          "texte": "Aria enfile ses gants avant de toucher au colis. Elle l'ouvre sur le velours et en sort chaque pièce une à une, sous la loupe. « {colis}, rien de fêlé. » Elle inscrit {expediteur} dans un registre à couverture de nacre. « Le Siège reçoit pour Maître Rongo. Il saura d'où ça vient. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "livraison_incomplete": {
+          "texte": "Elle compte deux fois sans un mot, puis repousse le colis vers vous. « Il en manque. Au Siège, on ne taille pas avec ce qu'on n'a pas. Revenez quand tout sera là. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "antichambre": {
+          "texte": "Aria fait tourner un éclat sous sa loupe, longtemps, avant de le poser sur un velours noir. « Le maître ne commande pas. Il remarque. » Elle ôte son monocle et l'essuie au revers de son gant. « Il a remarqué que vous reveniez. C'est déjà une couleur. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "services": {
+      "transport": {
+        "noeuds": {
+          "livre": "livraison_recue",
+          "incomplet": "livraison_incomplete"
+        }
+      }
+    }
+  }
+]

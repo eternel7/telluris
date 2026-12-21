@@ -533,7 +533,14 @@ def pou():
 
 
 def aria_siege(aria_dump):
-	"""Aria au Siège (doc propre, sans service de vente : au Siège, elle reçoit pour le maître)."""
+	"""Aria au Siège (doc propre, sans service de vente : au Siège, elle reçoit pour le maître). Elle prend aussi les
+	LIVRAISONS : le Siège a des recettes, donc il est tiré comme destination de course (`transport.tient_boutique`),
+	et son tenancier générique `pnj:marchand_cristallerie_de_mu` n'existe pas — sans elle, la course est
+	impossible à solder (Auteur, 21/12/2026)."""
+	return avec_livraison(_aria_siege(aria_dump), *LIVRAISON_ARIA_SIEGE)
+
+
+def _aria_siege(aria_dump):
 	return {"_id": ARIA_SIEGE, "type": "pnj", "nom": aria_dump["nom"], "race": aria_dump.get("race"),
 			"portrait": aria_dump["portrait"],
 			"description": "Aria Kōpūtai, tailleuse de la Guilde des Cristalliers, au Siège d'Enmebulugga, où elle "
@@ -610,6 +617,16 @@ LIVRAISONS = {
 			"Elle tend la main, attend, la referme sur rien. « On m'avait annoncé un pli. Ce que vous me tendez "
 			"n'est pas tout. Retrouvez le reste avant de repasser cette porte. »"),
 }
+
+
+# Aria au Siège : le nœud « livre » sert aussi aux courses à retour (aucun paiement dit, cf. routers/pnj `livrer`).
+LIVRAISON_ARIA_SIEGE = (
+	"« J'ai une livraison pour le Siège. »",
+	"Aria enfile ses gants avant de toucher au colis. Elle l'ouvre sur le velours et en sort chaque pièce une à une, "
+	"sous la loupe. « {colis}, rien de fêlé. » Elle inscrit {expediteur} dans un registre à couverture de nacre. « Le "
+	"Siège reçoit pour Maître Rongo. Il saura d'où ça vient. »",
+	"Elle compte deux fois sans un mot, puis repousse le colis vers vous. « Il en manque. Au Siège, on ne taille pas "
+	"avec ce qu'on n'a pas. Revenez quand tout sera là. »")
 
 
 def avec_livraison(doc, label, livre, incomplet):
@@ -776,6 +793,9 @@ def verifier(par_id, docs, persos):
 			perdant = (tpl.get("perdant") or {}).get("personnalite")
 			if perdant and not influence.est_personnalite(monde.get(perdant)):
 				fautes.append(f"{tpl['cle']} : le perdant {perdant} n'est pas une personnalité")
+	# Le Siège tient boutique (recettes) sans tenancier générique : il peut être la destination d'une course tirée.
+	if not _peut_recevoir(monde, SIEGE):
+		fautes.append(f"{SIEGE} : destination de course possible, mais personne n'y reçoit de livraison")
 	fautes += V.controler(docs, par_id)
 	for id_, nom in list(PORTRAITS.items()) + [(i, n) for i, ns in PORTRAITS_VARIANTES.items() for n in ns]:
 		if not os.path.exists(os.path.join(RACINE, "templates", "resources", "pnj", nom)):

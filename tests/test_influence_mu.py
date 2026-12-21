@@ -89,7 +89,17 @@ def test_aria_du_marche_n_ouvre_rien_et_garde_son_stand():
 	# Arbitrage du 10/12 : Aria reçoit au Siège sous un doc propre ; celui du marché ne change pas.
 	assert G.ARIA not in {d["_id"] for d in G.delta(BASE, TOUS)}
 	assert not any(c.get("influence") for n in MONDE[G.ARIA]["dialogue"]["noeuds"].values() for c in n["choix"])
-	assert MONDE[G.ARIA_SIEGE]["nom"] == MONDE[G.ARIA]["nom"] and "services" not in MONDE[G.ARIA_SIEGE]
+	assert MONDE[G.ARIA_SIEGE]["nom"] == MONDE[G.ARIA]["nom"]
+	# Au Siège, rien à vendre : son seul service est la réception des livraisons.
+	assert set(MONDE[G.ARIA_SIEGE]["services"]) == {"transport"}
+
+
+def test_le_siege_recoit_les_livraisons():
+	# Le Siège a des recettes (tiré comme destination de course) mais aucun `pnj:marchand_cristallerie_de_mu` :
+	# Aria y prend la livraison, et la réplique n'apparaît qu'avec une course à livrer.
+	assert G._peut_recevoir(MONDE, G.SIEGE)
+	assert "livrer" in _visibles(G.ARIA_SIEGE, flags={"transport_a_livrer": True})
+	assert "livrer" not in _visibles(G.ARIA_SIEGE)
 
 
 def test_offres_sensibles_apres_la_confiance_et_publiques_des_l_arrivee():
