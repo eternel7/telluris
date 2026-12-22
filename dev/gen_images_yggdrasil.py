@@ -74,8 +74,9 @@ SOURCES = [
 		"diagonale, à trois bandes de couleur unies, rouge, bleue et verte ; quelques caisses et braseros comme obstacles ; tout le reste est un vide de "
 		"nuages gris. Aucune rune, aucun signe.")),
 	("c_racine", "battlemap", P.RACINE_BASSE, "La racine rongée", _carte(
-		"d'une carte de combat : une caverne sous les racines d'un arbre géant" + CARTE + "Sol large de terre noire et de copeaux, d'énormes racines "
-		"grises rongées et creusées de sillons font les parois et quelques obstacles, bois vert à vif par endroits, entrée en bas au milieu.")),
+		"d'une carte de combat : une caverne sous les racines d'un arbre géant" + CARTE + "Une seule immense clairière de terre noire et de copeaux, "
+		"entièrement dégagée, occupe presque toute l'image ; d'énormes racines grises rongées et creusées de sillons forment la paroi tout autour, au seul "
+		"pourtour ; trois petites souches isolées comme seuls obstacles ; bois vert à vif par endroits ; une unique entrée en bas au milieu.")),
 
 	("l_pied", "lieu", P.PIED, "Le pied de l'arbre", _lieu(
 		"d'un carrefour au pied d'un arbre cosmique" + PLATE + "Des racines hautes comme des maisons, à l'écorce grise rongée ; des marches de pierre "
