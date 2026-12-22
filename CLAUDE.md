@@ -74,7 +74,7 @@ routers/
   contenants.py          # /api/contenant (+ /ranger, /sortir) : ouvrir un contenant du sac (porteur via _acteur, hors combat)
   transmission.py        # /api/transmettre : menu ⇄ — sac / contenant / sol → tout autre emplacement du groupe
   enigmes.py             # /api/enigme (+ /action) : panneau d'énigme — le SERVEUR tranche, ouverture revérifiée à chaque requête
-  influence.py           # /api/influence (+ /accepter, /rendre) : antichambre d'une personnalité (lieu + intermédiaire revérifiés)
+  influence.py           # /api/influence (+ /accepter, /rendre, /silence, /faveur) : antichambre d'une personnalité (lieu + intermédiaire revérifiés)
   colonisation.py        # /api/colonisation/* : charte (bureau d'un maître de guilde), site, fonder (carte d'un pays),
                          #   colons (auberge d'une cité), puis DANS l'implantation : ici, donner, feu, construire, poser,
                          #   reparer, chantier/ouvrir|financer, palier, embauche/engager/renvoyer, caisse, negociant,

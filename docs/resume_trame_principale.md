@@ -99,5 +99,5 @@ Nature et origine de la Vague · origine ultime des monstres · qui a ouvert Jum
 
 ## 6. Ordre proposé pour la suite (roadmap § 15, à arbitrer)
 1. Étoffer Rome, puis produire l'arc du Paradis.
-2. Influence : le choix au rendu et les faveurs (préalable à Marozia et au Sénat).
+2. Influence : l'horloge politique (choix au rendu et faveurs, préalables à Marozia et au Sénat, sont en jeu).
 3. Cadrer Yggdrasil, en parallèle d'une nouvelle cité au lore écrit (Uppsala).

@@ -35,6 +35,30 @@ function _infObjectif(o) {
 	return cible;
 }
 
+const _INF_FAVEURS = { remise: '🪙', renseignement: '🗺️', laissez_passer: '🗝️' };
+
+// « Demander une faveur » : la réponse obtenue, puis chaque faveur, son bouton ou ce qui la retient.
+function _infFaveursHtml(faveurs, obtenue) {
+	if (!Array.isArray(faveurs) || !faveurs.length) return '';
+	let h = '<h4>Demander une faveur</h4>';
+	if (obtenue && obtenue.texte) h += `<p class="inf-reponse" role="status">${_infEsc(obtenue.texte)}</p>`;
+	h += '<p class="inf-choix">Une faveur use ce qu\'on vous doit, puis vous endette. Chaque affaire menée pour cette personnalité vous acquitte un peu.</p>';
+	return h + faveurs.map((f, i) => {
+		const quetes = Array.isArray(f.quetes) ? f.quetes : [];
+		const choix = quetes.length
+			? `<label class="inf-prog" for="inf-quete-${i}">Quête concernée</label>`
+				+ `<select id="inf-quete-${i}" class="inf-select">` + quetes.map(q =>
+					`<option value="${_infEsc(q.id)}">${_infEsc(q.titre)}</option>`).join('') + '</select>'
+			: '';
+		return `<div class="inf-offre"><div class="inf-titre">${_INF_FAVEURS[f.type] || ''} ${_infEsc(f.titre)}</div>`
+			+ (f.description ? `<p class="inf-desc">${_infEsc(f.description)}</p>` : '')
+			+ (f.duree ? `<div class="inf-prog">Durée : ${_infEsc(f.duree)}</div>` : '')
+			+ (f.refus ? `<div class="inf-refus">${_infEsc(f.refus)}</div>`
+				: `${choix}<button type="button" class="inf-btn" data-inf-faveur="${_infEsc(f.cle)}">Demander cette faveur</button>`)
+			+ '</div>';
+	}).join('');
+}
+
 // Corps du panneau depuis le payload de `GET /api/influence` (ou d'un POST, même forme).
 function influenceHtml(data) {
 	if (!data || !data.personnalite) return '';
@@ -74,6 +98,7 @@ function influenceHtml(data) {
 		h += '<p class="inf-ferme">On ne vous confie plus rien ici.</p>';
 		return h;
 	}
+	h += _infFaveursHtml(data.faveurs, data.faveur);
 	const offres = Array.isArray(data.offres) ? data.offres : [];
 	h += '<h4>Ce qu\'on pourrait vous confier</h4>';
 	if (!offres.length) {
@@ -121,6 +146,10 @@ const _INF_CSS = `
 .inf-btn:disabled { opacity: .55; cursor: default; }
 .inf-btn[data-inf-issue] { margin: 0 .3rem .5rem 0; }
 .inf-choix { margin: .2rem 0 .4rem; font-size: .85rem; opacity: .85; }
+.inf-reponse { border-left: 3px solid #e2c58a; padding: .3rem .6rem; margin: .3rem 0 .5rem; line-height: 1.4; }
+.inf-refus { font-size: .9rem; font-style: italic; opacity: .85; margin: .2rem 0; }
+.inf-select { display: block; width: 100%; margin: .15rem 0 .5rem; min-height: 2.2rem; background: #1f1a11;
+	color: #eadfc8; border: 1px solid #6b5a3a; border-radius: 6px; padding: .3rem; font: inherit; }
 .inf-ferme, .inf-vide { font-style: italic; opacity: .85; }
 `;
 
@@ -150,7 +179,12 @@ function _infPanneau() {
 			return;
 		}
 		const sil = ev.target.closest('[data-inf-silence]');
-		if (sil) _infEnvoyer('silence', { cle: sil.dataset.infSilence }, sil);
+		if (sil) { _infEnvoyer('silence', { cle: sil.dataset.infSilence }, sil); return; }
+		const fav = ev.target.closest('[data-inf-faveur]');
+		if (fav) {
+			const quete = fav.closest('.inf-offre').querySelector('select');
+			_infEnvoyer('faveur', Object.assign({ cle: fav.dataset.infFaveur }, quete ? { quete_id: quete.value } : {}), fav);
+		}
 	});
 	document.addEventListener('keydown', ev => {
 		if (ev.key === 'Escape' && !o.hidden) { ev.stopPropagation(); fermerInfluence(); }
@@ -164,6 +198,9 @@ function _infAppliquer(data) {
 	if (typeof renderFicheQuetes === 'function') renderFicheQuetes(data);
 	if (data.fiche && typeof _appliquerFiche === 'function') _appliquerFiche(data.fiche);
 	if (data.inventaire_payload && typeof _applyInventoryPayload === 'function') _applyInventoryPayload(data.inventaire_payload);
+	if (data.journal && typeof renderFicheJournal === 'function') renderFicheJournal(data.journal);
+	// Laissez-passer obtenu : la porte paraît sans rechargement.
+	if (Array.isArray(data.links) && typeof _majLiens === 'function') _majLiens(data);
 	// Escorte partie d'ici : lignes 🗣 et voix de la personne qui nous rejoint.
 	if (data.pnjs_ici && typeof _majPnjsIci === 'function') _majPnjsIci(data.pnjs_ici);
 	if (data.pnj_marques && typeof _majPnjMarques === 'function') _majPnjMarques(data.pnj_marques);
@@ -213,6 +250,8 @@ async function _infEnvoyer(op, extra, bouton) {
 			const fait = { autre: 'preuve remise ici', vendre: 'preuve vendue', garder: 'preuve gardée',
 				detruire: 'preuve détruite' }[t.issue];
 			showToast(`✓ ${t.titre}${fait ? ` : ${fait}` : ''}${t.xp ? ` (+${t.xp} XP)` : ''}${etape}`, { major: true });
+		} else if (data.faveur) {
+			showToast(`Faveur accordée : ${data.faveur.titre}.`, { major: true });
 		} else if (data.silence) {
 			showToast(`Silence monnayé : ${data.silence.cuivre} cuivre.`, { major: true });
 		} else if (data.depose) {
