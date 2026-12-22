@@ -1,6 +1,6 @@
 # tests/test_grands_demons.py
 # Les grands démons de l'Enfer (dev/gen_grands_demons.py) : onze zones facultatives, onze démons à qui l'on parle avant de
-# les défier, à terre puis de retour, un objet une seule fois, les voix d'en bas pour Aélis, le passage de Jumièges.
+# les défier, à terre puis de retour, une pièce qui tombe s'ils la portent, les voix d'en bas pour Aélis, le passage de Jumièges.
 # Docs rebâtis sur le dump le PLUS RÉCENT (glob, CLAUDE.md § 20), vrais avant comme après l'import (§ 14 bis).
 
 import glob
@@ -13,7 +13,7 @@ import pytest
 
 from tests.libelles_liens import libelles_inverses
 from tests.vue_generee import VueGeneree
-from utils import acces, characters, lint_dialogues, pnj
+from utils import acces, characters, combat, lint_dialogues, pnj, variantes_monstre
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -170,29 +170,43 @@ def test_un_demon_se_defie_tombe_puis_revient(cle):
 
 
 @pytest.mark.parametrize("cle", DEMONS)
-def test_l_objet_et_la_revelation_d_un_demon(cle):
+def test_la_revelation_d_un_demon(cle):
 	pid = G.GARDIENS[cle][2]
 	doc = MONDE[pid]
 	depart = lambda **f: pnj.noeud_depart_effectif(doc, 0, {"flags": f})  # noqa: E731
 	assert depart() == "accueil"
 	assert depart(acces_vaincu=True, acces_a_terre=True) == "terre"
 	assert depart(acces_vaincu=True, acces_a_terre=False) == "retour"
-	don = doc["services"]["don"]
-	assert don["une_fois"] is True and MONDE[don["item"]]["rarete"] == "legendaire"
-	for noeud in ("terre", "retour"):
-		assert "prendre" in _choix(pid, noeud, flags={"don_recu": False})
-		assert "prendre" not in _choix(pid, noeud, flags={"don_recu": True})
-	# Une révélation, à un seul des deux moments, et jamais avant la victoire.
-	quand = [n for n in ("terre", "retour") if "revelation" in _choix(pid, n)]
-	assert len(quand) == 1
+	# Une révélation, à un seul des deux moments, et jamais avant la victoire. L'objet, lui, ne se donne pas.
+	assert len([n for n in ("terre", "retour") if "revelation" in _choix(pid, n)]) == 1
 	assert "revelation" not in _choix(pid) | _choix(pid, "parler")
+	assert "don" not in doc["services"]
 
 
-def test_les_objets_sont_uniques_a_contrepartie_et_a_pouvoir_existant():
-	objets = [MONDE[MONDE[G.GARDIENS[c][2]]["services"]["don"]["item"]] for c in DEMONS]
-	assert len({o["_id"] for o in objets}) == len(DEMONS)
+@pytest.mark.parametrize("cle", DEMONS)
+def test_la_piece_d_un_demon_est_tiree_contre_des_rivales_et_tombe_si_elle_est_portee(cle, monkeypatch):
+	import random
+	piece, espece = "item:" + G.PIECES[cle], MONDE["espece:" + cle]
+	grade = G.GARDIENS[cle][4]
+	profils = [d for d in MONDE.values() if d.get("type") == "profil" and d.get("niveau") == grade]
+	monkeypatch.setattr(combat, "get_doc", MONDE.get)
+	monkeypatch.setattr(variantes_monstre, "variante_pour", lambda base, *a, **k: base)
+	random.seed(22)
+	portes = [combat.roll_monster_equipment(espece, profils[i % len(profils)], False) for i in range(600)]
+	avec = [s for s in portes if piece in s.values()]
+	assert avec and len(avec) < len(portes)
+	# Sans elle, une rivale tient parfois l'emplacement.
+	slots = set(MONDE[piece]["slots"])
+	assert any(slots & set(s) for s in portes if piece not in s.values())
+	butin = lambda s: {l["item_id"] for l in combat._objets_payload({"id": "m", "slots": s})}  # noqa: E731
+	assert piece in butin(avec[0])
+	assert all(piece not in butin(s) for s in portes if piece not in s.values())
+
+
+def test_les_pieces_sont_a_contrepartie_et_a_pouvoir_existant():
+	pieces = [MONDE["item:" + G.PIECES[c]] for c in DEMONS]
 	produits = {r.get("item_produit") for r in MONDE.values() if r.get("type") == "recette"}
-	for o in objets:
+	for o in pieces:
 		assert o["_id"] not in produits, o["_id"]
 		assert min(o["bonus"].values()) < 0 or o.get("bonus_pv", 0) < 0, o["_id"]
 		assert o["competences"] and all(c["id"] in MONDE for c in o["competences"]), o["_id"]

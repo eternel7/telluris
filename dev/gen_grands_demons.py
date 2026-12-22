@@ -5,8 +5,8 @@
 #   Onze zones FACULTATIVES branchées sur les cartes de l'arc de l'Hekla (aucune ne barre la descente), chacune peuplée
 #     de démons du bestiaire et tenue par un grand démon : on lui parle, on le défie si l'on veut.
 #   Vaincu, il parle À TERRE (`acces_a_terre`), puis il est de retour à la visite suivante et s'en souvient.
-#   Son objet (équipement de rang A) se donne UNE fois (`services.don.une_fois`) ; sa révélation vient à terre ou au
-#     retour, selon le démon (`"quand"`).
+#   Son objet (équipement de rang A) fait partie de son KIT (`espece.items`), tiré contre des rivales au même
+#     emplacement : porté, il tombe ; sinon, non (Auteur, 22/12). Sa révélation vient à terre ou au retour (`"quand"`).
 #   Sept petits PNJ, dialogue seul ; six d'entre eux témoignent pour Aélis (« Les voix d'en bas », quatre sur six).
 #   Le chœur renversé rejoint les ruines de Jumièges : le passage intermédiaire ne s'ouvre qu'à qui connaît déjà le
 #     chœur — le secret de l'Hekla tient.
@@ -379,10 +379,9 @@ def ok(vers="accueil"):
 # ---------------------------------------------------------------------------------------------
 
 DEFIER = {"service": "acces", "op": "passer"}
-SANS_DON = {"don_recu": False}
 
 
-def demon(cle, nom, description, accueil, questions, defi, ouvre, suite, a_terre, prendre, don, trop, objet, quand,
+def demon(cle, nom, description, accueil, questions, defi, ouvre, suite, a_terre, quand,
 		  demande, revelation, souvenir, revenu, vocation="monstre"):
 	"""`questions` : (id, libellé, réponse, condition). `quand` : « terre » (révélation dans la visite de sa défaite) ou
 	« retour » (il a repris son poste). `suite` : ce qu'il dit quand on reprend la conversation."""
@@ -390,20 +389,15 @@ def demon(cle, nom, description, accueil, questions, defi, ouvre, suite, a_terre
 	assert quand in ("terre", "retour"), quand
 	demandes = [choix(i, lab, i, **({"condition": c} if c else {})) for i, lab, _t, c in questions]
 	combattre = choix("combattre", defi, condition={"acces_ouvrable": True}, action=DEFIER)
-	c_don = choix("prendre", prendre, condition=dict(SANS_DON), action={"service": "don"})
 	c_revele = [choix("revelation", demande, "revelation")]
 	noeuds = {
 		"accueil": noeud(accueil, *demandes, combattre, choix("fin", "(Reculer.)", "fin")),
 		"parler": noeud(suite, *demandes, combattre, choix("fin", "(S'éloigner.)", "fin")),
 		"ouvre": noeud(ouvre, choix("arme", "Lever votre arme.", "fin")),
 		"refus": noeud("Le chemin est derrière vous.", ok("parler")),
-		"terre": noeud(a_terre, c_don, *(c_revele if quand == "terre" else []), choix("fin", "(Le laisser là.)", "fin")),
-		"donne": noeud(don, *(
-			[choix("revelation", demande, "revelation", condition={"acces_a_terre": True})] if quand == "terre" else []),
-			choix("fin", "(Prendre l'objet, et reculer.)", "fin")),
-		"trop_lourd": noeud(trop, choix("fin", "(Reculer.)", "fin")),
+		"terre": noeud(a_terre, *(c_revele if quand == "terre" else []), choix("fin", "(Le laisser là.)", "fin")),
 		"retour": noeud(souvenir, choix("revenu", "« Je vous ai vaincu. Comment êtes-vous ici ? »", "revenu"),
-						*(c_revele if quand == "retour" else []), c_don,
+						*(c_revele if quand == "retour" else []),
 						choix("parler", "« J'ai encore des questions. »", "parler"),
 						choix("defier", "Le défier de nouveau.", condition={"acces_ouvrable": True}, action=DEFIER),
 						choix("passer", "(Passer sans combattre.)", "fin")),
@@ -415,9 +409,7 @@ def demon(cle, nom, description, accueil, questions, defi, ouvre, suite, a_terre
 		noeuds[i] = noeud(texte, ok("parler"))
 	doc = pnj_doc(pid, nom, "demon" if cle != "leviathan" else "monstre", description, PORTRAITS[pid], noeuds,
 				  vocation=vocation,
-				  services={"acces": {"lieu": sid, "noeuds": {"ouvre": "ouvre", "refus": "refus"}},
-							"don": {"item": objet, "quantite": 1, "cout_cuivre": 0, "une_fois": True,
-									"noeuds": {"fait": "donne", "sans_fonds": "donne", "trop_charge": "trop_lourd"}}})
+				  services={"acces": {"lieu": sid, "noeuds": {"ouvre": "ouvre", "refus": "refus"}}})
 	doc["dialogue"]["departs"] = [{"condition": {"acces_a_terre": True}, "noeud": "terre"},
 								  {"condition": {"acces_vaincu": True}, "noeud": "retour"}]
 	return doc
@@ -455,10 +447,7 @@ def les_demons():
 			"Il pose le menton sur son poing. « Continuez. Ici, on n'a que des soupirs pour conversation. »",
 			"Asmodée est assis par terre, le dos contre la première marche. La couronne a roulé jusqu'au mur. Il rit sans bruit, "
 			"une main sur les côtes.",
-			"« Cette chaîne, à votre poignet. »",
-			"Il tire d'un coup sec. Le maillon cède comme s'il n'avait attendu que cela. « Il me serre depuis si longtemps que j'en "
-			"oubliais le nom. Portez-le. Vous verrez comme on respire mal, au début. »",
-			"« Vous portez déjà plus que moi. »", "item:maillon_de_raphael", "terre",
+			"terre",
 			"« Vous avez régné à Jérusalem. Qu'y avez-vous vu ? »",
 			"Il ne rit plus. « J'ai fait creuser. Le vieux roi croyait avoir posé la première pierre. En dessous, il y en avait "
 			"d'autres. Plus grandes. » Du bout du doigt, il trace un signe dans la poussière, puis un deuxième. « Ceux-là, partout, sur la "
@@ -489,10 +478,7 @@ def les_demons():
 			"« Bien. » Il ôte sa robe d'un geste de chirurgien. « Ne bougez pas trop. »",
 			"« Asseyez-vous si vous tenez à rester. Les malades s'asseyaient. »",
 			"Belzébuth a posé un genou sur les dalles. Les mouches lui couvrent le dos, serrées, comme un pansement.",
-			"Désigner le chasse-mouches, à sa ceinture.",
-			"« Un prêtre l'agitait au-dessus des lits. » Il en lisse les crins avant de vous le tendre. « Il soulage. Il ne les fait "
-			"pas partir. »",
-			"« Vous n'avez plus une main libre. »", "item:chasse_mouches_d_ekron", "terre",
+			"terre",
 			"« Comment vous appelait-on, à Ekron ? »",
 			"Il ouvre la bouche. Rien ne vient. Les mouches forment presque une lettre dans l'air, puis une autre. « Baal Zébul », "
 			"dit-il enfin. « Le seigneur de la haute maison. » Il le répète, plus bas. « Il suffit de changer un son. Un voisin "
@@ -521,10 +507,7 @@ def les_demons():
 			"Pour la première fois, il se redresse. Ses os craquent. « Elle était juste », dit-il, et sa voix tremble.",
 			"« Le temps se paie aussi. Mais allez-y. »",
 			"Mammon est à quatre pattes entre les coffres. Il ne regarde pas ses blessures. Il cherche une pièce.",
-			"« Un de ces deniers me revient. »",
-			"Sa main reste ouverte, puis se referme sur rien. « Gardez-le. Il est à vous, de toute façon. » Il a l'air de ne pas "
-			"aimer ce qu'il vient de dire.",
-			"« Vous ne porterez pas une pièce de plus. Vous plieriez. »", "item:denier_de_mammon", "terre",
+			"terre",
 			"« Montrez-moi la page. Celle où je suis. »",
 			"Il tourne le livre vers vous. Votre nom, votre prix. Au-dessus, un autre nom, le même prix. En dessous, encore. Toute "
 			"la colonne. Il tourne la page : la même somme jusqu'en bas. « Le tarif de ceux qu'on a mis en route », "
@@ -552,10 +535,7 @@ def les_demons():
 			"L'eau recule d'un coup jusqu'aux parois. Tout ce qui était le fond était lui.",
 			"L'œil est resté ouvert. Il n'a pas remarqué votre silence.",
 			"Le corps immense s'est échoué en travers de la grotte. Il respire. Chaque souffle pousse une vague jusqu'à vos genoux.",
-			"Ramasser ce qui brille entre deux écailles.",
-			"Une perle noire, grosse comme un poing d'enfant. Une rumeur de marée tourne à l'intérieur. « Elle me gênait », dit la voix. « Depuis "
-			"la première mer. »",
-			"« Vous coulerez. »", "item:perle_de_lotan", "retour",
+			"retour",
 			"« Vous étiez là avant l'Enfer ? »",
 			"« J'étais là. » L'eau monte d'un doigt. « Il y a eu du bruit. Des pierres sont tombées dans l'eau. On les alignait. J'ai "
 			"cru qu'ils bâtissaient un quai. » L'œil fait lentement le tour des parois. « Puis je n'ai plus trouvé la sortie. » Il "
@@ -584,10 +564,7 @@ def les_demons():
 			"L'obscurité dure un battement de cœur. Quand la lampe se rallume, c'est lui qui la tient, et il ne sourit pas.",
 			"« Restez. Il y a assez d'huile pour deux. »",
 			"Astaroth est au pied du piédestal, assise, ou assis. La lampe ne s'est pas renversée : une main la tient toujours droite.",
-			"« Ce voile, sur vos épaules. »",
-			"« Les filles de Sidon le tissaient la nuit, à la première étoile. » Il glisse dans vos mains, sans poids. « Elle vous "
-			"le donne. Lui vous dit que vous le regretterez. »",
-			"« Vous n'avez plus d'épaules, sous tout cela. »", "item:voile_de_sidon", "retour",
+			"retour",
 			"« Pour qui, cette lampe ? »",
 			"« On me priait en versant de l'huile. Ici, je la verse moi-même. » La flamme baisse, puis remonte seule, d'un pouce. "
 			"Astaroth la regarde sans bouger. « Voilà. Cela arrive. Cela fait trois fois cet hiver. » Très bas : « Quelqu'un, en "
@@ -617,10 +594,7 @@ def les_demons():
 			"« Demandez. C'est ma seule manie : je réponds. »",
 			"Méphistophélès est assis sur un banc brisé, le chapeau sur les genoux. Il en redresse la plume, qui est cassée. « J'aurais "
 			"dû lire les petites lignes. »",
-			"« Et la vôtre, de plume ? »",
-			"« Elle a signé pour des rois et pour des ivrognes. » Il vous la tend par la barbe. « Elle écrit toute seule quand "
-			"on a peur. Ne la laissez pas près d'une page blanche. »",
-			"« Vous débordez. Posez quelque chose, je ne regarde pas. »", "item:plume_du_contrat", "retour",
+			"retour",
 			"« Votre porte donne sur la France. Pourquoi restez-vous ? »",
 			"Il ne répond pas tout de suite, et c'est la première fois. « Je suis sorti. Un matin. Il pleuvait. » Il regarde "
 			"l'arche. « L'herbe, les pierres, un corbeau. J'ai marché jusqu'à la route. J'ai proposé un marché à un charretier. Il "
@@ -649,10 +623,7 @@ def les_demons():
 			"« Non », dit Abaddon. Il a l'air presque content que quelqu'un ait enfin essayé.",
 			"« Parlez en montant la garde. Face au dehors. »",
 			"Abaddon s'est assis contre la margelle, le dos à la grille. Dans les tentes, dix mille respirations se sont arrêtées.",
-			"« La clé. »",
-			"Il la détache de son cou. Elle est longue comme une masse d'armes, et aussi lourde. « Elle n'ouvre pas celui-ci. "
-			"J'ai essayé, une fois. Juste pour savoir si elle tournait. »",
-			"« Vous ne la tiendriez pas. »", "item:cle_de_l_abime", "terre",
+			"terre",
 			"« Vous n'avez jamais regardé. Et écouté ? »",
 			"Il attend longtemps. « On n'entend pas de chaînes. » Il pose la paume sur la pierre, comme sur un flanc. « J'ai monté "
 			"assez de gardes pour connaître ce silence. Ce ne sont pas des gens qui dorment. Ce ne sont pas des morts. » Il retire sa "
@@ -686,10 +657,7 @@ def les_demons():
 			"Les rouleaux se referment, tous ensemble. « Motif ? » demande Bélial, et l'épée qu'il tire de sa manche est en feu.",
 			"« La parole est encore à vous. Profitez-en, on la reprend vite. »",
 			"Bélial est tombé au milieu de ses feuillets. Même ainsi, il a trouvé la pose. « Je ferai appel. »",
-			"Prendre le rouleau qu'il serre contre lui.",
-			"« Mon plaidoyer. Le seul que je n'aie jamais prononcé. » Il le lâche doigt par doigt. « Il convaincrait n'importe qui. "
-			"C'est pour cela que je ne l'ai jamais relu seul. »",
-			"« Vous êtes déjà un dossier très épais. »", "item:plaidoyer_de_belial", "retour",
+			"retour",
 			"« Lisez-moi mon dossier. »",
 			"Il le lit. Le matin du départ, la porte, ce que vous aviez dans les mains. Tout est exact. Le ton est celui d'un "
 			"inventaire. Il tourne la page. Le matin du départ, la porte, ce qu'on avait dans les mains. Mot pour mot. En haut, "
@@ -720,10 +688,7 @@ def les_demons():
 			"« J'écoute. C'est le début de l'instruction. »",
 			"Samaël est tombé sur les marches, les ailes en travers. La goutte est toujours à la pointe de l'épée. Il la cherche "
 			"du bout des doigts, et se rassure.",
-			"« Donnez-moi l'épée. »",
-			"Il vous la présente à plat, sur les deux mains. « Une seule goutte. Elle revient toujours. Ne vous demandez pas d'où. » "
-			"Il en a une autre au côté. Il en a toujours eu une autre.",
-			"« Vous portez déjà trop de fautes. »", "item:epee_au_fiel", "retour",
+			"retour",
 			"« Vous gardez ce trône depuis longtemps ? »",
 			"« Depuis qu'on m'a posté. On m'a dit : personne ne s'y est encore assis. » Il tend une main derrière lui, sans se "
 			"tromper, et la pose sur l'accoudoir. « Je ne vois pas. Touchez. » Sous le givre, la pierre est creusée. Deux paumes, "
@@ -753,10 +718,7 @@ def les_demons():
 			"« Levez la main avant de parler. » Il attend que vous la leviez.",
 			"Les cymbales roulent dans la poussière et finissent par se taire. Paimon, à genoux, ramasse sa règle. Elle est en "
 			"deux morceaux. Il les aligne.",
-			"« Et mon prix d'excellence ? »",
-			"« Il n'y en a jamais eu qu'un. » Il détache son manteau. Les quatre pans se soulèvent chacun de son côté. « Un nom par "
-			"vent. Appelez-les bien : ils sont susceptibles. »",
-			"« Les élèves chargés dorment en cours. »", "item:manteau_des_quatre_vents", "terre",
+			"terre",
 			"« Cette leçon qui manque. »",
 			"Il ouvre son livre à une page qui n'existe plus. Il en reste le talon, coupé au ras de la couture, par une lame très "
 			"droite. « J'enseigne tout ce qu'on m'a appris. Celle-là, on me l'a reprise. » Sur le talon, des débuts de lignes, "
@@ -788,10 +750,7 @@ def les_demons():
 			"Le hurlement éteint la flamme avant vous. Dans le noir, quelque chose de très lourd contourne la table.",
 			"« Parlez dans l'ordre. Un seul sujet par ligne. »",
 			"Lucifugus gît sous une avalanche de papiers. Il en repousse un, le lit de travers, le classe.",
-			"« Votre capuchon. Pour la peine. »",
-			"Il y a des sceaux cousus dans la doublure. « C'est pris sur l'inventaire. Je l'inscris comme perdu. » De la nuit "
-			"reste au fond de l'étoffe, comme de l'eau dans une botte.",
-			"« Dépassement de charge. Refusé. »", "item:capuchon_de_lucifugus", "retour",
+			"retour",
 			"« Cette signature. C'est la sienne ? »",
 			"Il pose deux feuilles côte à côte. La plus vieille est brune, et l'écriture y est immense. « On m'apportait ses "
 			"ordres. Un par jour. Puis un par an. Puis on ne m'en a plus apporté. » La seconde est d'hier. L'écriture y est "
@@ -1276,6 +1235,26 @@ def les_liens():
 # Assemblage
 # ---------------------------------------------------------------------------------------------
 
+# Pièce légendaire de chaque démon. Les kits des humanoïdes vivent dans dev/gen_equipement_humanoides.py ; Léviathan, qui
+# ne l'est pas, porte ce qui s'est pris entre ses écailles.
+PIECES = {"asmodee": "maillon_de_raphael", "belzebuth": "chasse_mouches_d_ekron", "mammon": "denier_de_mammon",
+		  "leviathan": "perle_de_lotan", "astaroth": "voile_de_sidon", "mephistopheles": "plume_du_contrat",
+		  "abaddon": "cle_de_l_abime", "belial": "plaidoyer_de_belial", "samael": "epee_au_fiel",
+		  "paimon": "manteau_des_quatre_vents", "lucifugus": "capuchon_de_lucifugus"}
+KIT_LEVIATHAN = ["perle_de_lotan", "Corne_de_licorne", "Oeil_de_gorgone_serti"]
+
+
+def armer(docs, par_id):
+	"""Pose le kit de chaque démon, espèce neuve ou déjà en base (que le moteur du bestiaire ne ressort pas)."""
+	from gen_equipement_humanoides import TABLE, _avec_items
+	par = {d["_id"]: d for d in docs}
+	for cle in GARDIENS:
+		eid = _E + cle
+		kit = KIT_LEVIATHAN if cle == "leviathan" else TABLE[cle]
+		par[eid] = _avec_items(par.get(eid) or sans_rev(par_id[eid]), ["item:" + i for i in kit])
+	return list(par.values())
+
+
 RELUS = (SEUIL, LUCIFER) + tuple(t[0] for t in TEMOINS_EN_BASE)
 REQUIS = RELUS + (AELIS, ABBAYE, ZONE_DANGER, _E + "leviathan") + tuple(z[4] for z in ZONES)
 
@@ -1288,7 +1267,8 @@ def generer(par_id, rangs_fn=None):
 	relus = [seuil(par_id[SEUIL]), lucifer(par_id[LUCIFER])] + poster_temoins(par_id)
 	neufs = (les_lieux() + les_demons() + les_petits() + [aelis_temoins(par_id[AELIS])] + les_salles() + les_liens() + les_objets())
 	neufs = H.garder_grilles_de_la_base(H.garder_portes_de_la_base(H.garder_lieux_de_la_base(neufs, par_id), par_id), par_id)
-	return avec_debouches(M.docs_monstres(par_id, rangs_fn)) + relus + neufs
+	vue = {**par_id, **{d["_id"]: d for d in les_objets()}}      # les kits citent les pièces neuves
+	return armer(avec_debouches(M.docs_monstres(vue, rangs_fn)), par_id) + relus + neufs
 
 
 def avec_debouches(docs):
@@ -1343,6 +1323,22 @@ def fautes_images(docs):
 	return fautes
 
 
+def fautes_kits(docs, par_id):
+	"""Chaque démon peut porter sa pièce, et plus de rivales qu'il ne reste d'emplacements à lui opposer."""
+	vue = {**par_id, **{d["_id"]: d for d in docs}}
+	fautes = []
+	for cle, piece_ in PIECES.items():
+		kit = [vue.get(i) for i in vue[_E + cle]["items"]]
+		if None in kit:
+			fautes.append(f"{cle} : objet de kit absent")
+			continue
+		slots = set(vue["item:" + piece_]["slots"])
+		rivales = [d for d in kit if d["_id"] != "item:" + piece_ and slots & set(d["slots"])]
+		if vue["item:" + piece_] not in kit or len(rivales) < len(slots):
+			fautes.append(f"{cle} : {piece_} hors du kit ou sans assez de rivales")
+	return fautes
+
+
 def fautes_objets(docs, par_id):
 	"""Tout pouvoir accordé existe ; toute pièce tient dans le palier 5, contrepartie déduite, sans dépasser un trophée."""
 	import gen_fabrication_matieres as gfm
@@ -1362,7 +1358,7 @@ def fautes_objets(docs, par_id):
 
 def controler(docs, par_id):
 	return (V.controler(docs, par_id) + H.controler_portes(docs, par_id) + fautes_de_cartes(docs) + fautes_images(docs)
-			+ fautes_objets(docs, par_id))
+			+ fautes_objets(docs, par_id) + fautes_kits(docs, par_id))
 
 
 def main(argv):

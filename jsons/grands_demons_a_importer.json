@@ -58,7 +58,10 @@
       "item:Masse_cannelee_perse",
       "item:Manteau_de_cour_double",
       "item:Diademe_d_orfevre",
-      "item:Gants_peau_noire"
+      "item:Gants_peau_noire",
+      "item:maillon_de_raphael",
+      "item:Collier_des_trois_crocs",
+      "item:Parure_d_atelier"
     ],
     "proprietes": {},
     "competences": [
@@ -172,7 +175,10 @@
       "item:Sceptre_os",
       "item:Armure_d_ecailles",
       "item:Diademe_d_orfevre",
-      "item:Bracelets_os"
+      "item:Bracelets_os",
+      "item:chasse_mouches_d_ekron",
+      "item:Ossuaire_articule",
+      "item:Main_de_gloire"
     ],
     "proprietes": {},
     "competences": [
@@ -281,7 +287,10 @@
       "item:Dague",
       "item:Cotte_de_mailles",
       "item:Ceinturon_de_maitre_sellier",
-      "item:Gantelets_de_plates"
+      "item:Gantelets_de_plates",
+      "item:denier_de_mammon",
+      "item:Anneau_de_transmutation",
+      "item:bijou"
     ],
     "proprietes": {},
     "competences": [
@@ -389,7 +398,8 @@
       "item:Stylet",
       "item:Manteau_de_cour_double",
       "item:Diademe_d_orfevre",
-      "item:Gants_fins_noirs"
+      "item:Gants_fins_noirs",
+      "item:voile_de_sidon"
     ],
     "proprietes": {},
     "competences": [
@@ -500,7 +510,9 @@
       "item:Dague",
       "item:Manteau_de_cour_double",
       "item:Gants_fins_noirs",
-      "item:Bottes_noires"
+      "item:Bottes_noires",
+      "item:plume_du_contrat",
+      "item:Orbe_arcanique"
     ],
     "proprietes": {},
     "competences": [
@@ -612,7 +624,8 @@
       "item:Glaive_guisarme",
       "item:Armure_d_ecailles",
       "item:Grand_heaume",
-      "item:Gantelets_de_plates"
+      "item:Gantelets_de_plates",
+      "item:cle_de_l_abime"
     ],
     "proprietes": {},
     "competences": [
@@ -718,7 +731,9 @@
       "item:Flamberge",
       "item:Manteau_de_cour_double",
       "item:Gants_fins_noirs",
-      "item:Bottes_noires"
+      "item:Bottes_noires",
+      "item:plaidoyer_de_belial",
+      "item:Orbe_arcanique"
     ],
     "proprietes": {},
     "competences": [
@@ -833,7 +848,8 @@
       "item:Schiavona",
       "item:Cotte_de_mailles",
       "item:Heaume_de_plates",
-      "item:Gantelets_de_plates"
+      "item:Gantelets_de_plates",
+      "item:epee_au_fiel"
     ],
     "proprietes": {},
     "competences": [
@@ -942,7 +958,9 @@
       "item:Baton_de_combat",
       "item:Cotte_de_mailles",
       "item:Diademe_d_orfevre",
-      "item:Bottines_legeres"
+      "item:Bottines_legeres",
+      "item:manteau_des_quatre_vents",
+      "item:Cape_ailes_de_griffon"
     ],
     "proprietes": {},
     "competences": [
@@ -1051,7 +1069,9 @@
       "item:Sceptre_os",
       "item:Robe_noire_capuche",
       "item:Epaulieres_d_os",
-      "item:Gantelets_de_plates"
+      "item:Gantelets_de_plates",
+      "item:capuchon_de_lucifugus",
+      "item:Capuche_noire"
     ],
     "proprietes": {},
     "competences": [
@@ -1100,6 +1120,73 @@
     },
     "tags": [
       "fabrication_armure"
+    ]
+  },
+  {
+    "_id": "espece:leviathan",
+    "type": "espece",
+    "nom": "Leviathan",
+    "jeton": {
+      "taille": "4x3",
+      "forme": "ellipse"
+    },
+    "genre": "m",
+    "image": "leviathan_transparent.webp",
+    "description": "Titan des abysses, créature primordiale dont le réveil peut engloutir des flottes entières.",
+    "base_attributes": {
+      "V": {
+        "min": 7,
+        "max": 9
+      },
+      "F": {
+        "min": 100,
+        "max": 150
+      },
+      "R": {
+        "min": 95,
+        "max": 145
+      },
+      "Ag": {
+        "min": 10,
+        "max": 25
+      },
+      "Vol": {
+        "min": 85,
+        "max": 125
+      },
+      "Int": {
+        "min": 30,
+        "max": 50
+      },
+      "Cha": {
+        "min": 0,
+        "max": 0
+      },
+      "Ch": {
+        "min": 60,
+        "max": 95
+      }
+    },
+    "tags": [
+      "monstre",
+      "aquatique",
+      "legendaire",
+      "boss"
+    ],
+    "items": [
+      "item:perle_de_lotan",
+      "item:Corne_de_licorne",
+      "item:Oeil_de_gorgone_serti"
+    ],
+    "proprietes": {},
+    "animation": "animation:son_visqueux_04",
+    "competences": [
+      "competence:monstre_etreinte"
+    ],
+    "armure_naturelle": 2,
+    "effectif": [
+      1,
+      1
     ]
   },
   {
@@ -3819,16 +3906,6 @@
           "texte": "Asmodée est assis par terre, le dos contre la première marche. La couronne a roulé jusqu'au mur. Il rit sans bruit, une main sur les côtes.",
           "choix": [
             {
-              "id": "prendre",
-              "label": "« Cette chaîne, à votre poignet. »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
-            },
-            {
               "id": "revelation",
               "label": "« Vous avez régné à Jérusalem. Qu'y avez-vous vu ? »",
               "next": "revelation"
@@ -3840,34 +3917,6 @@
             }
           ]
         },
-        "donne": {
-          "texte": "Il tire d'un coup sec. Le maillon cède comme s'il n'avait attendu que cela. « Il me serre depuis si longtemps que j'en oubliais le nom. Portez-le. Vous verrez comme on respire mal, au début. »",
-          "choix": [
-            {
-              "id": "revelation",
-              "label": "« Vous avez régné à Jérusalem. Qu'y avez-vous vu ? »",
-              "next": "revelation",
-              "condition": {
-                "acces_a_terre": true
-              }
-            },
-            {
-              "id": "fin",
-              "label": "(Prendre l'objet, et reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "trop_lourd": {
-          "texte": "« Vous portez déjà plus que moi. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
         "retour": {
           "texte": "Asmodée a remis la couronne, un peu de travers. « Tiens. On vient usurper l'usurpateur. » Il ramène sa patte sous le trône pour vous laisser la place de passer.",
           "choix": [
@@ -3875,16 +3924,6 @@
               "id": "revenu",
               "label": "« Je vous ai vaincu. Comment êtes-vous ici ? »",
               "next": "revenu"
-            },
-            {
-              "id": "prendre",
-              "label": "« Cette chaîne, à votre poignet. »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
             },
             {
               "id": "parler",
@@ -3992,17 +4031,6 @@
         "noeuds": {
           "ouvre": "ouvre",
           "refus": "refus"
-        }
-      },
-      "don": {
-        "item": "item:maillon_de_raphael",
-        "quantite": 1,
-        "cout_cuivre": 0,
-        "une_fois": true,
-        "noeuds": {
-          "fait": "donne",
-          "sans_fonds": "donne",
-          "trop_charge": "trop_lourd"
         }
       }
     }
@@ -4129,16 +4157,6 @@
           "texte": "Belzébuth a posé un genou sur les dalles. Les mouches lui couvrent le dos, serrées, comme un pansement.",
           "choix": [
             {
-              "id": "prendre",
-              "label": "Désigner le chasse-mouches, à sa ceinture.",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
-            },
-            {
               "id": "revelation",
               "label": "« Comment vous appelait-on, à Ekron ? »",
               "next": "revelation"
@@ -4150,34 +4168,6 @@
             }
           ]
         },
-        "donne": {
-          "texte": "« Un prêtre l'agitait au-dessus des lits. » Il en lisse les crins avant de vous le tendre. « Il soulage. Il ne les fait pas partir. »",
-          "choix": [
-            {
-              "id": "revelation",
-              "label": "« Comment vous appelait-on, à Ekron ? »",
-              "next": "revelation",
-              "condition": {
-                "acces_a_terre": true
-              }
-            },
-            {
-              "id": "fin",
-              "label": "(Prendre l'objet, et reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "trop_lourd": {
-          "texte": "« Vous n'avez plus une main libre. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
         "retour": {
           "texte": "« Votre plaie s'est refermée ? » Belzébuth vous tâte l'épaule, là où son bâton a frappé. « Proprement. J'ai connu des prêtres qui recousaient plus mal. »",
           "choix": [
@@ -4185,16 +4175,6 @@
               "id": "revenu",
               "label": "« Je vous ai vaincu. Comment êtes-vous ici ? »",
               "next": "revenu"
-            },
-            {
-              "id": "prendre",
-              "label": "Désigner le chasse-mouches, à sa ceinture.",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
             },
             {
               "id": "parler",
@@ -4302,17 +4282,6 @@
         "noeuds": {
           "ouvre": "ouvre",
           "refus": "refus"
-        }
-      },
-      "don": {
-        "item": "item:chasse_mouches_d_ekron",
-        "quantite": 1,
-        "cout_cuivre": 0,
-        "une_fois": true,
-        "noeuds": {
-          "fait": "donne",
-          "sans_fonds": "donne",
-          "trop_charge": "trop_lourd"
         }
       }
     }
@@ -4439,16 +4408,6 @@
           "texte": "Mammon est à quatre pattes entre les coffres. Il ne regarde pas ses blessures. Il cherche une pièce.",
           "choix": [
             {
-              "id": "prendre",
-              "label": "« Un de ces deniers me revient. »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
-            },
-            {
               "id": "revelation",
               "label": "« Montrez-moi la page. Celle où je suis. »",
               "next": "revelation"
@@ -4460,34 +4419,6 @@
             }
           ]
         },
-        "donne": {
-          "texte": "Sa main reste ouverte, puis se referme sur rien. « Gardez-le. Il est à vous, de toute façon. » Il a l'air de ne pas aimer ce qu'il vient de dire.",
-          "choix": [
-            {
-              "id": "revelation",
-              "label": "« Montrez-moi la page. Celle où je suis. »",
-              "next": "revelation",
-              "condition": {
-                "acces_a_terre": true
-              }
-            },
-            {
-              "id": "fin",
-              "label": "(Prendre l'objet, et reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "trop_lourd": {
-          "texte": "« Vous ne porterez pas une pièce de plus. Vous plieriez. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
         "retour": {
           "texte": "« Quatre deniers, deux oboles. » Mammon trempe sa plume. « La victoire ne change rien au total. J'ai vérifié deux fois. »",
           "choix": [
@@ -4495,16 +4426,6 @@
               "id": "revenu",
               "label": "« Je vous ai vaincu. Comment êtes-vous ici ? »",
               "next": "revenu"
-            },
-            {
-              "id": "prendre",
-              "label": "« Un de ces deniers me revient. »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
             },
             {
               "id": "parler",
@@ -4612,17 +4533,6 @@
         "noeuds": {
           "ouvre": "ouvre",
           "refus": "refus"
-        }
-      },
-      "don": {
-        "item": "item:denier_de_mammon",
-        "quantite": 1,
-        "cout_cuivre": 0,
-        "une_fois": true,
-        "noeuds": {
-          "fait": "donne",
-          "sans_fonds": "donne",
-          "trop_charge": "trop_lourd"
         }
       }
     }
@@ -4743,38 +4653,8 @@
           "texte": "Le corps immense s'est échoué en travers de la grotte. Il respire. Chaque souffle pousse une vague jusqu'à vos genoux.",
           "choix": [
             {
-              "id": "prendre",
-              "label": "Ramasser ce qui brille entre deux écailles.",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
-            },
-            {
               "id": "fin",
               "label": "(Le laisser là.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "donne": {
-          "texte": "Une perle noire, grosse comme un poing d'enfant. Une rumeur de marée tourne à l'intérieur. « Elle me gênait », dit la voix. « Depuis la première mer. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Prendre l'objet, et reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "trop_lourd": {
-          "texte": "« Vous coulerez. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Reculer.)",
               "next": "fin"
             }
           ]
@@ -4791,16 +4671,6 @@
               "id": "revelation",
               "label": "« Vous étiez là avant l'Enfer ? »",
               "next": "revelation"
-            },
-            {
-              "id": "prendre",
-              "label": "Ramasser ce qui brille entre deux écailles.",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
             },
             {
               "id": "parler",
@@ -4908,17 +4778,6 @@
         "noeuds": {
           "ouvre": "ouvre",
           "refus": "refus"
-        }
-      },
-      "don": {
-        "item": "item:perle_de_lotan",
-        "quantite": 1,
-        "cout_cuivre": 0,
-        "une_fois": true,
-        "noeuds": {
-          "fait": "donne",
-          "sans_fonds": "donne",
-          "trop_charge": "trop_lourd"
         }
       }
     }
@@ -5045,38 +4904,8 @@
           "texte": "Astaroth est au pied du piédestal, assise, ou assis. La lampe ne s'est pas renversée : une main la tient toujours droite.",
           "choix": [
             {
-              "id": "prendre",
-              "label": "« Ce voile, sur vos épaules. »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
-            },
-            {
               "id": "fin",
               "label": "(Le laisser là.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "donne": {
-          "texte": "« Les filles de Sidon le tissaient la nuit, à la première étoile. » Il glisse dans vos mains, sans poids. « Elle vous le donne. Lui vous dit que vous le regretterez. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Prendre l'objet, et reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "trop_lourd": {
-          "texte": "« Vous n'avez plus d'épaules, sous tout cela. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Reculer.)",
               "next": "fin"
             }
           ]
@@ -5093,16 +4922,6 @@
               "id": "revelation",
               "label": "« Pour qui, cette lampe ? »",
               "next": "revelation"
-            },
-            {
-              "id": "prendre",
-              "label": "« Ce voile, sur vos épaules. »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
             },
             {
               "id": "parler",
@@ -5210,17 +5029,6 @@
         "noeuds": {
           "ouvre": "ouvre",
           "refus": "refus"
-        }
-      },
-      "don": {
-        "item": "item:voile_de_sidon",
-        "quantite": 1,
-        "cout_cuivre": 0,
-        "une_fois": true,
-        "noeuds": {
-          "fait": "donne",
-          "sans_fonds": "donne",
-          "trop_charge": "trop_lourd"
         }
       }
     }
@@ -5347,38 +5155,8 @@
           "texte": "Méphistophélès est assis sur un banc brisé, le chapeau sur les genoux. Il en redresse la plume, qui est cassée. « J'aurais dû lire les petites lignes. »",
           "choix": [
             {
-              "id": "prendre",
-              "label": "« Et la vôtre, de plume ? »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
-            },
-            {
               "id": "fin",
               "label": "(Le laisser là.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "donne": {
-          "texte": "« Elle a signé pour des rois et pour des ivrognes. » Il vous la tend par la barbe. « Elle écrit toute seule quand on a peur. Ne la laissez pas près d'une page blanche. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Prendre l'objet, et reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "trop_lourd": {
-          "texte": "« Vous débordez. Posez quelque chose, je ne regarde pas. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Reculer.)",
               "next": "fin"
             }
           ]
@@ -5395,16 +5173,6 @@
               "id": "revelation",
               "label": "« Votre porte donne sur la France. Pourquoi restez-vous ? »",
               "next": "revelation"
-            },
-            {
-              "id": "prendre",
-              "label": "« Et la vôtre, de plume ? »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
             },
             {
               "id": "parler",
@@ -5512,17 +5280,6 @@
         "noeuds": {
           "ouvre": "ouvre",
           "refus": "refus"
-        }
-      },
-      "don": {
-        "item": "item:plume_du_contrat",
-        "quantite": 1,
-        "cout_cuivre": 0,
-        "une_fois": true,
-        "noeuds": {
-          "fait": "donne",
-          "sans_fonds": "donne",
-          "trop_charge": "trop_lourd"
         }
       }
     }
@@ -5643,16 +5400,6 @@
           "texte": "Abaddon s'est assis contre la margelle, le dos à la grille. Dans les tentes, dix mille respirations se sont arrêtées.",
           "choix": [
             {
-              "id": "prendre",
-              "label": "« La clé. »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
-            },
-            {
               "id": "revelation",
               "label": "« Vous n'avez jamais regardé. Et écouté ? »",
               "next": "revelation"
@@ -5664,34 +5411,6 @@
             }
           ]
         },
-        "donne": {
-          "texte": "Il la détache de son cou. Elle est longue comme une masse d'armes, et aussi lourde. « Elle n'ouvre pas celui-ci. J'ai essayé, une fois. Juste pour savoir si elle tournait. »",
-          "choix": [
-            {
-              "id": "revelation",
-              "label": "« Vous n'avez jamais regardé. Et écouté ? »",
-              "next": "revelation",
-              "condition": {
-                "acces_a_terre": true
-              }
-            },
-            {
-              "id": "fin",
-              "label": "(Prendre l'objet, et reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "trop_lourd": {
-          "texte": "« Vous ne la tiendriez pas. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
         "retour": {
           "texte": "Abaddon vous fait le salut d'une sentinelle à une autre. « Rien à signaler. »",
           "choix": [
@@ -5699,16 +5418,6 @@
               "id": "revenu",
               "label": "« Je vous ai vaincu. Comment êtes-vous ici ? »",
               "next": "revenu"
-            },
-            {
-              "id": "prendre",
-              "label": "« La clé. »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
             },
             {
               "id": "parler",
@@ -5816,17 +5525,6 @@
         "noeuds": {
           "ouvre": "ouvre",
           "refus": "refus"
-        }
-      },
-      "don": {
-        "item": "item:cle_de_l_abime",
-        "quantite": 1,
-        "cout_cuivre": 0,
-        "une_fois": true,
-        "noeuds": {
-          "fait": "donne",
-          "sans_fonds": "donne",
-          "trop_charge": "trop_lourd"
         }
       }
     }
@@ -5991,38 +5689,8 @@
           "texte": "Bélial est tombé au milieu de ses feuillets. Même ainsi, il a trouvé la pose. « Je ferai appel. »",
           "choix": [
             {
-              "id": "prendre",
-              "label": "Prendre le rouleau qu'il serre contre lui.",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
-            },
-            {
               "id": "fin",
               "label": "(Le laisser là.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "donne": {
-          "texte": "« Mon plaidoyer. Le seul que je n'aie jamais prononcé. » Il le lâche doigt par doigt. « Il convaincrait n'importe qui. C'est pour cela que je ne l'ai jamais relu seul. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Prendre l'objet, et reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "trop_lourd": {
-          "texte": "« Vous êtes déjà un dossier très épais. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Reculer.)",
               "next": "fin"
             }
           ]
@@ -6039,16 +5707,6 @@
               "id": "revelation",
               "label": "« Lisez-moi mon dossier. »",
               "next": "revelation"
-            },
-            {
-              "id": "prendre",
-              "label": "Prendre le rouleau qu'il serre contre lui.",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
             },
             {
               "id": "parler",
@@ -6177,17 +5835,6 @@
           "ouvre": "ouvre",
           "refus": "refus"
         }
-      },
-      "don": {
-        "item": "item:plaidoyer_de_belial",
-        "quantite": 1,
-        "cout_cuivre": 0,
-        "une_fois": true,
-        "noeuds": {
-          "fait": "donne",
-          "sans_fonds": "donne",
-          "trop_charge": "trop_lourd"
-        }
       }
     }
   },
@@ -6307,38 +5954,8 @@
           "texte": "Samaël est tombé sur les marches, les ailes en travers. La goutte est toujours à la pointe de l'épée. Il la cherche du bout des doigts, et se rassure.",
           "choix": [
             {
-              "id": "prendre",
-              "label": "« Donnez-moi l'épée. »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
-            },
-            {
               "id": "fin",
               "label": "(Le laisser là.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "donne": {
-          "texte": "Il vous la présente à plat, sur les deux mains. « Une seule goutte. Elle revient toujours. Ne vous demandez pas d'où. » Il en a une autre au côté. Il en a toujours eu une autre.",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Prendre l'objet, et reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "trop_lourd": {
-          "texte": "« Vous portez déjà trop de fautes. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Reculer.)",
               "next": "fin"
             }
           ]
@@ -6355,16 +5972,6 @@
               "id": "revelation",
               "label": "« Vous gardez ce trône depuis longtemps ? »",
               "next": "revelation"
-            },
-            {
-              "id": "prendre",
-              "label": "« Donnez-moi l'épée. »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
             },
             {
               "id": "parler",
@@ -6472,17 +6079,6 @@
         "noeuds": {
           "ouvre": "ouvre",
           "refus": "refus"
-        }
-      },
-      "don": {
-        "item": "item:epee_au_fiel",
-        "quantite": 1,
-        "cout_cuivre": 0,
-        "une_fois": true,
-        "noeuds": {
-          "fait": "donne",
-          "sans_fonds": "donne",
-          "trop_charge": "trop_lourd"
         }
       }
     }
@@ -6603,16 +6199,6 @@
           "texte": "Les cymbales roulent dans la poussière et finissent par se taire. Paimon, à genoux, ramasse sa règle. Elle est en deux morceaux. Il les aligne.",
           "choix": [
             {
-              "id": "prendre",
-              "label": "« Et mon prix d'excellence ? »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
-            },
-            {
               "id": "revelation",
               "label": "« Cette leçon qui manque. »",
               "next": "revelation"
@@ -6624,34 +6210,6 @@
             }
           ]
         },
-        "donne": {
-          "texte": "« Il n'y en a jamais eu qu'un. » Il détache son manteau. Les quatre pans se soulèvent chacun de son côté. « Un nom par vent. Appelez-les bien : ils sont susceptibles. »",
-          "choix": [
-            {
-              "id": "revelation",
-              "label": "« Cette leçon qui manque. »",
-              "next": "revelation",
-              "condition": {
-                "acces_a_terre": true
-              }
-            },
-            {
-              "id": "fin",
-              "label": "(Prendre l'objet, et reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "trop_lourd": {
-          "texte": "« Les élèves chargés dorment en cours. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
         "retour": {
           "texte": "« Assis. » Paimon a recollé sa règle avec de la poix. « Nous reprenons où vous m'avez interrompu. »",
           "choix": [
@@ -6659,16 +6217,6 @@
               "id": "revenu",
               "label": "« Je vous ai vaincu. Comment êtes-vous ici ? »",
               "next": "revenu"
-            },
-            {
-              "id": "prendre",
-              "label": "« Et mon prix d'excellence ? »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
             },
             {
               "id": "parler",
@@ -6776,17 +6324,6 @@
         "noeuds": {
           "ouvre": "ouvre",
           "refus": "refus"
-        }
-      },
-      "don": {
-        "item": "item:manteau_des_quatre_vents",
-        "quantite": 1,
-        "cout_cuivre": 0,
-        "une_fois": true,
-        "noeuds": {
-          "fait": "donne",
-          "sans_fonds": "donne",
-          "trop_charge": "trop_lourd"
         }
       }
     }
@@ -6917,38 +6454,8 @@
           "texte": "Lucifugus gît sous une avalanche de papiers. Il en repousse un, le lit de travers, le classe.",
           "choix": [
             {
-              "id": "prendre",
-              "label": "« Votre capuchon. Pour la peine. »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
-            },
-            {
               "id": "fin",
               "label": "(Le laisser là.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "donne": {
-          "texte": "Il y a des sceaux cousus dans la doublure. « C'est pris sur l'inventaire. Je l'inscris comme perdu. » De la nuit reste au fond de l'étoffe, comme de l'eau dans une botte.",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Prendre l'objet, et reculer.)",
-              "next": "fin"
-            }
-          ]
-        },
-        "trop_lourd": {
-          "texte": "« Dépassement de charge. Refusé. »",
-          "choix": [
-            {
-              "id": "fin",
-              "label": "(Reculer.)",
               "next": "fin"
             }
           ]
@@ -6965,16 +6472,6 @@
               "id": "revelation",
               "label": "« Cette signature. C'est la sienne ? »",
               "next": "revelation"
-            },
-            {
-              "id": "prendre",
-              "label": "« Votre capuchon. Pour la peine. »",
-              "condition": {
-                "don_recu": false
-              },
-              "action": {
-                "service": "don"
-              }
             },
             {
               "id": "parler",
@@ -7092,17 +6589,6 @@
         "noeuds": {
           "ouvre": "ouvre",
           "refus": "refus"
-        }
-      },
-      "don": {
-        "item": "item:capuchon_de_lucifugus",
-        "quantite": 1,
-        "cout_cuivre": 0,
-        "une_fois": true,
-        "noeuds": {
-          "fait": "donne",
-          "sans_fonds": "donne",
-          "trop_charge": "trop_lourd"
         }
       }
     }

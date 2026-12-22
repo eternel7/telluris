@@ -135,7 +135,7 @@ Verrouillé par `tests/test_quetes_du_paradis.py`.
 Contenu : `dev/gen_grands_demons.py` (+ espèces `dev/gen_monstres_grands_demons.py`, reliques `dev/grands_demons_table.py`, images `dev/gen_images_grands_demons.py`) → `jsons/grands_demons_a_importer.json`. Conception : `docs/plan_enfer_grands_demons.md`.
 - **Moteur** : `gen_quetes_de_l_hekla` en instance privée, comme le Paradis ; ⚠️ Lucifer et le seuil sont relus, l'ordre de ses choix peut tourner si l'on rejoue l'un des trois.
 - **Présence d'un démon** : DEUX entrées du même PNJ (à son poste / vaincu dans cette visite) ; départs `acces_a_terre` puis `acces_vaincu`.
-- **Objets** : `services.don.une_fois`, sans recette, `non_personnalisable`, un pouvoir existant et une contrepartie ; score contrôlé au palier 5.
+- **Pièces de rang A** (`PIECES`) : dans le kit du démon (`espece.items`), avec des rivales au même emplacement ; portée ⇒ elle tombe. Sans recette, `non_personnalisable` (jamais changée en variante), un pouvoir existant et une contrepartie ; score contrôlé au palier 5. Léviathan, non humanoïde, ne porte que des catalyseurs.
 - **Témoins** : `don` `une_fois` pendant « Les voix d'en bas » ; quatre feuilles sur six.
 - **Jumièges** : `lieu:derriere_le_portail_de_jumieges` porte la barrière `lieu_visite`, pas l'abbaye ni le chœur.
 

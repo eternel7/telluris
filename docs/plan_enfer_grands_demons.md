@@ -11,13 +11,14 @@ Contenu : `dev/gen_grands_demons.py`. Onze zones **facultatives** à l'écart de
   - seigneurs geôliers : Mammon, Méphistophélès, Abaddon, Paimon, Lucifugus ;
   - rivaux de Lucifer : Asmodée, Bélial, Samaël.
 - **Écartés** : Baal ; Moloch, seulement cité (sa cellule est prête, personne n'est venu).
-- **Récompenses** : XP et dépouille à chaque victoire ; un objet de rang A, une seule fois ; une révélation, à terre ou au retour selon le démon.
+- **Récompenses** : XP et dépouille à chaque victoire ; une révélation, à terre ou au retour selon le démon.
+- **Pièce de rang A** : elle fait partie du kit du démon, tirée au sort contre des rivales au même emplacement. Il la porte au combat : elle tombe. Il ne la porte pas : elle ne tombe pas. Aucune limite de nombre.
 - **Jumièges** : raccourci ouvert du DEDANS. L'arche de l'abbaye ne s'ouvre qu'à qui connaît déjà le chœur renversé.
 - **Petits PNJ** (dialogue seul) : Paolo et Francesca, Ulysse, Faust, Sisyphe, Orphée, Verrine. Les Grecs sont des « transférés » d'une maison vidée, sans savoir par qui ; jamais confirmé.
 
 ## Les zones
 
-| Zone (depuis) | Démon | Fil | Objet et pouvoir | Révélation |
+| Zone (depuis) | Démon | Fil | Pièce du kit et pouvoir | Révélation |
 |---|---|---|---|---|
 | Les chambres du vent (corniches) | Asmodée | Veilleurs | Maillon de Raphaël — chaînes de lumière | à terre : des signes sur des pierres plus vieilles que Salomon, qu'il n'a pas su lire |
 | Le charnier aux mouches (fange) | Belzébuth | personnel, mondes | Chasse-mouches d'Ekron — soin régénérant | à terre : son nom d'avant |

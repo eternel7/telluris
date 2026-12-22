@@ -4660,20 +4660,24 @@ def des_cc_espece(espece: dict) -> int:
 
 def items_equipables_monstre(espece: dict) -> list:
 	"""`[(item_id, item_doc)]` que cette espèce PEUT porter : ses `items` dont le doc existe et
-	est une arme ou une armure. SOURCE UNIQUE de « ce qu'un monstre porte » — le tirage
+	est une arme, une armure ou un catalyseur — un catalyseur SEUL pour une espèce sans le tag
+	`humanoide`, qui garde son corps et son attaque naturelle (la perle de Léviathan). SOURCE UNIQUE de « ce qu'un monstre porte » — le tirage
 	(`roll_monster_equipment`) et l'espérance d'équipement des potentiels
 	(`potentiel.potentiel_espece`) lisent la même règle."""
 	out = []
+	portables = ("catalyseur",)
+	if character_stats.TAG_HUMANOIDE in ((espece or {}).get("tags") or []):
+		portables += ("arme", "armure")
 	for item_id in (str(i) for i in (espece or {}).get("items") or [] if i):
 		item = get_doc(item_id)
-		if item and item.get("categorie") in ("arme", "armure"):
+		if item and item.get("categorie") in portables:
 			out.append((item_id, item))
 	return out
 
 
 def roll_monster_equipment(espece: dict, profil: dict | None = None,
 						   creer_variantes: bool = True) -> dict:
-	"""Tire l'équipement d'un monstre HUMANOÏDE parmi `espece['items']` : un jet
+	"""Tire l'équipement d'un monstre parmi `espece['items']` : un jet
 	INDÉPENDANT par item éligible, à la chance que lui donne son PROFIL (niveau, rareté, rôle :
 	`utils/equipement_monstre`, armes du rôle tirées d'abord ; profil absent ⇒
 	`MONSTRE_EQUIPEMENT_PROBA`), affecté à un
@@ -4794,10 +4798,11 @@ def build_monster_snapshot(espece: dict, profil: dict | None, idx: int, equiper:
 	slots_monstre: dict = {}
 	equipment = EquipmentBonus()
 	attaque_profils = None
-	if is_humanoide:
-		slots_monstre = roll_monster_equipment(espece, profil, creer_variantes) if equiper else {}
+	if equiper:
+		slots_monstre = roll_monster_equipment(espece, profil, creer_variantes)
 		if slots_monstre:
 			equipment = recompute_equipment_bonus(slots_monstre)
+	if is_humanoide:
 		attaque_profils = _weapon_attacks({"slots": slots_monstre}, base_stats)
 	# ARMURE NATURELLE de l'espèce : cumulée aux pièces d'un humanoïde armé (Auteur, 15/11).
 	# + RENFORT des hauts profils (utils/renfort_monstre, Auteur 10/12) : déterministe, donc
@@ -4915,9 +4920,10 @@ def build_monster_snapshot(espece: dict, profil: dict | None, idx: int, equiper:
 	if armure_naturelle:
 		snap["armure_naturelle"] = armure_naturelle
 		snap["equipment_bonus"] = equipment.model_dump()
-	if is_humanoide and slots_monstre:
+	if slots_monstre:
 		snap["slots"] = slots_monstre
 		snap["equipment_bonus"] = equipment.model_dump()
+	if is_humanoide and slots_monstre:
 		snap["attaque_profils"] = attaque_profils
 		# `cd`/`degats_cd` manquent à TOUT snapshot monstre (`_refresh_snapshot_stats` les
 		# recompose seulement au premier effet posé, cf. `_equiper_snapshot` côté
