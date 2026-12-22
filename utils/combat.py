@@ -78,6 +78,15 @@ TAG_BATTLE_MAP_EXCLU = "donjon"
 # des lacs, marais et rivières la sortaient en pleine terre.
 TAG_BATTLE_MAP_EN_MER = "en_mer"
 
+# Tag d'un lieu EXPLORABLE dont les combats se livrent sur SA carte, et nulle part ailleurs
+# (zones de l'Enfer : aucune battle map ordinaire n'en a le décor).
+TAG_COMBAT_SUR_PLACE = "combat_sur_place"
+
+
+def combat_sur_place(lieu: dict | None) -> bool:
+	"""Le lieu est-il sa propre battle map ? Il faut le tag ET une grille."""
+	return bool(lieu and lieu.get("cells") and TAG_COMBAT_SUR_PLACE in (lieu.get("tags") or []))
+
 # Donjon à étages : distance de Chebyshev minimale entre le point d'apparition FIXE du groupe
 # et les monstres tirés sur l'étage. Sans elle, un monstre pourrait naître au contact du
 # groupe et l'entrée furtive ne vaudrait rien. Repli sans contrainte sur un étage trop petit.
@@ -3472,7 +3481,8 @@ def select_battle_map(terrain_tags: list, depart_lieu: dict | None,
 	`combat` (loup, brigand…) et ne recoupent jamais un tag de carte — le tirage était
 	donc uniforme, et la mine sortait en pleine forêt une fois sur quatre.
 
-	Trois règles :
+	Un lieu de départ tagué `combat_sur_place` est rendu tel quel, sans tirage. Sinon, trois
+	règles :
 	  1. une salle de donjon (tag `donjon`) n'est JAMAIS tirée comme décor ordinaire —
 	     on n'y descend que par son gardien (cf. § Donjons) ;
 	     une carte taguée `en_mer` (pont de navire) ne l'est qu'en traversée (`en_mer`) ;
@@ -3485,6 +3495,8 @@ def select_battle_map(terrain_tags: list, depart_lieu: dict | None,
 	Retourne le lieu, ou None si aucune carte exploitable (l'appelant retombe alors sur
 	la grille ouverte de `get_combat_grid`).
 	"""
+	if combat_sur_place(depart_lieu):
+		return depart_lieu
 	candidates = [
 		b for b in (find_docs({"type": "lieu", "categorie": "battle_map"}) or [])
 		if b.get("cells") and TAG_BATTLE_MAP_EXCLU not in (b.get("tags") or [])

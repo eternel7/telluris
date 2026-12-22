@@ -36,7 +36,7 @@ from utils import competences as competences_util
 from utils import slots_actions
 from utils.combat import (
     BATTLE_MAPS, instantiate_monsters, instantiate_rencontre, instantiate_groupes, create_combat_doc, build_monster_snapshot,
-    resolve_first_turns, resolve_action, finalize_combat, select_battle_map,
+    resolve_first_turns, resolve_action, finalize_combat, select_battle_map, combat_sur_place,
     verser_butin_au_sol, cle_butin, etat_charge_snapshot, bloc_charge_snapshot,
     changer_d_etage, ajouter_proteges, annoter_passages, vue_client, caracts_effectives, ref_de_butin,
 )
@@ -335,7 +335,9 @@ def _demarrer_combat(body: StartCombatRequest, current_user: dict):
     combat_doc = create_combat_doc(character, monstres, body.tags, map_image,
                                    battle_map=battle_map, furtivite_initiale=furtivite,
                                    compagnons=compagnons, montures=montures_groupe,
-                                   proteges=proteges_groupe)
+                                   proteges=proteges_groupe,
+                                   # Combat sur la carte du lieu : le groupe est là où il se tenait.
+                                   point_apparition=character.get("position") if combat_sur_place(depart_lieu) else None)
     if chasse_narration:
         combat_doc["chasse_narration"] = chasse_narration
     resolve_first_turns(combat_doc)  # no-op if player goes first

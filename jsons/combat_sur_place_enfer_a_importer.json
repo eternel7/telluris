@@ -1,0 +1,2166 @@
+[
+  {
+    "_id": "lieu:basses_eaux_du_styx",
+    "type": "lieu",
+    "label": "Les basses eaux du Styx",
+    "image": "basses_eaux_du_styx01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:forteresse_de_l_hekla",
+    "texte": "La grotte descend jusqu'à une nappe noire qui ne reflète rien. Une barque pourrit sur les galets. Au large, deux bancs de sable gris que l'on jurerait avoir vus ailleurs un instant plus tôt.",
+    "pnj": [
+      {
+        "character": "pnj:leviathan",
+        "nom": "Léviathan",
+        "portrait": "leviathan_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_leviathan"
+            }
+          }
+        ],
+        "description": "L'eau noire, trop immobile.",
+        "cases": [
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ]
+      },
+      {
+        "character": "pnj:leviathan",
+        "nom": "Léviathan",
+        "portrait": "leviathan_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "combat_gagne": {
+              "lieu": "lieu:combat_de_leviathan"
+            }
+          },
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_leviathan",
+              "attendu": false
+            }
+          }
+        ],
+        "description": "À terre, et qui vous regarde.",
+        "cases": [
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ]
+      }
+    ],
+    "tags": [
+      "enfer",
+      "interieur",
+      "combat_sur_place"
+    ],
+    "musique": "Zander Noriega - Black Drought.mp3",
+    "musique_volume": 0.4,
+    "zone_influences": [
+      {
+        "x": 15,
+        "y": 9,
+        "w": 30,
+        "h": 18,
+        "rot": 0,
+        "forme": "rectangle",
+        "zone": "zone:zone_danger_1",
+        "bbox": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0.0,
+          "y_max": 18.0
+        }
+      }
+    ],
+    "rencontres": [
+      {
+        "espece": "espece:demon_guerrier",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      },
+      {
+        "espece": "espece:phoque_demoniaque",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      }
+    ],
+    "profil_weights": {
+      "profil:seigneur": 1,
+      "profil:seigneur_archer": 1,
+      "profil:seigneur_mage": 1
+    },
+    "modele": "lieu:combat_de_leviathan"
+  },
+  {
+    "_id": "lieu:camp_des_legions",
+    "type": "lieu",
+    "label": "Le camp des légions",
+    "image": "camp_des_legions01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:forteresse_de_l_hekla",
+    "texte": "Une palissade dans le sable brûlant, des tentes noires au cordeau, des râteliers pleins. Pas un soldat dehors. Au centre, un puits fermé d'une grille.",
+    "pnj": [
+      {
+        "character": "pnj:abaddon",
+        "nom": "Abaddon",
+        "portrait": "abaddon_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_d_abaddon"
+            }
+          }
+        ],
+        "description": "Une sentinelle en écailles noires, dos au puits.",
+        "cases": [
+          [
+            21,
+            7
+          ],
+          [
+            21,
+            8
+          ],
+          [
+            21,
+            9
+          ],
+          [
+            22,
+            7
+          ],
+          [
+            22,
+            8
+          ],
+          [
+            22,
+            9
+          ]
+        ]
+      },
+      {
+        "character": "pnj:abaddon",
+        "nom": "Abaddon",
+        "portrait": "abaddon_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "combat_gagne": {
+              "lieu": "lieu:combat_d_abaddon"
+            }
+          },
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_d_abaddon",
+              "attendu": false
+            }
+          }
+        ],
+        "description": "À terre, et qui vous regarde.",
+        "cases": [
+          [
+            21,
+            7
+          ],
+          [
+            21,
+            8
+          ],
+          [
+            21,
+            9
+          ],
+          [
+            22,
+            7
+          ],
+          [
+            22,
+            8
+          ],
+          [
+            22,
+            9
+          ]
+        ]
+      }
+    ],
+    "tags": [
+      "enfer",
+      "interieur",
+      "combat_sur_place"
+    ],
+    "musique": "fato_shadow_-_blood_moon.ogg",
+    "musique_volume": 0.4,
+    "zone_influences": [
+      {
+        "x": 15,
+        "y": 9,
+        "w": 30,
+        "h": 18,
+        "rot": 0,
+        "forme": "rectangle",
+        "zone": "zone:zone_danger_1",
+        "bbox": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0.0,
+          "y_max": 18.0
+        }
+      }
+    ],
+    "rencontres": [
+      {
+        "espece": "espece:monture_demoniaque",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      },
+      {
+        "espece": "espece:demon_majeur_de_la_destruction",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      }
+    ],
+    "profil_weights": {
+      "profil:seigneur": 1,
+      "profil:seigneur_archer": 1,
+      "profil:seigneur_mage": 1
+    },
+    "modele": "lieu:combat_d_abaddon"
+  },
+  {
+    "_id": "lieu:chambres_du_vent",
+    "type": "lieu",
+    "label": "Les chambres du vent",
+    "image": "chambres_du_vent01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:forteresse_de_l_hekla",
+    "texte": "Des salles rondes creusées dans la falaise, là où le vent n'entre pas. Des soieries passées, des coussins éventrés, un trône sur trois marches. On rit quelque part, toujours dans la salle d'à côté.",
+    "pnj": [
+      {
+        "character": "pnj:asmodee",
+        "nom": "Asmodée",
+        "portrait": "asmodee_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_d_asmodee"
+            }
+          }
+        ],
+        "description": "Un roi cornu, assis en travers de son trône.",
+        "cases": [
+          [
+            13,
+            4
+          ],
+          [
+            14,
+            4
+          ],
+          [
+            15,
+            4
+          ],
+          [
+            16,
+            4
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            15,
+            5
+          ]
+        ]
+      },
+      {
+        "character": "pnj:asmodee",
+        "nom": "Asmodée",
+        "portrait": "asmodee_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "combat_gagne": {
+              "lieu": "lieu:combat_d_asmodee"
+            }
+          },
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_d_asmodee",
+              "attendu": false
+            }
+          }
+        ],
+        "description": "À terre, et qui vous regarde.",
+        "cases": [
+          [
+            13,
+            4
+          ],
+          [
+            14,
+            4
+          ],
+          [
+            15,
+            4
+          ],
+          [
+            16,
+            4
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            15,
+            5
+          ]
+        ]
+      }
+    ],
+    "tags": [
+      "enfer",
+      "interieur",
+      "combat_sur_place"
+    ],
+    "musique": "Zander Noriega - Black Drought.mp3",
+    "musique_volume": 0.4,
+    "zone_influences": [
+      {
+        "x": 15,
+        "y": 9,
+        "w": 30,
+        "h": 18,
+        "rot": 0,
+        "forme": "rectangle",
+        "zone": "zone:zone_danger_1",
+        "bbox": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0.0,
+          "y_max": 18.0
+        }
+      }
+    ],
+    "rencontres": [
+      {
+        "espece": "espece:succube",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      },
+      {
+        "espece": "espece:incube",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      }
+    ],
+    "profil_weights": {
+      "profil:seigneur": 1,
+      "profil:seigneur_archer": 1,
+      "profil:seigneur_mage": 1
+    },
+    "modele": "lieu:combat_d_asmodee"
+  },
+  {
+    "_id": "lieu:champ_des_tombeaux",
+    "type": "lieu",
+    "label": "Le champ des tombeaux",
+    "image": "champ_des_tombeaux01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:forteresse_de_l_hekla",
+    "texte": "Derrière les remparts, des rangées de tombeaux ouverts d'où sortent des flammes. Une tour domine le champ ; au fond, une porte de fer.",
+    "dimensions": {
+      "x": 30,
+      "y": 17
+    },
+    "cells": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "nav": {},
+    "tags": [
+      "enfer",
+      "tombeaux",
+      "feu",
+      "interieur",
+      "combat_sur_place"
+    ],
+    "musique": "Chapel of Hate v0_8.mp3",
+    "musique_volume": 0.4,
+    "zone_influences": [
+      {
+        "x": 15,
+        "y": 9,
+        "w": 30,
+        "h": 18,
+        "rot": 0,
+        "forme": "rectangle",
+        "zone": "zone:zone_danger_1",
+        "bbox": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0.0,
+          "y_max": 18.0
+        }
+      }
+    ],
+    "rencontres": [
+      {
+        "espece": "espece:demon_mineur",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      },
+      {
+        "espece": "espece:demon_servant",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      }
+    ],
+    "profil_weights": {
+      "profil:seigneur_mage": 1,
+      "profil:seigneur_archer": 1,
+      "profil:seigneur": 1
+    }
+  },
+  {
+    "_id": "lieu:chancellerie_sans_lampes",
+    "type": "lieu",
+    "label": "La chancellerie sans lampes",
+    "image": "chancellerie_sans_lampes01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:forteresse_de_l_hekla",
+    "texte": "Des bureaux taillés dans la roche, des piles de papiers jusqu'au plafond. Aucune lampe. On entend des plumes, des tampons, une page que l'on tourne. Tout s'arrête à votre pas, puis reprend.",
+    "pnj": [
+      {
+        "character": "pnj:lucifugus",
+        "nom": "Lucifugus",
+        "portrait": "lucifugus_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_lucifugus"
+            }
+          }
+        ],
+        "description": "Une masse encapuchonnée derrière une table, le bras devant les yeux.",
+        "cases": [
+          [
+            13,
+            6
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            16,
+            5
+          ]
+        ]
+      },
+      {
+        "character": "pnj:lucifugus",
+        "nom": "Lucifugus",
+        "portrait": "lucifugus_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "combat_gagne": {
+              "lieu": "lieu:combat_de_lucifugus"
+            }
+          },
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_lucifugus",
+              "attendu": false
+            }
+          }
+        ],
+        "description": "À terre, et qui vous regarde.",
+        "cases": [
+          [
+            13,
+            6
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            16,
+            5
+          ]
+        ]
+      }
+    ],
+    "tags": [
+      "enfer",
+      "interieur",
+      "combat_sur_place"
+    ],
+    "musique": "fato_shadow_-_blood_moon.ogg",
+    "musique_volume": 0.4,
+    "zone_influences": [
+      {
+        "x": 15,
+        "y": 9,
+        "w": 30,
+        "h": 18,
+        "rot": 0,
+        "forme": "rectangle",
+        "zone": "zone:zone_danger_1",
+        "bbox": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0.0,
+          "y_max": 18.0
+        }
+      }
+    ],
+    "rencontres": [
+      {
+        "espece": "espece:besien",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      },
+      {
+        "espece": "espece:demon_servant",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      }
+    ],
+    "profil_weights": {
+      "profil:seigneur": 1,
+      "profil:seigneur_archer": 1,
+      "profil:seigneur_mage": 1
+    },
+    "modele": "lieu:combat_de_lucifugus"
+  },
+  {
+    "_id": "lieu:charnier_aux_mouches",
+    "type": "lieu",
+    "label": "Le charnier aux mouches",
+    "image": "charnier_aux_mouches01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:forteresse_de_l_hekla",
+    "texte": "Un temple du Levant, bâti dans la fange. Les colonnes tiennent encore ; les bas-côtés débordent d'os. Au fond, un socle sans dieu. Le bourdonnement remplit tout, puis s'arrête quand vous avancez.",
+    "pnj": [
+      {
+        "character": "pnj:belzebuth",
+        "nom": "Belzébuth",
+        "portrait": "belzebuth_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_belzebuth"
+            }
+          }
+        ],
+        "description": "Un géant barbu, debout à côté du socle.",
+        "cases": [
+          [
+            22,
+            7
+          ],
+          [
+            22,
+            8
+          ],
+          [
+            22,
+            9
+          ],
+          [
+            23,
+            7
+          ],
+          [
+            23,
+            8
+          ],
+          [
+            23,
+            9
+          ]
+        ]
+      },
+      {
+        "character": "pnj:belzebuth",
+        "nom": "Belzébuth",
+        "portrait": "belzebuth_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "combat_gagne": {
+              "lieu": "lieu:combat_de_belzebuth"
+            }
+          },
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_belzebuth",
+              "attendu": false
+            }
+          }
+        ],
+        "description": "À terre, et qui vous regarde.",
+        "cases": [
+          [
+            22,
+            7
+          ],
+          [
+            22,
+            8
+          ],
+          [
+            22,
+            9
+          ],
+          [
+            23,
+            7
+          ],
+          [
+            23,
+            8
+          ],
+          [
+            23,
+            9
+          ]
+        ]
+      }
+    ],
+    "tags": [
+      "enfer",
+      "interieur",
+      "combat_sur_place"
+    ],
+    "musique": "Zander Noriega - Black Drought.mp3",
+    "musique_volume": 0.4,
+    "zone_influences": [
+      {
+        "x": 15,
+        "y": 9,
+        "w": 30,
+        "h": 18,
+        "rot": 0,
+        "forme": "rectangle",
+        "zone": "zone:zone_danger_1",
+        "bbox": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0.0,
+          "y_max": 18.0
+        }
+      }
+    ],
+    "rencontres": [
+      {
+        "espece": "espece:besien",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      },
+      {
+        "espece": "espece:demon_servant",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      },
+      {
+        "espece": "espece:horreur",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      }
+    ],
+    "profil_weights": {
+      "profil:seigneur": 1,
+      "profil:seigneur_archer": 1,
+      "profil:seigneur_mage": 1
+    },
+    "modele": "lieu:combat_de_belzebuth"
+  },
+  {
+    "_id": "lieu:choeur_renverse",
+    "type": "lieu",
+    "label": "Le chœur renversé",
+    "image": "choeur_renverse01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:forteresse_de_l_hekla",
+    "texte": "Une église blanche, la tête en bas : on marche sous ses voûtes. Les colonnes couchées, les bancs en vrac. À la place de l'autel, une arche brisée d'où coule une lumière bleue. Il en vient une odeur d'herbe mouillée.",
+    "pnj": [
+      {
+        "character": "pnj:mephistopheles",
+        "nom": "Méphistophélès",
+        "portrait": "mephistopheles_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_mephistopheles"
+            }
+          }
+        ],
+        "description": "Un homme mince, en noir, qui taille une plume.",
+        "cases": [
+          [
+            14,
+            7
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            14,
+            8
+          ],
+          [
+            15,
+            8
+          ]
+        ]
+      },
+      {
+        "character": "pnj:mephistopheles",
+        "nom": "Méphistophélès",
+        "portrait": "mephistopheles_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "combat_gagne": {
+              "lieu": "lieu:combat_de_mephistopheles"
+            }
+          },
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_mephistopheles",
+              "attendu": false
+            }
+          }
+        ],
+        "description": "À terre, et qui vous regarde.",
+        "cases": [
+          [
+            14,
+            7
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            14,
+            8
+          ],
+          [
+            15,
+            8
+          ]
+        ]
+      },
+      {
+        "character": "pnj:faust",
+        "nom": "Faust",
+        "portrait": "faust_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un vieillard au milieu de ses livres, un contrat sur les genoux.",
+        "cases": [
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ]
+      }
+    ],
+    "tags": [
+      "enfer",
+      "interieur",
+      "combat_sur_place"
+    ],
+    "musique": "Chapel of Hate v0_8.mp3",
+    "musique_volume": 0.4,
+    "zone_influences": [
+      {
+        "x": 15,
+        "y": 9,
+        "w": 30,
+        "h": 18,
+        "rot": 0,
+        "forme": "rectangle",
+        "zone": "zone:zone_danger_1",
+        "bbox": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0.0,
+          "y_max": 18.0
+        }
+      }
+    ],
+    "rencontres": [
+      {
+        "espece": "espece:demon_mineur",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      }
+    ],
+    "profil_weights": {
+      "profil:seigneur": 1,
+      "profil:seigneur_archer": 1,
+      "profil:seigneur_mage": 1
+    },
+    "modele": "lieu:combat_de_mephistopheles"
+  },
+  {
+    "_id": "lieu:clairiere_des_musiciens",
+    "type": "lieu",
+    "label": "La clairière des musiciens",
+    "image": "clairiere_des_musiciens01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:forteresse_de_l_hekla",
+    "texte": "Les arbres s'écartent. Des bancs de pierre, en rangs ; dans les branches, des cloches, des gongs, des trompes. Un orchestre joue, et il n'y a pas de musiciens.",
+    "pnj": [
+      {
+        "character": "pnj:paimon",
+        "nom": "Paimon",
+        "portrait": "paimon_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_paimon"
+            }
+          }
+        ],
+        "description": "Un roi en robe safran, une règle à la main, devant des bancs vides.",
+        "cases": [
+          [
+            17,
+            7
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            18,
+            8
+          ],
+          [
+            17,
+            9
+          ],
+          [
+            18,
+            9
+          ]
+        ]
+      },
+      {
+        "character": "pnj:paimon",
+        "nom": "Paimon",
+        "portrait": "paimon_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "combat_gagne": {
+              "lieu": "lieu:combat_de_paimon"
+            }
+          },
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_paimon",
+              "attendu": false
+            }
+          }
+        ],
+        "description": "À terre, et qui vous regarde.",
+        "cases": [
+          [
+            17,
+            7
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            18,
+            8
+          ],
+          [
+            17,
+            9
+          ],
+          [
+            18,
+            9
+          ]
+        ]
+      }
+    ],
+    "tags": [
+      "enfer",
+      "interieur",
+      "combat_sur_place"
+    ],
+    "musique": "fato_shadow_-_blood_moon.ogg",
+    "musique_volume": 0.4,
+    "zone_influences": [
+      {
+        "x": 15,
+        "y": 9,
+        "w": 30,
+        "h": 18,
+        "rot": 0,
+        "forme": "rectangle",
+        "zone": "zone:zone_danger_1",
+        "bbox": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0.0,
+          "y_max": 18.0
+        }
+      }
+    ],
+    "rencontres": [
+      {
+        "espece": "espece:incube",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      },
+      {
+        "espece": "espece:monture_demoniaque",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      }
+    ],
+    "profil_weights": {
+      "profil:seigneur": 1,
+      "profil:seigneur_archer": 1,
+      "profil:seigneur_mage": 1
+    },
+    "modele": "lieu:combat_de_paimon"
+  },
+  {
+    "_id": "lieu:galerie_du_froid",
+    "type": "lieu",
+    "label": "La galerie du froid",
+    "image": "galerie_du_froid01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:forteresse_de_l_hekla",
+    "texte": "Un couloir de glace, haut comme une nef. Des formes prises dans les parois, debout, qui attendent leur tour. Au milieu, trois marches et un trône blanc. Il n'y a personne dessus.",
+    "pnj": [
+      {
+        "character": "pnj:samael",
+        "nom": "Samaël",
+        "portrait": "samael_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_samael"
+            }
+          }
+        ],
+        "description": "Un ange gris, un bandeau de glace sur les yeux, devant un trône vide.",
+        "cases": [
+          [
+            13,
+            4
+          ],
+          [
+            14,
+            4
+          ],
+          [
+            15,
+            4
+          ],
+          [
+            16,
+            4
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            15,
+            5
+          ]
+        ]
+      },
+      {
+        "character": "pnj:samael",
+        "nom": "Samaël",
+        "portrait": "samael_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "combat_gagne": {
+              "lieu": "lieu:combat_de_samael"
+            }
+          },
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_samael",
+              "attendu": false
+            }
+          }
+        ],
+        "description": "À terre, et qui vous regarde.",
+        "cases": [
+          [
+            13,
+            4
+          ],
+          [
+            14,
+            4
+          ],
+          [
+            15,
+            4
+          ],
+          [
+            16,
+            4
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            15,
+            5
+          ]
+        ]
+      }
+    ],
+    "tags": [
+      "enfer",
+      "interieur",
+      "combat_sur_place"
+    ],
+    "musique": "The 9th Circle V2.mp3",
+    "musique_volume": 0.4,
+    "zone_influences": [
+      {
+        "x": 15,
+        "y": 9,
+        "w": 30,
+        "h": 18,
+        "rot": 0,
+        "forme": "rectangle",
+        "zone": "zone:zone_danger_1",
+        "bbox": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0.0,
+          "y_max": 18.0
+        }
+      }
+    ],
+    "rencontres": [
+      {
+        "espece": "espece:prince_demon",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      }
+    ],
+    "profil_weights": {
+      "profil:seigneur": 1,
+      "profil:seigneur_archer": 1,
+      "profil:seigneur_mage": 1
+    },
+    "modele": "lieu:combat_de_samael"
+  },
+  {
+    "_id": "lieu:loge_des_destinees",
+    "type": "lieu",
+    "label": "La loge des destinées",
+    "image": "loge_des_destinees01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:forteresse_de_l_hekla",
+    "texte": "Un amphithéâtre de rayonnages, des milliers de rouleaux jusqu'à la voûte, un sol rouge et lustré. Au fond, une estrade, un bureau, un fauteuil. On a préparé un siège en face. Il est à votre hauteur.",
+    "pnj": [
+      {
+        "character": "pnj:belial",
+        "nom": "Bélial",
+        "portrait": "belial_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_belial"
+            }
+          }
+        ],
+        "description": "Un avocat aux pieds nus, sur l'estrade.",
+        "cases": [
+          [
+            13,
+            6
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      {
+        "character": "pnj:belial",
+        "nom": "Bélial",
+        "portrait": "belial_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "combat_gagne": {
+              "lieu": "lieu:combat_de_belial"
+            }
+          },
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_belial",
+              "attendu": false
+            }
+          }
+        ],
+        "description": "À terre, et qui vous regarde.",
+        "cases": [
+          [
+            13,
+            6
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            16,
+            6
+          ]
+        ]
+      }
+    ],
+    "tags": [
+      "enfer",
+      "interieur",
+      "combat_sur_place"
+    ],
+    "musique": "fato_shadow_-_blood_moon.ogg",
+    "musique_volume": 0.4,
+    "zone_influences": [
+      {
+        "x": 15,
+        "y": 9,
+        "w": 30,
+        "h": 18,
+        "rot": 0,
+        "forme": "rectangle",
+        "zone": "zone:zone_danger_1",
+        "bbox": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0.0,
+          "y_max": 18.0
+        }
+      }
+    ],
+    "rencontres": [
+      {
+        "espece": "espece:demon_majeur_de_la_destinee",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      }
+    ],
+    "profil_weights": {
+      "profil:seigneur": 1,
+      "profil:seigneur_archer": 1,
+      "profil:seigneur_mage": 1
+    },
+    "modele": "lieu:combat_de_belial"
+  },
+  {
+    "_id": "lieu:rues_de_dite",
+    "type": "lieu",
+    "label": "Les rues de Dité",
+    "image": "rues_de_dite01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:forteresse_de_l_hekla",
+    "texte": "Derrière les portes de fer, une ville. Des toits rouges, des rues droites, des volets clos, et pas un cri. Au carrefour, quatre braseros entourent un piédestal vide. Une lampe est allumée au pied.",
+    "pnj": [
+      {
+        "character": "pnj:astaroth",
+        "nom": "Astaroth",
+        "portrait": "astaroth_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_d_astaroth"
+            }
+          }
+        ],
+        "description": "Une silhouette vêtue d'une peau de lion, près d'une lampe à huile.",
+        "cases": [
+          [
+            14,
+            7
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            16,
+            8
+          ],
+          [
+            14,
+            9
+          ],
+          [
+            15,
+            9
+          ]
+        ]
+      },
+      {
+        "character": "pnj:astaroth",
+        "nom": "Astaroth",
+        "portrait": "astaroth_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "combat_gagne": {
+              "lieu": "lieu:combat_d_astaroth"
+            }
+          },
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_d_astaroth",
+              "attendu": false
+            }
+          }
+        ],
+        "description": "À terre, et qui vous regarde.",
+        "cases": [
+          [
+            14,
+            7
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            16,
+            8
+          ],
+          [
+            14,
+            9
+          ],
+          [
+            15,
+            9
+          ]
+        ]
+      },
+      {
+        "character": "pnj:verrine",
+        "nom": "Verrine",
+        "portrait": "verrine_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un œil, dans l'entrebâillement d'une porte.",
+        "cases": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      }
+    ],
+    "tags": [
+      "enfer",
+      "interieur",
+      "combat_sur_place"
+    ],
+    "musique": "Chapel of Hate v0_8.mp3",
+    "musique_volume": 0.4,
+    "zone_influences": [
+      {
+        "x": 15,
+        "y": 9,
+        "w": 30,
+        "h": 18,
+        "rot": 0,
+        "forme": "rectangle",
+        "zone": "zone:zone_danger_1",
+        "bbox": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0.0,
+          "y_max": 18.0
+        }
+      }
+    ],
+    "rencontres": [
+      {
+        "espece": "espece:demon_guerrier",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      },
+      {
+        "espece": "espece:rejeton_demoniaque",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      }
+    ],
+    "profil_weights": {
+      "profil:seigneur": 1,
+      "profil:seigneur_archer": 1,
+      "profil:seigneur_mage": 1
+    },
+    "modele": "lieu:combat_d_astaroth"
+  },
+  {
+    "_id": "lieu:salle_des_coffres",
+    "type": "lieu",
+    "label": "La salle des coffres",
+    "image": "salle_des_coffres01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:forteresse_de_l_hekla",
+    "texte": "Des rangées de coffres, à perte de lampe. Une balance d'or, un registre ouvert. Il fait tiède, et certains couvercles se soulèvent un peu, régulièrement, comme on respire.",
+    "pnj": [
+      {
+        "character": "pnj:mammon",
+        "nom": "Mammon",
+        "portrait": "mammon_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_mammon"
+            }
+          }
+        ],
+        "description": "Un vieillard doré, courbé sur une balance.",
+        "cases": [
+          [
+            23,
+            11
+          ],
+          [
+            24,
+            11
+          ],
+          [
+            25,
+            11
+          ],
+          [
+            25,
+            12
+          ],
+          [
+            26,
+            12
+          ]
+        ]
+      },
+      {
+        "character": "pnj:mammon",
+        "nom": "Mammon",
+        "portrait": "mammon_enfer01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "combat_gagne": {
+              "lieu": "lieu:combat_de_mammon"
+            }
+          },
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_mammon",
+              "attendu": false
+            }
+          }
+        ],
+        "description": "À terre, et qui vous regarde.",
+        "cases": [
+          [
+            23,
+            11
+          ],
+          [
+            24,
+            11
+          ],
+          [
+            25,
+            11
+          ],
+          [
+            25,
+            12
+          ],
+          [
+            26,
+            12
+          ]
+        ]
+      }
+    ],
+    "tags": [
+      "enfer",
+      "interieur",
+      "combat_sur_place"
+    ],
+    "musique": "Zander Noriega - Black Drought.mp3",
+    "musique_volume": 0.4,
+    "zone_influences": [
+      {
+        "x": 15,
+        "y": 9,
+        "w": 30,
+        "h": 18,
+        "rot": 0,
+        "forme": "rectangle",
+        "zone": "zone:zone_danger_1",
+        "bbox": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0.0,
+          "y_max": 18.0
+        }
+      }
+    ],
+    "rencontres": [
+      {
+        "espece": "espece:mimique",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      },
+      {
+        "espece": "espece:demon_mineur",
+        "zones": [
+          "zone:zone_danger_1"
+        ]
+      }
+    ],
+    "profil_weights": {
+      "profil:seigneur": 1,
+      "profil:seigneur_archer": 1,
+      "profil:seigneur_mage": 1
+    },
+    "modele": "lieu:combat_de_mammon"
+  }
+]

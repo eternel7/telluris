@@ -145,6 +145,20 @@ def test_aucune_carte_renvoie_none(base):
 	assert select_battle_map(["foret"], None) is None
 
 
+# ── 4 ter. Lieu qui est sa propre battle map (`combat_sur_place`) ───────────────
+
+def test_un_lieu_combat_sur_place_est_sa_seule_battle_map(base):
+	base(FORET, _map("lieu:autre", ["enfer"]))
+	lieu = dict(_map("lieu:chambres", ["enfer", combat_util.TAG_COMBAT_SUR_PLACE]), categorie="chemin")
+	assert set(_tirages(50, ["chemin", "foret"], lieu)) == {"lieu:chambres"}
+
+
+def test_combat_sur_place_sans_grille_retombe_sur_le_tirage(base):
+	base(FORET)
+	lieu = _map("lieu:nu", [combat_util.TAG_COMBAT_SUR_PLACE], cells=False)
+	assert set(_tirages(20, ["foret"], lieu)) == {"lieu:chemin1"}
+
+
 # ── 4 bis. Ponts de navire : réservés aux traversées ───────────────────────────
 
 PONT = _map("lieu:pont_de_navire0001", ["mer", "eau", "navire", "pont", combat_util.TAG_BATTLE_MAP_EN_MER])
