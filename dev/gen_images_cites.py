@@ -81,6 +81,9 @@ CITES = {
 			"maisons ocre aux toits de tuiles, une longue muraille",
 	"sydney": "Sydney, au bord d'un grand port naturel découpé : une cité fortifiée de grès doré, un temple blanc sur un "
 			  "promontoire, des maisons de pierre et de bois, des eucalyptus",
+	"uppsala": "Uppsala, dans une plaine froide au bord d'une rivière : un grand temple de bois aux toits étagés couverts d'or, un "
+			   "arbre immense au feuillage vert vif plus haut que le temple, de longues maisons de bois aux toits de tourbe semés "
+			   "de neige, un rempart de terre et de pieux de chêne",
 }
 # Architecture régionale (icônes de repli `cite_<type>_icon_<region>`).
 REGIONS = {
