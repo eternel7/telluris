@@ -28,6 +28,7 @@
 import copy
 
 from utils.espece_source import espece_source
+from utils import influence
 from utils import journal
 from utils import quetes
 from utils import zones as zones_util
@@ -250,6 +251,10 @@ def destinations(character: dict, q: dict, get_doc_fn, find_docs_fn) -> list:
 			lieu, pos = _ou_vit_la_cible(obj, giver_doc, get_doc_fn, find_docs_fn)
 			if lieu:
 				ajouter("cible", "La cible", lieu.get("_id"), pos)
+	# Choix au rendu : les antichambres de qui prendrait aussi la preuve.
+	for role in ("autre", "pegre"):
+		preneur = get_doc_fn(influence.rendus_de(q)[role]) if influence.rendus_de(q).get(role) else None
+		ajouter(role, "Un autre preneur", influence.bloc_perso(preneur).get("antichambre"))
 	ajouter("donneur", "Le donneur", (q.get("influence") or {}).get("lieu") or giver_id)
 	return out
 

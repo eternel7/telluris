@@ -668,6 +668,36 @@
             "xp": 40,
             "cuivre": 50
           }
+        },
+        {
+          "cle": "le_feuillet_coupe",
+          "titre": "Le feuillet coupé",
+          "description": "Dans le registre du conseil, un feuillet a été coupé au ras de la couture : celui où Notre-Dame déclarait ses cristaux. Le Grand Scriptorium de la Cité en garde la copie. Boileau l'a demandée deux fois ; deux fois, on lui a montré une main bandée. Allez la chercher, et rapportez-la.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:le_grand_scriptorium_de_la_cite"
+          },
+          "impacts": {
+            "confiance": "++"
+          },
+          "recompenses": {
+            "xp": 60,
+            "cuivre": 60
+          },
+          "perdant": {
+            "personnalite": "pnj:aenor_de_sully",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "rendus": {
+            "preuve": "la copie du feuillet",
+            "concerne": "pnj:aenor_de_sully",
+            "prix": 120,
+            "autre": "pnj:hanse_de_l_eau",
+            "pegre": "pnj:grand_coesre"
+          }
         }
       ]
     }
@@ -2823,6 +2853,36 @@
             "xp": 120,
             "cuivre": 100
           }
+        },
+        {
+          "cle": "un_contrat_deja_sec",
+          "titre": "Un contrat déjà sec",
+          "description": "Le conseil n'a pas encore voté qui descendrait sous la ville, et l'encre du contrat est déjà sèche : une compagnie privée, un seing de la prévôté. Le Vélin de la Seine en a tiré un double. La maîtresse le veut sur sa table avant la séance.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:le_velin_de_la_seine"
+          },
+          "impacts": {
+            "dependance": "++"
+          },
+          "recompenses": {
+            "xp": 60,
+            "cuivre": 60
+          },
+          "perdant": {
+            "personnalite": "pnj:prevot_de_lutecia",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "rendus": {
+            "preuve": "le double du contrat",
+            "concerne": "pnj:prevot_de_lutecia",
+            "prix": 120,
+            "autre": "pnj:hanse_de_l_eau",
+            "pegre": "pnj:grand_coesre"
+          }
         }
       ]
     }
@@ -3175,6 +3235,36 @@
               "interet": "-"
             }
           }
+        },
+        {
+          "cle": "deux_noms_sans_mandat",
+          "titre": "Deux noms sans mandat",
+          "description": "Deux aventuriers sont remontés des catacombes sans mandat, de la poussière jaune sous les ongles. Ils dorment au Coq de Lutèce et paient d'avance. Allez y relever leurs noms. La Guilde voudrait les connaître avant l'ordre.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:le_coq_de_lutece"
+          },
+          "impacts": {
+            "confiance": "++"
+          },
+          "recompenses": {
+            "xp": 60,
+            "cuivre": 60
+          },
+          "perdant": {
+            "personnalite": "pnj:maelys",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "rendus": {
+            "preuve": "les deux noms",
+            "concerne": "pnj:maelys",
+            "prix": 120,
+            "autre": "pnj:maelys",
+            "pegre": "pnj:grand_coesre"
+          }
         }
       ]
     }
@@ -3287,6 +3377,36 @@
             "xp": 110,
             "cuivre": 90
           }
+        },
+        {
+          "cle": "le_manteau_blanc_du_peage",
+          "titre": "Le péage au manteau blanc",
+          "description": "Sur la route du nord, quelqu'un en manteau blanc fait payer le passage aux charrettes. Celles de la Hanse passent sans ralentir. À la Grappe des Faubourgs, on tient à la craie le compte de ce qu'il boit, et de qui paie. Rapportez l'ardoise à Thibaut.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:la_grappe_des_faubourgs"
+          },
+          "impacts": {
+            "confiance": "++"
+          },
+          "recompenses": {
+            "xp": 60,
+            "cuivre": 60
+          },
+          "perdant": {
+            "personnalite": "pnj:hanse_de_l_eau",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "rendus": {
+            "preuve": "l'ardoise de la Grappe",
+            "concerne": "pnj:hanse_de_l_eau",
+            "prix": 120,
+            "autre": "pnj:prevot_de_lutecia",
+            "pegre": "pnj:grand_coesre"
+          }
         }
       ]
     }
@@ -3361,6 +3481,36 @@
           "recompenses": {
             "xp": 40,
             "cuivre": 40
+          }
+        },
+        {
+          "cle": "la_cale_sciee",
+          "titre": "La cale sciée",
+          "description": "Une cale de l'arche d'essai a cédé d'un coup. Le bois est sain, et la coupe trop droite pour une cassure. La Besogne des Halles reconnaîtrait sa scie, et la maison marchande qui la lui a louée. Le greffier attend la cale, et un nom.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:la_besogne_des_halles"
+          },
+          "impacts": {
+            "dette": "++"
+          },
+          "recompenses": {
+            "xp": 60,
+            "cuivre": 60
+          },
+          "perdant": {
+            "personnalite": "pnj:hanse_de_l_eau",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "rendus": {
+            "preuve": "la cale et le nom",
+            "concerne": "pnj:hanse_de_l_eau",
+            "prix": 120,
+            "autre": "pnj:prevot_de_lutecia",
+            "pegre": "pnj:grand_coesre"
           }
         }
       ]
@@ -3455,6 +3605,35 @@
             "impacts": {
               "interet": "-"
             }
+          }
+        },
+        {
+          "cle": "une_bague_au_sceau_lime",
+          "titre": "Une bague au sceau limé",
+          "description": "Une bague a quitté la Cour des Miracles dans la mauvaise poche. Le sceau en est limé, mais pas assez : on y devine encore une arche. Elle attend preneur à la Sertissure des Faubourgs. Ragot aimerait la revoir avant que l'Institut ne la réclame.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:la_sertissure_des_faubourgs"
+          },
+          "impacts": {
+            "dette": "++"
+          },
+          "recompenses": {
+            "xp": 60,
+            "cuivre": 60
+          },
+          "perdant": {
+            "personnalite": "pnj:architecte_en_chef_de_la_cour_des_arches",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "rendus": {
+            "preuve": "la bague au sceau limé",
+            "concerne": "pnj:architecte_en_chef_de_la_cour_des_arches",
+            "prix": 120,
+            "autre": "pnj:architecte_en_chef_de_la_cour_des_arches"
           }
         }
       ]
@@ -3560,6 +3739,36 @@
             "xp": 60,
             "cuivre": 70
           }
+        },
+        {
+          "cle": "neuf_chevaux_pour_douze",
+          "titre": "Neuf chevaux pour douze",
+          "description": "Montmartre a fait payer douze paladins pour le dernier convoi. Au Licol des Écoles, on n'a pansé que neuf chevaux ce soir-là, et le registre de l'étable ne sait pas mentir. Perrenelle Marcel en voudrait la page.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:le_licol_des_ecoles"
+          },
+          "impacts": {
+            "dependance": "++"
+          },
+          "recompenses": {
+            "xp": 60,
+            "cuivre": 60
+          },
+          "perdant": {
+            "personnalite": "pnj:commandeur_de_montmartre",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "rendus": {
+            "preuve": "la page de l'étable",
+            "concerne": "pnj:commandeur_de_montmartre",
+            "prix": 120,
+            "autre": "pnj:prevot_de_lutecia",
+            "pegre": "pnj:grand_coesre"
+          }
         }
       ]
     }
@@ -3658,6 +3867,12 @@
             "impacts": {
               "confiance": "-"
             }
+          },
+          "rendus": {
+            "preuve": "le compte des sacs",
+            "concerne": "pnj:le_maitre_de_la_vente",
+            "prix": 120,
+            "autre": "pnj:le_maitre_de_la_vente"
           }
         },
         {
@@ -3792,6 +4007,13 @@
             "impacts": {
               "interet": "-"
             }
+          },
+          "rendus": {
+            "preuve": "le prix de la Hanse",
+            "concerne": "pnj:hanse_de_l_eau",
+            "prix": 120,
+            "autre": "pnj:hugues_de_noyers",
+            "pegre": "pnj:le_maitre_de_la_vente"
           }
         },
         {
@@ -4641,6 +4863,13 @@
             "impacts": {
               "interet": "-"
             }
+          },
+          "rendus": {
+            "preuve": "le compte des descentes",
+            "concerne": "pnj:aymar_de_seignelay",
+            "prix": 120,
+            "autre": "pnj:hugues_de_noyers",
+            "pegre": "pnj:le_maitre_de_la_vente"
           }
         },
         {
@@ -6144,6 +6373,13 @@
             "impacts": {
               "interet": "-"
             }
+          },
+          "rendus": {
+            "preuve": "le secret du cairn",
+            "concerne": "pnj:hallveig_frodadottir",
+            "prix": 120,
+            "autre": "pnj:hallveig_frodadottir",
+            "pegre": "pnj:le_fort_du_hraun"
           }
         },
         {
@@ -6293,6 +6529,13 @@
             "impacts": {
               "interet": "-"
             }
+          },
+          "rendus": {
+            "preuve": "la vraie borne de la grève",
+            "concerne": "pnj:thorfinnr_karlsefni",
+            "prix": 120,
+            "autre": "pnj:thorfinnr_karlsefni",
+            "pegre": "pnj:le_fort_du_hraun"
           }
         }
       ]
@@ -7541,6 +7784,13 @@
             "impacts": {
               "interet": "-"
             }
+          },
+          "rendus": {
+            "preuve": "le rêve du gouverneur",
+            "concerne": "pnj:thorkell_mani",
+            "prix": 120,
+            "autre": "pnj:snorri_sturluson",
+            "pegre": "pnj:le_fort_du_hraun"
           }
         },
         {
@@ -8330,7 +8580,14 @@
             {
               "quete_reussie": "quete:confiance_qui_se_merite"
             }
-          ]
+          ],
+          "rendus": {
+            "preuve": "le compte des vasques",
+            "concerne": "pnj:rongo_matiu",
+            "prix": 120,
+            "autre": "pnj:whetu_arapeta",
+            "pegre": "pnj:le_courant"
+          }
         },
         {
           "cle": "la_jardiniere_qui_veut_parler",
@@ -8907,7 +9164,14 @@
             {
               "quete_reussie": "quete:confiance_qui_se_merite"
             }
-          ]
+          ],
+          "rendus": {
+            "preuve": "l'ordre de murer",
+            "concerne": "pnj:hemi_taurua",
+            "prix": 120,
+            "autre": "pnj:whetu_arapeta",
+            "pegre": "pnj:le_courant"
+          }
         },
         {
           "cle": "celle_qui_tient_la_conduite",

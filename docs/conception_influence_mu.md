@@ -99,4 +99,6 @@ Générateur `dev/gen_influence_mu.py` → `jsons/influence_mu_a_importer.json` 
 
 Chasse, escorte et énigme : `dev/gen_influence_quetes_politiques.py` (22/12) ; aucun secours, faute de Guilde.
 
-**Pas encore** (mécanique absente) : choix au rendu, affaires disputées à deux joueurs (§ 6), milieux et réputation civique, Cristalliers pilotés par l'étape de Rongo (condition d'accès neuve), mémoire de la voie du combat d'Échidna (aucune condition de dialogue ne lit `combat_gagne`).
+Choix au rendu : même générateur (22/12).
+
+**Pas encore** (mécanique absente) : affaires disputées à deux joueurs (§ 6), milieux et réputation civique, Cristalliers pilotés par l'étape de Rongo (condition d'accès neuve), mémoire de la voie du combat d'Échidna (aucune condition de dialogue ne lit `combat_gagne`).

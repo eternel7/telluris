@@ -54,4 +54,6 @@ Générateur `dev/gen_influence_auxerre.py` ; images `dev/gen_images_influence_a
 
 Chasse, escorte et énigme : `dev/gen_influence_quetes_politiques.py` (22/12) ; aucun secours tiré (aucun lieu de péril ouvert).
 
-**Pas encore** (mécanique absente) : choix au rendu, affaires disputées (paire naturelle : Templiers ↔ Guilde sur le rythme des descentes), milieux.
+Choix au rendu : même générateur (22/12).
+
+**Pas encore** (mécanique absente) : affaires disputées (paire naturelle : Templiers ↔ Guilde sur le rythme des descentes), milieux.

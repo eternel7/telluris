@@ -817,6 +817,8 @@ def quete_detail(character: dict, q: dict, get_doc_fn=None) -> dict:
 			repere = (carte_chasse or {}).get("direction_texte")
 			if repere:
 				progress_txt += f" · {repere}"
+		if qte and prog >= qte:
+			progress_txt = _preuve_en_main(q, lire) or progress_txt
 	detail = {
 		"id": q.get("id") or q.get("_id"),
 		"titre": q.get("titre", "—"),
@@ -854,6 +856,21 @@ def quete_detail(character: dict, q: dict, get_doc_fn=None) -> dict:
 	if origine:
 		detail["origine"] = origine
 	return detail
+
+
+def _preuve_en_main(q: dict, lire) -> str | None:
+	"""Choix au rendu (`influence.rendus_de`), objectif atteint : la preuve, et qui la prendrait, où."""
+	from utils import influence  # import paresseux : influence importe ce module
+	r = influence.rendus_de(q)
+	if not r:
+		return None
+	preneurs = []
+	for pid in (q["influence"].get("personnalite"), r.get("autre"), r.get("pegre")):
+		perso = lire(pid) if pid else None
+		if perso:
+			lieu = lire(influence.bloc_perso(perso).get("antichambre"))
+			preneurs.append(f"{perso.get('nom')} ({lieu_label(lieu, '')})")
+	return f"En main : {r['preuve']}. Preneurs : {' · '.join(preneurs)}"
 
 
 def _lieu_donneur(q: dict) -> str | None:

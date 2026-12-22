@@ -71,6 +71,7 @@ def test_chaque_cite_a_les_mecaniques_que_son_monde_permet():
 	# Secours : ni à Mu (aucune Guilde, docs/conception_influence_mu.md) ni à Auxerre (aucun lieu de péril ouvert).
 	sans_secours = {G.MU, "lieu:auxerre"}
 	for cite, types in par_cite.items():
+		types &= NOUVELLES   # les visites à preuve de Lutècia sont un type déjà en jeu
 		assert types == (NOUVELLES - {"secours"} if cite in sans_secours else NOUVELLES), cite
 
 
@@ -78,7 +79,9 @@ def test_seules_les_offres_bougent_et_les_anciennes_restent():
 	for doc in PERSOS:
 		avant, doc = copy.deepcopy(BASE[doc["_id"]]), copy.deepcopy(doc)   # les docs du module restent entiers
 		cles = {o["cle"] for o in G.OFFRES[doc["_id"]]}
-		hors_lot = lambda d: [o for o in d["influence"]["offres"] if o["cle"] not in cles]
+		# Une offre d'avant ne gagne que `rendus` (choix au rendu), retiré des deux côtés : le dump peut l'avoir.
+		hors_lot = lambda d: [{k: v for k, v in o.items() if k != "rendus"}
+							  for o in d["influence"]["offres"] if o["cle"] not in cles]
 		assert hors_lot(doc) == hors_lot(avant)
 		avant["influence"]["offres"] = doc["influence"]["offres"] = None
 		assert G.sans_rev(avant) == G.sans_rev(doc)
@@ -297,3 +300,147 @@ def test_vue_d_une_offre_nomme_la_bete_le_lieu_et_les_personnes():
 	assert (v["cible_nom"], v["lieu_nom"]) == ("Ours", "France")
 	pid, tpl = _offre_de("escorte")
 	assert influence.vue_offre(tpl)["qui"] == ", ".join(p["prenom"] for p in tpl["objectif"]["proteges"])
+
+
+# ── Choix au rendu ───────────────────────────────────────────────────────────────
+
+A_PREUVE = [(p["_id"], o) for p in PERSOS for o in p["influence"]["offres"] if o.get("rendus")]
+ISSUES = [(pid, o, i) for pid, o in A_PREUVE for i in influence.IMPACTS_ISSUE
+		  if {"autre": "autre", "vendre": "pegre"}.get(i, "preuve") in o["rendus"]]
+
+
+def _cuivre(c):
+	return c["cuivre"] + 100 * c["argent"] + 10000 * c["or"]
+
+
+def _preuve_en_main(antichambre, pid, tpl):
+	ri, docs, _lire, recevoir, _find = antichambre
+	c = recevoir(pid, respect=cs.INFLUENCE_SEUIL_CONNU)
+	asyncio.run(ri.influence_antichambre({"id": "u_1"}, pid))
+	_accepter(ri, pid, tpl["cle"])
+	(q,) = c["quetes_actives"]
+	banc_test.avancer(c, q)
+	return ri, c, q
+
+
+def _aller(c, pid):
+	c["lieu"] = MONDE[pid]["influence"]["antichambre"]
+
+
+def _rendre(ri, pid, q, issue=None):
+	return asyncio.run(ri.influence_rendre({"id": "u_1"}, {
+		"personnalite": pid, "quete_id": q["id"], **({"issue": issue} if issue else {})}))
+
+
+def test_les_sept_du_conseil_de_lutecia_ont_une_affaire_a_preuve():
+	assert set(G.PREUVES) <= {pid for pid, _ in A_PREUVE}
+	assert {(pid, o["cle"]) for pid, o in A_PREUVE} >= set(G.RENDUS)
+	assert {MONDE[p]["influence"]["cite"] for p, _ in A_PREUVE} >= {"lieu:lutecia", "lieu:auxerre", "lieu:reykjavik", G.MU}
+
+
+@pytest.mark.parametrize("pid,tpl,issue", ISSUES, ids=[f"{p[4:]}-{o['cle']}-{i}" for p, o, i in ISSUES])
+def test_chaque_issue_paie_et_fache_qui_de_droit(antichambre, pid, tpl, issue):
+	ri, c, q = _preuve_en_main(antichambre, pid, tpl)
+	r = tpl["rendus"]
+	chez = {"autre": r.get("autre"), "vendre": r.get("pegre")}.get(issue, pid)
+	_aller(c, chez)
+	vue = asyncio.run(ri.influence_antichambre({"id": "u_1"}, chez))
+	assert issue in [i["issue"] for i in vue["en_cours"][0]["issues"]]
+	avant = {p: influence.opinions(c, p) for p in {pid, *(r[k] for k in ("concerne", "autre", "pegre") if k in r)}}
+	rep = _rendre(ri, chez, q, issue)
+	assert not c["quetes_actives"] and rep["termine"]["xp"] == tpl["recompenses"]["xp"]
+	assert _cuivre(c) == {"remettre": tpl["recompenses"]["cuivre"], "vendre": r["prix"]}.get(issue, 0)
+	fin = c["quetes_terminees"][-1]
+	assert fin["issue"] == rep["termine"]["issue"] == issue
+	assert bool(fin.get("echec")) is (issue != "remettre")
+	# Qui bouge, et de combien : lu dans la table (ou dans l'offre pour `remettre`), rien d'autre.
+	attendu = {p: dict(o) for p, o in avant.items()}
+	roles = dict(r, personnalite=pid)
+	mouvements = [(roles[k], v) for k, v in influence.IMPACTS_ISSUE[issue]]
+	if issue == "remettre":
+		mouvements = [(pid, tpl["impacts"]), (tpl["perdant"]["personnalite"], tpl["perdant"]["impacts"])]
+	for p, impacts in mouvements:
+		for o, code in impacts.items():
+			attendu.setdefault(p, {k: 0 for k in influence.OPINIONS})[o] += influence.montant(code)
+	assert {p: influence.opinions(c, p) for p in attendu} == attendu
+	assert bool(influence.preuves_contre(c, r["concerne"])) is (issue == "garder")
+	# La preuve est unique : l'offre ne revient pas, quelle que soit l'issue.
+	c["influence"][pid]["opinions"] = {"respect": cs.INFLUENCE_SEUIL_CONNU}
+	assert tpl["cle"] not in [o["cle"] for o in influence.offres_eligibles(MONDE[pid], c)]
+
+
+def test_le_silence_se_monnaie_une_seule_fois(antichambre):
+	pid, tpl = A_PREUVE[0]
+	ri, c, q = _preuve_en_main(antichambre, pid, tpl)
+	_rendre(ri, pid, q, "garder")
+	concerne, cle = tpl["rendus"]["concerne"], tpl["cle"]
+	_aller(c, concerne)
+	vue = asyncio.run(ri.influence_antichambre({"id": "u_1"}, concerne))
+	assert vue["preuves"] == [{"cle": cle, "preuve": tpl["rendus"]["preuve"], "prix": tpl["rendus"]["prix"]}]
+	corps = {"personnalite": concerne, "cle": cle}
+	rep = asyncio.run(ri.influence_silence({"id": "u_1"}, corps))
+	assert rep["preuves"] == [] and _cuivre(c) == tpl["rendus"]["prix"]
+	op = influence.opinions(c, concerne)
+	assert (op["crainte"], op["confiance"]) == (influence.montant("+"), influence.montant("--"))
+	with pytest.raises(HTTPException) as e:
+		asyncio.run(ri.influence_silence({"id": "u_1"}, corps))
+	assert e.value.status_code == 404 and _cuivre(c) == tpl["rendus"]["prix"]
+
+
+def test_un_choix_ne_se_fait_ni_ailleurs_ni_trop_tot(antichambre):
+	pid, tpl = next((p, o) for p, o in A_PREUVE if len({*o["rendus"].values()}) == 5)
+	r = tpl["rendus"]
+	ri, c, q = _preuve_en_main(antichambre, pid, tpl)
+	for chez, issue, code in ((pid, "vendre", 422), (r["autre"], "garder", 422), (r["autre"], None, 422),
+							  (r["concerne"], "detruire", 404), (pid, "n_importe", 422)):
+		_aller(c, chez)
+		with pytest.raises(HTTPException) as e:
+			_rendre(ri, chez, q, issue)
+		assert e.value.status_code == code, (chez, issue)
+	q["progress"] = 0
+	_aller(c, r["pegre"])
+	assert asyncio.run(ri.influence_antichambre({"id": "u_1"}, r["pegre"]))["en_cours"] == []
+	with pytest.raises(HTTPException):
+		_rendre(ri, r["pegre"], q, "vendre")
+	assert c["quetes_actives"] == [q] and _cuivre(c) == 0
+
+
+def test_une_affaire_prise_avant_le_choix_se_rend_comme_avant(antichambre):
+	pid, tpl = A_PREUVE[0]
+	ri, c, q = _preuve_en_main(antichambre, pid, tpl)
+	del q["influence"]["rendus"]
+	vue = asyncio.run(ri.influence_antichambre({"id": "u_1"}, pid))
+	assert vue["en_cours"][0]["issues"] == []
+	assert _rendre(ri, pid, q)["termine"]["issue"] is None
+	assert _cuivre(c) == tpl["recompenses"]["cuivre"] and not c["quetes_terminees"][-1].get("echec")
+
+
+def test_la_fiche_dit_qui_prendrait_la_preuve(antichambre):
+	pid, tpl = next((p, o) for p, o in A_PREUVE if "pegre" in o["rendus"])
+	_ri, c, q = _preuve_en_main(antichambre, pid, tpl)
+	texte = quetes.quete_detail(c, q, MONDE.get)["progress_txt"]
+	assert tpl["rendus"]["preuve"] in texte
+	for p in (pid, tpl["rendus"]["autre"], tpl["rendus"]["pegre"]):
+		assert MONDE[p]["nom"] in texte
+	cles = {d["cle"] for d in banc_test.destinations(c, q, MONDE.get, lambda s: [])}
+	assert {"autre", "pegre", "donneur"} <= cles
+
+
+@pytest.mark.parametrize("change", [
+	{"preuve": ""}, {"prix": 0}, {"prix": True}, {"concerne": "lieu:x"}, {"pegre": "pnj:hanse_de_l_eau"},
+	{"autre": None}, {"surprise": 1}])
+def test_rendus_mal_ecrits_refuses(change):
+	bon = G.PREUVES[G.PREVOT]
+	assert influence.fautes_offre(bon) == []
+	assert influence.fautes_offre(dict(bon, rendus=dict(bon["rendus"], **change)))
+
+
+def test_rendus_reserves_aux_offres_sensibles_qui_rapportent_une_preuve():
+	bon = G.PREUVES[G.PREVOT]
+	assert influence.fautes_offre(dict(bon, etape_min="inconnu"))
+	assert influence.fautes_offre(dict(bon, objectif={"type": "collect", "cible": "item:Truffe", "quantite": 1}))
+	assert influence.fautes_offre(dict(bon, rendus={k: bon["rendus"][k] for k in ("preuve", "concerne", "prix")}))
+	soi = dict(bon, rendus=dict(bon["rendus"], concerne=G.PREVOT))
+	doc = copy.deepcopy(MONDE[G.PREVOT])
+	doc["influence"]["offres"] = [soi]
+	assert influence.fautes_personnalite(doc)

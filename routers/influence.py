@@ -2,7 +2,8 @@
 # Antichambre d'une personnalité d'influence (utils/influence.py) : l'intermédiaire, présent dans son lieu,
 # montre l'étape et un ou deux indices, propose les offres tirées à l'entrée, en confie une, et reçoit le
 # rapport des quêtes `influence.RENDUES_ICI`. Transport, escorte et secours se soldent en arrivant à destination
-# (chemins ordinaires de ces quêtes) ; l'abandon passe par `/api/quetes/abandonner` (Confiance −).
+# (chemins ordinaires de ces quêtes) ; une preuve à `rendus` se remet, se vend, se garde ou se détruit (`issue`),
+# et une preuve gardée se monnaie une fois (`/influence/silence`) ; l'abandon passe par `/api/quetes/abandonner` (Confiance −).
 # Personnalité = doc `pnj:*` à bloc `influence`. Ouvert par un choix de dialogue `"influence": "pnj:…"` (hook comme `enigme`) ; RIEN n'est accordé
 # par le choix : chaque requête revérifie le lieu et la présence de l'intermédiaire.
 
@@ -16,7 +17,7 @@ from utils import contenants, escorte, focalisation, indicateurs, influence, por
 from utils import recrutement, secours, transport
 from utils.auth import get_current_user
 from utils.lieux import connexions_du_lieu
-from utils.characters import carried_weight, charge_max_of, cuivre_to_purse, get_selected_character, money_to_cuivre
+from utils.characters import carried_weight, charge_max_of, credit_character, cuivre_to_purse, get_selected_character, money_to_cuivre
 from utils import fiche as fiche_util
 
 influence_router = APIRouter()
@@ -87,6 +88,9 @@ def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 	interm = get_doc(b.get("intermediaire")) or {}
 	fiche_actives, fiche_terminees = quetes.fiche_details(character)
 	ids = {q.get("id") for q in influence.quetes_de(character, pid)}
+	# Preuve en main confiée par un AUTRE, que cette personnalité prendrait (choix au rendu).
+	ids |= {q.get("id") for q in character.get("quetes_actives") or []
+			if influence.issues_ici(q, pid) and quetes.objectif_atteint(character, q)}
 	en_cours = []
 	for d in fiche_actives:
 		if d.get("id") not in ids:
@@ -94,6 +98,9 @@ def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 		q = quetes.quete_active(character, d["id"]) or {}
 		d = dict(d)
 		d["rendable_ici"] = (q.get("objectif") or {}).get("type") in influence.RENDUES_ICI
+		if d.get("complete"):
+			d["issues"] = [{"issue": i, "libelle": influence.libelle_issue(i, influence.rendus_de(q).get("prix", 0))}
+						   for i in influence.issues_ici(q, pid)]
 		en_cours.append(d)
 	return {
 		"personnalite": {"id": pid, "nom": perso.get("nom"), "siege": b.get("siege"),
@@ -106,6 +113,7 @@ def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 		"fermee": et == influence.RIVAL,
 		"offres": [influence.vue_offre(t, _nom_cible) for t in influence.offres_proposees(character, perso, cles)],
 		"en_cours": en_cours,
+		"preuves": [{k: p.get(k) for k in ("cle", "preuve", "prix")} for p in influence.preuves_contre(character, pid)],
 		"fiche_actives": fiche_actives,
 		"fiche_terminees": fiche_terminees,
 		"purse": cuivre_to_purse(money_to_cuivre(character)),
@@ -190,10 +198,15 @@ async def influence_rendre(current_user: Annotated[dict, Depends(get_current_use
 	groupe (remise partielle permise) ; objectif atteint ⇒ récompenses, opinions, archivage."""
 	character, perso = _perso_et_personnalite(current_user, body.get("personnalite"))
 	q = quetes.quete_active(character, body.get("quete_id"))
-	if not q or q.get("giver") != perso["_id"]:
+	# Preuve à choix : elle se rend aussi chez qui d'autre la prend. Sans `issue`, chez le donneur = la remettre.
+	issues = influence.issues_ici(q, perso["_id"])
+	issue = body.get("issue") or ("remettre" if "remettre" in issues else None)
+	if not q or (q.get("giver") != perso["_id"] and not issues):
 		raise HTTPException(status_code=404, detail="Aucune affaire de ce nom en cours ici.")
 	if (q.get("objectif") or {}).get("type") not in influence.RENDUES_ICI:
 		raise HTTPException(status_code=422, detail="Cette affaire se règle ailleurs.")
+	if (issues or issue) and issue not in issues:
+		raise HTTPException(status_code=422, detail="Ce choix ne se fait pas ici.")
 	reponse = {}
 	touches = []
 	if q["objectif"]["type"] == "collect" and not quetes.objectif_atteint(character, q):
@@ -209,17 +222,21 @@ async def influence_rendre(current_user: Annotated[dict, Depends(get_current_use
 	if quetes.objectif_atteint(character, q):
 		# Mêmes dicts pour la récompense et la sauvegarde (un seul dict par doc, cf. routers/quetes).
 		groupe = recrutement.groupe_effectif(character, get_doc)
-		recap = quetes.appliquer_recompenses(character, q, compagnons=groupe)
+		solde = influence.quete_a_solder(q, issue) if issue else q
+		recap = quetes.appliquer_recompenses(character, solde, compagnons=groupe)
 		focalisation.effacer_si_quete(character, q.get("id"))
 		character["quetes_actives"] = [a for a in character.get("quetes_actives", []) if a.get("id") != q.get("id")]
 		character.setdefault("quetes_terminees", []).append({
 			"id": q.get("id"),
 			"titre": q.get("titre", "—"),
 			"rang": rang_quete.rang_affiche(q, get_doc),
-			"recompenses": q.get("recompenses", {}),
+			"recompenses": solde.get("recompenses", {}),
 			"giver": q.get("giver"),
 			"cite": (q.get("influence") or {}).get("cite"),   # lu par acces.quete_reussie_cite (un PNJ n'a pas de lieu)
 			"termine_at": quetes.now_epoch(),
+			**({"issue": issue} if issue else {}),
+			# Preuve partie ailleurs : le commanditaire n'a pas été servi, sa quête n'est pas « réussie ».
+			**({"echec": True} if issue and issue != "remettre" else {}),
 		})
 	elif not reponse.get("depose"):
 		raise HTTPException(status_code=422, detail="L'affaire n'est pas encore réglée.")
@@ -238,8 +255,24 @@ async def influence_rendre(current_user: Annotated[dict, Depends(get_current_use
 			"titre": q.get("titre", "—"),
 			"xp": recap["xp"].get("xp_gain", 0),
 			"niveau_up": recap["xp"].get("niveau_up", False),
-			"recompenses": q.get("recompenses", {}),
+			"recompenses": solde.get("recompenses", {}),
+			"issue": issue,
 			"etape_avant": influence.LIBELLES_ETAPE.get(inf.get("etape_avant"), inf.get("etape_avant")),
 			"etape": influence.LIBELLES_ETAPE.get(inf.get("etape"), inf.get("etape")),
 		}
+	return reponse
+
+
+@influence_router.post("/influence/silence")
+async def influence_silence(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
+	"""Chantage : monnayer UNE fois une preuve gardée contre la personnalité qui reçoit ici."""
+	character, perso = _perso_et_personnalite(current_user, body.get("personnalite"))
+	preuve = influence.monnayer_silence(character, perso["_id"], body.get("cle"))
+	if not preuve:
+		raise HTTPException(status_code=404, detail="Vous n'avez rien à taire ici.")
+	credit_character(character, preuve["prix"])
+	if save_doc(character) is None:
+		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+	reponse = _payload(character, perso)
+	reponse["silence"] = {"preuve": preuve["preuve"], "cuivre": preuve["prix"]}
 	return reponse

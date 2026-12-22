@@ -86,6 +86,25 @@ t('chasse, escorte, secours et énigme disent ce qui est demandé, texte échapp
 	}
 });
 
+t('choix au rendu : un bouton par issue, sans le bouton ordinaire ; tout est échappé', () => {
+	const q = { id: '"q', titre: 'T', progress_txt: 'En main', rendable_ici: true, complete: true,
+		issues: [{ issue: 'remettre', libelle: 'Remettre la preuve' }, { issue: 'garder', libelle: PIEGE }] };
+	const h = influenceHtml(payload({ en_cours: [q], fermee: true }));
+	assert.strictEqual((h.match(/data-inf-rendre=/g) || []).length, 2);
+	assert.ok(h.includes('data-inf-rendre="&quot;q" data-inf-issue="remettre"'));
+	assert.ok(h.includes('sans retour') && !h.includes('Rendre compte') && !h.includes('<img'));
+	const simple = influenceHtml(payload({ en_cours: [Object.assign({}, q, { issues: [] })] }));
+	assert.ok(simple.includes('Rendre compte') && !simple.includes('data-inf-issue'));
+});
+
+t('preuve gardée : le silence se monnaie, même chez une rivale ; offre à preuve annoncée', () => {
+	const h = influenceHtml(payload({ fermee: true, preuves: [{ cle: '"c', preuve: PIEGE, prix: 120 }] }));
+	assert.ok(h.includes('data-inf-silence="&quot;c"') && h.includes('120 cuivre') && !h.includes('<img'));
+	const o = influenceHtml(payload({ offres: [{ cle: 'x', titre: 'T', type: 'visite', cible_nom: 'L', recompenses: {}, preuve: PIEGE }] }));
+	assert.ok(o.includes('À rapporter : &lt;img') && !o.includes('<img'));
+	assert.ok(!influenceHtml(payload()).includes('À rapporter'));
+});
+
 t('une personnalité rivale ne propose plus rien, ses affaires en cours restent', () => {
 	const h = influenceHtml(payload({ fermee: true, etape: 'rival', etape_libelle: 'Rival',
 		en_cours: [{ id: 'quete:a', titre: 'Battue', progress_txt: 'Loup : 1/3', rendable_ici: true, complete: false }] }));

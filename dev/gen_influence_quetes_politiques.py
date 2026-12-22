@@ -15,6 +15,9 @@
 #   Garde (Ulfheðnar)               chasse, secours
 #   Pègre                           escorte de quelqu'un que la cité cherche ; la chasse aux charbonniers
 #
+# Choix au rendu (§ 4) : sept visites « connu » à Lutècia (PREUVES), une par membre du conseil et la pègre, et les
+# huit visites et énigmes « connu » déjà écrites ailleurs reçoivent leur bloc `rendus` (RENDUS).
+#
 # Règles tenues : Mu n'a pas de Guilde, donc aucun secours ; une offre « connu » a un perdant ; à Mu elle suit la
 # confiance d'Ana ; récompenses = XP et cuivre seuls ; une personne escortée ne sait pas se battre, sauf les
 # deux disparus de la Guilde d'Auxerre.
@@ -607,6 +610,95 @@ for _o in OFFRES["pnj:le_courant"]:
 	_o["conditions"] = [dict(c) for c in SENSIBLE_MU]
 
 
+# ── Choix au rendu : la preuve, qui elle compromet, qui d'autre la prendrait ─────
+
+PREVOT, MAELYS, AENOR = "pnj:prevot_de_lutecia", "pnj:maelys", "pnj:aenor_de_sully"
+MONTMARTRE, HANSE = "pnj:commandeur_de_montmartre", "pnj:hanse_de_l_eau"
+ARCHES, COESRE = "pnj:architecte_en_chef_de_la_cour_des_arches", "pnj:grand_coesre"
+VENTE, HRAUN, COURANT = "pnj:le_maitre_de_la_vente", "pnj:le_fort_du_hraun", "pnj:le_courant"
+
+
+def rendus(preuve, concerne, prix, autre=None, pegre=None):
+	r = {"preuve": preuve, "concerne": concerne, "prix": prix}
+	return dict(r, **({"autre": autre} if autre else {}), **({"pegre": pegre} if pegre else {}))
+
+
+def preuve(cle, titre, description, lieu, impacts, recompenses, bloc):
+	return dict(offre(cle, titre, description, CONNU, {"type": "visite", "cible": lieu}, impacts, recompenses,
+					  perd(bloc["concerne"], {"interet": "-"})), rendus=bloc)
+
+
+PREUVES = {
+	PREVOT: preuve(
+		"le_feuillet_coupe", "Le feuillet coupé",
+		"Dans le registre du conseil, un feuillet a été coupé au ras de la couture : celui où Notre-Dame déclarait ses "
+		"cristaux. Le Grand Scriptorium de la Cité en garde la copie. Boileau l'a demandée deux fois ; deux fois, on lui a "
+		"montré une main bandée. Allez la chercher, et rapportez-la.",
+		"lieu:le_grand_scriptorium_de_la_cite", {"confiance": "++"}, rec(60, 60),
+		rendus("la copie du feuillet", AENOR, 120, autre=HANSE, pegre=COESRE)),
+	AENOR: preuve(
+		"deux_noms_sans_mandat", "Deux noms sans mandat",
+		"Deux aventuriers sont remontés des catacombes sans mandat, de la poussière jaune sous les ongles. Ils dorment au "
+		"Coq de Lutèce et paient d'avance. Allez y relever leurs noms. La Guilde voudrait les connaître avant l'ordre.",
+		"lieu:le_coq_de_lutece", {"confiance": "++"}, rec(60, 60),
+		rendus("les deux noms", MAELYS, 120, autre=MAELYS, pegre=COESRE)),
+	MONTMARTRE: preuve(
+		"le_manteau_blanc_du_peage", "Le péage au manteau blanc",
+		"Sur la route du nord, quelqu'un en manteau blanc fait payer le passage aux charrettes. Celles de la Hanse passent "
+		"sans ralentir. À la Grappe des Faubourgs, on tient à la craie le compte de ce qu'il boit, et de qui paie. "
+		"Rapportez l'ardoise à Thibaut.",
+		"lieu:la_grappe_des_faubourgs", {"confiance": "++"}, rec(60, 60),
+		rendus("l'ardoise de la Grappe", HANSE, 120, autre=PREVOT, pegre=COESRE)),
+	MAELYS: preuve(
+		"un_contrat_deja_sec", "Un contrat déjà sec",
+		"Le conseil n'a pas encore voté qui descendrait sous la ville, et l'encre du contrat est déjà sèche : une compagnie "
+		"privée, un seing de la prévôté. Le Vélin de la Seine en a tiré un double. La maîtresse le veut sur sa table avant "
+		"la séance.",
+		"lieu:le_velin_de_la_seine", {"dependance": "++"}, rec(60, 60),
+		rendus("le double du contrat", PREVOT, 120, autre=HANSE, pegre=COESRE)),
+	ARCHES: preuve(
+		"la_cale_sciee", "La cale sciée",
+		"Une cale de l'arche d'essai a cédé d'un coup. Le bois est sain, et la coupe trop droite pour une cassure. La Besogne "
+		"des Halles reconnaîtrait sa scie, et la maison marchande qui la lui a louée. Le greffier attend la cale, et un nom.",
+		"lieu:la_besogne_des_halles", {"dette": "++"}, rec(60, 60),
+		rendus("la cale et le nom", HANSE, 120, autre=PREVOT, pegre=COESRE)),
+	HANSE: preuve(
+		"neuf_chevaux_pour_douze", "Neuf chevaux pour douze",
+		"Montmartre a fait payer douze paladins pour le dernier convoi. Au Licol des Écoles, on n'a pansé que neuf chevaux "
+		"ce soir-là, et le registre de l'étable ne sait pas mentir. Perrenelle Marcel en voudrait la page.",
+		"lieu:le_licol_des_ecoles", {"dependance": "++"}, rec(60, 60),
+		rendus("la page de l'étable", MONTMARTRE, 120, autre=PREVOT, pegre=COESRE)),
+	COESRE: preuve(
+		"une_bague_au_sceau_lime", "Une bague au sceau limé",
+		"Une bague a quitté la Cour des Miracles dans la mauvaise poche. Le sceau en est limé, mais pas assez : on y devine "
+		"encore une arche. Elle attend preneur à la Sertissure des Faubourgs. Ragot aimerait la revoir avant que l'Institut "
+		"ne la réclame.",
+		"lieu:la_sertissure_des_faubourgs", {"dette": "++"}, rec(60, 60),
+		rendus("la bague au sceau limé", ARCHES, 120, autre=ARCHES)),
+}
+for _pid, _offre in PREUVES.items():
+	OFFRES[_pid].append(_offre)
+
+# Offres « connu » écrites par les générateurs de cité (et l'énigme de Snorri ci-dessus) : seul `rendus` s'y ajoute.
+RENDUS = {
+	("pnj:hugues_de_noyers", "des_sacs_qui_pesent_trop"): rendus("le compte des sacs", VENTE, 120, autre=VENTE),
+	("pnj:gautier_de_valcroix", "les_parts_des_aventuriers"):
+		rendus("le compte des descentes", "pnj:aymar_de_seignelay", 120, autre="pnj:hugues_de_noyers", pegre=VENTE),
+	("pnj:mahaut_de_vermenton", "le_prix_de_lutecia"):
+		rendus("le prix de la Hanse", HANSE, 120, autre="pnj:hugues_de_noyers", pegre=VENTE),
+	("pnj:thorgeirr_godi", "ce_que_reve_le_gouverneur"):
+		rendus("le rêve du gouverneur", "pnj:thorkell_mani", 120, autre="pnj:snorri_sturluson", pegre=HRAUN),
+	("pnj:thorkell_mani", "ce_qu_on_porte_au_cairn"):
+		rendus("le secret du cairn", "pnj:hallveig_frodadottir", 120, autre="pnj:hallveig_frodadottir", pegre=HRAUN),
+	("pnj:snorri_sturluson", "jusqu_au_rocher"):
+		rendus("la vraie borne de la grève", "pnj:thorfinnr_karlsefni", 120, autre="pnj:thorfinnr_karlsefni", pegre=HRAUN),
+	("pnj:ra_mu", "compter_les_vasques"):
+		rendus("le compte des vasques", "pnj:rongo_matiu", 120, autre="pnj:whetu_arapeta", pegre=COURANT),
+	("pnj:tamahae_rangiora", "la_galerie_qu_on_veut_murer"):
+		rendus("l'ordre de murer", "pnj:hemi_taurua", 120, autre="pnj:whetu_arapeta", pegre=COURANT),
+}
+
+
 def generer(par_id):
 	"""→ (docs à livrer, personnalités) : les énigmes neuves, puis chaque personnalité relue, ses offres d'ici
 	posées à la suite des siennes (rejouable : une offre de même clé est remplacée)."""
@@ -618,6 +710,9 @@ def generer(par_id):
 		cles = {o["cle"] for o in neuves}
 		doc["influence"]["offres"] = ([o for o in doc["influence"]["offres"] if o["cle"] not in cles]
 									  + copy.deepcopy(neuves))
+		for o in doc["influence"]["offres"]:
+			if (pid, o["cle"]) in RENDUS:
+				o["rendus"] = dict(RENDUS[pid, o["cle"]])
 		persos.append(doc)
 	return copy.deepcopy(ENIGMES) + persos, persos
 
@@ -642,10 +737,29 @@ def verifier(par_id, docs, persos):
 		b = doc["influence"]
 		fautes += [f"{doc['_id']} : {f}" for f in influence.fautes_personnalite(doc)]
 		portes = touchant(b["cite"])
+		cles = {o["cle"] for o in b["offres"]}
+		fautes += [f"{doc['_id']}/{c} : `rendus` d'une offre absente du dump" for p, c in RENDUS
+				   if p == doc["_id"] and c not in cles]
+		for tpl in b["offres"]:
+			# Une antichambre gardée va bien si l'offre exige déjà les mêmes quêtes (Siège d'Enmebulugga).
+			ouvertes = {c.get("quete_reussie") for c in tpl.get("conditions") or []}
+			for role in ("concerne", "autre", "pegre"):
+				qui = (tpl.get("rendus") or {}).get(role)
+				if not qui:
+					continue
+				if not influence.est_personnalite(monde.get(qui)):
+					fautes.append(f"{doc['_id']}/{tpl['cle']} : {role} {qui} n'est pas une personnalité")
+					continue
+				salle = monde.get(monde[qui]["influence"]["antichambre"]) or {"acces": {"conditions": [{}]}}
+				if any((c.get("quete_reussie") or {}).get("id") not in ouvertes
+					   for c in (salle.get("acces") or {}).get("conditions") or []):
+					fautes.append(f"{doc['_id']}/{tpl['cle']} : l'antichambre de {qui} est gardée")
 		for tpl in b["offres"]:
 			if tpl["cle"] not in {o["cle"] for o in OFFRES[doc["_id"]]}:
 				continue
 			obj, ou = tpl["objectif"], f"{doc['_id']}/{tpl['cle']}"
+			if obj["type"] == "visite" and (monde.get(obj["cible"]) or {"acces": 1}).get("acces"):
+				fautes.append(f"{ou} : {obj['cible']} absent ou gardé (bloc `acces`)")
 			if tpl["etape_min"] == CONNU and not influence.est_personnalite(
 					monde.get((tpl.get("perdant") or {}).get("personnalite"))):
 				fautes.append(f"{ou} : offre « connu » sans perdant")

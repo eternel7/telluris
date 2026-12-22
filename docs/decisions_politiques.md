@@ -76,15 +76,22 @@ Une entente se vote dans **chaque** cité concernée, selon son régime.
 | **Devenir rival** (−5) | l'antichambre ne confie plus rien |
 | **Issue de Hemo à Mu** (Institut, Templiers, réparer) | souvenir durable chez Whetu, Hemi ou Rongo |
 
+### Le choix au rendu
+
+Une affaire sensible qui rapporte une preuve (quinze en jeu) se conclut d'une seule façon, sans retour. L'XP est acquise dans tous les cas.
+
+| Décision | Impact |
+|---|---|
+| **Remettre** la preuve au commanditaire | impacts et cuivre de l'affaire ; la personnalité desservie : Intérêt − |
+| **La remettre à un autre** | Dette ++ chez lui ; commanditaire Confiance −− (trahison) |
+| **La vendre** à la pègre | 120 cuivre ; le chef de la pègre Confiance + ; le concerné Crainte + |
+| **La garder** | commanditaire Confiance − ; à monnayer une seule fois chez le concerné : 120 cuivre, Crainte +, Confiance −− |
+| **La détruire** | rien ne se sait ; Dette + de la personne protégée |
+
 ## 4. Décisions du joueur, conçues et absentes
 
-| Décision | Impact prévu (`conception_interactions_influence.md` § 4, § 5, § 9) |
+| Décision | Impact prévu (`conception_interactions_influence.md` § 5, § 9) |
 |---|---|
-| **Remettre** la preuve au commanditaire | Confiance ++ |
-| **La remettre à un autre** | Dette ++ chez lui ; commanditaire Confiance −− (trahison) |
-| **La vendre** à la pègre | argent, milieu clandestin + ; le concerné Crainte + |
-| **La garder** | un chantage, une seule fois : Crainte +, Confiance −− ; commanditaire Confiance − |
-| **La détruire** | rien ne se sait ; Dette + de la personne protégée |
 | **Demander une faveur** | consomme la Dette ; laissez-passer, remise ou renseignement |
 | **Donner son avis** (interlocuteur), **demander un vote** (allié) | pèse sur la décision de la semaine |
 | **Disputer une affaire** à un autre joueur | un seul l'emporte ; accord de taverne possible |
