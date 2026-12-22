@@ -243,6 +243,18 @@ TABLE = {
 		"Harnois_du_grand_arsenal", "Epaulieres_benies", "Heaume_de_plates",
 		"Gantelets_de_plates",
 	],
+	# Les grands démons de l'Enfer (dev/gen_monstres_grands_demons.py, 22/12).
+	"asmodee": ["Sceptre_d_apparat", "Masse_cannelee_perse", "Manteau_de_cour_double", "Diademe_d_orfevre",
+				"Gants_peau_noire"],
+	"belzebuth": ["Masse_cannelee_perse", "Sceptre_os", "Armure_d_ecailles", "Diademe_d_orfevre", "Bracelets_os"],
+	"mammon": ["Fleau_arme", "Dague", "Cotte_de_mailles", "Ceinturon_de_maitre_sellier", "Gantelets_de_plates"],
+	"astaroth": ["Lance", "Stylet", "Manteau_de_cour_double", "Diademe_d_orfevre", "Gants_fins_noirs"],
+	"mephistopheles": ["Rapiere", "Dague", "Manteau_de_cour_double", "Gants_fins_noirs", "Bottes_noires"],
+	"abaddon": ["Hache_de_guerre", "Glaive_guisarme", "Armure_d_ecailles", "Grand_heaume", "Gantelets_de_plates"],
+	"belial": ["Epee_longue", "Flamberge", "Manteau_de_cour_double", "Gants_fins_noirs", "Bottes_noires"],
+	"samael": ["Epee_longue", "Schiavona", "Cotte_de_mailles", "Heaume_de_plates", "Gantelets_de_plates"],
+	"paimon": ["Cimeterre", "Baton_de_combat", "Cotte_de_mailles", "Diademe_d_orfevre", "Bottines_legeres"],
+	"lucifugus": ["Masse_de_fantassin", "Sceptre_os", "Robe_noire_capuche", "Epaulieres_d_os", "Gantelets_de_plates"],
 	"seraphin": [
 		"Epee_une_main_benie", "Masse_benie", "Bouclier_sacre",
 		"Harnois_du_grand_arsenal", "Epaulieres_benies", "Heaume_de_plates",

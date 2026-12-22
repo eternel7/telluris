@@ -112,6 +112,9 @@ MASCULINS = {
 	"phoque_demoniaque", "hrimthurs", "fils_de_muspell",
 	# Le Paradis (dev/gen_monstres_paradis.py, 22/12) : les quatre archanges.
 	"gabriel", "raphael", "uriel", "michel",
+	# Les grands démons de l'Enfer (dev/gen_monstres_grands_demons.py, 22/12).
+	"asmodee", "belzebuth", "mammon", "astaroth", "mephistopheles", "abaddon", "belial", "samael", "paimon",
+	"lucifugus",
 }
 
 PLURIELS = {
@@ -137,7 +140,10 @@ PROPRES = {"abhartach", "aicha_kandicha", "ammit", "apep", "cath_palug", "cupido
 		   "charon", "minos", "ciacco", "plutus", "phlegyas", "furie_alecto", "furie_megere", "furie_tisiphone",
 		   "geryon", "malacoda", "antee",
 		   # Le Paradis (dev/gen_monstres_paradis.py, 22/12) : les quatre archanges.
-		   "gabriel", "raphael", "uriel", "michel"}
+		   "gabriel", "raphael", "uriel", "michel",
+		   # Les grands démons de l'Enfer (dev/gen_monstres_grands_demons.py, 22/12).
+		   "asmodee", "belzebuth", "mammon", "astaroth", "mephistopheles", "abaddon", "belial", "samael", "paimon",
+		   "lucifugus"}
 
 # « h » aspiré : « la Harpie » et non « l'Harpie ». Hydre, Horreur, Hippogriffe, Homme Arbre
 # s'élident.

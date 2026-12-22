@@ -363,6 +363,17 @@ TABLE = {
 	"raphael": ("2x1", "triangle"),
 	"uriel": ("2x1", "triangle"),
 	"michel": ("2x1", "triangle"),
+	# Les grands démons de l'Enfer (dev/gen_monstres_grands_demons.py, 22/12).
+	"asmodee": None,
+	"belzebuth": ("2x2", "rectangle"),
+	"mammon": None,
+	"astaroth": None,
+	"mephistopheles": None,
+	"abaddon": ("2x2", "rectangle"),
+	"belial": None,
+	"samael": ("2x1", "triangle"),
+	"paimon": None,
+	"lucifugus": None,
 }
 
 

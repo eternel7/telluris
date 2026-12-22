@@ -36,6 +36,16 @@ Chaque monde divin rend l'explication précédente insuffisante :
 
 Aucune de ces étapes ne prouve que Telluris est le terrain de jeu d'êtres venus d'ailleurs. Elles le rendent seulement de plus en plus difficile à écarter.
 
+## Les grands démons
+
+À l'écart de la descente, onze seigneurs tiennent chacun un recoin de l'Enfer. On peut leur parler ; ceux qui les défient les retrouvent à leur place.
+
+- **L'histoire du personnage** : Bélial relit le dossier de l'aventurier, puis le même sous un autre nom. Mammon lui trouve le prix de toute la colonne. Méphistophélès reconnaît une clause qui n'est pas de sa main.
+- **Les Veilleurs** : Abaddon a la clé d'un puits où l'on veille, et n'a jamais regardé. Paimon enseigne tout, sauf une leçon qu'on lui a reprise. Asmodée a vu des signes qu'il n'a pas su lire.
+- **Les mondes** : Belzébuth et Astaroth étaient des dieux du Levant, avant qu'on change leur nom. Léviathan était là avant les murs. Samaël garde un trône que personne n'a occupé, et dont l'accoudoir est usé.
+
+Aucun ne s'accorde avec un autre. Ceux que les cercles gardent, et qu'Aélis a fait interroger, non plus ; ils se taisent seulement au même endroit.
+
 ## Ce qui reste ouvert
 
 - Les Grigori ont-ils découvert une structure extérieure au monde, ou seulement des régularités sous le mana ?
@@ -53,4 +63,5 @@ Aucune de ces étapes ne prouve que Telluris est le terrain de jeu d'êtres venu
 - **Créée :** 20/12/2026
 - **Statut :** l'arbitrage de l'Auteur **fait foi** (questionnaire : Métatron, gardiens qui reviennent, Grigori, portée) ; le reste du document et les ajouts sont **proposés**. Hekla en jeu par `dev/gen_quetes_de_l_hekla.py` (gardiens interrogeables, Voix de Lucifer).
 - **Propositions tranchées le 22/12/2026 :** Métatron **est** Hénoch (jamais dit au joueur : une rumeur, et une ligne qui manque au livre de Pierre) ; il lit en hénochien puis traduit ; l'ordre ne nomme pas l'aventurier ; le mur rouge est reconnu, jamais prouvé ; les conservateurs de Rome parlent par l'influence (Pétronille). En jeu par `dev/gen_quetes_du_paradis.py`.
+- **Grands démons (22/12/2026) :** validés par l'Auteur (questionnaires) ; `docs/plan_enfer_grands_demons.md`, en jeu par `dev/gen_grands_demons.py`.
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20261220_trame_principale_trois_fils.md`.

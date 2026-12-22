@@ -287,6 +287,21 @@ for _c, _especes in {
 }.items():
 	for _e in _especes:
 		ATTRIBUTION.setdefault(_e, []).append(_c)
+# Les grands démons de l'Enfer (dev/gen_monstres_grands_demons.py, 22/12) : une capacité tirée de sa légende, rarement deux.
+for _c, _especes in {
+	"charme": ["asmodee", "astaroth", "belial"],
+	"souffle_empoisonne": ["belzebuth"],
+	"etreinte": ["mammon"],
+	"venin": ["astaroth", "samael"],
+	"toucher_spectral": ["mephistopheles", "samael"],
+	"dard_caudal": ["abaddon"],
+	"hurlement_terrifiant": ["asmodee", "abaddon", "paimon"],
+	"embrasement": ["belial"],
+	"malediction_du_tombeau": ["lucifugus"],
+	"regeneration": ["lucifugus"],
+}.items():
+	for _e in _especes:
+		ATTRIBUTION.setdefault(_e, []).append(_c)
 
 # Tags de magie (sorts tirés) — repères : apprenti 2 · mage 5 · héros mage 8 · seigneur mage 10.
 MAGIE = {
@@ -376,6 +391,16 @@ MAGIE = {
 	"raphael": ["magie_sainte_6"],
 	"uriel": ["magie_elementaire_5"],
 	"michel": ["magie_sainte_4"],
+	# Les grands démons de l'Enfer (dev/gen_monstres_grands_demons.py, 22/12).
+	"asmodee": ["magie_demonologie_4"],
+	"belzebuth": ["magie_necromancie_5"],
+	"mammon": ["magie_demonologie_4"],
+	"astaroth": ["magie_illusoire_5"],
+	"mephistopheles": ["magie_demonologie_5"],
+	"belial": ["magie_demonologie_6"],
+	"samael": ["magie_necromancie_6"],
+	"paimon": ["magie_illusoire_6"],
+	"lucifugus": ["magie_demonologie_6"],
 }
 
 # Tags d'IA.
@@ -484,6 +509,9 @@ for _tag, _especes in {
 	"ia_predateur": ["geryon", "lion_des_enfers", "louve_maigre"],
 	"ia_hit_and_run": ["lonza", "malacoda"],
 	"ia_meute": ["chienne_noire"],
+	# Les grands démons de l'Enfer (dev/gen_monstres_grands_demons.py, 22/12).
+	"ia_hit_and_run_2": ["mephistopheles", "asmodee"],
+	"ia_embuscade_1": ["lucifugus"],
 }.items():
 	for _e in _especes:
 		IA.setdefault(_e, []).append(_tag)

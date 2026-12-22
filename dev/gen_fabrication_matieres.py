@@ -568,6 +568,13 @@ for _id, _entree in paradis_table.entrees_fabrication(_partie, _matiere, MATIERE
 	MATIERES.setdefault(_id, _entree)
 
 
+# ── Reliques des grands démons (dev/grands_demons_table.py, Auteur 22/12/2026) ──────
+import grands_demons_table  # noqa: E402
+
+for _id, _entree in grands_demons_table.entrees_fabrication(_matiere).items():
+	MATIERES.setdefault(_id, _entree)
+
+
 # ── Boss des nouveaux lots (dump 25/11, Auteur 26/11) ─────────────────────────────
 # Parties seules : ni matière nommée, ni trophée 🏆 (ce serait une entrée de
 # `legendaires_table.ESPECES`, relue aussi par dev/gen_trophees_legendaires.py). Blocs calculés
