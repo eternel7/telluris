@@ -104,17 +104,18 @@ def test_une_piece_sans_ligne_refuse_tout_le_lot(monde, monkeypatch):
 		gen.generer(list(monde.values()))
 
 
-def test_lange_dechu_na_ni_patte_ni_queue_meme_si_lancien_lot_est_en_base(monde):
-	"""La première version du lot le découpait en bête ailée : importée ou non, même état final."""
-	attendu = {e["item"] for e in monde["item:ange_dechu"]["decoupe"]}
-	assert attendu == {"item:ange_dechu_" + p for p in ("tete", "corps", "aile", "bras", "jambe")}
-	patte = dict(monde["item:ange_dechu_jambe"], _id="item:ange_dechu_patte", partie="patte")
+@pytest.mark.parametrize("slug", ["ange_dechu", "demon_servant"])
+def test_humanoide_aile_sans_patte_ni_queue_meme_si_lancien_lot_est_en_base(monde, slug):
+	"""La première version du lot les découpait en bête ailée : importée ou non, même état final."""
+	attendu = {e["item"] for e in monde["item:" + slug]["decoupe"]}
+	assert attendu == {"item:%s_%s" % (slug, p) for p in ("tete", "corps", "aile", "bras", "jambe")}
+	patte = dict(monde["item:%s_jambe" % slug], _id="item:%s_patte" % slug, partie="patte")
 	ancien = dict(monde, **{
-		"item:ange_dechu": dict(monde["item:ange_dechu"], decoupe=[
-			{"item": "item:ange_dechu_tete", "quantite": 1, "fraction": 0.5},
-			{"item": "item:ange_dechu_patte", "quantite": 2, "fraction": 0.5}]),
-		"item:ange_dechu_tete": dict(monde["item:ange_dechu_tete"], poids=[7.0, 9.0]),
-		"item:ange_dechu_patte": patte})
+		"item:" + slug: dict(monde["item:" + slug], decoupe=[
+			{"item": "item:%s_tete" % slug, "quantite": 1, "fraction": 0.5},
+			{"item": "item:%s_patte" % slug, "quantite": 2, "fraction": 0.5}]),
+		"item:%s_tete" % slug: dict(monde["item:%s_tete" % slug], poids=[7.0, 9.0]),
+		"item:%s_patte" % slug: patte})
 	lot = {d["_id"]: d for d in gen.generer(list(ancien.values()))}
-	for i in ("item:ange_dechu", "item:ange_dechu_tete"):
+	for i in ("item:" + slug, "item:%s_tete" % slug):
 		assert lot[i] == gfm._sans_rev(monde[i])
