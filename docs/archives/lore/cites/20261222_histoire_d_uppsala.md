@@ -51,3 +51,11 @@ Séance Claude Code, quatre questionnaires. Récit : `docs/lore/cites/20261222_h
 | Images | Pas maintenant · Gravures réelles · Images générées | **Gravures réelles** (édition illustrée de Snorri, 1899) |
 | Le lore | Un court passage · Seulement au cadrage d'Yggdrasil · Non | **Un court passage**, et la question à Odin au cadrage |
 | Rareté | Rare pour le poème · Peu commun pour les deux | **Rare pour le poème** |
+
+## ✍️ Auteur — images
+
+Quatre pages enluminées de manuscrits islandais de l'*Edda* (une en double). Aucune ne montre Aun : elles n'illustrent ni le poème, ni la saga.
+
+- **`ouvrage_edda`** : la page de titre, et Gangleri devant les trois rois.
+- **Œuvres achetables** : Loki et l'aigle Thjazi ; Odin vole l'hydromel des poètes.
+- L'*Ynglingatal* et la *Saga des Ynglingar* restent sans illustration.
