@@ -128,11 +128,11 @@ Une offre automatique devient politique quand le **résultat peut aller à quelq
 |---|---|
 | le **remet** au commanditaire | Confiance ++ du commanditaire |
 | le **remet à un autre** | Dette ++ du destinataire ; commanditaire : Confiance −− (**trahison**, qui se sait) |
-| le **vend** à la pègre | Richesse, Clandestin + ; le concerné : Crainte + |
+| le **vend** à la pègre | Richesse, Clandestin + ; le concerné : Crainte + ; commanditaire : Confiance − |
 | le **garde** | Information (un levier de **chantage** utilisable une fois dans une négociation) ; commanditaire : Confiance − (mission non rendue) |
-| le **détruit** | rien ne se sait ; Dette + de la personne protégée |
+| le **détruit** | rien ne se sait ; Dette + de la personne protégée ; commanditaire : Confiance − (mission non rendue) |
 
-**En jeu** (22/12/2026) : bloc `rendus = {preuve, concerne, prix, autre?, pegre?}` d'une offre visite ou énigme « connu ». Remettre, garder et détruire se décident chez le commanditaire ; remettre à un autre et vendre, dans l'antichambre du preneur. Une issue suffit : l'offre ne revient plus. Une preuve gardée se monnaie une fois chez la personnalité compromise. Choix de mise en œuvre à revoir par l'Auteur : roadmap § 6.
+**En jeu** (22/12/2026) : bloc `rendus = {preuve, concerne, prix, autre?, pegre?}` d'une offre visite ou énigme « connu ». Remettre, garder et détruire se décident chez le commanditaire ; remettre à un autre et vendre, dans l'antichambre du preneur. Une issue suffit : l'offre ne revient plus. Une preuve gardée se monnaie une fois chez la personnalité compromise. Décisions de l'Auteur (22/12) : la vente vaut Confiance + chez le chef de la pègre tant que les milieux n'existent pas ; le silence rapporte le prix de la vente ; l'XP est toujours acquise ; vendre et détruire coûtent Confiance − chez le commanditaire, comme garder.
 
 ## 5. Ce que débloque chaque étape
 

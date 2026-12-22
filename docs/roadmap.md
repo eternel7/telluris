@@ -141,9 +141,8 @@ Personnalités : Reykjavik 10, Mu 8, Lutècia 7, Auxerre 7.
 Choix au rendu en jeu depuis le 22/12 (remettre, remettre à un autre, vendre, garder puis monnayer, détruire) :
 quinze affaires « connu » des quatre cités.
 
-- [ ] Choix au rendu — à trancher par l'Auteur : le « Clandestin + » de la vente est posé en Confiance chez la
-  personnalité de la pègre, faute de milieux ; le silence monnayé rapporte le prix de la vente ; l'XP est acquise
-  quelle que soit l'issue.
+- [ ] Choix au rendu : convertir la Confiance + de la vente (chef de la pègre) en milieu clandestin, quand les
+  milieux existeront (Auteur, 22/12).
 - [ ] **Faveurs débloquées par l'étape** (§ 5) et **dette consommée** par une faveur : absentes.
 - [ ] **Horloge politique par cité** (canon `20261201_influence_politique.md` § 14) : absente.
 - [ ] **Milieux** et paliers de milieu (pègre : inconnu → client → obligé → initié) : absents.

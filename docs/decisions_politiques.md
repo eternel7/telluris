@@ -84,9 +84,9 @@ Une affaire sensible qui rapporte une preuve (quinze en jeu) se conclut d'une se
 |---|---|
 | **Remettre** la preuve au commanditaire | impacts et cuivre de l'affaire ; la personnalité desservie : Intérêt − |
 | **La remettre à un autre** | Dette ++ chez lui ; commanditaire Confiance −− (trahison) |
-| **La vendre** à la pègre | 120 cuivre ; le chef de la pègre Confiance + ; le concerné Crainte + |
+| **La vendre** à la pègre | 120 cuivre ; le chef de la pègre Confiance + ; le concerné Crainte + ; commanditaire Confiance − |
 | **La garder** | commanditaire Confiance − ; à monnayer une seule fois chez le concerné : 120 cuivre, Crainte +, Confiance −− |
-| **La détruire** | rien ne se sait ; Dette + de la personne protégée |
+| **La détruire** | rien ne se sait ; Dette + de la personne protégée ; commanditaire Confiance − |
 
 ## 4. Décisions du joueur, conçues et absentes
 
