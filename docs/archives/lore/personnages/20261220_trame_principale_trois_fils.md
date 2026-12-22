@@ -520,3 +520,10 @@ L'objectif est de faire de la quête des origines du héros le moteur
 émotionnel de la trame, des Grigori un fil historique et intellectuel,
 et des arcs mythologiques une progression vers une remise en question
 toujours plus profonde de ce que le héros croit savoir.
+
+## Arbitrage du 22/12/2026 (implémentation du Paradis)
+
+Question posée : garder Hénoch distinct de Métatron, ou les confondre ? L'Auteur demande d'abord si Hénoch pourrait
+être un personnage rencontré au Paradis, puis tranche : « On refusionne henoch et Metatron. » Forme retenue : une
+rumeur et une faille, jamais la vérité dite. Le reste du questionnaire est reporté dans
+`docs/archives/lore/cites/20260820_decrire_rome_dans_telluris.md`.

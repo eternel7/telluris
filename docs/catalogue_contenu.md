@@ -120,6 +120,16 @@ Contenu : `dev/gen_quetes_de_l_hekla.py` (+ espèces `dev/gen_monstres_hekla.py`
 
 Verrouillé par `tests/test_quetes_de_l_hekla.py`.
 
+### Le Paradis — l'arc de rang S, de Rome à Métatron
+Contenu : `dev/gen_quetes_du_paradis.py` (+ espèces `dev/gen_monstres_paradis.py`, images `dev/gen_images_paradis.py`) → **un seul** `jsons/quetes_du_paradis_a_importer.json`. Conception : `docs/plan_paradis.md`.
+- **Moteur** : constructeurs et gardes de `gen_quetes_de_l_hekla` chargé en instance privée, globales remplacées ; ⚠️ Gizurr, Lucifer, la commanderie et l'issue du Cocyte sont écrits par les DEUX générateurs, chacun garde les ajouts de l'autre.
+- **Chemin** : cachet de Gizurr → Saint-Ange (route, ou portails de Jérusalem, Athènes, Sainte-Sophie) → épreuve (Colisée **ou** Marozia, apports EXCLUSIFS) → nécropole, mur rouge, rang S (Rome **ou** Lutècia) → quatre archanges → trône.
+- **Choix** : deux apports sans XP sur le même sceau (`quete:sceller_l_issue_du_cocyte`, `quete:refuser_la_sentence`), lus partout par `quete_reussie`. Refus ⇒ `lieu:combat_de_la_contumace` barre le parvis à chaque montée (`gardien_a_son_poste`).
+- **Facultatives** : la fin du récit, l'ange du mausolée, la grotte de la Louve (300 XP) ; influence de Marozia contre Pétronille.
+- ⚠️ Images `(définitive, provisoire)` : la définitive est prise dès qu'elle est au dépôt ; une carte de combat neuve exige de relever sa grille.
+
+Verrouillé par `tests/test_quetes_du_paradis.py`.
+
 ### Élise, herboriste naine — scènes au fil des passages
 Contenu : `jsons/pnj_elise_herboriste_a_importer.json` (`pnj:elise_herboriste`, `pnj:aubergiste_du_coq_de_lutece`, `lieu:le_coq_de_lutece` — auberge en bas à droite de Lutecia, porte (80,40)).
 - Scènes par passage au Coq : S1 au 1ᵉʳ seulement (une première rencontre ne se rejoue pas) · S2 répétée du 2ᵉ au 6ᵉ (`min 2, max 6`) · S3 dès le 7ᵉ (`min 7`, rattrapable au 8ᵉ) · S4 au 8ᵉ. La plus récente **en tête**, libellés tous distincts (verrouillé). Élise présente tant que `passages ≤ 8` ; l'aubergiste dès 9 — « partie hier matin » au 9ᵉ, panier et corps retrouvés à partir du 10ᵉ. ⚠️ Ces bornes sont écrites en six endroits du JSON (choix d'Élise, de l'aubergiste, conditions de présence du lieu) : les décaler ensemble.

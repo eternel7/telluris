@@ -117,7 +117,7 @@ Le tribunal présente l'**issue du Cocyte** comme une sentence à exécuter : il
 
 L'acte est un objet : Métatron remet le **sceau de l'issue** ; on le pose sur la marche du trône (*sceller*), ou on le rend à Michel (*refuser*). Deux quêtes exclusives gardent la trace du choix.
 
-Dans les deux cas, les dialogues changent, une entrée s'ajoute au carnet, et rien ne change pour les autres joueurs.
+Dans les deux cas, les dialogues changent, la quête close reste au carnet, et rien ne change pour les autres joueurs.
 
 ## 7. Le livre de Pierre et les âmes
 
@@ -130,7 +130,7 @@ Dans les deux cas, les dialogues changent, une entrée s'ajoute au carnet, et ri
 | `secret` | Ce qu'on a tu y est **écrit**. On peut refermer le livre sans le lire. |
 | aucune | Aucune ligne : « Vous n'avez jamais été jugé. » C'est le pendant du frôlement méta de Minos. |
 
-**Les âmes**, sans quête de sauvetage : si Milo ou Élise sont morts, Raphaël répond que leur cause n'a **jamais été portée** devant le tribunal. Pourquoi ? Rien ne le dit, et l'on ne peut rien demander pour eux. Seule une entrée de carnet en garde trace.
+**Les âmes**, sans quête de sauvetage : si Milo ou Élise sont morts, Raphaël répond que leur cause n'a **jamais été portée** devant le tribunal. Pourquoi ? Rien ne le dit, et l'on ne peut rien demander pour eux. Le jeu n'en garde aucune trace : aucun dialogue n'écrit au carnet.
 
 ## 8. Acte IV — Retour et malédiction
 

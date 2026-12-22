@@ -278,17 +278,17 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 | D → B | donjon des catacombes, route de Saint-Denis, la porte qui ne devait pas s'ouvrir, traces des Grigori (20/12) | en jeu, sauf la quête « Les rats de la crypte » |
 | A | Mu, *Le serpent sous la cité* | en jeu (26/11) |
 | A | *L'Hekla* | en jeu (28/11) ; gardiens interrogeables et Voix de Lucifer (lot du 20/12) |
-| **S** | ***Rome, vers le Paradis*** | **conçu** (`plan_paradis.md`, 11/12), rien en jeu |
+| **S** | ***Rome, vers le Paradis*** | **écrit, à importer** (22/12, `dev/gen_quetes_du_paradis.py`) ; images et grilles provisoires |
 | S | *Yggdrasil* (Uppsala) | amorce (`plan_yggdrasil.md`, 20/12) ; Uppsala absente du dump |
 | S+ | *Celui qui était avant* | une ligne de trame |
 
-- [ ] **Paradis — préalables** : Rome n'a que 4 sous-lieux. Manquent les lieux de surface (Château
-  Saint-Ange, Panthéon, Colisée, bibliothèque du Sénat, grotte de la Louve, porte du Capitole, Saint-Pierre et
-  sa nécropole), Marozia et le Sénat (acte I, adossé à l'influence), l'archiviste de la commanderie de
-  Reykjavik.
-- [ ] **Paradis — production** : `dev/gen_quetes_du_paradis.py` (absent), images en lot Gemini, deux donjons
-  (grades 5 et 6).
-- [ ] **Paradis — Métatron** (Auteur, 20/12) : face-à-face au sommet, lecture de l'ordre gravé selon `intro.raison`.
+- [x] **Paradis — contenu** (22/12) : lieux de Rome, trois portails, épreuves, tribunal, Métatron, choix, retour.
+- [ ] **Paradis — images** : 45 prompts prêts (`dev/gen_images_paradis.py`, lot Gemini à lancer) ; relever ensuite les
+  grilles des six cartes de combat, puis relancer le générateur.
+- [ ] **Paradis — portes de Rome** : neuf cases posées sur le sol praticable le plus proche du monument, à ajuster
+  dans l'éditeur.
+- [ ] **Condition `influence_min`** (proposée) : aucune condition ne lit l'étape d'influence ; l'épreuve de Marozia est
+  donc une quête. À trancher avant le prochain arc politique.
 - [ ] **Quête « Les rats de la crypte »** (rang D, trame) : absente du jeu ; seuls le donjon des catacombes et l'épreuve de Philibert existent.
 - [ ] **Yggdrasil** : cadrage (phase A de `telluris-scenarios`) à partir de l'amorce `docs/plan_yggdrasil.md` ; ensuite la
   cité d'Uppsala.
@@ -304,12 +304,9 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
 
 - [ ] **Indices personnels à Mu** [§ 8 Acte II, § 11.3] : rien, à Mu, ne touche encore aux malheurs initiaux
   du héros (`intro.raison`) ; seule l'Hekla le fait (registre de Minos). Sans causalité certaine.
-- [ ] **Face-à-face avec Métatron** [§ 4.2, § 11.6] : écrire ce qu'il **sait**, ce qu'il **croit** et ce qu'il
-  **tait** (`plan_paradis.md` § 6), puis le produire avec l'arc du Paradis (§ 12).
-- [ ] **Révélation du Paradis** [§ 4.3] : la lecture de l'ordre gravé, une variante par raison de départ (pillage,
-  famine, exil, secret, aucune) — le fait reste vrai, le sens change. À écrire.
-- [ ] **Indice Paradis → Yggdrasil** [§ 5, § 11.7] : à trancher — mur rouge de la nécropole = porte rouge de
-  Maëlys, trace d'arbre mort en hénochien (proposition de la séance).
+- [x] **Face-à-face avec Métatron** [§ 4.2, § 11.6] (22/12) : ce qu'il sait, croit et tait.
+- [x] **Révélation du Paradis** [§ 4.3] (22/12) : une lecture de l'ordre par raison de départ.
+- [x] **Indice Paradis → Yggdrasil** [§ 5, § 11.7] (22/12) : mur rouge reconnu, jamais prouvé ; relevé de Mu relu par Aélis.
 - [ ] **Question propre d'Yggdrasil** [§ 5, § 11.8] : « les mondes précèdent-ils les dieux qui les gouvernent ? »
   posée dans `plan_yggdrasil.md` ; le cadrage reste à faire (§ 12).
 - [ ] **Courants d'héritiers des Grigori** [§ 6.4, § 7] : conservateurs, chercheurs, dissidents, héritiers
