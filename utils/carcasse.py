@@ -99,6 +99,8 @@ PROFIL_PAR_ESPECE: dict[str, str] = {
 	"fils_de_muspell": "humanoide",
 	# Enfant ailé : ni `vol` ni `humanoide` dans ses tags (sinon « Patte » et « Queue de Cupidon »).
 	"cupidon":         "humanoide_aile",
+	# Ange tombé, sans le tag `humanoide` (qui l'armerait d'un kit).
+	"ange_dechu":      "humanoide_aile",
 }
 
 # Tags d'espèce qui disent comment elle SE BAT (type d'IA, magie innée, flair) : aucun sens sur

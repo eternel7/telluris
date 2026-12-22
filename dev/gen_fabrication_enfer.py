@@ -77,6 +77,16 @@ def generer(docs: list, table=enfer_table, depouilles_fn=depouilles_des_variante
 	for doc in depouilles_fn(base):
 		ecrire(doc)
 
+	# Découpe en base périmée (profil anatomique corrigé depuis : l'Ange déchu eut pattes et queue) :
+	# une pièce sans ligne ⇒ toute la découpe de cette dépouille est refaite à neuf.
+	lignes = entrees(table)
+	for slug in table.ESPECES:
+		racine = monde.get("item:" + slug) or {}
+		if any(e["item"] not in lignes for e in carcasse.entrees_decoupe(racine)):
+			for i in [i for i, d in monde.items() if d.get("portion_de") and d.get("source_espece") == "espece:" + slug]:
+				del monde[i]
+			ecrire({k: v for k, v in racine.items() if k != "decoupe"})
+
 	# Découpe complète, par le moteur : dépouille → portions → morceaux.
 	pieces, pile = set(), ["item:" + s for s in table.ESPECES]
 	while pile:
@@ -89,7 +99,6 @@ def generer(docs: list, table=enfer_table, depouilles_fn=depouilles_des_variante
 		doc = carcasse.assurer_decoupe(monde[item_id], monde.get, ecrire)
 		pile += [e["item"] for e in carcasse.entrees_decoupe(doc)]
 
-	lignes = entrees(table)
 	if pieces != set(lignes):
 		raise ValueError("table et découpe divergent — sans ligne : %s ; sans pièce : %s"
 						 % (sorted(pieces - set(lignes)), sorted(set(lignes) - pieces)))

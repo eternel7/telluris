@@ -19,27 +19,27 @@
       {
         "item": "item:ange_dechu_tete",
         "quantite": 1,
-        "fraction": 0.1
+        "fraction": 0.08
       },
       {
         "item": "item:ange_dechu_corps",
         "quantite": 1,
-        "fraction": 0.45
+        "fraction": 0.42
       },
       {
         "item": "item:ange_dechu_aile",
         "quantite": 2,
-        "fraction": 0.2
+        "fraction": 0.16
       },
       {
-        "item": "item:ange_dechu_patte",
+        "item": "item:ange_dechu_bras",
         "quantite": 2,
-        "fraction": 0.14
+        "fraction": 0.11
       },
       {
-        "item": "item:ange_dechu_queue",
-        "quantite": 1,
-        "fraction": 0.11
+        "item": "item:ange_dechu_jambe",
+        "quantite": 2,
+        "fraction": 0.23
       }
     ],
     "fabrication": {
@@ -73,8 +73,8 @@
     "rarete": "tres_rare",
     "slots": [],
     "poids": [
-      7.0,
-      9.0
+      5.6,
+      7.2
     ],
     "description": "Aile d'Ange déchu, débitée sur place.",
     "tags": [
@@ -144,8 +144,8 @@
     "rarete": "rare",
     "slots": [],
     "poids": [
-      3.5,
-      4.5
+      2.8,
+      3.6
     ],
     "description": "Morceau de aile d'Ange déchu, taillé pour être emporté.",
     "tags": [
@@ -200,6 +200,140 @@
     }
   },
   {
+    "_id": "item:ange_dechu_bras",
+    "type": "item",
+    "nom": "Bras d'Ange déchu",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      3.85,
+      4.95
+    ],
+    "description": "Bras d'Ange déchu, débité sur place.",
+    "tags": [
+      "demon",
+      "infernal",
+      "magique",
+      "monstre",
+      "partie_bras",
+      "vol",
+      "fabrication_arme"
+    ],
+    "source_espece": "espece:ange_dechu",
+    "portion_de": "item:ange_dechu",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:ange_dechu_bras_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "au Poing de l’Ange déchu",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_cc": 2,
+        "bonus_degats": 6,
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_dechu_bras_morceau",
+    "type": "item",
+    "nom": "Morceau de bras d'Ange déchu",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      1.93,
+      2.48
+    ],
+    "description": "Morceau de bras d'Ange déchu, taillé pour être emporté.",
+    "tags": [
+      "demon",
+      "infernal",
+      "magique",
+      "monstre",
+      "morceau",
+      "partie_bras",
+      "vol",
+      "fabrication_arme"
+    ],
+    "portion_de": "item:ange_dechu_bras",
+    "source_espece": "espece:ange_dechu",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "au Poing de l’Ange déchu",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2
+        },
+        "bonus_cc": 1,
+        "bonus_degats": 4,
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
     "_id": "item:ange_dechu_corps",
     "type": "item",
     "nom": "Corps d'Ange déchu",
@@ -209,8 +343,8 @@
     "rarete": "tres_rare",
     "slots": [],
     "poids": [
-      31.5,
-      40.5
+      29.4,
+      37.8
     ],
     "description": "Corps d'Ange déchu, débité sur place.",
     "tags": [
@@ -302,8 +436,8 @@
     "rarete": "rare",
     "slots": [],
     "poids": [
-      15.75,
-      20.25
+      14.7,
+      18.9
     ],
     "description": "Morceau de corps d'Ange déchu, taillé pour être emporté.",
     "tags": [
@@ -380,31 +514,31 @@
     }
   },
   {
-    "_id": "item:ange_dechu_patte",
+    "_id": "item:ange_dechu_jambe",
     "type": "item",
-    "nom": "Patte d'Ange déchu",
+    "nom": "Jambe d'Ange déchu",
     "icon": "🦴",
     "categorie": "composant",
     "sous_categorie": "carcasse",
     "rarete": "tres_rare",
     "slots": [],
     "poids": [
-      4.9,
-      6.3
+      8.05,
+      10.35
     ],
-    "description": "Patte d'Ange déchu, débitée sur place.",
+    "description": "Jambe d'Ange déchu, débitée sur place.",
     "tags": [
       "demon",
       "infernal",
       "magique",
       "monstre",
-      "partie_patte",
+      "partie_jambe",
       "vol",
-      "fabrication_arme"
+      "fabrication_armure"
     ],
     "source_espece": "espece:ange_dechu",
     "portion_de": "item:ange_dechu",
-    "partie": "patte",
+    "partie": "jambe",
     "depecage": [
       [
         "cuir_brut",
@@ -429,19 +563,20 @@
     ],
     "decoupe": [
       {
-        "item": "item:ange_dechu_patte_morceau",
+        "item": "item:ange_dechu_jambe_morceau",
         "quantite": 2,
         "fraction": 1.0
       }
     ],
     "fabrication": {
-      "nom": "à la Griffe de l’Ange déchu",
+      "nom": "à la Foulée de l’Ange déchu",
       "modificateurs": {
         "bonus": {
-          "Vol": 3
+          "Vol": 3,
+          "Int": 1
         },
-        "bonus_cc": 2,
-        "bonus_degats": 6,
+        "bonus_initiative": 1,
+        "bonus_pa": 6,
         "valeur": {
           "facteur": 2.5
         },
@@ -450,32 +585,32 @@
     }
   },
   {
-    "_id": "item:ange_dechu_patte_morceau",
+    "_id": "item:ange_dechu_jambe_morceau",
     "type": "item",
-    "nom": "Morceau de patte d'Ange déchu",
+    "nom": "Morceau de jambe d'Ange déchu",
     "icon": "🥩",
     "categorie": "composant",
     "sous_categorie": "carcasse",
     "rarete": "rare",
     "slots": [],
     "poids": [
-      2.45,
-      3.15
+      4.03,
+      5.17
     ],
-    "description": "Morceau de patte d'Ange déchu, taillé pour être emporté.",
+    "description": "Morceau de jambe d'Ange déchu, taillé pour être emporté.",
     "tags": [
       "demon",
       "infernal",
       "magique",
       "monstre",
       "morceau",
-      "partie_patte",
+      "partie_jambe",
       "vol",
-      "fabrication_arme"
+      "fabrication_armure"
     ],
-    "portion_de": "item:ange_dechu_patte",
+    "portion_de": "item:ange_dechu_jambe",
     "source_espece": "espece:ange_dechu",
-    "partie": "patte",
+    "partie": "jambe",
     "depecage": [
       [
         "cuir_brut",
@@ -499,143 +634,14 @@
       ]
     ],
     "fabrication": {
-      "nom": "à la Griffe de l’Ange déchu",
+      "nom": "à la Foulée de l’Ange déchu",
       "modificateurs": {
         "bonus": {
-          "Vol": 2
-        },
-        "bonus_cc": 1,
-        "bonus_degats": 4,
-        "valeur": {
-          "facteur": 1.8
-        },
-        "rarete": "rare"
-      }
-    }
-  },
-  {
-    "_id": "item:ange_dechu_queue",
-    "type": "item",
-    "nom": "Queue d'Ange déchu",
-    "icon": "🦴",
-    "categorie": "composant",
-    "sous_categorie": "carcasse",
-    "rarete": "tres_rare",
-    "slots": [],
-    "poids": [
-      7.7,
-      9.9
-    ],
-    "description": "Queue d'Ange déchu, débitée sur place.",
-    "tags": [
-      "demon",
-      "infernal",
-      "magique",
-      "monstre",
-      "partie_queue",
-      "vol",
-      "fabrication_arme"
-    ],
-    "source_espece": "espece:ange_dechu",
-    "portion_de": "item:ange_dechu",
-    "partie": "queue",
-    "depecage": [
-      [
-        "cuir_brut",
-        1
-      ],
-      [
-        "os",
-        1
-      ],
-      [
-        "tendons",
-        1
-      ]
-    ],
-    "decoupe": [
-      {
-        "item": "item:ange_dechu_queue_morceau",
-        "quantite": 2,
-        "fraction": 1.0
-      }
-    ],
-    "fabrication": {
-      "nom": "à l'Épine de l’Ange déchu",
-      "modificateurs": {
-        "bonus_cd": 2,
-        "effets": {
-          "buffs": {
-            "Vol": -1
-          },
-          "duree": 2
-        },
-        "bonus": {
+          "Vol": 2,
           "Int": 1
         },
-        "bonus_degats": 7,
-        "valeur": {
-          "facteur": 2.5
-        },
-        "rarete": "tres_rare"
-      }
-    }
-  },
-  {
-    "_id": "item:ange_dechu_queue_morceau",
-    "type": "item",
-    "nom": "Morceau de queue d'Ange déchu",
-    "icon": "🥩",
-    "categorie": "composant",
-    "sous_categorie": "carcasse",
-    "rarete": "rare",
-    "slots": [],
-    "poids": [
-      3.85,
-      4.95
-    ],
-    "description": "Morceau de queue d'Ange déchu, taillé pour être emporté.",
-    "tags": [
-      "demon",
-      "infernal",
-      "magique",
-      "monstre",
-      "morceau",
-      "partie_queue",
-      "vol",
-      "fabrication_arme"
-    ],
-    "portion_de": "item:ange_dechu_queue",
-    "source_espece": "espece:ange_dechu",
-    "partie": "queue",
-    "depecage": [
-      [
-        "cuir_brut",
-        1
-      ],
-      [
-        "os",
-        1
-      ],
-      [
-        "tendons",
-        1
-      ]
-    ],
-    "fabrication": {
-      "nom": "à l'Épine de l’Ange déchu",
-      "modificateurs": {
-        "bonus_cd": 1,
-        "effets": {
-          "buffs": {
-            "Vol": -1
-          },
-          "duree": 2
-        },
-        "bonus": {
-          "Int": 1
-        },
-        "bonus_degats": 4,
+        "bonus_initiative": 1,
+        "bonus_pa": 3,
         "valeur": {
           "facteur": 1.8
         },
@@ -653,8 +659,8 @@
     "rarete": "tres_rare",
     "slots": [],
     "poids": [
-      7.0,
-      9.0
+      5.6,
+      7.2
     ],
     "description": "Tête d'Ange déchu, débitée sur place.",
     "tags": [
@@ -730,8 +736,8 @@
     "rarete": "rare",
     "slots": [],
     "poids": [
-      3.5,
-      4.5
+      2.8,
+      3.6
     ],
     "description": "Morceau de tête d'Ange déchu, taillé pour être emporté.",
     "tags": [

@@ -45,7 +45,7 @@ ESPECES = {
 	"louve_maigre": (4, "bete", "cuir", "de la Louve maigre", QUADRUPEDE, False),
 	"demon_guerrier": (3, "feu", "peau", "du Démon guerrier", HUMANOIDE, False),
 	"demon_guerrier_du_styx": (4, "infernal", "peau", "du Styx", HUMANOIDE, False),
-	"ange_dechu": (4, "celeste", "plumes", "de l’Ange déchu", AILE, False),
+	"ange_dechu": (4, "celeste", "plumes", "de l’Ange déchu", HUMANOIDE_AILE, False),
 	"centaure_du_phlegethon": (3, "bete", "cuir", "du Phlégéthon", HUMANOIDE, False),
 	"harpie_des_suicides": (3, "bete", "plumes", "de la Harpie des suicidés", AILE, False),
 	"chienne_noire": (3, "bete", "cuir", "de la Chienne noire", QUADRUPEDE, False),
