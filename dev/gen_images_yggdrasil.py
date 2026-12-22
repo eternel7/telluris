@@ -11,7 +11,8 @@
 #
 # MÊME MOTEUR que dev/gen_images_paradis.py. ⚠️ Carte de combat neuve = grille à relever (`_COL`, `_RIVE`, `_BIFROST`,
 # `_RACINE`) et portes à reposer (`PORTES`) AVANT de la livrer. ⚠️ Les cinq portraits du vieil homme borgne montrent
-# le MÊME visage (`BORGNE`) : c'est l'image, jamais le texte, qui le dit.
+# le MÊME visage (`BORGNE`) : c'est l'image, jamais le texte, qui le dit. L'œil manque à DROITE de l'image, comme chez
+# Gangleri (Uppsala) ; Gagnráðr a été retourné en miroir pour cela.
 
 import importlib.util
 import json
@@ -34,8 +35,8 @@ CARTE = ", en format paysage large 16:9, vue de dessus. "
 QUI = "d'un personnage de fantasy médiévale, format paysage large 16:9. "
 SANS = " Aucune croix, aucun symbole religieux."
 VIDE = " La scène est entièrement vide de personnages."
-BORGNE = ("un vieil homme humain au visage long et creusé, à la barbe grise fendue, un seul œil bleu très clair, l'autre paupière close "
-		  "sur une orbite vide, ")
+BORGNE = ("un vieil homme humain au visage long et creusé, aux longs cheveux gris, à la barbe grise fendue, un seul œil bleu très clair, à "
+		  "gauche de l'image ; à droite de l'image, la paupière close sur une orbite vide ; ")
 THRYMR = ("un géant de givre colossal et trapu, à la peau bleu gris couverte de plaques de glace, à la barbe faite de glaçons, l'air "
 		  "bourru et un peu vexé, vêtu de fourrures blanches")
 GARM = ("un chien monstrueux, long et maigre, au poil gris cendre, aux yeux pâles, les crocs jaunes et fendus, tout le poitrail et les "
@@ -44,6 +45,14 @@ HEIMDALL = ("un guerrier divin au teint très clair, grand et droit, aux cheveux
 			"d'écailles d'argent, un grand cor de bronze recourbé à la hanche")
 NIDHOGGR = ("un immense serpent-dragon aux écailles noires mates, aux courtes ailes repliées contre le corps, à la gueule longue, des fibres "
 			"de bois vert prises entre les crocs")
+
+# Image jointe à la requête (chemin sous templates/resources) : même visage, même bête.
+REFERENCES = {
+	"p_garm": "monsters/garm_transparent.webp",
+	"p_heimdall": "monsters/heimdall_transparent.webp",
+	"p_vegtam": "pnj/grimnir_yggdrasil01.webp",
+	"p_odin": "pnj/grimnir_yggdrasil01.webp",
+}
 
 SOURCES = [
 	("m_thrymr", "monstre", "thrymr", "Þrymr", _monstre(f"de Þrymr (une seule créature, isolée) : {THRYMR}, une masse de glace brute à la main, prêt à frapper.")),
@@ -59,9 +68,11 @@ SOURCES = [
 		"à l'autre, marquée de milliers de pas ; en haut, une eau noire et rapide ; au milieu, l'amorce d'un pont couvert d'or terni qui s'avance "
 		"sur l'eau.")),
 	("c_bifrost", "battlemap", P.BIFROST, "Le bout du pont d'Asgard", _carte(
-		"d'une carte de combat : l'arrivée d'un pont céleste" + CARTE + "Plateformes de roche claire et de bois sculpté suspendues au-dessus des "
-		"nuages, reliées par un large pont lumineux à trois bandes de couleur, rouge, bleue et verte ; en bas à gauche l'arrivée du pont, en haut à "
-		"droite un haut portail de bois ferré ; le vide des nuages tout autour.")),
+		"d'une carte de combat : l'arrivée d'un pont céleste" + CARTE + "Plan strictement plat, comme dessiné sur une table : aucune façade, aucun flanc "
+		"de plateforme visible, aucune perspective. En bas à gauche, une grande esplanade de dalles claires et de planches ; en haut à droite, une autre "
+		"grande esplanade de dalles claires, fermée au bord droit par un portail de bois ferré vu de dessus ; entre les deux, un pont lumineux très large, en "
+		"diagonale, à trois bandes de couleur unies, rouge, bleue et verte ; quelques caisses et braseros comme obstacles ; tout le reste est un vide de "
+		"nuages gris. Aucune rune, aucun signe.")),
 	("c_racine", "battlemap", P.RACINE_BASSE, "La racine rongée", _carte(
 		"d'une carte de combat : une caverne sous les racines d'un arbre géant" + CARTE + "Sol large de terre noire et de copeaux, d'énormes racines "
 		"grises rongées et creusées de sillons font les parois et quelques obstacles, bois vert à vif par endroits, entrée en bas au milieu.")),
@@ -88,7 +99,8 @@ SOURCES = [
 		"rongé au sol, deux corbeaux sur le dossier ; tout autour, le ciel et le monde vu de très haut." + VIDE + SANS)),
 	("l_puits", "lieu", P.PUITS, "Le puits d'Urd", _lieu(
 		"d'une salle ronde sous les racines d'un arbre cosmique" + PLATE + "Un puits d'eau blanche et laiteuse au centre, des milliers de baguettes de bois "
-		"entaillées rangées contre les murs jusqu'à la voûte, trois tabourets, trois petits couteaux, des tas de copeaux clairs." + VIDE + SANS)),
+		"entaillées rangées contre les murs jusqu'à la voûte, trois tabourets de bois au bord de l'eau, des tas de copeaux clairs. Aucun couteau, aucun "
+		"outil, aucun cristal." + VIDE + SANS)),
 
 	("p_huld", "portrait", P.HULD, "Huld", _portrait(
 		QUI + "Une marchande de sorts humaine d'âge mûr, rusée et souriante, trois tabliers de couleurs différentes l'un sur l'autre, des baguettes de bois "
@@ -97,34 +109,39 @@ SOURCES = [
 		"d'un écureuil roux gros comme un chien, format paysage large 16:9, dans un univers de fantasy médiévale. Il descend un tronc immense la tête en bas, une "
 		"dent de travers, l'œil malin, la queue en panache." + SANS)),
 	("p_thrymr", "portrait", P.THRYMR, "Þrymr", _portrait(QUI + f"En buste : {THRYMR}, assis dans un col enneigé." + SANS)),
-	("p_garm", "portrait", P.GARM, "Garm", _portrait(f"d'une créature de fantasy médiévale, format paysage large 16:9. {GARM[0].upper() + GARM[1:]}, couché "
-		"sur une rive de galets noirs, la tête sur les pattes." + SANS)),
-	("p_heimdall", "portrait", P.HEIMDALL, "Heimdall", _portrait(QUI + f"En buste : {HEIMDALL}, de trois quarts, la tête penchée comme s'il écoutait, au bout "
-		"d'un pont lumineux." + SANS)),
+	("p_garm", "portrait", P.GARM, "Garm", _portrait(f"d'une créature de fantasy médiévale, format paysage large 16:9 : la même créature que sur l'image "
+		f"jointe. {GARM[0].upper() + GARM[1:]}, au museau long de chien, jamais un ours, couché sur une rive de galets noirs devant un fleuve noir et de la neige "
+		"grise, la tête sur les pattes." + SANS)),
+	("p_heimdall", "portrait", P.HEIMDALL, "Heimdall", _portrait(QUI + f"Le même personnage que sur l'image jointe, en buste, sans casque : {HEIMDALL}, "
+		"barbe blonde tressée, de trois quarts, la tête penchée comme s'il écoutait, au bout d'un pont lumineux au-dessus des nuages." + SANS)),
 	("p_nidhoggr", "portrait", P.NIDHOGGR, "Níðhöggr", _portrait(f"d'une créature de fantasy médiévale, format paysage large 16:9. {NIDHOGGR[0].upper() + NIDHOGGR[1:]}, "
 		"la tête posée contre une racine géante rongée." + SANS)),
 	("p_gagnradr", "portrait", P.GAGNRADR, "Gagnráðr", _portrait(QUI + "Sur le seuil de pierre d'une halle blanche, dans la neige : " + BORGNE + "un large chapeau gris "
 		"rabattu, un manteau de voyage bleu sombre, deux corbeaux au-dessus de lui." + SANS)),
-	("p_vegtam", "portrait", P.VEGTAM, "Vegtam", _portrait(QUI + "Sur un pont d'or terni, dans la brume : " + BORGNE + "tête nue, son large chapeau gris à la main, le "
-		"visage à demi dans l'ombre, tenant par la bride un grand cheval gris." + SANS)),
+	("p_vegtam", "portrait", P.VEGTAM, "Vegtam", _portrait(QUI + "Le même vieil homme que sur l'image jointe, sur un pont de bois au toit d'or terni, dans la "
+		"brume, au-dessus d'un fleuve noir : " + BORGNE + "tête nue, son large chapeau gris à la main, tenant par la bride un grand cheval gris. Aucun lampadaire." + SANS)),
 	("p_grimnir", "portrait", P.GRIMNIR, "Grímnir", _portrait(QUI + "Assis par terre entre deux grands feux : " + BORGNE + "un manteau bleu à la fourrure roussie, les "
 		"mains tendues vers les flammes." + SANS)),
-	("p_odin", "portrait", P.ODIN, "Odin", _portrait(QUI + "Assis sur un trône de bois nu, en plein ciel : " + BORGNE + "tête nue, une tunique sombre très simple, un large "
-		"chapeau gris posé sur l'accoudoir, deux loups à ses pieds, deux corbeaux sur le dossier." + SANS)),
-	("p_vafthrudnir", "portrait", P.VAFTHRUDNIR, "Vafþrúðnir", _portrait(QUI + "Un très vieux géant de givre au dos courbé, à la peau blanche et ridée, aux sourcils "
-		"immenses, un doigt posé sur le bord d'un minuscule berceau de bois." + SANS)),
+	("p_odin", "portrait", P.ODIN, "Odin", _portrait(QUI + "Le même vieil homme que sur l'image jointe, assis sur un trône de bois nu et lisse, en plein ciel : "
+		+ BORGNE + "les longs cheveux gris dénoués, sans chapeau sur la tête, une tunique sombre très simple, un large chapeau gris posé sur l'accoudoir, deux loups "
+		"à ses pieds, deux corbeaux sur le dossier. Aucune rune, aucun signe gravé." + SANS)),
+	("p_vafthrudnir", "portrait", P.VAFTHRUDNIR, "Vafþrúðnir", _portrait(QUI + "Un très vieux géant de givre, seul, au dos courbé, à la peau blanche et ridée, aux "
+		"sourcils immenses, dans une halle basse aux parois d'os jauni ; devant lui, un minuscule berceau taillé dans un tronc, totalement vide, sans couverture ni "
+		"enfant : on en voit le fond de bois nu. Il pose un doigt sur le bord." + SANS)),
 	("p_modgud", "portrait", P.MODGUD, "Móðguðr", _portrait(QUI + "Une grande femme adulte très maigre, au teint de cire, aux longs cheveux noirs, en robe grise et cape de "
-		"laine, assise au bord d'un pont d'or terni, l'air curieux." + SANS)),
+		"laine, assise à l'entrée d'un pont couvert au toit d'or terni, l'air curieux ; derrière elle, un fleuve noir, de la neige grise, de la brume, un ciel sans "
+		"soleil. Aucune ville, aucune maison, aucun bateau." + SANS)),
 	("p_voyante", "portrait", P.VOYANTE, "La voyante", _portrait(QUI + "Une très vieille femme morte, le visage paisible et gris, les yeux blancs comme pleins de neige, une robe "
 		"ancienne couverte de givre, assise à l'entrée de son tertre." + SANS)),
 	("p_baldr", "portrait", P.BALDR, "Baldr", _portrait(QUI + "Un homme jeune et lumineux, au teint très clair et aux cheveux d'or pâle, une tunique blanche fermée au col, "
 		"assis sur un banc couvert d'anneaux dans une halle sombre, un sourire doux et las." + SANS)),
 	("p_sinfjotli", "portrait", P.SINFJOTLI, "Sinfjötli", _portrait(QUI + "Un jeune guerrier humain hilare, au pourpoint fendu, une corne à boire levée, dans la cour d'une halle "
-		"au toit de boucliers. Aucun sang." + SANS)),
+		"au toit couvert de boucliers ronds en or uni, sans aucun motif peint. Aucun sang, aucun blason." + SANS)),
 	("p_sigmundr", "portrait", P.SIGMUNDR, "Sigmundr", _portrait(QUI + "Un vieux guerrier humain assis contre la roue d'une charrette de pierres, les mains ouvertes sur les "
 		"genoux, le regard au loin, une épée plantée hors de sa portée." + SANS)),
 	("p_urd", "portrait", P.URD, "Urd", _portrait(QUI + "Une vieille artisane au visage calme et ridé, en laine grise, taillant au petit couteau une baguette de bois posée entre ses "
-		"genoux, au bord d'un puits d'eau blanche." + SANS)),
+		"genoux, assise au bord d'une nappe ronde d'eau blanche, dans une salle souterraine sous d'énormes racines, aux murs tapissés de baguettes. Aucun village, aucune "
+		"maison, aucun treuil." + SANS)),
 	("p_verdandi", "portrait", P.VERDANDI, "Verdandi", _portrait(QUI + "Une artisane d'âge mûr en laine blanche, les yeux baissés sur la baguette qu'elle grave sans s'arrêter, des "
 		"copeaux plein la robe, dans une salle tapissée de baguettes." + SANS)),
 	("p_skuld", "portrait", P.SKULD, "Skuld", _portrait(QUI + "Une jeune femme adulte en laine verte, le nez plissé, grattant une baguette de bois devenue très mince, un petit couteau "
@@ -180,7 +197,7 @@ def rediriger():
 						 ("REQUETES", "requetes.jsonl"), ("BRUTES", "brutes"), ("ECHECS", "echecs")):
 		setattr(H, nom, os.path.join(DOSSIER, fichier))
 	H.ENTREES = ENTREES
-	H.REFERENCES = {}
+	H.REFERENCES = REFERENCES
 	H._garder_echec = _garder_echec
 	H.preparer = preparer
 
