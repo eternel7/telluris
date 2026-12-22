@@ -119,6 +119,7 @@ const _INF_CSS = `
 	padding: .35rem .7rem; cursor: pointer; font: inherit; min-height: 2.2rem; }
 .inf-btn:hover:not(:disabled) { border-color: #e2c58a; }
 .inf-btn:disabled { opacity: .55; cursor: default; }
+.inf-btn[data-inf-issue] { margin: 0 .3rem .5rem 0; }
 .inf-choix { margin: .2rem 0 .4rem; font-size: .85rem; opacity: .85; }
 .inf-ferme, .inf-vide { font-style: italic; opacity: .85; }
 `;
