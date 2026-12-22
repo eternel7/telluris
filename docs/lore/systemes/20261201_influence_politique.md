@@ -287,7 +287,7 @@ Une **entente entre cités** est une décision collective (§ 14) : chaque cité
 
 ### 11.1 La politique des PNJ, permanente
 
-Chaque cité a son **horloge politique**, rattrapée au passage d'un joueur (§ 14) : un dirigeant prépare une entente ou veut asseoir une taxe ; un marchand vise le monopole des cristaux ; un maître de Guilde recrute ; un commandant Templier réclame des moyens ; un culte veut faire interdire un donjon. Conseils, dirigeants et institutions poursuivent leurs objectifs en l'absence de tout joueur.
+Chaque cité a ses **sessions du conseil**, une par saison de Telluris, rattrapées au passage d'un joueur (§ 14) : un dirigeant prépare une entente ou veut asseoir une taxe ; un marchand vise le monopole des cristaux ; un maître de Guilde recrute ; un commandant Templier réclame des moyens ; un culte veut faire interdire un donjon. Conseils, dirigeants et institutions poursuivent leurs objectifs en l'absence de tout joueur.
 
 ### 11.2 La politique des joueurs
 
@@ -700,7 +700,7 @@ Arbitrées le 01/12/2026 par quatre questionnaires, et le 04/12/2026 par quatre 
 | **Pour qui vaut une décision ?** | Pour **tous les joueurs**, mais **réversible** : une **durée de validité** (un mandat), et une contre-décision qui réunit assez de soutiens peut la renverser plus tôt. Aucune ne ferme un contenu pour toujours. |
 | **Jusqu'où monte un joueur dans une Cité-État décrite ?** | Jusqu'à la tête d'une **institution** (conseiller, maître de Guilde, administrateur d'un portail…), **jamais de la cité** : le dirigeant reste un PNJ. Un joueur ne dirige que ce qui est à lui : une implantation, sa guilde. |
 | **Renverser un détenteur de fonction ?** | Le joueur n'use que de la **destitution légale** : procédures, scandale, perte de soutiens ; jamais de coup de force. |
-| **Soulèvements** (04/12) | Aucune guerre ne déplace d'armée, mais des **soulèvements et des révolutions** peuvent éclater **à l'intérieur des remparts**. Ce sont des événements du monde (horloge politique) : une révolution peut renverser un dirigeant PNJ ; le joueur peut l'aider, la freiner ou arbitrer, jamais en sortir dirigeant. |
+| **Soulèvements** (04/12) | Aucune guerre ne déplace d'armée, mais des **soulèvements et des révolutions** peuvent éclater **à l'intérieur des remparts**. Ce sont des événements du monde (issus des sessions du conseil) : une révolution peut renverser un dirigeant PNJ ; le joueur peut l'aider, la freiner ou arbitrer, jamais en sortir dirigeant. |
 | **La Guilde dans sa cité** (04/12) | **Une seule Guilde reconnue par cité** ; le **maître de Guilde dirige les aventuriers, pas la ville** ; il se désigne selon la règle de sa cité. Les Guildes partagent une **tradition commune** sans autorité centrale ; le Cercle des Guildes réunit des maîtres de plusieurs cités pour la garder. La guilde du joueur ne vaut que dans son implantation. |
 | **Gouvernance** (04/12) | **Chaque cité a son régime**. Les **neuf personnalités** sont des archétypes, pas un conseil obligatoire. Les Paladins ont un **commandeur** par cité ; un **chapitre général** des commandeurs élit un grand maître itinérant. Le **régime de chaque cité décrite** est fixé (tableau du § 2.2). |
 | **Fiches politiques** (04-05/12) | Les fiches des 25 cités décrites et des 11 cités à décrire sont **retenues** telles que rédigées au § 13 ; la séance d'une cité à décrire part de sa fiche. |
@@ -708,7 +708,7 @@ Arbitrées le 01/12/2026 par quatre questionnaires, et le 04/12/2026 par quatre 
 | **Diplomatie** (04/12) | Une entente entre cités est une décision collective, votée par chaque cité selon son régime. |
 | **Trames réservées** (04/12) | Le *savoir des trois frères* ne livre que des fragments ; l'*expérience interdite* (portail vers un lieu inconnu de Telluris) attend une trame de l'Auteur. |
 | **Personnalités de Reykjavik** (08/12) | **Dix sièges** : gouverneur, Althing, Guilde, Templiers, Paladins (Auðr commandeure), Architecte en chef, grand marchand, goði du hof, Ulfheðnar, pègre (proscrits et contrebande de cristaux jaunes) ; un **portrait** par personnalité, sauf le chef de la pègre, jamais vu. Détail : séance de Reykjavik et `docs/conception_interactions_influence.md`. |
-| **Comment avancent les PNJ ?** | Par une **horloge politique par cité**, rattrapée paresseusement au passage d'un joueur. |
+| **Comment avancent les PNJ ?** | Par les **sessions du conseil** (Auteur, 22/12) : chaque cité tranche une question par **saison de Telluris** (90 jours de Telluris), au calendrier commun, rattrapée paresseusement au passage d'un joueur. Le nom suit le régime : l'Althing à Reykjavik, l'assemblée à Mu. |
 | **Régime de Lutècia** | Un **conseil des institutions** : la Guilde, les Architectes, les Templiers, les Paladins, les marchands, présidé par un **prévôt** sacré à Rhemi. |
 | **Raccords avec l'existant** | **Relations de lieu** → Commerce et cercle local ; **rang de Guilde** → milieu des aventuriers et Légitimité ; **🔎 renseignement** → Information ; **propriétés, ateliers, implantation** → Richesse et Réseau ; **compagnie, compagnons, compagnons-joueurs** → Force. |
 
@@ -716,14 +716,14 @@ Ces règles sont reportées dans [Les règles du jeu et de la technique](2026120
 
 ### Les chiffres de départ
 
-En temps réel (le jeu n'a qu'une horloge). Le jeu en cours fera foi une fois le système en place.
+Les validités et les mandats se comptent en temps réel ; les sessions suivent le calendrier de Telluris. Le jeu en cours fera foi une fois le système en place.
 
 | Grandeur | Valeur |
 |---|---|
 | Validité d'une décision collective | **30 jours** |
 | Contre-décision avant le terme | **Majorité du conseil** : plus de la moitié des sièges ; à Lutècia, 3 institutions sur 5, le prévôt départage. Les sièges PNJ votent selon leurs intérêts. |
 | Mandat d'un joueur à la tête d'une institution | **60 jours, renouvelable une fois** : 120 jours d'affilée au plus |
-| Horloge politique d'une cité | **Une décision de PNJ par semaine**, rattrapée au passage d'un joueur, **4 au plus** pour une cité longtemps sans visiteur |
+| Sessions du conseil d'une cité | **Une décision de PNJ par saison de Telluris** (90 jours de Telluris, 7,5 jours réels), rattrapée au passage d'un joueur, **4 au plus** (une année de Telluris) pour une cité longtemps sans visiteur |
 
 ### Reste ouvert
 

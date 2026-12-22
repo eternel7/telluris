@@ -306,7 +306,7 @@ Conception : `docs/conception_interactions_influence.md` ; canon : `docs/lore/sy
   - `renseignement` : lieu exact le plus proche, sans jet ni portée, de la cible d'une quête kill / collect en cours (`routers/renseignement.piste_exacte`), noté au carnet et au bestiaire ; aucune piste ⇒ 409.
   - `laissez_passer` : `acces.poser_laissez_passer` sur `lieu`. Réservé aux bureaux des maîtres de Guilde (`rang_min` seul) : jamais une porte de quête ou de trame.
 - **Rendement** d'une offre rejouée : jamais sous `INFLUENCE_RENDEMENT_MIN` (Auteur, 22/12), sinon l'étape suivante est hors d'atteinte ; toute personnalité neuve se vérifie par `test_l_etape_qui_ouvre_les_faveurs_s_atteint_chez_chacune`.
-- **Pas encore** : milieux ; horloge politique (avis, votes, soutiens).
+- **Pas encore** : milieux ; sessions du conseil (avis, votes, soutiens ; une par saison de Telluris, au calendrier).
 - Contenu : `dev/gen_influence_lutecia.py` (sept personnalités, réplique `antichambre` des intermédiaires) ; `dev/gen_influence_reykjavik.py` (dix sièges, lieux et intermédiaires neufs dans le même fichier) ; `dev/gen_influence_mu.py` (huit sièges, départ, souvenirs de l'issue de Hemo, offres sensibles). Portrait de la personnalité (`portrait` du doc PNJ) en tête de l'antichambre. Verrouillé par `tests/test_influence.py`, `tests/test_influence_lutecia.py`, `tests/test_influence_reykjavik.py`, `tests/test_influence_mu.py`, `dev/test_influence_client.js`.
 
 ### Fêtes des cités — condition `event`, service `evenements` (`utils/calendrier.py`, `utils/fetes.py`)

@@ -5,7 +5,7 @@ Inventaire du 22/12/2026. Sources : canon `docs/lore/systemes/20261201_influence
 
 - **Canon** : la décision, les règles communes, les camps cités aux § 10.2, 10.3 et 13.
 - **Proposition** (à arbitrer) : les opinions chiffrées, les effets en jeu et la colonne « Qui y perd » quand le canon ne la donne pas.
-- **En jeu** : seulement la partie 3. Aucune décision collective n'existe encore : elles attendent l'horloge politique (roadmap § 6).
+- **En jeu** : seulement la partie 3. Aucune décision collective n'existe encore : elles attendent les sessions du conseil (roadmap § 6).
 
 Les six opinions : Confiance, Respect, Dépendance, Crainte, Dette, Intérêt (`+` = 1, `++` = 3, `+++` = 6).
 
@@ -16,7 +16,7 @@ Les six opinions : Confiance, Respect, Dépendance, Crainte, Dette, Intérêt (`
 | Portée | tous les joueurs de la cité ; aucune ne ferme un contenu pour toujours |
 | Validité | 30 jours réels |
 | Renversement | majorité du conseil ; Lutècia : 3 institutions sur 5, le prévôt départage |
-| Rythme | une décision de PNJ par semaine et par cité, 4 au plus au rattrapage |
+| Rythme | sessions du conseil : une décision de PNJ par saison de Telluris (90 jours de Telluris, 7,5 jours réels) et par cité, 4 au plus au rattrapage |
 | Joueur | à la tête d'une institution au plus (60 jours, renouvelable une fois), jamais de la cité |
 | Interdits | guerre, coup de force, assassinat politique, avantage de combat |
 
@@ -93,5 +93,5 @@ Une affaire sensible qui rapporte une preuve (quinze en jeu) se conclut d'une se
 
 | Décision | Impact prévu (`conception_interactions_influence.md` § 5, § 9) |
 |---|---|
-| **Donner son avis** (interlocuteur), **demander un vote** (allié) | pèse sur la décision de la semaine |
+| **Donner son avis** (interlocuteur), **demander un vote** (allié) | pèse sur la prochaine session du conseil |
 | **Disputer une affaire** à un autre joueur | un seul l'emporte ; accord de taverne possible |
