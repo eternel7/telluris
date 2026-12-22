@@ -2,8 +2,8 @@
 
 Une ligne = un constat vérifiable ; la RETIRER quand le dump ou le code le dément (rien de fait ne reste ici).
 
-- **Dernier relevé :** 22/12/2026 (Paradis, influence et dépouilles de l'Enfer en base), dump
-  `telluris-dump-20261222-110458.json` ; 19/12/2026 (images de nuit et de fête, modèles de colonie, icônes des cités, JPG → WebP), dump `telluris-dump-20261219-134050.json` ; 18/12/2026 (temps : critique du système, `docs/temps_reponse_critique.md`), 17/12/2026 (jour / nuit).
+- **Dernier relevé :** 22/12/2026 (Nidaros, artisans de légende et grands démons en base), dump
+  `telluris-dump-20261222-162641.json`. Images et grilles (§ 10) : relevé du 19/12/2026.
 - **Méthode :** lieux, PNJ, espèces et `event:*` du dump, fichiers de `templates/resources/`, `jsons/`,
   récits de `docs/lore/`, documents de conception et de plan (`docs/*.md`), limites notées dans les
   compétences `.claude/skills/`.
@@ -62,7 +62,7 @@ Le plan large d'origine de Telluris, case par case. ✅ en jeu · 🟡 en partie
 
 Écoles de magie et compétences de vocation, renseignement 🔎, montures, recrutement et compagnie, influence
 politique, énigmes, fêtes et calendrier, cycle jour / nuit, colonisation, propriétés à ateliers, commandes sur mesure, traversées,
-portails de Notre-Dame, banc de quête 🧪, lore consultable et écoutable.
+portails de Notre-Dame, artisans de légende, banc de quête 🧪, lore consultable et écoutable.
 
 # A. Manques de contenu
 
@@ -74,7 +74,6 @@ Moteur et premier lot (France, 9 fêtes) en jeu depuis le 15/12 — `docs/lore/s
 
 - [ ] `/admin/evenements` ne signale pas une image ABSENTE du doc, seulement un fichier introuvable
   (`evenements_admin.manques`) : ses « 0 manque » ne disent rien des images.
-- [ ] Porte de la plaine du Lendit (Lutècia, case (52, 4)) **provisoire**, à recaler dans l'éditeur.
 
 ### Fêtes décidées, cité en base, sans `event:*`
 
@@ -100,36 +99,37 @@ Fès et Tolède, cités du Rhin.
 ## 2. Bibliothèques
 
 Catégories `bibliotheque` / `grande_bibliotheque` en jeu depuis le 22/11 (tenanciers, enseignes, icône 📚,
-gabarits d'images depuis le 15/12) — deux lieux, à Lutècia.
+gabarits d'images depuis le 15/12) — trois lieux, tous à Lutècia.
 
 - [ ] **Alexandrie** : aucune bibliothèque, alors que la Grande Bibliothèque est au cœur de son lore
   (gouvernement du Musée et de la Bibliothèque).
 - [ ] **Villes à scriptorium sans bibliothèque** : Auxerre (2), Chartres (2), Rhemi (2), Orléans (1),
-  Reykjavik (1).
+  Reykjavik (1), Nidaros (1).
 - [ ] **Cordoue** (bibliothèque de 400 000 volumes au lore) : attend sa cité.
 - Outil : `dev/gen_bibliotheques_lutecia.py` est propre à Lutècia ; à généraliser (une cité en paramètre)
   pour les suivantes.
 
 ## 3. Cités presque vides
 
-Sous-lieux par cité (Lutècia : 134, Auxerre : 91, Rhemi : 90, Chartres : 85, Orléans : 59, Reykjavik : 43,
-Mu : 27, Aix : 22). Une fête, une personnalité ou un arc ont besoin de lieux où se poser ; ces cités n'en
-ont presque pas :
+Sous-lieux par cité (descendance `lieu_parent`) : Lutècia 137, Auxerre 91, Rhemi 90, Chartres 85, Orléans 59,
+Reykjavik 43, Mu 32, Nidaros 18, Rome 16, Calais 13. Une fête, une personnalité ou un arc ont besoin de lieux où
+se poser ; ces cités n'en ont presque pas :
 
-- [ ] Aksoum 0 · Atlantis 4 · Bruges 4 · Lyon 4 · Pékin 4 · Melbourne 4 · Le Caire 4 · Londres 4.
-- [ ] Tokyo 5 · Akureyri 5 · Teotihuacan 5 · Sydney 5 · Camelot 8 · Abou Simbel 8 · Douvres 9 ·
-  Bucarest 10 · Alexandrie 12 · Rome 12 (Paradis, 22/12) · Calais 13 · Petra 14.
+- [ ] Aksoum 0.
+- [ ] À 4 : Alexandrie · Atlantis · Bruges · Bucarest · Le Caire · Camelot · Londres · Lyon · Melbourne · Pékin.
+- [ ] À 5 : Akureyri · Sydney · Teotihuacan · Tokyo.
+- [ ] De 6 à 10 : Abou Simbel 6 · Aix 6 · Douvres 7 · Petra 10.
 
 ## 4. Portraits
 
 - [ ] `pnj:templier_nain_m_01` : portrait déclaré, fichier absent de `templates/resources/pnj/`.
 - [ ] PNJ sans portrait : `pnj:grand_coesre` (peut-être voulu : personne ne le décrit pareil),
   `pnj:le_courant`, `pnj:le_fort_du_hraun`, `pnj:le_maitre_de_la_vente`, `pnj:ra_mu`.
-- Espèces : les 318 ont leur image (aucun manque).
+- Espèces : les 332 ont leur image (aucun manque).
 
 ## 5. Fichiers à importer en attente (`jsons/` comparé au dump)
 
-- Aucun au dump `20261222-154049` : artisans de légende (19 docs), grands démons (104) et ouvrages historiques (4) y sont tous, à l'identique.
+- Aucun au dump `20261222-162641`.
 
 # B. Fait, mais pas fini ou pas appliqué partout
 
@@ -137,14 +137,15 @@ ont presque pas :
 
 En jeu depuis le 08/12 (antichambre, opinions cachées), huit objectifs depuis le 22/12 : kill, collect, visite,
 transport, chasse, escorte, secours, énigme. Décisions possibles et impacts : `docs/decisions_politiques.md`.
-Personnalités : Reykjavik 10, Mu 8, Lutècia 7, Auxerre 7.
+Personnalités : Reykjavik 10, Mu 8, Lutècia 7, Auxerre 7, Rome 2.
 
 Choix au rendu en jeu depuis le 22/12 (remettre, remettre à un autre, vendre, garder puis monnayer, détruire) :
 quinze affaires « connu » des quatre cités.
 
 - [ ] Choix au rendu : convertir la Confiance + de la vente (chef de la pègre) en milieu clandestin, quand les
   milieux existeront (Auteur, 22/12).
-- [x] **Faveurs débloquées par l'étape** (§ 5) et **dette consommée** : remise, renseignement, laissez-passer dès l'étape Interlocuteur (22/12). Restent, avec les sessions du conseil : être consulté, obtenir un vote ou un soutien.
+- [ ] **Faveurs** (remise, renseignement, laissez-passer en jeu dès l'étape Interlocuteur, 22/12) : restent, avec les
+  sessions du conseil, être consulté, obtenir un vote ou un soutien.
 - [ ] **Sessions du conseil par cité** (canon `20261201_influence_politique.md` § 14) : absentes. Une par **saison de
   Telluris**, au calendrier commun (`utils/calendrier.py`, aucune horloge de plus) ; doc d'état par cité, réclamé comme
   `nuit_cite:*` (question, soutiens, décision, numéro de la dernière session traitée — jamais en arrière si le
@@ -157,35 +158,22 @@ quinze affaires « connu » des quatre cités.
 - [ ] Mu : Cristalliers pilotés par l'étape de Rongo, mémoire de la voie suivie face à Échidna
   (`conception_influence_mu.md`).
 - [ ] Cités sans personnalité : Rhemi, Chartres, Orléans, Aix et toutes les cités hors de France, sauf
-  Reykjavik et Mu.
+  Reykjavik, Mu et Rome. Nidaros a sa fiche politique (`20261201_influence_politique.md`), le roi et le jarl en PNJ,
+  aucune opinion à gagner.
 
-## 6 bis. Artisans de légende (prochaine étape, Auteur 22/12)
+## 6 bis. Artisans de légende
 
-Un artisan de légende intervient sur **n'importe quel objet apporté**, même sans recette, dans les limites de
-fabrication ordinaires ; il demande que les matières lui soient fournies (réserve propre selon l'artisan).
+En jeu depuis le 22/12 : la **Forge des Deux Frères** (Islande) et le **Comptoir d'Ivaldi** (Nidaros). Chacun
+travaille toute pièce apportée de ses familles, même sans recette, après une épreuve puis contre une offrande par pièce.
+Règles : `docs/lore/systemes/20261222_artisans_de_legende.md` ; les 34 artisans :
+`docs/archives/lore/monde/20261222_artisans_mythiques.md`.
 
-- **Constat (dump 22/12)** : 12 armes et armures façonnables n'ont **aucune recette**, donc aucun artisan : les trois
-  fouets des Furies (Alecto, Mégère, Tisiphone), Croc des Malebranche, Fléau du glouton, Rame du nocher, Sceptre du
-  juge des âmes, Trident du Styx, Bracelets de terre d'Antée, Écaille de mue impériale, Kársnautr, Seiðstafr.
-  Deux autres sont `non_personnalisable` (dépouilles du géant du Mont-Saint-Michel).
-- **Arbitré (Auteur, 22/12)** : Islande, puis Norvège (Nidaros), puis Irlande ; chaque artisan accepte tout objet de SA
-  famille ; une épreuve (quête) une fois pour toutes, puis une offrande rare par pièce ; matières apportées par le
-  joueur, petite réserve facturée selon l'artisan ; rumeurs par les clients des tavernes, les artisans de Reykjavik,
-  un livre et 🔎 Se renseigner. Objets d'Islande : toutes
-  les armes et les armures de métal ; aucun rang exigé ; images : prompts et coût d'abord.
-- **Documents** : récit `docs/lore/monde/20261222_artisans_mythiques.md` · règles et lots
-  `docs/lore/systemes/20261222_artisans_de_legende.md` · liste complète des 34 artisans
-  `docs/archives/lore/monde/20261222_artisans_mythiques.md`.
-- [x] **Moteur** (22/12) : `utils/artisans_legende.py`, bloc `artisan_legende` d'un lieu ; plafonds et familles inchangés.
-- [x] **Lot 1, Islande** : écrit avec ses 9 images et importé (22/12, dump `20261222-154049`).
-- **Tranché (Auteur, 22/12)** : la braise reste dans le donjon ; l'épreuve est de rang B de fait.
-- [x] **Lot 2, Norvège** (22/12) : les fils d'Ivaldi et la cité de **Nidaros**, avec 31 images ; écrit (`dev/gen_nidaros.py`),
-  **à importer** (`jsons/nidaros_a_importer.json`). Armes et bijoux partagés avec les deux frères ; verdict définitif, −45 au perdant.
-- [ ] **Lot 3, Irlande** : Goibniu, Luchta, Credne ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour l'atteindre.
+- [ ] **Lot 3, Irlande** : Goibniu, Luchta, Credne ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour
+  l'atteindre.
 
 ## 7. Colonisation
 
-Première tranche en jeu depuis le 13/11 ; une seule implantation au dump.
+Première tranche en jeu depuis le 13/11 ; une seule implantation au dump, au palier Village.
 
 - [ ] **Grilles des 15 modèles de milieu** (en jeu le 19/12, `lieu:modele_colonie_<palier>_<milieu>` : campement,
   hameau, bourgade × forêt, montagne, désert, côte, neige) : hameau et bourgade reprennent la grille du générique,
@@ -313,7 +301,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 |---|---|---|
 | D → B | donjon des catacombes, route de Saint-Denis, la porte qui ne devait pas s'ouvrir, traces des Grigori (20/12) | en jeu, sauf la quête « Les rats de la crypte » |
 | A | Mu, *Le serpent sous la cité* | en jeu (26/11) |
-| A | *L'Hekla* | en jeu (28/11) ; gardiens interrogeables et Voix de Lucifer (lot du 20/12) |
+| A | *L'Hekla* | en jeu (28/11) ; gardiens interrogeables et Voix de Lucifer (20/12), onze grands démons facultatifs et « Les voix d'en bas » (22/12) |
 | **S** | ***Rome, vers le Paradis*** | en jeu (22/12) ; restent les portes de Rome |
 | S | *Yggdrasil* (Uppsala) | cadrage arbitré (`plan_yggdrasil.md`, 22/12) ; Uppsala absente du dump |
 | S+ | *Celui qui était avant* | une ligne de trame |
@@ -323,11 +311,10 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 - [ ] **Condition `influence_min`** (proposée) : aucune condition ne lit l'étape d'influence ; l'épreuve de Marozia est
   donc une quête. À trancher avant le prochain arc politique.
 - [ ] **Quête « Les rats de la crypte »** (rang D, trame) : absente du jeu ; seuls le donjon des catacombes et l'épreuve de Philibert existent.
-- [x] **Yggdrasil — cadrage** (22/12) : `docs/plan_yggdrasil.md`.
-- [x] **Uppsala — séance de lore** (22/12) : `docs/lore/cites/20261222_histoire_d_uppsala.md`.
-- [ ] **Yggdrasil — production** : cité d'Uppsala et donjon des tertres, puis l'arc et les deux
+- [ ] **Yggdrasil — production** (`docs/plan_yggdrasil.md`, lore `docs/lore/cites/20261222_histoire_d_uppsala.md` ; la
+  route depuis Nidaros existe) : cité d'Uppsala et donjon des tertres, puis l'arc et les deux
   répliques à ajouter au Paradis (Aélis, Métatron).
-- [ ] **S+** : cadrage, une fois Yggdrasil arbitré.
+- [ ] **S+** : cadrage, Yggdrasil étant arbitré depuis le 22/12.
 
 ### 12 bis. Trame en trois fils — ce qui reste à faire
 
@@ -335,15 +322,11 @@ Source : document de l'Auteur « Trame principale de Telluris — propositions e
 archivé dans `docs/archives/lore/personnages/20261220_trame_principale_trois_fils.md` (§ cité entre crochets) ;
 arbitrage du 20/12/2026 et propositions dans la séance `docs/lore/personnages/20261220_trame_principale_trois_fils.md`.
 Fait le 20/12 : la séance et ses reports, les gardiens de l'Hekla interrogeables, la Voix de Lucifer,
-les traces des Grigori de D à B, l'amorce d'Yggdrasil.
+les traces des Grigori de D à B, l'amorce d'Yggdrasil. Fait le 22/12 : le face-à-face avec Métatron, la révélation du
+Paradis selon la raison de départ, l'indice du mur rouge, la question propre d'Yggdrasil.
 
 - [ ] **Indices personnels à Mu** [§ 8 Acte II, § 11.3] : rien, à Mu, ne touche encore aux malheurs initiaux
   du héros (`intro.raison`) ; seule l'Hekla le fait (registre de Minos). Sans causalité certaine.
-- [x] **Face-à-face avec Métatron** [§ 4.2, § 11.6] (22/12) : ce qu'il sait, croit et tait.
-- [x] **Révélation du Paradis** [§ 4.3] (22/12) : une lecture de l'ordre par raison de départ.
-- [x] **Indice Paradis → Yggdrasil** [§ 5, § 11.7] (22/12) : mur rouge reconnu, jamais prouvé ; relevé de Mu relu par Aélis.
-- [x] **Question propre d'Yggdrasil** [§ 5, § 11.8] (22/12) : « les mondes précèdent-ils les dieux qui les gouvernent ? »,
-  cadrée dans `plan_yggdrasil.md`.
 - [ ] **Courants d'héritiers des Grigori** [§ 6.4, § 7] : conservateurs, chercheurs, dissidents, héritiers
   autoproclamés — décidés, aucun en jeu. Forme et première voix à trancher (personnalité d'influence de Lutècia ?
   `plan_traces_grigori.md`) ; opposition par l'influence seulement.
@@ -359,15 +342,15 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
   fil des Grigori matériel et institutionnel (quête « Les copies divergentes », Aélis relais, Maëlys mémoire) ;
   sept décisions à trancher en fin de document, puis report dans la séance des trois fils et les lignes ci-dessus.
 - [ ] **Acte VI, S+** [§ 8 Acte VI] : Archives akashiques comme mémoire faillible, observateurs ou auteurs —
-  cadrage après Yggdrasil (§ 12).
+  cadrage à faire (§ 12).
 
 ## 13. Le monde
 
 - [ ] **Cités dont le lore est écrit mais absentes du dump** : Venise, Gênes, Constantinople, Cordoue,
   Babylone, Carthage, Tyr. Elles débloquent leurs fêtes (§ 1) et leurs bibliothèques (§ 2). **Babylone d'abord**
-  (Auteur, 22/12) : `docs/plan_babylone.md`.
-- [ ] **Étoffer les cités presque vides** (§ 3) avant d'y poser fêtes, personnalités ou arcs ; Rome d'abord
-  (Paradis).
+  (Auteur, 22/12) : `docs/plan_babylone.md` ; restent à trancher le rang d'ouverture, les deux personnalités et la copie
+  de la Tablette. **Uppsala** (§ 12) : lore écrit, absente aussi.
+- [ ] **Étoffer les cités presque vides** (§ 3) avant d'y poser fêtes, personnalités ou arcs.
 - [ ] **Asie et Amériques** : leurs monstres existent déjà, mais ces régions restent dormantes. Tokyo, Pékin
   et Teotihuacan n'ont que 4 à 5 sous-lieux.
 - [ ] **Mers** : d'autres traversées après la Manche (Venise, Gênes, Méditerranée), une fois leurs ports en base.
@@ -392,6 +375,6 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
 
 ## 15. Ordre proposé (à arbitrer par l'Auteur)
 
-1. **Artisans de légende** : Islande, puis Norvège et Irlande (§ 6 bis) — décidé par l'Auteur le 22/12.
+1. **Artisans de légende** : l'Irlande, dernier des trois lots (§ 6 bis) — ordre décidé par l'Auteur le 22/12.
 2. **Influence** : les sessions du conseil (§ 6).
 3. **Yggdrasil** (cadré le 22/12 ; Uppsala d'abord), en parallèle de **Babylone** (§ 13).
