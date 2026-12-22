@@ -52,4 +52,8 @@ Vingt-trois offres (kill, collect, visite, transport) ; aucune ne rapporte d'obj
 
 Générateur `dev/gen_influence_auxerre.py` ; images `dev/gen_images_influence_auxerre.py` (8 portraits, 2 lieux) ; verrouillé par `tests/test_influence_auxerre.py`. Dépend des champs `souvenirs` de `utils/influence.py` (extension de Mu).
 
-**Pas encore** (mécanique absente) : escorte, énigme, choix au rendu, affaires disputées (paire naturelle : Templiers ↔ Guilde sur le rythme des descentes), milieux.
+Chasse, escorte et énigme : `dev/gen_influence_quetes_politiques.py` (22/12) ; aucun secours tiré (aucun lieu de péril ouvert).
+
+Choix au rendu : même générateur (22/12).
+
+**Pas encore** (mécanique absente) : affaires disputées (paire naturelle : Templiers ↔ Guilde sur le rythme des descentes), milieux.

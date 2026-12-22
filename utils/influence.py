@@ -16,9 +16,19 @@
 # Offres : écrites dans le bloc `influence` du PNJ (`offres: [{cle, titre, description, etape_min, objectif,
 # impacts, perdant?, recompenses?}]`), tirées À L'ENTRÉE dans l'antichambre (même sémantique que
 # `pnj_present` : un rechargement ne re-tire rien, ressortir et rentrer re-tire) et confiées par
-# l'intermédiaire. Chaque offre est une mécanique DÉJÀ en jeu : `kill`, `collect`, `visite` (quête
-# ordinaire du moteur, rendue à l'antichambre) ou `transport` (course ordinaire, soldée chez le
-# destinataire). La quête porte un bloc `influence` figé à l'acceptation ; c'est
+# l'intermédiaire. Chaque offre est une mécanique DÉJÀ en jeu :
+#   • `kill`, `collect`, `visite` — quête ordinaire du moteur, rendue à l'antichambre ;
+#   • `chasse {cible, lieu, profil}` — une bête d'exception, de grade ÉCRIT ; sa case est tirée à
+#     l'ACCEPTATION (carte de pays réduite aux abords de la cité, comme le tableau d'une capitale), rendue à
+#     l'antichambre ;
+#   • `enigme {cible}` — une affaire à démêler (doc `enigme:*`) ; l'offre disparaît une fois l'énigme résolue
+#     (elle l'est pour toujours), rendue à l'antichambre ;
+#   • `transport` — course ordinaire, soldée chez le destinataire ;
+#   • `escorte {destination, proteges, rencontre?}` — escorte ordinaire, soldée en arrivant à destination ;
+#     Une chasse ou une escorte écrite vise UN être nommé : réussie, elle ne revient plus (`UNIQUES`) ;
+#   • `secours` — aventuriers en péril autour de la cité (`utils/secours.py`), lieu et personnes tirés à
+#     l'ACCEPTATION, ramenés à l'antichambre. Une seule escorte ou un seul secours à la fois.
+# La quête porte un bloc `influence` figé à l'acceptation ; c'est
 # `quetes.appliquer_recompenses` — chokepoint unique des récompenses — qui le lit (`appliquer_reussite`).
 #
 # Rendement décroissant (pas de farm, aucun plafond d'offres) : la n-ième réussite de la MÊME offre auprès
@@ -50,10 +60,35 @@ RIVAL = "rival"
 LIBELLES_ETAPE = {
 	"inconnu": "Inconnu", "connu": "Connu", "interlocuteur": "Interlocuteur", "allie": "Allié", RIVAL: "Rival",
 }
-# Mécaniques acceptées dans une offre (premier lot) — chacune déjà en jeu, aucune règle neuve.
-MECANIQUES = ("kill", "collect", "visite", "transport")
-# Mécaniques RENDUES à l'antichambre (la course de transport se solde chez son destinataire).
-RENDUES_ICI = ("kill", "collect", "visite")
+# Mécaniques acceptées dans une offre — chacune déjà en jeu, aucune règle neuve.
+MECANIQUES = ("kill", "collect", "visite", "transport", "chasse", "escorte", "secours", "enigme")
+# Mécaniques RENDUES à l'antichambre (transport, escorte et secours se soldent en arrivant à destination).
+RENDUES_ICI = ("kill", "collect", "visite", "chasse", "enigme")
+# Mécaniques qui confient des personnes : une seule en cours à la fois.
+PERSONNES = ("escorte", "secours")
+# Celles qui visent un être précis : jamais deux fois.
+UNIQUES = ("chasse", "escorte")
+
+# ── Choix au rendu (conception § 4) : une offre SENSIBLE qui rapporte une preuve, un document ou une
+# information porte `rendus = {preuve, concerne, prix, autre?, pegre?}` ; l'objectif atteint, le joueur décide.
+#   remettre  au commanditaire : les impacts de l'offre, son perdant, son cuivre
+#   autre     à `autre`, dans SON antichambre : il doit un service ; le commanditaire l'apprend (trahison)
+#   vendre    à `pegre`, dans son antichambre : `prix` ; `concerne` craint
+#   garder    preuve gardée contre `concerne`, à monnayer UNE fois chez lui (`monnayer_silence`, `prix`)
+#   detruire  rien ne se sait ; `concerne` doit un service
+# Quelle que soit l'issue, l'offre ne revient pas (la preuve est unique). Le milieu clandestin n'existe pas
+# encore : son « + » se pose en Confiance chez la personnalité de la pègre.
+MECANIQUES_A_PREUVE = ("visite", "enigme")
+CLES_RENDUS = ("preuve", "concerne", "prix", "autre", "pegre")
+# issue → [(rôle dans l'affaire, impacts)] ; `remettre` suit l'offre elle-même.
+IMPACTS_ISSUE = {
+	"remettre": [],
+	"autre": [("autre", {"dette": "++"}), ("personnalite", {"confiance": "--"})],
+	"vendre": [("pegre", {"confiance": "+"}), ("concerne", {"crainte": "+"})],
+	"garder": [("personnalite", {"confiance": "-"})],
+	"detruire": [("concerne", {"dette": "+"})],
+}
+IMPACTS_SILENCE = {"crainte": "+", "confiance": "--"}
 
 PREFIXE = "pnj:"
 
@@ -291,6 +326,15 @@ def appliquer_reussite(character: dict, q: dict, get_doc_fn=None) -> dict | None
 		return get_doc_fn(i) if get_doc_fn else None
 
 	pid, sorte = bloc["personnalite"], str(bloc.get("sorte") or "")
+	issue = bloc.get("issue") if bloc.get("rendus") else None
+	if issue:
+		_bloc(character, pid, creer=True).setdefault("issues", {})[sorte] = issue
+	if issue and issue != "remettre":
+		# Étapes rendues : celles de la personnalité chez qui l'on se trouve.
+		ici = bloc["rendus"][{"autre": "autre", "vendre": "pegre"}[issue]] if issue in ("autre", "vendre") else pid
+		avant = etape_de(character, ici, _doc(ici))
+		_appliquer_issue(character, bloc)
+		return {"personnalite": ici, "issue": issue, "etape_avant": avant, "etape": etape_de(character, ici, _doc(ici))}
 	perso = _doc(pid)
 	avant = etape_de(character, pid, perso)
 	appliquer(character, pid, bloc.get("impacts") or {}, repetitions(character, pid, sorte))
@@ -306,6 +350,98 @@ def appliquer_reussite(character: dict, q: dict, get_doc_fn=None) -> dict | None
 		out["perdant"] = {"personnalite": perdant["personnalite"],
 						  "etape": etape_de(character, perdant["personnalite"], _doc(perdant["personnalite"]))}
 	return out
+
+
+# ── Choix au rendu ───────────────────────────────────────────────────────────────
+
+def fautes_rendus(tpl: dict) -> list:
+	"""Fautes du bloc `rendus` d'une offre (vide = lisible, ou bloc absent)."""
+	if "rendus" not in tpl:
+		return []
+	r = tpl["rendus"]
+	if not isinstance(r, dict) or set(r) - set(CLES_RENDUS):
+		return [f"`rendus` = clés {CLES_RENDUS}"]
+	fautes = []
+	if not isinstance(r.get("preuve"), str) or not r["preuve"]:
+		fautes.append("`rendus.preuve` = nom de la preuve")
+	if not _entier_pos(r.get("prix")):
+		fautes.append("`rendus.prix` = cuivre ≥ 1")
+	roles = [r[k] for k in ("concerne", "autre", "pegre") if k in r]
+	if "concerne" not in r or not all(id_personnalite(v) for v in roles):
+		fautes.append("`rendus.concerne` (et `autre`, `pegre`) = pnj:…")
+	elif r.get("pegre") in (r["concerne"], r.get("autre")):
+		fautes.append("`rendus.pegre` ne peut être ni le concerné ni l'autre destinataire")
+	if not ("autre" in r or "pegre" in r):
+		fautes.append("`rendus` : au moins un autre destinataire (`autre` ou `pegre`)")
+	if (tpl.get("objectif") or {}).get("type") not in MECANIQUES_A_PREUVE:
+		fautes.append(f"`rendus` réservé aux objectifs {MECANIQUES_A_PREUVE}")
+	if tpl.get("etape_min", "inconnu") == "inconnu":
+		fautes.append("`rendus` réservé aux offres sensibles (`etape_min` connu ou plus)")
+	return fautes
+
+
+def rendus_de(q: dict) -> dict:
+	"""Bloc `rendus` FIGÉ d'une quête ; vide sans choix (quête prise avant lui : rendue au seul donneur)."""
+	r = ((q or {}).get("influence") or {}).get("rendus")
+	return r if isinstance(r, dict) else {}
+
+
+def issues_ici(q: dict, pid: str) -> list:
+	"""Ce que le joueur peut faire de la preuve dans l'antichambre de `pid`."""
+	r = rendus_de(q)
+	if not r:
+		return []
+	if pid == q["influence"].get("personnalite"):
+		return ["remettre", "garder", "detruire"]
+	return [issue for issue, role in (("autre", "autre"), ("vendre", "pegre")) if r.get(role) == pid]
+
+
+def libelle_issue(issue: str, prix: int = 0) -> str:
+	return {"remettre": "Remettre la preuve", "garder": "Garder la preuve pour vous",
+			"detruire": "Détruire la preuve", "autre": "Remettre la preuve ici",
+			"vendre": f"Vendre la preuve ({prix} cuivre)"}[issue]
+
+
+def quete_a_solder(q: dict, issue: str) -> dict:
+	"""La quête telle qu'on la solde pour cette issue (COPIE) : l'XP est acquise, le cuivre du commanditaire
+	ne se touche qu'en lui remettant la preuve, celui de la pègre qu'en la lui vendant."""
+	rec = dict(q.get("recompenses") or {})
+	if issue != "remettre":
+		rec["cuivre"] = int(rendus_de(q)["prix"]) if issue == "vendre" else 0
+	return dict(q, recompenses=rec, influence=dict(q["influence"], issue=issue))
+
+
+def preuve_deja_soldee(character: dict, pid: str, cle: str) -> bool:
+	return cle in (_bloc(character, pid).get("issues") or {})
+
+
+def preuves_contre(character: dict, pid: str) -> list:
+	"""Preuves gardées contre cette personnalité : [{cle, preuve, prix, personnalite}]."""
+	brut = _bloc(character, pid).get("preuves")
+	return [p for p in brut if isinstance(p, dict)] if isinstance(brut, list) else []
+
+
+def _appliquer_issue(character: dict, bloc: dict) -> None:
+	"""Une issue autre que `remettre` : opinions de chacun, preuve gardée contre le concerné. Mute."""
+	r, issue = bloc["rendus"], bloc["issue"]
+	roles = dict(r, personnalite=bloc["personnalite"])
+	for role, impacts in IMPACTS_ISSUE[issue]:
+		appliquer(character, roles[role], impacts)
+	if issue == "garder":
+		_bloc(character, r["concerne"], creer=True).setdefault("preuves", []).append(
+			{"cle": bloc["sorte"], "preuve": r["preuve"], "prix": r["prix"], "personnalite": bloc["personnalite"]})
+
+
+def monnayer_silence(character: dict, pid: str, cle: str) -> dict | None:
+	"""Chantage, une seule fois par preuve : la preuve part, la personnalité craint et se méfie. Mute les
+	opinions ; le cuivre (`prix`) est crédité par l'appelant. → la preuve, ou None."""
+	preuves = preuves_contre(character, pid)
+	preuve = next((p for p in preuves if p.get("cle") == cle), None)
+	if not preuve:
+		return None
+	_bloc(character, pid)["preuves"] = [p for p in preuves if p is not preuve]
+	appliquer(character, pid, IMPACTS_SILENCE)
+	return preuve
 
 
 def renoncer(character: dict, pid: str) -> dict:
@@ -355,6 +491,21 @@ def fautes_offre(tpl) -> list:
 		if not (isinstance(cargaison, list) and cargaison and all(
 				isinstance(c, dict) and str(c.get("item", "")).startswith("item:") for c in cargaison)):
 			fautes.append(f"{cle} : transport = `cargaison` [{{item, quantite?, poids?}}]")
+	elif type_ == "chasse":
+		if not all(str(obj.get(champ, "")).startswith(prefixe) for champ, prefixe in
+				   (("cible", "espece:"), ("lieu", "lieu:"), ("profil", "profil:"))):
+			fautes.append(f"{cle} : chasse = `cible` espece:…, `lieu` lieu:… et `profil` profil:…")
+	elif type_ == "enigme" and not str(obj.get("cible", "")).startswith("enigme:"):
+		fautes.append(f"{cle} : enigme = `cible` enigme:…")
+	elif type_ == "escorte":
+		proteges, rdv = obj.get("proteges"), obj.get("rencontre")
+		if not str(obj.get("destination", "")).startswith("lieu:"):
+			fautes.append(f"{cle} : escorte = `destination` lieu:…")
+		if not (isinstance(proteges, list) and proteges and all(
+				isinstance(p, dict) and p.get("prenom") and p.get("race") for p in proteges)):
+			fautes.append(f"{cle} : escorte = `proteges` [{{prenom, race, …}}]")
+		if rdv is not None and not (isinstance(rdv, dict) and str(rdv.get("lieu", "")).startswith("lieu:")):
+			fautes.append(f"{cle} : escorte = `rencontre` {{lieu: lieu:…, zones?, position?}}")
 	if "localisation" in tpl:
 		loc = tpl["localisation"]
 		if type_ not in ("kill", "collect"):
@@ -363,6 +514,7 @@ def fautes_offre(tpl) -> list:
 			fautes.append(f"{cle} : `localisation` = {{lieu: lieu:…, position: {{x, y}}}} (sans rencontre)")
 	if "conditions" in tpl:
 		fautes += [f"{cle} : {f}" for f in fautes_conditions(tpl["conditions"])]
+	fautes += [f"{cle} : {f}" for f in fautes_rendus(tpl)]
 	rec = tpl.get("recompenses")
 	if rec is not None and not (isinstance(rec, dict) and all(
 			isinstance(rec.get(k, 0), int) and not isinstance(rec.get(k, 0), bool) and rec.get(k, 0) >= 0
@@ -405,6 +557,9 @@ def fautes_personnalite(doc: dict) -> list:
 	for tpl in offres:
 		if isinstance(tpl, dict) and ((tpl.get("perdant") or {}).get("personnalite") == doc.get("_id")):
 			fautes.append(f"{tpl.get('cle')} : le perdant ne peut être la personnalité elle-même")
+		r = tpl.get("rendus") if isinstance(tpl, dict) else None
+		if isinstance(r, dict) and doc.get("_id") in (r.get("concerne"), r.get("autre"), r.get("pegre")):
+			fautes.append(f"{tpl.get('cle')} : le commanditaire ne peut être un autre rôle de `rendus`")
 	return fautes
 
 
@@ -417,15 +572,33 @@ def quete_en_cours(character: dict, pid: str, cle: str) -> bool:
 	return False
 
 
+def _objectif_ouvert(tpl: dict, character: dict, pid: str) -> bool:
+	"""L'état du personnage laisse-t-il prendre cet objectif ? Énigme déjà résolue (pour toujours), bête
+	déjà abattue ou personne déjà conduite ⇒ non ; une personne à la fois sous sa garde."""
+	obj = tpl["objectif"]
+	if tpl.get("rendus") and preuve_deja_soldee(character, pid, tpl["cle"]):
+		return False
+	if obj["type"] in UNIQUES and repetitions(character, pid, tpl["cle"]):
+		return False
+	if obj["type"] == "enigme":
+		from utils.enigmes import est_resolue  # paresseux : ce module reste pur à l'import
+		return not est_resolue(character, obj["cible"])
+	if obj["type"] in PERSONNES:
+		return not any((q.get("objectif") or {}).get("type") == "escorte"
+					   for q in (character or {}).get("quetes_actives") or [])
+	return True
+
+
 def offres_eligibles(perso_doc: dict, character: dict) -> list:
 	"""Offres écrites jouables, ouvertes par l'étape et leurs `conditions`, sans quête de la même offre en
-	cours. Rival ⇒ aucune."""
+	cours, et dont l'objectif reste ouvert (`_objectif_ouvert`). Rival ⇒ aucune."""
 	pid = perso_doc.get("_id")
 	et = etape_de(character, pid, perso_doc)
 	return [tpl for tpl in bloc_perso(perso_doc).get("offres") or []
 			if not fautes_offre(tpl) and etape_atteinte(et, tpl.get("etape_min", "inconnu"))
 			and conditions_ok(character, tpl.get("conditions"))
-			and not quete_en_cours(character, pid, tpl["cle"])]
+			and not quete_en_cours(character, pid, tpl["cle"])
+			and _objectif_ouvert(tpl, character, pid)]
 
 
 def passage_courant(character: dict, lieu_id: str) -> int:
@@ -434,9 +607,10 @@ def passage_courant(character: dict, lieu_id: str) -> int:
 	return n if isinstance(n, int) and not isinstance(n, bool) else 0
 
 
-def offres_tirees(character: dict, perso_doc: dict, rand_fn=random.random) -> tuple:
+def offres_tirees(character: dict, perso_doc: dict, rand_fn=random.random, possible_fn=None) -> tuple:
 	"""Les clés d'offres tirées pour CE passage dans l'antichambre ; tire si le passage a changé.
-	Mute `character["influence_offres"]`. → (cles, a_sauver)."""
+	`possible_fn(tpl)` (facultatif) écarte du TIRAGE ce que le monde ne permet pas (secours sans personne à
+	secourir). Mute `character["influence_offres"]`. → (cles, a_sauver)."""
 	pid, lieu = perso_doc.get("_id"), bloc_perso(perso_doc).get("antichambre")
 	passage = passage_courant(character, lieu)
 	tous = character.get("influence_offres")
@@ -446,7 +620,8 @@ def offres_tirees(character: dict, perso_doc: dict, rand_fn=random.random) -> tu
 	if isinstance(tirage, dict) and tirage.get("lieu") == lieu and tirage.get("passage") == passage \
 			and isinstance(tirage.get("cles"), list):
 		return list(tirage["cles"]), False
-	eligibles = [tpl["cle"] for tpl in offres_eligibles(perso_doc, character)]
+	eligibles = [tpl["cle"] for tpl in offres_eligibles(perso_doc, character)
+				 if possible_fn is None or possible_fn(tpl)]
 	nb = max(0, int(character_stats.INFLUENCE_OFFRES_MAX))
 	cles = []
 	while eligibles and len(cles) < nb:
@@ -476,6 +651,8 @@ def bloc_influence(perso_doc: dict, tpl: dict) -> dict:
 	if tpl.get("perdant"):
 		bloc["perdant"] = {"personnalite": tpl["perdant"]["personnalite"],
 						   "impacts": dict(tpl["perdant"]["impacts"])}
+	if tpl.get("rendus"):
+		bloc["rendus"] = dict(tpl["rendus"])
 	return bloc
 
 
@@ -485,10 +662,10 @@ def quete_id(perso_doc: dict, tpl: dict, uid: str | None = None) -> str:
 
 
 def construire_quete(perso_doc: dict, tpl: dict, uid: str | None = None) -> dict:
-	"""Doc d'offre `kill` / `collect` / `visite` au format du moteur (`quetes.snapshot_quete` le fige),
+	"""Doc d'offre `kill` / `collect` / `visite` / `enigme` au format du moteur (`quetes.snapshot_quete` le fige),
 	donneur = la personnalité. Rang affiché : celui écrit, sinon F (non renseigné)."""
 	obj = dict(tpl["objectif"])
-	if obj["type"] == "visite":
+	if obj["type"] in ("visite", "enigme"):
 		obj["quantite"] = 1
 	rec = tpl.get("recompenses") or {}
 	return {
@@ -502,6 +679,51 @@ def construire_quete(perso_doc: dict, tpl: dict, uid: str | None = None) -> dict
 		"objectif": {k: obj[k] for k in ("type", "cible", "quantite") if k in obj},
 		"recompenses": {"xp": int(rec.get("xp", 0)), "cuivre": int(rec.get("cuivre", 0)), "items": []},
 	}
+
+
+def construire_chasse(perso_doc: dict, tpl: dict, get_doc_fn, connexions: list | None = None,
+					  uid: str | None = None) -> dict | None:
+	"""Doc d'offre `chasse` : la case de la bête se tire ICI, à l'acceptation, comme pour une
+	chasse du tableau (`quetes._generer_chasse`). `connexions` = celles de la cité : sur une carte de pays,
+	la bête se tient à portée de ses portes. None si la bête ne hante plus ce lieu."""
+	from utils import chasse, quetes, rang_quete, zones  # paresseux : quetes importe ce module
+	obj = tpl["objectif"]
+	lieu, espece = get_doc_fn(obj["lieu"]), get_doc_fn(obj["cible"])
+	if not lieu or not espece:
+		return None
+	lieu = zones.peupler_lieu(lieu, get_doc_fn)
+	if lieu.get("categorie") == "pays":
+		cite = bloc_perso(perso_doc).get("cite")
+		portes = [n["pos"] for c in connexions or [] if any(n.get("lieu") == cite for n in c.get("nodes") or [])
+				  for n in c["nodes"] if n.get("lieu") == lieu["_id"] and n.get("pos")]
+		lieu = quetes.pays_a_portee(lieu, portes, int(character_stats.QUETE_PAYS_RAYON))
+	position = chasse.position_de_chasse(lieu, espece)
+	if position is None:
+		return None
+	q = construire_quete(perso_doc, tpl, uid)
+	q["objectif"] = {"type": "chasse", "cible": obj["cible"], "lieu": obj["lieu"], "profil": obj["profil"],
+					 "quantite": 1, "position": position}
+	if not tpl.get("rang"):
+		q["rang"] = rang_quete.rang_menace(q["objectif"], get_doc_fn) or "F"
+	return q
+
+
+def spec_escorte(perso_doc: dict, tpl: dict, uid: str | None = None) -> dict:
+	"""Spec au format `services.escorte.offre` pour `escorte.generer_escorte_authoree`. Sans `rencontre`,
+	la personne attend à l'antichambre et part aussitôt avec le joueur."""
+	obj = tpl["objectif"]
+	rec = tpl.get("recompenses") or {}
+	spec = {
+		"id": quete_id(perso_doc, tpl, uid),
+		"titre": tpl["titre"],
+		"description": tpl.get("description", ""),
+		"destination": obj["destination"],
+		"proteges": [dict(p) for p in obj["proteges"]],
+		"recompenses": {k: int(rec.get(k, 0)) for k in ("xp", "cuivre")},
+	}
+	if obj.get("rencontre"):
+		spec["rencontre"] = dict(obj["rencontre"])
+	return spec
 
 
 def localisation_de(tpl: dict) -> dict | None:
@@ -546,7 +768,7 @@ def lieu_de_remise(q: dict) -> str | None:
 def vue_offre(tpl: dict, nom_cible_fn=None) -> dict:
 	"""Vue client d'une offre : rien des impacts ni du perdant (les opinions restent cachées)."""
 	obj = tpl["objectif"]
-	cible = obj.get("destination") if obj["type"] == "transport" else obj.get("cible")
+	cible = obj.get("destination") if obj["type"] in ("transport", "escorte") else obj.get("cible")
 	return {
 		"cle": tpl["cle"],
 		"titre": tpl["titre"],
@@ -554,6 +776,9 @@ def vue_offre(tpl: dict, nom_cible_fn=None) -> dict:
 		"type": obj["type"],
 		"quantite": obj.get("quantite", 1),
 		"cible_nom": nom_cible_fn(cible) if nom_cible_fn and cible else cible,
+		**({"lieu_nom": nom_cible_fn(obj["lieu"]) if nom_cible_fn else obj["lieu"]} if obj["type"] == "chasse" else {}),
+		**({"qui": ", ".join(p["prenom"] for p in obj["proteges"])} if obj["type"] == "escorte" else {}),
 		"recompenses": {k: int((tpl.get("recompenses") or {}).get(k, 0)) for k in ("xp", "cuivre")},
+		**({"preuve": tpl["rendus"]["preuve"]} if tpl.get("rendus") else {}),
 		"sensible": tpl.get("etape_min", "inconnu") != "inconnu" or bool(tpl.get("conditions")),
 	}

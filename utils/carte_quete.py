@@ -177,18 +177,21 @@ def localisation_visite(cible: str, get_doc_fn, graphe: dict) -> dict | None:
 
 def localiser(q: dict, get_doc_fn, graphe_fn) -> dict | None:
 	"""La localisation de carte d'une quête active sans `localisation` propre, ou None.
-	Kill / collect / visite seulement (chasse, escorte, transport ont leur propre carte).
+	Kill / collect / visite / enigme seulement (chasse, escorte, transport ont leur propre carte).
 	`graphe_fn()` rend le graphe des lieux, lu seulement quand il sert (visite, zone dérivée)."""
 	obj = (q or {}).get("objectif") or {}
 	type_ = obj.get("type")
-	if type_ not in ("kill", "collect", "visite"):
+	if type_ not in ("kill", "collect", "visite", "enigme"):
 		return None
 	bloc = q.get("influence") or {}
 	loc = localisation_relue(q, get_doc_fn)
 	if loc:
 		return dict(loc, depart=bloc.get("lieu"))
-	if type_ == "visite":
-		loc = localisation_visite(obj.get("cible"), get_doc_fn, graphe_fn())
+	if type_ in ("visite", "enigme"):
+		cible = obj.get("cible")
+		if type_ == "enigme":   # la porte du lieu où l'énigme s'ouvre
+			cible = next(iter((get_doc_fn(cible) or {}).get("lieux") or []), None)
+		loc = localisation_visite(cible, get_doc_fn, graphe_fn())
 		return dict(loc, depart=bloc.get("lieu")) if loc else None
 	if bloc.get("cite"):
 		return localisation_derivee(bloc["cite"], obj.get("cible"), bloc.get("lieu"), get_doc_fn, graphe_fn())
