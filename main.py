@@ -91,6 +91,7 @@ from utils import echanges_cite
 from utils import auberge as auberge_util
 from utils import scriptorium as scriptorium_util
 from utils import renseignement as renseignement_util
+from utils import artisans_legende
 from utils import commande as commande_util
 from utils import escorte as escorte_util
 from utils import offres as offres_util
@@ -1303,6 +1304,10 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 		commande_util.voisins_cite(grid_doc, find_docs)
 		if commande_util.lieu_commande_revente(grid_doc) else None)
 	est_sur_mesure = commande_util.lieu_fabrique_sur_mesure(grid_doc)
+	# Artisan de légende (utils/artisans_legende.py) : un comptoir de sur-mesure SEUL, sans rayon,
+	# ouvert après son épreuve.
+	est_artisan_legende = artisans_legende.ouvert(character, grid_doc)
+	est_commande = est_commande or est_artisan_legende
 	# « Passer la nuit » est une action de la SIDEBAR, pas du panneau : elle doit donc être
 	# servie ici. Le log part avec — le client l'égrène PENDANT que le POST est en vol, et
 	# il ne l'aurait pas en main s'il fallait d'abord ouvrir la salle commune. Même raison
@@ -1443,6 +1448,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 			"renseignement_dispo": renseignement_dispo,
 			"est_commande": est_commande,
 			"est_sur_mesure": est_sur_mesure,
+			"est_artisan_legende": est_artisan_legende,
 			# Pastilles de l'entonnoir du panneau marchand (catalogue statique, cf. utils/filtres_boutique).
 			"filtres_boutique": filtres_boutique.catalogue(),
 			"auberge_nuit": auberge_nuit,

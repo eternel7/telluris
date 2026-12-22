@@ -1,7 +1,7 @@
 # Les artisans de légende en jeu — règles et premier lot
 
 - **Rédigé le :** 22/12/2026, avec le récit [Les artisans mythiques](../monde/20261222_artisans_mythiques.md).
-- **Statut :** **décidé** par l'Auteur (22/12/2026, questionnaires), sauf les passages `?{…}?`, proposés. Rien n'est encore en jeu.
+- **Statut :** **décidé** par l'Auteur (22/12/2026, questionnaires), sauf les passages `?{…}?`, proposés. Lot 1 écrit (moteur et contenu), à importer.
 
 ## 1. Les règles
 
@@ -24,24 +24,24 @@
 
 - **Lieux** : Dimmuborgir, au nord-est d'Akureyri, près de Mývatn ; la forge, dessous, sous le Krafla.
 - **Objets** : toutes les armes, fouets compris, et les armures de métal.
-- **Réserve** : ?{fer et acier d'Islande seulement.}?
+- **Réserve** : ?{fer et acier seulement.}?
 
 ### L'épreuve — « Tenir le soufflet »
 
 1. Le feu baisse. Brokkr demande une **braise de Muspell**, prise sur une salamandre de braise ou un fils de Muspell.
 2. Au retour, le joueur tient le soufflet pendant que Sindri forge. Une mouche se pose sur sa main, puis son cou, puis sa paupière. La chasser gâche la pièce : on recommence, sans autre perte. Ne pas bouger réussit.
 
-**Point ouvert** : ces créatures ne vivent que dans *Les braises de Muspell*, derrière la porte du Nord de Reykjavik, où l'on n'entre qu'au **rang B**, avec un mandat de Hallveig. L'épreuve aurait donc un rang de fait. ?{Mettre aussi une salamandre de braise dans les galeries du Krafla, sur le chemin de la forge : l'épreuve se joue alors sur place, sans rang.}?
+**Décidé** (Auteur, 22/12/2026) : ces créatures ne vivent que dans *Les braises de Muspell*, derrière la porte du Nord de Reykjavik, où l'on n'entre qu'au **rang B**. L'épreuve a donc un rang de fait, et on le garde.
 
 ### Les rumeurs
 
 Canaux décidés : clients des tavernes, artisans de Reykjavik, un livre, 🔎 Se renseigner. Chacun ne donne qu'un morceau de la piste.
 
-- ?{Un client neuf, *Au Long Navire de la Baie* : un marteau sous la lave, près de Mývatn, les nuits sans vent.}?
-- ?{Þórir, à *La Halte des Fumées* : ses cousins du nord laissent du fer devant une grotte et retrouvent leurs outils réparés.}?
-- ?{L'arsenal, l'armurerie et la manufacture du cuir de Reykjavik : ils rendent la pièce et parlent de deux frères.}?
-- ?{Un livre au scriptorium : le pari de Loki, la mouche, le manche trop court. C'est l'indice de l'épreuve.}?
-- ?{🔎 Se renseigner, selon le jet : le nord de l'île, la région de Mývatn, Dimmuborgir.}?
+- **Hrafnhildr**, qui gratte le soufre, à *La Halte des Fumées* : le marteau sous la lave de Mývatn, les nuits sans vent.
+- **Eyvindr**, baleinier, *Au Long Navire de la Baie* : son harpon repris, l'offrande brûlée pour rien, le soufflet.
+- **Yrsa** (l'arsenal) : ils prennent ce qu'elle ne saurait pas refaire. **Dólgr** (l'armurerie) : il leur faut le feu de derrière la porte du Nord. **Salgerðr** (le cuir) : ni cuir ni étoffe, et ne pas s'essuyer.
+- *Le Manche trop court*, livre des scriptoriums d'Islande : le pari de Loki et la mouche. C'est l'indice de l'épreuve.
+- 🔎 Se renseigner, selon le jet : le nord de l'île, la région de Mývatn, Dimmuborgir.
 
 ### Les images
 
@@ -49,7 +49,7 @@ Prompts écrits et coût annoncé d'abord ; aucun lot Gemini sans l'accord de l'
 
 ## 4. Le moteur
 
-- La base existe : pièce apportée et retouche (`commande.exemplaires_base`, `routers/commande._resoudre`). Verrou à lever : l'objet doit figurer au catalogue du lieu (`commande.catalogue_commandable`).
+- `utils/artisans_legende.py` ; circuit : pièce apportée et retouche (`routers/commande._resoudre`). Détail : compétence `telluris-economie`.
 - Un bloc `artisan_legende` sur le lieu : familles, quête d'épreuve, réserve. Son catalogue est fait des pièces **portées par le groupe** qui entrent dans sa famille ; la pièce apportée est obligatoire.
 - Offrande contrôlée au devis, retirée au paiement avec les autres matières.
 - 🔎 : un sujet « artisan de légende ».

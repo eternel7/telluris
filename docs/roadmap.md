@@ -176,10 +176,10 @@ fabrication ordinaires ; il demande que les matières lui soient fournies (rése
 - **Documents** : récit `docs/lore/monde/20261222_artisans_mythiques.md` · règles et lots
   `docs/lore/systemes/20261222_artisans_de_legende.md` · liste complète des 34 artisans
   `docs/archives/lore/monde/20261222_artisans_mythiques.md`.
-- [ ] **Moteur** : pièce apportée façonnée hors catalogue ; tout le reste (`matiere_acceptee`, conflits, plafonds) inchangé.
-- [ ] **Lot 1, Islande** : Brokkr et Sindri, sous le Krafla par Dimmuborgir ; épreuve « Tenir le soufflet » ; rumeurs.
-- [ ] À trancher : la braise de l'épreuve n'existe que dans un donjon de rang B ; une salamandre dans les galeries du
-  Krafla lèverait ce rang de fait.
+- [x] **Moteur** (22/12) : `utils/artisans_legende.py`, bloc `artisan_legende` d'un lieu ; plafonds et familles inchangés.
+- [ ] **Lot 1, Islande** : écrit (22/12), `jsons/artisans_legende_a_importer.json` à importer. Restent les 9 images
+  (`dev/gen_images_artisans_legende.py`, prompts prêts, accord de l'Auteur attendu) ; provisoires en attendant.
+- **Tranché (Auteur, 22/12)** : la braise reste dans le donjon ; l'épreuve est de rang B de fait.
 - [ ] **Lot 2, Norvège** : les fils d'Ivaldi ; demande la cité de **Nidaros**, dont seul le sanctuaire-portail existe.
 - [ ] **Lot 3, Irlande** : Goibniu, Luchta, Credne ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour l'atteindre.
 
