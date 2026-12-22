@@ -68,11 +68,12 @@ Une entente se vote dans **chaque** cité concernée, selon son régime.
 
 | Décision | Impact |
 |---|---|
-| **Rendre une affaire** à une personnalité | ses opinions montent selon l'offre ; moitié moins à chaque répétition ; l'Intérêt ne monte qu'une fois |
+| **Rendre une affaire** à une personnalité | ses opinions montent selon l'offre ; moitié moins à chaque répétition, jamais sous le quart ; un service qu'on lui doit s'acquitte un peu ; l'Intérêt ne monte qu'une fois |
 | **Accepter une affaire sensible** (étape « connu ») | un autre y perd, le plus souvent Intérêt − chez la personnalité desservie |
 | **Abandonner** une affaire | Confiance − |
 | **Laisser mourir** une personne escortée | l'affaire échoue, Confiance − |
-| **Devenir allié** (somme 25) ou **interlocuteur** (12) | étape affichée ; aucune faveur encore (roadmap § 6) |
+| **Demander une faveur** (interlocuteur) | consomme la Dette, puis endette : plus de faveur tant qu'on doit un service |
+| **Devenir allié** (somme 25) ou **interlocuteur** (12) | étape affichée ; dès interlocuteur, une faveur se demande : prix de faveur dans la cité (24 h), lieu exact de la cible d'une quête, bureau du maître de Guilde |
 | **Devenir rival** (−5) | l'antichambre ne confie plus rien |
 | **Issue de Hemo à Mu** (Institut, Templiers, réparer) | souvenir durable chez Whetu, Hemi ou Rongo |
 
@@ -84,14 +85,13 @@ Une affaire sensible qui rapporte une preuve (quinze en jeu) se conclut d'une se
 |---|---|
 | **Remettre** la preuve au commanditaire | impacts et cuivre de l'affaire ; la personnalité desservie : Intérêt − |
 | **La remettre à un autre** | Dette ++ chez lui ; commanditaire Confiance −− (trahison) |
-| **La vendre** à la pègre | 120 cuivre ; le chef de la pègre Confiance + ; le concerné Crainte + |
+| **La vendre** à la pègre | 120 cuivre ; le chef de la pègre Confiance + ; le concerné Crainte + ; commanditaire Confiance − |
 | **La garder** | commanditaire Confiance − ; à monnayer une seule fois chez le concerné : 120 cuivre, Crainte +, Confiance −− |
-| **La détruire** | rien ne se sait ; Dette + de la personne protégée |
+| **La détruire** | rien ne se sait ; Dette + de la personne protégée ; commanditaire Confiance − |
 
 ## 4. Décisions du joueur, conçues et absentes
 
 | Décision | Impact prévu (`conception_interactions_influence.md` § 5, § 9) |
 |---|---|
-| **Demander une faveur** | consomme la Dette ; laissez-passer, remise ou renseignement |
 | **Donner son avis** (interlocuteur), **demander un vote** (allié) | pèse sur la décision de la semaine |
 | **Disputer une affaire** à un autre joueur | un seul l'emporte ; accord de taverne possible |

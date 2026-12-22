@@ -32,8 +32,8 @@
 # `quetes.appliquer_recompenses` — chokepoint unique des récompenses — qui le lit (`appliquer_reussite`).
 #
 # Rendement décroissant (pas de farm, aucun plafond d'offres) : la n-ième réussite de la MÊME offre auprès
-# de la même personnalité ne rapporte que `INFLUENCE_DECROISSANCE ** n` de ses gains, et l'Intérêt ne monte
-# qu'à la première (« jamais par la répétition »). Les baisses, elles, tombent entières.
+# de la même personnalité ne rapporte que `INFLUENCE_DECROISSANCE ** n` de ses gains (jamais moins que
+# `INFLUENCE_RENDEMENT_MIN`), et l'Intérêt ne monte qu'à la première (« jamais par la répétition »). Les baisses, elles, tombent entières.
 #
 # Aucun avantage de combat : rien ici ne touche équipement, stats ou PV (canon § 12).
 #
@@ -76,6 +76,7 @@ UNIQUES = ("chasse", "escorte")
 #   vendre    à `pegre`, dans son antichambre : `prix` ; `concerne` craint
 #   garder    preuve gardée contre `concerne`, à monnayer UNE fois chez lui (`monnayer_silence`, `prix`)
 #   detruire  rien ne se sait ; `concerne` doit un service
+# Vendre, garder, détruire : la mission n'est pas rendue, Confiance − du commanditaire (Auteur, 22/12).
 # Quelle que soit l'issue, l'offre ne revient pas (la preuve est unique). Le milieu clandestin n'existe pas
 # encore : son « + » se pose en Confiance chez la personnalité de la pègre.
 MECANIQUES_A_PREUVE = ("visite", "enigme")
@@ -84,11 +85,24 @@ CLES_RENDUS = ("preuve", "concerne", "prix", "autre", "pegre")
 IMPACTS_ISSUE = {
 	"remettre": [],
 	"autre": [("autre", {"dette": "++"}), ("personnalite", {"confiance": "--"})],
-	"vendre": [("pegre", {"confiance": "+"}), ("concerne", {"crainte": "+"})],
+	"vendre": [("pegre", {"confiance": "+"}), ("concerne", {"crainte": "+"}), ("personnalite", {"confiance": "-"})],
 	"garder": [("personnalite", {"confiance": "-"})],
-	"detruire": [("concerne", {"dette": "+"})],
+	"detruire": [("concerne", {"dette": "+"}), ("personnalite", {"confiance": "-"})],
 }
 IMPACTS_SILENCE = {"crainte": "+", "confiance": "--"}
+
+# ── Faveurs (conception § 5) : `influence.faveurs = [{cle, titre, type, description?, lieu?}]`, à demander
+# une fois `interlocuteur`. Une faveur consomme de la Dette (COUT_FAVEUR), jusqu'à faire du joueur l'obligé de la
+# personnalité : tant que la Dette est négative, plus aucune faveur, et chaque affaire menée pour elle en
+# rembourse REMBOURSEMENT. Aucune n'aide au combat (canon § 12).
+#   remise          prix de faveur chez les marchands de sa cité, INFLUENCE_FAVEUR_REMISE_H (temps réel) ; lu par
+#                   `marche._avec_faveur`, la relation (`value`) ne bouge pas
+#   renseignement   lieu exact, sans jet ni portée, de ce que cherche une quête en cours (kill / collect)
+#   laissez_passer  ouvre `lieu` (bloc `acces`) comme le ferait son gardien
+FAVEURS = ("remise", "renseignement", "laissez_passer")
+ETAPE_FAVEUR = "interlocuteur"
+COUT_FAVEUR = "--"
+REMBOURSEMENT = "+"
 
 PREFIXE = "pnj:"
 
@@ -102,6 +116,7 @@ _INDICES = {
 	("dependance", 1): "On compte sur vous.",
 	("crainte", 1): "On vous surveille de près.",
 	("dette", 1): "On vous doit un service.",
+	("dette", -1): "Vous lui devez un service.",
 	("interet", 1): "Vos vues s'accordent.",
 	("interet", -1): "Vos intérêts divergent.",
 }
@@ -287,7 +302,8 @@ def appliquer(character: dict, pid: str, impacts: dict, repetitions: int = 0) ->
 	les hausses en sont réduites (et l'Intérêt n'en a aucune), les baisses jamais. → {opinion: delta}."""
 	if not impacts_valides(impacts):
 		return {}
-	facteur = float(character_stats.INFLUENCE_DECROISSANCE) ** max(0, int(repetitions))
+	facteur = max(float(character_stats.INFLUENCE_DECROISSANCE) ** max(0, int(repetitions)),
+				  float(character_stats.INFLUENCE_RENDEMENT_MIN))
 	bloc = _bloc(character, pid, creer=True)
 	op = bloc.get("opinions")
 	if not isinstance(op, dict):
@@ -337,7 +353,10 @@ def appliquer_reussite(character: dict, q: dict, get_doc_fn=None) -> dict | None
 		return {"personnalite": ici, "issue": issue, "etape_avant": avant, "etape": etape_de(character, ici, _doc(ici))}
 	perso = _doc(pid)
 	avant = etape_de(character, pid, perso)
+	du = _stockees(character, pid)["dette"]
 	appliquer(character, pid, bloc.get("impacts") or {}, repetitions(character, pid, sorte))
+	if du < 0:
+		_rembourser(character, pid)
 	if sorte:
 		sortes = _bloc(character, pid, creer=True).setdefault("sortes", {})
 		sortes[sorte] = repetitions(character, pid, sorte) + 1
@@ -450,6 +469,113 @@ def renoncer(character: dict, pid: str) -> dict:
 	return appliquer(character, pid, {"confiance": "-"})
 
 
+# ── Faveurs ──────────────────────────────────────────────────────────────────────
+
+def _rembourser(character: dict, pid: str) -> None:
+	"""Une affaire menée pour une personnalité à qui l'on doit un service : la dette du joueur s'allège,
+	sans jamais devenir un crédit (ni décroissance par répétition). Mute."""
+	dette = _stockees(character, pid)["dette"]
+	if dette < 0:
+		_bloc(character, pid)["opinions"]["dette"] = min(0.0, _borner(dette + montant(REMBOURSEMENT)))
+
+
+def fautes_faveur(f) -> list:
+	"""Fautes d'une faveur écrite (vide = lisible)."""
+	if not isinstance(f, dict):
+		return ["faveur illisible"]
+	cle = f.get("cle")
+	fautes = []
+	if not isinstance(cle, str) or not cle.replace("_", "").isalnum():
+		fautes.append(f"faveur : `cle` illisible : {cle!r}")
+	if not f.get("titre"):
+		fautes.append(f"faveur {cle} : `titre` manquant")
+	if f.get("type") not in FAVEURS:
+		fautes.append(f"faveur {cle} : `type` hors {FAVEURS}")
+	if (f.get("type") == "laissez_passer") != str(f.get("lieu", "")).startswith("lieu:"):
+		fautes.append(f"faveur {cle} : `lieu` lieu:… pour un laissez_passer, et lui seul")
+	return fautes
+
+
+def faveurs_de(perso_doc: dict) -> list:
+	return [f for f in bloc_perso(perso_doc).get("faveurs") or [] if not fautes_faveur(f)]
+
+
+def quetes_a_renseigner(character: dict) -> list:
+	"""Quêtes en cours dont la cible se cherche encore (une chasse porte déjà sa carte)."""
+	from utils import quetes  # paresseux : quetes importe déjà ce module
+	return [q for q in (character or {}).get("quetes_actives") or []
+			if (q.get("objectif") or {}).get("type") in ("kill", "collect") and (q["objectif"].get("cible"))
+			and not quetes.objectif_atteint(character, q)]
+
+
+def remise_active(character: dict, cite: str, now: int) -> int:
+	"""Secondes de remise restantes chez les marchands de cette cité (0 = aucune)."""
+	r = ((character or {}).get("influence_remises") or {}).get(cite)
+	fin = r.get("jusqu_a") if isinstance(r, dict) else 0
+	return max(0, int(fin) - int(now)) if isinstance(fin, (int, float)) and not isinstance(fin, bool) else 0
+
+
+def relation_de_faveur(character: dict, portees, now: int) -> int:
+	"""Relation dont valent les prix d'une boutique (ses portées : lieu → cité → pays) sous une remise ; 0 sinon."""
+	return (int(character_stats.INFLUENCE_FAVEUR_REMISE_RELATION)
+			if any(remise_active(character, p, now) for p in portees) else 0)
+
+
+def duree_txt(secondes: int) -> str:
+	"""Durée RÉELLE dite dans l'interface."""
+	return f"{-(-secondes // 3600)} h" if secondes > 3600 else f"{max(1, -(-secondes // 60))} min"
+
+
+def refus_faveur(character: dict, perso_doc: dict, f: dict, now: int, get_doc_fn) -> str | None:
+	"""Pourquoi cette faveur ne s'obtient pas maintenant, dit au joueur ; None si elle s'accorde."""
+	op = opinions(character, perso_doc.get("_id"), perso_doc)
+	if etape(op) == RIVAL:
+		return "On ne vous accorde plus rien ici."
+	if op["dette"] < 0:
+		return "Vous lui devez déjà un service : menez d'abord ses affaires."
+	if not etape_atteinte(etape(op), ETAPE_FAVEUR):
+		return f"Étape exigée : {LIBELLES_ETAPE[ETAPE_FAVEUR]}."
+	if f["type"] == "remise":
+		reste = remise_active(character, bloc_perso(perso_doc).get("cite"), now)
+		return f"Remise déjà en cours dans la cité, encore {duree_txt(reste)}." if reste else None
+	if f["type"] == "renseignement":
+		return None if quetes_a_renseigner(character) else "Aucune quête en cours dont la cible se cherche."
+	from utils import acces
+	lieu = get_doc_fn(f["lieu"])
+	if not lieu:
+		return "Cette porte n'existe plus."
+	return "Cette porte vous est déjà ouverte." if acces.acces_autorise(character, lieu, get_doc_fn)[0] else None
+
+
+def vue_faveurs(character: dict, perso_doc: dict, now: int, get_doc_fn) -> list:
+	"""Faveurs montrées au joueur, dès l'étape `connu` ou tant qu'il doit un service (rien chez une inconnue
+	ou une rivale). `refus` = pourquoi le bouton manque ; `quetes` = ce qu'on peut faire chercher."""
+	op = opinions(character, perso_doc.get("_id"), perso_doc)
+	if etape(op) == RIVAL or not (etape_atteinte(etape(op), "connu") or op["dette"] < 0):
+		return []
+	out = []
+	for f in faveurs_de(perso_doc):
+		v = {k: f.get(k) for k in ("cle", "titre", "type", "description")}
+		v["refus"] = refus_faveur(character, perso_doc, f, now, get_doc_fn)
+		if f["type"] == "remise":
+			v["duree"] = duree_txt(int(character_stats.INFLUENCE_FAVEUR_REMISE_H * 3600))
+		if f["type"] == "renseignement" and not v["refus"]:
+			v["quetes"] = [{"id": q.get("id"), "titre": q.get("titre")} for q in quetes_a_renseigner(character)]
+		out.append(v)
+	return out
+
+
+def accorder_faveur(character: dict, perso_doc: dict, f: dict, now: int, get_doc_fn) -> None:
+	"""Pose l'effet d'une faveur (le renseignement est cherché par l'appelant) et la fait payer. Mute."""
+	if f["type"] == "remise":
+		character.setdefault("influence_remises", {})[bloc_perso(perso_doc)["cite"]] = {
+			"jusqu_a": int(now + character_stats.INFLUENCE_FAVEUR_REMISE_H * 3600), "par": perso_doc["_id"]}
+	elif f["type"] == "laissez_passer":
+		from utils import acces
+		acces.poser_laissez_passer(character, get_doc_fn(f["lieu"]), perso_doc["_id"])
+	appliquer(character, perso_doc["_id"], {"dette": COUT_FAVEUR})
+
+
 # ── Offres de l'antichambre ──────────────────────────────────────────────────────
 
 def _entier_pos(v) -> bool:
@@ -549,6 +675,10 @@ def fautes_personnalite(doc: dict) -> list:
 					fautes.append(f"souvenir illisible : {s!r}")
 				else:
 					fautes += [f"souvenir : {f}" for f in fautes_conditions(s.get("conditions"))]
+	faveurs = b.get("faveurs") or []
+	fautes += [x for f in faveurs for x in fautes_faveur(f)]
+	noms = [f.get("cle") for f in faveurs if isinstance(f, dict)]
+	fautes += [f"faveur en double : {c}" for c in sorted({c for c in noms if noms.count(c) > 1}, key=str)]
 	offres = b.get("offres") or []
 	cles = [t.get("cle") for t in offres if isinstance(t, dict)]
 	fautes += [f"`cle` en double : {c}" for c in sorted({c for c in cles if cles.count(c) > 1})]

@@ -84,6 +84,7 @@ def test_seules_les_offres_bougent_et_les_anciennes_restent():
 							  for o in d["influence"]["offres"] if o["cle"] not in cles]
 		assert hors_lot(doc) == hors_lot(avant)
 		avant["influence"]["offres"] = doc["influence"]["offres"] = None
+		avant["influence"]["faveurs"] = doc["influence"]["faveurs"] = None   # posées par le lot, absentes d'un vieux dump
 		assert G.sans_rev(avant) == G.sans_rev(doc)
 
 
@@ -444,3 +445,179 @@ def test_rendus_reserves_aux_offres_sensibles_qui_rapportent_une_preuve():
 	doc = copy.deepcopy(MONDE[G.PREVOT])
 	doc["influence"]["offres"] = [soi]
 	assert influence.fautes_personnalite(doc)
+
+
+def test_hors_remise_le_commanditaire_perd_toujours_confiance():
+	"""Décision de l'Auteur (22/12) : mission non rendue = Confiance − ; trahison = Confiance −−."""
+	perte = {i: dict(v).get("personnalite", {}).get("confiance") for i, v in influence.IMPACTS_ISSUE.items()}
+	assert perte == {"remettre": None, "autre": "--", "vendre": "-", "garder": "-", "detruire": "-"}
+
+
+# ── Faveurs débloquées par l'étape (conception § 5) ──────────────────────────────
+
+FAVEURS = [(pid, f) for pid, liste in G.FAVEURS.items() for f in liste]
+INTERLOCUTEUR = cs.INFLUENCE_SEUIL_INTERLOCUTEUR
+
+
+def _demander(ri, pid, cle, **extra):
+	return ri.influence_faveur({"id": "u_1"}, {"personnalite": pid, "cle": cle, **extra})
+
+
+def _faveur_de(type_):
+	return next((p, f) for p, f in FAVEURS if f["type"] == type_)
+
+
+@pytest.fixture
+def faveurs(antichambre, monkeypatch):
+	"""L'antichambre, plus ce que lit une faveur : recherche du renseignement et liens du lieu."""
+	from routers import renseignement as rr
+	ri, docs, lire, recevoir, find = antichambre
+	for nom, fn in (("get_doc", lire), ("find_docs", lambda sel, fields=None: find(sel))):
+		monkeypatch.setattr(rr, nom, fn)
+	monkeypatch.setattr(rr.focalisation, "_graphe_cache", {"graphe": None, "at": 0.0})   # cache de process : le monde d'un autre test
+	monkeypatch.setattr(ri, "get_lieu_links", lambda _u: ["lien"])
+	monkeypatch.setattr(ri.journal, "journal_payload", lambda *a, **k: {"entrees": []})
+	return ri, docs, lire, recevoir
+
+
+def test_chaque_personnalite_accorde_une_faveur_du_monde():
+	assert set(G.FAVEURS) == set(G.OFFRES)
+	for pid, liste in G.FAVEURS.items():
+		assert MONDE[pid]["influence"]["faveurs"] == liste and liste
+	assert {f["type"] for _, f in FAVEURS} == set(influence.FAVEURS)
+
+
+def test_l_etape_qui_ouvre_les_faveurs_s_atteint_chez_chacune():
+	"""Joué au moteur : en menant tour à tour ce qu'elle propose, on devient son interlocuteur (sans le plancher
+	INFLUENCE_RENDEMENT_MIN, vingt et une personnalités plafonnaient avant)."""
+	for pid in G.FAVEURS:
+		doc = MONDE[pid]
+		c = {"quetes_terminees": [{"id": x["quete_reussie"]} for o in doc["influence"]["offres"]
+								  for x in o.get("conditions") or []]}
+		for _ in range(40):   # tours : borne d'arrêt, large
+			if influence.etape_atteinte(influence.etape_de(c, pid, doc), influence.ETAPE_FAVEUR):
+				break
+			for o in influence.offres_eligibles(doc, c):
+				influence.appliquer_reussite(c, {"influence": influence.bloc_influence(doc, dict(o, rendus=None))}, MONDE.get)
+		else:
+			pytest.fail(f"{pid} : {influence.opinions(c, pid, doc)}")
+
+
+def test_le_rendement_ne_descend_jamais_sous_son_plancher():
+	c = {}
+	assert influence.appliquer(c, "pnj:x", {"respect": "+"}, 50) == {
+		"respect": round(cs.INFLUENCE_MONTANT_1 * cs.INFLUENCE_RENDEMENT_MIN, 2)}
+
+
+@pytest.mark.parametrize("pid,f", FAVEURS, ids=[f"{p[4:]}-{f['cle']}" for p, f in FAVEURS])
+def test_la_faveur_s_accorde_une_fois_puis_se_doit(faveurs, monkeypatch, pid, f):
+	ri, docs, lire, recevoir = faveurs
+	c = recevoir(pid, respect=INTERLOCUTEUR)
+	c["rangs_guilde"] = {}
+	c["quetes_actives"] = [{"id": "quete:k", "titre": "Bêtes", "objectif": {"type": "kill", "cible": "espece:loup", "quantite": 2}}]
+	monkeypatch.setattr(ri, "piste_exacte", lambda ch, cible: {"texte": "Là-bas."})
+	(vue,) = [v for v in ri._payload(c, lire(pid))["faveurs"] if v["cle"] == f["cle"]]
+	assert vue["refus"] is None and bool(vue.get("quetes")) == (f["type"] == "renseignement")
+	rep = _demander(ri, pid, f["cle"], quete_id="quete:k")
+	assert rep["faveur"]["titre"] == f["titre"] and rep["faveur"]["texte"]
+	assert influence.opinions(c, pid)["dette"] == influence.montant(influence.COUT_FAVEUR)
+	assert "Vous lui devez un service." in rep["indices"]
+	assert all("devez" in v["refus"] for v in rep["faveurs"]) and rep["faveurs"]
+	with pytest.raises(HTTPException) as e:
+		_demander(ri, pid, f["cle"], quete_id="quete:k")
+	assert e.value.status_code == 409
+	if f["type"] == "laissez_passer":
+		assert acces.acces_autorise(c, lire(f["lieu"]), lire)[0] and rep["links"] == ["lien"]
+
+
+@pytest.mark.parametrize("pid,f", FAVEURS, ids=[f"{p[4:]}-{f['cle']}" for p, f in FAVEURS])
+def test_pas_de_faveur_avant_l_etape(faveurs, pid, f):
+	ri, _, lire, recevoir = faveurs
+	c = recevoir(pid)
+	c["rangs_guilde"] = {}
+	depart = influence.rapport(influence.opinions(c, pid, lire(pid)))
+	c["influence"][pid]["opinions"] = {"respect": INTERLOCUTEUR - 1 - depart}
+	assert influence.etape_de(c, pid, lire(pid)) == "connu"
+	avant = copy.deepcopy(c)
+	with pytest.raises(HTTPException) as e:
+		_demander(ri, pid, f["cle"])
+	assert e.value.status_code == 409 and c == avant
+	assert all("Interlocuteur" in v["refus"] for v in ri._payload(c, lire(pid))["faveurs"])
+	c["influence"][pid]["opinions"] = {"confiance": cs.INFLUENCE_SEUIL_RIVAL, "respect": 30}
+	assert ri._payload(c, lire(pid))["faveurs"] == []
+
+
+def test_ce_qu_on_vous_doit_paie_d_abord():
+	c = {"influence": {"pnj:x": {"opinions": {"dette": 6}}}}
+	perso = {"_id": "pnj:x", "influence": {"cite": "lieu:lutecia"}}
+	influence.accorder_faveur(c, perso, {"type": "remise"}, 0, MONDE.get)
+	assert influence.opinions(c, "pnj:x")["dette"] == 3
+
+
+def test_chaque_affaire_menee_rembourse_sans_faire_credit():
+	c = {"influence": {"pnj:x": {"opinions": {"dette": -1.5}, "sortes": {"a": 4}}}}
+	q = {"influence": {"personnalite": "pnj:x", "sorte": "a", "impacts": {"respect": "+"}}}
+	influence.appliquer_reussite(c, q)
+	assert influence.opinions(c, "pnj:x")["dette"] == -0.5
+	influence.appliquer_reussite(c, q)
+	assert influence.opinions(c, "pnj:x")["dette"] == 0
+	influence.appliquer_reussite(c, q)
+	assert influence.opinions(c, "pnj:x")["dette"] == 0
+
+
+def test_la_remise_baisse_les_prix_de_la_cite_et_d_elle_seule_puis_expire(monkeypatch):
+	from utils import marche
+	marche.reset_prix_cache()
+	pid, _ = _faveur_de("remise")
+	cite = MONDE[pid]["influence"]["cite"]
+	boutique = lambda ou: next(d for _, d in sorted(MONDE.items()) if d.get("stock_vente") and d.get("lieu_parent") == ou)
+	c = {"_id": "character:u_1"}
+	prix = lambda l, sens: marche.prix_courant(marche.get_relation(c, l, MONDE.get), "item:x", 100, 200, sens)
+	ici, ailleurs = boutique(cite), boutique("lieu:auxerre")
+	neutre = prix(ici, "achat"), prix(ici, "vente")
+	monkeypatch.setattr(marche.time, "time", lambda: 1000)
+	influence.accorder_faveur(c, MONDE[pid], {"type": "remise"}, 1000, MONDE.get)
+	assert prix(ici, "achat") < neutre[0] and prix(ici, "vente") > neutre[1]
+	assert (prix(ailleurs, "achat"), prix(ailleurs, "vente")) == neutre
+	rel = marche.get_relation(c, ici, MONDE.get)
+	assert rel["value"] == cs.RELATION_INITIALE   # la relation ne bouge pas
+	assert "encore" in influence.refus_faveur(
+		{**c, "influence": {pid: {"opinions": {"respect": 20}}}}, MONDE[pid], {"type": "remise"}, 1000, MONDE.get)
+	monkeypatch.setattr(marche.time, "time", lambda: 1000 + cs.INFLUENCE_FAVEUR_REMISE_H * 3600)
+	assert (prix(ici, "achat"), prix(ici, "vente")) == neutre
+	marche.reset_prix_cache()
+
+
+def test_le_renseignement_nomme_l_endroit_exact_et_va_au_carnet(faveurs):
+	ri, _, _, recevoir = faveurs
+	pid, f = _faveur_de("renseignement")
+	c = recevoir(pid, respect=INTERLOCUTEUR)
+	c["quetes_actives"] = [
+		{"id": "quete:k", "titre": "Loups", "objectif": {"type": "kill", "cible": "espece:loup", "quantite": 2}},
+		{"id": "quete:n", "titre": "Rien", "objectif": {"type": "kill", "cible": "espece:nulle_part", "quantite": 1}}]
+	for quete_id, code in (("quete:n", 409), ("quete:absente", 422), (None, 422)):
+		with pytest.raises(HTTPException) as e:
+			_demander(ri, pid, f["cle"], quete_id=quete_id)
+		assert e.value.status_code == code and influence.opinions(c, pid)["dette"] == 0
+	rep = _demander(ri, pid, f["cle"], quete_id="quete:k")
+	assert "oup" in rep["faveur"]["texte"]
+	assert any(e.get("texte") == rep["faveur"]["texte"] for e in ri.journal.entrees_de(c))
+	assert "espece:loup" in c["bestiaire"] and "journal" in rep
+
+
+def test_la_porte_deja_ouverte_ne_se_paie_pas(faveurs):
+	ri, _, _, recevoir = faveurs
+	pid, f = _faveur_de("laissez_passer")
+	recevoir(pid, respect=INTERLOCUTEUR)   # rang D dans la cité : le bureau est déjà ouvert
+	with pytest.raises(HTTPException) as e:
+		_demander(ri, pid, f["cle"])
+	assert "déjà ouverte" in e.value.detail
+
+
+@pytest.mark.parametrize("faute", [
+	None, {}, {"cle": "a", "titre": "A", "type": "vote"}, {"cle": "a", "type": "remise"},
+	{"cle": "a", "titre": "A", "type": "laissez_passer"}, {"cle": "a", "titre": "A", "type": "remise", "lieu": "lieu:x"},
+])
+def test_faveur_mal_ecrite_refusee_et_jamais_montree(faute):
+	assert influence.fautes_faveur(faute)
+	assert influence.faveurs_de({"influence": {"faveurs": [faute]}}) == []

@@ -365,6 +365,27 @@ def _pistes_pour(cibles: list, m: dict, ctx: dict, donjons: list, boutiques: lis
 	return rens.a_portee(toutes, distances, portee_max=m["portee_max"])
 
 
+def piste_exacte(character: dict, cible_id: str) -> dict | None:
+	"""Faveur d'une personnalité (routers/influence.py) : l'endroit EXACT le plus proche où trouver cette cible,
+	sans méthode, jet ni portée. Inscrit au bestiaire et au carnet (mute, ne sauve pas). None si le monde
+	n'en offre aucun."""
+	lieu_id, index = character.get("lieu", ""), _index_complet()
+	donjons, zones_noms, zones_terrains, boutiques = _sources_monde({"index": index})
+	distances = focalisation.distances_depuis(focalisation.charger_graphe(find_docs), lieu_id)
+	pistes = rens.a_portee(rens.pistes_de(cible_id, rens.SOURCES, index, donjons, boutiques, get_doc), distances, 1)
+	if not pistes:
+		return None
+	res = {"niveau": "exact", "piste": pistes[0]}
+	nom = rens.nom_cible(cible_id, _doc_cible(cible_id))
+	rang = rens.rang_piste(pistes[0], index, donjons, _rang)
+	txt = rens.texte_resultat(res, nom, _nom(character), index, zones_noms, zones_terrains,
+							  {d["_id"]: d.get("nom", "") for d in donjons}, rang, "", cible_id)
+	piste = {"texte": txt["texte"], "cible": cible_id, "cible_nom": nom, "niveau": "exact",
+			 "lieu_id": txt["lieu_id"], "lieu_label": txt["lieu_label"], "rang": rang}
+	rens.apprendre(character, piste, lieu_label(index.get(lieu_id) or {}, lieu_id))
+	return piste
+
+
 def _vitaux(membre: dict) -> dict:
 	d = fiche.derived_de(membre)
 	return {"currentPV": membre.get("currentPV", d["pv_max"]), "pv_max": d["pv_max"],

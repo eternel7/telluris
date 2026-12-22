@@ -1,6 +1,6 @@
 # Interactions d'influence — missions automatiques auprès des personnalités d'une cité
 
-**Statut** : conception arbitrée le 06/12/2026 (§ 8), test à Lutècia. Moteur en jeu le 08/12/2026 (offres kill / collect / visite / transport, antichambre, opinions) : telluris-quetes-pnj § Influence politique ; choix au rendu (§ 4) en jeu le 22/12/2026 ; restent l'horloge politique et les faveurs (§ 5).
+**Statut** : conception arbitrée le 06/12/2026 (§ 8), test à Lutècia. Moteur en jeu le 08/12/2026 (offres kill / collect / visite / transport, antichambre, opinions) : telluris-quetes-pnj § Influence politique ; choix au rendu (§ 4) en jeu le 22/12/2026 ; faveurs de l'interlocuteur (§ 5) en jeu le 22/12/2026 ; reste l'horloge politique (avis, votes, soutiens).
 **Canon** : `docs/lore/systemes/20261201_influence_politique.md` (six opinions, étapes, sept milieux, horloge politique, aucune guerre, aucun coup de force, le joueur ne dirige jamais une cité décrite).
 
 ## 1. Principe
@@ -128,11 +128,11 @@ Une offre automatique devient politique quand le **résultat peut aller à quelq
 |---|---|
 | le **remet** au commanditaire | Confiance ++ du commanditaire |
 | le **remet à un autre** | Dette ++ du destinataire ; commanditaire : Confiance −− (**trahison**, qui se sait) |
-| le **vend** à la pègre | Richesse, Clandestin + ; le concerné : Crainte + |
+| le **vend** à la pègre | Richesse, Clandestin + ; le concerné : Crainte + ; commanditaire : Confiance − |
 | le **garde** | Information (un levier de **chantage** utilisable une fois dans une négociation) ; commanditaire : Confiance − (mission non rendue) |
-| le **détruit** | rien ne se sait ; Dette + de la personne protégée |
+| le **détruit** | rien ne se sait ; Dette + de la personne protégée ; commanditaire : Confiance − (mission non rendue) |
 
-**En jeu** (22/12/2026) : bloc `rendus = {preuve, concerne, prix, autre?, pegre?}` d'une offre visite ou énigme « connu ». Remettre, garder et détruire se décident chez le commanditaire ; remettre à un autre et vendre, dans l'antichambre du preneur. Une issue suffit : l'offre ne revient plus. Une preuve gardée se monnaie une fois chez la personnalité compromise. Choix de mise en œuvre à revoir par l'Auteur : roadmap § 6.
+**En jeu** (22/12/2026) : bloc `rendus = {preuve, concerne, prix, autre?, pegre?}` d'une offre visite ou énigme « connu ». Remettre, garder et détruire se décident chez le commanditaire ; remettre à un autre et vendre, dans l'antichambre du preneur. Une issue suffit : l'offre ne revient plus. Une preuve gardée se monnaie une fois chez la personnalité compromise. Décisions de l'Auteur (22/12) : la vente vaut Confiance + chez le chef de la pègre tant que les milieux n'existent pas ; le silence rapporte le prix de la vente ; l'XP est toujours acquise ; vendre et détruire coûtent Confiance − chez le commanditaire, comme garder.
 
 ## 5. Ce que débloque chaque étape
 
@@ -144,7 +144,7 @@ Une offre automatique devient politique quand le **résultat peut aller à quelq
 | **Allié** | Il vote dans le sens du joueur une fois par décision ; il **soutient une candidature** à une fonction |
 | **Rival** | Offres fermées ; il fait monter les prix, retarde les autorisations, finance des offres **contre** le joueur chez les autres |
 
-Une **faveur demandée** consomme de la Dette ; une offre refusée ou abandonnée coûte de la Confiance (comme le renoncement actuel à une quête de Guilde).
+Une **faveur demandée** consomme de la Dette (`++`), jusqu'à la rendre négative : le joueur doit alors un service, n'obtient plus de faveur, et chaque affaire menée pour cette personnalité en rembourse `+` ; une offre refusée ou abandonnée coûte de la Confiance (comme le renoncement actuel à une quête de Guilde).
 
 ## 6. Rythme et garde-fous
 
@@ -174,7 +174,7 @@ Une **faveur demandée** consomme de la Dette ; une offre refusée ou abandonné
 | **Chantage** | **Contre les PNJ seulement**, utilisable une fois contre la personnalité compromise (Crainte +, Confiance −−) |
 | **Cadence** | **Sans plafond**, rendement décroissant pour la même sorte d'offre |
 | **Usure** | **Jamais** : les opinions ne retombent pas sans contact |
-| **Montants et seuils** (08/12) | `+` 1, `++` 3, `+++` 6 ; la même offre rapporte moitié moins à chaque réussite (les pertes jamais) ; chaque opinion bornée à ±30 ; connu 4, interlocuteur 12, allié 25 (somme hors Crainte) ; rival à −5 ; indice dès 3 ; trois offres par passage — variables de monde `INFLUENCE_*` |
+| **Montants et seuils** (08/12) | `+` 1, `++` 3, `+++` 6 ; la même offre rapporte moitié moins à chaque réussite, jamais sous le quart (Auteur, 22/12 ; les pertes, elles, tombent entières) ; chaque opinion bornée à ±30 ; connu 4, interlocuteur 12, allié 25 (somme hors Crainte) ; rival à −5 ; indice dès 3 ; trois offres par passage — variables de monde `INFLUENCE_*` |
 
 ### Les intermédiaires de Lutècia (06/12/2026)
 

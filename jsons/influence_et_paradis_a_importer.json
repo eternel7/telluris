@@ -699,6 +699,14 @@
             "pegre": "pnj:grand_coesre"
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "un_mot_aux_metiers",
+          "titre": "Un mot aux métiers",
+          "type": "remise",
+          "description": "Boileau passe chez les jurés avec un billet plié. Les marchands de Lutècia vous achètent et vous vendent au prix de la maison."
+        }
       ]
     }
   },
@@ -2884,6 +2892,21 @@
             "pegre": "pnj:grand_coesre"
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "une_audience",
+          "titre": "Une audience",
+          "type": "laissez_passer",
+          "lieu": "lieu:le_grand_relais_des_frontieres_bureau_du_maitre",
+          "description": "Éléonore de Vaugirard s'écarte de l'escalier du fond : le bureau de la maîtresse vous est ouvert, quel que soit votre rang."
+        },
+        {
+          "cle": "le_registre_des_contrats",
+          "titre": "Le registre des contrats",
+          "type": "renseignement",
+          "description": "Vaugirard feuillette les contrats rendus et s'arrête sur une ligne : l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
       ]
     }
   },
@@ -3266,6 +3289,14 @@
             "pegre": "pnj:grand_coesre"
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "les_carnets_de_la_garde",
+          "titre": "Les carnets de la garde",
+          "type": "renseignement",
+          "description": "Les Templiers notent qui passe et d'où il revient. Bouzereau y cherche l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
       ]
     }
   },
@@ -3408,6 +3439,14 @@
             "pegre": "pnj:grand_coesre"
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "ce_que_voient_les_patrouilles",
+          "titre": "Ce que voient les patrouilles",
+          "type": "renseignement",
+          "description": "Thibaut de Clichy interroge les cavaliers qui rentrent. L'un d'eux connaît l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
       ]
     }
   },
@@ -3512,6 +3551,14 @@
             "autre": "pnj:prevot_de_lutecia",
             "pegre": "pnj:grand_coesre"
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "les_releves_de_la_cour",
+          "titre": "Les relevés de la Cour",
+          "type": "renseignement",
+          "description": "Pierre de Montreuil déroule un relevé annoté dans la marge : l'endroit exact où trouver ce que demande l'une de vos quêtes."
         }
       ]
     }
@@ -3635,6 +3682,14 @@
             "prix": 120,
             "autre": "pnj:architecte_en_chef_de_la_cour_des_arches"
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "les_yeux_de_la_cour",
+          "titre": "Les yeux de la Cour",
+          "type": "renseignement",
+          "description": "Ragot siffle entre ses doigts ; trois gamins détalent. Le dernier revenu donne l'endroit exact où trouver ce que demande l'une de vos quêtes."
         }
       ]
     }
@@ -3769,6 +3824,14 @@
             "autre": "pnj:prevot_de_lutecia",
             "pegre": "pnj:grand_coesre"
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "le_prix_de_la_hanse",
+          "titre": "Le prix de la Hanse",
+          "type": "remise",
+          "description": "Perrenelle Marcel raye un chiffre et en écrit un autre. Les marchands de Lutècia vous achètent et vous vendent au prix des gens de la Hanse."
         }
       ]
     }
@@ -3927,6 +3990,14 @@
             }
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "les_forestiers_du_comte",
+          "titre": "Les forestiers du comte",
+          "type": "renseignement",
+          "description": "Josselin de Chablis fait monter un forestier aux bottes crottées, qui connaît l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
       ]
     }
   },
@@ -4065,6 +4136,14 @@
               "interet": "-"
             }
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "le_prix_des_echevins",
+          "titre": "Le prix des échevins",
+          "type": "remise",
+          "description": "Colin de Saint-Bris appose le petit sceau. Les marchands d'Auxerre vous achètent et vous vendent au prix des gens de la cité."
         }
       ]
     }
@@ -4948,6 +5027,21 @@
             "confiance": "+"
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "une_audience",
+          "titre": "Une audience",
+          "type": "laissez_passer",
+          "lieu": "lieu:bureau_du_maitre_de_guilde_d_auxerre",
+          "description": "Borin lève le bras qui barrait l'escalier : le bureau du maître vous est ouvert, quel que soit votre rang."
+        },
+        {
+          "cle": "les_anciens_du_bastion",
+          "titre": "Les anciens du Bastion",
+          "type": "renseignement",
+          "description": "Borin pose votre question à la grande table. Un ancien répond sans lever le nez de sa chope : l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
       ]
     }
   },
@@ -5043,6 +5137,14 @@
             "xp": 120,
             "cuivre": 600
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "le_livre_des_descentes",
+          "titre": "Le livre des descentes",
+          "type": "renseignement",
+          "description": "George Dourdan suit du doigt la colonne des retours : l'endroit exact où trouver ce que demande l'une de vos quêtes."
         }
       ]
     }
@@ -5541,6 +5643,14 @@
           "impacts": {
             "respect": "+"
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "les_feuilles_de_route",
+          "titre": "Les feuilles de route",
+          "type": "renseignement",
+          "description": "Gervais d'Appoigny sort les feuilles des derniers convois. Un charretier a noté l'endroit exact où trouver ce que demande l'une de vos quêtes."
         }
       ]
     }
@@ -6158,6 +6268,14 @@
             "cuivre": 350
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "ce_qui_se_dit_aux_veillees",
+          "titre": "Ce qui se dit aux veillées",
+          "type": "renseignement",
+          "description": "Hersende de Courson fait le tour des bancs. Quelqu'un connaît l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
       ]
     }
   },
@@ -6301,6 +6419,14 @@
             "confiance": "+"
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "trois_coups_sur_un_tronc",
+          "titre": "Trois coups sur un tronc",
+          "type": "renseignement",
+          "description": "Fanchon frappe trois coups, on lui répond plus loin sous les arbres. Les charbonniers vous donnent l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
       ]
     }
   },
@@ -6400,6 +6526,14 @@
             "xp": 420,
             "cuivre": 1200
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "la_parole_du_gouverneur",
+          "titre": "La parole du gouverneur",
+          "type": "remise",
+          "description": "Hallgerðr descend au marché avec un mot du gouverneur. Les marchands de Reykjavík vous achètent et vous vendent au prix des gens de la halle."
         }
       ]
     }
@@ -6537,6 +6671,14 @@
             "autre": "pnj:thorfinnr_karlsefni",
             "pegre": "pnj:le_fort_du_hraun"
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "les_temoins_de_l_assemblee",
+          "titre": "Les témoins de l'assemblée",
+          "type": "renseignement",
+          "description": "Njáll relit les dépositions de l'an passé. L'une donne l'endroit exact où trouver ce que demande l'une de vos quêtes."
         }
       ]
     }
@@ -7022,6 +7164,21 @@
             "cuivre": 1400
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "une_audience",
+          "titre": "Une audience",
+          "type": "laissez_passer",
+          "lieu": "lieu:la_halle_des_fumees_bureau_du_maitre",
+          "description": "Karli vous fait signe de passer : le bureau de la maîtresse vous est ouvert, quel que soit votre rang."
+        },
+        {
+          "cle": "les_pistes_de_la_halle",
+          "titre": "Les pistes de la Halle",
+          "type": "renseignement",
+          "description": "Karli plante un couteau dans la carte clouée au mur : l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
       ]
     }
   },
@@ -7124,6 +7281,14 @@
             "xp": 380,
             "cuivre": 1050
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "le_rapport_du_fort",
+          "titre": "Le rapport du fort",
+          "type": "renseignement",
+          "description": "Þórdís Súrsdóttir rouvre les rapports descendus du volcan : l'endroit exact où trouver ce que demande l'une de vos quêtes y figure."
         }
       ]
     }
@@ -7514,6 +7679,14 @@
             "cuivre": 1000
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "les_cairns_des_voies",
+          "titre": "Les cairns des voies",
+          "type": "renseignement",
+          "description": "Erpr compte les cairns sur ses doigts, puis s'arrête à l'un d'eux : l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
       ]
     }
   },
@@ -7607,6 +7780,14 @@
             "xp": 180,
             "cuivre": 450
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "le_livre_des_lieux",
+          "titre": "Le livre des lieux",
+          "type": "renseignement",
+          "description": "Oddi souffle sur une page et la tourne vers vous : l'endroit exact où trouver ce que demande l'une de vos quêtes."
         }
       ]
     }
@@ -7709,6 +7890,14 @@
             "xp": 380,
             "cuivre": 1100
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "le_prix_des_grandes_maisons",
+          "titre": "Le prix des grandes maisons",
+          "type": "remise",
+          "description": "Bjarni Herjólfsson vous passe au poignet un lien de laine teinte. Les marchands de Reykjavík le regardent, puis vous font le prix des grandes maisons."
         }
       ]
     }
@@ -7819,6 +8008,14 @@
             "xp": 260,
             "cuivre": 600
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "sous_la_peau_de_mouton",
+          "titre": "Sous la peau de mouton",
+          "type": "renseignement",
+          "description": "Steinvör attend que Þorgeirr sorte de sous sa peau de mouton. Il nomme l'endroit exact où trouver ce que demande l'une de vos quêtes."
         }
       ]
     }
@@ -7932,6 +8129,14 @@
             "cuivre": 550
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "ceux_qui_courent_la_lande",
+          "titre": "Ceux qui courent la lande",
+          "type": "renseignement",
+          "description": "Arinbjörn hume votre manche, sort, revient avec de la boue aux genoux. Il a l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
       ]
     }
   },
@@ -8044,6 +8249,14 @@
               "interet": "-"
             }
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "les_guetteurs_du_hraun",
+          "titre": "Les guetteurs du hraun",
+          "type": "renseignement",
+          "description": "Glaumr crie un nom dans une faille, et la faille répond. Les guetteurs donnent l'endroit exact où trouver ce que demande l'une de vos quêtes."
         }
       ]
     }
@@ -8481,6 +8694,14 @@
             "confiance": "-"
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "la_ronde_du_bassin",
+          "titre": "La ronde du bassin",
+          "type": "renseignement",
+          "description": "Tipene Kahurangi rappelle la dernière ronde. Un garde aux cheveux mouillés donne l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
       ]
     }
   },
@@ -8619,6 +8840,14 @@
             "xp": 220,
             "cuivre": 650
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "le_jeton_du_conseil",
+          "titre": "Le jeton du Conseil",
+          "type": "remise",
+          "description": "Tūwhare Ihimaera vous prête un jeton de nacre. Les marchands de Mu le retournent, puis vous font le prix des gens de la cité."
         }
       ]
     }
@@ -8839,6 +9068,14 @@
             "dette": "++"
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "le_prix_des_cristalliers",
+          "titre": "Le prix des Cristalliers",
+          "type": "remise",
+          "description": "Aria Kōpūtai envoie un apprenti prévenir les étals. Les marchands de Mu vous achètent et vous vendent comme à quelqu'un du Siège."
+        }
       ]
     }
   },
@@ -8978,6 +9215,14 @@
             "respect": "+"
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "les_plans_de_l_institut",
+          "titre": "Les plans de l'Institut",
+          "type": "renseignement",
+          "description": "Rawiri Tane étale un plan et le tourne deux fois avant d'y poser le doigt : l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
       ]
     }
   },
@@ -9085,7 +9330,15 @@
       ],
       "opinions_depart": {
         "crainte": "+"
-      }
+      },
+      "faveurs": [
+        {
+          "cle": "les_equipes_de_la_lisiere",
+          "titre": "Les équipes de la lisière",
+          "type": "renseignement",
+          "description": "Rangi Waiora attend la relève et pose votre question à chacun. Le dernier connaît l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
+      ]
     }
   },
   {
@@ -9191,6 +9444,14 @@
             "xp": 480,
             "cuivre": 1400
           }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "les_marques_des_galeries",
+          "titre": "Les marques des galeries",
+          "type": "renseignement",
+          "description": "Hōne Parata lit les marques laissées à la craie par la garde : l'endroit exact où trouver ce que demande l'une de vos quêtes."
         }
       ]
     }
@@ -9391,6 +9652,14 @@
             "cuivre": 450
           }
         }
+      ],
+      "faveurs": [
+        {
+          "cle": "ce_que_rapportent_les_barques",
+          "titre": "Ce que rapportent les barques",
+          "type": "renseignement",
+          "description": "Kiri Tawhai questionne ceux qui déposent leurs offrandes. Un pêcheur connaît l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
       ]
     }
   },
@@ -9516,7 +9785,15 @@
       ],
       "opinions_depart": {
         "crainte": "+"
-      }
+      },
+      "faveurs": [
+        {
+          "cle": "les_oreilles_du_quai",
+          "titre": "Les oreilles du quai",
+          "type": "renseignement",
+          "description": "L'Écaille laisse tomber trois mots à une vendeuse d'algues. On vous glisse l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
+      ]
     }
   },
   {
