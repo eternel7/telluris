@@ -217,9 +217,12 @@ def dernier_dump():
 
 
 def receptionnistes(docs):
-	"""Ids des PNJ qui refont la carte : ceux qui l'inscrivent par un don, plus Borin."""
-	ids = sorted(i for i, d in docs.items() if i.startswith("pnj:")
-				 and ((d.get("services") or {}).get("don") or {}).get("item") == CARTE)
+	"""Ids des PNJ à équiper : ceux qui inscrivent par un don, plus Borin. Une guilde née AVEC sa réplique
+	(nœud de remplacement écrit par son propre générateur, ex. dev/gen_nidaros.py) n'est pas concernée."""
+	def don(d):
+		return (d.get("services") or {}).get("don") or {}
+	ids = sorted(i for i, d in docs.items() if i.startswith("pnj:") and don(d).get("item") == CARTE
+				 and (i in MOQUERIES or not (don(d).get("noeuds") or {}).get("remplacement")))
 	return ids + ([BORIN] if BORIN in docs and BORIN not in ids else [])
 
 

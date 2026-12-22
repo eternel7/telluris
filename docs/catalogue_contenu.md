@@ -108,6 +108,14 @@ Contenu : `dev/gen_quetes_de_mu.py` (+ espèces `dev/gen_monstres_mu.py` : Naga,
 
 Verrouillé par `tests/test_quetes_de_mu.py`.
 
+### Artisans de légende — lot 2, Nidaros et les fils d'Ivaldi (22/12)
+Contenu : `dev/gen_nidaros.py` → `jsons/nidaros_a_importer.json`. Grille : `dev/grille_nidaros.py`. Images : `dev/gen_images_nidaros.py`.
+- Relit `gen_artisans_legende` (forge des frères, Brokkr, Sindri, Salgerðr) et `gen_quetes_de_l_hekla` (texte du sanctuaire) : une retouche se fait LÀ-BAS. Lieu déjà en base ⇒ gardé tel quel.
+- Verdict : deux `apport` du même osselet chez deux PNJ, exclus par `libre_de_l_autre` ; −45 au perdant par `relation` du nœud `remis`, clé unique partagée.
+- Bergljót recopie les services de `pnj:thorunn_hyrna` ; `controler_cases` refuse tout reste d'Akureyri.
+
+Verrouillé par `tests/test_gen_nidaros.py`.
+
 ### Artisans de légende — lot 1, Islande (22/12)
 Contenu : `dev/gen_artisans_legende.py` → `jsons/artisans_legende_a_importer.json` (2 lieux, 7 PNJ, livre + recette d'Islande, 2 liens, 5 lieux relus, `rules:renseignement`). Images : `dev/gen_images_artisans_legende.py`.
 - Épreuve « Tenir le soufflet » = apport ordinaire ; ⚠️ `remettre` n'est porté que par le dernier « Pomper » (main → cou → paupière), chasser la mouche recommence sans rien coûter.
@@ -116,7 +124,7 @@ Contenu : `dev/gen_artisans_legende.py` → `jsons/artisans_legende_a_importer.j
 
 ### L'Hekla — l'arc de rang A après Mu
 Contenu : `dev/gen_quetes_de_l_hekla.py` (+ espèces `dev/gen_monstres_hekla.py`, images `dev/gen_images_hekla.py`) → **un seul** `jsons/quetes_de_l_hekla_a_importer.json`. Conception : `docs/plan_hekla.md`, `docs/hekla_neuf_cercles.md`.
-- **Chemin** : Aélis de Mu (scellement compris) donne rendez-vous ; Notre-Dame tire Hallgrímskirkja, Nidaros ou Bruges (liens portail Hallgrímskirkja ↔ Nidaros ↔ Bruges, Nidaros = son seul portail) ; forteresse (Islande (41,38)) ouverte à la copie du relevé **ou** à l'épreuve.
+- **Chemin** : Aélis de Mu (scellement compris) donne rendez-vous ; Notre-Dame tire Hallgrímskirkja, Nidaros ou Bruges (liens portail Hallgrímskirkja ↔ Nidaros ↔ Bruges, Nidaros = son seul portail ; porte de bois vers la cité depuis le lot 2) ; forteresse (Islande (41,38)) ouverte à la copie du relevé **ou** à l'épreuve.
 - **Épreuve** : deux apports EXCLUSIFS (`libre_de_l_autre`), un donneur chacun — chasse (Gizurr : déduction des traces au bouton 🔍 de l'Islande, puis cavité à `combat_arrivee`, Malebranche `ia_fuyard_30`) · ruse (Sæmundr : déduction du registre aux cellules, aveu = `don` du démon). Seuil ouvert par `ou` des deux.
 - ⚠️ **Une salle classique ne s'ouvre QUE par le service `acces` d'un PNJ** (un par salle) : chaque espace des cercles est un LIEU EXPLORABLE (carte + grille) à `combat_arrivee` pour les geôliers secondaires, le gardien y est un PNJ POSTÉ (`cases`) qui ouvre sa salle gardée (même carte) ; `combat_gagne` ouvre le passage suivant pour toujours. Un donjon à étages ne note aucune victoire : jamais pour une chaîne de gardiens.
 - **Furies** = trois espèces, rôle porté par le KIT (le profil est tiré au hasard ; les profils universels restent compatibles) : Tisiphone sans tag `magique`/`distance`, Mégère `magie_demonologie_5` sans suffixe, Alecto `distance` + crachat de feu.

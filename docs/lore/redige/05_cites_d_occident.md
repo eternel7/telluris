@@ -160,6 +160,14 @@ Le gouverneur de Reykjavik est élu par l'Althing, l'assemblée des libres de l'
 
 **Leurs fêtes.** Du **20 au 22 janvier**, Akureyri tient le **Þorrablót**, le festin du cœur de l'hiver. Du **18 au 30 juin**, l'île se rassemble à l'**Althing** : autour du rocher de la Loi, le diseur de la loi récite de mémoire une part de la loi, on tient foire, on lutte à la glíma, on règle les litiges et l'on élit le gouverneur. Personne ne sait que certains votes ont été rêvés avant d'être pris.
 
+### Nidaros, la cité des départs
+
+La rivière **Nið** fait une boucle avant de se jeter dans un fjord, et **Nidaros** tient dans la boucle. Les colons de l'Islande en sont partis, avec leurs bêtes, leur grain et jusqu'aux montants de leurs portes. On y tisse encore les voiles, on y tord les câbles, on y sculpte les proues. Sur les quais, des familles attendent le vent, assises sur leurs coffres. Une nef de pierre abrite deux arches, vers Reykjavik et vers Bruges.
+
+Le roi est élu par l'assemblée d'**Eyrar**, une pointe d'herbe à l'embouchure. Celui d'aujourd'hui, **Éric à la Hache**, s'assied sur la marche de son siège. En face, de l'autre côté du pont, le jarl de **Hlaðir** possède les terres, le sel et les navires ; il vient à chaque assemblée et ne demande jamais rien. Entre eux, sur sa cale, le **Long Serpent** attend : le roi l'a commandé, le chêne vient du jarl. **Þorbergr**, le charpentier, l'entailla une nuit d'un bout à l'autre parce qu'il le trouvait épais, puis le rabota jusqu'au fond des entailles.
+
+Au sud, les gens du pays nomment **Jötunheim** des montagnes où des trolls dorment sous les bouleaux. Une cascade y reste gelée tout l'été.
+
 ### Uppsala, la cité de l'arbre et du puits
 
 Au-delà de **Nidaros**, dans la plaine de Fýri, un temple au toit d'or se tient au pied d'un arbre toujours vert dont nul ne sait l'essence. Les gardiennes disent que **Freyr** fonda la cité ; les auberges, que le roi **Gylfi** y régnait déjà, et qu'il alla questionner les dieux sous un faux nom. Tous s'accordent sur un point : l'arbre et le puits étaient là.

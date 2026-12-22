@@ -56,7 +56,7 @@ Celui qui les rassemble finit par s'apercevoir qu'il ne collectionne pas des mer
 
 Certains objets ne se reprennent dans aucun atelier : nul ne sait comment ils furent faits. On cite alors les **artisans mythiques**, qui travaillent ce qu'on leur apporte, à condition d'avoir réussi leur épreuve et de poser, à côté de la pièce, une offrande qui la vaille.
 
-En Islande, **Brokkr et Sindri** forgent sous le Krafla, au nord-est d'Akureyri ; on y descend par **Dimmuborgir**, les châteaux noirs de lave. Leurs rivaux, les **fils d'Ivaldi**, sont en Norvège, au-delà de Nidaros. En Irlande, **Goibniu**, **Luchta** et **Credne** se partagent le fer, le bois et les métaux précieux. D'autres peuples ont d'autres noms *(proposé, non tranché)*.
+En Islande, **Brokkr et Sindri** forgent sous le Krafla, au nord-est d'Akureyri ; on y descend par **Dimmuborgir**, les châteaux noirs de lave. Leurs rivaux, les **fils d'Ivaldi**, sont en Norvège, au sud de Nidaros, derrière une cascade gelée ; ils demandent à qui vient les voir de rejuger le pari qu'ils ont perdu. En Irlande, **Goibniu**, **Luchta** et **Credne** se partagent le fer, le bois et les métaux précieux. D'autres peuples ont d'autres noms *(proposé, non tranché)*.
 
 ---
 

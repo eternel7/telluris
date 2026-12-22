@@ -1,0 +1,54 @@
+{
+  "modele": "gemini-3.1-flash-lite-image",
+  "batch": null,
+  "lots": [
+    "batches/bv5wktu8zf662empcdzd2pp52wybumertdyu",
+    "batches/g7hoch3nzkffylroalppsyx2bg5y98hvdqlv",
+    "batches/helytkqe33fod2t5t2tpfuyjt51impvevw60",
+    "batches/vvou8o5h4678na328yon494g9fu15djbh680"
+  ],
+  "images": {
+    "plan": "nidaros_city01.webp",
+    "cascade": "cascade_gelee_de_norvege01.webp",
+    "auberge": "auberge_europe_nidaros01.webp",
+    "guilde_exterieur": "guilde_nidaros_exterieur01.webp",
+    "guilde_reception": "guilde_nidaros_reception01.webp",
+    "guilde_comptoir": "guilde_nidaros_comptoir01.webp",
+    "guilde_bureau": "guilde_nidaros_bureau01.webp",
+    "halle_roi": "halle_du_roi_nidaros01.webp",
+    "halle_jarl": "halle_de_hladir_nidaros01.webp",
+    "cale": "cale_du_long_serpent_nidaros01.webp",
+    "tissage": "tissage_europe_nidaros01.webp",
+    "corderie": "corderie_europe_nidaros01.webp",
+    "armurerie": "armurerie_europe_nidaros01.webp",
+    "scriptorium": "scriptorium_europe_nidaros01.webp",
+    "etable": "etable_europe_nidaros01.webp",
+    "negociant": "negociant_europe_nidaros01.webp",
+    "fumoir": "fumoir_europe_nidaros01.webp",
+    "proues": "atelier_d_artisan_europe_nidaros01.webp",
+    "comptoir_ivaldi": "le_comptoir_d_ivaldi01.webp",
+    "ivaldi_aine": "ivaldi_aine_nain_m_comptoir01.webp",
+    "ivaldi_puine": "ivaldi_puine_nain_m_comptoir01.webp",
+    "ivaldi_cadet": "ivaldi_cadet_nain_m_comptoir01.webp",
+    "eric": "roi_humain_m_nidaros01.webp",
+    "jarl": "jarl_elfe_m_hladir01.webp",
+    "thorbergr": "charpentier_ogre_m_nidaros01.webp",
+    "ragnfridr": "trappeuse_hobbit_f_nidaros01.webp",
+    "groa": "voiliere_humaine_f_nidaros01.webp",
+    "bergljot": "guilde_nain_f_nidaros01.webp",
+    "hallfredr": "guilde_hobbit_m_nidaros01.webp",
+    "bijouterie": "bijouterie_europe_nidaros02.webp",
+    "halla": "orfevre_feline_f_nidaros02.webp"
+  },
+  "echecs": [],
+  "remplacees": [
+    {
+      "cle": "bijouterie",
+      "fichier": "bijouterie_europe_nidaros01.webp"
+    },
+    {
+      "cle": "halla",
+      "fichier": "orfevre_feline_f_nidaros01.webp"
+    }
+  ]
+}
