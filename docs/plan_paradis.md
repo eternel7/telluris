@@ -1,6 +1,6 @@
 # Rome, vers le Paradis — arc narratif de rang S
 
-**État :** conception arbitrée (10 et 11/12/2026, puis questionnaires du 22/12/2026, § 12). **Écrit, à importer** : `dev/gen_quetes_du_paradis.py`, verrouillé par `tests/test_quetes_du_paradis.py`. Images et cartes de combat **provisoires** (§ 10).
+**État :** conception arbitrée (10 et 11/12/2026, puis questionnaires du 22/12/2026, § 12). **Écrit, à importer** : `dev/gen_quetes_du_paradis.py`, verrouillé par `tests/test_quetes_du_paradis.py`. Images et cartes de combat **définitives** (lot Gemini du 22/12, § 10).
 **Place :** après *L'Hekla* (rang A), avant *Yggdrasil* (rang S).
 **Récit canon :** `docs/lore/cites/20260820_decrire_rome_dans_telluris.md`, § La porte de Saint-Pierre.
 **Arbitrage :** `docs/archives/lore/cites/20260820_decrire_rome_dans_telluris.md`, § Arbitrage de l'Auteur — l'arc du Paradis.
@@ -161,7 +161,7 @@ Dans les deux cas, les dialogues changent, la quête close reste au carnet, et r
   - à Rome : Château Saint-Ange, Panthéon, Colisée, bibliothèque du Sénat, grotte de la Louve, porte du Capitole (close), basilique Saint-Pierre et nécropole ;
   - à Reykjavik : la commanderie, pour l'archiviste ;
   - trois sanctuaires clos à l'autre bout des portails : commanderie de Jérusalem, portail d'Athènes, Sainte-Sophie.
-- **Images** : en lot Gemini (CLAUDE.md § 22), prompts complets commençant par « Réalise l'image de… » ; les battlemaps finissent par « La vue est aérienne. C'est une battlemap. » Le coût est à annoncer avant de soumettre : `python dev/gen_images_paradis.py compter`. En attendant, chaque lieu, portrait et espèce montre une image **déjà au dépôt** ; le générateur prend l'image définitive dès qu'elle existe, il suffit de le rejouer. Les **grilles** des quatre salles sont celles des cartes provisoires : à redessiner dans l'éditeur quand les vraies cartes arrivent.
+- **Images** : en lot Gemini (CLAUDE.md § 22), prompts complets commençant par « Réalise l'image de… » ; les battlemaps finissent par « La vue est aérienne. C'est une battlemap. » Le coût est à annoncer avant de soumettre : `python dev/gen_images_paradis.py compter`. Lot généré le 22/12 ; les **grilles** des six cartes sont relevées sur les images définitives (sol à 1 ; jamais 3, qui est une falaise).
 - **Générateur** : unique, `dev/gen_quetes_du_paradis.py`, qui écrit **un seul** `jsons/quetes_du_paradis_a_importer.json`. Il ajoute aussi la réplique de Gizurr et l'archiviste à l'Hekla.
 
 ## 11. Continuité

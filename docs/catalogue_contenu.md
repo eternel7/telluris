@@ -126,7 +126,8 @@ Contenu : `dev/gen_quetes_du_paradis.py` (+ espèces `dev/gen_monstres_paradis.p
 - **Chemin** : cachet de Gizurr → Saint-Ange (route, ou portails de Jérusalem, Athènes, Sainte-Sophie) → épreuve (Colisée **ou** Marozia, apports EXCLUSIFS) → nécropole, mur rouge, rang S (Rome **ou** Lutècia) → quatre archanges → trône.
 - **Choix** : deux apports sans XP sur le même sceau (`quete:sceller_l_issue_du_cocyte`, `quete:refuser_la_sentence`), lus partout par `quete_reussie`. Refus ⇒ `lieu:combat_de_la_contumace` barre le parvis à chaque montée (`gardien_a_son_poste`).
 - **Facultatives** : la fin du récit, l'ange du mausolée, la grotte de la Louve (300 XP) ; influence de Marozia contre Pétronille.
-- ⚠️ Images `(définitive, provisoire)` : la définitive est prise dès qu'elle est au dépôt ; une carte de combat neuve exige de relever sa grille.
+- ⚠️ Images `(définitive, provisoire)` : la définitive est prise dès qu'elle est au dépôt ; une carte de combat refaite exige de relever sa grille (1 = sol ; 3 = FALAISE, volants seuls).
+- Livré dans `jsons/influence_et_paradis_a_importer.json` (fusionné avec les quêtes politiques, 22/12).
 
 Verrouillé par `tests/test_quetes_du_paradis.py`.
 
