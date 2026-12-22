@@ -1519,7 +1519,10 @@ def metatron():
 			ok()),
 		"qui": noeud("« Je ne l'ai pas écrit. Je le dis. »", choix("qui_sait", "« Alors qui ? »", "qui_sait"), ok("questions")),
 		"qui_sait": noeud("Il se tourne vers le trône, longtemps. « La loi le permet », dit-il. Ce n'était pas la question.",
-						  ok("questions")),
+						  choix("couteau", "« Quelqu'un, ailleurs ? »", "couteau"), ok("questions")),
+		# Vers Yggdrasil (Auteur, 22/12 ; docs/plan_yggdrasil.md § 2) : un ouï-dire, ni Nornes ni Odin nommés.
+		"couteau": noeud("« Mes lignes ne changent pas. » Il écoute. « Ailleurs, peut-être, on entend encore le couteau. Je ne "
+						 "l'entends pas d'ici. »", ok("questions")),
 		"a_qui": noeud("« À moi. » Une ligne s'éteint sur l'aile la plus basse. « À celui qui se tenait ici. » Il ne reprend pas "
 					   "la première réponse.", ok("questions")),
 		"vaut": noeud("« Je sais ce qui est gravé. Je crois que cela vaut encore. »",
@@ -1697,6 +1700,7 @@ def aelis():
 				"aligne trois cailloux sur la caisse. « On dit qu'à Babylone, il y avait une tablette. » Un quatrième, un peu à "
 				"l'écart. « Ou c'est la même chose quatre fois, ou ce sont quatre personnes qui se copient. » Elle vous rend le "
 				"feuillet blanc, puis se ravise, et le garde.",
+				choix("nord", "« Et ailleurs ? Quelqu'un écrit ? »", "nord"),
 				choix("fin", "(Rester près d'elle un moment.)", "fin")),
 			"arbre": noeud(
 				"Elle cherche dans son carnet, loin en arrière. « Le relevé de Mu. Quatre demeures. » Son doigt s'arrête. « “Un arbre du "
@@ -1704,7 +1708,14 @@ def aelis():
 			"apres": noeud(
 				"« À Lutècia, mettre au propre. Puis vers le nord, dès que les cols le permettront. » Elle ouvre enfin sa caisse, et y "
 				"couche le feuillet blanc entre deux compas. « Vous avez toussé, cette nuit ? » Elle n'attend pas la réponse. « Moi, "
-				"à votre place, je n'en parlerais à personne. Même pas à moi. »", ok()),
+				"à votre place, je n'en parlerais à personne. Même pas à moi. »",
+				choix("nord", "« Pourquoi le nord ? »", "nord"), ok()),
+			# Vers Yggdrasil (Auteur, 22/12 ; docs/plan_yggdrasil.md § 2) : la question rejoint la destination.
+			"nord": noeud(
+				"« Dans le Nord, on ne dit pas que c'est écrit. On dit que ça s'écrit. Trois femmes, au pied d'un arbre, avec un "
+				"couteau. » Elle retrouve la quatrième ligne du relevé de Mu, et regarde le mot. « Demeure ». « Votre voix lit. Et si, "
+				"là-haut, quelqu'un gravait encore ? » Elle note un nom de cité dans la marge, et vous le montre : Uppsala.",
+				ok()),
 		}, vocation="lettre",
 		services={"apport": {"offre": offre(q, "La porte de Saint-Pierre",
 			"Sous la basilique, une porte mène à la cité céleste, là où l'on prononce ce que la prison de l'Hekla applique. "

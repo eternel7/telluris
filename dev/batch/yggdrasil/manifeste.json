@@ -1,0 +1,92 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/3plsumyshqksgl3n83qdxutas20st5ffffkn",
+		"batches/w7p6timxkf67e71h4nzewl41f110n2yhiceq",
+		"batches/2xjqe6dbq0psy8b61dxtte87lpnwjir20r73"
+	],
+	"images": {
+		"m_thrymr": "thrymr_transparent.webp",
+		"m_garm": "garm_transparent.webp",
+		"m_heimdall": "heimdall_transparent.webp",
+		"m_nidhoggr": "nidhoggr_transparent.webp",
+		"c_col": "col_de_jotunheim01.webp",
+		"c_rive": "rive_de_gjoll01.webp",
+		"l_pied": "pied_de_l_arbre01.webp",
+		"l_halle": "halle_de_vafthrudnir01.webp",
+		"l_pont": "pont_de_gjoll01.webp",
+		"l_tertre": "tertre_de_la_voyante01.webp",
+		"l_cour": "cour_des_morts_d_asgard01.webp",
+		"l_hlid": "hlidskjalf01.webp",
+		"p_huld": "marchande_de_sorts_huld_uppsala01.webp",
+		"p_ratatosk": "ratatosk01.webp",
+		"p_thrymr": "thrymr_yggdrasil01.webp",
+		"p_nidhoggr": "nidhoggr_yggdrasil01.webp",
+		"p_gagnradr": "gagnradr_yggdrasil01.webp",
+		"p_grimnir": "grimnir_yggdrasil01.webp",
+		"p_voyante": "voyante_du_tertre01.webp",
+		"p_baldr": "baldr_yggdrasil01.webp",
+		"p_sigmundr": "sigmundr_yggdrasil01.webp",
+		"p_verdandi": "verdandi_yggdrasil01.webp",
+		"p_skuld": "skuld_yggdrasil01.webp",
+		"c_bifrost": "bout_du_pont_d_asgard01.webp",
+		"l_puits": "puits_d_urd01.webp",
+		"p_garm": "garm_yggdrasil01.webp",
+		"p_heimdall": "heimdall_yggdrasil01.webp",
+		"p_vegtam": "vegtam_yggdrasil01.webp",
+		"p_odin": "odin_yggdrasil01.webp",
+		"p_vafthrudnir": "vafthrudnir_yggdrasil01.webp",
+		"p_modgud": "modgudr_yggdrasil01.webp",
+		"p_sinfjotli": "sinfjotli_yggdrasil01.webp",
+		"p_urd": "urd_yggdrasil01.webp",
+		"c_racine": "racine_rongee01.webp"
+	},
+	"echecs": [],
+	"remplacees": [
+		{
+			"cle": "c_bifrost",
+			"fichier": "bout_du_pont_d_asgard01.jpg"
+		},
+		{
+			"cle": "l_puits",
+			"fichier": "puits_d_urd01.jpg"
+		},
+		{
+			"cle": "p_garm",
+			"fichier": "garm_yggdrasil01.jpg"
+		},
+		{
+			"cle": "p_heimdall",
+			"fichier": "heimdall_yggdrasil01.jpg"
+		},
+		{
+			"cle": "p_vegtam",
+			"fichier": "vegtam_yggdrasil01.jpg"
+		},
+		{
+			"cle": "p_odin",
+			"fichier": "odin_yggdrasil01.jpg"
+		},
+		{
+			"cle": "p_vafthrudnir",
+			"fichier": "vafthrudnir_yggdrasil01.jpg"
+		},
+		{
+			"cle": "p_modgud",
+			"fichier": "modgudr_yggdrasil01.jpg"
+		},
+		{
+			"cle": "p_sinfjotli",
+			"fichier": "sinfjotli_yggdrasil01.jpg"
+		},
+		{
+			"cle": "p_urd",
+			"fichier": "urd_yggdrasil01.jpg"
+		},
+		{
+			"cle": "c_racine",
+			"fichier": "racine_rongee01.webp"
+		}
+	]
+}

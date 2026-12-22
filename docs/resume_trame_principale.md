@@ -70,12 +70,12 @@ Relevé du 20/12/2026 : lore (`docs/lore/redige/21_le_chemin_de_l_aventurier.md`
   - l'archiviste de Reykjavik ;
   - `dev/gen_quetes_du_paradis.py`, les images et deux donjons (grades 5 et 6).
 
-### Yggdrasil (S) 🟡 — cadré le 22/12, cité d'Uppsala prête
+### Yggdrasil (S) 🟡 — écrit le 22/12, à importer
 - **Déclencheur** : Métatron lit sans avoir écrit ; au nord, les **Nornes** gravent encore. L'arbre du mur rouge et le relevé de Mu donnent la direction.
 - **Uppsala** (séance de lore écrite le 22/12) : la porte s'ouvre contre une offrande au puits, au choix parmi trois. Aélis la franchit, jusqu'au pied de l'arbre.
 - **Trois branches libres** (Jötunheim, Hel, Asgard) ; **Odin**, croisé sous de faux noms, puis présent sur son trône : il sait qu'il ne décide pas.
 - **Choix définitif** : graver sa baguette ou la laisser vierge. Une **quatrième écriture** ouvre le S+.
-- **Manque** : l'arc et ses images. La cité : `dev/gen_uppsala.py`. Conception : `docs/plan_yggdrasil.md`.
+- **Manque** : l'import et un essai au banc. L'arc : `dev/gen_quetes_d_yggdrasil.py`, la cité : `dev/gen_uppsala.py`. Conception : `docs/plan_yggdrasil.md`.
 
 ### Celui qui était avant (S+) ◻️
 - Hors de toute mythologie : quatre hypothèses, et le jeu ne tranche pas.

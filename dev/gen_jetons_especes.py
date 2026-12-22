@@ -375,6 +375,11 @@ TABLE = {
 	"samael": ("2x1", "triangle"),
 	"paimon": None,
 	"lucifugus": None,
+	# Yggdrasil (dev/gen_monstres_yggdrasil.py, 22/12).
+	"thrymr": ("2x2", "rectangle"),
+	"garm": ("2x2", "ellipse"),
+	"heimdall": None,
+	"nidhoggr": ("4x3", "capsule"),
 }
 
 

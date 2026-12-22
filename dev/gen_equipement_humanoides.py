@@ -268,6 +268,10 @@ TABLE = {
 			   "manteau_des_quatre_vents", "Cape_ailes_de_griffon"],
 	"lucifugus": ["Masse_de_fantassin", "Sceptre_os", "Robe_noire_capuche", "Epaulieres_d_os", "Gantelets_de_plates",
 				  "capuchon_de_lucifugus", "Capuche_noire"],
+	# Yggdrasil (dev/gen_monstres_yggdrasil.py, 22/12) : Þrymr et le veilleur du pont.
+	"thrymr": ["Hache_de_guerre", "Masse_de_fantassin", "Etole_de_fourrure", "Armure_d_ecailles", "Bottes_de_fer"],
+	"heimdall": ["Epee_longue", "Schiavona", "Harnois_du_grand_arsenal", "Epaulieres_benies", "Heaume_ouvert_grave",
+				 "Gantelets_de_plates"],
 	"seraphin": [
 		"Epee_une_main_benie", "Masse_benie", "Bouclier_sacre",
 		"Harnois_du_grand_arsenal", "Epaulieres_benies", "Heaume_de_plates",

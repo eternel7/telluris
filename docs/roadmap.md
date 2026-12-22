@@ -305,7 +305,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 | A | Mu, *Le serpent sous la cité* | en jeu (26/11) |
 | A | *L'Hekla* | en jeu (28/11) ; gardiens interrogeables et Voix de Lucifer (20/12), onze grands démons facultatifs et « Les voix d'en bas » (22/12) |
 | **S** | ***Rome, vers le Paradis*** | en jeu (22/12) ; restent les portes de Rome |
-| S | *Yggdrasil* (Uppsala) | cadrage arbitré (`plan_yggdrasil.md`, 22/12) ; cité d'Uppsala à importer |
+| S | *Yggdrasil* (Uppsala) | écrit, à importer (`plan_yggdrasil.md`, 22/12), images et grilles comprises |
 | S+ | *Celui qui était avant* | une ligne de trame |
 
 - [ ] **Paradis — portes de Rome** : neuf cases posées sur le sol praticable le plus proche du monument, à ajuster
@@ -316,8 +316,8 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 - [x] **Yggdrasil — cadrage** (22/12) : `docs/plan_yggdrasil.md`.
 - [x] **Uppsala — séance de lore** (22/12) : `docs/lore/cites/20261222_histoire_d_uppsala.md`.
 - [x] **Uppsala — la cité** (22/12) : `dev/gen_uppsala.py` — cité, Guilde, trois tertres, route de Scandinavie.
-- [ ] **Yggdrasil — production** : l'arc et les deux
-  répliques à ajouter au Paradis (Aélis, Métatron).
+- [x] **Yggdrasil — production** (22/12) : `dev/gen_quetes_d_yggdrasil.py`, à importer.
+- [x] **Yggdrasil — images** (22/12) : `dev/gen_images_yggdrasil.py`, 34 images, quatre grilles de combat relevées.
 - [ ] **S+** : cadrage, Yggdrasil étant arbitré depuis le 22/12.
 
 ### 12 bis. Trame en trois fils — ce qui reste à faire
@@ -353,7 +353,7 @@ Paradis selon la raison de départ, l'indice du mur rouge, la question propre d'
 - [ ] **Cités dont le lore est écrit mais absentes du dump** : Venise, Gênes, Constantinople, Cordoue,
   Babylone, Carthage, Tyr. Elles débloquent leurs fêtes (§ 1) et leurs bibliothèques (§ 2). **Babylone d'abord**
   (Auteur, 22/12) : `docs/plan_babylone.md` ; restent à trancher le rang d'ouverture, les deux personnalités et la copie
-  de la Tablette. **Uppsala** (§ 12) : cité à importer (22/12).
+  de la Tablette. **Uppsala** (§ 12) : en base (22/12).
 - [ ] **Étoffer les cités presque vides** (§ 3) avant d'y poser fêtes, personnalités ou arcs.
 - [ ] **Asie et Amériques** : leurs monstres existent déjà, mais ces régions restent dormantes. Tokyo, Pékin
   et Teotihuacan n'ont que 4 à 5 sous-lieux.
@@ -381,4 +381,4 @@ Paradis selon la raison de départ, l'indice du mur rouge, la question propre d'
 
 1. **Artisans de légende** : l'Irlande, dernier des trois lots (§ 6 bis) — ordre décidé par l'Auteur le 22/12.
 2. **Influence** : les sessions du conseil (§ 6).
-3. **Yggdrasil** (cadré le 22/12 ; Uppsala d'abord), en parallèle de **Babylone** (§ 13).
+3. **Babylone** (§ 13) ; **Yggdrasil** est écrit (22/12), à importer.

@@ -115,6 +115,8 @@ MASCULINS = {
 	# Les grands démons de l'Enfer (dev/gen_monstres_grands_demons.py, 22/12).
 	"asmodee", "belzebuth", "mammon", "astaroth", "mephistopheles", "abaddon", "belial", "samael", "paimon",
 	"lucifugus",
+	# Yggdrasil (dev/gen_monstres_yggdrasil.py, 22/12).
+	"thrymr", "garm", "heimdall", "nidhoggr",
 }
 
 PLURIELS = {
@@ -143,7 +145,9 @@ PROPRES = {"abhartach", "aicha_kandicha", "ammit", "apep", "cath_palug", "cupido
 		   "gabriel", "raphael", "uriel", "michel",
 		   # Les grands démons de l'Enfer (dev/gen_monstres_grands_demons.py, 22/12).
 		   "asmodee", "belzebuth", "mammon", "astaroth", "mephistopheles", "abaddon", "belial", "samael", "paimon",
-		   "lucifugus"}
+		   "lucifugus",
+		   # Yggdrasil (dev/gen_monstres_yggdrasil.py, 22/12) : trois gardiens et le serpent des racines.
+		   "thrymr", "garm", "heimdall", "nidhoggr"}
 
 # « h » aspiré : « la Harpie » et non « l'Harpie ». Hydre, Horreur, Hippogriffe, Homme Arbre
 # s'élident.
