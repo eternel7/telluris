@@ -1,7 +1,19 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/bpzk9d3hrg920fzrvyt377t909cwly516m16",
-	"lots": [],
-	"images": {},
+	"batch": null,
+	"lots": [
+		"batches/bpzk9d3hrg920fzrvyt377t909cwly516m16"
+	],
+	"images": {
+		"dimmuborgir": "dimmuborgir01.webp",
+		"forge": "la_forge_des_deux_freres01.webp",
+		"brokkr": "brokkr_nain_m_forge_des_deux_freres01.webp",
+		"sindri": "sindri_nain_m_forge_des_deux_freres01.webp",
+		"hrafnhildr": "soufriere_humaine_f_reykjavik01.webp",
+		"eyvindr": "baleinier_ogre_m_reykjavik01.webp",
+		"yrsa": "armuriere_ogre_f_arsenal_reykjavik01.webp",
+		"dolgr": "compagnon_nain_m_armurerie_reykjavik01.webp",
+		"salgerdr": "corroyeuse_ogre_f_reykjavik01.webp"
+	},
 	"echecs": []
 }

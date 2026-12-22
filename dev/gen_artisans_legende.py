@@ -12,8 +12,7 @@
 # est au bout d'une scène : la mouche se pose sur la main, le cou, la paupière. La chasser gâche la pièce et ramène
 # à l'accueil sans rien coûter — l'action `remettre` n'est portée que par le dernier choix.
 #
-# Images PROVISOIRES (déjà au dépôt) jusqu'au lot de dev/gen_images_artisans_legende.py ; la grille de Dimmuborgir
-# est celle du champ de lave dont elle emprunte l'image.
+# Images : dev/gen_images_artisans_legende.py. Grille de Dimmuborgir relevée sur son image (`grille_dimmuborgir`).
 #
 #   python dev/gen_artisans_legende.py [dump.json]   → jsons/artisans_legende_a_importer.json (delta seul)
 
@@ -50,12 +49,11 @@ ISLANDE = "lieu:islande"
 HALTE, LONG_NAVIRE = "lieu:la_halte_des_fumees", "lieu:au_long_navire_de_la_baie"
 ARSENAL, ENCLUME = "lieu:l_arsenal_des_ulfhednar_d_arnarholl", "lieu:l_enclume_de_la_tour"
 CUIR = "lieu:le_cuir_des_dragons_tombes_de_l_esja"
-CHAMP_DE_LAVE = "lieu:islande_champ_de_lave"
 SALAMANDRE = "item:salamandre_de_braise"
 RESERVE = ["item:fer", "item:acier"]
 MATIERES_LIVRE = [{"item": "item:Papier", "quantite": 3}, {"item": "item:Encre", "quantite": 2},
 				  {"item": "item:pigment", "quantite": 1}]
-REQUIS = ([ISLANDE, HALTE, LONG_NAVIRE, ARSENAL, ENCLUME, CUIR, CHAMP_DE_LAVE, SALAMANDRE] + RESERVE
+REQUIS = ([ISLANDE, HALTE, LONG_NAVIRE, ARSENAL, ENCLUME, CUIR, SALAMANDRE] + RESERVE
 		  + [m["item"] for m in MATIERES_LIVRE])
 
 # ── Neufs ──
@@ -66,18 +64,18 @@ HRAFNHILDR, EYVINDR = "pnj:hrafnhildr_la_soufriere", "pnj:eyvindr_le_baleinier"
 YRSA, DOLGR, SALGERDR = "pnj:yrsa_de_l_arsenal", "pnj:dolgr_de_l_enclume", "pnj:salgerdr_la_corroyeuse"
 LIVRE = "ouvrage_le_manche_trop_court"
 
-IMG = {DIMMUBORGIR: "islande_champ_de_lave01.webp", FORGE: "forge_de_resonance_de_mu01.webp"}
+IMG = {DIMMUBORGIR: "dimmuborgir01.webp", FORGE: "la_forge_des_deux_freres01.webp"}
 PORTRAITS = {
-	BROKKR: "armurier_nain_m_forge_de_resonance01.webp", SINDRI: "marchand_nain_m_armurerie01.webp",
-	HRAFNHILDR: "full_guide_montagnard_f_humain02.webp", EYVINDR: "full_guide_marin_m_ogre02.webp",
-	YRSA: "marchand_ogre_f_etable03.webp", DOLGR: "marchand_nain_m_grand_arsenal01.webp",
-	SALGERDR: "marchand_ogre_f_negociant02.webp",
+	BROKKR: "brokkr_nain_m_forge_des_deux_freres01.webp", SINDRI: "sindri_nain_m_forge_des_deux_freres01.webp",
+	HRAFNHILDR: "soufriere_humaine_f_reykjavik01.webp", EYVINDR: "baleinier_ogre_m_reykjavik01.webp",
+	YRSA: "armuriere_ogre_f_arsenal_reykjavik01.webp", DOLGR: "compagnon_nain_m_armurerie_reykjavik01.webp",
+	SALGERDR: "corroyeuse_ogre_f_reykjavik01.webp",
 }
 
 # Cases relevées sur les cartes (contrôlées par `controler_cases`).
 POS_DIMMUBORGIR = (52, 22)   # lieu:islande, au bord des buttes, au sud-est du petit lac (Mývatn)
 ENTREE = (14, 16)            # Dimmuborgir, bas de la carte
-PORTE_FORGE = (23, 5)        # Dimmuborgir, au pied des grandes orgues de basalte
+PORTE_FORGE = (25, 4)        # Dimmuborgir, la bouche sombre au pied des grandes orgues de basalte
 
 
 # ---------------------------------------------------------------------------------------------
@@ -386,15 +384,32 @@ def present(pid, nom, description):
 	return V.entree_pnj(pid, nom, PORTRAITS[pid], description, [])
 
 
-def dimmuborgir(par_id):
-	modele = par_id[CHAMP_DE_LAVE]
+def grille_dimmuborgir():
+	"""Relevée sur l'image (30 × 17) : lave, tours, orgues et falaises à 0, bassins chauds à 5 ; on passe SOUS les
+	deux arches. Les poches coupées du reste passent à 0 (`_principale`)."""
+	murs = {
+		0: [(0, 2), (5, 7), (9, 22), (25, 29)], 1: [(1, 3), (5, 7), (9, 22), (24, 29)],
+		2: [(2, 4), (9, 11), (14, 18), (21, 21), (23, 29)], 3: [(1, 1), (3, 5), (9, 11), (17, 18), (20, 21), (23, 28)],
+		4: [(1, 1), (4, 6), (12, 14), (17, 18), (20, 21), (23, 24), (26, 28)],
+		5: [(0, 3), (5, 7), (12, 14), (17, 18), (20, 21), (27, 27), (29, 29)],
+		6: [(0, 3), (6, 7), (12, 14), (17, 18), (20, 20), (29, 29)], 7: [(17, 17), (22, 22), (25, 27), (29, 29)],
+		8: [(3, 5), (20, 29)], 9: [(3, 5), (19, 20), (22, 29)], 10: [(0, 5), (7, 7), (18, 20), (22, 23), (28, 29)],
+		11: [(0, 5), (7, 8), (17, 20)], 12: [(7, 8), (12, 12), (17, 18)], 13: [(7, 10), (12, 12)],
+		14: [(10, 12), (18, 19), (28, 28)], 15: [(1, 1), (11, 12), (18, 19), (25, 26)], 16: [(8, 9), (11, 11), (18, 19)],
+	}
+	g = G._spans({y: [(0, G.L_CARTE - 1)] for y in range(G.H_CARTE)})
+	g = G._spans({11: [(23, 26)], 12: [(22, 28)], 13: [(22, 28)], 14: [(2, 4), (22, 28)], 15: [(2, 4), (23, 25)]}, 5, g)
+	return G._principale(G._spans(murs, 0, g))
+
+
+def dimmuborgir():
 	return {"_id": DIMMUBORGIR, "type": "lieu", "label": "Dimmuborgir", "image": IMG[DIMMUBORGIR],
 			"categorie": "chemin", "lieu_parent": ISLANDE,
 			"texte": "Les châteaux noirs. La lave a figé ici des tours, des arches, des couloirs sans toit, et n'a rien fini. "
 					 "La vapeur sort du sol par endroits. Quand le vent tombe, on entend trois coups, un silence, trois "
 					 "coups. Ils viennent d'en bas.",
-			"dimensions": copy.deepcopy(modele["dimensions"]), "cells": copy.deepcopy(modele["cells"]),
-			"nav": copy.deepcopy(modele.get("nav") or {}), "tags": ["exterieur", "volcan", "lave", "roche"]}
+			"dimensions": {"x": G.L_CARTE, "y": G.H_CARTE}, "cells": grille_dimmuborgir(),
+			"nav": {}, "tags": ["exterieur", "volcan", "lave", "roche"]}
 
 
 def forge():
@@ -463,7 +478,7 @@ def generer(par_id):
 	for requis in REQUIS:
 		if requis not in par_id:
 			sys.exit(f"ERREUR : {requis} absent du dump")
-	neufs = [brokkr(), sindri(), hrafnhildr(), eyvindr(), yrsa(), dolgr(), salgerdr(), dimmuborgir(par_id), forge()] + liens()
+	neufs = [brokkr(), sindri(), hrafnhildr(), eyvindr(), yrsa(), dolgr(), salgerdr(), dimmuborgir(), forge()] + liens()
 	return (lieux_relus(par_id) + livre() + [gen_renseignement.docs()[0]]
 			+ G.garder_grilles_de_la_base(G.garder_portes_de_la_base(neufs, par_id), par_id))
 

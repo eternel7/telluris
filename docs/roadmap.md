@@ -177,8 +177,7 @@ fabrication ordinaires ; il demande que les matières lui soient fournies (rése
   `docs/lore/systemes/20261222_artisans_de_legende.md` · liste complète des 34 artisans
   `docs/archives/lore/monde/20261222_artisans_mythiques.md`.
 - [x] **Moteur** (22/12) : `utils/artisans_legende.py`, bloc `artisan_legende` d'un lieu ; plafonds et familles inchangés.
-- [ ] **Lot 1, Islande** : écrit (22/12), `jsons/artisans_legende_a_importer.json` à importer. Restent les 9 images
-  (`dev/gen_images_artisans_legende.py`, prompts prêts, accord de l'Auteur attendu) ; provisoires en attendant.
+- [ ] **Lot 1, Islande** : écrit avec ses 9 images (22/12), `jsons/artisans_legende_a_importer.json` à importer.
 - **Tranché (Auteur, 22/12)** : la braise reste dans le donjon ; l'épreuve est de rang B de fait.
 - [ ] **Lot 2, Norvège** : les fils d'Ivaldi ; demande la cité de **Nidaros**, dont seul le sanctuaire-portail existe.
 - [ ] **Lot 3, Irlande** : Goibniu, Luchta, Credne ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour l'atteindre.

@@ -2,7 +2,7 @@
 # dev/gen_images_artisans_legende.py
 # Images du lot 1 des artisans de légende (dev/gen_artisans_legende.py, 22/12/2026) : UN lot Gemini (API batch,
 # CLAUDE.md §22) — la carte de Dimmuborgir (16:9 → battle_maps/), la forge (16:9 → towns/), sept portraits
-# (16:9 → pnj/). Règles : docs/prompts_images.md. Le contenu en jeu porte des images provisoires d'ici là.
+# (16:9 → pnj/). Règles : docs/prompts_images.md.
 #
 #   python dev/gen_images_artisans_legende.py preparer   → dev/batch/artisans_legende/prompts.json + prompts.md (gratuit)
 #   python dev/gen_images_artisans_legende.py compter    → images restantes et coût estimé (gratuit)
@@ -10,7 +10,7 @@
 #   python dev/gen_images_artisans_legende.py refaire brokkr,forge → remet ces clés au prochain lot
 #
 # MÊME MOTEUR que dev/gen_images_hekla.py, globales redirigées vers dev/batch/artisans_legende/. La carte reprend
-# la disposition du champ de lave (dev/gen_battlemaps_islande.py), dont Dimmuborgir emprunte la grille.
+# la disposition du champ de lave (dev/gen_battlemaps_islande.py), mais sa grille est relevée sur l'image rendue.
 
 import json
 import os
