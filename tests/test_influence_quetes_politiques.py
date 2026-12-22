@@ -444,3 +444,9 @@ def test_rendus_reserves_aux_offres_sensibles_qui_rapportent_une_preuve():
 	doc = copy.deepcopy(MONDE[G.PREVOT])
 	doc["influence"]["offres"] = [soi]
 	assert influence.fautes_personnalite(doc)
+
+
+def test_hors_remise_le_commanditaire_perd_toujours_confiance():
+	"""Décision de l'Auteur (22/12) : mission non rendue = Confiance − ; trahison = Confiance −−."""
+	perte = {i: dict(v).get("personnalite", {}).get("confiance") for i, v in influence.IMPACTS_ISSUE.items()}
+	assert perte == {"remettre": None, "autre": "--", "vendre": "-", "garder": "-", "detruire": "-"}

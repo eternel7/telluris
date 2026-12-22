@@ -76,6 +76,7 @@ UNIQUES = ("chasse", "escorte")
 #   vendre    à `pegre`, dans son antichambre : `prix` ; `concerne` craint
 #   garder    preuve gardée contre `concerne`, à monnayer UNE fois chez lui (`monnayer_silence`, `prix`)
 #   detruire  rien ne se sait ; `concerne` doit un service
+# Vendre, garder, détruire : la mission n'est pas rendue, Confiance − du commanditaire (Auteur, 22/12).
 # Quelle que soit l'issue, l'offre ne revient pas (la preuve est unique). Le milieu clandestin n'existe pas
 # encore : son « + » se pose en Confiance chez la personnalité de la pègre.
 MECANIQUES_A_PREUVE = ("visite", "enigme")
@@ -84,9 +85,9 @@ CLES_RENDUS = ("preuve", "concerne", "prix", "autre", "pegre")
 IMPACTS_ISSUE = {
 	"remettre": [],
 	"autre": [("autre", {"dette": "++"}), ("personnalite", {"confiance": "--"})],
-	"vendre": [("pegre", {"confiance": "+"}), ("concerne", {"crainte": "+"})],
+	"vendre": [("pegre", {"confiance": "+"}), ("concerne", {"crainte": "+"}), ("personnalite", {"confiance": "-"})],
 	"garder": [("personnalite", {"confiance": "-"})],
-	"detruire": [("concerne", {"dette": "+"})],
+	"detruire": [("concerne", {"dette": "+"}), ("personnalite", {"confiance": "-"})],
 }
 IMPACTS_SILENCE = {"crainte": "+", "confiance": "--"}
 
