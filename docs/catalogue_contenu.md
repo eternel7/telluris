@@ -181,6 +181,7 @@ Verrouillé par `tests/test_influence_auxerre.py`.
 ### Quêtes politiques par donneur d'ordre — chasse, escorte, secours, énigme, choix au rendu
 Contenu : `dev/gen_influence_quetes_politiques.py` → **un seul** `jsons/influence_quetes_politiques_a_importer.json` (delta seul) : offres AJOUTÉES aux 32 personnalités relues du dump, six `enigme:*` (déductions). Table donneur → mécaniques dans l'en-tête.
 - Choix au rendu : `PREUVES` (sept visites neuves à Lutècia) et `RENDUS` (bloc `rendus` posé sur huit offres « connu » d'Auxerre, Reykjavik et Mu, dont sept écrites par les générateurs de cité).
+- Faveurs (`FAVEURS`) : une par personnalité (remise, renseignement), plus l'audience au bureau chez les trois maîtres de Guilde ; refus si la porte tient à autre chose qu'un `rang_min`, ou si la cité n'a aucun marchand.
 - ⚠️ Rejouer ensuite un `gen_influence_<cité>.py` retire ces offres (il réécrit la liste entière) : rejouer alors celui-ci.
 - Refus : bête sans zone à portée de la cité, grade incompatible, lieu gardé ou absent, portrait absent, nom déjà porté, secours sans lieu de péril (Auxerre) ou sans Guilde (Mu), énigme insoluble ou sans offre.
 

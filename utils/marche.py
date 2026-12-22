@@ -1105,15 +1105,20 @@ def get_relation(character: dict, lieu_doc: dict, get_doc_fn=None) -> dict:
 
 
 def _avec_faveur(relation_doc: dict, character: dict, lieu_doc: dict, get_doc_fn=None) -> dict:
-	"""Prix de FAVEUR (voie de colonisation, § 10) : dans les boutiques d'une implantation, son
-	fondateur et ses associés achètent et vendent comme avec la relation `faveur` au moins.
+	"""Prix de FAVEUR : dans les boutiques d'une implantation, son fondateur et ses associés (voie de
+	colonisation, § 10), dans celles d'une cité, qui en a obtenu la remise d'une personnalité
+	(utils/influence.py), achètent et vendent comme avec la relation `faveur` au moins.
 	RECALCULÉ à chaque lecture (posé ou retiré) : une valeur restée en base après une exclusion
 	ne vaut rien. Seul `prix_courant` le lit — la relation elle-même (`value`) ne bouge pas."""
 	_avec_souvenir(relation_doc, character, lieu_doc, get_doc_fn)
-	if not (lieu_doc or {}).get("colonie"):
-		return relation_doc
-	from utils import colonisation
-	faveur = colonisation.faveur(character, lieu_doc, get_doc_fn or get_doc)
+	faveur = 0
+	if (lieu_doc or {}).get("colonie"):
+		from utils import colonisation
+		faveur = colonisation.faveur(character, lieu_doc, get_doc_fn or get_doc)
+	if (character or {}).get("influence_remises"):
+		from utils import influence
+		faveur = max(faveur or 0, influence.relation_de_faveur(
+			character, portees_lieu(lieu_doc, get_doc_fn), int(time.time())))
 	if faveur:
 		relation_doc["faveur"] = faveur
 	else:

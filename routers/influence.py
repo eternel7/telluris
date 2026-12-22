@@ -3,7 +3,8 @@
 # montre l'étape et un ou deux indices, propose les offres tirées à l'entrée, en confie une, et reçoit le
 # rapport des quêtes `influence.RENDUES_ICI`. Transport, escorte et secours se soldent en arrivant à destination
 # (chemins ordinaires de ces quêtes) ; une preuve à `rendus` se remet, se vend, se garde ou se détruit (`issue`),
-# et une preuve gardée se monnaie une fois (`/influence/silence`) ; l'abandon passe par `/api/quetes/abandonner` (Confiance −).
+# et une preuve gardée se monnaie une fois (`/influence/silence`) ; un interlocuteur y demande une faveur
+# (`/influence/faveur`) ; l'abandon passe par `/api/quetes/abandonner` (Confiance −).
 # Personnalité = doc `pnj:*` à bloc `influence`. Ouvert par un choix de dialogue `"influence": "pnj:…"` (hook comme `enigme`) ; RIEN n'est accordé
 # par le choix : chaque requête revérifie le lieu et la présence de l'intermédiaire.
 
@@ -13,10 +14,11 @@ from fastapi import APIRouter, Body, Depends, HTTPException
 
 from db.config import find_docs, get_doc, save_doc
 from routers.pnj import _inventory_payload, _pnj_du_lieu, pnjs_presents_resync
-from utils import contenants, escorte, focalisation, indicateurs, influence, portraits_pnj, quetes, rang_quete
+from routers.renseignement import piste_exacte
+from utils import contenants, escorte, focalisation, indicateurs, influence, journal, portraits_pnj, quetes, rang_quete
 from utils import recrutement, secours, transport
 from utils.auth import get_current_user
-from utils.lieux import connexions_du_lieu
+from utils.lieux import connexions_du_lieu, get_lieu_links
 from utils.characters import carried_weight, charge_max_of, credit_character, cuivre_to_purse, get_selected_character, money_to_cuivre
 from utils import fiche as fiche_util
 
@@ -114,6 +116,7 @@ def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 		"offres": [influence.vue_offre(t, _nom_cible) for t in influence.offres_proposees(character, perso, cles)],
 		"en_cours": en_cours,
 		"preuves": [{k: p.get(k) for k in ("cle", "preuve", "prix")} for p in influence.preuves_contre(character, pid)],
+		"faveurs": influence.vue_faveurs(character, perso, quetes.now_epoch(), get_doc),
 		"fiche_actives": fiche_actives,
 		"fiche_terminees": fiche_terminees,
 		"purse": cuivre_to_purse(money_to_cuivre(character)),
@@ -275,4 +278,40 @@ async def influence_silence(current_user: Annotated[dict, Depends(get_current_us
 		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 	reponse = _payload(character, perso)
 	reponse["silence"] = {"preuve": preuve["preuve"], "cuivre": preuve["prix"]}
+	return reponse
+
+
+@influence_router.post("/influence/faveur")
+def influence_faveur(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
+	"""Demander une faveur (`cle`, et `quete_id` pour un renseignement). Un refus ne coûte rien."""
+	character, perso = _perso_et_personnalite(current_user, body.get("personnalite"))
+	f = next((f for f in influence.faveurs_de(perso) if f["cle"] == body.get("cle")), None)
+	if not f:
+		raise HTTPException(status_code=404, detail="Cette faveur ne se demande pas ici.")
+	now = quetes.now_epoch()
+	refus = influence.refus_faveur(character, perso, f, now, get_doc)
+	if refus:
+		raise HTTPException(status_code=409, detail=refus)
+	accordee = {"titre": f["titre"], "type": f["type"]}
+	if f["type"] == "renseignement":
+		q = next((q for q in influence.quetes_a_renseigner(character) if q.get("id") == body.get("quete_id")), None)
+		if not q:
+			raise HTTPException(status_code=422, detail="Choisissez une quête dont la cible se cherche encore.")
+		piste = piste_exacte(character, q["objectif"]["cible"])
+		if not piste:
+			raise HTTPException(status_code=409, detail="Personne ici ne sait où cela se trouve. Rien ne vous est compté.")
+		accordee["texte"] = piste["texte"]
+	influence.accorder_faveur(character, perso, f, now, get_doc)
+	if save_doc(character) is None:
+		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+	reponse = _payload(character, perso)
+	if f["type"] == "remise":
+		reste = influence.remise_active(character, influence.bloc_perso(perso)["cite"], now)
+		accordee["texte"] = f"Les marchands de la cité vous font un prix de faveur pendant {influence.duree_txt(reste)}."
+	elif f["type"] == "renseignement":
+		reponse["journal"] = journal.journal_payload(character, get_doc)
+	else:
+		accordee["texte"] = f"La porte vous est ouverte : {_nom_cible(f['lieu'])}."
+		reponse["links"] = get_lieu_links(current_user)
+	reponse["faveur"] = accordee
 	return reponse

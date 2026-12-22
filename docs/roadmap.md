@@ -143,7 +143,7 @@ quinze affaires « connu » des quatre cités.
 
 - [ ] Choix au rendu : convertir la Confiance + de la vente (chef de la pègre) en milieu clandestin, quand les
   milieux existeront (Auteur, 22/12).
-- [ ] **Faveurs débloquées par l'étape** (§ 5) et **dette consommée** par une faveur : absentes.
+- [x] **Faveurs débloquées par l'étape** (§ 5) et **dette consommée** : remise, renseignement, laissez-passer dès l'étape Interlocuteur (22/12). Restent, avec l'horloge politique : être consulté, obtenir un vote ou un soutien.
 - [ ] **Horloge politique par cité** (canon `20261201_influence_politique.md` § 14) : absente.
 - [ ] **Milieux** et paliers de milieu (pègre : inconnu → client → obligé → initié) : absents.
 - [ ] Secours d'influence impossible à **Auxerre** : aucun lieu de péril ouvert autour de la cité (carte réservée au
@@ -344,7 +344,7 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
 
 ## 14. Les systèmes, dans l'ordre de leurs dépendances
 
-1. Influence : faveurs → horloge politique → milieux → affaires disputées → soulèvements.
+1. Influence : horloge politique → milieux → affaires disputées → soulèvements.
 2. Influence : personnalités des autres cités, à mesure qu'elles s'étoffent.
 3. Fêtes : un lot par cité existante, puis les épreuves d'arène et d'escorte (Colisée, lices de Camelot).
 4. Colonisation : images et grilles définitives des modèles, modèles régionaux, puis équilibrage sur des
@@ -363,5 +363,5 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
 ## 15. Ordre proposé (à arbitrer par l'Auteur)
 
 1. **Rome** : étoffer la cité, puis l'arc du Paradis (§ 12).
-2. **Influence** : les faveurs (§ 6).
+2. **Influence** : l'horloge politique (§ 6).
 3. **Cadrage d'Yggdrasil**, en parallèle d'une nouvelle cité au lore écrit (§ 13).

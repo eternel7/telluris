@@ -105,6 +105,20 @@ t('preuve gardée : le silence se monnaie, même chez une rivale ; offre à preu
 	assert.ok(!influenceHtml(payload()).includes('À rapporter'));
 });
 
+t('faveurs : bouton, quête à choisir, refus et réponse, tout échappé ; rien sans faveur ni chez une rivale', () => {
+	const faveurs = [
+		{ cle: '"r', titre: PIEGE, type: 'renseignement', description: PIEGE, refus: null, quetes: [{ id: '"q', titre: PIEGE }] },
+		{ cle: 'p', titre: 'Le prix', type: 'remise', duree: '24 h', refus: PIEGE },
+	];
+	const h = influenceHtml(payload({ offres: [], faveurs, faveur: { titre: 'T', texte: PIEGE } }));
+	assert.ok(!h.includes('<img'));
+	assert.ok(h.includes('data-inf-faveur="&quot;r"') && h.includes('<option value="&quot;q">'));
+	assert.ok(!h.includes('data-inf-faveur="p"') && h.includes('Durée : 24 h'));
+	assert.ok(h.includes('class="inf-reponse"') && h.includes('class="inf-refus"'));
+	assert.ok(!influenceHtml(payload({ faveurs: [] })).includes('Demander une faveur'));
+	assert.ok(!influenceHtml(payload({ faveurs, fermee: true })).includes('data-inf-faveur'));
+});
+
 t('une personnalité rivale ne propose plus rien, ses affaires en cours restent', () => {
 	const h = influenceHtml(payload({ fermee: true, etape: 'rival', etape_libelle: 'Rival',
 		en_cours: [{ id: 'quete:a', titre: 'Battue', progress_txt: 'Loup : 1/3', rendable_ici: true, complete: false }] }));

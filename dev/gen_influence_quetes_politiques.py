@@ -18,6 +18,10 @@
 # Choix au rendu (§ 4) : sept visites « connu » à Lutècia (PREUVES), une par membre du conseil et la pègre, et les
 # huit visites et énigmes « connu » déjà écrites ailleurs reçoivent leur bloc `rendus` (RENDUS).
 #
+# Faveurs (§ 5) : chaque personnalité reçoit `influence.faveurs` (FAVEURS), ouvertes à un interlocuteur. Remise à
+# qui tient les prix d'une cité, renseignement à qui a des yeux, laissez-passer aux seuls maîtres de Guilde, pour leur
+# bureau : aucune autre porte gardée des quatre cités n'est ouverte ainsi, elles tiennent à une quête ou à la trame.
+#
 # Règles tenues : Mu n'a pas de Guilde, donc aucun secours ; une offre « connu » a un perdant ; à Mu elle suit la
 # confiance d'Ana ; récompenses = XP et cuivre seuls ; une personne escortée ne sait pas se battre, sauf les
 # deux disparus de la Guilde d'Auxerre.
@@ -699,6 +703,163 @@ RENDUS = {
 }
 
 
+def remise(cle, titre, description):
+	return {"cle": cle, "titre": titre, "type": "remise", "description": description}
+
+
+def renseigne(cle, titre, description):
+	return {"cle": cle, "titre": titre, "type": "renseignement", "description": description}
+
+
+def bureau(lieu, description):
+	return {"cle": "une_audience", "titre": "Une audience", "type": "laissez_passer", "lieu": lieu,
+			"description": description}
+
+
+# Ce que chaque personnalité accorde à un interlocuteur : UNE faveur, et l'audience en plus chez les maîtres de Guilde.
+FAVEURS = {
+	# — Lutècia —
+	"pnj:prevot_de_lutecia": [remise(
+		"un_mot_aux_metiers", "Un mot aux métiers",
+		"Boileau passe chez les jurés avec un billet plié. Les marchands de Lutècia vous achètent et vous vendent au "
+		"prix de la maison.")],
+	"pnj:maelys": [
+		bureau("lieu:le_grand_relais_des_frontieres_bureau_du_maitre",
+			   "Éléonore de Vaugirard s'écarte de l'escalier du fond : le bureau de la maîtresse vous est ouvert, "
+			   "quel que soit votre rang."),
+		renseigne("le_registre_des_contrats", "Le registre des contrats",
+				  "Vaugirard feuillette les contrats rendus et s'arrête sur une ligne : l'endroit exact où trouver ce "
+				  "que demande l'une de vos quêtes.")],
+	"pnj:aenor_de_sully": [renseigne(
+		"les_carnets_de_la_garde", "Les carnets de la garde",
+		"Les Templiers notent qui passe et d'où il revient. Bouzereau y cherche l'endroit exact où trouver ce que "
+		"demande l'une de vos quêtes.")],
+	"pnj:commandeur_de_montmartre": [renseigne(
+		"ce_que_voient_les_patrouilles", "Ce que voient les patrouilles",
+		"Thibaut de Clichy interroge les cavaliers qui rentrent. L'un d'eux connaît l'endroit exact où trouver ce que "
+		"demande l'une de vos quêtes.")],
+	"pnj:architecte_en_chef_de_la_cour_des_arches": [renseigne(
+		"les_releves_de_la_cour", "Les relevés de la Cour",
+		"Pierre de Montreuil déroule un relevé annoté dans la marge : l'endroit exact où trouver ce que demande l'une "
+		"de vos quêtes.")],
+	"pnj:hanse_de_l_eau": [remise(
+		"le_prix_de_la_hanse", "Le prix de la Hanse",
+		"Perrenelle Marcel raye un chiffre et en écrit un autre. Les marchands de Lutècia vous achètent et vous vendent "
+		"au prix des gens de la Hanse.")],
+	"pnj:grand_coesre": [renseigne(
+		"les_yeux_de_la_cour", "Les yeux de la Cour",
+		"Ragot siffle entre ses doigts ; trois gamins détalent. Le dernier revenu donne l'endroit exact où trouver ce "
+		"que demande l'une de vos quêtes.")],
+	# — Auxerre —
+	"pnj:hugues_de_noyers": [renseigne(
+		"les_forestiers_du_comte", "Les forestiers du comte",
+		"Josselin de Chablis fait monter un forestier aux bottes crottées, qui connaît l'endroit exact où trouver ce "
+		"que demande l'une de vos quêtes.")],
+	"pnj:mahaut_de_vermenton": [remise(
+		"le_prix_des_echevins", "Le prix des échevins",
+		"Colin de Saint-Bris appose le petit sceau. Les marchands d'Auxerre vous achètent et vous vendent au prix des "
+		"gens de la cité.")],
+	"pnj:gautier_de_valcroix": [
+		bureau("lieu:bureau_du_maitre_de_guilde_d_auxerre",
+			   "Borin lève le bras qui barrait l'escalier : le bureau du maître vous est ouvert, quel que soit votre rang."),
+		renseigne("les_anciens_du_bastion", "Les anciens du Bastion",
+				  "Borin pose votre question à la grande table. Un ancien répond sans lever le nez de sa chope : "
+				  "l'endroit exact où trouver ce que demande l'une de vos quêtes.")],
+	"pnj:aymar_de_seignelay": [renseigne(
+		"le_livre_des_descentes", "Le livre des descentes",
+		"George Dourdan suit du doigt la colonne des retours : l'endroit exact où trouver ce que demande l'une de vos "
+		"quêtes.")],
+	"pnj:dame_eleonore_de_rochefort": [renseigne(
+		"les_feuilles_de_route", "Les feuilles de route",
+		"Gervais d'Appoigny sort les feuilles des derniers convois. Un charretier a noté l'endroit exact où trouver ce "
+		"que demande l'une de vos quêtes.")],
+	"pnj:reverend_malakor": [renseigne(
+		"ce_qui_se_dit_aux_veillees", "Ce qui se dit aux veillées",
+		"Hersende de Courson fait le tour des bancs. Quelqu'un connaît l'endroit exact où trouver ce que demande "
+		"l'une de vos quêtes.")],
+	"pnj:le_maitre_de_la_vente": [renseigne(
+		"trois_coups_sur_un_tronc", "Trois coups sur un tronc",
+		"Fanchon frappe trois coups, on lui répond plus loin sous les arbres. Les charbonniers vous donnent l'endroit "
+		"exact où trouver ce que demande l'une de vos quêtes.")],
+	# — Reykjavik —
+	"pnj:thorkell_mani": [remise(
+		"la_parole_du_gouverneur", "La parole du gouverneur",
+		"Hallgerðr descend au marché avec un mot du gouverneur. Les marchands de Reykjavík vous achètent et vous "
+		"vendent au prix des gens de la halle.")],
+	"pnj:snorri_sturluson": [renseigne(
+		"les_temoins_de_l_assemblee", "Les témoins de l'assemblée",
+		"Njáll relit les dépositions de l'an passé. L'une donne l'endroit exact où trouver ce que demande l'une de vos "
+		"quêtes.")],
+	"pnj:hallveig_frodadottir": [
+		bureau("lieu:la_halle_des_fumees_bureau_du_maitre",
+			   "Karli vous fait signe de passer : le bureau de la maîtresse vous est ouvert, quel que soit votre rang."),
+		renseigne("les_pistes_de_la_halle", "Les pistes de la Halle",
+				  "Karli plante un couteau dans la carte clouée au mur : l'endroit exact où trouver ce que demande "
+				  "l'une de vos quêtes.")],
+	"pnj:gunnarr_hamundarson": [renseigne(
+		"le_rapport_du_fort", "Le rapport du fort",
+		"Þórdís Súrsdóttir rouvre les rapports descendus du volcan : l'endroit exact où trouver ce que demande l'une "
+		"de vos quêtes y figure.")],
+	"pnj:audr_de_hallgrimskirkja": [renseigne(
+		"les_cairns_des_voies", "Les cairns des voies",
+		"Erpr compte les cairns sur ses doigts, puis s'arrête à l'un d'eux : l'endroit exact où trouver ce que demande "
+		"l'une de vos quêtes.")],
+	"pnj:ari_thorgilsson": [renseigne(
+		"le_livre_des_lieux", "Le livre des lieux",
+		"Oddi souffle sur une page et la tourne vers vous : l'endroit exact où trouver ce que demande l'une de vos "
+		"quêtes.")],
+	"pnj:thorfinnr_karlsefni": [remise(
+		"le_prix_des_grandes_maisons", "Le prix des grandes maisons",
+		"Bjarni Herjólfsson vous passe au poignet un lien de laine teinte. Les marchands de Reykjavík le regardent, "
+		"puis vous font le prix des grandes maisons.")],
+	"pnj:thorgeirr_godi": [renseigne(
+		"sous_la_peau_de_mouton", "Sous la peau de mouton",
+		"Steinvör attend que Þorgeirr sorte de sous sa peau de mouton. Il nomme l'endroit exact où trouver ce que "
+		"demande l'une de vos quêtes.")],
+	"pnj:egill_skallagrimsson": [renseigne(
+		"ceux_qui_courent_la_lande", "Ceux qui courent la lande",
+		"Arinbjörn hume votre manche, sort, revient avec de la boue aux genoux. Il a l'endroit exact où trouver ce que "
+		"demande l'une de vos quêtes.")],
+	"pnj:le_fort_du_hraun": [renseigne(
+		"les_guetteurs_du_hraun", "Les guetteurs du hraun",
+		"Glaumr crie un nom dans une faille, et la faille répond. Les guetteurs donnent l'endroit exact où trouver ce "
+		"que demande l'une de vos quêtes.")],
+	# — Mu —
+	"pnj:hemi_taurua": [renseigne(
+		"la_ronde_du_bassin", "La ronde du bassin",
+		"Tipene Kahurangi rappelle la dernière ronde. Un garde aux cheveux mouillés donne l'endroit exact où trouver ce "
+		"que demande l'une de vos quêtes.")],
+	"pnj:ra_mu": [remise(
+		"le_jeton_du_conseil", "Le jeton du Conseil",
+		"Tūwhare Ihimaera vous prête un jeton de nacre. Les marchands de Mu le retournent, puis vous font le prix des "
+		"gens de la cité.")],
+	"pnj:rongo_matiu": [remise(
+		"le_prix_des_cristalliers", "Le prix des Cristalliers",
+		"Aria Kōpūtai envoie un apprenti prévenir les étals. Les marchands de Mu vous achètent et vous vendent comme à "
+		"quelqu'un du Siège.")],
+	"pnj:whetu_arapeta": [renseigne(
+		"les_plans_de_l_institut", "Les plans de l'Institut",
+		"Rawiri Tane étale un plan et le tourne deux fois avant d'y poser le doigt : l'endroit exact où trouver ce que "
+		"demande l'une de vos quêtes.")],
+	"pnj:matiu_horomona": [renseigne(
+		"les_equipes_de_la_lisiere", "Les équipes de la lisière",
+		"Rangi Waiora attend la relève et pose votre question à chacun. Le dernier connaît l'endroit exact où trouver "
+		"ce que demande l'une de vos quêtes.")],
+	"pnj:tamahae_rangiora": [renseigne(
+		"les_marques_des_galeries", "Les marques des galeries",
+		"Hōne Parata lit les marques laissées à la craie par la garde : l'endroit exact où trouver ce que demande l'une "
+		"de vos quêtes.")],
+	"pnj:te_rangi_huatahi": [renseigne(
+		"ce_que_rapportent_les_barques", "Ce que rapportent les barques",
+		"Kiri Tawhai questionne ceux qui déposent leurs offrandes. Un pêcheur connaît l'endroit exact où trouver ce que "
+		"demande l'une de vos quêtes.")],
+	"pnj:le_courant": [renseigne(
+		"les_oreilles_du_quai", "Les oreilles du quai",
+		"L'Écaille laisse tomber trois mots à une vendeuse d'algues. On vous glisse l'endroit exact où trouver ce que "
+		"demande l'une de vos quêtes.")],
+}
+
+
 def generer(par_id):
 	"""→ (docs à livrer, personnalités) : les énigmes neuves, puis chaque personnalité relue, ses offres d'ici
 	posées à la suite des siennes (rejouable : une offre de même clé est remplacée)."""
@@ -713,6 +874,7 @@ def generer(par_id):
 		for o in doc["influence"]["offres"]:
 			if (pid, o["cle"]) in RENDUS:
 				o["rendus"] = dict(RENDUS[pid, o["cle"]])
+		doc["influence"]["faveurs"] = copy.deepcopy(FAVEURS[pid])
 		persos.append(doc)
 	return copy.deepcopy(ENIGMES) + persos, persos
 
@@ -736,6 +898,14 @@ def verifier(par_id, docs, persos):
 	for doc in persos:
 		b = doc["influence"]
 		fautes += [f"{doc['_id']} : {f}" for f in influence.fautes_personnalite(doc)]
+		for f in b["faveurs"]:
+			lieu = monde.get(f.get("lieu")) or {}
+			if f["type"] == "laissez_passer" and [set(c) for c in (lieu.get("acces") or {}).get("conditions") or []] \
+					!= [{"rang_min"}]:
+				fautes.append(f"{doc['_id']}/{f['cle']} : {f['lieu']} n'est pas gardé par le seul rang")
+			if f["type"] == "remise" and not any(
+					d.get("stock_vente") and d.get("lieu_parent") == b["cite"] for d in monde.values()):
+				fautes.append(f"{doc['_id']}/{f['cle']} : aucun marchand à {b['cite']}")
 		portes = touchant(b["cite"])
 		cles = {o["cle"] for o in b["offres"]}
 		fautes += [f"{doc['_id']}/{c} : `rendus` d'une offre absente du dump" for p, c in RENDUS
