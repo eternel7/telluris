@@ -14,10 +14,11 @@ Les six opinions : Confiance, Respect, Dépendance, Crainte, Dette, Intérêt (`
 | Règle | Valeur |
 |---|---|
 | Portée | tous les joueurs de la cité ; aucune ne ferme un contenu pour toujours |
-| Validité | 30 jours réels |
+| Validité | une année de Telluris (quatre sessions, 30 jours réels) ; elle tombe quand le conseil siège |
 | Renversement | majorité du conseil ; Lutècia : 3 institutions sur 5, le prévôt départage |
-| Rythme | sessions du conseil : une décision de PNJ par saison de Telluris (90 jours de Telluris, 7,5 jours réels) et par cité, 4 au plus au rattrapage |
-| Joueur | à la tête d'une institution au plus (60 jours, renouvelable une fois), jamais de la cité |
+| Rythme | sessions du conseil : une décision de PNJ par saison de Telluris (équinoxes et solstices, 7,5 jours réels) et par cité, 4 au plus au rattrapage |
+| Poids des joueurs | un avis fait pencher un siège hésitant ; un allié vote comme demandé, une fois par session ; voix additionnées, plafond par siège |
+| Joueur | à la tête d'une institution au plus (deux années de Telluris, renouvelable une fois), jamais de la cité |
 | Interdits | guerre, coup de force, assassinat politique, avantage de combat |
 
 ## 1. Décisions d'une cité
@@ -25,7 +26,7 @@ Les six opinions : Confiance, Respect, Dépendance, Crainte, Dette, Intérêt (`
 | Décision | Qui y gagne | Qui y perd | Opinions (proposition) | Effet en jeu (proposition) |
 |---|---|---|---|---|
 | **Ouvrir une route dangereuse** | marchands | Paladins (plus d'attaques) | marchand Dépendance ++ ; Paladins Confiance − | prix −, rencontres de route + |
-| **Fermer un portail de donjon** | Templiers, chef religieux | Guilde, marchands | Templiers Confiance ++ ; Guilde Intérêt −− | donjon fermé 30 jours, cristaux plus chers |
+| **Fermer un portail de donjon** | Templiers, chef religieux | Guilde, marchands | Templiers Confiance ++ ; Guilde Intérêt −− | donjon fermé une année de Telluris, cristaux plus chers |
 | **Laisser entrer plus d'aventuriers** | Guilde, marchands | Templiers (débordement) | Guilde Dépendance ++ ; Templiers Confiance −− | rang d'accès abaissé, risque d'un débordement |
 | **Renforcer le temple** | Templiers, garde | dirigeant (il paie) | Templiers Respect ++ ; dirigeant Dette + | taxe +, débordements − |
 | **Droits d'un donjon à la Guilde** | Guilde | Templiers, marchands | Guilde Dette ++ ; Templiers Respect − | commissions plus nombreuses |
@@ -35,7 +36,7 @@ Les six opinions : Confiance, Respect, Dépendance, Crainte, Dette, Intérêt (`
 | **Taxer les cristaux** | dirigeant | Guilde, marchands, joueur | dirigeant Confiance + ; marchand Intérêt − | rachat des cristaux − |
 | **Moratoire technique sur un portail** | Architecte | marchands, Guilde | Architecte Respect ++ ; marchand Confiance − | portail suspendu, énigmes d'étude ouvertes |
 | **Droit d'achat privilégié** | un marchand | ses rivaux, pègre | marchand Dette ++ ; pègre Intérêt − | son rayon mieux fourni, les autres vides |
-| **Médiation dans un soulèvement** | les deux camps, à moitié | personne tout à fait | dirigeant et insurgés Respect ++ | compromis : taxe allégée 30 jours |
+| **Médiation dans un soulèvement** | les deux camps, à moitié | personne tout à fait | dirigeant et insurgés Respect ++ | compromis : taxe allégée une année de Telluris |
 | **Soutenir le pouvoir** | dirigeant, garde | quartiers insurgés, pègre | dirigeant Confiance ++ ; cercle local − | calme, prix + dans les quartiers |
 | **Soutenir les insurgés** | cercle local, pègre | dirigeant, garde | dirigeant rival possible ; pègre Confiance + | un dirigeant PNJ peut tomber |
 | **Succession : appuyer un candidat** | son institution | les autres candidats | candidat Dette +++ ; les autres Intérêt − | un nouveau dirigeant PNJ, avec sa mémoire |
@@ -49,7 +50,7 @@ Une entente se vote dans **chaque** cité concernée, selon son régime.
 | Décision | Qui y gagne | Qui y perd | Effet en jeu (proposition) |
 |---|---|---|---|
 | **Entente de défense ou de ressources** | les deux cités | une troisième, qui y voit une menace commerciale | routes communes plus sûres |
-| **Accord sur les cristaux** | l'acheteuse et la mine | les autres acheteurs, la contrebande | prix fixé 30 jours |
+| **Accord sur les cristaux** | l'acheteuse et la mine | les autres acheteurs, la contrebande | prix fixé une année de Telluris |
 | **Pression commerciale** | la cité qui l'exerce | marchands des deux côtés | prix + entre les deux cités |
 | **Menacer de fermer un portail transversal** | la cité qui tient la porte | voyageurs, marchands, Architectes | passage suspendu |
 | **Entretenir une route partagée** | Paladins, marchands | la cité qui paie seule | rencontres − sur ce tronçon |
@@ -93,5 +94,5 @@ Une affaire sensible qui rapporte une preuve (quinze en jeu) se conclut d'une se
 
 | Décision | Impact prévu (`conception_interactions_influence.md` § 5, § 9) |
 |---|---|
-| **Donner son avis** (interlocuteur), **demander un vote** (allié) | pèse sur la prochaine session du conseil |
+| **Donner son avis** (interlocuteur), **demander un vote** (allié) | pèse sur la prochaine session du conseil : l'avis fait pencher un siège hésitant, l'allié donne sa voix |
 | **Disputer une affaire** à un autre joueur | un seul l'emporte ; accord de taverne possible |

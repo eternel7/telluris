@@ -140,7 +140,7 @@ Une offre automatique devient politique quand le **résultat peut aller à quelq
 |---|---|
 | **Inconnu** | Offres publiques, celles de l'antichambre (transport, escorte, battue) |
 | **Connu** | Offres sensibles, à choix au rendu ; les prix de ses boutiques (raccord avec la relation de lieu) |
-| **Interlocuteur** | Être **consulté** sur la question de la session (l'avis compte comme un soutien) ; demander une **faveur** (un laissez-passer, une remise, un renseignement) |
+| **Interlocuteur** | Être **consulté** sur la question de la session (l'avis fait pencher un siège hésitant, plafond par siège) ; demander une **faveur** (un laissez-passer, une remise, un renseignement) |
 | **Allié** | Il vote dans le sens du joueur une fois par décision ; il **soutient une candidature** à une fonction |
 | **Rival** | Offres fermées ; il fait monter les prix, retarde les autorisations, finance des offres **contre** le joueur chez les autres |
 

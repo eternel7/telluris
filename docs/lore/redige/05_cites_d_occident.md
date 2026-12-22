@@ -156,7 +156,7 @@ L'Islande regorge de dragons et de grands monstres volants. Reykjavik est guidé
 
 **Akureyri**, cité fortifiée, commerce avec Reykjavik par un portail que la Vague a altéré : une arche relie encore les deux cités ; deux autres, murées par les Templiers, ouvrent sur la brume glacée de Niflheim, côté Akureyri, et sur les braises de Muspell, côté Reykjavik.
 
-Le gouverneur de Reykjavik est élu par l'Althing, l'assemblée des libres de l'île, qui vote aussi les lois. Nul ne sait que les élus font parfois les mêmes rêves avant de voter. Akureyri tient son propre thing, plus petit que l'Althing de Reykjavik : ses habitants y choisissent ceux qui la gouvernent.
+Le gouverneur de Reykjavik est élu par l'Althing, l'assemblée des libres de l'île, qui vote aussi les lois. Nul ne sait que les élus font parfois les mêmes rêves avant de voter. L'assemblée ne siège qu'en été ; aux trois autres saisons, le gouverneur tranche avec les sièges de la cité, et l'Althing suivant peut défaire ce qu'ils ont décidé. Akureyri tient son propre thing, plus petit que l'Althing de Reykjavik : ses habitants y choisissent ceux qui la gouvernent.
 
 **Leurs fêtes.** Du **20 au 22 janvier**, Akureyri tient le **Þorrablót**, le festin du cœur de l'hiver. Du **18 au 30 juin**, l'île se rassemble à l'**Althing** : autour du rocher de la Loi, le diseur de la loi récite de mémoire une part de la loi, on tient foire, on lutte à la glíma, on règle les litiges et l'on élit le gouverneur. Personne ne sait que certains votes ont été rêvés avant d'être pris.
 

@@ -457,7 +457,7 @@ Règles qui valent **partout** ; les compétences ne répètent que ce qui leur 
 
 **5 bis. Trois domaines de temps — toute mécanique annonce le sien.** Référence unique : l'heure réelle UTC.
 - **Temps réel** (PAR DÉFAUT pour tout délai) : échéance en epoch — commandes, courses, secours, renseignement, réapparitions, portail, marée. Un réglage du calendrier ne la déplace jamais.
-- **Temps du monde** (`utils/calendrier.py`) : date, période jour/nuit, fêtes, sessions du conseil des cités (à venir : une par saison), limites « par jour de Telluris » (une nuit à l'auberge, `nuit_cite:*`). Seul ce domaine bouge avec `CALENDRIER_ORIGINE` / `CALENDRIER_HEURES_PAR_JOUR`.
+- **Temps du monde** (`utils/calendrier.py`) : date, période jour/nuit, fêtes, sessions du conseil des cités, validité des décisions et mandats politiques (à venir), limites « par jour de Telluris » (une nuit à l'auberge, `nuit_cite:*`). Seul ce domaine bouge avec `CALENDRIER_ORIGINE` / `CALENDRIER_HEURES_PAR_JOUR`.
 - **Temps local** : PA et tours de combat, mécanismes propres à une instance.
 - ⚠️ **Unité dans le nom** de toute nouvelle variable de durée : `_S`, `_MIN`, `_H` (réel), `_JOURS_TELLURIS`, `_HEURES_TELLURIS` (calendrier). Ex. `CYCLE_TRANSITION_HEURES` est en heures DE TELLURIS (1 h = 5 min réelles sur un jour de 2 h).
 - ⚠️ La `_rev` CouchDB protège UN document : un traitement qui en écrit plusieurs n'est pas atomique (porteur autoritatif d'abord, le reste au mieux, convention 1) ; un traitement collectif se RÉCLAME par l'écriture d'un doc d'état avant le travail (`nuit_cite:*`).

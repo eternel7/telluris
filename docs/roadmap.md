@@ -147,7 +147,9 @@ quinze affaires « connu » des quatre cités.
 - [ ] **Sessions du conseil par cité** (canon `20261201_influence_politique.md` § 14) : absentes. Une par **saison de
   Telluris**, au calendrier commun (`utils/calendrier.py`, aucune horloge de plus) ; doc d'état par cité, réclamé comme
   `nuit_cite:*` (question, soutiens, décision, numéro de la dernière session traitée — jamais en arrière si le
-  calendrier est réglé). À trancher avant le code : les bornes des saisons, annonces sur le modèle des fêtes.
+  calendrier est réglé). Arbitré (22/12) : équinoxes et
+  solstices ; décision valable une année de Telluris, mandat deux années ; avis = siège hésitant, allié = sa voix, plafond
+  par siège ; Reykjavik : gouverneur et sièges, Althing en été. Reste à fixer : le plafond, les annonces.
 - [ ] **Milieux** et paliers de milieu (pègre : inconnu → client → obligé → initié) : absents.
 - [ ] Secours d'influence impossible à **Auxerre** : aucun lieu de péril ouvert autour de la cité (carte réservée au
   rendez-vous d'une escorte écrite, donjons gardés) ; vaut aussi pour le secours du comptoir de Borin.
