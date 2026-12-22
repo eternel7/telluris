@@ -129,7 +129,7 @@ se poser ; ces cités n'en ont presque pas :
 
 ## 5. Fichiers à importer en attente (`jsons/` comparé au dump)
 
-- Aucun au dump `20261222-162641` : les 61 docs de `nidaros_a_importer.json` y sont tous, à l'identique (fichier à retirer).
+- Aucun au dump `20261222-162641`.
 
 # B. Fait, mais pas fini ou pas appliqué partout
 
