@@ -1,6 +1,6 @@
 # Interactions d'influence — missions automatiques auprès des personnalités d'une cité
 
-**Statut** : conception arbitrée le 06/12/2026 (§ 8), test à Lutècia. Moteur en jeu le 08/12/2026 (offres kill / collect / visite / transport, antichambre, opinions) : telluris-quetes-pnj § Influence politique ; restent le choix au rendu (§ 4), l'horloge politique et les faveurs (§ 5).
+**Statut** : conception arbitrée le 06/12/2026 (§ 8), test à Lutècia. Moteur en jeu le 08/12/2026 (offres kill / collect / visite / transport, antichambre, opinions) : telluris-quetes-pnj § Influence politique ; choix au rendu (§ 4) en jeu le 22/12/2026 ; restent l'horloge politique et les faveurs (§ 5).
 **Canon** : `docs/lore/systemes/20261201_influence_politique.md` (six opinions, étapes, sept milieux, horloge politique, aucune guerre, aucun coup de force, le joueur ne dirige jamais une cité décrite).
 
 ## 1. Principe
@@ -132,7 +132,7 @@ Une offre automatique devient politique quand le **résultat peut aller à quelq
 | le **garde** | Information (un levier de **chantage** utilisable une fois dans une négociation) ; commanditaire : Confiance − (mission non rendue) |
 | le **détruit** | rien ne se sait ; Dette + de la personne protégée |
 
-⚠️ Mécanique nouvelle : aujourd'hui une quête se rend au seul donneur. Il faudrait une **liste de destinataires possibles** par offre.
+**En jeu** (22/12/2026) : bloc `rendus = {preuve, concerne, prix, autre?, pegre?}` d'une offre visite ou énigme « connu ». Remettre, garder et détruire se décident chez le commanditaire ; remettre à un autre et vendre, dans l'antichambre du preneur. Une issue suffit : l'offre ne revient plus. Une preuve gardée se monnaie une fois chez la personnalité compromise. Choix de mise en œuvre à revoir par l'Auteur : roadmap § 6.
 
 ## 5. Ce que débloque chaque étape
 

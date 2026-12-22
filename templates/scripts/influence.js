@@ -11,7 +11,8 @@ function _infEsc(s) {
 		{ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-const _INF_ICONES = { kill: '⚔️', collect: '🌿', visite: '🧭', transport: '📦' };
+const _INF_ICONES = { kill: '⚔️', collect: '🌿', visite: '🧭', transport: '📦',
+	chasse: '🎯', escorte: '🛡️', secours: '🆘', enigme: '🔍' };
 
 function _infRecompenses(r) {
 	const morceaux = [];
@@ -27,6 +28,10 @@ function _infObjectif(o) {
 	if (o.type === 'collect') return `Rapporter ${qte}${cible}`;
 	if (o.type === 'visite') return `Se rendre : ${cible}`;
 	if (o.type === 'transport') return `Livrer : ${cible}`;
+	if (o.type === 'chasse') return `Traquer une bête d'exception : ${cible}${o.lieu_nom ? ` (${_infEsc(o.lieu_nom)})` : ''}`;
+	if (o.type === 'escorte') return `Conduire ${_infEsc(o.qui || '')} en vie : ${cible}`;
+	if (o.type === 'secours') return 'Retrouver des disparus et les ramener ici en vie';
+	if (o.type === 'enigme') return `Démêler : ${cible}`;
 	return cible;
 }
 
@@ -47,12 +52,23 @@ function influenceHtml(data) {
 	if (en.length) {
 		h += '<h4>Affaires en cours</h4>';
 		h += en.map(q => {
-			const bouton = q.rendable_ici
+			// Choix au rendu : une preuve en main se remet, se vend, se garde ou se détruit, une fois pour toutes.
+			const issues = Array.isArray(q.issues) ? q.issues : [];
+			const bouton = issues.length
+				? '<p class="inf-choix">Un seul choix, sans retour.</p>' + issues.map(i =>
+					`<button type="button" class="inf-btn" data-inf-rendre="${_infEsc(q.id)}" data-inf-issue="${_infEsc(i.issue)}">${_infEsc(i.libelle)}</button>`).join(' ')
+				: q.rendable_ici
 				? `<button type="button" class="inf-btn" data-inf-rendre="${_infEsc(q.id)}">${q.complete ? 'Rendre compte' : 'Déposer / rendre'}</button>`
 				: '';
 			return `<div class="inf-offre"><div class="inf-titre">${_infEsc(q.titre)}</div>`
 				+ `<div class="inf-prog">${_infEsc(q.progress_txt || '')}</div>${bouton}</div>`;
 		}).join('');
+	}
+	const preuves = Array.isArray(data.preuves) ? data.preuves : [];
+	if (preuves.length) {
+		h += '<h4>Ce que vous taisez</h4>';
+		h += preuves.map(p => `<div class="inf-offre inf-sensible"><div class="inf-titre">${_infEsc(p.preuve)}</div>`
+			+ `<button type="button" class="inf-btn" data-inf-silence="${_infEsc(p.cle)}">Monnayer votre silence (${_infEsc(p.prix)} cuivre)</button></div>`).join('');
 	}
 	if (data.fermee) {
 		h += '<p class="inf-ferme">On ne vous confie plus rien ici.</p>';
@@ -70,6 +86,7 @@ function influenceHtml(data) {
 			+ `<div class="inf-titre">${_INF_ICONES[o.type] || ''} ${_infEsc(o.titre)}</div>`
 			+ (o.description ? `<p class="inf-desc">${_infEsc(o.description)}</p>` : '')
 			+ `<div class="inf-prog">${_infObjectif(o)}${rec ? ' — ' + _infEsc(rec) : ''}</div>`
+			+ (o.preuve ? `<div class="inf-prog">À rapporter : ${_infEsc(o.preuve)}. D'autres la prendraient.</div>` : '')
 			+ `<button type="button" class="inf-btn" data-inf-accepter="${_infEsc(o.cle)}">Accepter</button></div>`;
 	}).join('');
 	return h;
@@ -102,6 +119,8 @@ const _INF_CSS = `
 	padding: .35rem .7rem; cursor: pointer; font: inherit; min-height: 2.2rem; }
 .inf-btn:hover:not(:disabled) { border-color: #e2c58a; }
 .inf-btn:disabled { opacity: .55; cursor: default; }
+.inf-btn[data-inf-issue] { margin: 0 .3rem .5rem 0; }
+.inf-choix { margin: .2rem 0 .4rem; font-size: .85rem; opacity: .85; }
 .inf-ferme, .inf-vide { font-style: italic; opacity: .85; }
 `;
 
@@ -125,7 +144,13 @@ function _infPanneau() {
 		const acc = ev.target.closest('[data-inf-accepter]');
 		if (acc) { _infEnvoyer('accepter', { cle: acc.dataset.infAccepter }, acc); return; }
 		const ren = ev.target.closest('[data-inf-rendre]');
-		if (ren) _infEnvoyer('rendre', { quete_id: ren.dataset.infRendre }, ren);
+		if (ren) {
+			_infEnvoyer('rendre', Object.assign({ quete_id: ren.dataset.infRendre },
+				ren.dataset.infIssue ? { issue: ren.dataset.infIssue } : {}), ren);
+			return;
+		}
+		const sil = ev.target.closest('[data-inf-silence]');
+		if (sil) _infEnvoyer('silence', { cle: sil.dataset.infSilence }, sil);
 	});
 	document.addEventListener('keydown', ev => {
 		if (ev.key === 'Escape' && !o.hidden) { ev.stopPropagation(); fermerInfluence(); }
@@ -139,6 +164,10 @@ function _infAppliquer(data) {
 	if (typeof renderFicheQuetes === 'function') renderFicheQuetes(data);
 	if (data.fiche && typeof _appliquerFiche === 'function') _appliquerFiche(data.fiche);
 	if (data.inventaire_payload && typeof _applyInventoryPayload === 'function') _applyInventoryPayload(data.inventaire_payload);
+	// Escorte partie d'ici : lignes 🗣 et voix de la personne qui nous rejoint.
+	if (data.pnjs_ici && typeof _majPnjsIci === 'function') _majPnjsIci(data.pnjs_ici);
+	if (data.pnj_marques && typeof _majPnjMarques === 'function') _majPnjMarques(data.pnj_marques);
+	if (data.voix_proteges && typeof _majVoixProteges === 'function') _majVoixProteges(data.voix_proteges);
 }
 
 async function ouvrirInfluence(id) {
@@ -174,11 +203,18 @@ async function _infEnvoyer(op, extra, bouton) {
 		}
 		_infAppliquer(data);
 		if (typeof showToast !== 'function') return;
-		if (data.accepte) showToast(`Affaire acceptée : ${data.accepte.titre}`);
+		if (data.accepte) {
+			const avec = (data.accepte.rejoint || []).join(', ');
+			showToast(`Affaire acceptée : ${data.accepte.titre}${avec ? ` — sous votre protection : ${avec}` : ''}`);
+		}
 		if (data.termine) {
 			const t = data.termine;
 			const etape = t.etape && t.etape !== t.etape_avant ? ` — vous voici : ${t.etape}` : '';
-			showToast(`✓ ${t.titre}${t.xp ? ` (+${t.xp} XP)` : ''}${etape}`, { major: true });
+			const fait = { autre: 'preuve remise ici', vendre: 'preuve vendue', garder: 'preuve gardée',
+				detruire: 'preuve détruite' }[t.issue];
+			showToast(`✓ ${t.titre}${fait ? ` : ${fait}` : ''}${t.xp ? ` (+${t.xp} XP)` : ''}${etape}`, { major: true });
+		} else if (data.silence) {
+			showToast(`Silence monnayé : ${data.silence.cuivre} cuivre.`, { major: true });
 		} else if (data.depose) {
 			showToast(`${data.depose} pièce(s) remise(s).`);
 		}

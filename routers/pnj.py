@@ -195,7 +195,8 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 			"escorte_en_cours": bool(en_cours_esc) and not secours.est_secours(en_cours_esc),
 			"secours_offert": secours.est_secours(offre_esc),
 			"secours_en_cours": secours.est_secours(en_cours_esc),
-			"escorte_progeniture_en_cours": bool(vers_esc) and vers_esc.get("giver") != lieu_doc.get("_id"),
+			# Escorte d'influence : son donneur est une personnalité, ce n'est l'enfant de personne ici.
+			"escorte_progeniture_en_cours": bool(vers_esc) and not vers_esc.get("influence") and vers_esc.get("giver") != lieu_doc.get("_id"),
 			"escorte_accomplie": bool(
 				(spec_esc and escorte.deja_reussie(character, spec_esc.get("id")))
 				or (bloc_esc and escorte.progeniture_accomplie(character, lieu_doc.get("_id"), bloc_esc))
