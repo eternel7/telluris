@@ -171,10 +171,12 @@ fabrication ordinaires ; il demande que les matières lui soient fournies (rése
 - **Arbitré (Auteur, 22/12)** : Islande d'abord, Irlande dans un second lot ; chaque artisan accepte tout objet de SA
   famille ; une épreuve (quête) une fois pour toutes, puis une offrande rare par pièce ; matières apportées par le
   joueur, petite réserve facturée selon l'artisan ; rumeurs par les clients des tavernes, les artisans de Reykjavik,
-  un livre et 🔎 Se renseigner. Liste des artisans : attendue de l'Auteur.
+  un livre et 🔎 Se renseigner. Liste (34 artisans) : `docs/a trier/artisans-mythiques-de-telluris.md` ; cadrage et
+  points à trancher : `docs/conception_artisans_de_legende.md`.
 - [ ] **Moteur** : pièce apportée façonnée hors catalogue ; tout le reste (`matiere_acceptee`, conflits, plafonds) inchangé.
-- [ ] **Islande** : artisans, lieux, rumeurs (tavernes et ailleurs).
-- [ ] **Irlande** : artisans et lieux ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour l'atteindre.
+- [ ] **Lot 1, Islande** : Brokkr et Sindri (à confirmer), leur forge, l'épreuve, les rumeurs.
+- [ ] **Lot 2, Norvège** : les fils d'Ivaldi ; demande la cité de **Nidaros**, dont seul le sanctuaire-portail existe.
+- [ ] **Lot 3, Irlande** : Goibniu, Luchta, Credne ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour l'atteindre.
 
 ## 7. Colonisation
 
@@ -382,6 +384,6 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
 
 ## 15. Ordre proposé (à arbitrer par l'Auteur)
 
-1. **Artisans de légende** : Islande, puis Irlande (§ 6 bis) — décidé par l'Auteur le 22/12.
+1. **Artisans de légende** : Islande, puis Norvège et Irlande (§ 6 bis) — décidé par l'Auteur le 22/12.
 2. **Influence** : les sessions du conseil (§ 6).
 3. **Cadrage d'Yggdrasil**, en parallèle d'une nouvelle cité au lore écrit (§ 13).
