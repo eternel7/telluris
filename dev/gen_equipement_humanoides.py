@@ -225,6 +225,24 @@ TABLE = {
 		"Cotte_de_mailles", "Heaume_de_plates", "Gantelets_de_plates",
 		"Jambières_de_plates", "Bottes_de_fer",
 	],
+	# Le Paradis (dev/gen_monstres_paradis.py, 22/12) : les quatre archanges, gardiens du tribunal.
+	"gabriel": [
+		"Epee_une_main_benie", "Bouclier_sacre",
+		"Cotte_mailles_benie", "Epaulieres_benies", "Heaume_ouvert_grave",
+	],
+	"raphael": [
+		"Masse_benie", "Bouclier_sacre",
+		"Cotte_mailles_benie", "Epaulieres_benies", "Heaume_ouvert_grave",
+	],
+	"uriel": [
+		"Epee_une_main_benie", "Baton_canalisateur",
+		"Harnois_du_grand_arsenal", "Epaulieres_benies", "Gantelets_de_plates",
+	],
+	"michel": [
+		"Epee_une_main_benie", "Masse_benie", "Bouclier_sacre",
+		"Harnois_du_grand_arsenal", "Epaulieres_benies", "Heaume_de_plates",
+		"Gantelets_de_plates",
+	],
 	"seraphin": [
 		"Epee_une_main_benie", "Masse_benie", "Bouclier_sacre",
 		"Harnois_du_grand_arsenal", "Epaulieres_benies", "Heaume_de_plates",

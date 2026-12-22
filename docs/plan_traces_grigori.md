@@ -20,6 +20,6 @@
 | B | Les vestiges du premier passage | Une ligne sur le seuil de l'arche éteinte | Aélis superpose Jumièges et l'arche (trois signes communs) ; Maëlys sort sa liasse de copies (l'ossuaire, d'autres donjons) |
 | B | La porte qui ne devait pas s'ouvrir | Aucune trace : volontaire, tous les donjons n'en portent pas | — |
 
-**Même lieu de Maëlys** : la porte rouge reviendrait au Paradis (mur rouge de la nécropole) et l'arbre mort mènerait à Yggdrasil. Ce sont des propositions (`plan_paradis.md` § 8, `plan_yggdrasil.md`).
+**Même lieu de Maëlys** : la porte rouge reviendrait au Paradis (mur rouge de la nécropole) et l'arbre mort mènerait à Yggdrasil. Tranché le 22/12 : la porte rouge est **reconnue, jamais prouvée** au mur rouge (énigme `enigme:le_mur_rouge`, réplique d'Acca à qui a vu la liasse) ; l'arbre mort ouvre la piste d'Yggdrasil (`plan_paradis.md` § 8, `plan_yggdrasil.md`).
 
 **Courants d'héritiers** : leur première voix, un conservateur ou un chercheur au sein d'une institution, se placerait sur une personnalité d'influence de Lutècia. Leur forme est à trancher.

@@ -454,3 +454,20 @@ Remarque de l'Auteur : « La règle un gardien vaincu ne revient pas, et peut ê
 | Quand reprend-il son poste ? | à la visite suivante (recommandé) · délai global existant · durée par personnage | **À la visite suivante** |
 | Que rapporte une victoire répétée ? | XP et butin de monstre (recommandé) · butin seul · rien | **XP et butin de monstre** |
 | Comment accueille-t-il l'aventurier ? | il s'en souvient (recommandé) · il ne s'en souvient pas · combat sans parole | **Il s'en souvient** |
+
+### L'implémentation de l'arc du Paradis (22/12/2026)
+
+| Question | Réponse de l'Auteur |
+|---|---|
+| Métatron et Hénoch | **Un seul personnage** : Métatron fut Hénoch (« On refusionne henoch et Metatron. ») |
+| Ce que le jeu en laisse voir | **Rumeur, et une faille** : on dit que la Voix fut un homme ; il est le seul sans ligne dans le livre de Pierre |
+| Hénochien | Métatron **lit** l'ordre dans cette langue, puis le traduit ; il ne livre pas le sens des traces d'en bas |
+| Ordre gravé | Il ne nomme pas l'aventurier : un lieu, une saison, ou personne ; aucune prédestination |
+| Mur rouge | **Reconnu, jamais prouvé** ; il ouvre la piste d'Yggdrasil |
+| Gardiens du tribunal | Salles gardées enchaînées, comme à l'Hekla ; les **quatre archanges** en personne |
+| Conservateurs templiers | Une voix par l'**influence** (Pétronille), contre Marozia ; aucun combat, aucune faction |
+| Choix passés (Mu, Hekla) | Dialogues et opinions de départ ; aucun verrou |
+| Accès à Rome | Les trois portails du canon ; la route reste ouverte |
+| Rang S | Reconnu à Rome **ou** à Lutècia |
+| Contumace | **Michel**, à la porte de la cité, à chaque montée |
+| Étendue | Tout l'arc d'un coup ; images par lot, repli provisoire en attendant |

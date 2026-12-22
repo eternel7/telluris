@@ -110,6 +110,8 @@ MASCULINS = {
 	"malebranche_de_la_poix", "serpent_de_la_fosse", "demon_guerrier_du_styx", "centaure_du_phlegethon",
 	# Islande (dev/gen_monstres_islande.py, 05/12).
 	"phoque_demoniaque", "hrimthurs", "fils_de_muspell",
+	# Le Paradis (dev/gen_monstres_paradis.py, 22/12) : les quatre archanges.
+	"gabriel", "raphael", "uriel", "michel",
 }
 
 PLURIELS = {
@@ -133,7 +135,9 @@ PROPRES = {"abhartach", "aicha_kandicha", "ammit", "apep", "cath_palug", "cupido
 		   "echidna",
 		   # L'Hekla (dev/gen_monstres_hekla.py, 28/11) : les gardiens des neuf cercles, chacun nommé.
 		   "charon", "minos", "ciacco", "plutus", "phlegyas", "furie_alecto", "furie_megere", "furie_tisiphone",
-		   "geryon", "malacoda", "antee"}
+		   "geryon", "malacoda", "antee",
+		   # Le Paradis (dev/gen_monstres_paradis.py, 22/12) : les quatre archanges.
+		   "gabriel", "raphael", "uriel", "michel"}
 
 # « h » aspiré : « la Harpie » et non « l'Harpie ». Hydre, Horreur, Hippogriffe, Homme Arbre
 # s'élident.

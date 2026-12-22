@@ -272,16 +272,17 @@ for _c, _especes in {
 # L'Hekla (dev/gen_monstres_hekla.py, 28/11) : les rôles des trois Furies tiennent dans leur KIT (le profil
 # est tiré au hasard) — Tisiphone saisit de son fouet de serpents au contact, Mégère maudit, Alecto crache le
 # feu de loin ; Géryon frappe de sa queue de scorpion, Minos enroule la sienne, Antée étouffe.
+# Le Paradis (dev/gen_monstres_paradis.py, 22/12) : Raphaël recoud ses plaies, Uriel brûle ce qui n'est pas écrit.
 for _c, _especes in {
 	"etreinte": ["furie_tisiphone", "minos", "antee"],
 	"venin": ["furie_tisiphone", "geryon"],
 	"malediction_du_tombeau": ["furie_megere"],
 	"crachat_de_feu": ["furie_alecto"],
-	"embrasement": ["furie_alecto"],
+	"embrasement": ["furie_alecto", "uriel"],
 	"dard_caudal": ["geryon"],
 	"charme": ["geryon", "lonza"],
 	"hurlement_terrifiant": ["minos", "plutus", "lion_des_enfers"],
-	"regeneration": ["ciacco", "antee"],
+	"regeneration": ["ciacco", "antee", "raphael"],
 	"hurlement_de_meute": ["chienne_noire"],
 }.items():
 	for _e in _especes:
@@ -370,6 +371,11 @@ MAGIE = {
 	"phlegyas": ["magie_elementaire_3"],
 	"minos": ["magie_demonologie_4"],
 	"ange_dechu": ["magie_demonologie_3"],
+	# Le Paradis (dev/gen_monstres_paradis.py, 22/12) : la lumière des archanges, le feu d'Uriel.
+	"gabriel": ["magie_sainte_4"],
+	"raphael": ["magie_sainte_6"],
+	"uriel": ["magie_elementaire_5"],
+	"michel": ["magie_sainte_4"],
 }
 
 # Tags d'IA.

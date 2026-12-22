@@ -8,7 +8,7 @@ Tout aventurier part avec une explication. Le village a brûlé, le grain a manq
 
 La prison de l'Hekla est le premier lieu qui touche à ce récit. Elle tient registre : Minos sait quand l'aventurier a quitté les siens, un détenu doute des pillards, Ciacco dit que le grain va toujours quelque part. Au fond du Cocyte, Lucifer retourne la question qu'on lui pose : « Et toi, qui t'a jeté sur la route ? » Si on la lui renvoie, il parle d'une **Voix**, là-haut, qui lit ce qui a été gravé sans en changer un mot. D'abord, cela ressemble à un aveu : quelqu'un, au-dessus, a prononcé la sentence. Puis il ajoute qu'elle ne l'a pas écrite, et il demande si l'on croit qu'elle sait qui l'a fait. L'aventurier remonte avec un nom à chercher, et rien de sûr.
 
-Ce nom l'attend au **Paradis**. Près du trône se tient **Métatron**, la Voix de Dieu : l'intermédiaire suprême entre Dieu et les Anthropes, le scribe céleste, le gardien le plus proche du siège. Dieu n'est pas là. Métatron ne L'a pas vu depuis des éons. Il continue d'appliquer les derniers ordres, ceux qui sont restés gravés dans son être, et ne se demande plus s'ils valent encore. Quand l'aventurier vient chercher celui qui a écrit son histoire, il trouve celui qui la lit. Les faits restent ce qu'ils étaient. Leur sens, lui, ne tient plus.
+Ce nom l'attend au **Paradis**. Près du trône se tient **Métatron**, la Voix de Dieu : l'intermédiaire suprême entre Dieu et les Anthropes, le scribe céleste, le gardien le plus proche du siège. Dieu n'est pas là. Métatron ne L'a pas vu depuis des éons. Il continue d'appliquer les derniers ordres, ceux qui sont restés gravés dans son être, et ne se demande plus s'ils valent encore. On murmure là-haut qu'il fut un homme ; lui répond que ce n'est pas gravé. Quand l'aventurier vient chercher celui qui a écrit son histoire, il trouve celui qui la lit, d'abord dans la langue des inscriptions, puis dans la sienne, et l'ordre ne porte aucun nom. Les faits restent ce qu'ils étaient. Leur sens, lui, ne tient plus.
 
 ## Ceux qui reviennent à leur poste
 
@@ -22,7 +22,7 @@ Leur héritage n'appartient à personne, et beaucoup le revendiquent. Il y a des
 
 L'**hénochien** suit l'aventurier dès ses premiers rangs. On en trouve une ligne au fond d'une crypte des catacombes, une autre près du portail de Jumièges, d'autres sur les gravures de la boîte de Villard. Personne ne les lit. On les remarque, on les recopie, on les oublie, et elles reviennent.
 
-Le **même lieu** que Maëlys a vu au fond de donjons ouverts par des portails différents (une tour inclinée, un arbre mort, une porte rouge, une inscription en hénochien) devient le fil qui relie les rangs. Chaque fois qu'il reparaît, il change de sens.
+Le **même lieu** que Maëlys a vu au fond de donjons ouverts par des portails différents (une tour inclinée, un arbre mort, une porte rouge, une inscription en hénochien) devient le fil qui relie les rangs. Chaque fois qu'il reparaît, il change de sens. Sous Saint-Pierre, un mur rouge encadre un arbre mort ; celui qui a tenu la liasse de Maëlys croit le reconnaître, et rien ne le lui confirme.
 
 ## Le fil des mondes
 
@@ -45,16 +45,12 @@ Aucune de ces étapes ne prouve que Telluris est le terrain de jeu d'êtres venu
 
 ## Propositions
 
-- ?{Métatron serait Hénoch, un Anthrope enlevé au ciel selon le Livre d'Hénoch : un Veilleur d'en bas devenu la Voix d'en haut, ce qui relierait le fil des Grigori au Paradis sans rien expliquer.}?
-- ?{Au Paradis, Métatron parle en hénochien, et c'est la première fois que l'aventurier entend lue à voix haute la langue des inscriptions.}?
-- ?{Le mur rouge de la nécropole, sous Saint-Pierre, serait la porte rouge de Maëlys, vue enfin de l'autre côté ; une trace gravée y montre un arbre mort, et mène vers Yggdrasil.}?
 - ?{La chaîne de transmission : Grigori, puis traditions anciennes, philosophies et religions, puis Révélateurs, jusqu'à la question « qui a créé ceux qui nous ont créés ? » ; une circulation possible, jamais une généalogie sûre.}?
-- ?{Métatron lirait au joueur la ligne de son départ (pillage, famine, exil, secret) dans les mots exacts de l'ordre gravé, et l'on verrait que l'ordre ne nommait pas l'aventurier : il visait autre chose, ou personne.}?
-- ?{Les conservateurs du savoir seraient l'opposant principal du rang S : à Rome, une part des Templiers de la porte voudrait que l'aventurier ne remonte jamais.}?
 
 ## 🗂 Échanges de travail
 
 - **Source :** document « Trame principale de Telluris — propositions et philosophie de conception », remis par l'Auteur ; séance Claude Code.
 - **Créée :** 20/12/2026
 - **Statut :** l'arbitrage de l'Auteur **fait foi** (questionnaire : Métatron, gardiens qui reviennent, Grigori, portée) ; le reste du document et les ajouts sont **proposés**. Hekla en jeu par `dev/gen_quetes_de_l_hekla.py` (gardiens interrogeables, Voix de Lucifer).
+- **Propositions tranchées le 22/12/2026 :** Métatron **est** Hénoch (jamais dit au joueur : une rumeur, et une ligne qui manque au livre de Pierre) ; il lit en hénochien puis traduit ; l'ordre ne nomme pas l'aventurier ; le mur rouge est reconnu, jamais prouvé ; les conservateurs de Rome parlent par l'influence (Pétronille). En jeu par `dev/gen_quetes_du_paradis.py`.
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20261220_trame_principale_trois_fils.md`.

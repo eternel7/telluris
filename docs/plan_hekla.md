@@ -175,7 +175,7 @@ Ces rencontres ne doivent jamais former une chronologie cohérente.
 Lucifer est peut-être sincère, peut-être orgueilleux ou manipulateur. Rien ne permet de trancher.
 
 ### La sortie du Cocyte
-- Après l'entretien, une issue s'ouvre dans la glace et remonte droit au seuil de la forteresse.
+- Après l'entretien, une issue s'ouvre dans la glace et remonte droit au seuil de la forteresse. Depuis l'arc du Paradis, elle passe par `lieu:issue_dans_la_glace`, qui se ferme pour qui a scellé ; Gizurr et Lucifer y réagissent (`dev/gen_quetes_du_paradis.py` ; le générateur de l'Hekla garde ces ajouts, `garder_dialogues_de_la_base`).
 - « Vous êtes venu par la porte qu'ils ont construite. Vous pouvez repartir par celle qu'ils ont oubliée. »
 - **Sens unique, du dedans** : elle ne s'ouvre que pour qui a parlé à Lucifer et n'est pas détenu. Rien ne la prend à rebours, aucun prisonnier ne la franchit.
 - Averti au retour, le **commandeur la fait garder** : « Une porte qu'on ignorait est une porte de trop. »
