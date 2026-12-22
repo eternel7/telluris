@@ -281,7 +281,7 @@ La **reconnaissance du milieu clandestin** (§ 7) ouvre ses services : receleurs
 
 Ni guerre, ni conquête : des ententes, des pressions commerciales, des menaces de fermer un portail transversal, des routes que l'une entretient et l'autre emprunte, des accords sur les cristaux, des médiations. Ambassadeur et médiateur sont des fonctions ; Gênes et Venise rivalisent « sans jamais en venir aux mains officiellement ».
 
-Une **entente entre cités** est une décision collective (§ 14) : chaque cité concernée la vote selon son régime, elle vaut 30 jours et se renverse à la majorité ; ambassadeurs et médiateurs la préparent.
+Une **entente entre cités** est une décision collective (§ 14) : chaque cité concernée la vote selon son régime, elle vaut une année de Telluris et se renverse à la majorité ; ambassadeurs et médiateurs la préparent.
 
 ## 11. Un monde persistant
 
@@ -429,6 +429,7 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Dépendances** : le portail de la Hallgrímskirkja ; le commerce avec Akureyri.
 - **Conflit** : l'Hekla — le garder fermé ou laisser y descendre, et à quel prix pour l'île.
 - **Succession** : gouverneur élu par l'Althing.
+- **Sessions** : le gouverneur et les sièges tranchent en automne, en hiver et au printemps ; l'Althing d'été prend la question la plus lourde et peut défaire une de leurs décisions.
 
 #### Akureyri
 
@@ -708,7 +709,8 @@ Arbitrées le 01/12/2026 par quatre questionnaires, et le 04/12/2026 par quatre 
 | **Diplomatie** (04/12) | Une entente entre cités est une décision collective, votée par chaque cité selon son régime. |
 | **Trames réservées** (04/12) | Le *savoir des trois frères* ne livre que des fragments ; l'*expérience interdite* (portail vers un lieu inconnu de Telluris) attend une trame de l'Auteur. |
 | **Personnalités de Reykjavik** (08/12) | **Dix sièges** : gouverneur, Althing, Guilde, Templiers, Paladins (Auðr commandeure), Architecte en chef, grand marchand, goði du hof, Ulfheðnar, pègre (proscrits et contrebande de cristaux jaunes) ; un **portrait** par personnalité, sauf le chef de la pègre, jamais vu. Détail : séance de Reykjavik et `docs/conception_interactions_influence.md`. |
-| **Comment avancent les PNJ ?** | Par les **sessions du conseil** (Auteur, 22/12) : chaque cité tranche une question par **saison de Telluris** (90 jours de Telluris), au calendrier commun, rattrapée paresseusement au passage d'un joueur. Le nom suit le régime : l'Althing à Reykjavik, l'assemblée à Mu. |
+| **Comment avancent les PNJ ?** | Par les **sessions du conseil** (Auteur, 22/12) : chaque cité tranche une question par **saison de Telluris**, au calendrier commun, le jour des **équinoxes et des solstices** (21 mars, 21 juin, 21 septembre, 21 décembre), rattrapée paresseusement au passage d'un joueur. Le nom suit le régime : l'assemblée à Mu ; à Reykjavik, le gouverneur et les sièges en automne, en hiver et au printemps, l'**Althing** en été, qui prend la question la plus lourde et peut défaire une de leurs décisions. |
+| **Poids des joueurs sur une session** (22/12) | Chaque siège vote selon ses intérêts. L'**avis** d'un interlocuteur fait pencher un siège hésitant ; un **allié** vote comme on le lui demande, une fois par session. Les voix de tous les joueurs s'additionnent, avec un **plafond par siège**. Aucun tirage au sort. |
 | **Régime de Lutècia** | Un **conseil des institutions** : la Guilde, les Architectes, les Templiers, les Paladins, les marchands, présidé par un **prévôt** sacré à Rhemi. |
 | **Raccords avec l'existant** | **Relations de lieu** → Commerce et cercle local ; **rang de Guilde** → milieu des aventuriers et Légitimité ; **🔎 renseignement** → Information ; **propriétés, ateliers, implantation** → Richesse et Réseau ; **compagnie, compagnons, compagnons-joueurs** → Force. |
 
@@ -716,13 +718,13 @@ Ces règles sont reportées dans [Les règles du jeu et de la technique](2026120
 
 ### Les chiffres de départ
 
-Les validités et les mandats se comptent en temps réel ; les sessions suivent le calendrier de Telluris. Le jeu en cours fera foi une fois le système en place.
+Sessions, validités et mandats suivent tous le calendrier de Telluris : changer la durée du jour les change tous (Auteur, 22/12). Le jeu en cours fera foi une fois le système en place.
 
 | Grandeur | Valeur |
 |---|---|
-| Validité d'une décision collective | **30 jours** |
+| Validité d'une décision collective | **Une année de Telluris** (quatre sessions, 30 jours réels) : elle tombe quand le conseil siège, qui la reconduit ou la remplace |
 | Contre-décision avant le terme | **Majorité du conseil** : plus de la moitié des sièges ; à Lutècia, 3 institutions sur 5, le prévôt départage. Les sièges PNJ votent selon leurs intérêts. |
-| Mandat d'un joueur à la tête d'une institution | **60 jours, renouvelable une fois** : 120 jours d'affilée au plus |
+| Mandat d'un joueur à la tête d'une institution | **Deux années de Telluris** (60 jours réels), **renouvelable une fois** : quatre années d'affilée au plus |
 | Sessions du conseil d'une cité | **Une décision de PNJ par saison de Telluris** (90 jours de Telluris, 7,5 jours réels), rattrapée au passage d'un joueur, **4 au plus** (une année de Telluris) pour une cité longtemps sans visiteur |
 
 ### Reste ouvert
