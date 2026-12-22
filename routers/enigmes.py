@@ -25,6 +25,7 @@ from utils import journal
 from utils import recrutement
 from utils import indicateurs
 from utils import pnj as pnj_util
+from utils import quetes
 from utils import transport
 from routers.pnj import pnjs_presents_resync
 
@@ -85,6 +86,7 @@ def enigme_action(current_user: Annotated[dict, Depends(get_current_user)], body
 	# PNJ conditionnés par CETTE énigme : tirés maintenant, sans attendre de ressortir (le Púca
 	# dans l'alcôve des cinq arches) — avant la sauvegarde, `pnj_present` étant persisté.
 	if resultat["resolue"] and not deja:
+		quetes.maj_progress_enigme(character, doc["_id"])
 		pnj_util.tirage_appoint_enigme(
 			character, get_doc(character.get("lieu", "")) or {}, doc["_id"],
 			marchand_fn=transport.entree_marchand,
@@ -103,6 +105,8 @@ def enigme_action(current_user: Annotated[dict, Depends(get_current_user)], body
 		# Tout ce que /play a rendu et qui peut dépendre de `enigme_resolue` (prérequis, accès,
 		# conditions d'entrée PNJ ou de choix) est resynchronisé — la page n'est pas rechargée
 		# (convention 10) : portes et marques de lieux, énigmes à bouton, lignes 🗣.
+		# Onglet 📜 : une affaire d'influence peut attendre cette résolution.
+		reponse["fiche_actives"], reponse["fiche_terminees"] = quetes.fiche_details(character)
 		reponse["links"] = get_lieu_links(current_user)
 		reponse["lieux_marques"] = indicateurs.marques_lieux(character)
 		reponse["enigmes_ici"] = enigmes.enigmes_du_lieu(

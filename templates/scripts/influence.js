@@ -11,7 +11,8 @@ function _infEsc(s) {
 		{ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-const _INF_ICONES = { kill: '⚔️', collect: '🌿', visite: '🧭', transport: '📦' };
+const _INF_ICONES = { kill: '⚔️', collect: '🌿', visite: '🧭', transport: '📦',
+	chasse: '🎯', escorte: '🛡️', secours: '🆘', enigme: '🔍' };
 
 function _infRecompenses(r) {
 	const morceaux = [];
@@ -27,6 +28,10 @@ function _infObjectif(o) {
 	if (o.type === 'collect') return `Rapporter ${qte}${cible}`;
 	if (o.type === 'visite') return `Se rendre : ${cible}`;
 	if (o.type === 'transport') return `Livrer : ${cible}`;
+	if (o.type === 'chasse') return `Traquer une bête d'exception : ${cible}${o.lieu_nom ? ` (${_infEsc(o.lieu_nom)})` : ''}`;
+	if (o.type === 'escorte') return `Conduire ${_infEsc(o.qui || '')} en vie : ${cible}`;
+	if (o.type === 'secours') return 'Retrouver des disparus et les ramener ici en vie';
+	if (o.type === 'enigme') return `Démêler : ${cible}`;
 	return cible;
 }
 
@@ -139,6 +144,10 @@ function _infAppliquer(data) {
 	if (typeof renderFicheQuetes === 'function') renderFicheQuetes(data);
 	if (data.fiche && typeof _appliquerFiche === 'function') _appliquerFiche(data.fiche);
 	if (data.inventaire_payload && typeof _applyInventoryPayload === 'function') _applyInventoryPayload(data.inventaire_payload);
+	// Escorte partie d'ici : lignes 🗣 et voix de la personne qui nous rejoint.
+	if (data.pnjs_ici && typeof _majPnjsIci === 'function') _majPnjsIci(data.pnjs_ici);
+	if (data.pnj_marques && typeof _majPnjMarques === 'function') _majPnjMarques(data.pnj_marques);
+	if (data.voix_proteges && typeof _majVoixProteges === 'function') _majVoixProteges(data.voix_proteges);
 }
 
 async function ouvrirInfluence(id) {
@@ -174,7 +183,10 @@ async function _infEnvoyer(op, extra, bouton) {
 		}
 		_infAppliquer(data);
 		if (typeof showToast !== 'function') return;
-		if (data.accepte) showToast(`Affaire acceptée : ${data.accepte.titre}`);
+		if (data.accepte) {
+			const avec = (data.accepte.rejoint || []).join(', ');
+			showToast(`Affaire acceptée : ${data.accepte.titre}${avec ? ` — sous votre protection : ${avec}` : ''}`);
+		}
 		if (data.termine) {
 			const t = data.termine;
 			const etape = t.etape && t.etape !== t.etape_avant ? ` — vous voici : ${t.etape}` : '';

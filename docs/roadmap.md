@@ -134,14 +134,16 @@ ont presque pas :
 
 ## 6. Influence politique
 
-En jeu depuis le 08/12 (offres kill / collect / visite / transport, antichambre, opinions cachées).
+En jeu depuis le 08/12 (antichambre, opinions cachées), huit objectifs depuis le 22/12 : kill, collect, visite,
+transport, chasse, escorte, secours, énigme. Décisions possibles et impacts : `docs/decisions_politiques.md`.
 Personnalités : Reykjavik 10, Mu 8, Lutècia 7, Auxerre 7.
 
 - [ ] **Choix au rendu** (`conception_interactions_influence.md` § 4, « ressort principal ») : absent.
 - [ ] **Faveurs débloquées par l'étape** (§ 5) et **dette consommée** par une faveur : absentes.
 - [ ] **Horloge politique par cité** (canon `20261201_influence_politique.md` § 14) : absente.
 - [ ] **Milieux** et paliers de milieu (pègre : inconnu → client → obligé → initié) : absents.
-- [ ] Objectifs **escorte, secours, chasse, énigme** : non branchés sur les offres d'influence.
+- [ ] Secours d'influence impossible à **Auxerre** : aucun lieu de péril ouvert autour de la cité (carte réservée au
+  rendez-vous d'une escorte écrite, donjons gardés) ; vaut aussi pour le secours du comptoir de Borin.
 - [ ] Mu : Cristalliers pilotés par l'étape de Rongo, mémoire de la voie suivie face à Échidna
   (`conception_influence_mu.md`).
 - [ ] Cités sans personnalité : Rhemi, Chartres, Orléans, Aix et toutes les cités hors de France, sauf

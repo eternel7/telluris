@@ -4937,6 +4937,8 @@
 		_majPnjsIci(data.pnjs_ici);
 		_majPnjMarques(data.pnj_marques);
 		_majVoixProteges(data.voix_proteges);
+		// Onglet 📜 : une affaire d'influence pouvait attendre cette énigme.
+		if (data.fiche_actives && typeof renderFicheQuetes === 'function') renderFicheQuetes(data);
 	}
 	// Voix des personnes escortées (`voix_proteges` : [{character, nom}]) — miroir du bloc
 	// Jinja `#voix-proteges-bloc`. Absent de la réponse ⇒ rien ne bouge. Nom ÉCHAPPÉ (innerHTML).

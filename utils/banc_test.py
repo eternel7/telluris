@@ -73,7 +73,7 @@ IDENT_MAX = 200
 # Types d'objectif à compteur, que « Avancer » fait progresser par les hooks du vrai jeu.
 # Transport et escorte n'ont pas de compteur : ils se jouent en ALLANT à l'objectif (la
 # rencontre et la dépose se résolvent à l'arrivée, `_effets_arrivee`).
-TYPES_AVANCABLES = ("kill", "collect", "visite", "chasse")
+TYPES_AVANCABLES = ("kill", "collect", "visite", "chasse", "enigme")
 
 # Conditions forçables : la clé est celle de `utils/acces` / des dialogues.
 CONDITIONS_FORCABLES = ("rang_min", "quete_reussie", "enigme_resolue", "lieu_visite",
@@ -230,6 +230,8 @@ def destinations(character: dict, q: dict, get_doc_fn, find_docs_fn) -> list:
 		ajouter("cible", "L'élite", obj["lieu"], _pos(pos["x"], pos["y"]) if pos else None)
 	elif t == "visite":
 		ajouter("cible", "Le lieu à visiter", obj.get("cible"))
+	elif t == "enigme":
+		ajouter("cible", "L'énigme", next(iter((get_doc_fn(obj.get("cible")) or {}).get("lieux") or []), None))
 	elif t == "transport":
 		if not q.get("livree_at"):
 			ajouter("cible", "La livraison", obj.get("cible"))
@@ -248,7 +250,7 @@ def destinations(character: dict, q: dict, get_doc_fn, find_docs_fn) -> list:
 			lieu, pos = _ou_vit_la_cible(obj, giver_doc, get_doc_fn, find_docs_fn)
 			if lieu:
 				ajouter("cible", "La cible", lieu.get("_id"), pos)
-	ajouter("donneur", "Le donneur", giver_id)
+	ajouter("donneur", "Le donneur", (q.get("influence") or {}).get("lieu") or giver_id)
 	return out
 
 
@@ -279,6 +281,8 @@ def avancer(character: dict, q: dict, tout: bool = False) -> int:
 		quetes.maj_progress_chasse(character, [{"quete_chasse": q.get("id"), "vivant": False}])
 	elif t == "visite":
 		quetes.maj_progress_visite(character, obj.get("cible"))
+	elif t == "enigme":
+		quetes.maj_progress_enigme(character, obj.get("cible"))
 	elif t == "collect":
 		q["progress"] = quetes.progress_courant(character, q) + n
 	return quetes.progress_courant(character, q)

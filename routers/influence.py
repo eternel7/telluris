@@ -1,8 +1,8 @@
 # routers/influence.py
 # Antichambre d'une personnalité d'influence (utils/influence.py) : l'intermédiaire, présent dans son lieu,
 # montre l'étape et un ou deux indices, propose les offres tirées à l'entrée, en confie une, et reçoit le
-# rapport des quêtes `kill` / `collect` / `visite`. Une course de `transport` se solde chez son destinataire
-# (chemin ordinaire du transport) ; l'abandon passe par `/api/quetes/abandonner` (Confiance −).
+# rapport des quêtes `influence.RENDUES_ICI`. Transport, escorte et secours se soldent en arrivant à destination
+# (chemins ordinaires de ces quêtes) ; l'abandon passe par `/api/quetes/abandonner` (Confiance −).
 # Personnalité = doc `pnj:*` à bloc `influence`. Ouvert par un choix de dialogue `"influence": "pnj:…"` (hook comme `enigme`) ; RIEN n'est accordé
 # par le choix : chaque requête revérifie le lieu et la présence de l'intermédiaire.
 
@@ -11,9 +11,11 @@ from typing import Annotated
 from fastapi import APIRouter, Body, Depends, HTTPException
 
 from db.config import find_docs, get_doc, save_doc
-from routers.pnj import _inventory_payload, _pnj_du_lieu
-from utils import contenants, focalisation, indicateurs, influence, portraits_pnj, quetes, rang_quete, recrutement, transport
+from routers.pnj import _inventory_payload, _pnj_du_lieu, pnjs_presents_resync
+from utils import contenants, escorte, focalisation, indicateurs, influence, portraits_pnj, quetes, rang_quete
+from utils import recrutement, secours, transport
 from utils.auth import get_current_user
+from utils.lieux import connexions_du_lieu
 from utils.characters import carried_weight, charge_max_of, cuivre_to_purse, get_selected_character, money_to_cuivre
 from utils import fiche as fiche_util
 
@@ -42,6 +44,35 @@ def _perso_et_personnalite(current_user: dict, pid) -> tuple:
 def _nom_cible(cible_id: str) -> str:
 	doc = get_doc(cible_id) if cible_id else None
 	return (doc or {}).get("label") or (doc or {}).get("nom") or str(cible_id).split(":", 1)[-1].replace("_", " ")
+
+
+def _possible(character: dict, perso: dict):
+	"""Filtre du TIRAGE : un secours n'est proposé que s'il y a quelqu'un à secourir à la portée du joueur."""
+	def _fn(tpl: dict) -> bool:
+		if tpl["objectif"]["type"] != "secours":
+			return True
+		b = influence.bloc_perso(perso)
+		return bool(secours.candidats_ouverts(character, get_doc(b.get("antichambre")) or {}, {}, b.get("cite"),
+											  find_docs, get_doc, quetes.now_epoch()))
+	return _fn
+
+
+def _accepter_personnes(character: dict, perso: dict, tpl: dict) -> tuple:
+	"""(quête, docs `protege:*` à persister APRÈS le personnage) d'une offre `escorte` ou `secours`."""
+	b = influence.bloc_perso(perso)
+	lieu_doc = get_doc(b.get("antichambre")) or {}
+	if tpl["objectif"]["type"] == "secours":
+		offre = secours.offre_antichambre(character, lieu_doc, b.get("cite"), tpl, find_docs, get_doc)
+	else:
+		offre = escorte.generer_escorte_authoree(influence.spec_escorte(perso, tpl), lieu_doc, find_docs, get_doc)
+	if not offre:
+		raise HTTPException(status_code=422, detail="Personne à ramener pour le moment.")
+	offre["giver"] = perso["_id"]
+	# `accepter_escorte` vide l'offre d'escorte du lieu : celle d'un voisin n'a rien à y voir.
+	offre_du_lieu = character.get("escorte_offerte")
+	snapshot, docs = escorte.accepter_escorte(character, offre, get_doc)
+	character["escorte_offerte"] = offre_du_lieu
+	return snapshot, docs
 
 
 def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
@@ -87,7 +118,7 @@ def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 @influence_router.get("/influence")
 async def influence_antichambre(current_user: Annotated[dict, Depends(get_current_user)], personnalite: str = ""):
 	character, perso = _perso_et_personnalite(current_user, personnalite)
-	cles, tire = influence.offres_tirees(character, perso)
+	cles, tire = influence.offres_tirees(character, perso, possible_fn=_possible(character, perso))
 	antichambre = influence.bloc_perso(perso).get("antichambre")
 	interm = get_doc(influence.bloc_perso(perso).get("intermediaire")) or {}
 	for doc in (perso, interm):
@@ -101,13 +132,16 @@ async def influence_antichambre(current_user: Annotated[dict, Depends(get_curren
 async def influence_accepter(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
 	character, perso = _perso_et_personnalite(current_user, body.get("personnalite"))
 	pid, cle = perso["_id"], body.get("cle")
-	cles, _ = influence.offres_tirees(character, perso)
+	cles, _ = influence.offres_tirees(character, perso, possible_fn=_possible(character, perso))
 	tpl = next((t for t in influence.offres_proposees(character, perso, cles) if t["cle"] == cle), None)
 	if not tpl:
 		raise HTTPException(status_code=404, detail="Cette affaire n'est plus proposée.")
 	bloc = influence.bloc_influence(perso, tpl)
 	reponse = {}
-	if tpl["objectif"]["type"] == "transport":
+	type_, proteges = tpl["objectif"]["type"], []
+	if type_ in influence.PERSONNES:
+		snapshot, proteges = _accepter_personnes(character, perso, tpl)
+	elif type_ == "transport":
 		lieu_doc = get_doc(influence.bloc_perso(perso).get("antichambre"))
 		offre = transport.generer_transport_authore(
 			influence.spec_transport(perso, tpl), lieu_doc, find_docs, get_doc) if lieu_doc else None
@@ -123,7 +157,14 @@ async def influence_accepter(current_user: Annotated[dict, Depends(get_current_u
 		character["transport_offert"] = offre_du_lieu
 		reponse["inventaire_payload"] = _inventory_payload(character)
 	else:
-		snapshot = quetes.snapshot_quete(influence.construire_quete(perso, tpl))
+		if type_ == "chasse":
+			q = influence.construire_chasse(
+				perso, tpl, get_doc, connexions_du_lieu(influence.bloc_perso(perso).get("cite")))
+		else:
+			q = influence.construire_quete(perso, tpl)
+		if not q:
+			raise HTTPException(status_code=422, detail="La bête a quitté ces terres. Repassez plus tard.")
+		snapshot = quetes.snapshot_quete(q)
 		loc = influence.localisation_de(tpl)
 		if loc:
 			# Hors de `objectif`, comme l'apport situé : bouton 🗺️ de l'onglet 📜 (`quete_detail`).
@@ -133,14 +174,19 @@ async def influence_accepter(current_user: Annotated[dict, Depends(get_current_u
 	influence.retirer_tiree(character, pid, cle)
 	if save_doc(character) is None:
 		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+	for doc in proteges:
+		save_doc(doc)
 	reponse.update(_payload(character, perso))
 	reponse["accepte"] = {"titre": snapshot.get("titre")}
+	if proteges:
+		reponse["accepte"]["rejoint"] = [escorte.nom_complet(d) for d in proteges]
+		reponse.update(pnjs_presents_resync(character))
 	return reponse
 
 
 @influence_router.post("/influence/rendre")
 async def influence_rendre(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
-	"""Rapport d'une quête `kill` / `collect` / `visite` : une collecte dépose d'abord ce que porte le
+	"""Rapport d'une quête `influence.RENDUES_ICI` : une collecte dépose d'abord ce que porte le
 	groupe (remise partielle permise) ; objectif atteint ⇒ récompenses, opinions, archivage."""
 	character, perso = _perso_et_personnalite(current_user, body.get("personnalite"))
 	q = quetes.quete_active(character, body.get("quete_id"))

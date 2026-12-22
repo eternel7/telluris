@@ -168,6 +168,13 @@ Contenu : `dev/gen_influence_auxerre.py` → **un seul** `jsons/influence_auxerr
 
 Verrouillé par `tests/test_influence_auxerre.py`.
 
+### Quêtes politiques par donneur d'ordre — chasse, escorte, secours, énigme
+Contenu : `dev/gen_influence_quetes_politiques.py` → **un seul** `jsons/influence_quetes_politiques_a_importer.json` (delta seul) : offres AJOUTÉES aux 32 personnalités relues du dump, six `enigme:*` (déductions). Table donneur → mécaniques dans l'en-tête.
+- ⚠️ Rejouer ensuite un `gen_influence_<cité>.py` retire ces offres (il réécrit la liste entière) : rejouer alors celui-ci.
+- Refus : bête sans zone à portée de la cité, grade incompatible, lieu gardé ou absent, portrait absent, nom déjà porté, secours sans lieu de péril (Auxerre) ou sans Guilde (Mu), énigme insoluble ou sans offre.
+
+Verrouillé par `tests/test_influence_quetes_politiques.py` (chaque affaire jouée de l'acceptation à la récompense).
+
 ### Fêtes des cités — premier lot, la France
 Contenu : `dev/gen_events.py` → **un seul** `jsons/events_a_importer.json` (delta seul). Conception : `docs/lore/systemes/20261215_fetes_en_jeu.md` ; dates : récit `docs/lore/monde/20261215_calendrier_des_fetes.md`.
 - Neuf `event:*` : Lutècia (Fête du portail, Lendit, Curiosités des Arches), Auxerre (premier convoi, vendanges), Rhemi (Ampoule), Chartres (moissons, Assemblée), Orléans (Jeanne).

@@ -75,6 +75,17 @@ t('tout texte de donnée est échappé', () => {
 	assert.ok(h.includes('data-inf-rendre="&quot;q"'));
 });
 
+t('chasse, escorte, secours et énigme disent ce qui est demandé, texte échappé', () => {
+	const offre = (o) => influenceHtml(payload({ offres: [Object.assign({ cle: 'x', titre: 'T', recompenses: {} }, o)] }));
+	assert.ok(offre({ type: 'chasse', cible_nom: 'Ours', lieu_nom: 'France' }).includes("Traquer une bête d'exception : Ours (France)"));
+	assert.ok(offre({ type: 'escorte', cible_nom: 'La Halte', qui: 'Jehanne, Guiraud' }).includes('Conduire Jehanne, Guiraud en vie : La Halte'));
+	assert.ok(offre({ type: 'secours', cible_nom: null }).includes('Retrouver des disparus et les ramener ici en vie'));
+	assert.ok(offre({ type: 'enigme', cible_nom: 'La fissure' }).includes('Démêler : La fissure'));
+	for (const type of ['chasse', 'escorte', 'enigme']) {
+		assert.ok(!offre({ type, cible_nom: PIEGE, lieu_nom: PIEGE, qui: PIEGE }).includes('<img'));
+	}
+});
+
 t('une personnalité rivale ne propose plus rien, ses affaires en cours restent', () => {
 	const h = influenceHtml(payload({ fermee: true, etape: 'rival', etape_libelle: 'Rival',
 		en_cours: [{ id: 'quete:a', titre: 'Battue', progress_txt: 'Loup : 1/3', rendable_ici: true, complete: false }] }));

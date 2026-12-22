@@ -289,6 +289,8 @@ def _cible_nom(objectif: dict, lire=None) -> str:
 		return _nom_espece(cible)
 	if t == "collect":
 		return _nom_item(cible)
+	if t == "enigme":
+		return ((lire or get_doc)(cible) or {}).get("nom") or "une affaire à démêler"
 	if t in ("visite", "transport", "escorte"):
 		return lieu_label((lire or get_doc)(cible) if cible else None, cible)
 	return cible
@@ -757,10 +759,11 @@ def quete_detail(character: dict, q: dict, get_doc_fn=None) -> dict:
 				# ⚠️ `_carte_chasse` est réutilisée SANS être modifiée : on lui passe un
 				# objectif SYNTHÉTIQUE `{lieu, position}` bâti depuis `rencontre`. L'ancre du
 				# repère est le donneur — un temple n'est pas « le bâtiment de la guilde ».
-				giver_doc = lire(q.get("giver")) if q.get("giver") else None
+				giver_id = _lieu_donneur(q)
+				giver_doc = lire(giver_id) if giver_id else None
 				carte_chasse = _carte_chasse(
 					{"lieu": rdv["lieu"], "position": rdv["position"]},
-					q.get("giver"), rdv_doc, ancre=_ancre_de(giver_doc))
+					giver_id, rdv_doc, ancre=_ancre_de(giver_doc))
 			repere = (carte_chasse or {}).get("direction_texte")
 			progress_txt = (
 				f"Retrouver {qui}" + (f" ({rdv_nom})" if rdv_nom else "")
@@ -771,7 +774,11 @@ def quete_detail(character: dict, q: dict, get_doc_fn=None) -> dict:
 		lieu_nom = lieu_label(lieu_doc, obj.get("lieu") or "")
 		compteur = min(prog, qte) if qte else prog
 		if obj.get("position"):
-			carte_chasse = _carte_chasse(obj, q.get("giver"), lieu_doc)
+			ancre = ANCRE_DEFAUT
+			if q.get("influence"):
+				# Chasse d'une personnalité : on part de sa cité, pas de la guilde.
+				ancre = _ancre_de(lire(q["influence"].get("cite")) if q["influence"].get("cite") else None)
+			carte_chasse = _carte_chasse(obj, _lieu_donneur(q), lieu_doc, ancre=ancre)
 		# ⚠️ Deux chasses au même gibier et au même grade portent un titre et une description
 		# RIGOUREUSEMENT identiques (figés à la génération) : sans le repère d'orientation, le
 		# joueur n'a aucun moyen de les distinguer dans sa fiche et croit en voir une seule qui
@@ -799,7 +806,7 @@ def quete_detail(character: dict, q: dict, get_doc_fn=None) -> dict:
 		if loc.get("lieu") and loc.get("position"):
 			depart_doc = lire(depart) if depart else None
 			parent = (depart_doc or {}).get("lieu_parent")
-			if obj.get("type") == "visite" and parent == loc["lieu"]:
+			if obj.get("type") in ("visite", "enigme") and parent == loc["lieu"]:
 				# Visite dans la même cité : on part du donneur lui-même (« À l'est du Hof »).
 				ancre_doc = depart_doc
 			else:
@@ -847,6 +854,11 @@ def quete_detail(character: dict, q: dict, get_doc_fn=None) -> dict:
 	if origine:
 		detail["origine"] = origine
 	return detail
+
+
+def _lieu_donneur(q: dict) -> str | None:
+	"""Lieu d'où la quête a été confiée : l'antichambre pour une personnalité (`pnj:*`), sinon le donneur."""
+	return ((q or {}).get("influence") or {}).get("lieu") or (q or {}).get("giver")
 
 
 ANCRE_DEFAUT = "du bâtiment de la guilde"
@@ -1104,8 +1116,10 @@ def recompenser_lieux(character: dict, lieux_docs: list, get_doc_fn, save_doc_fn
 	delta = int(character_stats.QUETE_REUSSITE_RELATION_DELTA)
 	valeurs: dict = {}
 	docs: dict[str, dict] = {}
+	from utils.influence import est_personnalite  # paresseux, cf. `recompenser_donneur`
 	for lieu in lieux_docs or []:
-		if not lieu:
+		# Une PERSONNALITÉ (escorte ou secours d'influence) n'a pas de cote de lieu.
+		if not lieu or est_personnalite(lieu):
 			continue
 		doc_id = marche.relation_doc_id(character, lieu)
 		relation = docs.get(doc_id)
@@ -1196,4 +1210,13 @@ def maj_progress_visite(character: dict, lieu_id: str) -> None:
 	for q in character.get("quetes_actives", []):
 		obj = q.get("objectif", {})
 		if obj.get("type") == "visite" and obj.get("cible") == lieu_id:
+			q["progress"] = int(obj.get("quantite", 1) or 1)
+
+
+def maj_progress_enigme(character: dict, enigme_id: str) -> None:
+	"""Marque atteint tout objectif `enigme` actif portant sur `enigme_id`. À appeler à la première
+	résolution, avant la sauvegarde. Mute en place."""
+	for q in character.get("quetes_actives", []):
+		obj = q.get("objectif", {})
+		if obj.get("type") == "enigme" and obj.get("cible") == enigme_id:
 			q["progress"] = int(obj.get("quantite", 1) or 1)

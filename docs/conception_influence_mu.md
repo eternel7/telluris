@@ -97,4 +97,6 @@ Générateur `dev/gen_influence_mu.py` → `jsons/influence_mu_a_importer.json` 
 - Vingt-sept offres (kill murène géante, collect, visite de lieux non gardés, transport), aucune ne rapporte de corail ; ce qui sort vers Lutècia coûte au Ra-Mu (perdant).
 - Mémoire des répliques : descente (Tipene), Naga (Hōne), mer vide et parole (Kiri), confiance (Pou), parole (Te Rangi).
 
-**Pas encore** (mécanique absente) : escorte, énigme, choix au rendu, affaires disputées à deux joueurs (§ 6), milieux et réputation civique, Cristalliers pilotés par l'étape de Rongo (condition d'accès neuve), mémoire de la voie du combat d'Échidna (aucune condition de dialogue ne lit `combat_gagne`).
+Chasse, escorte et énigme : `dev/gen_influence_quetes_politiques.py` (22/12) ; aucun secours, faute de Guilde.
+
+**Pas encore** (mécanique absente) : choix au rendu, affaires disputées à deux joueurs (§ 6), milieux et réputation civique, Cristalliers pilotés par l'étape de Rongo (condition d'accès neuve), mémoire de la voie du combat d'Échidna (aucune condition de dialogue ne lit `combat_gagne`).

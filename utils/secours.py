@@ -399,18 +399,9 @@ def offre_secours(character: dict, comptoir_doc: dict, bloc: dict, find_docs_fn,
 		return None
 	if rand_fn() >= float(bloc.get("proba", character_stats.SECOURS_PROBA)):
 		return None
-	if connexions_fn is None:
-		from utils.lieux import connexions_du_lieu as connexions_fn
 	get_doc_fn = quetes._cached_getter(get_doc_fn)
 	now = int(quetes.now_epoch() if now is None else now)
-	possibles = []
-	for c in candidats(cite, get_doc_fn, find_docs_fn, connexions_fn):
-		if deja_tire(character, id_secours(c["lieu"], now)):
-			continue
-		rang = rang_du_candidat(c, bloc, comptoir_doc)
-		if not acces.rang_min_satisfait(character, {"cite": cite, "rang": rang}):
-			continue
-		possibles.append((c, rang))
+	possibles = candidats_ouverts(character, comptoir_doc, bloc, cite, find_docs_fn, get_doc_fn, now, connexions_fn)
 	if not possibles:
 		return None
 	c, rang = choix_fn(possibles)
@@ -419,6 +410,48 @@ def offre_secours(character: dict, comptoir_doc: dict, bloc: dict, find_docs_fn,
 	if not spec:
 		return None
 	return escorte.generer_escorte_authoree(spec, comptoir_doc, find_docs_fn, get_doc_fn)
+
+
+def candidats_ouverts(character: dict, dest_doc: dict, bloc: dict, cite: str, find_docs_fn, get_doc_fn,
+					  now: int, connexions_fn=None) -> list:
+	"""`[(candidat, rang)]` à la portée du joueur, tranche pas déjà prise."""
+	if connexions_fn is None:
+		from utils.lieux import connexions_du_lieu as connexions_fn
+	possibles = []
+	for c in candidats(cite, get_doc_fn, find_docs_fn, connexions_fn):
+		if deja_tire(character, id_secours(c["lieu"], now)):
+			continue
+		rang = rang_du_candidat(c, bloc, dest_doc)
+		if not acces.rang_min_satisfait(character, {"cite": cite, "rang": rang}):
+			continue
+		possibles.append((c, rang))
+	return possibles
+
+
+def offre_antichambre(character: dict, antichambre_doc: dict, cite: str, tpl: dict, find_docs_fn, get_doc_fn,
+					  connexions_fn=None, rand_fn=random.random, choix_fn=random.choice,
+					  generer_fn=None, now: int | None = None) -> dict | None:
+	"""Secours confié par une PERSONNALITÉ (utils/influence.py) : mêmes lieux de péril et même délai que le
+	comptoir, sans carte de guilde ni tirage (l'offre est déjà tirée) ; les rescapés se ramènent à
+	l'antichambre. Titre et texte de l'offre écrite, suivis de ce que le tirage a décidé."""
+	from utils import escorte
+	get_doc_fn = quetes._cached_getter(get_doc_fn)
+	now = int(quetes.now_epoch() if now is None else now)
+	bloc = {"cite": cite, "recompenses": dict(tpl.get("recompenses") or {})}
+	possibles = candidats_ouverts(character, antichambre_doc, bloc, cite, find_docs_fn, get_doc_fn, now, connexions_fn)
+	if not possibles:
+		return None
+	c, rang = choix_fn(possibles)
+	spec = spec_secours(character, antichambre_doc, bloc, c, get_doc_fn, rang, now, generer_fn, rand_fn)
+	if not spec:
+		return None
+	from utils.characters import lieu_label
+	spec["titre"] = tpl["titre"]
+	spec["description"] = " ".join(x for x in (
+		tpl.get("description", ""),
+		f"À retrouver : {escorte.noms_proteges(spec['proteges'])}. Dernier signe de vie : {nom_du_lieu(c, get_doc_fn)}.",
+		f"À ramener en vie : {lieu_label(antichambre_doc, antichambre_doc.get('_id'))}.") if x)
+	return escorte.generer_escorte_authoree(spec, antichambre_doc, find_docs_fn, get_doc_fn)
 
 
 # ---------------------------------------------------------------------------
