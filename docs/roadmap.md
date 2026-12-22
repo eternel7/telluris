@@ -292,6 +292,10 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
   toute en proposition — conservation, transferts par les portails, financement, réserves de cristaux, influence ;
   Banque de Saint-Georges (Gênes, crypte de San Lorenzo). À arbitrer (questionnaire), puis séance de lore et, si
   retenu, cadrage du système (services bancaires d'abord).
+- [ ] **Huit séances ChatGPT à trier** (extraites le 22/12, `docs/a trier/`) : monstres (`monstres-dimensionnels-pour-telluris`,
+  `monstres-pop-culture-telluris`, `liste-de-monstres-mythologiques`, `monstres-mythologiques-nord-africains`), lieux
+  (`decrire-jerusalem-telluris`, `ports-de-la-manche`), quêtes (`decrire-deux-quetes`, `reverend-malakor-quete`) ;
+  vérifier d'abord ce qui est déjà repris dans le lore ou en base.
 
 # D. Long terme — les étapes suivantes
 
