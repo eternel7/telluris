@@ -2,7 +2,8 @@
 
 Une ligne = un constat vérifiable ; la RETIRER quand le dump ou le code le dément (rien de fait ne reste ici).
 
-- **Dernier relevé :** 19/12/2026 (images de nuit et de fête, modèles de colonie, icônes des cités, JPG → WebP), dump `telluris-dump-20261219-134050.json` ; 18/12/2026 (temps : critique du système, `docs/temps_reponse_critique.md`), 17/12/2026 (jour / nuit).
+- **Dernier relevé :** 22/12/2026 (Paradis, influence et dépouilles de l'Enfer en base), dump
+  `telluris-dump-20261222-110458.json` ; 19/12/2026 (images de nuit et de fête, modèles de colonie, icônes des cités, JPG → WebP), dump `telluris-dump-20261219-134050.json` ; 18/12/2026 (temps : critique du système, `docs/temps_reponse_critique.md`), 17/12/2026 (jour / nuit).
 - **Méthode :** lieux, PNJ, espèces et `event:*` du dump, fichiers de `templates/resources/`, `jsons/`,
   récits de `docs/lore/`, documents de conception et de plan (`docs/*.md`), limites notées dans les
   compétences `.claude/skills/`.
@@ -115,9 +116,9 @@ Sous-lieux par cité (Lutècia : 134, Auxerre : 91, Rhemi : 90, Chartres : 85, O
 Mu : 27, Aix : 22). Une fête, une personnalité ou un arc ont besoin de lieux où se poser ; ces cités n'en
 ont presque pas :
 
-- [ ] Aksoum 0 · Rome 4 · Atlantis 4 · Bruges 4 · Lyon 4 · Pékin 4 · Melbourne 4 · Le Caire 4 · Londres 4.
+- [ ] Aksoum 0 · Atlantis 4 · Bruges 4 · Lyon 4 · Pékin 4 · Melbourne 4 · Le Caire 4 · Londres 4.
 - [ ] Tokyo 5 · Akureyri 5 · Teotihuacan 5 · Sydney 5 · Camelot 8 · Abou Simbel 8 · Douvres 9 ·
-  Bucarest 10 · Alexandrie 12 · Calais 13 · Petra 14.
+  Bucarest 10 · Alexandrie 12 · Rome 12 (Paradis, 22/12) · Calais 13 · Petra 14.
 
 ## 4. Portraits
 
@@ -128,7 +129,7 @@ ont presque pas :
 
 ## 5. Fichiers à importer en attente (`jsons/` comparé au dump)
 
-- Aucun au dump `20261219-134050` (images de nuit et de fête, modèles de colonie et noms WebP importés le 19/12).
+- Aucun au dump `20261222-110458` : les 497 docs de `influence_paradis_enfer_a_importer.json` y sont tous, à l'identique.
 
 # B. Fait, mais pas fini ou pas appliqué partout
 
@@ -157,6 +158,29 @@ quinze affaires « connu » des quatre cités.
   (`conception_influence_mu.md`).
 - [ ] Cités sans personnalité : Rhemi, Chartres, Orléans, Aix et toutes les cités hors de France, sauf
   Reykjavik et Mu.
+
+## 6 bis. Artisans de légende (prochaine étape, Auteur 22/12)
+
+Un artisan de légende intervient sur **n'importe quel objet apporté**, même sans recette, dans les limites de
+fabrication ordinaires ; il demande que les matières lui soient fournies (réserve propre selon l'artisan).
+
+- **Constat (dump 22/12)** : 12 armes et armures façonnables n'ont **aucune recette**, donc aucun artisan : les trois
+  fouets des Furies (Alecto, Mégère, Tisiphone), Croc des Malebranche, Fléau du glouton, Rame du nocher, Sceptre du
+  juge des âmes, Trident du Styx, Bracelets de terre d'Antée, Écaille de mue impériale, Kársnautr, Seiðstafr.
+  Deux autres sont `non_personnalisable` (dépouilles du géant du Mont-Saint-Michel).
+- **Arbitré (Auteur, 22/12)** : Islande, puis Norvège (Nidaros), puis Irlande ; chaque artisan accepte tout objet de SA
+  famille ; une épreuve (quête) une fois pour toutes, puis une offrande rare par pièce ; matières apportées par le
+  joueur, petite réserve facturée selon l'artisan ; rumeurs par les clients des tavernes, les artisans de Reykjavik,
+  un livre et 🔎 Se renseigner. Objets d'Islande : toutes
+  les armes et les armures de métal ; aucun rang exigé ; images : prompts et coût d'abord.
+- **Documents** : récit `docs/lore/monde/20261222_artisans_mythiques.md` · règles et lots
+  `docs/lore/systemes/20261222_artisans_de_legende.md` · liste complète des 34 artisans
+  `docs/archives/lore/monde/20261222_artisans_mythiques.md`.
+- [x] **Moteur** (22/12) : `utils/artisans_legende.py`, bloc `artisan_legende` d'un lieu ; plafonds et familles inchangés.
+- [ ] **Lot 1, Islande** : écrit avec ses 9 images (22/12), `jsons/artisans_legende_a_importer.json` à importer.
+- **Tranché (Auteur, 22/12)** : la braise reste dans le donjon ; l'épreuve est de rang B de fait.
+- [ ] **Lot 2, Norvège** : les fils d'Ivaldi ; demande la cité de **Nidaros**, dont seul le sanctuaire-portail existe.
+- [ ] **Lot 3, Irlande** : Goibniu, Luchta, Credne ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour l'atteindre.
 
 ## 7. Colonisation
 
@@ -289,19 +313,19 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 | D → B | donjon des catacombes, route de Saint-Denis, la porte qui ne devait pas s'ouvrir, traces des Grigori (20/12) | en jeu, sauf la quête « Les rats de la crypte » |
 | A | Mu, *Le serpent sous la cité* | en jeu (26/11) |
 | A | *L'Hekla* | en jeu (28/11) ; gardiens interrogeables et Voix de Lucifer (lot du 20/12) |
-| **S** | ***Rome, vers le Paradis*** | **écrit, à importer** (22/12, `dev/gen_quetes_du_paradis.py`) ; images et grilles définitives |
-| S | *Yggdrasil* (Uppsala) | amorce (`plan_yggdrasil.md`, 20/12) ; Uppsala absente du dump |
+| **S** | ***Rome, vers le Paradis*** | en jeu (22/12) ; restent les portes de Rome |
+| S | *Yggdrasil* (Uppsala) | cadrage arbitré (`plan_yggdrasil.md`, 22/12) ; Uppsala absente du dump |
 | S+ | *Celui qui était avant* | une ligne de trame |
 
-- [x] **Paradis — contenu** (22/12) : lieux de Rome, trois portails, épreuves, tribunal, Métatron, choix, retour.
-- [x] **Paradis — images** (22/12) : 45 images (`dev/gen_images_paradis.py`), grilles des six cartes de combat relevées.
 - [ ] **Paradis — portes de Rome** : neuf cases posées sur le sol praticable le plus proche du monument, à ajuster
   dans l'éditeur.
 - [ ] **Condition `influence_min`** (proposée) : aucune condition ne lit l'étape d'influence ; l'épreuve de Marozia est
   donc une quête. À trancher avant le prochain arc politique.
 - [ ] **Quête « Les rats de la crypte »** (rang D, trame) : absente du jeu ; seuls le donjon des catacombes et l'épreuve de Philibert existent.
-- [ ] **Yggdrasil** : cadrage (phase A de `telluris-scenarios`) à partir de l'amorce `docs/plan_yggdrasil.md` ; ensuite la
-  cité d'Uppsala.
+- [x] **Yggdrasil — cadrage** (22/12) : `docs/plan_yggdrasil.md`.
+- [x] **Uppsala — séance de lore** (22/12) : `docs/lore/cites/20261222_histoire_d_uppsala.md`.
+- [ ] **Yggdrasil — production** : cité d'Uppsala et donjon des tertres, sortie de Nidaros vers la Scandinavie, puis l'arc et les deux
+  répliques à ajouter au Paradis (Aélis, Métatron).
 - [ ] **S+** : cadrage, une fois Yggdrasil arbitré.
 
 ### 12 bis. Trame en trois fils — ce qui reste à faire
@@ -317,8 +341,8 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
 - [x] **Face-à-face avec Métatron** [§ 4.2, § 11.6] (22/12) : ce qu'il sait, croit et tait.
 - [x] **Révélation du Paradis** [§ 4.3] (22/12) : une lecture de l'ordre par raison de départ.
 - [x] **Indice Paradis → Yggdrasil** [§ 5, § 11.7] (22/12) : mur rouge reconnu, jamais prouvé ; relevé de Mu relu par Aélis.
-- [ ] **Question propre d'Yggdrasil** [§ 5, § 11.8] : « les mondes précèdent-ils les dieux qui les gouvernent ? »
-  posée dans `plan_yggdrasil.md` ; le cadrage reste à faire (§ 12).
+- [x] **Question propre d'Yggdrasil** [§ 5, § 11.8] (22/12) : « les mondes précèdent-ils les dieux qui les gouvernent ? »,
+  cadrée dans `plan_yggdrasil.md`.
 - [ ] **Courants d'héritiers des Grigori** [§ 6.4, § 7] : conservateurs, chercheurs, dissidents, héritiers
   autoproclamés — décidés, aucun en jeu. Forme et première voix à trancher (personnalité d'influence de Lutècia ?
   `plan_traces_grigori.md`) ; opposition par l'influence seulement.
@@ -339,7 +363,8 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
 ## 13. Le monde
 
 - [ ] **Cités dont le lore est écrit mais absentes du dump** : Venise, Gênes, Constantinople, Cordoue,
-  Babylone, Carthage, Tyr. Elles débloquent leurs fêtes (§ 1) et leurs bibliothèques (§ 2).
+  Babylone, Carthage, Tyr. Elles débloquent leurs fêtes (§ 1) et leurs bibliothèques (§ 2). **Babylone d'abord**
+  (Auteur, 22/12) : `docs/plan_babylone.md`.
 - [ ] **Étoffer les cités presque vides** (§ 3) avant d'y poser fêtes, personnalités ou arcs ; Rome d'abord
   (Paradis).
 - [ ] **Asie et Amériques** : leurs monstres existent déjà, mais ces régions restent dormantes. Tokyo, Pékin
@@ -366,6 +391,6 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
 
 ## 15. Ordre proposé (à arbitrer par l'Auteur)
 
-1. **Rome** : étoffer la cité, puis l'arc du Paradis (§ 12).
+1. **Artisans de légende** : Islande, puis Norvège et Irlande (§ 6 bis) — décidé par l'Auteur le 22/12.
 2. **Influence** : les sessions du conseil (§ 6).
-3. **Cadrage d'Yggdrasil**, en parallèle d'une nouvelle cité au lore écrit (§ 13).
+3. **Yggdrasil** (cadré le 22/12 ; Uppsala d'abord), en parallèle de **Babylone** (§ 13).

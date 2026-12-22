@@ -11,6 +11,7 @@ from fastapi import APIRouter, Body, Depends, HTTPException
 
 from db.config import find_docs, get_doc, save_doc
 from models import character_stats
+from utils import artisans_legende
 from utils import donjon as donjon_util
 from utils import expedition, fiche, focalisation, journal, marche, pouvoirs_objets, quetes, recrutement
 from utils import renseignement as rens
@@ -27,7 +28,7 @@ from routers.user import _inventory_payload
 renseignement_router = APIRouter()
 
 CHAMPS_LIEU = ["_id", "label", "nom", "lieu_parent", "categorie", "sous_categorie", "tags",
-			   "rencontres", "ressources", "stock_vente", "zone_influences", "exclusions"]
+			   "rencontres", "ressources", "stock_vente", "zone_influences", "exclusions", "artisan_legende"]
 SUGGESTIONS_MAX = 12
 
 _RANGS: dict = {}
@@ -120,7 +121,8 @@ def _contexte(character: dict, complet=True) -> dict:
 							_interlocuteurs(character, lieu_doc), zones)
 	if complet == "auto" and any(a["interlocuteur"] for a in apps):
 		index = _index_complet()
-	return {"lieu": lieu_doc, "regles": regles, "index": index, "membres": membres, "apps": apps}
+	return {"lieu": lieu_doc, "regles": regles, "index": index, "membres": membres, "apps": apps,
+			"complet": complet is True or (complet == "auto" and any(a["interlocuteur"] for a in apps))}
 
 
 def _coin(character: dict, ctx: dict) -> dict:
@@ -147,8 +149,28 @@ def _ecole(app: dict) -> set:
 	return rens.items_d_ecole(app["acteur"].get("voc"), get_doc("rules:vocations"), find_docs)
 
 
-def _cibles(character: dict, app: dict) -> dict:
-	"""Cibles proposées pour une méthode : quêtes, bestiaire, récits cédables."""
+def _legendes(ctx: dict) -> dict:
+	"""{lieu_id: doc} des artisans de légende du PAYS où l'on se renseigne. Lecture à part : une
+	méthode de membre ne charge que la chaîne du lieu (`_index_chaine`) pour son offre."""
+	pays = (rens.pays_de(ctx["lieu"].get("_id", ""), ctx["index"]) or {}).get("_id")
+	if not pays:
+		return {}
+	docs = ctx["index"].values() if ctx.get("complet") else (
+		find_docs({"type": "lieu", artisans_legende.CHAMP: {"$exists": True}}, fields=CHAMPS_LIEU) or [])
+
+	def du_pays(doc):
+		vus = set()
+		while doc and doc.get("_id") not in vus:
+			if doc.get("_id") == pays:
+				return True
+			vus.add(doc.get("_id"))
+			doc = get_doc(doc["lieu_parent"]) if doc.get("lieu_parent") else None
+		return False
+	return {d["_id"]: d for d in docs if artisans_legende.bloc(d) and du_pays(d)}
+
+
+def _cibles(character: dict, app: dict, ctx: dict) -> dict:
+	"""Cibles proposées pour une méthode : quêtes, bestiaire, récits cédables, artisans de légende."""
 	m = app["methode"]
 	ecole = _ecole(app)
 	quetes_l, bestiaire_l = [], []
@@ -170,7 +192,11 @@ def _cibles(character: dict, app: dict) -> dict:
 		recits = [{"cle": f"{r['espece']}|{r['lieu']}",
 				   "texte": f"{(_doc_cible(r['espece']) or {}).get('nom') or r['espece']} — {r['label']}"}
 				  for r in rens.recits_cedables(character, character.get("lieu", ""))]
-	return {"quetes": quetes_l, "bestiaire": bestiaire_l, "recits": recits}
+	legendes = []
+	if "legendes" in m["modes"]:
+		legendes = [{"id": lid, "nom": artisans_legende.sujet(d), "bloque": None}
+					for lid, d in sorted(_legendes(ctx).items())]
+	return {"quetes": quetes_l, "bestiaire": bestiaire_l, "recits": recits, "legendes": legendes}
 
 
 def _rang_pnj(app: dict) -> str | None:
@@ -199,13 +225,16 @@ def _sujets_coin(ctx: dict, coin: dict, monde: dict) -> dict:
 		dangers.update(e.get("espece") for e in index[lid].get("rencontres") or [] if e.get("espece"))
 		ressources.update(e.get("ressource") for e in index[lid].get("ressources") or [] if e.get("ressource"))
 	donjons = [d["_id"] for d in monde["donjons"] if d.get("portail") in dans]
-	return {"dangers": sorted(dangers), "donjons": sorted(donjons), "ressources": sorted(ressources)}
+	return {"dangers": sorted(dangers), "donjons": sorted(donjons), "ressources": sorted(ressources),
+			"legendes": sorted(_legendes(ctx))}
 
 
 def _nom_sujet(cid: str, monde: dict, index: dict) -> str:
 	if cid.startswith("donjon:"):
 		return next((d.get("nom") for d in monde["donjons"] if d.get("_id") == cid), None) or cid
 	if cid.startswith("lieu:"):
+		if artisans_legende.bloc(index.get(cid)):
+			return artisans_legende.sujet(index[cid])
 		return lieu_label(index.get(cid) or {}, cid)
 	return (_doc_cible(cid) or {}).get("nom") or cid.split(":", 1)[-1]
 
@@ -278,7 +307,7 @@ def _vue_app(character: dict, app: dict, ctx: dict, extra: dict | None = None) -
 			vue["nom"] = f"{_nom(app['acteur'])} — {m['nom']}"
 		vue["cibles"] = _cibles_guilde(character, ctx, app, extra["coin"], extra["monde"])
 	else:
-		vue["cibles"] = _cibles(character, app)
+		vue["cibles"] = _cibles(character, app, ctx)
 	return vue
 
 
@@ -412,7 +441,7 @@ def chercher(current_user: Annotated[dict, Depends(get_current_user)], body: dic
 
 	# ── Cible ────────────────────────────────────────────────────────────────────
 	ecole = _ecole(app)
-	cible_id, elite, recit = None, None, None
+	cible_id, elite, recit, legende = None, None, None, None
 	if mode == "quete":
 		q = quetes.quete_active(character, str(body.get("quete_id") or ""))
 		cible_id = rens.cible_quete(q)
@@ -424,6 +453,11 @@ def chercher(current_user: Annotated[dict, Depends(get_current_user)], body: dic
 		cible_id = str(body.get("cible") or "")
 		if cible_id not in (character.get("bestiaire") or {}):
 			raise HTTPException(status_code=404, detail="Cette espèce n'est pas dans votre bestiaire.")
+	elif mode == "legendes":
+		cible_id = str(body.get("cible") or "")
+		legende = _legendes(ctx).get(cible_id)
+		if not legende:
+			raise HTTPException(status_code=404, detail="Personne ici n'en a entendu parler.")
 	elif mode == "libre":
 		cible_id = str(body.get("cible") or "")
 	elif mode == "recit":
@@ -433,7 +467,7 @@ def chercher(current_user: Annotated[dict, Depends(get_current_user)], body: dic
 		if not recit:
 			raise HTTPException(status_code=404, detail="Vous n'avez pas ce récit à offrir ici.")
 	doc_cible = _doc_cible(cible_id) if cible_id else None
-	if cible_id and not elite:
+	if cible_id and not elite and not legende:
 		if not doc_cible:
 			raise HTTPException(status_code=404, detail="Cible inconnue.")
 		if not rens.cible_ok(m, cible_id, doc_cible, _rang, ecole):
@@ -461,6 +495,8 @@ def chercher(current_user: Annotated[dict, Depends(get_current_user)], body: dic
 		res = rens.resoudre(m, app["seuil"], pistes, rand=rand, sans_jet=True)
 		cible_id = elite.get("cible")
 		doc_cible = _doc_cible(cible_id)
+	elif legende:
+		res = rens.resoudre(m, app["seuil"], rens.pistes_speciales(cible_id, ctx["index"], donjons) or [], rand=rand)
 	else:
 		if mode in ("hasard", "recit"):
 			plafond = rens.rang_index(_rang(recit["espece"])) if recit else None
@@ -486,12 +522,15 @@ def chercher(current_user: Annotated[dict, Depends(get_current_user)], body: dic
 	niveau = res["niveau"]
 
 	# ── Texte ────────────────────────────────────────────────────────────────────
-	cible_txt = rens.nom_cible(cible_id, doc_cible) if cible_id else "quoi que ce soit"
+	cible_txt = (artisans_legende.sujet(legende) if legende
+				 else rens.nom_cible(cible_id, doc_cible) if cible_id else "quoi que ce soit")
 	rang = (rens.rang_piste(res["piste"], ctx["index"], donjons, _rang)
-			if niveau == "exact" and res["piste"] and not elite else None)
+			if niveau == "exact" and res["piste"] and not elite and not legende else None)
 	intro = m["repliques"].get("intro", "")
 	txt = rens.texte_resultat(res, cible_txt, _nom(acteur), ctx["index"], zones_noms, zones_terrains,
 							  donjons_noms, rang, intro, cible_id or "")
+	if legende:
+		txt = rens.texte_legende(res, cible_txt, artisans_legende.texte_rumeur(legende, niveau), _nom(acteur), intro)
 	if elite and res["piste"]:
 		pos = elite.get("position") or {}
 		grade = (get_doc(elite.get("profil") or "") or {}).get("nom") or ""
@@ -523,7 +562,7 @@ def chercher(current_user: Annotated[dict, Depends(get_current_user)], body: dic
 		xp = grant_xp(acteur, int(character_stats.RENS_XP_BELLE))
 
 	# ── Ce que le joueur apprend ─────────────────────────────────────────────────
-	piste_info = {"texte": txt["texte"], "cible": cible_id or "", "cible_nom": cible_txt,
+	piste_info = {"texte": txt["texte"], "cible": "" if legende else cible_id or "", "cible_nom": cible_txt,
 				  "niveau": niveau if not res["fausse"] else "rumeur",
 				  "lieu_id": txt["lieu_id"], "lieu_label": txt["lieu_label"], "rang": rang}
 	rens.apprendre(character, piste_info, lieu_label(lieu_doc, lieu_id))
@@ -657,7 +696,8 @@ def _chercher_guilde(character: dict, ctx: dict, app: dict, body: dict) -> dict:
 			oui_dire = [(e, salle, donjon.get("nom") or "") for e in especes]
 	elif cible_id.startswith("lieu:"):
 		cible_txt = _nom_sujet(cible_id, monde, index)
-		txt = rens.texte_lieu(res, cible_txt, nom_pnj, index, intro)
+		txt = (rens.texte_legende(res, cible_txt, artisans_legende.texte_rumeur(index.get(cible_id), niveau), nom_pnj, intro)
+			   if mode == "legendes" else rens.texte_lieu(res, cible_txt, nom_pnj, index, intro))
 	else:
 		doc_cible = _doc_cible(cible_id)
 		# Rumeur fausse : la cible reste celle demandée, seul le lieu ment.

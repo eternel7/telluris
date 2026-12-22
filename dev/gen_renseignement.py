@@ -27,10 +27,13 @@ TAVERNE = {"predicats": ["taverne"]}
 LIEUX_ESPECES = ["zone", "lieu", "donjon"]
 TAGS_MAL = ["undead", "non_mort", "demon", "infernal", "monstre"]
 TAGS_BETES = ["animal", "proie", "predateur"]
+# Modes par défaut, plus les artisans de légende du pays (`legendes`, 22/12/2026) : ceux qui entendent ou lisent des
+# histoires en savent quelque chose — pas les pisteurs, ni les receleurs.
+AVEC_LEGENDES = ["quete", "bestiaire", "libre", "hasard", "legendes"]
 VEGETAUX = ["herbe", "baie", "graines", "fruit_sec", "arbre", "branche"]
 
 METHODES = [
-	{"id": "veterans", "nom": "Payer une tournée aux vétérans", "icon": "🍺", "vocations": ["guerrier"],
+	{"id": "veterans", "modes": AVEC_LEGENDES, "nom": "Payer une tournée aux vétérans", "icon": "🍺", "vocations": ["guerrier"],
 	 "lieu": TAVERNE, "test": ["cha", "f"], "cout": 12, "sources": LIEUX_ESPECES,
 	 "cibles": {"ressources": False},
 	 "repliques": {"intro": "Une tournée offerte, et les vétérans comparent leurs cicatrices.",
@@ -45,22 +48,22 @@ METHODES = [
 	 "cibles": {"ressources": False, "tags_espece": TAGS_MAL},
 	 "repliques": {"intro": "Au tableau d'information, une menace signalée aux ordres.",
 				   "description": "Sans jet : la région où une créature du Mal a été signalée."}},
-	{"id": "salle_d_armes", "nom": "Écouter les escrimeurs", "icon": "🤺", "vocations": ["duelliste"],
+	{"id": "salle_d_armes", "modes": AVEC_LEGENDES, "nom": "Écouter les escrimeurs", "icon": "🤺", "vocations": ["duelliste"],
 	 "lieu": {"predicats": ["salle_d_armes"]}, "test": ["ag", "cha"], "cout": 10, "sources": LIEUX_ESPECES,
 	 "cibles": {"ressources": False},
 	 "repliques": {"intro": "Entre deux assauts, les escrimeurs échangent leurs ragots.",
 				   "description": "Les ragots de la salle d'armes."}},
-	{"id": "registres", "nom": "Compulser les registres", "icon": "📜", "vocations": ["lettre"],
+	{"id": "registres", "modes": AVEC_LEGENDES, "nom": "Compulser les registres", "icon": "📜", "vocations": ["lettre"],
 	 "lieu": {"predicats": ["scriptorium"]}, "test": ["int"], "cout": 15, "note": True,
 	 "repliques": {"intro": "Registres et bestiaires du scriptorium s'ouvrent sous vos doigts.",
 				   "description": "Toutes les sources ; en cas de réussite, une note de renseignement."}},
-	{"id": "ouvrages", "nom": "Ouvrages de son école", "icon": "📚",
+	{"id": "ouvrages", "modes": AVEC_LEGENDES, "nom": "Ouvrages de son école", "icon": "📚",
 	 "vocations": ["elementaliste", "mage", "illusionniste"],
 	 "lieu": {"predicats": ["scriptorium"]}, "test": ["int"], "cout": 15,
 	 "cibles": {"tags_espece": ["magique", "elementaire"], "sous_categories": ["cristal"], "ecole_vocation": True},
 	 "repliques": {"intro": "Les traités de votre école citent leurs matières et leurs lieux.",
 				   "description": "Composants des sorts de votre école, créatures magiques, cristaux."}},
-	{"id": "chanson", "nom": "Chanter pour la salle", "icon": "🎶", "vocations": ["menestrel"],
+	{"id": "chanson", "modes": AVEC_LEGENDES, "nom": "Chanter pour la salle", "icon": "🎶", "vocations": ["menestrel"],
 	 "lieu": TAVERNE, "test": ["cha"], "cout": 8, "pourboire": True, "sources": LIEUX_ESPECES,
 	 "cibles": {"ressources": False},
 	 "repliques": {"intro": "Votre chanson finie, la salle répond par ses propres histoires.",
@@ -104,15 +107,15 @@ METHODES = [
 	# tableau de la réception, le réceptionniste du comptoir (ouvert par son dialogue).
 	{"id": "recrues", "nom": "Interroger une recrue", "icon": "🧭", "interlocuteur": "recrue",
 	 "lieu": {"categories": ["guilde_aventurier"]}, "test": ["cha"], "cout": 0,
-	 "modes": ["quete", "dangers", "donjons", "ressources"],
+	 "modes": ["quete", "dangers", "donjons", "ressources", "legendes"],
 	 "repliques": {"intro": "Contre un pourboire, la recrue raconte ce qu'elle sait.",
 				   "description": "Ce qu'elle a affronté, ce que dit son pays, ce que sait son métier."}},
 	{"id": "receptionniste", "nom": "Les registres de la Guilde", "icon": "📒", "interlocuteur": "receptionniste",
 	 "via_pnj": True, "lieu": {"categories": ["guilde_aventurier_comptoir"]}, "test": ["cha"], "cout": 0,
-	 "modes": ["quete", "dangers", "donjons", "ressources"],
+	 "modes": ["quete", "dangers", "donjons", "ressources", "legendes"],
 	 "repliques": {"intro": "Les registres de la Guilde s'ouvrent sur le comptoir.",
 				   "description": "Gratuit : ce que la Guilde a consigné, selon votre rang."}},
-	{"id": "informateur", "nom": "Payer l'informateur", "icon": "🕵️", "informateur": True,
+	{"id": "informateur", "modes": AVEC_LEGENDES, "nom": "Payer l'informateur", "icon": "🕵️", "informateur": True,
 	 "lieu": TAVERNE, "test": ["cha"], "cout": 10, "niveau_max": "region",
 	 "repliques": {"intro": "Contre quelques pièces, l'informateur de la taverne se penche vers vous.",
 				   "description": "Plus cher et jamais précis au lieu près."}},

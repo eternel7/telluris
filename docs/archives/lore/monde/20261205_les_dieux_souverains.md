@@ -42,3 +42,14 @@ Principes retenus pour la proposition (tous à arbitrer) :
 - Zeus et Jupiter : **un monde, deux portes**.
 - Brahman et Ometeotl : **sans porte**.
 - Cité du Nord d'Yggdrasil : **Uppsala**.
+
+## ✍️ Auteur — 22/12/2026 (deux questionnaires, cadrage d'Yggdrasil)
+
+- Moteur du départ : **celles qui gravent** (les Nornes).
+- Porte d'Uppsala : **l'offrande au puits**.
+- Odin : « on le croise plein de fois dans tout le monde, pour être fidèle aux Eddas, mais à la fin, il est bien présent sur son trône […] il a payé un peu de sa personne pour savoir un peu plus, mais au final, il est toujours là pour faire ce pourquoi on l'a conçu. Un souverain présent qui sait qu'il ne décide pas. »
+- Choix définitif : **graver ou laisser vierge**.
+- Mondes : **trois branches libres**.
+- Aélis : **elle franchit le seuil**.
+- Vers le S+ : **une main de trop**.
+- Cité menée en parallèle : **Babylone**.

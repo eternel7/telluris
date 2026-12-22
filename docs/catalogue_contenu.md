@@ -108,6 +108,12 @@ Contenu : `dev/gen_quetes_de_mu.py` (+ espèces `dev/gen_monstres_mu.py` : Naga,
 
 Verrouillé par `tests/test_quetes_de_mu.py`.
 
+### Artisans de légende — lot 1, Islande (22/12)
+Contenu : `dev/gen_artisans_legende.py` → `jsons/artisans_legende_a_importer.json` (2 lieux, 7 PNJ, livre + recette d'Islande, 2 liens, 5 lieux relus, `rules:renseignement`). Images : `dev/gen_images_artisans_legende.py`.
+- Épreuve « Tenir le soufflet » = apport ordinaire ; ⚠️ `remettre` n'est porté que par le dernier « Pomper » (main → cou → paupière), chasser la mouche recommence sans rien coûter.
+- Compagnons des ateliers : des PNJ À PART, les tenanciers `pnj:marchand_*` étant partagés par toutes les cités.
+- Grille de Dimmuborgir relevée sur son image (`grille_dimmuborgir`) ; en base, elle fait foi (`garder_grilles_de_la_base`).
+
 ### L'Hekla — l'arc de rang A après Mu
 Contenu : `dev/gen_quetes_de_l_hekla.py` (+ espèces `dev/gen_monstres_hekla.py`, images `dev/gen_images_hekla.py`) → **un seul** `jsons/quetes_de_l_hekla_a_importer.json`. Conception : `docs/plan_hekla.md`, `docs/hekla_neuf_cercles.md`.
 - **Chemin** : Aélis de Mu (scellement compris) donne rendez-vous ; Notre-Dame tire Hallgrímskirkja, Nidaros ou Bruges (liens portail Hallgrímskirkja ↔ Nidaros ↔ Bruges, Nidaros = son seul portail) ; forteresse (Islande (41,38)) ouverte à la copie du relevé **ou** à l'épreuve.

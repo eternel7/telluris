@@ -167,7 +167,8 @@
 			"petra": "Petra",
 			"orleans": "Orléans",
 			"carthage": "Carthage",
-			"tyr": "Tyr"
+			"tyr": "Tyr",
+			"uppsala": "Uppsala"
 		},
 		"institutions": {
 			"paladins": "Paladins",
@@ -1685,6 +1686,135 @@
 			"tags": {"lieux": ["carthage"], "institutions": ["templiers"], "themes": ["vague", "donjons"]},
 			"sources": [{"fichier": "cites/20261129_histoire_de_carthage.md", "date": "2026-11-30", "citation": "Quand la **Vague** passe"}, {"fichier": "cites/20261129_histoire_de_carthage.md", "date": "2026-11-30", "citation": "**Avant la Vague** : Hannibal à l'Âge des Portails contre un donjon naturel ; la Vague fait virer la Porte, Byrsa brûle dix-sept jours", "archive": "cites/20261129_histoire_de_carthage.md"}],
 			"apres": ["vague", "hannibal_porte_du_grain"]
+		},
+		{
+			"id": "cite_uppsala",
+			"titre": "Uppsala",
+			"titre_court": "Uppsala",
+			"resume": "Cité du temple d'or, de l'arbre toujours vert et du puits. Freyr l'aurait fondée ; d'autres disent que le roi Gylfi y régnait déjà.",
+			"quand": {
+				"de": {
+					"ere": "remparts",
+					"inconnu": true
+				},
+				"a": {
+					"ere": "donjons",
+					"ouvert": true
+				},
+				"autorite": "auteur"
+			},
+			"couche": "histoire",
+			"categorie": "cite",
+			"autorite": "auteur",
+			"visibilite": "public",
+			"origine": [
+				"scandinavie"
+			],
+			"tags": {
+				"lieux": [
+					"uppsala"
+				],
+				"themes": [
+					"mythes",
+					"mystere"
+				]
+			},
+			"sources": [
+				{
+					"fichier": "cites/20261222_histoire_d_uppsala.md",
+					"date": "2026-12-22",
+					"citation": "**Freyr, contesté par Gylfi** : deux récits, jamais tranchés",
+					"archive": "cites/20261222_histoire_d_uppsala.md"
+				}
+			]
+		},
+		{
+			"id": "fils_d_aun",
+			"titre": "Aun offre neuf de ses fils",
+			"titre_court": "Les fils d'Aun",
+			"resume": "Le roi Aun offre neuf fils pour vieillir encore ; le peuple refuse le dixième. Depuis, aucun Anthrope n'est offert à Uppsala, et le grand blót s'ouvre sur neuf noms.",
+			"quand": {
+				"moment": {
+					"ere": "remparts",
+					"inconnu": true
+				},
+				"autorite": "auteur",
+				"note": "Âge des Remparts (Auteur, 22/12)."
+			},
+			"couche": "histoire",
+			"categorie": "evenement",
+			"autorite": "auteur",
+			"visibilite": "public",
+			"origine": [
+				"scandinavie"
+			],
+			"tags": {
+				"lieux": [
+					"uppsala"
+				],
+				"themes": [
+					"mythes",
+					"immortalite"
+				]
+			},
+			"sources": [
+				{
+					"fichier": "cites/20261222_histoire_d_uppsala.md",
+					"date": "2026-12-22",
+					"citation": "depuis Aun, plus aucun Anthrope n'est offert ; neuf noms récités au grand blót",
+					"archive": "cites/20261222_histoire_d_uppsala.md"
+				}
+			],
+			"apres": [
+				"cite_uppsala"
+			]
+		},
+		{
+			"id": "tertres_d_uppsala",
+			"titre": "Trois hivers sans été, puis les tertres d'Uppsala",
+			"titre_court": "Tertres d'Uppsala",
+			"resume": "À la Vague, la neige tient trois ans sur Uppsala. Au dégel, les trois tertres royaux sont devenus un donjon où se lèvent les anciens rois ; les gardiennes du temple appellent les Templiers.",
+			"quand": {
+				"moment": {
+					"ere": "donjons",
+					"entre": [
+						800,
+						700
+					]
+				},
+				"autorite": "auteur",
+				"note": "À la Vague."
+			},
+			"couche": "histoire",
+			"categorie": "evenement",
+			"autorite": "auteur",
+			"visibilite": "public",
+			"origine": [
+				"scandinavie"
+			],
+			"tags": {
+				"lieux": [
+					"uppsala"
+				],
+				"themes": [
+					"vague",
+					"donjons"
+				],
+				"institutions": [
+					"templiers"
+				]
+			},
+			"sources": [
+				{
+					"fichier": "cites/20261222_histoire_d_uppsala.md",
+					"date": "2026-12-22",
+					"citation": "trois hivers sans été, puis les trois tertres royaux ouverts en donjon de draugar",
+					"archive": "cites/20261222_histoire_d_uppsala.md"
+				}
+			],
+			"apres": [
+				"vague"
+			]
 		},
 		{
 			"id": "roches_ambrosiennes",

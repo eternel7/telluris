@@ -10,6 +10,8 @@ La prison de l'Hekla est le premier lieu qui touche à ce récit. Elle tient reg
 
 Ce nom l'attend au **Paradis**. Près du trône se tient **Métatron**, la Voix de Dieu : l'intermédiaire suprême entre Dieu et les Anthropes, le scribe céleste, le gardien le plus proche du siège. Dieu n'est pas là. Métatron ne L'a pas vu depuis des éons. Il continue d'appliquer les derniers ordres, ceux qui sont restés gravés dans son être, et ne se demande plus s'ils valent encore. On murmure là-haut qu'il fut un homme ; lui répond que ce n'est pas gravé. Quand l'aventurier vient chercher celui qui a écrit son histoire, il trouve celui qui la lit, d'abord dans la langue des inscriptions, puis dans la sienne, et l'ordre ne porte aucun nom. Les faits restent ce qu'ils étaient. Leur sens, lui, ne tient plus.
 
+Il a trouvé la voix ; il lui reste à chercher la main. Dans le Nord, dit-on, on ne lit pas les destins, on les grave : trois femmes, au pied d'un arbre, avec un couteau. C'est ce qui le conduit vers **Yggdrasil**, la dernière demeure du relevé de Mu. Au puits d'Urd, il trouve la baguette de son village et celle de la route. À la place de son départ, le bois est lisse. Les Nornes n'ont rien vu, donc rien gravé. Il peut y inscrire sa ligne, et son histoire aura un auteur ; ou laisser la baguette vierge, et personne ne l'écrira, pas même lui. Aucune des deux mains n'a tort.
+
 ## Ceux qui reviennent à leur poste
 
 Dans l'Enfer de l'Hekla, un gardien vaincu reprend son poste à la visite suivante, et il se souvient de sa défaite. L'aventurier peut porter sa dépouille dans son sac et le retrouver debout au même endroit. On peut l'interroger là-dessus. Chacun répond à sa façon, et aucune réponse ne s'accorde avec une autre : pour l'un, le poste ne connaît qu'un passeur ; pour un autre, la fonction demande un juge, et peu importe qui l'occupe ; un troisième dit que la terre le rend. Ce qui fait qu'un être reste le même (son corps, sa mémoire ou sa place), la prison ne le dit pas.
@@ -22,7 +24,7 @@ Leur héritage n'appartient à personne, et beaucoup le revendiquent. Il y a des
 
 L'**hénochien** suit l'aventurier dès ses premiers rangs. On en trouve une ligne au fond d'une crypte des catacombes, une autre près du portail de Jumièges, d'autres sur les gravures de la boîte de Villard. Personne ne les lit. On les remarque, on les recopie, on les oublie, et elles reviennent.
 
-Le **même lieu** que Maëlys a vu au fond de donjons ouverts par des portails différents (une tour inclinée, un arbre mort, une porte rouge, une inscription en hénochien) devient le fil qui relie les rangs. Chaque fois qu'il reparaît, il change de sens. Sous Saint-Pierre, un mur rouge encadre un arbre mort ; celui qui a tenu la liasse de Maëlys croit le reconnaître, et rien ne le lui confirme.
+Le **même lieu** que Maëlys a vu au fond de donjons ouverts par des portails différents (une tour inclinée, un arbre mort, une porte rouge, une inscription en hénochien) devient le fil qui relie les rangs. Chaque fois qu'il reparaît, il change de sens. Sous Saint-Pierre, un mur rouge encadre un arbre mort ; celui qui a tenu la liasse de Maëlys croit le reconnaître, et rien ne le lui confirme. Au puits d'Urd, des signes semblables courent sous les entailles des Nornes, plus vieux qu'elles. Les Veilleurs sont-ils venus jusque-là, ou n'ont-ils fait que recopier ? Nul ne le sait.
 
 ## Le fil des mondes
 
@@ -31,7 +33,7 @@ Chaque monde divin rend l'explication précédente insuffisante :
 - **Mu** : les dieux jouent avec les Lignées, et les Enfers d'Hadès sont vides ;
 - **l'Hekla** : la prison applique une loi dont nul ne connaît l'auteur ;
 - **le Paradis** : ceux qui prononcent ne sont pas ceux qui ont décidé, et les dieux peuvent n'être qu'une fonction ;
-- **Yggdrasil** : les mondes sont peut-être plus anciens que les dieux qui les gouvernent ;
+- **Yggdrasil** : le souverain est sur son trône, il répond, et il n'a rien écrit ; les mondes sont peut-être plus anciens que les dieux qui les gouvernent ;
 - **Celui qui était avant** : dieux et mondes dépendent peut-être d'une structure plus vaste.
 
 Aucune de ces étapes ne prouve que Telluris est le terrain de jeu d'êtres venus d'ailleurs. Elles le rendent seulement de plus en plus difficile à écarter.
@@ -64,4 +66,5 @@ Aucun ne s'accorde avec un autre. Ceux que les cercles gardent, et qu'Aélis a f
 - **Statut :** l'arbitrage de l'Auteur **fait foi** (questionnaire : Métatron, gardiens qui reviennent, Grigori, portée) ; le reste du document et les ajouts sont **proposés**. Hekla en jeu par `dev/gen_quetes_de_l_hekla.py` (gardiens interrogeables, Voix de Lucifer).
 - **Propositions tranchées le 22/12/2026 :** Métatron **est** Hénoch (jamais dit au joueur : une rumeur, et une ligne qui manque au livre de Pierre) ; il lit en hénochien puis traduit ; l'ordre ne nomme pas l'aventurier ; le mur rouge est reconnu, jamais prouvé ; les conservateurs de Rome parlent par l'influence (Pétronille). En jeu par `dev/gen_quetes_du_paradis.py`.
 - **Grands démons (22/12/2026) :** validés par l'Auteur (questionnaires) ; `docs/plan_enfer_grands_demons.md`, en jeu par `dev/gen_grands_demons.py`.
+- **Yggdrasil, tranché le 22/12/2026 (deux questionnaires) :** les Nornes comme moteur, la baguette à graver ou à laisser vierge, Odin présent sur son trône, la quatrième écriture. Cadrage : `docs/plan_yggdrasil.md`.
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20261220_trame_principale_trois_fils.md`.

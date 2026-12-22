@@ -160,6 +160,18 @@ Le gouverneur de Reykjavik est élu par l'Althing, l'assemblée des libres de l'
 
 **Leurs fêtes.** Du **20 au 22 janvier**, Akureyri tient le **Þorrablót**, le festin du cœur de l'hiver. Du **18 au 30 juin**, l'île se rassemble à l'**Althing** : autour du rocher de la Loi, le diseur de la loi récite de mémoire une part de la loi, on tient foire, on lutte à la glíma, on règle les litiges et l'on élit le gouverneur. Personne ne sait que certains votes ont été rêvés avant d'être pris.
 
+### Uppsala, la cité de l'arbre et du puits
+
+Au-delà de **Nidaros**, dans la plaine de Fýri, un temple au toit d'or se tient au pied d'un arbre toujours vert dont nul ne sait l'essence. Les gardiennes disent que **Freyr** fonda la cité ; les auberges, que le roi **Gylfi** y régnait déjà, et qu'il alla questionner les dieux sous un faux nom. Tous s'accordent sur un point : l'arbre et le puits étaient là.
+
+Aux temps anciens, le roi **Aun** offrit neuf de ses fils pour vieillir encore. Depuis, aucun Anthrope n'est offert ; on jette au puits des choses qu'on aurait voulu garder. « L'eau mène quelque part », dit-on à Uppsala, et chacun y croit à sa façon.
+
+La Vague y fit **trois hivers sans été**. Au dégel, les trois **tertres royaux** s'étaient ouverts, et les anciens rois s'y levaient. Les **Templiers**, appelés par les gardiennes, tiennent les tertres hors les murs ; autour de l'arbre, elles n'ont jamais voulu d'autre clôture qu'une chaîne d'or.
+
+Un roi de la lignée des Ynglingar gouverne. Au **Disting**, l'assemblée d'hiver, le **diseur de loi** siège en face de lui, à la même hauteur.
+
+**Ses fêtes.** Le **Disting** réunit l'assemblée et la foire sur la glace du **1er au 7 février**. Tous les neuf ans, du **21 au 29 mars**, le **grand blót** commence par neuf noms, ceux des fils d'Aun, et finit au bord du puits.
+
 ### Camelot, la cité de la Table ronde
 
 Avant Arthur, il n'y avait rien à Camelot : un carrefour de l'île où les donjons s'étaient déréglés, plus nombreux qu'ailleurs. Juste après la Vague, **Arthur** s'y installe, **fonde Camelot** et crée **la Table ronde** pour tenter de maîtriser ces donjons. Winchester n'est pas un autre nom de la cité, mais le bourg voisin. Autour de Camelot, des **portails naturels** surgissent et s'éteignent, la plupart vers **Annwn**, l'Autre Monde ; certaines nuits, la **Chasse sauvage** de Gwyn ap Nudd en sort. Camelot n'a **aucun portail** dans ses murs.
