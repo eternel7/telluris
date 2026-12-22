@@ -6,8 +6,8 @@ Sortie : jsons/fabrication_paradis_a_importer.json   (carte d'import de /admin)
 
 MÊME CŒUR que dev/gen_fabrication_enfer.py (découpe pré-calculée par le moteur, delta seul, refus de
 tout le lot si table et découpe divergent), table `dev/paradis_table.py`.
-⚠️ Les plumes de Gabriel, Raphaël, Uriel et Michel naissent dans jsons/influence_et_paradis_a_importer.json
-(dev/gen_monstres_paradis.py). Absentes du dump, elles sont émises ici COMPLÈTES : importer CE lot
+⚠️ Les plumes de Gabriel, Raphaël, Uriel et Michel naissent avec les quêtes du Paradis
+(dev/gen_monstres_paradis.py ; lot jsons/influence_paradis_enfer_a_importer.json, qui les porte complètes). Absentes du dump, elles sont émises ici COMPLÈTES : importer CE lot
 APRÈS celui des quêtes, qui écraserait sinon leur bloc (PUT complet)."""
 
 import os
