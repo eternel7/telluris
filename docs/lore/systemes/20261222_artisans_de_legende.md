@@ -1,7 +1,7 @@
 # Les artisans de légende en jeu — règles et premier lot
 
 - **Rédigé le :** 22/12/2026, avec le récit [Les artisans mythiques](../monde/20261222_artisans_mythiques.md).
-- **Statut :** **décidé** par l'Auteur (22/12/2026, questionnaires), sauf les passages `?{…}?`, proposés. Lot 1 écrit (moteur et contenu), à importer.
+- **Statut :** **décidé** par l'Auteur (22/12/2026, questionnaires), sauf les passages `?{…}?`, proposés. Lot 1 en jeu ; lot 2 écrit, à importer.
 
 ## 1. Les règles
 
@@ -17,13 +17,13 @@
 | Lot | Artisans | Où | À créer |
 |---|---|---|---|
 | 1 | Brokkr et Sindri | Islande, Dimmuborgir et le Krafla | moteur, deux lieux, épreuve, rumeurs |
-| 2 | les fils d'Ivaldi | Norvège, par Nidaros | la cité de Nidaros (seul son sanctuaire-portail existe, sans sortie à pied), la cascade gelée |
+| 2 | les fils d'Ivaldi | Norvège, par Nidaros | la cité de Nidaros, la cascade gelée, le Comptoir, l'épreuve |
 | 3 | Goibniu, Luchta, Credne | Irlande | une traversée vers l'île (dessinée sur la carte de l'Angleterre), trois ateliers |
 
 ## 3. Lot 1 — La Forge des Deux Frères
 
 - **Lieux** : Dimmuborgir, au nord-est d'Akureyri, près de Mývatn ; la forge, dessous, sous le Krafla.
-- **Objets** : toutes les armes, fouets compris, et les armures de métal.
+- **Objets** : toutes les armes, fouets compris, les armures de métal et les bijoux (partagés avec le lot 2, § 4).
 - **Réserve** : ?{fer et acier seulement.}?
 
 ### L'épreuve — « Tenir le soufflet »
@@ -47,10 +47,39 @@ Canaux décidés : clients des tavernes, artisans de Reykjavik, un livre, 🔎 S
 
 Prompts écrits et coût annoncé d'abord ; aucun lot Gemini sans l'accord de l'Auteur. Le contenu peut être livré avant elles.
 
-## 4. Le moteur
+## 4. Lot 2 — Le Comptoir d'Ivaldi
+
+**Décidé** (Auteur, 22/12/2026, deux questionnaires). Récit : [Nidaros](../cites/20261222_histoire_de_nidaros.md).
+
+- **Lieux** : la cascade prise, en Scandinavie méridionale, au sud de Nidaros ; le Comptoir, derrière la glace. Aucun portail.
+
+| Famille | Les deux frères | Les fils d'Ivaldi |
+|---|---|---|
+| Armes, bijoux | oui | oui |
+| Armures de métal | oui | non |
+| Armures de tissu et de cuir, catalyseurs | non | oui |
+
+- **Réserve** : cuir, argent et métaux précieux.
+
+### L'épreuve — « Rejuger le pari »
+
+1. L'aîné demande un **bras d'Hrímþurs** (géant du givre, donjon de Niflheim, à Akureyri) pour refaire la pointe de la lance.
+2. Il remet un **osselet** de juge. Deux pointes sont sur la table.
+3. Donner l'osselet au **cadet** (la leur l'emporte) ou au **puîné** (celle de Brokkr et Sindri). Le choix est définitif.
+4. Les deux verdicts ouvrent le Comptoir. Le perdant retire **45 points de relation** (de 50 à 5 ; à 0 il ferme sa porte). Brokkr en parle ensuite.
+
+### Les rumeurs
+
+- **Ragnfríðr**, trappeuse, *La Dernière Soupe de Skipakrók* : la chute gelée en plein été, la lumière dedans.
+- **Halla**, orfèvre, *Le Fil d'Or du Kaupang* : l'offrande, et « si elle savait trancher ».
+- **Gróa**, voilière, *Les Voiles de Skipakrók* : trois messieurs qui cherchent un juge, la route du sud.
+- *Les Six Merveilles*, livre des scriptoriums de Scandinavie méridionale : le pari.
+- 🔎 Se renseigner, selon le jet : au-dessus de Nidaros, les montagnes du sud, la cascade.
+
+## 5. Le moteur
 
 - `utils/artisans_legende.py` ; circuit : pièce apportée et retouche (`routers/commande._resoudre`). Détail : compétence `telluris-economie`.
-- Un bloc `artisan_legende` sur le lieu : familles, quête d'épreuve, réserve. Son catalogue est fait des pièces **portées par le groupe** qui entrent dans sa famille ; la pièce apportée est obligatoire.
+- Un bloc `artisan_legende` sur le lieu : familles (dont `bijou`), quête d'épreuve (une liste = plusieurs issues, une seule suffit), réserve. Son catalogue est fait des pièces **portées par le groupe** qui entrent dans sa famille ; la pièce apportée est obligatoire.
 - Offrande contrôlée au devis, retirée au paiement avec les autres matières.
 - 🔎 : un sujet « artisan de légende ».
 

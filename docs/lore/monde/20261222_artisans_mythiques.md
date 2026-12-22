@@ -14,11 +14,15 @@ Au nord-est d'Akureyri, près du lac de Mývatn, la lave a figé des tours, des 
 
 Deux nains y tiennent une forge. **Sindri** ne lève pas les yeux du métal. **Brokkr** pompe le soufflet, parle pour deux, et l'une de ses paupières garde une fente blanche. Les sagas disent pourquoi. Loki avait parié sa tête que les deux frères ne feraient pas mieux que les **fils d'Ivaldi**. Pendant que le marteau de Thor était au feu, une mouche se posa sur la main de Brokkr, puis sur son cou, puis sur sa paupière, jusqu'au sang. Il s'essuya l'œil, le temps d'un geste, et le manche resta trop court. Les frères gagnèrent le pari. On ne parle pas du manche devant eux.
 
-Ils reprennent **toute arme**, fouets compris, et les **armures de métal**. À qui veut les voir travailler, Brokkr montre le soufflet.
+Ils reprennent **toute arme**, fouets compris, les **armures de métal** et les **bijoux** : on leur doit un anneau d'où tombent huit anneaux toutes les neuf nuits. À qui veut les voir travailler, Brokkr montre le soufflet.
 
 ## La Norvège : les rivaux
 
-Les **fils d'Ivaldi** firent la lance Gungnir, le navire Skíðblaðnir et la chevelure d'or de Sif. On les dit au-delà de **Nidaros**, derrière une cascade prise par la glace, du côté du Jötunheim : *Le Comptoir d'Ivaldi*. Ils ont perdu un pari, et ne l'ont pas digéré.
+Au sud de [Nidaros](../cites/20261222_histoire_de_nidaros.md), dans les montagnes que les gens du pays nomment Jötunheim, une cascade reste gelée tout l'été. On passe derrière la glace. *Le Comptoir d'Ivaldi* est une salle bleue où tout est rangé, avec une table nue et trois sièges.
+
+Les **fils d'Ivaldi** sont trois. Personne ne sait leurs noms, et ils ne les donnent pas : on les appelle comme leur père. Ils firent la lance Gungnir, le navire Skíðblaðnir qui se plie comme un mouchoir, et la chevelure d'or de Sif. Trois dieux les jugèrent et donnèrent le pari à Brokkr et Sindri. Les trois juges repartaient les bras chargés de cadeaux ; l'aîné le rappelle avec beaucoup de politesse.
+
+Ils travaillent le tissu, le cuir et les bâtons des magiciens. Pour les **armes** et les **bijoux**, ils se disputent les clients de leurs rivaux. Avant d'ouvrir leur comptoir, ils demandent qu'on **rejuge le pari**. Deux pointes sont posées sur la table : la leur ne manque jamais sa cible ; celle des frères ne casse jamais. Le cadet plaide pour la leur, le puîné pour l'autre, et l'on donne un osselet à celui des deux qu'on croit. Quel que soit le verdict, ils tiennent parole et ouvrent. Le perdant, ici ou sous le Krafla, s'en souvient.
 
 ## L'Irlande : les trois
 
@@ -78,6 +82,6 @@ Rien de ce qui suit n'est arrêté : ce sont des lieux et des noms proposés.
 
 - **Source :** échange ChatGPT remis par l'Auteur en PDF (deux réponses, fusionnées) ; séance Claude Code.
 - **Créée :** 22/12/2026
-- **Statut :** **décidé** par l'Auteur (questionnaires) : l'Islande avec Brokkr et Sindri, leur lieu, leurs objets, l'épreuve et l'offrande ; puis Nidaros et les fils d'Ivaldi ; puis l'Irlande et ses trois artisans. Les autres artisans sont **proposés**. Rien en jeu.
+- **Statut :** **décidé** par l'Auteur (questionnaires) : l'Islande avec Brokkr et Sindri, leur lieu, leurs objets, l'épreuve et l'offrande ; puis Nidaros et les fils d'Ivaldi ; puis l'Irlande et ses trois artisans. Les autres artisans sont **proposés**. En jeu : l'Islande (`dev/gen_artisans_legende.py`) et la Norvège (`dev/gen_nidaros.py`).
 - **Règles et mise en jeu :** [Les artisans de légende en jeu](../systemes/20261222_artisans_de_legende.md).
 - **Liste complète** (spécialités, accès, traditions) : archivée dans `docs/archives/lore/monde/20261222_artisans_mythiques.md`.

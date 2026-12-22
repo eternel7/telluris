@@ -86,6 +86,13 @@ PORTRAIT_SAEMUNDR = "maitre_saemundr_d_akureyri01.webp"
 
 # ── Surface ──
 NIDAROS = "lieu:sanctuaire_portail_de_nidaros"
+# Cité et porte de bois posées par dev/gen_nidaros.py (22/12/2026), qui relit ce texte.
+CITE_NIDAROS = "lieu:nidaros"
+TEXTE_NIDAROS = (
+	"Une nef de pierre grise au bord d'un fjord, battue de pluie, où deux arches de lumière se font face. L'une tremble d'un "
+	"éclat de vapeur et de soufre : Reykjavik, au-delà des mers. L'autre sent le hareng et la cire : Bruges, où les marchands "
+	"de la Hanse tiennent comptoir. Au bas de la nef, une porte de bois goudronnée bat dans le vent ; dehors, on scie, on "
+	"martèle, quelqu'un crie après une corde.")
 HALLGRIM = "lieu:hallgrimskirkja"
 COMMANDERIE = "lieu:commanderie_de_reykjavik"
 FORTERESSE = "lieu:forteresse_de_l_hekla"
@@ -632,11 +639,7 @@ def present_gardien(cle, nom, description, conditions=None):
 # ---------------------------------------------------------------------------------------------
 
 def surface(par_id):
-	nidaros = lieu(NIDAROS, "Le sanctuaire-portail de Nidaros",
-		"Une nef de pierre grise au bord d'un fjord, battue de pluie, où deux arches de lumière se font face. "
-		"L'une tremble d'un éclat de vapeur et de soufre : Reykjavik, au-delà des mers. L'autre sent le hareng "
-		"et la cire : Bruges, où les marchands de la Hanse tiennent comptoir. On ne sort pas d'ici par une "
-		"porte de bois.", categorie="portail", parent=SCANDINAVIE)
+	nidaros = lieu(NIDAROS, "Le sanctuaire-portail de Nidaros", TEXTE_NIDAROS, categorie="portail", parent=CITE_NIDAROS)
 	hallgrim = lieu(HALLGRIM, "La Hallgrímskirkja",
 		"La haute tour de Reykjavik, celle qui surveille le ciel. Sous ses voûtes, une arche de lumière mène à "
 		"Nidaros. Le bâtiment est partagé : les Templiers gardent l'accès au monde, les Paladins les routes de "

@@ -653,7 +653,7 @@ def _resoudre_apport(character: dict, pnj_doc: dict, lieu_doc: dict, op: str,
 			"niveau_up": recap["xp"].get("niveau_up", False),
 			"xp_compagnie": _xp_compagnie(recap),
 		}
-		if (artisans_legende.bloc(lieu_doc) or {}).get("quete") == q.get("id"):
+		if q.get("id") in artisans_legende.epreuves(lieu_doc):
 			reponse["apport"]["ouvre_comptoir"] = True
 		reponse["purse"] = cuivre_to_purse(money_to_cuivre(character))
 		reponse["vitals"] = _vitals_payload(character)

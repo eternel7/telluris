@@ -251,3 +251,22 @@ def test_aucune_commande_ne_se_glisse_dans_la_table_des_capacites():
 	"""Le lieu a le tag `sur_mesure`, jamais une catégorie de grande maison : il n'est pas un magasin du marché."""
 	assert commande_util.lieu_fabrique_sur_mesure(FORGE)
 	assert FORGE["categorie"] not in character_stats.LIEU_CATEGORIES_FUSION
+
+
+# ── Bijoux et épreuve à deux issues (lot 2, les fils d'Ivaldi) ──────────────────────────────
+
+def test_un_bijou_se_reconnait_a_son_emplacement_jamais_une_piece_d_armure():
+	bloc = {"familles": ["bijou"]}
+	anneau = {"_id": "item:anneau", "categorie": "armure", "slots": ["anneau_1"], "tags": []}
+	gorgerin = {"_id": "item:gorgerin", "categorie": "armure", "slots": ["cou"], "tags": ["armure_tissu"]}
+	assert al.travaille(bloc, anneau)
+	assert not al.travaille(bloc, gorgerin) and al.travaille({"familles": ["armure_tissu"]}, gorgerin)
+	assert not al.travaille({"familles": ["arme", "armure_metal"]}, anneau)
+
+
+@pytest.mark.parametrize("reussie,attendu", [("quete:a", True), ("quete:b", True), ("quete:c", False), (None, False)])
+def test_une_epreuve_a_deux_issues_s_ouvre_par_l_une_ou_l_autre(reussie, attendu):
+	lieu = {"artisan_legende": {"familles": ["arme"], "quete": ["quete:a", "quete:b"]}}
+	assert list(al.epreuves(lieu)) == ["quete:a", "quete:b"]
+	perso = {"quetes_terminees": [{"id": reussie, "echec": False}] if reussie else []}
+	assert bool(al.ouvert(perso, lieu)) is attendu

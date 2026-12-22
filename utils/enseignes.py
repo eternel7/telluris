@@ -405,6 +405,11 @@ TOPONYMES_PAR_LIEU = {
 		"de la Baie", "des Fumées", "du Port", "de l'Étang", "des Sources", "de la Tour",
 		"d'Arnarhóll", "d'Örfirisey", "de l'Esja", "des Laveuses",
 	],
+	# Lore : docs/lore/cites/20261222_histoire_de_nidaros.md ; lieux réels de Trondheim : Skipakrók (la crique aux
+	# navires), Eyrar (l'assemblée, à l'embouchure), Hlaðir (la halle du jarl), le Kaupang (le marché), la Nið.
+	"lieu:nidaros": [
+		"de Skipakrók", "d'Eyrar", "de Hlaðir", "du Kaupang", "de la Nið", "de Nidarhólmr", "de la Nef",
+	],
 }
 
 TOPONYMES_DEFAUT = [

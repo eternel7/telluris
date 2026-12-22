@@ -179,7 +179,8 @@ fabrication ordinaires ; il demande que les matières lui soient fournies (rése
 - [x] **Moteur** (22/12) : `utils/artisans_legende.py`, bloc `artisan_legende` d'un lieu ; plafonds et familles inchangés.
 - [x] **Lot 1, Islande** : écrit avec ses 9 images et importé (22/12, dump `20261222-154049`).
 - **Tranché (Auteur, 22/12)** : la braise reste dans le donjon ; l'épreuve est de rang B de fait.
-- [ ] **Lot 2, Norvège** : les fils d'Ivaldi ; demande la cité de **Nidaros**, dont seul le sanctuaire-portail existe.
+- [x] **Lot 2, Norvège** (22/12) : les fils d'Ivaldi et la cité de **Nidaros**, avec 31 images ; écrit (`dev/gen_nidaros.py`),
+  **à importer** (`jsons/nidaros_a_importer.json`). Armes et bijoux partagés avec les deux frères ; verdict définitif, −45 au perdant.
 - [ ] **Lot 3, Irlande** : Goibniu, Luchta, Credne ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour l'atteindre.
 
 ## 7. Colonisation
@@ -324,7 +325,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 - [ ] **Quête « Les rats de la crypte »** (rang D, trame) : absente du jeu ; seuls le donjon des catacombes et l'épreuve de Philibert existent.
 - [x] **Yggdrasil — cadrage** (22/12) : `docs/plan_yggdrasil.md`.
 - [x] **Uppsala — séance de lore** (22/12) : `docs/lore/cites/20261222_histoire_d_uppsala.md`.
-- [ ] **Yggdrasil — production** : cité d'Uppsala et donjon des tertres, sortie de Nidaros vers la Scandinavie, puis l'arc et les deux
+- [ ] **Yggdrasil — production** : cité d'Uppsala et donjon des tertres, puis l'arc et les deux
   répliques à ajouter au Paradis (Aélis, Métatron).
 - [ ] **S+** : cadrage, une fois Yggdrasil arbitré.
 
