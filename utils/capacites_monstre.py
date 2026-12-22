@@ -12,6 +12,8 @@
 #     · passive `cible: ennemi` → part à durée posée À L'IMPACT de son attaque naturelle
 #       (venin) — même chemin que l'effet d'une arme empoisonnée (`combat._appliquer_effet_arme`).
 
+# - POUVOIR D'UNE PIÈCE PORTÉE : champ `competences` de l'objet (`utils/pouvoirs_objets`, même
+#   règle que le joueur), figé au snapshot dans `pouvoirs_objets` (`pouvoirs_portes`).
 #
 # SORTS LONGS : un monstre invoque (ses créatures rejoignent SON camp), arme une incantation
 # longue et entretient un sort maintenu par les MÊMES chokepoints que le joueur
@@ -26,6 +28,7 @@
 import re
 import unicodedata
 
+from utils import exigence_arme, pouvoirs_objets
 from utils.competences import competence_utilisable_combat, est_active, est_passive, normaliser_competence
 from utils.consommables import _as_int, _as_signed_int
 from utils.sorts import (est_incantation_longue, est_maintenu, normaliser_sort, part_durative,
@@ -138,9 +141,52 @@ def sort_lancable_par_ia(sort: dict | None) -> bool:
 	return not any(eff.get(k) for k in EFFETS_HORS_IA)
 
 
+# RECHARGE d'un pouvoir de pièce chez un monstre (Auteur, 22/12), même compte que la `recharge`
+# d'une innée : lancé au tour T, de nouveau au tour T + 3. Sans elle, un pouvoir fort efface les
+# autres capacités du démon. Le joueur n'est pas concerné.
+RECHARGE_POUVOIR = 3
+
+# Effets qu'un pouvoir d'objet ne peut pas jouer aux mains d'un monstre. Contrairement aux sorts
+# tirés, le VOL et le SAUT lui sont ouverts, sur LUI-MÊME seulement.
+EFFETS_HORS_POUVOIR = ("echange", "lien_vie", "partage_soin", "provocation")
+
+
+def _pouvoir(cid: str, get_doc) -> dict | None:
+	"""Le sort ou la compétence d'une pièce portée, normalisé, si l'IA sait le jouer."""
+	brut = get_doc(str(cid))
+	if str(cid).startswith("sort:"):
+		cap = normaliser_sort(brut)
+		utilisable = cap and sort_utilisable_combat(cap)
+	else:
+		cap = normaliser_competence(brut)
+		utilisable = cap and est_active(cap) and competence_utilisable_combat(cap) and not cap.get("pose_piege")
+	if not utilisable:
+		return None
+	eff = cap.get("effets") or {}
+	if any(eff.get(k) for k in EFFETS_HORS_POUVOIR):
+		return None
+	if cap.get("cible") != "soi" and (eff.get("saut") or eff.get("vol")):
+		return None
+	return cap
+
+
+def pouvoirs_portes(slots: dict, caracts: dict, get_doc) -> list:
+	"""`[{id, item_nom}]` : pouvoirs des pièces portées par un spécimen, sous la règle du joueur
+	(`pouvoirs_objets.accordes` : exigence lue sur ses caracts BRUTES, sans équipement ;
+	exigence d'arme de la compétence, `utils/exigence_arme`)."""
+	porteur = {"slots": slots or {}, "caracteristiques_current": caracts or {}}
+	out = []
+	for cid, nom in pouvoirs_objets.accordes(porteur, get_doc).items():
+		cap = _pouvoir(cid, get_doc)
+		if cap and not exigence_arme.manquante(cap, exigence_arme.armes_portees(porteur, get_doc)):
+			out.append({"id": cid, "item_nom": nom})
+	return out
+
+
 def actives_du_monstre(monstre: dict, get_doc) -> list:
-	"""Capacités ACTIVES que l'IA peut lancer : compétences innées (`competences_monstre`)
-	puis sorts tirés (`sorts_connus`) jouables par l'IA (`sort_lancable_par_ia`)."""
+	"""Capacités ACTIVES que l'IA peut lancer : compétences innées (`competences_monstre`),
+	sorts tirés (`sorts_connus`) jouables par l'IA (`sort_lancable_par_ia`), puis pouvoirs des
+	pièces portées (`pouvoirs_objets`, marqués `pouvoir_de` = nom de la pièce)."""
 	out = []
 	for cid in (monstre or {}).get("competences_monstre") or []:
 		comp = normaliser_competence(get_doc(str(cid)))
@@ -150,6 +196,12 @@ def actives_du_monstre(monstre: dict, get_doc) -> list:
 		sort = normaliser_sort(get_doc(str(sid)))
 		if sort_lancable_par_ia(sort):
 			out.append(sort)
+	deja = {c["id"] for c in out}
+	for p in (monstre or {}).get("pouvoirs_objets") or []:
+		cap = _pouvoir(p["id"], get_doc) if p["id"] not in deja else None
+		if cap:
+			out.append(dict(cap, pouvoir_de=p.get("item_nom", ""),
+							recharge=max(RECHARGE_POUVOIR, _as_int(cap.get("recharge")))))
 	return out
 
 
@@ -163,7 +215,8 @@ def score_option(option: dict, moyenne_fn) -> float:
 	Hostile : pour chaque victime de la zone, l'espérance des dégâts (`moyenne_fn`), la moitié
 	de celle des dégâts aux PM, et `BONUS_EFFET` si la part à durée est neuve pour elle.
 	Soutien : un soin compte pour ce qu'il rend à un bénéficiaire BLESSÉ (sous `SEUIL_SOIN`),
-	une part à durée neuve pour `BONUS_EFFET`."""
+	une part à durée neuve pour `BONUS_EFFET`. Un saut n'est proposé que s'il met une proie à
+	portée (`combat._case_de_saut_monstre`) : `BONUS_EFFET`."""
 	eff = option.get("effets") or {}
 	sid = option.get("source_id", "")
 	if option.get("invocation"):
@@ -171,7 +224,7 @@ def score_option(option: dict, moyenne_fn) -> float:
 			return 0.0
 		return BONUS_INVOCATION * max(1, _as_int(option.get("nombre")) or 1)
 	duratif = part_durative(eff)
-	score = 0.0
+	score = BONUS_EFFET if option.get("saut") else 0.0
 	if option.get("hostile"):
 		for v in option.get("victimes") or []:
 			if eff.get("degats"):

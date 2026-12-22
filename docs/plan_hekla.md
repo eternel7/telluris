@@ -219,6 +219,7 @@ Ce que l'expérience établit à coup sûr : l'Enfer de Lucifer est une prison q
 
 ## 13. Mise en jeu (décisions du 28/11/2026)
 
+- **Zones facultatives des grands démons** (Auteur, 22/12/2026) : `docs/plan_enfer_grands_demons.md`.
 - **Accès** : la Hallgrímskirkja (sous-lieu de Reykjavik) et un sanctuaire-portail à Nidaros, reliés par un lien portail ; un second lien Nidaros ↔ Bruges, pour rentrer par Bruges puis la route. Notre-Dame tire ces seuils comme les autres.
 - **Neuf cercles en salles gardées enchaînées** : chaque espace est un lieu où l'on marche ; les geôliers secondaires attaquent à l'arrivée et reprennent leur poste ; chaque gardien est posté sur sa carte, parle, puis ouvre son combat. Vaincu, il ouvre le passage suivant pour toujours, puis reprend son poste en défi facultatif (§ 12). Les quatre seuils entre donjons restent ceux du § 7.
 - **Furies** : trois espèces, une par sœur ; Tisiphone au fouet, Mégère qui maudit, Alecto qui crache le feu de loin.

@@ -16,7 +16,7 @@ from utils.characters import (
 	money_to_cuivre, cuivre_to_purse,
 	tirer_poids, carried_weight, charge_max_of, item_ref_id, item_ref_lieu, resolve_item_ref,
 	item_ref_weight, credit_character,
-	lieu_label, victoire_acquise,
+	gardien_a_son_poste, lieu_label, victoire_acquise,
 )
 from utils.marche import (
 	ajuster_relation, debit_character, get_relation, relation_value,
@@ -283,6 +283,9 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 								  item_ref_id, item_ref_lieu,
 								  # TOUT le groupe, comme la porte et le tableau de recrues.
 								  recrutement.porteurs_effectifs(character, get_doc)))
+		# Don `une_fois` : le REGISTRE du personnage, pas son sac (`pnj.don_deja_fait`).
+		if don_conf.get("une_fois") and don_conf.get("item"):
+			flags["don_recu"] = pnj.don_deja_fait(character, pnj_doc.get("_id"))
 		# Carte PERDUE par un inscrit : le choix « j'ai perdu ma carte » remplace l'inscription.
 		# `{rang}` = celui du registre, que la nouvelle carte porte à l'identique.
 		flags["don_a_remplacer"] = pnj.don_a_remplacer(
@@ -346,6 +349,9 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 			# Le gardien a DÉJÀ été vaincu (salle gardée) : il s'en souvient — c'est ce qui ouvre
 			# son dialogue sur le nœud du retour (`dialogue.departs`), revanche facultative.
 			flags["acces_vaincu"] = victoire_acquise(character, lieu_garde["_id"])
+			# Vaincu et PAS ENCORE revenu à son poste : il est à terre, dans la visite de sa défaite.
+			flags["acces_a_terre"] = (flags["acces_vaincu"]
+									  and not gardien_a_son_poste(character, lieu_garde["_id"]))
 			placeholders["portail"] = lieu_label(lieu_garde)
 	# Quête d'APPORT (`services.apport`, utils/apport.py) : l'offre écrite, sa remise (par le
 	# donneur ou un autre PNJ du même lieu). `setdefault` : {xp}/{prime}/{objet} d'un autre
@@ -1331,6 +1337,8 @@ async def pnj_dialogue_choix(
 				character, don["item"], lieu_parent_don, item_ref_id, item_ref_lieu,
 				recrutement.porteurs_effectifs(character, get_doc)):
 			raise HTTPException(status_code=422, detail="Vous avez déjà reçu cet objet.")
+		if don["une_fois"] and pnj.don_deja_fait(character, pnj_doc.get("_id")):
+			raise HTTPException(status_code=422, detail="Vous avez déjà reçu cet objet.")
 		item_doc = get_doc(don["item"])
 		if not item_doc:
 			raise HTTPException(status_code=422, detail="Objet du don introuvable.")
@@ -1349,6 +1357,8 @@ async def pnj_dialogue_choix(
 			suivant = noeuds_don.get("sans_fonds")
 		else:
 			pnj.appliquer_don(character, don["item"], poids, lieu_parent_don)
+			if don["une_fois"]:
+				pnj.noter_don(character, pnj_doc.get("_id"))
 			# Inscription portée par le don (`rang_guilde`), résolue comme une récompense de
 			# transport : la cité est celle du lieu. `crediter_rang` ne rétrograde jamais.
 			spec_rang = transport.rang_guilde_recompense(don["rang_guilde"], lieu_doc).get("rang_guilde")
