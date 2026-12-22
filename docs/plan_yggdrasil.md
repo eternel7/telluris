@@ -1,6 +1,6 @@
 # Yggdrasil — arc narratif de rang S
 
-**État :** cadrage arbitré (phase A de `telluris-scenarios`, deux questionnaires de l'Auteur, 22/12/2026, § 1). **Écrit, à importer** (22/12) : `dev/gen_quetes_d_yggdrasil.py`, verrouillé par `tests/test_quetes_d_yggdrasil.py`. Images et grilles de combat **provisoires** (§ 12).
+**État :** cadrage arbitré (phase A de `telluris-scenarios`, deux questionnaires de l'Auteur, 22/12/2026, § 1). **Écrit, à importer** (22/12) : `dev/gen_quetes_d_yggdrasil.py`, verrouillé par `tests/test_quetes_d_yggdrasil.py`. Images et grilles de combat **définitives** (§ 12).
 **Place :** après *Rome, vers le Paradis* (S), avant *Celui qui était avant* (S+).
 **Canon :** `docs/lore/monde/20261205_les_dieux_souverains.md` § Odin, `docs/lore/personnages/20261220_trame_principale_trois_fils.md`.
 **En parallèle :** Babylone, `docs/plan_babylone.md`.
@@ -222,7 +222,7 @@ Inscrit sur le personnage, sans retour, aucune voie n'est « bonne ».
 - lien Nidaros → Scandinavie méridionale : fait avec le lot 2 des artisans (`dev/gen_nidaros.py`, cité en (35-37, 6-7)). Uppsala posée en (55-56, 19-21) (`dev/gen_uppsala.py`) ;
 - cinq espaces : pied de l'arbre, Jötunheim, Hel, Asgard, puits d'Urd ; quatre cartes de combat (Níðhöggr compris).
 
-**Images** : `dev/gen_images_yggdrasil.py`, 34 prompts, ≈ 0,68 € en lot ; à soumettre après accord. Une carte de combat neuve exige de relever sa grille.
+**Images** : `dev/gen_images_yggdrasil.py`, 34 images générées et validées le 22/12 (trois lots, ≈ 0,90 €) ; écartées gardées dans `dev/batch/yggdrasil/echecs/`. Le vieil homme a l'œil manquant à droite de l'image sur ses cinq portraits. Une carte de combat refaite exige de relever sa grille.
 
 **Réglages** : trois gardiens au **grade 6** (l'ordre est libre, donc même niveau) ; XP de quête 1 600 au récit final, comme au Paradis.
 
@@ -230,7 +230,7 @@ Inscrit sur le personnage, sans retour, aucune voie n'est « bonne ».
 
 ## 13. Restent à l'Auteur
 
-- Le lancement du lot d'images (§ 12).
+- Rien : import, puis essai au banc 🧪.
 
 ## 14. Continuité
 

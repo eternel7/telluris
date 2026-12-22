@@ -1,9 +1,10 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/2xjqe6dbq0psy8b61dxtte87lpnwjir20r73",
+	"batch": null,
 	"lots": [
 		"batches/3plsumyshqksgl3n83qdxutas20st5ffffkn",
-		"batches/w7p6timxkf67e71h4nzewl41f110n2yhiceq"
+		"batches/w7p6timxkf67e71h4nzewl41f110n2yhiceq",
+		"batches/2xjqe6dbq0psy8b61dxtte87lpnwjir20r73"
 	],
 	"images": {
 		"m_thrymr": "thrymr_transparent.webp",
@@ -38,7 +39,8 @@
 		"p_vafthrudnir": "vafthrudnir_yggdrasil01.webp",
 		"p_modgud": "modgudr_yggdrasil01.webp",
 		"p_sinfjotli": "sinfjotli_yggdrasil01.webp",
-		"p_urd": "urd_yggdrasil01.webp"
+		"p_urd": "urd_yggdrasil01.webp",
+		"c_racine": "racine_rongee01.webp"
 	},
 	"echecs": [],
 	"remplacees": [
