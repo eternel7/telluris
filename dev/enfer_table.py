@@ -45,7 +45,7 @@ ESPECES = {
 	"louve_maigre": (4, "bete", "cuir", "de la Louve maigre", QUADRUPEDE, False),
 	"demon_guerrier": (3, "feu", "peau", "du Démon guerrier", HUMANOIDE, False),
 	"demon_guerrier_du_styx": (4, "infernal", "peau", "du Styx", HUMANOIDE, False),
-	"ange_dechu": (4, "celeste", "plumes", "de l’Ange déchu", AILE, False),
+	"ange_dechu": (4, "celeste", "plumes", "de l’Ange déchu", HUMANOIDE_AILE, False),
 	"centaure_du_phlegethon": (3, "bete", "cuir", "du Phlégéthon", HUMANOIDE, False),
 	"harpie_des_suicides": (3, "bete", "plumes", "de la Harpie des suicidés", AILE, False),
 	"chienne_noire": (3, "bete", "cuir", "de la Chienne noire", QUADRUPEDE, False),
@@ -124,16 +124,16 @@ def mods(partie: str, theme: str, palier: int, sorte: str) -> tuple[dict, list]:
 	return (lt.mods_partie if palier >= 3 else mods_modeste)(partie, theme, palier, sorte)
 
 
-def nom(slug: str, partie: str) -> str:
-	_p, _t, sorte, du, _parties, _boss = ESPECES[slug]
-	fragment = NOMS.get((slug, partie)) or (lt.NOM_SORTE[sorte] if partie == "corps" else lt.NOM_PARTIE[partie])
-	return "%s %s" % (fragment, du)
-
-
 def entrees_fabrication(_partie, _matiere) -> dict:
-	"""Entrées au format de `gen_fabrication_matieres.MATIERES` (helpers injectés)."""
+	return entrees_depuis(ESPECES, NOMS, _partie, _matiere)
+
+
+def entrees_depuis(especes: dict, noms: dict, _partie, _matiere, deja=None) -> dict:
+	"""Entrées au format de `gen_fabrication_matieres.MATIERES` (helpers injectés), pour une table
+	d'espèces de cette forme (`ESPECES`, partagé avec `paradis_table`). `deja` : lignes décidées
+	ailleurs — le morceau d'un BOSS reprend celle de sa partie, bloc et nom compris."""
 	out = {}
-	for slug, (palier, theme, sorte, du, parties, boss) in ESPECES.items():
+	for slug, (palier, theme, sorte, du, parties, boss) in especes.items():
 		# Dépouille entière : le bloc du corps (ou des os). `rarete` du doc NON touchée — la relever
 		# ferait signer la carcasse au chasseur (`chasse_signee`), ce que personne n'a demandé.
 		if parties:
@@ -143,7 +143,11 @@ def entrees_fabrication(_partie, _matiere) -> dict:
 			m, tags = lt.mods_matiere("os", theme, palier)
 			out["item:" + slug] = _matiere("aux Os " + du, palier, m, tags)
 		for p in parties:
+			fragment = noms.get((slug, p)) or (lt.NOM_SORTE[sorte] if p == "corps" else lt.NOM_PARTIE[p])
 			for suffixe, niveau in (("", palier), ("_morceau", palier if boss else max(1, palier - 1))):
 				m, tags = mods(p, theme, niveau, sorte)
-				out["item:%s_%s%s" % (slug, p, suffixe)] = _partie(nom(slug, p), niveau, "tete", m, tags)
+				out["item:%s_%s%s" % (slug, p, suffixe)] = _partie("%s %s" % (fragment, du), niveau, "tete", m, tags)
+			decidee = (deja or {}).get("item:%s_%s" % (slug, p))
+			if boss and decidee:
+				out["item:%s_%s_morceau" % (slug, p)] = decidee
 	return out

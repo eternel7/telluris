@@ -98,7 +98,23 @@ def test_une_depouille_retouchee_en_base_nest_pas_reconstruite(monde):
 
 def test_une_piece_sans_ligne_refuse_tout_le_lot(monde, monkeypatch):
 	table = gen.entrees()
-	table.pop("item:minos_queue")
-	monkeypatch.setattr(gen, "entrees", lambda: table)
-	with pytest.raises(ValueError, match="item:minos_queue"):
+	table.pop("item:minos_queue_morceau")
+	monkeypatch.setattr(gen, "entrees", lambda _table: table)
+	with pytest.raises(ValueError, match="item:minos_queue_morceau"):
 		gen.generer(list(monde.values()))
+
+
+def test_lange_dechu_na_ni_patte_ni_queue_meme_si_lancien_lot_est_en_base(monde):
+	"""La première version du lot le découpait en bête ailée : importée ou non, même état final."""
+	attendu = {e["item"] for e in monde["item:ange_dechu"]["decoupe"]}
+	assert attendu == {"item:ange_dechu_" + p for p in ("tete", "corps", "aile", "bras", "jambe")}
+	patte = dict(monde["item:ange_dechu_jambe"], _id="item:ange_dechu_patte", partie="patte")
+	ancien = dict(monde, **{
+		"item:ange_dechu": dict(monde["item:ange_dechu"], decoupe=[
+			{"item": "item:ange_dechu_tete", "quantite": 1, "fraction": 0.5},
+			{"item": "item:ange_dechu_patte", "quantite": 2, "fraction": 0.5}]),
+		"item:ange_dechu_tete": dict(monde["item:ange_dechu_tete"], poids=[7.0, 9.0]),
+		"item:ange_dechu_patte": patte})
+	lot = {d["_id"]: d for d in gen.generer(list(ancien.values()))}
+	for i in ("item:ange_dechu", "item:ange_dechu_tete"):
+		assert lot[i] == gfm._sans_rev(monde[i])

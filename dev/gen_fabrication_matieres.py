@@ -560,6 +560,14 @@ for _id, _entree in enfer_table.entrees_fabrication(_partie, _matiere).items():
 	MATIERES.setdefault(_id, _entree)
 
 
+# ── Anges et archanges du Paradis (dev/paradis_table.py, Auteur 22/12/2026) ─────────
+# Même règle : une ligne décidée plus haut est gardée, et le morceau d'un boss la reprend.
+import paradis_table  # noqa: E402
+
+for _id, _entree in paradis_table.entrees_fabrication(_partie, _matiere, MATIERES).items():
+	MATIERES.setdefault(_id, _entree)
+
+
 # ── Boss des nouveaux lots (dump 25/11, Auteur 26/11) ─────────────────────────────
 # Parties seules : ni matière nommée, ni trophée 🏆 (ce serait une entrée de
 # `legendaires_table.ESPECES`, relue aussi par dev/gen_trophees_legendaires.py). Blocs calculés
