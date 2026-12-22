@@ -1,20 +1,17 @@
----
-titre: "Liste de monstres mythologiques"
-projet: Telluris
-source: https://chatgpt.com/c/6afa17a5-61a8-83eb-af11-2d843cc846f8
-cree: 2026-11-15
-mis_a_jour: 2026-11-15
----
-
 # Liste de monstres mythologiques
 
-## David
+- **Source :** séance ChatGPT « Liste de monstres mythologiques » (https://chatgpt.com/c/6afa17a5-61a8-83eb-af11-2d843cc846f8). Contenu brut conservé tel quel ; seuls les intitulés « David » / « ChatGPT » sont devenus ✍️ Auteur / 🤖 ChatGPT.
+- **Créée :** 15/11/2026
+
+---
+
+## ✍️ Auteur
 
 liste moi des monstres de la mythologie et des légendes terrestre qui pourraient être inclus dans Telluris et décris moi les. Le fichier attaché liste ceux qui existe déjà.
 
 ---
 
-## ChatGPT
+## 🤖 ChatGPT
 
 J'ai examiné ton fichier `espece-20261115-203535.json`. Il contient **205 espèces**, avec déjà un bestiaire assez riche : créatures mythologiques antiques, folklore européen, légendes africaines, créatures orientales, morts-vivants, démons et monstres fantastiques.
 

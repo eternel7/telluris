@@ -1,20 +1,17 @@
----
-titre: "Ports de la Manche"
-projet: Telluris
-source: https://chatgpt.com/c/6acd0bef-2f50-83eb-80fc-05d1585447db
-cree: 2026-10-12
-mis_a_jour: 2026-10-12
----
-
 # Ports de la Manche
 
-## David
+- **Source :** séance ChatGPT « Ports de la Manche » (https://chatgpt.com/c/6acd0bef-2f50-83eb-80fc-05d1585447db). Contenu brut conservé tel quel ; seuls les intitulés « David » / « ChatGPT » sont devenus ✍️ Auteur / 🤖 ChatGPT.
+- **Créée :** 12/10/2026
+
+---
+
+## ✍️ Auteur
 
 Quels seraient les ports liant l'Angleterre au continent qu'il serait intéressant de créer dans le monde de Telluris ? Autant côté anglais que continental. N'oublie pas que les mers et océans sont dangereux. On préfère de courte distance pour transporter ce qui a peut de valeur. Ce qui en a beaucoup est géré par les cité état expertes en voyages maritimes.
 
 ---
 
-## ChatGPT
+## 🤖 ChatGPT
 
 # Les ports de la Manche dans Telluris
 

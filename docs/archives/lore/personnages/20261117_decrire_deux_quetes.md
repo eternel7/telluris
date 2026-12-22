@@ -1,20 +1,17 @@
----
-titre: "Décrire deux quêtes"
-projet: Telluris
-source: https://chatgpt.com/c/6afbea98-8364-83eb-ae8a-1535b81e35ab
-cree: 2026-11-17
-mis_a_jour: 2026-11-19
----
-
 # Décrire deux quêtes
 
-## David
+- **Source :** séance ChatGPT « Décrire deux quêtes » (https://chatgpt.com/c/6afbea98-8364-83eb-ae8a-1535b81e35ab). Contenu brut conservé tel quel ; seuls les intitulés « David » / « ChatGPT » sont devenus ✍️ Auteur / 🤖 ChatGPT.
+- **Créée :** 17/11/2026
+
+---
+
+## ✍️ Auteur
 
 Décrit moi 2 quêtes incluant Aélis à faire avant sa proposition d'aller à Mu avec elle.
 
 ---
 
-## ChatGPT
+## 🤖 ChatGPT
 
 Je construirais ces deux quêtes comme une introduction progressive à Aélis, avec une montée en confiance entre elle et le personnage joueur.
 

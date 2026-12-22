@@ -1,20 +1,17 @@
----
-titre: "Monstres dimensionnels pour Telluris"
-projet: Telluris
-source: https://chatgpt.com/c/6afd531b-46b4-83ed-8008-8fbe8f397f06
-cree: 2026-11-18
-mis_a_jour: 2026-11-19
----
-
 # Monstres dimensionnels pour Telluris
 
-## David
+- **Source :** séance ChatGPT « Monstres dimensionnels pour Telluris » (https://chatgpt.com/c/6afd531b-46b4-83ed-8008-8fbe8f397f06). Contenu brut conservé tel quel ; seuls les intitulés « David » / « ChatGPT » sont devenus ✍️ Auteur / 🤖 ChatGPT.
+- **Créée :** 18/11/2026
+
+---
+
+## ✍️ Auteur
 
 Dans le folklore, les légendes, la mythologie ou la pop culture quels sont les monstres que l'on pourrait associer à des dimensions parallèle qui irait bien avec Telluris ? L'idée est de les faire intervenir dans la quête d'Aélis qui consiste à rechercher la boîte dimensionnelle perdue. Le propriétaire est un maître architecte spécialiste des objets dimensionnels qui vend des sac de contenance et autres objets rares du même type. Cette boîte est l'objet qu'il a ramené de son apprentissage à Mu.
 
 ---
 
-## ChatGPT
+## 🤖 ChatGPT
 
 Pour cette quête, je privilégierais des créatures dont la nature est liée à **l'espace, aux dimensions, aux passages, aux poches de réalité ou à la manipulation de l'intérieur et de l'extérieur**.
 
@@ -447,13 +444,13 @@ La question finale ne serait alors pas simplement de récupérer un objet de val
 
 ---
 
-## David
+## ✍️ Auteur
 
 J'aime ta recommandation. J'aimerais y ajouter des énigmes et ne pas avoir de monstres de D&D mais plutôt Lovecraft ou nos légendes, notre folklore. Reformule une version détaillée de la quête avec ces contraintes.
 
 ---
 
-## ChatGPT
+## 🤖 ChatGPT
 
 # Quête d'Aélis — La boîte de Mu
 
@@ -1053,13 +1050,13 @@ Si tu le souhaites, je peux ensuite transformer cette quête en véritable fiche
 
 ---
 
-## David
+## ✍️ Auteur
 
 L'architecte s'appelle Maître Villard. Détail les systèmes à mettre en place pour les énigmes.
 
 ---
 
-## ChatGPT
+## 🤖 ChatGPT
 
 # La quête de la boîte de Mu — Les systèmes d'énigmes
 
