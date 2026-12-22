@@ -141,6 +141,11 @@ def sort_lancable_par_ia(sort: dict | None) -> bool:
 	return not any(eff.get(k) for k in EFFETS_HORS_IA)
 
 
+# RECHARGE d'un pouvoir de pièce chez un monstre (Auteur, 22/12), même compte que la `recharge`
+# d'une innée : lancé au tour T, de nouveau au tour T + 3. Sans elle, un pouvoir fort efface les
+# autres capacités du démon. Le joueur n'est pas concerné.
+RECHARGE_POUVOIR = 3
+
 # Effets qu'un pouvoir d'objet ne peut pas jouer aux mains d'un monstre. Contrairement aux sorts
 # tirés, le VOL et le SAUT lui sont ouverts, sur LUI-MÊME seulement.
 EFFETS_HORS_POUVOIR = ("echange", "lien_vie", "partage_soin", "provocation")
@@ -195,7 +200,8 @@ def actives_du_monstre(monstre: dict, get_doc) -> list:
 	for p in (monstre or {}).get("pouvoirs_objets") or []:
 		cap = _pouvoir(p["id"], get_doc) if p["id"] not in deja else None
 		if cap:
-			out.append(dict(cap, pouvoir_de=p.get("item_nom", "")))
+			out.append(dict(cap, pouvoir_de=p.get("item_nom", ""),
+							recharge=max(RECHARGE_POUVOIR, _as_int(cap.get("recharge")))))
 	return out
 
 

@@ -549,3 +549,16 @@ def test_un_embusque_bondit_sur_qui_le_frappe_de_loin_puis_regagne_son_poste(mon
 	assert combat_mod._cheby(m, j) == 1 and j["currentPV"] < 200
 	combat_mod._run_monster_turn(doc, m, doc["grid"])
 	assert m["pos"] == {"x": 4, "y": 1}
+
+
+def test_le_pouvoir_d_une_piece_se_recharge(monkeypatch):
+	_jet_moyen_des_minimaux(monkeypatch)
+	m, j = _porteur(monkeypatch, SANG), _joueur_en(0, 4, 4)
+	doc = _arene([m], [j])
+	lances = []
+	for tour in range(2 * cm.RECHARGE_POUVOIR + 1):
+		combat_mod._reset_turn_budget(m, doc)
+		m["capacite_lancee"] = False
+		if combat_mod._tenter_capacite_monstre(doc, m, doc["grid"]):
+			lances.append(tour)
+	assert lances == [0, cm.RECHARGE_POUVOIR, 2 * cm.RECHARGE_POUVOIR]
