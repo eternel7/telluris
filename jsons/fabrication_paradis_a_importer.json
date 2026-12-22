@@ -1,0 +1,6037 @@
+[
+  {
+    "_id": "item:ange_de_la_connaissance",
+    "type": "item",
+    "nom": "Carcasse d'Ange de la Connaissance",
+    "sous_categorie": "carcasse",
+    "icon": "🥩",
+    "rarete": "peu_commun",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      75,
+      120
+    ],
+    "description": "Dépouille d'Ange de la Connaissance récupérée à l'issue du combat.",
+    "source_espece": "espece:ange_de_la_connaissance",
+    "loot_defaut": true,
+    "decoupe": [
+      {
+        "item": "item:ange_de_la_connaissance_tete",
+        "quantite": 1,
+        "fraction": 0.08
+      },
+      {
+        "item": "item:ange_de_la_connaissance_corps",
+        "quantite": 1,
+        "fraction": 0.42
+      },
+      {
+        "item": "item:ange_de_la_connaissance_aile",
+        "quantite": 2,
+        "fraction": 0.16
+      },
+      {
+        "item": "item:ange_de_la_connaissance_bras",
+        "quantite": 2,
+        "fraction": 0.11
+      },
+      {
+        "item": "item:ange_de_la_connaissance_jambe",
+        "quantite": 2,
+        "fraction": 0.23
+      }
+    ],
+    "decoupe_poids_min": 100,
+    "fabrication": {
+      "nom": "à la Dépouille de l’Ange de la Connaissance",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_pv": 8,
+        "effets": {
+          "pv": 20
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ]
+  },
+  {
+    "_id": "item:ange_de_la_connaissance_aile",
+    "type": "item",
+    "nom": "Aile d'Ange de la Connaissance",
+    "icon": "🪶",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      6,
+      9.6
+    ],
+    "description": "Aile d'Ange de la Connaissance, débitée sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "magique",
+      "partie_aile",
+      "vol",
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "source_espece": "espece:ange_de_la_connaissance",
+    "portion_de": "item:ange_de_la_connaissance",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "de la Connaissance",
+      "modificateurs": {
+        "bonus_pm": 4,
+        "bonus": {
+          "Int": 3,
+          "Vol": 1
+        },
+        "effets": {
+          "regen_pm": 1,
+          "canalisation": 1
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:ange_de_la_connaissance_aile_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:ange_de_la_connaissance_aile_morceau",
+    "type": "item",
+    "nom": "Morceau de aile d'Ange de la Connaissance",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      3.0,
+      4.8
+    ],
+    "description": "Morceau de aile d'Ange de la Connaissance, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "magique",
+      "morceau",
+      "partie_aile",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ],
+    "portion_de": "item:ange_de_la_connaissance_aile",
+    "source_espece": "espece:ange_de_la_connaissance",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "à l'Aile de l’Ange de la Connaissance",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2,
+          "Int": 1
+        },
+        "effets": {
+          "esquive": 1,
+          "regen_pm": 1
+        },
+        "bonus_pm": 2,
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_connaissance_bras",
+    "type": "item",
+    "nom": "Bras d'Ange de la Connaissance",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      4.12,
+      6.6
+    ],
+    "description": "Bras d'Ange de la Connaissance, débité sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "magique",
+      "partie_bras",
+      "vol",
+      "fabrication_arme"
+    ],
+    "source_espece": "espece:ange_de_la_connaissance",
+    "portion_de": "item:ange_de_la_connaissance",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:ange_de_la_connaissance_bras_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "au Poing de l’Ange de la Connaissance",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_cc": 2,
+        "bonus_degats": 6,
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_connaissance_bras_morceau",
+    "type": "item",
+    "nom": "Morceau de bras d'Ange de la Connaissance",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      2.06,
+      3.3
+    ],
+    "description": "Morceau de bras d'Ange de la Connaissance, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "magique",
+      "morceau",
+      "partie_bras",
+      "vol",
+      "fabrication_arme"
+    ],
+    "portion_de": "item:ange_de_la_connaissance_bras",
+    "source_espece": "espece:ange_de_la_connaissance",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "au Poing de l’Ange de la Connaissance",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2
+        },
+        "bonus_cc": 1,
+        "bonus_degats": 4,
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_connaissance_corps",
+    "type": "item",
+    "nom": "Corps d'Ange de la Connaissance",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      31.5,
+      50.4
+    ],
+    "description": "Corps d'Ange de la Connaissance, débité sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "magique",
+      "partie_corps",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "source_espece": "espece:ange_de_la_connaissance",
+    "portion_de": "item:ange_de_la_connaissance",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:ange_de_la_connaissance_corps_morceau",
+        "quantite": 3,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "aux Plumes de l’Ange de la Connaissance",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_pv": 8,
+        "effets": {
+          "pv": 20
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_connaissance_corps_morceau",
+    "type": "item",
+    "nom": "Morceau de corps d'Ange de la Connaissance",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      10.5,
+      16.8
+    ],
+    "description": "Morceau de corps d'Ange de la Connaissance, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "magique",
+      "morceau",
+      "partie_corps",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "portion_de": "item:ange_de_la_connaissance_corps",
+    "source_espece": "espece:ange_de_la_connaissance",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "aux Plumes de l’Ange de la Connaissance",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2
+        },
+        "bonus_pv": 6,
+        "effets": {
+          "pv": 15
+        },
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_connaissance_jambe",
+    "type": "item",
+    "nom": "Jambe d'Ange de la Connaissance",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      8.62,
+      13.8
+    ],
+    "description": "Jambe d'Ange de la Connaissance, débitée sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "magique",
+      "partie_jambe",
+      "vol",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:ange_de_la_connaissance",
+    "portion_de": "item:ange_de_la_connaissance",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:ange_de_la_connaissance_jambe_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "à la Foulée de l’Ange de la Connaissance",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3,
+          "Int": 1
+        },
+        "bonus_initiative": 1,
+        "bonus_pa": 6,
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_connaissance_jambe_morceau",
+    "type": "item",
+    "nom": "Morceau de jambe d'Ange de la Connaissance",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      4.31,
+      6.9
+    ],
+    "description": "Morceau de jambe d'Ange de la Connaissance, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "magique",
+      "morceau",
+      "partie_jambe",
+      "vol",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:ange_de_la_connaissance_jambe",
+    "source_espece": "espece:ange_de_la_connaissance",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Foulée de l’Ange de la Connaissance",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2,
+          "Int": 1
+        },
+        "bonus_initiative": 1,
+        "bonus_pa": 3,
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_connaissance_tete",
+    "type": "item",
+    "nom": "Tête d'Ange de la Connaissance",
+    "icon": "💀",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      6,
+      9.6
+    ],
+    "description": "Tête d'Ange de la Connaissance, débitée sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "magique",
+      "partie_tete",
+      "vol",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:ange_de_la_connaissance",
+    "portion_de": "item:ange_de_la_connaissance",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "yeux",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "de la Clairvoyance",
+      "modificateurs": {
+        "bonus_pm": 4,
+        "bonus": {
+          "Int": 3,
+          "Vol": 2
+        },
+        "effets": {
+          "canalisation": 3
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:ange_de_la_connaissance_tete_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:ange_de_la_connaissance_tete_morceau",
+    "type": "item",
+    "nom": "Morceau de tête d'Ange de la Connaissance",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      3.0,
+      4.8
+    ],
+    "description": "Morceau de tête d'Ange de la Connaissance, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "magique",
+      "morceau",
+      "partie_tete",
+      "vol",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:ange_de_la_connaissance_tete",
+    "source_espece": "espece:ange_de_la_connaissance",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "yeux",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "à l’Auréole de l’Ange de la Connaissance",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2,
+          "Int": 1
+        },
+        "effets": {
+          "buffs": {
+            "Vol": -1
+          },
+          "duree": 2
+        },
+        "bonus_degats": 3,
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_justice",
+    "type": "item",
+    "nom": "Carcasse d'Ange de la Justice",
+    "sous_categorie": "carcasse",
+    "icon": "🥩",
+    "rarete": "peu_commun",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      75,
+      120
+    ],
+    "description": "Dépouille d'Ange de la Justice récupérée à l'issue du combat.",
+    "source_espece": "espece:ange_de_la_justice",
+    "loot_defaut": true,
+    "decoupe": [
+      {
+        "item": "item:ange_de_la_justice_tete",
+        "quantite": 1,
+        "fraction": 0.08
+      },
+      {
+        "item": "item:ange_de_la_justice_corps",
+        "quantite": 1,
+        "fraction": 0.42
+      },
+      {
+        "item": "item:ange_de_la_justice_aile",
+        "quantite": 2,
+        "fraction": 0.16
+      },
+      {
+        "item": "item:ange_de_la_justice_bras",
+        "quantite": 2,
+        "fraction": 0.11
+      },
+      {
+        "item": "item:ange_de_la_justice_jambe",
+        "quantite": 2,
+        "fraction": 0.23
+      }
+    ],
+    "decoupe_poids_min": 100,
+    "fabrication": {
+      "nom": "à la Dépouille de l’Ange de la Justice",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_pv": 8,
+        "effets": {
+          "pv": 20
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ]
+  },
+  {
+    "_id": "item:ange_de_la_justice_aile",
+    "type": "item",
+    "nom": "Aile d'Ange de la Justice",
+    "icon": "🪶",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      6,
+      9.6
+    ],
+    "description": "Aile d'Ange de la Justice, débitée sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "partie_aile",
+      "vol",
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "source_espece": "espece:ange_de_la_justice",
+    "portion_de": "item:ange_de_la_justice",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "de la Justice",
+      "modificateurs": {
+        "bonus_pa": 3,
+        "bonus_pv": 4,
+        "bonus": {
+          "Vol": 3
+        },
+        "effets": {
+          "esquive": 1
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:ange_de_la_justice_aile_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:ange_de_la_justice_aile_morceau",
+    "type": "item",
+    "nom": "Morceau de aile d'Ange de la Justice",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      3.0,
+      4.8
+    ],
+    "description": "Morceau de aile d'Ange de la Justice, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "morceau",
+      "partie_aile",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ],
+    "portion_de": "item:ange_de_la_justice_aile",
+    "source_espece": "espece:ange_de_la_justice",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "à l'Aile de l’Ange de la Justice",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2,
+          "Int": 1
+        },
+        "effets": {
+          "esquive": 1,
+          "regen_pm": 1
+        },
+        "bonus_pm": 2,
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_justice_bras",
+    "type": "item",
+    "nom": "Bras d'Ange de la Justice",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      4.12,
+      6.6
+    ],
+    "description": "Bras d'Ange de la Justice, débité sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "partie_bras",
+      "vol",
+      "fabrication_arme"
+    ],
+    "source_espece": "espece:ange_de_la_justice",
+    "portion_de": "item:ange_de_la_justice",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "du Jugement",
+      "modificateurs": {
+        "bonus_degats": 5,
+        "bonus_cc": 1,
+        "bonus": {
+          "F": 2,
+          "Vol": 1
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:ange_de_la_justice_bras_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:ange_de_la_justice_bras_morceau",
+    "type": "item",
+    "nom": "Morceau de bras d'Ange de la Justice",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      2.06,
+      3.3
+    ],
+    "description": "Morceau de bras d'Ange de la Justice, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "morceau",
+      "partie_bras",
+      "vol",
+      "fabrication_arme"
+    ],
+    "portion_de": "item:ange_de_la_justice_bras",
+    "source_espece": "espece:ange_de_la_justice",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "au Poing de l’Ange de la Justice",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2
+        },
+        "bonus_cc": 1,
+        "bonus_degats": 4,
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_justice_corps",
+    "type": "item",
+    "nom": "Corps d'Ange de la Justice",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      31.5,
+      50.4
+    ],
+    "description": "Corps d'Ange de la Justice, débité sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "partie_corps",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "source_espece": "espece:ange_de_la_justice",
+    "portion_de": "item:ange_de_la_justice",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:ange_de_la_justice_corps_morceau",
+        "quantite": 3,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "aux Plumes de l’Ange de la Justice",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_pv": 8,
+        "effets": {
+          "pv": 20
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_justice_corps_morceau",
+    "type": "item",
+    "nom": "Morceau de corps d'Ange de la Justice",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      10.5,
+      16.8
+    ],
+    "description": "Morceau de corps d'Ange de la Justice, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "morceau",
+      "partie_corps",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "portion_de": "item:ange_de_la_justice_corps",
+    "source_espece": "espece:ange_de_la_justice",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "aux Plumes de l’Ange de la Justice",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2
+        },
+        "bonus_pv": 6,
+        "effets": {
+          "pv": 15
+        },
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_justice_jambe",
+    "type": "item",
+    "nom": "Jambe d'Ange de la Justice",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      8.62,
+      13.8
+    ],
+    "description": "Jambe d'Ange de la Justice, débitée sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "partie_jambe",
+      "vol",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:ange_de_la_justice",
+    "portion_de": "item:ange_de_la_justice",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:ange_de_la_justice_jambe_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "à la Foulée de l’Ange de la Justice",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3,
+          "Int": 1
+        },
+        "bonus_initiative": 1,
+        "bonus_pa": 6,
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_justice_jambe_morceau",
+    "type": "item",
+    "nom": "Morceau de jambe d'Ange de la Justice",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      4.31,
+      6.9
+    ],
+    "description": "Morceau de jambe d'Ange de la Justice, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "morceau",
+      "partie_jambe",
+      "vol",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:ange_de_la_justice_jambe",
+    "source_espece": "espece:ange_de_la_justice",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Foulée de l’Ange de la Justice",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2,
+          "Int": 1
+        },
+        "bonus_initiative": 1,
+        "bonus_pa": 3,
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:ange_de_la_justice_tete",
+    "type": "item",
+    "nom": "Tête d'Ange de la Justice",
+    "icon": "💀",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      6,
+      9.6
+    ],
+    "description": "Tête d'Ange de la Justice, débitée sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "partie_tete",
+      "vol",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:ange_de_la_justice",
+    "portion_de": "item:ange_de_la_justice",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "de la Vérité",
+      "modificateurs": {
+        "bonus_degats": 4,
+        "bonus": {
+          "F": 1,
+          "Vol": 3
+        },
+        "effets": {
+          "buffs": {
+            "Vol": -1
+          },
+          "duree": 3
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:ange_de_la_justice_tete_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:ange_de_la_justice_tete_morceau",
+    "type": "item",
+    "nom": "Morceau de tête d'Ange de la Justice",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      3.0,
+      4.8
+    ],
+    "description": "Morceau de tête d'Ange de la Justice, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "humanoide",
+      "morceau",
+      "partie_tete",
+      "vol",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:ange_de_la_justice_tete",
+    "source_espece": "espece:ange_de_la_justice",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "à l’Auréole de l’Ange de la Justice",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2,
+          "Int": 1
+        },
+        "effets": {
+          "buffs": {
+            "Vol": -1
+          },
+          "duree": 2
+        },
+        "bonus_degats": 3,
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:archange_de_l_ordre",
+    "type": "item",
+    "nom": "Carcasse d'Archange de l Ordre",
+    "sous_categorie": "carcasse",
+    "icon": "🥩",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      75,
+      220
+    ],
+    "description": "Dépouille d'Archange de l Ordre récupérée à l'issue du combat.",
+    "source_espece": "espece:archange_de_l_ordre",
+    "loot_defaut": true,
+    "decoupe": [
+      {
+        "item": "item:archange_de_l_ordre_tete",
+        "quantite": 1,
+        "fraction": 0.08
+      },
+      {
+        "item": "item:archange_de_l_ordre_corps",
+        "quantite": 1,
+        "fraction": 0.42
+      },
+      {
+        "item": "item:archange_de_l_ordre_aile",
+        "quantite": 2,
+        "fraction": 0.16
+      },
+      {
+        "item": "item:archange_de_l_ordre_bras",
+        "quantite": 2,
+        "fraction": 0.11
+      },
+      {
+        "item": "item:archange_de_l_ordre_jambe",
+        "quantite": 2,
+        "fraction": 0.23
+      }
+    ],
+    "decoupe_poids_min": 100,
+    "fabrication": {
+      "nom": "à la Dépouille de l'Archange de l'Ordre",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_pv": 8,
+        "effets": {
+          "pv": 20
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ]
+  },
+  {
+    "_id": "item:archange_de_l_ordre_aile",
+    "type": "item",
+    "nom": "Aile d'Archange de l Ordre",
+    "icon": "🪶",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      6,
+      17.6
+    ],
+    "description": "Aile d'Archange de l Ordre, débitée sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "partie_aile",
+      "vol",
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "source_espece": "espece:archange_de_l_ordre",
+    "portion_de": "item:archange_de_l_ordre",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "de l’Ordre",
+      "modificateurs": {
+        "bonus_pm": 4,
+        "bonus_pa": 3,
+        "bonus": {
+          "Vol": 4,
+          "R": 1
+        },
+        "effets": {
+          "esquive": 1,
+          "canalisation": 1
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:archange_de_l_ordre_aile_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:archange_de_l_ordre_aile_morceau",
+    "type": "item",
+    "nom": "Morceau de aile d'Archange de l Ordre",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      3.0,
+      8.8
+    ],
+    "description": "Morceau de aile d'Archange de l Ordre, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "morceau",
+      "partie_aile",
+      "vol",
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "portion_de": "item:archange_de_l_ordre_aile",
+    "source_espece": "espece:archange_de_l_ordre",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "de l’Ordre",
+      "modificateurs": {
+        "bonus_pm": 4,
+        "bonus_pa": 3,
+        "bonus": {
+          "Vol": 4,
+          "R": 1
+        },
+        "effets": {
+          "esquive": 1,
+          "canalisation": 1
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:archange_de_l_ordre_bras",
+    "type": "item",
+    "nom": "Bras d'Archange de l Ordre",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      4.12,
+      12.1
+    ],
+    "description": "Bras d'Archange de l Ordre, débité sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "partie_bras",
+      "vol",
+      "fabrication_arme"
+    ],
+    "source_espece": "espece:archange_de_l_ordre",
+    "portion_de": "item:archange_de_l_ordre",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "de l’Autorité",
+      "modificateurs": {
+        "bonus_degats": 6,
+        "bonus_cc": 2,
+        "bonus": {
+          "F": 3,
+          "R": 1
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:archange_de_l_ordre_bras_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:archange_de_l_ordre_bras_morceau",
+    "type": "item",
+    "nom": "Morceau de bras d'Archange de l Ordre",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      2.06,
+      6.05
+    ],
+    "description": "Morceau de bras d'Archange de l Ordre, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "morceau",
+      "partie_bras",
+      "vol",
+      "fabrication_arme"
+    ],
+    "portion_de": "item:archange_de_l_ordre_bras",
+    "source_espece": "espece:archange_de_l_ordre",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "de l’Autorité",
+      "modificateurs": {
+        "bonus_degats": 6,
+        "bonus_cc": 2,
+        "bonus": {
+          "F": 3,
+          "R": 1
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:archange_de_l_ordre_corps",
+    "type": "item",
+    "nom": "Corps d'Archange de l Ordre",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      31.5,
+      92.4
+    ],
+    "description": "Corps d'Archange de l Ordre, débité sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "partie_corps",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "source_espece": "espece:archange_de_l_ordre",
+    "portion_de": "item:archange_de_l_ordre",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "aux Plumes de l'Archange de l'Ordre",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_pv": 8,
+        "effets": {
+          "pv": 20
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:archange_de_l_ordre_corps_morceau",
+        "quantite": 3,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:archange_de_l_ordre_corps_morceau",
+    "type": "item",
+    "nom": "Morceau de corps d'Archange de l Ordre",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      10.5,
+      30.8
+    ],
+    "description": "Morceau de corps d'Archange de l Ordre, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "morceau",
+      "partie_corps",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "portion_de": "item:archange_de_l_ordre_corps",
+    "source_espece": "espece:archange_de_l_ordre",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "aux Plumes de l'Archange de l'Ordre",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_pv": 8,
+        "effets": {
+          "pv": 20
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:archange_de_l_ordre_jambe",
+    "type": "item",
+    "nom": "Jambe d'Archange de l Ordre",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      8.62,
+      25.3
+    ],
+    "description": "Jambe d'Archange de l Ordre, débitée sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "partie_jambe",
+      "vol",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:archange_de_l_ordre",
+    "portion_de": "item:archange_de_l_ordre",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Foulée de l'Archange de l'Ordre",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3,
+          "Int": 1
+        },
+        "bonus_initiative": 1,
+        "bonus_pa": 6,
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:archange_de_l_ordre_jambe_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:archange_de_l_ordre_jambe_morceau",
+    "type": "item",
+    "nom": "Morceau de jambe d'Archange de l Ordre",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      4.31,
+      12.65
+    ],
+    "description": "Morceau de jambe d'Archange de l Ordre, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "morceau",
+      "partie_jambe",
+      "vol",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:archange_de_l_ordre_jambe",
+    "source_espece": "espece:archange_de_l_ordre",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Foulée de l'Archange de l'Ordre",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3,
+          "Int": 1
+        },
+        "bonus_initiative": 1,
+        "bonus_pa": 6,
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:archange_de_l_ordre_tete",
+    "type": "item",
+    "nom": "Tête d'Archange de l Ordre",
+    "icon": "💀",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      6,
+      17.6
+    ],
+    "description": "Tête d'Archange de l Ordre, débitée sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "partie_tete",
+      "vol",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:archange_de_l_ordre",
+    "portion_de": "item:archange_de_l_ordre",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "yeux",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "du Commandement",
+      "modificateurs": {
+        "bonus_degats": 4,
+        "bonus": {
+          "Vol": 4,
+          "R": 2
+        },
+        "effets": {
+          "buffs": {
+            "Vol": -2
+          },
+          "duree": 2
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:archange_de_l_ordre_tete_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:archange_de_l_ordre_tete_morceau",
+    "type": "item",
+    "nom": "Morceau de tête d'Archange de l Ordre",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      3.0,
+      8.8
+    ],
+    "description": "Morceau de tête d'Archange de l Ordre, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "morceau",
+      "partie_tete",
+      "vol",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:archange_de_l_ordre_tete",
+    "source_espece": "espece:archange_de_l_ordre",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "yeux",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "du Commandement",
+      "modificateurs": {
+        "bonus_degats": 4,
+        "bonus": {
+          "Vol": 4,
+          "R": 2
+        },
+        "effets": {
+          "buffs": {
+            "Vol": -2
+          },
+          "duree": 2
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:archange_du_savoir",
+    "type": "item",
+    "nom": "Carcasse d'Archange du Savoir",
+    "sous_categorie": "carcasse",
+    "icon": "🥩",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      75,
+      150
+    ],
+    "description": "Dépouille d'Archange du Savoir récupérée à l'issue du combat.",
+    "source_espece": "espece:archange_du_savoir",
+    "loot_defaut": true,
+    "decoupe": [
+      {
+        "item": "item:archange_du_savoir_tete",
+        "quantite": 1,
+        "fraction": 0.08
+      },
+      {
+        "item": "item:archange_du_savoir_corps",
+        "quantite": 1,
+        "fraction": 0.42
+      },
+      {
+        "item": "item:archange_du_savoir_aile",
+        "quantite": 2,
+        "fraction": 0.16
+      },
+      {
+        "item": "item:archange_du_savoir_bras",
+        "quantite": 2,
+        "fraction": 0.11
+      },
+      {
+        "item": "item:archange_du_savoir_jambe",
+        "quantite": 2,
+        "fraction": 0.23
+      }
+    ],
+    "decoupe_poids_min": 100,
+    "fabrication": {
+      "nom": "à la Dépouille de l'Archange du Savoir",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_pv": 8,
+        "effets": {
+          "pv": 20
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ]
+  },
+  {
+    "_id": "item:archange_du_savoir_aile",
+    "type": "item",
+    "nom": "Aile d'Archange du Savoir",
+    "icon": "🪶",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      6,
+      12
+    ],
+    "description": "Aile d'Archange du Savoir, débitée sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "magique",
+      "partie_aile",
+      "vol",
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "source_espece": "espece:archange_du_savoir",
+    "portion_de": "item:archange_du_savoir",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "du Savoir",
+      "modificateurs": {
+        "bonus_pm": 4,
+        "bonus": {
+          "Int": 4,
+          "Vol": 3
+        },
+        "effets": {
+          "regen_pm": 1,
+          "canalisation": 1
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:archange_du_savoir_aile_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:archange_du_savoir_aile_morceau",
+    "type": "item",
+    "nom": "Morceau de aile d'Archange du Savoir",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      3.0,
+      6.0
+    ],
+    "description": "Morceau de aile d'Archange du Savoir, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "magique",
+      "morceau",
+      "partie_aile",
+      "vol",
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "portion_de": "item:archange_du_savoir_aile",
+    "source_espece": "espece:archange_du_savoir",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "du Savoir",
+      "modificateurs": {
+        "bonus_pm": 4,
+        "bonus": {
+          "Int": 4,
+          "Vol": 3
+        },
+        "effets": {
+          "regen_pm": 1,
+          "canalisation": 1
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:archange_du_savoir_bras",
+    "type": "item",
+    "nom": "Bras d'Archange du Savoir",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      4.12,
+      8.25
+    ],
+    "description": "Bras d'Archange du Savoir, débité sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "magique",
+      "partie_bras",
+      "vol",
+      "fabrication_arme"
+    ],
+    "source_espece": "espece:archange_du_savoir",
+    "portion_de": "item:archange_du_savoir",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "au Poing de l'Archange du Savoir",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_cc": 2,
+        "bonus_degats": 6,
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:archange_du_savoir_bras_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:archange_du_savoir_bras_morceau",
+    "type": "item",
+    "nom": "Morceau de bras d'Archange du Savoir",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      2.06,
+      4.12
+    ],
+    "description": "Morceau de bras d'Archange du Savoir, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "magique",
+      "morceau",
+      "partie_bras",
+      "vol",
+      "fabrication_arme"
+    ],
+    "portion_de": "item:archange_du_savoir_bras",
+    "source_espece": "espece:archange_du_savoir",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "au Poing de l'Archange du Savoir",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_cc": 2,
+        "bonus_degats": 6,
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:archange_du_savoir_corps",
+    "type": "item",
+    "nom": "Corps d'Archange du Savoir",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      31.5,
+      63
+    ],
+    "description": "Corps d'Archange du Savoir, débité sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "magique",
+      "partie_corps",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "source_espece": "espece:archange_du_savoir",
+    "portion_de": "item:archange_du_savoir",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "aux Plumes de l'Archange du Savoir",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_pv": 8,
+        "effets": {
+          "pv": 20
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:archange_du_savoir_corps_morceau",
+        "quantite": 3,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:archange_du_savoir_corps_morceau",
+    "type": "item",
+    "nom": "Morceau de corps d'Archange du Savoir",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      10.5,
+      21.0
+    ],
+    "description": "Morceau de corps d'Archange du Savoir, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "magique",
+      "morceau",
+      "partie_corps",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "portion_de": "item:archange_du_savoir_corps",
+    "source_espece": "espece:archange_du_savoir",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "aux Plumes de l'Archange du Savoir",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3
+        },
+        "bonus_pv": 8,
+        "effets": {
+          "pv": 20
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:archange_du_savoir_jambe",
+    "type": "item",
+    "nom": "Jambe d'Archange du Savoir",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      8.62,
+      17.25
+    ],
+    "description": "Jambe d'Archange du Savoir, débitée sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "magique",
+      "partie_jambe",
+      "vol",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:archange_du_savoir",
+    "portion_de": "item:archange_du_savoir",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Foulée de l'Archange du Savoir",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3,
+          "Int": 1
+        },
+        "bonus_initiative": 1,
+        "bonus_pa": 6,
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:archange_du_savoir_jambe_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:archange_du_savoir_jambe_morceau",
+    "type": "item",
+    "nom": "Morceau de jambe d'Archange du Savoir",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      4.31,
+      8.62
+    ],
+    "description": "Morceau de jambe d'Archange du Savoir, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "magique",
+      "morceau",
+      "partie_jambe",
+      "vol",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:archange_du_savoir_jambe",
+    "source_espece": "espece:archange_du_savoir",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Foulée de l'Archange du Savoir",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 3,
+          "Int": 1
+        },
+        "bonus_initiative": 1,
+        "bonus_pa": 6,
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:archange_du_savoir_tete",
+    "type": "item",
+    "nom": "Tête d'Archange du Savoir",
+    "icon": "💀",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      6,
+      12
+    ],
+    "description": "Tête d'Archange du Savoir, débitée sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "magique",
+      "partie_tete",
+      "vol",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:archange_du_savoir",
+    "portion_de": "item:archange_du_savoir",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "yeux",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "de la Sagesse",
+      "modificateurs": {
+        "bonus_pm": 6,
+        "bonus": {
+          "Int": 5,
+          "Vol": 2
+        },
+        "effets": {
+          "canalisation": 3
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:archange_du_savoir_tete_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:archange_du_savoir_tete_morceau",
+    "type": "item",
+    "nom": "Morceau de tête d'Archange du Savoir",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "tres_rare",
+    "slots": [],
+    "poids": [
+      3.0,
+      6.0
+    ],
+    "description": "Morceau de tête d'Archange du Savoir, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "humanoide",
+      "legendaire",
+      "magique",
+      "morceau",
+      "partie_tete",
+      "vol",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:archange_du_savoir_tete",
+    "source_espece": "espece:archange_du_savoir",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "yeux",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "de la Sagesse",
+      "modificateurs": {
+        "bonus_pm": 6,
+        "bonus": {
+          "Int": 5,
+          "Vol": 2
+        },
+        "effets": {
+          "canalisation": 3
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    }
+  },
+  {
+    "_id": "item:avatar",
+    "type": "item",
+    "nom": "Carcasse d'Avatar",
+    "sous_categorie": "carcasse",
+    "icon": "🥩",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      55,
+      120
+    ],
+    "description": "Dépouille d'Avatar récupérée à l'issue du combat.",
+    "source_espece": "espece:avatar",
+    "loot_defaut": true,
+    "decoupe": [
+      {
+        "item": "item:avatar_tete",
+        "quantite": 1,
+        "fraction": 0.08
+      },
+      {
+        "item": "item:avatar_corps",
+        "quantite": 1,
+        "fraction": 0.5
+      },
+      {
+        "item": "item:avatar_bras",
+        "quantite": 2,
+        "fraction": 0.12
+      },
+      {
+        "item": "item:avatar_jambe",
+        "quantite": 2,
+        "fraction": 0.3
+      }
+    ],
+    "decoupe_poids_min": 100,
+    "fabrication": {
+      "nom": "à la Dépouille de l'Avatar",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4
+        },
+        "bonus_pv": 10,
+        "effets": {
+          "pv": 25
+        },
+        "bonus_pa": 2,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ]
+  },
+  {
+    "_id": "item:avatar_bras",
+    "type": "item",
+    "nom": "Bras d'Avatar",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      3.3,
+      7.2
+    ],
+    "description": "Bras d'Avatar, débité sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "partie_bras",
+      "fabrication_arme"
+    ],
+    "source_espece": "espece:avatar",
+    "portion_de": "item:avatar",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "de l’Avatar",
+      "modificateurs": {
+        "bonus_degats": 8,
+        "bonus_cc": 2,
+        "bonus": {
+          "F": 4
+        },
+        "poids": {
+          "facteur": 1.15
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:avatar_bras_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:avatar_bras_morceau",
+    "type": "item",
+    "nom": "Morceau de bras d'Avatar",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      1.65,
+      3.6
+    ],
+    "description": "Morceau de bras d'Avatar, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "morceau",
+      "partie_bras",
+      "fabrication_arme"
+    ],
+    "portion_de": "item:avatar_bras",
+    "source_espece": "espece:avatar",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "de l’Avatar",
+      "modificateurs": {
+        "bonus_degats": 8,
+        "bonus_cc": 2,
+        "bonus": {
+          "F": 4
+        },
+        "poids": {
+          "facteur": 1.15
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    }
+  },
+  {
+    "_id": "item:avatar_corps",
+    "type": "item",
+    "nom": "Corps d'Avatar",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      27.5,
+      60
+    ],
+    "description": "Corps d'Avatar, débité sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "partie_corps",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "source_espece": "espece:avatar",
+    "portion_de": "item:avatar",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Cendre de l'Avatar",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4
+        },
+        "bonus_pv": 10,
+        "effets": {
+          "pv": 25
+        },
+        "bonus_pa": 2,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:avatar_corps_morceau",
+        "quantite": 3,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:avatar_corps_morceau",
+    "type": "item",
+    "nom": "Morceau de corps d'Avatar",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      9.17,
+      20.0
+    ],
+    "description": "Morceau de corps d'Avatar, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "morceau",
+      "partie_corps",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "portion_de": "item:avatar_corps",
+    "source_espece": "espece:avatar",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Cendre de l'Avatar",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4
+        },
+        "bonus_pv": 10,
+        "effets": {
+          "pv": 25
+        },
+        "bonus_pa": 2,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    }
+  },
+  {
+    "_id": "item:avatar_jambe",
+    "type": "item",
+    "nom": "Jambe d'Avatar",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      8.25,
+      18
+    ],
+    "description": "Jambe d'Avatar, débitée sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "partie_jambe",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:avatar",
+    "portion_de": "item:avatar",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Foulée de l'Avatar",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4,
+          "Int": 2
+        },
+        "bonus_initiative": 1,
+        "bonus_pa": 9,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:avatar_jambe_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:avatar_jambe_morceau",
+    "type": "item",
+    "nom": "Morceau de jambe d'Avatar",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      4.12,
+      9.0
+    ],
+    "description": "Morceau de jambe d'Avatar, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "morceau",
+      "partie_jambe",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:avatar_jambe",
+    "source_espece": "espece:avatar",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Foulée de l'Avatar",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4,
+          "Int": 2
+        },
+        "bonus_initiative": 1,
+        "bonus_pa": 9,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    }
+  },
+  {
+    "_id": "item:avatar_tete",
+    "type": "item",
+    "nom": "Tête d'Avatar",
+    "icon": "💀",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      4.4,
+      9.6
+    ],
+    "description": "Tête d'Avatar, débitée sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "partie_tete",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:avatar",
+    "portion_de": "item:avatar",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "yeux",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "de la Transcendance",
+      "modificateurs": {
+        "bonus_degats": 6,
+        "bonus_pv": 2,
+        "bonus": {
+          "F": 2,
+          "Vol": 4
+        },
+        "effets": {
+          "buffs": {
+            "Vol": -2
+          },
+          "duree": 2
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:avatar_tete_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:avatar_tete_morceau",
+    "type": "item",
+    "nom": "Morceau de tête d'Avatar",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      2.2,
+      4.8
+    ],
+    "description": "Morceau de tête d'Avatar, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "morceau",
+      "partie_tete",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:avatar_tete",
+    "source_espece": "espece:avatar",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "yeux",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "de la Transcendance",
+      "modificateurs": {
+        "bonus_degats": 6,
+        "bonus_pv": 2,
+        "bonus": {
+          "F": 2,
+          "Vol": 4
+        },
+        "effets": {
+          "buffs": {
+            "Vol": -2
+          },
+          "duree": 2
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    }
+  },
+  {
+    "_id": "item:cupidon",
+    "type": "item",
+    "nom": "Carcasse de Cupidon",
+    "sous_categorie": "carcasse",
+    "icon": "🥩",
+    "rarete": "peu_commun",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      15,
+      50
+    ],
+    "description": "Dépouille de Cupidon récupérée à l'issue du combat.",
+    "source_espece": "espece:cupidon",
+    "loot_defaut": true,
+    "decoupe": [
+      {
+        "item": "item:cupidon_tete",
+        "quantite": 1,
+        "fraction": 0.08
+      },
+      {
+        "item": "item:cupidon_corps",
+        "quantite": 1,
+        "fraction": 0.42
+      },
+      {
+        "item": "item:cupidon_aile",
+        "quantite": 2,
+        "fraction": 0.16
+      },
+      {
+        "item": "item:cupidon_bras",
+        "quantite": 2,
+        "fraction": 0.11
+      },
+      {
+        "item": "item:cupidon_jambe",
+        "quantite": 2,
+        "fraction": 0.23
+      }
+    ],
+    "fabrication": {
+      "nom": "à la Dépouille de Cupidon",
+      "modificateurs": {
+        "bonus_pa": 1,
+        "bonus": {
+          "Int": 1
+        },
+        "effets": {
+          "pv": 5
+        },
+        "bonus_pv": 4,
+        "valeur": {
+          "facteur": 1.3
+        },
+        "rarete": "peu_commun"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ]
+  },
+  {
+    "_id": "item:cupidon_aile",
+    "type": "item",
+    "nom": "Aile de Cupidon",
+    "icon": "🪶",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "peu_commun",
+    "slots": [],
+    "poids": [
+      1.2,
+      4.0
+    ],
+    "description": "Aile de Cupidon, débitée sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "nuee",
+      "partie_aile",
+      "petite_taille",
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ],
+    "source_espece": "espece:cupidon",
+    "portion_de": "item:cupidon",
+    "partie": "aile",
+    "depecage": [
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:cupidon_aile_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "à l'Aile de Cupidon",
+      "modificateurs": {
+        "bonus_pm": 4,
+        "bonus": {
+          "Int": 1
+        },
+        "effets": {
+          "esquive": 1
+        },
+        "valeur": {
+          "facteur": 1.3
+        },
+        "rarete": "peu_commun"
+      }
+    }
+  },
+  {
+    "_id": "item:cupidon_aile_morceau",
+    "type": "item",
+    "nom": "Morceau de aile de Cupidon",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "commun",
+    "slots": [],
+    "poids": [
+      0.6,
+      2.0
+    ],
+    "description": "Morceau de aile de Cupidon, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "morceau",
+      "nuee",
+      "partie_aile",
+      "petite_taille",
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ],
+    "portion_de": "item:cupidon_aile",
+    "source_espece": "espece:cupidon",
+    "partie": "aile",
+    "depecage": [
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "à l'Aile de Cupidon",
+      "modificateurs": {
+        "bonus_pm": 2,
+        "bonus": {
+          "Int": 1
+        }
+      }
+    }
+  },
+  {
+    "_id": "item:cupidon_bras",
+    "type": "item",
+    "nom": "Bras de Cupidon",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "peu_commun",
+    "slots": [],
+    "poids": [
+      0.82,
+      2.75
+    ],
+    "description": "Bras de Cupidon, débité sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "nuee",
+      "partie_bras",
+      "petite_taille",
+      "fabrication_arme"
+    ],
+    "source_espece": "espece:cupidon",
+    "portion_de": "item:cupidon",
+    "partie": "bras",
+    "depecage": [
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:cupidon_bras_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "au Poing de Cupidon",
+      "modificateurs": {
+        "bonus_degats": 2,
+        "bonus_cc": 1,
+        "bonus": {
+          "Int": 1
+        },
+        "valeur": {
+          "facteur": 1.3
+        },
+        "rarete": "peu_commun"
+      }
+    }
+  },
+  {
+    "_id": "item:cupidon_bras_morceau",
+    "type": "item",
+    "nom": "Morceau de bras de Cupidon",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "commun",
+    "slots": [],
+    "poids": [
+      0.41,
+      1.38
+    ],
+    "description": "Morceau de bras de Cupidon, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "morceau",
+      "nuee",
+      "partie_bras",
+      "petite_taille",
+      "fabrication_arme"
+    ],
+    "portion_de": "item:cupidon_bras",
+    "source_espece": "espece:cupidon",
+    "partie": "bras",
+    "depecage": [
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "au Poing de Cupidon",
+      "modificateurs": {
+        "bonus_degats": 1,
+        "bonus_cc": 1
+      }
+    }
+  },
+  {
+    "_id": "item:cupidon_corps",
+    "type": "item",
+    "nom": "Corps de Cupidon",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "peu_commun",
+    "slots": [],
+    "poids": [
+      6.3,
+      21.0
+    ],
+    "description": "Corps de Cupidon, débité sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "nuee",
+      "partie_corps",
+      "petite_taille",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "source_espece": "espece:cupidon",
+    "portion_de": "item:cupidon",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:cupidon_corps_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "aux Plumes de Cupidon",
+      "modificateurs": {
+        "bonus_pa": 1,
+        "bonus": {
+          "Int": 1
+        },
+        "effets": {
+          "pv": 5
+        },
+        "bonus_pv": 4,
+        "valeur": {
+          "facteur": 1.3
+        },
+        "rarete": "peu_commun"
+      }
+    }
+  },
+  {
+    "_id": "item:cupidon_corps_morceau",
+    "type": "item",
+    "nom": "Morceau de corps de Cupidon",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "commun",
+    "slots": [],
+    "poids": [
+      3.15,
+      10.5
+    ],
+    "description": "Morceau de corps de Cupidon, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "morceau",
+      "nuee",
+      "partie_corps",
+      "petite_taille",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "portion_de": "item:cupidon_corps",
+    "source_espece": "espece:cupidon",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "aux Plumes de Cupidon",
+      "modificateurs": {
+        "bonus_pa": 1,
+        "bonus": {
+          "Int": 1
+        },
+        "effets": {
+          "pv": 5
+        }
+      }
+    }
+  },
+  {
+    "_id": "item:cupidon_jambe",
+    "type": "item",
+    "nom": "Jambe de Cupidon",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "peu_commun",
+    "slots": [],
+    "poids": [
+      1.73,
+      5.75
+    ],
+    "description": "Jambe de Cupidon, débitée sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "nuee",
+      "partie_jambe",
+      "petite_taille",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:cupidon",
+    "portion_de": "item:cupidon",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:cupidon_jambe_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "à la Foulée de Cupidon",
+      "modificateurs": {
+        "bonus_pa": 2,
+        "bonus": {
+          "Int": 1
+        },
+        "bonus_initiative": 1,
+        "valeur": {
+          "facteur": 1.3
+        },
+        "rarete": "peu_commun"
+      }
+    }
+  },
+  {
+    "_id": "item:cupidon_jambe_morceau",
+    "type": "item",
+    "nom": "Morceau de jambe de Cupidon",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "commun",
+    "slots": [],
+    "poids": [
+      0.86,
+      2.88
+    ],
+    "description": "Morceau de jambe de Cupidon, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "morceau",
+      "nuee",
+      "partie_jambe",
+      "petite_taille",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:cupidon_jambe",
+    "source_espece": "espece:cupidon",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Foulée de Cupidon",
+      "modificateurs": {
+        "bonus_pa": 1,
+        "bonus": {
+          "Int": 1
+        }
+      }
+    }
+  },
+  {
+    "_id": "item:cupidon_tete",
+    "type": "item",
+    "nom": "Tête de Cupidon",
+    "icon": "💀",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "peu_commun",
+    "slots": [],
+    "poids": [
+      1.2,
+      4.0
+    ],
+    "description": "Tête de Cupidon, débitée sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "nuee",
+      "partie_tete",
+      "petite_taille",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:cupidon",
+    "portion_de": "item:cupidon",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "os",
+        1
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:cupidon_tete_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "aux Boucles de Cupidon",
+      "modificateurs": {
+        "bonus_degats": 2,
+        "bonus": {
+          "Int": 1
+        },
+        "effets": {
+          "buffs": {
+            "Vol": -1
+          },
+          "duree": 2
+        },
+        "valeur": {
+          "facteur": 1.3
+        },
+        "rarete": "peu_commun"
+      }
+    }
+  },
+  {
+    "_id": "item:cupidon_tete_morceau",
+    "type": "item",
+    "nom": "Morceau de tête de Cupidon",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "commun",
+    "slots": [],
+    "poids": [
+      0.6,
+      2.0
+    ],
+    "description": "Morceau de tête de Cupidon, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "morceau",
+      "nuee",
+      "partie_tete",
+      "petite_taille",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:cupidon_tete",
+    "source_espece": "espece:cupidon",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "os",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "aux Boucles de Cupidon",
+      "modificateurs": {
+        "bonus_degats": 1,
+        "bonus": {
+          "Int": 1
+        }
+      }
+    }
+  },
+  {
+    "_id": "item:gabriel",
+    "type": "item",
+    "nom": "Plume de Gabriel",
+    "sous_categorie": "ossements",
+    "icon": "🪶",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.2,
+      0.4
+    ],
+    "description": "Une longue plume blanche. Tournée vers la lumière, elle paraît grise.",
+    "source_espece": "espece:gabriel",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Plume de Gabriel",
+      "modificateurs": {
+        "bonus": {
+          "Cha": 4,
+          "Int": 3
+        },
+        "bonus_pm": 8,
+        "effets": {
+          "esquive": 1,
+          "canalisation": 1,
+          "regen_pm": 1
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ]
+  },
+  {
+    "_id": "item:michel",
+    "type": "item",
+    "nom": "Plume de Michel",
+    "sous_categorie": "ossements",
+    "icon": "🪶",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.2,
+      0.4
+    ],
+    "description": "Une plume d'un gris d'acier, plus lourde qu'elle ne devrait l'être.",
+    "source_espece": "espece:michel",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Plume de Michel",
+      "modificateurs": {
+        "bonus": {
+          "F": 4,
+          "Vol": 3
+        },
+        "bonus_pa": 5,
+        "bonus_initiative": 2,
+        "effets": {
+          "esquive": 1
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure"
+    ]
+  },
+  {
+    "_id": "item:monture_angelique",
+    "type": "item",
+    "nom": "Carcasse de Monture Angelique",
+    "sous_categorie": "carcasse",
+    "icon": "🥩",
+    "rarete": "peu_commun",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      200,
+      800
+    ],
+    "description": "Dépouille de Monture Angelique récupérée à l'issue du combat.",
+    "source_espece": "espece:monture_angelique",
+    "loot_defaut": true,
+    "decoupe": [
+      {
+        "item": "item:monture_angelique_tete",
+        "quantite": 1,
+        "fraction": 0.1
+      },
+      {
+        "item": "item:monture_angelique_corps",
+        "quantite": 1,
+        "fraction": 0.45
+      },
+      {
+        "item": "item:monture_angelique_aile",
+        "quantite": 2,
+        "fraction": 0.2
+      },
+      {
+        "item": "item:monture_angelique_patte",
+        "quantite": 2,
+        "fraction": 0.14
+      },
+      {
+        "item": "item:monture_angelique_queue",
+        "quantite": 1,
+        "fraction": 0.11
+      }
+    ],
+    "decoupe_poids_min": 100.0,
+    "fabrication": {
+      "nom": "à la Dépouille de la Monture angélique",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2
+        },
+        "bonus_pv": 6,
+        "effets": {
+          "pv": 15
+        },
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ]
+  },
+  {
+    "_id": "item:monture_angelique_aile",
+    "type": "item",
+    "nom": "Aile de Monture Angelique",
+    "icon": "🪶",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      20.0,
+      80.0
+    ],
+    "description": "Aile de Monture Angelique, débitée sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "monture",
+      "partie_aile",
+      "vol",
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ],
+    "source_espece": "espece:monture_angelique",
+    "portion_de": "item:monture_angelique",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "Séraphique",
+      "modificateurs": {
+        "bonus_pv": 2,
+        "bonus": {
+          "V": 3,
+          "Vol": 2
+        },
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:monture_angelique_aile_morceau",
+        "quantite": 3,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:monture_angelique_aile_morceau",
+    "type": "item",
+    "nom": "Morceau de aile de Monture Angelique",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "peu_commun",
+    "slots": [],
+    "poids": [
+      6.67,
+      26.67
+    ],
+    "description": "Morceau de aile de Monture Angelique, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "monture",
+      "morceau",
+      "partie_aile",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ],
+    "portion_de": "item:monture_angelique_aile",
+    "source_espece": "espece:monture_angelique",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "à l'Aile de la Monture angélique",
+      "modificateurs": {
+        "bonus_pm": 4,
+        "bonus": {
+          "Vol": 1
+        },
+        "effets": {
+          "esquive": 1
+        },
+        "valeur": {
+          "facteur": 1.3
+        },
+        "rarete": "peu_commun"
+      }
+    }
+  },
+  {
+    "_id": "item:monture_angelique_corps",
+    "type": "item",
+    "nom": "Corps de Monture Angelique",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      90.0,
+      360.0
+    ],
+    "description": "Corps de Monture Angelique, débité sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "monture",
+      "partie_corps",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "source_espece": "espece:monture_angelique",
+    "portion_de": "item:monture_angelique",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "crins",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:monture_angelique_corps_morceau",
+        "quantite": 4,
+        "fraction": 1.0
+      }
+    ],
+    "decoupe_poids_min": 100.0,
+    "fabrication": {
+      "nom": "aux Plumes de la Monture angélique",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2
+        },
+        "bonus_pv": 6,
+        "effets": {
+          "pv": 15
+        },
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:monture_angelique_corps_morceau",
+    "type": "item",
+    "nom": "Morceau de corps de Monture Angelique",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "peu_commun",
+    "slots": [],
+    "poids": [
+      22.5,
+      90.0
+    ],
+    "description": "Morceau de corps de Monture Angelique, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "monture",
+      "morceau",
+      "partie_corps",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ],
+    "source_espece": "espece:monture_angelique",
+    "portion_de": "item:monture_angelique_corps",
+    "partie": "corps",
+    "depecage": [
+      [
+        "boyaux",
+        1
+      ],
+      [
+        "coeur",
+        1
+      ],
+      [
+        "crins",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "foie",
+        1
+      ],
+      [
+        "graisse",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "sang",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "aux Plumes de la Monture angélique",
+      "modificateurs": {
+        "bonus_pa": 1,
+        "bonus": {
+          "Vol": 1
+        },
+        "effets": {
+          "pv": 5
+        },
+        "bonus_pv": 4,
+        "valeur": {
+          "facteur": 1.3
+        },
+        "rarete": "peu_commun"
+      }
+    }
+  },
+  {
+    "_id": "item:monture_angelique_patte",
+    "type": "item",
+    "nom": "Patte de Monture Angelique",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      14.0,
+      56.0
+    ],
+    "description": "Patte de Monture Angelique, débitée sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "monture",
+      "partie_patte",
+      "vol",
+      "fabrication_arme"
+    ],
+    "source_espece": "espece:monture_angelique",
+    "portion_de": "item:monture_angelique",
+    "partie": "patte",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:monture_angelique_patte_morceau",
+        "quantite": 3,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "au Sabot de la Monture angélique",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2
+        },
+        "bonus_cc": 1,
+        "bonus_degats": 4,
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:monture_angelique_patte_morceau",
+    "type": "item",
+    "nom": "Morceau de patte de Monture Angelique",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "peu_commun",
+    "slots": [],
+    "poids": [
+      4.67,
+      18.67
+    ],
+    "description": "Morceau de patte de Monture Angelique, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "monture",
+      "morceau",
+      "partie_patte",
+      "vol",
+      "fabrication_arme"
+    ],
+    "portion_de": "item:monture_angelique_patte",
+    "source_espece": "espece:monture_angelique",
+    "partie": "patte",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "au Sabot de la Monture angélique",
+      "modificateurs": {
+        "bonus_degats": 2,
+        "bonus_cc": 1,
+        "bonus": {
+          "Vol": 1
+        },
+        "valeur": {
+          "facteur": 1.3
+        },
+        "rarete": "peu_commun"
+      }
+    }
+  },
+  {
+    "_id": "item:monture_angelique_queue",
+    "type": "item",
+    "nom": "Queue de Monture Angelique",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      22.0,
+      88.0
+    ],
+    "description": "Queue de Monture Angelique, débitée sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "monture",
+      "partie_queue",
+      "vol",
+      "fabrication_arme"
+    ],
+    "source_espece": "espece:monture_angelique",
+    "portion_de": "item:monture_angelique",
+    "partie": "queue",
+    "depecage": [
+      [
+        "crins",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:monture_angelique_queue_morceau",
+        "quantite": 3,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "au Crin de la Monture angélique",
+      "modificateurs": {
+        "bonus_cd": 1,
+        "effets": {
+          "buffs": {
+            "Vol": -1
+          },
+          "duree": 2
+        },
+        "bonus": {
+          "Int": 1
+        },
+        "bonus_degats": 4,
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:monture_angelique_queue_morceau",
+    "type": "item",
+    "nom": "Morceau de queue de Monture Angelique",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "peu_commun",
+    "slots": [],
+    "poids": [
+      7.33,
+      29.33
+    ],
+    "description": "Morceau de queue de Monture Angelique, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "monture",
+      "morceau",
+      "partie_queue",
+      "vol",
+      "fabrication_arme"
+    ],
+    "portion_de": "item:monture_angelique_queue",
+    "source_espece": "espece:monture_angelique",
+    "partie": "queue",
+    "depecage": [
+      [
+        "crins",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "au Crin de la Monture angélique",
+      "modificateurs": {
+        "bonus_degats": 2,
+        "bonus_cd": 1,
+        "effets": {
+          "buffs": {
+            "Vol": -1
+          },
+          "duree": 2
+        },
+        "valeur": {
+          "facteur": 1.3
+        },
+        "rarete": "peu_commun"
+      }
+    }
+  },
+  {
+    "_id": "item:monture_angelique_tete",
+    "type": "item",
+    "nom": "Tête de Monture Angelique",
+    "icon": "💀",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "rare",
+    "slots": [],
+    "poids": [
+      20.0,
+      80.0
+    ],
+    "description": "Tête de Monture Angelique, débitée sur place.",
+    "tags": [
+      "ange",
+      "celeste",
+      "monture",
+      "partie_tete",
+      "vol",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:monture_angelique",
+    "portion_de": "item:monture_angelique",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:monture_angelique_tete_morceau",
+        "quantite": 3,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "à la Crinière de la Monture angélique",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 2,
+          "Int": 1
+        },
+        "effets": {
+          "buffs": {
+            "Vol": -1
+          },
+          "duree": 2
+        },
+        "bonus_degats": 3,
+        "valeur": {
+          "facteur": 1.8
+        },
+        "rarete": "rare"
+      }
+    }
+  },
+  {
+    "_id": "item:monture_angelique_tete_morceau",
+    "type": "item",
+    "nom": "Morceau de tête de Monture Angelique",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "peu_commun",
+    "slots": [],
+    "poids": [
+      6.67,
+      26.67
+    ],
+    "description": "Morceau de tête de Monture Angelique, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "celeste",
+      "monture",
+      "morceau",
+      "partie_tete",
+      "vol",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:monture_angelique_tete",
+    "source_espece": "espece:monture_angelique",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Crinière de la Monture angélique",
+      "modificateurs": {
+        "bonus_degats": 2,
+        "bonus": {
+          "Vol": 1
+        },
+        "effets": {
+          "buffs": {
+            "Vol": -1
+          },
+          "duree": 2
+        },
+        "valeur": {
+          "facteur": 1.3
+        },
+        "rarete": "peu_commun"
+      }
+    }
+  },
+  {
+    "_id": "item:raphael",
+    "type": "item",
+    "nom": "Plume de Raphaël",
+    "sous_categorie": "ossements",
+    "icon": "🪶",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.2,
+      0.4
+    ],
+    "description": "Une plume dorée, tiède, dont la hampe brisée s'est ressoudée.",
+    "source_espece": "espece:raphael",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Plume de Raphaël",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4,
+          "R": 2
+        },
+        "bonus_pv": 12,
+        "effets": {
+          "esquive": 1,
+          "regen_pv": 1
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ]
+  },
+  {
+    "_id": "item:seraphin",
+    "type": "item",
+    "nom": "Carcasse de Seraphin",
+    "sous_categorie": "carcasse",
+    "icon": "🥩",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      150,
+      400
+    ],
+    "description": "Dépouille de Seraphin récupérée à l'issue du combat.",
+    "source_espece": "espece:seraphin",
+    "loot_defaut": true,
+    "decoupe": [
+      {
+        "item": "item:seraphin_tete",
+        "quantite": 1,
+        "fraction": 0.08
+      },
+      {
+        "item": "item:seraphin_corps",
+        "quantite": 1,
+        "fraction": 0.42
+      },
+      {
+        "item": "item:seraphin_aile",
+        "quantite": 2,
+        "fraction": 0.16
+      },
+      {
+        "item": "item:seraphin_bras",
+        "quantite": 2,
+        "fraction": 0.11
+      },
+      {
+        "item": "item:seraphin_jambe",
+        "quantite": 2,
+        "fraction": 0.23
+      }
+    ],
+    "decoupe_poids_min": 100.0,
+    "fabrication": {
+      "nom": "à la Dépouille du Séraphin",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4
+        },
+        "bonus_pv": 10,
+        "effets": {
+          "pv": 25
+        },
+        "bonus_pa": 2,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_consommable"
+    ]
+  },
+  {
+    "_id": "item:seraphin_aile",
+    "type": "item",
+    "nom": "Aile de Seraphin",
+    "icon": "🪶",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      12.0,
+      32.0
+    ],
+    "description": "Aile de Seraphin, débitée sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "partie_aile",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ],
+    "source_espece": "espece:seraphin",
+    "portion_de": "item:seraphin",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "à l'Aile du Séraphin",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4,
+          "Int": 2
+        },
+        "effets": {
+          "esquive": 1,
+          "regen_pm": 1
+        },
+        "bonus_pm": 14,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:seraphin_aile_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:seraphin_aile_morceau",
+    "type": "item",
+    "nom": "Morceau de aile de Seraphin",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      6.0,
+      16.0
+    ],
+    "description": "Morceau de aile de Seraphin, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "morceau",
+      "partie_aile",
+      "vol",
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ],
+    "portion_de": "item:seraphin_aile",
+    "source_espece": "espece:seraphin",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "plumes",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "à l'Aile du Séraphin",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4,
+          "Int": 2
+        },
+        "effets": {
+          "esquive": 1,
+          "regen_pm": 1
+        },
+        "bonus_pm": 14,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    }
+  },
+  {
+    "_id": "item:seraphin_bras",
+    "type": "item",
+    "nom": "Bras de Seraphin",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      8.25,
+      22.0
+    ],
+    "description": "Bras de Seraphin, débité sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "partie_bras",
+      "vol",
+      "fabrication_arme"
+    ],
+    "source_espece": "espece:seraphin",
+    "portion_de": "item:seraphin",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "au Poing du Séraphin",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4
+        },
+        "bonus_cc": 2,
+        "bonus_degats": 10,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:seraphin_bras_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:seraphin_bras_morceau",
+    "type": "item",
+    "nom": "Morceau de bras de Seraphin",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      4.12,
+      11.0
+    ],
+    "description": "Morceau de bras de Seraphin, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "morceau",
+      "partie_bras",
+      "vol",
+      "fabrication_arme"
+    ],
+    "portion_de": "item:seraphin_bras",
+    "source_espece": "espece:seraphin",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "au Poing du Séraphin",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4
+        },
+        "bonus_cc": 2,
+        "bonus_degats": 10,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    }
+  },
+  {
+    "_id": "item:seraphin_jambe",
+    "type": "item",
+    "nom": "Jambe de Seraphin",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      17.25,
+      46.0
+    ],
+    "description": "Jambe de Seraphin, débitée sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "partie_jambe",
+      "vol",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:seraphin",
+    "portion_de": "item:seraphin",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Foulée du Séraphin",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4,
+          "Int": 2
+        },
+        "bonus_initiative": 1,
+        "bonus_pa": 9,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:seraphin_jambe_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:seraphin_jambe_morceau",
+    "type": "item",
+    "nom": "Morceau de jambe de Seraphin",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      8.62,
+      23.0
+    ],
+    "description": "Morceau de jambe de Seraphin, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "morceau",
+      "partie_jambe",
+      "vol",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:seraphin_jambe",
+    "source_espece": "espece:seraphin",
+    "partie": "jambe",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "à la Foulée du Séraphin",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4,
+          "Int": 2
+        },
+        "bonus_initiative": 1,
+        "bonus_pa": 9,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    }
+  },
+  {
+    "_id": "item:seraphin_tete",
+    "type": "item",
+    "nom": "Tête de Seraphin",
+    "icon": "💀",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      12.0,
+      32.0
+    ],
+    "description": "Tête de Seraphin, débitée sur place.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "partie_tete",
+      "vol",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "source_espece": "espece:seraphin",
+    "portion_de": "item:seraphin",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "yeux",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "aux Crocs du Séraphin",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4,
+          "Int": 2
+        },
+        "effets": {
+          "buffs": {
+            "Vol": -2
+          },
+          "duree": 2
+        },
+        "bonus_degats": 8,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "decoupe": [
+      {
+        "item": "item:seraphin_tete_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ]
+  },
+  {
+    "_id": "item:seraphin_tete_morceau",
+    "type": "item",
+    "nom": "Morceau de tête de Seraphin",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "legendaire",
+    "slots": [],
+    "poids": [
+      6.0,
+      16.0
+    ],
+    "description": "Morceau de tête de Seraphin, taillé pour être emporté.",
+    "tags": [
+      "ange",
+      "boss",
+      "celeste",
+      "divin",
+      "humanoide",
+      "legendaire",
+      "morceau",
+      "partie_tete",
+      "vol",
+      "fabrication_arme",
+      "fabrication_armure"
+    ],
+    "portion_de": "item:seraphin_tete",
+    "source_espece": "espece:seraphin",
+    "partie": "tete",
+    "depecage": [
+      [
+        "crane",
+        1
+      ],
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "yeux",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "aux Crocs du Séraphin",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4,
+          "Int": 2
+        },
+        "effets": {
+          "buffs": {
+            "Vol": -2
+          },
+          "duree": 2
+        },
+        "bonus_degats": 8,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    }
+  },
+  {
+    "_id": "item:uriel",
+    "type": "item",
+    "nom": "Plume d'Uriel",
+    "sous_categorie": "ossements",
+    "icon": "🪶",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.2,
+      0.4
+    ],
+    "description": "Une plume roussie au bord. Elle éclaire à peine, assez pour lire une ligne.",
+    "source_espece": "espece:uriel",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Plume d’Uriel",
+      "modificateurs": {
+        "bonus": {
+          "Int": 4,
+          "Vol": 3
+        },
+        "bonus_pm": 10,
+        "effets": {
+          "canalisation": 3
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ]
+  }
+]

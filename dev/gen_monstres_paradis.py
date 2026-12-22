@@ -83,6 +83,18 @@ BUTINS = {
 }
 
 
+def habiller_plume(doc: dict) -> dict:
+	"""Le butin générique du moteur devient la plume de son archange."""
+	doc["nom"], doc["description"] = BUTINS[doc["_id"].split(":", 1)[1]]
+	doc["icon"] = "🪶"
+	return doc
+
+
+def doc_plume(slug: str) -> dict:
+	"""La plume d'un archange, telle que `docs_monstres` la crée (lue par gen_fabrication_paradis)."""
+	return habiller_plume(moteur._butin("espece:" + slug, NOUVELLES[slug]))
+
+
 def image_de(slug: str) -> str:
 	"""L'image définitive dès qu'elle est au dépôt, sinon la provisoire."""
 	definitive = f"{slug}_transparent.webp"
@@ -115,8 +127,7 @@ def docs_monstres(base: dict, rangs_fn=None) -> list:
 		if d["_id"].startswith("espece:") and slug in NOUVELLES:
 			d["image"] = image_de(slug)
 		elif d["_id"].startswith("item:") and slug in BUTINS:
-			d["nom"], d["description"] = BUTINS[slug]
-			d["icon"] = "🪶"
+			habiller_plume(d)
 	for slug in NOUVELLES:
 		en_base = base.get("espece:" + slug)
 		if en_base and en_base.get("image") == IMAGES_PROVISOIRES[slug] != image_de(slug):
