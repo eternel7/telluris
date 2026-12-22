@@ -396,10 +396,9 @@ def _armer_sorts_tires(snap: dict, get_doc_fn) -> dict:
 	snap["_sim_une_capacite"] = True
 	caracts = combat.caracts_effectives(snap)
 	offensifs, soutiens = [], []
-	for sid in snap.get("sorts_connus") or []:
-		sort = normaliser_sort(get_doc_fn(str(sid)))
-		if not capacites_monstre.sort_lancable_par_ia(sort):
-			continue
+	# Sorts tirés PUIS pouvoirs des pièces portées : la liste même du moteur, innées exceptées
+	# (elles sont déjà dans l'arsenal de l'espèce).
+	for sort in capacites_monstre.actives_du_monstre(dict(snap, competences_monstre=[]), get_doc_fn):
 		# Invocations, incantations longues et sorts maintenus : joués par le MOTEUR, pas par
 		# le duel 1D (une seule passe, aucun allié sur la ligne).
 		if sort.get("invocation") or est_incantation_longue(sort) or est_maintenu(sort):

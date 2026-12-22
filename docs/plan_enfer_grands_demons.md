@@ -12,7 +12,7 @@ Contenu : `dev/gen_grands_demons.py`. Onze zones **facultatives** à l'écart de
   - rivaux de Lucifer : Asmodée, Bélial, Samaël.
 - **Écartés** : Baal ; Moloch, seulement cité (sa cellule est prête, personne n'est venu).
 - **Récompenses** : XP et dépouille à chaque victoire ; une révélation, à terre ou au retour selon le démon.
-- **Pièce de rang A** : elle fait partie du kit du démon, tirée au sort contre des rivales au même emplacement. Il la porte au combat : elle tombe. Il ne la porte pas : elle ne tombe pas. Aucune limite de nombre.
+- **Pièce de rang A** : elle fait partie du kit du démon, tirée au sort contre des rivales au même emplacement. Il la porte au combat : elle tombe. Il ne la porte pas : elle ne tombe pas. Aucune limite de nombre. Quand il la porte, il se sert de son pouvoir.
 - **Jumièges** : raccourci ouvert du DEDANS. L'arche de l'abbaye ne s'ouvre qu'à qui connaît déjà le chœur renversé.
 - **Petits PNJ** (dialogue seul) : Paolo et Francesca, Ulysse, Faust, Sisyphe, Orphée, Verrine. Les Grecs sont des « transférés » d'une maison vidée, sans savoir par qui ; jamais confirmé.
 

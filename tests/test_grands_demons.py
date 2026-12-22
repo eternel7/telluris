@@ -13,7 +13,7 @@ import pytest
 
 from tests.libelles_liens import libelles_inverses
 from tests.vue_generee import VueGeneree
-from utils import acces, characters, combat, lint_dialogues, pnj, variantes_monstre
+from utils import acces, capacites_monstre, characters, combat, lint_dialogues, pnj, variantes_monstre
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -201,6 +201,20 @@ def test_la_piece_d_un_demon_est_tiree_contre_des_rivales_et_tombe_si_elle_est_p
 	butin = lambda s: {l["item_id"] for l in combat._objets_payload({"id": "m", "slots": s})}  # noqa: E731
 	assert piece in butin(avec[0])
 	assert all(piece not in butin(s) for s in portes if piece not in s.values())
+
+
+@pytest.mark.parametrize("cle", DEMONS)
+def test_un_demon_se_sert_du_pouvoir_de_sa_piece(cle, monkeypatch):
+	piece = "item:" + G.PIECES[cle]
+	monkeypatch.setattr(combat, "get_doc", MONDE.get)
+	monkeypatch.setattr(characters, "get_doc", MONDE.get)
+	monkeypatch.setattr(combat, "find_docs", lambda *a, **k: [])
+	monkeypatch.setattr(combat, "roll_monster_equipment", lambda *a, **k: {MONDE[piece]["slots"][0]: piece})
+	for profil in (d for d in MONDE.values() if d.get("type") == "profil" and d.get("niveau") == G.GARDIENS[cle][4]):
+		snap = combat.build_monster_snapshot(MONDE["espece:" + cle], profil, 0, calculer_xp=False)
+		pouvoirs = [c for c in capacites_monstre.actives_du_monstre(snap, MONDE.get) if c.get("pouvoir_de")]
+		assert [c["id"] for c in pouvoirs] == [MONDE[piece]["competences"][0]["id"]], profil["_id"]
+		assert pouvoirs[0]["cout_pm"] <= snap["currentPM"], profil["_id"]
 
 
 def test_les_pieces_sont_a_contrepartie_et_a_pouvoir_existant():

@@ -4944,6 +4944,10 @@ def build_monster_snapshot(espece: dict, profil: dict | None, idx: int, equiper:
 	actives = [c["id"] for c in competences_innees if c.get("mode") == "active"]
 	if actives:
 		snap["competences_monstre"] = actives
+	# POUVOIR d'une pièce portée (utils/pouvoirs_objets) : l'IA le lance comme ses capacités.
+	pouvoirs = capacites_monstre.pouvoirs_portes(slots_monstre, caracts_tirees, get_doc) if slots_monstre else []
+	if pouvoirs:
+		snap["pouvoirs_objets"] = pouvoirs
 	# DEBUFFS du rôle (utils/debuffs_monstre) : un humanoïde à profil, au TIRAGE (comme son
 	# équipement : `equiper=False` = snapshot de référence déterministe, sans debuff).
 	if is_humanoide and equiper:
@@ -6764,6 +6768,45 @@ def _monstres_de_zone(combat_doc: dict, monstre: dict, zone: dict | None, grid: 
 						and any(c in cases for c in jetons.cases_emprise(m))]
 
 
+def _case_de_saut_monstre(combat_doc: dict, monstre: dict, effets: dict, grid: dict) -> tuple | None:
+	"""Case où un monstre se téléporte (`effets.saut`) pour mettre un joueur visible à portée de
+	son arme, ou None : une proie est déjà à portée, ses jambes suffisent à la rejoindre, ou
+	aucune case recevable (`_verifier_saut`, piège flairé évité). Un EMBUSQUÉ ne quitte pas son
+	poste à pied : ses jambes ne comptent pas pour une proie hors de sa laisse. À distance, la case la plus
+	ÉLOIGNÉE de la proie ; puis le saut le plus court. Ordre total, donc déterministe."""
+	cibles = _cibles_visibles(combat_doc, monstre)
+	allonge = max(1, int(_profil_arme_monstre(monstre).get("portee", monstre.get("portee", 1)) or 1))
+	jambes = max(0, _eff_int(monstre.get("deplacement")) - _eff_int(monstre.get("cells_moved")))
+	cells = grid["cells"]
+	ia = ia_monstre.ia_de(monstre)
+	poste = ia["deplacement"] == "embuscade"
+	if poste and _eff_int(monstre.get("cells_moved")):
+		return None   # il regagne son poste : pas de nouveau bond dans le même tour
+
+	def _a_pied(j: dict) -> int:
+		return 0 if poste and _hors_laisse(monstre, j, ia, allonge) else jambes
+
+	if not cibles or any(_cheby(monstre, j) <= allonge + _a_pied(j) and _vue_acteurs(cells, monstre, j) for j in cibles):
+		return None
+	portee, pos = _eff_int(effets.get("saut")), monstre["pos"]
+	evitees = _cases_evitees(combat_doc, monstre)
+	marge = portee + max(jetons.dims_jeton(monstre))
+	choix = []
+	for y in range(pos["y"] - marge, pos["y"] + marge + 1):
+		for x in range(pos["x"] - marge, pos["x"] + marge + 1):
+			if (x, y) in evitees or _verifier_saut(combat_doc, monstre, effets, x, y, grid):
+				continue
+			arrivee = dict(monstre, pos={"x": x, "y": y})
+			atteintes = [_cheby(arrivee, j) for j in cibles
+						 if _cheby(arrivee, j) <= allonge and _vue_acteurs(cells, arrivee, j)]
+			if atteintes:
+				choix.append((-min(atteintes), max(abs(x - pos["x"]), abs(y - pos["y"])), y, x))
+	if not choix:
+		return None
+	_, _, y, x = min(choix)
+	return x, y
+
+
 def _options_capacite_monstre(combat_doc: dict, monstre: dict, grid: dict) -> list:
 	"""Options d'IA : chaque capacité active payable et rechargée, × chaque cible à portée et
 	en vue (hostile) ou ses bénéficiaires (soutien). Effets résolus sur ses caracts."""
@@ -6777,6 +6820,15 @@ def _options_capacite_monstre(combat_doc: dict, monstre: dict, grid: dict) -> li
 		# Incantation et maintien FORMULÉS résolus sur ses caracts, comme pour le joueur.
 		cap = resoudre_temps(cap, caracts, effets)
 		base = {"cap": cap, "effets": effets, "source_id": cap["id"]}
+		if cap.get("pouvoir_de"):
+			# Pouvoir d'une pièce portée : le prix en SANG vaut pour lui comme pour le joueur.
+			if _eff_int(effets.get("cout_pv")) >= _eff_int(monstre.get("currentPV")):
+				continue
+			if effets.get("saut"):
+				case = _case_de_saut_monstre(combat_doc, monstre, effets, grid)
+				if case is None:
+					continue
+				base["saut"] = case
 		if cap.get("invocation"):
 			# INVOCATION : la créature EST l'effet. Notée par `capacites_monstre.score_option`,
 			# nulle tant que celles d'un lancement précédent du même sort tiennent encore.
@@ -6887,11 +6939,14 @@ def _lancer_capacite_monstre(combat_doc: dict, monstre: dict, option: dict,
 		monstre["currentPM"] = max(0, _eff_int(monstre.get("currentPM")) - _eff_int(cap.get("cout_pm")))
 		monstre["attaques"] = monstre.get("attaques", 0) + 1
 		_refresh_actions(monstre)
+	if cap.get("pouvoir_de"):
+		_payer_cout_pv(combat_doc, monstre, cap, _eff_int(effets.get("cout_pv")))
 	if _eff_int(cap.get("recharge")):
 		monstre.setdefault("recharges", {})[cap["id"]] = _eff_int(cap["recharge"])
 	combat_doc["log"].append(_avec_etat({
 		"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "sys",
-		"texte": f"{cap.get('icon', '✨')} {monstre['nom']} utilise {cap.get('nom', 'une capacité')} !",
+		"texte": f"{cap.get('icon', '✨')} {monstre['nom']} utilise {cap.get('nom', 'une capacité')}"
+				 + (f" ({cap['pouvoir_de']})" if cap.get("pouvoir_de") else "") + " !",
 	}, monstre))
 	# `maintien` sur la source : les parts duratives d'un sort maintenu portent `maintenu`
 	# (jamais décrémentées, balayées par `_rompre_concentration`), comme chez le joueur.
@@ -6923,6 +6978,8 @@ def _lancer_capacite_monstre(combat_doc: dict, monstre: dict, option: dict,
 			if _eff_int(effets.get("pm")):
 				b["currentPM"] = min(b.get("pm_max", 0), _eff_int(b.get("currentPM")) + _eff_int(effets["pm"]))
 			_appliquer_effet_sur_cible(combat_doc, b, source, effets, combat_doc["tour"], hostile=False)
+		if option.get("saut"):
+			_sauter(combat_doc, monstre, monstre, effets, *option["saut"], grid)
 		_enregistrer_concentration(combat_doc, monstre, cap, cible.get("id"))
 		return
 	inflige = 0
@@ -8319,13 +8376,15 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 
 	# CAPACITÉ (souffle, regard, cri…) : tentée d'abord depuis sa case — un dragon souffle
 	# de loin —, sinon après son déplacement. Une seule par tour (`capacite_lancee`).
+	depart = dict(monstre["pos"])
 	_tenter_capacite_monstre(combat_doc, monstre, grid)
+	bondi = monstre["pos"] != depart   # saut d'une pièce portée : il frappe là où il paraît
 	if not monstre["vivant"] or combat_doc["status"] != "active":
 		_avancer_tour(combat_doc)
 		return
-	if joueur.get("currentPV", 0) <= 0:
+	if joueur.get("currentPV", 0) <= 0 or bondi:
 		joueur = _cible_joueur(combat_doc, monstre)
-		if oublieux:
+		if oublieux and not bondi:
 			joueur = _cible_oubliee(combat_doc, monstre, joueur)
 		if joueur is None:
 			_avancer_tour(combat_doc)
@@ -8338,7 +8397,7 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 		vers = allie
 		steps, verbe = _rejoindre(combat_doc, monstre, allie, grid,
 								  ia_monstre.DISTANCE_PROTECTEUR), "se porte auprès de"
-	elif dep == "embuscade" and _hors_laisse(monstre, joueur, ia, portee):
+	elif dep == "embuscade" and not bondi and _hors_laisse(monstre, joueur, ia, portee):
 		vers = {"nom": "son poste"}
 		steps, verbe = _rejoindre(combat_doc, monstre, {"pos": monstre["poste"]}, grid, 0), "regagne"
 	elif dep == "meute" and not jetons.est_grand(monstre):
