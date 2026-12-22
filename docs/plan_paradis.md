@@ -1,6 +1,6 @@
 # Rome, vers le Paradis — arc narratif de rang S
 
-**État :** conception arbitrée. Le cadrage date du 10/12/2026 (quatre choix) et le reste du 11/12/2026 (cinq questionnaires de l'Auteur). **Rien en jeu** : dans le dump, Rome n'a que sa maison de guilde (`lieu:la_maison_des_sept_collines_*`).
+**État :** conception arbitrée (10 et 11/12/2026, puis questionnaires du 22/12/2026, § 12). **Écrit, à importer** : `dev/gen_quetes_du_paradis.py`, verrouillé par `tests/test_quetes_du_paradis.py`. Images et cartes de combat **provisoires** (§ 10).
 **Place :** après *L'Hekla* (rang A), avant *Yggdrasil* (rang S).
 **Récit canon :** `docs/lore/cites/20260820_decrire_rome_dans_telluris.md`, § La porte de Saint-Pierre.
 **Arbitrage :** `docs/archives/lore/cites/20260820_decrire_rome_dans_telluris.md`, § Arbitrage de l'Auteur — l'arc du Paradis.
@@ -35,8 +35,8 @@
 | 4 | Le récit du poète | La copie de Reykjavik s'arrête à l'Enfer. La suite, une remontée vers un Paradis, se trouve dans les bibliothèques des familles du Sénat. |
 | 5 | Aélis | Elle veut comparer deux portes naturelles. Elle n'entrera jamais dans la seconde. |
 
-**Ajouts à l'Hekla, déjà en jeu** :
-- **Gizurr**, au retour : une réplique qui annonce le rapport et la convocation ; le cachet aux clés est remis dès le rang A.
+**Ajouts à l'Hekla** (dans le lot du Paradis) :
+- **Gizurr**, au retour : il annonce le rapport et la convocation, et remet le **cachet aux clés** dès le rang A.
 - **L'archiviste** de la commanderie de Reykjavik (PNJ neuf) commence à parler de ce qu'on fait « là-bas ». Sa paume rougit, il se tait : « Pas même ici. »
 - La porte de Saint-Pierre ne s'ouvre qu'au **rang S**.
 
@@ -45,15 +45,16 @@
 | Personnage | Lignée | Rôle |
 |---|---|---|
 | **Le pape Grégoire** | elfe | Grand maître des Templiers. Il porte le nom de Grégoire le Grand, qui vit l'ange du mausolée. Il convoque l'aventurier et promet la porte. Il ne l'a **jamais franchie** : le secret lui a été transmis par fragments. |
-| **Marozia**, *senatrix* | humaine | Elle vient d'une vieille famille du Sénat et est inspirée de la Marozia réelle. Elle veut un témoin à elle de l'autre côté. |
-| **L'archiviste de Reykjavik** | à fixer | Il montre la malédiction avant Rome. |
+| **Marozia**, *senatrix* | humaine | Elle vient d'une vieille famille du Sénat et est inspirée de la Marozia réelle. Elle veut un témoin à elle de l'autre côté. Son secrétaire **Albéric** tient l'antichambre. |
+| **Pétronille**, doyenne de la garde de la porte | naine | La voix **conservatrice** : sincère, elle voudrait que celui qui descend ne remonte pas parler. Personnalité d'influence opposée à Marozia ; ni combat, ni faction. |
+| **L'archiviste de Reykjavik**, Ísleifr | hobbit | Il montre la malédiction avant Rome. |
 | **Les gardiens de la grotte** | foule mêlée | Templiers héritiers des Luperques de Rémus. Ils parlent de ce qu'ils voient, jamais de ce que fait l'ordre. |
 | **Saint Pierre** | — | Portier de la cité céleste, avec ses clés et son livre. Il est le miroir de Minos. |
 | **Gabriel** | — | Le messager, aux phrases qui se retournent. |
 | **Raphaël** | — | « Dieu guérit ». Il répond sur les ombres des Limbes. |
 | **Uriel** | — | Gardien de la lumière de la cité. Il parle des Veilleurs comme de « regardants ». |
 | **Michel** | — | « Qui est comme Dieu ? ». Il répond à « qui jette ? ». |
-| **Métatron** | — | La **Voix de Dieu** : intermédiaire suprême entre Dieu et les Anthropes, scribe céleste, gardien le plus proche du trône. Dieu n'est pas là ; Métatron ne L'a pas vu depuis des éons et applique les derniers ordres restés **gravés dans son être**. Le suspect que l'aventurier vient confronter (Auteur, 20/12/2026). |
+| **Métatron** | — | La **Voix de Dieu** : intermédiaire suprême entre Dieu et les Anthropes, scribe céleste, gardien le plus proche du trône. Dieu n'est pas là ; Métatron ne L'a pas vu depuis des éons et applique les derniers ordres restés **gravés dans son être**. Le suspect que l'aventurier vient confronter (Auteur, 20/12/2026). **Il fut Hénoch** (Auteur, 22/12/2026) : un seul personnage, jamais nommé ainsi au joueur (§ 6). |
 | **Aélis de Montfaucon** | humaine | Elle attend à Saint-Ange, ne descend pas et **vouvoie** l'aventurier. |
 
 ## 4. Acte I — Rome, les deux maîtres (fin du rang A)
@@ -81,14 +82,16 @@
 
 La prison de l'Hekla exécute les sentences ; ici, on les prononce.
 
-| Donjon à étages | Instances | Figures | Grade |
+| Salle gardée | Instance | Gardien | Grade |
 |---|---|---|---|
-| 1 | **recevoir**, **peser** | Gabriel, Raphaël | 5 |
-| 2 | **inscrire**, **envoyer** | Uriel, Michel | 6 |
+| 1 | **recevoir** | Gabriel | 5 |
+| 2 | **peser** | Raphaël | 5 |
+| 3 | **inscrire** | Uriel | 6 |
+| 4 | **envoyer** | Michel | 6 |
 | Sommet | le trône | **Métatron** ; Dieu absent | dialogue seul |
 
-- **Donjons à étages** : chacun est un seul combat (`utils/donjon.py`). On passe du premier au second par une barrière d'accès qui s'ouvre pour toujours une fois le premier vaincu, comme les seuils de l'Hekla.
-- **Pas tous de doux agneaux** : les combats viennent des instances qui refusent l'intrus non inscrit.
+- **Salles gardées enchaînées**, comme l'Hekla (Auteur, 22/12/2026 ; remplace les deux donjons à étages) : quatre espaces à parcourir, un archange à chaque passage. On lui parle, puis on le combat ; sa défaite ouvre la suite **pour toujours**.
+- **Pas tous de doux agneaux** : les archanges refusent l'intrus non inscrit, et ce sont **eux** que l'on combat.
 - **Figures** :
   - **Gabriel** : « Nous servons celui qui nous a donné notre existence », « Votre monde n'est pas notre monde », « Vos dieux vous ont menti » ;
   - **Raphaël** : les âmes (§ 7) ;
@@ -99,7 +102,9 @@ La prison de l'Hekla exécute les sentences ; ici, on les prononce.
   - **Le face-à-face** : l'aventurier vient chercher l'auteur de son histoire. Métatron lit l'ordre gravé qui touche à son départ (`intro.raison`, comme le livre de Pierre § 7) et s'arrête là : « Je ne l'ai pas écrit. Je le dis. »
   - Il distingue ce qu'il **sait** (le texte gravé), ce qu'il **croit** (que l'ordre vaut encore) et ce qu'il **tait** (depuis quand il n'a plus reçu d'ordre). Sincère, trompé ou trompeur : rien ne permet de trancher.
   - Il ne fait pas un exposé de la cosmologie. Il répond à « qui jette ? » par la loi, jamais par l'auteur de la loi.
-  - Proposé : Métatron serait Hénoch, un Veilleur d'en bas devenu la Voix d'en haut ; il parlerait en hénochien.
+  - **L'ordre ne nomme pas l'aventurier** (Auteur, 22/12/2026) : ses mots s'ajustent à son histoire, mais il vise un lieu, une saison, ou personne. Le fait reste vrai, le sens s'effondre ; aucune prédestination.
+  - **Hénochien** : il lit d'abord l'ordre dans la langue gravée (l'aventurier reconnaît les signes de l'ossuaire, de Jumièges, de l'arche), puis le redit en langue commune. Il ne livre pas le sens des anciennes traces.
+  - **Hénoch, « rumeur, et une faille »** : les anges disent que la Voix fut un homme ; Métatron répond « Ce n'est pas gravé. » ; mais il est le seul, au Paradis, **sans ligne dans le livre de Pierre**. ⚠️ Vérité pour l'Auteur seul : il est Hénoch, pris vivant, donc jamais jugé. Aucun texte du jeu ne le dit.
 
 ### Le choix définitif
 
@@ -108,7 +113,9 @@ Le tribunal présente l'**issue du Cocyte** comme une sentence à exécuter : il
 | Choix | Ce qu'il signifie | Conséquence |
 |---|---|---|
 | **Sceller** | croire les anges | L'issue ne s'ouvre plus pour ce personnage (barrière d'accès sur la sortie du Cocyte). **Gizurr l'apprend** : une main venue d'ailleurs a fermé sa porte de trop, ce qui l'inquiète autant que cela le soulage. |
-| **Refuser** | croire Lucifer | **Jugé par contumace** : il peut revenir, mais une instance du tribunal se dresse contre lui à chaque passage et **barre** le chemin (un combat obligatoire, là où les autres gardiens ne sont plus qu'un défi facultatif ; aucune fermeture). |
+| **Refuser** | croire Lucifer | **Jugé par contumace** : il peut revenir, mais une instance du tribunal se dresse contre lui à chaque passage et **barre** le chemin (**Michel**, à la porte de la cité : combat obligatoire à chaque montée ; les autres gardiens restent un défi facultatif ; aucune fermeture). |
+
+L'acte est un objet : Métatron remet le **sceau de l'issue** ; on le pose sur la marche du trône (*sceller*), ou on le rend à Michel (*refuser*). Deux quêtes exclusives gardent la trace du choix.
 
 Dans les deux cas, les dialogues changent, une entrée s'ajoute au carnet, et rien ne change pour les autres joueurs.
 
@@ -132,7 +139,7 @@ Dans les deux cas, les dialogues changent, une entrée s'ajoute au carnet, et ri
 - **Ouvertures** :
   - le livre de Pierre, le registre de Minos et la Tablette des destins forment-ils une même mémoire ? C'est la piste des fragments des Archives akashiques (S+) ;
   - les mondes précèdent-ils les récits ? C'est la piste d'Yggdrasil ;
-  - proposé : au mur rouge de la nécropole, une trace gravée en hénochien montre un arbre mort, le « même lieu » de Maëlys vu de l'autre côté, et mène vers Yggdrasil (Grigori, fil transversal).
+  - au mur rouge de la nécropole, une trace gravée en hénochien montre un arbre mort : la porte rouge de Maëlys, **reconnue, jamais prouvée** (Auteur, 22/12/2026). Un gardien donne une explication banale (l'enduit). La piste mène à Yggdrasil.
 
 ## 9. Règles de cohérence
 
@@ -148,12 +155,13 @@ Dans les deux cas, les dialogues changent, une entrée s'ajoute au carnet, et ri
   - épreuve d'accès : **800** ;
   - siège du sommet et récit à Aélis : **1 600**, en une seule quête, comme la quête de 800 XP de l'Hekla ;
   - les gardiens donnent l'XP de monstre.
-- **Grades** : donjon 1 au grade 5, donjon 2 au grade 6 (niveau d'Échidna).
+- **Grades** : Gabriel et Raphaël au grade 5, Uriel et Michel au grade 6 (niveau d'Échidna).
 - **Gardiens vaincus** (Auteur, 11/12/2026, révisé pour l'Hekla ET le Paradis) : le passage qu'ouvre la victoire reste ouvert **pour toujours**, mais le gardien **reprend son poste à la visite suivante** de ce personnage (état par personnage, pas le délai global de `combat_arrivee`). Le combat devient un **défi facultatif** : on passe sans combattre, ou on lui reparle pour le défier. Il **se souvient** de sa défaite (une réplique propre à chaque gardien, puis le défi). Une victoire répétée rapporte **l'XP et la dépouille du monstre**, jamais de nouveau l'XP de quête ni une récompense narrative. Seule exception : pour le **jugé par contumace**, l'instance hostile **barre** le passage à chaque montée, sans défi facultatif.
 - **Lieux de surface** :
   - à Rome : Château Saint-Ange, Panthéon, Colisée, bibliothèque du Sénat, grotte de la Louve, porte du Capitole (close), basilique Saint-Pierre et nécropole ;
-  - à Reykjavik : la commanderie, pour l'archiviste.
-- **Images** : en lot Gemini (CLAUDE.md § 22), prompts complets commençant par « Réalise l'image de… » ; les battlemaps finissent par « La vue est aérienne. C'est une battlemap. » Le coût est à annoncer avant de soumettre.
+  - à Reykjavik : la commanderie, pour l'archiviste ;
+  - trois sanctuaires clos à l'autre bout des portails : commanderie de Jérusalem, portail d'Athènes, Sainte-Sophie.
+- **Images** : en lot Gemini (CLAUDE.md § 22), prompts complets commençant par « Réalise l'image de… » ; les battlemaps finissent par « La vue est aérienne. C'est une battlemap. » Le coût est à annoncer avant de soumettre : `python dev/gen_images_paradis.py compter`. En attendant, chaque lieu, portrait et espèce montre une image **déjà au dépôt** ; le générateur prend l'image définitive dès qu'elle existe, il suffit de le rejouer. Les **grilles** des quatre salles sont celles des cartes provisoires : à redessiner dans l'éditeur quand les vraies cartes arrivent.
 - **Générateur** : unique, `dev/gen_quetes_du_paradis.py`, qui écrit **un seul** `jsons/quetes_du_paradis_a_importer.json`. Il ajoute aussi la réplique de Gizurr et l'archiviste à l'Hekla.
 
 ## 11. Continuité
@@ -165,3 +173,21 @@ Dans les deux cas, les dialogues changent, une entrée s'ajoute au carnet, et ri
 | Sceller ou non l'issue du Cocyte | Acte III | Michel, Gizurr | Issue fermée, ou jugé par contumace | Dialogues de Gizurr, d'Aélis, des anges et de Lucifer |
 | Ce qu'on tait à Aélis | Acte IV | Aélis | Fragments seulement | Yggdrasil, S+ |
 | Ce que Métatron a lu | Acte III | Métatron | Carnet | Le récit personnel ne tient plus : Yggdrasil, S+ |
+
+## 12. Arbitrages du 22/12/2026
+
+| Sujet | Décision de l'Auteur |
+|---|---|
+| Hénoch et Métatron | Un seul personnage ; « rumeur, et une faille » |
+| Hénochien | Lu, puis traduit ; les anciennes traces gardent leur secret |
+| Ordre gravé | Ne nomme pas l'aventurier |
+| Mur rouge | Reconnu, jamais prouvé |
+| Combats | Salles gardées, comme l'Hekla ; les quatre archanges sont les gardiens |
+| Contumace | Michel, à la porte de la cité, à chaque montée |
+| Templiers conservateurs | Une voix (Pétronille), par l'influence, contre Marozia |
+| Choix passés | Échidna (parole ou combat) et l'épreuve de l'Hekla (chasse ou ruse) changent des répliques et l'opinion de départ de Marozia ; aucun verrou |
+| Portails de Rome | Saint-Ange ↔ Jérusalem, Panthéon ↔ Athènes, Sainte-Sophie ↔ Rome |
+| Rang S | Reconnu à Rome **ou** à Lutècia |
+| Images | Script de prompts et images provisoires |
+
+**Épreuve B, en jeu** : le moteur ne sait pas lire l'étape d'influence dans un dialogue. L'épreuve est donc une quête de l'antichambre (*Les trois familles* : une énigme d'association dont les indices se cueillent dans Rome) ; réussie, elle monte l'opinion de Marozia, et ses offres d'influence suivent. Une condition d'étape d'influence reste **à proposer** à l'Auteur.
