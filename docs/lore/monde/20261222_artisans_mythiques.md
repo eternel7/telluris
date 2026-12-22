@@ -1,0 +1,83 @@
+# Les artisans mythiques — ceux qu'on va chercher quand plus personne ne sait
+
+Il y a des objets qu'aucun atelier ne reprend. On les pose sur le comptoir d'un armurier ; il les retourne, passe le pouce sur la lanière ou sur le fil, et les rend. Ils n'ont pas été faits comme on fait les choses. Alors, à voix plus basse, il parle de quelqu'un.
+
+Chaque peuple connaît ce quelqu'un sous un autre nom. Ici un forgeron, là un sculpteur, une tisseuse, un potier, un maître du bois. Aucun n'est la copie d'un autre. Ils ont en commun de travailler **ce qu'on leur apporte**, même quand nul ne sait comment la chose fut faite, et de ne pas travailler pour n'importe qui.
+
+## Ce qu'ils demandent
+
+On ne les paie pas d'abord. Il faut les trouver, puis montrer qu'on mérite leur temps : une **épreuve**, une seule fois. Ensuite, chaque pièce coûte une **offrande**, une matière au moins aussi rare que l'objet posé sur l'enclume, et le client apporte ce qu'il veut y voir entrer. Leur art ne passe pas outre les lois de la matière : ce qui ne se marie pas ailleurs ne se marie pas chez eux.
+
+## L'Islande : la Forge des Deux Frères
+
+Au nord-est d'Akureyri, près du lac de Mývatn, la lave a figé des tours, des arches et des couloirs. On les appelle **Dimmuborgir**, les châteaux noirs. Les nuits sans vent, un marteau y sonne, et le sol le rend sous les pieds. Le bruit vient de plus bas, de sous le **Krafla**.
+
+Deux nains y tiennent une forge. **Sindri** ne lève pas les yeux du métal. **Brokkr** pompe le soufflet, parle pour deux, et l'une de ses paupières garde une fente blanche. Les sagas disent pourquoi. Loki avait parié sa tête que les deux frères ne feraient pas mieux que les **fils d'Ivaldi**. Pendant que le marteau de Thor était au feu, une mouche se posa sur la main de Brokkr, puis sur son cou, puis sur sa paupière, jusqu'au sang. Il s'essuya l'œil, le temps d'un geste, et le manche resta trop court. Les frères gagnèrent le pari. On ne parle pas du manche devant eux.
+
+Ils reprennent **toute arme**, fouets compris, et les **armures de métal**. À qui veut les voir travailler, Brokkr montre le soufflet.
+
+## La Norvège : les rivaux
+
+Les **fils d'Ivaldi** firent la lance Gungnir, le navire Skíðblaðnir et la chevelure d'or de Sif. On les dit au-delà de **Nidaros**, derrière une cascade prise par la glace, du côté du Jötunheim : *Le Comptoir d'Ivaldi*. Ils ont perdu un pari, et ne l'ont pas digéré.
+
+## L'Irlande : les trois
+
+Trois artisans y travaillent la même œuvre : **Goibniu** forge, **Luchta** taille le bois, **Credne** ajuste les métaux précieux. Le premier est sous un tertre de Brú na Bóinne (*La Forge de l'Immortel*), le deuxième dans une cabane des bois voisins dont la porte ne s'ouvre qu'aux invités (*Le Bois des Anciens*), le troisième au bas d'un puits, sous les collines de Tara (*L'Orfèvrerie de Tara*). Les armes de Goibniu ne sont pas les plus fortes ; ce sont celles qui durent.
+
+## Les autres noms qu'on cite
+
+Rien de ce qui suit n'est arrêté : ce sont des lieux et des noms proposés.
+
+**Au nord et à l'ouest**
+
+- ?{**Völundr**, ou Wayland, forgeron mutilé et longtemps captif : sous un tumulus d'Angleterre qui porte son nom (*La Forge du Prisonnier*).}?
+- ?{**Ilmarinen**, qui forgea le Sampo : une ancienne mine de fer de Carélie (*La Forge du Sampo*).}?
+
+**Autour de la Méditerranée et vers l'Orient**
+
+- ?{**Héphaïstos**, sous l'Etna, par un portail près de Catane (*L'Atelier du Feu éternel*) ; à côté, les **Cyclopes** et *Les Trois Enclumes*.}?
+- ?{**Dédale**, à Knossos, dans un atelier qui change de plan (*L'Atelier du Labyrinthe*).}?
+- ?{**Arachné**, dans une grotte de Lydie, au bout de galeries tendues de toiles (*La Toile d'Arachné*) : le tissu et le cuir.}?
+- ?{**Ptah**, sous Memphis (*La Maison du Premier Artisan*) ; **Khnum**, à Éléphantine, au tour de potier (*L'Atelier du Premier Tour*).}?
+- ?{**Kothar-wa-Khasis**, sous Ougarit (*La Maison de l'Artisan Savant*).}?
+- ?{**Tubal-Caïn**, dans une mine du Caucase que garde une communauté de forgerons (*La Première Forge*).}?
+
+**En Afrique**
+
+- ?{**Ogun**, dans la forêt sacrée d'Ile-Ife, avec l'accord de ses gardiens (*La Forge du Premier Fer*).}?
+- ?{**Le Premier Forgeron**, dans la falaise de Bandiagara (*L'Enclume des Ancêtres*).}?
+- ?{**Le Maître des Bronzes**, au Bénin (*La Cour des Bronziers*).}?
+
+**En Asie**
+
+- ?{**Amakuni**, au Yamato (*La Première Lame*) ; **Masamune**, à Kamakura (*La Forge de la Lune*).}?
+- ?{**Ou Yezi**, dans les montagnes de Yue (*Le Fourneau des Cinq Métaux*) ; **Gan Jiang et Mo Ye**, au Jiangnan, qui font les armes par paires (*Les Deux Épées*).}?
+- ?{**Lu Ban**, au Shandong, maître des charpentiers (*La Maison des Mille Mécanismes*).}?
+- ?{**Tvashtri**, au-delà des montagnes du Népal (*La Forge du Vajra*) ; **Vishvakarma**, près du Kailash (*Le Pavillon des Mille Plans*).}?
+
+**Dans les Amériques**, où l'on travaille le jade, l'obsidienne, l'or et la plume plutôt que le fer
+
+- ?{**Xipe Totec**, sous le grand temple de Tenochtitlan (*La Maison du Renouveau*) ; **le Maître des Plumes**, dans la même cité (*Les Ailes du Soleil*).}?
+- ?{**Quetzalcoatl**, à Teotihuacan (*Le Pavillon du Serpent à Plumes*).}?
+- ?{**Le Maître de Jade**, sous les temples de Palenque (*Le Cœur de Jade*).}?
+- ?{**Le Maître des Pierres**, à Cusco (*La Pierre sans Joint*).}?
+- ?{**Le Maître de Turquoise**, au pays des Diné, dont l'atelier voyage avec sa famille (*L'Argent et la Turquoise*).}?
+
+**Sur l'océan**
+
+- ?{**Ruatepupuke**, qui rapporta la sculpture du monde sous la mer : côte orientale de l'île du Nord d'Aotearoa (*La Maison des Ancêtres*).}?
+- ?{**Māui**, sur une île qui n'apparaît que par certaines mers (*L'Hameçon du Monde*).}?
+- ?{**Le Tohunga Tā Moko**, en Aotearoa, qui ne travaille pas les objets mais la peau (*La Peau des Ancêtres*).}?
+
+## Propositions
+
+- ?{Les artisans se passent l'ouvrage : une lame commandée à l'un demande un métal travaillé par un autre et une garde ciselée par un troisième.}?
+- ?{Dédale, Vishvakarma et Ptah en savent plus que leur métier sur la façon dont le monde est fait, sans connaître la vérité.}?
+
+## 🗂 Échanges de travail
+
+- **Source :** échange ChatGPT remis par l'Auteur en PDF (deux réponses, fusionnées) ; séance Claude Code.
+- **Créée :** 22/12/2026
+- **Statut :** **décidé** par l'Auteur (questionnaires) : l'Islande avec Brokkr et Sindri, leur lieu, leurs objets, l'épreuve et l'offrande ; puis Nidaros et les fils d'Ivaldi ; puis l'Irlande et ses trois artisans. Les autres artisans sont **proposés**. Rien en jeu.
+- **Règles et mise en jeu :** [Les artisans de légende en jeu](../systemes/20261222_artisans_de_legende.md).
+- **Liste complète** (spécialités, accès, traditions) : archivée dans `docs/archives/lore/monde/20261222_artisans_mythiques.md`.

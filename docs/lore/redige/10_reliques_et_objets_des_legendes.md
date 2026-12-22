@@ -52,6 +52,12 @@ Ces objets ne se ressemblent pas, et on ne les approche pas pour les mêmes rais
 
 Celui qui les rassemble finit par s'apercevoir qu'il ne collectionne pas des merveilles : il recompose un savoir que quelqu'un a mis en morceaux.
 
+## Ceux qui savent encore
+
+Certains objets ne se reprennent dans aucun atelier : nul ne sait comment ils furent faits. On cite alors les **artisans mythiques**, qui travaillent ce qu'on leur apporte, à condition d'avoir réussi leur épreuve et de poser, à côté de la pièce, une offrande qui la vaille.
+
+En Islande, **Brokkr et Sindri** forgent sous le Krafla, au nord-est d'Akureyri ; on y descend par **Dimmuborgir**, les châteaux noirs de lave. Leurs rivaux, les **fils d'Ivaldi**, sont en Norvège, au-delà de Nidaros. En Irlande, **Goibniu**, **Luchta** et **Credne** se partagent le fer, le bois et les métaux précieux. D'autres peuples ont d'autres noms *(proposé, non tranché)*.
+
 ---
 
-Sources : [Contenants des légendes](../monde/20261102_sacs_des_legendes.md) · [Les reliques interdites](../monde/20261126_reliques_interdites.md) · [Les Archives akashiques](../monde/20261125_archives_akashiques.md) · [Aksoum](../cites/20261101_histoire_d_aksoum.md)
+Sources : [Les artisans mythiques](../monde/20261222_artisans_mythiques.md) · [Contenants des légendes](../monde/20261102_sacs_des_legendes.md) · [Les reliques interdites](../monde/20261126_reliques_interdites.md) · [Les Archives akashiques](../monde/20261125_archives_akashiques.md) · [Aksoum](../cites/20261101_histoire_d_aksoum.md)

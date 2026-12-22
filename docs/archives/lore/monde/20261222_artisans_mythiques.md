@@ -8,10 +8,10 @@ mis_a_jour: 2026-12-22
 
 # Artisans mythiques de Telluris
 
-> **Statut : propositions de ChatGPT, à trier.** Rien ici n'est canon tant que l'Auteur ne l'a pas retenu.
+> **Statut : propositions de ChatGPT.** Rien ici n'est canon tant que l'Auteur ne l'a pas retenu.
 > Boutiques, portails et accès sont inventés pour Telluris ; certains sites (Knossos, Wayland's Smithy) sont
 > réellement associés aux légendes. Les artisans marqués **(original)** ne viennent d'aucun mythe attesté.
-> Décisions de l'Auteur et mise en jeu : `docs/conception_artisans_de_legende.md`.
+> Récit : `docs/lore/monde/20261222_artisans_mythiques.md` ; règles et mise en jeu : `docs/lore/systemes/20261222_artisans_de_legende.md`.
 
 ## 1. Principes
 

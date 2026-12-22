@@ -168,13 +168,18 @@ fabrication ordinaires ; il demande que les matières lui soient fournies (rése
   fouets des Furies (Alecto, Mégère, Tisiphone), Croc des Malebranche, Fléau du glouton, Rame du nocher, Sceptre du
   juge des âmes, Trident du Styx, Bracelets de terre d'Antée, Écaille de mue impériale, Kársnautr, Seiðstafr.
   Deux autres sont `non_personnalisable` (dépouilles du géant du Mont-Saint-Michel).
-- **Arbitré (Auteur, 22/12)** : Islande d'abord, Irlande dans un second lot ; chaque artisan accepte tout objet de SA
+- **Arbitré (Auteur, 22/12)** : Islande, puis Norvège (Nidaros), puis Irlande ; chaque artisan accepte tout objet de SA
   famille ; une épreuve (quête) une fois pour toutes, puis une offrande rare par pièce ; matières apportées par le
   joueur, petite réserve facturée selon l'artisan ; rumeurs par les clients des tavernes, les artisans de Reykjavik,
-  un livre et 🔎 Se renseigner. Liste (34 artisans) : `docs/a trier/artisans-mythiques-de-telluris.md` ; cadrage et
-  points à trancher : `docs/conception_artisans_de_legende.md`.
+  un livre et 🔎 Se renseigner. Objets d'Islande : toutes
+  les armes et les armures de métal ; aucun rang exigé ; images : prompts et coût d'abord.
+- **Documents** : récit `docs/lore/monde/20261222_artisans_mythiques.md` · règles et lots
+  `docs/lore/systemes/20261222_artisans_de_legende.md` · liste complète des 34 artisans
+  `docs/archives/lore/monde/20261222_artisans_mythiques.md`.
 - [ ] **Moteur** : pièce apportée façonnée hors catalogue ; tout le reste (`matiere_acceptee`, conflits, plafonds) inchangé.
-- [ ] **Lot 1, Islande** : Brokkr et Sindri (à confirmer), leur forge, l'épreuve, les rumeurs.
+- [ ] **Lot 1, Islande** : Brokkr et Sindri, sous le Krafla par Dimmuborgir ; épreuve « Tenir le soufflet » ; rumeurs.
+- [ ] À trancher : la braise de l'épreuve n'existe que dans un donjon de rang B ; une salamandre dans les galeries du
+  Krafla lèverait ce rang de fait.
 - [ ] **Lot 2, Norvège** : les fils d'Ivaldi ; demande la cité de **Nidaros**, dont seul le sanctuaire-portail existe.
 - [ ] **Lot 3, Irlande** : Goibniu, Luchta, Credne ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour l'atteindre.
 
