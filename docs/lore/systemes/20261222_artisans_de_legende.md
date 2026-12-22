@@ -85,6 +85,6 @@ Prompts écrits et coût annoncé d'abord ; aucun lot Gemini sans l'accord de l'
 
 ## 🗂 Échanges de travail
 
-- **Constat (dump du 22/12/2026)** : 12 armes et armures façonnables n'ont aucune recette, dont les trois fouets des Furies ; la liste est dans `docs/roadmap.md` § 6 bis.
+- **Constat (dump du 22/12/2026)** : 12 armes et armures façonnables n'ont aucune recette : fouets d'Alecto, de Mégère et de Tisiphone, Croc des Malebranche, Fléau du glouton, Rame du nocher, Sceptre du juge des âmes, Trident du Styx, Bracelets de terre d'Antée, Écaille de mue impériale, Kársnautr, Seiðstafr. Les deux premiers lots les couvrent toutes.
 - **Hors du lot 1** : deux de ces douze objets, les Bracelets de terre d'Antée (tissu) et l'Écaille de mue impériale (portée au cou), n'entrent pas dans la famille des deux frères.
 - **Liste complète des artisans** : `docs/archives/lore/monde/20261222_artisans_mythiques.md`.
