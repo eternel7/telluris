@@ -429,7 +429,9 @@ def _magie_d_espece(espece: dict, profil: dict | None, get_doc_fn) -> dict:
 
 def _arsenal_du_tour(actor: dict, arsenal: dict) -> dict:
 	"""Arsenal partagé + sorts tirés par CE spécimen (portés par son snapshot)."""
-	sorts, soutiens = actor.get("_sim_sorts"), actor.get("_sim_soutiens")
+	recharges = actor.get("recharges") or {}   # pouvoir de pièce en recharge : pas ce tour
+	sorts, soutiens = ([c for c in actor.get(cle) or [] if recharges.get(c.get("id"), 0) <= 0]
+					   for cle in ("_sim_sorts", "_sim_soutiens"))
 	if not sorts and not soutiens:
 		return arsenal
 	return {**arsenal, "sorts": list(arsenal.get("sorts") or []) + list(sorts or []),

@@ -562,3 +562,11 @@ def test_le_pouvoir_d_une_piece_se_recharge(monkeypatch):
 		if combat_mod._tenter_capacite_monstre(doc, m, doc["grid"]):
 			lances.append(tour)
 	assert lances == [0, cm.RECHARGE_POUVOIR, 2 * cm.RECHARGE_POUVOIR]
+
+
+def test_le_simulateur_tait_un_pouvoir_en_recharge():
+	from utils import simulateur
+	actor = {"_sim_sorts": [{"id": "sort:a"}, {"id": "sort:b"}], "_sim_soutiens": [{"id": "sort:c"}],
+			 "recharges": {"sort:a": 2, "sort:c": 1}}
+	assert simulateur._arsenal_du_tour(actor, {})["sorts"] == [{"id": "sort:b"}]
+	assert simulateur._arsenal_du_tour(actor, {})["soutiens"] == []
