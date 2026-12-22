@@ -401,6 +401,8 @@ MAGIE = {
 	"samael": ["magie_necromancie_6"],
 	"paimon": ["magie_illusoire_6"],
 	"lucifugus": ["magie_demonologie_6"],
+	# Yggdrasil (dev/gen_monstres_yggdrasil.py, 22/12) : la clarté du veilleur.
+	"heimdall": ["magie_sainte_5"],
 }
 
 # Tags d'IA.
@@ -530,6 +532,22 @@ for _c, _especes in {
 }.items():
 	for _e in _especes:
 		ATTRIBUTION.setdefault(_e, []).append(_c)
+# Yggdrasil (dev/gen_monstres_yggdrasil.py, 22/12) : le givre du col, le hurlement au seuil des morts, le venin de la
+# racine. ⚠️ Un bloc par arc : une clé répétée dans un même dict effacerait la première.
+for _c, _especes in {
+	"souffle_de_givre": ["thrymr"],
+	"hurlement_terrifiant": ["garm", "heimdall"],
+	"venin": ["nidhoggr"],
+	"souffle_empoisonne": ["nidhoggr"],
+}.items():
+	for _e in _especes:
+		ATTRIBUTION.setdefault(_e, []).append(_c)
+for _tag, _especes in {
+	"ia_berserker": ["thrymr"],
+	"ia_predateur": ["garm"],
+}.items():
+	for _e in _especes:
+		IA.setdefault(_e, []).append(_tag)
 
 
 def doc_competence(suffixe: str) -> dict:

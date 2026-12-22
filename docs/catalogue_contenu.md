@@ -136,6 +136,15 @@ Verrouillé par `tests/test_quetes_de_l_hekla.py`.
 
 ### Le Paradis — l'arc de rang S, de Rome à Métatron
 Contenu : `dev/gen_quetes_du_paradis.py` (+ espèces `dev/gen_monstres_paradis.py`, images `dev/gen_images_paradis.py`) → **un seul** `jsons/quetes_du_paradis_a_importer.json`. Conception : `docs/plan_paradis.md`.
+
+#### Yggdrasil (rang S, 22/12)
+- **Offrande** : Þóra, service `vente` à prix nul ; le `trophee` est l'offrande (relevé de Mu, cachet aux clés, carte d'aventurier), l'article un galet qui ouvre `lieu:pied_de_l_arbre`. `lieu_visite` et `event:uppsala_grand_blot` l'ouvrent aussi.
+- **Trois branches libres** depuis le pied de l'arbre : Þrymr → Vafþrúðnir (`enigme:la_joute_de_vafthrudnir`) ; Garm → Móðguðr (clou) → la voyante ; Heimdall → la cour. `enigme:les_trois_recits` ouvre Hliðskjálf, dont la visite ouvre `lieu:puits_d_urd`.
+- **Cinq noms d'un vieil homme** (Gangleri, Gagnráðr, Vegtam, Grímnir, Odin) : aucun texte ne les relie. ⚠️ `REPONSES` est la seule source des mots que le joueur dit aux masques et qu'Odin répète.
+- **Choix exclusif sans XP** : `quete:graver_la_baguette` (Skuld) / `quete:laisser_la_baguette_vierge` (Urd). Puis `quete:celles_qui_gravent` (Aélis, 1 600 XP) contre le copeau de Verdandi. Facultative : `quete:le_messager_du_tronc`.
+- ⚠️ Aélis (Rome) et Métatron ont deux nœuds de plus, écrits dans `gen_quetes_du_paradis.py` et livrés ici. Aélis quitte Saint-Ange après la première visite de l'enclos.
+
+Contenu : `dev/gen_quetes_d_yggdrasil.py` (+ espèces `dev/gen_monstres_yggdrasil.py`, images `dev/gen_images_yggdrasil.py`) → **un seul** `jsons/quetes_d_yggdrasil_a_importer.json`. Conception : `docs/plan_yggdrasil.md`. Verrouillé par `tests/test_quetes_d_yggdrasil.py`.
 - **Moteur** : constructeurs et gardes de `gen_quetes_de_l_hekla` chargé en instance privée, globales remplacées ; ⚠️ Gizurr, Lucifer, la commanderie et l'issue du Cocyte sont écrits par les DEUX générateurs, chacun garde les ajouts de l'autre.
 - **Chemin** : cachet de Gizurr → Saint-Ange (route, ou portails de Jérusalem, Athènes, Sainte-Sophie) → épreuve (Colisée **ou** Marozia, apports EXCLUSIFS) → nécropole, mur rouge, rang S (Rome **ou** Lutècia) → quatre archanges → trône.
 - **Choix** : deux apports sans XP sur le même sceau (`quete:sceller_l_issue_du_cocyte`, `quete:refuser_la_sentence`), lus partout par `quete_reussie`. Refus ⇒ `lieu:combat_de_la_contumace` barre le parvis à chaque montée (`gardien_a_son_poste`).

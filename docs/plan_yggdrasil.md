@@ -1,6 +1,6 @@
 # Yggdrasil — arc narratif de rang S
 
-**État :** cadrage arbitré (phase A de `telluris-scenarios`, deux questionnaires de l'Auteur, 22/12/2026, § 1). **Rien en jeu.** Reste la phase B : dialogues, puis générateur.
+**État :** cadrage arbitré (phase A de `telluris-scenarios`, deux questionnaires de l'Auteur, 22/12/2026, § 1). **Écrit, à importer** (22/12) : `dev/gen_quetes_d_yggdrasil.py`, verrouillé par `tests/test_quetes_d_yggdrasil.py`. Images et grilles de combat **provisoires** (§ 12).
 **Place :** après *Rome, vers le Paradis* (S), avant *Celui qui était avant* (S+).
 **Canon :** `docs/lore/monde/20261205_les_dieux_souverains.md` § Odin, `docs/lore/personnages/20261220_trame_principale_trois_fils.md`.
 **En parallèle :** Babylone, `docs/plan_babylone.md`.
@@ -22,7 +22,7 @@
 | Vers le S+ | **Une main de trop** : une quatrième écriture sur le bois, plus ancienne que celles des Nornes, déjà vue, jamais lue |
 | Cité en parallèle | **Babylone** |
 | Uppsala | Séance de lore écrite et arbitrée : `docs/lore/cites/20261222_histoire_d_uppsala.md` |
-| Ce qu'on offre au puits | **Au choix parmi trois** : la copie du relevé de Mu, le cachet aux clés de Rome, un objet des premiers rangs. La gardienne commente chaque choix |
+| Ce qu'on offre au puits | **Au choix parmi trois** : la copie du relevé de Mu, le cachet aux clés de Rome, la **carte d'aventurier** (objet des premiers rangs). La gardienne commente chaque choix |
 
 ## 2. Du Paradis à Yggdrasil : ce qui pousse à partir
 
@@ -39,7 +39,7 @@
 
 **La décision comble ce trou** : à Rome, l'aventurier a trouvé la voix ; au nord, il va chercher la **main**.
 
-**À ajouter au Paradis** dans le lot d'Yggdrasil (deux nœuds neufs, texte à finir en phase B) :
+**À ajouter au Paradis** dans le lot d'Yggdrasil (deux nœuds neufs) :
 
 - **Aélis**, après `lisait` : « Dans le Nord, on ne dit pas que c'est écrit. On dit que ça s'écrit. Trois femmes, au pied d'un arbre, avec un couteau. » Elle regarde le mot du relevé. « Votre voix lit. Et si, là-haut, quelqu'un gravait encore ? »
 - **Métatron**, sous « Alors qui ? » : « Mes lignes ne changent pas. » Il écoute. « Ailleurs, peut-être, on entend encore le couteau. Je ne l'entends pas d'ici. »
@@ -81,8 +81,9 @@
 - **Trois objets au choix**, un seul suffit :
   - la **copie du relevé de Mu** (`item:copie_partielle_du_releve_des_seuils`) : la carte qui a mené jusqu'ici, jetée à sa dernière ligne. L'Hekla reste ouverte : sa porte admet aussi « épreuve faite » ;
   - le **cachet aux clés** (`item:cachet_aux_cles`) : l'autorité qui ouvrait les portes. Saint-Ange reste ouvert, une épreuve de Rome suffit ;
-  - un **objet des premiers rangs**, à choisir en phase B parmi ceux que le jeu remet vraiment et que l'on garde.
-- ⚠️ Un personnage peut n'avoir aucun des trois : prévoir un moyen d'en retrouver un, jamais un verrou.
+  - la **carte d'aventurier** (`item:carte_aventurier`) : le premier objet qui porte son nom.
+- Jamais un verrou : tout comptoir de Guilde refait gratuitement une carte perdue.
+- **En jeu** : service `vente` de Þóra à prix nul, l'offrande est le `trophee` ; elle rend un **galet** (un par offrande) qui ouvre l'eau, puis `lieu_visite` la garde ouverte.
 - L'eau ne rend rien, et la porte reste ouverte **pour toujours** à ce personnage.
 - **Pendant le grand blót**, on passe sans offrande : la foule a payé. L'aventurier n'a rien donné, et la gardienne le lui rappellera.
 
@@ -207,19 +208,29 @@ Inscrit sur le personnage, sans retour, aucune voie n'est « bonne ».
 
 **Déjà en base** : `espece:hrimthurs`, `espece:troll`, `espece:draugr`, `espece:loup_geant` pour les zones ; `item:Rameau_du_Frene_d_Yggdrasil` (« trois fileuses »), récompense naturelle à étudier.
 
+**Dans le jeu** (choix de production, 22/12) :
+- le témoignage de Hel se prouve par le **clou du pont** que donne Móðguðr, celui de Jötunheim par la joute, celui d'Asgard en y étant ; `enigme:les_trois_recits` (association, cour d'Asgard) les met face à face et ouvre Hliðskjálf ;
+- le vieil homme quitte les trois branches une fois le trône vu ;
+- **le copeau** de Verdandi, donné après le choix et redonné s'il se perd, est la preuve rapportée à Aélis (1 600 XP) ;
+- la ligne gravée n'est **pas** mémorisée, seulement le fait d'avoir gravé (à savoir pour le S+) ;
+- `event:uppsala_grand_blot` : 21 mars, neuf jours, tous les neuf ans ;
+- la fausse Norne s'appelle **Huld** (jet de Chance, une fois sur deux) ; Ratatosk paie d'un rameau du frêne et de 300 XP.
+
 **À créer** :
 - espèces : Þrymr, Garm, Heimdall, Níðhöggr (êtres uniques) ;
 - **Uppsala** : la cité, une dizaine de lieux, le donjon des tertres ;
 - lien Nidaros → Scandinavie méridionale : fait avec le lot 2 des artisans (`dev/gen_nidaros.py`, cité en (35-37, 6-7)). Uppsala posée en (55-56, 19-21) (`dev/gen_uppsala.py`) ;
 - cinq espaces : pied de l'arbre, Jötunheim, Hel, Asgard, puits d'Urd ; quatre cartes de combat (Níðhöggr compris).
 
-**Réglages (prop.)** : trois gardiens au **grade 6** (l'ordre est libre, donc même niveau) ; XP de quête 1 600 au récit final, comme au Paradis.
+**Images** : `dev/gen_images_yggdrasil.py`, 34 prompts, ≈ 0,68 € en lot ; à soumettre après accord. Une carte de combat neuve exige de relever sa grille.
+
+**Réglages** : trois gardiens au **grade 6** (l'ordre est libre, donc même niveau) ; XP de quête 1 600 au récit final, comme au Paradis.
 
 **Ordre des lots** : 1. cité d'Uppsala · 2. arc et ajouts au Paradis (`dev/gen_quetes_d_yggdrasil.py`, un seul fichier) · 3. images en lot Gemini, coût annoncé avant.
 
 ## 13. Restent à l'Auteur
 
-- L'objet des premiers rangs, une fois la liste des candidats dressée.
+- Le lancement du lot d'images (§ 12).
 
 ## 14. Continuité
 
