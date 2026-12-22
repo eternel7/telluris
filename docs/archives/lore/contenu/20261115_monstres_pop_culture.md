@@ -1,20 +1,17 @@
----
-titre: "Monstres pop culture Telluris"
-projet: Telluris
-source: https://chatgpt.com/c/6afa16b3-4ee8-83eb-ade9-4e0996ee21f9
-cree: 2026-11-15
-mis_a_jour: 2026-11-15
----
-
 # Monstres pop culture Telluris
 
-## David
+- **Source :** séance ChatGPT « Monstres pop culture Telluris » (https://chatgpt.com/c/6afa16b3-4ee8-83eb-ade9-4e0996ee21f9). Contenu brut conservé tel quel ; seuls les intitulés « David » / « ChatGPT » sont devenus ✍️ Auteur / 🤖 ChatGPT.
+- **Créée :** 15/11/2026
+
+---
+
+## ✍️ Auteur
 
 liste moi des monstres de la pop-culture qui pourrais être inclus dans Telluris et décris moi les.
 
 ---
 
-## ChatGPT
+## 🤖 ChatGPT
 
 # Monstres de la pop culture intégrables dans Telluris
 

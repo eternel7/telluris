@@ -909,6 +909,27 @@ CATALOGUE = [
 			"peuvent pas être lues, rien n'est supprimé.",
 	},
 	{
+		"id": "purger_branches_inutiles_simulation",
+		"label": "🍂 Branches git déjà dans main — SIMULATION",
+		"argv": _py("purger_branches.py", "--inutiles", "--compter"),
+		"ecrit": "Lecture seule (rafraîchit les références d'origin : git fetch --prune).",
+		"description": "Liste, quel que soit leur âge, les branches dont le travail est dans main : "
+			"dernier commit dans l'historique de main, ou tête exacte d'une pull request "
+			"fusionnée. Un commit poussé après la fusion garde la branche, listée à part. "
+			"Mêmes branches épargnées que pour la purge par âge.",
+	},
+	{
+		"id": "purger_branches_inutiles_appliquer",
+		"label": "🍂 Branches git déjà dans main — APPLIQUER (supprime sur GitHub)",
+		"argv": _py("purger_branches.py", "--inutiles", "--oui"),
+		"ecrit": "⚠️ SUPPRIME des branches sur origin (GitHub) et dans le clone du serveur. "
+			"Irréversible.",
+		"danger": True,
+		"description": "Supprime les branches listées par la simulation. Une branche qui a bougé "
+			"depuis le tri est refusée ; si les pull requests ne peuvent pas être lues, rien "
+			"n'est supprimé.",
+	},
+	{
 		"id": "audit_economy",
 		"label": "⚖️ Audit économique — recettes, rayons, marges",
 		# `--dernier` et pas un chemin figé : l'argv d'une entrée est écrit ICI, en dur, et

@@ -23,6 +23,11 @@ Sources brutes sorties de `docs/lore/` : **hors canon** et hors de `/admin/lore`
 | `personnages/20261220_trame_principale_trois_fils.md` | `personnages/20261220_trame_principale_trois_fils.md` : document de l'Auteur (« Trame principale de Telluris — propositions et philosophie de conception ») et son arbitrage (20/12/2026) |
 | `cites/20261222_histoire_de_nidaros.md` | `cites/20261222_histoire_de_nidaros.md` : deux questionnaires de l'Auteur, choix de mise en jeu (22/12/2026) |
 | `monde/20261222_artisans_mythiques.md` | `monde/20261222_artisans_mythiques.md` : échange ChatGPT remis par l'Auteur en PDF, deux réponses fusionnées, 34 artisans (22/12/2026) |
+| `personnages/20261117_decrire_deux_quetes.md`, `personnages/20261118_monstres_dimensionnels.md` | `personnages/20261119_la_piece_derriere_le_mur.md` (les deux brouillons de la boîte de Villard et des vestiges) |
+| `contenu/20260802_reverend_malakor_quete.md` | en jeu : l'escorte d'Aline Varnepierre (`docs/catalogue_contenu.md`) |
+| `contenu/20261012_ports_de_la_manche.md` | en jeu pour Calais ↔ Douvres (`dev/gen_ports_manche.py`) ; les autres ports restent des idées |
+| `contenu/20261115_liste_de_monstres_mythologiques.md`, `contenu/20261115_monstres_pop_culture.md` | `docs/monstres_a_creer.md` (sélection de l'Auteur) ; le reste est une réserve d'idées |
+| `contenu/20261004_monstres_mythologiques_nord_africains.md` | en grande partie au bestiaire ; le reste est une réserve d'idées |
 | `contenu/` (listes de noms, recettes, prompts) | — (contenu de jeu, pas du lore) |
 
 `docs/lore/chronologie.json` : une source dont la citation n'est plus dans le lore porte `archive`, chemin relatif à ce dossier.

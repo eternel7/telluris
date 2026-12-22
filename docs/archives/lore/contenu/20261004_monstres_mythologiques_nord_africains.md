@@ -1,20 +1,17 @@
----
-titre: "Monstres mythologiques nord africains"
-projet: Telluris
-source: https://chatgpt.com/c/6ac2b918-6d70-83ed-aae7-5ad3f7214f03
-cree: 2026-10-04
-mis_a_jour: 2026-10-04
----
-
 # Monstres mythologiques nord africains
 
-## David
+- **Source :** séance ChatGPT « Monstres mythologiques nord africains » (https://chatgpt.com/c/6ac2b918-6d70-83ed-aae7-5ad3f7214f03). Contenu brut conservé tel quel ; seuls les intitulés « David » / « ChatGPT » sont devenus ✍️ Auteur / 🤖 ChatGPT.
+- **Créée :** 04/10/2026
+
+---
+
+## ✍️ Auteur
 
 cite moi des monstres mythologiques typique de l'affrique nord.
 
 ---
 
-## ChatGPT
+## 🤖 ChatGPT
 
 Oui. Pour l’Afrique du Nord — surtout les traditions amazighes, égyptiennes, libyennes et maghrébines — il existe plusieurs créatures intéressantes à adapter pour **Telluris**.
 

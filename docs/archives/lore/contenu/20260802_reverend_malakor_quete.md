@@ -1,14 +1,11 @@
----
-titre: "Révérend Malakor quête"
-projet: Telluris
-source: https://chatgpt.com/c/6a6f1dab-37a0-83eb-8050-f011cb1097ab
-cree: 2026-08-02
-mis_a_jour: 2026-08-02
----
-
 # Révérend Malakor quête
 
-## David
+- **Source :** séance ChatGPT « Révérend Malakor quête » (https://chatgpt.com/c/6a6f1dab-37a0-83eb-8050-f011cb1097ab). Contenu brut conservé tel quel ; seuls les intitulés « David » / « ChatGPT » sont devenus ✍️ Auteur / 🤖 ChatGPT.
+- **Créée :** 02/08/2026
+
+---
+
+## ✍️ Auteur
 
 {
   "_id": "pnj:reverend_malakor",
@@ -320,7 +317,7 @@ Ceci est le json décrivant le Révérend Malakor. Ecrit un petit récit où il 
 
 ---
 
-## ChatGPT
+## 🤖 ChatGPT
 
 Le Révérend Malakor se tenait immobile sous les hautes voûtes du temple de Saint-Eusèbe. Sa silhouette d'ogre dominait la nef, mais sa voix demeurait aussi paisible qu'une prière murmurée.
 
