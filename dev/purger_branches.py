@@ -1,4 +1,4 @@
-"""Purge des branches anciennes : locales ET sur origin.
+"""Purge des branches anciennes, ou inutiles : locales ET sur origin.
 
 Compte les branches dont le DERNIER COMMIT date de plus de N jours (7 par
 défaut), les liste, puis — sur validation explicite (« oui ») — les supprime :
@@ -7,6 +7,17 @@ défaut), les liste, puis — sur validation explicite (« oui ») — les suppr
   - en local (`git branch -D …`), si le script tourne depuis un clone local.
     Dans une session cloud / CI (variables `CLAUDE_CODE_REMOTE` ou `CI`), ou
     avec `--origin-seul`, les branches locales ne sont pas touchées.
+
+Avec `--inutiles`, le critère n'est plus l'âge mais le CONTENU : la branche part si
+son travail est dans `main`, c'est-à-dire si
+
+  - son dernier commit est dans l'historique de `origin/main` ; ou
+  - une PR FUSIONNÉE dans `main` avait exactement ce commit pour tête (fusion
+    « squash » : les commits de la branche n'entrent jamais dans `main`).
+
+Un commit poussé après la fusion suffit donc à garder la branche ; les branches
+gardées sont listées. `--jours N` s'y ajoute au besoin (0 par défaut). Une branche
+d'origin qui bouge entre le tri et la suppression est refusée (`--force-with-lease`).
 
 Jamais supprimées : la branche courante, `main`, `master`, la branche par
 défaut d'origin (`origin/HEAD`) et toute branche portant une pull request
@@ -25,6 +36,7 @@ Usage :
     python dev/purger_branches.py --compter    # liste seulement
     python dev/purger_branches.py --oui        # sans question
     python dev/purger_branches.py --jours 14
+    python dev/purger_branches.py --inutiles --compter   # déjà dans main, tout âge
     python dev/purger_branches.py --origin-seul
     python dev/purger_branches.py --sans-fetch # ne rafraîchit pas origin avant
 """
@@ -45,6 +57,7 @@ from utils import serveur  # noqa: E402  (identité git du conteneur, jeton par 
 
 REMOTE = "origin"
 PROTEGEES = {"main", "master", "HEAD"}
+JOURS_DEFAUT = 7
 LOT_PUSH = 50  # branches par `git push --delete` (ligne de commande bornée sous Windows)
 
 
@@ -96,17 +109,17 @@ def jeton_github(racine: str) -> str | None:
     return None
 
 
-def branches_avec_pr_ouverte(depot: str, jeton: str | None) -> set[str]:
-    """Branches du dépôt (pas d'un fork) qui portent une PR ouverte, par l'API GitHub.
+def lire_prs(depot: str, jeton: str | None, filtre: str) -> list[dict]:
+    """PR du dépôt répondant à `filtre` (`state=open`…), têtes venues d'un fork exclues.
 
     Lève RuntimeError si l'API échoue : sans cette liste, aucune suppression
     ne doit avoir lieu."""
-    branches: set[str] = set()
+    trouvees: list[dict] = []
     page = 1
     while True:
         req = urllib.request.Request(
             f"https://api.github.com/repos/{depot}/pulls"
-            f"?state=open&per_page=100&page={page}",
+            f"?{filtre}&per_page=100&page={page}",
             headers={"Accept": "application/vnd.github+json",
                      "User-Agent": "purger-branches"},
         )
@@ -123,10 +136,20 @@ def branches_avec_pr_ouverte(depot: str, jeton: str | None) -> set[str]:
         for pr in prs:
             tete = pr.get("head") or {}
             if ((tete.get("repo") or {}).get("full_name") or "").lower() == depot.lower():
-                branches.add(tete["ref"])
+                trouvees.append(pr)
         if len(prs) < 100:
-            return branches
+            return trouvees
         page += 1
+
+
+def branches_avec_pr_ouverte(depot: str, jeton: str | None) -> set[str]:
+    return {pr["head"]["ref"] for pr in lire_prs(depot, jeton, "state=open")}
+
+
+def tetes_fusionnees(depot: str, jeton: str | None) -> set[tuple[str, str]]:
+    """(branche, commit de tête) de chaque PR fusionnée dans la branche de base."""
+    prs = lire_prs(depot, jeton, f"state=closed&base={serveur.BRANCHE_BASE}")
+    return {(pr["head"]["ref"], pr["head"]["sha"]) for pr in prs if pr.get("merged_at")}
 
 
 def branches_par_date(prefixe: str) -> list[tuple[str, int]]:
@@ -149,6 +172,20 @@ def anciennes(branches: list[tuple[str, int]], limite: int,
     )
 
 
+def tetes(prefixe: str, *filtre: str) -> dict[str, str]:
+    """{nom court: commit de tête} des refs sous `prefixe`."""
+    sortie = git("for-each-ref", *filtre, "--format=%(refname) %(objectname)", prefixe)
+    couples = (ligne.split() for ligne in sortie.splitlines() if ligne.startswith(prefixe))
+    return {ref[len(prefixe):]: commit for ref, commit in couples}
+
+
+def inutiles(prefixe: str, fusionnees: set[tuple[str, str]]) -> dict[str, str]:
+    """{nom: commit} des branches dont le travail est dans la branche de base d'origin."""
+    dans_base = tetes(prefixe, f"--merged=refs/remotes/{REMOTE}/{serveur.BRANCHE_BASE}")
+    return {nom: commit for nom, commit in tetes(prefixe).items()
+            if nom in dans_base or (nom, commit) in fusionnees}
+
+
 def afficher(titre: str, branches: list[tuple[str, int]]) -> None:
     print(f"\n{titre} : {len(branches)}")
     for nom, d in branches:
@@ -165,8 +202,11 @@ def main() -> int:
         if hasattr(flux, "reconfigure"):
             flux.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("--jours", type=int, default=7,
-                   help="âge minimal du dernier commit (défaut : 7)")
+    p.add_argument("--jours", type=int, default=None,
+                   help=f"âge minimal du dernier commit (défaut : {JOURS_DEFAUT}, "
+                        "0 avec --inutiles)")
+    p.add_argument("--inutiles", action="store_true",
+                   help=f"seulement les branches dont le travail est dans {serveur.BRANCHE_BASE}")
     p.add_argument("--origin-seul", action="store_true",
                    help="ne pas toucher aux branches locales")
     p.add_argument("--sans-fetch", action="store_true",
@@ -209,21 +249,39 @@ def purger(args) -> int:
               "pull requests, rien n'a été supprimé.", file=sys.stderr)
         return 1
     try:
-        avec_pr = branches_avec_pr_ouverte(depot, jeton_github(RACINE))
+        jeton = jeton_github(RACINE)
+        avec_pr = branches_avec_pr_ouverte(depot, jeton)
+        fusionnees = tetes_fusionnees(depot, jeton) if args.inutiles else set()
     except RuntimeError as e:
-        print(f"Impossible de lister les pull requests ouvertes ({e}) : "
+        print(f"Impossible de lister les pull requests ({e}) : "
               "rien n'a été supprimé.", file=sys.stderr)
         return 1
     print(f"{len(avec_pr)} pull request(s) ouverte(s) : leurs branches sont épargnées.")
     protegees |= avec_pr
 
-    limite = int(time.time()) - args.jours * 86400
+    jours = args.jours if args.jours is not None else (0 if args.inutiles else JOURS_DEFAUT)
+    # Sans âge demandé, un commit de la seconde (ou daté du futur) ne doit pas échapper au tri.
+    limite = int(time.time()) - jours * 86400 if jours else sys.maxsize
     distantes = anciennes(
         branches_par_date(f"refs/remotes/{REMOTE}/"), limite, protegees)
     locales = anciennes(
         branches_par_date("refs/heads/"), limite, protegees) if traiter_local else []
 
-    print(f"\nBranches dont le dernier commit a plus de {args.jours} jours "
+    commits: dict[str, str] = {}
+    if args.inutiles:
+        commits = inutiles(f"refs/remotes/{REMOTE}/", fusionnees)
+        gardees = [b for b in distantes if b[0] not in commits]
+        distantes = [b for b in distantes if b[0] in commits]
+        if traiter_local:
+            en_local = inutiles("refs/heads/", fusionnees)
+            gardees += [(f"{nom} (local)", d) for nom, d in locales if nom not in en_local]
+            locales = [b for b in locales if b[0] in en_local]
+        afficher(f"Gardées, du travail n'est pas dans {serveur.BRANCHE_BASE}", gardees)
+
+    criteres = [f"dont le travail est dans {serveur.BRANCHE_BASE}"] if args.inutiles else []
+    if jours:
+        criteres.append(f"dont le dernier commit a plus de {jours} jours")
+    print(f"\nBranches {' et '.join(criteres)} "
           f"(épargnées : {', '.join(sorted(protegees))})")
     afficher(f"Sur {REMOTE}", distantes)
     if traiter_local:
@@ -251,7 +309,9 @@ def purger(args) -> int:
 
     echecs = 0
     for lot in par_lots([nom for nom, _ in distantes], LOT_PUSH):
-        code, sortie = git_brut("push", REMOTE, "--delete", *lot, timeout=180, auth=True)
+        baux = [f"--force-with-lease=refs/heads/{nom}:{commits[nom]}"
+                for nom in lot if nom in commits]
+        code, sortie = git_brut("push", *baux, REMOTE, "--delete", *lot, timeout=180, auth=True)
         print(sortie.strip())
         echecs += code != 0
     for lot in par_lots([nom for nom, _ in locales], LOT_PUSH):

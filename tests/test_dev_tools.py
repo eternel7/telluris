@@ -56,9 +56,11 @@ def test_forme_des_entrees():
 def test_purge_des_branches_simulation_puis_application_confirmee():
 	"""Le lanceur n'a pas de stdin : la simulation ne pose pas la question (`--compter`),
 	l'application la saute (`--oui`) et c'est la page qui confirme (`danger`)."""
-	simu, appli = _outil("purger_branches_simulation"), _outil("purger_branches_appliquer")
-	assert simu["argv"][-1] == "--compter" and not simu.get("danger")
-	assert appli["argv"][-1] == "--oui" and appli.get("danger") is True
+	for prefixe in ("purger_branches", "purger_branches_inutiles"):
+		simu, appli = _outil(f"{prefixe}_simulation"), _outil(f"{prefixe}_appliquer")
+		assert simu["argv"][-1] == "--compter" and not simu.get("danger")
+		assert appli["argv"][-1] == "--oui" and appli.get("danger") is True
+		assert ("--inutiles" in simu["argv"]) == ("--inutiles" in appli["argv"]) == prefixe.endswith("inutiles")
 
 
 def test_chaque_route_du_lanceur_exige_un_admin_du_jeu():
