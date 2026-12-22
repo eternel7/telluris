@@ -129,7 +129,7 @@ ont presque pas :
 
 ## 5. Fichiers à importer en attente (`jsons/` comparé au dump)
 
-- Aucun au dump `20261222-110458` : les 497 docs de `influence_paradis_enfer_a_importer.json` y sont tous, à l'identique.
+- Aucun au dump `20261222-154049` : artisans de légende (19 docs), grands démons (104) et ouvrages historiques (4) y sont tous, à l'identique.
 
 # B. Fait, mais pas fini ou pas appliqué partout
 
@@ -177,7 +177,7 @@ fabrication ordinaires ; il demande que les matières lui soient fournies (rése
   `docs/lore/systemes/20261222_artisans_de_legende.md` · liste complète des 34 artisans
   `docs/archives/lore/monde/20261222_artisans_mythiques.md`.
 - [x] **Moteur** (22/12) : `utils/artisans_legende.py`, bloc `artisan_legende` d'un lieu ; plafonds et familles inchangés.
-- [ ] **Lot 1, Islande** : écrit avec ses 9 images (22/12), `jsons/artisans_legende_a_importer.json` à importer.
+- [x] **Lot 1, Islande** : écrit avec ses 9 images et importé (22/12, dump `20261222-154049`).
 - **Tranché (Auteur, 22/12)** : la braise reste dans le donjon ; l'épreuve est de rang B de fait.
 - [ ] **Lot 2, Norvège** : les fils d'Ivaldi ; demande la cité de **Nidaros**, dont seul le sanctuaire-portail existe.
 - [ ] **Lot 3, Irlande** : Goibniu, Luchta, Credne ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour l'atteindre.
