@@ -1,6 +1,6 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": null,
+	"batch": "batches/3plsumyshqksgl3n83qdxutas20st5ffffkn",
 	"lots": [],
 	"images": {},
 	"echecs": []
