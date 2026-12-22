@@ -1,7 +1,62 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/iq797y7m00icln1tcbgkml3emcfl2fvynhw1",
-	"lots": [],
-	"images": {},
-	"echecs": []
+	"batch": null,
+	"lots": [
+		"batches/iq797y7m00icln1tcbgkml3emcfl2fvynhw1",
+		"batches/imfypxbexhl60ftlx8nqkv7m83gftb39ygf0"
+	],
+	"images": {
+		"m_gabriel": "gabriel_transparent.webp",
+		"m_raphael": "raphael_transparent.webp",
+		"m_uriel": "uriel_transparent.webp",
+		"m_michel": "michel_transparent.webp",
+		"c_parvis": "parvis_de_la_cite_celeste01.webp",
+		"c_balance": "salle_de_la_balance01.webp",
+		"c_registres": "galerie_des_registres01.webp",
+		"c_envoi": "marches_de_l_envoi01.webp",
+		"c_arene": "arene_du_colisee01.webp",
+		"c_contumace": "seuil_de_la_contumace01.webp",
+		"saint_ange": "chateau_saint_ange01.webp",
+		"audience": "salle_d_audience_de_saint_ange01.webp",
+		"pantheon": "pantheon_de_rome01.webp",
+		"colisee": "colisee_de_rome01.webp",
+		"bibliotheque": "bibliotheque_du_senat01.webp",
+		"louve": "grotte_de_la_louve01.webp",
+		"capitole": "porte_du_capitole01.webp",
+		"antichambre": "antichambre_de_marozia01.webp",
+		"cabinet": "cabinet_de_marozia01.webp",
+		"basilique": "basilique_saint_pierre01.webp",
+		"necropole": "necropole_de_saint_pierre01.webp",
+		"jerusalem": "commanderie_du_temple_de_jerusalem01.webp",
+		"athenes": "sanctuaire_portail_d_athenes01.webp",
+		"sainte_sophie": "sainte_sophie01.webp",
+		"porte": "porte_de_la_cite_celeste01.webp",
+		"trone": "salle_du_trone_celeste01.webp",
+		"issue": "issue_dans_la_glace01.webp",
+		"p_gregoire": "pape_gregoire_elfe_m_rome01.webp",
+		"p_hilaire": "greffier_hobbit_m_saint_ange01.webp",
+		"p_othon": "sergent_nain_m_saint_ange01.webp",
+		"p_spiculus": "maitre_des_jeux_ogre_m_colisee01.webp",
+		"p_cassia": "bibliothecaire_elfe_f_senat01.webp",
+		"p_fabia": "gardienne_hobbit_f_grotte_de_la_louve01.webp",
+		"p_junia": "gardienne_des_oies_humain_f_capitole01.webp",
+		"p_alberic": "secretaire_ogre_m_antichambre_de_marozia01.webp",
+		"p_marozia": "marozia_senatrix_humain_f_rome01.webp",
+		"p_petronille": "doyenne_naine_f_saint_pierre01.webp",
+		"p_acca": "gardienne_elfe_f_necropole01.webp",
+		"p_pierre": "saint_pierre01.webp",
+		"p_gabriel": "gabriel_paradis01.webp",
+		"p_raphael": "raphael_paradis01.webp",
+		"p_uriel": "uriel_paradis01.webp",
+		"p_michel": "michel_paradis01.webp",
+		"p_metatron": "metatron_paradis01.webp",
+		"p_isleifr": "archiviste_hobbit_m_reykjavik01.webp"
+	},
+	"echecs": [],
+	"remplacees": [
+		{
+			"cle": "p_isleifr",
+			"fichier": "archiviste_hobbit_m_reykjavik01.jpg"
+		}
+	]
 }

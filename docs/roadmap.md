@@ -285,13 +285,12 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 | D → B | donjon des catacombes, route de Saint-Denis, la porte qui ne devait pas s'ouvrir, traces des Grigori (20/12) | en jeu, sauf la quête « Les rats de la crypte » |
 | A | Mu, *Le serpent sous la cité* | en jeu (26/11) |
 | A | *L'Hekla* | en jeu (28/11) ; gardiens interrogeables et Voix de Lucifer (lot du 20/12) |
-| **S** | ***Rome, vers le Paradis*** | **écrit, à importer** (22/12, `dev/gen_quetes_du_paradis.py`) ; images et grilles provisoires |
+| **S** | ***Rome, vers le Paradis*** | **écrit, à importer** (22/12, `dev/gen_quetes_du_paradis.py`) ; images et grilles définitives |
 | S | *Yggdrasil* (Uppsala) | amorce (`plan_yggdrasil.md`, 20/12) ; Uppsala absente du dump |
 | S+ | *Celui qui était avant* | une ligne de trame |
 
 - [x] **Paradis — contenu** (22/12) : lieux de Rome, trois portails, épreuves, tribunal, Métatron, choix, retour.
-- [ ] **Paradis — images** : 45 prompts prêts (`dev/gen_images_paradis.py`, lot Gemini à lancer) ; relever ensuite les
-  grilles des six cartes de combat, puis relancer le générateur.
+- [x] **Paradis — images** (22/12) : 45 images (`dev/gen_images_paradis.py`), grilles des six cartes de combat relevées.
 - [ ] **Paradis — portes de Rome** : neuf cases posées sur le sol praticable le plus proche du monument, à ajuster
   dans l'éditeur.
 - [ ] **Condition `influence_min`** (proposée) : aucune condition ne lit l'étape d'influence ; l'épreuve de Marozia est

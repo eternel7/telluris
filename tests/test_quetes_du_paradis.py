@@ -251,7 +251,7 @@ def test_chaque_espace_se_traverse_de_l_entree_a_la_sortie():
 		while file_:
 			x, y = file_.popleft()
 			for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-				if 0 <= b < len(cells) and 0 <= a < len(cells[0]) and cells[b][a] in (1, 3) and (a, b) not in vues:
+				if 0 <= b < len(cells) and 0 <= a < len(cells[0]) and cells[b][a] == 1 and (a, b) not in vues:
 					vues.add((a, b))
 					file_.append((a, b))
 		assert portes[1] in vues, lieu

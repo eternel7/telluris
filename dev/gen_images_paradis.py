@@ -11,8 +11,8 @@
 #
 # MÊME MOTEUR que dev/gen_images_hekla.py. Les noms viennent de `gen_quetes_du_paradis.IMAGES` (définitive) : une
 # fois l'image au dépôt en .webp (convertir comme pour l'Hekla), relancer ce générateur — la provisoire en base lui
-# cède. ⚠️ Les cartes de combat changent alors de dessin : relever leur grille (`_CIEL`, `_TRESOR_*`, `_SOMMET`)
-# AVANT de livrer l'image, sinon on marche sur l'ancien tracé.
+# cède. ⚠️ Une carte de combat refaite change de dessin : relever sa grille (`_PARVIS`, `_BALANCE`…) AVANT de la
+# livrer, sinon on marche sur l'ancien tracé.
 
 import importlib.util
 import json
@@ -150,7 +150,7 @@ SOURCES = [
 		"chaude." + SANS)),
 	# ── Portraits ──
 	("p_isleifr", "portrait", P.ISLEIFR, "Ísleifr, archiviste de Reykjavik", _portrait(
-		QUI + "Un hobbit d'âge mûr, archiviste, les doigts tachés d'encre, la main droite rougie enveloppée d'un linge humide au-dessus "
+		QUI + "Un vieux hobbit archiviste, rond, le crâne chauve bordé de boucles blanches, les doigts tachés d'encre, la main droite rougie enveloppée d'un linge humide au-dessus "
 		"d'un bol d'eau. Il classe des registres scellés, légèrement décalé du centre, et regarde le spectateur avec prudence. Décor : "
 		"les archives de pierre noire d'une commanderie d'Islande.")),
 	("p_gregoire", "portrait", P.GREGOIRE, "Le pape Grégoire", _portrait(
