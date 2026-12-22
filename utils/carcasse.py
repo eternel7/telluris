@@ -97,6 +97,8 @@ PROFIL_PAR_ESPECE: dict[str, str] = {
 	# Passages scellés du portail d'Akureyri (dev/gen_portail_akureyri.py, 05/12) : géants sans kit.
 	"hrimthurs":       "humanoide",
 	"fils_de_muspell": "humanoide",
+	# Enfant ailé : ni `vol` ni `humanoide` dans ses tags (sinon « Patte » et « Queue de Cupidon »).
+	"cupidon":         "humanoide_aile",
 }
 
 # Tags d'espèce qui disent comment elle SE BAT (type d'IA, magie innée, flair) : aucun sens sur

@@ -99,6 +99,6 @@ def test_une_depouille_retouchee_en_base_nest_pas_reconstruite(monde):
 def test_une_piece_sans_ligne_refuse_tout_le_lot(monde, monkeypatch):
 	table = gen.entrees()
 	table.pop("item:minos_queue")
-	monkeypatch.setattr(gen, "entrees", lambda: table)
+	monkeypatch.setattr(gen, "entrees", lambda _table: table)
 	with pytest.raises(ValueError, match="item:minos_queue"):
 		gen.generer(list(monde.values()))
