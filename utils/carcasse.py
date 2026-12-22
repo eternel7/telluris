@@ -101,6 +101,8 @@ PROFIL_PAR_ESPECE: dict[str, str] = {
 	"cupidon":         "humanoide_aile",
 	# Ange tombé, sans le tag `humanoide` (qui l'armerait d'un kit).
 	"ange_dechu":      "humanoide_aile",
+	# Diablotin debout, ailes de chauve-souris, sans queue (son illustration fait foi).
+	"demon_servant":   "humanoide_aile",
 }
 
 # Tags d'espèce qui disent comment elle SE BAT (type d'IA, magie innée, flair) : aucun sens sur

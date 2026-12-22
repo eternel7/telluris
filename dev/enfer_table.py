@@ -38,7 +38,7 @@ ESPECES = {
 	"demon_majeur_de_la_destruction": (4, "infernal", "cendre", "du Démon de la destruction", HUMANOIDE, True),
 	"prince_demon": (5, "infernal", "cendre", "du Prince Démon", HUMANOIDE, True),
 	# ── Geôliers et bêtes des cercles ──
-	"demon_servant": (1, "infernal", "peau", "du Démon servant", QUADRUPEDE, False),
+	"demon_servant": (1, "infernal", "peau", "du Démon servant", HUMANOIDE_AILE, False),
 	"demon_mineur": (2, "infernal", "peau", "du Démon mineur", HUMANOIDE, False),
 	"lonza": (4, "bete", "cuir", "de la Lonza", QUADRUPEDE, False),
 	"goule_de_la_fange": (3, "terre", "os", "de la Fange", OSSEMENTS, False),

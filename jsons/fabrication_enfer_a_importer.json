@@ -5747,22 +5747,27 @@
       {
         "item": "item:demon_servant_tete",
         "quantite": 1,
-        "fraction": 0.12
+        "fraction": 0.08
       },
       {
         "item": "item:demon_servant_corps",
         "quantite": 1,
-        "fraction": 0.52
+        "fraction": 0.42
       },
       {
-        "item": "item:demon_servant_patte",
-        "quantite": 4,
-        "fraction": 0.28
+        "item": "item:demon_servant_aile",
+        "quantite": 2,
+        "fraction": 0.16
       },
       {
-        "item": "item:demon_servant_queue",
-        "quantite": 1,
-        "fraction": 0.08
+        "item": "item:demon_servant_bras",
+        "quantite": 2,
+        "fraction": 0.11
+      },
+      {
+        "item": "item:demon_servant_jambe",
+        "quantite": 2,
+        "fraction": 0.23
       }
     ],
     "fabrication": {
@@ -5783,6 +5788,224 @@
     ]
   },
   {
+    "_id": "item:demon_servant_aile",
+    "type": "item",
+    "nom": "Aile de Demon Servant",
+    "icon": "🪶",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "commun",
+    "slots": [],
+    "poids": [
+      2.0,
+      4.4
+    ],
+    "description": "Aile de Demon Servant, débitée sur place.",
+    "tags": [
+      "demon",
+      "infernal",
+      "partie_aile",
+      "fabrication_armure_cuir",
+      "fabrication_catalyseur"
+    ],
+    "source_espece": "espece:demon_servant",
+    "portion_de": "item:demon_servant",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:demon_servant_aile_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "à l'Aile du Démon servant",
+      "modificateurs": {
+        "bonus_pm": 2,
+        "bonus": {
+          "F": 1
+        }
+      }
+    }
+  },
+  {
+    "_id": "item:demon_servant_aile_morceau",
+    "type": "item",
+    "nom": "Morceau de aile de Demon Servant",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "commun",
+    "slots": [],
+    "poids": [
+      1.0,
+      2.2
+    ],
+    "description": "Morceau de aile de Demon Servant, taillé pour être emporté.",
+    "tags": [
+      "demon",
+      "infernal",
+      "morceau",
+      "partie_aile",
+      "fabrication_armure_cuir",
+      "fabrication_catalyseur"
+    ],
+    "portion_de": "item:demon_servant_aile",
+    "source_espece": "espece:demon_servant",
+    "partie": "aile",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ]
+    ],
+    "fabrication": {
+      "nom": "à l'Aile du Démon servant",
+      "modificateurs": {
+        "bonus_pm": 2,
+        "bonus": {
+          "F": 1
+        }
+      }
+    }
+  },
+  {
+    "_id": "item:demon_servant_bras",
+    "type": "item",
+    "nom": "Bras de Demon Servant",
+    "icon": "🦴",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "commun",
+    "slots": [],
+    "poids": [
+      1.38,
+      3.02
+    ],
+    "description": "Bras de Demon Servant, débité sur place.",
+    "tags": [
+      "demon",
+      "infernal",
+      "partie_bras",
+      "fabrication_arme"
+    ],
+    "source_espece": "espece:demon_servant",
+    "portion_de": "item:demon_servant",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "decoupe": [
+      {
+        "item": "item:demon_servant_bras_morceau",
+        "quantite": 2,
+        "fraction": 1.0
+      }
+    ],
+    "fabrication": {
+      "nom": "au Poing du Démon servant",
+      "modificateurs": {
+        "bonus_degats": 1,
+        "bonus_cc": 1
+      }
+    }
+  },
+  {
+    "_id": "item:demon_servant_bras_morceau",
+    "type": "item",
+    "nom": "Morceau de bras de Demon Servant",
+    "icon": "🥩",
+    "categorie": "composant",
+    "sous_categorie": "carcasse",
+    "rarete": "commun",
+    "slots": [],
+    "poids": [
+      0.69,
+      1.51
+    ],
+    "description": "Morceau de bras de Demon Servant, taillé pour être emporté.",
+    "tags": [
+      "demon",
+      "infernal",
+      "morceau",
+      "partie_bras",
+      "fabrication_arme"
+    ],
+    "portion_de": "item:demon_servant_bras",
+    "source_espece": "espece:demon_servant",
+    "partie": "bras",
+    "depecage": [
+      [
+        "cuir_brut",
+        1
+      ],
+      [
+        "griffes",
+        1
+      ],
+      [
+        "os",
+        1
+      ],
+      [
+        "tendons",
+        1
+      ],
+      [
+        "viande",
+        2
+      ]
+    ],
+    "fabrication": {
+      "nom": "au Poing du Démon servant",
+      "modificateurs": {
+        "bonus_degats": 1,
+        "bonus_cc": 1
+      }
+    }
+  },
+  {
     "_id": "item:demon_servant_corps",
     "type": "item",
     "nom": "Corps de Demon Servant",
@@ -5792,8 +6015,8 @@
     "rarete": "commun",
     "slots": [],
     "poids": [
-      13.0,
-      28.6
+      10.5,
+      23.1
     ],
     "description": "Corps de Demon Servant, débité sur place.",
     "tags": [
@@ -5874,8 +6097,8 @@
     "rarete": "commun",
     "slots": [],
     "poids": [
-      6.5,
-      14.3
+      5.25,
+      11.55
     ],
     "description": "Morceau de corps de Demon Servant, taillé pour être emporté.",
     "tags": [
@@ -5941,28 +6164,28 @@
     }
   },
   {
-    "_id": "item:demon_servant_patte",
+    "_id": "item:demon_servant_jambe",
     "type": "item",
-    "nom": "Patte de Demon Servant",
+    "nom": "Jambe de Demon Servant",
     "icon": "🦴",
     "categorie": "composant",
     "sous_categorie": "carcasse",
     "rarete": "commun",
     "slots": [],
     "poids": [
-      1.75,
-      3.85
+      2.88,
+      6.33
     ],
-    "description": "Patte de Demon Servant, débitée sur place.",
+    "description": "Jambe de Demon Servant, débitée sur place.",
     "tags": [
       "demon",
       "infernal",
-      "partie_patte",
-      "fabrication_arme"
+      "partie_jambe",
+      "fabrication_armure"
     ],
     "source_espece": "espece:demon_servant",
     "portion_de": "item:demon_servant",
-    "partie": "patte",
+    "partie": "jambe",
     "depecage": [
       [
         "cuir_brut",
@@ -5987,43 +6210,45 @@
     ],
     "decoupe": [
       {
-        "item": "item:demon_servant_patte_morceau",
+        "item": "item:demon_servant_jambe_morceau",
         "quantite": 2,
         "fraction": 1.0
       }
     ],
     "fabrication": {
-      "nom": "à la Griffe du Démon servant",
+      "nom": "à la Foulée du Démon servant",
       "modificateurs": {
-        "bonus_degats": 1,
-        "bonus_cc": 1
+        "bonus_pa": 1,
+        "bonus": {
+          "F": 1
+        }
       }
     }
   },
   {
-    "_id": "item:demon_servant_patte_morceau",
+    "_id": "item:demon_servant_jambe_morceau",
     "type": "item",
-    "nom": "Morceau de patte de Demon Servant",
+    "nom": "Morceau de jambe de Demon Servant",
     "icon": "🥩",
     "categorie": "composant",
     "sous_categorie": "carcasse",
     "rarete": "commun",
     "slots": [],
     "poids": [
-      0.88,
-      1.93
+      1.44,
+      3.17
     ],
-    "description": "Morceau de patte de Demon Servant, taillé pour être emporté.",
+    "description": "Morceau de jambe de Demon Servant, taillé pour être emporté.",
     "tags": [
       "demon",
       "infernal",
       "morceau",
-      "partie_patte",
-      "fabrication_arme"
+      "partie_jambe",
+      "fabrication_armure"
     ],
-    "portion_de": "item:demon_servant_patte",
+    "portion_de": "item:demon_servant_jambe",
     "source_espece": "espece:demon_servant",
-    "partie": "patte",
+    "partie": "jambe",
     "depecage": [
       [
         "cuir_brut",
@@ -6047,108 +6272,12 @@
       ]
     ],
     "fabrication": {
-      "nom": "à la Griffe du Démon servant",
+      "nom": "à la Foulée du Démon servant",
       "modificateurs": {
-        "bonus_degats": 1,
-        "bonus_cc": 1
-      }
-    }
-  },
-  {
-    "_id": "item:demon_servant_queue",
-    "type": "item",
-    "nom": "Queue de Demon Servant",
-    "icon": "🦴",
-    "categorie": "composant",
-    "sous_categorie": "carcasse",
-    "rarete": "commun",
-    "slots": [],
-    "poids": [
-      2.0,
-      4.4
-    ],
-    "description": "Queue de Demon Servant, débitée sur place.",
-    "tags": [
-      "demon",
-      "infernal",
-      "partie_queue",
-      "fabrication_arme"
-    ],
-    "source_espece": "espece:demon_servant",
-    "portion_de": "item:demon_servant",
-    "partie": "queue",
-    "depecage": [
-      [
-        "cuir_brut",
-        1
-      ],
-      [
-        "os",
-        1
-      ],
-      [
-        "tendons",
-        1
-      ]
-    ],
-    "decoupe": [
-      {
-        "item": "item:demon_servant_queue_morceau",
-        "quantite": 2,
-        "fraction": 1.0
-      }
-    ],
-    "fabrication": {
-      "nom": "à l'Épine du Démon servant",
-      "modificateurs": {
-        "bonus_degats": 1,
-        "bonus_cd": 1
-      }
-    }
-  },
-  {
-    "_id": "item:demon_servant_queue_morceau",
-    "type": "item",
-    "nom": "Morceau de queue de Demon Servant",
-    "icon": "🥩",
-    "categorie": "composant",
-    "sous_categorie": "carcasse",
-    "rarete": "commun",
-    "slots": [],
-    "poids": [
-      1.0,
-      2.2
-    ],
-    "description": "Morceau de queue de Demon Servant, taillé pour être emporté.",
-    "tags": [
-      "demon",
-      "infernal",
-      "morceau",
-      "partie_queue",
-      "fabrication_arme"
-    ],
-    "portion_de": "item:demon_servant_queue",
-    "source_espece": "espece:demon_servant",
-    "partie": "queue",
-    "depecage": [
-      [
-        "cuir_brut",
-        1
-      ],
-      [
-        "os",
-        1
-      ],
-      [
-        "tendons",
-        1
-      ]
-    ],
-    "fabrication": {
-      "nom": "à l'Épine du Démon servant",
-      "modificateurs": {
-        "bonus_degats": 1,
-        "bonus_cd": 1
+        "bonus_pa": 1,
+        "bonus": {
+          "F": 1
+        }
       }
     }
   },
@@ -6162,8 +6291,8 @@
     "rarete": "commun",
     "slots": [],
     "poids": [
-      3.0,
-      6.6
+      2.0,
+      4.4
     ],
     "description": "Tête de Demon Servant, débitée sur place.",
     "tags": [
@@ -6221,8 +6350,8 @@
     "rarete": "commun",
     "slots": [],
     "poids": [
-      1.5,
-      3.3
+      1.0,
+      2.2
     ],
     "description": "Morceau de tête de Demon Servant, taillé pour être emporté.",
     "tags": [
