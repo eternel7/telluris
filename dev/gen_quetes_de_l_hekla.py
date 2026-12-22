@@ -1714,6 +1714,7 @@ def generer(par_id, rangs_fn=None):
 	for d in neufs:
 		if d.get("type") == "pnj":
 			ajouter_repliques_caracteristiques(d)
+	garder_dialogues_de_la_base(neufs, par_id)
 	return M.docs_monstres(par_id, rangs_fn) + relus + garder_grilles_de_la_base(garder_portes_de_la_base(garder_lieux_de_la_base(neufs, par_id), par_id), par_id)
 
 
@@ -1729,10 +1730,14 @@ PORTES_CORRIGEES = {
 def garder_portes_de_la_base(docs, par_id):
 	"""Une porte déjà en base fait foi : sa case se déplace dans l'éditeur (05/12 : Hallgrímskirkja [55, 24] →
 	[54, 25], commanderie [37, 28] → [50, 28]). Chaque nœud d'une connexion déjà en base reprend la `pos` du nœud
-	de même lieu ; les `POS_*` ne servent qu'à la première pose."""
+	de même lieu ; les `POS_*` ne servent qu'à la première pose. Une connexion que la base mène AILLEURS garde ses
+	nœuds : l'issue du Cocyte passe par un lieu intermédiaire depuis l'arc du Paradis (dev/gen_quetes_du_paradis.py)."""
 	for d in docs:
 		base = par_id.get(d["_id"])
 		if d.get("type") != "connection" or not base:
+			continue
+		if {n.get("lieu") for n in base.get("nodes") or []} != {n["lieu"] for n in d["nodes"]}:
+			d["nodes"] = copy.deepcopy(base["nodes"])
 			continue
 		pos_base = {n.get("lieu"): n.get("pos") for n in base.get("nodes") or [] if n.get("pos") is not None}
 		for n in d["nodes"]:
@@ -1741,6 +1746,41 @@ def garder_portes_de_la_base(docs, par_id):
 			ancienne, corrigee = PORTES_CORRIGEES.get((d["_id"], n["lieu"]), (None, None))
 			if ancienne is not None and n["pos"] == ancienne:
 				n["pos"] = list(corrigee)
+	return docs
+
+
+# PNJ d'ici qu'un arc suivant enrichit (dev/gen_quetes_du_paradis.py) : ses ajouts en base survivent à un rejeu.
+DIALOGUES_PARTAGES = (GIZURR, LUCIFER)
+
+
+def garder_dialogues_de_la_base(docs, par_id):
+	"""Un PNJ de `DIALOGUES_PARTAGES` garde ce que la base porte EN PLUS : nœuds, services, choix (dans l'ordre de la
+	base) et condition d'un choix qui n'en a pas ici. Ce qui est écrit ici reste la version d'ici — ⚠️ un choix
+	retiré d'ici se retire donc aussi de la base à la main."""
+	for d in docs:
+		base = par_id.get(d["_id"])
+		if d["_id"] not in DIALOGUES_PARTAGES or not base:
+			continue
+		noeuds = d["dialogue"]["noeuds"]
+		for nid, nb in (base.get("dialogue") or {}).get("noeuds", {}).items():
+			if nid not in noeuds:
+				noeuds[nid] = copy.deepcopy(nb)
+				continue
+			ici = {c["id"]: c for c in noeuds[nid].get("choix") or []}
+			fusion = []
+			for cb in nb.get("choix") or []:
+				c = ici.pop(cb["id"], None)
+				if c is None:
+					c = copy.deepcopy(cb)
+				elif "condition" in cb and "condition" not in c:
+					c["condition"] = copy.deepcopy(cb["condition"])
+				fusion.append(c)
+			for i, c in enumerate(noeuds[nid].get("choix") or []):
+				if c["id"] in ici:
+					fusion.insert(i, c)
+			noeuds[nid]["choix"] = fusion
+		for cle, bloc in (base.get("services") or {}).items():
+			d.setdefault("services", {}).setdefault(cle, copy.deepcopy(bloc))
 	return docs
 
 

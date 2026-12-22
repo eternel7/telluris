@@ -358,6 +358,11 @@ TABLE = {
 	"hrimthurs": ("2x2", "rectangle"),
 	"fils_de_muspell": ("2x2", "rectangle"),
 	"salamandre_de_braise": ("1x2", "ellipse"),
+	# Le Paradis (dev/gen_monstres_paradis.py, 22/12) : les archanges, ailes ouvertes.
+	"gabriel": ("2x1", "triangle"),
+	"raphael": ("2x1", "triangle"),
+	"uriel": ("2x1", "triangle"),
+	"michel": ("2x1", "triangle"),
 }
 
 

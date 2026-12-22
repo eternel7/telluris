@@ -100,7 +100,9 @@ def test_toute_quete_nommee_existe():
 	assert set(G.RELUS) <= set(DOCS)
 	nommees = set(re.findall(r'"(quete:[a-z0-9_]+)"', json.dumps(neufs, ensure_ascii=False)))
 	# Quêtes d'autres arcs, citées exprès : la voie de la parole (Mu), le convoi d'Auxerre (ombre de Milo aux Limbes).
-	assert nommees <= set(G.QUETES) | {G.Q_PAROLE, G.CONVOI_LUTECIA} | {q for q in nommees if q in json.dumps(BASE[G.AELIS_MU])}
+	# Et celles qu'un arc suivant a posées en base sur un PNJ partagé (le Paradis, sur Gizurr et Lucifer).
+	ailleurs = json.dumps([BASE.get(i) for i in (G.AELIS_MU, *G.DIALOGUES_PARTAGES)])
+	assert nommees <= set(G.QUETES) | {G.Q_PAROLE, G.CONVOI_LUTECIA} | {q for q in nommees if q in ailleurs}
 	offres = {serv["offre"]["id"] for d in DOCS.values() for serv in (d.get("services") or {}).values()
 			  if isinstance(serv, dict) and isinstance(serv.get("offre"), dict)}
 	assert set(G.QUETES) <= offres
@@ -435,9 +437,10 @@ def test_lucifer_remet_le_givre_pendant_la_descente_seulement():
 
 
 def test_l_issue_du_cocyte_est_a_sens_unique():
+	# L'autre bout est le seuil, ou le lieu intermédiaire qu'y met l'arc du Paradis une fois importé.
 	issue = DOCS["link:coeur_du_cocyte_to_seuil_de_l_hekla_issue"]
-	seuil = next(n for n in issue["nodes"] if n["lieu"] == G.SEUIL)
-	assert seuil.get("bouton") is False
+	dehors = next(n for n in issue["nodes"] if n["lieu"] != G.COCYTE)
+	assert dehors.get("bouton") is False
 
 
 def test_aelis_compare_selon_la_voie_suivie_a_mu():
