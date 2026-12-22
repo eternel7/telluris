@@ -1,6 +1,6 @@
 # Uppsala — séance complète (22/12/2026)
 
-Séance Claude Code, deux questionnaires. Récit : `docs/lore/cites/20261222_histoire_d_uppsala.md`.
+Séance Claude Code, quatre questionnaires. Récit : `docs/lore/cites/20261222_histoire_d_uppsala.md`.
 
 ## ✍️ Auteur
 
@@ -34,3 +34,20 @@ Séance Claude Code, deux questionnaires. Récit : `docs/lore/cites/20261222_his
 - Tirés des sources : tertre aux trois ouvertures et tribut de trois ans, fils d'Aun, chaîne d'or du temple, noms disputés des tertres, discours de Þorgnýr.
 - Inventés : le compte qui s'arrête à neuf au fond du grand tertre, l'appel des gardiennes aux Templiers, la réplique au commandeur, le vieil homme borgne de l'auberge (tiré du cadrage d'Yggdrasil).
 - Proposés à l'Auteur : Eiríkr, Þorgnýr (l'actuel), Þóra, La Halle des Neuf Bancs.
+
+## ✍️ Auteur — validation et deux ouvrages
+
+« Je valide les noms, l'ère et la fiche politique d'Uppsala. Crée les deux ouvrages : "Le poème Ynglingatal, attribué à Þjóðólfr ór Hvini, conserve une évocation ancienne du roi qui sacrifie ses proches et finit dans une vieillesse extrême. La Saga des Ynglingar de Snorri Sturluson développe l'histoire complète, notamment le pacte avec Odin et les neuf sacrifices." »
+
+## Questionnaires 3 et 4 — les deux livres
+
+| Question | Options proposées | Retenu |
+|---|---|---|
+| Le pacte avec Odin | La version de Snorri, contestée · Vrai, mais Odin n'a fait que lire · Vrai tel quel | **La version de Snorri, contestée** : la saga nomme Odin, le poème ne nomme personne, les gardiennes disent qu'Aun parlait seul ; jamais tranché |
+| Longueur | Poème court, saga longue · Format habituel · Les deux longs | **Poème court, saga longue** |
+| Où les lire | Saga partout, poème au Nord · Partout · Au Nord seulement | **Saga partout, poème au Nord** : Reykjavik, puis Uppsala |
+| Þjóðólfr | Un scalde mort depuis longtemps · Un nom sans personne derrière · Un scalde vivant | **Un scalde mort depuis longtemps** ; Snorri fait écrire ses vers |
+| La fin | Le dixième fils survit · Finir sur le compte dans le tertre · Finir sur le peuple devant la porte | **Le dixième fils survit** : Egil règne, la terre du dixième garde son nom ; rien n'est dit du tertre d'aujourd'hui |
+| Images | Pas maintenant · Gravures réelles · Images générées | **Gravures réelles** (édition illustrée de Snorri, 1899) |
+| Le lore | Un court passage · Seulement au cadrage d'Yggdrasil · Non | **Un court passage**, et la question à Odin au cadrage |
+| Rareté | Rare pour le poème · Peu commun pour les deux | **Rare pour le poème** |

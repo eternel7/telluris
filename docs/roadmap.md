@@ -313,8 +313,8 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 | D → B | donjon des catacombes, route de Saint-Denis, la porte qui ne devait pas s'ouvrir, traces des Grigori (20/12) | en jeu, sauf la quête « Les rats de la crypte » |
 | A | Mu, *Le serpent sous la cité* | en jeu (26/11) |
 | A | *L'Hekla* | en jeu (28/11) ; gardiens interrogeables et Voix de Lucifer (lot du 20/12) |
-| S | *Yggdrasil* (Uppsala) | cadrage arbitré (`plan_yggdrasil.md`, 22/12) ; Uppsala absente du dump |
 | **S** | ***Rome, vers le Paradis*** | en jeu (22/12) ; restent les portes de Rome |
+| S | *Yggdrasil* (Uppsala) | cadrage arbitré (`plan_yggdrasil.md`, 22/12) ; Uppsala absente du dump |
 | S+ | *Celui qui était avant* | une ligne de trame |
 
 - [ ] **Paradis — portes de Rome** : neuf cases posées sur le sol praticable le plus proche du monument, à ajuster

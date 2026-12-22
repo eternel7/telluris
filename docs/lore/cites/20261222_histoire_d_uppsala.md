@@ -16,7 +16,9 @@ Deux règnes se disent à voix basse.
 
 Sous **Dómaldi**, le grain manqua trois ans. Le premier automne, on offrit des bœufs ; le deuxième, des Anthropes ; le troisième, le peuple tint conseil devant le temple, et ce fut le roi. L'année suivante fut bonne. Personne n'a jamais su qu'en faire.
 
-**Aun**, lui, ne voulait pas mourir. Il offrit un fils, et gagna des années ; il en offrit un autre. Au septième, on le portait sur une chaise. Au huitième, il ne quittait plus son lit. Au neuvième, il buvait à la corne, comme un nourrisson. Il demanda le dixième. Le peuple se mit devant la porte.
+**Aun**, lui, ne voulait pas mourir. Il offrit un fils, et gagna des années ; il en offrit un autre. Au septième, on le portait sur une chaise. Au huitième, il ne quittait plus son lit. Au neuvième, il buvait à la corne, comme un nourrisson. Il demanda le dixième. Le peuple se mit devant la porte. Ce dixième fils s'appelait **Egil**, et il régna.
+
+À qui Aun offrait-il ses fils ? Le plus vieux poème qu'on ait sur lui, l'***Ynglingatal***, ne nomme personne. On l'attribue à **Þjóðólfr ór Hvini**, un scalde mort depuis si longtemps que ses vers n'ont plus que des bouches pour preuve. Snorri les a fait écrire, puis il a raconté l'histoire entière dans sa ***Saga des Ynglingar*** : là, c'est **Odin** qui répond, et qui compte les années. Les gardiennes ont lu la saga. Elles la rangent avec les autres. Aun, disent-elles, parlait seul.
 
 Depuis, aucun Anthrope n'est offert à Uppsala. On noie des bêtes, des armes, des bagues, des choses qu'on aurait voulu garder. Tous les neuf ans, au **grand blót**, avant la première offrande, une gardienne dit les neuf noms des fils d'Aun, lentement. Les étrangers croient à une prière. Dans la foule, les pères tiennent leurs enfants par l'épaule.
 
@@ -56,7 +58,7 @@ Un roi voulut un jour garder pour lui l'or des tertres. Le diseur de loi, **Þor
 
 La foule est mêlée, comme partout : fondeurs de fer, trappeurs, bateliers du lac, aventuriers venus pour les tertres, marchands de Novgorod et de Bruges.
 
-?{Les figures d'aujourd'hui : le roi **Eiríkr**, elfe, qui compte les hivers ; **Þorgnýr**, ogre, diseur de loi, le troisième du nom ; **Þóra**, naine, gardienne du puits, qui se rappelle chaque offrande et jamais la main qui l'a faite. La maison de la Guilde serait **La Halle des Neuf Bancs**, où le neuvième reste vide.}?
+Le roi d'aujourd'hui est **Eiríkr**, un elfe qui compte les hivers. Un autre **Þorgnýr**, ogre, le troisième du nom, dit la loi. **Þóra**, naine, garde le puits : elle se rappelle chaque offrande, et jamais la main qui l'a faite. Les aventuriers logent leur Guilde à **La Halle des Neuf Bancs**, où le neuvième reste vide.
 
 ## Ses fêtes
 
@@ -68,8 +70,8 @@ Aucun portail transversal ne mène à Uppsala. On passe par **Nidaros**, depuis 
 
 ## 🗂 Échanges de travail
 
-- **Source :** séance Claude Code du 22/12/2026, deux questionnaires de l'Auteur. Avant elle, Uppsala n'avait que son temple, son arbre, son puits (05/12) et ses fêtes (15/12).
+- **Source :** séance Claude Code du 22/12/2026, quatre questionnaires de l'Auteur. Avant elle, Uppsala n'avait que son temple, son arbre, son puits (05/12) et ses fêtes (15/12).
 - **Créée :** 22/12/2026
-- **Modèles :** *Ynglinga saga* (Freyr, Dómaldi, Aun), *Gylfaginning* (Gylfi-Gangleri), Adam de Brême (temple, chaîne d'or, arbre, puits), *Óláfs saga helga* (Þorgnýr), tertres de Gamla Uppsala.
-- **Statut :** l'arbitrage de l'Auteur **fait foi** ; les figures d'aujourd'hui et le nom de la maison de guilde sont **proposés**. Rien en jeu. Arc : `docs/plan_yggdrasil.md`.
+- **Modèles :** *Ynglingatal*, *Ynglinga saga* (Freyr, Dómaldi, Aun), *Gylfaginning* (Gylfi-Gangleri), Adam de Brême (temple, chaîne d'or, arbre, puits), *Óláfs saga helga* (Þorgnýr), tertres de Gamla Uppsala.
+- **Statut :** l'arbitrage de l'Auteur **fait foi** ; aucune proposition ouverte. La cité n'est pas en jeu ; les deux livres sont des récits de `dev/gen_ouvrages_historiques.py`. Arc : `docs/plan_yggdrasil.md`.
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20261222_histoire_d_uppsala.md`.

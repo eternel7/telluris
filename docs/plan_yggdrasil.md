@@ -72,7 +72,8 @@
 - **Garde** : les **gardiennes du temple**, ordre propre à la cité, sans muraille autour de l'arbre. Les **Templiers**, reconnus utiles, tiennent les **trois tertres** hors les murs (donjon de draugar, ouvert à la Vague).
 - **Gouvernement** : un roi des Ynglingar, et en face le **diseur de loi** au Disting.
 - **Le puits** : toute la cité dit que « l'eau mène quelque part » ; seules les gardiennes ont vu quelqu'un passer.
-- **Aun** et ses neuf fils : la honte ancienne qui donne son poids à l'offrande.
+- **Aun** et ses neuf fils : la honte ancienne qui donne son poids à l'offrande. Deux récits en parlent : `item:ouvrage_ynglingatal` ne nomme aucun dieu, `item:ouvrage_saga_des_ynglingar` nomme Odin.
+- **À la création de `lieu:uppsala`** : l'ajouter à la portée du poème (`PARTICULIERS`, `dev/gen_ouvrages_historiques.py`).
 
 **L'offrande** :
 
@@ -106,6 +107,7 @@ Un vieil homme borgne au large chapeau. Ces quatre noms sont dans les Eddas, à 
   - il **croit** qu'il vaut mieux savoir. Il touche l'orbite ;
   - il **tait** ce que l'œil lui a montré et qu'il n'a pas compris.
   - « J'ai donné un œil pour lire. Pas pour écrire. » Puis il reprend sa place : « On s'assied ici. On nourrit les loups, on compte les morts, on attend. Un autre ferait pareil. »
+  - **« Avez-vous répondu à Aun ? »** : question offerte au joueur. La saga dit oui, les gardiennes disent non. Sa réponse ne tranche pas.
 - ⚠️ **Vérité pour l'Auteur seul** : il tient le rôle pour lequel il a été **conçu**, et il le sait à demi. Le mot n'apparaît dans aucun texte du jeu (« Le méta jamais confirmé tôt »).
 
 ## 6. Personnages
@@ -113,7 +115,7 @@ Un vieil homme borgne au large chapeau. Ces quatre noms sont dans les Eddas, à 
 | Personnage | Rôle |
 |---|---|
 | **Odin** (§ 5) | Le pendant de Métatron. Parole seule. |
-| **La gardienne du puits** d'Uppsala (naine, prop.) | Elle reçoit les offrandes et se souvient de chacune, jamais de qui l'a faite. |
+| **Þóra**, naine, gardienne du puits d'Uppsala | Elle reçoit les offrandes et se souvient de chacune, jamais de qui l'a faite. |
 | **Aélis de Montfaucon** | Elle passe la porte (§ 8). |
 | **Vafþrúðnir** | Géant savant de Jötunheim. Son plus ancien souvenir : Bergelmir couché dans son berceau de bois, après le Déluge de son peuple. |
 | **Móðguðr** | Elle garde le pont de Hel et s'étonne : « Tu n'as pas la couleur des morts. » |
@@ -217,7 +219,6 @@ Inscrit sur le personnage, sans retour, aucune voie n'est « bonne ».
 
 ## 13. Restent à l'Auteur
 
-- Les figures d'Uppsala (roi Eiríkr, diseur de loi Þorgnýr, gardienne Þóra) et le nom de sa maison de guilde (La Halle des Neuf Bancs).
 - L'objet des premiers rangs, une fois la liste des candidats dressée.
 
 ## 14. Continuité

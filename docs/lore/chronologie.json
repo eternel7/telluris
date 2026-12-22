@@ -1701,7 +1701,7 @@
 					"ere": "donjons",
 					"ouvert": true
 				},
-				"autorite": "proposition"
+				"autorite": "auteur"
 			},
 			"couche": "histoire",
 			"categorie": "cite",
@@ -1738,8 +1738,8 @@
 					"ere": "remparts",
 					"inconnu": true
 				},
-				"autorite": "proposition",
-				"note": "Ère proposée ; le récit n'est pas daté."
+				"autorite": "auteur",
+				"note": "Âge des Remparts (Auteur, 22/12)."
 			},
 			"couche": "histoire",
 			"categorie": "evenement",

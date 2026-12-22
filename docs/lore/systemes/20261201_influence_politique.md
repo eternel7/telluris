@@ -444,8 +444,6 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 
 #### Uppsala
 
-Tirée de sa séance (22/12/2026) ; exclus, dépendances et succession sont déduits du récit, à confirmer.
-
 - **Légitimité** : la lignée de Freyr, que l'autre récit conteste, et l'accord du Disting.
 - **Exclus** : les étrangers, sans voix au Disting ; ils parlent à la foire.
 - **Guilde** : forte ; ses aventuriers descendent dans les tertres.
