@@ -285,10 +285,12 @@ def test_jeton_passe_par_l_environnement_jamais_l_argv():
 	assert srv._env_auth("") == {}
 
 
-def _publier(serveur, pr_fn=None, token=""):
+def _publier(serveur, pr_fn=None, token="", fusion_fn=None, sleep=None):
 	contenu = b'{"db": "telluris", "docs": []}'
 	return srv.publier_dump(contenu, "telluris-dump-20260929-101500.json", 0,
-							pr_fn=pr_fn or (lambda *a: pytest.fail("PR sans jeton")), token=token)
+							pr_fn=pr_fn or (lambda *a: pytest.fail("PR sans jeton")), token=token,
+							fusion_fn=fusion_fn or (lambda *a: pytest.fail("fusion sans PR")),
+							sleep=sleep or (lambda s: pytest.fail("pause inattendue")))
 
 
 def _sortie(cwd, *args):
@@ -325,17 +327,20 @@ def test_git_reel_dump_sur_nouvelle_branche_sans_toucher_l_arbre(depots, tmp_pat
 
 
 @pytestmark_git
-def test_git_reel_pr_ouverte_vers_main(depots, monkeypatch):
+def test_git_reel_pr_ouverte_puis_fusionnee_dans_main(depots, monkeypatch):
 	auteur, serveur = depots
 	monkeypatch.setattr(srv, "depot_github", lambda url: ("o", "r"))
-	appels = []
+	appels, fusions = [], []
 
 	def pr(proprio, depot, tete, base, titre, corps, token):
 		appels.append((proprio, depot, tete, base, token))
 		return "https://github.com/o/r/pull/7"
 
-	res, err = _publier(serveur, pr_fn=pr, token="jeton")
+	res, err = _publier(serveur, pr_fn=pr, token="jeton", fusion_fn=lambda *a: fusions.append(a))
 	assert err is None, err
+	assert res["fusionnee"] is True and res["fusion_erreur"] == ""
+	tete = _sortie(serveur, "rev-parse", "admin/dump-20260929-101500").strip()
+	assert fusions == [("o", "r", "7", tete, "jeton")]
 	assert res["pr_url"] == "https://github.com/o/r/pull/7"
 	assert appels == [("o", "r", "admin/dump-20260929-101500", "main", "jeton")]
 
@@ -351,6 +356,59 @@ def test_git_reel_echec_de_la_pr_n_annule_pas_le_push(depots, monkeypatch):
 	res, err = _publier(serveur, pr_fn=pr, token="jeton")
 	assert err is None and res["pr_url"] is None and "403" in res["pr_erreur"]
 	assert res["compare_url"].endswith("/compare/main...admin/dump-20260929-101500?expand=1")
+
+
+def _fusion_en_echec(serveur, monkeypatch, codes):
+	"""Publie avec une fusion qui échoue sur chaque code de `codes`, puis réussit."""
+	monkeypatch.setattr(srv, "depot_github", lambda url: ("o", "r"))
+	restants, pauses = list(codes), []
+
+	def fusion(*a):
+		if restants:
+			code = restants.pop(0)
+			raise srv.ErreurGitHub(f"GitHub a répondu {code}", code)
+
+	res, err = _publier(serveur, pr_fn=lambda *a: "https://github.com/o/r/pull/7", token="jeton",
+						fusion_fn=fusion, sleep=pauses.append)
+	assert err is None, err
+	assert res["pr_url"] == "https://github.com/o/r/pull/7"
+	return res, pauses
+
+
+@pytestmark_git
+def test_git_reel_fusion_retentee_tant_que_github_calcule(depots, monkeypatch):
+	res, pauses = _fusion_en_echec(depots[1], monkeypatch, [405, 409])
+	assert res["fusionnee"] is True and res["fusion_erreur"] == ""
+	assert pauses == list(srv.PAUSES_FUSION[:2])
+
+
+@pytestmark_git
+def test_git_reel_fusion_abandonnee_laisse_la_pr_ouverte(depots, monkeypatch):
+	res, pauses = _fusion_en_echec(depots[1], monkeypatch, [405] * (len(srv.PAUSES_FUSION) + 1))
+	assert res["fusionnee"] is False and "405" in res["fusion_erreur"]
+	assert pauses == list(srv.PAUSES_FUSION)
+
+
+@pytestmark_git
+def test_git_reel_fusion_refus_de_droits_non_retente(depots, monkeypatch):
+	res, pauses = _fusion_en_echec(depots[1], monkeypatch, [403])
+	assert res["fusionnee"] is False and "403" in res["fusion_erreur"] and pauses == []
+
+
+def test_fusionner_pr_requete(monkeypatch):
+	import io
+	import json
+	import urllib.request
+	vues = []
+
+	def urlopen(req, timeout):
+		vues.append((req.get_method(), req.full_url, json.loads(req.data)))
+		return io.BytesIO(b'{"merged": true}')
+
+	monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+	srv.fusionner_pr("o", "r", "7", "abc", "jeton")
+	assert vues == [("PUT", "https://api.github.com/repos/o/r/pulls/7/merge",
+					 {"sha": "abc", "merge_method": "merge"})]
 
 
 def _push_en_echec(sorties):

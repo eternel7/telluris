@@ -373,7 +373,7 @@ def programmer_redemarrage(exec_fn=os.execv, delai=1.0, sleep=time.sleep):
 	return t
 
 
-# ── Publication d'un dump : nouvelle branche + PR vers `main` ────────────────
+# ── Publication d'un dump : nouvelle branche + PR fusionnée dans `main` ──────
 # Carte « Dump → branche + PR » de /admin/exports.
 #
 # ⚠️ **NI L'ARBRE DE TRAVAIL NI LA BRANCHE COURANTE NE BOUGENT.** Le commit est fabriqué par
@@ -392,6 +392,9 @@ _INDEX_TEMP = "telluris-admin-dump.index"
 _API_GITHUB = "https://api.github.com"
 # Push du dump retenté après ces pauses (s) quand l'échec est transitoire (`_push_transitoire`).
 PAUSES_PUSH = (2, 4, 8)
+# Fusion de la PR du dump retentée après ces pauses (s) : juste après l'ouverture, GitHub
+# répond 405 tant qu'il n'a pas calculé si la PR est fusionnable (409 si `main` vient de bouger).
+PAUSES_FUSION = (2, 4, 8)
 _PUSH_TRANSITOIRE = ("internal server error", "bad gateway", "service unavailable",
 					 "gateway time", "rpc failed", "early eof", "unexpected disconnect",
 					 "connection reset", "connection timed out", "operation timed out",
@@ -423,39 +426,76 @@ def _env_auth(token):
 			"GIT_CONFIG_VALUE_0": f"AUTHORIZATION: basic {cred}"}
 
 
-def creer_pr(proprietaire, depot, tete, base, titre, corps, token, timeout=30) -> str:
-	"""POST /repos/{p}/{d}/pulls — rend l'URL de la PR ; `RuntimeError` lisible sinon."""
+class ErreurGitHub(RuntimeError):
+	"""Échec lisible d'un appel à l'API GitHub ; `code` = statut HTTP, None si injoignable."""
+
+	def __init__(self, message, code=None):
+		super().__init__(message)
+		self.code = code
+
+
+def _api_github(methode, chemin, corps, token, timeout):
+	"""Appel JSON à l'API GitHub ; `ErreurGitHub` sinon."""
 	import json
 	import urllib.error
 	import urllib.request
 	req = urllib.request.Request(
-		f"{_API_GITHUB}/repos/{proprietaire}/{depot}/pulls",
-		data=json.dumps({"title": titre, "head": tete, "base": base, "body": corps}).encode("utf-8"),
-		method="POST",
+		_API_GITHUB + chemin, data=json.dumps(corps).encode("utf-8"), method=methode,
 		headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
 				 "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "telluris-admin",
 				 "Content-Type": "application/json"})
 	try:
 		with urllib.request.urlopen(req, timeout=timeout) as r:
-			return json.loads(r.read().decode("utf-8"))["html_url"]
+			return json.loads(r.read().decode("utf-8"))
 	except urllib.error.HTTPError as e:
 		detail = e.read().decode("utf-8", "replace")[:400]
-		raise RuntimeError(f"GitHub a répondu {e.code} : {detail}") from e
-	except (urllib.error.URLError, OSError, ValueError, KeyError) as e:
-		raise RuntimeError(f"GitHub injoignable : {e}") from e
+		raise ErreurGitHub(f"GitHub a répondu {e.code} : {detail}", e.code) from e
+	except (urllib.error.URLError, OSError, ValueError) as e:
+		raise ErreurGitHub(f"GitHub injoignable : {e}") from e
+
+
+def creer_pr(proprietaire, depot, tete, base, titre, corps, token, timeout=30) -> str:
+	"""POST /repos/{p}/{d}/pulls — rend l'URL de la PR ; `ErreurGitHub` sinon."""
+	rep = _api_github("POST", f"/repos/{proprietaire}/{depot}/pulls",
+					  {"title": titre, "head": tete, "base": base, "body": corps}, token, timeout)
+	try:
+		return rep["html_url"]
+	except (KeyError, TypeError) as e:
+		raise ErreurGitHub("Réponse de GitHub sans URL de PR.") from e
+
+
+def fusionner_pr(proprietaire, depot, numero, sha, token, timeout=30) -> None:
+	"""PUT /repos/{p}/{d}/pulls/{n}/merge (commit de fusion) ; `ErreurGitHub` sinon.
+	`sha` = tête attendue : GitHub refuse si la branche a bougé entre-temps."""
+	_api_github("PUT", f"/repos/{proprietaire}/{depot}/pulls/{numero}/merge",
+				{"sha": sha, "merge_method": "merge"}, token, timeout)
+
+
+def _fusionner(fusion_fn, sleep, proprietaire, depot, pr_url, sha, token) -> str:
+	"""Fusionne la PR, reprise comprise ; rend "" ou le message d'erreur."""
+	numero = pr_url.rstrip("/").rsplit("/", 1)[-1]
+	for pause in PAUSES_FUSION + (None,):
+		try:
+			fusion_fn(proprietaire, depot, numero, sha, token)
+			return ""
+		except ErreurGitHub as e:
+			if pause is None or not (e.code in (405, 409) or (e.code or 0) >= 500):
+				return str(e)
+		sleep(pause)
 
 
 def publier_dump(contenu: bytes, nom_fichier: str, doc_count: int, run_fn=executer,
-				 pr_fn=creer_pr, token=None, sleep=time.sleep) -> tuple:
+				 pr_fn=creer_pr, token=None, sleep=time.sleep, fusion_fn=fusionner_pr) -> tuple:
 	"""Commit `jsons/<nom_fichier>` sur une NOUVELLE branche partant du `main` distant, la
-	pousse, ouvre la PR vers `main`. `(résultat, erreur)` — erreur = `(statut HTTP, message)`.
+	pousse, ouvre la PR vers `main` et la FUSIONNE. Échec de la fusion ≠ échec : la PR reste
+	ouverte, raison dans `fusion_erreur`. `(résultat, erreur)` — erreur = `(statut HTTP, message)`.
 	Partage le verrou de la mise à jour : les deux écrivent dans `.git`."""
 	if token is None:
 		token = os.getenv("GITHUB_TOKEN", "").strip()
 	if not _VERROU.acquire(blocking=False):
 		return None, (409, "Une opération git est déjà en cours.")
 	try:
-		return _publier_dump(contenu, nom_fichier, doc_count, run_fn, pr_fn, token, sleep)
+		return _publier_dump(contenu, nom_fichier, doc_count, run_fn, pr_fn, token, sleep, fusion_fn)
 	finally:
 		_VERROU.release()
 
@@ -467,7 +507,7 @@ def _push_transitoire(sortie: str) -> bool:
 	return any(m in bas for m in _PUSH_TRANSITOIRE)
 
 
-def _publier_dump(contenu, nom_fichier, doc_count, run_fn, pr_fn, token, sleep=time.sleep):
+def _publier_dump(contenu, nom_fichier, doc_count, run_fn, pr_fn, token, sleep, fusion_fn):
 	ok, git_dir = _ok(run_fn, "rev-parse", "--absolute-git-dir")
 	if not ok:
 		return None, (500, "git ne peut pas lire le dépôt : " + git_dir.strip()[-800:])
@@ -522,8 +562,15 @@ def _publier_dump(contenu, nom_fichier, doc_count, run_fn, pr_fn, token, sleep=t
 		return None, (500, "Création de la branche impossible : " + out.strip()[-400:])
 
 	res = {"branche": branche, "fichier": chemin, "commit": commit[:12], "base": base[:12],
-		   "doc_count": doc_count, "pr_url": None, "compare_url": None, "pr_erreur": ""}
-	return _pousser_et_pr(run_fn, pr_fn, token, sleep, auth, branche, BRANCHE_BASE, titre, corps, res)
+		   "doc_count": doc_count, "pr_url": None, "compare_url": None, "pr_erreur": "",
+		   "fusionnee": False, "fusion_erreur": ""}
+	res, err = _pousser_et_pr(run_fn, pr_fn, token, sleep, auth, branche, BRANCHE_BASE, titre, corps, res)
+	if err or not res["pr_url"]:
+		return res, err
+	_, url = _ok(run_fn, "remote", "get-url", DISTANT)
+	res["fusion_erreur"] = _fusionner(fusion_fn, sleep, *depot_github(url), res["pr_url"], commit, token)
+	res["fusionnee"] = not res["fusion_erreur"]
+	return res, None
 
 
 def _pousser_et_pr(run_fn, pr_fn, token, sleep, auth, branche, base_pr, titre, corps, res):

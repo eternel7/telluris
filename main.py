@@ -612,7 +612,7 @@ def admin_export_couchdb_sans_users(request: Request, current_user: Annotated[Us
 @app.post("/admin/exports/dump-pr")
 def admin_export_dump_pr(current_user: Annotated[User, Depends(get_current_user)]):
 	"""Dump committable (sans `user:*`) généré sur le serveur, commité sur une NOUVELLE branche
-	partant du `main` distant, poussé, puis PR vers `main` (`utils/serveur.publier_dump` :
+	partant du `main` distant, poussé, puis PR vers `main` FUSIONNÉE aussitôt (`utils/serveur.publier_dump` :
 	arbre de travail et branche courante intacts)."""
 	_require_admin_api(current_user)
 	now = dump_util.maintenant()

@@ -370,7 +370,7 @@
 					<button class="dl-btn menu-rapide-btn" type="button" title="Actions rapides"
 						aria-label="Actions rapides" aria-haspopup="menu" aria-expanded="false">⋮</button>
 					<div class="menu-rapide-liste" role="menu" hidden>
-						<button type="button" role="menuitem" id="dump-pr-btn">⇪ Committer le dump + ouvrir la PR</button>
+						<button type="button" role="menuitem" id="dump-pr-btn">⇪ Committer le dump + PR fusionnée dans main</button>
 						<button type="button" role="menuitem" id="dump-local-btn">⬇ Export local du dump (choisir où l'enregistrer)</button>
 					</div>
 				</div>
@@ -1444,12 +1444,12 @@ function _lienPr(parent, url, texte) {
 }
 document.getElementById('dump-pr-btn').addEventListener('click', async () => {
 	menusRapidesFermer();
-	if (!confirm('Générer un dump, le committer sur une nouvelle branche et ouvrir une PR vers main ?')) return;
+	if (!confirm('Générer un dump, le committer sur une nouvelle branche, ouvrir une PR et la fusionner dans main ?')) return;
 	const btn = document.getElementById('dump-pr-btn');
 	const st = document.getElementById('dump-pr-status');
 	btn.disabled = true;
 	st.className = 'status pr-status';
-	st.textContent = 'Dump, commit et push en cours…';
+	st.textContent = 'Dump, commit, push et fusion en cours…';
 	try {
 		const r = await fetch('/admin/exports/dump-pr', { method: 'POST' });
 		const d = await r.json().catch(() => ({}));
@@ -1457,7 +1457,11 @@ document.getElementById('dump-pr-btn').addEventListener('click', async () => {
 		st.className = 'status pr-status ok';
 		st.textContent = '✓ ' + d.fichier + ' (' + d.doc_count + ' docs) commité en ' + d.commit
 			+ ' sur « ' + d.branche + ' » (base main ' + d.base + '), poussé.\n';
-		if (d.pr_url) { _lienPr(st, d.pr_url, '→ Pull request ouverte'); }
+		if (d.fusionnee) { _lienPr(st, d.pr_url, '→ Pull request fusionnée dans main'); }
+		else if (d.pr_url) {
+			st.appendChild(document.createTextNode('⚠ PR ouverte mais non fusionnée : ' + d.fusion_erreur + '\n'));
+			_lienPr(st, d.pr_url, '→ Fusionner la PR sur GitHub');
+		}
 		else {
 			st.appendChild(document.createTextNode('⚠ PR non créée : ' + d.pr_erreur + '\n'));
 			if (d.compare_url) _lienPr(st, d.compare_url, '→ Ouvrir la PR sur GitHub');
