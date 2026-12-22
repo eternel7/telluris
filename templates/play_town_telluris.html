@@ -2422,7 +2422,7 @@
 				   déplacement et plein écran. ⚠️ Ce menu n'existe que sous la condition de cette
 				   ligne (`a_ligne_actions`) — hors d'elle, la pastille ⛶ flottante reste émise
 				   (bas de page), sans quoi le plein écran disparaîtrait de ces lieux. #}
-				{% set a_ligne_actions = dimensions or achat_sous_categories or est_negociant or est_guilde or est_recrutement or est_etable or est_auberge or est_scriptorium or renseignement_dispo or est_propriete or proprietes_offre or est_implantation or colonie_fonder_li or colonie_charte or colonie_maison_guilde or colonie_colons or pnjs_presents %}
+				{% set a_ligne_actions = dimensions or achat_sous_categories or est_negociant or est_artisan_legende or est_guilde or est_recrutement or est_etable or est_auberge or est_scriptorium or renseignement_dispo or est_propriete or proprietes_offre or est_implantation or colonie_fonder_li or colonie_charte or colonie_maison_guilde or colonie_colons or pnjs_presents %}
 				{% if a_ligne_actions %}
 				<h3 id="sub-actions-title"><span>Actions</span>
 					<span class="affichage-wrap">
@@ -2464,6 +2464,10 @@
 					{% if achat_sous_categories or est_negociant or est_etable %}
 					{# La nuit, comptoir clos (utils/horaires.py) : le bouton le dit, le serveur refuse. #}
 					<li><button class="sub-loc-btn{{ ' comptoir-clos' if comptoir_clos else '' }}" onclick="openSellPanel()"{% if comptoir_clos %} title="Volets clos jusqu'au petit matin"{% endif %}>🏷️ Achat-Vente{% if comptoir_clos %} · 🌙 volets clos{% endif %}</button></li>
+					{% endif %}
+					{# Artisan de légende (utils/artisans_legende.py) : le même panneau, sans vente ni achat. #}
+					{% if est_artisan_legende %}
+					<li><button class="sub-loc-btn" onclick="openSellPanel()">⚒️ Confier une pièce</button></li>
 					{% endif %}
 					{% if est_guilde %}
 					<li><button class="sub-loc-btn" onclick="openQuetesBoard()">📜 Tableau des quêtes</button></li>
@@ -3175,7 +3179,7 @@
 		   ⚠️ Tri (A↓Z) et entonnoir descendent DANS le corps : un <button> ne s'imbrique pas dans le
 		   <button> d'en-tête. Le compte reste dans l'en-tête — c'est la seule chose qui
 		   dise ce qu'il y a derrière une section repliée. #}
-		<section class="acc-section">
+		<section class="acc-section"{% if est_artisan_legende %} style="display:none"{% endif %}>
 			<button type="button" class="acc-head" id="acc-head-vente" onclick="toggleSellSection('vente')">
 				<span>🏷️ Vente (<span id="sell-compte">0</span>)</span><span class="acc-chevron">▾</span>
 			</button>
@@ -3189,7 +3193,7 @@
 				<div class="sh-inv-scroll sh-scroll" id="sell-scroll"><ul id="sell-list" class="sub-locations-list sh-inv-box" style="list-style:none;padding:0;margin:0"></ul></div>
 			</div>
 		</section>
-		<section class="acc-section">
+		<section class="acc-section"{% if est_artisan_legende %} style="display:none"{% endif %}>
 			<button type="button" class="acc-head" id="acc-head-achat" onclick="toggleSellSection('achat')">
 				<span>💸 Achat (<span id="buy-compte">0</span>)</span><span class="acc-chevron">▾</span>
 			</button>
@@ -3224,7 +3228,11 @@
 					<button type="button" id="cmd-sort-btn" class="sh-drop-btn ico-btn" onclick="cycleCmdSort()"
 						title="Trier le catalogue par nom (clic : A→Z, Z→A, puis annuler)" aria-label="Trier par nom">A↓Z</button>
 				</div>
+				{% if est_artisan_legende %}
+				<p class="cmd-aide">Les pièces de vos sacs qu'il accepte de reprendre, même celles que nul ne sait refaire. Il lui faut des matières, et une offrande : une matière ou une dépouille au moins aussi rare que la pièce.</p>
+				{% else %}
 				<p class="cmd-aide">Ce que l'artisan sait faire, même sans exemplaire en vitrine. Prix façon comprise, sans rien apporter — ce que vous fournissez le fait baisser.</p>
+				{% endif %}
 				<div class="sh-inv-scroll sh-scroll" id="cmd-scroll"><ul id="cmd-list" class="sub-locations-list sh-inv-box" style="list-style:none;padding:0;margin:0"></ul></div>
 			</div>
 		</section>
@@ -8498,8 +8506,8 @@ function _renderMarchandDetail(st) {
 	if (st.sens === 'commande') {
 		// Même règle que la ligne du catalogue (item_id en data-*, Convention §9) ; pas de
 		// 🤝 : le prix d'une commande ne se marchande pas au comptoir.
-		acts.push(`<button class="sh-equip-btn" data-item="${escapeHtml(it.item_id)}" onclick="_cardCommander(this, false)">Commander</button>`);
-		if (CMD_SUR_MESURE && it.sur_mesure) acts.push(`<button class="sh-drop-btn" data-item="${escapeHtml(it.item_id)}" onclick="_cardCommander(this, true)" title="Choisir des matières">✨ Sur mesure</button>`);
+		if (!CMD_LEGENDE) acts.push(`<button class="sh-equip-btn" data-item="${escapeHtml(it.item_id)}" onclick="_cardCommander(this, false)">Commander</button>`);
+		if (CMD_SUR_MESURE && it.sur_mesure) acts.push(`<button class="sh-drop-btn" data-item="${escapeHtml(it.item_id)}" onclick="_cardCommander(this, true)" title="Choisir des matières">${CMD_LEGENDE ? '⚒️ Confier' : '✨ Sur mesure'}</button>`);
 		html += `<div class="item-detail-actions">${acts.join('')}</div>`;
 		return html;
 	}
@@ -11157,6 +11165,8 @@ async function buyItem(itemId, btn, quantite) {
 // dit s'il prend des commandes (catalogue) et du sur-mesure (grande maison).
 let CMD_ACTIVE = {{ 'true' if est_commande else 'false' }};
 let CMD_SUR_MESURE = {{ 'true' if est_sur_mesure else 'false' }};
+// Artisan de légende : pièce CONFIÉE obligatoire, offrande à choisir, ni pièce neuve ni commande simple.
+const CMD_LEGENDE = {{ 'true' if est_artisan_legende else 'false' }};
 let _cmdSort = _loadSort('telluris.play.cmd_sort');
 let _cmdTimer = null;
 function cycleCmdSort() {
@@ -11189,7 +11199,9 @@ function renderCmdCatalogue(data) {
 	_updateSortBtn('cmd-sort-btn', _cmdSort);
 	_sellCompte('cmd-compte', cat.length);
 	if (!cat.length) {
-		list.innerHTML = '<li class="sell-empty">Cet artisan ne prend pas de commande.</li>';
+		list.innerHTML = '<li class="sell-empty">' + (CMD_LEGENDE
+			? 'Rien dans vos sacs qu\'il veuille reprendre. Une pièce portée se retire d\'abord.'
+			: 'Cet artisan ne prend pas de commande.') + '</li>';
 		if (scrollEl) scrollEl.classList.remove('scrollable');
 		return;
 	}
@@ -11216,7 +11228,7 @@ function renderCmdCatalogue(data) {
 		// catalogue par le tag `commandable` reste une matière). Le serveur tranche les deux,
 		// le client n'en redérive aucune.
 		const sm = (CMD_SUR_MESURE && v.sur_mesure)
-			? `<button class="sh-drop-btn" data-item="${escapeHtml(v.item_id)}" onclick="commanderSurMesure(this)" title="Choisir des matières">✨ Sur mesure</button>`
+			? `<button class="sh-drop-btn" data-item="${escapeHtml(v.item_id)}" onclick="commanderSurMesure(this)" title="Choisir des matières">${CMD_LEGENDE ? '⚒️ Confier' : '✨ Sur mesure'}</button>`
 			: '';
 		// Recette à trophée : la pièce de monstre, seul le client l'apporte (le serveur la nomme).
 		const troph = (v.trophees || []).length
@@ -11225,9 +11237,9 @@ function renderCmdCatalogue(data) {
 		<span class="sh-inv-open" onclick="openMarchandDetail('commande',${idx})" title="Voir la fiche">${v.icon || '🛠️'}</span>
 		<span class="sh-inv-name sh-inv-open" onclick="openMarchandDetail('commande',${idx})" title="Voir la fiche">${escapeHtml(v.nom || '—')}${troph}</span>
 		<span class="sh-inv-poids">${v.poids_max != null ? `${(+v.poids).toFixed(1)}–${(+v.poids_max).toFixed(1)}` : (+v.poids).toFixed(1)} kg</span>
-		<span class="sell-prix">${formatPrix(v.prix)}</span>
+		${CMD_LEGENDE ? '' : `<span class="sell-prix">${formatPrix(v.prix)}</span>`}
 		<span class="sh-inv-actions">
-			<button class="sh-drop-btn" data-item="${escapeHtml(v.item_id)}" onclick="commanderItem(this)" title="Commander">Commander</button>${_lotBtn(v.prix_lot, bourse, 'commanderLot(this)', v.item_id)}
+			${CMD_LEGENDE ? '' : `<button class="sh-drop-btn" data-item="${escapeHtml(v.item_id)}" onclick="commanderItem(this)" title="Commander">Commander</button>${_lotBtn(v.prix_lot, bourse, 'commanderLot(this)', v.item_id)}`}
 			${sm}
 		</span>
 	</li>`;
@@ -11418,7 +11430,7 @@ function relancerCommande(btn) {
 // promesse est RÉSOLUE À NULL — sinon la commande resterait suspendue et son bouton
 // désactivé pour toujours (Convention §8).
 let _smResolve = null;
-let _smEtat = { itemId: null, choisies: [], baseIdx: -1, quantite: 1, prixLot: [] };
+let _smEtat = { itemId: null, choisies: [], baseIdx: -1, offreIdx: -1, quantite: 1, prixLot: [] };
 
 function closeSurMesure() {
 	document.getElementById('sur-mesure-overlay').classList.add('clauses-hidden');
@@ -11510,17 +11522,53 @@ function _smChoisirBase(sel) {
 	const gardees = [];
 	_smEtat.choisies.forEach(id => { if (!_smRefus(id, gardees)) gardees.push(id); });
 	_smEtat.choisies = gardees;
+	// Une pièce plus rare peut refuser l'offrande déjà choisie.
+	if (!_smOffrandesAdmises().some(o => o.i === _smEtat.offreIdx)) _smEtat.offreIdx = -1;
 	_smRender();
 	_smRafraichirDevis();
 }
 
 function _smChoixBase() {
 	const ex = MARCHAND.cmdExemplaires || [];
-	if (!ex.length) return '';
+	if (!ex.length) return CMD_LEGENDE ? '<p class="sm-manque">Cette pièce porte déjà tout ce qu\'elle peut porter.</p>' : '';
 	return `<label class="cmd-aide sm-base">Pièce : <select id="sm-base" onchange="_smChoisirBase(this)">
-		<option value="-1">🛠️ Neuve, fabriquée par l'artisan</option>
+		${CMD_LEGENDE ? '' : '<option value="-1">🛠️ Neuve, fabriquée par l\'artisan</option>'}
 		${ex.map((e, i) => `<option value="${i}"${_smEtat.baseIdx === i ? ' selected' : ''}>${e.incorporees ? '✨' : '🎒'} Votre ${escapeHtml(e.nom)}${e.chez ? ' (porté par ' + escapeHtml(e.chez) + ')' : ''}</option>`).join('')}
 	</select></label>${_smRetouche()}`;
+}
+
+// Offrande d'un artisan de légende : `rang` (rareté) de chaque offrande et de chaque exemplaire
+// VIENNENT du serveur, qui revérifie. `i` = indice dans `MARCHAND.cmdOffrandes`.
+function _smOffrandesAdmises() {
+	const e = (MARCHAND.cmdExemplaires || [])[_smEtat.baseIdx];
+	if (!CMD_LEGENDE || !e) return [];
+	return (MARCHAND.cmdOffrandes || []).map((o, i) => ({ ...o, i })).filter(o => o.rang >= e.rang);
+}
+
+function _smOffrande() {
+	const o = (MARCHAND.cmdOffrandes || [])[_smEtat.offreIdx];
+	return o ? { porteur: o.porteur, index: o.index, item_id: o.item_id } : undefined;
+}
+
+function _smChoisirOffrande(sel) {
+	_smEtat.offreIdx = +sel.value;
+	_smRender();
+	_smRafraichirDevis();
+}
+
+// Prêt à commander : au moins une matière et, chez un artisan de légende, pièce + offrande.
+function _smPret() {
+	return _smEtat.choisies.length > 0 && (!CMD_LEGENDE || (_smEtat.baseIdx >= 0 && _smEtat.offreIdx >= 0));
+}
+
+function _smChoixOffrande() {
+	if (!CMD_LEGENDE || _smEtat.baseIdx < 0) return '';
+	const admises = _smOffrandesAdmises();
+	if (!admises.length) return '<p class="sm-manque">Rien dans vos sacs n\'est assez rare pour être offert.</p>';
+	return `<label class="cmd-aide sm-base">Offrande : <select id="sm-offrande" onchange="_smChoisirOffrande(this)">
+		<option value="-1">— à choisir (elle sera consommée)</option>
+		${admises.map(o => `<option value="${o.i}"${_smEtat.offreIdx === o.i ? ' selected' : ''}>${escapeHtml(o.icon)} ${escapeHtml(o.nom)} (${escapeHtml(String(o.rarete).replace('tres_', 'très ').replace('_', ' '))})${o.chez ? ' — porté par ' + escapeHtml(o.chez) : ''}</option>`).join('')}
+	</select></label>`;
 }
 
 // Pièce déjà façonnée choisie : on nomme ce qu'elle porte, et ce qui reste ajoutable.
@@ -11536,8 +11584,9 @@ function _smRender() {
 	const cat = (MARCHAND.catalogue || []).find(c => c.item_id === _smEtat.itemId);
 	document.getElementById('sur-mesure-body').innerHTML =
 		`<h3 style="margin:.1rem 0 .2rem">✨ ${escapeHtml((cat && cat.nom) || 'Sur mesure')}</h3>
-		<p class="cmd-aide">Jusqu'à ${MARCHAND.cmdMatieresMax} matières, une seule par famille (métal ⚒️, cuir, tissu, gemme, bois, cristal, matière issue d'un monstre). Ce que vous avez dans vos sacs (🎒) est pris d'abord ; ce qui est en rayon est acheté à l'artisan ; ce qui reste à trouver (🔎) met la commande en attente.</p>
+		<p class="cmd-aide">Jusqu'à ${MARCHAND.cmdMatieresMax} matières, une seule par famille (métal ⚒️, cuir, tissu, gemme, bois, cristal, matière issue d'un monstre). Ce que vous avez dans vos sacs (🎒) est pris d'abord ; ce qui est en rayon est acheté à l'artisan ; ce qui reste à trouver (🔎) ${CMD_LEGENDE ? 'est à réunir avant de confier la pièce' : 'met la commande en attente'}.</p>
 		${_smChoixBase()}
+		${_smChoixOffrande()}
 		<div class="sm-liste">${
 			mats.length ? mats.map(m => `<button type="button" class="sm-matiere${_smEtat.choisies.includes(m.item_id) ? ' choisie' : ''}"
 				data-item="${escapeHtml(m.item_id)}" onclick="_smToggle(this)"${_smIncorporees().some(x => x.item_id === m.item_id) ? ' disabled title="Déjà façonnée dans cette pièce"' : ''}>
@@ -11552,7 +11601,7 @@ function _smRender() {
 		<div class="sm-devis" id="sm-devis">${_smDevisVide()}</div>
 		<div style="display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem">
 			<button class="sh-drop-btn" onclick="closeSurMesure()">Annuler</button>
-			<button class="sh-drop-btn" id="sm-valider" onclick="_smValider()" ${_smEtat.choisies.length ? '' : 'disabled'}>Commander</button><span id="sm-lot"></span>
+			<button class="sh-drop-btn" id="sm-valider" onclick="_smValider()" ${_smPret() ? '' : 'disabled'}>${CMD_LEGENDE ? 'Confier' : 'Commander'}</button><span id="sm-lot"></span>
 		</div>`;
 }
 
@@ -11575,7 +11624,7 @@ async function _smRafraichirDevis() {
 	try {
 		const res = await fetch('api/commande/devis', {
 			method: 'POST', headers: {'Content-Type': 'application/json'},
-			body: JSON.stringify({ item_id: _smEtat.itemId, matieres: _smEtat.choisies, base: _smBase() })
+			body: JSON.stringify({ item_id: _smEtat.itemId, matieres: _smEtat.choisies, base: _smBase(), offrande: _smOffrande() })
 		});
 		const data = await res.json();
 		if (!res.ok) { box.innerHTML = `<p class="sm-manque">${escapeHtml(data.detail || 'Devis impossible.')}</p>`; return; }
@@ -11584,7 +11633,7 @@ async function _smRafraichirDevis() {
 		if (lot) lot.innerHTML = _lotBtn(_smEtat.prixLot, _purseEnCuivre(_bourse), '_smLot(this)');
 		const ligne = (l, v) => `<div class="sm-devis-ligne"><span>${l}</span><span>${v} cu</span></div>`;
 		const manque = (data.manquantes || []).length
-			? `<p class="sm-manque">Il manque ${data.manquantes.map(_cmdManque).join(', ')} — la commande sera mise en attente.</p>` : '';
+			? `<p class="sm-manque">Il manque ${data.manquantes.map(_cmdManque).join(', ')} — ${CMD_LEGENDE ? 'à réunir d\'abord' : 'la commande sera mise en attente'}.</p>` : '';
 		// Les ingrédients que l'artisan met de lui-même ne coûtent rien de plus (ils sont
 		// déjà dans le prix de la pièce) : on les nomme quand même, sinon le devis a l'air
 		// d'oublier la moitié de la recette.
@@ -11597,7 +11646,8 @@ async function _smRafraichirDevis() {
 			+ (d.cout_matieres ? ligne('Matières achetées', d.cout_matieres) : '')
 			+ ligne('Façon', d.cout_fabrication)
 			+ (d.supplement_complexite ? ligne('Complexité', d.supplement_complexite) : '')
-			+ fourni + manque;
+			+ fourni + manque
+			+ (data.offrande_due ? '<p class="cmd-aide">Il attend encore votre offrande.</p>' : '');
 	} catch (err) {
 		console.error('Erreur devis', err);
 		box.innerHTML = '<p class="sm-manque">L\'artisan ne répond pas.</p>';
@@ -11619,10 +11669,12 @@ async function _chargerMatieresSurMesure(itemId) {
 
 async function commanderSurMesure(btn) {
 	if (btn) btn.disabled = true;
-	_smEtat = { itemId: btn.dataset.item, choisies: [], baseIdx: -1, quantite: 1, prixLot: [] };
+	_smEtat = { itemId: btn.dataset.item, choisies: [], baseIdx: -1, offreIdx: -1, quantite: 1, prixLot: [] };
 	const offre = await _chargerMatieresSurMesure(_smEtat.itemId);
 	MARCHAND.cmdMatieres = offre.matieres || [];
 	MARCHAND.cmdExemplaires = offre.exemplaires || [];
+	MARCHAND.cmdOffrandes = offre.offrandes || [];
+	if (CMD_LEGENDE && MARCHAND.cmdExemplaires.length) _smEtat.baseIdx = 0;   // il ne fait rien de neuf
 	_smRender();
 	document.getElementById('sur-mesure-overlay').classList.remove('clauses-hidden');
 	const choisies = await new Promise(resolve => { _smResolve = resolve; });
@@ -11632,7 +11684,7 @@ async function commanderSurMesure(btn) {
 	// provisoire dit tout de suite où la commande est partie.
 	_cmdLigneProvisoire(_smEtat.itemId);
 	await _cmdAction('api/commande/passer',
-		{ item_id: _smEtat.itemId, matieres: choisies.map(id => ({ item: id, quantite: 1 })), base: _smBase(),
+		{ item_id: _smEtat.itemId, matieres: choisies.map(id => ({ item: id, quantite: 1 })), base: _smBase(), offrande: _smOffrande(),
 		  ...(_smEtat.quantite > 1 ? { quantite: _smEtat.quantite } : {}) }, btn);
 }
 
@@ -14048,7 +14100,7 @@ let _rensMode = '';
 let _rensMinuteur = null;
 const RENS_MODES = { quete: '📜 Mes quêtes', bestiaire: '🐾 Mon bestiaire', libre: '🔤 Chercher un nom',
 	hasard: '🎲 Ce qui traîne', recit: '🪕 Céder un récit',
-	dangers: '⚠️ Dangers alentour', donjons: '🏰 Donjons du coin', ressources: '🌿 Ressources du coin' };
+	legendes: '⚒️ Artisans de légende', dangers: '⚠️ Dangers alentour', donjons: '🏰 Donjons du coin', ressources: '🌿 Ressources du coin' };
 
 function _rensEl(tag, cls, texte) {
 	const el = document.createElement(tag);
@@ -14139,7 +14191,7 @@ function _rensRenderCibles() {
 	if (_rensMode === 'quete') {
 		if (!(c.quetes || []).length) vide('Aucune quête active que cette méthode puisse éclairer.');
 		for (const q of c.quetes || []) box.appendChild(_rensBoutonCible((q.elite ? '🎯 ' : '') + q.titre, { mode: 'quete', quete_id: q.id }, q.bloque));
-	} else if (['dangers', 'donjons', 'ressources'].includes(_rensMode)) {
+	} else if (['dangers', 'donjons', 'ressources', 'legendes'].includes(_rensMode)) {
 		if (!(c[_rensMode] || []).length) vide('Rien de tel n\'a été signalé dans le pays.');
 		for (const s of c[_rensMode] || []) box.appendChild(_rensBoutonCible(s.nom, { mode: _rensMode, cible: s.id }, s.bloque));
 	} else if (_rensMode === 'bestiaire') {
@@ -16020,7 +16072,9 @@ async function openPnjDialogue(btn) {
 	} catch(err) { _pnjReponse = null; console.error('Erreur dialogue PNJ', err); }
 }
 
+let _pnjRechargerEnSortant = false;
 function closePnjPanel() {
+	if (_pnjRechargerEnSortant) { _pnjRechargerEnSortant = false; window.location.reload(); }
 	_pnjReboursArreter();
 	_pnjReponse = null;
 	conversationDesactiver('pnj');
@@ -16150,6 +16204,9 @@ async function choisirPnj(choixId, extra) {
 					+ _xpCompagnieSuffixe(data.apport.xp_compagnie));
 			}
 			if (data.inventaire_payload) _applyInventoryPayload(data.inventaire_payload);
+			// Épreuve d'un artisan de légende réussie : son comptoir est servi par Jinja, la page
+			// se recharge à la fermeture du dialogue (la réplique se lit d'abord).
+			if (data.apport.ouvre_comptoir) _pnjRechargerEnSortant = true;
 		}
 		// Marques « ! »/« ? » : le serveur les recalcule sur le contexte D'APRÈS l'action.
 		// Indispensable — accepter une course doit faire disparaître le « ! » du 🗣 et poser

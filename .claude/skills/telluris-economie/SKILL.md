@@ -203,6 +203,13 @@ Sans cette coupure, rien ne lève : toutes les boutiques de la catégorie se met
 - ⚠️ **Une matière doit pouvoir S'OBTENIR** : le sur-mesure propose tout le catalogue du monde, donc une matière sans source donne une commande à jamais `en_attente_materiaux`. `dev/audit_economy.py` §6 (hypothèse J) les liste — à relancer après tout ajout de matière. Sources ajoutées le 24/09 : `jsons/recettes_matieres_sans_source_a_importer.json` (poison, fiole de sang de bête, poudre d'améthyste, encre magique, fragments d'âme) + `item:Poison_de_base` sur le tag de dépeçage `venin`.
 - ⚠️ **`COMMANDE_QUANTITE_MAX`** (défaut 1) : l'additif est multiplié par la quantité, une requête forgée « acier ×20 » donnait +40 dégâts. Verrouillé par `tests/test_gen_fabrication_matieres.py` et `tests/test_commande*.py`.
 
+### Artisans de légende — toute pièce apportée, même sans recette (`utils/artisans_legende.py`, Auteur 22/12/2026)
+- Bloc de LIEU `artisan_legende` = `{familles (categorie OU tag), quete, metier, reserve, sujet, rumeurs:{rumeur, region, exact}}`. Circuit du sur-mesure inchangé (plafonds, familles, délai, retouche) ; `routers/commande._acces` rend `vue_atelier` = COPIE du lieu (métier + réserve ×99). ⚠️ Jamais sauvée.
+- Trois différences : catalogue = objets de BASE que le groupe PORTE (`catalogue`) ; pièce confiée obligatoire (rien de neuf, 422) ; OFFRANDE = matière ou dépouille (`marche.est_intermediaire`) de rareté ≥ celle de la pièce PORTÉE (la variante, pas son base), retenue avant le sourçage, consommée, sans effet (ni matière, ni signature de chasse).
+- Fermé avant `quete` réussie (403). Le lieu : tag `sur_mesure`, catégorie HORS `LIEU_CATEGORIES_FUSION` (ce n'est pas un magasin du marché), `ouvert_nuit` si sous terre.
+- Client : `CMD_LEGENDE` (panneau Achat-Vente sans vente ni achat, sélecteur d'offrande) ; la réussite de l'épreuve (`apport.ouvre_comptoir`) recharge la page à la fermeture du dialogue.
+- 🔎 : mode `legendes` (`telluris-renseignement`). Contenu : `dev/gen_artisans_legende.py`. Verrouillé par `tests/test_artisans_legende.py` et `tests/test_gen_artisans_legende.py`.
+
 ### Recettes à trophée — une pièce faite d'un morceau de monstre
 Intrant marqué **`trophee: true`** dans `matieres_premieres` (`marche.cles_trophee` / `est_recette_trophee`) : le trophée est une portion de carcasse déjà en jeu (`item:minotaure_tete`, rapportée par la découpe 🪓). Verrouillé par `tests/test_recettes_trophee.py`.
 - **Prix et catalogue** : `_get_recipe_map` la garde ; son produit entre dans `produits` (catalogue de commande, rachat de la pièce).

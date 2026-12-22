@@ -25,6 +25,7 @@ Spécification validée par l'Auteur (13-14/11/2026), implémentée. Module pur 
 
 ## Cibles (modes)
 `quete` (kill / collect / chasse ; chasse + `elites` ⇒ lieu exact et case, **sans jet**) · `bestiaire` · `libre` (`GET /renseignement/catalogue?methode&q`, ≥ 2 lettres, filtre de la méthode ; ⚠️ le `grade_min` n'est vérifié qu'à la recherche) · `hasard` (cibles du monde filtrées, couples déjà au bestiaire exclus, tirage pondéré 1/(1+d)) · `recit` (ménestrel : une paire VUE non encore cédée dans cette taverne, `recits_cedes`, contre une piste de rang ≤).
+`legendes` (22/12/2026) : les artisans de légende du PAYS (lieux à bloc `artisan_legende`), pour les méthodes qui l'écrivent dans `modes` (`gen_renseignement.AVEC_LEGENDES`) et la guilde. Seule exception à « aucune piste écrite » : la réponse est la rumeur du bloc au niveau obtenu (`texte_legende`), jamais un nom de lieu ni une distance ; jamais fausse.
 
 ## Jet, niveaux, rumeur (`resoudre`)
 - Seuil = 50 + moyenne des caracs (avec buffs) + `bonus_relation` = (relation − `RELATION_INITIALE`) × `RENS_RELATION_POIDS`, borné ± `RENS_RELATION_MAX` ; seuil borné [5, 95].

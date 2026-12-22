@@ -28,6 +28,7 @@ from utils.characters import (
 	get_selected_character, carried_weight, charge_max_of, credit_character,
 	cuivre_to_purse, money_to_cuivre, resolve_item_ref, lieu_label,
 )
+from utils import artisans_legende
 from utils import chasse_signee
 from utils import commande as commande_util
 from utils import fabrication
@@ -57,6 +58,14 @@ def _acces(current_user: dict, guichet: bool = False) -> tuple[dict, dict]:
 	if not character:
 		raise HTTPException(status_code=404, detail="Personnage introuvable")
 	lieu_doc = get_doc(character.get("lieu", ""))
+	# Artisan de légende (utils/artisans_legende.py) : ouvert après son épreuve ; tout le circuit
+	# travaille ensuite sur une COPIE du lieu (métier + réserve), jamais sauvée.
+	if artisans_legende.bloc(lieu_doc):
+		if not artisans_legende.ouvert(character, lieu_doc):
+			raise HTTPException(status_code=403, detail="Il ne travaille pas pour vous. Pas encore.")
+		if not guichet:
+			_comptoir_ouvert(character, lieu_doc)
+		return character, artisans_legende.vue_atelier(lieu_doc)
 	# Dans une propriété, l'artisan est le PNJ marchand choisi (`atelier_courant`) : commande
 	# simple pour tous, sur mesure pour une grande maison — ce que les deux prédicats
 	# ci-dessous tranchent déjà sur le doc de l'employé.
@@ -76,6 +85,15 @@ def _clos(character: dict, lieu_doc: dict) -> bool:
 	return horaires.comptoir_clos(lieu_doc, calendrier.periode_effective(character, commande_util.now_epoch()))
 
 
+def _catalogue_ids(character: dict, lieu_doc: dict, voisins=None) -> list:
+	"""Ce qu'on peut commander ICI : le catalogue de l'atelier, ou — chez un artisan de
+	légende — les pièces de ses familles que le groupe porte."""
+	if artisans_legende.bloc(lieu_doc):
+		return artisans_legende.catalogue(lieu_doc, _porteurs(character), get_doc)
+	return commande_util.catalogue_commandable(
+		lieu_doc, get_doc, _voisins(lieu_doc) if voisins is None else voisins)
+
+
 def _voisins(lieu_doc: dict) -> list | None:
 	"""Les boutiques de la cité — pour une étable SEULEMENT (`find_docs` hors cache)."""
 	if not commande_util.lieu_commande_revente(lieu_doc):
@@ -87,7 +105,7 @@ def _flux(lieu_doc: dict):
 	"""Le pool de la cité où la commande puise en priorité — jamais pour l'atelier d'une
 	propriété, qui vit sur le flux de SON bien (`telluris-proprietes`), pas sur celui de la
 	ville. `flux_cite` rend None hors d'une ville."""
-	if proprietes.est_atelier(lieu_doc):
+	if proprietes.est_atelier(lieu_doc) or artisans_legende.bloc(lieu_doc):
 		return None
 	cite_id = (lieu_doc or {}).get("lieu_parent")
 	return marche.flux_cite(get_doc(cite_id) if cite_id else None)
@@ -98,6 +116,8 @@ def _consommer(lieu_doc: dict, resolu: dict) -> None:
 	écritures monde, toutes best-effort : le personnage est déjà sauvé, c'est lui qui fait foi."""
 	mutes = commande_util.consommer_atelier(lieu_doc, resolu["source"]["atelier"],
 											resolu["flux"], resolu["voisins"])
+	if artisans_legende.bloc(lieu_doc):
+		return   # copie de travail (`vue_atelier`) : sa réserve est inépuisable, rien à écrire
 	save_doc(lieu_doc)   # best-effort : le rayon du lieu est une commodité monde
 	for voisin in mutes:
 		save_doc(voisin)
@@ -188,7 +208,7 @@ def _vue_commandes(character: dict, now: int, lieu_id: str) -> list:
 	return sorted(vues, key=lambda v: (v["statut"] != commande_util.ETAT_TERMINEE, v["pret_dans"]))
 
 
-def _catalogue_vue(lieu_doc: dict, relation, voisins=None) -> list:
+def _catalogue_vue(lieu_doc: dict, relation, voisins=None, ids=None) -> list:
 	"""Le catalogue commandable, résolu pour le client (nom, icône, prix indicatif).
 
 	⚠️ Le prix annoncé est celui d'une commande où le joueur n'apporte RIEN : pièce + façon.
@@ -206,7 +226,9 @@ def _catalogue_vue(lieu_doc: dict, relation, voisins=None) -> list:
 			(get_doc(marche.matiere_item_id(c)) or {}).get("nom") or c
 			for c in sorted(marche.cles_trophee(r))])
 	ingredients = None   # lu à la première pièce seulement
-	for item_id in commande_util.catalogue_commandable(lieu_doc, get_doc, voisins):
+	if ids is None:
+		ids = commande_util.catalogue_commandable(lieu_doc, get_doc, voisins)
+	for item_id in ids:
 		item = resolve_item_ref(item_id)
 		if not item:
 			continue
@@ -300,7 +322,7 @@ def comptoir_commande(current_user: Annotated[dict, Depends(get_current_user)]):
 		"sur_mesure": sur_mesure,
 		# Guichet de nuit : ses commandes seules, aucun catalogue (rien ne se commande).
 		"clos": clos,
-		"catalogue": [] if clos else _catalogue_vue(lieu_doc, relation),
+		"catalogue": [] if clos else _catalogue_vue(lieu_doc, relation, ids=_catalogue_ids(character, lieu_doc)),
 		# ⚠️ Pas de `matieres` ici : ce que la maison accepte dépend de la PIÈCE
 		# (`fabrication_<categorie>`), que le comptoir ne connaît pas encore. L'overlay les
 		# demande à l'ouverture (`/api/commande/matieres`).
@@ -353,19 +375,36 @@ def matieres_sur_mesure(
 
 	`def` et non `async def` : lecture PURE, comme le comptoir."""
 	character, lieu_doc = _acces(current_user)
-	if not item_id or item_id not in commande_util.catalogue_commandable(
-			lieu_doc, get_doc, _voisins(lieu_doc)):
+	if not item_id or item_id not in _catalogue_ids(character, lieu_doc):
 		raise HTTPException(status_code=422, detail="Cet artisan ne sait pas fabriquer cet objet.")
 	base_doc = get_doc(item_id)
 	if not base_doc:
 		raise HTTPException(status_code=422, detail="Objet introuvable")
 	_garde_sur_mesure(lieu_doc, base_doc)
 	porteurs = _porteurs(character)
-	return {"item_id": item_id, "matieres": _matieres_vue(lieu_doc, base_doc, porteurs),
-			"exemplaires": _exemplaires_vue(character, base_doc, porteurs)}
+	legende = bool(artisans_legende.bloc(lieu_doc))
+	vue = {"item_id": item_id, "matieres": _matieres_vue(lieu_doc, base_doc, porteurs),
+		   "exemplaires": _exemplaires_vue(character, base_doc, porteurs, legende)}
+	if legende:
+		vue["offrandes"] = _offrandes_vue(character, porteurs)
+	return vue
 
 
-def _exemplaires_vue(character: dict, base_doc: dict, porteurs: list) -> list:
+def _offrandes_vue(character: dict, porteurs: list) -> list:
+	"""Ce que le groupe peut OFFRIR à un artisan de légende, résolu pour le client :
+	`{porteur, index, item_id}` à renvoyer tel quel dans `offrande`. `rang` se compare à celui
+	de l'exemplaire confié (`_exemplaires_vue`) ; le serveur revérifie à l'envoi."""
+	noms = {(p or {}).get("_id"): (p or {}).get("nom") or "" for p in porteurs}
+	vue = []
+	for o in artisans_legende.offrandes(porteurs, get_doc):
+		doc = get_doc(o["item_id"]) or {}
+		vue.append({**o, "nom": doc.get("nom") or o["item_id"], "icon": doc.get("icon") or "🎁",
+					"rarete": artisans_legende.rarete_de(doc),
+					"chez": "" if o["porteur"] == character.get("_id") else noms.get(o["porteur"], "")})
+	return vue
+
+
+def _exemplaires_vue(character: dict, base_doc: dict, porteurs: list, legende: bool = False) -> list:
 	"""Les exemplaires de la pièce que l'expédition peut CONFIER à l'artisan, résolus pour le
 	client : `{porteur, index}` à renvoyer tels quels dans `base`, et un libellé — nom propre
 	s'il y en a un, porteur s'il n'est pas le principal. Le serveur revérifie à l'envoi.
@@ -381,6 +420,8 @@ def _exemplaires_vue(character: dict, base_doc: dict, porteurs: list) -> list:
 		ligne = {"porteur": e["porteur"], "index": e["index"],
 				 "nom": e["nom_perso"] or base_doc.get("nom") or base_doc.get("_id"),
 				 "chez": "" if e["porteur"] == character.get("_id") else noms.get(e["porteur"], "")}
+		if legende:   # rareté de la pièce PORTÉE : ce qu'il demande en offrande
+			ligne["rang"] = artisans_legende.rang(get_doc(e["variante"]) if e.get("variante") else base_doc)
 		if e.get("variante"):
 			if len(e["matieres"]) >= maxi:
 				continue
@@ -414,7 +455,7 @@ def _resoudre(character: dict, lieu_doc: dict, relation, body: dict) -> dict:
 	if not item_id:
 		raise HTTPException(status_code=422, detail="Aucun objet demandé")
 	voisins = _voisins(lieu_doc)
-	if item_id not in commande_util.catalogue_commandable(lieu_doc, get_doc, voisins):
+	if item_id not in _catalogue_ids(character, lieu_doc, voisins):
 		raise HTTPException(status_code=422, detail="Cet artisan ne sait pas fabriquer cet objet.")
 
 	base_doc = get_doc(item_id)
@@ -443,6 +484,11 @@ def _resoudre(character: dict, lieu_doc: dict, relation, body: dict) -> dict:
 
 	porteurs = _porteurs(character)
 	retenus = set()
+	# Artisan de légende : il ne fabrique rien de neuf, il reprend la pièce qu'on lui confie.
+	legende = artisans_legende.bloc(lieu_doc)
+	if legende and not (matieres_demandees and (body or {}).get("base")):
+		raise HTTPException(status_code=422,
+							detail="Il ne reprend que la pièce que vous lui confiez, avec de quoi la travailler.")
 
 	# Pièce de base APPORTÉE (`body.base` = {porteur, index}) : sur mesure seulement. Elle
 	# tient lieu de toute la recette — trophée compris —, et elle est retenue pour qu'aucune
@@ -458,6 +504,18 @@ def _resoudre(character: dict, lieu_doc: dict, relation, body: dict) -> dict:
 			raise HTTPException(status_code=422, detail="Cette pièce n'est plus dans vos sacs.")
 		retenus.add((exemplaire["porteur"].get("_id") or "", exemplaire["index"]))
 	incorporees = (exemplaire or {}).get("incorporees") or []
+
+	# L'OFFRANDE d'un artisan de légende, retenue AVANT tout sourçage : le même lingot ne peut
+	# pas être offert ET façonné. Absente, le devis se fait quand même ; `passer` la réclame.
+	offrande = None
+	if legende and (body or {}).get("offrande"):
+		offrande = artisans_legende.offrande_choisie(porteurs, body["offrande"], get_doc)
+		if offrande is None:
+			raise HTTPException(status_code=422, detail="Cette offrande n'est plus dans vos sacs.")
+		if not artisans_legende.offrande_admise(get_doc(offrande["item_id"]), get_doc(exemplaire["item_id"])):
+			raise HTTPException(status_code=422,
+								detail="Il veut une matière ou une dépouille au moins aussi rare que la pièce.")
+		retenus.add((offrande["porteur"].get("_id") or "", offrande["index"]))
 
 	# Retouche : on n'ajoute que du NOUVEAU — une matière déjà façonnée dans la pièce ne s'y
 	# remet pas (sinon « acier ×2 », puis ×3, à chaque passage).
@@ -578,7 +636,7 @@ def _resoudre(character: dict, lieu_doc: dict, relation, body: dict) -> dict:
 		"item_id": item_id, "base_doc": base_doc, "matieres_docs": matieres_docs,
 		"matieres": matieres_finales, "source": source,
 		"detail": detail, "porteurs": porteurs, "flux": flux, "voisins": voisins,
-		"exemplaire": exemplaire,
+		"exemplaire": exemplaire, "offrande": offrande, "offrande_due": bool(legende) and not offrande,
 	}
 
 
@@ -613,6 +671,7 @@ def devis_commande(
 		"achetees": source["achetees"],
 		"manquantes": source["manquantes"],
 		"base_apportee": bool(resolu.get("exemplaire")),
+		"offrande_due": bool(resolu.get("offrande_due")),
 		# ⋮ commande groupée : aucune quand la pièce est apportée (il n'y en a qu'une).
 		"prix_lot": [] if resolu.get("exemplaire") else _prix_lot(resolu["detail"]["total"]),
 		"apercu": apercu,
@@ -688,6 +747,8 @@ def _passer_une(character: dict, lieu_doc: dict, relation, resolu: dict, now: in
 	# par sa position dans un sac, qui aura bougé à la relance ; on refuse donc tant que les
 	# matières ne sont pas réunies — rien n'est pris, rien n'est débité.
 	exemplaire = resolu.get("exemplaire")
+	if resolu.get("offrande_due"):
+		raise HTTPException(status_code=422, detail="Il attend votre offrande avant de prendre la pièce.")
 	if exemplaire and source["manquantes"]:
 		raise HTTPException(
 			status_code=422,
@@ -734,7 +795,12 @@ def _passer_une(character: dict, lieu_doc: dict, relation, resolu: dict, now: in
 
 	# ⚠️ Retrait en MÉMOIRE d'abord, sauvegarde ensuite (même séquence que le scriptorium) :
 	# un échec de save laisse les sacs intacts en base.
-	retirees = commande_util.retirer_fournitures(source["fournies"])
+	# L'offrande part avec — en UN retrait, les index se décalent —, mais elle ne laisse rien
+	# sur la pièce : ni matière, ni signature de trophée.
+	offrande = resolu.get("offrande")
+	ref_offerte = offrande["porteur"]["inventaire"][offrande["index"]] if offrande else None
+	pris = source["fournies"] + ([offrande] if offrande else [])
+	retirees = [r for r in commande_util.retirer_fournitures(pris) if not offrande or r is not ref_offerte]
 	commande_util.retirer_du_rayon(lieu_doc, source["achetees"])
 
 	enr = commande_util.nouvelle_commande(
@@ -746,7 +812,7 @@ def _passer_une(character: dict, lieu_doc: dict, relation, resolu: dict, now: in
 		chasse=chasse_signee.chasse_des_refs(retirees))
 	character.setdefault("commandes", []).append(enr)
 
-	mutes = {id(f["porteur"]): f["porteur"] for f in source["fournies"]}
+	mutes = {id(f["porteur"]): f["porteur"] for f in pris}
 	_save_porteurs(character, list(mutes.values()))
 	_consommer(lieu_doc, resolu)
 	return item_doc.get("nom") or item_id, False
@@ -947,12 +1013,13 @@ def _payload_commande(character: dict, lieu_doc: dict, relation, now: int,
 	payload = {
 		"commandes": _vue_commandes(character, now, lieu_doc.get("_id", "")),
 		"clos": clos,
-		"catalogue": [] if clos else _catalogue_vue(lieu_doc, relation),
+		"catalogue": [] if clos else _catalogue_vue(lieu_doc, relation, ids=_catalogue_ids(character, lieu_doc)),
 		"inventaire_payload": _inventory_payload(character),
 		"purse": purse if purse is not None else cuivre_to_purse(money_to_cuivre(character)),
 		"now": now,
 	}
-	if not clos:   # guichet de nuit : le rayon reste derrière les volets
+	# Guichet de nuit : le rayon reste derrière les volets. Un artisan de légende n'en a pas.
+	if not clos and not artisans_legende.bloc(lieu_doc):
 		payload["achetables"] = resolve_stock_vente(lieu_doc, relation)
 		payload["vendables"] = _marchand_vendables(character, lieu_doc, relation,
 												   recrutement.porteurs_effectifs(character, get_doc))

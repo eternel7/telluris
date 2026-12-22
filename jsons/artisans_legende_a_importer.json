@@ -1,0 +1,3557 @@
+[
+  {
+    "_id": "lieu:la_halte_des_fumees",
+    "type": "lieu",
+    "label": "La Halte des Fumées",
+    "image": "auberge_europe_reykjavik02.webp",
+    "categorie": "auberge",
+    "lieu_parent": "lieu:reykjavik",
+    "stock_matieres": {},
+    "stock_vente": [],
+    "pnj": [
+      {
+        "character": "pnj:hrafnhildr_la_soufriere",
+        "nom": "Hrafnhildr",
+        "portrait": "soufriere_humaine_f_reykjavik01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une femme maigre qui boit debout, un sac jaune entre les pieds."
+      },
+      {
+        "character": "pnj:thorir_de_la_lande",
+        "nom": "Þórir",
+        "portrait": "berger_nain_m_reykjavik01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un berger nain qui mange sa soupe, les mains noires de suint, son bâton en travers de la table."
+      },
+      {
+        "character": "pnj:gudridr_thorbjarnardottir",
+        "nom": "Guðríðr",
+        "portrait": "chanteuse_humaine_f_reykjavik01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "quete_reussie": {
+              "id": "quete:gudridr_la_chanteuse",
+              "attendu": false
+            }
+          },
+          {
+            "quete_active": {
+              "types": [
+                "escorte"
+              ],
+              "cible": "lieu:le_refuge_du_fjord_interieur",
+              "attendu": false
+            }
+          }
+        ],
+        "description": "Une jeune femme qui raccommode un filet près du feu."
+      }
+    ],
+    "images_nuit": [
+      "auberge_europe_reykjavik02_nuit01.webp"
+    ]
+  },
+  {
+    "_id": "lieu:au_long_navire_de_la_baie",
+    "type": "lieu",
+    "label": "Au Long Navire de la Baie",
+    "image": "auberge_europe_reykjavik01.webp",
+    "categorie": "auberge",
+    "lieu_parent": "lieu:reykjavik",
+    "stock_matieres": {},
+    "stock_vente": [],
+    "images_nuit": [
+      "auberge_europe_reykjavik01_nuit01.webp"
+    ],
+    "pnj": [
+      {
+        "character": "pnj:eyvindr_le_baleinier",
+        "nom": "Eyvindr",
+        "portrait": "baleinier_ogre_m_reykjavik01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un ogre attablé devant un harpon posé sur un linge."
+      }
+    ]
+  },
+  {
+    "_id": "lieu:l_arsenal_des_ulfhednar_d_arnarholl",
+    "type": "lieu",
+    "label": "L'Arsenal des Ulfheðnar d'Arnarhóll",
+    "image": "grand_arsenal_europe_reykjavik01.webp",
+    "categorie": "grand_arsenal",
+    "lieu_parent": "lieu:reykjavik",
+    "stock_matieres": {
+      "argent": 265,
+      "alun": 291,
+      "os": 77,
+      "graisse": 99,
+      "crocs": 124,
+      "bronze": 233,
+      "item:Huile_de_phoque": 294,
+      "lin": 291,
+      "pierre": 266,
+      "plomb": 295,
+      "poix": 262,
+      "rondin": 256,
+      "plumes": 90,
+      "ecorce_de_chene": 199,
+      "gros_rondin": 261,
+      "petit_rondin": 205,
+      "debris_anime": 184,
+      "boyaux": 161,
+      "tendons": 1,
+      "branche": 193
+    },
+    "stock_vente": [
+      {
+        "item_id": "item:acier",
+        "qty": 25
+      },
+      {
+        "item_id": "item:alun",
+        "qty": 25
+      },
+      {
+        "item_id": "item:argent",
+        "qty": 25
+      },
+      {
+        "item_id": "item:boyaux",
+        "qty": 25
+      },
+      {
+        "item_id": "item:branche",
+        "qty": 25
+      },
+      {
+        "item_id": "item:bronze",
+        "qty": 25
+      },
+      {
+        "item_id": "item:crins",
+        "qty": 25
+      },
+      {
+        "item_id": "item:crocs",
+        "qty": 25
+      },
+      {
+        "item_id": "item:cuir_brut",
+        "qty": 25
+      },
+      {
+        "item_id": "item:debris_anime",
+        "qty": 25
+      },
+      {
+        "item_id": "item:ecorce_de_chene",
+        "qty": 25
+      },
+      {
+        "item_id": "item:fer",
+        "qty": 25
+      },
+      {
+        "item_id": "item:graisse",
+        "qty": 25
+      },
+      {
+        "item_id": "item:gros_rondin",
+        "qty": 25
+      },
+      {
+        "item_id": "item:Huile_de_phoque",
+        "qty": 25
+      },
+      {
+        "item_id": "item:adamantite",
+        "qty": 70
+      },
+      {
+        "item_id": "item:mithril",
+        "qty": 67
+      },
+      {
+        "item_id": "item:orichalque",
+        "qty": 71
+      },
+      {
+        "item_id": "item:lin",
+        "qty": 25
+      },
+      {
+        "item_id": "item:peaux",
+        "qty": 25
+      },
+      {
+        "item_id": "item:petit_rondin",
+        "qty": 25
+      },
+      {
+        "item_id": "item:pierre",
+        "qty": 25
+      },
+      {
+        "item_id": "item:plomb",
+        "qty": 25
+      },
+      {
+        "item_id": "item:plumes",
+        "qty": 25
+      },
+      {
+        "item_id": "item:poix",
+        "qty": 25
+      },
+      {
+        "item_id": "item:rondin",
+        "qty": 25
+      },
+      {
+        "item_id": "item:tendons",
+        "qty": 25
+      },
+      {
+        "item_id": "item:Rondelles_d_epaule",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Armure_de_plates_en_bronze",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Cotte_mailles_benie",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Boucle_de_fer",
+        "qty": 7
+      },
+      {
+        "item_id": "item:Epaulieres_benies",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Armure_de_plates",
+        "qty": 6
+      },
+      {
+        "item_id": "item:Epaulieres_de_bronze",
+        "qty": 3
+      },
+      {
+        "item_id": "item:manche",
+        "qty": 26
+      },
+      {
+        "item_id": "item:cordes_d_arc",
+        "qty": 50
+      },
+      {
+        "item_id": "item:Bottes_de_fer",
+        "qty": 3
+      },
+      {
+        "item_id": "item:empennage_de_fleches",
+        "qty": 52
+      },
+      {
+        "item_id": "item:Pierre_a_aiguiser",
+        "qty": 102
+      },
+      {
+        "item_id": "item:acier_plisse",
+        "qty": 34
+      },
+      {
+        "item_id": "item:Cuir_tanne_au_chene",
+        "qty": 12
+      },
+      {
+        "item_id": "item:Parchemin_vierge",
+        "qty": 15
+      },
+      {
+        "item_id": "item:Declencheur_d_eboulis",
+        "qty": 13
+      },
+      {
+        "item_id": "item:Croupon_epais",
+        "qty": 24
+      },
+      {
+        "item_id": "item:cuir",
+        "qty": 18
+      },
+      {
+        "item_id": "item:hampe",
+        "qty": 38
+      },
+      {
+        "item_id": "item:Lacet_d_entrave",
+        "qty": 8
+      },
+      {
+        "item_id": "item:Armure_a_bandes",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Armure_annelee",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Brigandine",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Gantelets_cuir",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Bourrelet_de_crin",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Grand_heaume",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Cuirasse_cuir_brut",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Armure_cuir_souple_N",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Piege_a_machoires",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Machoire_d_acier",
+        "qty": 4
+      },
+      {
+        "item_id": "item:ligatures",
+        "qty": 24
+      },
+      {
+        "item_id": "item:Poincon_de_jet",
+        "qty": 21
+      },
+      {
+        "item_id": "item:Arc_court_composite",
+        "qty": 14
+      },
+      {
+        "item_id": "item:Arc_court",
+        "qty": 21
+      },
+      {
+        "item_id": "item:Carreaux_argentes",
+        "qty": 24
+      },
+      {
+        "item_id": "item:Arc_long",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Arc_long_composite",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Arc",
+        "qty": 24
+      },
+      {
+        "item_id": "item:Cabillot",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Darts_de_cavalerie",
+        "qty": 62
+      },
+      {
+        "item_id": "item:Claymore",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Marteau_de_lucerne",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Pavois",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Ligne_de_fond",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Gantelets_acier",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Guisarme_vouge",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Harnois_complet",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Chaine_de_combat",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Cuirasse_cuir_noir",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Armure_cuir_runee",
+        "qty": 7
+      },
+      {
+        "item_id": "item:Pelta",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Epaulieres_de_plates",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Jambières_cuir_renf",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Abattis_piege",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Menottes",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Lancelette",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Pic_de_cavalier",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Flechettes",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Chausse_trappes",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Dague_de_scene",
+        "qty": 11
+      },
+      {
+        "item_id": "item:Lance_de_cavalerie_legere",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Bouclier_chauffe",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Lance_rituelle",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Bottes_de_plates",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Lance_longue",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Epaulieres_de_fer",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Bardiche",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Armure_plates_surcoat",
+        "qty": 6
+      },
+      {
+        "item_id": "item:Pourpoint_cuir_renf",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Angon",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Ecu",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Skutull",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Glaive_guisarme",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Bouclier_normand",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Crochet_serrurier",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Armure_de_cuir_cloutee",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Gourdin",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Massue",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Lame_courte_1745327f",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Rapiere_90eae4af",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Dague_ac8fbfec",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Grand_heaume_e53af10f",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Armure_cuir_souple_N_e1f79753",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Baudrier_de_l_arsenal_92df42d9",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Armure_d_ecailles",
+        "qty": 6
+      },
+      {
+        "item_id": "item:Peau_chamoisee",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Camail_de_mailles",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Mantelet_de_mailles",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Rondache",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Armure_de_bataille",
+        "qty": 6
+      },
+      {
+        "item_id": "item:Heaume_de_plates",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Crochets",
+        "qty": 2
+      },
+      {
+        "item_id": "item:harnais",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Heaume_de_fer",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Fauchard_crochet",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Lance_de_cavalerie_moyenne",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Faucharde",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Bouclier_ordre",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Fourche_de_guerre",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Bassinet",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Ecu_de_joute",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Atgeir_des_hlidarendi",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Cotte_de_mailles",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Esponton",
+        "qty": 1
+      },
+      {
+        "item_id": "item:filet",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Epaulieres_cuir_cloutees",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Heaume_ouvert_grave",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Cuir_bouilli",
+        "qty": 10
+      },
+      {
+        "item_id": "item:Bottes_en_peau_de_phoque",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Epaulieres_cuir_bouilli",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Jambières_de_plates",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Gantelets_de_plates",
+        "qty": 3
+      },
+      {
+        "item_id": "item:corde",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Jambières_cuir",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Hachette",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Pic_de_fantassin",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Epaulieres_acier_gravees",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Trident",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Calotte_cuir_rune",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Trident_barbele",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Stylet",
+        "qty": 1
+      }
+    ],
+    "pnj": [
+      {
+        "character": "pnj:marchand_grand_arsenal",
+        "portrait": "marchand_nain_m_grand_arsenal02.webp",
+        "nom": "Kazrag Cœur-d'Acier"
+      },
+      {
+        "character": "pnj:yrsa_de_l_arsenal",
+        "nom": "Yrsa",
+        "portrait": "armuriere_ogre_f_arsenal_reykjavik01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une ogresse aux avant-bras brûlés, à l'établi du fond."
+      }
+    ],
+    "images_nuit": [
+      "grand_arsenal_europe_reykjavik01_nuit01.webp"
+    ]
+  },
+  {
+    "_id": "lieu:l_enclume_de_la_tour",
+    "type": "lieu",
+    "label": "L'Enclume de la Tour",
+    "image": "armurerie_europe_reykjavik01.webp",
+    "categorie": "armurerie",
+    "lieu_parent": "lieu:reykjavik",
+    "stock_matieres": {
+      "argent": 227,
+      "branche": 204,
+      "bronze": 195,
+      "crocs": 216,
+      "debris_anime": 18,
+      "gros_rondin": 204,
+      "petit_rondin": 184,
+      "pierre": 206,
+      "plomb": 230,
+      "poix": 216,
+      "rondin": 138,
+      "tendons": 19,
+      "item:Croupon_epais": 17,
+      "crins": 2,
+      "plumes": 4,
+      "acier": 3,
+      "fer": 5,
+      "peaux": 5
+    },
+    "stock_vente": [
+      {
+        "item_id": "item:acier",
+        "qty": 25
+      },
+      {
+        "item_id": "item:argent",
+        "qty": 25
+      },
+      {
+        "item_id": "item:branche",
+        "qty": 25
+      },
+      {
+        "item_id": "item:bronze",
+        "qty": 25
+      },
+      {
+        "item_id": "item:crins",
+        "qty": 25
+      },
+      {
+        "item_id": "item:crocs",
+        "qty": 25
+      },
+      {
+        "item_id": "item:debris_anime",
+        "qty": 25
+      },
+      {
+        "item_id": "item:fer",
+        "qty": 25
+      },
+      {
+        "item_id": "item:gros_rondin",
+        "qty": 25
+      },
+      {
+        "item_id": "item:Seve_de_chene",
+        "qty": 25
+      },
+      {
+        "item_id": "item:peaux",
+        "qty": 25
+      },
+      {
+        "item_id": "item:petit_rondin",
+        "qty": 25
+      },
+      {
+        "item_id": "item:pierre",
+        "qty": 25
+      },
+      {
+        "item_id": "item:plomb",
+        "qty": 25
+      },
+      {
+        "item_id": "item:plumes",
+        "qty": 90
+      },
+      {
+        "item_id": "item:poix",
+        "qty": 25
+      },
+      {
+        "item_id": "item:rondin",
+        "qty": 25
+      },
+      {
+        "item_id": "item:tendons",
+        "qty": 25
+      },
+      {
+        "item_id": "item:Dague",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Trident_barbele",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Hache_de_guerre",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Kanabo",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Clibanion",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Epaulieres_cuir_cloutees",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Armure_a_bandes",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Harnois_complet",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Pelta",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Cuirasse_cuir_brut",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Cotte_mailles_benie",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Armure_de_cuir_cloutee",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Abattis_piege",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Epaulieres_de_plates",
+        "qty": 3
+      },
+      {
+        "item_id": "item:acier_plisse",
+        "qty": 56
+      },
+      {
+        "item_id": "item:Armure_de_plates_en_bronze",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Armure_plates_surcoat",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Bottes_de_fer",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Armure_cuir_runee",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Armure_d_ecailles",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Epaulieres_cuir_bouilli",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Gants_runiques",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Bocle",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Mantelet_de_mailles",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Jambières_cuir",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Armure_de_bataille",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Gantelets_de_plates",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Jambières_de_plates",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Armure_de_plates",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Gantelets_cuir",
+        "qty": 1
+      },
+      {
+        "item_id": "item:manche",
+        "qty": 26
+      },
+      {
+        "item_id": "item:Epaulieres_de_bronze",
+        "qty": 3
+      },
+      {
+        "item_id": "item:hampe",
+        "qty": 50
+      },
+      {
+        "item_id": "item:Pierre_a_aiguiser",
+        "qty": 98
+      },
+      {
+        "item_id": "item:Declencheur_d_eboulis",
+        "qty": 71
+      },
+      {
+        "item_id": "item:Crochet_serrurier",
+        "qty": 6
+      },
+      {
+        "item_id": "item:Lacet_d_entrave",
+        "qty": 43
+      },
+      {
+        "item_id": "item:Poincon_de_jet",
+        "qty": 6
+      },
+      {
+        "item_id": "item:ligatures",
+        "qty": 60
+      },
+      {
+        "item_id": "item:Epaulieres_cuir_cloutees_bccd947f",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Couteau_de_chasse",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Trident_barbele_14873097",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Grand_heaume",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Armure_cuir_souple_N",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Epaulieres_benies",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Heaume_de_fer",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Piege_a_machoires",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Brigandine",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Cotte_de_mailles",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Flechettes",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Francisque_164a5db9",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Heaume_de_fer_060802d4",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Chaine_de_combat",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Bottes_de_plates",
+        "qty": 2
+      },
+      {
+        "item_id": "item:armure_de_cuir",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Cuirasse_cuir_noir",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Heaume_de_plates",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Armure_annelee",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Menottes",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Camail_de_mailles",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Pourpoint_cuir_renf",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Crochets",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Chausse_trappes",
+        "qty": 6
+      },
+      {
+        "item_id": "item:Cabillot",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Ressort_de_branche",
+        "qty": 12
+      },
+      {
+        "item_id": "item:Arc_court",
+        "qty": 10
+      },
+      {
+        "item_id": "item:Machoire_d_acier",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Dague_de_scene",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Gourdin",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Hache_a_deux_mains",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Ecu",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Falarique",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Lance_longue",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Targe",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Vouge",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Epaulieres_de_fer",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Pavois",
+        "qty": 1
+      }
+    ],
+    "pnj": [
+      {
+        "character": "pnj:marchand_armurerie",
+        "portrait": "marchand_nain_m_armurerie02.webp",
+        "nom": "Roland Fouille-Filons"
+      },
+      {
+        "character": "pnj:dolgr_de_l_enclume",
+        "nom": "Dólgr",
+        "portrait": "compagnon_nain_m_armurerie_reykjavik01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un nain roux qui jure contre son foyer."
+      }
+    ],
+    "images_nuit": [
+      "armurerie_europe_reykjavik01_nuit01.webp"
+    ]
+  },
+  {
+    "_id": "lieu:le_cuir_des_dragons_tombes_de_l_esja",
+    "type": "lieu",
+    "label": "Le Cuir des Dragons Tombés de l'Esja",
+    "image": "grande_manufacture_du_cuir_europe_reykjavik01.webp",
+    "categorie": "grande_manufacture_du_cuir",
+    "lieu_parent": "lieu:reykjavik",
+    "stock_matieres": {
+      "graisse": 195,
+      "alun": 336,
+      "fer": 333,
+      "item:Chiffon": 193,
+      "item:Huile_de_phoque": 334,
+      "lin": 313,
+      "plomb": 330,
+      "poix": 331,
+      "ecorce_de_chene": 87,
+      "tendons": 185,
+      "cuir_brut": 77,
+      "crins": 14,
+      "peaux": 30
+    },
+    "stock_vente": [
+      {
+        "item_id": "item:alun",
+        "qty": 25
+      },
+      {
+        "item_id": "item:crins",
+        "qty": 25
+      },
+      {
+        "item_id": "item:cuir_brut",
+        "qty": 25
+      },
+      {
+        "item_id": "item:ecorce_de_chene",
+        "qty": 25
+      },
+      {
+        "item_id": "item:fer",
+        "qty": 25
+      },
+      {
+        "item_id": "item:graisse",
+        "qty": 25
+      },
+      {
+        "item_id": "item:Chiffon",
+        "qty": 25
+      },
+      {
+        "item_id": "item:Huile_de_phoque",
+        "qty": 25
+      },
+      {
+        "item_id": "item:lin",
+        "qty": 25
+      },
+      {
+        "item_id": "item:peaux",
+        "qty": 25
+      },
+      {
+        "item_id": "item:plomb",
+        "qty": 25
+      },
+      {
+        "item_id": "item:poix",
+        "qty": 25
+      },
+      {
+        "item_id": "item:tendons",
+        "qty": 25
+      },
+      {
+        "item_id": "item:Bottes_lacees",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Chausses_cuir",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Bottes_en_peau_de_phoque",
+        "qty": 7
+      },
+      {
+        "item_id": "item:Armure_matelassee",
+        "qty": 9
+      },
+      {
+        "item_id": "item:Veste_cuir_souple",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Croupon_epais",
+        "qty": 25
+      },
+      {
+        "item_id": "item:Bottes_de_chasse",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Bandeau_de_cuir",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Bourrelet_de_crin",
+        "qty": 27
+      },
+      {
+        "item_id": "item:Gants_archer",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Parchemin_vierge",
+        "qty": 13
+      },
+      {
+        "item_id": "item:cuir",
+        "qty": 17
+      },
+      {
+        "item_id": "item:Boucle_de_fer",
+        "qty": 47
+      },
+      {
+        "item_id": "item:Cuir_tanne_au_chene",
+        "qty": 27
+      },
+      {
+        "item_id": "item:fil_resistant",
+        "qty": 92
+      },
+      {
+        "item_id": "item:Bandages_de_poing",
+        "qty": 54
+      },
+      {
+        "item_id": "item:Braies_fourrure",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Martinet",
+        "qty": 5
+      },
+      {
+        "item_id": "item:bottes",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Gants_fins_noirs",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Fouet",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Armure_de_peau",
+        "qty": 7
+      },
+      {
+        "item_id": "item:Sandales_moine",
+        "qty": 2
+      },
+      {
+        "item_id": "item:harnais",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Cuir_bouilli",
+        "qty": 11
+      },
+      {
+        "item_id": "item:Pelerine_de_cuir",
+        "qty": 8
+      },
+      {
+        "item_id": "item:Bottes_silencieuses",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Ceinturon_tanne_au_chene_c9f74fd5",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Sandales_de_corde",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Pourpoint_en_cuir_de_petit_dragon_97258593",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Braies_fourrure_4ae09fcb",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Vetements_totémiques",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Bottes_de_voyage",
+        "qty": 8
+      },
+      {
+        "item_id": "item:Pantalon_cuir",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Mantelet_de_chasse",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Chaussons_cuir",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Bottes_cuir_epais",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Chat_a_neuf_queues",
+        "qty": 6
+      },
+      {
+        "item_id": "item:Fronde",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Souliers_cuir",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Bandouliere_a_fioles",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Baudrier_de_cuir",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Manteau_de_loup",
+        "qty": 6
+      },
+      {
+        "item_id": "item:Mocassins",
+        "qty": 2
+      },
+      {
+        "item_id": "item:gants",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Gants_cuir_epais",
+        "qty": 3
+      },
+      {
+        "item_id": "item:Gants_sans_doigts",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Jupe_lanieres_cuir",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Chaussons_silencieux",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Tablier_de_tanneur",
+        "qty": 5
+      },
+      {
+        "item_id": "item:Ceinturon_tanne_au_chene",
+        "qty": 4
+      },
+      {
+        "item_id": "item:Bottes_silencieuses_2b26e744",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Chaussons_silencieux_631a78f8",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Chaussons_silencieux_7f28479f",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Bandeau_de_cuir_c94cdf0d",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Sangle_de_cuir",
+        "qty": 3
+      },
+      {
+        "item_id": "item:ceinture",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Etole_de_fourrure",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Bottines_legeres",
+        "qty": 2
+      },
+      {
+        "item_id": "item:Gants_prestidigi",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Bottes_silencieuses_58e72ebc",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Gants_archer_68353c4c",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Jupe_lanieres_cuir_aaf93f39",
+        "qty": 1
+      },
+      {
+        "item_id": "item:Pelerine_d_aile_de_petit_dragon_dd3f767c",
+        "qty": 1
+      }
+    ],
+    "pnj": [
+      {
+        "character": "pnj:marchand_grande_manufacture_du_cuir",
+        "portrait": "marchand_ogre_m_grande_manufacture_du_cuir02.webp",
+        "nom": "Simon Gros-Bide"
+      },
+      {
+        "character": "pnj:salgerdr_la_corroyeuse",
+        "nom": "Salgerðr",
+        "portrait": "corroyeuse_ogre_f_reykjavik01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Une ogresse rousse qui racle une peau d'écailles."
+      }
+    ],
+    "images_nuit": [
+      "grande_manufacture_du_cuir_europe_reykjavik01_nuit01.webp"
+    ]
+  },
+  {
+    "_id": "item:ouvrage_le_manche_trop_court",
+    "type": "item",
+    "nom": "« Le Manche trop court »",
+    "icon": "📕",
+    "description": "Loki avait parié sa tête que les deux frères ne feraient pas mieux que les fils d'Ivaldi. Sindri mit l'or au feu et sortit ; il dit à Brokkr de souffler, et de ne pas s'arrêter. Une mouche se posa sur la main de Brokkr et le piqua. Il souffla. Elle se posa sur son cou et piqua deux fois plus fort. Il souffla. La dernière fois, il y avait du fer au feu. Elle se posa entre ses yeux et mordit la paupière, et le sang lui prit la vue. Alors il leva la main, vite, le temps que le soufflet retombe. C'est tout ce qu'il fit. On dit que le marteau est la meilleure des choses qui sortirent ce jour-là, et que le manche en est trop court. On ne dit pas où est passée la mouche. — Copié à Reykjavik, d'après ce qui se chante au nord.",
+    "rarete": "peu_commun",
+    "categorie": "livre",
+    "sous_categorie": "ouvrage",
+    "slots": [],
+    "tags": [],
+    "poids": 0.6
+  },
+  {
+    "_id": "recette:ouvrage_le_manche_trop_court",
+    "type": "recette",
+    "lieu_categorie": "scriptorium",
+    "objet_final": "ouvrage_le_manche_trop_court",
+    "quantite_produite": 1,
+    "matieres_premieres": [
+      {
+        "item": "item:Papier",
+        "quantite": 3
+      },
+      {
+        "item": "item:Encre",
+        "quantite": 2
+      },
+      {
+        "item": "item:pigment",
+        "quantite": 1
+      }
+    ],
+    "lieu_portee": [
+      "lieu:islande"
+    ]
+  },
+  {
+    "_id": "rules:renseignement",
+    "type": "rules",
+    "tags_nature": [
+      "foret",
+      "bois",
+      "clairiere",
+      "clariere",
+      "lande",
+      "montagne",
+      "gorge",
+      "desert",
+      "eau",
+      "humide",
+      "falaise",
+      "grotte",
+      "fleuve",
+      "riviere",
+      "lac",
+      "marais",
+      "tourbiere",
+      "mangrove",
+      "lagune",
+      "delta",
+      "estuaire",
+      "cote",
+      "plage",
+      "mer",
+      "fjord",
+      "plaine",
+      "colline",
+      "vallee",
+      "plateau",
+      "alpage",
+      "herbe",
+      "steppe",
+      "savane",
+      "toundra",
+      "jungle",
+      "garrigue",
+      "canyon",
+      "volcan",
+      "glacier",
+      "banquise",
+      "neige",
+      "oasis",
+      "dune",
+      "karst",
+      "rural",
+      "champ",
+      "ferme",
+      "bocage",
+      "verger",
+      "culture"
+    ],
+    "tags_urbains": [
+      "ville",
+      "urbain",
+      "place"
+    ],
+    "methodes": [
+      {
+        "id": "veterans",
+        "modes": [
+          "quete",
+          "bestiaire",
+          "libre",
+          "hasard",
+          "legendes"
+        ],
+        "nom": "Payer une tournée aux vétérans",
+        "icon": "🍺",
+        "vocations": [
+          "guerrier"
+        ],
+        "lieu": {
+          "predicats": [
+            "taverne"
+          ]
+        },
+        "test": [
+          "cha",
+          "f"
+        ],
+        "cout": 12,
+        "sources": [
+          "zone",
+          "lieu",
+          "donjon"
+        ],
+        "cibles": {
+          "ressources": false
+        },
+        "repliques": {
+          "intro": "Une tournée offerte, et les vétérans comparent leurs cicatrices.",
+          "description": "Les mercenaires de la salle commune racontent ce qu'ils ont affronté."
+        }
+      },
+      {
+        "id": "bras_de_fer",
+        "nom": "Bras de fer",
+        "icon": "💪",
+        "vocations": [
+          "barbare"
+        ],
+        "lieu": {
+          "predicats": [
+            "taverne"
+          ]
+        },
+        "test": [
+          "f"
+        ],
+        "cout": 0,
+        "cout_pv": "monde",
+        "sources": [
+          "zone",
+          "lieu",
+          "donjon"
+        ],
+        "cibles": {
+          "ressources": false,
+          "grade_min": "D"
+        },
+        "repliques": {
+          "intro": "Coudes sur la table : le perdant dit ce qu'il a vu de pire.",
+          "description": "Un défi de force, payé en PV. Seules les bêtes vraiment dangereuses intéressent."
+        }
+      },
+      {
+        "id": "tableau",
+        "nom": "Lire le tableau des ordres",
+        "icon": "📌",
+        "vocations": [
+          "paladin",
+          "templier"
+        ],
+        "lieu": {
+          "predicats": [
+            "taverne"
+          ]
+        },
+        "test": [],
+        "cout": 5,
+        "niveau_fixe": "region",
+        "sources": [
+          "zone",
+          "lieu",
+          "donjon"
+        ],
+        "cibles": {
+          "ressources": false,
+          "tags_espece": [
+            "undead",
+            "non_mort",
+            "demon",
+            "infernal",
+            "monstre"
+          ]
+        },
+        "repliques": {
+          "intro": "Au tableau d'information, une menace signalée aux ordres.",
+          "description": "Sans jet : la région où une créature du Mal a été signalée."
+        }
+      },
+      {
+        "id": "salle_d_armes",
+        "modes": [
+          "quete",
+          "bestiaire",
+          "libre",
+          "hasard",
+          "legendes"
+        ],
+        "nom": "Écouter les escrimeurs",
+        "icon": "🤺",
+        "vocations": [
+          "duelliste"
+        ],
+        "lieu": {
+          "predicats": [
+            "salle_d_armes"
+          ]
+        },
+        "test": [
+          "ag",
+          "cha"
+        ],
+        "cout": 10,
+        "sources": [
+          "zone",
+          "lieu",
+          "donjon"
+        ],
+        "cibles": {
+          "ressources": false
+        },
+        "repliques": {
+          "intro": "Entre deux assauts, les escrimeurs échangent leurs ragots.",
+          "description": "Les ragots de la salle d'armes."
+        }
+      },
+      {
+        "id": "registres",
+        "modes": [
+          "quete",
+          "bestiaire",
+          "libre",
+          "hasard",
+          "legendes"
+        ],
+        "nom": "Compulser les registres",
+        "icon": "📜",
+        "vocations": [
+          "lettre"
+        ],
+        "lieu": {
+          "predicats": [
+            "scriptorium"
+          ]
+        },
+        "test": [
+          "int"
+        ],
+        "cout": 15,
+        "note": true,
+        "repliques": {
+          "intro": "Registres et bestiaires du scriptorium s'ouvrent sous vos doigts.",
+          "description": "Toutes les sources ; en cas de réussite, une note de renseignement."
+        }
+      },
+      {
+        "id": "ouvrages",
+        "modes": [
+          "quete",
+          "bestiaire",
+          "libre",
+          "hasard",
+          "legendes"
+        ],
+        "nom": "Ouvrages de son école",
+        "icon": "📚",
+        "vocations": [
+          "elementaliste",
+          "mage",
+          "illusionniste"
+        ],
+        "lieu": {
+          "predicats": [
+            "scriptorium"
+          ]
+        },
+        "test": [
+          "int"
+        ],
+        "cout": 15,
+        "cibles": {
+          "tags_espece": [
+            "magique",
+            "elementaire"
+          ],
+          "sous_categories": [
+            "cristal"
+          ],
+          "ecole_vocation": true
+        },
+        "repliques": {
+          "intro": "Les traités de votre école citent leurs matières et leurs lieux.",
+          "description": "Composants des sorts de votre école, créatures magiques, cristaux."
+        }
+      },
+      {
+        "id": "chanson",
+        "modes": [
+          "quete",
+          "bestiaire",
+          "libre",
+          "hasard",
+          "legendes"
+        ],
+        "nom": "Chanter pour la salle",
+        "icon": "🎶",
+        "vocations": [
+          "menestrel"
+        ],
+        "lieu": {
+          "predicats": [
+            "taverne"
+          ]
+        },
+        "test": [
+          "cha"
+        ],
+        "cout": 8,
+        "pourboire": true,
+        "sources": [
+          "zone",
+          "lieu",
+          "donjon"
+        ],
+        "cibles": {
+          "ressources": false
+        },
+        "repliques": {
+          "intro": "Votre chanson finie, la salle répond par ses propres histoires.",
+          "description": "Une belle réussite rapporte aussi un pourboire."
+        }
+      },
+      {
+        "id": "recits",
+        "nom": "Échanger des récits",
+        "icon": "🪕",
+        "vocations": [
+          "menestrel"
+        ],
+        "lieu": {
+          "predicats": [
+            "taverne"
+          ]
+        },
+        "test": [
+          "cha"
+        ],
+        "cout": 0,
+        "modes": [
+          "recit"
+        ],
+        "sources": [
+          "zone",
+          "lieu",
+          "donjon"
+        ],
+        "cibles": {
+          "ressources": false
+        },
+        "repliques": {
+          "intro": "Un récit contre un récit : on vous rend la pareille.",
+          "description": "Cédez un lieu vu de votre bestiaire contre une piste neuve de grade égal ou moindre."
+        }
+      },
+      {
+        "id": "receleurs",
+        "nom": "Interroger les receleurs",
+        "icon": "🗝️",
+        "vocations": [
+          "voleur"
+        ],
+        "lieu": {
+          "predicats": [
+            "taverne"
+          ],
+          "categories": [
+            "negociant"
+          ]
+        },
+        "test": [
+          "ag",
+          "cha"
+        ],
+        "cout": 12,
+        "sources": [
+          "boutique"
+        ],
+        "cibles": {
+          "especes": false
+        },
+        "repliques": {
+          "intro": "Un receleur baisse la voix.",
+          "description": "Quelle boutique a telle marchandise en rayon."
+        }
+      },
+      {
+        "id": "indicateurs",
+        "nom": "Payer ses indicateurs",
+        "icon": "🗡️",
+        "vocations": [
+          "assassin"
+        ],
+        "lieu": {
+          "predicats": [
+            "taverne"
+          ]
+        },
+        "test": [
+          "cha"
+        ],
+        "cout": 40,
+        "sources": [
+          "zone",
+          "lieu",
+          "donjon"
+        ],
+        "cibles": {
+          "ressources": false,
+          "elites": true
+        },
+        "repliques": {
+          "intro": "Votre réseau a fait son travail.",
+          "description": "Cher, mais précis ; l'élite d'une chasse est trouvée sans faute."
+        }
+      },
+      {
+        "id": "pistes",
+        "nom": "Suivre les pistes",
+        "icon": "🐾",
+        "vocations": [
+          "forestier"
+        ],
+        "lieu": {
+          "predicats": [
+            "sauvage"
+          ]
+        },
+        "test": [
+          "int",
+          "ag"
+        ],
+        "cout": 0,
+        "portee_max": 1,
+        "sources": [
+          "zone",
+          "lieu"
+        ],
+        "repliques": {
+          "intro": "Les traces mènent plus loin que ce que l'œil voit d'ici.",
+          "description": "Espèces et ressources d'ici et des lieux contigus."
+        }
+      },
+      {
+        "id": "chasseurs",
+        "nom": "Parler aux chasseurs",
+        "icon": "🏹",
+        "vocations": [
+          "forestier"
+        ],
+        "lieu": {
+          "predicats": [
+            "taverne"
+          ],
+          "categories": [
+            "boucherie"
+          ]
+        },
+        "test": [
+          "cha"
+        ],
+        "cout": 8,
+        "sources": [
+          "zone",
+          "lieu",
+          "donjon"
+        ],
+        "cibles": {
+          "ressources": false,
+          "tags_espece": [
+            "animal",
+            "proie",
+            "predateur"
+          ]
+        },
+        "repliques": {
+          "intro": "Chasseurs et trappeurs parlent volontiers de leur gibier.",
+          "description": "Où trouver bêtes et gibier."
+        }
+      },
+      {
+        "id": "betes_plantes",
+        "nom": "Interroger bêtes et plantes",
+        "icon": "🌿",
+        "vocations": [
+          "druide"
+        ],
+        "lieu": {
+          "predicats": [
+            "sauvage"
+          ]
+        },
+        "test": [
+          "int"
+        ],
+        "cout": 0,
+        "cout_pm": 6,
+        "sources": [
+          "zone",
+          "lieu"
+        ],
+        "cibles": {
+          "tags_espece": [
+            "animal",
+            "proie",
+            "predateur"
+          ],
+          "sous_categories": [
+            "herbe",
+            "baie",
+            "graines",
+            "fruit_sec",
+            "arbre",
+            "branche"
+          ]
+        },
+        "repliques": {
+          "intro": "Les bêtes et les plantes vous répondent à leur manière.",
+          "description": "Bêtes et végétaux, contre quelques PM."
+        }
+      },
+      {
+        "id": "faucon",
+        "nom": "L'œil du faucon",
+        "icon": "🦅",
+        "vocations": [
+          "chaman"
+        ],
+        "lieu": {
+          "predicats": [
+            "ciel_ouvert"
+          ]
+        },
+        "test": [
+          "int"
+        ],
+        "cout": 0,
+        "connait": "competence:il_du_faucon",
+        "portee_max": 0,
+        "sources": [
+          "zone"
+        ],
+        "cibles": {
+          "ressources": false
+        },
+        "repliques": {
+          "intro": "L'esprit du faucon survole la carte pour vous.",
+          "description": "Les zones de cette carte et leurs espèces ; coûte les PM d'Œil du faucon."
+        }
+      },
+      {
+        "id": "recrues",
+        "nom": "Interroger une recrue",
+        "icon": "🧭",
+        "interlocuteur": "recrue",
+        "lieu": {
+          "categories": [
+            "guilde_aventurier"
+          ]
+        },
+        "test": [
+          "cha"
+        ],
+        "cout": 0,
+        "modes": [
+          "quete",
+          "dangers",
+          "donjons",
+          "ressources",
+          "legendes"
+        ],
+        "repliques": {
+          "intro": "Contre un pourboire, la recrue raconte ce qu'elle sait.",
+          "description": "Ce qu'elle a affronté, ce que dit son pays, ce que sait son métier."
+        }
+      },
+      {
+        "id": "receptionniste",
+        "nom": "Les registres de la Guilde",
+        "icon": "📒",
+        "interlocuteur": "receptionniste",
+        "via_pnj": true,
+        "lieu": {
+          "categories": [
+            "guilde_aventurier_comptoir"
+          ]
+        },
+        "test": [
+          "cha"
+        ],
+        "cout": 0,
+        "modes": [
+          "quete",
+          "dangers",
+          "donjons",
+          "ressources",
+          "legendes"
+        ],
+        "repliques": {
+          "intro": "Les registres de la Guilde s'ouvrent sur le comptoir.",
+          "description": "Gratuit : ce que la Guilde a consigné, selon votre rang."
+        }
+      },
+      {
+        "id": "informateur",
+        "modes": [
+          "quete",
+          "bestiaire",
+          "libre",
+          "hasard",
+          "legendes"
+        ],
+        "nom": "Payer l'informateur",
+        "icon": "🕵️",
+        "informateur": true,
+        "lieu": {
+          "predicats": [
+            "taverne"
+          ]
+        },
+        "test": [
+          "cha"
+        ],
+        "cout": 10,
+        "niveau_max": "region",
+        "repliques": {
+          "intro": "Contre quelques pièces, l'informateur de la taverne se penche vers vous.",
+          "description": "Plus cher et jamais précis au lieu près."
+        }
+      }
+    ]
+  },
+  {
+    "_id": "pnj:brokkr",
+    "type": "pnj",
+    "nom": "Brokkr",
+    "race": "nain",
+    "portrait": "brokkr_nain_m_forge_des_deux_freres01.webp",
+    "description": "L'un des deux frères de la forge sous le Krafla. Il tient le soufflet et parle pour deux.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un nain large comme une porte pompe un soufflet plus grand que lui, sans hâte et sans s'arrêter. Une vieille cicatrice blanche lui fend une paupière. « Fermez derrière vous. Le froid, ça s'entend dans l'acier. »",
+          "choix": [
+            {
+              "id": "demande",
+              "label": "« On dit que vous reprenez ce que personne ne sait refaire. »",
+              "next": "propose",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:tenir_le_soufflet",
+                  "attendu": false
+                },
+                "quete_reussie": {
+                  "id": "quete:tenir_le_soufflet",
+                  "attendu": false
+                },
+                "apport_offert": true
+              }
+            },
+            {
+              "id": "rappel",
+              "label": "« La braise… »",
+              "next": "rappel",
+              "condition": {
+                "apport_en_cours": true,
+                "apport_possible": false
+              }
+            },
+            {
+              "id": "braise",
+              "label": "Poser la salamandre de braise devant le foyer.",
+              "next": "braise",
+              "condition": {
+                "apport_possible": true
+              }
+            },
+            {
+              "id": "travail",
+              "label": "« Comment travaillez-vous ? »",
+              "next": "travail",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:tenir_le_soufflet"
+                }
+              }
+            },
+            {
+              "id": "pari",
+              "label": "« Vous avez gagné un pari, autrefois. »",
+              "next": "pari"
+            },
+            {
+              "id": "fin",
+              "label": "(Le laisser à son feu.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "propose": {
+          "texte": "« On les reprend. » Il pompe. « Une lame, un fouet, une cotte de mailles : ce qui a été fait peut être continué. Mais pas avec ce feu-là. » Le foyer est rouge sombre, presque noir au bord. « Il lui faut une braise de Muspell. Ça ne se ramasse pas à la pelle, ça se porte dans le ventre d'une salamandre. Les Templiers en ont tout un nid derrière la porte du Nord, à Reykjavik. Rapportez-m'en une entière. Après, vous tiendrez le soufflet. » (Récompense : {xp} XP.)",
+          "choix": [
+            {
+              "id": "accepter",
+              "label": "« Vous l'aurez. »",
+              "action": {
+                "service": "apport",
+                "op": "accepter"
+              }
+            },
+            {
+              "id": "pourquoi",
+              "label": "« Pourquoi le soufflet ? »",
+              "next": "pourquoi"
+            },
+            {
+              "id": "plus_tard",
+              "label": "« Pas maintenant. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "pourquoi": {
+          "texte": "« Parce que c'est moi qui le tiens, d'habitude. » Il ne dit rien de plus. Au fond de la salle, le marteau s'est arrêté ; il reprend.",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir au feu.",
+              "next": "propose"
+            }
+          ]
+        },
+        "accepte": {
+          "texte": "« Entière. Vidée, elle est morte pour rien. » Il change de main sans que le soufflet perde sa cadence. « Les Templiers ne laissent passer qu'avec un mandat. Débrouillez-vous avec eux. Moi, je garde le feu. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Partir.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "rappel": {
+          "texte": "« Une salamandre de braise, entière. Derrière la porte du Nord de Reykjavik. » Il regarde le foyer. « Il tient encore. Pas des siècles. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "braise": {
+          "texte": "Brokkr ouvre la bête d'un seul trait et en sort, avec des pinces, quelque chose qu'on ne peut pas regarder en face. Le foyer l'avale. Toute la salle change de couleur. « Maintenant, venez là. Les deux mains. Le même souffle, du début à la fin, jusqu'à ce que mon frère pose le marteau. Quoi qu'il arrive. » Il vous laisse la place.",
+          "choix": [
+            {
+              "id": "prendre",
+              "label": "Prendre le soufflet.",
+              "next": "main"
+            },
+            {
+              "id": "plus_tard",
+              "label": "« Pas tout de suite. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "main": {
+          "texte": "Le bois est lisse, creusé par d'autres mains. Vous pompez. Sindri frappe. Une mouche entre avec la chaleur, tourne au-dessus du foyer et se pose sur votre main. Elle pique. Une fois, puis une autre.",
+          "choix": [
+            {
+              "id": "chasser",
+              "label": "La chasser d'un revers.",
+              "next": "gachee_main"
+            },
+            {
+              "id": "souffler",
+              "label": "Ralentir, et souffler dessus.",
+              "next": "gachee_main"
+            },
+            {
+              "id": "tenir",
+              "label": "Pomper.",
+              "next": "cou"
+            }
+          ]
+        },
+        "cou": {
+          "texte": "Elle s'envole. Vous n'avez pas le temps de respirer : elle est sur votre cou, et cette fois elle mord. Quelque chose coule dans votre col. Le métal est blanc. Sindri ne lève pas la tête.",
+          "choix": [
+            {
+              "id": "ecraser",
+              "label": "L'écraser contre l'épaule.",
+              "next": "gachee_cou"
+            },
+            {
+              "id": "appeler",
+              "label": "« Quelqu'un peut-il… »",
+              "next": "gachee_cou"
+            },
+            {
+              "id": "tenir",
+              "label": "Pomper.",
+              "next": "paupiere"
+            }
+          ]
+        },
+        "paupiere": {
+          "texte": "Elle vient se poser sur votre paupière. Elle y prend son temps. Le sang vous ferme un œil, puis presque l'autre ; vous ne voyez plus le feu, vous l'entendez. À côté de vous, Brokkr a cessé de respirer.",
+          "choix": [
+            {
+              "id": "essuyer",
+              "label": "S'essuyer l'œil. Un geste.",
+              "next": "gachee_paupiere"
+            },
+            {
+              "id": "tenir",
+              "label": "Pomper.",
+              "condition": {
+                "apport_possible": true
+              },
+              "action": {
+                "service": "apport",
+                "op": "remettre"
+              }
+            }
+          ]
+        },
+        "gachee_main": {
+          "texte": "Le geste ne dure rien. Le souffle manque au feu le temps d'un battement, et Sindri a déjà vu : le métal vire au gris sous la pince. Il jette la pièce dans l'eau, qui crie. « On recommence », dit Brokkr. Il ne vous regarde pas ; il se frotte la paupière.",
+          "choix": [
+            {
+              "id": "recommencer",
+              "label": "Reprendre le soufflet.",
+              "next": "main"
+            },
+            {
+              "id": "fin",
+              "label": "(Lâcher le soufflet.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "gachee_cou": {
+          "texte": "Le geste ne dure rien. Le souffle manque au feu le temps d'un battement, et Sindri a déjà vu : le métal vire au gris sous la pince. La mouche est déjà sous la voûte. Il jette la pièce dans l'eau, qui crie. « On recommence », dit Brokkr. Il ne vous regarde pas ; il se frotte la paupière.",
+          "choix": [
+            {
+              "id": "recommencer",
+              "label": "Reprendre le soufflet.",
+              "next": "main"
+            },
+            {
+              "id": "fin",
+              "label": "(Lâcher le soufflet.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "gachee_paupiere": {
+          "texte": "Un geste. Un seul. Quand vous rouvrez l'œil, Sindri tient la pièce devant lui : elle est belle, et trop courte d'un doigt. Il la jette dans l'eau. Brokkr a porté la main à sa paupière. « Oui, dit-il. C'est exactement comme ça. » Il vous rend le soufflet.",
+          "choix": [
+            {
+              "id": "recommencer",
+              "label": "Reprendre le soufflet.",
+              "next": "main"
+            },
+            {
+              "id": "fin",
+              "label": "(Lâcher le soufflet.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "remis": {
+          "texte": "Le marteau se pose. Le silence fait mal aux oreilles. Sindri lève la pièce à la lumière, la tourne, cherche le défaut, longtemps, et ne le trouve pas. C'est la première fois qu'il vous regarde. Brokkr vous reprend le soufflet des mains, doucement, comme on reprend un enfant. La mouche n'est plus là. « Apportez ce que vous voulez, dit-il. On s'en occupera. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(S'essuyer l'œil.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "travail": {
+          "texte": "« Vous posez la pièce. Une arme, n'importe laquelle, ou une armure de métal ; le drap et la fourrure, ce n'est pas nous. Vous posez ce que vous voulez y voir entrer : nous avons du fer et de l'acier, le reste est à vous. Et vous posez une offrande. Une dépouille ou une matière au moins aussi rare que la pièce. » Il hausse les épaules. « Elle va au feu. Elle ne change rien à l'objet. Le feu mange, c'est tout. »",
+          "choix": [
+            {
+              "id": "lois",
+              "label": "« Et ce que les autres refusent de marier ? »",
+              "next": "lois"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "lois": {
+          "texte": "« Deux métaux dans une lame ? Non. » Cette fois il rit. « On n'est pas plus forts que la matière. On est plus patients. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "pari": {
+          "texte": "« Gagné. » Il pompe trois fois avant de continuer. « Il y a un marteau, quelque part, dont le manche est trop court. Tout le monde le trouve très bien. » Le marteau de Sindri a sauté un temps. « Ne parlez pas de ça devant lui. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "artisan",
+    "services": {
+      "apport": {
+        "offre": {
+          "id": "quete:tenir_le_soufflet",
+          "titre": "Tenir le soufflet",
+          "description": "Sous le Krafla, le feu de Brokkr et Sindri baisse. Il leur faut une braise de Muspell, et elle ne se transporte que dans le ventre d'une salamandre de braise. Il en vit derrière la porte du Nord de Reykjavik. Rapportez la bête entière ; Brokkr dit qu'il vous restera ensuite à tenir le soufflet.",
+          "item": "item:salamandre_de_braise",
+          "quantite": 1,
+          "unique": true,
+          "rang": "B",
+          "recompenses": {
+            "xp": 300,
+            "cuivre": 0
+          }
+        },
+        "noeuds": {
+          "accepte": "accepte",
+          "remis": "remis",
+          "partiel": "rappel"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:sindri",
+    "type": "pnj",
+    "nom": "Sindri",
+    "race": "nain",
+    "portrait": "sindri_nain_m_forge_des_deux_freres01.webp",
+    "description": "L'un des deux frères de la forge sous le Krafla. Il ne lève pas les yeux du métal.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un nain noir de barbe et de suie frappe une lame, la retourne, frappe. Il ne lève pas les yeux. Chaque coup tombe où le précédent s'est arrêté.",
+          "choix": [
+            {
+              "id": "parler",
+              "label": "« Bonjour. »",
+              "next": "silence",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:tenir_le_soufflet",
+                  "attendu": false
+                }
+              }
+            },
+            {
+              "id": "regarder",
+              "label": "Regarder la pièce.",
+              "next": "regarder",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:tenir_le_soufflet",
+                  "attendu": false
+                }
+              }
+            },
+            {
+              "id": "fouet",
+              "label": "« Vous reprenez même les fouets ? »",
+              "next": "fouet",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:tenir_le_soufflet"
+                }
+              }
+            },
+            {
+              "id": "rivaux",
+              "label": "« Qui d'autre sait faire cela ? »",
+              "next": "rivaux",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:tenir_le_soufflet"
+                }
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Le laisser travailler.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "silence": {
+          "texte": "Le marteau répond à sa place. Du menton, sans s'interrompre, il montre le soufflet, et celui qui le tient.",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Reculer.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "regarder": {
+          "texte": "C'est un manche. Rien qu'un manche, court, gainé de fer. Il y en a une dizaine d'autres contre le mur, tous plus longs d'un doigt. Il travaille plus vite quand il voit que vous les comptez.",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Reculer.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "fouet": {
+          "texte": "« Un fouet, c'est une lame qui a oublié d'être raide. » Il passe le pouce sur une lanière invisible. « Ceux des trois sœurs d'en bas sont tressés à l'envers. On fera avec. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "rivaux": {
+          "texte": "« Les fils d'Ivaldi. » Le marteau tombe un peu plus fort. « De l'autre côté de l'eau, derrière une cascade gelée. Ils font de très belles choses. » Il plonge la lame dans l'eau. « Ils ont perdu. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "artisan"
+  },
+  {
+    "_id": "pnj:hrafnhildr_la_soufriere",
+    "type": "pnj",
+    "nom": "Hrafnhildr",
+    "race": "humain",
+    "portrait": "soufriere_humaine_f_reykjavik01.webp",
+    "description": "Elle gratte le soufre près de Mývatn et descend le vendre à Reykjavik.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Une femme maigre boit debout, un sac de toile jaune entre les pieds. L'odeur d'œuf pourri a fait le vide autour d'elle ; elle semble y tenir.",
+          "choix": [
+            {
+              "id": "sac",
+              "label": "« Qu'y a-t-il dans ce sac ? »",
+              "next": "sac"
+            },
+            {
+              "id": "bruit",
+              "label": "« Vous venez de loin ? »",
+              "next": "bruit"
+            },
+            {
+              "id": "fin",
+              "label": "(S'éloigner de l'odeur.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "sac": {
+          "texte": "« Du soufre. Je le gratte au nord, près du lac aux mouches, là où la terre fume. » Elle pousse le sac du pied. « Personne ne me vole jamais rien. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "bruit": {
+          "texte": "« De Mývatn. Six jours. » Elle fait tourner sa chope. « Là-haut, les nuits sans vent, il y a un marteau. Pas dans les maisons. Dessous. On pose la main sur la lave et on le sent, trois coups, un silence, trois coups. Mon père laissait sa pelle cassée dehors, ces nuits-là. »",
+          "choix": [
+            {
+              "id": "pelle",
+              "label": "« Et la pelle ? »",
+              "next": "pelle"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "pelle": {
+          "texte": "« Cassée, le matin. Comme la veille. » Elle rit, une seule fois. « C'était une pelle. Ils devaient trouver ça insultant. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:eyvindr_le_baleinier",
+    "type": "pnj",
+    "nom": "Eyvindr",
+    "race": "ogre",
+    "portrait": "baleinier_ogre_m_reykjavik01.webp",
+    "description": "Un vieux baleinier de la baie, qui ne se sépare pas de son harpon.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un ogre au crâne serré dans un foulard tient toute une table à lui seul. Un harpon est posé devant lui, sur un linge propre, comme un convive.",
+          "choix": [
+            {
+              "id": "harpon",
+              "label": "« Belle pièce. »",
+              "next": "harpon"
+            },
+            {
+              "id": "fin",
+              "label": "(Le laisser à son convive.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "harpon": {
+          "texte": "« Mon grand-père l'a sorti d'une bête. Pas d'ici, pas d'une main que je connaisse. La pointe s'est fendue il y a trois hivers. » Il tourne le fer vers la lampe : il n'y a pas de fente. « J'ai fait tous les ateliers du port. Ils me l'ont rendu. Tous. »",
+          "choix": [
+            {
+              "id": "qui",
+              "label": "« Quelqu'un l'a repris, pourtant. »",
+              "next": "qui"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "qui": {
+          "texte": "« Deux frères. Ils ne demandent pas qui l'a fait, ni comment. » Il replie un coin du linge. « Ils demandent ce que vous leur laissez. J'avais une dent de la même bête. Ils l'ont mise au feu devant moi, et elle n'a servi à rien. À rien. C'était le prix. »",
+          "choix": [
+            {
+              "id": "ou",
+              "label": "« Où sont-ils ? »",
+              "next": "ou"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "ou": {
+          "texte": "Il vous regarde longtemps, puis regarde vos mains. « Dans le nord. Un endroit où la lave a fait des châteaux. » Il repose les siennes de chaque côté du harpon. « Je n'ai pas pu tenir leur soufflet, la première fois. Ni la deuxième. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:yrsa_de_l_arsenal",
+    "type": "pnj",
+    "nom": "Yrsa",
+    "race": "ogre",
+    "portrait": "armuriere_ogre_f_arsenal_reykjavik01.webp",
+    "description": "Compagnonne à l'Arsenal des Ulfheðnar d'Arnarhóll.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Une ogresse aux avant-bras brûlés trie des fers sur l'établi du fond. Elle en rend un à un client sans un mot ; il le remballe, sans un mot non plus.",
+          "choix": [
+            {
+              "id": "rendu",
+              "label": "« Pourquoi le lui rendre ? »",
+              "next": "rendu"
+            },
+            {
+              "id": "fin",
+              "label": "(La laisser trier.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "rendu": {
+          "texte": "« Parce que je ne sais pas comment c'est fait. Et ce que je ne saurais pas refaire, je ne l'ouvre pas. C'est la règle de la maison. » Elle baisse la voix. « Il y en a deux qui n'ont pas cette règle. Ils travaillent ce qu'on leur apporte. N'importe quelle arme. »",
+          "choix": [
+            {
+              "id": "deux",
+              "label": "« Deux ? »",
+              "next": "deux"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "deux": {
+          "texte": "« Deux nains. L'un frappe, l'autre souffle. Mon maître les a cherchés tout un été autour d'Akureyri. » Elle reprend un fer. « Il cherchait trop à l'ouest, à ce qu'on dit. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "artisan"
+  },
+  {
+    "_id": "pnj:dolgr_de_l_enclume",
+    "type": "pnj",
+    "nom": "Dólgr",
+    "race": "nain",
+    "portrait": "compagnon_nain_m_armurerie_reykjavik01.webp",
+    "description": "Compagnon à l'Enclume de la Tour.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un nain roux, des lorgnons remontés sur le front, attise un petit foyer en jurant à voix basse. « Trop froid. Toujours trop froid. »",
+          "choix": [
+            {
+              "id": "feu",
+              "label": "« Il a l'air chaud, ce feu. »",
+              "next": "feu"
+            },
+            {
+              "id": "fin",
+              "label": "(Le laisser jurer.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "feu": {
+          "texte": "« Chaud pour du fer. » Il crache dedans. « Il y a des pièces qu'on ne rouvre qu'avec un autre feu. Celui de derrière la porte du Nord. Les Templiers le gardent, comme s'il pouvait s'enfuir. » Il réfléchit. « Il peut peut-être. »",
+          "choix": [
+            {
+              "id": "qui",
+              "label": "« Et qui s'en sert ? »",
+              "next": "qui"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "qui": {
+          "texte": "« Des cousins. Enfin, tout le monde dit que ce sont des cousins. Sous le Krafla. Une seule braise leur dure cent ans, et c'est quand elle baisse qu'ils ouvrent aux gens. » Il regarde son foyer avec dégoût. « Moi, je suis ouvert tous les jours. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "artisan"
+  },
+  {
+    "_id": "pnj:salgerdr_la_corroyeuse",
+    "type": "pnj",
+    "nom": "Salgerðr",
+    "race": "ogre",
+    "portrait": "corroyeuse_ogre_f_reykjavik01.webp",
+    "description": "Corroyeuse au Cuir des Dragons Tombés de l'Esja.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Une ogresse rousse racle une peau d'écailles grande comme une voile. Elle s'arrête pour regarder vos armes, pas vous.",
+          "choix": [
+            {
+              "id": "fouet",
+              "label": "« Vous travaillez les lanières de fouet ? »",
+              "next": "fouet"
+            },
+            {
+              "id": "fin",
+              "label": "(La laisser à sa peau.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "fouet": {
+          "texte": "« Celles des vaches. » Elle essuie son racloir. « On m'en a apporté un, l'an passé, qui remuait encore. Je l'ai rendu. J'ai envoyé la dame chez les deux frères. Un fouet, pour eux, c'est une arme ; ils prennent. »",
+          "choix": [
+            {
+              "id": "cuir",
+              "label": "« Et une cuirasse de cuir ? »",
+              "next": "cuir"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "cuir": {
+          "texte": "« Ça, non. Ils ne touchent que les armes et les armures de métal. Le cuir, ils disent que c'est de la cuisine. » Elle se remet à racler, plus fort. « De la cuisine. »",
+          "choix": [
+            {
+              "id": "dame",
+              "label": "« La dame est revenue ? »",
+              "next": "dame"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "dame": {
+          "texte": "« Une fois. Un œil gonflé, et contente. Elle m'a dit qu'il ne fallait surtout pas s'essuyer. » Elle hausse les épaules. « Je n'ai pas demandé quoi. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "vocation": "artisan"
+  },
+  {
+    "_id": "lieu:dimmuborgir",
+    "type": "lieu",
+    "label": "Dimmuborgir",
+    "image": "dimmuborgir01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:islande",
+    "texte": "Les châteaux noirs. La lave a figé ici des tours, des arches, des couloirs sans toit, et n'a rien fini. La vapeur sort du sol par endroits. Quand le vent tombe, on entend trois coups, un silence, trois coups. Ils viennent d'en bas.",
+    "dimensions": {
+      "x": 30,
+      "y": 17
+    },
+    "cells": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        1
+      ],
+      [
+        1,
+        1,
+        5,
+        5,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        5,
+        5,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        5,
+        5,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "nav": {},
+    "tags": [
+      "exterieur",
+      "volcan",
+      "lave",
+      "roche"
+    ]
+  },
+  {
+    "_id": "lieu:la_forge_des_deux_freres",
+    "type": "lieu",
+    "label": "La Forge des Deux Frères",
+    "image": "la_forge_des_deux_freres01.webp",
+    "categorie": "grotte",
+    "lieu_parent": "lieu:dimmuborgir",
+    "texte": "Une salle ronde sous le Krafla, où la roche est tiède. Un foyer, une enclume, un soufflet plus haut qu'un homme. Contre le mur, une rangée de manches de marteau, tous de la même longueur, sauf un.",
+    "tags": [
+      "interieur",
+      "souterrain",
+      "volcan",
+      "sur_mesure",
+      "ouvert_nuit"
+    ],
+    "artisan_legende": {
+      "familles": [
+        "arme",
+        "armure_metal"
+      ],
+      "quete": "quete:tenir_le_soufflet",
+      "metier": "grand_arsenal",
+      "reserve": [
+        "item:fer",
+        "item:acier"
+      ],
+      "sujet": "Ceux qui reprennent les pièces sans modèle",
+      "rumeurs": {
+        "rumeur": "Il y a deux nains, dans le nord de l'île, qui reprennent les armes que nul ne sait refaire.",
+        "region": "Les deux frères sont près de Mývatn, le lac aux mouches, à l'est d'Akureyri. On les entend les nuits sans vent.",
+        "exact": "Dimmuborgir, les châteaux de lave au bord de Mývatn. Cherchez les grandes orgues de pierre : l'entrée est au pied, et la forge dessous. N'y allez pas sans salamandre de braise."
+      }
+    },
+    "pnj": [
+      {
+        "character": "pnj:brokkr",
+        "nom": "Brokkr",
+        "portrait": "brokkr_nain_m_forge_des_deux_freres01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un nain massif au soufflet, une paupière fendue d'une cicatrice blanche."
+      },
+      {
+        "character": "pnj:sindri",
+        "nom": "Sindri",
+        "portrait": "sindri_nain_m_forge_des_deux_freres01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un nain noir de suie qui frappe sans lever les yeux."
+      }
+    ]
+  },
+  {
+    "_id": "link:dimmuborgir_to_islande",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:islande",
+        "pos": [
+          52,
+          22
+        ],
+        "label": "Regagner la lande"
+      },
+      {
+        "lieu": "lieu:dimmuborgir",
+        "pos": [
+          14,
+          16
+        ],
+        "label": "S'approcher de Dimmuborgir"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "link:la_forge_des_deux_freres_to_dimmuborgir",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:dimmuborgir",
+        "pos": [
+          25,
+          4
+        ],
+        "label": "Remonter à l'air libre"
+      },
+      {
+        "lieu": "lieu:la_forge_des_deux_freres",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Descendre vers le bruit du marteau"
+      }
+    ],
+    "metadata": {
+      "type": "passage",
+      "status": "ouvert"
+    }
+  }
+]

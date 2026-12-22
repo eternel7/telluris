@@ -30,7 +30,8 @@ NIVEAUX = ("rumeur", "region", "exact")
 SOURCES = ("lieu", "zone", "donjon", "boutique")
 PREDICATS = ("taverne", "scriptorium", "salle_d_armes", "sauvage", "pays", "ciel_ouvert")
 # Modes « du coin » (salle commune de guilde) : bornés au PAYS de la cité de la guilde.
-MODES_COIN = ("dangers", "donjons", "ressources")
+# `legendes` : les artisans de légende du pays (utils/artisans_legende.py), aussi pour une méthode de membre.
+MODES_COIN = ("dangers", "donjons", "ressources", "legendes")
 MODES_CIBLE = ("quete", "bestiaire", "libre", "hasard", "recit") + MODES_COIN
 # Interlocuteurs de guilde : l'acteur n'est pas un membre du groupe mais un PNJ du lieu —
 # chaque recrue du tableau (réception), le réceptionniste (comptoir, ouvert par son dialogue).
@@ -897,6 +898,15 @@ def texte_lieu(res: dict, label: str, acteur_nom: str, index: dict, intro: str =
 				"lieu_id": None, "lieu_label": ""}
 	return {"texte": (f"{debut}{acteur_nom} situe « {label} » dans {lieu_label(reg, '')}, "
 					  f"à {p.get('distance', '?')} passage(s) d'ici."), "lieu_id": None, "lieu_label": ""}
+
+
+def texte_legende(res: dict, sujet: str, rumeur: str | None, acteur_nom: str, intro: str = "") -> dict:
+	"""Un ARTISAN DE LÉGENDE : la rumeur ÉCRITE de ce niveau (bloc `artisan_legende.rumeurs` de
+	son lieu), jamais une distance calculée — un secret se raconte, il ne se mesure pas."""
+	debut = (intro.strip() + " ") if intro else ""
+	if res["niveau"] == "rien" or not res["piste"] or not rumeur:
+		return {"texte": f"{debut}Personne n'en sait davantage : « {sujet} ».", "lieu_id": None, "lieu_label": ""}
+	return {"texte": f"{debut}{acteur_nom} recueille ceci : « {rumeur} »", "lieu_id": None, "lieu_label": ""}
 
 
 def etat_donjon(donjon: dict | None, purge_fn, reinfeste_fn) -> str:

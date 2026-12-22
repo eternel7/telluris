@@ -181,6 +181,8 @@ utils/
   consommables.py        # chokepoint des buffs : sources, cumul, effets_actifs
   pouvoirs_objets.py     # pouvoirs d'un objet PORTÉ (pur) : champ item `competences` (sorts/compétences existants),
                          #   actif équipé + `restriction` BRUTE, hors vocation ; `connait` = contrôle unique d'appartenance
+  artisans_legende.py    # artisans de légende (pur) : bloc `artisan_legende` d'un lieu — toute pièce APPORTÉE de ses familles, même sans
+                         #   recette, épreuve + offrande ; circuit de `routers/commande` sur une COPIE du lieu, jamais sauvée
   chasse_signee.py       # trophée signé (pur) : `chasse` sur la RÉFÉRENCE d'une dépouille rare+, suit découpe et commande
   images_lieu.py         # image d'un lieu tirée au sort (pur) : liste EXPLICITE `images` du lieu (jamais le dossier), tirage
                          #   à l'ENTRÉE (`image_tiree`, comme `pnj_present`), fichier absent écarté ; sinon `image`
