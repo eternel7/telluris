@@ -72,7 +72,7 @@ Relevé du 20/12/2026 : lore (`docs/lore/redige/21_le_chemin_de_l_aventurier.md`
 
 ### Yggdrasil (S) 🟡 — cadré le 22/12, rien en jeu
 - **Déclencheur** : Métatron lit sans avoir écrit ; au nord, les **Nornes** gravent encore. L'arbre du mur rouge et le relevé de Mu donnent la direction.
-- **Uppsala** : la porte s'ouvre contre une offrande au puits. Aélis la franchit, jusqu'au pied de l'arbre.
+- **Uppsala** (séance de lore écrite le 22/12) : la porte s'ouvre contre une offrande au puits, au choix parmi trois. Aélis la franchit, jusqu'au pied de l'arbre.
 - **Trois branches libres** (Jötunheim, Hel, Asgard) ; **Odin**, croisé sous de faux noms, puis présent sur son trône : il sait qu'il ne décide pas.
 - **Choix définitif** : graver sa baguette ou la laisser vierge. Une **quatrième écriture** ouvre le S+.
 - **Manque** : Uppsala (absente du dump), l'arc, les images. Conception : `docs/plan_yggdrasil.md`.

@@ -21,6 +21,8 @@
 | Aélis | **Elle franchit le seuil**, pour la première fois, jusqu'au pied de l'arbre, pas plus loin |
 | Vers le S+ | **Une main de trop** : une quatrième écriture sur le bois, plus ancienne que celles des Nornes, déjà vue, jamais lue |
 | Cité en parallèle | **Babylone** |
+| Uppsala | Séance de lore écrite et arbitrée : `docs/lore/cites/20261222_histoire_d_uppsala.md` |
+| Ce qu'on offre au puits | **Au choix parmi trois** : la copie du relevé de Mu, le cachet aux clés de Rome, un objet des premiers rangs. La gardienne commente chaque choix |
 
 ## 2. Du Paradis à Yggdrasil : ce qui pousse à partir
 
@@ -66,18 +68,22 @@
 ## 4. Uppsala et la porte
 
 - **Canon** : temple d'or, arbre toujours vert dont nul ne sait l'essence, puits à son pied où l'on noie les offrandes. Grand blót tous les neuf ans (21 – 29 mars de Telluris), Disting chaque hiver (1er – 7 février).
-- **Accès (prop.)** : Notre-Dame, Bruges ou Reykjavik → **Nidaros** → route à travers la Scandinavie méridionale. Pas de portail transversal à Uppsala.
-- **Garde (prop.)** : les **prêtres du temple**, ordre propre à la cité. Les Templiers s'arrêtent à Nidaros.
-- **Gouvernement (prop.)** : un roi lié par l'assemblée du Disting, où le **diseur de loi** parle en face de lui (modèle réel : Þorgnýr, face au roi Olof).
+- **Accès** : Notre-Dame, Bruges ou Reykjavik → **Nidaros** → route à travers la Scandinavie méridionale. Pas de portail transversal. Cité au **rang A**, porte du puits au **rang S**.
+- **Garde** : les **gardiennes du temple**, ordre propre à la cité, sans muraille autour de l'arbre. Les **Templiers**, reconnus utiles, tiennent les **trois tertres** hors les murs (donjon de draugar, ouvert à la Vague).
+- **Gouvernement** : un roi des Ynglingar, et en face le **diseur de loi** au Disting.
+- **Le puits** : toute la cité dit que « l'eau mène quelque part » ; seules les gardiennes ont vu quelqu'un passer.
+- **Aun** et ses neuf fils : la honte ancienne qui donne son poids à l'offrande.
 
 **L'offrande** :
 
 - La gardienne ne fixe pas de prix : « Pas ce qui coûte. Ce qui manque. »
-- **Objet (prop.)** : la **copie partielle du relevé de Mu** (`item:copie_partielle_du_releve_des_seuils`), que l'aventurier porte depuis le rang A. On jette la carte qui a mené jusqu'ici, au moment d'atteindre sa dernière ligne.
-  - ⚠️ L'Hekla reste ouverte sans elle : sa porte admet aussi « épreuve faite ».
-  - **Voie de secours** pour qui ne l'a plus : le `item:cachet_aux_cles`. Saint-Ange reste ouvert, une épreuve de Rome suffit.
+- **Trois objets au choix**, un seul suffit :
+  - la **copie du relevé de Mu** (`item:copie_partielle_du_releve_des_seuils`) : la carte qui a mené jusqu'ici, jetée à sa dernière ligne. L'Hekla reste ouverte : sa porte admet aussi « épreuve faite » ;
+  - le **cachet aux clés** (`item:cachet_aux_cles`) : l'autorité qui ouvrait les portes. Saint-Ange reste ouvert, une épreuve de Rome suffit ;
+  - un **objet des premiers rangs**, à choisir en phase B parmi ceux que le jeu remet vraiment et que l'on garde.
+- ⚠️ Un personnage peut n'avoir aucun des trois : prévoir un moyen d'en retrouver un, jamais un verrou.
 - L'eau ne rend rien, et la porte reste ouverte **pour toujours** à ce personnage.
-- **Pendant le grand blót**, on passe sans offrande : la foule a payé. L'aventurier garde sa carte, et la gardienne le lui rappellera.
+- **Pendant le grand blót**, on passe sans offrande : la foule a payé. L'aventurier n'a rien donné, et la gardienne le lui rappellera.
 
 **Le même arbre ?** À Uppsala, il est toujours vert. Derrière la porte, vu des racines, il est rongé et paraît mort ; vu d'Asgard, il est vert. Le mur rouge montrait donc une vue, et peut-être pas un état. Rien ne confirme que ce soit le « même lieu » de Maëlys.
 
@@ -201,19 +207,18 @@ Inscrit sur le personnage, sans retour, aucune voie n'est « bonne ».
 
 **À créer** :
 - espèces : Þrymr, Garm, Heimdall, Níðhöggr (êtres uniques) ;
-- **Uppsala** : une séance de lore, une fiche politique, la cité, une dizaine de lieux ;
+- **Uppsala** : la cité, une dizaine de lieux, le donjon des tertres ;
 - le lien **Nidaros → Scandinavie méridionale** : le sanctuaire n'a aujourd'hui que ses deux arches, et son texte dit qu'« on ne sort pas d'ici par une porte de bois » (à réécrire). Cases à relever sur l'image : Nidaros vers (31, 4), Uppsala vers (56, 20) ;
 - cinq espaces : pied de l'arbre, Jötunheim, Hel, Asgard, puits d'Urd ; quatre cartes de combat (Níðhöggr compris).
 
 **Réglages (prop.)** : trois gardiens au **grade 6** (l'ordre est libre, donc même niveau) ; XP de quête 1 600 au récit final, comme au Paradis.
 
-**Ordre des lots** : 1. séance et cité d'Uppsala · 2. arc et ajouts au Paradis (`dev/gen_quetes_d_yggdrasil.py`, un seul fichier) · 3. images en lot Gemini, coût annoncé avant.
+**Ordre des lots** : 1. cité d'Uppsala · 2. arc et ajouts au Paradis (`dev/gen_quetes_d_yggdrasil.py`, un seul fichier) · 3. images en lot Gemini, coût annoncé avant.
 
 ## 13. Restent à l'Auteur
 
-- Uppsala : garde par ses prêtres, régime roi + assemblée, absence de portail transversal (cité-État, donc décision de l'Auteur).
-- Rang de la cité : ouverte dès le rang A, la porte seule au rang S ? (prop. : oui, comme Rome)
-- L'offrande : la copie du relevé, avec le cachet en secours.
+- Les figures d'Uppsala (roi Eiríkr, diseur de loi Þorgnýr, gardienne Þóra) et le nom de sa maison de guilde (La Halle des Neuf Bancs).
+- L'objet des premiers rangs, une fois la liste des candidats dressée.
 
 ## 14. Continuité
 
@@ -227,7 +232,7 @@ Inscrit sur le personnage, sans retour, aucune voie n'est « bonne ».
 
 | Décision neuve | Conséquence immédiate | Différée |
 |---|---|---|
-| Offrande, ou passage pendant le blót | Carte perdue ou gardée | La gardienne s'en souvient |
+| Offrande (laquelle des trois), ou passage pendant le blót | Objet perdu ou gardé | La gardienne s'en souvient |
 | Graver ou laisser vierge | Quête au carnet ; Nornes, Odin, Aélis | S+ (§ 9) |
 
 ## 15. Validation

@@ -301,7 +301,8 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
   donc une quête. À trancher avant le prochain arc politique.
 - [ ] **Quête « Les rats de la crypte »** (rang D, trame) : absente du jeu ; seuls le donjon des catacombes et l'épreuve de Philibert existent.
 - [x] **Yggdrasil — cadrage** (22/12) : `docs/plan_yggdrasil.md`.
-- [ ] **Yggdrasil — production** : séance et cité d'Uppsala, sortie de Nidaros vers la Scandinavie, puis l'arc et les deux
+- [x] **Uppsala — séance de lore** (22/12) : `docs/lore/cites/20261222_histoire_d_uppsala.md`.
+- [ ] **Yggdrasil — production** : cité d'Uppsala et donjon des tertres, sortie de Nidaros vers la Scandinavie, puis l'arc et les deux
   répliques à ajouter au Paradis (Aélis, Métatron).
 - [ ] **S+** : cadrage, une fois Yggdrasil arbitré.
 

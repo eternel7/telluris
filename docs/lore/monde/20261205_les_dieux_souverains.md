@@ -55,7 +55,7 @@ Les prêtres romains affirment que Jupiter est Zeus ; les Grecs, que Rome a vol�
 
 ### Odin — la cité du Nord d'Yggdrasil
 
-La « cité du Nord » dont les portails mènent à Yggdrasil (séance [De Mu aux mondes divins](../cites/20261124_de_mu_aux_mondes_divins.md)) est **Uppsala** : son temple d'or, son arbre toujours vert dont nul ne sait l'essence, et le puits à son pied où l'on noie les offrandes. ?{On y vient de **Nidaros**, que la Hallgrímskirkja relie à Reykjavik.}?
+La « cité du Nord » dont les portails mènent à Yggdrasil (séance [De Mu aux mondes divins](../cites/20261124_de_mu_aux_mondes_divins.md)) est [**Uppsala**](../cites/20261222_histoire_d_uppsala.md) : son temple d'or, son arbre toujours vert dont nul ne sait l'essence, et le puits à son pied où l'on noie les offrandes. On y vient par la route de **Nidaros**, que la Hallgrímskirkja relie à Reykjavik.
 
 La porte d'Uppsala dort au fond du puits. Elle s'ouvre à qui y laisse tomber une chose à laquelle il tient, et l'eau ne la rend pas. Au grand blót, tous les neuf ans, elle s'ouvre sans rien demander : la foule a déjà payé. Derrière se dresse l'arbre, et trois de ses branches se laissent suivre, vers **Jötunheim**, **Hel** et **Asgard**. De son pied, par une trouée, on aperçoit **Midgard** : c'est Telluris, et l'on n'y distingue plus une muraille.
 
