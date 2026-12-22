@@ -70,12 +70,12 @@ Relevé du 20/12/2026 : lore (`docs/lore/redige/21_le_chemin_de_l_aventurier.md`
   - l'archiviste de Reykjavik ;
   - `dev/gen_quetes_du_paradis.py`, les images et deux donjons (grades 5 et 6).
 
-### Yggdrasil (S) 🟡 — cadré le 22/12, rien en jeu
+### Yggdrasil (S) 🟡 — cadré le 22/12, cité d'Uppsala prête
 - **Déclencheur** : Métatron lit sans avoir écrit ; au nord, les **Nornes** gravent encore. L'arbre du mur rouge et le relevé de Mu donnent la direction.
 - **Uppsala** (séance de lore écrite le 22/12) : la porte s'ouvre contre une offrande au puits, au choix parmi trois. Aélis la franchit, jusqu'au pied de l'arbre.
 - **Trois branches libres** (Jötunheim, Hel, Asgard) ; **Odin**, croisé sous de faux noms, puis présent sur son trône : il sait qu'il ne décide pas.
 - **Choix définitif** : graver sa baguette ou la laisser vierge. Une **quatrième écriture** ouvre le S+.
-- **Manque** : Uppsala (absente du dump), l'arc, les images. Conception : `docs/plan_yggdrasil.md`.
+- **Manque** : l'arc et ses images. La cité : `dev/gen_uppsala.py`. Conception : `docs/plan_yggdrasil.md`.
 
 ### Celui qui était avant (S+) ◻️
 - Hors de toute mythologie : quatre hypothèses, et le jeu ne tranche pas.
@@ -103,4 +103,4 @@ Nature et origine de la Vague · origine ultime des monstres · qui a ouvert Jum
 ## 6. Ordre proposé pour la suite (roadmap § 15, à arbitrer)
 1. Étoffer Rome, puis produire l'arc du Paradis.
 2. Influence : les sessions du conseil (choix au rendu et faveurs, préalables à Marozia et au Sénat, sont en jeu).
-3. Produire Uppsala puis Yggdrasil, en parallèle de Babylone (`docs/plan_babylone.md`).
+3. Produire Yggdrasil (Uppsala faite, `dev/gen_uppsala.py`), en parallèle de Babylone (`docs/plan_babylone.md`).

@@ -1,0 +1,88 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/t4ymzj9xir3ke9jnwucnr38c8rralts8u2b4",
+		"batches/nc5etkju9gvomg9e20dsuhs60w1j8at7i6uo",
+		"batches/i91pyc4j4heuvffdxjhr4x3h8ipsv20xr612"
+	],
+	"images": {
+		"temple": "temple_d_or_uppsala01.jpg",
+		"halle_roi": "halle_du_roi_uppsala01.jpg",
+		"fort": "fort_des_tertres_uppsala01.jpg",
+		"g_rec": "guilde_uppsala_reception01.jpg",
+		"g_cpt": "guilde_uppsala_comptoir01.jpg",
+		"g_bur": "guilde_uppsala_bureau01.jpg",
+		"s_forge": "armurerie_europe_uppsala01.jpg",
+		"s_tan": "tannerie_europe_uppsala01.jpg",
+		"s_bou": "boucherie_europe_uppsala01.jpg",
+		"s_neg": "negoce_europe_uppsala01.jpg",
+		"s_eta": "etable_europe_uppsala01.jpg",
+		"bm_petit": "tertre_d_uppsala_petit01.jpg",
+		"bm_milieu": "tertre_d_uppsala_milieu01.jpg",
+		"bm_galerie": "tertre_d_uppsala_grand_galerie01.jpg",
+		"bm_siege": "tertre_d_uppsala_grand_siege01.jpg",
+		"m_roi": "roi_du_tertre_transparent.webp",
+		"p_thora": "gardienne_thora_naine_f_uppsala01.jpg",
+		"p_eirikr": "roi_eirikr_elfe_m_uppsala01.jpg",
+		"p_finnr": "guilde_hobbit_m_uppsala01.jpg",
+		"p_ingigerdr": "guilde_humain_f_uppsala01.jpg",
+		"p_ulfr": "templier_ogre_m_uppsala01.jpg",
+		"p_gangleri": "voyageur_gangleri_humain_m_uppsala01.jpg",
+		"p_gudrun": "aubergiste_ogre_f_uppsala01.jpg",
+		"p_kolbeinn": "marchand_nain_m_armurerie_uppsala01.jpg",
+		"p_asa": "marchand_elfe_f_tannerie_uppsala01.jpg",
+		"p_hroi": "marchand_ogre_m_boucherie_uppsala01.jpg",
+		"p_alfhildr": "marchand_hobbit_f_apothicairerie_uppsala01.jpg",
+		"p_miroslava": "marchand_humain_f_negociant_uppsala01.jpg",
+		"p_ivarr": "marchand_humain_m_etable_uppsala01.jpg",
+		"g_ext": "guilde_uppsala_exterieur01.jpg",
+		"auberge": "auberge_europe_uppsala01.jpg",
+		"s_apo": "apothicairerie_europe_uppsala01.jpg",
+		"p_thorgnyr": "diseur_de_loi_thorgnyr_ogre_m_uppsala01.jpg",
+		"carte_1": "uppsala_capital01.jpg",
+		"carte_2": "uppsala_capital02.jpg",
+		"carte_3": "uppsala_capital03.jpg",
+		"enclos": "enclos_du_puits_uppsala01.jpg",
+		"disting": "champ_du_disting_uppsala01.jpg"
+	},
+	"echecs": [],
+	"remplacees": [
+		{
+			"cle": "s_apo",
+			"fichier": "apothicairerie_europe_uppsala01.jpg"
+		},
+		{
+			"cle": "auberge",
+			"fichier": "auberge_europe_uppsala01.jpg"
+		},
+		{
+			"cle": "g_ext",
+			"fichier": "guilde_uppsala_exterieur01.jpg"
+		},
+		{
+			"cle": "p_thorgnyr",
+			"fichier": "diseur_de_loi_thorgnyr_ogre_m_uppsala01.jpg"
+		},
+		{
+			"cle": "carte_1",
+			"fichier": "uppsala_capital01.jpg"
+		},
+		{
+			"cle": "carte_2",
+			"fichier": "uppsala_capital02.jpg"
+		},
+		{
+			"cle": "carte_3",
+			"fichier": "uppsala_capital03.jpg"
+		},
+		{
+			"cle": "enclos",
+			"fichier": "enclos_du_puits_uppsala01.jpg"
+		},
+		{
+			"cle": "disting",
+			"fichier": "champ_du_disting_uppsala01.jpg"
+		}
+	]
+}

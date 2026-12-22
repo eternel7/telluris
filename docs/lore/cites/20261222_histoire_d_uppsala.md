@@ -1,6 +1,6 @@
 # Uppsala — la cité de l'arbre et du puits
 
-Uppsala se dresse dans la plaine de Fýri, au bord d'une rivière que la glace tient un tiers de l'année. On voit d'abord le toit de son **temple**, couvert d'or, puis, plus haut que le toit, un **arbre** qui ne perd jamais son vert. Personne n'en connaît l'essence. Les charpentiers du Nord nomment un bois à l'odeur ; devant celui-ci, ils rangent leur couteau. À son pied s'ouvre un **puits** à margelle basse. Toute la cité vient y jeter quelque chose, et rien n'en remonte.
+Uppsala se dresse dans la plaine de Fýri, au bord d'une rivière que la glace tient un tiers de l'année. On voit d'abord son **temple** de bois sombre, dont les façades dorées prennent la moindre lumière, puis, plus haut que le toit, un **arbre** qui ne perd jamais son vert. Personne n'en connaît l'essence. Les charpentiers du Nord nomment un bois à l'odeur ; devant celui-ci, ils rangent leur couteau. À son pied s'ouvre un **puits** à margelle basse. Toute la cité vient y jeter quelque chose, et rien n'en remonte.
 
 ## Freyr, ou Gylfi
 
@@ -66,12 +66,12 @@ Le **Disting**, du 1er au 7 février, réunit l'assemblée et la foire sur la gl
 
 ## Rejoindre Uppsala
 
-Aucun portail transversal ne mène à Uppsala. On passe par **Nidaros**, depuis Reykjavik ou Bruges, puis l'on descend à travers les montagnes et les forêts. La cité s'ouvre au **rang A** ; la porte du puits, au **rang S**.
+Aucun portail transversal ne mène à Uppsala. On passe par **Nidaros**, depuis Reykjavik ou Bruges, puis l'on descend à travers les montagnes et les forêts. La cité s'ouvre à tous. Les Templiers ne laissent descendre dans les tertres qu'au **rang A** ; la porte du puits demande le **rang S**.
 
 ## 🗂 Échanges de travail
 
 - **Source :** séance Claude Code du 22/12/2026, quatre questionnaires de l'Auteur. Avant elle, Uppsala n'avait que son temple, son arbre, son puits (05/12) et ses fêtes (15/12).
 - **Créée :** 22/12/2026
 - **Modèles :** *Ynglingatal*, *Ynglinga saga* (Freyr, Dómaldi, Aun), *Gylfaginning* (Gylfi-Gangleri), Adam de Brême (temple, chaîne d'or, arbre, puits), *Óláfs saga helga* (Þorgnýr), tertres de Gamla Uppsala.
-- **Statut :** l'arbitrage de l'Auteur **fait foi** ; aucune proposition ouverte. La cité n'est pas en jeu ; les deux livres sont des récits de `dev/gen_ouvrages_historiques.py`. Arc : `docs/plan_yggdrasil.md`.
+- **Statut :** l'arbitrage de l'Auteur **fait foi** ; aucune proposition ouverte. Précisé le même jour, à la création de la cité en jeu (`dev/gen_uppsala.py`) : or sur les seules façades du temple, cité ouverte à tous, rang A aux tertres. Les deux livres sont des récits de `dev/gen_ouvrages_historiques.py`. Arc : `docs/plan_yggdrasil.md`.
 - **Séance complète :** archivée dans `docs/archives/lore/cites/20261222_histoire_d_uppsala.md`.

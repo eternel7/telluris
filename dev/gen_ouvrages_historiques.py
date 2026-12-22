@@ -171,7 +171,7 @@ OUVRAGES = [
 # Champs hors du format commun : slug → {"rarete", "lieu_portee"}. Le poème ne se copie qu'au
 # Nord : ajouter `lieu:uppsala` à sa portée quand la cité existera (docs/plan_yggdrasil.md).
 PARTICULIERS = {
-	"ynglingatal": {"rarete": "rare", "lieu_portee": ["lieu:reykjavik"]},
+	"ynglingatal": {"rarete": "rare", "lieu_portee": ["lieu:reykjavik", "lieu:uppsala"]},
 }
 
 # Paires d'auteurs aux théories opposées : (sujet, [(slug, nom, icône, texte), …])

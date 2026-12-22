@@ -68,12 +68,12 @@
 ## 4. Uppsala et la porte
 
 - **Canon** : temple d'or, arbre toujours vert dont nul ne sait l'essence, puits à son pied où l'on noie les offrandes. Grand blót tous les neuf ans (21 – 29 mars de Telluris), Disting chaque hiver (1er – 7 février).
-- **Accès** : Notre-Dame, Bruges ou Reykjavik → **Nidaros** → route à travers la Scandinavie méridionale. Pas de portail transversal. Cité au **rang A**, porte du puits au **rang S**.
+- **Accès** : Notre-Dame, Bruges ou Reykjavik → **Nidaros** → route à travers la Scandinavie méridionale. Pas de portail transversal. Cité ouverte à tous, tertres au **rang A**, porte du puits au **rang S**.
 - **Garde** : les **gardiennes du temple**, ordre propre à la cité, sans muraille autour de l'arbre. Les **Templiers**, reconnus utiles, tiennent les **trois tertres** hors les murs (donjon de draugar, ouvert à la Vague).
 - **Gouvernement** : un roi des Ynglingar, et en face le **diseur de loi** au Disting.
 - **Le puits** : toute la cité dit que « l'eau mène quelque part » ; seules les gardiennes ont vu quelqu'un passer.
 - **Aun** et ses neuf fils : la honte ancienne qui donne son poids à l'offrande. Deux récits en parlent : `item:ouvrage_ynglingatal` ne nomme aucun dieu, `item:ouvrage_saga_des_ynglingar` nomme Odin.
-- **À la création de `lieu:uppsala`** : l'ajouter à la portée du poème (`PARTICULIERS`, `dev/gen_ouvrages_historiques.py`).
+- La portée du poème comprend `lieu:uppsala` (`PARTICULIERS`, `dev/gen_ouvrages_historiques.py`).
 
 **L'offrande** :
 
@@ -210,7 +210,7 @@ Inscrit sur le personnage, sans retour, aucune voie n'est « bonne ».
 **À créer** :
 - espèces : Þrymr, Garm, Heimdall, Níðhöggr (êtres uniques) ;
 - **Uppsala** : la cité, une dizaine de lieux, le donjon des tertres ;
-- lien Nidaros → Scandinavie méridionale : fait avec le lot 2 des artisans (`dev/gen_nidaros.py`, cité en (35-37, 6-7)). Case d'Uppsala à relever, vers (56, 20) ;
+- lien Nidaros → Scandinavie méridionale : fait avec le lot 2 des artisans (`dev/gen_nidaros.py`, cité en (35-37, 6-7)). Uppsala posée en (55-56, 19-21) (`dev/gen_uppsala.py`) ;
 - cinq espaces : pied de l'arbre, Jötunheim, Hel, Asgard, puits d'Urd ; quatre cartes de combat (Níðhöggr compris).
 
 **Réglages (prop.)** : trois gardiens au **grade 6** (l'ordre est libre, donc même niveau) ; XP de quête 1 600 au récit final, comme au Paradis.
