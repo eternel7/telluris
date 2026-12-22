@@ -56,6 +56,7 @@ Régimes décidés (le détail est dans la séance de chaque cité) :
 | **Aix-la-Chapelle** | Dynastie carolingienne, sacrée à Rhemi ; le réseau des cités sœurs la suit par tradition | Princier |
 | **Reykjavik** | Gouverneur élu par l'Althing (et manipulé en secret par le dragon empereur) | Représentatif |
 | **Akureyri** | Son propre thing | Représentatif |
+| **Uppsala** | Roi de la lignée des Ynglingar, lié par l'assemblée du Disting ; le diseur de loi siège en face de lui | Princier, borné par l'assemblée |
 | **Camelot** | La Table ronde | Mixte |
 | **Constantinople** | Basileus acclamé — et renversable — par les factions de l'Hippodrome ; Sénat d'apparat | Princier |
 | **Cordoue** | Émir à Madinat al-Zahra, gouvernement du hadjib et des vizirs, savants consultés sur les portails | Princier |
@@ -440,6 +441,16 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Dépendances** : Reykjavik, seule porte vers le monde.
 - **Conflit** : rouvrir ou non ses passages scellés, pour ne plus dépendre de Reykjavik.
 - **Succession** : choisie par le thing.
+
+#### Uppsala
+
+- **Légitimité** : la lignée de Freyr, que l'autre récit conteste, et l'accord du Disting.
+- **Exclus** : les étrangers, sans voix au Disting ; ils parlent à la foire.
+- **Guilde** : forte ; ses aventuriers descendent dans les tertres.
+- **Ordres** : gardiennes au temple, à l'arbre et au puits ; Templiers aux tertres, hors les murs ; aucun Architecte (pas de portail transversal).
+- **Dépendances** : la route de Nidaros ; le fer et les fourrures, vendus à Bruges et à Novgorod.
+- **Conflit** : l'or des tertres, que le roi voudrait et que l'assemblée garde ; la muraille que chaque commandeur propose et que les gardiennes refusent.
+- **Succession** : héréditaire, si l'assemblée se lève pour l'héritier.
 
 #### Camelot
 

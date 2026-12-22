@@ -4,10 +4,12 @@ Des livres écrits par des figures historiques de la Terre, ramenés au monde de
 (portails, mana, cristaux, monstres, cités), chacun écrit À LA MANIÈRE de son auteur —
 pastiche cryptique plutôt que résumé : le titre et l'auteur disent le sujet, le texte le
 voile. Deux lots :
-- `OUVRAGES` : vingt-quatre livres seuls ;
+- `OUVRAGES` : des livres seuls ;
 - `CONTROVERSES` : des paires d'auteurs aux théories opposées sur ce que l'histoire de
   Telluris laisse ambigu (la Vague, l'origine des monstres, le portail devenu donjon, Arthur,
   la lycanthropie, le sang premier, le vrykolakas, Méduse). Aucune ne tranche.
+
+`PARTICULIERS` : ce qui déroge au format commun, par slug (rareté, portée de la recette).
 
 Lecture seule, aucun bonus : la description EST le livre. Tag `ouvrage_historique` = un
 « récit », plafonné en rayon (`utils/recits.py`, `RECITS_PLAFOND`). Recette
@@ -140,6 +142,22 @@ OUVRAGES = [
 	 "Gangleri demanda : « Où est le lieu principal, le sanctuaire ? » Hár répondit : « C'est au frêne. Ses branches s'étendent sur tous les mondes, et chaque porte qu'il ouvre est une demeure dont on ne revient pas les mains vides, ni toujours. » "
 	 "Gangleri demanda : « Et qui garde les hommes du Nord ? » « Ceux qui portent la peau du loup et chassent pour les deux cités, et qui ne la brûlent jamais. » "
 	 "Puis Gangleri entendit un grand bruit, et il se trouva seul dans une plaine, sans halle ni frêne."),
+	# Le poème ne nomme aucun dieu, la saga nomme Odin : le pacte reste la version de Snorri,
+	# contestée (Auteur, 22/12/2026 ; docs/lore/cites/20261222_histoire_d_uppsala.md).
+	("ynglingatal", "« Ynglingatal » — attribué à Þjóðólfr ór Hvini", "📜",
+	 "La terre rougit\nsous son propre maître\nl'année sans grain ;\nle fer du pays\nchercha Dómaldi\net l'orge leva.\n\n"
+	 "À Uppsala, jadis,\nle mal des vieux\nprit Aun, le têtu,\nqui tint à la vie\njusqu'à goûter\ndeux fois au lait.\n\n"
+	 "Couché, il tourna\nvers lui l'épée du bœuf\npar le bout qui est mince.\nLe rougisseur des siens\nbut à la pointe.\nSa main grise\nne la levait plus."),
+	("saga_des_ynglingar", "« Saga des Ynglingar » — Snorri Sturluson", "📙",
+	 "Aun fut roi à Uppsala après son père. Il était sage, il offrait beaucoup, et ne quittait guère sa halle. "
+	 "Quand il eut soixante ans, il fit un grand sacrifice et demanda une longue vie. Il donna à Odin l'un de ses fils. Odin répondit qu'il vivrait encore soixante ans.\n\n"
+	 "Quand ils furent passés, Aun en demanda d'autres et donna un deuxième fils. Odin répondit qu'il vivrait tant qu'il lui donnerait un fils tous les dix ans, et qu'à chacun il devrait nommer un canton de son pays d'après le nombre. Le roi trouva que c'était peu.\n\n"
+	 "Au septième fils, il ne marchait plus ; on le portait sur une chaise. Au huitième, il ne quitta plus son lit. Au neuvième, il but à la corne, comme un enfant au berceau. "
+	 "Les noms des neuf, je ne les écris pas. On les dit à Uppsala, et c'est là qu'il faut les entendre.\n\n"
+	 "Il lui restait un fils, Egil. Aun voulut le donner, et donner avec lui Uppsala et dix cantons, qu'on appellerait la terre du dixième. Mais le peuple se mit devant la porte, et il n'y eut pas de sacrifice. "
+	 "Alors Aun mourut. On l'enterra sous un tertre, à Uppsala. Depuis, quand quelqu'un meurt de vieillesse et sans douleur, on appelle cela le mal d'Aun. Egil régna après lui, et la terre a gardé son nom.\n\n"
+	 "Þjóðólfr ór Hvini a chanté ce roi bien avant moi. Il dit la corne et les fils ; il ne dit pas à qui Aun parlait. "
+	 "Moi, j'ai écrit Odin, parce qu'on me l'a raconté ainsi, et parce qu'il fallait bien que quelqu'un eût répondu."),
 	("lais_marie_de_france", "« Lais » — Marie de France", "📙",
 	 "Puisque de lais faire je m'entremets, / Je ne veux oublier Bisclavret ; / Bisclavret a nom en bretonne langue, / Garou l'appellent les Normands. "
 	 "Trois jours la semaine il s'en allait, / Nul ne savait où il passait ; / Ses vêtements sous la pierre creuse, / Sans eux jamais homme ne redevenait. "
@@ -149,6 +167,12 @@ OUVRAGES = [
 	 "La première pierre, je la posai au nom de celle qui garda seule la porte d'une cité pendant que les hommes dormaient ; la deuxième au nom de celle qui leva le premier mur ; la troisième, je la laisse vide. "
 	 "Que celle qui la mérite vienne la prendre."),
 ]
+
+# Champs hors du format commun : slug → {"rarete", "lieu_portee"}. Le poème ne se copie qu'au
+# Nord : ajouter `lieu:uppsala` à sa portée quand la cité existera (docs/plan_yggdrasil.md).
+PARTICULIERS = {
+	"ynglingatal": {"rarete": "rare", "lieu_portee": ["lieu:reykjavik"]},
+}
 
 # Paires d'auteurs aux théories opposées : (sujet, [(slug, nom, icône, texte), …])
 CONTROVERSES = [
@@ -249,16 +273,20 @@ def docs_ouvrages() -> list:
 	docs = []
 	for slug, nom, icone, texte in tous_les_ouvrages():
 		obj = f"ouvrage_{slug}"
+		particulier = PARTICULIERS.get(slug, {})
 		docs.append({
 			"_id": f"item:{obj}", "type": "item", "nom": nom, "icon": icone,
-			"description": texte, "rarete": "peu_commun",
+			"description": texte, "rarete": particulier.get("rarete", "peu_commun"),
 			"categorie": "livre", "sous_categorie": "ouvrage",
 			"slots": [], "tags": [TAG], "poids": 0.6,
 		})
-		docs.append({
+		recette = {
 			"_id": f"recette:{obj}", "type": "recette", "lieu_categorie": "scriptorium",
 			"objet_final": obj, "quantite_produite": 1, "matieres_premieres": MATIERES,
-		})
+		}
+		if particulier.get("lieu_portee"):
+			recette["lieu_portee"] = particulier["lieu_portee"]
+		docs.append(recette)
 	return docs
 
 

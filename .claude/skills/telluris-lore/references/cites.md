@@ -154,6 +154,14 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - **Figures** (Auteur, 05/12) : gouverneur **Þorkell máni** (nain, petit-fils d'Ingólfur) ; diseur de la loi **Snorri Sturluson** (hobbit, auteur de l'*Edda* en jeu) ; commandeur des Templiers de la Hallgrímskirkja **Gunnarr Hámundarson** (humain, n'a jamais franchi l'arche) ; chef des Ulfheðnar **Egill Skallagrímsson** (ogre, petit-fils de Kveldúlfr d'Akureyri). Grands ateliers : **soufre** (grand laboratoire alchimique) et **morue séchée** (maison des conserves).
 - **Personnalités** (Auteur, 08/12) : dix sièges — les quatre figures, Hallveig (Guilde), **Auðr commandeure des Paladins**, Architecte en chef, grand marchand, goði du hof, pègre = **proscrits** de l'Althing des tunnels de lave, passeurs de cristaux jaunes non comptés ; un portrait chacun sauf le chef de la pègre. Noms neufs **proposés** : Ari Þorgilsson (elfe), Þorfinnr Karlsefni (hobbit), Þorgeirr (ogre), « le Fort » ; `dev/gen_influence_reykjavik.py`.
 
+## Uppsala — [cites/20261222_histoire_d_uppsala.md]
+
+- Auteur, 22/12, quatre questionnaires ; synthèse dans SKILL.md § Cités-États. Cité pas en jeu.
+- **Puits** : « l'eau mène quelque part », tous le disent, chacun y croit à sa façon ; seules les gardiennes ont vu passer quelqu'un. Offrande de l'arc au choix parmi trois (`docs/plan_yggdrasil.md` § 4).
+- Tertres : Odin, Thor, Freyr pour la cité ; Aun, Egil, Adils pour les gardiennes.
+- **Figures** (Auteur, 22/12) : roi Eiríkr (elfe), diseur de loi Þorgnýr (ogre), gardienne Þóra (naine), Guilde « La Halle des Neuf Bancs ».
+- **Pacte d'Aun avec Odin** : version de Snorri (*Saga des Ynglingar*), contestée ; l'*Ynglingatal* (Þjóðólfr ór Hvini, scalde mort depuis longtemps) ne nomme personne, les gardiennes disent qu'Aun parlait seul. Jamais tranché. Dixième fils : Egil, qui régna.
+
 ## Akureyri — `lieu:akureyri` · [cites/20260820_decrire_akureyri_fortifiee.md], [cites/20260820_decrire_akureyri_fortifiee.md]
 **Auteur**
 - Cité fortifiée qui commerce avec Reykjavik.

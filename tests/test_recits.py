@@ -158,3 +158,21 @@ def test_variables_de_monde_chargees_en_place(nom, monkeypatch):
 	finally:
 		table.clear()
 		table.update(avant)
+
+
+# ── Dérogations du générateur ────────────────────────────────────────────────────
+
+def test_poeme_du_nord_copie_a_reykjavik_seulement_et_saga_partout():
+	from dev import gen_ouvrages_historiques as gen
+	docs = {d["_id"]: d for d in gen.docs_ouvrages()}
+	# Tout slug dérogatoire désigne un vrai ouvrage (une coquille serait muette).
+	assert set(gen.PARTICULIERS) <= {o[0] for o in gen.tous_les_ouvrages()}
+	poeme = docs["recette:ouvrage_ynglingatal"]
+	saga = docs["recette:ouvrage_saga_des_ynglingar"]
+	# Une cité est sa propre portée : `portees_lieu` part du lieu lui-même.
+	assert marche.portee_recette_ok(poeme, {"_id": "lieu:reykjavik"})
+	assert not marche.portee_recette_ok(poeme, {"_id": "lieu:lutecia"})
+	assert marche.portee_recette_ok(saga, {"_id": "lieu:lutecia"})
+	# Voulu par l'Auteur (22/12/2026) : le poème ancien est rare, la saga courante.
+	assert docs["item:ouvrage_ynglingatal"]["rarete"] == "rare"
+	assert docs["item:ouvrage_saga_des_ynglingar"]["rarete"] == "peu_commun"

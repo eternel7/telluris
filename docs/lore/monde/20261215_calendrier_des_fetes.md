@@ -289,7 +289,7 @@ Au plus long jour de l'année, les deux bouts du premier portail des frères son
 
 ### Le grand blót et le Disting
 
-Tous les neuf ans, à l'équinoxe de printemps, Uppsala célèbre le **grand blót** au temple d'or : neuf jours d'offrandes, neuf de chaque espèce, et l'on noie les dernières dans le puits au pied de l'arbre toujours vert. Nul ne peut s'en dispenser, ni le roi ni le plus pauvre. Chaque hiver, plus modestement, le **Disting** réunit l'assemblée et la foire sur la glace. *(Modèle : la fête d'Uppsala décrite par Adam de Brême, et le Disting.)*
+Tous les neuf ans, à l'équinoxe de printemps, Uppsala célèbre le **grand blót** au temple d'or. Une gardienne dit d'abord les neuf noms des fils du roi Aun ([Uppsala](../cites/20261222_histoire_d_uppsala.md)), puis viennent neuf jours d'offrandes, neuf de chaque espèce, et l'on noie les dernières dans le puits au pied de l'arbre toujours vert. Nul ne peut s'en dispenser, ni le roi ni le plus pauvre. Chaque hiver, plus modestement, le **Disting** réunit l'assemblée et la foire sur la glace. *(Modèle : la fête d'Uppsala décrite par Adam de Brême, et le Disting.)*
 
 ## Novgorod et Kiev
 
