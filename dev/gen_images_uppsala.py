@@ -30,42 +30,51 @@ QUI = "d'un personnage de fantasy médiévale, format paysage large 16:9. "
 SANS = " Aucune croix, aucun symbole religieux."
 VIDE = " La scène est entièrement vide de personnages."
 OGRE = "à la peau au teint humain (ni verte, ni grise : ce n'est ni un orc ni un troll), "
+VETUS = " Tous sont chaudement vêtus de laine et de fourrure, ogres compris, et ont le teint clair."
 TERTRE = "dans un tertre funéraire du Grand Nord, en format paysage large 16:9, vue de dessus. "
 
-# Style des cartes de cité du jeu : encre et lavis sur parchemin, vue cavalière.
+# Style des cartes de cité du jeu (Lutècia, Rhemi, Aix, Tokyo…) : gravure ancienne sépia, dense. Auteur, 22/12/2026 :
+# VUE DU DESSUS (déplacement), même style que les autres cités, or sur les seules façades du temple.
 STYLE_CARTE = (
-	"Carte illustrée à l'encre et au lavis sur parchemin, vue cavalière plongeante : traits noirs nets, hachures fines, couleurs "
-	"sourdes (verts mousse, bruns, gris, bleu profond). Rues et places claires, larges et bien lisibles, bordées de maisons aux "
-	"toits sombres nettement séparées des rues par un trait. Bord de parchemin fin et droit. Rues, places et campagne "
-	"entièrement vides de personnages, de cavaliers et d'animaux. Aucun portail magique visible. Aucun texte, aucune lettre, "
-	"aucune légende, aucun cartouche, aucune rose des vents, aucun filigrane.")
+	"Style : carte ancienne de cité gravée à la plume sur un vieux parchemin chaud et jauni, façon atlas du XVIIe siècle : traits "
+	"d'encre brune très fins, hachures serrées, teintes passées et sourdes (sépia, ocre, brun, vert olive, bleu gris pour l'eau). "
+	"Des centaines de toutes petites maisons de bois serrées en îlots, aux toits bruns et gris brun, séparées par un réseau "
+	"continu de rues et de places couleur crème, larges, claires et bien lisibles, sans aucun mur en travers. Fine bordure "
+	"décorative de parchemin aux bords droits. Rues, places, eau et campagne entièrement vides de personnages, de cavaliers, "
+	"d'animaux et de monstres. Aucune croix, aucun symbole religieux, aucun portail magique. Aucun texte, aucune lettre, aucune "
+	"légende, aucun cartouche, aucune rose des vents, aucun filigrane.")
 
 
-def _cite(composition):
+def _cite(vue, composition):
 	return (
-		"Réalise l'image de la carte d'une cité médiévale fantastique du Grand Nord, Uppsala, en format paysage large 16:9. Une "
-		"cité ceinte d'un rempart de terre et de pieux de chêne à tours de bois, percé de portes grandes ouvertes, au bord d'une "
-		"rivière large et calme dans une plaine d'herbe rase semée de neige, avec des forêts de sapins à l'horizon. Au cœur de la "
-		"cité, un grand temple de bois à toits étagés entièrement couverts d'or, qu'une chaîne d'or entoure d'un pignon à l'autre ; "
-		"juste à côté, dans un enclos d'herbe ouvert et sans aucun mur, un arbre immense au feuillage vert vif, plus haut que le "
-		"temple, et à son pied un petit puits rond à margelle basse. Hors les murs, au nord, trois grands tertres funéraires "
-		"herbeux, ronds et alignés, dont l'un est nettement plus grand, gardés par un petit fort carré de terre et de chêne. "
-		f"{composition} {STYLE_CARTE}")
+		f"Réalise l'image de la carte d'une cité médiévale du Grand Nord, Uppsala, en format paysage large 16:9, {vue} La cité, "
+		"vaste et ronde, est ceinte d'un rempart de terre et de pieux de chêne à tours de bois, percé de quatre portes ouvertes. En "
+		"son centre, sur une grande place claire, un temple de bois sombre à toits étagés de bardeaux bruns, dont seules les façades "
+		"et les pignons portent des dorures discrètes ; rien d'autre n'est doré et rien ne brille. Juste à côté, un grand enclos "
+		"d'herbe ouvert, sans mur ni haie, où se dresse un arbre très large au feuillage vert, et près de lui un petit puits rond de "
+		"pierre. Hors les murs, au nord, trois tertres funéraires herbeux, ronds et alignés, l'un nettement plus grand, et contre eux "
+		f"un petit fort carré de terre et de pieux. {composition} {STYLE_CARTE}")
 
+
+HAUT = ("vue du dessus, presque à la verticale : l'œil plonge droit sur les toits, aucun horizon, aucun ciel, la même échelle du haut "
+		"au bas de l'image, et aucun bâtiment n'en cache un autre ni ne cache une rue.")
+PLAN = ("en vue strictement verticale, comme un plan : on ne voit que les toits et les cimes des arbres, sans aucune perspective, sans "
+		"horizon ni ciel, la même échelle partout ; aucun bâtiment ne cache une rue.")
 
 # (clé, genre, base du fichier, titre, prompt)
 ENTREES = [
-	("carte_1", "lieu", "uppsala_capital", "Carte de la cité, proposition 1", _cite(
-		"La cité occupe le centre de l'image ; la rivière longe son flanc est, avec des pontons et un pont de bois ; une longue "
-		"halle royale se dresse au sud du temple ; des chemins de terre mènent aux portes depuis le bas et la gauche de l'image.")),
-	("carte_2", "lieu", "uppsala_capital", "Carte de la cité, proposition 2", _cite(
-		"La cité occupe la moitié gauche de l'image ; la rivière coule du haut vers le bas au milieu et s'ouvre en un lac dans le "
-		"coin bas droit ; un pont de bois mène à la rive droite, à un grand pré plat entouré de pierres levées ; une longue halle "
-		"royale domine une place carrée ; des chemins de terre partent vers la gauche et vers le bas.")),
-	("carte_3", "lieu", "uppsala_capital", "Carte de la cité, proposition 3", _cite(
-		"La rivière traverse le bas de l'image d'un bord à l'autre et la cité s'étage en pente douce au-dessus d'elle, au centre ; "
-		"un quai de bois borde l'eau ; le temple et l'arbre dominent le haut de la cité ; une longue halle royale fait face à la "
-		"rivière ; des chemins de terre rejoignent les portes depuis la gauche, la droite et le haut de l'image.")),
+	("carte_1", "lieu", "uppsala_capital", "Carte de la cité, proposition 1", _cite(HAUT,
+		"La cité occupe la moitié gauche ; une rivière coule du haut vers le bas à sa droite, franchie par un large pont de bois qui "
+		"mène, sur l'autre rive, à un grand pré plat cerclé de pierres levées ; une longue halle royale borde la place du temple ; "
+		"des chemins de terre partent des portes vers les bords gauche et bas ; prés, champs et bois de sapins, un peu de neige.")),
+	("carte_2", "lieu", "uppsala_capital", "Carte de la cité, proposition 2", _cite(PLAN,
+		"La cité occupe la moitié gauche ; une rivière coule du haut vers le bas à sa droite, franchie par un large pont de bois qui "
+		"mène, sur l'autre rive, à un grand pré plat cerclé de pierres levées ; une longue halle royale borde la place du temple ; "
+		"des chemins de terre partent des portes vers les bords gauche et bas ; prés, champs et bois de sapins, un peu de neige.")),
+	("carte_3", "lieu", "uppsala_capital", "Carte de la cité, proposition 3", _cite(HAUT,
+		"La cité occupe le centre ; une rivière longe son flanc sud d'un bord à l'autre de l'image, avec un quai de bois et un pont "
+		"vers un pré plat cerclé de pierres levées, en bas à droite ; une longue halle royale fait face au temple ; des chemins de "
+		"terre partent des portes vers les bords gauche, droit et haut ; prés, champs et bois de sapins, un peu de neige.")),
 
 	# ── Lieux ──
 	("temple", "lieu", "temple_d_or_uppsala", "Le temple d'or", _lieu(
@@ -77,7 +86,7 @@ ENTREES = [
 		f"d'un enclos d'herbe {NORD}, format paysage large 16:9. Un arbre immense, au tronc plus large qu'une maison et au feuillage "
 		"vert vif malgré la neige alentour, étend ses branches au-dessus d'un petit puits rond de pierre à la margelle très basse et "
 		"usée. La neige a fondu en cercle autour du tronc. Aucune muraille : seulement une chaîne d'or qui court d'un pignon à "
-		"l'autre du temple au toit d'or, au second plan. L'eau du puits est noire et immobile." + VIDE + SANS)),
+		"l'autre d'un temple de bois sombre aux pignons dorés, au second plan. L'eau du puits est noire et immobile." + VIDE + SANS)),
 	("halle_roi", "lieu", "halle_du_roi_uppsala", "La halle du roi", _lieu(
 		f"de l'intérieur d'une longue halle royale {NORD}, format paysage large 16:9. Un long foyer brûle au milieu du sol de terre "
 		"battue, des bancs de chêne courent le long des murs, des boucliers ronds et des fourrures pendent aux poteaux ; au fond, un "
@@ -85,7 +94,7 @@ ENTREES = [
 	("disting", "lieu", "champ_du_disting_uppsala", "Le champ du Disting", _lieu(
 		f"d'un pré plat au bord d'une rivière gelée {NORD}, format paysage large 16:9. Deux hauts sièges de bois de même hauteur se "
 		"font face, l'un paré d'une fourrure, l'autre nu et usé ; autour, un cercle de pierres levées et des pieux où des boucliers "
-		"sont accrochés ; au loin, des étals fermés sur la glace, puis les remparts de bois de la cité et un toit d'or." + VIDE)),
+		"sont accrochés ; au loin, des étals fermés sur la glace, puis les remparts de bois de la cité et le haut toit de bardeaux sombres d'un temple." + VIDE)),
 	("fort", "lieu", "fort_des_tertres_uppsala", "Le fort des tertres", _lieu(
 		"d'un petit fort de terre et de chêne dans une plaine enneigée du Grand Nord, format paysage large 16:9. Une levée de terre "
 		"plantée de pieux, une porte ouverte, une tour de guet en bois ; derrière, trois grands tertres funéraires ronds couverts "
@@ -94,7 +103,7 @@ ENTREES = [
 	("g_ext", "lieu", "guilde_uppsala_exterieur", "Guilde, façade", _lieu(
 		f"de la façade d'une maison de Guilde des Aventuriers {NORD}, format paysage large 16:9. Une longue halle de chêne au toit de "
 		"tourbe herbeuse, un porche profond aux poteaux sculptés, des haches et des boucliers ronds accrochés, une enseigne de bois "
-		"sans texte représentant neuf bancs alignés. " + H.FOULE)),
+		"sans texte représentant neuf bancs alignés. " + H.FOULE + VETUS)),
 	("g_rec", "lieu", "guilde_uppsala_reception", "Guilde, réception", _lieu(
 		f"de l'intérieur de la grande salle d'une Guilde des Aventuriers {NORD}, format paysage large 16:9. Neuf longs bancs de chêne "
 		"autour d'un foyer central ; huit sont occupés et usés, le neuvième, au bout, est vide, propre, et personne ne s'en approche. "
@@ -110,7 +119,7 @@ ENTREES = [
 	("auberge", "lieu", "auberge_europe_uppsala", "Auberge", _lieu(
 		f"de la salle d'une auberge {NORD}, format paysage large 16:9. Plafond bas, foyer au milieu, tables épaisses, cornes à boire, "
 		"poissons du lac qui fument sous les poutres ; au fond, un banc de coin dans l'ombre, inoccupé, avec un large chapeau "
-		"accroché au-dessus. " + H.FOULE)),
+		"accroché au-dessus. Vue entièrement intérieure. " + H.FOULE + VETUS)),
 	("s_forge", "lieu", "armurerie_europe_uppsala", "Forge et armurerie", _lieu(
 		f"de la façade d'une forge-armurerie {NORD}, format paysage large 16:9. Foyer rouge sous un auvent, lingots de fer des marais "
 		"empilés, haches, casques à lunettes et cottes de mailles exposés, neige fondue devant le seuil. Un nain à la barbe noire "
@@ -126,7 +135,7 @@ ENTREES = [
 	("s_apo", "lieu", "apothicairerie_europe_uppsala", "Apothicairerie", _lieu(
 		f"de la façade d'une petite apothicairerie {NORD}, format paysage large 16:9. Bouquets de reine-des-prés, d'angélique et de "
 		"lichens séchés, pots de graisse, écorces de bouleau roulées, fioles d'ambre à la fenêtre. Une vieille hobbite aux cheveux "
-		"blancs, un mortier contre la hanche, se tient sur le seuil.")),
+		"blancs, un mortier contre la hanche, se tient sur le seuil. Aucune enseigne, aucune inscription, aucune lettre.")),
 	("s_neg", "lieu", "negoce_europe_uppsala", "Comptoir de négoce", _lieu(
 		f"de la façade d'un comptoir de négoce {NORD}, format paysage large 16:9, au bord d'un quai de rivière. Ballots de fourrures, "
 		"draps de couleur, tonneaux de cire et de miel, ambre, barres de fer, une grande balance, un bateau à fond plat amarré. Une "
@@ -178,7 +187,7 @@ ENTREES = [
 	("p_thorgnyr", "portrait", "diseur_de_loi_thorgnyr_ogre_m_uppsala", "Þorgnýr, diseur de loi", _portrait(
 		QUI + "Un ogre très vieux et immense, " + OGRE + "le visage creusé, une barbe blanche qui descend jusqu'aux genoux, une robe de "
 		"laine brune toute simple, un bâton de frêne. Il est assis sur un haut siège de bois nu, penché en avant, et écoute. Décor : "
-		"un pré enneigé, des pierres levées, des boucliers accrochés à des pieux." + SANS)),
+		"un pré enneigé, des pierres levées, des boucliers ronds de bois brut, unis et sans aucun motif, accrochés à des pieux." + SANS)),
 	("p_finnr", "portrait", "guilde_hobbit_m_uppsala", "Finnr, comptoir de la Guilde", _portrait(
 		QUI + "Un jeune hobbit roux au visage couvert de taches de rousseur, emmitouflé dans une écharpe trop longue, un gilet de "
 		"mouton, une plume d'oie derrière l'oreille. Il se hisse sur un tabouret derrière un comptoir taillé dans un tronc, un gros "

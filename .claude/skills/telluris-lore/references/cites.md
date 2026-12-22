@@ -156,10 +156,11 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 
 ## Uppsala — [cites/20261222_histoire_d_uppsala.md]
 
-- Auteur, 22/12, quatre questionnaires ; synthèse dans SKILL.md § Cités-États. Cité pas en jeu.
+- Auteur, 22/12, quatre questionnaires ; synthèse dans SKILL.md § Cités-États. En jeu par `dev/gen_uppsala.py` : cité **ouverte à tous**, **rang A aux tertres seulement** ; temple de bois sombre aux **façades dorées**, jamais un toit d'or.
 - **Puits** : « l'eau mène quelque part », tous le disent, chacun y croit à sa façon ; seules les gardiennes ont vu passer quelqu'un. Offrande de l'arc au choix parmi trois (`docs/plan_yggdrasil.md` § 4).
 - Tertres : Odin, Thor, Freyr pour la cité ; Aun, Egil, Adils pour les gardiennes.
-- **Figures** (Auteur, 22/12) : roi Eiríkr (elfe), diseur de loi Þorgnýr (ogre), gardienne Þóra (naine), Guilde « La Halle des Neuf Bancs ».
+- **Figures** (Auteur, 22/12) : roi Eiríkr (elfe), diseur de loi Þorgnýr (ogre), gardienne Þóra (naine), Guilde « La Halle des Neuf Bancs ». Noms de production (22/12, à valider) : maîtresse Ingigerðr Hákonardóttir (humaine, deux doigts perdus au grand tertre), réceptionniste Finnr (hobbit), commandeur templier Úlfr (ogre), aubergiste Guðrún (ogresse, *Au Banc du fond*).
+- **Le roi du tertre** : espèce ordinaire, la même aux trois tertres ; qui y repose n'est pas tranché. Au grand tertre, une voix compte jusqu'à neuf et recommence.
 - **Pacte d'Aun avec Odin** : version de Snorri (*Saga des Ynglingar*), contestée ; l'*Ynglingatal* (Þjóðólfr ór Hvini, scalde mort depuis longtemps) ne nomme personne, les gardiennes disent qu'Aun parlait seul. Jamais tranché. Dixième fils : Egil, qui régna.
 
 ## Akureyri — `lieu:akureyri` · [cites/20260820_decrire_akureyri_fortifiee.md], [cites/20260820_decrire_akureyri_fortifiee.md]

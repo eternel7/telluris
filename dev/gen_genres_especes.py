@@ -76,7 +76,7 @@ MASCULINS = {
 	"leviathan", "lievre", "loup", "loup_garou", "loup_geant", "lycaon", "malandhir", "mammouth", "marid",
 	"minotaure", "mulet", "mushhushshu", "nahual", "nasnas", "nosferatu", "ondin", "orc", "ours", "ours_polaire", "pegase",
 	"petit_dragon", "petits_animaux_divers", "phenix", "polar_kraken", "poney", "prince_demon", "qudar",
-	"rat_geant", "rejeton_demoniaque", "renard", "revenant", "roi_des_tombes", "roi_liche",
+	"rat_geant", "rejeton_demoniaque", "renard", "revenant", "roi_des_tombes", "roi_du_tertre", "roi_liche",
 	"sanglier", "sanglier_apprivoise", "satyre", "scorpion_geant", "seigneur_du_sang", "seraphin", "serpent",
 	"serpent_de_marcel", "serpent_geant", "serpopard", "spectre", "sphinx", "squelette", "strigoi", "taureau",
 	"triton",

@@ -198,6 +198,7 @@ TABLE = {
 	"renard": None,
 	"revenant": None,
 	"roi_des_tombes": None,
+	"roi_du_tertre": None,
 	"roi_liche": None,
 	"sanglier": None,
 	"sanglier_apprivoise": ("1x2", "ellipse"),

@@ -207,6 +207,11 @@ TABLE = {
 		"Rapiere", "Dague",
 		"Manteau_de_cour_double", "Diademe_d_orfevre", "Gants_fins_noirs", "Bottines_legeres",
 	],
+	# Uppsala (gen_uppsala.py) : l'épée et la maille d'un roi du Nord, l'écu posé près du siège.
+	"roi_du_tertre": [
+		"Epee_longue", "Hache_a_deux_mains", "Ecu",
+		"Cotte_de_mailles", "Braies_fourrure",
+	],
 	"roi_des_tombes": [
 		"Epee_longue", "Morgenstern", "Arbalete", "Ecu",
 		"Cotte_de_mailles", "Heaume_de_plates", "Gantelets_de_plates", "Jambières_de_plates",

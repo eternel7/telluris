@@ -1,8 +1,10 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/fbrdik984c02judmsc45ejxab4qfdq89yn92",
+	"batch": null,
 	"lots": [
-		"batches/sho368yf6sme983mk1honmu00s1wjywlnrwg"
+		"batches/sho368yf6sme983mk1honmu00s1wjywlnrwg",
+		"batches/fbrdik984c02judmsc45ejxab4qfdq89yn92",
+		"batches/7j4eaxugtwzoyb02xdh7bi25cjucquienn22"
 	],
 	"images": {
 		"cite_icon_abou_simbel": "cite_icon_abou_simbel.webp",
@@ -35,7 +37,8 @@
 		"cite_capitale_icon_oceanie": "cite_capitale_icon_oceanie.webp",
 		"cite_ville_icon_europe": "cite_ville_icon_europe.webp",
 		"cite_ville_icon_grand_nord": "cite_ville_icon_grand_nord.webp",
-		"cite_ville_icon_oceanie": "cite_ville_icon_oceanie.webp"
+		"cite_ville_icon_oceanie": "cite_ville_icon_oceanie.webp",
+		"cite_icon_uppsala": "cite_icon_uppsala.webp"
 	},
 	"echecs": []
 }

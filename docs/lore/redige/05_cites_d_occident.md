@@ -162,7 +162,7 @@ Le gouverneur de Reykjavik est élu par l'Althing, l'assemblée des libres de l'
 
 ### Uppsala, la cité de l'arbre et du puits
 
-Au-delà de **Nidaros**, dans la plaine de Fýri, un temple au toit d'or se tient au pied d'un arbre toujours vert dont nul ne sait l'essence. Les gardiennes disent que **Freyr** fonda la cité ; les auberges, que le roi **Gylfi** y régnait déjà, et qu'il alla questionner les dieux sous un faux nom. Tous s'accordent sur un point : l'arbre et le puits étaient là.
+Au-delà de **Nidaros**, dans la plaine de Fýri, un temple aux façades dorées se tient au pied d'un arbre toujours vert dont nul ne sait l'essence. Les gardiennes disent que **Freyr** fonda la cité ; les auberges, que le roi **Gylfi** y régnait déjà, et qu'il alla questionner les dieux sous un faux nom. Tous s'accordent sur un point : l'arbre et le puits étaient là.
 
 Aux temps anciens, le roi **Aun** offrit neuf de ses fils pour vieillir encore. Depuis, aucun Anthrope n'est offert ; on jette au puits des choses qu'on aurait voulu garder. « L'eau mène quelque part », dit-on à Uppsala, et chacun y croit à sa façon.
 

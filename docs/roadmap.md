@@ -314,7 +314,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 | A | Mu, *Le serpent sous la cité* | en jeu (26/11) |
 | A | *L'Hekla* | en jeu (28/11) ; gardiens interrogeables et Voix de Lucifer (lot du 20/12) |
 | **S** | ***Rome, vers le Paradis*** | en jeu (22/12) ; restent les portes de Rome |
-| S | *Yggdrasil* (Uppsala) | cadrage arbitré (`plan_yggdrasil.md`, 22/12) ; Uppsala absente du dump |
+| S | *Yggdrasil* (Uppsala) | cadrage arbitré (`plan_yggdrasil.md`, 22/12) ; cité d'Uppsala à importer |
 | S+ | *Celui qui était avant* | une ligne de trame |
 
 - [ ] **Paradis — portes de Rome** : neuf cases posées sur le sol praticable le plus proche du monument, à ajuster
@@ -324,7 +324,8 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 - [ ] **Quête « Les rats de la crypte »** (rang D, trame) : absente du jeu ; seuls le donjon des catacombes et l'épreuve de Philibert existent.
 - [x] **Yggdrasil — cadrage** (22/12) : `docs/plan_yggdrasil.md`.
 - [x] **Uppsala — séance de lore** (22/12) : `docs/lore/cites/20261222_histoire_d_uppsala.md`.
-- [ ] **Yggdrasil — production** : cité d'Uppsala et donjon des tertres, sortie de Nidaros vers la Scandinavie, puis l'arc et les deux
+- [x] **Uppsala — la cité** (22/12) : `dev/gen_uppsala.py` — cité, Guilde, trois tertres, route de Nidaros.
+- [ ] **Yggdrasil — production** : l'arc et les deux
   répliques à ajouter au Paradis (Aélis, Métatron).
 - [ ] **S+** : cadrage, une fois Yggdrasil arbitré.
 
