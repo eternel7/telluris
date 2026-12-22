@@ -58,4 +58,5 @@ Quatre pages enluminées de manuscrits islandais de l'*Edda* (une en double). Au
 
 - **`ouvrage_edda`** : la page de titre, et Gangleri devant les trois rois.
 - **Œuvres achetables** : Loki et l'aigle Thjazi ; Odin vole l'hydromel des poètes.
-- L'*Ynglingatal* et la *Saga des Ynglingar* restent sans illustration.
+- **`ouvrage_saga_des_ynglingar`** : le roi Odin et ses corbeaux (« Óðinn kóngur »), livré ensuite. C'est lui qui répond à Aun dans la saga.
+- L'*Ynglingatal* reste sans illustration : il ne nomme aucun dieu.
