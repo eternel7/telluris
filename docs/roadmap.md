@@ -290,7 +290,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 | A | Mu, *Le serpent sous la cité* | en jeu (26/11) |
 | A | *L'Hekla* | en jeu (28/11) ; gardiens interrogeables et Voix de Lucifer (lot du 20/12) |
 | **S** | ***Rome, vers le Paradis*** | **écrit, à importer** (22/12, `dev/gen_quetes_du_paradis.py`) ; images et grilles définitives |
-| S | *Yggdrasil* (Uppsala) | amorce (`plan_yggdrasil.md`, 20/12) ; Uppsala absente du dump |
+| S | *Yggdrasil* (Uppsala) | cadrage arbitré (`plan_yggdrasil.md`, 22/12) ; Uppsala absente du dump |
 | S+ | *Celui qui était avant* | une ligne de trame |
 
 - [x] **Paradis — contenu** (22/12) : lieux de Rome, trois portails, épreuves, tribunal, Métatron, choix, retour.
@@ -300,8 +300,9 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 - [ ] **Condition `influence_min`** (proposée) : aucune condition ne lit l'étape d'influence ; l'épreuve de Marozia est
   donc une quête. À trancher avant le prochain arc politique.
 - [ ] **Quête « Les rats de la crypte »** (rang D, trame) : absente du jeu ; seuls le donjon des catacombes et l'épreuve de Philibert existent.
-- [ ] **Yggdrasil** : cadrage (phase A de `telluris-scenarios`) à partir de l'amorce `docs/plan_yggdrasil.md` ; ensuite la
-  cité d'Uppsala.
+- [x] **Yggdrasil — cadrage** (22/12) : `docs/plan_yggdrasil.md`.
+- [ ] **Yggdrasil — production** : séance et cité d'Uppsala, sortie de Nidaros vers la Scandinavie, puis l'arc et les deux
+  répliques à ajouter au Paradis (Aélis, Métatron).
 - [ ] **S+** : cadrage, une fois Yggdrasil arbitré.
 
 ### 12 bis. Trame en trois fils — ce qui reste à faire
@@ -317,8 +318,8 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
 - [x] **Face-à-face avec Métatron** [§ 4.2, § 11.6] (22/12) : ce qu'il sait, croit et tait.
 - [x] **Révélation du Paradis** [§ 4.3] (22/12) : une lecture de l'ordre par raison de départ.
 - [x] **Indice Paradis → Yggdrasil** [§ 5, § 11.7] (22/12) : mur rouge reconnu, jamais prouvé ; relevé de Mu relu par Aélis.
-- [ ] **Question propre d'Yggdrasil** [§ 5, § 11.8] : « les mondes précèdent-ils les dieux qui les gouvernent ? »
-  posée dans `plan_yggdrasil.md` ; le cadrage reste à faire (§ 12).
+- [x] **Question propre d'Yggdrasil** [§ 5, § 11.8] (22/12) : « les mondes précèdent-ils les dieux qui les gouvernent ? »,
+  cadrée dans `plan_yggdrasil.md`.
 - [ ] **Courants d'héritiers des Grigori** [§ 6.4, § 7] : conservateurs, chercheurs, dissidents, héritiers
   autoproclamés — décidés, aucun en jeu. Forme et première voix à trancher (personnalité d'influence de Lutècia ?
   `plan_traces_grigori.md`) ; opposition par l'influence seulement.
@@ -339,7 +340,8 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
 ## 13. Le monde
 
 - [ ] **Cités dont le lore est écrit mais absentes du dump** : Venise, Gênes, Constantinople, Cordoue,
-  Babylone, Carthage, Tyr. Elles débloquent leurs fêtes (§ 1) et leurs bibliothèques (§ 2).
+  Babylone, Carthage, Tyr. Elles débloquent leurs fêtes (§ 1) et leurs bibliothèques (§ 2). **Babylone d'abord**
+  (Auteur, 22/12) : `docs/plan_babylone.md`.
 - [ ] **Étoffer les cités presque vides** (§ 3) avant d'y poser fêtes, personnalités ou arcs ; Rome d'abord
   (Paradis).
 - [ ] **Asie et Amériques** : leurs monstres existent déjà, mais ces régions restent dormantes. Tokyo, Pékin
@@ -368,4 +370,4 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
 
 1. **Rome** : étoffer la cité, puis l'arc du Paradis (§ 12).
 2. **Influence** : les sessions du conseil (§ 6).
-3. **Cadrage d'Yggdrasil**, en parallèle d'une nouvelle cité au lore écrit (§ 13).
+3. **Yggdrasil** (cadré le 22/12 ; Uppsala d'abord), en parallèle de **Babylone** (§ 13).

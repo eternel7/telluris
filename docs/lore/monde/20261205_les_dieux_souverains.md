@@ -55,9 +55,15 @@ Les prêtres romains affirment que Jupiter est Zeus ; les Grecs, que Rome a vol�
 
 ### Odin — la cité du Nord d'Yggdrasil
 
-La « cité du Nord » dont les portails mènent à Yggdrasil (séance [De Mu aux mondes divins](../cites/20261124_de_mu_aux_mondes_divins.md)) est **Uppsala** : son temple d'or, son arbre toujours vert dont nul ne sait l'essence, et le puits à son pied où l'on noie les offrandes. ?{On y vient de **Nidaros**, que la Hallgrímskirkja relie à Reykjavik. Chaque branche de l'arbre est une porte, et chacune un donjon.}?
+La « cité du Nord » dont les portails mènent à Yggdrasil (séance [De Mu aux mondes divins](../cites/20261124_de_mu_aux_mondes_divins.md)) est **Uppsala** : son temple d'or, son arbre toujours vert dont nul ne sait l'essence, et le puits à son pied où l'on noie les offrandes. ?{On y vient de **Nidaros**, que la Hallgrímskirkja relie à Reykjavik.}?
 
-?{**Ce qu'elle répond** : Odin a payé son savoir d'un œil et de neuf nuits pendu à l'arbre ; le puits d'Urd, où les Nornes gravent les destins, est l'un des noms des Archives akashiques. Elle pose deux questions : les dieux savent-ils qu'ils sont écrits eux aussi ? et qui a planté l'arbre ?}?
+La porte d'Uppsala dort au fond du puits. Elle s'ouvre à qui y laisse tomber une chose à laquelle il tient, et l'eau ne la rend pas. Au grand blót, tous les neuf ans, elle s'ouvre sans rien demander : la foule a déjà payé. Derrière se dresse l'arbre, et trois de ses branches se laissent suivre, vers **Jötunheim**, **Hel** et **Asgard**. De son pied, par une trouée, on aperçoit **Midgard** : c'est Telluris, et l'on n'y distingue plus une muraille.
+
+Sur chacune de ces routes, on croise un vieux borgne au large chapeau, jamais sous le même nom. Il pose des questions et garde les réponses. **Odin**, lui, est assis sur son trône, et il parle à qui vient. Il a payé d'un œil pour en savoir un peu plus ; ce qu'il a lu, il ne l'a pas écrit. Il tient sa place, nourrit ses loups, et sait qu'il ne décide pas.
+
+Au puits d'Urd, les trois **Nornes** gravent sur le bois. Sous leurs plus vieilles entailles court une quatrième écriture. Elle était là quand elles ont commencé, disent-elles, et elles continuent d'arroser.
+
+Le puits d'Urd est l'un des noms des Archives akashiques. ?{Deux questions en remontent : les dieux savent-ils qu'ils sont écrits eux aussi ? et qui a planté l'arbre ?}?
 
 ### Brahman — la porte qui n'existe pas
 
@@ -105,6 +111,6 @@ La « cité du Nord » dont les portails mènent à Yggdrasil (séance [De Mu au
 
 - **Source :** demande de l'Auteur (une planche des dix dieux souverains des mythologies du monde), propositions d'intégration rédigées pour arbitrage.
 - **Créée :** 05/12/2026
-- **Arbitrage :** un questionnaire (05/12/2026) — portes naturelles et endormies ; Zeus et Jupiter, un monde et deux portes ; Brahman et Ometeotl sans porte ; Uppsala, cité du Nord d'Yggdrasil.
-- **Reste proposé :** le moment d'ouverture et le lieu exact de chaque porte, sa garde, le rang d'accès, ce que chaque monde répond.
+- **Arbitrage :** un questionnaire (05/12/2026) — portes naturelles et endormies ; Zeus et Jupiter, un monde et deux portes ; Brahman et Ometeotl sans porte ; Uppsala, cité du Nord d'Yggdrasil. Deux questionnaires (22/12/2026) — la porte d'Uppsala, Odin, les trois branches, la quatrième écriture (arc : `docs/plan_yggdrasil.md`).
+- **Reste proposé :** hors d'Uppsala, le moment d'ouverture de chaque porte et ce que chaque monde répond ; partout, le lieu exact, la garde, le rang d'accès.
 - **Séance complète :** archivée dans `docs/archives/lore/monde/20261205_les_dieux_souverains.md`.

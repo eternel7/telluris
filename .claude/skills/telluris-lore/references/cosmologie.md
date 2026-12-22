@@ -31,7 +31,7 @@ Rebelle contre les dieux, accusée d'être à l'origine de tous les monstres. **
 - **L'Enfer** est le donjon qui éveille le personnage. Deux formes envisagées : celui de **Dante**, avec Lucifer en boss final, ou celui des **Grecs**, avec **Hadès** dans la dernière salle. ⚠️ Depuis le 11/10, les **deux existent** comme mondes distincts : Enfer de Lucifer (Hekla), Enfers d'Hadès (porte scellée sous Mu) ; **l'un ou l'autre** peut éveiller le personnage (Auteur, 11/10). **Plusieurs portes peuvent mener au même autre monde**.
 - Si le personnage comprend qu'elles **ne sont pas les monstres qu'on décrit**, ou s'il les élimine (Échidna, immortelle, s'enfuit — Auteur, 22/11), il apprend que **les dieux jouent avec les Lignées d'Anthropes**.
 - Suit une série de donjons contre les dieux :
-	- **Yggdrasil** = de multiples portes vers les mondes qu'il relie, chacune un donjon ;
+	- **Yggdrasil** = trois branches jouables (Jötunheim, Hel, Asgard), Midgard = Telluris vue de l'arbre (Auteur, 22/12) ;
 	- monter au sommet de l'**Olympe**.
 - 24/09 : l'aventurier **choisit de la combattre ou d'échanger** avec elle, pour comprendre ou croire que les dieux sont la source des problèmes. Puis vient un monde divin derrière un ou plusieurs portails : Rome → Paradis, Yggdrasil → mondes nordiques. **Réponses jamais définitives.**
 

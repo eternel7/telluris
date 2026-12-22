@@ -23,7 +23,7 @@ Relevé du 20/12/2026 : lore (`docs/lore/redige/21_le_chemin_de_l_aventurier.md`
 | A | **Partir pour Mu**, puis **Le serpent sous la cité** (Échidna) | Mu | que s'est-il passé à Mu ? | ✅ |
 | A | **L'Hekla** | Reykjavik, Enfer de Lucifer | qui jette ? | ✅ |
 | S | **Rome, vers le Paradis** | Rome, Saint-Pierre, cité céleste | qui prononce les sentences ? | 🟡 |
-| S | **Yggdrasil** | Uppsala | les mondes précèdent-ils les récits ? | ◻️ |
+| S | **Yggdrasil** | Uppsala | les mondes précèdent-ils les récits ? | 🟡 |
 | S+ | **Celui qui était avant** | hors de toute mythologie | quatre hypothèses, aucune tranchée | ◻️ |
 
 ### Auxerre (F–E) ✅
@@ -70,9 +70,12 @@ Relevé du 20/12/2026 : lore (`docs/lore/redige/21_le_chemin_de_l_aventurier.md`
   - l'archiviste de Reykjavik ;
   - `dev/gen_quetes_du_paradis.py`, les images et deux donjons (grades 5 et 6).
 
-### Yggdrasil (S) ◻️
-- Par **Uppsala** : l'arbre-monde ouvre sur Asgard, Midgard, Jötunheim et Hel. Les mondes des dieux souverains s'atteignent par des **portes naturelles endormies**.
-- **Manque** : le cadrage (`telluris-scenarios`, phase A) depuis l'amorce `docs/plan_yggdrasil.md`, puis la cité d'Uppsala (absente du dump).
+### Yggdrasil (S) 🟡 — cadré le 22/12, rien en jeu
+- **Déclencheur** : Métatron lit sans avoir écrit ; au nord, les **Nornes** gravent encore. L'arbre du mur rouge et le relevé de Mu donnent la direction.
+- **Uppsala** : la porte s'ouvre contre une offrande au puits. Aélis la franchit, jusqu'au pied de l'arbre.
+- **Trois branches libres** (Jötunheim, Hel, Asgard) ; **Odin**, croisé sous de faux noms, puis présent sur son trône : il sait qu'il ne décide pas.
+- **Choix définitif** : graver sa baguette ou la laisser vierge. Une **quatrième écriture** ouvre le S+.
+- **Manque** : Uppsala (absente du dump), l'arc, les images. Conception : `docs/plan_yggdrasil.md`.
 
 ### Celui qui était avant (S+) ◻️
 - Hors de toute mythologie : quatre hypothèses, et le jeu ne tranche pas.
@@ -100,4 +103,4 @@ Nature et origine de la Vague · origine ultime des monstres · qui a ouvert Jum
 ## 6. Ordre proposé pour la suite (roadmap § 15, à arbitrer)
 1. Étoffer Rome, puis produire l'arc du Paradis.
 2. Influence : les sessions du conseil (choix au rendu et faveurs, préalables à Marozia et au Sénat, sont en jeu).
-3. Cadrer Yggdrasil, en parallèle d'une nouvelle cité au lore écrit (Uppsala).
+3. Produire Uppsala puis Yggdrasil, en parallèle de Babylone (`docs/plan_babylone.md`).
