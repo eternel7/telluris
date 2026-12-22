@@ -168,6 +168,10 @@ fabrication ordinaires ; il demande que les matières lui soient fournies (rése
   fouets des Furies (Alecto, Mégère, Tisiphone), Croc des Malebranche, Fléau du glouton, Rame du nocher, Sceptre du
   juge des âmes, Trident du Styx, Bracelets de terre d'Antée, Écaille de mue impériale, Kársnautr, Seiðstafr.
   Deux autres sont `non_personnalisable` (dépouilles du géant du Mont-Saint-Michel).
+- **Arbitré (Auteur, 22/12)** : Islande d'abord, Irlande dans un second lot ; chaque artisan accepte tout objet de SA
+  famille ; une épreuve (quête) une fois pour toutes, puis une offrande rare par pièce ; matières apportées par le
+  joueur, petite réserve facturée selon l'artisan ; rumeurs par les clients des tavernes, les artisans de Reykjavik,
+  un livre et 🔎 Se renseigner. Liste des artisans : attendue de l'Auteur.
 - [ ] **Moteur** : pièce apportée façonnée hors catalogue ; tout le reste (`matiere_acceptee`, conflits, plafonds) inchangé.
 - [ ] **Islande** : artisans, lieux, rumeurs (tavernes et ailleurs).
 - [ ] **Irlande** : artisans et lieux ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour l'atteindre.
