@@ -1,7 +1,7 @@
 # Interactions d'influence — missions automatiques auprès des personnalités d'une cité
 
-**Statut** : conception arbitrée le 06/12/2026 (§ 8), test à Lutècia. Moteur en jeu le 08/12/2026 (offres kill / collect / visite / transport, antichambre, opinions) : telluris-quetes-pnj § Influence politique ; choix au rendu (§ 4) en jeu le 22/12/2026 ; faveurs de l'interlocuteur (§ 5) en jeu le 22/12/2026 ; reste l'horloge politique (avis, votes, soutiens).
-**Canon** : `docs/lore/systemes/20261201_influence_politique.md` (six opinions, étapes, sept milieux, horloge politique, aucune guerre, aucun coup de force, le joueur ne dirige jamais une cité décrite).
+**Statut** : conception arbitrée le 06/12/2026 (§ 8), test à Lutècia. Moteur en jeu le 08/12/2026 (offres kill / collect / visite / transport, antichambre, opinions) : telluris-quetes-pnj § Influence politique ; choix au rendu (§ 4) en jeu le 22/12/2026 ; faveurs de l'interlocuteur (§ 5) en jeu le 22/12/2026 ; restent les sessions du conseil (avis, votes, soutiens).
+**Canon** : `docs/lore/systemes/20261201_influence_politique.md` (six opinions, étapes, sept milieux, sessions du conseil, aucune guerre, aucun coup de force, le joueur ne dirige jamais une cité décrite).
 
 ## 1. Principe
 
@@ -21,7 +21,7 @@ Le modèle est le tableau de la Guilde : des offres **générées depuis l'état
 | **Milieu** (reconnaissance) | Un palier dans un des sept milieux | Commerce : client → associé |
 | **Ressource** du joueur | Légitimité, Richesse, Information, Réseau | Une preuve gardée = Information |
 | **Perdant** | Opinion d'une autre personnalité en baisse | Le marchand voit son convoi saisi : Intérêt − |
-| **Cité** | Un poids sur la **prochaine décision** de l'horloge politique (canon : une par semaine) | Soutien aux Templiers sur le rationnement des cristaux |
+| **Cité** | Un poids sur la **prochaine session du conseil** (canon : une par saison de Telluris) | Soutien aux Templiers sur le rationnement des cristaux |
 
 Légende ci-dessous : `+` léger, `++` net, `+++` fort ; `−` pour une baisse. Les chiffres viendront du jeu en cours.
 
@@ -38,7 +38,7 @@ Colonnes : **mécanique** réutilisée · **impact** sur le donneur · **perdant
 | Prendre le pouls d'un quartier avant une taxe | 🔎 renseignement sur un lieu | Dépendance +, Information | — | connu |
 | Régler une affaire sans bruit (un débordement à étouffer) | chasse discrète + délai court | Dette ++ | Chef religieux ou garde : Intérêt − (on leur a caché l'affaire) | interlocuteur |
 | Retrouver un document de succession | énigme de déduction ou collecte d'un document unique | Dette +++ ; **choix au rendu** (§ 4) | selon à qui on le remet | interlocuteur |
-| Être consulté sur la décision de la semaine | dialogue à choix, compte comme un soutien | Intérêt ± selon l'avis | celui dont on contrarie l'intérêt | interlocuteur |
+| Être consulté sur la question de la session | dialogue à choix, compte comme un soutien | Intérêt ± selon l'avis | celui dont on contrarie l'intérêt | interlocuteur |
 
 ### 3.2 Maître de Guilde
 
@@ -58,7 +58,7 @@ Colonnes : **mécanique** réutilisée · **impact** sur le donneur · **perdant
 | Rapporter des échantillons d'une anomalie | collecte en donjon | Dépendance +, milieu Portails + | — | connu |
 | Débusquer des aventuriers entrés sans droit | 🔎 + visite d'un lieu ; **choix** : les livrer ou les avertir | Confiance ++ ou Dette de la Guilde + | Maître de Guilde (si livrés) ou Templiers (si avertis) | connu |
 | Tenir le temple pendant un débordement | combat d'arrivée à un lieu (bloc `combat_arrivee`) | Respect +++ | — | interlocuteur |
-| Témoigner au conseil pour un moratoire | soutien à la décision de la semaine | Intérêt ++ | Grand marchand, Maître de Guilde : Intérêt − | interlocuteur |
+| Témoigner au conseil pour un moratoire | soutien à la prochaine session | Intérêt ++ | Grand marchand, Maître de Guilde : Intérêt − | interlocuteur |
 
 ### 3.4 Commandeur des Paladins
 
@@ -118,7 +118,7 @@ Colonnes : **mécanique** réutilisée · **impact** sur le donneur · **perdant
 | Montrer qu'on tient un quartier | intimidation par dialogue (Force du groupe comptée) | Crainte ++ | — | initié |
 | Entrer au Cercle des Ombres | cumul : obligé de deux personnalités + une preuve détenue | accès au cercle | — | initié |
 
-Ce que la pègre ne propose jamais : tuer une personnalité, renverser un dirigeant, déclencher un soulèvement. Ce sont des événements de l'horloge, que le joueur ne commande pas.
+Ce que la pègre ne propose jamais : tuer une personnalité, renverser un dirigeant, déclencher un soulèvement. Ce sont des événements des sessions du conseil, que le joueur ne commande pas.
 
 ## 4. Le choix au rendu, ressort principal
 
@@ -140,7 +140,7 @@ Une offre automatique devient politique quand le **résultat peut aller à quelq
 |---|---|
 | **Inconnu** | Offres publiques, celles de l'antichambre (transport, escorte, battue) |
 | **Connu** | Offres sensibles, à choix au rendu ; les prix de ses boutiques (raccord avec la relation de lieu) |
-| **Interlocuteur** | Être **consulté** sur la décision de la semaine (l'avis compte comme un soutien) ; demander une **faveur** (un laissez-passer, une remise, un renseignement) |
+| **Interlocuteur** | Être **consulté** sur la question de la session (l'avis fait pencher un siège hésitant, plafond par siège) ; demander une **faveur** (un laissez-passer, une remise, un renseignement) |
 | **Allié** | Il vote dans le sens du joueur une fois par décision ; il **soutient une candidature** à une fonction |
 | **Rival** | Offres fermées ; il fait monter les prix, retarde les autorisations, finance des offres **contre** le joueur chez les autres |
 
@@ -158,7 +158,7 @@ Une **faveur demandée** consomme de la Dette (`++`), jusqu'à la rendre négati
 ## 7. Raccords techniques (pour plus tard)
 
 - **Générateur** : modèle de `utils/quetes.py` (`remplir_tableau`, `purger_offres_perimees`) ; donneur = doc de personnalité au lieu d'un doc de Guilde ; types d'objectif existants (`kill`, `collect`, `chasse`, transport, escorte, secours, visite).
-- **Nouveau** : doc de personnalité (6 opinions par personnage joueur), destinataires au rendu (§ 4), poids sur la décision de la semaine, palier de milieu.
+- **Nouveau** : doc de personnalité (6 opinions par personnage joueur), destinataires au rendu (§ 4), poids sur la prochaine session du conseil, palier de milieu.
 - **Relations de lieu** : restent le marchandage et le cercle local ; une personnalité peut déléguer sa cote à son lieu (comme `relation_lieu`).
 
 ## 8. Décisions de l'Auteur (06/12/2026)

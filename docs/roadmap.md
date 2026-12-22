@@ -143,8 +143,13 @@ quinze affaires « connu » des quatre cités.
 
 - [ ] Choix au rendu : convertir la Confiance + de la vente (chef de la pègre) en milieu clandestin, quand les
   milieux existeront (Auteur, 22/12).
-- [x] **Faveurs débloquées par l'étape** (§ 5) et **dette consommée** : remise, renseignement, laissez-passer dès l'étape Interlocuteur (22/12). Restent, avec l'horloge politique : être consulté, obtenir un vote ou un soutien.
-- [ ] **Horloge politique par cité** (canon `20261201_influence_politique.md` § 14) : absente.
+- [x] **Faveurs débloquées par l'étape** (§ 5) et **dette consommée** : remise, renseignement, laissez-passer dès l'étape Interlocuteur (22/12). Restent, avec les sessions du conseil : être consulté, obtenir un vote ou un soutien.
+- [ ] **Sessions du conseil par cité** (canon `20261201_influence_politique.md` § 14) : absentes. Une par **saison de
+  Telluris**, au calendrier commun (`utils/calendrier.py`, aucune horloge de plus) ; doc d'état par cité, réclamé comme
+  `nuit_cite:*` (question, soutiens, décision, numéro de la dernière session traitée — jamais en arrière si le
+  calendrier est réglé). Arbitré (22/12) : équinoxes et
+  solstices ; décision valable une année de Telluris, mandat deux années ; avis = siège hésitant, allié = sa voix, plafond
+  par siège ; Reykjavik : gouverneur et sièges, Althing en été. Reste à fixer : le plafond, les annonces.
 - [ ] **Milieux** et paliers de milieu (pègre : inconnu → client → obligé → initié) : absents.
 - [ ] Secours d'influence impossible à **Auxerre** : aucun lieu de péril ouvert autour de la cité (carte réservée au
   rendez-vous d'une escorte écrite, donjons gardés) ; vaut aussi pour le secours du comptoir de Borin.
@@ -259,7 +264,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 
 - [ ] **Affaires disputées entre joueurs** (Auteur, 08/12, `conception_interactions_influence.md` § 9) : doc
   partagé `dispute:*`, rival PNJ après 24 h, accords de taverne, gêne par la pègre ; aucune ligne de code.
-- [ ] **Soulèvements** à l'intérieur des remparts (canon de l'influence, 04/12) : dépend de l'horloge politique.
+- [ ] **Soulèvements** à l'intérieur des remparts (canon de l'influence, 04/12) : dépend des sessions du conseil.
 - [ ] **Mandats, fonctions, élections** (`systeme_politique_telluris.md` § 5, § 8.3) : proposition, jamais arbitrée.
 - [ ] **Compétences demandant un moteur neuf** (`propositions_competences_vocations.md`) : active selon
   le terrain, bonus selon les PV, repousser ou attirer une cible, invocation par compétence, canalisation
@@ -284,13 +289,12 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 | D → B | donjon des catacombes, route de Saint-Denis, la porte qui ne devait pas s'ouvrir, traces des Grigori (20/12) | en jeu, sauf la quête « Les rats de la crypte » |
 | A | Mu, *Le serpent sous la cité* | en jeu (26/11) |
 | A | *L'Hekla* | en jeu (28/11) ; gardiens interrogeables et Voix de Lucifer (lot du 20/12) |
-| **S** | ***Rome, vers le Paradis*** | **écrit, à importer** (22/12, `dev/gen_quetes_du_paradis.py`) ; images et grilles provisoires |
+| **S** | ***Rome, vers le Paradis*** | **écrit, à importer** (22/12, `dev/gen_quetes_du_paradis.py`) ; images et grilles définitives |
 | S | *Yggdrasil* (Uppsala) | amorce (`plan_yggdrasil.md`, 20/12) ; Uppsala absente du dump |
 | S+ | *Celui qui était avant* | une ligne de trame |
 
 - [x] **Paradis — contenu** (22/12) : lieux de Rome, trois portails, épreuves, tribunal, Métatron, choix, retour.
-- [ ] **Paradis — images** : 45 prompts prêts (`dev/gen_images_paradis.py`, lot Gemini à lancer) ; relever ensuite les
-  grilles des six cartes de combat, puis relancer le générateur.
+- [x] **Paradis — images** (22/12) : 45 images (`dev/gen_images_paradis.py`), grilles des six cartes de combat relevées.
 - [ ] **Paradis — portes de Rome** : neuf cases posées sur le sol praticable le plus proche du monument, à ajuster
   dans l'éditeur.
 - [ ] **Condition `influence_min`** (proposée) : aucune condition ne lit l'étape d'influence ; l'épreuve de Marozia est
@@ -344,7 +348,7 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
 
 ## 14. Les systèmes, dans l'ordre de leurs dépendances
 
-1. Influence : horloge politique → milieux → affaires disputées → soulèvements.
+1. Influence : sessions du conseil → milieux → affaires disputées → soulèvements.
 2. Influence : personnalités des autres cités, à mesure qu'elles s'étoffent.
 3. Fêtes : un lot par cité existante, puis les épreuves d'arène et d'escorte (Colisée, lices de Camelot).
 4. Colonisation : images et grilles définitives des modèles, modèles régionaux, puis équilibrage sur des
@@ -363,5 +367,5 @@ les traces des Grigori de D à B, l'amorce d'Yggdrasil.
 ## 15. Ordre proposé (à arbitrer par l'Auteur)
 
 1. **Rome** : étoffer la cité, puis l'arc du Paradis (§ 12).
-2. **Influence** : l'horloge politique (§ 6).
+2. **Influence** : les sessions du conseil (§ 6).
 3. **Cadrage d'Yggdrasil**, en parallèle d'une nouvelle cité au lore écrit (§ 13).

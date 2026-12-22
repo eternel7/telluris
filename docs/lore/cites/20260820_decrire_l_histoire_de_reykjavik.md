@@ -74,6 +74,8 @@ Le gouverneur de Reykjavik est élu par l'Althing, l'assemblée des libres de l'
 
 Le gouverneur d'aujourd'hui est **Þorkell máni**, un nain, petit-fils d'Ingólfur. L'Althing ne l'a pas élu pour son sang, et il le sait : avant de trancher, il se tourne vers la baie et laisse passer un long silence, comme s'il attendait qu'on lui souffle la réponse.
 
+L'Althing ne se réunit qu'en été. À l'équinoxe d'automne, au solstice d'hiver et à l'équinoxe de printemps, Þorkell tranche avec les sièges de la cité. On garde pour l'été la question que personne n'a voulu porter seul, et il arrive que l'assemblée, devant le rocher de la Loi, défasse d'une voix ce que l'hiver avait décidé.
+
 La loi de l'île ne s'écrit pas. Chaque été, le **diseur de la loi** la récite de mémoire devant l'Althing, un tiers à chaque session, et celui qui l'interrompt pour une erreur a le droit de le faire. C'est **Snorri Sturluson**, un hobbit, celui-là même dont on lit l'*Edda* jusqu'à Lutècia. Debout sur un rocher pour qu'on le voie, il ne s'est trompé qu'une fois, et on le lui rappelle encore.
 
 Sous les voûtes de la Hallgrímskirkja, les Templiers qui gardent l'arche vers Nidaros obéissent à **Gunnarr Hámundarson**, un humain qui ne l'a jamais franchie. Quand un voyageur s'en étonne, il montre la colline par la meurtrière : « Elle est belle. Je n'ai besoin d'aucun autre pays. »
