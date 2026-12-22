@@ -12,10 +12,10 @@
 	#}
 	{% include 'part-lore-base-css.html' %}
 	<style>
-		.main { max-width: 980px; margin: 0 auto; padding: 14px 16px 60px; display: grid; gap: 14px; }
+		.main { max-width: 980px; margin: 0 auto; padding: 14px 16px 60px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 		.sommaire { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 0.8rem; }
 		.sommaire summary { cursor: pointer; color: var(--muted); min-height: var(--tap); display: flex; align-items: center; }
-		.sommaire ul { list-style: none; padding: 0; margin: 6px 0 0; columns: 2 260px; }
+		.sommaire ul { list-style: none; padding: 0; margin: 6px 0 0; columns: 2 260px; overflow-wrap: anywhere; }
 		.sommaire li { break-inside: avoid; padding: 2px 0; }
 		.sommaire li.n2 { padding-left: 1em; }
 		.sommaire a { color: var(--muted); text-decoration: none; }
@@ -23,7 +23,7 @@
 		article.md {
 			background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
 			padding: 22px 28px; color: var(--lecture);
-			font-family: var(--police-lecture); font-size: 1rem; line-height: 1.6; overflow-wrap: break-word;
+			font-family: var(--police-lecture); font-size: 1rem; line-height: 1.6; overflow-wrap: anywhere;
 		}
 		.md > * + * { margin-top: 0.8em; }
 		.md h1, .md h2, .md h3 { font-family: var(--police-ui); color: var(--accent); line-height: 1.3; margin-top: 1.4em; scroll-margin-top: 12px; font-weight: normal; letter-spacing: 0.04em; }
@@ -44,7 +44,19 @@
 		.md th, .md td { border: 1px solid var(--border); padding: 5px 9px; vertical-align: top; text-align: left; }
 		.md th { background: var(--panel2); color: var(--accent); font-family: var(--police-ui); font-weight: normal; }
 		.md tbody tr:nth-child(even) { background: var(--accent-doux); }
-		@media (max-width: 600px) { article.md { padding: 16px 14px; } }
+		/* Téléphone : chaque ligne de tableau devient une fiche empilée, jamais de défilement latéral. */
+		@media (max-width: 600px) {
+			.main { padding: 10px 8px 48px; }
+			article.md { padding: 14px 12px; }
+			.md ul, .md ol { padding-left: 1.3em; }
+			.md table, .md tbody, .md tr, .md td { display: block; }
+			.md thead { display: none; }
+			.md table { overflow-x: visible; }
+			.md tr { border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
+			.md tr + tr { margin-top: 8px; }
+			.md td { border: 0; padding: 2px 0; }
+			.md td:first-child { color: var(--fort); font-weight: bold; }
+		}
 	</style>
 	{% include "part-defilement.html" %}
 </head>

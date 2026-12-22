@@ -154,6 +154,13 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - **Figures** (Auteur, 05/12) : gouverneur **Þorkell máni** (nain, petit-fils d'Ingólfur) ; diseur de la loi **Snorri Sturluson** (hobbit, auteur de l'*Edda* en jeu) ; commandeur des Templiers de la Hallgrímskirkja **Gunnarr Hámundarson** (humain, n'a jamais franchi l'arche) ; chef des Ulfheðnar **Egill Skallagrímsson** (ogre, petit-fils de Kveldúlfr d'Akureyri). Grands ateliers : **soufre** (grand laboratoire alchimique) et **morue séchée** (maison des conserves).
 - **Personnalités** (Auteur, 08/12) : dix sièges — les quatre figures, Hallveig (Guilde), **Auðr commandeure des Paladins**, Architecte en chef, grand marchand, goði du hof, pègre = **proscrits** de l'Althing des tunnels de lave, passeurs de cristaux jaunes non comptés ; un portrait chacun sauf le chef de la pègre. Noms neufs **proposés** : Ari Þorgilsson (elfe), Þorfinnr Karlsefni (hobbit), Þorgeirr (ogre), « le Fort » ; `dev/gen_influence_reykjavik.py`.
 
+## Nidaros — `lieu:nidaros` · [cites/20261222_histoire_de_nidaros.md]
+
+- Auteur, 22/12, deux questionnaires ; synthèse dans SKILL.md § Cités-États. Contenu : `dev/gen_nidaros.py`.
+- **Figures** : Éric à la Hache (humain), Sigurðr (elfe), Þorbergr Skafhögg (ogre) ; Guilde « La Maison des Partants » : Bergljót (naine), Hallfreðr (hobbit). Gunnhildr et l'hirondelle : jamais confirmé.
+- **Ouvert** : à qui ira le Long Serpent ; fondation et Vague à Nidaros, non racontées.
+- **Fils d'Ivaldi** : trois, sans nom ; aîné (accueil), cadet (défend leur lance), puîné (défend celle des frères).
+
 ## Uppsala — [cites/20261222_histoire_d_uppsala.md]
 
 - Auteur, 22/12, quatre questionnaires ; synthèse dans SKILL.md § Cités-États. En jeu par `dev/gen_uppsala.py` : cité **ouverte à tous**, **rang A aux tertres seulement** ; temple de bois sombre aux **façades dorées**, jamais un toit d'or.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Uppsala en jeu : la cité, sa Guilde, ses lieux, six commerces, ses trois tertres-donjons, la route de
-Nidaros — UN fichier à importer (CLAUDE.md §18).
+Scandinavie — UN fichier à importer (CLAUDE.md §18).
 
 Lore : docs/lore/cites/20261222_histoire_d_uppsala.md. Décisions de l'Auteur (22/12/2026) : cité OUVERTE À
 TOUS, le rang A n'est demandé qu'aux tertres ; trois donjons séparés, grades 4, 5 et 6.
@@ -11,8 +11,7 @@ TOUS, le rang A n'est demandé qu'aux tertres ; trois donjons séparés, grades 
 - Tertres : un seul lieu-portail (le fort), un seul Templier. Donjons en mode `etages` : c'est la connexion
   qui porte la barrière (mandat + rang A), un gardien n'ouvre qu'une salle par `services.acces`.
 - Le roi du tertre est une espèce ORDINAIRE, la même aux trois tertres : le lore ne tranche pas qui y repose.
-- Route : `lieu:sanctuaire_portail_de_nidaros` ↔ Scandinavie (son texte, qui disait qu'on n'en sortait pas,
-  est réécrit) ↔ Uppsala.
+- Route : Scandinavie ↔ Uppsala ; Nidaros y est déjà reliée (dev/gen_nidaros.py), rien n'y est réécrit.
 - Le puits ne s'ouvre pas ici : l'arc d'Yggdrasil (docs/plan_yggdrasil.md) le posera.
 
 DELTA seul contre le dump (§11, §18) ; un `_id` pris par un doc étranger au lot ⇒ refus.
@@ -39,8 +38,7 @@ from dev.uppsala_pnj import PNJ  # noqa: E402
 
 SORTIE = os.path.join(ggi.DOSSIER_JSONS, "uppsala_a_importer.json")
 PAYS, CITE = "lieu:scandinavie_meridionale", "lieu:uppsala"
-NIDAROS = "lieu:sanctuaire_portail_de_nidaros"
-NIDAROS_PAYS = (36, 7)       # hameau dessiné au bord du fjord, sur l'image du pays (px ~575,108)
+NIDAROS_PAYS = (36, 7)       # arrivée de `link:scandinavie_to_nidaros_sud`
 UPPSALA_PAYS = (56, 20)      # plaine boisée près de la côte est (px ~896,328)
 GIVER = "bureau_maitre_guilde"
 RANG_TERTRES = "A"
@@ -225,19 +223,12 @@ def docs_guilde(pos):
 
 
 def docs_route(par_id, dehors, erreurs):
-	"""Nidaros ↔ Scandinavie ↔ Uppsala, et le sanctuaire dont on sort désormais à pied."""
+	"""Scandinavie ↔ Uppsala, joignable à pied depuis Nidaros."""
 	pays = par_id[PAYS]
 	zone = zone_de(pays["cells"], NIDAROS_PAYS, pays.get("nav"))
 	if UPPSALA_PAYS not in zone:
 		erreurs.append(f"Uppsala {UPPSALA_PAYS} injoignable depuis Nidaros {NIDAROS_PAYS} sur la carte du pays")
-	sanctuaire = {k: v for k, v in par_id[NIDAROS].items() if k != "_rev"}
-	sanctuaire["texte"] = (
-		"Une nef de pierre grise au bord d'un fjord, battue de pluie, où deux arches de lumière se font face. L'une "
-		"tremble d'un éclat de vapeur et de soufre : Reykjavik, au-delà des mers. L'autre sent le hareng et la cire : "
-		"Bruges, où les marchands de la Hanse tiennent comptoir. Entre les deux, une porte de bois basse, que le vent "
-		"pousse. Elle donne sur la route de l'est : les montagnes, les forêts, puis Uppsala.")
-	docs = [sanctuaire, connexion("link:scandinavie_meridionale_to_sanctuaire_portail_de_nidaros", PAYS, NIDAROS_PAYS,
-		NIDAROS, (0, 0), "chemin", "sortir sur la route de l'est", "Nidaros, le sanctuaire-portail")]
+	docs = []
 	entrees = {}
 	for suffixe, label, case_cite, delta in G.ENTREES:
 		case_pays = plus_proche(zone, (UPPSALA_PAYS[0] + delta[0], UPPSALA_PAYS[1] + delta[1]), set(entrees.values()))
@@ -303,7 +294,7 @@ def main() -> int:
 	args = sys.argv[1:]
 	chemin_dump = args[args.index("--dump") + 1] if "--dump" in args else None
 	par_id = {d.get("_id"): d for d in ggi.charger_dump(chemin_dump)}
-	manquants = [i for i in (PAYS, NIDAROS, DRAUGR, REVENANT) if i not in par_id]
+	manquants = [i for i in (PAYS, DRAUGR, REVENANT) if i not in par_id]
 	if manquants:
 		print("✗ absents du dump : " + ", ".join(manquants))
 		return 1
@@ -355,7 +346,7 @@ def generer(par_id):
 
 
 # Docs d'AVANT ce lot, que l'on modifie : relus au dump, réécrits s'ils diffèrent.
-REECRITS = (NIDAROS, "recette:ouvrage_ynglingatal")
+REECRITS = ("recette:ouvrage_ynglingatal",)
 
 if __name__ == "__main__":
 	sys.stdout.reconfigure(encoding="utf-8")

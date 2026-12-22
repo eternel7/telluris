@@ -210,7 +210,7 @@ Inscrit sur le personnage, sans retour, aucune voie n'est « bonne ».
 **À créer** :
 - espèces : Þrymr, Garm, Heimdall, Níðhöggr (êtres uniques) ;
 - **Uppsala** : la cité, une dizaine de lieux, le donjon des tertres ;
-- le lien **Nidaros → Scandinavie méridionale** : le sanctuaire n'a aujourd'hui que ses deux arches, et son texte dit qu'« on ne sort pas d'ici par une porte de bois » (à réécrire). Cases à relever sur l'image : Nidaros vers (31, 4), Uppsala vers (56, 20) ;
+- lien Nidaros → Scandinavie méridionale : fait avec le lot 2 des artisans (`dev/gen_nidaros.py`, cité en (35-37, 6-7)). Uppsala posée en (55-56, 19-21) (`dev/gen_uppsala.py`) ;
 - cinq espaces : pied de l'arbre, Jötunheim, Hel, Asgard, puits d'Urd ; quatre cartes de combat (Níðhöggr compris).
 
 **Réglages (prop.)** : trois gardiens au **grade 6** (l'ordre est libre, donc même niveau) ; XP de quête 1 600 au récit final, comme au Paradis.

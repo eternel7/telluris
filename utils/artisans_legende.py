@@ -5,8 +5,9 @@
 # familles, même sans recette (fouets des Furies, dons de personnages) :
 #
 #   artisan_legende = {
-#     familles: ["arme", "armure_metal"],   # `categorie` de la pièce OU tag
-#     quete: "quete:…",                     # l'épreuve : son comptoir n'ouvre qu'après (absent = ouvert)
+#     familles: ["arme", "armure_metal"],   # `categorie` de la pièce, tag, OU "bijou" (`est_bijou`)
+#     quete: "quete:…",                     # l'épreuve : son comptoir n'ouvre qu'après (absent = ouvert) ;
+#                                           # une LISTE = l'une OU l'autre suffit (épreuve à deux issues)
 #     metier: "grand_arsenal",              # tour de main : matières acceptées sans tag `fabrication_*`
 #     reserve: ["item:fer", …],             # matières qu'il fournit (vendues, inépuisables)
 #     sujet, rumeurs: {rumeur, region, exact}   # 🔎 Se renseigner (mode `legendes`)
@@ -33,6 +34,8 @@ NIVEAUX_RUMEUR = ("rumeur", "region", "exact")
 # Une pièce de la réserve par matière suffirait (COMMANDE_QUANTITE_MAX) : large par sûreté.
 QTE_RESERVE = 99
 RARETE_PAR_DEFAUT = "commun"
+FAMILLE_BIJOU = "bijou"
+SLOTS_BIJOU = frozenset({"cou", "anneau_1", "anneau_2"})
 
 
 def bloc(lieu_doc: dict | None) -> dict | None:
@@ -41,10 +44,16 @@ def bloc(lieu_doc: dict | None) -> dict | None:
 	return b if isinstance(b, dict) and b.get("familles") else None
 
 
+def epreuves(lieu_doc: dict | None) -> list:
+	"""Les quêtes qui ouvrent son comptoir : `quete` (chaîne, ou liste d'issues dont UNE suffit)."""
+	q = (bloc(lieu_doc) or {}).get("quete")
+	return [q] if isinstance(q, str) and q else [i for i in q or [] if i]
+
+
 def ouvert(character: dict | None, lieu_doc: dict | None) -> bool:
-	"""L'artisan travaille-t-il pour ce personnage ? L'épreuve (`quete`) doit être réussie."""
-	b = bloc(lieu_doc)
-	return bool(b) and (not b.get("quete") or quetes.quete_reussie(character, b["quete"]))
+	"""L'artisan travaille-t-il pour ce personnage ? Une de ses épreuves doit être réussie."""
+	ids = epreuves(lieu_doc)
+	return bool(bloc(lieu_doc)) and (not ids or any(quetes.quete_reussie(character, i) for i in ids))
 
 
 def vue_atelier(lieu_doc: dict) -> dict:
@@ -60,11 +69,22 @@ def vue_atelier(lieu_doc: dict) -> dict:
 
 # ── Ce qu'on peut lui confier ───────────────────────────────────────────────────
 
+def est_bijou(item_doc: dict | None) -> bool:
+	"""Un bijou : `sous_categorie` écrite « bijou », sinon une pièce de cou ou de doigt SANS matériau d'armure
+	(la plupart des bijoux en base n'ont que leur slot ; une écharpe est `armure_tissu`)."""
+	doc = item_doc or {}
+	if doc.get("sous_categorie") == FAMILLE_BIJOU:
+		return True
+	return (doc.get("categorie") == "armure" and bool(SLOTS_BIJOU & set(doc.get("slots") or []))
+			and not set(commande.TAGS_MATERIAU_ARMURE) & set(doc.get("tags") or []))
+
+
 def travaille(b: dict | None, item_doc: dict | None) -> bool:
 	"""Cette pièce est-elle de ses familles, et se façonne-t-elle ?"""
 	doc = item_doc or {}
 	familles = set((b or {}).get("familles") or [])
-	return (bool(familles & ({doc.get("categorie")} | set(doc.get("tags") or [])))
+	siennes = {doc.get("categorie")} | set(doc.get("tags") or []) | ({FAMILLE_BIJOU} if est_bijou(doc) else set())
+	return (bool(familles & siennes)
 			and marche.est_personnalisable(doc))
 
 

@@ -248,6 +248,26 @@ TABLE = {
 		"Harnois_du_grand_arsenal", "Epaulieres_benies", "Heaume_de_plates",
 		"Gantelets_de_plates",
 	],
+	# Les grands démons de l'Enfer (dev/gen_monstres_grands_demons.py, 22/12) : la pièce légendaire de chacun
+	# (dev/gen_grands_demons.py) y a toujours des rivales au même emplacement.
+	"asmodee": ["Sceptre_d_apparat", "Masse_cannelee_perse", "Manteau_de_cour_double", "Diademe_d_orfevre",
+				"Gants_peau_noire", "maillon_de_raphael", "Collier_des_trois_crocs", "Parure_d_atelier"],
+	"belzebuth": ["Masse_cannelee_perse", "Sceptre_os", "Armure_d_ecailles", "Diademe_d_orfevre", "Bracelets_os",
+				  "chasse_mouches_d_ekron", "Ossuaire_articule", "Main_de_gloire"],
+	"mammon": ["Fleau_arme", "Dague", "Cotte_de_mailles", "Ceinturon_de_maitre_sellier", "Gantelets_de_plates",
+			   "denier_de_mammon", "Anneau_de_transmutation", "bijou"],
+	"astaroth": ["Lance", "Stylet", "Manteau_de_cour_double", "Diademe_d_orfevre", "Gants_fins_noirs", "voile_de_sidon"],
+	"mephistopheles": ["Rapiere", "Dague", "Manteau_de_cour_double", "Gants_fins_noirs", "Bottes_noires",
+					   "plume_du_contrat", "Orbe_arcanique"],
+	"abaddon": ["Hache_de_guerre", "Glaive_guisarme", "Armure_d_ecailles", "Grand_heaume", "Gantelets_de_plates",
+				"cle_de_l_abime"],
+	"belial": ["Epee_longue", "Flamberge", "Manteau_de_cour_double", "Gants_fins_noirs", "Bottes_noires",
+			   "plaidoyer_de_belial", "Orbe_arcanique"],
+	"samael": ["Epee_longue", "Schiavona", "Cotte_de_mailles", "Heaume_de_plates", "Gantelets_de_plates", "epee_au_fiel"],
+	"paimon": ["Cimeterre", "Baton_de_combat", "Cotte_de_mailles", "Diademe_d_orfevre", "Bottines_legeres",
+			   "manteau_des_quatre_vents", "Cape_ailes_de_griffon"],
+	"lucifugus": ["Masse_de_fantassin", "Sceptre_os", "Robe_noire_capuche", "Epaulieres_d_os", "Gantelets_de_plates",
+				  "capuchon_de_lucifugus", "Capuche_noire"],
 	"seraphin": [
 		"Epee_une_main_benie", "Masse_benie", "Bouclier_sacre",
 		"Harnois_du_grand_arsenal", "Epaulieres_benies", "Heaume_de_plates",
@@ -370,8 +390,8 @@ def erreurs_kit(slug: str, espece: dict, ids: list, items: dict) -> list:
 		if not item:
 			erreurs.append(f"item:{iid} absent du dump")
 			continue
-		if item.get("categorie") not in ("arme", "armure"):
-			erreurs.append(f"item:{iid} n'est ni arme ni armure")
+		if item.get("categorie") not in ("arme", "armure", "catalyseur"):
+			erreurs.append(f"item:{iid} n'est ni arme, ni armure, ni catalyseur")
 			continue
 		if item.get("fabrication"):
 			erreurs.append(f"item:{iid} est une variante sur mesure")

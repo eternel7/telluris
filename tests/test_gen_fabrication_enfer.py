@@ -19,6 +19,7 @@ import enfer_table  # noqa: E402
 import gen_fabrication_enfer as gen  # noqa: E402
 import gen_fabrication_matieres as gfm  # noqa: E402
 import gen_trophees  # noqa: E402
+import grands_demons_table  # noqa: E402
 from utils import carcasse, commande, fabrication  # noqa: E402
 
 DUMPS = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
@@ -64,7 +65,8 @@ def test_toute_espece_infernale_a_depouille_est_couverte(monde):
 		slug = i.split(":", 1)[1]
 		butin = monde.get("item:" + slug) or {}
 		if butin.get("sous_categorie") in gen.SOUS_CATEGORIES_DEPOUILLE:
-			assert slug in enfer_table.ESPECES, slug
+			# Les grands démons laissent une relique sans découpe, tenue par sa propre table.
+			assert slug in enfer_table.ESPECES or slug in grands_demons_table.RELIQUES, slug
 
 
 def test_palier_suit_la_dangerosite(monde):

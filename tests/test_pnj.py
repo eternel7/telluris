@@ -593,14 +593,14 @@ def test_don_effectif_payant_par_defaut():
     don = pnj.don_effectif(_pnj_doc(), _ctx({"lieu:auxerre": 50, "lieu:guilde": 69}))
     assert don == {"item": "item:Eau_benite", "quantite": 1, "cout_cuivre": 5, "gratuit": False,
                    "lieu_parent": None, "rang_guilde": None, "rang_reconnu": None,
-                   "unique": False, "unique_porteurs": False}
+                   "unique": False, "unique_porteurs": False, "une_fois": False}
 
 
 def test_don_effectif_gratuit_si_une_relation_suffit():
     don = pnj.don_effectif(_pnj_doc(), _ctx({"lieu:auxerre": 20, "lieu:guilde": 70}))
     assert don == {"item": "item:Eau_benite", "quantite": 1, "cout_cuivre": 0, "gratuit": True,
                    "lieu_parent": None, "rang_guilde": None, "rang_reconnu": None,
-                   "unique": False, "unique_porteurs": False}
+                   "unique": False, "unique_porteurs": False, "une_fois": False}
 
 
 def test_don_effectif_sans_service_ou_sans_item():
@@ -660,6 +660,21 @@ def test_don_deja_recu_compare_l_item_ET_la_cite():
                              item_ref_id, item_ref_lieu) is True
     # Sans `lieu_parent`, une référence héritée (chaîne) compte.
     assert pnj.don_deja_recu(character, "item:pain", None, item_ref_id, item_ref_lieu) is True
+
+
+def test_don_une_fois_est_un_registre_par_donneur():
+    """`une_fois` ne lit pas le sac : l'objet perdu ou vendu, le donneur ne redonne pas ; un autre donneur, si."""
+    character = {"inventaire": []}
+    assert not pnj.don_deja_fait(character, "pnj:a")
+    pnj.noter_don(character, "pnj:a")
+    pnj.noter_don(character, "pnj:a")
+    assert character["dons_recus"] == ["pnj:a"]
+    assert pnj.don_deja_fait(character, "pnj:a") and not pnj.don_deja_fait(character, "pnj:b")
+    # Registre illisible ou donneur sans id : rien de reçu, rien d'inscrit.
+    assert not pnj.don_deja_fait({"dons_recus": "pnj:a"}, "pnj:a")
+    assert not pnj.don_deja_fait({"dons_recus": [None]}, None)
+    assert pnj.don_effectif({"services": {"don": {"item": "item:x", "une_fois": True}}}, {})["une_fois"] is True
+    assert pnj.don_effectif({"services": {"don": {"item": "item:x"}}}, {})["une_fois"] is False
 
 
 def test_don_deja_recu_lit_les_porteurs_seulement_s_ils_sont_fournis():

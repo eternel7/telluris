@@ -196,7 +196,9 @@ def variante_pour(base_id: str, espece: dict, profil: dict | None, get_doc_fn, f
 	base_doc = get_doc_fn(base_id)
 	if not base_doc or base_doc.get("fabrication"):
 		return base_id   # pièce absente, ou déjà une variante : on ne refabrique pas
-	from utils import commande   # paresseux : commande tire marche (cycle à l'import)
+	from utils import commande, marche   # paresseux : commande tire marche (cycle à l'import)
+	if marche.TAG_NON_PERSONNALISABLE in (base_doc.get("tags") or []):
+		return base_id   # pièce unique : portée et ramassée telle quelle
 	tags_piece = commande.tags_fabrication(base_doc)
 	univers = univers_matieres(find_docs_fn)
 	region = index_regions(find_docs_fn, get_doc_fn).get(espece.get("_id"))

@@ -453,3 +453,120 @@ def test_un_mage_monstre_soigne_un_allie_blesse(catalogue):
 	doc = _arene([pretre, blesse], [_joueur_en(0, 8, 8)])
 	assert combat_mod._tenter_capacite_monstre(doc, pretre, doc["grid"])
 	assert blesse["currentPV"] == min(blesse["pv_max"], 35)
+
+
+# ── Pouvoir d'une pièce portée ────────────────────────────────────────────────────
+
+SANG = {"_id": "sort:sang", "type": "sort", "nom": "Pacte", "magie": "Nécromancie", "niveau": 5, "cout_pm": 4,
+		"cible": "ennemi", "jet": "magique", "portee": 6, "effets": {"degats": "3D8", "cout_pv": 8}}
+PAS = {"_id": "competence:pas", "type": "competence", "vocation": "duelliste", "nom": "Pas de l'ombre", "mode": "active",
+	   "cout_pm": 4, "cible": "soi", "portee": 1, "effets": {"saut": 4}}
+AILES = {"_id": "sort:ailes", "type": "sort", "nom": "Ailes", "magie": "Démonologie", "niveau": 6, "cout_pm": 4,
+		 "cible": "soi", "portee": 0, "effets": {"vol": 1, "duree": 4, "cout_pv": 5}}
+
+
+def _piece(cap, seuil=20):
+	return {"_id": "item:piece", "type": "item", "nom": "Relique", "slots": ["tete"], "categorie": "armure",
+			"competences": [{"id": cap["_id"], "restriction": {"F": seuil}}]}
+
+
+def _porteur(monkeypatch, cap, x=4, y=1, seuil=20):
+	docs = {**CATALOGUE, cap["_id"]: cap, "item:piece": _piece(cap, seuil)}
+	monkeypatch.setattr(combat_mod, "get_doc", docs.get)
+	m = _dragon(x, y, comps=())
+	pouvoirs = cm.pouvoirs_portes({"tete": "item:piece"}, m["caracts_base"], docs.get)
+	if pouvoirs:
+		m["pouvoirs_objets"] = pouvoirs
+	m["currentPV"] = m["pv_max"] = 100
+	m["currentPM"] = m["pm_max"] = 50
+	return m
+
+
+def test_le_pouvoir_d_une_piece_portee_se_lance_et_se_paie(monkeypatch):
+	_jet_moyen_des_minimaux(monkeypatch)
+	m, j = _porteur(monkeypatch, SANG), _joueur_en(0, 4, 4)
+	doc = _arene([m], [j])
+	assert combat_mod._tenter_capacite_monstre(doc, m, doc["grid"]) is True
+	assert j["currentPV"] < 200
+	assert (m["currentPM"], m["currentPV"]) == (50 - SANG["cout_pm"], 100 - SANG["effets"]["cout_pv"])
+	assert any("Relique" in e["texte"] for e in doc["log"])
+
+
+def test_un_pouvoir_exige_les_caracts_brutes_et_assez_de_sang(monkeypatch):
+	assert "pouvoirs_objets" not in _porteur(monkeypatch, SANG, seuil=31)   # F 30
+	m, j = _porteur(monkeypatch, SANG), _joueur_en(0, 4, 4)
+	doc = _arene([m], [j])
+	m["currentPV"] = SANG["effets"]["cout_pv"]
+	assert combat_mod._options_capacite_monstre(doc, m, doc["grid"]) == []
+
+
+def test_le_snapshot_d_un_porteur_fige_le_pouvoir(monkeypatch):
+	docs = {**CATALOGUE, SANG["_id"]: SANG, "item:piece": _piece(SANG)}
+	monkeypatch.setattr(combat_mod, "get_doc", docs.get)
+	monkeypatch.setattr(combat_mod, "recompute_equipment_bonus", lambda slots: combat_mod.EquipmentBonus())
+	for slots, attendu in (({"tete": "item:piece"}, [{"id": SANG["_id"], "item_nom": "Relique"}]), ({}, None)):
+		monkeypatch.setattr(combat_mod, "roll_monster_equipment", lambda *a, s=slots, **k: dict(s))
+		snap = combat_mod.build_monster_snapshot(_espece(), None, 0, calculer_xp=False)
+		assert snap.get("pouvoirs_objets") == attendu
+
+
+def test_le_saut_ne_sert_qu_a_atteindre_une_proie_trop_loin(monkeypatch):
+	m, j = _porteur(monkeypatch, PAS), _joueur_en(0, 4, 6)
+	doc = _arene([m], [j])
+	m["deplacement"] = 1
+	assert combat_mod._tenter_capacite_monstre(doc, m, doc["grid"]) is True
+	assert combat_mod._cheby(m, j) == 1
+	# À portée, ou à portée de jambes : il garde ses PM.
+	for depart, jambes in ((5, 1), (1, 8)):
+		m.update(pos={"x": 4, "y": depart}, deplacement=jambes, capacite_lancee=False)
+		assert combat_mod._options_capacite_monstre(doc, m, doc["grid"]) == []
+	# Aucune case d'arrivée à portée de saut.
+	m.update(pos={"x": 4, "y": 0}, deplacement=1)
+	assert combat_mod._options_capacite_monstre(doc, m, doc["grid"]) == []
+
+
+def test_un_vol_de_piece_porte_le_monstre_et_ne_se_relance_pas(monkeypatch):
+	m, j = _porteur(monkeypatch, AILES), _joueur_en(0, 4, 4)
+	doc = _arene([m], [j])
+	assert combat_mod._tenter_capacite_monstre(doc, m, doc["grid"]) is True
+	assert combat_mod._can_fly(m)
+	m["capacite_lancee"] = False
+	assert combat_mod._tenter_capacite_monstre(doc, m, doc["grid"]) is False
+	# Un sort TIRÉ à vol reste fermé à l'IA.
+	assert not cm.sort_lancable_par_ia(cm.normaliser_sort(AILES))
+
+
+def test_un_embusque_bondit_sur_qui_le_frappe_de_loin_puis_regagne_son_poste(monkeypatch):
+	_jet_moyen_des_minimaux(monkeypatch)
+	monkeypatch.setattr(combat_mod, "_avancer_tour", lambda doc: None)
+	m, j = _porteur(monkeypatch, PAS, x=4, y=1), _joueur_en(0, 4, 6)
+	m.update(ia={"deplacement": "embuscade", "rayon": 1}, deplacement=8, actions_max=2, cc=200)
+	doc = _arene([m], [j])
+	combat_mod._run_monster_turn(doc, m, doc["grid"])
+	assert m["pos"] == {"x": 4, "y": 1}   # il dort
+	m["eveille"] = True
+	combat_mod._run_monster_turn(doc, m, doc["grid"])
+	assert combat_mod._cheby(m, j) == 1 and j["currentPV"] < 200
+	combat_mod._run_monster_turn(doc, m, doc["grid"])
+	assert m["pos"] == {"x": 4, "y": 1}
+
+
+def test_le_pouvoir_d_une_piece_se_recharge(monkeypatch):
+	_jet_moyen_des_minimaux(monkeypatch)
+	m, j = _porteur(monkeypatch, SANG), _joueur_en(0, 4, 4)
+	doc = _arene([m], [j])
+	lances = []
+	for tour in range(2 * cm.RECHARGE_POUVOIR + 1):
+		combat_mod._reset_turn_budget(m, doc)
+		m["capacite_lancee"] = False
+		if combat_mod._tenter_capacite_monstre(doc, m, doc["grid"]):
+			lances.append(tour)
+	assert lances == [0, cm.RECHARGE_POUVOIR, 2 * cm.RECHARGE_POUVOIR]
+
+
+def test_le_simulateur_tait_un_pouvoir_en_recharge():
+	from utils import simulateur
+	actor = {"_sim_sorts": [{"id": "sort:a"}, {"id": "sort:b"}], "_sim_soutiens": [{"id": "sort:c"}],
+			 "recharges": {"sort:a": 2, "sort:c": 1}}
+	assert simulateur._arsenal_du_tour(actor, {})["sorts"] == [{"id": "sort:b"}]
+	assert simulateur._arsenal_du_tour(actor, {})["soutiens"] == []

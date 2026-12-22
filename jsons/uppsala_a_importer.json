@@ -4241,41 +4241,6 @@
     "lieu_parent": "lieu:scandinavie_meridionale"
   },
   {
-    "_id": "lieu:sanctuaire_portail_de_nidaros",
-    "type": "lieu",
-    "label": "Le sanctuaire-portail de Nidaros",
-    "image": "sanctuaire_portail_de_nidaros01.webp",
-    "categorie": "portail",
-    "lieu_parent": "lieu:scandinavie_meridionale",
-    "texte": "Une nef de pierre grise au bord d'un fjord, battue de pluie, où deux arches de lumière se font face. L'une tremble d'un éclat de vapeur et de soufre : Reykjavik, au-delà des mers. L'autre sent le hareng et la cire : Bruges, où les marchands de la Hanse tiennent comptoir. Entre les deux, une porte de bois basse, que le vent pousse. Elle donne sur la route de l'est : les montagnes, les forêts, puis Uppsala."
-  },
-  {
-    "_id": "link:scandinavie_meridionale_to_sanctuaire_portail_de_nidaros",
-    "type": "connection",
-    "nodes": [
-      {
-        "lieu": "lieu:scandinavie_meridionale",
-        "pos": [
-          36,
-          7
-        ],
-        "label": "sortir sur la route de l'est"
-      },
-      {
-        "lieu": "lieu:sanctuaire_portail_de_nidaros",
-        "pos": [
-          0,
-          0
-        ],
-        "label": "Nidaros, le sanctuaire-portail"
-      }
-    ],
-    "metadata": {
-      "type": "chemin",
-      "status": "ouvert"
-    }
-  },
-  {
     "_id": "link:scandinavie_meridionale_to_uppsala_ouest",
     "type": "connection",
     "nodes": [

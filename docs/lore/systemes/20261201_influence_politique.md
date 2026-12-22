@@ -56,6 +56,7 @@ Régimes décidés (le détail est dans la séance de chaque cité) :
 | **Aix-la-Chapelle** | Dynastie carolingienne, sacrée à Rhemi ; le réseau des cités sœurs la suit par tradition | Princier |
 | **Reykjavik** | Gouverneur élu par l'Althing (et manipulé en secret par le dragon empereur) | Représentatif |
 | **Akureyri** | Son propre thing | Représentatif |
+| **Nidaros** | Roi élu par l'assemblée d'Eyrar ; le jarl de Hlaðir, plus riche que lui, siège à l'assemblée | Princier, tenu par l'assemblée |
 | **Uppsala** | Roi de la lignée des Ynglingar, lié par l'assemblée du Disting ; le diseur de loi siège en face de lui | Princier, borné par l'assemblée |
 | **Camelot** | La Table ronde | Mixte |
 | **Constantinople** | Basileus acclamé — et renversable — par les factions de l'Hippodrome ; Sénat d'apparat | Princier |
@@ -441,6 +442,16 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Dépendances** : Reykjavik, seule porte vers le monde.
 - **Conflit** : rouvrir ou non ses passages scellés, pour ne plus dépendre de Reykjavik.
 - **Succession** : choisie par le thing.
+
+#### Nidaros
+
+- **Légitimité** : l'assemblée d'Eyrar, qui donne le titre de roi et peut le reprendre.
+- **Exclus** : ceux qui attendent le vent ; ils ne votent plus ici, et pas encore là-bas.
+- **Guilde** : comptée par le roi comme par le jarl ; elle répond aux deux qu'elle compte mal.
+- **Ordres** : Templiers à la nef des deux arches ; Paladins de la route du sud.
+- **Dépendances** : le chêne, le sel et les navires du jarl ; les acheteurs de Bruges ; Reykjavik.
+- **Conflit** : à qui ira le Long Serpent, commandé par le roi, bâti dans le chêne de Hlaðir.
+- **Succession** : élection à Eyrar ; à Hlaðir, de père en fils.
 
 #### Uppsala
 

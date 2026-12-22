@@ -353,6 +353,18 @@ QUARTIERS_EN = {
 		"des Laveuses": ("on the road leading out to the hot springs, townsfolk carrying baskets of laundry, a "
 						 "plume of steam at the end of the street"),
 	},
+	# Carte towns/nidaros_city01.webp : fjord au nord, la rivière en boucle, la nef de pierre au sud, Hlaðir à l'est.
+	"lieu:nidaros": {
+		"de Skipakrók": ("by the harbour of a deep fjord, longships moored at wooden jetties, a great unfinished "
+						 "longship hull on its slipway nearby"),
+		"d'Eyrar": "near a grassy point at the river mouth, a ring of standing stones overlooking the fjord",
+		"de Hlaðir": "outside the town near a wooden palisade surrounding a jarl's great hall, fields and moored boats",
+		"du Kaupang": "on the main market street, stalls of furs, whetstones, antler combs and dried fish",
+		"de la Nið": "on the bank of a cold clear river, salmon nets drying and a wooden bridge nearby",
+		"de Nidarhólmr": "on the shore facing a small rocky island in the middle of the fjord",
+		"de la Nef": ("at the foot of a tall nave of grey stone, the only stone building of the town, with no religious "
+					  "symbol"),
+	},
 }
 
 # Architecture d'une cité dont les maisons ne sont PAS de pierre et colombages (Auteur, 05/12 : façades

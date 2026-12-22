@@ -91,12 +91,11 @@ def test_images_presentes_et_dialogues_propres():
 	assert not bilan["erreurs"], bilan["erreurs"]
 
 
-def test_nidaros_a_une_porte_vers_l_est():
-	sanctuaire = MONDE[U.NIDAROS]
-	assert "On ne sort pas d'ici" not in sanctuaire["texte"]
-	assert any({n["lieu"] for n in l["nodes"]} == {U.PAYS, U.NIDAROS} for l in LIENS)
-	avant = {k: v for k, v in BASE[U.NIDAROS].items() if k not in ("_rev", "texte")}
-	assert {k: v for k, v in LOT[U.NIDAROS].items() if k != "texte"} == avant
+def test_nidaros_n_est_pas_touchee_et_uppsala_s_atteint_depuis_elle():
+	assert not [i for i in LOT if "nidaros" in i]
+	zone = U.zone_de(BASE[U.PAYS]["cells"], U.NIDAROS_PAYS, BASE[U.PAYS].get("nav"))
+	arrivees = [tuple(n["pos"]) for l in LIENS for n in l["nodes"] if n["lieu"] == U.PAYS]
+	assert len(arrivees) == len(G.ENTREES) and all(a in zone for a in arrivees)
 
 
 def test_gangleri_n_est_jamais_nomme_autrement():

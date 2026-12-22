@@ -167,7 +167,7 @@ FLAGS_CONNUS = {
 	"rang_apport_offert", "rang_apport_possible",
 	# Collectionneur (`services.rachat`) : le groupe porte au moins une pièce recherchée.
 	"rachat_possible",
-	# Don UNIQUE (carte de guilde) : l'exemplaire est déjà dans le sac.
+	# Don UNIQUE (carte de guilde) : l'exemplaire est déjà dans le sac ; don `une_fois` : ce PNJ a déjà donné.
 	"don_recu",
 	# Carte PERDUE par un inscrit de cette cité (`pnj.don_a_remplacer`) : le choix de remplacement.
 	"don_a_remplacer",
@@ -191,6 +191,8 @@ FLAGS_CONNUS = {
 	"acces_ouvrable", "acces_refuse", "acces_ouvert", "acces_accompli",
 	# Salle gardée DÉJÀ remportée : le gardien s'en souvient (départ `departs` de son retour).
 	"acces_vaincu",
+	# … et pas encore revenu à son poste (visite de sa défaite) : il parle à terre.
+	"acces_a_terre",
 	# Complémentaires : l'un ou l'autre, jamais les deux (cf. `_contexte`).
 	"acces_libere", "acces_menace",
 	# Sous-cas de `acces_menace` : salle à `reinfestation` reprise par une nouvelle commission.

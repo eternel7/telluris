@@ -2,7 +2,7 @@
 
 Proposition arbitrée le 28/11/2026, préalable à `dev/gen_quetes_de_l_hekla.py`. Elle s'appuie sur `docs/plan_hekla.md`, dont elle reprend les décisions : prison qui fonctionne, fautes carcérales, un gardien par cercle et chacun bref, trois donjons à étages enchaînés puis le Cocyte, prisonniers jamais combattus (sauf Ciacco).
 
-**Règle de peuplement** : on ne combat **que les geôliers et la cohorte**, jamais les détenus. Les damnés de Dante restent du **décor ou des dialogues**.
+**Règle de peuplement** : on ne combat **que les geôliers et la cohorte**, jamais les détenus. Les damnés de Dante restent du **décor ou des dialogues**. **Hors du chemin** (Auteur, 22/12), les zones facultatives des grands démons ouvrent aussi le combat à des dieux rebaptisés et à des rivaux de Lucifer : `docs/plan_enfer_grands_demons.md`.
 
 **Grades** (décidés le 28/11) : gardiens de grade 4 dans le donjon 1, de 4 à 5 dans le donjon 2, de grade 5 dans le donjon 3, Antée de grade 5 ; combats secondaires de grade 3-4. Tous restent sous Échidna (grade 5-6). Un gardien vaincu ne revient pas ; les geôliers secondaires reprennent leur poste.
 

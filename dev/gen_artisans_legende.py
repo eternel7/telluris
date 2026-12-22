@@ -63,6 +63,8 @@ BROKKR, SINDRI = "pnj:brokkr", "pnj:sindri"
 HRAFNHILDR, EYVINDR = "pnj:hrafnhildr_la_soufriere", "pnj:eyvindr_le_baleinier"
 YRSA, DOLGR, SALGERDR = "pnj:yrsa_de_l_arsenal", "pnj:dolgr_de_l_enclume", "pnj:salgerdr_la_corroyeuse"
 LIVRE = "ouvrage_le_manche_trop_court"
+# Lot 2 (dev/gen_nidaros.py) : le pari rejugé chez les fils d'Ivaldi, l'un ou l'autre ; les frères s'en souviennent.
+Q_POUR_IVALDI, Q_POUR_LES_FRERES = "quete:le_verdict_pour_ivaldi", "quete:le_verdict_pour_les_freres"
 
 IMG = {DIMMUBORGIR: "dimmuborgir01.webp", FORGE: "la_forge_des_deux_freres01.webp"}
 PORTRAITS = {
@@ -111,6 +113,8 @@ def brokkr():
 				  condition={"apport_possible": True}),
 			choix("travail", "« Comment travaillez-vous ? »", "travail", condition=apres(q)),
 			choix("pari", "« Vous avez gagné un pari, autrefois. »", "pari"),
+			choix("verdict_perdu", "« J'ai rejugé votre pari. »", "verdict_perdu", condition=apres(Q_POUR_IVALDI)),
+			choix("verdict_gagne", "« J'ai rejugé votre pari. »", "verdict_gagne", condition=apres(Q_POUR_LES_FRERES)),
 			choix("fin", "(Le laisser à son feu.)", "fin")),
 		"propose": noeud(
 			"« On les reprend. » Il pompe. « Une lame, un fouet, une cotte de mailles : ce qui a été fait peut être "
@@ -171,8 +175,8 @@ def brokkr():
 			"voulez, dit-il. On s'en occupera. »",
 			choix("fin", "(S'essuyer l'œil.)", "fin")),
 		"travail": noeud(
-			"« Vous posez la pièce. Une arme, n'importe laquelle, ou une armure de métal ; le drap et la fourrure, ce n'est "
-			"pas nous. Vous posez ce que vous voulez y voir entrer : nous avons du fer et de l'acier, le reste est à vous. "
+			"« Vous posez la pièce. Une arme, n'importe laquelle, une armure de métal, un anneau, un collier ; le drap et la "
+			"fourrure, ce n'est pas nous. Vous posez ce que vous voulez y voir entrer : nous avons du fer et de l'acier, le reste est à vous. "
 			"Et vous posez une offrande. Une dépouille ou une matière au moins aussi rare que la pièce. » Il hausse les "
 			"épaules. « Elle va au feu. Elle ne change rien à l'objet. Le feu mange, c'est tout. »",
 			choix("lois", "« Et ce que les autres refusent de marier ? »", "lois"),
@@ -185,6 +189,16 @@ def brokkr():
 			"« Gagné. » Il pompe trois fois avant de continuer. « Il y a un marteau, quelque part, dont le manche est trop "
 			"court. Tout le monde le trouve très bien. » Le marteau de Sindri a sauté un temps. « Ne parlez pas de ça "
 			"devant lui. »",
+			choix("retour", "Revenir.", "accueil")),
+		"verdict_perdu": noeud(
+			"« On me l'a dit. » Le soufflet monte, descend. « Un corbeau, un marin, je ne sais plus. Ils ont dû le crier par la "
+			"cascade. » Il compte trois souffles. « Vous avez regardé les deux pointes, au moins ? Longtemps ? » Il n'attend pas "
+			"la réponse. « Posez votre pièce. Le feu, lui, n'a pas d'avis. »",
+			choix("retour", "Revenir.", "accueil")),
+		"verdict_gagne": noeud(
+			"« Là-bas. Chez eux. À leur table. » Le soufflet reste en haut un instant de trop ; au fond, le marteau de Sindri "
+			"s'arrête. « Et ils vous ont laissé repartir. » Il redescend les deux bras, lentement. « Alors ils ont changé. "
+			"Mon frère ne dira rien. Il frappera plus droit, ce soir. »",
 			choix("retour", "Revenir.", "accueil")),
 	}
 	return V.pnj_doc(BROKKR, "Brokkr", "nain",
@@ -343,7 +357,7 @@ def salgerdr():
 			choix("cuir", "« Et une cuirasse de cuir ? »", "cuir"),
 			choix("retour", "Revenir.", "accueil")),
 		"cuir": noeud(
-			"« Ça, non. Ils ne touchent que les armes et les armures de métal. Le cuir, ils disent que c'est de la "
+			"« Ça, non. Des armes, des armures de métal, des anneaux à l'occasion. Le cuir, ils disent que c'est de la "
 			"cuisine. » Elle se remet à racler, plus fort. « De la cuisine. »",
 			choix("dame", "« La dame est revenue ? »", "dame"),
 			choix("retour", "Revenir.", "accueil")),
@@ -420,7 +434,7 @@ def forge():
 			# `ouvert_nuit` : sous terre, ni jour ni volets. `sur_mesure` : capacité des grandes maisons.
 			"tags": ["interieur", "souterrain", "volcan", "sur_mesure", "ouvert_nuit"],
 			"artisan_legende": {
-				"familles": ["arme", "armure_metal"], "quete": Q_SOUFFLET, "metier": "grand_arsenal",
+				"familles": ["arme", "armure_metal", "bijou"], "quete": Q_SOUFFLET, "metier": "grand_arsenal",
 				"reserve": list(RESERVE),
 				"sujet": "Ceux qui reprennent les pièces sans modèle",
 				"rumeurs": {

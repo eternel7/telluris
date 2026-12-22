@@ -376,7 +376,7 @@ def potentiel_espece(espece_id: str, profil_id: str | None, get_doc_fn,
 	capacites = offense_capacites(nu_snap, pc["offense"], espece, profil, arsenal, get_doc_fn, r)
 	nu = round(math.sqrt(max(0.0, capacites["offense"]) * max(0.0, pc["survie"])), 1)
 
-	items = combat.items_equipables_monstre(espece) if simulateur.espece_equipable(espece) else []
+	items = combat.items_equipables_monstre(espece)
 	groupes: dict = {}
 	detail = []
 	for item_id, item, p_item, _prio in equipement_monstre.probas_pieces(items, profil):
@@ -405,7 +405,7 @@ def potentiel_espece(espece_id: str, profil_id: str | None, get_doc_fn,
 		gain_tire = sum(g * p for g, p in zip(gains, probas)) / attendu
 		equipement += gain_tire * _esperance_min_probas(capacite, probas)
 
-	bonus = r["bonus_humanoide"] if detail else 0.0
+	bonus = r["bonus_humanoide"] if detail and simulateur.espece_equipable(espece) else 0.0
 	total = (nu + equipement) * (1 + bonus)
 	detail.sort(key=lambda d: -d["gain"])
 	return {"total": round(total, 1), "nu": nu, "equipement": round(equipement, 1),

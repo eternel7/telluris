@@ -1214,7 +1214,7 @@ def don_effectif(pnj_doc: dict, contexte: dict) -> dict | None:
 	atteint le seuil (défaut world-var PNJ_REPUTATION_SEUIL). None si le PNJ n'offre pas
 	ce service. Miroir de `soin_effectif`. Schéma data attendu :
 	`services.don = {item, quantite, cout_cuivre, gratuit_si:{lieux, seuil},
-	lieu_parent?, rang_guilde?, unique?, noeuds:{fait, sans_fonds, trop_charge}}`.
+	lieu_parent?, rang_guilde?, unique?, une_fois?, noeuds:{fait, sans_fonds, trop_charge}}`.
 
 	Trois clés font d'un don une INSCRIPTION (la carte de guilde remise sans épreuve) :
 	`lieu_parent` (`"auto"` = la cité du lieu, résolue par le router comme les récompenses de
@@ -1241,7 +1241,25 @@ def don_effectif(pnj_doc: dict, contexte: dict) -> dict | None:
 		"rang_reconnu": service.get("rang_reconnu"),
 		"unique": bool(service.get("unique")),
 		"unique_porteurs": bool(service.get("unique_porteurs")),
+		"une_fois": bool(service.get("une_fois")),
 	}
+
+
+# Don `une_fois` : ce PNJ ne donne qu'UNE fois à ce personnage, que l'objet soit gardé, vendu ou perdu — un
+# REGISTRE (`character["dons_recus"]`, ids de PNJ), là où `unique` lit ce que le groupe porte. Champ absent ⇒ rien reçu.
+
+def don_deja_fait(character: dict, pnj_id: str) -> bool:
+	recus = (character or {}).get("dons_recus")
+	return bool(pnj_id) and isinstance(recus, list) and pnj_id in recus
+
+
+def noter_don(character: dict, pnj_id: str) -> None:
+	"""Inscrit ce donneur au registre (mute sans sauver — l'appelant persiste)."""
+	recus = character.get("dons_recus")
+	recus = list(recus) if isinstance(recus, list) else []
+	if pnj_id and pnj_id not in recus:
+		recus.append(pnj_id)
+	character["dons_recus"] = recus
 
 
 def appliquer_don(character: dict, item_id: str, poids: list,
