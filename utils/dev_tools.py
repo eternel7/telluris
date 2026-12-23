@@ -983,6 +983,18 @@ CATALOGUE = [
 			"figées : relancé sur une base déjà corrigée, il n'écrit rien. Le fichier ne porte que "
 			"le DIFF ; un id absent refuse tout le lot.",
 	},
+	{
+		"id": "gen_poids_pa_torse",
+		"label": "🦺 Poids et PA des armures de torse (23/12)",
+		"argv_fn": lambda v, f: _py("gen_poids_pa_torse.py", "--dump", f["dump"]),
+		"dump_frais": True,
+		"sortie": "jsons/poids_pa_torse_a_importer.json",
+		"ecrit": "Régénère un dump, écrit jsons/poids_pa_torse_a_importer.json. "
+			"Rien en base avant 📥 Importer.",
+		"description": "Poids et points d'armure de 21 pièces de torse, hausses de PA reportées sur "
+			"leurs variantes sur mesure (ni leur poids, ni les baisses). Tables figées : relancé sur "
+			"une base à jour, il n'écrit rien. DIFF seul.",
+	},
 	# ── /admin/lieux : outils PARAMÉTRÉS par la ville et les lignes affichées ──────────
 	# Absents de /admin/dev-tools (qui ne sait pas saisir de paramètre, cf. `catalogue_payload`).
 	# Tous `dump_frais` : le dump relu est écrit par le serveur à l'instant du lancement.

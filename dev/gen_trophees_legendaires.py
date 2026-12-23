@@ -234,7 +234,7 @@ PIECES = {
 		"panoplie": "dragon_rouge",
 	},
 	"Cuirasse_d_ecailles_du_dragon_empereur": {
-		"nom": "Cuirasse d'écailles du Dragon Empereur", "icon": "🐉", "poids": 14.0,
+		"nom": "Cuirasse d'écailles du Dragon Empereur", "icon": "🐉", "poids": 12.0,
 		"description": "Des écailles de dragon empereur cousues en recouvrement sur une armure "
 					   "d'écailles ordinaire, qu'elles éclipsent. Plus vieux que les Anthropes, dit-on.",
 		"socle": "item:Armure_d_ecailles", "trophee": "item:dragon_empereur_corps_morceau",
@@ -270,12 +270,12 @@ PIECES = {
 		"apport": {"bonus_pa": 3, "bonus_pv": 6, "bonus": {"R": 3}, "effets": {"esquive": 1}},
 	},
 	"Jaque_de_twrch_trwyth": {
-		"nom": "Jaque de Twrch Trwyth", "icon": "🐗", "poids": 7.0,
+		"nom": "Jaque de Twrch Trwyth", "icon": "🐗", "poids": 5.5,
 		"description": "Un jaque matelassé des soies du sanglier-roi, dures comme des aiguilles. "
 					   "Entre ses oreilles, la bête portait un peigne et des ciseaux.",
 		"socle": "item:Jaque_de_crin", "trophee": "item:twrch_trwyth_corps_morceau",
 		"categorie": "grande_manufacture_du_cuir", "intrants": [("cuir", 1)],
-		"apport": {"bonus_pa": 4, "bonus_pv": 6, "bonus": {"R": 2, "F": 1}},
+		"apport": {"bonus_pa": 6, "bonus_pv": 6, "bonus": {"R": 2, "F": 1}},
 		"panoplie": "twrch_trwyth",
 	},
 	"Cape_ailes_de_zmei_gorynytch": {
