@@ -15982,6 +15982,13 @@ function _relationGainTexte(g) {
 	return '🤝 ' + (g.nom || 'Relation') + ' — relation ' + signe + ' (' + g.valeur + ')';
 }
 
+// Course soldée. `relation` est null quand le donneur est une PERSONNALITÉ (influence) : elle n'a
+// pas de cote de lieu et ses opinions restent cachées — le toast n'en dit rien.
+function _livraisonTexte(tr) {
+	return '📦 Livré ! ✨ +' + tr.xp + ' XP'
+		+ (typeof tr.relation === 'number' ? ', 🤝 relation ' + tr.relation : '');
+}
+
 // Seuils du portail (`rebours` d'un choix, cf. routers/pnj._choix_portail) : le libellé
 // « — se referme dans 1 min 40 » est recompté chaque seconde contre une échéance prise à la
 // réception. L'échéance du NŒUD (`seuils_dans_s`) pilote la redemande, pas les boutons : sans
@@ -16276,8 +16283,7 @@ async function choisirPnj(choixId, extra) {
 				if (data.transport.en_rayon) showToast('🏷️ ' + data.transport.en_rayon + ' colis mis en rayon ici.');
 			}
 			if (data.transport.livre) {
-				showToast('📦 Livré ! ✨ +' + data.transport.xp + ' XP, 🤝 relation ' + data.transport.relation
-					+ _xpCompagnieSuffixe(data.transport.xp_compagnie));
+				showToast(_livraisonTexte(data.transport) + _xpCompagnieSuffixe(data.transport.xp_compagnie));
 				if (data.transport.en_rayon) showToast('🏷️ ' + data.transport.en_rayon + ' colis mis en rayon ici.');
 				(data.transport.items || []).forEach(nom => showToast('🎁 ' + nom));
 				if (data.transport.niveau_up) showToast('⭐ Niveau supérieur !');
