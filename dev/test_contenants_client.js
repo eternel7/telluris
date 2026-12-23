@@ -209,4 +209,56 @@ test('fenêtre 👜 : colonnes triées par nom, index d\'origine et fiche conser
 	assert.strictEqual(_itemDetailState.mode, 'mono', 'lecture seule : le transfert reste sur la flèche');
 });
 
-console.log(`OK — ${ok} tests contenants (client).`);
+// ── ✏️ Renommer un contenant : même fiche, même formulaire que l'équipement ──────────
+// Classes de bug : bouton absent (la fiche d'un contenant est en mode 'mono'), nom courant non
+// pré-rempli, mauvais exemplaire adressé parmi plusieurs coffres identiques.
+for (const nom of ['escapeHtml', '_titreObjet', '_renommerBtn', '_ouvrirRenommage', '_renderMono']) vm.runInThisContext(extraire(nom));
+vm.runInThisContext('async ' + extraire('_validerRenommage'));
+(async () => {
+	const coffre = { _id: 'item:coffre', nom: 'Herbes', nom_origine: 'Coffre', slots: [], contenant: { capacite_kg: 100, accessible: true } };
+	const input = { value: '', focus() {} };
+	let envoye = null, rouvert = null;
+	Object.assign(globalThis, {
+		document: { getElementById: () => input }, _renderItemDetail() {}, _renderCmpTable: () => '', livreImagesHtml: () => '',
+		_carteBtn: () => '', _livreLireBtn: () => '', _estConsommable: () => false, _estCoupable: () => false,
+		_estDecoupable: () => false, transmettreBtn: () => '', _actionBody: x => x, _applyInventoryPayload() {}, showToast() {},
+		openItemDetail: (source, idx) => { rouvert = [source, idx]; },
+		fetch: async (url, o) => { envoye = [url, JSON.parse(o.body)]; return { ok: true, json: async () => ({}) }; },
+	});
+	const fiche = (source, item) => (globalThis._itemDetailState = { mode: 'mono', source, idx: 2, item });
+	test('✏️ Renommer : contenant du sac seulement', () => {
+		assert.ok(/_ouvrirRenommage/.test(_renderMono(fiche('sac', coffre))));
+		assert.ok(!/_ouvrirRenommage/.test(_renderMono(fiche('sol', coffre))));
+		assert.ok(!/_ouvrirRenommage/.test(_renderMono(fiche('sac', { _id: 'item:pain', nom: 'Pain', slots: [] }))));
+	});
+	fiche('sac', coffre);
+	_ouvrirRenommage();
+	const prerempli = input.value, form = _renderMono(_itemDetailState);
+	input.value = ' Minerais ';
+	await _validerRenommage(false);
+	test('✏️ Renommer : formulaire pré-rempli, exemplaire adressé par son index', () => {
+		assert.strictEqual(prerempli, 'Herbes');
+		assert.ok(/item-rename-input/.test(form) && /Nom d’origine/.test(form) && !/_ouvrirRenommage/.test(form));
+		assert.deepStrictEqual(envoye, ['api/renommer_objet', { index: 2, item_id: 'item:coffre', nom: 'Minerais' }]);
+		assert.deepStrictEqual(rouvert, ['sac', 2]);
+	});
+	// Dans un rangement : bouton pour qui peut y déposer, route du rangement ouvert.
+	const droite = { depot: true };
+	Object.assign(globalThis, { _pcfDroite: () => droite, _pcfEtat: {}, _pcfSel: 'coffre',
+		_pcfPost: async (url, corps) => { envoye = [url, corps]; return {}; } });
+	const bouton = /_ouvrirRenommage/.test(_renderMono(fiche('pcf_coffre', coffre)));
+	droite.depot = false;
+	const visiteur = /_ouvrirRenommage/.test(_renderMono(fiche('pcf_coffre', coffre)));
+	await _validerRenommage(false);
+	const propriete = envoye;
+	Object.assign(globalThis, { _pcfEtat: { colonie: true }, _pcfSel: 'entrepot' });
+	fiche('pcf_coffre', coffre);
+	await _validerRenommage(true);
+	test('✏️ Renommer dans un rangement : droits, routes propriété et implantation', () => {
+		assert.ok(bouton && !visiteur);
+		assert.deepStrictEqual(propriete, ['api/proprietes/coffre/renommer', { index: 2, item_id: 'item:coffre', nom: 'Minerais' }]);
+		assert.deepStrictEqual(envoye, ['api/colonisation/rangements/renommer', { cible: 'entrepot', index: 2, item_id: 'item:coffre', nom: '' }]);
+		assert.deepStrictEqual(rouvert, ['pcf_coffre', 2]);
+	});
+	console.log(`OK — ${ok} tests contenants (client).`);
+})().catch(e => { console.error(e); process.exit(1); });

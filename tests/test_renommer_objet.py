@@ -17,12 +17,15 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from routers import user as user_router
 from utils import characters
+from utils import contenants
 from utils import transmission
 
 ITEMS = {
 	"item:epee": {"_id": "item:epee", "type": "item", "nom": "Épée", "categorie": "arme",
 				  "slots": ["main_droite"], "poids": 3},
 	"item:pain": {"_id": "item:pain", "type": "item", "nom": "Pain", "slots": [], "poids": 0.5},
+	"item:coffre": {"_id": "item:coffre", "type": "item", "nom": "Coffre", "slots": [], "poids": 5,
+					"contenant": {"capacite_kg": 100}},
 }
 
 
@@ -104,6 +107,19 @@ def test_objet_non_equipable_et_nom_vide_de_sens_refuses(db, monkeypatch):
 	assert err.value.status_code == 422
 	assert perso["inventaire"] == ["item:pain", "item:epee"]       # rien n'a bougé
 	assert db == []
+
+
+def test_contenant_se_renomme_seul_vise_et_garde_son_contenu(db, monkeypatch):
+	"""Coffres identiques : seul l'exemplaire visé change, son contenu reste, le nom s'enlève."""
+	perso = _perso(inventaire=["item:coffre", {"item": "item:coffre", "poids": 5.0, "contenu": ["item:pain"]}])
+	_appel(monkeypatch, perso, perso, user_router.renommer_objet,
+		   {"index": 1, "item_id": "item:coffre", "nom": "Herbes"})
+	assert perso["inventaire"] == ["item:coffre", {"item": "item:coffre", "poids": 5.0,
+												   "contenu": ["item:pain"], "nom_perso": "Herbes"}]
+	assert [c["nom"] for c in contenants.destinations([perso], ITEMS.get, 0)] == ["Coffre", "Herbes"]
+	_appel(monkeypatch, perso, perso, user_router.renommer_objet,
+		   {"index": 1, "item_id": "item:coffre", "nom": ""})
+	assert perso["inventaire"][1] == {"item": "item:coffre", "poids": 5.0, "contenu": ["item:pain"]}
 
 
 def test_compagnon_renomme_son_equipement_seul_son_doc_est_ecrit(db, monkeypatch):

@@ -602,6 +602,80 @@ def test_coffre_vers_un_contenant_et_retour(monde):
 	assert prop["coffre"][-1] == {"item": "item:herbe", "poids": 1.5}
 
 
+def test_contenant_range_au_coffre_s_ouvre_sur_place(monde):
+	"""On voit, prend et dépose DANS un contenant rangé au coffre : capacité du contenant (le
+	coffre ne compte que son poids propre), jamais un contenant dedans, `contenu` retiré une fois vide."""
+	monde["docs"]["item:besace"] = dict(BESACE)
+	char = _perso(inventaire=[{"item": "item:herbe", "poids": 1.5}, {"item": "item:besace", "poids": 0.5}])
+	prop = _entrer(monde, char)
+	prop["coffre"] = ["item:besace", {"item": "item:besace", "poids": 0.5, "nom_perso": "Herbes",
+									   "contenu": [{"item": "item:herbe", "poids": 1}]}]
+	c = _appel(monde, char, monde["rp"].coffre, None)["coffre"]["contenants"]
+	assert [(x["index"], x["nom"], len(x["inventaire"])) for x in c] == [(0, "Besace profonde", 0), (1, "Herbes", 1)]
+	tr, dedans = monde["rp"].coffre_transferer, {"index_rangement": 1, "item_id_rangement": "item:besace"}
+	for idx, iid in ((0, "item:herbe"), (1, "item:besace")):   # 1 + 1,5 > 2 kg ; puis un contenant
+		with pytest.raises(HTTPException) as e:
+			_appel(monde, char, tr, None, {"sens": "vers_coffre", "index": idx, "item_id": iid, **dedans})
+		assert e.value.status_code == 409
+	assert len(char["inventaire"]) == 2
+	data = _appel(monde, char, tr, None, {"sens": "vers_principal", "index": 0, "item_id": "item:herbe", **dedans})
+	assert "contenu" not in prop["coffre"][1] and char["inventaire"][-1] == {"item": "item:herbe", "poids": 1}
+	charge = data["coffre"]["charge"]
+	data = _appel(monde, char, tr, None, {"sens": "vers_coffre", "index": 0, "item_id": "item:herbe", **dedans})
+	assert prop["coffre"][1]["contenu"] == [{"item": "item:herbe", "poids": 1.5}] and len(prop["coffre"]) == 2
+	assert data["coffre"]["charge"] == charge and data["coffre"]["contenants"][1]["charge"] == 1.5
+	# d'un contenant du coffre à un contenant du sac, sans rien sortir
+	_appel(monde, char, tr, None, {"sens": "vers_principal", "index": 0, "item_id": "item:herbe", **dedans,
+								   "index_contenant": 0, "item_id_contenant": "item:besace"})
+	assert char["inventaire"][0]["contenu"] == [{"item": "item:herbe", "poids": 1.5}]
+
+
+def test_contenant_du_coffre_memes_droits_que_le_coffre(monde, monkeypatch):
+	"""Visiteur : il ne dépose pas ; il dérobe sans gardien, jamais (ni ne voit) avec. Marée
+	basse : le contenu ne se voit ni ne se prend."""
+	monde["docs"]["item:besace"] = dict(BESACE)
+	prop = _entrer(monde, _perso())
+	prop["coffre"] = [{"item": "item:besace", "poids": 0.5, "contenu": [{"item": "item:herbe", "poids": 1}] * 2}]
+	voleur = _perso(_id="character:b", lieu=prop["_id"], inventaire=["item:herbe"])
+	corps = {"index": 0, "item_id": "item:herbe", "index_rangement": 0, "item_id_rangement": "item:besace"}
+
+	def refus(sens):
+		with pytest.raises(HTTPException) as e:
+			_appel(monde, voleur, monde["rp"].coffre_transferer, None, dict(corps, sens=sens))
+		return e.value.status_code
+
+	assert refus("vers_coffre") == 409
+	assert _appel(monde, voleur, monde["rp"].coffre_transferer, None, dict(corps, sens="vers_principal"))["vol"] is True
+	assert len(prop["coffre"][0]["contenu"]) == 1
+	monde["docs"]["item:besace"] = dict(BESACE, contenant={"capacite_kg": 2, "maree": True})
+	monkeypatch.setattr(monde["rp"].contenants, "maree_haute", lambda _now: False)
+	assert refus("vers_principal") == 409
+	assert _appel(monde, voleur, monde["rp"].coffre, None)["coffre"]["contenants"][0]["inventaire"] == []
+	monkeypatch.setattr(monde["rp"].proprietes, "gardien_present", lambda *_a: True)
+	assert refus("vers_principal") == 403
+	assert _appel(monde, voleur, monde["rp"].coffre, None)["coffre"]["contenants"] == []
+
+
+def test_renommer_un_contenant_dans_le_coffre(monde):
+	monde["docs"]["item:besace"] = dict(BESACE)
+	char = _perso()
+	prop = _entrer(monde, char)
+	prop["coffre"] = ["item:besace", {"item": "item:besace", "poids": 0.5, "contenu": ["item:herbe"]}, "item:herbe"]
+	fn, corps = monde["rp"].coffre_renommer, {"index": 1, "item_id": "item:besace", "nom": "L'Herbier"}
+	data = _appel(monde, char, fn, None, corps)
+	assert prop["coffre"][0] == "item:besace"
+	assert prop["coffre"][1] == {"item": "item:besace", "poids": 0.5, "contenu": ["item:herbe"], "nom_perso": "L’Herbier"}
+	assert data["coffre"]["contenants"][1]["nom"] == "L’Herbier"
+	visiteur = _perso(_id="character:b", lieu=prop["_id"])
+	for qui, extra, code in ((visiteur, {}, 403), (char, {"nom": "<>"}, 422),
+							 (char, {"index": 2, "item_id": "item:herbe"}, 404)):
+		with pytest.raises(HTTPException) as e:
+			_appel(monde, qui, fn, None, dict(corps, **extra))
+		assert e.value.status_code == code
+	_appel(monde, char, fn, None, dict(corps, nom=""))
+	assert "nom_perso" not in prop["coffre"][1]
+
+
 def test_le_voleur_remplit_son_contenant(monde):
 	monde["docs"]["item:besace"] = dict(BESACE)
 	prop = _entrer(monde, _perso())

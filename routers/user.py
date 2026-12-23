@@ -1773,7 +1773,7 @@ def renommer_objet(
 	current_user: Annotated[User, Depends(get_current_user)],
 	body: dict = Body(...),
 ):
-	"""Donne un nom propre à UN exemplaire équipable — au sac (`index`) ou porté (`slot`).
+	"""Donne un nom propre à UN exemplaire équipable ou contenant — au sac (`index`) ou porté (`slot`).
 	Le nom vit sur la référence (`nom_perso`), jamais sur le doc item : cf.
 	`characters.renommer_ref`. `nom` vide ⇒ l'objet reprend son nom d'origine.
 
@@ -1803,9 +1803,10 @@ def renommer_objet(
 	item = get_doc(item_ref_id(ref))
 	if not item:
 		raise HTTPException(status_code=404, detail="Objet introuvable")
-	# Même critère que /equip : un objet équipable déclare ses emplacements.
-	if not item.get("slots"):
-		raise HTTPException(status_code=422, detail="Cet objet ne s'équipe pas : il ne se renomme pas")
+	# Même critère que /equip : un objet équipable déclare ses emplacements. Un contenant se
+	# renomme aussi : plusieurs coffres identiques seraient sinon indiscernables.
+	if not item.get("slots") and not contenants.est_contenant(item):
+		raise HTTPException(status_code=422, detail="Seuls un équipement ou un contenant se renomment")
 
 	brut = body.get("nom") or ""
 	nom = nettoyer_nom_objet(brut)

@@ -676,9 +676,13 @@ def prolonger_location(prop: dict, duree_s: int, now: int | None = None) -> None
 
 # ── Coffre ───────────────────────────────────────────────────────────────────────
 
-def peut_deposer(role: str, prop: dict, cat: dict, ref) -> tuple[bool, str]:
+def peut_deposer(role: str, prop: dict, cat: dict, ref, dans_contenant: bool = False) -> tuple[bool, str]:
+	"""`dans_contenant` : vers un contenant DU coffre — le droit seul est jugé ici, la place est
+	celle du contenant (le coffre ne compte que le poids propre de celui-ci)."""
 	if role not in (PROPRIETAIRE, LOCATAIRE):
 		return False, "Vous ne pouvez rien déposer ici."
+	if dans_contenant:
+		return True, ""
 	plafond = capacites(prop, cat)["stockage_kg"]
 	if poids_coffre(prop) + item_ref_weight(ref) > plafond:
 		return False, f"Le rangement est plein ({plafond} kg)."
