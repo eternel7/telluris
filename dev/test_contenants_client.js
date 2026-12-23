@@ -242,5 +242,23 @@ vm.runInThisContext('async ' + extraire('_validerRenommage'));
 		assert.deepStrictEqual(envoye, ['api/renommer_objet', { index: 2, item_id: 'item:coffre', nom: 'Minerais' }]);
 		assert.deepStrictEqual(rouvert, ['sac', 2]);
 	});
+	// Dans un rangement : bouton pour qui peut y déposer, route du rangement ouvert.
+	const droite = { depot: true };
+	Object.assign(globalThis, { _pcfDroite: () => droite, _pcfEtat: {}, _pcfSel: 'coffre',
+		_pcfPost: async (url, corps) => { envoye = [url, corps]; return {}; } });
+	const bouton = /_ouvrirRenommage/.test(_renderMono(fiche('pcf_coffre', coffre)));
+	droite.depot = false;
+	const visiteur = /_ouvrirRenommage/.test(_renderMono(fiche('pcf_coffre', coffre)));
+	await _validerRenommage(false);
+	const propriete = envoye;
+	Object.assign(globalThis, { _pcfEtat: { colonie: true }, _pcfSel: 'entrepot' });
+	fiche('pcf_coffre', coffre);
+	await _validerRenommage(true);
+	test('✏️ Renommer dans un rangement : droits, routes propriété et implantation', () => {
+		assert.ok(bouton && !visiteur);
+		assert.deepStrictEqual(propriete, ['api/proprietes/coffre/renommer', { index: 2, item_id: 'item:coffre', nom: 'Minerais' }]);
+		assert.deepStrictEqual(envoye, ['api/colonisation/rangements/renommer', { cible: 'entrepot', index: 2, item_id: 'item:coffre', nom: '' }]);
+		assert.deepStrictEqual(rouvert, ['pcf_coffre', 2]);
+	});
 	console.log(`OK — ${ok} tests contenants (client).`);
 })().catch(e => { console.error(e); process.exit(1); });

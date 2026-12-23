@@ -754,6 +754,11 @@ def test_un_contenant_de_l_entrepot_s_ouvre_sur_place(monde):
 	rep = _appel(monde, fondateur, rc.rangements_retirer, None, corps)
 	assert monde["docs"][imp_id]["entrepot"] == [{"item": "item:besace"}] and fondateur["inventaire"] == ["item:pain"]
 	assert len(rep["mouvements"]) == 2                                             # journalisés comme l'entrepôt
+	nom = {"cible": "entrepot", "index": 0, "item_id": "item:besace", "nom": "Vivres"}
+	rep = _appel(monde, fondateur, rc.rangements_renommer, None, nom)
+	assert rep["rangements"]["entrepot"]["contenants"][0]["nom"] == "Vivres"
+	visiteur = _perso("v", lieu=imp_id, position={"x": 1, "y": 1})
+	assert _refus(monde, visiteur, rc.rangements_renommer, None, nom) == 403
 
 
 def test_les_colons_se_trouvent_a_l_auberge_d_une_cite(monde):

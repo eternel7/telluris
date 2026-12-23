@@ -8,7 +8,7 @@ implantation (`routers/colonisation`) : à gauche le sac du personnage, d'un de 
 from utils import contenants
 from utils import montures
 from utils import recrutement
-from utils.characters import carried_weight
+from utils.characters import carried_weight, item_ref_weight, nettoyer_nom_objet, renommer_ref
 
 
 def porteurs_payload(character: dict, get_doc_fn, resolve_fn) -> list:
@@ -75,6 +75,21 @@ def deposer_dans_rangement(refs: list, body: dict, sac: list, pos: int, get_doc_
 	if ok:
 		sac.pop(pos)
 	return ok, raison
+
+
+def renommer_contenant(refs: list, body: dict, get_doc_fn) -> tuple | None:
+	"""Nomme le CONTENANT `index`/`item_id` du rangement, sans le sortir — même règle que
+	`/renommer_objet` : `nom_perso` sur la référence, `nom` vide ⇒ nom d'origine. Droits
+	vérifiés par l'appelant. Mute sans sauver. → refus `(code HTTP, raison)` ou None."""
+	pos, _doc = contenants.contenant_de({"inventaire": refs}, body.get("index"), body.get("item_id"), get_doc_fn)
+	if pos is None:
+		return 404, "Contenant introuvable dans ce rangement."
+	brut = body.get("nom") or ""
+	nom = nettoyer_nom_objet(brut)
+	if str(brut).strip() and not nom:
+		return 422, "Ce nom ne contient aucun caractère autorisé"
+	refs[pos] = renommer_ref(refs[pos], nom, item_ref_weight(refs[pos]))
+	return None
 
 
 def porteur_vise(character: dict, compagnon_id, get_doc_fn) -> dict | None:

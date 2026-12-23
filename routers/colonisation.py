@@ -1227,6 +1227,18 @@ async def rangements_retirer(current_user: Annotated[dict, Depends(get_current_u
 	return _payload_rangements(character, imp, reg)
 
 
+@colonisation_router.post("/colonisation/rangements/renommer")
+async def rangements_renommer(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
+	"""Nomme un contenant du rangement `cible` : fondateur et associés (entrepôt), associé (son coffre)."""
+	character, imp, reg, _role = _ici(current_user)
+	refs, _kg = _refs_cible(character, imp, reg, body.get("cible"))
+	refus = sacs_groupe.renommer_contenant(refs, body, get_doc)
+	if refus:
+		raise HTTPException(status_code=refus[0], detail=refus[1])
+	_sauver(imp)
+	return _payload_rangements(character, imp, reg)
+
+
 @colonisation_router.post("/colonisation/rangements/autoriser")
 async def rangements_autoriser(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
 	character, imp, reg, role = _ici(current_user)

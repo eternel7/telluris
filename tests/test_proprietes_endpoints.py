@@ -656,6 +656,26 @@ def test_contenant_du_coffre_memes_droits_que_le_coffre(monde, monkeypatch):
 	assert _appel(monde, voleur, monde["rp"].coffre, None)["coffre"]["contenants"] == []
 
 
+def test_renommer_un_contenant_dans_le_coffre(monde):
+	monde["docs"]["item:besace"] = dict(BESACE)
+	char = _perso()
+	prop = _entrer(monde, char)
+	prop["coffre"] = ["item:besace", {"item": "item:besace", "poids": 0.5, "contenu": ["item:herbe"]}, "item:herbe"]
+	fn, corps = monde["rp"].coffre_renommer, {"index": 1, "item_id": "item:besace", "nom": "L'Herbier"}
+	data = _appel(monde, char, fn, None, corps)
+	assert prop["coffre"][0] == "item:besace"
+	assert prop["coffre"][1] == {"item": "item:besace", "poids": 0.5, "contenu": ["item:herbe"], "nom_perso": "L’Herbier"}
+	assert data["coffre"]["contenants"][1]["nom"] == "L’Herbier"
+	visiteur = _perso(_id="character:b", lieu=prop["_id"])
+	for qui, extra, code in ((visiteur, {}, 403), (char, {"nom": "<>"}, 422),
+							 (char, {"index": 2, "item_id": "item:herbe"}, 404)):
+		with pytest.raises(HTTPException) as e:
+			_appel(monde, qui, fn, None, dict(corps, **extra))
+		assert e.value.status_code == code
+	_appel(monde, char, fn, None, dict(corps, nom=""))
+	assert "nom_perso" not in prop["coffre"][1]
+
+
 def test_le_voleur_remplit_son_contenant(monde):
 	monde["docs"]["item:besace"] = dict(BESACE)
 	prop = _entrer(monde, _perso())

@@ -879,6 +879,18 @@ async def coffre_transferer(current_user: Annotated[dict, Depends(get_current_us
 	return _payload_coffre(character, prop, cat, role, employes, {"vol": role == proprietes.VISITEUR})
 
 
+@proprietes_router.post("/proprietes/coffre/renommer")
+async def coffre_renommer(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
+	"""Nomme un contenant rangé au coffre. Propriétaire ou locataire seulement, jamais un visiteur."""
+	character, prop, cat, role = _ici(current_user)
+	_exiger(role, proprietes.PROPRIETAIRE, proprietes.LOCATAIRE)
+	refus = sacs_groupe.renommer_contenant(prop.get("coffre") or [], body, get_doc)
+	if refus:
+		raise HTTPException(status_code=refus[0], detail=refus[1])
+	_sauver(prop)
+	return _payload_coffre(character, prop, cat, role)
+
+
 def _atelier_de(prop: dict, employe_id) -> dict:
 	e = next((x for x in proprietes.employes_effectifs(prop, get_doc)
 			  if x.get("_id") == employe_id and proprietes.est_atelier(x)), None)
