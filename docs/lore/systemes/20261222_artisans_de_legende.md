@@ -10,6 +10,7 @@
 - **Une épreuve**, réussie une fois pour toutes, ouvre l'atelier. Aucun rang n'est exigé.
 - **Une offrande par pièce** : une dépouille ou une matière au moins aussi rare que l'objet confié, au choix du joueur ; elle est consommée et n'apporte rien à l'objet.
 - **Le joueur apporte les matières** ; un artisan peut avoir une petite réserve à lui, qu'il facture.
+- **Œuvre unique** (Auteur, 23/12/2026) : un artisan peut avoir une pièce qu'il ne fait qu'**une fois par personnage**, au terme d'une quête, jamais au comptoir. Seul cas retenu : le Bagage de Lu Ban. Elle peut demander l'ouvrage d'autres artisans de légende.
 - ?{Un objet marqué `non_personnalisable` le reste chez eux (massue et tunique du géant du Mont-Saint-Michel).}?
 
 ## 2. L'ordre des lots
@@ -18,7 +19,8 @@
 |---|---|---|---|
 | 1 | Brokkr et Sindri | Islande, Dimmuborgir et le Krafla | moteur, deux lieux, épreuve, rumeurs |
 | 2 | les fils d'Ivaldi | Norvège, par Nidaros | la cité de Nidaros, la cascade gelée, le Comptoir, l'épreuve |
-| 3 | Goibniu, Luchta, Credne | Irlande | une traversée vers l'île (dessinée sur la carte de l'Angleterre), trois ateliers |
+| 3 | Lu Ban | Chine du Nord, Shandong | l'atelier, le verger, l'épreuve, la quête du Bagage et son moteur (`docs/conception_bagage.md`) |
+| 4 | Goibniu, Luchta, Credne | Irlande | une traversée vers l'île (dessinée sur la carte de l'Angleterre), trois ateliers |
 
 ## 3. Lot 1 — La Forge des Deux Frères
 

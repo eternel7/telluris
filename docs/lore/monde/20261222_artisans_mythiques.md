@@ -28,6 +28,14 @@ Ils travaillent le tissu, le cuir et les bâtons des magiciens. Pour les **armes
 
 Trois artisans y travaillent la même œuvre : **Goibniu** forge, **Luchta** taille le bois, **Credne** ajuste les métaux précieux. Le premier est sous un tertre de Brú na Bóinne (*La Forge de l'Immortel*), le deuxième dans une cabane des bois voisins dont la porte ne s'ouvre qu'aux invités (*Le Bois des Anciens*), le troisième au bas d'un puits, sous les collines de Tara (*L'Orfèvrerie de Tara*). Les armes de Goibniu ne sont pas les plus fortes ; ce sont celles qui durent.
 
+## Le pays de Lu : la Maison des Mille Mécanismes
+
+Au **Shandong**, l'ancien pays de Lu, les charpentiers saluent leur équerre avant de s'en servir. Elle leur vient de **Lu Ban**. On raconte qu'il tailla un oiseau de bois qui resta trois jours en l'air. On raconte plus bas l'autre histoire : la voiture de bois qu'il fit pour sa mère, avec son cocher de bois. Il la remonta, elle partit, et elle ne s'arrêta pas. On ne revit ni la voiture, ni la mère.
+
+Depuis, Lu Ban ne fabrique plus rien qui s'en aille. Il a cherché un bois qui sache **suivre**. Ce bois est le **poirier savant**, et la chose qu'il en a tirée s'appelle **le Bagage** : un coffre cerclé de laiton, des centaines de petites jambes, et un avis sur les gens. Il n'en fait qu'un par personne. Il ne le vend pas, et le coffre ne se donne pas : il a choisi.
+
+Le poirier savant ne suffit pas. Il faut des ferrures que Brokkr et Sindri acceptent de battre, et des charnières que les fils d'Ivaldi acceptent d'ajuster. Chacun demande qui fait l'autre moitié. À Lutècia, **Villard de Honnecourt** a dessiné le Bagage vingt fois, sur la dernière page de son carnet. Il ne l'a jamais vu.
+
 ## Les autres noms qu'on cite
 
 Rien de ce qui suit n'est arrêté : ce sont des lieux et des noms proposés.
@@ -56,7 +64,6 @@ Rien de ce qui suit n'est arrêté : ce sont des lieux et des noms proposés.
 
 - ?{**Amakuni**, au Yamato (*La Première Lame*) ; **Masamune**, à Kamakura (*La Forge de la Lune*).}?
 - ?{**Ou Yezi**, dans les montagnes de Yue (*Le Fourneau des Cinq Métaux*) ; **Gan Jiang et Mo Ye**, au Jiangnan, qui font les armes par paires (*Les Deux Épées*).}?
-- ?{**Lu Ban**, au Shandong, maître des charpentiers (*La Maison des Mille Mécanismes*).}?
 - ?{**Tvashtri**, au-delà des montagnes du Népal (*La Forge du Vajra*) ; **Vishvakarma**, près du Kailash (*Le Pavillon des Mille Plans*).}?
 
 **Dans les Amériques**, où l'on travaille le jade, l'obsidienne, l'or et la plume plutôt que le fer
@@ -83,5 +90,6 @@ Rien de ce qui suit n'est arrêté : ce sont des lieux et des noms proposés.
 - **Source :** échange ChatGPT remis par l'Auteur en PDF (deux réponses, fusionnées) ; séance Claude Code.
 - **Créée :** 22/12/2026
 - **Statut :** **décidé** par l'Auteur (questionnaires) : l'Islande avec Brokkr et Sindri, leur lieu, leurs objets, l'épreuve et l'offrande ; puis Nidaros et les fils d'Ivaldi ; puis l'Irlande et ses trois artisans. Les autres artisans sont **proposés**. En jeu : l'Islande (`dev/gen_artisans_legende.py`) et la Norvège (`dev/gen_nidaros.py`).
+- **Lu Ban et le Bagage** (Auteur, 23/12/2026, deux questionnaires) : le Shandong, le poirier savant, un Bagage par personne, l'ouvrage partagé avec les ateliers d'Islande et de Norvège. Hommage assumé au Bagage de Terry Pratchett. Conception : `docs/conception_bagage.md`.
 - **Règles et mise en jeu :** [Les artisans de légende en jeu](../systemes/20261222_artisans_de_legende.md).
 - **Liste complète** (spécialités, accès, traditions) : archivée dans `docs/archives/lore/monde/20261222_artisans_mythiques.md`.
