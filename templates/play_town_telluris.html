@@ -14920,7 +14920,7 @@ function renderGroupe(data) {
 let _formSel = null;
 let _formPrincipal = null;   // portrait du principal : seul GET /groupe le porte
 function _formMembres(data) {
-	return [...(data.groupe || []), ...(data.guide ? [data.guide] : []), ...(data.montures || [])];
+	return [...(data.groupe || []), ...(data.guide ? [data.guide] : []), ...(data.montures || []).filter(m => !m.ferme_s)];
 }
 function _formImg(m) {
 	if (!m || !m.image) return null;
@@ -15189,6 +15189,8 @@ function confirmerGuideDepart() {
 
 function _piedMonture(m) {
 	const charge = +(m.charge || 0), max = +(m.charge_max || 0);
+	// Bagage refermé après une défaite (temps réel, `montures.ferme_encore_s`).
+	if (m.ferme_s) return `<span>🔒 Couvercle clos — il se rouvre dans ${Math.ceil(m.ferme_s / 60)} min</span>`;
 	return `<span>🎒 ${charge.toFixed(1)} / ${max} kg</span>`;
 }
 
@@ -15205,6 +15207,7 @@ function _majPiedMonture(m) {
 }
 
 function _btnRelacher(m) {
+	if (m.est_bagage) return '';   // il ne se relâche pas : il revient
 	// Relâcher est définitif : on ne le propose pas tant que la bête est chargée (le serveur
 	// refuse de toute façon, autant l'expliquer avant le clic).
 	const chargee = +(m.charge || 0) > 0;
@@ -15242,7 +15245,7 @@ function _piedProtege(p) {
 function renderGroupeInventaire() {
 	const data = _grpEtat || {};
 	const groupe = data.groupe || [];
-	const montures = data.montures || [];
+	const montures = (data.montures || []).filter(m => !m.ferme_s);   // Bagage fermé : pas de sac
 	// Contenants (sac dimensionnel…) portés par vous, un compagnon ou une monture : une
 	// colonne de droite comme un autre porteur, adressée par sa clé `porteur#index`.
 	const ctns = (data.contenants || []).map(c => ({ id: c.cle, prenom: '', nom: `${c.icon || '👜'} ${c.nom || 'Contenant'} — ${c.porteur_nom || '?'}` }));
@@ -16279,6 +16282,11 @@ async function choisirPnj(choixId, extra) {
 					+ _xpCompagnieSuffixe(data.apport.xp_compagnie));
 			}
 			if (data.inventaire_payload) _applyInventoryPayload(data.inventaire_payload);
+			// Récompense `compagnon` (le Bagage) : il suit désormais le groupe.
+			if (data.apport.compagnon) {
+				showToast('🧳 ' + data.apport.compagnon + ' vous suit désormais.', { major: true });
+				_majBoutonGroupe(data);
+			}
 			// Épreuve d'un artisan de légende réussie : son comptoir est servi par Jinja, la page
 			// se recharge à la fermeture du dialogue (la réplique se lit d'abord).
 			if (data.apport.ouvre_comptoir) _pnjRechargerEnSortant = true;

@@ -40,12 +40,15 @@ function destinationsTransmettre(grp, source, item) {
 		const cible = { porteur_id: c.id };
 		if (trmMemeEmplacement(source, cible)) return;
 		const libre = +(sac.charge_max || 0) - +(sac.charge || 0);
-		const rentre = poids <= libre + 1e-6;
-		out.push({ cle: c.id, icon, nom: nomDe(c), libre, rentre, raison: rentre ? '' : 'trop lourd', cible });
+		// Le Bagage ne veut d'aucun contenant (`montures.refus_du_porteur`).
+		const recrache = !!(c.est_bagage && item && item.contenant);
+		const rentre = !recrache && poids <= libre + 1e-6;
+		out.push({ cle: c.id, icon, nom: nomDe(c), libre, rentre,
+			raison: recrache ? 'il le recrache' : rentre ? '' : 'trop lourd', cible });
 	};
 	porteur(d.principal, '👤', d.principal);
 	(d.groupe || []).forEach(c => porteur(c, '🧑‍🤝‍🧑', sacs[c.id]));
-	(d.montures || []).forEach(m => porteur(m, '🐴', sacs[m.id]));
+	(d.montures || []).forEach(m => porteur(m, m.est_bagage ? '🧳' : '🐴', sacs[m.id]));
 	if (d.guide) porteur(d.guide, '🧭', sacs[d.guide.id]);
 	// Contenants : l'objet y est rangé et ne pèse rien pour son porteur. `libre` null = marée
 	// basse, place inconnue : le serveur tranche. Jamais un contenant dans un autre.

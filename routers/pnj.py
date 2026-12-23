@@ -624,17 +624,24 @@ def _resoudre_apport(character: dict, pnj_doc: dict, lieu_doc: dict, op: str,
 		# ⚠️ Groupe chargé AVANT la récompense et repassé : mêmes dicts que ceux qu'on sauve —
 		# et que ceux dont les sacs fournissent les pièces (compagnons puis montures).
 		groupe = recrutement.groupe_effectif(character, get_doc)
-		sacs = _sacs_remise(character, groupe + montures.montures_effectives(character, get_doc))
+		sacs = _sacs_remise(character, groupe + montures.montures_porteuses(character, get_doc))
 		q, n, complete, touches = apport.remettre(character, pnj_doc, lieu_id, sacs[1:])
 		if not q or n <= 0:
 			raise HTTPException(status_code=422, detail="Vous n'avez rien de ce qui est demandé.")
 		touches = _reporter_remise(character, sacs, touches)
 		dits = apport.placeholders(character, pnj_doc, lieu_id, _nom_item)
-		recap = None
+		recap = recu = None
 		if complete:
 			recap = quetes.appliquer_recompenses(character, q, compagnons=groupe)
 			focalisation.effacer_si_quete(character, q.get("id"))
 			apport.archiver(character, q, quetes.now_epoch())
+			# Récompense `compagnon` (le Bagage) : son doc AVANT le personnage, comme à l'étable —
+			# un orphelin est ignoré, un index vers le vide ne l'est pas.
+			espece_id = (q.get("recompenses") or {}).get("compagnon")
+			if espece_id:
+				recu = montures.recevoir_compagnon(character, get_doc(espece_id), get_doc)
+			if recu and save_doc(recu) is None:
+				raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 		if save_doc(character) is None:
 			raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 		_sauver_porteurs(touches)
@@ -655,6 +662,9 @@ def _resoudre_apport(character: dict, pnj_doc: dict, lieu_doc: dict, op: str,
 		}
 		if q.get("id") in artisans_legende.epreuves(lieu_doc):
 			reponse["apport"]["ouvre_comptoir"] = True
+		if recu:
+			reponse["apport"]["compagnon"] = recu.get("nom")
+			reponse["groupe_visible"] = True
 		reponse["purse"] = cuivre_to_purse(money_to_cuivre(character))
 		reponse["vitals"] = _vitals_payload(character)
 		if relation_gain is not None:
@@ -1736,7 +1746,7 @@ def _resoudre_transport(character: dict, pnj_doc: dict, lieu_doc: dict, op: str,
 		# ⚠️ Ces MÊMES dicts sont repassés au solde et à la fin de contrat (un seul dict par doc).
 		groupe = recrutement.groupe_effectif(character, get_doc)
 		touches: list = []
-		sacs = _sacs_remise(character, groupe + montures.montures_effectives(character, get_doc))
+		sacs = _sacs_remise(character, groupe + montures.montures_porteuses(character, get_doc))
 		if not transport.livrer_transport(character, q, sacs[1:], touches):
 			# Cargaison incomplète (vendue, jetée) : la quête reste active, le délai court.
 			return noeuds.get("incomplet"), dits
@@ -1932,7 +1942,7 @@ def _resoudre_rang(character: dict, pnj_doc: dict, lieu_doc: dict, op: str,
 		# joueur qui se vide (§7). ⚠️ Les MÊMES dicts de compagnons servent au solde et à la fin
 		# de contrat : un seul dict par doc `aventurier:*`.
 		groupe = recrutement.groupe_effectif(character, get_doc)
-		sacs = _sacs_remise(character, groupe + montures.montures_effectives(character, get_doc))
+		sacs = _sacs_remise(character, groupe + montures.montures_porteuses(character, get_doc))
 		i = chasse.sac_avec_apport(sacs, spec)
 		if i is None:
 			raise HTTPException(status_code=422, detail="Vous n'avez rien de ce qui est demandé.")

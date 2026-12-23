@@ -16,6 +16,12 @@
 # absurde. L'appartenance se prouve comme pour un `aventurier:*` — un doc `monture:*`
 # n'a pas de `user_id`, seul `acquise_par` + statut fait foi (cf. montures_effectives).
 #
+# LE BAGAGE (`est_bagage`, docs/conception_bagage.md) : coffre en poirier savant, compagnon
+# UNIQUE par personnage, doc `monture:*` d'espèce `ESPECE_BAGAGE`. Il ne s'achète pas (récompense
+# `compagnon` d'une quête d'apport), ne compte pas dans le plafond, ne se harnache, ne se relâche
+# ni ne se loge, refuse les contenants, et à 0 PV se FERME un temps réel au lieu de mourir. Fermé,
+# il suit toujours mais n'est plus un PORTEUR (`montures_porteuses`) : rien n'entre ni ne sort.
+#
 # Comme utils/recrutement.py : logique pure, ne sauvegarde JAMAIS (les helpers mutent
 # les docs en place, l'endpoint persiste). World-vars lues via le module (jamais
 # from-import) — elles sont réglables à chaud depuis /admin.
@@ -32,6 +38,8 @@ from utils.characters import (
 	sync_equipment_bonus,
 )
 from utils.consommables import caracts_avec_buffs
+
+ESPECE_BAGAGE = "espece:bagage"
 
 # Les 8 caractéristiques, dans l'ordre de `espece.base_attributes`.
 CARACTS = ["V", "F", "R", "Ag", "Vol", "Int", "Cha", "Ch"]
@@ -79,6 +87,16 @@ def charge_mult(espece_doc: dict) -> float:
 		return float(character_stats.MONTURE_CHARGE_MULT_DEFAUT)
 
 
+def charge_fixe(espece_doc: dict | None) -> int | None:
+	"""Capacité FIXE en kg (`proprietes.charge_fixe_kg`), sans rapport avec la Force : le Bagage.
+	None ⇒ la règle ordinaire (Force × multiplicateur)."""
+	brut = (espece_doc or {}).get("proprietes", {}).get("charge_fixe_kg")
+	try:
+		return max(0, int(brut)) if brut is not None else None
+	except (TypeError, ValueError):
+		return None
+
+
 def prix_de(espece_doc: dict) -> int:
 	"""Prix d'achat en cuivre."""
 	brut = (espece_doc or {}).get("proprietes", {}).get("prix_cuivre")
@@ -100,6 +118,9 @@ def charge_max_monture(monture: dict, get_doc_fn=None) -> int:
 		return charge_max_of(monture)   # un guide porte comme un homme, sans multiplicateur
 	lire = get_doc_fn or get_doc
 	espece = lire(monture.get("espece", "")) if monture.get("espece") else None
+	fixe = charge_fixe(espece)
+	if fixe is not None:
+		return fixe
 	pct = bonus_charge_pct(monture, lire)
 	return int(charge_max_of(monture) * charge_mult(espece) * (1 + pct / 100))
 
@@ -123,8 +144,8 @@ SLOTS_MONTURE = ("monture_dos", "monture_tete", "monture_poitrail")
 
 
 def slot_admis(porteur: dict, slot: str) -> bool:
-	"""Une monture n'équipe que `SLOTS_MONTURE`, un personnage jamais, un guide rien."""
-	if est_guide(porteur):
+	"""Une monture n'équipe que `SLOTS_MONTURE`, un personnage jamais, un guide et le Bagage rien."""
+	if est_guide(porteur) or est_bagage(porteur):
 		return False
 	return (slot in SLOTS_MONTURE) == est_monture(porteur)
 
@@ -254,6 +275,12 @@ def montures_effectives(character: dict, get_doc_fn=None) -> list:
 	return [m for m in montures_possedees(character, get_doc_fn) if not m.get("loge_a")]
 
 
+def montures_porteuses(character: dict, get_doc_fn=None, now: int | None = None) -> list:
+	"""Les montures dont le sac est OUVERT : toutes, sauf un Bagage fermé. Source des sacs du
+	groupe (`recrutement.porteurs_effectifs`, remises de quête)."""
+	return [m for m in montures_effectives(character, get_doc_fn) if not est_ferme(m, now)]
+
+
 def montures_possedees(character: dict, get_doc_fn=None) -> list:
 	"""Toutes les montures du joueur, laissées à l'écurie comprises : c'est ce que compte le
 	plafond du troupeau."""
@@ -269,7 +296,8 @@ def montures_possedees(character: dict, get_doc_fn=None) -> list:
 def peut_acquerir(character: dict, espece_doc: dict, get_doc_fn=None) -> tuple[bool, str]:
 	"""(ok, raison) : plafond du troupeau (écurie comprise), puis fonds. L'ordre compte —
 	annoncer « bourse insuffisante » à quelqu'un qui a déjà son quota serait trompeur."""
-	betes = [m for m in montures_possedees(character, get_doc_fn) if not est_guide(m)]
+	betes = [m for m in montures_possedees(character, get_doc_fn)
+			 if not est_guide(m) and not est_bagage(m)]
 	if len(betes) >= plafond_montures():
 		return False, "Vous ne pouvez pas mener davantage de montures."
 	if money_to_cuivre(character) < prix_de(espece_doc):
@@ -299,6 +327,8 @@ def relacher(character: dict, monture: dict) -> tuple[bool, str]:
 	docs, sans save. Un GUIDE ne se relâche pas : il se congédie à l'auberge (`guides.congedier`)."""
 	if est_guide(monture):
 		return False, "Un guide se congédie dans une auberge."
+	if est_bagage(monture):
+		return False, "Il ne vous quittera pas. Il revient toujours."
 	if monture.get("inventaire"):
 		return False, "Videz son sac avant de la relâcher."
 	if any((monture.get("slots") or {}).values()):
@@ -334,6 +364,57 @@ def tuer(character: dict, monture: dict) -> list:
 		mid for mid in character.get("montures", []) or [] if mid != monture.get("_id")
 	]
 	return cargaison
+
+
+# ── Le Bagage ────────────────────────────────────────────────────────────────────
+
+def est_bagage(porteur: dict) -> bool:
+	return est_monture(porteur) and (porteur or {}).get("espece") == ESPECE_BAGAGE
+
+
+def est_ferme(porteur: dict, now: int | None = None) -> bool:
+	"""Bagage refermé après une défaite. Vérification PARESSEUSE : l'heure passée, il est ouvert."""
+	return est_bagage(porteur) and ferme_encore_s(porteur, now) > 0
+
+
+def ferme_encore_s(porteur: dict, now: int | None = None) -> int:
+	"""Secondes réelles avant réouverture (0 = ouvert)."""
+	maintenant = now_epoch() if now is None else now
+	return max(0, int((porteur or {}).get("ferme_jusqu_a") or 0) - int(maintenant))
+
+
+def fermer(monture: dict, now: int | None = None) -> None:
+	"""À 0 PV il claque son couvercle : rien n'est perdu, tout est inaccessible
+	`BAGAGE_FERMETURE_H` heures réelles. Il se répare dedans. Mute, sans save."""
+	maintenant = now_epoch() if now is None else now
+	monture["ferme_jusqu_a"] = int(maintenant + character_stats.BAGAGE_FERMETURE_H * 3600)
+	derived = _derives_de(monture)
+	monture["currentPV"] = derived.pv_max
+	monture["currentPM"] = derived.pm_max
+	monture["effets_actifs"] = []
+
+
+def recevoir_compagnon(character: dict, espece_doc: dict | None, get_doc_fn=None) -> dict | None:
+	"""Récompense `compagnon` d'une quête : crée le doc et l'attache, UN SEUL par personnage.
+	None s'il en a déjà un, ou si l'espèce est absente. Mute `character`, sans save."""
+	if not espece_doc or any(m.get("espece") == espece_doc.get("_id")
+							 for m in montures_possedees(character, get_doc_fn)):
+		return None
+	monture = creer_monture(espece_doc, {}, character)
+	acquerir(character, monture)
+	return monture
+
+
+def refus_du_porteur(porteur: dict, ref, get_doc_fn=None) -> str:
+	"""Raison pour laquelle ce porteur refuse CET objet, quel qu'en soit le poids (chaîne vide =
+	accepté) : un Bagage fermé n'accepte rien, ouvert il ne veut d'aucun contenant."""
+	if not est_bagage(porteur):
+		return ""
+	if est_ferme(porteur):
+		return "Le couvercle ne s'ouvre pas."
+	if ((get_doc_fn or get_doc)(item_ref_id(ref)) or {}).get("contenant"):
+		return "Le Bagage recrache le contenant et claque le couvercle : jamais un de ces objets dans un autre."
+	return ""
 
 
 # ── Portage ──────────────────────────────────────────────────────────────────────

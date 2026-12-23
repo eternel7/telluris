@@ -101,7 +101,7 @@ def transmettre(source: dict, cible: dict, au_sol: list, idx, item_id, get_doc_f
 		if not recrutement.peut_porter(cible["porteur"], ref):
 			if genre_s == "contenant":
 				contenants.nettoyer(ref_cs)
-			return False, 409, f"{_nom(cible['porteur'])} ne peut pas porter davantage.", None
+			return False, 409, recrutement.raison_refus_port(cible["porteur"], ref, _nom(cible["porteur"])), None
 	elif genre_c == "contenant":
 		pos_cc, doc_cc = contenants.contenant_de(cible["porteur"], cible["index"], cible["item_id"], get_doc_fn)
 		if pos_cc is None:

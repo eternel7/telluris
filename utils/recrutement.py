@@ -967,9 +967,9 @@ def porteurs_effectifs(character: dict, get_doc_fn=None) -> list:
 	SOURCE UNIQUE de « qui porte pour moi » — la preuve d'appartenance est la même des
 	deux côtés (statut + lien vers CE personnage : `embauche`/`embauche_par` pour un
 	compagnon, `acquise`/`acquise_par` pour une monture). L'ordre compte : le client
-	range les montures en fin de liste."""
+	range les montures en fin de liste. Un Bagage FERMÉ n'y est pas (`montures.est_ferme`)."""
 	return (groupe_effectif(character, get_doc_fn)
-			+ montures.montures_effectives(character, get_doc_fn))
+			+ montures.montures_porteuses(character, get_doc_fn))
 
 
 def refs_du_groupe(character: dict, get_doc_fn=None) -> list:
@@ -1004,7 +1004,14 @@ def peut_porter(porteur: dict, ref) -> bool:
 	le poids d'instance (pas le minimum du doc item) au plafond du porteur — délégué à
 	`montures.charge_max_porteur`, qui aiguille entre `charge_max_of` (F×5, non buffée) et
 	la capacité démultipliée d'une monture. Le groupe contient les deux."""
+	if montures.refus_du_porteur(porteur, ref):
+		return False
 	return carried_weight(porteur) + item_ref_weight(ref) <= montures.charge_max_porteur(porteur)
+
+
+def raison_refus_port(porteur: dict, ref, qui: str) -> str:
+	"""Phrase du refus de `peut_porter` : le refus propre au porteur, sinon la charge."""
+	return montures.refus_du_porteur(porteur, ref) or f"{qui} ne peut pas porter davantage."
 
 
 def transferer_ref(source: dict, cible: dict, idx, item_id) -> tuple[bool, str, object]:
@@ -1024,7 +1031,7 @@ def transferer_ref(source: dict, cible: dict, idx, item_id) -> tuple[bool, str, 
 		# elle serait toujours annoncée comme « Le destinataire ».
 		qui = ((cible.get("prenom") or "").strip() or (cible.get("nom") or "").strip()
 			   or "Le destinataire")
-		return False, f"{qui} ne peut pas porter davantage.", None
+		return False, raison_refus_port(cible, ref, qui), None
 
 	refs.pop(pos)
 	source["inventaire"] = refs

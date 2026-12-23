@@ -537,6 +537,10 @@ def collect_loot(
         if carried_weight(doc) + add_w > charge_max + 1e-6:
             nom = snap_par_cid[cid].get("nom", "Ce personnage")
             raise HTTPException(status_code=422, detail=f"Charge maximale dépassée pour {nom}.")
+        refus = next((r for cle in cles
+                      if (r := montures.refus_du_porteur(doc, ref_de_butin(dispo[cle]), get_doc))), "")
+        if refus:
+            raise HTTPException(status_code=422, detail=refus)
 
     # Encaissement en mémoire.
     noms = []

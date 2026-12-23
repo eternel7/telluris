@@ -1,0 +1,18 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/5k02a3fdi3qnj0kxilxl2mgt5dw68cnhj5cc"
+	],
+	"images": {
+		"bagage": "bagage_transparent.webp",
+		"verger": "le_verger_du_pays_de_lu01.webp",
+		"maison": "la_maison_des_mille_mecanismes01.webp",
+		"lu_ban": "lu_ban_humain_m_pays_de_lu01.webp",
+		"dame_yun": "dame_yun_humaine_f_pays_de_lu01.webp",
+		"rong": "rong_enfant_humain_m_pays_de_lu01.webp",
+		"odile": "servante_humaine_f_lion_d_or_lutecia01.webp",
+		"halvard": "calfat_ogre_m_nidaros01.webp"
+	},
+	"echecs": []
+}

@@ -214,7 +214,7 @@ def _payload_ici(character: dict, prop: dict, cat: dict, role: str, extra: dict 
 					   for m in proprietes.montures_logees(character, prop, get_doc)] if gere else [],
 			"logeables": [{"id": m["_id"], "nom": m.get("nom", "Monture"), "charge": bool(m.get("inventaire"))}
 						  for m in montures.montures_effectives(character, get_doc)
-						  if not montures.est_guide(m)] if gere else [],
+						  if not montures.est_guide(m) and not montures.est_bagage(m)] if gere else [],
 		},
 		"mes_proprietes": _mes_proprietes(character, cat),
 		"purse": cuivre_to_purse(money_to_cuivre(character)),
@@ -848,8 +848,8 @@ async def coffre_transferer(current_user: Annotated[dict, Depends(get_current_us
 		if not ok:
 			raise HTTPException(status_code=409, detail=raison)
 	elif not recrutement.peut_porter(porteur, refs[pos]):
-		raise HTTPException(status_code=409, detail="Vous ne pouvez pas porter davantage."
-							if porteur is character else "Ce porteur ne peut pas porter davantage.")
+		raise HTTPException(status_code=409, detail="Vous ne pouvez pas porter davantage." if porteur is character
+							else recrutement.raison_refus_port(porteur, refs[pos], "Ce porteur"))
 	# Dispositifs défensifs : un voleur n'emporte qu'une fraction du coffre par fenêtre.
 	limite = proprietes.vol_limite(prop, cat, employes) if role == proprietes.VISITEUR else None
 	ok, raison = proprietes.vol_coffre_autorise(prop, limite, refs[pos])
@@ -927,10 +927,9 @@ async def atelier_reprendre(current_user: Annotated[dict, Depends(get_current_us
 		ok, raison = contenants.peut_ranger(porteur["inventaire"][pos_c], doc_c, ref, item)
 		if not ok:
 			raise HTTPException(status_code=409, detail=raison)
-	# `charge_max_porteur` : aiguille entre `charge_max_of` et la capacité d'une monture.
-	elif carried_weight(porteur) + poids > montures.charge_max_porteur(porteur):
-		raise HTTPException(status_code=409, detail="Vous ne pouvez pas porter davantage."
-							if porteur is character else "Ce porteur ne peut pas porter davantage.")
+	elif not recrutement.peut_porter(porteur, ref):
+		raise HTTPException(status_code=409, detail="Vous ne pouvez pas porter davantage." if porteur is character
+							else recrutement.raison_refus_port(porteur, ref, "Ce porteur"))
 	if not proprietes.reprendre_produit(atelier, item_id):
 		raise HTTPException(status_code=404, detail="Ce produit n'est plus en rayon.")
 	if pos_c is None:

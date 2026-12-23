@@ -168,7 +168,10 @@ travaille toute pièce apportée de ses familles, même sans recette, après une
 Règles : `docs/lore/systemes/20261222_artisans_de_legende.md` ; les 34 artisans :
 `docs/archives/lore/monde/20261222_artisans_mythiques.md`.
 
-- [ ] **Lot 3, Irlande** : Goibniu, Luchta, Credne ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour
+- [ ] **Lot 3, Lu Ban et le Bagage** (Auteur, 23/12) : écrit, moteur compris. Reste : importer `jsons/bagage_a_importer.json`,
+  recaler les portes de Pékin et le seuil de Tokyo dans l'éditeur.
+  Conception : `docs/conception_bagage.md`.
+- [ ] **Lot 4, Irlande** : Goibniu, Luchta, Credne ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour
   l'atteindre.
 
 ## 7. Colonisation
@@ -381,6 +384,6 @@ Paradis selon la raison de départ, l'indice du mur rouge, la question propre d'
 
 ## 15. Ordre proposé (à arbitrer par l'Auteur)
 
-1. **Artisans de légende** : l'Irlande, dernier des trois lots (§ 6 bis) — ordre décidé par l'Auteur le 22/12.
+1. **Artisans de légende** : Lu Ban et le Bagage, puis l'Irlande (§ 6 bis) — ordre décidé par l'Auteur le 23/12.
 2. **Influence** : les sessions du conseil (§ 6).
 3. **Babylone** (§ 13) ; **Yggdrasil** est en base (22/12).

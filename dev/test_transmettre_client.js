@@ -51,6 +51,18 @@ const GRP = {
 };
 const cles = l => l.map(d => d.cle);
 
+test('le Bagage recrache un contenant, prend le reste, et disparaît quand il est fermé', () => {
+	const bagage = { id: 'monture:bagage', prenom: '', nom: 'Le Bagage', est_bagage: true };
+	const grp = { ...GRP, montures: [bagage], contenants: [],
+		sacs: { ...GRP.sacs, 'monture:bagage': { charge: 0, charge_max: 2500 } } };
+	const ligne = item => destinationsTransmettre(grp, { porteur_id: 'character:moi' }, item).find(d => d.cle === 'monture:bagage');
+	assert.strictEqual(ligne({ poids: 90 }).rentre, true);
+	assert.strictEqual(ligne({ poids: 1, contenant: true }).rentre, false);
+	assert.strictEqual(ligne({ poids: 1, contenant: true }).raison, 'il le recrache');
+	delete grp.sacs['monture:bagage'];   // fermé : le serveur n'envoie plus son sac
+	assert.strictEqual(ligne({ poids: 1 }), undefined);
+});
+
 test('depuis votre sac : tout le groupe porteur, ses contenants, puis le sol — pas vous', () => {
 	const out = destinationsTransmettre(GRP, { porteur_id: 'character:moi' }, { poids: 4 });
 	assert.deepStrictEqual(cles(out), ['aventurier:aldric', 'monture:ane', 'monture:guide',

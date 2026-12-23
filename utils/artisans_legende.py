@@ -5,7 +5,8 @@
 # familles, même sans recette (fouets des Furies, dons de personnages) :
 #
 #   artisan_legende = {
-#     familles: ["arme", "armure_metal"],   # `categorie` de la pièce, tag, OU "bijou" (`est_bijou`)
+#     familles: ["arme", "armure_metal"],   # `categorie` ou `sous_categorie` de la pièce, tag, son id
+#                                           # (`item:…`, pièce sans tag de matière), OU "bijou" (`est_bijou`)
 #     quete: "quete:…",                     # l'épreuve : son comptoir n'ouvre qu'après (absent = ouvert) ;
 #                                           # une LISTE = l'une OU l'autre suffit (épreuve à deux issues)
 #     metier: "grand_arsenal",              # tour de main : matières acceptées sans tag `fabrication_*`
@@ -83,8 +84,8 @@ def travaille(b: dict | None, item_doc: dict | None) -> bool:
 	"""Cette pièce est-elle de ses familles, et se façonne-t-elle ?"""
 	doc = item_doc or {}
 	familles = set((b or {}).get("familles") or [])
-	siennes = {doc.get("categorie")} | set(doc.get("tags") or []) | ({FAMILLE_BIJOU} if est_bijou(doc) else set())
-	return (bool(familles & siennes)
+	siennes = {doc.get("categorie"), doc.get("sous_categorie") or None, doc.get("_id")} | set(doc.get("tags") or []) | ({FAMILLE_BIJOU} if est_bijou(doc) else set())
+	return (bool(familles & (siennes - {None}))
 			and marche.est_personnalisable(doc))
 
 
