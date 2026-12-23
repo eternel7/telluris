@@ -1,0 +1,1469 @@
+[
+  {
+    "_id": "item:tunique_de_barbes_du_geant",
+    "type": "item",
+    "nom": "Tunique de barbes du géant",
+    "description": "Tunique de peaux mal cousues, bordée de barbes de toutes couleurs. Le géant du Mont exige, dit-on, la barbe de chaque seigneur qu'il défie, et en coud une de plus à chaque victoire ; la place de la prochaine reste vide.",
+    "icon": "🧥",
+    "rarete": "legendaire",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "poids": [
+      40,
+      60
+    ],
+    "tags": [
+      "non_personnalisable",
+      "armure_tissu"
+    ],
+    "restriction": {
+      "F": 80
+    },
+    "bonus_pa": 22,
+    "valeur": [
+      {
+        "cu": 2000
+      },
+      {
+        "cu": 4000
+      }
+    ]
+  },
+  {
+    "_id": "item:Armure_de_plates_en_bronze",
+    "type": "item",
+    "nom": "Armure de plates en bronze",
+    "description": "Cuirasse et pièces de bronze à l'antique : solide, mais lourde.",
+    "icon": "🟠",
+    "rarete": "commun",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "poids": [
+      14,
+      18
+    ],
+    "tags": [
+      "armure_metal"
+    ],
+    "bonus_pa": 21,
+    "restriction": {
+      "F": 27
+    },
+    "bonus": {
+      "Ag": -7
+    },
+    "bonus_malus_depl": -1
+  },
+  {
+    "_id": "item:Armure_plates_surcoat",
+    "type": "item",
+    "nom": "Armure de plates + surcoat blanc",
+    "sous_categorie": "",
+    "icon": "⚜️",
+    "description": "Armure de plates complète sous un surcot blanc : l'équipement du chevalier en campagne.",
+    "rarete": "peu_commun",
+    "categorie": "armure",
+    "slots": [
+      "torse"
+    ],
+    "bonus_pa": 25,
+    "bonus": {
+      "Ag": -5
+    },
+    "poids": [
+      13,
+      18.5
+    ],
+    "restriction": {
+      "F": 35
+    },
+    "tags": [
+      "armure_metal"
+    ]
+  },
+  {
+    "_id": "item:Armure_de_plates",
+    "type": "item",
+    "nom": "Armure de plates",
+    "description": "Cuirasse d'acier sur cotte de mailles, avec les pièces de bras et de jambes.",
+    "icon": "⚜️",
+    "rarete": "peu_commun",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "poids": [
+      13,
+      18
+    ],
+    "tags": [
+      "armure_metal"
+    ],
+    "bonus_pa": 25,
+    "restriction": {
+      "F": 31
+    },
+    "bonus": {
+      "Ag": -6
+    }
+  },
+  {
+    "_id": "item:Clibanion",
+    "type": "item",
+    "nom": "Clibanion",
+    "description": "Armure feuilletée : lamelles verticales de métal rivées sur cuir, sur mailles.",
+    "icon": "🛡️",
+    "rarete": "peu_commun",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "poids": [
+      11,
+      16
+    ],
+    "tags": [
+      "armure_metal"
+    ],
+    "bonus_pa": 20,
+    "restriction": {
+      "F": 25
+    },
+    "bonus": {
+      "Ag": -6
+    }
+  },
+  {
+    "_id": "item:Cuirasse_d_ecailles_du_dragon_empereur",
+    "type": "item",
+    "nom": "Cuirasse d'écailles du Dragon Empereur",
+    "icon": "🐉",
+    "description": "Des écailles de dragon empereur cousues en recouvrement sur une armure d'écailles ordinaire, qu'elles éclipsent. Plus vieux que les Anthropes, dit-on.",
+    "rarete": "legendaire",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "poids": 12.0,
+    "tags": [
+      "armure_metal"
+    ],
+    "bonus_pa": 23,
+    "restriction": {
+      "F": 20
+    },
+    "bonus": {
+      "Ag": -5,
+      "R": 3
+    },
+    "bonus_pv": 8,
+    "panoplie": "dragon_empereur",
+    "valeur": [
+      {
+        "cu": 89400
+      },
+      {
+        "cu": 279360
+      }
+    ]
+  },
+  {
+    "_id": "item:Cotte_mailles_benie",
+    "type": "item",
+    "nom": "Cotte de mailles bénie",
+    "sous_categorie": "",
+    "icon": "✨",
+    "description": "Cotte de mailles bénie, un peu plus légère que l'ordinaire, que l'on dit plus sûre aussi.",
+    "rarete": "peu_commun",
+    "categorie": "armure",
+    "slots": [
+      "torse"
+    ],
+    "poids": [
+      9,
+      13
+    ],
+    "bonus": {
+      "Ag": -4
+    },
+    "bonus_pa": 17,
+    "tags": [
+      "armure_metal"
+    ]
+  },
+  {
+    "_id": "item:Armure_d_ecailles",
+    "type": "item",
+    "nom": "Armure d'écailles",
+    "description": "Écailles de métal qui se chevauchent sur un justaucorps de cuir.",
+    "icon": "🐟",
+    "rarete": "commun",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "poids": [
+      9,
+      12
+    ],
+    "tags": [
+      "armure_metal"
+    ],
+    "bonus_pa": 15,
+    "restriction": {
+      "F": 20
+    },
+    "bonus": {
+      "Ag": -5
+    }
+  },
+  {
+    "_id": "item:Armure_annelee",
+    "type": "item",
+    "nom": "Armure annelée",
+    "description": "Broigne de cuir sur laquelle sont cousus des anneaux de fer.",
+    "icon": "⛓️",
+    "rarete": "commun",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "poids": [
+      5,
+      8
+    ],
+    "tags": [
+      "armure_metal"
+    ],
+    "bonus_pa": 10,
+    "bonus": {
+      "Ag": -3
+    }
+  },
+  {
+    "_id": "item:Jaque_de_twrch_trwyth",
+    "type": "item",
+    "nom": "Jaque de Twrch Trwyth",
+    "icon": "🐗",
+    "description": "Un jaque matelassé des soies du sanglier-roi, dures comme des aiguilles. Entre ses oreilles, la bête portait un peigne et des ciseaux.",
+    "rarete": "tres_rare",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "poids": 5.5,
+    "tags": [
+      "armure_cuir"
+    ],
+    "bonus_pa": 12,
+    "bonus": {
+      "Ag": -2,
+      "R": 2,
+      "F": 1
+    },
+    "bonus_pv": 6,
+    "panoplie": "twrch_trwyth",
+    "valeur": [
+      {
+        "cu": 10587
+      },
+      {
+        "cu": 33588
+      }
+    ]
+  },
+  {
+    "_id": "item:Cuirasse_cuir_brut",
+    "type": "item",
+    "nom": "Cuirasse de cuir brut",
+    "sous_categorie": "",
+    "icon": "🧥",
+    "description": "Cuirasse de cuir épais à peine tanné, raide et lourde, mais solide.",
+    "rarete": "commun",
+    "categorie": "armure",
+    "slots": [
+      "torse"
+    ],
+    "poids": [
+      4,
+      6
+    ],
+    "bonus": {
+      "Ag": -5
+    },
+    "bonus_pa": 7,
+    "tags": [
+      "armure_cuir"
+    ]
+  },
+  {
+    "_id": "item:Cuirasse_cuir_noir",
+    "type": "item",
+    "nom": "Cuirasse de cuir noir",
+    "sous_categorie": "",
+    "icon": "🧥",
+    "description": "Cuirasse de cuir bouilli teint en noir.",
+    "rarete": "commun",
+    "categorie": "armure",
+    "slots": [
+      "torse"
+    ],
+    "poids": [
+      3,
+      5
+    ],
+    "bonus": {
+      "Ag": -4
+    },
+    "bonus_pa": 6,
+    "tags": [
+      "armure_cuir"
+    ]
+  },
+  {
+    "_id": "item:Pelisse_d_ulfhedinn",
+    "type": "item",
+    "nom": "Pelisse d'ulfheðinn",
+    "icon": "🐺",
+    "description": "La peau d'un loup géant portée à même le dos, la tête de la bête en capuchon. Les chasseurs de Reykjavik et d'Akureyri s'en couvrent ainsi depuis toujours — mais leurs loups faisaient moitié moins.",
+    "rarete": "peu_commun",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "poids": 4.0,
+    "tags": [
+      "armure_cuir"
+    ],
+    "bonus_pa": 3,
+    "bonus": {
+      "R": 2,
+      "Vol": 2
+    },
+    "valeur": [
+      {
+        "cu": 326
+      },
+      {
+        "cu": 436
+      }
+    ]
+  },
+  {
+    "_id": "item:armure_de_cuir",
+    "type": "item",
+    "nom": "Armure de cuir",
+    "sous_categorie": "",
+    "icon": "🧥",
+    "description": "Armure de cuir bouilli, durcie à la cire : la protection la plus répandue.",
+    "rarete": "commun",
+    "categorie": "armure",
+    "slots": [
+      "torse"
+    ],
+    "poids": [
+      3,
+      5
+    ],
+    "bonus": {
+      "Ag": -3
+    },
+    "bonus_pa": 5,
+    "tags": [
+      "armure_cuir"
+    ]
+  },
+  {
+    "_id": "item:Manteau_de_cour_double",
+    "type": "item",
+    "nom": "Manteau de cour doublé",
+    "description": "Feutre lourd doublé d'une parure de plumassier. On ne le porte pas pour avoir chaud.",
+    "icon": "🧥",
+    "rarete": "rare",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_tissu"
+    ],
+    "poids": [
+      2.5,
+      4
+    ],
+    "bonus_pa": 4,
+    "bonus": {
+      "Cha": 3
+    }
+  },
+  {
+    "_id": "item:Armure_cuir_souple_N",
+    "type": "item",
+    "nom": "Armure de cuir souple noire",
+    "sous_categorie": "",
+    "icon": "🥷",
+    "description": "Armure de cuir souple teint en noir, qui ne craque ni ne brille.",
+    "rarete": "commun",
+    "categorie": "armure",
+    "slots": [
+      "torse"
+    ],
+    "bonus_pa": 4,
+    "poids": [
+      2,
+      4
+    ],
+    "tags": [
+      "armure_cuir"
+    ]
+  },
+  {
+    "_id": "item:Pourpoint_cuir_renf",
+    "type": "item",
+    "nom": "Pourpoint de cuir renforcé",
+    "sous_categorie": "",
+    "icon": "🧥",
+    "description": "Pourpoint de cuir renforcé de plaques cousues entre deux épaisseurs.",
+    "rarete": "commun",
+    "categorie": "armure",
+    "slots": [
+      "torse"
+    ],
+    "poids": [
+      2,
+      4
+    ],
+    "bonus_pa": 5,
+    "bonus": {
+      "Ag": -2
+    },
+    "tags": [
+      "armure_cuir"
+    ]
+  },
+  {
+    "_id": "item:Veste_cuir_souple",
+    "type": "item",
+    "nom": "Veste de cuir souple",
+    "sous_categorie": "",
+    "icon": "🧥",
+    "description": "Veste de cuir souple, qui protège un peu et gêne peu.",
+    "rarete": "commun",
+    "categorie": "armure",
+    "slots": [
+      "torse"
+    ],
+    "poids": [
+      1.5,
+      2.5
+    ],
+    "bonus_pa": 2,
+    "tags": [
+      "armure_cuir"
+    ]
+  },
+  {
+    "_id": "item:Tablier_de_tanneur",
+    "type": "item",
+    "nom": "Tablier de tanneur",
+    "icon": "🦺",
+    "description": "Un tablier de cuir de chêne qui descend aux genoux, bouclé dans le dos. Ce qui coupe et ce qui ronge s'y arrête.",
+    "rarete": "commun",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "poids": 2.0,
+    "bonus_pa": 3,
+    "bonus": {
+      "R": 1
+    }
+  },
+  {
+    "_id": "item:Robe_noire_capuche",
+    "type": "item",
+    "nom": "Robe noire à capuche",
+    "sous_categorie": "",
+    "icon": "🦇",
+    "description": "Robe noire à capuche, légère, pour se fondre dans l'ombre.",
+    "rarete": "commun",
+    "categorie": "armure",
+    "slots": [
+      "torse"
+    ],
+    "poids": [
+      1,
+      2
+    ],
+    "bonus": {
+      "Ag": 3
+    },
+    "tags": [
+      "armure_tissu"
+    ]
+  },
+  {
+    "_id": "item:Pourpoint_colore",
+    "type": "item",
+    "nom": "Pourpoint coloré",
+    "sous_categorie": "",
+    "icon": "🎭",
+    "description": "Pourpoint aux couleurs vives, cousu pour être vu.",
+    "rarete": "commun",
+    "categorie": "armure",
+    "slots": [
+      "torse"
+    ],
+    "poids": 1.2,
+    "bonus": {
+      "Cha": 4
+    },
+    "tags": [
+      "armure_tissu"
+    ]
+  },
+  {
+    "_id": "item:Armure_d_ecailles_955d37e2",
+    "type": "item",
+    "nom": "Armure d'écailles aux Écailles du Grand Dragon",
+    "icon": "🐟",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_metal"
+    ],
+    "description": "Écailles de métal qui se chevauchent sur un justaucorps de cuir. Façonné sur mesure : Morceau de corps de Grand Dragon.",
+    "bonus_pa": 18,
+    "bonus_pv": 10,
+    "bonus": {
+      "Ag": -5,
+      "F": 4
+    },
+    "effets": {
+      "pv": 25
+    },
+    "restriction": {
+      "F": 20
+    },
+    "rarete": "legendaire",
+    "poids": [
+      10.0,
+      14.0
+    ],
+    "valeur": [
+      {
+        "cu": 10064
+      },
+      {
+        "cu": 39192
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Armure_d_ecailles",
+      "matieres": [
+        {
+          "item": "item:grand_dragon_corps_morceau",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Armure_d_ecailles_955d37e2",
+      "cree_at": 1797273980,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Cuirasse_cuir_brut_1e611788",
+    "type": "item",
+    "nom": "Cuirasse de cuir brut du Regard de Pierre",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Cuirasse de cuir épais à peine tanné, raide et lourde, mais solide. Façonné sur mesure : Morceau de aile de Cockatrice.",
+    "bonus_pa": 7,
+    "bonus_pm": 2,
+    "bonus": {
+      "Ag": -4
+    },
+    "rarete": "commun",
+    "poids": [
+      3.0,
+      5.0
+    ],
+    "valeur": [
+      {
+        "cu": 1098
+      },
+      {
+        "cu": 3294
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Cuirasse_cuir_brut",
+      "matieres": [
+        {
+          "item": "item:cockatrice_aile_morceau",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Cuirasse_cuir_brut_1e611788",
+      "cree_at": 1797972489,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Cuirasse_cuir_brut_f8ce09c6",
+    "type": "item",
+    "nom": "Cuirasse de cuir brut des Ossements",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Cuirasse de cuir épais à peine tanné, raide et lourde, mais solide. Façonné sur mesure : Poudre d'os.",
+    "bonus_pa": 7,
+    "bonus_pv": 2,
+    "bonus": {
+      "Ag": -5,
+      "R": 1
+    },
+    "rarete": "commun",
+    "poids": [
+      2.85,
+      4.75
+    ],
+    "valeur": [
+      {
+        "cu": 525
+      },
+      {
+        "cu": 1725
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Cuirasse_cuir_brut",
+      "matieres": [
+        {
+          "item": "item:Poudre_os",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Cuirasse_cuir_brut_f8ce09c6",
+      "cree_at": 1796938424,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Cuirasse_cuir_noir_06bba094",
+    "type": "item",
+    "nom": "Cuirasse de cuir noir aux Écailles de Yamata no Orochi de concorde",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Cuirasse de cuir bouilli teint en noir. Façonné sur mesure : Cristal de concorde, Écailles de Yamata no Orochi.",
+    "bonus_pa": 12,
+    "bonus_pv": 16,
+    "bonus_pm": 8,
+    "bonus": {
+      "Vol": 2
+    },
+    "rarete": "legendaire",
+    "poids": [
+      3.0,
+      5.0
+    ],
+    "valeur": [
+      {
+        "cu": 208445
+      },
+      {
+        "cu": 616920
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Cuirasse_cuir_noir",
+      "matieres": [
+        {
+          "item": "item:cristal_de_concorde",
+          "quantite": 1
+        },
+        {
+          "item": "item:ecailles_yamata_no_orochi",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Cuirasse_cuir_noir_06bba094",
+      "cree_at": 1797890727,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Cuirasse_cuir_noir_0bf665b1",
+    "type": "item",
+    "nom": "Cuirasse de cuir noir aux Crocs du Balaur au cristal d'aurore",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Cuirasse de cuir bouilli teint en noir. Façonné sur mesure : Morceau de tête de Balaur, Cristal composé d'aurore.",
+    "bonus_pa": 6,
+    "bonus_pv": 6,
+    "bonus": {
+      "Ag": -4,
+      "F": 4,
+      "Vol": 1,
+      "V": 1
+    },
+    "effets": {
+      "buffs": {
+        "R": -1
+      },
+      "duree": 2
+    },
+    "rarete": "tres_rare",
+    "poids": [
+      3.0,
+      5.0
+    ],
+    "valeur": [
+      {
+        "cu": 94448
+      },
+      {
+        "cu": 286746
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Cuirasse_cuir_noir",
+      "matieres": [
+        {
+          "item": "item:balaur_tete_morceau",
+          "quantite": 1
+        },
+        {
+          "item": "item:cristal_compose_d_aurore",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Cuirasse_cuir_noir_0bf665b1",
+      "cree_at": 1797890560,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Cuirasse_cuir_noir_20388c88",
+    "type": "item",
+    "nom": "Cuirasse de cuir noir aux Crocs du Balaur aux Écailles du Serpent de Marcel",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Cuirasse de cuir bouilli teint en noir. Façonné sur mesure : Morceau de tête de Balaur, Écailles du Serpent de Marcel.",
+    "bonus_pa": 8,
+    "bonus_pv": 8,
+    "bonus": {
+      "Ag": -4,
+      "F": 3,
+      "Vol": 1,
+      "R": 3
+    },
+    "effets": {
+      "buffs": {
+        "R": -1
+      },
+      "duree": 2
+    },
+    "rarete": "tres_rare",
+    "poids": [
+      3.0,
+      5.0
+    ],
+    "valeur": [
+      {
+        "cu": 8833
+      },
+      {
+        "cu": 23324
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Cuirasse_cuir_noir",
+      "matieres": [
+        {
+          "item": "item:balaur_tete_morceau",
+          "quantite": 1
+        },
+        {
+          "item": "item:ecailles_serpent_de_marcel",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Cuirasse_cuir_noir_20388c88",
+      "cree_at": 1796854377,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Cuirasse_cuir_noir_5dee6e0e",
+    "type": "item",
+    "nom": "Cuirasse de cuir noir aux Crocs du Séraphin",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Cuirasse de cuir bouilli teint en noir. Façonné sur mesure : Tête de Seraphin.",
+    "bonus_pa": 6,
+    "bonus": {
+      "Ag": -4,
+      "Vol": 4,
+      "Int": 2
+    },
+    "effets": {
+      "buffs": {
+        "Vol": -2
+      },
+      "duree": 2
+    },
+    "rarete": "legendaire",
+    "poids": [
+      3.0,
+      5.0
+    ],
+    "valeur": [
+      {
+        "cu": 14446
+      },
+      {
+        "cu": 46376
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Cuirasse_cuir_noir",
+      "matieres": [
+        {
+          "item": "item:seraphin_tete",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Cuirasse_cuir_noir_5dee6e0e",
+      "cree_at": 1797541930,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Cuirasse_cuir_noir_6ca40c05",
+    "type": "item",
+    "nom": "Cuirasse de cuir noir aux Écailles du Dragon Empereur",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Cuirasse de cuir bouilli teint en noir. Façonné sur mesure : Morceau de corps de Dragon Empereur.",
+    "bonus_pa": 9,
+    "bonus_pv": 10,
+    "bonus": {
+      "Ag": -4,
+      "R": 4
+    },
+    "effets": {
+      "pv": 25
+    },
+    "rarete": "legendaire",
+    "poids": [
+      3.0,
+      5.0
+    ],
+    "valeur": [
+      {
+        "cu": 17596
+      },
+      {
+        "cu": 55826
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Cuirasse_cuir_noir",
+      "matieres": [
+        {
+          "item": "item:dragon_empereur_corps_morceau",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Cuirasse_cuir_noir_6ca40c05",
+      "cree_at": 1796854379,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Cuirasse_cuir_noir_84ca364e",
+    "type": "item",
+    "nom": "Cuirasse de cuir noir à la Foulée du Styx au cristal irisé",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Cuirasse de cuir bouilli teint en noir. Façonné sur mesure : Cristal de mana blanc irisé, Jambe de Démon guerrier du Styx.",
+    "bonus_pa": 8,
+    "bonus_pm": 4,
+    "bonus": {
+      "Ag": -2,
+      "F": 3,
+      "Vol": 1,
+      "Int": 2
+    },
+    "effets": {
+      "esquive": 2,
+      "canalisation": 2
+    },
+    "rarete": "tres_rare",
+    "poids": [
+      3.0,
+      5.0
+    ],
+    "valeur": [
+      {
+        "cu": 62944
+      },
+      {
+        "cu": 192234
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Cuirasse_cuir_noir",
+      "matieres": [
+        {
+          "item": "item:cristal_de_mana_blanc_irise",
+          "quantite": 1
+        },
+        {
+          "item": "item:demon_guerrier_du_styx_jambe",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Cuirasse_cuir_noir_84ca364e",
+      "cree_at": 1798006632,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Cuirasse_cuir_noir_86667c81",
+    "type": "item",
+    "nom": "Cuirasse de cuir noir aux Crocs du Dragon Empereur",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Cuirasse de cuir bouilli teint en noir. Façonné sur mesure : Tête de Dragon Empereur.",
+    "bonus_pa": 6,
+    "bonus": {
+      "Ag": -4,
+      "R": 4,
+      "F": 2
+    },
+    "effets": {
+      "buffs": {
+        "Ag": -2
+      },
+      "duree": 2
+    },
+    "rarete": "legendaire",
+    "poids": [
+      3.0,
+      5.0
+    ],
+    "valeur": [
+      {
+        "cu": 17596
+      },
+      {
+        "cu": 55826
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Cuirasse_cuir_noir",
+      "matieres": [
+        {
+          "item": "item:dragon_empereur_tete",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Cuirasse_cuir_noir_86667c81",
+      "cree_at": 1797539340,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Cuirasse_cuir_noir_98bd7132",
+    "type": "item",
+    "nom": "Cuirasse de cuir noir à la Foulée de l'Avatar de concorde",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Cuirasse de cuir bouilli teint en noir. Façonné sur mesure : Morceau de jambe d'Avatar, Cristal de concorde.",
+    "bonus_pa": 12,
+    "bonus_pm": 8,
+    "bonus_pv": 6,
+    "bonus": {
+      "Ag": -4,
+      "Vol": 6,
+      "Int": 2
+    },
+    "rarete": "legendaire",
+    "poids": [
+      3.0,
+      5.0
+    ],
+    "valeur": [
+      {
+        "cu": 203896
+      },
+      {
+        "cu": 615090
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Cuirasse_cuir_noir",
+      "matieres": [
+        {
+          "item": "item:avatar_jambe_morceau",
+          "quantite": 1
+        },
+        {
+          "item": "item:cristal_de_concorde",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Cuirasse_cuir_noir_98bd7132",
+      "cree_at": 1798006757,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Cuirasse_cuir_noir_cee2b94c",
+    "type": "item",
+    "nom": "Cuirasse de cuir noir aux Crocs du Dragon Empereur de concorde",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Cuirasse de cuir bouilli teint en noir. Façonné sur mesure : Cristal de concorde, Tête de Dragon Empereur.",
+    "bonus_pa": 9,
+    "bonus_pm": 8,
+    "bonus_pv": 6,
+    "bonus": {
+      "Ag": -4,
+      "R": 4,
+      "F": 2,
+      "Vol": 2
+    },
+    "effets": {
+      "buffs": {
+        "Ag": -2
+      },
+      "duree": 2
+    },
+    "rarete": "legendaire",
+    "poids": [
+      3.0,
+      5.0
+    ],
+    "valeur": [
+      {
+        "cu": 217657
+      },
+      {
+        "cu": 656373
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Cuirasse_cuir_noir",
+      "matieres": [
+        {
+          "item": "item:cristal_de_concorde",
+          "quantite": 1
+        },
+        {
+          "item": "item:dragon_empereur_tete",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Cuirasse_cuir_noir_cee2b94c",
+      "cree_at": 1797890729,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Cuirasse_cuir_noir_f1000436",
+    "type": "item",
+    "nom": "Cuirasse de cuir noir aux Écailles de Yamata no Orochi",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Cuirasse de cuir bouilli teint en noir. Façonné sur mesure : Écailles de Yamata no Orochi.",
+    "bonus_pa": 9,
+    "bonus_pv": 10,
+    "rarete": "legendaire",
+    "poids": [
+      3.0,
+      5.0
+    ],
+    "valeur": [
+      {
+        "cu": 8384
+      },
+      {
+        "cu": 16373
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Cuirasse_cuir_noir",
+      "matieres": [
+        {
+          "item": "item:ecailles_yamata_no_orochi",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Cuirasse_cuir_noir_f1000436",
+      "cree_at": 1797314845,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Pourpoint_cuir_renf_08224f49",
+    "type": "item",
+    "nom": "Pourpoint de cuir renforcé Pétrifiant",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Pourpoint de cuir renforcé de plaques cousues entre deux épaisseurs. Façonné sur mesure : Tête de Cockatrice.",
+    "bonus_pa": 5,
+    "bonus": {
+      "Ag": -1,
+      "Vol": 1
+    },
+    "effets": {
+      "buffs": {
+        "V": -1
+      },
+      "duree": 2
+    },
+    "rarete": "peu_commun",
+    "poids": [
+      2.0,
+      4.0
+    ],
+    "valeur": [
+      {
+        "cu": 1286
+      },
+      {
+        "cu": 4475
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Pourpoint_cuir_renf",
+      "matieres": [
+        {
+          "item": "item:cockatrice_tete",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Pourpoint_cuir_renf_08224f49",
+      "cree_at": 1797697093,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Pourpoint_cuir_renf_372ea990",
+    "type": "item",
+    "nom": "Pourpoint de cuir renforcé à la Foulée du Prince Démon doré",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Pourpoint de cuir renforcé de plaques cousues entre deux épaisseurs. Façonné sur mesure : Cristal de mana doré, Morceau de jambe de Prince Demon.",
+    "bonus_pa": 8,
+    "bonus_pm": 8,
+    "bonus_pv": 8,
+    "bonus": {
+      "Ag": -2,
+      "F": 4,
+      "Vol": 4,
+      "Int": 2
+    },
+    "effets": {
+      "regen_pm": 1,
+      "regen_pv": 1
+    },
+    "rarete": "legendaire",
+    "poids": [
+      2.0,
+      4.0
+    ],
+    "valeur": [
+      {
+        "cu": 355799
+      },
+      {
+        "cu": 1072017
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Pourpoint_cuir_renf",
+      "matieres": [
+        {
+          "item": "item:cristal_de_mana_dore",
+          "quantite": 1
+        },
+        {
+          "item": "item:prince_demon_jambe_morceau",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Pourpoint_cuir_renf_372ea990",
+      "cree_at": 1797891394,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Pourpoint_cuir_renf_432d3d54",
+    "type": "item",
+    "nom": "Pourpoint de cuir renforcé à la Foulée du Prince Démon",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Pourpoint de cuir renforcé de plaques cousues entre deux épaisseurs. Façonné sur mesure : Morceau de jambe de Prince Demon.",
+    "bonus_pa": 8,
+    "bonus": {
+      "Ag": -2,
+      "F": 4,
+      "Vol": 2
+    },
+    "rarete": "legendaire",
+    "poids": [
+      2.0,
+      4.0
+    ],
+    "valeur": [
+      {
+        "cu": 5717
+      },
+      {
+        "cu": 21275
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Pourpoint_cuir_renf",
+      "matieres": [
+        {
+          "item": "item:prince_demon_jambe_morceau",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Pourpoint_cuir_renf_432d3d54",
+      "cree_at": 1797542372,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Pourpoint_cuir_renf_ae8204cf",
+    "type": "item",
+    "nom": "Pourpoint de cuir renforcé polie",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Pourpoint de cuir renforcé de plaques cousues entre deux épaisseurs. Façonné sur mesure : Pâte à polir.",
+    "bonus_pa": 5,
+    "bonus": {
+      "Ag": -2,
+      "Cha": 1
+    },
+    "rarete": "commun",
+    "poids": [
+      2.0,
+      4.0
+    ],
+    "valeur": [
+      {
+        "cu": 693
+      },
+      {
+        "cu": 2077
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Pourpoint_cuir_renf",
+      "matieres": [
+        {
+          "item": "item:Pate_a_polir",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Pourpoint_cuir_renf_ae8204cf",
+      "cree_at": 1797656196,
+      "lieu": ""
+    }
+  },
+  {
+    "_id": "item:Pourpoint_cuir_renf_df879ada",
+    "type": "item",
+    "nom": "Pourpoint de cuir renforcé à la Corne pure au cristal irisé",
+    "icon": "🧥",
+    "categorie": "armure",
+    "sous_categorie": "",
+    "slots": [
+      "torse"
+    ],
+    "tags": [
+      "armure_cuir"
+    ],
+    "description": "Pourpoint de cuir renforcé de plaques cousues entre deux épaisseurs. Façonné sur mesure : Cristal de mana blanc irisé, Tête de Qilin.",
+    "bonus_pa": 5,
+    "bonus_pm": 10,
+    "bonus": {
+      "Vol": 3,
+      "Cha": 2,
+      "Int": 2
+    },
+    "effets": {
+      "regen_pm": 1,
+      "canalisation": 3,
+      "esquive": 2
+    },
+    "rarete": "tres_rare",
+    "poids": [
+      2.0,
+      4.0
+    ],
+    "valeur": [
+      {
+        "cu": 62179
+      },
+      {
+        "cu": 191157
+      }
+    ],
+    "fabrication": {
+      "base_item": "item:Pourpoint_cuir_renf",
+      "matieres": [
+        {
+          "item": "item:cristal_de_mana_blanc_irise",
+          "quantite": 1
+        },
+        {
+          "item": "item:qilin_tete",
+          "quantite": 1
+        }
+      ],
+      "recette": "recette:commande_Pourpoint_cuir_renf_df879ada",
+      "cree_at": 1797891393,
+      "lieu": ""
+    }
+  }
+]

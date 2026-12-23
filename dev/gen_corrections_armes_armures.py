@@ -88,7 +88,7 @@ CHAMPS = {
 	"Epaulieres_de_plates":       {"bonus_malus_depl": RETIRER},
 	"Jambières_de_plates":        {"poids": 4.0},
 	# 4. Barème PA × poids : un peu alourdies, agilité épargnée
-	"Armure_plates_surcoat":      {"poids": [10.5, 13]},
+	"Armure_plates_surcoat":      {"poids": [13, 18.5]},   # 23/12 : dev/gen_poids_pa_torse.py
 	"Bocle":                      {"poids": [0.8, 1.2]},
 	"Bouclier_chauffe":           {"poids": [3, 4.5], "bonus": {"Ag": -4}},
 	"Bouclier_normand":           {"poids": [4.2, 7], "bonus": {"Ag": -4}},
