@@ -1,7 +1,44 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/1tfb0dkjmxu06pvh3r0lty47lypv7u3cpftg",
-	"lots": [],
-	"images": {},
-	"echecs": []
+	"batch": "batches/o1tj4ugzmjknsk5h6cwsnn9vxcepub2bb78y",
+	"lots": [
+		"batches/1tfb0dkjmxu06pvh3r0lty47lypv7u3cpftg"
+	],
+	"images": {
+		"guilde_comptoir": "guilde_nidaros_comptoir01.webp",
+		"m_abaddon": "abaddon_transparent.webp",
+		"m_samael": "samael_transparent.webp",
+		"pantheon": "pantheon_de_rome01.webp",
+		"corderie": "corderie_europe_nidaros01.webp",
+		"negociant": "negociant_europe_nidaros01.webp",
+		"armurerie": "armurerie_europe_nidaros01.webp",
+		"guilde_reception": "guilde_nidaros_reception01.webp"
+	},
+	"echecs": [],
+	"remplacees": [
+		{
+			"cle": "etable",
+			"fichier": "etable_europe_nidaros02.jpg"
+		},
+		{
+			"cle": "halle_roi",
+			"fichier": "halle_du_roi_nidaros02.jpg"
+		},
+		{
+			"cle": "m_mammon",
+			"fichier": "mammon_transparent01.webp"
+		},
+		{
+			"cle": "m_raphael",
+			"fichier": "raphael_transparent01.webp"
+		},
+		{
+			"cle": "g_rec",
+			"fichier": "guilde_uppsala_reception02.jpg"
+		},
+		{
+			"cle": "p_paimon",
+			"fichier": "paimon_enfer02.jpg"
+		}
+	]
 }

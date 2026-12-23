@@ -30,6 +30,12 @@ PEUPLES = ("Des ogres, des nains, des hobbits, des elfes et des humains vaquent 
 		   "barbe. Pas de texte visible.")
 VETUS = (" Il fait froid : tous, ogres compris, portent tunique de laine à manches, pantalon, bottes et fourrure ; aucun torse "
 		 "nu, aucun pagne.")
+# Second lot : nommer la peau verte, fût-ce pour l'interdire, la faisait revenir (étable, halle du roi) → teints dits en POSITIF.
+PEUPLES_2 = ("Dans la scène, en nombre égal : de grands humains massifs hauts de deux mètres cinquante, à la peau rose pâle et à la "
+			 "barbe blonde ; des nains à barbe rousse et des naines sans barbe aux cheveux tressés ; des hobbits aux boucles "
+			 "brunes ; des elfes à la peau claire et rosée, aux longs cheveux blonds ; des humains. Tous ont la peau claire des "
+			 "gens du Nord et portent tunique de laine à manches longues, pantalon, bottes et manteau de fourrure, dans des bruns, "
+			 "des ocres et des bleus.")
 REF = (" L'image jointe montre ce même personnage : garde exactement son visage, {quoi}, mais dans la pose et le cadrage "
 	   "demandés ici, sans reprendre son décor.")
 
@@ -65,27 +71,37 @@ ENTREES = [
 	_reprise(D, "m_abaddon", ("le visage pâle et calme", "le visage pâle et calme, parfaitement imberbe, sans barbe ni moustache,"),
 			 _ref("imberbe, son heaume et ses cheveux")),
 	_reprise(P, "m_raphael", ("un archange au visage doux et fatigué", "un archange, un homme mûr au visage doux et fatigué, à la "
-							  "courte barbe grise"), _ref("sa courte barbe grise et ses cheveux")),
+							  "courte barbe grise"),
+			 ("Il porte une lourde masse de bronze sur l'épaule ;", "Debout, vu en pied de la tête aux bottes, les deux bottes "
+			  "visibles et posées à plat, il tient dans sa main droite le manche d'une lourde masse de bronze appuyée sur son "
+			  "épaule ; sa main gauche tient l'aiguille ;"), _ref("sa courte barbe grise et ses cheveux")),
 	_reprise(D, "m_samael", ("un bandeau de givre sur les yeux", "le crâne entièrement lisse et chauve, sans cheveux ni tresses, un "
 							 "bandeau de givre sur les yeux"), _ref("son crâne lisse, son bandeau et son armure")),
 	_reprise(D, "m_mammon", ("la peau jaune comme un vieil or", "la peau jaune et ridée comme un vieil or, quelques mèches de cheveux "
-							 "gris en désordre autour d'un crâne dégarni, un long nez crochu"), _ref("ses mèches grises et sa robe")),
+							 "gris en désordre autour d'un crâne dégarni, un long nez crochu"),
+			 ("un trousseau de petites balances à la ceinture", "trois petites balances de changeur à la ceinture, et rien d'autre : "
+			  "aucun pendentif, aucune croix"), _ref("ses mèches grises, ses yeux en pièces de monnaie et sa robe")),
 	_reprise(D, "p_paimon", (
 		"C'est un roi savant au visage doux et imberbe, la peau brune,",
 		"C'est le roi savant de l'image jointe, dont tu gardes exactement le visage : visage doux, parfaitement imberbe, sans barbe "
-		"ni ombre de barbe, la peau brun foncé,")),
+		"ni ombre de barbe, la peau brun foncé,"),
+		("Il écrit à la craie sur sa planchette, et s'interrompt pour écouter.", "La craie à la main, il s'interrompt pour écouter ; "
+		 "la planchette est tournée vers lui, on n'en voit que le dos de bois nu.")),
 	# ── B. Peuples ou marchand non conformes ──
 	_reprise(P, "pantheon", (H.FOULE, PEUPLES)),
 	_reprise(N, "corderie", NORD),
-	_reprise(N, "etable", NORD),
+	_reprise(N, "etable", (H.FOULE, "Au premier plan, la palefrenière : une naine sans barbe, trapue, au visage imberbe, aux "
+							"cheveux gris en désordre, en tablier de cuir, un licol à la main. " + PEUPLES_2)),
 	_reprise(N, "negociant", NORD, ("tonneaux de miel", "tonneaux de miel sans aucune marque, caisses de bois nu")),
 	_reprise(N, "armurerie", NORD, (
 		"forge rougeoyante derrière une large baie", "forge rougeoyante derrière une large baie où travaille à l'enclume le seul "
 		"forgeron, un nain trapu à l'épaisse barbe noire et aux cheveux noirs, en tablier de cuir")),
 	# ── C. Ogres torse nu dans le Grand Nord ──
-	_reprise(U, "g_rec", NORD),
+	_reprise(U, "g_rec", NORD, (U.NORD, "à Uppsala, cité du Grand Nord : une vaste salle close et chauffée, murs de rondins et de "
+							 "pierre grise, haute charpente de bois sombre aux poutres sculptées de bêtes entrelacées, la neige "
+							 "seulement derrière les vitres")),
 	_reprise(N, "guilde_reception", NORD),
-	_reprise(N, "halle_roi", NORD),
+	_reprise(N, "halle_roi", (H.FOULE, PEUPLES_2)),
 ]
 
 REFERENCES = {
