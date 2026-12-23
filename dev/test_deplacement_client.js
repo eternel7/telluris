@@ -354,6 +354,16 @@ t('casesJoignablesExploration : un mur nav ferme le pas (dans les deux sens)', (
 	assert.ok(!k.has('0,0'));
 });
 
+t('casesJoignablesExploration : une case évitée (piège repéré) se contourne, jamais ne se traverse', () => {
+	const plein = [[1, 1, 1], [1, 1, 1]];
+	const j = casesJoignablesExploration(plein, {}, 0, 0, 9, false, new Set(['1,0']));
+	assert.ok(!j.has('1,0'));
+	assert.ok(j.has('2,0'));
+	assert.ok(cheminVers(j, 2, 0).length === 2, 'par la ligne du bas');
+	const couloir = casesJoignablesExploration([[1, 1, 1]], {}, 0, 0, 9, false, new Set(['1,0']));
+	assert.ok(!couloir.has('2,0'), 'un couloir piégé ferme le trajet au clic');
+});
+
 t('casesJoignablesExploration : grille vide ⇒ rien', () => {
 	assert.strictEqual(casesJoignablesExploration(null, {}, 0, 0, 5, false).size, 0);
 });

@@ -140,8 +140,9 @@ function pasAutoriseRegle(regle, cells, nav, dims, x, y, dx, dy) {
 
 // Cases joignables à pied (ou en vol) depuis (x, y) en `portee` pas au plus : BFS 8 directions.
 // Rend une Map "x,y" → { d, px, py } (d = nombre de pas, px/py = case précédente ; le
-// départ a d = 0 et px = py = null).
-function casesJoignablesExploration(cells, nav, x, y, portee, volant) {
+// départ a d = 0 et px = py = null). `evitees` : Set de "x,y" que le trajet ne prend jamais
+// (pièges repérés) — les flèches, elles, y mènent toujours.
+function casesJoignablesExploration(cells, nav, x, y, portee, volant, evitees) {
 	const out = new Map();
 	if (!Array.isArray(cells) || !cells.length) return out;
 	const rows = cells.length;
@@ -154,7 +155,7 @@ function casesJoignablesExploration(cells, nav, x, y, portee, volant) {
 				const nx = cx + dx, ny = cy + dy;
 				if (ny < 0 || ny >= rows || nx < 0 || nx >= (cells[ny] || []).length) continue;
 				const cle = `${nx},${ny}`;
-				if (out.has(cle)) continue;
+				if (out.has(cle) || (evitees && evitees.has(cle))) continue;
 				if (!accesExploration(cells[ny][nx], volant)) continue;
 				if (!navAllows(nav, cx, cy, dx, dy)) continue;
 				out.set(cle, { d, px: cx, py: cy });

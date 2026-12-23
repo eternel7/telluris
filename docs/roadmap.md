@@ -129,7 +129,7 @@ se poser ; ces cités n'en ont presque pas :
 
 ## 5. Fichiers à importer en attente (`jsons/` comparé au dump)
 
-- Aucun au dump `20261222-162641`.
+- `pieges_lieux_a_importer.json` (23/12) : 26 lieux piégés, tags seuls.
 
 # B. Fait, mais pas fini ou pas appliqué partout
 
@@ -186,6 +186,8 @@ Première tranche en jeu depuis le 13/11 ; une seule implantation au dump, au pa
 
 - [ ] Objectif **`eradication` multi-espèces** : absent (« dette assumée », `telluris-quetes-pnj`).
 - [ ] **Cycle de reset** d'un donjon : crochet en place, non câblé.
+- [ ] **Pièges** (23/12 : types, exploration, 26 lieux) : dégâts et densités jamais réglés sur des parties réelles ; pas de
+  fouille volontaire hors combat ; arènes des boss de l'Enfer et reste du monde sans piège.
 - [ ] Énigme ouverte depuis un **passage de donjon** : impossible (dialogue et bouton de lieu seulement).
 - [ ] Énigmes : générateur seul, pas d'éditeur dans `/admin` (prévu « plus tard », `conception_enigmes.md`).
 
@@ -305,7 +307,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 | A | Mu, *Le serpent sous la cité* | en jeu (26/11) |
 | A | *L'Hekla* | en jeu (28/11) ; gardiens interrogeables et Voix de Lucifer (20/12), onze grands démons facultatifs et « Les voix d'en bas » (22/12) |
 | **S** | ***Rome, vers le Paradis*** | en jeu (22/12) ; restent les portes de Rome |
-| S | *Yggdrasil* (Uppsala) | écrit, à importer (`plan_yggdrasil.md`, 22/12), images et grilles comprises |
+| S | *Yggdrasil* (Uppsala) | en jeu (22/12, `plan_yggdrasil.md`), images et grilles comprises |
 | S+ | *Celui qui était avant* | une ligne de trame |
 
 - [ ] **Paradis — portes de Rome** : neuf cases posées sur le sol praticable le plus proche du monument, à ajuster
@@ -316,7 +318,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 - [x] **Yggdrasil — cadrage** (22/12) : `docs/plan_yggdrasil.md`.
 - [x] **Uppsala — séance de lore** (22/12) : `docs/lore/cites/20261222_histoire_d_uppsala.md`.
 - [x] **Uppsala — la cité** (22/12) : `dev/gen_uppsala.py` — cité, Guilde, trois tertres, route de Scandinavie.
-- [x] **Yggdrasil — production** (22/12) : `dev/gen_quetes_d_yggdrasil.py`, à importer.
+- [x] **Yggdrasil — production** (22/12) : `dev/gen_quetes_d_yggdrasil.py`, en base.
 - [x] **Yggdrasil — images** (22/12) : `dev/gen_images_yggdrasil.py`, 34 images, quatre grilles de combat relevées.
 - [ ] **S+** : cadrage, Yggdrasil étant arbitré depuis le 22/12.
 
@@ -381,4 +383,4 @@ Paradis selon la raison de départ, l'indice du mur rouge, la question propre d'
 
 1. **Artisans de légende** : l'Irlande, dernier des trois lots (§ 6 bis) — ordre décidé par l'Auteur le 22/12.
 2. **Influence** : les sessions du conseil (§ 6).
-3. **Babylone** (§ 13) ; **Yggdrasil** est écrit (22/12), à importer.
+3. **Babylone** (§ 13) ; **Yggdrasil** est en base (22/12).
