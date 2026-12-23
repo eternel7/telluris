@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
+<script src="{{ script_url('session.js') }}"></script>
+<meta charset="UTF-8">
+<title>Telluris — {{ title }}</title>
+<link rel="icon" type="image/png" href="{{ url_for('icons', path='favicon.svg') }}" sizes="any">
+{% include "part-polices.html" %}
+{% include "part-defilement.html" %}
+{#
+	Carte des CHANGEMENTS DE VOCATION (/admin/vocations) — données : utils/carte_vocations (docs et
+	barème relus à l'affichage, jamais recopiés ici). Lecture seule, habillage de /play.
+	Logique pure (chemins, coûts) verrouillée par dev/test_carte_vocations_client.js.
+#}
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#1a1a24;--deep:#2c2c38;--lift:#3a3a4a;--ink:#e0e0e0;--soft:#c5c5c5;--out:#ffd700;--in:#7db4ea;--line:#4a4a5a;--bronze:#c8a96e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cinzel,Georgia,serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,60px) max(4vw,16px)}
+section>*,header>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:clamp(28px,3vw,38px)}
+p{margin:.6em 0 0;max-width:66ch}.soft{color:var(--soft)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header{padding-bottom:0}
+#haut{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;padding-top:8px}
+#roue{display:block;width:100%;height:auto}
+#roue g[data-v]{cursor:pointer;outline:none}
+#roue text{fill:var(--ink);font:700 25px Cinzel,Georgia,serif}
+#roue .cadre{fill:none;stroke:var(--line);stroke-width:5}
+#roue .loin{opacity:.68}
+#roue .out .cadre{stroke:var(--out);stroke-width:8}#roue .in .cadre{stroke:var(--in);stroke-width:8}
+#roue .duo .cadre2{stroke:var(--in);stroke-width:5}#roue .cadre2{fill:none}
+#roue .moi .cadre{stroke:var(--ink);stroke-width:10}
+#roue g:focus-visible .cadre{stroke:#fff;stroke-width:14}
+.arc{fill:none;stroke:var(--line);stroke-width:2.5;opacity:.6}
+.arc.o{stroke:var(--out);stroke-width:7;opacity:1}.arc.i{stroke:var(--in);stroke-width:4;opacity:.95}
+#fiche .tete{display:flex;gap:18px;align-items:center}
+#fiche .tete img{width:clamp(96px,11vw,136px);border-radius:50%;border:4px solid var(--ink);flex:none}
+#fiche h4{margin:24px 0 8px;font-size:17px}
+#fiche h4.o{color:var(--out)}#fiche h4.i{color:var(--in)}
+.jetons{display:flex;flex-wrap:wrap;gap:8px}
+.jeton{display:flex;align-items:center;gap:10px;min-height:48px;padding:3px 16px 3px 4px;border:0;border-radius:99px;background:var(--lift);text-align:left;line-height:1.15}
+.jeton:hover{background:#216460}
+.jeton img{width:44px;height:44px;border-radius:50%;border:3px solid var(--out)}
+.i+.jetons img{border-color:var(--in)}
+.jeton small{display:block;font-size:13px;color:var(--soft)}
+#voyage{background:var(--deep)}
+form{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;align-items:end}
+label{display:grid;gap:5px;font-size:15px;color:var(--soft);flex:1 1 200px}
+select,input{height:48px;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 12px;width:100%}
+.bt{height:48px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}.bt:hover{background:var(--lift)}
+#chemin{display:flex;flex-wrap:wrap;row-gap:22px;margin:32px auto 0;padding:0;list-style:none}
+#chemin li{display:flex;align-items:flex-start}
+#chemin figure{margin:0;width:112px;text-align:center;line-height:1.2}
+#chemin img{width:88px;border-radius:50%;border:4px solid var(--line);display:block;margin:0 auto 8px}
+#chemin li:first-child img{border-color:var(--ink)}#chemin li:last-child img{border-color:var(--out)}
+.pas{width:78px;padding-top:12px;text-align:center;color:var(--out);font-weight:700;line-height:1.1}
+.pas svg{display:block;width:100%;height:18px;margin-top:4px}
+#bilan{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:26px}
+#bilan b{font:700 34px Cinzel,serif;color:var(--out)}
+#deux{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:0}
+.barre{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;align-items:center;margin-top:6px;font-variant-numeric:tabular-nums}
+.barre div{display:flex;align-items:center;gap:8px}
+.barre i{display:block;height:20px;background:var(--line);border-radius:0 4px 4px 0;flex:none}
+.barre.ici i{background:var(--out)}.barre.ici{font-weight:700}
+dl{margin:18px 0 0}dt{font-weight:700;font-size:18px}dd{margin:2px 0 16px;color:var(--soft)}
+#toutes{background:var(--deep)}
+#grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:6px 36px;margin-top:22px}
+.ligne{display:grid;grid-template-columns:64px 26px minmax(0,1fr);gap:8px;align-items:center;padding:12px 0;border:0;border-bottom:1px solid var(--lift);background:none;text-align:left;width:100%;line-height:1.3}
+.ligne:hover{background:var(--bg)}
+.ligne img{width:64px;border-radius:50%;display:block}.ligne svg{width:26px}
+.ligne span span{display:block;color:var(--out)}
+@media(max-width:820px){ #haut,#deux{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){ #chemin figure{width:92px}#chemin img{width:72px}.pas{width:60px}}
+/* ── Habillage de l'IHM (/play) : panneaux à double filet, titres or, boutons ardoise ── */
+body{padding:10px;--border-color:var(--line)}
+header,section{max-width:1280px;margin-inline:auto;background:var(--deep)!important;border:4px double var(--line);padding:clamp(18px,2.6vw,34px) clamp(12px,2.6vw,34px)}
+header{border-bottom:0;padding-bottom:6px}#premier{border-top:0}
+section+section{margin-top:10px}
+h1,h2,h3{color:var(--out)}
+h1{font-size:clamp(28px,3.6vw,44px)}h2{font-size:clamp(22px,2.4vw,30px);padding-bottom:10px;border-bottom:2px solid var(--line)}
+#fiche{background:rgba(34,34,34,.9);border:1px solid #444;border-radius:12px;padding:clamp(14px,2vw,24px)}
+#fiche .tete img{border:2px solid var(--bronze);border-radius:8px}#fiche .tete .soft{color:var(--bronze)}
+.jeton,.bt,select{background:var(--lift);border:1px solid var(--line);border-radius:4px}
+.jeton{padding-right:12px}.jeton img{border-width:2px}
+.jeton:hover,.bt:hover{background:var(--lift);border-color:var(--out);color:var(--out)}
+.barre i{background:var(--bronze);border-radius:0}.barre.ici{color:var(--out)}
+#roue .cadre,.arc{stroke:#66667c}#roue .out .cadre,.arc.o{stroke:var(--out)}#roue .in .cadre,.arc.i{stroke:var(--in)}#roue .moi .cadre{stroke:#fff}
+.retour{color:var(--bronze);text-decoration:none;display:inline-block;padding:4px 0 10px}.retour:hover{color:var(--out)}
+.ligne{border-bottom-color:var(--line)}.ligne:hover{background:rgba(0,0,0,.25)}.ligne span span{color:var(--bronze)}.ligne b,dt{color:var(--ink)}
+#chemin img{border-color:var(--bronze)}
+</style>
+</head>
+<body>
+<header><a class="retour" href="/admin">⟵ Administration</a><h1 id="titre"></h1>
+<p>Touchez un portrait : en or, ce qu'il peut devenir ; en bleu, les vocations qui mènent à lui.</p></header>
+<section id="premier" style="padding-top:0"><div id="haut"><svg id="roue" role="group" aria-label="Roue des vocations"></svg><div id="fiche" aria-live="polite"></div></div></section>
+
+<section id="voyage"><h2>D'une vocation à l'autre</h2>
+<p class="soft" id="portee"></p>
+<form id="f"><label>Vocation actuelle<select id="de"></select></label><label>Vocation visée<select id="a"></select></label>
+<label>Niveau actuel<select id="n"></select></label><label>Autres vocations déjà pratiquées<select id="k"></select></label></form>
+<ol id="chemin"></ol><div id="bilan"></div>
+<p class="soft">Prix calculé si toutes les étapes sont nouvelles pour vous et quittées au niveau 0, sans y monter.</p></section>
+
+<section><div id="deux"><div><h2>Partir tôt coûte moins cher</h2><p class="soft" id="legprix"></p><div id="prix"></div></div>
+<div><h2>Ce que le changement implique</h2><dl>
+<dt>Rien n'est perdu</dt><dd>Sorts, compétences et niveaux de chaque vocation sont conservés.</dd>
+<dt>Vous repartez aspirant</dt><dd>La nouvelle vocation commence au niveau 0, sans équipement ni sort offerts.</dd>
+<dt>L'apprentissage suit la vocation du moment</dt><dd>On n'apprend que ce qu'enseigne la vocation en cours.</dd>
+<dt>Le retour est toujours ouvert</dt><dd>Une vocation déjà pratiquée se reprend à son niveau, même sans flèche, pour <span id="retour-cout"></span> au plus.</dd>
+<dt>Papillonner se paie</dt><dd>Chaque autre vocation pratiquée renchérit le prochain changement autant qu'un niveau : × <span id="facteur"></span>.</dd></dl></div></div></section>
+
+<section id="toutes"><h2>Tous les passages</h2><div id="grille"></div></section>
+<script>
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+// Tous les plus courts chemins de `a` à `b` ([] si inaccessible) ; graphe = {id: [ids]}.
+function plusCourtsChemins(graphe,a,b){
+	let front=[[a]];const vus=new Set([a]);
+	while(front.length){
+		const ok=front.filter(c=>c.at(-1)===b);if(ok.length)return ok;
+		const suite=front.flatMap(c=>(graphe[c.at(-1)]||[]).filter(x=>!vus.has(x)).map(x=>[...c,x]));
+		suite.forEach(c=>vus.add(c.at(-1)));front=suite;
+	}
+	return[];
+}
+// Coût de chaque étape : on part du niveau n avec k autres vocations ; ensuite chaque étape est
+// quittée au niveau 0, avec une vocation pratiquée de plus.
+function coutsEtapes(prix,nb,n,k){return Array.from({length:nb},(_,i)=>prix[i?k+i:n+k])}
+{
+const CARTE={{ carte | tojson }};
+// Vocation sans portrait déposé : pastille à son initiale.
+const sansPortrait=v=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><rect width="220" height="220" fill="#3a3a4a"/><text x="110" y="145" text-anchor="middle" font-size="100" font-family="serif" fill="#c8a96e">${escapeHtml(v.nom[0]||'?')}</text></svg>`);
+const V=CARTE.vocations.map(v=>({...v,nom:escapeHtml(v.nom),magie:escapeHtml(v.magie),texte:escapeHtml(v.texte),img:v.img||sansPortrait(v)}));
+const $=i=>document.getElementById(i),M=Object.fromEntries(V.map(v=>[v.id,v]));
+const NMAX=CARTE.niveau_max,prix=e=>CARTE.prix[e],G=Object.fromEntries(V.map(v=>[v.id,v.vers]));
+const vient=id=>V.filter(v=>v.vers.includes(id)).map(v=>v.id);
+const pts=n=>n+(n>1?' points':' point');
+const connue=(id,i)=>M[id]?id:V[i%V.length].id;
+const S={moi:connue('demoniste',0),de:connue('guerrier',0),a:connue('voleur',1),n:String(Math.min(1,NMAX)),k:'0',alt:0};
+
+// ── Roue ──
+const R=370,r=52,pos=V.map((v,i)=>{const t=(i/V.length)*2*Math.PI-Math.PI/2;return{t,x:R*Math.cos(t),y:R*Math.sin(t)}});
+const ix=Object.fromEntries(V.map((v,i)=>[v.id,i]));
+function arc(a,b,cls){
+	const p=pos[ix[a]],q=pos[ix[b]],dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy);
+	// courbe tirée vers le centre, décalée selon le sens : l'aller et le retour ne se superposent pas
+	const cx=(p.x+q.x)*.22-dy/L*26,cy=(p.y+q.y)*.22+dx/L*26;
+	const bord=(m,d)=>{const l=Math.hypot(cx-m.x,cy-m.y);return[m.x+(cx-m.x)/l*d,m.y+(cy-m.y)/l*d]};
+	const s=bord(p,r+4),e=bord(q,r+(cls?20:4));
+	return `<path class="arc ${cls}" d="M${s}Q${cx},${cy} ${e}"${cls?` marker-end="url(#m${cls})"`:''}/>`;
+}
+function roue(){
+	const petit=$('roue').clientWidth<520,d=petit?432:610,moi=S.moi,out=M[moi].vers,inn=vient(moi);
+	$('roue').setAttribute('viewBox',`${-d} ${-d} ${2*d} ${2*d}`);
+	const fl=(i,c,w)=>`<marker id="m${i}" viewBox="0 0 10 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="${w}" markerHeight="${w}" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--${c})"/></marker>`;
+	$('roue').innerHTML=`<defs>${fl('o','out',30)}${fl('i','in',24)}<clipPath id="rond"><circle r="${r}"/></clipPath></defs>`
+	+V.flatMap(v=>v.vers.filter(b=>v.id!==moi&&b!==moi).map(b=>arc(v.id,b,''))).join('')
+	+inn.map(a=>arc(a,moi,'i')).join('')+out.map(b=>arc(moi,b,'o')).join('')
+	+V.map((v,i)=>{
+		const p=pos[i],o=out.includes(v.id),n=inn.includes(v.id),c=v.id===moi?'moi':o?(n?'out duo':'out'):n?'in':'loin';
+		const g=Math.cos(p.t)<-.001,deg=p.t*180/Math.PI+(g?180:0),mots=v.nom.length>14&&v.nom.includes(' ')?[v.nom.slice(0,v.nom.indexOf(' ')),v.nom.slice(v.nom.indexOf(' ')+1)]:[v.nom];
+		const txt=petit?'':`<g transform="rotate(${deg})">${mots.map((m,j)=>`<text x="${g?-r-16:r+16}" y="${8+(j-(mots.length-1)/2)*26}" text-anchor="${g?'end':'start'}">${m}</text>`).join('')}</g>`;
+		return `<g class="${c}" data-v="${v.id}" role="button" tabindex="0" aria-label="${v.nom}" aria-pressed="${v.id===moi}" transform="translate(${p.x} ${p.y})"><image href="${v.img}" x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" clip-path="url(#rond)"/><circle class="cadre" r="${r}"/><circle class="cadre2" r="${r+8}"/>${txt}</g>`}).join('');
+}
+const jeton=(id,s)=>`<button class="jeton" data-v="${id}"><img src="${M[id].img}" alt=""><span>${M[id].nom}${s?`<small>${s}</small>`:''}</span></button>`;
+function fiche(){
+	const v=M[S.moi],inn=vient(v.id);
+	$('fiche').innerHTML=`<div class="tete"><img src="${v.img}" alt=""><div><h3>${v.nom}</h3><span class="soft">${v.magie?'Magie : '+v.magie:'Sans magie'}</span></div></div><p>${v.texte}</p>
+	<h4 class="o">Peut devenir</h4><div class="jetons">${v.vers.map(b=>jeton(b,M[b].vers.includes(v.id)?'aller et retour':'sens unique')).join('')}</div>
+	<h4 class="i">Accessible depuis</h4><div class="jetons">${inn.map(a=>jeton(a)).join('')}</div>`;
+}
+function choisir(id,monter){
+	S.moi=id;const foc=document.activeElement?.closest?.('#roue g');
+	if(id!==S.de){S.de=id;if(S.a===id)S.a=M[id].vers[0]||id;S.alt=0}
+	tout();if(foc)$('roue').querySelector(`[data-v="${id}"]`).focus({preventScroll:true});
+	if(monter)$('premier').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+
+// ── Itinéraire ──
+function voyage(){
+	for(const i of['de','a','n','k'])$(i).value=S[i];
+	if(S.de===S.a){$('chemin').innerHTML='';$('bilan').innerHTML="<span>C'est déjà votre vocation.</span>";return}
+	const L=plusCourtsChemins(G,S.de,S.a);
+	if(!L.length){$('chemin').innerHTML='';$('bilan').innerHTML="<span>Aucun chemin ne mène à cette vocation.</span>";return}
+	const c=L[S.alt%L.length],n=+S.n,k=+S.k;
+	const couts=coutsEtapes(CARTE.prix,c.length-1,n,k),tot=couts.reduce((x,y)=>x+y,0);
+	$('chemin').innerHTML=c.map((id,i)=>`<li>${i?`<div class="pas">${couts[i-1]} pts<svg viewBox="0 0 78 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9H66M58 2L70 9L58 16" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>`:''}<figure><img src="${M[id].img}" alt=""><figcaption>${M[id].nom}</figcaption></figure></li>`).join('');
+	$('bilan').innerHTML=`<span><b>${pts(tot)}</b> pour ${c.length-1} changement${c.length>2?'s':''}</span>`+(L.length>1?`<button class="bt" id="autre">Autre chemin (${S.alt%L.length+1} sur ${L.length})</button>`:'');
+}
+function tarifs(){
+	const k=+S.k,max=prix(NMAX+k);
+	$('legprix').textContent=`Points d’attribut pour une vocation nouvelle, selon le niveau de celle que vous quittez${k?`, avec ${k} autre${k>1?'s':''} déjà pratiquée${k>1?'s':''}`:''}.`;
+	$('prix').innerHTML=Array.from({length:NMAX+1},(_,n)=>`<div class="barre${n===+S.n?' ici':''}"><span>Niv. ${n}</span><div><i style="width:calc((100% - 60px)*${prix(n+k)/max})"></i>${prix(n+k)}</div></div>`).join('');
+}
+function tout(){roue();fiche();voyage();tarifs()}
+
+const alpha=[...V].sort((a,b)=>a.nom.localeCompare(b.nom,'fr')),opt=alpha.map(v=>`<option value="${v.id}">${v.nom}</option>`).join('');
+$('de').innerHTML=$('a').innerHTML=opt;
+$('n').innerHTML=Array.from({length:NMAX+1},(_,i)=>`<option>${i}</option>`).join('');
+$('k').innerHTML=Array.from({length:CARTE.autres_max+1},(_,i)=>`<option>${i}</option>`).join('');
+$('grille').innerHTML=alpha.map(v=>`<button class="ligne" data-v="${v.id}" data-haut="1"><img src="${v.img}" alt=""><svg viewBox="0 0 26 18" aria-hidden="true"><path d="M1 9H22M15 2L23 9L15 16" fill="none" stroke="var(--out)" stroke-width="3"/></svg><span><b>${v.nom}</b><span>${v.vers.map(b=>M[b].nom).join(', ')}</span></span></button>`).join('');
+document.addEventListener('click',e=>{
+	if(e.target.closest('#autre')){S.alt++;voyage();$('autre').focus();return}
+	const c=e.target.closest('[data-v]');if(c)choisir(c.dataset.v,c.dataset.haut);
+});
+$('roue').addEventListener('keydown',e=>{const c=e.target.closest('[data-v]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();choisir(c.dataset.v)}});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('f').addEventListener('change',e=>{S[e.target.id]=e.target.value;S.alt=0;if(e.target.id==='de')S.moi=S.de;tout()});
+let large=0;const ro=new ResizeObserver(()=>{const w=$('roue').clientWidth;if(w!==large){large=w;roue()}});
+const nb=V.reduce((s,v)=>s+v.vers.length,0);
+$('titre').textContent=`${V.length} vocations, ${nb} passages`;
+$('retour-cout').textContent=pts(CARTE.retour);
+$('facteur').textContent=String(CARTE.facteur).replace('.',',');
+const dist=V.flatMap(x=>V.filter(y=>y!==x).map(y=>(plusCourtsChemins(G,x.id,y.id)[0]||[]).length-1));
+$('portee').textContent=dist.some(d=>d<0)?'Certaines vocations ne sont pas accessibles depuis toutes les autres.':`Toute vocation peut en atteindre n'importe quelle autre, en ${Math.max(...dist)} changements au plus.`;
+tout();ro.observe($('roue'));
+}
+</script>
+</body>
+</html>

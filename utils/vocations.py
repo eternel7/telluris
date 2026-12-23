@@ -56,11 +56,15 @@ def nb_autres_pratiquees(character: dict) -> int:
 	return len([v for v in _niveaux(character) if v != voc])
 
 
-def cout_nouvelle(character: dict) -> int:
-	"""Prix d'un changement vers une vocation NOUVELLE (arrondi au plus proche, ½ vers le haut)."""
-	exposant = niveau_courant(character) + nb_autres_pratiquees(character)
+def prix_nouvelle(exposant: int) -> int:
+	"""Barème d'une vocation NOUVELLE pour n + k (arrondi au plus proche, ½ vers le haut)."""
 	brut = character_stats.VOC_CHANGEMENT_BASE * character_stats.VOC_CHANGEMENT_FACTEUR ** exposant
 	return int(math.floor(brut + 0.5))
+
+
+def cout_nouvelle(character: dict) -> int:
+	"""Prix d'un changement vers une vocation NOUVELLE."""
+	return prix_nouvelle(niveau_courant(character) + nb_autres_pratiquees(character))
 
 
 def cout_retour(character: dict) -> int:
