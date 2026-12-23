@@ -1,6 +1,6 @@
 # Conception — Lu Ban et le Bagage
 
-- **Créée :** 23/12/2026. **Statut :** décidé par l'Auteur (trois questionnaires, 23/12/2026) ; écrit, à importer (`jsons/bagage_a_importer.json`, `dev/gen_bagage.py`). Images à faire.
+- **Créée :** 23/12/2026. **Statut :** décidé par l'Auteur (trois questionnaires, 23/12/2026) ; écrit, à importer (`jsons/bagage_a_importer.json`, `dev/gen_bagage.py`). Images faites.
 - **Sources :** `docs/a trier/introduire-le-bagage-dans-telluris.md`, `docs/a trier/artisans-mythiques-telluris.md`.
 - **Récit :** `docs/lore/monde/20261222_artisans_mythiques.md` § Le pays de Lu.
 
@@ -109,4 +109,4 @@ Doc `monture:*` d'espèce `espece:bagage` ; règles dans `utils/montures.py` § 
 - **Hors du lot** : absorption d'un adversaire et riposte, entretien au mana, jalousie, humeurs.
 - **Provisoire, à recaler dans l'éditeur** : les quatre portes de Pékin, le seuil de Pékin [65, 27] et celui de Tokyo [30, 14].
 - **Effet de bord voulu** : reliée à son pays, la guilde de Pékin peut proposer des quêtes en *Chine du Nord* dès que ce pays a des rencontres ; le portail Tokyo ↔ Pékin entre au tableau de Notre-Dame.
-- **Images** : `dev/gen_images_bagage.py`, huit images, après accord sur le coût.
+- **Images** : `dev/gen_images_bagage.py`, huit images faites le 23/12. Le Bagage est détouré avec `dev/detourer_image.py --dur 26 --doux 46` : les seuils par défaut mordent sur le bois.
