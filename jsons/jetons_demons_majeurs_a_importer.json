@@ -1,0 +1,148 @@
+[
+  {
+    "_id": "espece:demon_majeur_de_la_destinee",
+    "_rev": "13-55958bd90dc7379641cd45adf4a28408",
+    "type": "espece",
+    "nom": "Demon Majeur de la Destinee",
+    "jeton": {
+      "taille": "2x2",
+      "forme": "rectangle"
+    },
+    "genre": "m",
+    "image": "demon_majeur_de_la_destinee_transparent.webp",
+    "description": "Seigneur infernal manipulant le fil du destin, ses machinations s'étendent sur des générations entières.",
+    "base_attributes": {
+      "V": {
+        "min": 6,
+        "max": 8
+      },
+      "F": {
+        "min": 45,
+        "max": 70
+      },
+      "R": {
+        "min": 45,
+        "max": 70
+      },
+      "Ag": {
+        "min": 35,
+        "max": 55
+      },
+      "Vol": {
+        "min": 75,
+        "max": 110
+      },
+      "Int": {
+        "min": 60,
+        "max": 90
+      },
+      "Cha": {
+        "min": 45,
+        "max": 70
+      },
+      "Ch": {
+        "min": 30,
+        "max": 70
+      }
+    },
+    "tags": [
+      "demon",
+      "infernal",
+      "boss",
+      "legendaire",
+      "magique",
+      "humanoide",
+      "insensible_furtivite",
+      "magie_demonologie_8",
+      "magie_demonologie_10_seigneur_mage",
+      "ia_artilleur_mage",
+      "ia_artilleur_heros_mage",
+      "ia_artilleur_seigneur_mage",
+      "chef"
+    ],
+    "items": [
+      "item:Sceptre_os",
+      "item:Baton_cornu",
+      "item:dague_rituelle",
+      "item:Robe_noire_capuche",
+      "item:Cape_de_plumes_noires",
+      "item:Gants_runiques"
+    ],
+    "proprietes": {},
+    "armure_naturelle": 1,
+    "effectif": [
+      1,
+      1
+    ]
+  },
+  {
+    "_id": "espece:demon_majeur_de_la_destruction",
+    "_rev": "11-70cb6f29c6644344317e2cc7e6739523",
+    "type": "espece",
+    "nom": "Demon Majeur de la Destruction",
+    "jeton": {
+      "taille": "3x2",
+      "forme": "rectangle"
+    },
+    "genre": "m",
+    "image": "demon_majeur_de_la_destruction_transparent.webp",
+    "description": "Seigneur infernal incarnant la dévastation pure, son passage ne laisse derrière lui que ruines et cendres.",
+    "base_attributes": {
+      "V": {
+        "min": 6,
+        "max": 8
+      },
+      "F": {
+        "min": 75,
+        "max": 115
+      },
+      "R": {
+        "min": 70,
+        "max": 110
+      },
+      "Ag": {
+        "min": 30,
+        "max": 50
+      },
+      "Vol": {
+        "min": 60,
+        "max": 90
+      },
+      "Int": {
+        "min": 30,
+        "max": 50
+      },
+      "Cha": {
+        "min": 0,
+        "max": 0
+      },
+      "Ch": {
+        "min": 50,
+        "max": 80
+      }
+    },
+    "tags": [
+      "demon",
+      "infernal",
+      "boss",
+      "legendaire",
+      "humanoide",
+      "chef"
+    ],
+    "items": [
+      "item:Kanabo",
+      "item:Morgenstern",
+      "item:Hache_de_guerre",
+      "item:Harnois_du_grand_arsenal",
+      "item:Epaulieres_acier_gravees",
+      "item:Gantelets_de_plates",
+      "item:Bottes_de_fer"
+    ],
+    "proprietes": {},
+    "armure_naturelle": 3,
+    "effectif": [
+      1,
+      1
+    ]
+  }
+]

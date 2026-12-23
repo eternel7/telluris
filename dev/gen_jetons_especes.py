@@ -90,8 +90,8 @@ TABLE = {
 	"cyclope": ("2x2", "rectangle"),
 	"dearg_due": None,
 	"demon_guerrier": ("2x2", "rectangle"),  # image large (épée, queue) : ~0,55 case sur 1x1 (Auteur, 09/12)
-	"demon_majeur_de_la_destinee": None,
-	"demon_majeur_de_la_destruction": ("2x2", "rectangle"),
+	"demon_majeur_de_la_destinee": ("2x2", "rectangle"),  # agrandi (Auteur, 23/12)
+	"demon_majeur_de_la_destruction": ("3x2", "rectangle"),  # agrandi (Auteur, 23/12) ; « 2x3 » n'est pas un gabarit admis
 	"demon_mineur": None,
 	"demon_servant": None,
 	"doppleganger": None,
@@ -380,6 +380,22 @@ TABLE = {
 	"garm": ("2x2", "ellipse"),
 	"heimdall": None,
 	"nidhoggr": ("4x3", "capsule"),
+	# Bestiaire médiéval : gabarits déjà en base (dump du 23/12), repris tels quels.
+	"agneau_vegetal_de_tartarie": None,
+	"blemmye": None,
+	"bonnacon": ("1x2", "ellipse"),
+	"cynocephale": None,
+	"eale": ("1x2", "ellipse"),
+	"hircocerf": ("1x2", "ellipse"),
+	"homme_au_sac": None,
+	"hydrus": ("1x2", "ellipse"),
+	"ichneumon": None,
+	"leucrocotta": ("1x2", "ellipse"),
+	"monoceros": ("1x2", "ellipse"),
+	"monopode": None,
+	"nopperabo": None,
+	"parandrus": ("1x2", "ellipse"),
+	"pard": ("1x2", "ellipse"),
 }
 
 
