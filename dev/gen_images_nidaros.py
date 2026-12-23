@@ -85,7 +85,7 @@ ENTREES = [
 	("guilde_comptoir", "lieu", "guilde_nidaros_comptoir", "La Maison des Partants, comptoir", _salle(
 		"du comptoir de la Guilde des aventuriers : un comptoir taillé dans le flanc d'un navire, avec ses bordages et ses "
 		"clous de fer, des casiers à rouleaux derrière, une balance, des peaux et des griffes de monstres à estimer, un "
-		"escalier raide qui monte au fond ; derrière le comptoir se tient une employée naine aux tresses grises")),
+		"escalier raide qui monte au fond ; derrière le comptoir se tient une employée naine aux tresses grises, sans barbe")),
 	("guilde_bureau", "lieu", "guilde_nidaros_bureau", "La Maison des Partants, bureau du maître", _salle(
 		"du bureau du maître de la Guilde des aventuriers, sous le toit : une petite pièce en forme d'étrave, une fenêtre "
 		"ronde ouverte sur le fjord, une table couverte de cartes marines sans texte, un siège de barreur en guise de "

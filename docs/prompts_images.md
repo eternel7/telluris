@@ -22,6 +22,15 @@ Gabarits de prompts pour générer les illustrations du jeu (Gemini). Chaque gab
 - ⚠️ **Échelle du tenancier en façade** (même date : tenancier peint plus grand que tout le monde, pire en nain/hobbit — le portrait joint est un gros plan dont le modèle gardait la taille) : `echelle_scene` pose un repère absolu (humain = un tiers de l'image), la taille de la lignée, « jamais la plus grande figure », plan moyen.
 - ⚠️ **Âge des tenanciers** (10/10/2026) : des **adultes de tous âges** (`AGES` : huit âges, un seul vieux), et l'âge tiré est **redit** dans le prompt pour que le modèle ne le vieillisse pas — le vieillissement touchait toutes les Lignées (hobbits peut-être exceptés).
 
+### 0.2 ter Naine : toujours « sans barbe »
+
+⚠️ **Dès qu'un prompt parle d'une naine, il écrit « sans barbe » dans la même phrase** (Auteur, 23/12/2026) : portrait, façade, décor, silhouette au second plan, illustration de livre, sans exception. « Une naine aux tresses grises » seul donne un nain barbu : `guilde_nidaros_comptoir01`, réceptionniste barbue dans le décor, imberbe sur son portrait.
+
+- Formule : « une naine **sans barbe**, aux longues tresses grises… » ; pour un personnage au premier plan : « au visage parfaitement imberbe, sans barbe ni moustache ».
+- Foule : « les nains sont barbus, les naines sont **sans barbe** ».
+- Constat du même lot (23/12/2026) : « aucune peau verte » a rendu des ogres et un elfe VERTS ; dire les teints en positif (« peau claire et rosée ») plutôt que nommer la couleur interdite.
+- PNJ visible dans un décor ET sur un portrait : les deux prompts portent la même description (barbe ou non, cheveux, teint), portrait joint en référence (§ 0.5).
+
 ### 0.2 bis Modèle
 
 **`gemini-3.1-flash-lite-image`** (Flash Lite) par défaut : le moins cher, celui qu'utilise l'auteur. `gemini-2.5-flash-image` a servi aux essais v1-v3 de Berga.

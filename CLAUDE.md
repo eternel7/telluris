@@ -508,7 +508,7 @@ Règles qui valent **partout** ; les compétences ne répètent que ce qui leur 
 
 **21. Jamais de commit (ni de push) sans demande explicite de l'utilisateur.** Une tâche terminée, un lien de téléchargement à fournir ou une règle qui le suggère ne valent pas demande : proposer le commit en une ligne, attendre le « oui ». **Exception — session cloud** (claude.ai/code, conteneur distant) : commit et push autorisés sans demande sur une branche **autre que `main`** (la branche de développement de la session) ; jamais sur `main`.
 
-**22. Images Gemini : toujours en mode batch.** Toute génération d'image par l'API Gemini passe par l'API batch (−50 %), via les fonctions de `dev/gen_images_magasins.py` (`soumettre_lot`, `statut_lot`, `reponses_lot`) et le modèle par défaut `MODELE_GEMINI` ; modèle de départ : `dev/gen_images_mu.py` (compter → avancer). Jamais d'appel interactif `generateContent` ni d'autre modèle (Nano Banana…) sans demande explicite de l'utilisateur pour cette génération. Annoncer le coût estimé avant de soumettre un lot.
+**22. Images Gemini : toujours en mode batch.** Toute génération d'image par l'API Gemini passe par l'API batch (−50 %), via les fonctions de `dev/gen_images_magasins.py` (`soumettre_lot`, `statut_lot`, `reponses_lot`) et le modèle par défaut `MODELE_GEMINI` ; modèle de départ : `dev/gen_images_mu.py` (compter → avancer). Jamais d'appel interactif `generateContent` ni d'autre modèle (Nano Banana…) sans demande explicite de l'utilisateur pour cette génération. Annoncer le coût estimé avant de soumettre un lot. ⚠️ Dès qu'un prompt parle d'une **naine**, il écrit « **sans barbe** » (Auteur, 23/12/2026 ; `docs/prompts_images.md` § 0.2 ter).
 
 ## Core Design Patterns
 
