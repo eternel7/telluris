@@ -113,6 +113,7 @@ from utils import icones_cites as icones_cites_util
 from utils import serveur as serveur_util
 from utils import journal_serveur
 from utils import grimoires as grimoires_util
+from utils import carte_vocations
 from utils import catalogue_capacites
 from utils import catalogue_matieres
 from utils import lore as lore_util
@@ -2433,6 +2434,29 @@ def admin_matieres(request: Request, current_user: Annotated[User, Depends(get_c
 		request=request,
 		name="admin_matieres.html",
 		context={"title": "Matières de fabrication"}
+	)
+
+
+@app.get("/admin/vocations", response_class=HTMLResponse)
+def admin_vocations(request: Request, current_user: Annotated[User, Depends(get_current_user)]):
+	"""Carte des changements de vocation : roue des passages, itinéraire chiffré, barème
+	(cf. utils/carte_vocations)."""
+	redirect = _require_admin_page(request, current_user)
+	if redirect:
+		return redirect
+
+	def portrait(vid):
+		chemin = f"vocations/{vid}.webp"
+		if not os.path.isfile(os.path.join("templates/resources/icons", chemin)):
+			return ""
+		return request.url_for("icons", path=chemin).path
+
+	return templates.TemplateResponse(
+		request=request,
+		name="admin_vocations.html",
+		context={"title": "Changements de vocation",
+				 "carte": carte_vocations.carte(get_doc("rules:vocations"),
+												get_doc("rules:vocations_transitions"), portrait)}
 	)
 
 
