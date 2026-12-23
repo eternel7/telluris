@@ -129,8 +129,7 @@ se poser ; ces cités n'en ont presque pas :
 
 ## 5. Fichiers à importer en attente (`jsons/` comparé au dump)
 
-- `pieges_lieux_a_importer.json` (23/12) : 26 lieux piégés, tags seuls.
-- `pieges_yggdrasil_a_importer.json` (23/12) : racine rongée et col de Jötunheim, pièges en marchant seulement.
+Aucun : tout est dans le dump du 23/12 (08:21).
 
 # B. Fait, mais pas fini ou pas appliqué partout
 
