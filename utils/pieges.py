@@ -55,6 +55,8 @@ TYPES = {
 	"poix": {"nom": "Nappe de poix brûlante", "icon": "🔥", "effets": {"regen_pv": -1, "buffs": {"V": -1}}, "duree": 2},
 	"braise": {"nom": "Dalle ardente", "icon": "♨️", "effets": {"regen_pv": -1}, "duree": 3},
 	"givre": {"nom": "Dalle de givre", "icon": "❄️", "effets": {"buffs": {"V": -1, "Ag": -4}}, "duree": 2},
+	"congere": {"nom": "Congère creuse", "icon": "🏔️", "effets": {"buffs": {"V": -1, "F": -4}}, "duree": 2},
+	"bois_ronge": {"nom": "Bois rongé qui cède", "icon": "🪵", "effets": {"buffs": {"Ag": -4}}, "duree": 2},
 	"glyphe": {"nom": "Glyphe de torpeur", "icon": "🔯", "effets": {"regen_pm": -1, "buffs": {"Vol": -5}}, "duree": 3},
 }
 
