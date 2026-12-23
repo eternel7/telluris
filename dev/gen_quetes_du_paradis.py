@@ -1915,7 +1915,8 @@ def generer(par_id, rangs_fn=None):
 	manquants = [i for i in REQUIS if i not in par_id]
 	if manquants:
 		sys.exit("ERREUR : absents du dump : " + ", ".join(manquants))
-	relus = [gizurr(par_id[GIZURR]), lucifer(par_id[LUCIFER]), commanderie(par_id[COMMANDERIE_REYKJAVIK])]
+	# Gizurr : avant / après la descente jusqu'à Lucifer (source unique, dev/gen_dialogues_apres_lucifer.py).
+	relus = [H.APRES_LUCIFER.adapter(gizurr(par_id[GIZURR])), lucifer(par_id[LUCIFER]), commanderie(par_id[COMMANDERIE_REYKJAVIK])]
 	neufs = (les_lieux_de_rome() + les_sanctuaires() + les_lieux_du_paradis()
 			 + [isleifr(), gregoire(), hilaire(), othon(), aelis(), spiculus(), cassia(), fabia(), junia(), alberic(),
 				marozia(), petronille(), acca(), pierre(), metatron(), michel_trone(), michel_contumace()]

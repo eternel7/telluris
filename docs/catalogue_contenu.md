@@ -174,6 +174,14 @@ Contenu : `dev/gen_grands_demons.py` (+ espèces `dev/gen_monstres_grands_demons
 
 Verrouillé par `tests/test_grands_demons.py`.
 
+### L'Enfer avant / après Lucifer (23/12)
+Contenu : `dev/gen_dialogues_apres_lucifer.py` → `jsons/dialogues_apres_lucifer_a_importer.json` (37 PNJ : forteresse, Limbes, gardiens, détenus, grands démons).
+- **Repère** : `passages` au cœur du Cocyte (`max: 0` / `min: 1`), sans drapeau neuf. `CADUQUES` = questions masquées après, `REPLIQUES` = réplique d'après de chacun.
+- `adapter(doc)` est appelée par `gen_quetes_de_l_hekla`, `gen_quetes_du_paradis` et `gen_grands_demons` : les rejouer garde l'état. Un PNJ neuf de l'Enfer s'ajoute à `REPLIQUES`.
+- ⚠️ `gen_maitres_ecoles` réécrit Sæmundr d'Akureyri en entier : rejouer celui-ci ensuite.
+
+Verrouillé par `tests/test_dialogues_apres_lucifer.py`.
+
 ### Élise, herboriste naine — scènes au fil des passages
 Contenu : `jsons/pnj_elise_herboriste_a_importer.json` (`pnj:elise_herboriste`, `pnj:aubergiste_du_coq_de_lutece`, `lieu:le_coq_de_lutece` — auberge en bas à droite de Lutecia, porte (80,40)).
 - Scènes par passage au Coq : S1 au 1ᵉʳ seulement (une première rencontre ne se rejoue pas) · S2 répétée du 2ᵉ au 6ᵉ (`min 2, max 6`) · S3 dès le 7ᵉ (`min 7`, rattrapable au 8ᵉ) · S4 au 8ᵉ. La plus récente **en tête**, libellés tous distincts (verrouillé). Élise présente tant que `passages ≤ 8` ; l'aubergiste dès 9 — « partie hier matin » au 9ᵉ, panier et corps retrouvés à partir du 10ᵉ. ⚠️ Ces bornes sont écrites en six endroits du JSON (choix d'Élise, de l'aubergiste, conditions de présence du lieu) : les décaler ensemble.

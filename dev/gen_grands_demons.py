@@ -36,6 +36,7 @@ def _charger(nom):
 
 
 H = _charger("gen_quetes_de_l_hekla")
+import gen_dialogues_apres_lucifer as APRES_LUCIFER  # noqa: E402 — avant / après la descente (source unique)
 import gen_images_grands_demons as IMAGES  # noqa: E402
 import gen_monstres_grands_demons as M  # noqa: E402
 
@@ -1266,6 +1267,8 @@ def generer(par_id, rangs_fn=None):
 		sys.exit("ERREUR : absents du dump : " + ", ".join(manquants))
 	relus = [seuil(par_id[SEUIL]), lucifer(par_id[LUCIFER])] + poster_temoins(par_id)
 	neufs = (les_lieux() + les_demons() + les_petits() + [aelis_temoins(par_id[AELIS])] + les_salles() + les_liens() + les_objets())
+	for d in neufs:
+		APRES_LUCIFER.adapter(d)
 	neufs = H.garder_grilles_de_la_base(H.garder_portes_de_la_base(H.garder_lieux_de_la_base(neufs, par_id), par_id), par_id)
 	vue = {**par_id, **{d["_id"]: d for d in les_objets()}}      # les kits citent les pièces neuves
 	return armer(avec_debouches(M.docs_monstres(vue, rangs_fn)), par_id) + relus + neufs
