@@ -1,8 +1,9 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/o1tj4ugzmjknsk5h6cwsnn9vxcepub2bb78y",
+	"batch": null,
 	"lots": [
-		"batches/1tfb0dkjmxu06pvh3r0lty47lypv7u3cpftg"
+		"batches/1tfb0dkjmxu06pvh3r0lty47lypv7u3cpftg",
+		"batches/o1tj4ugzmjknsk5h6cwsnn9vxcepub2bb78y"
 	],
 	"images": {
 		"guilde_comptoir": "guilde_nidaros_comptoir01.webp",
@@ -12,7 +13,13 @@
 		"corderie": "corderie_europe_nidaros01.webp",
 		"negociant": "negociant_europe_nidaros01.webp",
 		"armurerie": "armurerie_europe_nidaros01.webp",
-		"guilde_reception": "guilde_nidaros_reception01.webp"
+		"guilde_reception": "guilde_nidaros_reception01.webp",
+		"m_raphael": "raphael_transparent.webp",
+		"m_mammon": "mammon_transparent.webp",
+		"p_paimon": "paimon_enfer01.webp",
+		"etable": "etable_europe_nidaros01.webp",
+		"g_rec": "guilde_uppsala_reception01.webp",
+		"halle_roi": "halle_du_roi_nidaros01.webp"
 	},
 	"echecs": [],
 	"remplacees": [
