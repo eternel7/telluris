@@ -144,5 +144,15 @@ t('/play charge le script et ouvre l\'antichambre sur le hook `influence`', () =
 	assert.ok(/if \(data\.influence\) ouvrirInfluence\(data\.influence\);/.test(play));
 });
 
+t('course d\'une personnalité soldée : le toast tait la relation (null), jamais « relation null »', () => {
+	const play = fs.readFileSync(path.join(RACINE, 'templates', 'play_town_telluris.html'), 'utf8');
+	const src = /function _livraisonTexte\(tr\) \{[\s\S]*?\r?\n\}/.exec(play);
+	assert.ok(src, '_livraisonTexte introuvable');
+	vm.runInThisContext(src[0]);
+	assert.strictEqual(_livraisonTexte({ xp: 30, relation: null }), '📦 Livré ! ✨ +30 XP');
+	assert.strictEqual(_livraisonTexte({ xp: 30, relation: 51 }), '📦 Livré ! ✨ +30 XP, 🤝 relation 51');
+	assert.ok(play.includes('showToast(_livraisonTexte(data.transport)'));
+});
+
 console.log(`\n${passes} OK, ${echecs} échec(s)`);
 process.exit(echecs ? 1 : 0);
