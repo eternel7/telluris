@@ -63,6 +63,7 @@ def _charger(nom):
 
 
 V = _charger("gen_vestiges_premier_passage")
+import gen_dialogues_apres_lucifer as APRES_LUCIFER  # noqa: E402 — avant / après la descente (source unique)
 import gen_monstres_hekla as M  # noqa: E402
 
 # Champs qu'un lieu lit sur son `modele` : RECOPIE de `db.config.CHAMPS_MODELE_LIEU` (importer db.config ici
@@ -1716,7 +1717,7 @@ def generer(par_id, rangs_fn=None):
 			 + objets())
 	for d in neufs:
 		if d.get("type") == "pnj":
-			ajouter_repliques_caracteristiques(d)
+			APRES_LUCIFER.adapter(ajouter_repliques_caracteristiques(d))
 	garder_dialogues_de_la_base(neufs, par_id)
 	return M.docs_monstres(par_id, rangs_fn) + relus + garder_grilles_de_la_base(garder_portes_de_la_base(garder_lieux_de_la_base(neufs, par_id), par_id), par_id)
 

@@ -1,6 +1,6 @@
 # Conception — Lu Ban et le Bagage
 
-- **Créée :** 23/12/2026. **Statut :** décidé par l'Auteur (trois questionnaires, 23/12/2026) ; écrit, à importer (`jsons/bagage_a_importer.json`, `dev/gen_bagage.py`). Images faites.
+- **Créée :** 23/12/2026. **Statut :** décidé par l'Auteur (trois questionnaires, 23/12/2026) ; écrit et importé (`dev/gen_bagage.py`). Images faites.
 - **Sources :** `docs/a trier/introduire-le-bagage-dans-telluris.md`, `docs/a trier/artisans-mythiques-telluris.md`.
 - **Récit :** `docs/lore/monde/20261222_artisans_mythiques.md` § Le pays de Lu.
 
