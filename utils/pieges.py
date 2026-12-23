@@ -37,6 +37,27 @@ import re
 # (utils/bois.py) : le `:` est réservé aux `_id`.
 TAG_RE = re.compile(r"^pieges_(\d+)_(\d+)$")
 
+# TYPES de pièges d'un lieu : tags `pieges_type_<cle>` (un ou plusieurs, chaque piège en tire
+# un). Aucun tag de type ⇒ le « Piège » ordinaire, dégâts seuls. Le préfixe commun `pieges_`
+# les tient hors des thèmes (`variantes_monstre.PREFIXES_SANS_THEME`).
+# Effets PAR POINT de danger, bornes des effets de monstre et de pose déjà en jeu (V −5,
+# Ag −20, poison −4) : au danger 4, une nappe de poix coûte 4 V et 4 PV par tour. Même bloc `effets`
+# que les pièges posés ; durée en tours du porteur.
+PREFIXE_TYPE = "pieges_type_"
+TYPES = {
+	"lame": {"nom": "Lame à balancier", "icon": "🗡️", "effets": {"regen_pv": -1}, "duree": 2},
+	"pieux": {"nom": "Fosse à pieux", "icon": "🕳️", "effets": {"buffs": {"V": -1}}, "duree": 2},
+	"dard": {"nom": "Dard empoisonné", "icon": "💉", "effets": {"regen_pv": -1}, "duree": 4},
+	"eboulis": {"nom": "Voûte descellée", "icon": "🪨", "effets": {"buffs": {"Ag": -3}}, "duree": 2},
+	"collet": {"nom": "Collet de chaînes", "icon": "⛓️", "effets": {"buffs": {"V": -1, "Ag": -5}}, "duree": 2},
+	"ossements": {"nom": "Ossements agrippeurs", "icon": "🦴", "effets": {"buffs": {"V": -1}}, "duree": 3},
+	"miasme": {"nom": "Poche de miasmes", "icon": "🤢", "effets": {"regen_pv": -1, "buffs": {"F": -4}}, "duree": 3},
+	"poix": {"nom": "Nappe de poix brûlante", "icon": "🔥", "effets": {"regen_pv": -1, "buffs": {"V": -1}}, "duree": 2},
+	"braise": {"nom": "Dalle ardente", "icon": "♨️", "effets": {"regen_pv": -1}, "duree": 3},
+	"givre": {"nom": "Dalle de givre", "icon": "❄️", "effets": {"buffs": {"V": -1, "Ag": -4}}, "duree": 2},
+	"glyphe": {"nom": "Glyphe de torpeur", "icon": "🔯", "effets": {"regen_pm": -1, "buffs": {"Vol": -5}}, "duree": 3},
+}
+
 # Plafond de pièges d'une salle : borne de sûreté contre une faute de frappe
 # (`pieges_400_2`), pas un réglage de jeu.
 PIEGES_MAX = 30
@@ -122,6 +143,37 @@ def parametres_du_tag(tags) -> tuple | None:
 	return None
 
 
+def types_du_tag(tags) -> list:
+	"""Clés de TYPES portées par les tags `pieges_type_<cle>`, dans l'ordre ; inconnue ⇒ ignorée."""
+	cles = [str(t or "").strip()[len(PREFIXE_TYPE):] for t in tags or []
+			if str(t or "").strip().startswith(PREFIXE_TYPE)]
+	return [c for c in cles if c in TYPES]
+
+
+def effets_de_type(cle: str, danger: int) -> dict:
+	"""Bloc `effets` d'un type au danger donné : chaque effet × danger, durée du type."""
+	t = TYPES.get(cle)
+	if not t:
+		return {}
+	d = _borne(_as_int(danger, 1), DANGER_MIN, DANGER_MAX)
+	effets = {k: (v * d if not isinstance(v, dict) else {c: n * d for c, n in v.items()})
+			  for k, v in t["effets"].items()}
+	return dict(effets, duree=t["duree"])
+
+
+def source_de(piege: dict) -> dict:
+	"""Identité de l'effet qu'un piège laisse : par TYPE, jamais par piège — deux dards ne
+	se cumulent pas (non-cumul par source, `consommables.poser_effet`)."""
+	p = piege or {}
+	return {"id": "piege:" + str(p.get("type") or p.get("id") or ""),
+			"nom": p.get("nom") or "Piège", "icon": p.get("icon") or "🪤"}
+
+
+def recit(piege: dict) -> str:
+	"""« un piège », ou « un piège (Dard empoisonné) » quand le piège a un type."""
+	return f"un piège ({piege['nom']})" if (piege or {}).get("type") else "un piège"
+
+
 def degats_de(danger: int) -> str:
 	"""Dégâts d'un piège de danger donné : `<danger>D6` (1D6 … 5D6)."""
 	return f"{_borne(_as_int(danger, 1), DANGER_MIN, DANGER_MAX)}D6"
@@ -165,20 +217,23 @@ def nouveau_piege(pid: str, camp: str, x: int, y: int, danger: int, *, cases=Non
 
 
 def placer_pieges(cells: list, dims: dict, departs, interdites, qte: int, danger: int,
-				  rand_fn=None, prefixe: str = "piege_") -> list:
+				  rand_fn=None, prefixe: str = "piege_", types=(), au_sol_fn=None) -> list:
 	"""Tire `qte` pièges `camp:"monde"` sur des cases au sol, hors `interdites` et à au
 	moins PIEGES_DISTANCE_DEPART (Chebyshev) de chaque case de `departs`.
 
 	Moins de cases éligibles que demandé ⇒ moins de pièges : on ne se replie JAMAIS sur une
-	case proche du départ. `rand_fn` : flottant dans [0, 1) (défaut `random.random`)."""
+	case proche du départ. `rand_fn` : flottant dans [0, 1) (défaut `random.random`).
+	`types` : clés de TYPES, une tirée par piège. `au_sol_fn(cells, x, y)` : case admise
+	(défaut `case_au_sol`, la marche en COMBAT)."""
 	rand_fn = rand_fn or random.random
+	au_sol_fn = au_sol_fn or case_au_sol
 	departs = [(int(x), int(y)) for x, y in (departs or [])]
 	interdites = {(int(x), int(y)) for x, y in (interdites or [])}
 	w, h = int((dims or {}).get("x", 0) or 0), int((dims or {}).get("y", 0) or 0)
 	candidates = []
 	for y in range(h):
 		for x in range(w):
-			if (x, y) in interdites or not case_au_sol(cells, x, y):
+			if (x, y) in interdites or not au_sol_fn(cells, x, y):
 				continue
 			if any(_cheby_cases((x, y), d) < PIEGES_DISTANCE_DEPART for d in departs):
 				continue
@@ -189,8 +244,17 @@ def placer_pieges(cells: list, dims: dict, departs, interdites, qte: int, danger
 		j = i + int(rand_fn() * (len(candidates) - i))
 		j = min(j, len(candidates) - 1)
 		candidates[i], candidates[j] = candidates[j], candidates[i]
-	return [nouveau_piege(f"{prefixe}{i}", CAMP_MONDE, x, y, danger)
+	return [_piege_du_monde(f"{prefixe}{i}", x, y, danger, types, rand_fn)
 			for i, (x, y) in enumerate(candidates[:n])]
+
+
+def _piege_du_monde(pid: str, x: int, y: int, danger: int, types, rand_fn) -> dict:
+	types = list(types or ())
+	if not types:
+		return nouveau_piege(pid, CAMP_MONDE, x, y, danger)
+	cle = types[min(int(rand_fn() * len(types)), len(types) - 1)]
+	return dict(nouveau_piege(pid, CAMP_MONDE, x, y, danger, effets=effets_de_type(cle, danger),
+							  nom=TYPES[cle]["nom"], icon=TYPES[cle]["icon"]), type=cle)
 
 
 def cases_carre(cx: int, cy: int, rayon: int, cells: list) -> list:

@@ -37,7 +37,7 @@ from utils.marche import (
 from utils.lieux import get_lieu_links, get_lieu_directions, est_cite_de_depart, connexions_du_lieu, noeud_destination, lieu_est_ville_image
 from utils import donjon
 from utils import tresor as tresor_util
-from utils.combat import instantiate_monsters, instantiate_rencontre, create_combat_doc, resolve_first_turns, finalize_combat, build_monster_snapshot
+from utils.combat import instantiate_monsters, instantiate_rencontre, create_combat_doc, resolve_first_turns, finalize_combat, build_monster_snapshot, _crediter_xp_membre
 from utils import combat_arrivee
 from utils.zones import resolve_zone_event, load_zone_defs_for_lieu, resolve_recolte, peupler_lieu
 from utils import zones as zones_util
@@ -46,6 +46,7 @@ from utils import calendrier
 from utils import bois
 from utils import carcasse
 from utils import consommables
+from utils import pieges_exploration
 from utils import charge_magie
 from utils import vol as vol_util
 from utils import traversee as traversee_util
@@ -1043,6 +1044,11 @@ def move_character(
 				chute = vol_util.chute_exploration(character_to_update, lieu_doc)
 				if chute:
 					access = get_lieu_directions(current_user, lieu_doc, character_to_update["position"])
+				# PIÈGES du lieu (utils/pieges_exploration.py), sur la case d'arrivée définitive. Les
+				# compagnons touchés ou crédités sont sauvés par `_apply_world_turn_groupe`, plus bas.
+				pieges_pas = (pieges_exploration.au_pas(
+					character_to_update, compagnons, vol_util.vol_actif(character_to_update),
+					crediter_fn=_crediter_xp_membre) if ground_cleared or chute else None)
 				marquer_joue(character_to_update)
 				# Hors de la boucle d'événements, une autre action du MÊME joueur peut avoir
 				# écrit entre-temps : CouchDB refuse (`_rev`) — le dire, le client rebondit.
@@ -1061,8 +1067,39 @@ def move_character(
 				# docs relation + un doc lieu complet par lieu connu).
 				relations_lieux = (relations_lieux_payload(character_to_update)
 								   if (transports_echoues or escorte_maj["depose"]) else None)
-				return {"transports_echoues": _echecs_payload(transports_echoues), "escorte": escorte_maj, "relations_lieux": relations_lieux, "position": character_to_update["position"], "links": links, "lieux_marques": indicateurs.marques_lieux(character_to_update), "access": access, "volant": vol_util.vol_actif(character_to_update), "chute": chute, "zone_event": _zone_event_payload(zone_event), "activites": activites.activites_du_lieu(lieu_peuple, get_doc, character_to_update["position"]), "vitals": _vitals_payload(character_to_update), "bruit": _bruit_payload(character_to_update, lieu_doc), "ground_cleared": ground_cleared, "ressource_recoltable": _recolte_payload(character_to_update), "effets_actifs": consommables.effets_actifs_payload(character_to_update), "caracts_detail": _caracts_payload(character_to_update), "affinites_detail": recrutement.affinites_detail_payload(character_to_update, get_doc), "guidage": focalisation.guidage(character_to_update, lieu_doc, find_docs, get_doc), "intro_terminee": intro_terminee, "intro_xp": intro_xp, "colonie_offre": colonisation.offre_fonder(character_to_update, lieu_doc, character_to_update["position"], get_doc, find_docs, connexions_du_lieu), "proprietes_offre": proprietes.offre_ici(lieu_doc, character_to_update["position"], auberge.lieu_est_taverne(lieu_doc), proprietes.catalogue(get_doc), get_doc), "pnjs_ici": _pnjs_ici(character_to_update, lieu_doc), "traces": traces_util.traces_ici(character_to_update, lieu_doc, get_doc, find_docs, expedition.membres(character_to_update, get_doc), lieu_est_ville_image(lieu_doc))}
+				return {"transports_echoues": _echecs_payload(transports_echoues), "escorte": escorte_maj, "relations_lieux": relations_lieux, "position": character_to_update["position"], "links": links, "lieux_marques": indicateurs.marques_lieux(character_to_update), "access": access, "volant": vol_util.vol_actif(character_to_update), "chute": chute, "pieges": pieges_exploration.vue_client(character_to_update, compagnons), "pieges_pas": pieges_pas, "fiche": fiche_util.fiche_resync(character_to_update, get_doc, find_docs) if pieges_pas and pieges_pas["reperes"] else None, "zone_event": _zone_event_payload(zone_event), "activites": activites.activites_du_lieu(lieu_peuple, get_doc, character_to_update["position"]), "vitals": _vitals_payload(character_to_update), "bruit": _bruit_payload(character_to_update, lieu_doc), "ground_cleared": ground_cleared, "ressource_recoltable": _recolte_payload(character_to_update), "effets_actifs": consommables.effets_actifs_payload(character_to_update), "caracts_detail": _caracts_payload(character_to_update), "affinites_detail": recrutement.affinites_detail_payload(character_to_update, get_doc), "guidage": focalisation.guidage(character_to_update, lieu_doc, find_docs, get_doc), "intro_terminee": intro_terminee, "intro_xp": intro_xp, "colonie_offre": colonisation.offre_fonder(character_to_update, lieu_doc, character_to_update["position"], get_doc, find_docs, connexions_du_lieu), "proprietes_offre": proprietes.offre_ici(lieu_doc, character_to_update["position"], auberge.lieu_est_taverne(lieu_doc), proprietes.catalogue(get_doc), get_doc), "pnjs_ici": _pnjs_ici(character_to_update, lieu_doc), "traces": traces_util.traces_ici(character_to_update, lieu_doc, get_doc, find_docs, expedition.membres(character_to_update, get_doc), lieu_est_ville_image(lieu_doc))}
 	raise HTTPException(status_code=404, detail="Incorrect movement info")
+
+
+@user_router.post("/piege/desamorcer")
+def desamorcer_piege(
+	current_user: Annotated[User, Depends(get_current_user)],
+	body: dict = Body(...)):
+	"""Désamorce un piège REPÉRÉ au contact, hors combat (`utils/pieges_exploration.py`) : le
+	meilleur désamorceur du groupe qui n'a pas encore échoué dessus tente un jet.
+	Body {"piege_id"}. Réponse : {desamorcage, pieges, fiche}."""
+	if not current_user:
+		raise HTTPException(status_code=401, detail="Invalid session credentials")
+	character = get_selected_character(current_user)
+	if not character:
+		raise HTTPException(status_code=406, detail="Aucun personnage sélectionné")
+	compagnons = recrutement.groupe_effectif(character, get_doc)
+	res, erreur = pieges_exploration.desamorcer(
+		character, compagnons, str((body or {}).get("piege_id") or ""), get_doc,
+		crediter_fn=_crediter_xp_membre)
+	if erreur:
+		raise HTTPException(status_code=409, detail=erreur)
+	membre = res.pop("membre")
+	# Le personnage porte l'état du piège : autoritatif d'abord, le compagnon (XP, outil) ensuite.
+	if save_doc(character) is None:
+		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+	if membre is not character:
+		save_doc(membre)
+	return {"desamorcage": res, "pieges": pieges_exploration.vue_client(character, compagnons),
+			"fiche": fiche_util.fiche_resync(membre, get_doc, find_docs),
+			# Outil du PRINCIPAL brisé : son sac a changé (celui d'un compagnon se relit à l'ouverture).
+			"inventaire_maj": _inventory_payload(character)
+				if res["outil_brise"] and membre is character else None}
 
 
 @user_router.post("/focaliser")

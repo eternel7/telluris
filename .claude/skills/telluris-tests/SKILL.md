@@ -59,6 +59,7 @@ Aucune dépendance (ni `package.json`, ni second écosystème), code 1 en échec
 | Harnais | Cible | Classe de bug fermée |
 |---|---|---|
 | `test_slots_client` | barre de slots (`combat_telluris.html`) | à qui appartient ce que j'affiche et ce que j'écris (`acteurCompagnonId`) |
+| `test_pieges_client` | `play_town` | pièges hors combat : cases contournées par le trajet au clic, textes des toasts |
 | `test_deplacement_client` | `scripts/deplacement.js` | les **seules** règles de marche du jeu — aucune n'existe côté serveur |
 | `test_voies_client` | `scripts/voies.js` | régions, goulots (coin, eau, brèche de 2), Tarjan itératif, chemins, coupe |
 | `test_banc_client` | `scripts/banc_test.js` | corps de condition (id / lieu / rang, poser-retirer), échéance, carte de quête échappée sans `onclick`, part inclus SOUS `{% if banc_test %}` |

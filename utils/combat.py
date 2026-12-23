@@ -49,6 +49,7 @@ from utils import renfort_monstre
 from utils import parties_corps
 from utils import journal
 from utils import pieges as pieges_util
+from utils import pieges_exploration
 from utils import tresor as tresor_util
 from utils import vol as vol_util
 from utils import bruit as bruit_util
@@ -2050,13 +2051,22 @@ def _d100(rand_fn=None) -> int:
 
 
 def _poser_pieges(combat_doc: dict, lieu_doc: dict | None, grid: dict,
-				  point_apparition: dict | None = None, rand_fn=None) -> None:
+				  point_apparition: dict | None = None, rand_fn=None,
+				  deja_poses: list | None = None) -> None:
 	"""Remplace les pièges du combat par ceux de la carte `lieu_doc` (tag `pieges_<q>_<d>`).
+
+	`deja_poses` (combat SUR PLACE) : les pièges de l'exploration, repris tels quels — repérés,
+	désamorcés ou sautés compris (`utils/pieges_exploration.py`). Aucun tirage.
 
 	APPELÉ APRÈS `_place_actors` : les cases de départ sont alors connues — le point
 	d'apparition fixe d'un donjon/étage s'il existe, sinon la case de chaque membre du
 	groupe. Les pièges posés par le joueur à l'étage quitté restent en bas avec lui."""
 	params = pieges_util.parametres_du_tag((lieu_doc or {}).get("tags"))
+	if deja_poses is not None:
+		combat_doc["pieges"] = deja_poses
+		combat_doc["pieges_lieu"] = (lieu_doc or {}).get("_id")
+		_detecter_a_l_arrivee(combat_doc, rand_fn)
+		return
 	if params is None and not combat_doc.get("pieges"):
 		return
 	combat_doc["pieges"] = []
@@ -2077,8 +2087,13 @@ def _poser_pieges(combat_doc: dict, lieu_doc: dict | None, grid: dict,
 	combat_doc["pieges_serie"] = serie + 1
 	combat_doc["pieges"] = pieges_util.placer_pieges(
 		grid["cells"], grid["dims"], departs, interdites, qte, danger,
-		rand_fn=rand_fn, prefixe=f"piege_{serie}_")
-	# Le groupe arrive peut-être déjà à portée d'un piège : chaque détecteur tente sa chance.
+		rand_fn=rand_fn, prefixe=f"piege_{serie}_",
+		types=pieges_util.types_du_tag((lieu_doc or {}).get("tags")))
+	_detecter_a_l_arrivee(combat_doc, rand_fn)
+
+
+def _detecter_a_l_arrivee(combat_doc: dict, rand_fn=None) -> None:
+	"""Le groupe arrive peut-être déjà à portée d'un piège : chaque détecteur tente sa chance."""
 	for j in combat_doc["joueurs"]:
 		if _debout(j):
 			_detecter_pieges(combat_doc, j, rand_fn=rand_fn)
@@ -2271,7 +2286,7 @@ def _declencher_sur_joueur(combat_doc: dict, piege: dict, victime: dict) -> None
 		protecteur["currentPV"] = max(0, protecteur["currentPV"] - dmg_prot)
 	combat_doc.setdefault("log", []).append(_avec_etat(_avec_vfx({
 		"tour": tour, "acteur": attaquant["nom"], "kind": "hit",
-		"texte": f"{piege.get('icon', '🪤')} {victime.get('nom', '?')} déclenche un piège : "
+		"texte": f"{piege.get('icon', '🪤')} {victime.get('nom', '?')} déclenche {pieges_util.recit(piege)} : "
 				 f"{dmg} dégâts (PV : {victime['currentPV']}/{victime.get('pv_max', 0)}).",
 	}, "piege", victime.get("id", ""), pieges_util.ANIM_DECLENCHEMENT), victime))
 	if protecteur is not None:
@@ -2288,6 +2303,10 @@ def _declencher_sur_joueur(combat_doc: dict, piege: dict, victime: dict) -> None
 		_traiter_ko(combat_doc, victime, attaquant)
 	if protecteur is not None and protecteur["currentPV"] <= 0:
 		_traiter_ko(combat_doc, protecteur, attaquant)
+	# Ce que le piège laisse (poison, entrave, givre…) : sur qui a marché dessus, s'il tient debout.
+	if piege.get("effets") and _debout(victime):
+		_appliquer_effet_sur_cible(combat_doc, victime, pieges_util.source_de(piege),
+								   piege["effets"], tour)
 
 
 def _declencher_sur_monstres(combat_doc: dict, piege: dict) -> None:
@@ -5336,8 +5355,10 @@ def create_combat_doc(
 	furtivite_groupe: dict | None = None,
 	tresor: dict | None = None,
 	gardes: list | None = None,
+	pieges_du_lieu: list | None = None,
 ) -> dict:
-	"""`gardes` (voie de colonisation) : les PNJ gardes d'une implantation, aux côtés du
+	"""`pieges_du_lieu` : pièges de l'exploration, sur un combat SUR PLACE (cf. `_poser_pieges`).
+	`gardes` (voie de colonisation) : les PNJ gardes d'une implantation, aux côtés du
 	fondateur quand le lieu est attaqué — tour joué par le serveur (`se_defend`), jamais par
 	le joueur ; leur sort revient à l'implantation (`_finalize_colonie`).
 	`etages` (donjon à étages) : état de la descente, posé tel quel sur le doc — il retire
@@ -5476,7 +5497,7 @@ def create_combat_doc(
 		_entrer_en_furtivite(combat_doc, furtivite_groupe)
 	# PIÈGES de la carte (tag `pieges_<q>_<d>`) : après le placement ET les passages, pour
 	# rester loin des cases de départ et ne jamais couvrir une sortie.
-	_poser_pieges(combat_doc, battle_map, grid, point_apparition)
+	_poser_pieges(combat_doc, battle_map, grid, point_apparition, deja_poses=pieges_du_lieu)
 	installer_tresor(combat_doc, tresor, grid, point_apparition)
 	# Auras posées dès le placement : les alliés côte à côte en profitent dès le tour 1.
 	_recalculer_auras(combat_doc, grid)
@@ -10431,6 +10452,8 @@ def finalize_combat(combat_doc: dict) -> bool:
 								 "y": int(sortie.get("pos", {}).get("y", 0))}
 		character["objets_au_sol"] = []
 		character["ressource_recoltable"] = None
+	# Combat SUR PLACE : ce que le groupe a repéré, désamorcé ou déclenché le reste en exploration.
+	pieges_exploration.reprendre_du_combat(character, combat_doc)
 	# Focalisation : objectif de la quête focalisée atteint → effacée (même save).
 	effacer_si_objectif_atteint(character)
 

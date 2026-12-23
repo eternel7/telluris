@@ -54,6 +54,8 @@ from utils import derniers_joues as derniers_joues_util
 from utils import superposition_monde as superposition_monde_util
 from utils import aide as aide_util
 from utils import enigmes as enigmes_util
+from utils import pieges as pieges_util
+from utils import pieges_exploration
 from utils import images_lieu as images_lieu_util
 from utils import calendrier as calendrier_util
 from utils import horaires as horaires_util
@@ -972,6 +974,11 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 								  marchand_fn=transport_util.entree_marchand,
 								  condition_fn=conditions_pnj)
 	change |= entree_lieu
+	# PIÈGES du lieu : tirés au même instant, gardés jusqu'à la sortie. Les connexions ne sont
+	# lues que pour un lieu tagué (aucun piège sur un passage).
+	change |= pieges_exploration.poser(
+		character, grid_doc, connexions_du_lieu(grid_doc.get("_id"))
+		if pieges_util.parametres_du_tag(grid_doc.get("tags")) else ())
 	# Image tirée au sort parmi les `images` du lieu, au même instant que la présence des PNJ
 	# (utils/images_lieu.py) : un rafraîchissement ne retire pas, une nouvelle entrée si.
 	_image_servable = lambda f: any(os.path.exists(os.path.join(d, f)) for _r, d in ORIGINES_IMAGE_LIEU)
@@ -1417,6 +1424,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 			"carte_clic": ({"cells": grid_doc["cells"], "nav": grid_doc.get("nav") or {}}
 				if dimensions and grid_doc.get("cells") else None),
 			"clic_portee": character_stats.CLIC_PORTEE_MAX,
+			"pieges_ici": pieges_exploration.vue_client(character, _compagnons),
 			"traces": traces_ici,
 			# Bruit du groupe (`utils/bruit.py`) : indicateur 🤫/👣/📣, resynchronisé à chaque pas.
 			"bruit": bruit_util.bloc_ici(character, grid_doc, get_doc,

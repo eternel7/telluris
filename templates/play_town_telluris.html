@@ -1994,6 +1994,18 @@
 			pointer-events: auto;   /* le calque est transparent aux clics, pas son infobulle */
 			cursor: help;
 		}
+		/* Pièges REPÉRÉS du lieu (`_majPieges`, utils/pieges_exploration.py) : mêmes teintes qu'en
+		   combat — rouge = actif, gris = hors d'usage. Transparents aux clics. */
+		.piege-marque {
+			position: absolute; box-sizing: border-box;
+			left: calc(var(--px) * var(--cell-w)); top: calc(var(--py) * var(--cell-h));
+			width: var(--cell-w); height: var(--cell-h);
+			display: flex; align-items: center; justify-content: center;
+			font-size: calc(var(--cell-w) * 0.6); line-height: 1; overflow: hidden;
+			background: rgba(190, 40, 30, .32); border: 1px solid rgba(230, 80, 60, .85);
+		}
+		.piege-marque.inerte { background: rgba(90, 90, 90, .3); border-color: rgba(150, 150, 150, .6);
+			filter: grayscale(1); opacity: .6; }
 		/* Icône d'une implantation sur la carte du pays (`colonie_icones`) : TOUJOURS visible, centrée
 		   sur sa case, `--colonie-cases` cases de large ; transparente aux clics (déplacement au clic). */
 		.colonie-icone {
@@ -2566,6 +2578,7 @@
 				<section id="recolte-action" class="bloc-depliable{% if r %} ouvert{% endif %}"{% if not r %} inert{% endif %}><div class="bloc-depliable-corps">
 					{%- if r %}<h3>Récolte</h3><ul class="sub-locations-list"><li><button class="sub-loc-btn" onclick="recolterRessource()">{% if r.a_couper %}🪓 Abattre {{ r.nom }}{% else %}{{ r.icon or '🌿' }} Récolter {{ r.nom }}{% endif %}</button></li></ul>{% endif -%}
 				</div></section>
+				<section id="pieges-action" class="bloc-depliable" inert><div class="bloc-depliable-corps"></div></section>
 				{% set g = guidage %}
 				<section id="guidage-action" class="bloc-depliable{% if g %} ouvert{% endif %}"{% if not g %} inert{% endif %}><div class="bloc-depliable-corps">
 					{%- if g %}<h3>🧭 Cap : {{ g.cible_nom }}</h3><div class="q-desc" style="padding:0 4px">{% if g.injoignable %}aucun chemin connu 😕{% elif not g.direction %}prenez le passage → <strong>{{ g.etape_nom }}</strong>{% else %}prochaine étape : <strong>{{ g.etape_nom }}</strong>{% endif %}</div>{% endif -%}
@@ -5246,6 +5259,64 @@
 			img.addEventListener('error', reveler, {once: true});   // jamais de carte noire à vie
 		}
 	})();
+	// PIÈGES du lieu (utils/pieges_exploration.py) : {visibles: [{id, x, y, nom, icon, etat}],
+	// desamorcables: [id]} — le serveur n'envoie jamais un piège encore caché.
+	let _pieges = {{ pieges_ici | tojson | safe }};
+	const _piegeActif = p => p.etat === 'detecte';
+	// Cases que le trajet au clic contourne ; les flèches y mènent toujours.
+	function _casesPiegees(pieges) {
+		return new Set(((pieges || {}).visibles || []).filter(_piegeActif).map(p => `${p.x},${p.y}`));
+	}
+	// Toasts d'un pas : ce qui est repéré, puis ce qui a sauté (nom de la victime si ce n'est pas le meneur).
+	function _textesPiegesPas(pas) {
+		if (!pas) return [];
+		const out = (pas.reperes || []).map(r => `${r.icon} ${r.par} repère un piège : ${r.nom} (+${r.xp} XP).`);
+		const d = pas.declenche;
+		if (d) out.push(`${d.icon} ${d.meneur ? 'Vous déclenchez' : d.victime + ' déclenche'} un piège : ${d.nom} (−${d.degats} PV)`
+			+ (d.duree ? `, effet pendant ${d.duree} tour${d.duree > 1 ? 's' : ''}.` : '.'));
+		return out;
+	}
+	function _texteDesamorcage(r) {
+		const jet = `(jet ${r.jet} / seuil ${r.seuil})`;
+		return r.reussi ? `🛠️ ${r.par} désamorce le piège ${jet} (+${r.xp} XP).`
+			: `🛠️ ${r.par} échoue à désamorcer le piège ${jet}.` + (r.outil_brise ? ` ${r.outil_brise} se brise.` : '');
+	}
+	function _majPieges(pieges) {
+		if (!pieges) return;
+		_pieges = pieges;
+		const calque = document.getElementById('carte-calque');
+		if (calque) {
+			calque.querySelectorAll('.piege-marque').forEach(m => m.remove());
+			(pieges.visibles || []).forEach(p => {
+				const m = document.createElement('div');
+				m.className = 'piege-marque' + (_piegeActif(p) ? '' : ' inerte');
+				m.style.setProperty('--px', p.x);
+				m.style.setProperty('--py', p.y);
+				m.textContent = p.icon;   // propriété DOM : rien à échapper
+				calque.appendChild(m);
+			});
+		}
+		const el = document.getElementById('pieges-action');
+		const ids = new Set(pieges.desamorcables || []);
+		const proches = (pieges.visibles || []).filter(p => ids.has(p.id));
+		if (el) _basculerDepliable(el, proches.length
+			? `<h3>Pièges</h3><ul class="sub-locations-list">${proches.map(p =>
+				`<li><button class="sub-loc-btn" data-piege="${escapeHtml(p.id)}" onclick="desamorcerPiege(this.dataset.piege)">🛠️ Désamorcer : ${escapeHtml(p.nom)}</button></li>`).join('')}</ul>`
+			: '');
+	}
+	async function desamorcerPiege(id) {
+		if (isMoving) return;
+		try {
+			const res = await fetch('api/piege/desamorcer', { method: 'POST',
+				headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ piege_id: id }) });
+			const data = await res.json();
+			if (!res.ok) { showToast(data.detail || 'Désamorçage impossible.'); return; }
+			showToast(_texteDesamorcage(data.desamorcage));
+			_majPieges(data.pieges);
+			_appliquerFiche(data.fiche);
+			if (data.inventaire_maj) _applyInventoryPayload(data.inventaire_maj);   // outil brisé
+		} catch (err) { showToast('Connexion perdue — réessayez.'); }
+	}
 	// Récit d'une chute de fin de vol (`vol.chute_exploration` : un dé par case jusqu'au sol,
 	// D20 depuis une falaise, D6 à la nage). ⚠️ showToast écrit en textContent.
 	function _texteChute(c) {
@@ -5297,6 +5368,9 @@
 				// Fin du vol au-dessus du vide : le serveur a déjà reposé le personnage (la
 				// position confirmée ci-dessus est celle d'arrivée de la chute).
 				if (rep.chute) showToast(`🪂 Votre vol prend fin : ${_texteChute(rep.chute)}`);
+				_majPieges(rep.pieges);
+				_textesPiegesPas(rep.pieges_pas).forEach(m => showToast(m));
+				if (rep.fiche) _appliquerFiche(rep.fiche);
 				// Guidage 🧭 : à jour AVANT buildLocationslist/updateControls (exergues flèche+lien).
 				_guidage = rep.guidage || null;
 				_refreshGuidage();
@@ -5323,7 +5397,7 @@
 				}
 				const esc = rep.escorte || {};
 				continuer = optimiste && rep.position.x === prevu.x && rep.position.y === prevu.y
-					&& !rep.chute && !rep.zone_event && !rep.intro_terminee && !rep.ressource_recoltable
+					&& !rep.chute && !rep.pieges_pas && !rep.zone_event && !rep.intro_terminee && !rep.ressource_recoltable
 					&& !esc.depose && !(esc.rencontres || []).length && !(esc.secours_echoues || []).length;
 				if (await _lancerCombatZone(rep.zone_event)) return false;
 				// Bouton « Récolter » de la sidebar (déplacement par lien = SPA, pas de reload).
@@ -5432,7 +5506,7 @@
 			&& _currentCharge() > _chargeMax + 1e-6;
 		if (surcharge) { showToast('Trop chargé pour vous déplacer — déposez un objet.'); return; }
 		const joignables = casesJoignablesExploration(CARTE_CLIC.cells, CARTE_CLIC.nav,
-			POSITIONS.x, POSITIONS.y, CLIC_PORTEE, VOLANT);
+			POSITIONS.x, POSITIONS.y, CLIC_PORTEE, VOLANT, VOLANT ? null : _casesPiegees(_pieges));
 		const chemin = cheminVers(joignables, cible.x, cible.y);
 		if (!chemin) { _surlignerJoignables(joignables); return; }
 		_allerVers(chemin);
@@ -5726,6 +5800,7 @@
 	_poserIconesCites();
 	_poserIconesColonies();
 	_poserPassages();
+	window.addEventListener('load', () => _majPieges(_pieges));   // `escapeHtml` est défini plus bas
 	// Après le chargement : `showToast` est défini dans un script plus bas.
 	window.addEventListener('load', _majHaloPassages);
 	window.addEventListener('load', () => _annoncerTraces({{ traces | tojson | safe }}));

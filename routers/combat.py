@@ -9,6 +9,7 @@ from utils import pouvoirs_objets
 from utils.auth import get_current_user
 from utils.characters import get_selected_character, carried_weight, charge_max_of, resolve_item_ref, item_ref_weight, item_ref_id
 from utils import contenants
+from utils import pieges_exploration
 from utils.consommables import liste_consommables_combat
 from utils.sorts import (
     normaliser_sort, sort_utilisable_combat, composants_etat, effets_effectifs,
@@ -337,7 +338,11 @@ def _demarrer_combat(body: StartCombatRequest, current_user: dict):
                                    compagnons=compagnons, montures=montures_groupe,
                                    proteges=proteges_groupe,
                                    # Combat sur la carte du lieu : le groupe est là où il se tenait.
-                                   point_apparition=character.get("position") if combat_sur_place(depart_lieu) else None)
+                                   point_apparition=character.get("position") if combat_sur_place(depart_lieu) else None,
+                                   # … et parmi les pièges qu'il y a laissés ou repérés.
+                                   pieges_du_lieu=pieges_exploration.pour_combat(
+                                       character, depart_lieu, connexions_du_lieu(depart_lieu["_id"]))
+                                   if combat_sur_place(depart_lieu) else None)
     if chasse_narration:
         combat_doc["chasse_narration"] = chasse_narration
     resolve_first_turns(combat_doc)  # no-op if player goes first
