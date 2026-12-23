@@ -119,7 +119,7 @@ Contenu : `dev/gen_bagage.py` → `jsons/bagage_a_importer.json`. Images : `dev/
 Verrouillé par `tests/test_gen_bagage.py`.
 
 ### Artisans de légende — lot 2, Nidaros et les fils d'Ivaldi (22/12)
-Contenu : `dev/gen_nidaros.py` → `jsons/nidaros_a_importer.json`. Grille : `dev/grille_nidaros.py`. Images : `dev/gen_images_nidaros.py`.
+Contenu : `dev/gen_nidaros.py` → `jsons/nidaros_a_importer.json`. Grille : `dev/grille_nidaros.py`. Images : `dev/gen_images_nidaros.py`. Reprises (naine barbue, ogres verts ou torse nu, visages divergents) : `dev/gen_images_reprises_decembre.py`.
 - Relit `gen_artisans_legende` (forge des frères, Brokkr, Sindri, Salgerðr) et `gen_quetes_de_l_hekla` (texte du sanctuaire) : une retouche se fait LÀ-BAS. Lieu déjà en base ⇒ gardé tel quel.
 - Verdict : deux `apport` du même osselet chez deux PNJ, exclus par `libre_de_l_autre` ; −45 au perdant par `relation` du nœud `remis`, clé unique partagée.
 - Bergljót recopie les services de `pnj:thorunn_hyrna` ; `controler_cases` refuse tout reste d'Akureyri.
