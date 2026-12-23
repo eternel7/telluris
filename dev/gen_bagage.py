@@ -179,7 +179,7 @@ def lu_ban():
 	n = {
 		"accueil": noeud(
 			"Un homme aux manches relevées pose une équerre sur une planche, regarde, et enlève un copeau que vous ne voyiez "
-			"pas. Au-dessus de lui, un oiseau de bois tourne en rond sans fil ni ressort.",
+			"pas. Au-dessus de lui, un oiseau de bois tourne en rond, au bout de fils que personne ne tire.",
 			choix("demande", "« On salue votre nom, chez les charpentiers. »", "propose",
 				  condition=et(avant(q), {"apport_offert": True})),
 			choix("rappel", "« La branche… »", "rappel", condition={"apport_en_cours": True, "apport_possible": False}),
