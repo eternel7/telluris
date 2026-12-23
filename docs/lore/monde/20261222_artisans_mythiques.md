@@ -34,7 +34,7 @@ Au **Shandong**, l'ancien pays de Lu, les charpentiers saluent leur équerre ava
 
 Depuis, Lu Ban ne fabrique plus rien qui s'en aille. Il a cherché un bois qui sache **suivre**. Ce bois est le **poirier savant**, et la chose qu'il en a tirée s'appelle **le Bagage** : un coffre cerclé de laiton, des centaines de petites jambes, et un avis sur les gens. Il n'en fait qu'un par personne. Il ne le vend pas, et le coffre ne se donne pas : il a choisi.
 
-Le poirier savant ne suffit pas. Il faut des ferrures que Brokkr et Sindri acceptent de battre, et des charnières que les fils d'Ivaldi acceptent d'ajuster. Chacun demande qui fait l'autre moitié. À Lutècia, **Villard de Honnecourt** a dessiné le Bagage vingt fois, sur la dernière page de son carnet. Il ne l'a jamais vu.
+Le poirier savant ne suffit pas. Il faut des ferrures que Brokkr et Sindri acceptent de battre, et des charnières que les fils d'Ivaldi acceptent d'ajuster. Chacun demande ce que l'autre a exigé. Lu Ban coupe ; c'est sa femme, **dame Yun**, qui ferme. Elle inventa le parapluie, dit-on, pour un mari qui bâtissait un abri tous les dix pas. À Lutècia, **Villard de Honnecourt** a dessiné le Bagage vingt fois, sur la dernière page de son carnet. Il ne l'a jamais vu.
 
 ## Les autres noms qu'on cite
 
@@ -90,6 +90,6 @@ Rien de ce qui suit n'est arrêté : ce sont des lieux et des noms proposés.
 - **Source :** échange ChatGPT remis par l'Auteur en PDF (deux réponses, fusionnées) ; séance Claude Code.
 - **Créée :** 22/12/2026
 - **Statut :** **décidé** par l'Auteur (questionnaires) : l'Islande avec Brokkr et Sindri, leur lieu, leurs objets, l'épreuve et l'offrande ; puis Nidaros et les fils d'Ivaldi ; puis l'Irlande et ses trois artisans. Les autres artisans sont **proposés**. En jeu : l'Islande (`dev/gen_artisans_legende.py`) et la Norvège (`dev/gen_nidaros.py`).
-- **Lu Ban et le Bagage** (Auteur, 23/12/2026, deux questionnaires) : le Shandong, le poirier savant, un Bagage par personne, l'ouvrage partagé avec les ateliers d'Islande et de Norvège. Hommage assumé au Bagage de Terry Pratchett. Conception : `docs/conception_bagage.md`.
+- **Lu Ban et le Bagage** (Auteur, 23/12/2026, trois questionnaires) : le Shandong, le poirier savant, tout ce qui est en bois, un Bagage par personne (2 500 kg, une heure de fermeture), l'ouvrage partagé avec les ateliers d'Islande et de Norvège. Hommage assumé au Bagage de Terry Pratchett. Pour une tradition vivante, on rencontre la divinité elle-même. Conception : `docs/conception_bagage.md` ; contenu : `dev/gen_bagage.py`.
 - **Règles et mise en jeu :** [Les artisans de légende en jeu](../systemes/20261222_artisans_de_legende.md).
 - **Liste complète** (spécialités, accès, traditions) : archivée dans `docs/archives/lore/monde/20261222_artisans_mythiques.md`.

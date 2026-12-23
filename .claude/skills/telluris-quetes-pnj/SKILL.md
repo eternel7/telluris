@@ -211,7 +211,7 @@ Verrouillé par `tests/test_offres_multiples.py`.
 
 #### Quête d'APPORT confiée par un PNJ — service `apport`
 « Rapporte-moi N × cet objet. » Logique pure `utils/apport.py`, router `_resoudre_apport`. Distincte de l'épreuve d'apport de RANG (`services.rang.apport`, guilde seulement).
-- **Donneur** : `services.apport.offre = {id: "quete:…", titre, description, item: "item:…", quantite ≥ 1, unique? (défaut vrai), recompenses?: {xp, cuivre}}`, op `accepter` → nœud `accepte`. **Receveur** (tout PNJ du MÊME lieu, offre ou non) : `services.apport.quete = "quete:…"`, op `remettre` → `partiel` / `remis`.
+- **Donneur** : `services.apport.offre = {id: "quete:…", titre, description, item: "item:…", quantite ≥ 1, unique? (défaut vrai), recompenses?: {xp, cuivre, compagnon?: "espece:…"}}` (`compagnon` : le Bagage, telluris-recrutement), op `accepter` → nœud `accepte`. **Receveur** (tout PNJ du MÊME lieu, offre ou non) : `services.apport.quete = "quete:…"`, op `remettre` → `partiel` / `remis`.
 - La quête est une `collect` ORDINAIRE (`quetes.snapshot_quete`, `giver` = le lieu du donneur) : onglet 📜, 🎯 (biais de récolte), abandon sanctionné, `quete_reussie` — rien de neuf côté fiche.
 - Remise PARTIELLE (`quetes.deposer_collect`, principal seulement), complète ⇒ `appliquer_recompenses` (compagnie comprise) + archivage + +1 réputation du lieu. Remise refusée hors du lieu du donneur.
 - Flags `apport_offert` (« ! ») · `apport_en_cours` · `apport_possible` (« ? », une pièce portée) · `apport_accompli` ; placeholders `{objet}` `{quantite}` `{reste}` `{xp}` `{prime}`. Linter : offre illisible, receveur sans `quete`, `remettre` non conditionné par `apport_possible`, `localisation` illisible.

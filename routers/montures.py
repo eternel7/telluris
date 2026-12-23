@@ -77,6 +77,8 @@ def _monture_view(m: dict) -> dict:
 			"sac_plein": bool(m.get("inventaire")),
 			**guides.vue_contrat(m, guides.regles_de(get_doc)),
 		}
+	elif montures.est_bagage(m):
+		guide_bloc = {"est_bagage": True, "ferme_s": montures.ferme_encore_s(m)}
 	return {
 		"id": m["_id"],
 		"nom": m.get("nom", "Monture"),
@@ -97,7 +99,7 @@ def _monture_view(m: dict) -> dict:
 def _payload(character: dict, lieu_doc: dict | None = None) -> dict:
 	payload = {
 		"montures": [_monture_view(m) for m in montures.montures_effectives(character, get_doc)
-					 if not montures.est_guide(m)],
+					 if not montures.est_guide(m) and not montures.est_bagage(m)],
 		"plafond": montures.plafond_montures(),
 		# Laissées à l'écurie d'une propriété : hors de la liste (elles ne suivent pas), mais
 		# dans le plafond — le compteur du panneau les ajoute.

@@ -1203,8 +1203,8 @@ async def rangements_retirer(current_user: Annotated[dict, Depends(get_current_u
 						   controler=False)
 	else:
 		if not recrutement.peut_porter(porteur, refs[pos]):
-			raise HTTPException(status_code=409, detail="Vous ne pouvez pas porter davantage."
-								if porteur is character else "Ce porteur ne peut pas porter davantage.")
+			raise HTTPException(status_code=409, detail="Vous ne pouvez pas porter davantage." if porteur is character
+								else recrutement.raison_refus_port(porteur, refs[pos], "Ce porteur"))
 		porteur.setdefault("inventaire", []).append(refs.pop(pos))
 	if body.get("cible") != "coffre":
 		colonisation.noter(imp, f"{proprietes.nom_personnage(character)} prend {nom_objet} à l'entrepôt.", genre="entrepot")

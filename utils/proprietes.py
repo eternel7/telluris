@@ -1123,6 +1123,9 @@ def loger_monture(character: dict, prop: dict, cat: dict, monture: dict) -> tupl
 		return False, "Seul le propriétaire loge ses montures ici."
 	if monture.get("guide"):
 		return False, "Un guide ne reste pas à l'écurie."
+	from utils import montures   # paresseux : seul usage ici
+	if montures.est_bagage(monture):
+		return False, "Il ressortirait de l'écurie avant vous."
 	if (monture.get("statut") != "acquise" or monture.get("acquise_par") != character.get("_id")
 			or monture.get("_id") not in (character.get("montures") or []) or monture.get("loge_a")):
 		return False, "Cette monture ne vous suit pas."

@@ -1,6 +1,6 @@
 # Conception — Lu Ban et le Bagage
 
-- **Créée :** 23/12/2026. **Statut :** cadre décidé par l'Auteur (deux questionnaires) ; ce qui est marqué *(proposé)* reste à valider. Rien en jeu.
+- **Créée :** 23/12/2026. **Statut :** décidé par l'Auteur (trois questionnaires, 23/12/2026) ; écrit, à importer (`jsons/bagage_a_importer.json`, `dev/gen_bagage.py`). Images à faire.
 - **Sources :** `docs/a trier/introduire-le-bagage-dans-telluris.md`, `docs/a trier/artisans-mythiques-telluris.md`.
 - **Récit :** `docs/lore/monde/20261222_artisans_mythiques.md` § Le pays de Lu.
 
@@ -16,6 +16,12 @@
 | Fabrication | poirier savant + ferrures de Brokkr et Sindri + charnières des fils d'Ivaldi |
 | Défaite | il **se ferme**, contenu inaccessible, puis revient (heures réelles) ; jamais perdu |
 | Villard | il en rêve, donne la première piste, et a sa scène quand on revient avec le Bagage |
+| Capacité | **2 500 kg**, fixe |
+| Durée de fermeture | **1 heure réelle** (`BAGAGE_FERMETURE_H`) |
+| Familles de Lu Ban | **tout ce qui est en bois**, arcs et boucliers compris (partagés avec Luchta) |
+| Traditions vivantes | on rencontre **la divinité elle-même**, pas un gardien ni un élève |
+| Pékin | relié à **Tokyo** (portail) et à la **Chine du Nord** (quatre portes) |
+| GNU | gravé près de la serrure, et là seulement ; pas d'en-tête HTTP |
 | Ordre | tout le lot **avant** l'Irlande |
 
 ## 2. Ce que les deux documents changent aux artisans
@@ -23,8 +29,7 @@
 - **Gardé** : l'artisan ne vend pas, une épreuve puis une offrande ; l'ouvrage qui passe d'un artisan à l'autre (§ 11.5), pour le Bagage d'abord.
 - **Ajouté** : l'**œuvre unique**, une fois par personnage, par une quête. Le comptoir ordinaire ne fabrique toujours rien de neuf.
 - **Écarté, car décidé autrement le 22/12** : Brokkr et Sindri en Norvège, le portail lunaire, le portail de la cascade gelée.
-- **Règle à ajouter** *(proposé, § 14 du document)* : pour une tradition vivante (yoruba, hindoue, māorie, diné), l'artisan rencontré est un gardien ou un élève, jamais la divinité derrière un comptoir.
-- **Familles de Lu Ban** *(proposé)* : arbalètes, armes d'hast et bâtons. Arcs et boucliers restent à Luchta.
+- **Écarté** (Auteur, 23/12) : la règle du § 14 du document (un gardien ou un élève à la place de la divinité pour une tradition vivante).
 - La liste d'artisans répète pour l'essentiel celle déjà archivée (`docs/archives/lore/monde/20261222_artisans_mythiques.md`) : l'archiver telle quelle après validation.
 
 ## 3. Pourquoi Lu Ban
@@ -46,13 +51,13 @@ L'hommage tombe juste : chez Pratchett aussi, le Bagage vient d'un empire d'Orie
 | Un étranger à quatre yeux, qui payait en or et trouvait tout pittoresque | Villard, rumeurs |
 | Un mage qui court, le mot écrit sur son chapeau, mal écrit | Villard, rumeurs |
 | Il rend le linge propre, plié, sentant la lavande | réaction du Bagage |
-| « GNU » gravé près de la serrure, que nul ne sait lire *(proposé)* | description |
-| « À Terry Pratchett (1948-2015), qui a fait marcher un coffre. » *(texte proposé)* | mentions du site |
-| En-tête HTTP `X-Clacks-Overhead: GNU Terry Pratchett` *(proposé)* | serveur |
+| « GNU » gravé près de la serrure, | dame Yun, description |
+| « À Terry Pratchett (1948-2015), qui a fait marcher un coffre. » | mentions du site |
+| *Ce que j'ai fait de mes vacances*, carnet d'un étranger ravi de tout | livre de scriptorium |
 
 Aucune phrase des romans n'est reprise.
 
-## 5. Villard de Honnecourt — répliques proposées
+## 5. Villard de Honnecourt — répliques
 
 Entrées : un choix de plus dans `legendes` et dans `art_02`, « Et un coffre qui marcherait tout seul ? ».
 
@@ -86,45 +91,22 @@ Entrées : un choix de plus dans `legendes` et dans `art_02`, « Et un coffre qu
 **`bagage_retour_03`** (visite suivante, une seule fois)
 > Le compas est sur l'établi, astiqué, posé sur un mouchoir plié qui sent la lavande. Villard n'y a pas touché. « Il n'était pas à moi, ce mouchoir. »
 
-## 6. La quête — « Ce qui suit » *(proposé)*
+## 6. Les quêtes
 
-1. **La piste.** Villard, ou une rumeur : tavernes, livre de scriptorium, 🔎 Se renseigner. Chacune ne donne qu'un morceau.
-2. **La route.** Le Shandong est sur la carte *Chine du Nord*, vers la case [60, 27], au pied du mont Tai.
-3. **L'épreuve — « La plus petite poire ».** Dans le verger, un plateau de poires. Prendre la plus grosse, ou la plus belle : l'arbre se tait, on recommence sans rien perdre. Prendre la plus petite : une branche tombe.
-4. **L'ouvrage.** Ferrures chez Brokkr et Sindri, charnières chez les fils d'Ivaldi, leurs deux épreuves réussies. Chacun veut savoir ce que l'autre a demandé.
-5. **L'assemblage.** Lu Ban travaille seul, porte fermée. On entend raboter, puis quelque chose qui trottine.
-6. **Le choix.** Le coffre fait le tour de la pièce, ignore Lu Ban, et s'arrête devant le joueur.
-7. **Le retour à Lutècia**, facultatif : la scène de Villard.
+1. **La piste.** Villard ; Odile, servante au Lion d'Or (Lutècia) ; Halvard, calfat à Nidaros ; un livre des scriptoriums de France ; 🔎. Chacun ne donne qu'un morceau.
+2. **La route.** Pékin par la route ou par Tokyo, puis le verger, case [60, 27] de la *Chine du Nord*, et l'atelier au fond.
+3. **« La plus petite poire »** (Lu Ban, rang B) : une branche, que l'arbre donne. Rong tend le plateau : la plus grosse, la plus belle ou une mauvaise raison, l'arbre se tait et l'on recommence sans rien perdre. Réussie, elle ouvre le comptoir de Lu Ban.
+4. **« Ce qui suit »** (dame Yun, rang B) : gabarit de papier → ferrures chez Brokkr → charnières chez le puîné d'Ivaldi → retour chez dame Yun. Chaque atelier exige sa propre épreuve ; chacun veut savoir ce que l'autre a demandé. Un gabarit perdu se redemande.
+5. **L'assemblage.** Lu Ban travaille porte fermée. On entend raboter, puis quelque chose qui trottine. Le coffre l'ignore et s'arrête devant le joueur.
+6. **Le retour chez Villard**, facultatif : la scène, puis un croquis raté en souvenir (`don` `une_fois`, qui marque la scène comme vue).
 
-L'épreuve des deux frères demande une braise prise au rang B : la quête a donc un **rang B de fait**.
+L'épreuve des deux frères demande une braise prise au rang B : la quête a un **rang B de fait**.
 
 ## 7. Mise en jeu
 
-Le Bagage est un doc `monture:*` d'espèce `espece:bagage`, avec ces exceptions :
+Doc `monture:*` d'espèce `espece:bagage` ; règles dans `utils/montures.py` § Le Bagage, détail dans la compétence `telluris-recrutement`.
 
-| Point | Règle | Où |
-|---|---|---|
-| Obtention | récompense de quête, jamais à l'étable ; trace sur le personnage | `quetes.appliquer_recompenses`, `montures` |
-| Plafond | ne compte pas dans `MONTURE_GROUPE_MAX` | `montures.peut_acquerir` |
-| Capacité | fixe en kg, sans rapport avec sa Force | `montures.charge_max_monture` |
-| Contenants magiques | il les refuse (règle de Villard) | ajout et transfert d'objets |
-| Relâcher, écurie | refusés : il revient | `montures.relacher`, `proprietes` |
-| Défaite | `statut: ferme` et date de réouverture, au lieu de `tuer` | fin de combat |
-| Sac fermé | rien n'entre ni ne sort ; il suit toujours | sacs du groupe, remises, ventes |
-| Harnachement | aucun | `montures.slot_admis` |
-
-- **Absorption d'un adversaire et riposte** : hors du premier lot. Dans les répliques et la description seulement.
-- **Entretien au mana, jalousie, humeurs** : écartés du premier lot ; quelques réactions écrites, tirées à l'entrée d'un lieu.
-- **Ferrures et charnières** : service `apport` des deux ateliers, pas leur comptoir, qui exige une pièce apportée.
-
-**Constat (dump du 23/12, 08:21)** : *Chine du Nord* se rejoint déjà par la route depuis Lutècia, par les steppes et la Mongolie. En revanche `lieu:pekin` n'a **aucun accès** : ni le portail de Tokyo prévu par le lore, ni une porte vers *Chine du Nord*. Le poser raccourcirait beaucoup le voyage.
-
-**Lots** : (1) Villard, la rumeur, la dédicace ; (2) atelier, verger, épreuve, moteur, quête ; (3) images, après accord sur le coût.
-
-## 8. À trancher
-
-- Capacité : **500 kg** *(proposé)*, comme le sac de Manannán, sous le Coffre de retrait (1 000 kg), pour ne pas rendre les copies inutiles.
-- Durée de fermeture : **6 heures réelles** *(proposé)*.
-- Relier Pékin à Tokyo et à *Chine du Nord* dans ce lot : **oui** *(proposé)*.
-- Familles de Lu Ban et règle des traditions vivantes (§ 2).
-- « GNU » gravé et en-tête HTTP (§ 4).
+- **Hors du lot** : absorption d'un adversaire et riposte, entretien au mana, jalousie, humeurs.
+- **Provisoire, à recaler dans l'éditeur** : les quatre portes de Pékin, le seuil de Pékin [65, 27] et celui de Tokyo [30, 14].
+- **Effet de bord voulu** : reliée à son pays, la guilde de Pékin peut proposer des quêtes en *Chine du Nord* dès que ce pays a des rencontres ; le portail Tokyo ↔ Pékin entre au tableau de Notre-Dame.
+- **Images** : `dev/gen_images_bagage.py`, huit images, après accord sur le coût.

@@ -64,6 +64,12 @@ Premier moyen de transport de charge au-delà de la Force et des compagnons. Une
 - ⚠️ **`harnachement_tient`** : ôter/remplacer un bât ne change pas le poids porté mais réduit la capacité → 409 avant save. `relacher` refuse une bête harnachée ; `tuer` verse aussi le harnachement.
 - Client : hors de `SLOT_LABELS` (`SLOTS_MONTURE_LABELS`), donc jamais proposé au paperdoll ; bloc `#grp-harnachement` au-dessus du sac de la monture (payload `sacs[id].harnachement`), bouton 🐴 sur les lignes de son sac, fiche objet `grp_harn`.
 
+### Le Bagage (`utils/montures.py` § Le Bagage)
+Coffre en poirier savant, doc `monture:*` d'espèce `ESPECE_BAGAGE` ; conception `docs/conception_bagage.md`. Verrouillé par `tests/test_bagage.py`.
+- **Obtenu** par la récompense `compagnon: "espece:…"` d'une quête d'APPORT (`routers/pnj._resoudre_apport` → `recevoir_compagnon`, un seul par personnage) ; les autres voies de turn-in l'ignorent.
+- Statut de monture, sauf : capacité FIXE (`proprietes.charge_fixe_kg` de l'espèce), hors plafond du troupeau, ni harnais, ni relâche, ni écurie, aucun contenant (`refus_du_porteur`).
+- **0 PV = il se FERME** (`ferme_jusqu_a`, epoch, `BAGAGE_FERMETURE_H` heures réelles), quel que soit `MONTURE_MORT_DEFINITIVE` ; cargaison gardée dedans. Fermé : dans `montures_effectives` (il suit, il s'affiche) mais PAS dans `montures_porteuses` / `porteurs_effectifs`, ni au combat. ⚠️ Lire un SAC de monture passe par `montures_porteuses`, jamais par `montures_effectives`.
+
 ### Guides locaux (auberges)
 Doc `monture:guide_*` + bloc `guide: {metier, zone, tours_restants}` (`montures.est_guide`), logique pure `utils/guides.py`, router `routers/guides.py`, catalogue **`rules:guides`** (`dev/gen_guides.py`, doc absent ⇒ aucune offre). Verrouillé par `tests/test_guides.py`, `tests/test_guides_endpoints.py`, `dev/test_guide_client.js`.
 - **Statut de monture** en combat, au portage, au tour de monde. Exceptions, toutes via `est_guide` : **se défend** comme un paladin d'escorte (`se_defend` posé à `create_combat_doc`, tour serveur `_run_defenseur_turn`, jamais un pas, forfait épuisé compris), **équipement par métier** (`rules:guides` `metiers.*.equipement` = {slot: item_id}, posé à la génération ; ⚠️ ni `/equip` ni `/unequip` de son vivant ; à sa mort, tout tombe au sol, décision de l'auteur), hors plafond du troupeau (un seul guide), ni relâche ni écurie ni harnachement, capacité `charge_max_of` sans multiplicateur, passager et non bête à la traversée, portrait de personne (`escorte.image_protege`, `/combat` compris).

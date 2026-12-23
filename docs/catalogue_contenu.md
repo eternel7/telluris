@@ -108,6 +108,16 @@ Contenu : `dev/gen_quetes_de_mu.py` (+ espèces `dev/gen_monstres_mu.py` : Naga,
 
 Verrouillé par `tests/test_quetes_de_mu.py`.
 
+### Artisans de légende — lot 3, Lu Ban et le Bagage (23/12)
+Contenu : `dev/gen_bagage.py` → `jsons/bagage_a_importer.json`. Images : `dev/gen_images_bagage.py`. Conception : `docs/conception_bagage.md`.
+- Chaîne « Ce qui suit » : `don` du gabarit (dame Yun) → deux trocs par le service `vente` à 0 cuivre et `trophee` (Brokkr, puis le puîné d'Ivaldi) → `apport`, récompense `compagnon`.
+- Villard : le `don` `une_fois` du croquis sert de drapeau « scène du retour vue ».
+- Enrichit Brokkr et le puîné tels qu'ils sont au dump. ⚠️ Rejouer `gen_artisans_legende` ou `gen_nidaros` les réécrit SANS ces nœuds : rejouer `gen_bagage` ensuite.
+- Bois sans tag de matière (bâtons, instruments) : ids dans `BOIS_NOMMES`, à compléter pour toute pièce de bois neuve.
+- Images absentes ⇒ avertissement, pas de refus. Portes de Pékin et seuil de Tokyo provisoires ; en base, elles font foi.
+
+Verrouillé par `tests/test_gen_bagage.py`.
+
 ### Artisans de légende — lot 2, Nidaros et les fils d'Ivaldi (22/12)
 Contenu : `dev/gen_nidaros.py` → `jsons/nidaros_a_importer.json`. Grille : `dev/grille_nidaros.py`. Images : `dev/gen_images_nidaros.py`.
 - Relit `gen_artisans_legende` (forge des frères, Brokkr, Sindri, Salgerðr) et `gen_quetes_de_l_hekla` (texte du sanctuaire) : une retouche se fait LÀ-BAS. Lieu déjà en base ⇒ gardé tel quel.

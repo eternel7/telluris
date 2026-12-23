@@ -5385,7 +5385,9 @@ def create_combat_doc(
 	# immobilise. Elles vivent dans `joueurs` : tout ce qui parcourt cette liste (ciblage,
 	# placement, jetons alliés) les voit sans code neuf.
 	montures_snaps = []
-	for i, m in enumerate(montures or []):
+	# Un Bagage FERMÉ (défaite récente) reste hors du combat.
+	montures = [m for m in montures or [] if not montures_util.est_ferme(m)]
+	for i, m in enumerate(montures):
 		snap = build_joueur_snapshot(m, joueur_index=len(joueurs) + i)
 		snap["jouable"] = False
 		snap["est_monture"] = True
@@ -5410,6 +5412,8 @@ def create_combat_doc(
 		# n'empêche pas de sauver sa peau. Le reste de son statut de monture ne change pas.
 		if montures_util.est_guide(m):
 			snap["se_defend"] = True
+		if montures_util.est_bagage(m):
+			snap["est_bagage"] = True
 		montures_snaps.append(snap)
 	joueurs += montures_snaps
 
@@ -6456,6 +6460,8 @@ def _traiter_ko(combat_doc: dict, defenseur: dict, attaquant: dict) -> None:
 			# qu'elle est à 0 PV. Personne ne la retirerait jamais du combat.
 			defenseur["dissipe"] = True
 			texte_ko = f"{defenseur['nom']} est mis en pièces et se dissipe en fumée."
+		elif defenseur.get("est_bagage"):
+			texte_ko = f"{defenseur['nom']} claque son couvercle et rentre ses jambes. Il ne s'ouvrira plus avant un moment."
 		elif est_monture:
 			texte_ko = f"{defenseur['nom']} s'effondre — sa charge se répand au sol !"
 		elif est_protege:
@@ -10205,7 +10211,9 @@ def _finalize_monture(combat_doc: dict, snap: dict, doc: dict, status: str,
 	# Butin rangé dans un contenant de la bête : AVANT `tuer`, le contenant plein se répand alors avec la cargaison.
 	_vers_le_sol(character, au_sol, _excedent_au_sol(combat_doc, snap, verser_butin_contenants(snap, doc)))
 
-	if snap.get("morte") and character_stats.MONTURE_MORT_DEFINITIVE:
+	if snap.get("morte") and montures_util.est_bagage(doc):
+		montures_util.fermer(doc)   # jamais perdu, cargaison comprise
+	elif snap.get("morte") and character_stats.MONTURE_MORT_DEFINITIVE:
 		cargaison = montures_util.tuer(character, doc)
 		if cargaison:
 			au_sol = character.get("objets_au_sol", [])

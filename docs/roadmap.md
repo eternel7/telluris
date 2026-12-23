@@ -168,9 +168,9 @@ travaille toute pièce apportée de ses familles, même sans recette, après une
 Règles : `docs/lore/systemes/20261222_artisans_de_legende.md` ; les 34 artisans :
 `docs/archives/lore/monde/20261222_artisans_mythiques.md`.
 
-- [ ] **Lot 3, Lu Ban et le Bagage** (Auteur, 23/12, avant l'Irlande) : réplique de Villard, atelier du Shandong, épreuve,
-  quête à trois artisans, moteur du compagnon. Conception : `docs/conception_bagage.md` ; sources :
-  `docs/a trier/introduire-le-bagage-dans-telluris.md` et `docs/a trier/artisans-mythiques-telluris.md`.
+- [ ] **Lot 3, Lu Ban et le Bagage** (Auteur, 23/12) : écrit, moteur compris. Reste : importer `jsons/bagage_a_importer.json`,
+  faire les huit images (`dev/gen_images_bagage.py`), recaler les portes de Pékin et le seuil de Tokyo dans l'éditeur.
+  Conception : `docs/conception_bagage.md`.
 - [ ] **Lot 4, Irlande** : Goibniu, Luchta, Credne ; l'île est dessinée sur `lieu:angleterre`, sans lieu ni traversée pour
   l'atteindre.
 

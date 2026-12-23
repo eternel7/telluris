@@ -1,7 +1,7 @@
 # Les artisans de légende en jeu — règles et premier lot
 
 - **Rédigé le :** 22/12/2026, avec le récit [Les artisans mythiques](../monde/20261222_artisans_mythiques.md).
-- **Statut :** **décidé** par l'Auteur (22/12/2026, questionnaires), sauf les passages `?{…}?`, proposés. Lot 1 en jeu ; lot 2 écrit, à importer.
+- **Statut :** **décidé** par l'Auteur (22/12/2026, questionnaires), sauf les passages `?{…}?`, proposés. Lots 1 et 2 en jeu ; lot 3 écrit, à importer.
 
 ## 1. Les règles
 
@@ -11,6 +11,7 @@
 - **Une offrande par pièce** : une dépouille ou une matière au moins aussi rare que l'objet confié, au choix du joueur ; elle est consommée et n'apporte rien à l'objet.
 - **Le joueur apporte les matières** ; un artisan peut avoir une petite réserve à lui, qu'il facture.
 - **Œuvre unique** (Auteur, 23/12/2026) : un artisan peut avoir une pièce qu'il ne fait qu'**une fois par personnage**, au terme d'une quête, jamais au comptoir. Seul cas retenu : le Bagage de Lu Ban. Elle peut demander l'ouvrage d'autres artisans de légende.
+- **Traditions vivantes** (Auteur, 23/12/2026) : on rencontre la divinité elle-même, pas un gardien ni un élève.
 - ?{Un objet marqué `non_personnalisable` le reste chez eux (massue et tunique du géant du Mont-Saint-Michel).}?
 
 ## 2. L'ordre des lots
@@ -78,7 +79,18 @@ Prompts écrits et coût annoncé d'abord ; aucun lot Gemini sans l'accord de l'
 - *Les Six Merveilles*, livre des scriptoriums de Scandinavie méridionale : le pari.
 - 🔎 Se renseigner, selon le jet : au-dessus de Nidaros, les montagnes du sud, la cascade.
 
-## 5. Le moteur
+## 5. Lot 3 — La Maison des Mille Mécanismes
+
+**Décidé** (Auteur, 23/12/2026, trois questionnaires). Récit : [Les artisans mythiques](../monde/20261222_artisans_mythiques.md) ; conception : `docs/conception_bagage.md`.
+
+- **Lieux** : le verger du pays de Lu, au sud-est de Pékin ; l'atelier, au fond. Pékin est relié à Tokyo par portail et à la Chine du Nord par ses portes.
+- **Objets** : tout ce qui est en bois (arcs, arbalètes, boucliers, armes d'hast, bâtons, instruments). Arcs et boucliers seront partagés avec Luchta.
+- **Réserve** : cornouiller, if et buis.
+- **Épreuve, « La plus petite poire »** : l'arbre donne une branche à qui choisit la plus petite poire, et sait dire pourquoi.
+- **Œuvre unique** : le Bagage, avec les ferrures de Brokkr et Sindri et les charnières des fils d'Ivaldi. C'est **dame Yun**, la femme de Lu Ban, qui le demande : lui coupe, elle ferme.
+- **Rumeurs** : Odile (Lutècia), Halvard (Nidaros), *Ce que j'ai fait de mes vacances* (scriptoriums de France), 🔎.
+
+## 6. Le moteur
 
 - `utils/artisans_legende.py` ; circuit : pièce apportée et retouche (`routers/commande._resoudre`). Détail : compétence `telluris-economie`.
 - Un bloc `artisan_legende` sur le lieu : familles (dont `bijou`), quête d'épreuve (une liste = plusieurs issues, une seule suffit), réserve. Son catalogue est fait des pièces **portées par le groupe** qui entrent dans sa famille ; la pièce apportée est obligatoire.
