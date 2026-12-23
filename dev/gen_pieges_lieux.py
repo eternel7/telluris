@@ -4,7 +4,8 @@
 # N'ajoute que des TAGS (utils/pieges.py) : `pieges_<quantite>_<danger>` et `pieges_type_<cle>` (TYPES). Densité selon le lieu :
 # 2-4 sauvage · 6-8 tombeau ou salle gardée · 10-12 quand le piège fait l'identité du lieu ; légers en début de jeu.
 # Un lieu déjà réglé à la main garde sa quantité et son danger (Malebranche, Djinns) : seuls les types s'ajoutent.
-#   python dev/gen_pieges_lieux.py [dump]   → jsons/pieges_lieux_a_importer.json (delta seul)
+# Un fichier par LOT (une demande = un fichier), delta seul ; rien n'est écrit pour un lot déjà en base.
+#   python dev/gen_pieges_lieux.py [dump]   → jsons/<lot>_a_importer.json
 
 import glob
 import json
@@ -15,10 +16,8 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 from utils import pieges  # noqa: E402
 
-SORTIE = os.path.join(RACINE, "jsons", "pieges_lieux_a_importer.json")
-
 # lieu → (quantité, danger, types) ; quantité None = réglage de la base gardé
-LIEUX = {
+LIEUX_23_12 = {
 	# Enfer : exploration ET combat (mêmes pièges)
 	"lieu:chambres_du_vent": (3, 3, ("glyphe", "collet")),
 	"lieu:salle_des_coffres": (10, 4, ("lame", "dard", "collet")),
@@ -49,6 +48,13 @@ LIEUX = {
 	"lieu:catacombes0003": (5, 2, ("ossements", "miasme", "dard")),
 	"lieu:labyrinthe_du_puits_de_chartres": (10, 2, ("pieux", "lame", "collet")),
 }
+# Yggdrasil : dangers NATURELS, en marchant seulement (l'arène du gardien, autre carte, reste sans piège)
+LIEUX_YGGDRASIL = {
+	"lieu:racine_rongee": (5, 3, ("miasme", "bois_ronge")),
+	"lieu:col_de_jotunheim": (3, 2, ("congere", "givre")),
+}
+LOTS = {"pieges_lieux": LIEUX_23_12, "pieges_yggdrasil": LIEUX_YGGDRASIL}
+LIEUX = {**LIEUX_23_12, **LIEUX_YGGDRASIL}
 
 
 def tags_apres(tags, quantite, danger, types):
@@ -59,7 +65,7 @@ def tags_apres(tags, quantite, danger, types):
 
 
 def generer(par_id):
-	"""Tous les lieux du lot, dans leur état final (idempotent)."""
+	"""Tous les lieux piégés, dans leur état final (idempotent)."""
 	docs = []
 	for lid, reglage in LIEUX.items():
 		doc = par_id[lid]
@@ -78,12 +84,15 @@ def main(argv):
 	docs = [d for d in generer(par_id) if set(d["tags"]) != set(par_id[d["_id"]].get("tags") or [])]
 	for d in docs:
 		assert pieges.parametres_du_tag(d["tags"]), f"{d['_id']} : aucun réglage de pièges"
-	if not docs:
-		print("Rien à importer : le dump est à jour.")
-		return
-	with open(SORTIE, "w", encoding="utf-8", newline="\n") as f:
-		f.write(json.dumps(docs, ensure_ascii=False, indent=2) + "\n")
-	print(f"{len(docs)} lieux → {os.path.relpath(SORTIE, RACINE)}")
+	for lot, lieux in LOTS.items():
+		du_lot = [d for d in docs if d["_id"] in lieux]
+		if not du_lot:
+			print(f"{lot} : rien à importer, le dump est à jour.")
+			continue
+		sortie = os.path.join(RACINE, "jsons", f"{lot}_a_importer.json")
+		with open(sortie, "w", encoding="utf-8", newline="\n") as f:
+			f.write(json.dumps(du_lot, ensure_ascii=False, indent=2) + "\n")
+		print(f"{len(du_lot)} lieux → {os.path.relpath(sortie, RACINE)}")
 
 
 if __name__ == "__main__":

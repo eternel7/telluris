@@ -1,0 +1,96 @@
+[
+  {
+    "_id": "lieu:racine_rongee",
+    "type": "lieu",
+    "label": "La racine rongée",
+    "image": "racine_rongee01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:pied_de_l_arbre",
+    "texte": "Le bois est à vif, humide, creusé de sillons larges comme un bras. Le bruit de mâchoire vient de partout à la fois.",
+    "pnj": [
+      {
+        "character": "pnj:nidhoggr",
+        "nom": "Níðhöggr",
+        "portrait": "nidhoggr_yggdrasil01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_nidhoggr"
+            }
+          }
+        ],
+        "description": "Une tête longue comme un traîneau, des fibres vertes entre les dents.",
+        "cases": [
+          [
+            14,
+            3
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            14,
+            4
+          ]
+        ]
+      }
+    ],
+    "tags": [
+      "yggdrasil",
+      "sous-terrain",
+      "pieges_5_3",
+      "pieges_type_miasme",
+      "pieges_type_bois_ronge"
+    ],
+    "modele": "lieu:combat_de_nidhoggr"
+  },
+  {
+    "_id": "lieu:col_de_jotunheim",
+    "type": "lieu",
+    "label": "Le col de Jötunheim",
+    "image": "col_de_jotunheim01.webp",
+    "categorie": "chemin",
+    "lieu_parent": "lieu:pied_de_l_arbre",
+    "texte": "Un col entre deux montagnes blanches. Les congères ont des épaules. Le vent s'arrête de temps en temps, comme pour écouter.",
+    "pnj": [
+      {
+        "character": "pnj:thrymr",
+        "nom": "Þrymr",
+        "portrait": "thrymr_yggdrasil01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "gardien_a_son_poste": {
+              "lieu": "lieu:combat_de_thrymr"
+            }
+          }
+        ],
+        "description": "Un géant de givre assis en travers du passage.",
+        "cases": [
+          [
+            28,
+            1
+          ],
+          [
+            28,
+            2
+          ],
+          [
+            27,
+            2
+          ]
+        ]
+      }
+    ],
+    "tags": [
+      "yggdrasil",
+      "neige",
+      "pieges_3_2",
+      "pieges_type_congere",
+      "pieges_type_givre"
+    ],
+    "modele": "lieu:combat_de_thrymr"
+  }
+]
