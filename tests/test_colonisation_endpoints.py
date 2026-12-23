@@ -737,6 +737,25 @@ def test_les_rangements_servent_tous_les_sacs_du_groupe(monde):
 	assert monde["docs"][imp_id]["entrepot"] == ["item:pain"]
 
 
+def test_un_contenant_de_l_entrepot_s_ouvre_sur_place(monde):
+	rc = monde["rc"]
+	monde["docs"]["item:besace"] = {"_id": "item:besace", "type": "item", "nom": "Besace profonde",
+									"categorie": "outil", "slots": [], "poids": 0.5, "contenant": {"capacite_kg": 10}}
+	fondateur = _perso(inventaire=["item:pain"])
+	imp_id = _fonder(monde, fondateur)
+	imp = monde["docs"][imp_id]
+	imp["entrepot"] = [{"item": "item:besace"}]
+	corps = {"cible": "entrepot", "index": 0, "item_id": "item:pain", "index_rangement": 0, "item_id_rangement": "item:besace"}
+	assert _refus(monde, fondateur, rc.rangements_deposer, None, corps) == 409   # aucun entrepôt debout
+	monde["docs"][imp_id]["batiments"] = [{"id": "b_e", "type": "entrepot", "pos": [1, 1]}]
+	rep = _appel(monde, fondateur, rc.rangements_deposer, None, corps)
+	assert monde["docs"][imp_id]["entrepot"] == [{"item": "item:besace", "contenu": ["item:pain"]}] and fondateur["inventaire"] == []
+	assert [len(c["inventaire"]) for c in rep["rangements"]["entrepot"]["contenants"]] == [1]
+	rep = _appel(monde, fondateur, rc.rangements_retirer, None, corps)
+	assert monde["docs"][imp_id]["entrepot"] == [{"item": "item:besace"}] and fondateur["inventaire"] == ["item:pain"]
+	assert len(rep["mouvements"]) == 2                                             # journalisés comme l'entrepôt
+
+
 def test_les_colons_se_trouvent_a_l_auberge_d_une_cite(monde):
 	rc = monde["rc"]
 	fondateur = _perso()

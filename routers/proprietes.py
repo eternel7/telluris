@@ -736,6 +736,9 @@ def _payload_coffre(character: dict, prop: dict, cat: dict, role: str, employes:
 				 if (d := resolve_item_ref(r))),
 				key=lambda d: unicodedata.normalize("NFD", str(d.get("nom") or "")).encode("ascii", "ignore").decode().lower(),
 			) if coffre_visible else [],
+			# Contenants rangés ici, ouvrables sur place (colonne de droite).
+			"contenants": sacs_groupe.contenants_rangement(prop.get("coffre"), get_doc, resolve_item_ref,
+														   int(time.time())) if coffre_visible else [],
 		},
 		"ateliers": ateliers,
 		# Contenu des contenants OUVERTS de chaque sac, par id de porteur ("" = le vôtre) : un
@@ -809,7 +812,9 @@ async def coffre_transferer(current_user: Annotated[dict, Depends(get_current_us
 	monture) si le corps porte un `compagnon_id` ; le RÔLE reste celui du personnage.
 	`index_contenant`/`item_id_contenant` : un CONTENANT de ce sac en est la source
 	(`vers_coffre`, marée haute) ou le destinataire (`vers_principal`, marée basse comprise,
-	borné par sa capacité, jamais un contenant dedans) — utils/contenants.py."""
+	borné par sa capacité, jamais un contenant dedans) — utils/contenants.py.
+	`index_rangement`/`item_id_rangement` : côté coffre, un CONTENANT rangé dedans remplace le
+	coffre (mêmes droits, vol compris) — utils/sacs_groupe.py."""
 	character, prop, cat, role = _ici(current_user)
 	porteur = _porteur(character, body.get("compagnon_id"))
 	sens = body.get("sens")
@@ -821,10 +826,15 @@ async def coffre_transferer(current_user: Annotated[dict, Depends(get_current_us
 		pos = proprietes.localiser(refs, body.get("index"), body.get("item_id"))
 		if pos is None:
 			raise HTTPException(status_code=404, detail="Objet absent de l'inventaire.")
-		ok, raison = proprietes.peut_deposer(role, prop, cat, refs[pos])
+		dedans = sacs_groupe.dans_contenant_rangement(body)
+		ok, raison = proprietes.peut_deposer(role, prop, cat, refs[pos], dedans)
+		if ok and dedans:
+			ok, raison = sacs_groupe.deposer_dans_rangement(prop.get("coffre") or [], body, refs, pos, get_doc)
 		if not ok:
 			raise HTTPException(status_code=409, detail=raison)
-		if ref_c is None:
+		if dedans:
+			contenants.nettoyer(ref_c)
+		elif ref_c is None:
 			proprietes.deposer(porteur, prop, pos)
 		else:
 			prop.setdefault("coffre", []).append(refs.pop(pos))
@@ -837,7 +847,9 @@ async def coffre_transferer(current_user: Annotated[dict, Depends(get_current_us
 	ok, raison = proprietes.peut_retirer(role, prop, proprietes.gardien_present(prop, cat, employes))
 	if not ok:
 		raise HTTPException(status_code=403, detail=raison)
-	refs = prop.get("coffre") or []
+	refs, ref_r, refus = sacs_groupe.source_rangement(prop.get("coffre") or [], body, get_doc, int(time.time()))
+	if refus:
+		raise HTTPException(status_code=refus[0], detail=refus[1])
 	pos = proprietes.localiser(refs, body.get("index"), body.get("item_id"))
 	if pos is None:
 		raise HTTPException(status_code=404, detail="Cet objet n'est plus dans le rangement.")
@@ -856,10 +868,11 @@ async def coffre_transferer(current_user: Annotated[dict, Depends(get_current_us
 	if not ok:
 		raise HTTPException(status_code=403, detail=raison)
 	proprietes.noter_vol_coffre(prop, limite, refs[pos])
+	ref = refs.pop(pos)
+	contenants.nettoyer(ref_r)
 	if pos_c is None:
-		proprietes.retirer(porteur, prop, pos)
+		porteur.setdefault("inventaire", []).append(ref)
 	else:
-		ref = refs.pop(pos)
 		contenants.deposer(porteur, pos_c, item_ref_id(porteur["inventaire"][pos_c]), ref, get_doc,
 						   controler=False)
 	_sauver(prop, porteur)

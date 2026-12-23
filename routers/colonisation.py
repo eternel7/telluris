@@ -1073,6 +1073,8 @@ def _rangement(refs: list, kg_max: float, depot: bool, retrait: bool, note: str)
 		"inventaire": sorted(
 			(dict(d, idx=i) for i, r in enumerate(refs or []) if (d := resolve_item_ref(r))),
 			key=lambda d: unicodedata.normalize("NFD", str(d.get("nom") or "")).encode("ascii", "ignore").decode().lower()),
+		# Contenants rangés ici, ouvrables sur place (utils/sacs_groupe.py).
+		"contenants": sacs_groupe.contenants_rangement(refs, get_doc, resolve_item_ref, colonisation.now_epoch()),
 	}
 
 
@@ -1156,7 +1158,7 @@ async def rangements(current_user: Annotated[dict, Depends(get_current_user)]):
 async def rangements_deposer(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
 	"""Sac → rangement. Le sac est celui du personnage, d'un porteur (`compagnon_id`) ou un
 	CONTENANT de ce sac (`index_contenant`/`item_id_contenant`, marée haute) ; le RÔLE reste
-	celui du personnage."""
+	celui du personnage. `index_rangement`/`item_id_rangement` : dans un contenant du rangement."""
 	character, imp, reg, _role = _ici(current_user)
 	refs, kg_max = _refs_cible(character, imp, reg, body.get("cible"))
 	porteur = _porteur_rangement(character, body)
@@ -1167,12 +1169,20 @@ async def rangements_deposer(current_user: Annotated[dict, Depends(get_current_u
 	pos = proprietes.localiser(sac, body.get("index"), body.get("item_id"))
 	if pos is None:
 		raise HTTPException(status_code=404, detail="Objet absent de l'inventaire.")
-	if _poids(refs) + item_ref_weight(sac[pos]) > kg_max:
+	nom_objet = (resolve_item_ref(sac[pos]) or {}).get("nom", "")
+	if sacs_groupe.dans_contenant_rangement(body):
+		# La place est celle du contenant ; le rangement, lui, doit être debout.
+		ok, raison = sacs_groupe.deposer_dans_rangement(refs, body, sac, pos, get_doc) if kg_max > 0 \
+			else (False, "Il n'y a plus de place.")
+		if not ok:
+			raise HTTPException(status_code=409, detail=raison)
+	elif _poids(refs) + item_ref_weight(sac[pos]) > kg_max:
 		raise HTTPException(status_code=409, detail="Il n'y a plus de place.")
+	else:
+		refs.append(sac.pop(pos))
 	if body.get("cible") != "coffre":
 		colonisation.noter(imp, f"{proprietes.nom_personnage(character)} dépose "
-						   f"{(resolve_item_ref(sac[pos]) or {}).get('nom', '')} à l'entrepôt.", genre="entrepot")
-	refs.append(sac.pop(pos))
+						   f"{nom_objet} à l'entrepôt.", genre="entrepot")
 	contenants.nettoyer(ref_c)
 	_sauver(imp, porteur)
 	return _payload_rangements(character, imp, reg)
@@ -1181,11 +1191,15 @@ async def rangements_deposer(current_user: Annotated[dict, Depends(get_current_u
 @colonisation_router.post("/colonisation/rangements/retirer")
 async def rangements_retirer(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
 	"""Rangement → sac du personnage, d'un porteur (`compagnon_id`) ou CONTENANT de ce sac
-	(`index_contenant`/`item_id_contenant` : borné par sa capacité, jamais un contenant dedans)."""
+	(`index_contenant`/`item_id_contenant` : borné par sa capacité, jamais un contenant dedans).
+	`index_rangement`/`item_id_rangement` : depuis un contenant du rangement (marée haute)."""
 	character, imp, reg, _role = _ici(current_user)
 	refs, _kg = _refs_cible(character, imp, reg, body.get("cible"))
 	if body.get("cible") != "coffre" and not colonisation.peut_retirer_entrepot(character, imp):
 		raise HTTPException(status_code=403, detail="Le fondateur ne vous a pas autorisé à retirer.")
+	refs, ref_r, refus = sacs_groupe.source_rangement(refs, body, get_doc, colonisation.now_epoch())
+	if refus:
+		raise HTTPException(status_code=refus[0], detail=refus[1])
 	pos = proprietes.localiser(refs, body.get("index"), body.get("item_id"))
 	if pos is None:
 		raise HTTPException(status_code=404, detail="Cet objet n'y est plus.")
@@ -1206,6 +1220,7 @@ async def rangements_retirer(current_user: Annotated[dict, Depends(get_current_u
 			raise HTTPException(status_code=409, detail="Vous ne pouvez pas porter davantage." if porteur is character
 								else recrutement.raison_refus_port(porteur, refs[pos], "Ce porteur"))
 		porteur.setdefault("inventaire", []).append(refs.pop(pos))
+	contenants.nettoyer(ref_r)
 	if body.get("cible") != "coffre":
 		colonisation.noter(imp, f"{proprietes.nom_personnage(character)} prend {nom_objet} à l'entrepôt.", genre="entrepot")
 	_sauver(imp, porteur)

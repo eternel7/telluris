@@ -65,7 +65,7 @@ vm.runInThisContext(extraireConst('INV_VISIBLE'));
 vm.runInThisContext(extraireConst('_ECH_ICONES'));
 for (const f of ['escapeHtml', '_propCategorie', '_purseEnCuivre', '_prixTexte', '_propCaps', '_propDate',
 	'_propMesProprietes', '_propMajoration', '_propEffets', '_propQuotidien', '_propNomPnj', '_propNegoce', '_propImages', 'renderProprietesOffre', 'renderPropriete', '_majSidebarPropriete',
-	'_sortedOrder', '_grpCharge', '_grpRemplirSac', '_grpRentre', '_pcfLigne', '_pcfSacGauche', '_pcfDroite', '_pcfAdresse', '_pcfSourceTrm', '_majOmbreScroll', '_pcfOmbres', 'renderCoffre']) {
+	'_sortedOrder', '_grpCharge', '_grpRemplirSac', '_grpRentre', '_pcfLigne', '_pcfSacGauche', '_pcfDroite', '_pcfAdresse', '_pcfAdresseDroite', '_pcfCorps', '_pcfCorpsColonie', '_pcfSourceTrm', '_majOmbreScroll', '_pcfOmbres', 'renderCoffre']) {
 	vm.runInThisContext(extraire(f));
 }
 // Bouton « ⇄ Transmettre » de la colonne de gauche : le VRAI script partagé.
@@ -445,6 +445,54 @@ t('coffre : contenant à marée basse — charge inconnue, prise laissée au ser
 	assert.ok(noeuds['pcf-principal'].innerHTML.includes('semble vide'));
 	assert.ok(!/disabled[\s\S]*coffrePrendre/.test(noeuds['pcf-droite'].innerHTML), 'prise grisée à tort');
 	globalThis._pcfGauche = '';
+});
+
+// Contenants RANGÉS dans le rangement (`contenants`) : ouvrables à droite, comme à gauche ceux des sacs.
+const COFFRET = { cle: '#3', index: 3, item_id: 'item:coffret', nom: XSS, icon: '🧰', capacite_kg: 10, accessible: true,
+	charge: 9.5, charge_max: 10, inventaire: [{ _id: 'item:sel', item: 'item:sel', nom: 'Sel', poids: 1, idx: 2 }] };
+
+t('coffre : un contenant rangé s\'ouvre à droite, dépôt et prise adressés au contenant', () => {
+	globalThis._pcfSel = 'coffre#3'; globalThis._pcfGauche = '';
+	const data = coffre('proprietaire');
+	data.coffre.contenants = [COFFRET];
+	globalThis._pcfEtat = data;
+	renderCoffre(data);
+	const sel = noeuds['pcf-select'].innerHTML;
+	assert.ok(sel.includes('👜 Contenants') && sel.includes('value="coffre#3"') && !sel.includes(XSS), sel);
+	assert.ok(/data-idx="2" data-item="item:sel"[\s\S]*coffrePrendre/.test(noeuds['pcf-droite'].innerHTML), 'idx réel du contenu');
+	assert.strictEqual(noeuds['pcf-charge-droite'].textContent, '9.5 / 10 kg');
+	assert.ok(/disabled[\s\S]*le contenant est plein[\s\S]*coffreDeposer/.test(noeuds['pcf-principal'].innerHTML));
+	const corps = _pcfCorps('vers_principal', { dataset: { idx: '2', item: 'item:sel' } });
+	assert.deepStrictEqual(corps, { sens: 'vers_principal', index: 2, item_id: 'item:sel', index_rangement: 3, item_id_rangement: 'item:coffret' });
+	data.coffre.contenants = [Object.assign({}, COFFRET, { accessible: false, charge: 0, inventaire: [] })];
+	renderCoffre(data);
+	assert.strictEqual(noeuds['pcf-charge-droite'].textContent, '? / 10 kg');
+	assert.ok(noeuds['pcf-droite'].innerHTML.includes('semble vide'));
+	assert.ok(!/disabled/.test(noeuds['pcf-principal'].innerHTML), 'marée basse : le serveur tranche');
+	data.coffre.contenants = [];
+	renderCoffre(data);
+	assert.strictEqual(_pcfSel, 'coffre', 'contenant parti : retour au rangement');
+	assert.deepStrictEqual(_pcfAdresseDroite(), {});
+});
+
+t('rangements de colonie : contenant de l\'entrepôt, droits de l\'entrepôt, cible sans index', () => {
+	globalThis._pcfSel = 'entrepot#3'; globalThis._pcfGauche = '';
+	const data = colonieRang();
+	data.rangements.entrepot.contenants = [COFFRET];
+	globalThis._pcfEtat = data;
+	renderCoffre(data);
+	assert.ok(/Sel/.test(noeuds['pcf-droite'].innerHTML) && /disabled[^>]*Dépôt seulement/.test(noeuds['pcf-droite'].innerHTML));
+	const corps = _pcfCorpsColonie({ dataset: { idx: '0', item: 'item:p' } });
+	assert.strictEqual(corps.cible, 'entrepot');
+	assert.strictEqual(corps.index_rangement, 3);
+	globalThis._pcfSel = 'coffre';
+});
+
+t('atelier disparu : retour au rangement, rendu comme tel', () => {
+	globalThis._pcfSel = 'employe:parti'; globalThis._pcfGauche = '';
+	renderCoffre(coffre('proprietaire'));
+	assert.strictEqual(_pcfSel, 'coffre');
+	assert.ok(noeuds['pcf-droite'].innerHTML.includes('coffrePrendre'));
 });
 
 t('atelier : contenant à gauche — on en confie le contenu (data-ctn)', () => {
