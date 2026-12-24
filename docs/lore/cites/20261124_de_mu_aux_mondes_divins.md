@@ -63,6 +63,8 @@ Sur les parois qui entourent la porte, des fresques usées montrent un héros qu
 
 Au bout, il y a **Échidna**. Elle est digne, accuse les dieux et tient à ses enfants. Elle rassemble en un seul récit les fils que la cité a semés : ses enfants, l'Hydre, le lion de Némée et Orthos, sont tombés sous les coups d'un héros que les dieux envoyaient ; Cerbère a été enchaîné et traîné hors des Enfers ; et elle, on l'a laissée vivre, « pour éprouver les héros ». Ce qu'on appelle des monstres seraient donc des épreuves, et les Anthropes des pions qu'on lance contre elles. « Vous appelez monstres mes enfants. »
 
+Elle demande aussi à l'aventurier qui l'envoie. De ce qu'il répond de son départ, elle tire une croyance, et l'avoue comme telle : les dieux ôtent sa maison à quelqu'un, puis regardent s'il marche. Ainsi du héros qui tua ses enfants, après avoir tué les siens dans une folie venue d'une déesse. Le trône vide d'où revient Cerbère la fera douter.
+
 L'aventurier choisit de la combattre ou de lui parler, et ce choix est définitif. Avant toute lutte, elle le prévient clairement, et le combat contre elle est très difficile. Les deux voies mènent au même soupçon.
 
 - **Par la parole**, il apprend d'elle, et d'elle seule, la vérité de la fermeture et du sacrifice organisé du continent, puis il entend sa demande : être réunie à Cerbère. Un passage étroit et bref, tenu avec les Architectes de Mu, laisse **Cerbère** rejoindre sa mère sous la cité, et la porte reste close. Pendant ce passage, on entrevoit les Enfers d'Hadès : une prairie d'asphodèles sans une ombre, un trône vide. Cerbère gardait une maison abandonnée. « Où sont partis les dieux ? » La question ne quitte plus l'aventurier. Ce qu'il en coûte, et ce qui suivra, nul ne le sait encore.
