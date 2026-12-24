@@ -338,8 +338,8 @@ Paradis selon la raison de départ, l'indice du mur rouge, la question propre d'
   Décidé (24/12) : les conséquences suivent le personnage, jamais le monde commun.
 - [ ] **Quête « Les copies divergentes »** (Auteur, 24/12) : porte la chaîne de transmission Grigori → Révélateurs, retenue
   comme **hypothèse d'érudits**, jamais prouvée. Copies d'un même texte qui ne s'accordent pas, dans les bibliothèques et
-  scriptoriums ; Aélis en relais, Maëlys en mémoire. À cadrer (rang B ou A) depuis
-  `docs/a trier/propositions-trois-priorites-narratives.md` § 3.9, puis à produire.
+  scriptoriums ; Aélis en relais, Maëlys en mémoire. Cadrage arbitré (24/12, rang B,
+  facultative) : `docs/plan_copies_divergentes.md`. Reste : quatre points à valider (§ 10), puis l'écriture et le générateur.
 - [ ] **Rumeur d'Architectes** (Auteur, 24/12) : les trois frères auraient lu l'idée des portails dans des inscriptions
   hénochiennes ; aucune réplique ne la porte encore.
 - [ ] **Trois priorités narratives** : les sept décisions de `docs/a trier/propositions-trois-priorites-narratives.md` sont
