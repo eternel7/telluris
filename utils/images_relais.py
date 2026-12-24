@@ -4,6 +4,8 @@
 #   - Le fichier demandé, s'il existe, gagne TOUJOURS (images citées par des docs de joueurs : gardées).
 #   - ⚠️ Tout test d'existence ou ouverture d'une image nommée par la DONNÉE passe par `existe` / `chemin`,
 #     jamais par `os.path.exists` : sinon l'image servie par le mount passerait pour absente.
+#   - ⚠️ Deux noms venus l'un d'un doc de joueur, l'autre du dossier, se comparent par `identite` (ou
+#     `nom_present`) : le doc garde `x.jpg`, la liste du dossier dit `x.webp`.
 # Côté HTTP : `statiques.RelaisWebp`. Conversion : `dev/convertir_jpg_webp.py relais`.
 
 import os
@@ -27,6 +29,11 @@ def chemin(voulu: str, existe_fn=os.path.isfile) -> str | None:
 
 def existe(voulu: str) -> bool:
 	return chemin(voulu) is not None
+
+
+def identite(nom: str) -> str:
+	"""Clé de COMPARAISON de deux noms : `x.jpg` et `x.webp` sont la même image."""
+	return (nom_webp(nom) or nom or "").lower()
 
 
 def nom_present(nom: str, presents) -> str:

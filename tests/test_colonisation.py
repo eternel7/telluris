@@ -393,6 +393,11 @@ def test_icones_du_palier_generique_en_tete_un_format_par_nom():
 	assert col.icones_du_palier("village", fichiers) == []
 
 
+def test_icone_choisie_convertie_en_webp_reste_montree():
+	imp = {"palier": "hameau", "icone_carte": "hameau_icon_feu.jpg"}
+	assert col.icone_affichee(imp, {}, ["hameau_icon.webp", "hameau_icon_feu.webp"]) == "hameau_icon_feu.webp"
+
+
 # ── Abandon et ruine (cahier des règles du monde, Auteur 26/11/2026) ──────────────────
 
 def _abandonnee(reg, part, **champs):

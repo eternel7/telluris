@@ -29,6 +29,7 @@ from utils import auberge
 from utils import banc_test
 from utils import recrutement
 from utils import montures
+from utils import images_relais
 from utils import proprietes
 from utils import echanges_cite
 from utils import contenants
@@ -60,8 +61,9 @@ def _regions() -> dict:
 
 
 def _images_vue(prop: dict, tdef: dict) -> dict:
-	return {"courante": prop.get("image", ""),
-			"choix": proprietes.images_du_type(tdef, _fichiers_images(), _regions())}
+	fichiers = _fichiers_images()
+	return {"courante": images_relais.nom_present(prop.get("image", ""), fichiers),
+			"choix": proprietes.images_du_type(tdef, fichiers, _regions())}
 
 
 # ── Vues ─────────────────────────────────────────────────────────────────────────

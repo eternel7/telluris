@@ -11,10 +11,11 @@
 # Usage : python dev/convertir_jpg_webp.py compter|appliquer
 #         python dev/convertir_jpg_webp.py reimporter [dump]   ← images déjà converties : fichier d'import
 #           refait sur un dump plus récent (remplacé = nom .jpg cité dont seul le .webp est sur le disque)
-#         python dev/convertir_jpg_webp.py relais compter|appliquer   ← PNG ET JPG de `DOSSIERS_RELAIS`,
+#         python dev/convertir_jpg_webp.py relais compter|appliquer [joueurs]   ← PNG ET JPG de `DOSSIERS_RELAIS`,
 #           SANS import ni réécriture : le serveur sert le WebP sous l'ancien nom (utils/images_relais.py).
 #           Garde ce qu'un doc d'état cite dans N'IMPORTE LEQUEL des dumps présents, et l'original
-#           quand le WebP n'est pas plus léger.
+#           quand le WebP n'est pas plus léger. `joueurs` : convertit AUSSI ce que citent les docs d'état
+#           (le relais les sert sous l'ancien nom, aucun doc n'est touché).
 
 import glob
 import json
@@ -212,7 +213,7 @@ def _tous_les_noms(v, out):
 	return out
 
 
-def plan_relais():
+def plan_relais(joueurs_aussi=False):
 	"""(à convertir, doublons identiques, homonymes différents, gardés) — listes de (source, cible)."""
 	joueurs = set()
 	for f in glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")):
@@ -229,7 +230,7 @@ def plan_relais():
 			if not nom.lower().endswith(EXT_RELAIS):
 				continue
 			paire = (os.path.join(chemin, nom), os.path.join(chemin, _webp(nom)))
-			if nom.lower() in joueurs:
+			if nom.lower() in joueurs and not joueurs_aussi:
 				gardes.append(paire)
 			elif os.path.exists(paire[1]):
 				with Image.open(paire[0]) as a, Image.open(paire[1]) as b:
@@ -261,8 +262,8 @@ def _convertir_relais(paire):
 	return src, avant, apres
 
 
-def relais(ecrire):
-	a_convertir, doublons, differents, gardes = plan_relais()
+def relais(ecrire, joueurs_aussi=False):
+	a_convertir, doublons, differents, gardes = plan_relais(joueurs_aussi)
 	poids = lambda l: sum(os.path.getsize(s) for s, _ in l) / 1e6
 	for titre, l in (("à convertir", a_convertir), ("doublons d'un WebP identique (original retiré)", doublons),
 					 ("WebP homonyme d'une AUTRE image (rien ne bouge)", differents), ("utilisés par des joueurs (gardés)", gardes)):
@@ -282,8 +283,9 @@ def relais(ecrire):
 
 def main():
 	sys.stdout.reconfigure(encoding="utf-8")
-	if len(sys.argv) == 3 and sys.argv[1] == "relais" and sys.argv[2] in ("compter", "appliquer"):
-		return relais(sys.argv[2] == "appliquer")
+	if len(sys.argv) >= 3 and sys.argv[1] == "relais" and sys.argv[2] in ("compter", "appliquer") \
+			and sys.argv[3:] in ([], ["joueurs"]):
+		return relais(sys.argv[2] == "appliquer", sys.argv[3:] == ["joueurs"])
 	if len(sys.argv) in (2, 3) and sys.argv[1] == "reimporter":
 		return reimporter(sys.argv[2] if len(sys.argv) == 3 else None)
 	if len(sys.argv) != 2 or sys.argv[1] not in ("compter", "appliquer"):

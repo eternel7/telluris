@@ -217,9 +217,8 @@ Relevé du 19/12 (dump `20261219-134050`) : aucun lieu sans image, aucune image 
 - [ ] **Quinze images dont le WebP de même nom montre AUTRE chose** (passe « relais » du 24/12, liste :
   `python dev/convertir_jpg_webp.py relais compter`) : dont les quatre ci-dessus, `towns/armurerie_europe01/04`,
   `towns/auberge_europe04/05`, `battle_maps/map0021/0022`. À renommer ou à supprimer.
-- [ ] **Treize portraits en double** dans les tirages (recrues, guides) : leur JPG, restauré parce qu'un doc
-  d'état le cite, coexiste avec son WebP. Les quelque 290 JPG gardés pour les docs d'état ne passeront en WebP
-  qu'avec une réécriture de ces docs.
+- [x] **Treize portraits en double** et JPG des docs d'état : passés en WebP le 24/12 (relais serveur,
+  `convertir_jpg_webp.py relais appliquer joueurs`) ; ne restent en JPG que ceux que le WebP n'allège pas.
 - Voulu, à laisser : salles de combat de l'Enfer sur l'image de leur lieu (modèle `lieu → lieu`) ; cartes de combat
   génériques des rencontres (`map00NN`, `catacombes000N`) ; portraits d'un même PNJ dans plusieurs lieux (Aélis,
   le prêtre de Malakor qui se déplace…) ; images génériques des portes de rempart de France.

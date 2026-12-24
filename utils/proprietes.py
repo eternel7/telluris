@@ -1399,7 +1399,8 @@ def _visage(metier_id, portraits_personnel, rand, pris=()) -> tuple | None:
 			if (m := PORTRAIT_PERSONNEL.match(p.lower())) and m.group(1) == groupe]
 	if not pool:
 		return None
-	pool = [v for v in pool if v[2] not in pris] or pool
+	pris = {images_relais.identite(p) for p in pris}   # un employé garde `x.jpg`, le dossier dit `x.webp`
+	pool = [v for v in pool if images_relais.identite(v[2]) not in pris] or pool
 	race = rand.choice(sorted({r for r, _, _ in pool}))
 	sexe = rand.choice(sorted({s for r, s, _ in pool if r == race}))
 	return race, sexe.upper(), rand.choice([p for r, s, p in pool if r == race and s == sexe])
