@@ -2721,7 +2721,7 @@ def admin_matieres_data(current_user: Annotated[User, Depends(get_current_user)]
 	docs = find_docs({"type": "item"})
 	if docs is None:
 		raise HTTPException(status_code=503, detail="Base injoignable")
-	return catalogue_matieres.catalogue(docs)
+	return catalogue_matieres.catalogue(docs, find_docs({"type": "espece"}))
 
 
 @app.get("/admin/recettes-graphe", response_class=HTMLResponse)
