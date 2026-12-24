@@ -646,6 +646,8 @@ def description_variante(base_doc: dict, matieres_docs: list) -> str:
 CHAMPS_HERITES = (
 	"icon", "categorie", "sous_categorie", "slots", "tags", "deux_mains",
 	"cible",
+	# Pouvoirs de l'objet d'origine ; `appliquer_modificateurs` y réunit ceux des matières.
+	CLE_POUVOIRS,
 )
 
 
