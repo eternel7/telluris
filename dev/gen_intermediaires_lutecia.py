@@ -306,7 +306,7 @@ def ragot():
 			choix("cristaux", "« On vend des cristaux jaunes, par ici ? »", "cristaux"),
 			choix("partir", "« Je ne fais que passer. »", "passer")),
 		"broche": _retour(
-			"« Du mythril. » Il siffle entre ses dents qui manquent. « Ici, on n'en voit qu'une fois l'an, et "
+			"« Du mithril. » Il siffle entre ses dents qui manquent. « Ici, on n'en voit qu'une fois l'an, et "
 			"jamais au cou de quelqu'un qui marche tout seul. » Derrière vous, deux cagoux cessent de parler. "
 			"« Garde-la sous ta chemise. Pas pour nous. Pour ceux qui passent la nuit à la Grève. »"),
 		"coesre": _retour(
