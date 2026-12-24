@@ -1084,10 +1084,17 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
    FIXE en haut à droite de l'écran (hors grille : ne défile pas), du membre actif.
    Au-dessus des barres du bas (90), sous le pavé (100) et les overlays de fin (100/120).
    Ancrée à DROITE : un membre au budget différent l'allonge vers la gauche, rien d'autre ne
-   bouge (§17). Tour d'un monstre : atténuée (`.attente`), jamais masquée — même place. */
+   bouge (§17). Tour d'un monstre : atténuée (`.attente`), jamais masquée — même place.
+   ⚠️ N'empiète JAMAIS sur la pastille des vitals : bornée à gauche par `--hud-vitals-w` (la
+   largeur de `.hud-gauche`). Faute de place, `_ajusterLibelleActions` raccourcit le libellé
+   (Actions → Act → A → rien) ; en dernier recours (`.serre`) les pips passent à la ligne. */
+:root { --hud-vitals-w: 190px; }
+html.vue-portrait { --hud-vitals-w: 132px; }
 .actions-hud {
-	position: fixed; z-index: 95;
+	position: fixed; z-index: 95; box-sizing: border-box;
 	top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px));
+	/* 24 px = les deux marges d'écran (8) + l'écart entre pastilles (8). */
+	max-width: calc(100% - var(--hud-vitals-w) - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
 	display: flex; align-items: center; gap: 10px;
 	padding: 6px 14px; border-radius: 18px;
 	background: var(--panel-bg); border: 1.5px solid var(--gold2);
@@ -1101,8 +1108,11 @@ html.vue-portrait .actions-hud { background: rgba(44, 44, 56, 0.75); }
 	font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: var(--gold2);
 	text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap;
 }
+.actions-hud-label, .actions-pips { flex: none; }
+.actions-hud-label:empty { display: none; }
 .actions-pips { display: flex; flex-wrap: nowrap; gap: 5px; }
-.pip       { width: 14px; height: 14px; border-radius: 50%; background: #ffa502; border: 1px solid #cc8400; box-shadow: 0 0 5px rgba(255, 165, 2, 0.55); }
+.actions-hud.serre .actions-pips { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; }
+.pip       { flex: none; width: 14px; height: 14px; border-radius: 50%; background: #ffa502; border: 1px solid #cc8400; box-shadow: 0 0 5px rgba(255, 165, 2, 0.55); }
 .pip.empty { background: #333; border-color: #555; box-shadow: none; }
 /* ─── Pastille des VITALS du membre actif ──────────────────────────
    Pendant de `.actions-hud`, FIXE en haut à GAUCHE : petit portrait recadré, PV/PM chiffrés
@@ -1112,10 +1122,9 @@ html.vue-portrait .actions-hud { background: rgba(44, 44, 56, 0.75); }
 .hud-gauche {
 	position: fixed; z-index: 95;
 	top: calc(8px + env(safe-area-inset-top, 0px)); left: calc(8px + env(safe-area-inset-left, 0px));
-	width: 190px;
+	width: var(--hud-vitals-w);
 	pointer-events: none;
 }
-html.vue-portrait .hud-gauche { width: 132px; }
 .vitals-hud {
 	position: relative; z-index: 2;
 	width: 100%; box-sizing: border-box;
@@ -1171,7 +1180,7 @@ html.vue-portrait .bv-ligne.kg .bv-jauge { height: 5px; }
 /* GRAND ÉCRAN (souris, fenêtre large, paysage) : la pastille suit l'échelle de « Actions »
    en face — portrait, chiffres et jauges agrandis. Largeur toujours FIXE (§17). */
 @media (hover: hover) and (min-width: 1000px) {
-	html:not(.vue-portrait) .hud-gauche { width: 250px; }
+	html:not(.vue-portrait) { --hud-vitals-w: 250px; }
 	html:not(.vue-portrait) .vitals-hud { gap: 10px; padding: 5px 14px 5px 5px; border-radius: 28px; }
 	html:not(.vue-portrait) .vitals-hud .bv-portrait { width: 46px; height: 46px; }
 	html:not(.vue-portrait) .vitals-hud .bv-stats { gap: 4px; }
@@ -1716,7 +1725,7 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 <!-- Actions restantes du membre actif : pastille FIXE en haut à droite (cf. .actions-hud). -->
 {% set acteur_hud = (combat.ordre_initiative[combat.acteur_courant_index] if combat.acteur_courant_index < (combat.ordre_initiative | length) else '') | string %}
 <div class="actions-hud{{ '' if acteur_hud.startswith('joueur_') else ' attente' }}" id="actions-hud" role="status" aria-label="Actions restantes">
-	<span class="actions-hud-label">Actions :</span>
+	<span class="actions-hud-label" id="actions-hud-label">Actions :</span>
 	<div class="actions-pips" id="joueur-actions">
 		{% for i in range(combat.joueurs[0].actions_max) %}
 			<div class="pip {{ '' if i < combat.joueurs[0].actions_restantes else 'empty' }}"></div>
@@ -2322,6 +2331,7 @@ function _surOrientation() {
 	sansAnimationCarte();
 	syncViewSize();
 	_syncBarreFixe();
+	_ajusterLibelleActions();
 	if (window._combatReady) { renderTokens(); updateCamera(); }
 	_recalerHauteur(true);
 }
@@ -2455,6 +2465,32 @@ const me = () => activePlayer(state);
 // Noms des membres du groupe (colorisation du log : coup allié vs coup ennemi).
 function playerNames() { return (state.joueurs || []).map(j => j.nom); }
 
+// Libellé de la pastille des actions : le plus long qui laisse les pips tenir à côté des vitals.
+const LIBELLES_ACTIONS = ['Actions :', 'Act :', 'A :', ''];
+// `tient(libelle)` pose le libellé et dit si tout tient ; rend `null` si même sans libellé ça déborde.
+function _choisirLibelleActions(libelles, tient) {
+	for (const l of libelles) if (tient(l)) return l;
+	return null;
+}
+// ⚠️ Idempotente (§17) : la place offerte (`max-width` CSS) ne dépend jamais du libellé posé,
+// et tout se mesure dans la même passe, sans rendu intermédiaire.
+function _ajusterLibelleActions() {
+	const hud = document.getElementById('actions-hud');
+	const label = document.getElementById('actions-hud-label');
+	const pips = document.getElementById('joueur-actions');
+	if (!hud || !label || !pips) return;
+	hud.classList.remove('serre');
+	const marge = parseFloat(getComputedStyle(hud).paddingRight) || 0;
+	const choix = _choisirLibelleActions(LIBELLES_ACTIONS, l => {
+		label.textContent = l;
+		return pips.getBoundingClientRect().right <= hud.getBoundingClientRect().right - marge + 1;
+	});
+	hud.classList.toggle('serre', choix === null);
+}
+window.addEventListener('resize', _ajusterLibelleActions);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(_ajusterLibelleActions);
+_ajusterLibelleActions();
+
 function updateJoueur(j, tourJoueur = true) {
 	// Identité du MEMBRE ACTIF : en tête du détail dépliable de la pastille des vitals.
 	const nomEl = document.getElementById('bv-detail-nom');
@@ -2466,6 +2502,7 @@ function updateJoueur(j, tourJoueur = true) {
 	pipsEl.innerHTML = Array.from({length: j.actions_max}, (_, i) =>
 		`<div class="pip${i < j.actions_restantes ? '' : ' empty'}"></div>`
 	).join('');
+	_ajusterLibelleActions();
 	updateChargeBar(j);
 	updatePlayerVitals(j);
 	renderEffetsActifs(j.effets_actifs);
