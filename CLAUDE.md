@@ -289,6 +289,8 @@ utils/
   renseignement.py       # 🔎 se renseigner (pur) : méthodes par vocation (`rules:renseignement`), pistes DÉRIVÉES
                          #   (rencontres/ressources + zones, donjons, rayons), jet d100 à 3 niveaux, rumeur fausse,
                          #   ouï-dire 👂 au bestiaire, note de renseignement, délai par lieu × méthode, informateur
+  localisation_donjons.py # « Où se trouve ce donjon ? » (pur), gratuit en taverne et guilde : route en cases sans portails magiques,
+                         #   rayon = ville la plus proche × tolérance (≥ 15 cases), entrée gardée (parents compris) tue jusqu'à la visite
   traces.py              # traces de monstres (pur) : pire menace possible à la position (pool et grades du combat
                          #   de zone), libellé de rang ; forestier du groupe ⇒ espèce + grade
   enseignes.py           # noms d'enseigne (pur) : tournures par métier × toponymes de cité

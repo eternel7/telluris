@@ -108,7 +108,8 @@ def test_offre_du_guerrier_en_taverne(monde):
 	data = _appel(monde, _perso("guerrier"), monde["rr"].offre)
 	assert [m["id"] for m in data["methodes"]] == ["veterans"]
 	assert monde["rr"].disponible(_perso("guerrier"))
-	assert not monde["rr"].disponible(_perso("lettre"))     # aucune méthode, pas d'informateur
+	assert monde["rr"].disponible(_perso("lettre"))         # aucune méthode, mais on y demande les donjons
+	assert not monde["rr"].disponible(_perso("lettre", lieu="lieu:cite"))
 
 
 def test_pistes_et_faucon_suivent_les_zones_sous_les_pieds(monde):
