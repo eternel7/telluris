@@ -413,6 +413,19 @@ CATALOGUE = [
 			"autour de la cité ou dans un donjon proche (utils/secours.py).",
 	},
 	{
+		"id": "gen_objets_uniques",
+		"label": "🪨 Objets uniques (bonus records, pouvoirs)",
+		"argv_fn": lambda v, f: _py("gen_objets_uniques.py", "--dump", f["dump"]),
+		"dump_frais": True,
+		"sortie": "jsons/objets_uniques_a_importer.json",
+		"ecrit": "Régénère un dump, écrit jsons/objets_uniques_a_importer.json. "
+			"Rien en base avant 📥 Importer.",
+		"description": "Chiffres des 26 objets sans recette laissés par une créature unique ou remis par "
+			"un PNJ (Bracelets de terre d'Antée, Rame du nocher, Clé de l'abîme…). Le fichier ne porte "
+			"que le DIFF avec la base ; base à jour ⇒ aucun fichier écrit. Les variantes sur mesure "
+			"déjà façonnées gardent leurs chiffres.",
+	},
+	{
 		"id": "gen_reliques_uniques",
 		"label": "🏆 Matières des créatures uniques (bonus records, pouvoirs)",
 		"argv_fn": lambda v, f: _py("gen_reliques_uniques.py", "--dump", f["dump"]),

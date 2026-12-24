@@ -41,6 +41,8 @@ import os
 import sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RACINE, "dev"))
+from objets_uniques_table import retoucher  # noqa: E402 — chiffres du 24/12/2026
 SORTIE = "jsons/durcissement_hekla_a_importer.json"
 
 TAG_HUMANOIDE = "humanoide"
@@ -466,7 +468,7 @@ def objet_doc(slug: str, base: dict, champs: dict) -> dict:
 	doc["rarete"] = "tres_rare"
 	for k, v in champs.items():
 		doc[k] = copy.deepcopy(v)
-	return doc
+	return retoucher(doc)
 
 
 def boss_doc(source: dict, spec: dict) -> dict:

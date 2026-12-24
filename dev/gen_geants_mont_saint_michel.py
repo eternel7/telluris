@@ -45,7 +45,9 @@ import sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
+sys.path.insert(0, os.path.join(RACINE, "dev"))
 
+from objets_uniques_table import retoucher  # noqa: E402 — chiffres du 24/12/2026
 from utils.zones import compute_bbox  # noqa: E402
 
 LIEU_ID = "lieu:france"
@@ -113,6 +115,7 @@ EQUIPEMENT = [
 		"valeur": [{"cu": 2000}, {"cu": 4000}],
 	},
 ]
+EQUIPEMENT = [retoucher(d) for d in EQUIPEMENT]
 
 
 def dernier_dump(argv):

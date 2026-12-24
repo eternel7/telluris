@@ -39,6 +39,7 @@ H = _charger("gen_quetes_de_l_hekla")
 import gen_dialogues_apres_lucifer as APRES_LUCIFER  # noqa: E402 — avant / après la descente (source unique)
 import gen_images_grands_demons as IMAGES  # noqa: E402
 import gen_monstres_grands_demons as M  # noqa: E402
+from objets_uniques_table import retoucher  # noqa: E402 — chiffres du 24/12/2026
 
 V = H.V
 choix, noeud, ajouter_choix, sans_rev, pnj_doc = V.choix, V.noeud, V.ajouter_choix, V.sans_rev, V.pnj_doc
@@ -1018,7 +1019,7 @@ def piece(slug, nom, icon, description, slots, poids, bonus, pouvoir, exigence, 
 		 "tags": list(tags) + ["non_personnalisable"], "bonus": bonus,
 		 "competences": [{"id": pouvoir, "restriction": exigence}], "valeur": [dict(v) for v in VALEUR]}
 	d.update(extra)
-	return d
+	return retoucher(d)
 
 
 def les_objets():

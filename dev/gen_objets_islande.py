@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 import gen_bourrellerie as socle                                  # noqa: E402
 from gen_bourrellerie import _piece                               # noqa: E402
+from objets_uniques_table import retoucher  # noqa: E402 — chiffres du 24/12/2026
 
 SORTIE = os.path.join(RACINE, "jsons", "objets_islande_a_importer.json")
 REYKJAVIK = "lieu:reykjavik"
@@ -147,6 +148,7 @@ ITEMS = {
 		rarete="tres_rare", bonus_pv=6, bonus={"Vol": 3, "R": 2},
 		valeur=[{"cu": 4000}, {"cu": 6000}]),
 }
+ITEMS = {slug: retoucher(doc, "item:" + slug) for slug, doc in ITEMS.items()}
 
 # slug produit → (catégorie, [(clé, quantité)], quantité produite, portée).
 R = REYKJAVIK
