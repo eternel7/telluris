@@ -18,6 +18,7 @@ import re
 
 from models import character_stats
 from utils import commande
+from utils import elites
 from utils import exigence_caract
 from utils import fabrication
 from utils import marche
@@ -156,7 +157,13 @@ def provenance_matiere(doc: dict) -> str:
 	return "butin" if doc.get("loot_defaut") and doc.get("source_espece") else "autre"
 
 
-def entree_matiere(doc: dict, echelle=None) -> dict:
+def especes_uniques(espece_docs) -> set:
+	"""Ids des espèces taguées `unique` (boss nommés). Lu sur l'ESPÈCE : une dépouille ne
+	recopie pas toujours ses tags (le Dard d'Abaddon n'en porte aucun)."""
+	return {d.get("_id") for d in espece_docs or [] if elites.TAG_UNIQUE in (d.get("tags") or [])}
+
+
+def entree_matiere(doc: dict, echelle=None, uniques=frozenset()) -> dict:
 	mods = fabrication.proprietes_matiere(doc)["modificateurs"]
 	return {
 		"id": doc.get("_id", ""),
@@ -172,6 +179,7 @@ def entree_matiere(doc: dict, echelle=None) -> dict:
 		"familles_matiere": fabrication.familles_matiere(doc),
 		"creature": fabrication.creature_matiere(doc),
 		"provenance": provenance_matiere(doc),
+		"creature_unique": doc.get("source_espece") in uniques,
 		"valeurs": valeurs_matiere(doc, echelle),
 		"doc": doc,
 	}
@@ -230,10 +238,11 @@ def familles_pieces(item_docs: list, tags: set) -> list:
 			for t in sorted(tags)]
 
 
-def catalogue(item_docs: list) -> dict:
+def catalogue(item_docs: list, espece_docs: list | None = None) -> dict:
 	"""Payload de /admin/matieres/data."""
 	echelle = echelle_raretes()
-	entrees = sorted((entree_matiere(d, echelle) for d in item_docs or [] if fabrication.apporte(d)),
+	uniques = especes_uniques(espece_docs)
+	entrees = sorted((entree_matiere(d, echelle, uniques) for d in item_docs or [] if fabrication.apporte(d)),
 					 key=lambda e: (e["nom"].lower(), e["id"]))
 	tags = {t for e in entrees for t in e["tags"]}
 	return {

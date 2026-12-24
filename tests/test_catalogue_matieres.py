@@ -85,3 +85,14 @@ def test_provenance_deduite_du_doc(champs, attendu):
 	cat = cm.catalogue([_matiere("item:a", {"bonus_cc": 1}, **champs)])
 	assert cat["entrees"][0]["provenance"] == attendu
 	assert attendu in {p["cle"] for p in cat["provenances"]}
+
+
+def test_creature_unique_lue_sur_l_espece():
+	"""La dépouille ne porte pas le tag : c'est l'espèce qui dit si la créature est unique."""
+	docs = [_matiere("item:abaddon", {"bonus_pv": 1}, source_espece="espece:abaddon"),
+			_matiere("item:lonza", {"bonus_pv": 1}, source_espece="espece:lonza"),
+			_matiere("item:fer", {"bonus_pv": 1})]
+	especes = [{"_id": "espece:abaddon", "tags": ["boss", "unique"]}, {"_id": "espece:lonza", "tags": ["monstre"]}]
+	assert [e["id"] for e in cm.catalogue(docs, especes)["entrees"] if e["creature_unique"]] == ["item:abaddon"]
+	# Espèces illisibles ⇒ aucune créature unique, la page reste servie.
+	assert not any(e["creature_unique"] for e in cm.catalogue(docs, None)["entrees"])

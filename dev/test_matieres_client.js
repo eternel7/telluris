@@ -80,6 +80,13 @@ test('provenance : cumulable, combinée au tag, vide = toutes', () => {
 	assert.strictEqual(ids(filtrerEntrees(l, { provenances: new Set() })), 'abcd');
 });
 
+test('créature unique : restreint EN PLUS de la provenance', () => {
+	const l = [{ ...A, provenance: 'butin', creature_unique: true }, { ...B, provenance: 'decoupe', creature_unique: true }, { ...C, provenance: 'butin', creature_unique: false }];
+	assert.strictEqual(ids(filtrerEntrees(l, { unique: true })), 'ab');
+	assert.strictEqual(ids(filtrerEntrees(l, { unique: true, provenances: new Set(['butin']) })), 'a');
+	assert.strictEqual(ids(filtrerEntrees(l, { unique: false })), 'abc');
+});
+
 const CPF = { arme: ['bonus_cc', 'bonus_degats_dice', 'bonus'], armure: ['bonus_pv', 'bonus_pa', 'bonus'], bijou: ['bonus_pv', 'bonus'] };
 const FILT = ['bonus_cc', 'bonus_degats_dice', 'bonus_pv', 'bonus_pa', 'bonus'];
 test('grisé : seulement une clé filtrée qu\'AUCUNE famille du tag ne retient', () => {
