@@ -412,7 +412,7 @@ def test_inscription_refuse_un_sceau_hors_regle(base):
 	docs, _envois = base
 	for faible in ("Court1!", "aventure1!", "Aventuree!", "Aventure11"):
 		with pytest.raises(HTTPException) as erreur:
-			asyncio.run(user_router.register_user(_Inscription("neuf@b.c", faible, faible), None))
+			asyncio.run(user_router.register_user(_Inscription("neuf@b.c", faible, faible), _Requete()))
 		assert erreur.value.status_code == 400
 		assert "user:neuf@b.c" not in docs
 
@@ -420,13 +420,13 @@ def test_inscription_refuse_un_sceau_hors_regle(base):
 def test_inscription_refuse_toujours_deux_saisies_differentes(base):
 	_docs, _envois = base
 	with pytest.raises(HTTPException) as erreur:
-		asyncio.run(user_router.register_user(_Inscription("neuf@b.c", "Aventure1!", "Aventure2!"), None))
+		asyncio.run(user_router.register_user(_Inscription("neuf@b.c", "Aventure1!", "Aventure2!"), _Requete()))
 	assert erreur.value.detail == "Les mots de passe ne correspondent pas"
 
 
 def test_inscription_accepte_un_sceau_conforme(base):
 	docs, _envois = base
-	reponse = asyncio.run(user_router.register_user(_Inscription("neuf@b.c", "Aventure1!", "Aventure1!"), None))
+	reponse = asyncio.run(user_router.register_user(_Inscription("neuf@b.c", "Aventure1!", "Aventure1!"), _Requete()))
 
 	assert reponse.status_code == 200
 	assert bcrypt.checkpw(b"Aventure1!", docs["user:neuf@b.c"]["password"].encode())
@@ -437,5 +437,45 @@ def test_le_compte_deja_pris_prime_sur_la_regle(base):
 	sinon le message de force deviendrait un moyen de tester des adresses."""
 	_docs, _envois = base
 	with pytest.raises(HTTPException) as erreur:
-		asyncio.run(user_router.register_user(_Inscription("a@b.c", "faible", "faible"), None))
+		asyncio.run(user_router.register_user(_Inscription("a@b.c", "faible", "faible"), _Requete()))
 	assert erreur.value.detail == "L'utilisateur existe déjà"
+
+
+def test_inscriptions_plafonnees_par_adresse(base, monkeypatch):
+	monkeypatch.setattr(cadence, "DEMANDES_MAX_PAR_IP", 1)
+	asyncio.run(user_router.register_user(_Inscription("un@b.c", "Aventure1!", "Aventure1!"), _Requete()))
+	with pytest.raises(HTTPException) as erreur:
+		asyncio.run(user_router.register_user(_Inscription("deux@b.c", "Aventure1!", "Aventure1!"), _Requete()))
+	assert erreur.value.status_code == 429
+	assert "user:deux@b.c" not in base[0]
+
+
+# ── Connexion ─────────────────────────────────────────────────────────────────
+
+class _Connexion:
+	def __init__(self, email, password):
+		self.email = email
+		self.password = password
+
+
+def _connecter(email, sceau, **requete):
+	try:
+		return asyncio.run(user_router.login_user(_Connexion(email, sceau), _Requete(**requete))).status_code
+	except HTTPException as erreur:
+		return erreur.status_code
+
+
+def test_les_echecs_de_connexion_finissent_par_fermer_le_compte_a_cette_adresse(base, monkeypatch):
+	monkeypatch.setattr(cadence, "CONNEXION_ECHECS_MAX_COMPTE", 2)
+	asyncio.run(user_router.register_user(_Inscription("neuf@b.c", "Aventure1!", "Aventure1!"), _Requete()))
+	# Les réussites ne comptent pas.
+	assert [_connecter("neuf@b.c", "Aventure1!") for _ in range(4)] == [200] * 4
+	assert [_connecter("neuf@b.c", "faux") for _ in range(3)] == [400, 400, 429]
+	# Le bon sceau est refusé aussi, casse de l'adresse comprise ; une autre adresse IP passe.
+	assert _connecter("neuf@b.c", "Aventure1!") == 429
+	assert _connecter("neuf@b.c", "Aventure1!", host="198.51.100.9") == 200
+
+
+def test_un_balayage_de_comptes_est_arrete_par_l_adresse(base, monkeypatch):
+	monkeypatch.setattr(cadence, "CONNEXION_ECHECS_MAX_IP", 3)
+	assert [_connecter(f"p{i}@b.c", "faux") for i in range(4)] == [400, 400, 400, 429]

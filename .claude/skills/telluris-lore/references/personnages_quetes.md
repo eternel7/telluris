@@ -77,7 +77,7 @@ Trame **retenue** (D–B de la première version, A–S+ de la version gardée) 
 
 La première version d'A–S+ (« Le bélier de Mu », Orphée/Hadès, Ragnarök, « Le jardin derrière le ciel ») est une **variante** de la même séance. Règle proposée et cohérente avec l'Auteur : chaque mythologie **répond à une question et en ouvre deux**.
 
-**Trois fils** (Auteur, 20/12 ; [personnages/20261220_trame_principale_trois_fils.md]) : **personnel** (faits vrais, sens faux : registre de Minos → Voix de Lucifer → Métatron qui lit sans avoir écrit), **historique** (Grigori : fin ouverte, courants d'héritiers internes aux institutions, traces hénochiennes dès D–C, « même lieu » de Maëlys transversal), **cosmologique** (Paradis : dieux = fonction ? → Yggdrasil : mondes avant les dieux ? → S+ : structure plus vaste ?).
+**Trois fils** (Auteur, 20/12 ; [personnages/20261220_trame_principale_trois_fils.md]) : **personnel** (faits vrais, sens faux : Échidna **croit** que les dieux font les héros en leur ôtant leur maison, puis en doute (24/12) → registre de Minos → Voix de Lucifer → Métatron qui lit sans avoir écrit), **historique** (Grigori : fin ouverte, courants d'héritiers internes aux institutions, traces hénochiennes dès D–C, « même lieu » de Maëlys transversal), **cosmologique** (Paradis : dieux = fonction ? → Yggdrasil : mondes avant les dieux ? → S+ : structure plus vaste ?).
 
 ## Autres séances utiles
 - **Ambiances de nuit** au logement (`utils/auberge.py`, `MESSAGES_NUIT_LOGEMENT`) : on y ajoute des **interrogations du personnage sur le monde**, chacune **autonome** — [personnages/20261005_ajouter_introspection_nocturne.md].

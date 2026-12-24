@@ -131,7 +131,8 @@ se poser ; ces cités n'en ont presque pas :
 
 ## 5. Fichiers à importer en attente (`jsons/` comparé au dump)
 
-Aucun : `jsons/` ne contient que les deux derniers dumps (24/12, 11:47 et 15:24).
+- [ ] `fil_personnel_mu_a_importer.json` : trois fiches de PNJ (Échidna, Aélis à l'antre et à Mu), absentes ou différentes dans
+  le dump du 24/12 (15:24).
 
 # B. Fait, mais pas fini ou pas appliqué partout
 
@@ -272,8 +273,10 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 - [ ] Magie : l'exigence d'arme ne garde pas les capacités des monstres ; auras hostiles et aura à
   `condition` non prises en charge.
 - [ ] Traversées maritimes : la seule mer en jeu est la Manche (6 routes Calais ↔ Douvres).
-- [ ] Aucun jeton CSRF (cookies `SameSite=Lax` seuls) ; le plafond par IP ne garde que la demande de
-  réinitialisation du mot de passe, pas les écritures publiques des tavernes.
+- [ ] **Plafonds et garde d'origine (PR #637) : à vérifier sur le serveur.** Avant la mise à jour :
+  `TRUST_PROXY_HOPS=1` dans `.env` si un reverse-proxy est devant l'app (sinon tous les joueurs partagent
+  les mêmes plafonds par IP), `APP_BASE_URL` = adresse publique, puis `docker compose up -d` (⟳ ne relit pas
+  `.env`). Après : connexion, une action en jeu, un message en taverne, connexion Apple si elle est active.
 
 # C. Évoqué ou décidé, jamais réalisé
 
@@ -326,8 +329,8 @@ Propositions de la séance : toutes tranchées (22/12, 24/12). Fait le 20/12 : l
 les traces des Grigori de D à B, l'amorce d'Yggdrasil. Fait le 22/12 : le face-à-face avec Métatron, la révélation du
 Paradis selon la raison de départ, l'indice du mur rouge, la question propre d'Yggdrasil.
 
-- [ ] **Indices personnels à Mu** [§ 8 Acte II, § 11.3] : rien, à Mu, ne touche encore aux malheurs initiaux
-  du héros (`intro.raison`) ; seule l'Hekla le fait (registre de Minos). Sans causalité certaine.
+- [x] **Indices personnels à Mu** [§ 8 Acte II, § 11.3] (24/12) : `dev/gen_fil_personnel_mu.py`, à importer — Échidna
+  croit que les dieux font les héros en leur ôtant leur maison, puis en doute ; Aélis la contredit ; retour après l'Hekla.
 - [ ] **Courants d'héritiers des Grigori** [§ 6.4, § 7] : conservateurs, chercheurs, dissidents, héritiers
   autoproclamés — décidés ; seule voix en jeu, une conservatrice, Pétronille (Rome, contre Marozia, 22/12). Restent les
   autres courants, et une première voix à Lutècia (`plan_traces_grigori.md`) ; opposition par l'influence seulement.

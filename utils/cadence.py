@@ -1,5 +1,6 @@
 # utils/cadence.py
-# Plafond de requêtes PAR IP. Seul état de PROCESS du projet hors caches de marché :
+# Plafond de requêtes, par IP (sceau oublié, connexion, inscription) ou par personnage
+# (messages de taverne) : un `seau` par usage. Seul état de PROCESS du projet hors caches de marché :
 # un dict en mémoire, aucune écriture en base (un compteur par IP dans CouchDB coûterait
 # deux allers-retours par requête pour protéger… un aller-retour).
 #
@@ -26,7 +27,18 @@ DEMANDES_MAX_PAR_IP = 20
 # distribué, sans payer un parcours complet du dict à chaque requête.
 MAX_IP_SUIVIES = 4096
 
-# {ip: [horodatages des appels retenus]}
+# Connexion : seuls les ÉCHECS comptent. Deux seaux — (IP, compte), serré, et IP seule,
+# large : si toutes les adresses se confondent (proxy sans `TRUST_PROXY_HOPS`), un acharné
+# ferme d'abord le compte qu'il vise, pas la porte de tout le monde.
+CONNEXION_FENETRE_S = 900
+CONNEXION_ECHECS_MAX_COMPTE = 10
+CONNEXION_ECHECS_MAX_IP = 60
+
+# Message de taverne, par PERSONNAGE : une rafale est permise, pas un débit de script.
+MESSAGE_FENETRE_S = 10
+MESSAGES_MAX = 5
+
+# {ip, ou "seau:clé": [horodatages des appels retenus]}
 _appels: dict[str, list[int]] = {}
 
 
@@ -56,9 +68,24 @@ def _balayer(maintenant: int, fenetre: int) -> None:
 		_appels.pop(ip, None)
 
 
-def plafond_atteint(ip: str, *, now: int = None, maximum: int = None,
+def _recents(cle: str, maintenant: int, fenetre: int) -> list[int]:
+	return [t for t in _appels.get(cle, ()) if maintenant - t < fenetre]
+
+
+def plafond_plein(ip: str, *, seau: str = "", now: int = None, maximum: int = None,
+				  fenetre: int = None) -> bool:
+	"""Le quota est-il épuisé ? Ne compte RIEN — pour qui n'enregistre que les échecs."""
+	if not ip:
+		return False
+	maintenant = int(now if now is not None else time.time())
+	fenetre = FENETRE_SECONDES if fenetre is None else fenetre
+	maximum = DEMANDES_MAX_PAR_IP if maximum is None else maximum
+	return len(_recents(f"{seau}:{ip}" if seau else ip, maintenant, fenetre)) >= maximum
+
+
+def plafond_atteint(ip: str, *, seau: str = "", now: int = None, maximum: int = None,
 					fenetre: int = None) -> bool:
-	"""Enregistre l'appel et dit s'il dépasse le quota.
+	"""Enregistre l'appel et dit s'il dépasse le quota. `seau` cloisonne les usages.
 
 	⚠️ Un appel REFUSÉ n'est pas compté : sinon un acharné resterait bloqué tant qu'il
 	tape, et l'IP partagée derrière lui avec — la fenêtre doit pouvoir s'écouler."""
@@ -72,16 +99,41 @@ def plafond_atteint(ip: str, *, now: int = None, maximum: int = None,
 	maximum = DEMANDES_MAX_PAR_IP if maximum is None else maximum
 
 	if len(_appels) > MAX_IP_SUIVIES:
-		_balayer(maintenant, fenetre)
+		# La plus longue fenêtre : celle d'un seau court viderait les autres seaux.
+		_balayer(maintenant, max(fenetre, FENETRE_SECONDES))
 
-	recents = [t for t in _appels.get(ip, ()) if maintenant - t < fenetre]
+	cle = f"{seau}:{ip}" if seau else ip
+	recents = _recents(cle, maintenant, fenetre)
 	if len(recents) >= maximum:
-		_appels[ip] = recents
+		_appels[cle] = recents
 		return True
 
 	recents.append(maintenant)
-	_appels[ip] = recents
+	_appels[cle] = recents
 	return False
+
+
+def _seaux_connexion(ip: str, email: str) -> tuple:
+	compte = (email or "").strip().lower()[:254]
+	return (("connexion", ip, CONNEXION_ECHECS_MAX_IP),
+			("connexion_compte", f"{ip}|{compte}" if ip else "", CONNEXION_ECHECS_MAX_COMPTE))
+
+
+def connexion_bloquee(ip: str, email: str, *, now: int = None) -> bool:
+	"""Trop d'échecs récents depuis cette adresse, au total ou sur ce compte."""
+	return any(plafond_plein(cle, seau=seau, now=now, maximum=maximum, fenetre=CONNEXION_FENETRE_S)
+			   for seau, cle, maximum in _seaux_connexion(ip, email))
+
+
+def noter_echec_connexion(ip: str, email: str, *, now: int = None) -> None:
+	for seau, cle, maximum in _seaux_connexion(ip, email):
+		plafond_atteint(cle, seau=seau, now=now, maximum=maximum, fenetre=CONNEXION_FENETRE_S)
+
+
+def message_trop_rapide(character_id: str, *, now: int = None) -> bool:
+	"""Enregistre un message de taverne et dit s'il dépasse le débit du personnage."""
+	return plafond_atteint(character_id, seau="message", now=now, maximum=MESSAGES_MAX,
+						   fenetre=MESSAGE_FENETRE_S)
 
 
 def reinitialiser() -> None:

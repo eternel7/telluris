@@ -93,3 +93,24 @@ def test_un_trust_proxy_hops_illisible_vaut_zero(monkeypatch):
 
 	monkeypatch.setenv("TRUST_PROXY_HOPS", "-3")
 	assert cadence.hops_de_confiance() == 0
+
+
+def test_les_seaux_sont_cloisonnes_par_usage():
+	assert cadence.plafond_atteint("1.2.3.4", now=1000, maximum=1, fenetre=60) is False
+	assert cadence.plafond_atteint("1.2.3.4", seau="x", now=1000, maximum=1, fenetre=60) is False
+	assert cadence.plafond_atteint("1.2.3.4", seau="x", now=1000, maximum=1, fenetre=60) is True
+
+
+def test_plafond_plein_ne_compte_rien():
+	for _ in range(5):
+		assert cadence.plafond_plein("1.2.3.4", now=1000, maximum=1, fenetre=60) is False
+	cadence.plafond_atteint("1.2.3.4", now=1000, maximum=1, fenetre=60)
+	assert cadence.plafond_plein("1.2.3.4", now=1000, maximum=1, fenetre=60) is True
+	assert cadence.plafond_plein("1.2.3.4", now=1060, maximum=1, fenetre=60) is False
+
+
+def test_un_seau_a_fenetre_courte_ne_balaie_pas_les_autres(monkeypatch):
+	monkeypatch.setattr(cadence, "MAX_IP_SUIVIES", 0)
+	cadence.plafond_atteint("1.2.3.4", now=1000, maximum=1, fenetre=3600)
+	cadence.message_trop_rapide("character:a", now=1100)
+	assert cadence.plafond_atteint("1.2.3.4", now=1100, maximum=1, fenetre=3600) is True

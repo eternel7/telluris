@@ -102,18 +102,28 @@ class RegisterRequest(BaseModel):
 	password: str
 	password_again: str
 
+def _ip_appelant(request: Request) -> str:
+	return cadence.ip_du_client(request.client.host if request.client else "",
+								request.headers.get("x-forwarded-for", ""))
+
 @user_router.post("/register")
-async def register_user(user: RegisterRequest, response: Response):
+async def register_user(user: RegisterRequest, request: Request):
 	# Une adresse, pas un identifiant libre : `user:google_<sub>` / `user:apple_<sub>` sont
 	# réservés aux comptes sociaux (routers/oauth.py), et l'id du doc est bâti dessus.
 	if (len(user.email) > 254 or user.email.count("@") != 1
 			or any(c.isspace() or c in "/\\" for c in user.email)):
 		raise HTTPException(status_code=400, detail="Adresse de courriel invalide")
+	# Plafond par IP avant la base : il freine la création en série comme le balayage
+	# d'adresses (« existe déjà » en dit une à chaque essai, d'où tout essai compté).
+	if cadence.plafond_atteint(_ip_appelant(request), seau="inscription"):
+		raise HTTPException(status_code=429,
+							detail="Trop d'inscriptions depuis cet emplacement. Réessayez plus tard.")
+
 	user_id = "user:"+user.email
 	user_doc = get_doc(user_id)
 	if user_doc:
 		raise HTTPException(status_code=400, detail="L'utilisateur existe déjà")
-	
+
 	# Même règle qu'à la réinitialisation (source unique) : le champ annonçait
 	# « 8 caractères, 1 majuscule, 1 chiffre, 1 symbole » sans que rien ne le vérifie.
 	erreur = motdepasse.verifier_force(user.password, user.password_again)
@@ -141,11 +151,18 @@ class LoginRequest(BaseModel):
 	password: str
 	
 @user_router.post("/login")
-async def login_user(user: LoginRequest, response: Response):
+async def login_user(user: LoginRequest, request: Request):
+	# Avant bcrypt : un essai refusé ne coûte ni lecture ni calcul. Le bon sceau est refusé
+	# aussi — sinon la réponse dirait à l'acharné qu'il l'a trouvé.
+	ip = _ip_appelant(request)
+	if cadence.connexion_bloquee(ip, user.email):
+		raise HTTPException(status_code=429,
+							detail="Trop d'essais infructueux. Réessayez dans un quart d'heure.")
 	user_doc = get_doc("user:"+user.email)
 	# Compte social (ou sceau tombé au rattachement OAuth) : pas de `password` → refus net, pas de 500.
 	if (not user_doc or not user_doc.get("password")
 			or not bcrypt.checkpw(user.password.encode(), user_doc["password"].encode())):
+		cadence.noter_echec_connexion(ip, user.email)
 		raise HTTPException(status_code=400, detail="Invalid credentials")
 		
 	token = create_access_token({"user_id": user_doc["_id"]})
@@ -188,8 +205,7 @@ async def mot_de_passe_oubli(request: Request, demande: OubliRequest):
 	# freine, et celui-là ne touche jamais un compte. Un 429 ici ne dit rien d'un compte
 	# (il ne dépend que de l'appelant), donc il peut être franc — contrairement au refus
 	# de cadence plus bas, qui doit se taire.
-	ip = cadence.ip_du_client(request.client.host if request.client else "",
-							  request.headers.get("x-forwarded-for", ""))
+	ip = _ip_appelant(request)
 	if cadence.plafond_atteint(ip):
 		raise HTTPException(status_code=429,
 							detail="Trop de demandes depuis cet emplacement. Réessayez plus tard.")

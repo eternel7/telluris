@@ -47,6 +47,7 @@ from db.config import find_docs, get_doc, save_doc, delete_doc, dump_all_docs, R
 from db import config as db_config
 from utils.auth import get_current_user, create_access_token, expiration_acces
 from utils import session as session_util
+from utils.origine import OrigineMiddleware
 from utils.credits_audio import lire_credits
 from markupsafe import Markup
 from utils.characters import get_user_characters, get_selected_character, sync_equipment_bonus, resolve_item_ref, charge_max_of, credit_character, marquer_joue
@@ -207,8 +208,8 @@ app.add_middleware(
 # et casserait la propagation du ContextVar. Coupé sur /admin (import-bulk lit ET écrit).
 app.add_middleware(RequestDocCacheMiddleware)
 # Renouvellement de session : accès court rechargé depuis le jeton de rafraîchissement
-# (rotation, cf. utils/session.py) AVANT tout endpoint, pages comme /api. Ajouté en
-# dernier = le plus EXTÉRIEUR. Les montages statiques n'en ont pas besoin.
+# (rotation, cf. utils/session.py) AVANT tout endpoint, pages comme /api. Extérieur
+# à tout sauf la garde d'origine. Les montages statiques n'en ont pas besoin.
 app.add_middleware(
 	session_util.RafraichissementMiddleware,
 	decoder_acces=expiration_acces,
@@ -219,6 +220,8 @@ app.add_middleware(
 	ignorer=("/scripts/", "/icons/", "/polices/", "/characters/", "/battle_maps/", "/maps/",
 		"/towns/", "/monsters/", "/pnj/", "/sounds/"),
 )
+# Écriture venue d'un autre site → 403 (utils/origine.py). Ajouté en dernier = le plus EXTÉRIEUR.
+app.add_middleware(OrigineMiddleware)
 
 # Definit ou se trouvent les fichiers HTML
 templates = Jinja2Templates(directory="templates")
