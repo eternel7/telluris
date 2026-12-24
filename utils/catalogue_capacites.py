@@ -64,6 +64,7 @@ def entree_sort(doc: dict, items: dict, rules_vocations) -> dict:
 		"zone": vue["zone"],
 		"effets": _apercu(vue["effets"]),
 		"invocation": vue["invocation"],
+		"mur": vue["mur"],
 		"sensibilite_charge": vue["sensibilite_charge"],
 		# Sort transmis par un maître (aucun grimoire) / sort qu'il remplace en l'améliorant.
 		"enseignement": vue["enseignement"],
@@ -106,6 +107,7 @@ def entree_competence(doc: dict) -> dict:
 		"jet": vue["jet"],
 		"portee": _portee(vue),
 		"zone": vue["zone"],
+		"mur": vue["mur"],
 		"condition": vue.get("condition") or {},
 		# Exigence d'arme (libellé seul) : aucun porteur, donc ni `arme_ok` ni grisage.
 		"arme_requise": exigence_arme.libelle(vue.get("arme")),

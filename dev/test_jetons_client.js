@@ -157,7 +157,7 @@ function extraire(nom) {
 
 globalThis.GRID = { dims: { x: 9, y: 9 }, cells: Array.from({ length: 9 }, () => Array(9).fill(1)) };
 globalThis.state = { joueurs: [], monstres: [] };
-vm.runInThisContext(['cellOccupied', 'occupantEchangeable', 'lineOfSight', 'seeThroughCell', 'vueActeurs']
+vm.runInThisContext(['segmentsMurs', 'murBarrant', 'cellOccupied', 'occupantEchangeable', 'lineOfSight', 'seeThroughCell', 'vueActeurs']
 	.map(extraire).join('\n'), { filename: 'combat_telluris.html:jetons' });
 
 const GRAND = { largeur: 2, profondeur: 2, forme: 'ellipse' };

@@ -29,7 +29,7 @@ node dev/check_js.js               # syntaxe du JS inline des templates ET de te
 node dev/test_<x>_client.js        # EXÉCUTION du JS client, sans dépendance, code 1 en échec
 ```
 
-Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde` · `banc` · `transaction` · `butin_tout` · `influence` · `attente` · `matieres` · `conversation` · `bulle_fiche` · `fetes` · `cycle` · `pieges` · `carte_vocations`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
+Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde` · `banc` · `transaction` · `butin_tout` · `influence` · `attente` · `matieres` · `conversation` · `bulle_fiche` · `fetes` · `cycle` · `pieges` · `carte_vocations` · `murs`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
 
 - ⚠️ **Aucune règle de marche côté serveur** (`move_character` ne valide que les bornes) : `scripts/deplacement.js` EST la règle, `test_deplacement_client.js` son seul test.
 - **Environnement local de l'agent** : Node (`C:\Program Files\nodejs\`) et Python (`C:\Python314\`) souvent **hors `PATH`** — `"/c/Program Files/nodejs/node.exe"` depuis Bash, `python -m pytest`. CouchDB injoignable en local ; Docker et l'app tournent côté utilisateur.
@@ -161,6 +161,8 @@ utils/
   pieges_exploration.py  # pièges HORS COMBAT (pur) : lieu tagué `pieges_<q>_<d>` + `pieges_type_<cle>`, tirés à l'entrée
                          #   (`character.pieges_lieu`), repérage par le groupe, victime au hasard (plancher 1 PV), désamorçage ;
                          #   mêmes pièges en combat sur place ; ⚠️ sa `vue_client` SEUL filtre des cachés
+  murs.py                # murs dressés en combat (pur) : bloc `mur` d'un sort/compétence, segments à PV et PA, 12 à 24 rounds,
+                         #   grille MURÉE lue par tout le moteur (copie rendue par `combat.get_combat_grid`)
   vol.py                 # vol magique (pur) : `effets.vol`, case d'atterrissage, chute en exploration ;
                          #   combat : `_can_fly` lit `vol_magique`, chute par `combat._atterrir`
   zones_effet.py         # zones d'effet des sorts/compétences (pur) : cercle, carré, rectangle, cône, ligne ;

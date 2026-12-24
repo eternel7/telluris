@@ -34,6 +34,7 @@ from models import character_stats
 from utils.characters import item_ref_id
 from utils.consommables import _as_int, _as_signed_int, poser_effet
 from utils.zones_effet import normaliser_zone
+from utils import murs
 
 # Jet de toucher d'un effet offensif, porté par la DONNÉE. SOURCE UNIQUE, partagée avec
 # les compétences (utils/competences.py l'importe) — les deux familles se résolvent par
@@ -102,6 +103,9 @@ ETATS_TOUR = ("sommeil", "charme", "petrification", "envoutement", "confusion", 
 			  "deroute")
 ETATS_MODIFICATEURS = ("silence", "mirage", "oubli")
 ETATS_MENTAUX = ETATS_TOUR + ETATS_MODIFICATEURS
+# Clés entières sans règle de fusion propre : base + bonus des composants (`fusionner_effets`).
+EFFETS_SIMPLES = ("provocation_resistible", "provocation_malus", "lutte", "echo",
+				  "mur_pv", "mur_duree")
 # Rompus au premier dégât encaissé (`combat._rompre_fascination`).
 ETATS_ROMPUS_AU_DEGAT = ("sommeil", "charme")
 # Famille de contenu (`famille`, cf. `apprentissage_exclu`) des sorts et compétences d'état.
@@ -265,6 +269,8 @@ def _renfort_doc(sort: dict, pct: float) -> dict:
 		return {}
 	if est_maintenu(sort):
 		return {"maintien_reduction": RENFORT_MAINTIEN}
+	if (sort or {}).get("mur"):
+		return {"mur_pv_pct": int(pct)}
 	inv = (sort or {}).get("invocation")
 	return {"invocation_duree": _part_entiere(inv.get("duree"), pct)} if inv else {}
 
@@ -568,6 +574,25 @@ def _bonus_dict(raw) -> dict:
 		"pistage": min(1, _as_int(raw.get("pistage"))),
 		# RIPOSTE (1, passive) : contre-attaque après un coup de mêlée raté (combat._riposter).
 		"riposte": min(1, _as_int(raw.get("riposte"))),
+		# PROVOCATION RÉSISTIBLE (1) : la cible jette sa volonté contre le Cha du lanceur
+		# (combat `seuil_resistance_provocation`) ; `provocation_malus` retranche à ce jet.
+		# Absents ⇒ la provocation prend sans résistance, comme avant.
+		"provocation_resistible": min(1, _as_int(raw.get("provocation_resistible"))),
+		"provocation_malus": _as_int(raw.get("provocation_malus")),
+		# LUTTE (1) : part à DURÉE posée sur un MONSTRE touché au contact — ni lui ni le
+		# lanceur ne quittent leur case tant que l'étreinte tient (combat `_etreint_par`).
+		"lutte": min(1, _as_int(raw.get("lutte"))),
+		# ÉCHO (1) : rejoue sur l'ennemi désigné la dernière capacité qu'un monstre a lancée
+		# sur le porteur (combat `_capacite_en_echo`).
+		"echo": min(1, _as_int(raw.get("echo"))),
+		# PASSIVES de compétence (combat) : poison (PV/tour) laissé par chaque coup d'arme ;
+		# D6 rendus à qui met un allié à terre ; buffs sous `FUREUR_SEUIL_PCT` % de PV.
+		"venin_arme": _as_int(raw.get("venin_arme")),
+		"vengeance": _as_int(raw.get("vengeance")),
+		"fureur": {str(k): _as_int(v) for k, v in (raw.get("fureur") or {}).items() if _as_int(v)},
+		# Renforts de COMPOSANT d'un mur (cf. `doc_effectif`, utils/murs.py).
+		"mur_pv": _as_int(raw.get("mur_pv")),
+		"mur_duree": _as_int(raw.get("mur_duree")),
 	}
 	# Champ entier à formule : il ne garde que sa part constante (0) — la formule fait foi.
 	for k in formules:
@@ -760,6 +785,8 @@ def normaliser_sort(sort_doc) -> dict | None:
 		# une liste blanche : sans ce champ la liaison n'atteindrait jamais le moteur de
 		# combat (même piège que `animation`).
 		"invocation": invocation_de(doc),
+		# Mur dressé par le sort (utils/murs.py), ou None — même liste blanche.
+		"mur": murs.normaliser_mur(doc.get("mur")),
 		"niveau": _as_int(doc.get("niveau")),
 		"cout_pm": cout_pm,
 		# ── Les deux notions de TEMPS, à côté du `cout_pm` d'ÉNERGIE (cf. INCANTATION_*).
@@ -861,6 +888,7 @@ def fusionner_effets(base: dict, bonus_list: list) -> dict:
 		"marque": min(1, _as_int(base.get("marque"))),
 		"anti_soin": min(100, _as_int(base.get("anti_soin"))),
 		**{cle: min(1, _as_int(base.get(cle))) for cle in ETATS_MENTAUX},
+		**{cle: _as_int(base.get(cle)) for cle in EFFETS_SIMPLES},
 	}
 	formules = _fusionner_formules(base.get("formules"), {})
 	for bonus in bonus_list or []:
@@ -890,6 +918,8 @@ def fusionner_effets(base: dict, bonus_list: list) -> dict:
 		out["anti_soin"] = min(100, out["anti_soin"] + _as_int(bonus.get("anti_soin")))
 		for cle in ETATS_MENTAUX:
 			out[cle] = max(out[cle], min(1, _as_int(bonus.get(cle))))
+		for cle in EFFETS_SIMPLES:
+			out[cle] += _as_int(bonus.get(cle))
 		for k, delta in (bonus.get("buffs") or {}).items():
 			if str(k) == "V":
 				continue
@@ -981,10 +1011,21 @@ def doc_effectif(sort: dict, effets: dict) -> dict:
 			"nombre": min(INVOCATION_NOMBRE_MAX,
 						  _as_int(inv.get("nombre")) + _as_int(eff.get("invocation_nombre"))),
 		}
+	if doc.get("mur"):
+		doc["mur"] = {**doc["mur"], "pv_bonus": _as_int(eff.get("mur_pv")),
+					  "pv_pct": _as_int(eff.get("mur_pv_pct")),
+					  "duree_bonus": _as_int(eff.get("mur_duree"))}
 	reduction = _as_int(eff.get("maintien_reduction"))
 	if reduction and est_maintenu(doc):
 		doc["maintien"] = max(1, _as_int(doc.get("maintien")) - reduction)
 	return doc
+
+
+def mur_effectif(capacite: dict, caracts: dict) -> dict | None:
+	"""Bloc `mur` d'une capacité (vue normalisée) chiffré pour ce lanceur, None sans mur.
+	Partagé par le lancement (combat) et les payloads : même chiffre annoncé que dressé."""
+	mur = (capacite or {}).get("mur")
+	return murs.resoudre(mur, lambda f: evaluer_formule(f, caracts)) if mur else None
 
 
 def part_durative(effets: dict) -> bool:
@@ -1003,7 +1044,7 @@ def part_durative(effets: dict) -> bool:
 		or _as_signed_int(eff.get("regen_pm")) or _as_int(eff.get("esquive"))
 		or _as_int(eff.get("provocation")) or _as_int(eff.get("vol"))
 		or _as_int(eff.get("abattre")) or _as_int(eff.get("marque"))
-		or _as_int(eff.get("anti_soin"))
+		or _as_int(eff.get("anti_soin")) or _as_int(eff.get("lutte"))
 		or any(_as_int(eff.get(cle)) for cle in ETATS_MENTAUX))
 
 
@@ -1033,6 +1074,7 @@ def effets_utilisables_combat(effets: dict) -> bool:
 			or _as_int(eff.get("pm")) > 0 or _as_int(eff.get("furtivite")) > 0
 			or bool(eff.get("degats_pm")) or _as_int(eff.get("saut")) > 0
 			or bool(eff.get("lien_vie")) or _as_int(eff.get("echange")) > 0
+			or _as_int(eff.get("echo")) > 0
 			or part_durative(eff))
 
 
@@ -1044,15 +1086,16 @@ def capacite_utilisable_combat(capacite: dict, effets: dict | None = None) -> bo
 	composants engagés, pas sur `capacite["effets"]`. Omis, on retombe sur celui du doc —
 	ce qui convient aux compétences, qui n'ont pas de composants.
 
-	Deux familles de capacités n'ont RIEN à poser sur personne et seraient refusées comme
+	Trois familles de capacités n'ont RIEN à poser sur personne et seraient refusées comme
 	« sans effet » si l'on ne testait que les `effets` :
 	  - une INVOCATION, dont le produit est un combattant de plus sur la grille (sorts
 	    seuls : `normaliser_competence` ne lit pas le bloc) ;
+	  - un MUR (bloc `mur`), dont le produit est un obstacle sur la grille ;
 	  - une capacité MAINTENUE (Bouclier magique, Garde de fer : des buffs, mais aucune
 	    `duree` — c'est l'entretien qui la tient).
 	"""
 	cap = capacite or {}
-	if est_invocation(cap) or est_maintenu(cap):
+	if est_invocation(cap) or est_maintenu(cap) or cap.get("mur"):
 		return True
 	return effets_utilisables_combat(cap.get("effets") if effets is None else effets)
 
@@ -1068,7 +1111,7 @@ def effets_agissent_sur_cible(effets: dict) -> bool:
 	compétences avait oubliée."""
 	eff = _vue_indicative(effets)
 	return (bool(eff.get("degats")) or bool(eff.get("degats_pm")) or part_durative(eff)
-			or _as_int(eff.get("echange")) > 0)
+			or _as_int(eff.get("echange")) > 0 or _as_int(eff.get("echo")) > 0)
 
 
 def provocation_pure(effets: dict) -> bool:
@@ -1098,7 +1141,8 @@ def capacite_utilisable_exploration(capacite: dict) -> bool:
 	rediriger) et l'ÉCHANGE DE PLACE (aucune case à permuter). ⚠️ `cout_pv`, lui, reste applicable : ce n'est qu'un coût, pas une règle de
 	tour."""
 	cap = capacite or {}
-	if est_invocation(cap) or est_maintenu(cap) or est_incantation_longue(cap):
+	if (est_invocation(cap) or est_maintenu(cap) or est_incantation_longue(cap)
+			or cap.get("mur")):
 		return False
 	if (cap.get("cible") or CIBLE_DEFAUT) == "ennemi":
 		return False
@@ -1662,6 +1706,8 @@ def liste_sorts_payload(character: dict, get_doc, contexte: str,
 			# lui, un sort d'invocation s'afficherait sans le moindre effet annoncé, ses
 			# `effets` étant vides par construction.
 			"invocation": sort["invocation"],
+			# Mur chiffré pour CE lanceur (PV, rounds) : étiquette et aperçu des cases.
+			"mur": mur_effectif(sort, caracts),
 			# CHARGE PORTÉE : le coût et l'entretien RÉELLEMENT facturés ici et maintenant,
 			# à côté de leur base. Le client affiche « 12 → 14 PM » et grise sur l'effectif :
 			# sans ces clés il proposerait un sort au tarif à vide que le serveur refuserait.

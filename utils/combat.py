@@ -28,7 +28,7 @@ from utils.sorts import (
 	capacite_utilisable_combat, effets_agissent_sur_cible,
 	est_incantation_longue, est_maintenu, pm_par_pa, seuil_concentration,
 	sorts_eligibles_espece, resoudre_effets, portee_effective, resoudre_temps,
-	provocation_pure, ETATS_MENTAUX, ETATS_TOUR, ETATS_ROMPUS_AU_DEGAT, TAG_SANS_ESPRIT,
+	provocation_pure, mur_effectif, normaliser_sort, ETATS_MENTAUX, ETATS_TOUR, ETATS_ROMPUS_AU_DEGAT, TAG_SANS_ESPRIT,
 )
 from utils.zones_effet import axe_facing, cases_effet, placement_visuel
 from utils.quetes import maj_progress_kills, maj_progress_chasse
@@ -63,6 +63,7 @@ from utils import chasse_signee
 from utils import exigence_arme
 from utils import composition_rencontre as composition
 from utils import combat_arrivee
+from utils import murs as murs_util
 
 BATTLE_MAPS = [
 	"map0001.webp", "map0002.webp", "map0003.webp", "map0004.webp",
@@ -405,6 +406,9 @@ def _empiler_effet_combat(acteur: dict, source: dict, effets: dict, tour: int) -
 		# ABATTRE : la cible ne vole plus tant que l'entrée vit (`vol.abattu`, lu par
 		# `_can_fly`) ; la chute éventuelle est jouée par `_resoudre_coup_capacite`.
 		entry["abattu"] = 1
+	if _eff_int(eff.get("lutte")):
+		# LUTTE : l'étreinte (`etreint_par` est timbré par `_resoudre_coup_capacite`).
+		entry["lutte"] = 1
 	for cle in ETATS_MENTAUX:
 		if _eff_int(eff.get(cle)):
 			# ÉTAT MENTAL : lu par `_etat_mental` au tour du monstre. L'auteur (`etat_par`) est
@@ -958,7 +962,21 @@ def _entrees_aura_attendues(combat_doc: dict, grid: dict) -> dict:
 		for aura in auras:
 			for p in beneficiaires_de_zone(combat_doc, emetteur, emetteur, aura.get("zone"), grid):
 				attendues.setdefault(p.get("id"), []).append(_entree_aura(aura, emetteur))
+	for j in combat_doc.get("joueurs", []):
+		if en_fureur(j):
+			attendues.setdefault(j.get("id"), []).append(_entree_aura(
+				{"id": "fureur", "nom": "Fureur du blessé", "icon": "🩸", "buffs": j["fureur"]}, j))
 	return attendues
+
+
+# FUREUR (passive `fureur` {caract: Δ}) : ses buffs valent tant que le porteur est SOUS cette part
+# de ses PV — posée et retirée par le recalcul des auras, comme une aura sur lui seul.
+FUREUR_SEUIL_PCT = 30
+
+
+def en_fureur(acteur: dict) -> bool:
+	pv = acteur.get("currentPV", 0)
+	return bool(acteur.get("fureur")) and 0 < pv * 100 <= acteur.get("pv_max", 0) * FUREUR_SEUIL_PCT
 
 
 def _poser_entrees_aura(acteur: dict, voulues: list) -> bool:
@@ -985,7 +1003,7 @@ def _recalculer_auras(combat_doc: dict, grid: dict | None = None) -> None:
 	à chaque KO. ⚠️ IDEMPOTENT : aucun allié n'est touché si ses entrées n'ont pas changé
 	(CLAUDE.md §17) — sinon chaque appel relancerait `_refresh_snapshot_stats` pour rien."""
 	joueurs = combat_doc.get("joueurs") or []
-	porteurs = [j for j in joueurs if j.get("auras")]
+	porteurs = [j for j in joueurs if j.get("auras") or j.get("fureur")]
 	if not porteurs and not any(e.get("aura") for j in joueurs
 								for e in (j.get("effets_actifs") or [])):
 		return
@@ -1011,6 +1029,55 @@ def skill_capacite(joueur: dict, source: dict, effets: dict, mode_jet: str, kind
 	return int(joueur.get("cc", 0) or 0)
 
 
+# ── Défis résistibles (duelliste) ─────────────────────────────────────────────────
+# `effets.provocation_resistible` : la cible jette sa VOLONTÉ contre le CHARISME du lanceur ;
+# `provocation_malus` (défis des niveaux supérieurs) retranche à ce jet. Résister ôte la
+# provocation, les états mentaux et l'`abattre` du défi ; ses dégâts, eux, sont pris.
+RESISTANCE_PROVOCATION_BASE = 40
+
+
+def seuil_resistance_provocation(joueur: dict, monstre: dict, malus: int) -> int:
+	"""d100 ≤ seuil ⇒ la cible résiste. Bornes [5, 95] de tout jet du jeu."""
+	vol = caracts_effectives(monstre).get("Vol", _eff_int(monstre.get("vol")))
+	cha = caracts_effectives(joueur).get("Cha", 0)
+	return max(5, min(95, RESISTANCE_PROVOCATION_BASE + (vol - cha) // 2 - malus))
+
+
+def _resister_provocation(combat_doc: dict, joueur: dict, monstre: dict, effets: dict) -> dict:
+	"""Jet de résistance ; rend les effets qui s'appliquent vraiment."""
+	seuil = seuil_resistance_provocation(joueur, monstre, _eff_int(effets.get("provocation_malus")))
+	roll = random.randint(1, 100)
+	resiste = roll <= seuil
+	combat_doc["log"].append(_avec_etat({
+		"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "sys",
+		"texte": (f"🛑 {monstre['nom']} garde son sang-froid et ignore le défi "
+				  if resiste else f"💢 {monstre['nom']} ne supporte pas l'affront ")
+				 + f"(jet {roll} / résistance {seuil}).",
+	}, monstre))
+	if not resiste:
+		return effets
+	return {k: v for k, v in effets.items()
+			if k not in ("provocation", "abattre") and k not in ETATS_MENTAUX}
+
+
+# ── Lutte : deux corps tenus au contact ───────────────────────────────────────────
+def _etreinte(combat_doc: dict, acteur: dict) -> dict | None:
+	"""L'autre corps de la lutte où `acteur` est pris, None sinon. DÉRIVÉE de l'entrée `lutte`
+	du monstre : elle cesse d'elle-même si l'un tombe ou s'ils ne se touchent plus."""
+	for monstre in combat_doc.get("monstres") or []:
+		entree = next((e for e in monstre.get("effets_actifs") or [] if e.get("lutte")), None)
+		if entree is None or not _debout(monstre):
+			continue
+		lutteur = _get_joueur(combat_doc, entree.get("etreint_par"))
+		if lutteur is None or not _debout(lutteur) or _cheby(lutteur, monstre) > 1:
+			continue
+		if acteur is monstre:
+			return lutteur
+		if acteur is lutteur:
+			return monstre
+	return None
+
+
 def _resoudre_coup_capacite(combat_doc: dict, joueur: dict, monstre: dict, source: dict,
 							effets: dict, notation: str, mode_jet: str, canal: str,
 							textes: dict, noms: dict) -> tuple:
@@ -1034,7 +1101,13 @@ def _resoudre_coup_capacite(combat_doc: dict, joueur: dict, monstre: dict, sourc
 		skill = skill_capacite(joueur, source, effets, mode_jet, canal)
 		seuil = _hit_threshold(skill, _defense_physique(monstre))
 	furtif_coup = _attaque_furtive(joueur, monstre)
-	jet = _resoudre_jet(joueur, monstre, seuil, furtif=furtif_coup)
+	resistible = _eff_int((effets or {}).get("provocation_resistible")) > 0
+	if resistible and provocation_pure(effets):
+		# DÉFI PUR : rien à toucher — la volonté de la cible est le seul jet (ci-dessous).
+		jet = {"roll": 0, "seuil": seuil, "touche": True, "critique": False, "fumble": False,
+			   "mult_degats": 1, "furtif": False}
+	else:
+		jet = _resoudre_jet(joueur, monstre, seuil, furtif=furtif_coup)
 	_marquer_agression(monstre, joueur, combat_doc, furtif_coup, source)
 	ctx = {"acteur": joueur["nom"], "cible": monstre["nom"], "roll": jet["roll"],
 		   "seuil": seuil, "ou": "", "dmg": 0,
@@ -1097,13 +1170,13 @@ def _resoudre_coup_capacite(combat_doc: dict, joueur: dict, monstre: dict, sourc
 	elif dmg:
 		cle = "crit" if jet["critique"] else "hit"
 		kind, geles = cle, (joueur, monstre)
-	sournois = libelle_sournois(jet)
-	if sournois and cle in ("kill_crit", "crit"):
-		cle, ctx["sournois"] = f"{cle.split('_')[0]}_sournois", sournois
 	else:
 		# La ligne posée juste après par `_appliquer_effet_sur_cible` dira ce que la
 		# cible encaisse ; celle-ci ne gèle donc PAS la cible (elle ne la change pas).
 		cle, kind, geles = "prend", "hit", (joueur,)
+	sournois = libelle_sournois(jet)
+	if sournois and cle in ("kill_crit", "crit"):
+		cle, ctx["sournois"] = f"{cle.split('_')[0]}_sournois", sournois
 	combat_doc["log"].append(_avec_etat(_avec_vfx({
 		"tour": combat_doc["tour"],
 		"acteur": joueur["nom"],
@@ -1126,6 +1199,10 @@ def _resoudre_coup_capacite(combat_doc: dict, joueur: dict, monstre: dict, sourc
 	# Part à DURÉE sur la CIBLE : posée seulement si la capacité a TOUCHÉ, et jamais sur
 	# une cible que le même coup vient d'abattre.
 	volait = _can_fly(monstre)
+	if resistible and _debout(monstre):
+		effets = _resister_provocation(combat_doc, joueur, monstre, effets)
+	if _eff_int((effets or {}).get("lutte")) and jetons.est_grand(monstre):
+		effets = {**effets, "lutte": 0}   # on n'enlace pas une bête de plusieurs cases
 	effet_cible = _appliquer_effet_sur_cible(combat_doc, monstre, source, effets,
 											 combat_doc["tour"])
 	if effet_cible and effet_cible.get("abattu") and volait:
@@ -1141,6 +1218,8 @@ def _resoudre_coup_capacite(combat_doc: dict, joueur: dict, monstre: dict, sourc
 		# quelle) : la timbrer ici suffit. Relancer la même capacité la remplace — donc le
 		# dernier qui provoque avec elle devient la cible.
 		effet_cible["provocateur_id"] = joueur.get("id")
+	if effet_cible and effet_cible.get("lutte"):
+		effet_cible["etreint_par"] = joueur.get("id")
 	if effet_cible and any(effet_cible.get(c) for c in ETATS_MENTAUX):
 		# Auteur de l'état : la DÉROUTE fuit devant lui (`_tour_en_deroute`).
 		effet_cible["etat_par"] = joueur.get("id")
@@ -1405,7 +1484,10 @@ def _passable(cells: list, x: int, y: int) -> bool:
 	row = cells[y]
 	if x < 0 or x >= len(row):
 		return False
-	return row[x] >= 1
+	if row[x] < 1:
+		return False
+	# Un MUR dressé et plein (utils/murs.py) coupe la vue comme un mur de terrain.
+	return not (isinstance(cells, murs_util.GrilleMuree) and cells.opaque(x, y))
 
 
 def _walkable(cells: list, x: int, y: int, flying: bool = False, ailes: bool = False) -> bool:
@@ -1565,7 +1647,16 @@ def _occupied_set(combat_doc: dict, exclude: dict | None = None,
 				  traversant: dict | None = None) -> set:
 	"""Ensemble des (x,y) occupés par des acteurs vivants (hors `exclude`) — TOUTES les cases
 	de chaque emprise. `traversant` (un joueur qui se déplace) ignore les grands alliés non
-	jouables, qu'il a le droit de traverser (`_traversable_par`)."""
+	jouables, qu'il a le droit de traverser (`_traversable_par`). Les MURS dressés comptent
+	aussi (utils/murs.py), sauf pour un volant ou, s'ils sont `passe_allies`, pour le groupe."""
+	acteur = exclude or traversant
+	occ = murs_util.cases_bloquees(combat_doc, acteur, acteur is not None and _can_fly(acteur))
+	return occ | _corps_occupes(combat_doc, exclude, traversant)
+
+
+def _corps_occupes(combat_doc: dict, exclude: dict | None = None,
+				   traversant: dict | None = None) -> set:
+	"""Les seules cases prises par des CORPS — `_occupied_set` sans les murs dressés."""
 	occ = set()
 	for j in combat_doc["joueurs"]:
 		if j is not exclude and j.get("currentPV", 1) > 0 and not _traversable_par(j, traversant):
@@ -1694,6 +1785,10 @@ def _avancer_tour(combat_doc: dict) -> None:
 	if idx >= len(combat_doc["ordre_initiative"]):
 		idx = 0
 		combat_doc["tour"] += 1
+		for seg in murs_util.expirer(combat_doc):
+			combat_doc.setdefault("log", []).append({
+				"tour": combat_doc["tour"], "acteur": "Système", "kind": "sys",
+				"texte": f"{seg['icon']} {seg['nom']} : l'obstacle cède et disparaît."})
 	combat_doc["acteur_courant_index"] = idx
 
 
@@ -1944,6 +2039,7 @@ def _bruler(combat_doc: dict, zone: dict, lanceur: dict, victime: dict) -> None:
 	dmg = (calculer_degats(lanceur, victime, notation, 1, zone.get("jet") or "magique")
 		   if notation else 0)
 	canal = zone.get("canal") or "sort"
+	phrase = zone.get("phrase") or "brûle dans"
 
 	def _ligne(cible: dict, texte: str, kind: str = "hit") -> None:
 		combat_doc.setdefault("log", []).append(_avec_etat(_avec_vfx({
@@ -1954,15 +2050,15 @@ def _bruler(combat_doc: dict, zone: dict, lanceur: dict, victime: dict) -> None:
 		victime["currentPV"] = max(0, victime["currentPV"] - dmg)
 		if victime["currentPV"] <= 0:
 			victime["vivant"] = False
-			_ligne(victime, f"{icon} {nom} périt dans {nom_zone} !", "kill")
+			_ligne(victime, f"{icon} {nom} {'périt dans' if phrase == 'brûle dans' else 'succombe à'} {nom_zone} !", "kill")
 			_check_victory(combat_doc)
 			return
 		if dmg:
-			_ligne(victime, f"{icon} {nom} brûle dans {nom_zone} : {dmg} dégâts "
+			_ligne(victime, f"{icon} {nom} {phrase} {nom_zone} : {dmg} dégâts "
 							f"(PV : {victime['currentPV']}/{victime.get('pv_max', 0)}).")
 	else:
 		if not _blesser_allie(combat_doc, lanceur, victime, dmg, _ligne,
-							  f"{icon} {nom} brûle dans {nom_zone}"):
+							  f"{icon} {nom} {phrase} {nom_zone}"):
 			return
 	_appliquer_effet_sur_cible(combat_doc, victime, zone.get("source") or {},
 							   zone.get("effets") or {}, tour)
@@ -3548,16 +3644,17 @@ def get_combat_grid(combat_doc: dict) -> dict:
 		if lieu and lieu.get("cells"):
 			return {
 				"dims": lieu["dimensions"],
-				"cells": lieu["cells"],
+				"cells": murs_util.murer(lieu["cells"], combat_doc),
 				"nav": lieu.get("nav", {}),
 			}
 	if combat_doc.get("grid", {}).get("cells"):  # rétro-compat docs existants
 		grid = combat_doc["grid"]
 		grid.setdefault("nav", {})
-		return grid
+		return dict(grid, cells=murs_util.murer(grid["cells"], combat_doc))
 	dims = combat_doc.get("grid_dims") or {"x": DEFAULT_GRID_W, "y": DEFAULT_GRID_H}
 	grid = _open_grid(dims["x"], dims["y"])
 	grid["nav"] = {}  # grille ouverte = aucune direction interdite
+	grid["cells"] = murs_util.murer(grid["cells"], combat_doc)
 	return grid
 
 
@@ -4174,6 +4271,10 @@ def build_joueur_snapshot(character: dict, joueur_index: int = 0) -> dict:
 		# RIPOSTE (passive, exigence d'arme déjà tranchée par l'agrégat) : contre-attaque
 		# après un coup de mêlée raté (`_riposter`). Absent (agrégat d'avant) ⇒ jamais.
 		"riposte": _eff_int((character.get("competences_bonus") or {}).get("riposte")),
+		# LAME VENIMEUSE, VENGEANCE, FUREUR (passives) : clés absentes sans la compétence.
+		**{cle: (character.get("competences_bonus") or {})[cle]
+		   for cle in ("venin_arme", "vengeance", "fureur")
+		   if (character.get("competences_bonus") or {}).get(cle)},
 		# Outils de crochetage du SAC (meilleur en tête) : ils n'augmentent le seuil que de qui
 		# sait déjà désamorcer — sans la compétence, inutile de relire l'inventaire.
 		"outils_desamorcage": (pieges_util.outils_desamorcage(character.get("inventaire"), get_doc)
@@ -6078,6 +6179,7 @@ def changer_d_etage(combat_doc: dict, lieu_doc: dict, point_apparition: dict,
 	combat_doc["monstres"] = monstres
 	combat_doc["battle_map_id"] = lieu_doc["_id"]
 	combat_doc.pop("grid_dims", None)
+	combat_doc.pop("murs", None)   # un mur dressé reste à l'étage quitté
 	combat_doc["map_image"] = lieu_doc.get("image", "")
 	combat_doc["zone_tags"] = list(lieu_doc.get("tags") or [])
 	# Couvert ou non, étage par étage : un griffon entravé dans les catacombes retrouve ses
@@ -6479,6 +6581,8 @@ def _traiter_ko(combat_doc: dict, defenseur: dict, attaquant: dict) -> None:
 		}, defenseur))
 		# Un porteur d'aura à terre n'émet plus ; un allié à terre ne reçoit plus.
 		_recalculer_auras(combat_doc)
+		if not defenseur.get("est_invocation"):
+			_venger(combat_doc, defenseur, attaquant)
 		# ⚠️ `_combattants_vivants` et non la liste brute : une monture debout ne
 		# doit pas empêcher la défaite d'être déclarée (plus personne ne joue).
 		# ⚠️ Garde `status` : depuis le lien de vie, un même coup peut faire tomber DEUX
@@ -6505,6 +6609,21 @@ def _traiter_ko(combat_doc: dict, defenseur: dict, attaquant: dict) -> None:
 			"texte": f"{attaquant['nom']} abat {defenseur['nom']} !",
 		}, defenseur))
 		_check_victory(combat_doc)
+
+
+def _venger(combat_doc: dict, tombe: dict, attaquant: dict) -> None:
+	"""VENGEANCE (passive, nombre de D6) : un allié tombe, chaque porteur debout le fait payer
+	au monstre qui l'a abattu — dégâts automatiques, une fois par round."""
+	if not str((attaquant or {}).get("id", "")).startswith("monstre_"):
+		return
+	for vengeur in combat_doc.get("joueurs") or []:
+		if (not _eff_int(vengeur.get("vengeance")) or vengeur is tombe or not _debout(vengeur)
+				or not _debout(attaquant) or vengeur.get("vengeance_tour") == combat_doc["tour"]):
+			continue
+		vengeur["vengeance_tour"] = combat_doc["tour"]
+		_bruler(combat_doc, {"icon": "⚖️", "nom": f"la vengeance de {vengeur['nom']}",
+							 "phrase": "subit", "degats": f"{vengeur['vengeance']}D6"},
+				vengeur, attaquant)
 
 
 def _do_attack_on(combat_doc: dict, attaquant: dict, defenseur: dict,
@@ -7023,6 +7142,10 @@ def _lancer_capacite_monstre(combat_doc: dict, monstre: dict, option: dict,
 		return
 	inflige = 0
 	fumble = False
+	if effets_agissent_sur_cible(effets):
+		for victime in option.get("victimes") or []:
+			victime["derniere_capacite_subie"] = cap["id"]   # ÉCHO (`_capacite_en_echo`)
+	_souffler_murs(combat_doc, monstre, cible, cap, effets, grid)
 	for n, victime in enumerate(option.get("victimes") or []):
 		if combat_doc.get("status") != "active":
 			break
@@ -8241,9 +8364,10 @@ def _auteur_ou_plus_proche(combat_doc: dict, monstre: dict, entree: dict) -> dic
 	return auteur
 
 
-def _tour_petrifie(combat_doc: dict, monstre: dict, grid: dict) -> None:
-	"""PÉTRIFIÉ (illusion) : il ne fait pas un pas ni ne lance rien, mais frappe tout joueur
-	visible à son allonge, tant qu'il lui reste des actions."""
+def _tour_petrifie(combat_doc: dict, monstre: dict, grid: dict,
+				   inaction: str = "se croit changé en pierre et ne bouge pas") -> None:
+	"""PÉTRIFIÉ (illusion) ou pris dans une LUTTE : il ne fait pas un pas ni ne lance rien, mais
+	frappe tout joueur visible à son allonge, tant qu'il lui reste des actions."""
 	profil = _profil_arme_monstre(monstre)
 	portee = max(1, int(profil.get("portee", monstre.get("portee", 1)) or 1))
 	coups = 0
@@ -8261,7 +8385,7 @@ def _tour_petrifie(combat_doc: dict, monstre: dict, grid: dict) -> None:
 	if not coups:
 		combat_doc["log"].append(_avec_etat({
 			"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "sys",
-			"texte": f"🗿 {monstre['nom']} se croit changé en pierre et ne bouge pas.",
+			"texte": f"🗿 {monstre['nom']} {inaction}.",
 		}, monstre))
 
 
@@ -8366,6 +8490,10 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 	if etat == "deroute" and _tour_en_deroute(combat_doc, monstre, entree_etat, grid):
 		_avancer_tour(combat_doc)
 		return
+	if (lutteur := _etreinte(combat_doc, monstre)) is not None:
+		_tour_petrifie(combat_doc, monstre, grid, f"se débat dans l'étreinte de {lutteur['nom']}")
+		_avancer_tour(combat_doc)
+		return
 	# CHASSEUR FURTIF encore caché : il approche sans bruit et surgit pour frapper.
 	if monstre.get("cache"):
 		_tour_cache(combat_doc, monstre, grid)
@@ -8458,6 +8586,8 @@ def _jouer_tour_monstre(combat_doc: dict, monstre: dict, grid: dict) -> None:
 			"texte": f"{monstre['nom']} {verbe} {vers.get('nom', 'son poste')} ({steps} case(s)).",
 		}, monstre))
 	_tenter_capacite_monstre(combat_doc, monstre, grid)
+	if vers is joueur and joueur is not None and joueur.get("currentPV", 0) > 0:
+		_percer_mur(combat_doc, monstre, joueur, grid, profil, portee)
 
 	# Phase attaque : frapper tant qu'à portée et qu'il reste des actions. Si la cible
 	# tombe (KO) en cours de tour, le monstre se rabat sur le joueur visible suivant.
@@ -8654,6 +8784,9 @@ def _frapper_monstre(combat_doc: dict, attaquant: dict, monstre: dict, profil: d
 	return result, jet
 
 
+VENIN_ARME_DUREE = 3   # tours du porteur, comme les poisons d'arme du jeu
+
+
 def _frapper_monstre_coup(combat_doc: dict, attaquant: dict, monstre: dict, profil: dict,
 						  skill: int, notation: str, furtif: bool) -> tuple:
 	"""UN coup d'une arme (cf. `_frapper_monstre`) : jet, localisation, dégâts, journal,
@@ -8713,6 +8846,12 @@ def _frapper_monstre_coup(combat_doc: dict, attaquant: dict, monstre: dict, prof
 		monstre))
 	# Après la mise à jour de `vivant` : le chokepoint refuse une cible morte.
 	effet_arme = _appliquer_effet_arme(combat_doc, attaquant, monstre, profil)
+	if _eff_int(attaquant.get("venin_arme")):
+		# LAME VENIMEUSE (passive) : poison (PV/tour) à chaque coup porté, rafraîchi sans cumul.
+		_appliquer_effet_sur_cible(
+			combat_doc, monstre, {"id": "venin_arme", "nom": "Venin de lame", "icon": "🗡️"},
+			{"regen_pv": -_eff_int(attaquant["venin_arme"]), "duree": VENIN_ARME_DUREE},
+			combat_doc["tour"])
 	result = {"hit": True, "dmg": dmg, "critique": jet["critique"],
 			  "cible": monstre["nom"], "cible_pv": monstre["currentPV"]}
 	if effet_arme:
@@ -8988,6 +9127,20 @@ def _lancer_capacite(combat_doc: dict, joueur: dict, sdoc: dict, effets: dict,
 			erreur = _verifier_echange(combat_doc, joueur, partenaire, grid)
 			if erreur:
 				return erreur, None
+	if sdoc.get("mur"):
+		# MUR (utils/murs.py) : ne vise personne, dresse un obstacle — exclusif des autres
+		# branches, comme l'invocation ; refusé avant tout débit.
+		cases, erreur = _verifier_mur(combat_doc, joueur, sdoc, dx, dy, grid, profil)
+		if erreur:
+			return erreur, None
+		joueur["currentPM"] -= cout_pm
+		return {cle: nom_capacite, "mur": _dresser_mur(combat_doc, joueur, sdoc, cases, profil)}, None
+	if effets.get("echo"):
+		sdoc, effets, kind_echo = _capacite_en_echo(joueur, sdoc)
+		if sdoc is None:
+			return {"error": "Aucune capacité ennemie ne vous a encore frappé."}, None
+		return _lancer_capacite(combat_doc, joueur, sdoc, effets, cible_id, None, None, grid,
+								kind_echo)
 	if invocation:
 		# INVOCATION : le sort ne vise personne, il ajoute des combattants. Testée AVANT
 		# `cible`, qui ne décrit pas ce qu'elle fait (une invocation est `soi` par défaut,
@@ -9214,6 +9367,194 @@ def _lancer_capacite(combat_doc: dict, joueur: dict, sdoc: dict, effets: dict,
 	return result, jet
 
 
+# ── Murs dressés (utils/murs.py) : pose, assaut, percée ──────────────────────────
+
+def _verifier_mur(combat_doc: dict, joueur: dict, sdoc: dict, dx, dy, grid: dict,
+				  profil: dict) -> tuple:
+	"""`(cases, None)` du mur que ce lancement dresserait sur la case ABSOLUE (dx, dy), ou
+	`(None, {"error"})`. Le mur que le lanceur tient déjà ne gêne pas : il va tomber."""
+	if dx is None or dy is None:
+		return None, {"error": "Aucune case désignée."}
+	x, y = int(dx), int(dy)
+	dims, cells = grid["dims"], grid["cells"]
+	if not (0 <= x < dims["x"] and 0 <= y < dims["y"]):
+		return None, {"error": "Hors de la zone."}
+	if _cheby(joueur, {"pos": {"x": x, "y": y}}) > _portee_capacite(joueur, sdoc, profil)[0]:
+		return None, {"error": "Case hors de portée."}
+	jx, jy = joueur["pos"]["x"], joueur["pos"]["y"]
+	if not _line_of_sight(cells, jx, jy, x, y):
+		return None, {"error": "Pas de ligne de vue."}
+	prises = _corps_occupes(combat_doc) | {
+		murs_util.case_de(s) for s in murs_util.segments(combat_doc)
+		if s.get("lanceur_id") != joueur.get("id")}
+
+	def tient(cx, cy):
+		return 0 <= cx < dims["x"] and 0 <= cy < dims["y"] and _walkable(cells, cx, cy)
+
+	if sdoc["mur"]["forme"] == "anneau":
+		occupant = next((m for m in combat_doc["monstres"] if m["vivant"] and not m.get("cache")
+						 and jetons.couvre(m, x, y)), None)
+		cases = murs_util.cases_anneau(
+			jetons.cases_emprise(occupant) if occupant else [(x, y)], tient)
+	else:
+		if not tient(x, y):
+			return None, {"error": "Rien ne tient sur ce terrain."}
+		if (x, y) in prises:
+			return None, {"error": "Case occupée."}
+		cases = murs_util.cases_barre((jx, jy), (x, y), sdoc["mur"]["cases"], tient)
+	cases = [c for c in cases if c not in prises]
+	return (cases, None) if cases else (None, {"error": "Aucune case libre pour dresser ce mur."})
+
+
+def _dresser_mur(combat_doc: dict, joueur: dict, sdoc: dict, cases: list, profil: dict) -> dict:
+	mur = mur_effectif(sdoc, caracts_effectives(joueur))
+	poses = murs_util.dresser(combat_doc, joueur, sdoc, mur, cases)
+	combat_doc["log"].append(_avec_etat(_avec_vfx({
+		"tour": combat_doc["tour"], "acteur": joueur["nom"], "kind": "sys",
+		"texte": f"{sdoc.get('icon', '🧱')} {joueur['nom']} {profil['verbe']} "
+				 f"{sdoc.get('nom', 'un mur')} : {len(poses)} case(s) barrée(s) "
+				 f"({mur['pv']} PV, {mur['pa']} PA chacune) pour {mur['duree']} rounds.",
+	}, "invocation", joueur.get("id", ""), sdoc.get("animation")), joueur))
+	return {"id": poses[0]["mur_id"], "cases": [list(c) for c in cases]}
+
+
+def _frapper_segment(combat_doc: dict, acteur: dict, seg: dict, profil: dict) -> int:
+	"""Une attaque d'arme sur un segment de mur : touche automatique (il ne bouge pas), chaque
+	arme à son tour. Au CONTACT, le mur rend ce qu'il porte (`riposte`, `contact`)."""
+	perdus = 0
+	for sous, _skill, notation in coups_du_profil(acteur, profil):
+		if seg["pv"] > 0 and int(sous.get("portee", 1) or 1) >= _cheby(acteur, seg):
+			perdus += murs_util.entamer(combat_doc, seg, roll_dice(notation),
+										murs_util.est_feu(sous.get("animation")))
+	combat_doc["log"].append(_avec_etat({
+		"tour": combat_doc["tour"], "acteur": acteur["nom"], "kind": "hit",
+		"texte": f"{seg['icon']} {acteur['nom']} frappe {seg['nom']} : {perdus} dégâts "
+				 + (f"(PV : {seg['pv']}/{seg['pv_max']})." if seg["pv"]
+					else "— une brèche s'ouvre !"),
+	}, acteur))
+	if not profil.get("ranged") and _cheby(acteur, seg) <= 1 and (seg["riposte"] or seg["contact"]):
+		lanceur = (_get_joueur(combat_doc, seg["lanceur_id"])
+				   or {"id": "", "nom": seg["nom"], "currentPV": 1})
+		_bruler(combat_doc, {
+			"icon": seg["icon"], "nom": seg["nom"], "phrase": "se blesse contre",
+			"degats": seg["riposte"], "effets": seg["contact"] or {},
+			"source": {"id": seg["mur_id"], "nom": seg["nom"], "icon": seg["icon"]},
+		}, lanceur, acteur)
+	return perdus
+
+
+def _souffler_murs(combat_doc: dict, monstre: dict, cible: dict, cap: dict, effets: dict,
+				   grid: dict) -> None:
+	"""Une capacité de ZONE d'un monstre entame aussi les murs qu'elle couvre (le feu double
+	sur ceux qui le craignent). Géométrie lue SANS les murs : ils sont la cible, pas l'écran."""
+	if not (murs_util.segments(combat_doc) and cap.get("zone") and effets.get("degats")
+			and cible.get("pos")):
+		return
+	nue = dict(grid, cells=list(grid["cells"]))
+	cases = _cases_zone_offensive(monstre, cible, cap["zone"], nue)
+	feu = murs_util.est_feu(cap.get("animation")) or murs_util.est_feu(cap.get("animation_zone"))
+	for seg in list(murs_util.segments(combat_doc)):
+		if murs_util.case_de(seg) not in cases:
+			continue
+		perdus = murs_util.entamer(combat_doc, seg, roll_dice(effets["degats"]), feu)
+		combat_doc["log"].append(_avec_etat({
+			"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "hit",
+			"texte": f"{seg['icon']} {seg['nom']} encaisse {perdus} dégâts "
+					 + (f"(PV : {seg['pv']}/{seg['pv_max']})." if seg["pv"]
+						else "— une brèche s'ouvre !"),
+		}, monstre))
+
+
+def _cases_du_chemin(monstre: dict, cible: dict, grid: dict, bloque: set, portee: int) -> list | None:
+	"""Chemin d'un monstre jusqu'à sa cible : l'ensemble de cases couvertes à chaque pas."""
+	if not jetons.est_grand(monstre):
+		mx, my = monstre["pos"]["x"], monstre["pos"]["y"]
+		chemin = _find_path(grid["cells"], grid["dims"], (mx, my), jetons.case_proche(cible, mx, my),
+							bloque, grid.get("nav", {}), flying=_can_fly(monstre),
+							ailes=_ailes_deployees(monstre))
+		return chemin and [{c} for c in chemin]
+	praticable, nav_ok = _predicats_jeton(grid, monstre)
+	chemin = jetons.chemin_jeton(
+		monstre,
+		but=lambda vue: jetons.distance(vue, cible) <= portee and _peut_frapper(grid["cells"], vue, cible),
+		heuristique=lambda vue: max(0, jetons.distance(vue, cible) - portee),
+		bloque=bloque, praticable=praticable, nav_ok=nav_ok, obstacle=_obstacle_jeton(grid),
+		dans_carte=_dans_carte(grid))
+	return chemin and [set(jetons.cases_emprise(jetons.vue_etat(monstre, e))) for e in chemin]
+
+
+def _segment_genant(combat_doc: dict, monstre: dict, cible: dict, grid: dict, portee: int) -> dict | None:
+	"""Le segment qui ferme à ce monstre TOUT chemin vers sa cible ; None s'il peut contourner,
+	ou si la voie resterait fermée sans les murs."""
+	fermees = murs_util.cases_bloquees(combat_doc, monstre, _can_fly(monstre))
+	if not fermees:
+		return None
+	corps = _corps_occupes(combat_doc, exclude=monstre)
+	if _cases_du_chemin(monstre, cible, grid, corps | fermees, portee):
+		return None
+	nue = dict(grid, cells=list(grid["cells"]))
+	for cases in _cases_du_chemin(monstre, cible, nue, corps, portee) or []:
+		touchees = cases & fermees
+		if touchees:
+			return next(s for s in murs_util.segments(combat_doc) if murs_util.case_de(s) in touchees)
+	return None
+
+
+def _percer_mur(combat_doc: dict, monstre: dict, joueur: dict, grid: dict, profil: dict,
+				portee: int) -> None:
+	"""Cible hors d'atteinte derrière un mur sans contournement : le monstre marche sur le
+	segment gênant, le frappe, et reprend son approche si la brèche s'ouvre."""
+	def atteint(but):
+		return _cheby(monstre, but) <= portee and _vue_acteurs(grid["cells"], monstre, but)
+
+	def peut_jouer():
+		return combat_doc["status"] == "active" and _debout(monstre) and monstre["actions_restantes"] > 0
+
+	if not murs_util.segments(combat_doc) or atteint(joueur) or not peut_jouer():
+		return
+	seg = _segment_genant(combat_doc, monstre, joueur, grid, portee)
+	if seg is None:
+		return
+	while (peut_jouer() and not atteint(seg)
+		   and monstre["cells_moved"] < monstre.get("deplacement", 1)
+		   and _monster_step_toward(combat_doc, monstre, seg, grid)):
+		pass
+	while peut_jouer() and seg["pv"] > 0 and atteint(seg) and _pret_a_frapper(combat_doc, monstre, seg, grid):
+		monstre["attaques"] = monstre.get("attaques", 0) + 1
+		_refresh_actions(monstre)
+		_frapper_segment(combat_doc, monstre, seg, profil)
+	if seg["pv"] <= 0 and peut_jouer():
+		_deplacement_ia(combat_doc, monstre, joueur, grid, profil)
+
+
+# ── Écho ─────────────────────────────────────────────────────────────────────────
+# Ce qu'un écho ne rejoue pas : ce qui vise une case, un allié, ou se paie en PV.
+ECHO_EFFETS_OTES = ("saut", "echange", "vol", "lien_vie", "partage_soin", "cout_pv", "echo", "lutte")
+
+
+def _capacite_en_echo(joueur: dict, echo: dict) -> tuple:
+	"""`(capacité, effets, kind)` : la dernière capacité qu'un monstre a lancée sur ce joueur,
+	résolue sur SES caracts, au prix et au moins à la portée de l'écho. `(None, {}, "")` si
+	rien ne l'a encore frappé."""
+	cid = str(joueur.get("derniere_capacite_subie") or "")
+	brut = get_doc(cid) if cid else None
+	if cid.startswith("sort:"):
+		cap, kind = normaliser_sort(brut), "sort"
+	else:
+		from utils.competences import normaliser_competence
+		cap, kind = normaliser_competence(brut), "competence"
+	if not cap:
+		return None, {}, ""
+	caracts = caracts_effectives(joueur)
+	effets = {k: v for k, v in resoudre_effets(cap["effets"], caracts).items()
+			  if k not in ECHO_EFFETS_OTES}
+	portee = max(portee_effective(cap, caracts) or 1, portee_effective(echo, caracts) or 1)
+	return dict(cap, nom=f"{echo.get('nom', 'Écho')} : {cap['nom']}", cible="ennemi",
+				cout_pm=echo.get("cout_pm", 0), sensibilite_charge=echo.get("sensibilite_charge"),
+				portee=portee, portee_formule="", maintien=0, incantation=1, mur=None,
+				invocation=None, effets=effets), effets, kind
+
+
 def _enregistrer_concentration(combat_doc: dict, joueur: dict, sdoc: dict,
 							   cible_id: str | None) -> dict | None:
 	"""Inscrit un sort MAINTENU dans les concentrations du lanceur — None s'il n'en est pas un.
@@ -9338,6 +9679,8 @@ def _resoudre_action_joueur(
 		if dx == 0 and dy == 0:
 			return {"error": "Direction nulle."}
 
+		if (adverse := _etreinte(combat_doc, joueur)) is not None:
+			return {"error": f"Vous tenez {adverse['nom']} à bras-le-corps : impossible de bouger."}
 		dims, cells = grid["dims"], grid["cells"]
 		nx, ny = joueur["pos"]["x"] + dx, joueur["pos"]["y"] + dy
 		if nx < 0 or nx >= dims["x"] or ny < 0 or ny >= dims["y"]:
@@ -9359,7 +9702,8 @@ def _resoudre_action_joueur(
 		if _occupied_at(combat_doc, nx, ny, traversant=joueur):
 			echange = _allie_echangeable(combat_doc, nx, ny)
 			if echange is None:
-				return {"error": "Case occupée."}
+				mur = any(murs_util.case_de(s) == (nx, ny) for s in murs_util.segments(combat_doc))
+				return {"error": "Un mur barre le passage." if mur else "Case occupée."}
 			if not _echange_possible(cells, joueur, echange):
 				return {"error": f"{echange['nom']} ne peut pas tenir sur votre case."}
 			# L'échangé atterrit sur l'ancienne case du joueur : si celui-ci traversait un grand
@@ -9440,7 +9784,10 @@ def _resoudre_action_joueur(
 		atk_portee = max(1, int(profil.get("portee", 1)))
 		is_ranged = bool(profil.get("ranged"))
 
-		if cible_id:
+		seg = murs_util.segment(combat_doc, cible_id) if cible_id else None
+		if seg:
+			monstre = seg   # un pan de mur : mêmes gardes de portée et de vue qu'un ennemi
+		elif cible_id:
 			monstre = _get_monstre(combat_doc, cible_id)
 			if not monstre or not monstre["vivant"] or monstre.get("cache"):
 				return {"error": "Cible invalide."}
@@ -9461,6 +9808,12 @@ def _resoudre_action_joueur(
 			return {"error": refus}
 		if _cheby(joueur, monstre) > atk_portee:
 			return {"error": "Cible hors de portée."}
+
+		if seg:
+			joueur["attaques"] += 1
+			_refresh_actions(joueur)
+			return {"hit": True, "cible": seg["nom"],
+					"dmg": _frapper_segment(combat_doc, joueur, seg, profil), "cible_pv": seg["pv"]}
 
 		result, jet = _frapper_monstre(combat_doc, joueur, monstre, profil)
 
@@ -9502,6 +9855,16 @@ def _resoudre_action_joueur(
 		result = {"interrompu": True,
 				  "concentrations": [dict(c) for c in _concentrations(joueur)],
 				  "currentPM": joueur["currentPM"]}
+
+	elif action_type == "dissiper_mur":
+		# Laisser tomber son propre mur : GRATUIT, comme relâcher un sort maintenu.
+		otes = murs_util.retirer_du_lanceur(combat_doc, joueur["id"])
+		if not otes:
+			return {"error": "Vous n'avez dressé aucun mur."}
+		combat_doc["log"].append({
+			"tour": combat_doc["tour"], "acteur": joueur["nom"], "kind": "sys",
+			"texte": f"{otes[0]['icon']} {joueur['nom']} laisse tomber {otes[0]['nom']}."})
+		result = {"mur_dissipe": True}
 
 	elif action_type == "fuir":
 		if combat_doc.get("etages"):
@@ -9693,6 +10056,10 @@ def _resoudre_action_joueur(
 		# auteur par sa seule facture ouvrirait une condition de défaite absurde.
 		if cout_pv and joueur["currentPV"] <= cout_pv:
 			return {"error": "Pas assez de PV pour payer ce sort."}
+		if sdoc.get("mur"):   # avant d'armer une incantation longue : rien ne se paie en vain
+			erreur = _verifier_mur(combat_doc, joueur, sdoc, dx, dy, grid, PROFIL_SORT)[1]
+			if erreur:
+				return erreur
 
 		if est_incantation_longue(sdoc):
 			# INCANTATION LONGUE : le sort ne part pas maintenant. Il s'arme, puis absorbe

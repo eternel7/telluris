@@ -127,7 +127,7 @@ def effets_a_l_impact(competences: list, caracts: dict) -> dict | None:
 # allié ou un état propre au joueur) : un sort qui en porte n'est pas lancé par l'IA. Les
 # états mentaux n'y sont fermés qu'aux SORTS tirés : une compétence INNÉE (donnée écrite pour
 # un boss) peut en poser, et le joueur perd son tour (`combat._tour_perdu_joueur`).
-EFFETS_HORS_IA = ("saut", "echange", "vol", "lien_vie", "partage_soin", "provocation",
+EFFETS_HORS_IA = ("saut", "echange", "vol", "lien_vie", "partage_soin", "provocation", "lutte", "echo",
 				  *ETATS_MENTAUX)
 
 
@@ -135,7 +135,7 @@ def sort_lancable_par_ia(sort: dict | None) -> bool:
 	"""Un sort tiré est-il jouable par l'IA ? Utilisable en combat — invocation, incantation
 	longue et sort maintenu compris —, sans effet visant une case ou un allié du joueur
 	(`EFFETS_HORS_IA`)."""
-	if not sort or not sort_utilisable_combat(sort):
+	if not sort or not sort_utilisable_combat(sort) or sort.get("mur"):
 		return False
 	eff = sort.get("effets") or {}
 	return not any(eff.get(k) for k in EFFETS_HORS_IA)
@@ -148,7 +148,7 @@ RECHARGE_POUVOIR = 3
 
 # Effets qu'un pouvoir d'objet ne peut pas jouer aux mains d'un monstre. Contrairement aux sorts
 # tirés, le VOL et le SAUT lui sont ouverts, sur LUI-MÊME seulement.
-EFFETS_HORS_POUVOIR = ("echange", "lien_vie", "partage_soin", "provocation")
+EFFETS_HORS_POUVOIR = ("echange", "lien_vie", "partage_soin", "provocation", "lutte", "echo")
 
 
 def _pouvoir(cid: str, get_doc) -> dict | None:
@@ -160,7 +160,7 @@ def _pouvoir(cid: str, get_doc) -> dict | None:
 	else:
 		cap = normaliser_competence(brut)
 		utilisable = cap and est_active(cap) and competence_utilisable_combat(cap) and not cap.get("pose_piege")
-	if not utilisable:
+	if not utilisable or cap.get("mur"):
 		return None
 	eff = cap.get("effets") or {}
 	if any(eff.get(k) for k in EFFETS_HORS_POUVOIR):

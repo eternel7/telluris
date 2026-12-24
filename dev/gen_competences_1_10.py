@@ -53,13 +53,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_competences_doc as check  # noqa: E402
 from utils import cout_pm  # noqa: E402
 import gen_etats_mentaux  # noqa: E402
+import gen_murs_defis  # noqa: E402
 import gen_ambidextre  # noqa: E402
 
 # Ids hors de la règle de compte (cf. `charger_referentiel`).
 # + chants d'état mental du ménestrel (Auteur, 02/12/2026, option « exempter » : ils
 # s'ajoutent aux 4 compétences de palier, dev/gen_etats_mentaux.py).
 HORS_COMPTE = (frozenset(d["_id"] for d in gen_ambidextre.docs_ambidextre())
-			   | frozenset(d["_id"] for d in gen_etats_mentaux.CHANTS))
+			   | frozenset(d["_id"] for d in gen_etats_mentaux.CHANTS)
+			   # défis, murs et capacités reprises des monstres (Auteur, 24/12/2026 : « en plus,
+			   # hors compte »).
+			   | frozenset(d["_id"] for d in gen_murs_defis.COMPETENCES))
 
 NOM_IMPORT = "competences_vocations_1_10_a_importer.json"
 SORTIE = os.path.join(check.DOSSIER_JSONS, NOM_IMPORT)

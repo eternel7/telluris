@@ -146,6 +146,20 @@ Clés 0/1 de `_bonus_dict` (composant : `max`), **parts à durée** posées sur 
 ### Abattre — `effets.abattre` (Harpon arcanique, Cisaille des vents, Liane d'abattage)
 Clé `abattre` (0/1) de `_bonus_dict`, **part à durée** posée sur le MONSTRE touché : l'entrée porte `abattu`, et `combat._can_fly` rend faux tant qu'elle vit (`vol.abattu`) — ailes d'espèce comme vol magique. Volant touché ⇒ ligne « cloué au sol » puis `_atterrir` (chute sur falaise, un dé par case). Expiration ⇒ il revole, rien d'autre (dérivé à la lecture, aucun champ à rendre). Composant : `max`, jamais cumulé. Verrouillé par `tests/test_combat_abattre.py`.
 
+### Murs dressés — `utils/murs.py`
+- Bloc de doc `mur` (sort OU compétence, `cible: "soi"`, visé sur une CASE par `dx`/`dy` comme un saut) : `forme` (`barre` perpendiculaire à l'axe du lanceur | `anneau` autour de la case), `cases`, `pv` et `duree` (formules), `pa`, `ajoure` (laisse passer vue et tirs), `craint_feu` (dégâts × 2), `passe_allies`, `riposte` (dé rendu à qui frappe au contact), `contact` ({buffs, duree}).
+- **Durée bornée à 12–24 rounds par le moteur** (Auteur, 24/12/2026), sans entretien ni concentration ; relancer le même mur remplace le précédent.
+- État : `combat_doc.murs`, un segment par case. `get_combat_grid` rend une grille MURÉE (copie, le doc n'est jamais muté) : déplacement, A*, vue et tirs la lisent sans rien savoir des murs. Jamais posé sur un corps.
+- Un monstre sans autre chemin perce le segment gênant (`_percer_mur`). ⚠️ Abîment un mur : les attaques d'arme et les zones de MONSTRE ; une zone du groupe l'épargne. Clic sur son propre mur = `dissiper_mur` (gratuit).
+- Composants : `mur_pv` (plat), `mur_duree` ; le renfort d'un consommé s'applique aux PV (+75 %).
+- Interdit en exploration, à l'IA des monstres et aux pouvoirs d'objet. Verrouillé par `tests/test_murs.py`, `dev/test_murs_client.js` ; contenu : `dev/gen_murs_defis.py`.
+
+### Capacités retournées contre les monstres — cinq clés d'`effets`
+- `lutte` (part à durée) : lanceur ET cible immobilisés tant qu'ils sont debout et adjacents (`combat._etreinte`, dérivé) ; jamais sur un grand jeton.
+- `echo` : rejoue la dernière capacité ennemie SUBIE par le lanceur (`derniere_capacite_subie`), moins `ECHO_EFFETS_OTES`.
+- Passives : `venin_arme` (PV/tour posés par chaque touche d'arme), `vengeance` (contre-coups à qui met un allié à terre, une réaction par round), `fureur` ({caract: +n} sous `FUREUR_SEUIL_PCT` des PV).
+- Verrouillé par `tests/test_defis_et_passives.py`.
+
 ### Lien de vie — déplacer la perte de PV d'un corps vers un autre
 Sort `cible: "allie"` portant `effets.lien_vie = {part, reduction}` (typiquement avec `maintien`). `_poser_lien_vie` écrit le bloc sur le **PROTÉGÉ** (c'est lui qui encaisse) ; le lanceur porte la concentration qui le finance, et `source_id` les relie. Arithmétique (`_rediriger_lien_vie`, n'applique rien, l'appelant écrit les deux PV) : `reduit = dmg − dmg×reduction/100`, `transfere = reduit×part/100`, la cible perd le reste. **Aucun dégât n'est créé** — 20 dégâts à `part: 50` font 10 et 10. Verrouillé par `tests/test_combat_lien_vie.py`.
 - ⚠️ `_do_attack_on` peut désormais faire tomber **DEUX corps** : le bloc KO est extrait en **`_traiter_ko`**, appelé pour chacun, et `est_joueur` y est **RECALCULÉ depuis la victime** (hérité du défenseur, un protecteur du camp du joueur partirait dans la branche « proie »). Le bloc de défaite a gagné une garde `status == "active"`, sans quoi il s'écrirait deux fois.

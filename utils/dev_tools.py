@@ -303,6 +303,15 @@ CATALOGUE = [
 			"relu et fusionné, lint sans erreur). N'écrit que les docs qui diffèrent du dump le plus récent.",
 	},
 	{
+		"id": "gen_murs_defis",
+		"label": "🧱 Murs dressés, défis du duelliste, capacités de monstre",
+		"argv": _py("gen_murs_defis.py"),
+		"ecrit": "Écrit jsons/murs_defis_a_importer.json.",
+		"description": "Dix sorts et deux compétences de mur (PV et PA par case, 12 à 24 rounds), neuf "
+			"défis résistibles du duelliste, capacités reprises des monstres et cinq mécaniques neuves ; "
+			"grimoires et recettes compris. N'écrit que les docs absents du dump le plus récent.",
+	},
+	{
 		"id": "gen_ambidextre",
 		"label": "⚔️ Passive Ambidextre (combat à deux armes)",
 		"argv": _py("gen_ambidextre.py"),
