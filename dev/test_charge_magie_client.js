@@ -50,6 +50,7 @@ const VILLE = fs.readFileSync(
 // Les deux miroirs, sous des noms distincts pour pouvoir les comparer l'un à l'autre.
 vm.runInThisContext(extraireFonction(COMBAT, 'coutPmCharge'), { filename: 'combat' });
 vm.runInThisContext(extraireFonction(COMBAT, 'pmTexte'), { filename: 'combat' });
+vm.runInThisContext(extraireFonction(COMBAT, 'pmSortPayables'), { filename: 'combat' });
 vm.runInThisContext(extraireFonction(VILLE, '_coutPmCharge'), { filename: 'ville' });
 
 let passes = 0, echecs = 0;
@@ -163,6 +164,17 @@ t('« 8 PM » à vide, « 8 → 11 PM » sous la charge', () => {
 t('jamais de flèche quand le coût ne bouge pas', () => {
 	bloc(0.6, 1, 1);
 	assert.strictEqual(pmTexte({ cout_pm: 8, sensibilite_charge: 0 }), '8 PM');
+});
+
+t('dette de sang : PM manquants payables en PV, jamais le dernier (miroir de sorts.pv_de_la_dette)', () => {
+	bloc(0);
+	const s = { cout_pm: 10, effets: {} };
+	const avec = (moi, sort = s) => { globalThis.me = () => moi; return pmSortPayables(sort); };
+	assert.strictEqual(avec({ currentPM: 10, currentPV: 1 }), true);
+	assert.strictEqual(avec({ currentPM: 4, currentPV: 50 }), false);
+	assert.strictEqual(avec({ currentPM: 4, currentPV: 7, dette_sang: 1 }), true);
+	assert.strictEqual(avec({ currentPM: 4, currentPV: 6, dette_sang: 1 }), false);
+	assert.strictEqual(avec({ currentPM: 4, currentPV: 9, dette_sang: 1 }, { cout_pm: 10, effets: { cout_pv: 3 } }), false);
 });
 
 console.log(`\n${passes} réussite(s), ${echecs} échec(s).\n`);

@@ -1,0 +1,1087 @@
+[
+  {
+    "_id": "competence:relique_riposte",
+    "type": "competence",
+    "nom": "Ergot vif",
+    "icon": "↩️",
+    "description": "Le coup manque, et l'ergot répond avant que la main n'y pense.",
+    "vocation": "relique",
+    "niveau": 0,
+    "mode": "passive",
+    "effets": {
+      "riposte": 1
+    }
+  },
+  {
+    "_id": "competence:relique_dette_de_sang",
+    "type": "competence",
+    "nom": "Dette de sang",
+    "icon": "🩸",
+    "description": "Quand le mana manque, l'Ongle prend ailleurs. Il ne prend jamais tout.",
+    "vocation": "relique",
+    "niveau": 0,
+    "mode": "passive",
+    "effets": {
+      "dette_sang": 1
+    }
+  },
+  {
+    "_id": "competence:relique_epines",
+    "type": "competence",
+    "nom": "Écailles dressées",
+    "icon": "🦔",
+    "description": "Qui frappe l'écaille du Grand Dragon y laisse un peu de sa main.",
+    "vocation": "relique",
+    "niveau": 0,
+    "mode": "passive",
+    "effets": {
+      "epines": "1D6"
+    }
+  },
+  {
+    "_id": "competence:relique_renaissance",
+    "type": "competence",
+    "nom": "Renaissance",
+    "icon": "🔥",
+    "description": "Les plumes tiédissent, puis brûlent. Celui qui tombait se relève.",
+    "vocation": "relique",
+    "niveau": 0,
+    "mode": "passive",
+    "effets": {
+      "renaissance": 25
+    }
+  },
+  {
+    "_id": "competence:relique_veille",
+    "type": "competence",
+    "nom": "Veille de Heimdall",
+    "icon": "👁️",
+    "description": "Il entendait pousser l'herbe. On ne surprend pas qui porte sa dent.",
+    "vocation": "relique",
+    "niveau": 0,
+    "mode": "passive",
+    "effets": {
+      "veilleur": 1
+    }
+  },
+  {
+    "_id": "competence:relique_morsure_du_givre",
+    "type": "competence",
+    "nom": "Morsure du givre",
+    "icon": "❄️",
+    "description": "Le froid remonte la lame et engourdit le bras qui la tient.",
+    "vocation": "relique",
+    "niveau": 0,
+    "mode": "passive",
+    "effets": {
+      "morsure": {
+        "buffs": {
+          "Ag": -2
+        },
+        "duree": 2
+      }
+    }
+  },
+  {
+    "_id": "item:asmodee",
+    "type": "item",
+    "nom": "Ergot d'Asmodée",
+    "sous_categorie": "ossements",
+    "icon": "🐓",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      1,
+      2
+    ],
+    "description": "Un ergot de coq, long comme un doigt. C'est la jambe dont il boite.",
+    "source_espece": "espece:asmodee",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à l'Ergot d'Asmodée",
+      "modificateurs": {
+        "bonus": {
+          "Cha": 4,
+          "Ag": 6
+        },
+        "bonus_pv": 4,
+        "effets": {
+          "esquive": 2
+        },
+        "competences": [
+          "competence:relique_riposte"
+        ],
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure"
+    ]
+  },
+  {
+    "_id": "item:belzebuth",
+    "type": "item",
+    "nom": "Aile de Belzébuth",
+    "sous_categorie": "ossements",
+    "icon": "🪰",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.2,
+      0.4
+    ],
+    "description": "Une aile de mouche grande comme une cape, qui bourdonne quand on parle trop bas.",
+    "source_espece": "espece:belzebuth",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à l'Aile de Belzébuth",
+      "modificateurs": {
+        "bonus": {
+          "R": 4,
+          "Vol": 2
+        },
+        "bonus_pv": 12,
+        "effets": {
+          "esquive": 1,
+          "regen_pv": 2
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ]
+  },
+  {
+    "_id": "item:mammon",
+    "type": "item",
+    "nom": "Œil de Mammon",
+    "sous_categorie": "ossements",
+    "icon": "🪙",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.5,
+      1
+    ],
+    "description": "Rond, plat et jaune. Pour un peu, on le dépenserait.",
+    "source_espece": "espece:mammon",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à l'Œil de Mammon",
+      "modificateurs": {
+        "bonus": {
+          "Int": 4,
+          "Ch": 5
+        },
+        "bonus_pm": 12,
+        "effets": {
+          "canalisation": 2
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ]
+  },
+  {
+    "_id": "item:astaroth",
+    "type": "item",
+    "nom": "Tresse d'Astaroth",
+    "sous_categorie": "ossements",
+    "icon": "🖤",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.3,
+      0.6
+    ],
+    "description": "Une tresse noire qui garde l'odeur d'une huile que plus personne ne fabrique.",
+    "source_espece": "espece:astaroth",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Tresse d'Astaroth",
+      "modificateurs": {
+        "bonus": {
+          "Cha": 4,
+          "Vol": 3
+        },
+        "bonus_pm": 8,
+        "effets": {
+          "canalisation": 1,
+          "regen_pm": 2
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ]
+  },
+  {
+    "_id": "item:mephistopheles",
+    "type": "item",
+    "nom": "Ongle de Méphistophélès",
+    "sous_categorie": "ossements",
+    "icon": "🖋️",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.1,
+      0.2
+    ],
+    "description": "Taillé en biseau, fendu au milieu, taché jusqu'à la racine. Il écrit.",
+    "source_espece": "espece:mephistopheles",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à l'Ongle de Méphistophélès",
+      "modificateurs": {
+        "bonus": {
+          "Int": 4,
+          "Cha": 2
+        },
+        "bonus_pm": 20,
+        "effets": {
+          "canalisation": 2
+        },
+        "competences": [
+          "competence:relique_dette_de_sang"
+        ],
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ]
+  },
+  {
+    "_id": "item:abaddon",
+    "type": "item",
+    "nom": "Dard d'Abaddon",
+    "sous_categorie": "ossements",
+    "icon": "🦂",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      2,
+      4
+    ],
+    "description": "La dernière pièce d'une queue de scorpion. Il faut deux mains pour la porter.",
+    "source_espece": "espece:abaddon",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "au Dard d'Abaddon",
+      "modificateurs": {
+        "bonus": {
+          "F": 6,
+          "R": 3
+        },
+        "bonus_pa": 5,
+        "bonus_pv": 6,
+        "competences": [
+          "competence:lame_venimeuse"
+        ],
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure"
+    ]
+  },
+  {
+    "_id": "item:belial",
+    "type": "item",
+    "nom": "Masque de Bélial",
+    "sous_categorie": "ossements",
+    "icon": "🎭",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.1,
+      0.3
+    ],
+    "description": "Un visage parfait, mince comme une feuille. Il n'y a rien au dos.",
+    "source_espece": "espece:belial",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "au Masque de Bélial",
+      "modificateurs": {
+        "bonus": {
+          "Cha": 6,
+          "Int": 3
+        },
+        "bonus_pm": 12,
+        "effets": {
+          "esquive": 2
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ]
+  },
+  {
+    "_id": "item:samael",
+    "type": "item",
+    "nom": "Rémige de Samaël",
+    "sous_categorie": "ossements",
+    "icon": "🪶",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.2,
+      0.4
+    ],
+    "description": "Une plume gris de fer, givrée au bord. Elle pèse plus lourd quand on ment.",
+    "source_espece": "espece:samael",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Rémige de Samaël",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4,
+          "Ag": 3
+        },
+        "bonus_pm": 10,
+        "effets": {
+          "esquive": 5
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ]
+  },
+  {
+    "_id": "item:paimon",
+    "type": "item",
+    "nom": "Langue de cuivre de Paimon",
+    "sous_categorie": "ossements",
+    "icon": "🎺",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.8,
+      1.5
+    ],
+    "description": "L'anche d'une trompe, encore humide. Dans le vent, elle épelle.",
+    "source_espece": "espece:paimon",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Langue de cuivre de Paimon",
+      "modificateurs": {
+        "bonus": {
+          "Int": 4,
+          "Vol": 3
+        },
+        "bonus_pm": 10,
+        "effets": {
+          "canalisation": 5
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ]
+  },
+  {
+    "_id": "item:lucifugus",
+    "type": "item",
+    "nom": "Paupière de Lucifugus",
+    "sous_categorie": "ossements",
+    "icon": "🌑",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.5,
+      1
+    ],
+    "description": "Un pli de cuir épais, sans cils. Posé sur une chandelle, il l'éteint.",
+    "source_espece": "espece:lucifugus",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Paupière de Lucifugus",
+      "modificateurs": {
+        "bonus": {
+          "R": 5,
+          "Int": 3
+        },
+        "bonus_pa": 3,
+        "bonus_pv": 8,
+        "effets": {
+          "esquive": 1
+        },
+        "competences": [
+          "competence:insaisissable"
+        ],
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure"
+    ]
+  },
+  {
+    "_id": "item:gabriel",
+    "type": "item",
+    "nom": "Plume de Gabriel",
+    "sous_categorie": "ossements",
+    "icon": "🪶",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.2,
+      0.4
+    ],
+    "description": "Une longue plume blanche. Tournée vers la lumière, elle paraît grise.",
+    "source_espece": "espece:gabriel",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Plume de Gabriel",
+      "modificateurs": {
+        "bonus": {
+          "Cha": 5,
+          "Int": 3
+        },
+        "bonus_pm": 8,
+        "effets": {
+          "esquive": 1,
+          "canalisation": 1,
+          "regen_pm": 1
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ]
+  },
+  {
+    "_id": "item:raphael",
+    "type": "item",
+    "nom": "Plume de Raphaël",
+    "sous_categorie": "ossements",
+    "icon": "🪶",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.2,
+      0.4
+    ],
+    "description": "Une plume dorée, tiède, dont la hampe brisée s'est ressoudée.",
+    "source_espece": "espece:raphael",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Plume de Raphaël",
+      "modificateurs": {
+        "bonus": {
+          "Vol": 4,
+          "R": 2
+        },
+        "bonus_pv": 18,
+        "effets": {
+          "esquive": 1,
+          "regen_pv": 1
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure",
+      "fabrication_catalyseur"
+    ]
+  },
+  {
+    "_id": "item:uriel",
+    "type": "item",
+    "nom": "Plume d'Uriel",
+    "sous_categorie": "ossements",
+    "icon": "🪶",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.2,
+      0.4
+    ],
+    "description": "Une plume roussie au bord. Elle éclaire à peine, assez pour lire une ligne.",
+    "source_espece": "espece:uriel",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Plume d’Uriel",
+      "modificateurs": {
+        "bonus": {
+          "Int": 6,
+          "Vol": 3
+        },
+        "bonus_pm": 10,
+        "effets": {
+          "canalisation": 3
+        },
+        "competences": [
+          "competence:detection_des_pieges_voleur"
+        ],
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ]
+  },
+  {
+    "_id": "item:michel",
+    "type": "item",
+    "nom": "Plume de Michel",
+    "sous_categorie": "ossements",
+    "icon": "🪶",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.2,
+      0.4
+    ],
+    "description": "Une plume d'un gris d'acier, plus lourde qu'elle ne devrait l'être.",
+    "source_espece": "espece:michel",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Plume de Michel",
+      "modificateurs": {
+        "bonus": {
+          "F": 4,
+          "Vol": 6
+        },
+        "bonus_pa": 5,
+        "effets": {
+          "esquive": 1
+        },
+        "competences": [
+          "competence:vengeance_du_paladin"
+        ],
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure"
+    ]
+  },
+  {
+    "_id": "item:peau_kraken",
+    "type": "item",
+    "nom": "Peau du Kraken",
+    "icon": "🐙",
+    "description": "Peau du Kraken, préparée par une grande maison à partir de la bête. Les marins de Norvège l'ont pris pour une île ; certains y ont même accosté.",
+    "categorie": "composant",
+    "sous_categorie": "matiere_legendaire",
+    "slots": [],
+    "poids": 3.0,
+    "tags": [
+      "commandable",
+      "legendaire",
+      "cuir",
+      "fabrication_armure_cuir"
+    ],
+    "fabrication": {
+      "nom": "à la Peau du Kraken",
+      "modificateurs": {
+        "bonus": {
+          "R": 5
+        },
+        "bonus_pv": 8,
+        "bonus_pa": 2,
+        "effets": {
+          "esquive": 1
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "valeur": [
+      {
+        "cu": 3531
+      },
+      {
+        "cu": 5296
+      }
+    ],
+    "source_espece": "espece:kraken"
+  },
+  {
+    "_id": "item:peau_kraken_polaire",
+    "type": "item",
+    "nom": "Peau du Kraken polaire",
+    "icon": "🦑",
+    "description": "Peau du Kraken polaire, préparée par une grande maison à partir de la bête. Pris sous la banquise, il remonte quand la glace craque, et la mer gèle sur son passage.",
+    "categorie": "composant",
+    "sous_categorie": "matiere_legendaire",
+    "slots": [],
+    "poids": 3.0,
+    "tags": [
+      "commandable",
+      "legendaire",
+      "cuir",
+      "fabrication_armure_cuir"
+    ],
+    "fabrication": {
+      "nom": "à la Peau du Kraken polaire",
+      "modificateurs": {
+        "bonus": {
+          "R": 3
+        },
+        "bonus_pv": 15,
+        "bonus_pa": 1,
+        "effets": {
+          "esquive": 1
+        },
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "valeur": [
+      {
+        "cu": 3531
+      },
+      {
+        "cu": 5296
+      }
+    ],
+    "source_espece": "espece:polar_kraken"
+  },
+  {
+    "_id": "item:ecailles_dragon_hydre",
+    "type": "item",
+    "nom": "Écailles du Dragon-hydre",
+    "icon": "🐲",
+    "description": "Écailles du Dragon-hydre, préparée par une grande maison à partir de la bête. Plusieurs cous, un seul souffle : ses écailles repoussent quand on les arrache.",
+    "categorie": "composant",
+    "sous_categorie": "matiere_legendaire",
+    "slots": [],
+    "poids": 4.0,
+    "tags": [
+      "commandable",
+      "legendaire",
+      "fabrication_armure_cuir",
+      "fabrication_armure_metal"
+    ],
+    "fabrication": {
+      "nom": "aux Écailles du Dragon-hydre",
+      "modificateurs": {
+        "bonus": {
+          "Ag": 5
+        },
+        "bonus_pv": 8,
+        "bonus_pa": 2,
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "valeur": [
+      {
+        "cu": 4732
+      },
+      {
+        "cu": 7098
+      }
+    ],
+    "source_espece": "espece:dragon_hydre"
+  },
+  {
+    "_id": "item:ecailles_hydre",
+    "type": "item",
+    "nom": "Écailles de l'Hydre",
+    "icon": "🐍",
+    "description": "Écailles de l'Hydre, préparée par une grande maison à partir de la bête. Coupez une tête, deux repoussent : on ne vient à bout d'une hydre que par le feu.",
+    "categorie": "composant",
+    "sous_categorie": "matiere_legendaire",
+    "slots": [],
+    "poids": 4.0,
+    "tags": [
+      "commandable",
+      "legendaire",
+      "fabrication_armure_cuir",
+      "fabrication_armure_metal"
+    ],
+    "fabrication": {
+      "nom": "aux Écailles de l'Hydre",
+      "modificateurs": {
+        "bonus": {
+          "Ag": 2
+        },
+        "bonus_pv": 6,
+        "bonus_pa": 1,
+        "effets": {
+          "regen_pv": 2
+        },
+        "competences": [
+          "competence:fureur_du_blesse"
+        ],
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "valeur": [
+      {
+        "cu": 2540
+      },
+      {
+        "cu": 3811
+      }
+    ],
+    "source_espece": "espece:hydre"
+  },
+  {
+    "_id": "item:ecailles_grand_dragon",
+    "type": "item",
+    "nom": "Écailles du Grand Dragon",
+    "icon": "🐲",
+    "description": "Écailles du Grand Dragon, préparée par une grande maison à partir de la bête. Fáfnir couvait son or ; celui-ci couvait des donjons, à en croire ceux qui en sont revenus.",
+    "categorie": "composant",
+    "sous_categorie": "matiere_legendaire",
+    "slots": [],
+    "poids": 4.0,
+    "tags": [
+      "commandable",
+      "legendaire",
+      "fabrication_armure_cuir",
+      "fabrication_armure_metal"
+    ],
+    "fabrication": {
+      "nom": "aux Écailles du Grand Dragon",
+      "modificateurs": {
+        "bonus": {
+          "F": 4
+        },
+        "bonus_pv": 10,
+        "bonus_pa": 5,
+        "competences": [
+          "competence:relique_epines"
+        ],
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      },
+      "hors_bareme": [
+        "bonus_pa"
+      ]
+    },
+    "valeur": [
+      {
+        "cu": 36854
+      },
+      {
+        "cu": 55281
+      }
+    ],
+    "source_espece": "espece:grand_dragon"
+  },
+  {
+    "_id": "item:plumes_grand_phenix",
+    "type": "item",
+    "nom": "Plumes du Grand Phénix",
+    "icon": "🔥",
+    "description": "Plumes du Grand Phénix, préparée par une grande maison à partir de la bête. Elles restent tièdes, et nul ne sait si elles se consumeront un jour pour renaître ailleurs.",
+    "categorie": "composant",
+    "sous_categorie": "matiere_legendaire",
+    "slots": [],
+    "poids": 1.0,
+    "tags": [
+      "commandable",
+      "legendaire",
+      "tissu",
+      "fabrication_armure_tissu",
+      "fabrication_catalyseur"
+    ],
+    "fabrication": {
+      "nom": "aux Plumes du Grand Phénix",
+      "modificateurs": {
+        "bonus": {
+          "F": 2,
+          "Vol": 1
+        },
+        "bonus_pm": 10,
+        "effets": {
+          "esquive": 1,
+          "canalisation": 1
+        },
+        "competences": [
+          "competence:relique_renaissance"
+        ],
+        "valeur": {
+          "facteur": 2.5
+        },
+        "rarete": "tres_rare"
+      }
+    },
+    "valeur": [
+      {
+        "cu": 11580
+      },
+      {
+        "cu": 17371
+      }
+    ],
+    "source_espece": "espece:grand_phenix"
+  },
+  {
+    "_id": "item:garm",
+    "type": "item",
+    "nom": "Croc de Garm",
+    "sous_categorie": "ossements",
+    "icon": "🦷",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.5,
+      1
+    ],
+    "description": "Un croc jaune, fendu dans la longueur, rouge à la racine. Aucun chien ne s'en approche.",
+    "source_espece": "espece:garm",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "au Croc de Garm",
+      "modificateurs": {
+        "bonus_degats": 5,
+        "bonus_cc": 5,
+        "bonus": {
+          "F": 4
+        },
+        "effets": {
+          "vol_vie": 20
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_arme"
+    ]
+  },
+  {
+    "_id": "item:nidhoggr",
+    "type": "item",
+    "nom": "Croc de Níðhöggr",
+    "sous_categorie": "ossements",
+    "icon": "🦷",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      1,
+      2
+    ],
+    "description": "Un croc noir où des fibres de bois sont restées prises. Elles sont encore vertes.",
+    "source_espece": "espece:nidhoggr",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "au Croc de Níðhöggr",
+      "modificateurs": {
+        "bonus_degats": 2,
+        "bonus": {
+          "F": 2
+        },
+        "effets": {
+          "regen_pv": -7,
+          "duree": 3,
+          "perce_armure": 3
+        },
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_arme"
+    ]
+  },
+  {
+    "_id": "item:heimdall",
+    "type": "item",
+    "nom": "Dent d'or de Heimdall",
+    "sous_categorie": "ossements",
+    "icon": "🦷",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      0.1,
+      0.2
+    ],
+    "description": "Une dent d'or, petite, tiède. Portée à l'oreille, elle rend un son très lointain, comme de l'herbe.",
+    "source_espece": "espece:heimdall",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Dent de Heimdall",
+      "modificateurs": {
+        "bonus": {
+          "Int": 4,
+          "Vol": 5
+        },
+        "bonus_pm": 10,
+        "competences": [
+          "competence:relique_veille"
+        ],
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_bijou",
+      "fabrication_catalyseur"
+    ]
+  },
+  {
+    "_id": "item:thrymr",
+    "type": "item",
+    "nom": "Glaçon de la barbe de Þrymr",
+    "sous_categorie": "ossements",
+    "icon": "🧊",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      2,
+      4
+    ],
+    "description": "Un glaçon long comme l'avant-bras. Il ne fond pas dans la main. Il ne fond pas non plus près du feu.",
+    "source_espece": "espece:thrymr",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "au Glaçon de Þrymr",
+      "modificateurs": {
+        "bonus": {
+          "R": 6,
+          "Vol": 2
+        },
+        "bonus_pa": 2,
+        "bonus_pv": 8,
+        "competences": [
+          "competence:relique_morsure_du_givre"
+        ],
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure"
+    ]
+  },
+  {
+    "_id": "item:echidna",
+    "type": "item",
+    "nom": "Mue d'Échidna",
+    "sous_categorie": "mue",
+    "icon": "🐍",
+    "rarete": "rare",
+    "categorie": "composant",
+    "slots": [],
+    "poids": [
+      20,
+      30
+    ],
+    "description": "Ce qu'Échidna laisse derrière elle en fuyant : une mue entière, longue comme une nef, encore tiède, aux écailles bleu nuit et or. Elle, nul ne l'a retrouvée.",
+    "source_espece": "espece:echidna",
+    "loot_defaut": true,
+    "fabrication": {
+      "nom": "à la Mue d'Échidna",
+      "modificateurs": {
+        "bonus": {
+          "R": 4
+        },
+        "bonus_pa": 2,
+        "bonus_pv": 16,
+        "valeur": {
+          "facteur": 3.5
+        },
+        "rarete": "legendaire"
+      }
+    },
+    "tags": [
+      "fabrication_armure_cuir",
+      "fabrication_armure_metal"
+    ]
+  }
+]

@@ -159,11 +159,13 @@ def _partie(nom: str, palier: int, partie: str, mods: dict, tags=None) -> dict:
 			"rarete_item": p["rarete"] or RARETE_ITEM_PALIER_1}
 
 
-def _matiere(nom: str, palier: int, mods: dict, tags=(), rarete_derogee: str = "") -> dict:
+def _matiere(nom: str, palier: int, mods: dict, tags=(), rarete_derogee: str = "",
+			 hors_bareme=()) -> dict:
 	"""Entrée d'une matière d'échoppe : facteur de `valeur` et `rarete` produite du palier.
 
 	`rarete_derogee` : rareté produite DÉCIDÉE par l'Auteur hors de son palier (le reste du
-	palier — budget, valeur — s'applique) ; `erreurs_de_budget` l'accepte au lieu de celle du palier."""
+	palier — budget, valeur — s'applique) ; `erreurs_de_budget` l'accepte au lieu de celle du palier.
+	`hors_bareme` : clés dont le chiffre fait foi en jeu (`fabrication.cles_hors_bareme`)."""
 	p = PALIERS[palier]
 	mods = dict(mods)
 	if p["valeur"]:
@@ -175,6 +177,8 @@ def _matiere(nom: str, palier: int, mods: dict, tags=(), rarete_derogee: str = "
 	entree = {"nom": nom, "modificateurs": mods, "palier": palier, "tags": list(tags)}
 	if rarete_derogee:
 		entree["rarete_derogee"] = rarete_derogee
+	if hors_bareme:
+		entree["hors_bareme"] = list(hors_bareme)
 	return entree
 
 
@@ -575,6 +579,13 @@ for _id, _entree in grands_demons_table.entrees_fabrication(_matiere).items():
 	MATIERES.setdefault(_id, _entree)
 
 
+# ── Butins uniques (dev/butins_uniques_table.py, Auteur 24/12/2026) ─────────────────
+import butins_uniques_table  # noqa: E402
+
+for _id, _entree in butins_uniques_table.entrees_fabrication(_matiere).items():
+	MATIERES.setdefault(_id, _entree)
+
+
 # ── Boss des nouveaux lots (dump 25/11, Auteur 26/11) ─────────────────────────────
 # Parties seules : ni matière nommée, ni trophée 🏆 (ce serait une entrée de
 # `legendaires_table.ESPECES`, relue aussi par dev/gen_trophees_legendaires.py). Blocs calculés
@@ -618,9 +629,12 @@ for _esp, (_palier, _theme, _sorte, _du, _parties) in NOUVEAUX_BOSS.items():
 # ── Barème ──────────────────────────────────────────────────────────────────────
 
 def bloc_fabrication(entree: dict) -> dict:
-	"""Le bloc `fabrication` à écrire : `nom` + `modificateurs`, rien des clés de pilotage
+	"""Le bloc `fabrication` à écrire : `nom` + `modificateurs` (+ `hors_bareme`), rien des clés de pilotage
 	(`palier`, `tags`, `rarete_item`, `rarete_derogee`)."""
-	return {"nom": entree.get("nom", ""), "modificateurs": entree.get("modificateurs") or {}}
+	bloc = {"nom": entree.get("nom", ""), "modificateurs": entree.get("modificateurs") or {}}
+	if entree.get("hors_bareme"):
+		bloc["hors_bareme"] = list(entree["hors_bareme"])
+	return bloc
 
 
 def _num(v) -> float:
@@ -707,6 +721,9 @@ def effets_mal_diriges(matieres: dict) -> list:
 		if poisons and tags - TAGS_ARME:
 			erreurs.append("%s : %s négatif hors arme empoisonnerait le PORTEUR"
 						   % (item_id, ", ".join(poisons)))
+		for cle in ("vol_vie", "perce_armure"):
+			if _num(eff.get(cle)) and tags - TAGS_ARME:
+				erreurs.append("%s : `effets.%s` hors arme — inerte" % (item_id, cle))
 		for cle in ("pv", "pm"):
 			if _num(eff.get(cle)) < 0:
 				erreurs.append("%s : `effets.%s` négatif est ramené à 0 — inerte" % (item_id, cle))

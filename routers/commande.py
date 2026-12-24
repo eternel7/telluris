@@ -36,6 +36,7 @@ from utils import filtres_boutique
 from utils import marche
 from utils import contenants
 from utils import recrutement
+from utils import pouvoirs_objets
 from utils import proprietes
 from utils.marche import (
 	debit_character, get_relation, relation_value, prix_range_cuivre,
@@ -293,6 +294,7 @@ def _matieres_vue(lieu_doc: dict, base_doc: dict, porteurs: list) -> list:
 			"qty_sac": entree["qty_sac"],
 			"apporte": apporte["nom"],
 			"modificateurs": apporte["modificateurs"],
+			"pouvoirs": [p["nom"] for p in pouvoirs_objets.pouvoirs_de(apporte["modificateurs"], get_doc)],
 			# Calculés ICI (§10) : le client refuse une seconde matière de la même famille
 			# (`monstre` compris) sans redériver la règle (le serveur revérifie au devis).
 			"metal": fabrication.est_metal(item),

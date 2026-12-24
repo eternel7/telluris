@@ -792,6 +792,7 @@ def _coups_de(triplets) -> list:
 					  "portee": max(1, int(sous.get("portee", 1) or 1)),
 					  "effets": sous.get("effets"),
 					  "effets_cible": sous.get("effets_cible", "ennemi"),
+					  "perce_armure": sous.get("perce_armure", 0),
 					  "source": {"id": sous.get("effets_source_id") or sous.get("item_id", ""),
 								 "nom": sous.get("label", "Arme"), "icon": "⚔"}})
 	return coups
@@ -805,7 +806,8 @@ def esperance_option(actor: dict, cible: dict, option: dict, seuil_fn) -> float:
 	total = 0.0
 	for coup in option.get("coups") or [option]:
 		total += (seuil_fn(coup) / 100.0) * combat.calculer_degats(
-			actor, cible, coup["notation"], 1, coup["jet"], des_fn=moyenne_de_des)
+			actor, cible, coup["notation"], 1, coup["jet"], des_fn=moyenne_de_des,
+			perce_armure=coup.get("perce_armure") or 0)
 	return total
 
 
@@ -1017,7 +1019,8 @@ def _coup_simule(actor: dict, cible: dict, option: dict, pseudo: dict, furtif: b
 		zone = combat.tirer_localisation()
 		ou = f" {combat.ZONE_LIBELLE[zone]}" if zone in combat.ZONE_LIBELLE else ""
 		dmg = combat.calculer_degats(actor, cible, option["notation"],
-									 jet["mult_degats"], option["jet"], zone=zone)
+									 jet["mult_degats"], option["jet"], zone=zone,
+									 perce_armure=option.get("perce_armure") or 0)
 		cible["currentPV"] = max(0, int(cible.get("currentPV", 0)) - dmg)
 		cible["vivant"] = cible["currentPV"] > 0
 		libelle = combat.libelle_sournois(jet) or "CRITIQUE"

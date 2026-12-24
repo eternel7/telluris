@@ -40,8 +40,10 @@ function extraire(nom, source = js) {
 
 const capacites = fs.readFileSync(path.join(__dirname, '..', 'templates', 'scripts', 'capacites_texte.js'), 'utf8');
 vm.runInThisContext(extraire('regenTexte', capacites));
+globalThis._sortEffetsLabel = e => e.riposte ? '↩️ riposte' : '';
+globalThis.escapeHtml = t => String(t).replace(/</g, '&lt;');
 for (const nom of ['_itemMode', '_porteeArme', '_effetsLecture', '_effetsChips', '_cibleCoup', '_effetsRow',
-	'_textRow', '_desamorcageBonus', '_desamorcageText', '_desamorcageNote']) {
+	'_pouvoirsText', '_textRow', '_desamorcageBonus', '_desamorcageText', '_desamorcageNote']) {
 	vm.runInThisContext(extraire(nom));
 }
 globalThis._charStats = { F: 30 };
@@ -121,6 +123,19 @@ test('comparaison : chaque colonne porte son bonus, une seule note', () => {
 	const ligne = _textRow('🪤 Désamorçage', _desamorcageText(crochets), _desamorcageText(trousse), true);
 	assert.ok(ligne.includes('+10 %') && ligne.includes('+15 %'), ligne);
 	assert.strictEqual((_desamorcageNote(crochets, trousse).match(/Outil de crochetage/g) || []).length, 1);
+});
+test('arme : vol de vie et perce-armure affichés, hors arme tus', () => {
+	const effets = { vol_vie: 20, perce_armure: 3 };
+	assert.deepStrictEqual(_effetsChips({ categorie: 'arme', effets }),
+		['🧛 rend 20 % des dégâts en PV', '🔩 ignore 3 PA']);
+	assert.deepStrictEqual(_effetsChips({ categorie: 'armure', effets }), []);
+	assert.ok(_effetsRow({ categorie: 'arme', effets: { ...effets, regen_pv: -7, duree: 3 } }, null, false)
+		.includes('🔩 ignore 3 PA'));
+});
+test('pouvoirs : nom échappé, effet et exigence dits ; aucun pouvoir, aucune ligne', () => {
+	const t = _pouvoirsText({ pouvoirs: [{ nom: 'Ergot <vif', icon: '↩️', effets: { riposte: 1 }, restriction: { F: 40 } }] });
+	assert.strictEqual(t, '↩️ Ergot &lt;vif : ↩️ riposte (exige F 40)');
+	assert.strictEqual(_textRow('🏆 Pouvoir', _pouvoirsText(calotte), null, false), '');
 });
 test('objet sans bonus de désamorçage : ni ligne ni note', () => {
 	assert.strictEqual(_textRow('🪤 Désamorçage', _desamorcageText(calotte), null, false), '');

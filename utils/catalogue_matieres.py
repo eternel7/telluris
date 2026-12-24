@@ -181,6 +181,7 @@ def entree_matiere(doc: dict, echelle=None, uniques=frozenset()) -> dict:
 		"provenance": provenance_matiere(doc),
 		"creature_unique": doc.get("source_espece") in uniques,
 		"valeurs": valeurs_matiere(doc, echelle),
+		"pouvoirs": list(mods.get(fabrication.CLE_POUVOIRS) or []),
 		"doc": doc,
 	}
 

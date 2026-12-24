@@ -109,4 +109,14 @@ test('exigence de caractéristique : neutre, ⛔ « inactive » si connue, ⛔ �
 	assert.ok(aApprendre.includes('⛔ exige Int 60') && !aApprendre.includes('inactive'));
 });
 
+test('passives de relique dites (épines, morsure, renaissance, dette de sang, veilleur, détection)', () => {
+	const t = _sortEffetsLabel({ epines: '1D6', morsure: { buffs: { Ag: -2 }, duree: 2 }, renaissance: 25,
+		dette_sang: 1, veilleur: 1, detection_pieges: 20 });
+	for (const bout of ['rend 1D6', '-2 Ag (2 tours)', '25 % des PV', 'se paient en PV', 'formation en embuscade', 'pièges +20']) {
+		assert.ok(t.includes(bout), bout + ' : ' + t);
+	}
+	// Bloc normalisé d'une capacité sans relique : rien.
+	assert.ok(!/🦔|❄️|🔥|👁️/.test(_sortEffetsLabel({ epines: '', morsure: {}, renaissance: 0, dette_sang: 0, veilleur: 0 })));
+});
+
 console.log(`✓ ${ok} tests capacites_texte`);

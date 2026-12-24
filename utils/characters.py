@@ -311,6 +311,11 @@ def resolve_item_ref(ref):
 	from utils.sorts import est_grimoire, ecoles_de_grimoire
 	if est_grimoire(doc):
 		doc["magies"] = ecoles_de_grimoire(doc, get_doc, get_doc("rules:vocations"))
+	# Pouvoirs accordés par l'objet porté (utils/pouvoirs_objets) : nommés ici, l'item n'en
+	# connaît que les ids. Import tardif : ce module dépend de `characters`.
+	if doc.get("competences"):
+		from utils import pouvoirs_objets
+		doc["pouvoirs"] = pouvoirs_objets.pouvoirs_de(doc, get_doc)
 	# Manuscrit personnel (utils/scriptorium.py) : le texte du joueur vit sur la RÉFÉRENCE,
 	# jamais sur le doc générique — zéro lecture DB de plus, tout est déjà sur `ref`. Import
 	# tardif : ce module dépend de `characters` (item_sous_categorie, lieu_label).

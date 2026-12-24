@@ -1923,7 +1923,8 @@ def lancer_sort(
 	# bien. Calculé UNE fois et réutilisé au débit — relire séparément exposerait la garde
 	# et la facture à diverger si l'inventaire bougeait entre les deux.
 	cout_pm = charge_magie.cout_pm_porteur(character, sort, resolve_item_ref)
-	if int(character.get("currentPM", 0) or 0) < cout_pm:
+	dette = (character.get("competences_bonus") or {}).get("dette_sang", 0)
+	if sorts_util.pv_de_la_dette(cout_pm, character.get("currentPM"), character.get("currentPV"), dette) is None:
 		raise HTTPException(status_code=409, detail="PM insuffisants")
 	# DÉPENSE DE PV : « certains effets peuvent remplacer tout ou partie de leur coût en PM
 	# par une dépense directe de PV ». Contrôlée AVANT les composants, comme les PM — mais
@@ -1935,6 +1936,11 @@ def lancer_sort(
 	caracts_lanceur = consommables.caracts_avec_buffs(character)
 	cout_pv_base = sorts_util.cout_pv_de(sort.get("effets"), caracts_lanceur)
 	if cout_pv_base and int(character.get("currentPV", 0) or 0) <= cout_pv_base:
+		raise HTTPException(status_code=409, detail="Pas assez de PV pour payer ce sort")
+	# DETTE DE SANG (passive de relique) : les PM manquants se paient en PV, en plus du `cout_pv`.
+	pv_dette = sorts_util.pv_de_la_dette(cout_pm, character.get("currentPM"), character.get("currentPV"),
+										 dette, cout_pv_base)
+	if pv_dette is None:
 		raise HTTPException(status_code=409, detail="Pas assez de PV pour payer ce sort")
 
 	# Composants engagés : indisponibles/inconnus ignorés (mode dégradé, jamais bloquant).
@@ -1969,6 +1975,8 @@ def lancer_sort(
 	if cout_pv_base:
 		character["currentPV"] = max(1, int(character.get("currentPV", 0) or 0)
 									 - int(effets.get("cout_pv", cout_pv_base) or 0))
+	if pv_dette:
+		character["currentPV"] = max(1, int(character.get("currentPV", 0) or 0) - pv_dette)
 	avant_pv = int(cible.get("currentPV", 0) or 0)
 	avant_pm = int(cible.get("currentPM", 0) or 0)
 	cible["currentPV"] = min(derived.pv_max, avant_pv + effets["pv"])
