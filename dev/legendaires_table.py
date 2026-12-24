@@ -291,6 +291,23 @@ def mods_matiere(sorte: str, theme: str, palier: int) -> tuple[dict, list]:
 	return _completer(mods, cible, "bonus_pm", 0.5, conso=True), [TAG_CATA, TAG_CONSO]
 
 
+# Matières nommées qui SORTENT du calcul (Auteur, 24/12/2026) : un bonus au-delà des autres
+# matières, ou un pouvoir (`competences`). slug → (palier, modificateurs, clés hors barème).
+# ⚠️ Le palier de l'Hydre (4) est celui de ses Écailles seules : ses parties gardent le leur.
+SINGULIERES = {
+	"peau_kraken": (4, {"bonus": {"R": 5}, "bonus_pv": 8, "bonus_pa": 2, "effets": {"esquive": 1}}, ()),
+	"peau_kraken_polaire": (4, {"bonus": {"R": 3}, "bonus_pv": 15, "bonus_pa": 1, "effets": {"esquive": 1}}, ()),
+	"ecailles_dragon_hydre": (4, {"bonus": {"Ag": 5}, "bonus_pv": 8, "bonus_pa": 2}, ()),
+	"ecailles_hydre": (4, {"bonus": {"Ag": 2}, "bonus_pv": 6, "bonus_pa": 1, "effets": {"regen_pv": 2},
+						   "competences": ["competence:fureur_du_blesse"]}, ()),
+	"ecailles_grand_dragon": (5, {"bonus": {"F": 4}, "bonus_pv": 10, "bonus_pa": 5,
+								  "competences": ["competence:relique_epines"]}, ("bonus_pa",)),
+	"plumes_grand_phenix": (4, {"bonus": {"F": 2, "Vol": 1}, "bonus_pm": 10,
+								"effets": {"esquive": 1, "canalisation": 1},
+								"competences": ["competence:relique_renaissance"]}, ()),
+}
+
+
 def item_partie(espece_id: str, entree: str) -> str:
 	partie, morceau = entree.rstrip("*"), entree.endswith("*")
 	return "item:%s_%s%s" % (espece_id.split(":", 1)[1], partie, "_morceau" if morceau else "")
@@ -310,5 +327,6 @@ def entrees_fabrication(_partie, _matiere) -> dict:
 			mods, tags = mods_partie(partie, theme, palier, sorte)
 			out[item_partie(esp, entree)] = _partie(nom_partie(esp, partie), palier, "tete", mods, tags)
 		mods, tags = mods_matiere(sorte, theme, palier)
-		out["item:" + slug] = _matiere("%s %s" % (NOM_SORTE[sorte], du), palier, mods, tags)
+		palier, mods, hors = SINGULIERES.get(slug, (palier, mods, ()))
+		out["item:" + slug] = _matiere("%s %s" % (NOM_SORTE[sorte], du), palier, mods, tags, hors_bareme=hors)
 	return out

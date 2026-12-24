@@ -121,6 +121,16 @@ function _sortEffetsLabel(e, prefixeDegats) {
 	if (e.vengeance) parts.push(`⚖️ ${e.vengeance}D6 à qui met un allié à terre (1×/round)`);
 	const fureur = Object.entries(e.fureur || {});
 	if (fureur.length) parts.push(`🩸 sous 30 % de PV : ${fureur.map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${k}`).join(', ')}`);
+	// Passives de relique (combat._reaction_au_contact, _renaitre, _debiter_pm, formation).
+	if (e.epines) parts.push(`🦔 rend ${e.epines} à qui touche le porteur en mêlée`);
+	if (e.morsure && e.morsure.buffs) {
+		parts.push(`❄️ ${Object.entries(e.morsure.buffs).map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${k}`).join(', ')}`
+			+ ` (${e.morsure.duree} tours) à qui touche le porteur en mêlée`);
+	}
+	if (e.renaissance) parts.push(`🔥 relevé à ${e.renaissance} % des PV (1×/combat)`);
+	if (e.dette_sang) parts.push('🩸 les PM manquants d\'un sort se paient en PV');
+	if (e.veilleur) parts.push('👁️ le groupe garde sa formation en embuscade');
+	if (e.detection_pieges) parts.push(`🪤 détection des pièges +${e.detection_pieges}`);
 	if (e.lien_vie) {
 		parts.push(`🔗 lien de vie ${_fx(e, 'lien_vie.part', e.lien_vie.part)} %`
 			+ (e.lien_vie.reduction ? ` (−${e.lien_vie.reduction} % absorbés)` : ''));

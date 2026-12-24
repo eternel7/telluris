@@ -67,7 +67,13 @@ CARACT_VITESSE = "V"
 CLES_MAX = ("restriction",)
 CLES_FACTEUR = ("poids", "valeur")
 
-CLES_MODIFIABLES = frozenset(CLES_ADDITIVES + CLES_FUSIONNEES + CLES_MAX + CLES_FACTEUR + ("rarete",))
+# POUVOIRS (Auteur, 24/12/2026) : ids de sorts / compétences accordés tant que la pièce est
+# PORTÉE (`utils/pouvoirs_objets`, champ item du même nom), réunis sans doublon — jamais cumulés
+# avec la quantité.
+CLE_POUVOIRS = "competences"
+
+CLES_MODIFIABLES = frozenset(CLES_ADDITIVES + CLES_FUSIONNEES + CLES_MAX + CLES_FACTEUR
+							 + ("rarete", CLE_POUVOIRS))
 
 # ── Bonus selon la FAMILLE de la pièce ───────────────────────────────────────────
 # Une matière porte UN bloc de modificateurs, quelle que soit la pièce où elle entre ; la
@@ -183,7 +189,7 @@ def proprietes_matiere(item_doc) -> dict:
 	return {
 		"nom": str(bloc.get("nom") or "").strip(),
 		# Dégâts et PA au barème de la rareté (cf. `BAREME_DEGATS`) : SEUL point de lecture.
-		"modificateurs": _appliquer_bareme(filtres, rarete_matiere(item_doc)),
+		"modificateurs": _appliquer_bareme(filtres, rarete_matiere(item_doc), cles_hors_bareme(bloc)),
 	}
 
 
@@ -334,10 +340,22 @@ def rarete_matiere(item_doc) -> str:
 	return mods["rarete"] if mods.get("rarete") in BAREME_DEGATS else RARETE_PAR_DEFAUT
 
 
-def _appliquer_bareme(mods: dict, rarete: str) -> dict:
-	"""Remplace dégâts et PA POSITIFS de `mods` (mutés et rendus) par ceux du barème."""
+# DÉROGATION (Auteur, 24/12/2026) : `fabrication.hors_bareme` nomme les clés dont le CHIFFRE de la
+# donnée fait foi — matières de créatures uniques seules (PA 5 des Écailles du Grand Dragon).
+CLES_DEROGEABLES = ("bonus_degats", "bonus_pa")
+
+
+def cles_hors_bareme(bloc) -> tuple:
+	brut = (bloc or {}).get("hors_bareme")
+	return tuple(c for c in CLES_DEROGEABLES if c in brut) if isinstance(brut, (list, tuple)) else ()
+
+
+def _appliquer_bareme(mods: dict, rarete: str, hors: tuple = ()) -> dict:
+	"""Remplace dégâts et PA POSITIFS de `mods` (mutés et rendus) par ceux du barème, sauf les
+	clés `hors` (cf. `cles_hors_bareme`)."""
 	des_donnee = character_stats.normalize_dice(mods.get(CLE_DES))
-	if _nombre(mods.get("bonus_degats")) > 0 or (des_donnee and not des_donnee.startswith("-")):
+	if "bonus_degats" not in hors and (
+			_nombre(mods.get("bonus_degats")) > 0 or (des_donnee and not des_donnee.startswith("-"))):
 		mods.pop("bonus_degats", None)
 		mods.pop(CLE_DES, None)
 		des, fixe = BAREME_DEGATS[rarete]
@@ -345,7 +363,7 @@ def _appliquer_bareme(mods: dict, rarete: str) -> dict:
 			mods[CLE_DES] = des
 		if fixe:
 			mods["bonus_degats"] = fixe
-	if _nombre(mods.get("bonus_pa")) > 0:
+	if "bonus_pa" not in hors and _nombre(mods.get("bonus_pa")) > 0:
 		mods["bonus_pa"] = BAREME_PA[rarete]
 	return mods
 
@@ -484,6 +502,7 @@ def appliquer_modificateurs(base_doc: dict, matieres_docs: list) -> dict:
 	# les matières, seul le plus fort bonus de V compte, quantité comprise ; les malus de V
 	# s'additionnent comme le reste de `bonus`.
 	v_max = 0.0
+	pouvoirs = []   # ids accordés par les matières, sans doublon, triés à l'écriture
 	if "bonus" in fusions:
 		v_max = max(0.0, _nombre(fusions["bonus"].get(CARACT_VITESSE)))
 		if v_max:
@@ -511,6 +530,8 @@ def appliquer_modificateurs(base_doc: dict, matieres_docs: list) -> dict:
 					cible[sous_cle] = max(_nombre(cible.get(sous_cle)), _nombre(seuil))
 			elif cle in CLES_FACTEUR:
 				facteurs[cle] = facteurs[cle] * _facteur(val)
+			elif cle == CLE_POUVOIRS and isinstance(val, (list, tuple)):
+				pouvoirs += [p for p in val if isinstance(p, str) and p not in pouvoirs]
 			elif cle == "rarete" and _rang_rarete(val) > _rang_rarete(rarete):
 				rarete = val
 
@@ -528,6 +549,11 @@ def appliquer_modificateurs(base_doc: dict, matieres_docs: list) -> dict:
 		if nettoye:
 			sortie[cle] = nettoye
 	borner_hors_famille(base_doc, sortie)
+	if pouvoirs:
+		# Les pouvoirs du base restent (un trophée légendaire retravaillé garde le sien).
+		propres = [e for e in (base_doc or {}).get(CLE_POUVOIRS) or []]
+		connus = {e.get("id") if isinstance(e, dict) else e for e in propres}
+		sortie[CLE_POUVOIRS] = propres + sorted(p for p in pouvoirs if p not in connus)
 	if rarete:
 		sortie["rarete"] = rarete
 	sortie["_facteurs"] = facteurs   # consommés par `variante_doc`, jamais écrits sur le doc

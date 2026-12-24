@@ -282,7 +282,8 @@ function trierEntrees(entrees, cle, sens) {
 /** Texte cherché d'une entrée (sans casse ni accents). */
 function indexRecherche(e) {
 	return plier([e.nom, e.id, e.nom_fabrication, e.creature, e.categorie, e.sous_categorie,
-		e.rarete, (e.tags || []).join(' '), (e.familles_matiere || []).join(' ')].join(' '));
+		e.rarete, (e.tags || []).join(' '), (e.familles_matiere || []).join(' '),
+		(e.pouvoirs || []).join(' ')].join(' '));
 }
 
 /** Filtres cumulés : terme (plié), tag `fabrication_*` (un seul ou ''), raretés et
@@ -604,7 +605,8 @@ function ouvrirDetail(id) {
 	document.getElementById('detail-corps').innerHTML = `<div class="detail-meta"><code>${escapeHtml(e.id)}</code> · ${rareteHtml(e.rarete)}
 		${e.nom_fabrication ? ` · variante « … ${escapeHtml(e.nom_fabrication)} »` : ''}${e.creature ? ` · créature <code>${escapeHtml(e.creature)}</code>` : ''}<br>
 		Tags : ${escapeHtml(e.tags.join(', ') || '—')} · familles : ${escapeHtml(e.familles_matiere.map(f => DATA.libelles_familles_matiere[f] || f).join(', ') || '—')}<br>
-		Lu par le façonnage : ${lus || '—'}</div><pre>${escapeHtml(JSON.stringify(e.doc, null, 2))}</pre>`;
+		Lu par le façonnage : ${lus || '—'}${(e.pouvoirs || []).length ? `<br>
+		Pouvoirs accordés : <code>${escapeHtml(e.pouvoirs.join(', '))}</code>` : ''}</div><pre>${escapeHtml(JSON.stringify(e.doc, null, 2))}</pre>`;
 	document.getElementById('detail').classList.add('on');
 	document.getElementById('detail').dataset.id = id;
 }

@@ -36,16 +36,17 @@ NOMS = {
 	("ange_de_la_connaissance", "tete"): "à l’Auréole", ("ange_de_la_justice", "tete"): "à l’Auréole",
 }
 
-# Une plume par archange, à l'image de sa charge : annoncer, guérir, éclairer, exécuter.
+# Une plume par archange, à l'image de sa charge : annoncer, guérir, éclairer, exécuter. Un bonus
+# au-delà des autres matières, ou un pouvoir (`competences` ; Auteur, 24/12/2026).
 PLUMES = {
-	"gabriel": ({"bonus": {"Cha": 4, "Int": 3}, "bonus_pm": 8,
+	"gabriel": ({"bonus": {"Cha": 5, "Int": 3}, "bonus_pm": 8,
 				 "effets": {"esquive": 1, "canalisation": 1, "regen_pm": 1}}, [lt.TAG_TISSU, lt.TAG_CATA]),
-	"raphael": ({"bonus": {"Vol": 4, "R": 2}, "bonus_pv": 12,
+	"raphael": ({"bonus": {"Vol": 4, "R": 2}, "bonus_pv": 18,
 				 "effets": {"esquive": 1, "regen_pv": 1}}, [lt.TAG_ARMURE, lt.TAG_CATA]),
-	"uriel": ({"bonus": {"Int": 4, "Vol": 3}, "bonus_pm": 10,
-			   "effets": {"canalisation": 3}}, [lt.TAG_TISSU, lt.TAG_CATA]),
-	"michel": ({"bonus": {"F": 4, "Vol": 3}, "bonus_pa": 5, "bonus_initiative": 2,
-				"effets": {"esquive": 1}}, [lt.TAG_ARMURE]),
+	"uriel": ({"bonus": {"Int": 6, "Vol": 3}, "bonus_pm": 10,
+			   "effets": {"canalisation": 3}, "competences": ["competence:detection_des_pieges_voleur"]}, [lt.TAG_TISSU, lt.TAG_CATA]),
+	"michel": ({"bonus": {"F": 4, "Vol": 6}, "bonus_pa": 5,
+				"effets": {"esquive": 1}, "competences": ["competence:vengeance_du_paladin"]}, [lt.TAG_ARMURE]),
 }
 
 

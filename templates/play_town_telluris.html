@@ -8035,6 +8035,9 @@ function _effetsChips(item) {
 	if (e.regen_pv) chips.push(e.regen_pv < 0 ? regenTexte(e.regen_pv, 'PV') : `❤️ ${regenTexte(e.regen_pv, 'PV')}`);
 	if (e.regen_pm) chips.push(e.regen_pm < 0 ? regenTexte(e.regen_pm, 'PM') : `💧 ${regenTexte(e.regen_pm, 'PM')}`);
 	if (lecture !== 'conso' && +e.esquive) chips.push(`🛡️ esquive +${e.esquive}`);
+	// Effets du COUP sans durée (combat.EFFETS_DU_COUP) : propres aux armes.
+	if (item.categorie === 'arme' && +e.vol_vie) chips.push(`🧛 rend ${e.vol_vie} % des dégâts en PV`);
+	if (item.categorie === 'arme' && +e.perce_armure) chips.push(`🔩 ignore ${e.perce_armure} PA`);
 	if (lecture === 'porte' && +e.canalisation) chips.push(`🔮 canalisation +${e.canalisation} %`);
 	if (lecture !== 'porte') {
 		for (const [k, v] of Object.entries(e.buffs || {})) chips.push(`✨ ${v > 0 ? '+' : ''}${v} ${k}`);
@@ -8150,6 +8153,14 @@ function _effetsRow(left, right, compare) {
 	}
 	return html;
 }
+// Pouvoirs de l'objet PORTÉ (`pouvoirs`, nommés par `resolve_item_ref`), avec ce qu'ils font.
+function _pouvoirsText(item) {
+	return ((item && item.pouvoirs) || []).map(p => {
+		const eff = _sortEffetsLabel(p.effets);
+		const exige = Object.entries(p.restriction || {}).map(([k, v]) => `${k} ${v}`).join(', ');
+		return `${p.icon} ${escapeHtml(p.nom)}${eff ? ' : ' + eff : ''}${exige ? ` (exige ${exige})` : ''}`;
+	}).join(' · ');
+}
 function _bonusRow(left, right, compare) {
 	const lc = _bonusChips(left), rc = compare ? _bonusChips(right) : [];
 	if (!lc.length && !rc.length) return '';
@@ -8194,6 +8205,7 @@ function _renderCmpTable(left, right, roleLeft, roleRight) {
 	rows += _restrictionRow(left, right, compare);
 	rows += _bonusRow(left, right, compare);
 	rows += _effetsRow(left, right, compare);
+	rows += _textRow('🏆 Pouvoir', _pouvoirsText(left), compare ? _pouvoirsText(right) : null, compare);
 	rows += _textRow('🪤 Désamorçage', _desamorcageText(left), compare ? _desamorcageText(right) : null, compare);
 	return `<div class="item-cmp ${compare ? 'compare' : 'mono'}">${hd}${rows}</div>` + _desamorcageNote(left, compare ? right : null);
 }
@@ -11702,7 +11714,7 @@ function _smRender() {
 				<span class="sm-matiere-nom">${escapeHtml(m.nom)}</span>
 				${m.metal ? '<span class="sm-source" title="Métal — un seul par pièce">⚒️</span>' : ''}
 				${_smProvenance(m)}
-				<span class="sm-apporte">${escapeHtml(m.apporte || '—')}</span>
+				<span class="sm-apporte">${escapeHtml(m.apporte || '—')}${(m.pouvoirs || []).length ? ` · 🏆 ${escapeHtml(m.pouvoirs.join(', '))}` : ''}</span>
 			</button>`).join('')
 			: '<p class="sm-manque">Cette pièce n\'accepte aucune matière.</p>'
 		}</div>

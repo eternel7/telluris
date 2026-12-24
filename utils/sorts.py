@@ -433,6 +433,24 @@ def resoudre_temps(capacite: dict, caracts: dict, effets: dict | None = None) ->
 	return cap
 
 
+def pv_de_la_dette(cout_pm: int, pm: int, pv: int, dette: int, cout_pv: int = 0) -> int | None:
+	"""PV à payer pour les PM manquants d'un SORT — 0 si la réserve suffit, None si le sort est
+	impayable. DETTE DE SANG (passive de relique) : 1 PV par PM manquant, jamais le dernier PV,
+	`cout_pv` propre du sort compris. Partagé combat / exploration."""
+	manque = _as_int(cout_pm) - _as_int(pm)
+	if manque <= 0:
+		return 0
+	return manque if _as_int(dette) and _as_int(pv) > manque + _as_int(cout_pv) else None
+
+
+def _morsure_dict(raw) -> dict:
+	"""Affaiblissement rendu au contact, `{"buffs": {caract: Δ}, "duree": n}` ; {} si inerte."""
+	brut = raw if isinstance(raw, dict) else {}
+	buffs = {str(k): _as_signed_int(v) for k, v in (brut.get("buffs") or {}).items() if _as_signed_int(v)}
+	duree = _as_int(brut.get("duree"))
+	return {"buffs": buffs, "duree": duree} if buffs and duree else {}
+
+
 def _bonus_dict(raw) -> dict:
 	"""Normalise un bloc d'effets/bonus : degats str, entiers ≥ 0, buffs {caract:int},
 	duree ≥ 0.
@@ -592,6 +610,19 @@ def _bonus_dict(raw) -> dict:
 		"venin_arme": _as_int(raw.get("venin_arme")),
 		"vengeance": _as_int(raw.get("vengeance")),
 		"fureur": {str(k): _as_int(v) for k, v in (raw.get("fureur") or {}).items() if _as_int(v)},
+		# PASSIVES DE RELIQUE (Auteur, 24/12/2026 ; combat `_reaction_au_contact`, `_renaitre`,
+		# `_debiter_pm`, `placer`) : dés rendus / affaiblissement posé à qui TOUCHE le porteur en
+		# mêlée, % des PV rendus une fois par combat au lieu du KO, PM manquants d'un sort payés en
+		# PV, formation gardée en embuscade.
+		"epines": str(raw.get("epines") or "").strip(),
+		"morsure": _morsure_dict(raw.get("morsure")),
+		"renaissance": min(100, _as_int(raw.get("renaissance"))),
+		"dette_sang": min(1, _as_int(raw.get("dette_sang"))),
+		"veilleur": min(1, _as_int(raw.get("veilleur"))),
+		# EFFETS D'ARME (bloc `effets` d'une arme ; combat `_poser_effets_arme`) : % des dégâts
+		# infligés rendus en PV, PA ignorés. Propres au coup de CETTE arme, jamais à une durée.
+		"vol_vie": min(100, _as_int(raw.get("vol_vie"))),
+		"perce_armure": _as_int(raw.get("perce_armure")),
 		# Renforts de COMPOSANT d'un mur (cf. `doc_effectif`, utils/murs.py).
 		"mur_pv": _as_int(raw.get("mur_pv")),
 		"mur_duree": _as_int(raw.get("mur_duree")),

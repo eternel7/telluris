@@ -302,6 +302,7 @@ def bonus_passifs(character: dict, get_doc) -> dict:
 	detection_pieges = desamorcage = ambidextre = pistage = riposte = 0
 	venin_arme = vengeance = 0
 	fureur: dict = {}
+	reliques = {"epines": "", "morsure": {}, "renaissance": 0, "dette_sang": 0, "veilleur": 0}
 	armes = _ArmesPortees(character, get_doc)
 	for comp in competences_connues_docs(character, get_doc):
 		if not est_passive(comp) or comp.get("condition"):
@@ -350,6 +351,11 @@ def bonus_passifs(character: dict, get_doc) -> dict:
 		vengeance = max(vengeance, _as_int(eff.get("vengeance")))
 		for k, v in (eff.get("fureur") or {}).items():
 			fureur[k] = max(fureur.get(k, 0), _as_int(v))
+		# Passives de relique : non cumulées. Dés et affaiblissement : la première source.
+		for cle in ("epines", "morsure"):
+			reliques[cle] = reliques[cle] or eff.get(cle)
+		for cle in ("renaissance", "dette_sang", "veilleur"):
+			reliques[cle] = max(reliques[cle], _as_int(eff.get(cle)))
 	# Pièges, ambidextrie : clés lues `.get(…, 0)` partout (snapshot de combat) — un agrégat
 	# d'avant ne les porte pas, et n'en a pas besoin : apprendre la compétence le recalcule.
 	bonus = {"buffs": buffs, "regen_pv": regen_pv, "regen_pm": regen_pm, "esquive": esquive,
@@ -363,7 +369,8 @@ def bonus_passifs(character: dict, get_doc) -> dict:
 		bonus["pistage"] = pistage
 	if riposte:
 		bonus["riposte"] = riposte
-	for cle, valeur in (("venin_arme", venin_arme), ("vengeance", vengeance), ("fureur", fureur)):
+	for cle, valeur in (("venin_arme", venin_arme), ("vengeance", vengeance), ("fureur", fureur),
+						*reliques.items()):
 		if valeur:
 			bonus[cle] = valeur
 	return bonus

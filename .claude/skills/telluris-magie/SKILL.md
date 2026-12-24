@@ -159,6 +159,7 @@ Clé `abattre` (0/1) de `_bonus_dict`, **part à durée** posée sur le MONSTRE 
 - `lutte` (part à durée) : lanceur ET cible immobilisés tant qu'ils sont debout et adjacents (`combat._etreinte`, dérivé) ; jamais sur un grand jeton.
 - `echo` : rejoue la dernière capacité ennemie SUBIE par le lanceur (`derniere_capacite_subie`), moins `ECHO_EFFETS_OTES`.
 - Passives : `venin_arme` (PV/tour posés par chaque touche d'arme), `vengeance` (contre-coups à qui met un allié à terre, une réaction par round), `fureur` ({caract: +n} sous `FUREUR_SEUIL_PCT` des PV).
+- Passives de RELIQUE (Auteur 24/12, `competence:relique_*`, vocation `relique` : jamais apprises, transmises par une matière, cf. telluris-economie) : `epines` (dés, sans armure) et `morsure` ({buffs, duree}) à qui TOUCHE le porteur en mêlée (`combat._reaction_au_contact`) ; `renaissance` (% des PV, 1×/combat, en tête de `_traiter_ko`) ; `dette_sang` (PM manquants d'un SORT → PV, `sorts.pv_de_la_dette` : combat, tranches d'incantation, exploration ; ni compétence ni entretien) ; `veilleur` (formation gardée en embuscade). Non cumulées. Verrouillé par `tests/test_reliques_uniques.py`.
 - Verrouillé par `tests/test_defis_et_passives.py`.
 
 ### Lien de vie — déplacer la perte de PV d'un corps vers un autre

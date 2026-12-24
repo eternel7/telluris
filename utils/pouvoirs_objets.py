@@ -30,6 +30,20 @@ def _entrees(item_doc: dict) -> list:
 	return out
 
 
+def pouvoirs_de(item_doc: dict, get_doc) -> list:
+	"""Pouvoirs qu'accorde CET objet, porté ou non, pour l'affichage (fiche objet, comptoir du
+	sur-mesure) : `{id, nom, icon, effets, restriction}`, dans l'ordre du champ. Un id inconnu de
+	la base est tu."""
+	from utils.sorts import _bonus_dict
+	out = []
+	for entree in _entrees(item_doc):
+		doc = get_doc(entree["id"])
+		if doc:
+			out.append({"id": entree["id"], "nom": doc.get("nom") or entree["id"], "icon": doc.get("icon") or "🏆",
+						"effets": _bonus_dict(doc.get("effets")), "restriction": entree["restriction"] or {}})
+	return out
+
+
 def pouvoirs_objets(character: dict, get_doc) -> list:
 	"""Une ligne par pouvoir d'objet équipé, dans l'ordre des slots :
 	`{id, item_id, item_nom, actif, manque}`. Un objet tenu à deux mains (même ref dans deux

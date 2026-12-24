@@ -4758,9 +4758,16 @@ function pmTexte(capa) {
 	return eff > base ? `${base} → ${eff} PM` : `${base} PM`;
 }
 
-function sortCastable(s) {
+// PM d'un SORT payables ? Miroir de `sorts.pv_de_la_dette` : sous DETTE DE SANG, chaque PM
+// manquant coûte 1 PV, jamais le dernier (coût en PV propre du sort compris).
+function pmSortPayables(s) {
 	const j = me() || {};
-	return (j.currentPM || 0) >= coutPmCharge(s)
+	const manque = coutPmCharge(s) - (j.currentPM || 0);
+	return manque <= 0 || (!!j.dette_sang && (j.currentPV || 0) > manque + ((s.effets || {}).cout_pv || 0));
+}
+
+function sortCastable(s) {
+	return pmSortPayables(s)
 		&& coutPvPayable(s) && !canalise()
 		&& (s.mur ? casesVisablesMur(s).length > 0
 			: s.cible === 'soi' || capaCibles(s).length > 0);

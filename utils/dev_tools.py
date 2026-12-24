@@ -413,6 +413,19 @@ CATALOGUE = [
 			"autour de la cité ou dans un donjon proche (utils/secours.py).",
 	},
 	{
+		"id": "gen_reliques_uniques",
+		"label": "🏆 Matières des créatures uniques (bonus records, pouvoirs)",
+		"argv_fn": lambda v, f: _py("gen_reliques_uniques.py", "--dump", f["dump"]),
+		"dump_frais": True,
+		"sortie": "jsons/reliques_uniques_a_importer.json",
+		"ecrit": "Régénère un dump, écrit jsons/reliques_uniques_a_importer.json. "
+			"Rien en base avant 📥 Importer.",
+		"description": "Reliques des grands démons, plumes des archanges, six matières légendaires et "
+			"cinq butins uniques : bonus au-delà des autres matières et pouvoirs transmis à la pièce "
+			"façonnée (`competence:relique_*` compris). Le fichier ne porte que le DIFF avec la base ; "
+			"base à jour ⇒ aucun fichier écrit. Les pièces déjà façonnées gardent leurs chiffres.",
+	},
+	{
 		"id": "gen_fabrication_matieres",
 		"label": "⚒️ Ce qu'une matière apporte sur mesure (bloc `fabrication`)",
 		# `dump_frais` : l'import est un PUT complet, et une relance sur un dump périmé (ou figé)

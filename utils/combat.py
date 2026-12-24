@@ -24,7 +24,7 @@ from utils.consommables import (
 )
 from utils import charge_magie
 from utils.sorts import (
-	part_durative, effets_d_arme, concat_degats, INCANTATION_PA_MAX,
+	part_durative, effets_d_arme, concat_degats, INCANTATION_PA_MAX, pv_de_la_dette,
 	capacite_utilisable_combat, effets_agissent_sur_cible,
 	est_incantation_longue, est_maintenu, pm_par_pa, seuil_concentration,
 	sorts_eligibles_espece, resoudre_effets, portee_effective, resoudre_temps,
@@ -1378,8 +1378,10 @@ def _tick_effets_combat(combat_doc: dict, acteur: dict) -> None:
 					_check_victory(combat_doc)
 				else:
 					_traiter_ko(combat_doc, acteur, POISON_ATTAQUANT)
-				# Mort du poison : plus rien à décompter, son tour ne se jouera pas.
-				return
+				# Mort du poison : plus rien à décompter, son tour ne se jouera pas — sauf
+				# relevé par sa RENAISSANCE (`_renaitre`).
+				if acteur["currentPV"] <= 0:
+					return
 
 	# 2. Décrément + purge. Une entrée posée CE tour-ci est épargnée — une entrée MAINTENUE
 	# aussi, et pour toujours : sa durée n'est pas un compte à rebours mais la capacité de
@@ -3034,6 +3036,22 @@ def _payer_cout_pv(combat_doc: dict, joueur: dict, source: dict, cout_pv: int) -
 	}, joueur))
 
 
+def pm_payables(acteur: dict, cout_pm: int, kind: str, cout_pv: int = 0) -> bool:
+	"""Les PM de cette capacité sont-ils payables ? Un SORT peut l'être de sang
+	(`sorts.pv_de_la_dette`), une compétence jamais."""
+	dette = _eff_int(acteur.get("dette_sang")) if kind == "sort" else 0
+	return pv_de_la_dette(cout_pm, _eff_int(acteur.get("currentPM")),
+						  _eff_int(acteur.get("currentPV")), dette, cout_pv) is not None
+
+
+def _debiter_pm(combat_doc: dict, joueur: dict, cout_pm: int, source: dict | None) -> None:
+	"""CHOKEPOINT du débit des PM d'une capacité, garde `pm_payables` déjà passée : ce que la
+	réserve ne couvre pas se paie en PV, comme un `cout_pv` (ni coup reçu, ni concentration)."""
+	disponibles = max(0, _eff_int(joueur.get("currentPM")))
+	joueur["currentPM"] = max(0, disponibles - _eff_int(cout_pm))
+	_payer_cout_pv(combat_doc, joueur, source or {}, max(0, _eff_int(cout_pm) - disponibles))
+
+
 def _buff_du_lanceur(combat_doc: dict, joueur: dict, source: dict, effets: dict) -> None:
 	"""BUFF DU LANCEUR (`effets.buffs_lanceur`, RÉSOLU) d'une capacité qui vise un ENNEMI :
 	posé sur le lanceur au lancement, touche ou non (comme `cout_pv`), pour la `duree` de
@@ -3173,14 +3191,14 @@ def _avancer_incantation(combat_doc: dict, joueur: dict) -> None:
 
 	while _eff_int(inc.get("pa_investis")) < pa_total and joueur.get("actions_restantes", 0) > 0:
 		du = min(tranche, pm_total - _eff_int(inc.get("pm_verses")))
-		if du > 0 and _eff_int(joueur.get("currentPM")) < du:
+		if du > 0 and not pm_payables(joueur, du, inc.get("kind", "sort")):
 			_rompre_incantation(
 				combat_doc, joueur,
 				f"{joueur.get('nom', '?')} n'a plus les {du} PM qu'exige la suite de "
 				f"l'incantation : le sort se défait.")
 			return
 		if du > 0:
-			joueur["currentPM"] = _eff_int(joueur.get("currentPM")) - du
+			_debiter_pm(combat_doc, joueur, du, inc)
 			inc["pm_verses"] = _eff_int(inc.get("pm_verses")) + du
 		inc["pa_investis"] = _eff_int(inc.get("pa_investis")) + 1
 		joueur["canalisation"] = _eff_int(joueur.get("canalisation")) + 1
@@ -3449,7 +3467,9 @@ def _place_actors(combat_doc: dict, grid: dict, point_apparition: dict | None = 
 	# une case la vise, tournée vers les monstres — donc posés AVANT lui, hors du carré de la
 	# formation (toute rotation y reste). Les autres (escortés, gardes…) au plus près, après.
 	positions = combat_doc.get("formation") or {}
-	en_formation = bool(positions) and not formation_util.combat_embuscade(monstres)
+	# VEILLEUR (passive de relique) : un membre qui la porte garde la formation en embuscade.
+	en_formation = bool(positions) and (not formation_util.combat_embuscade(monstres)
+										or any(_eff_int(j.get("veilleur")) for j in joueurs))
 	monstres_places = False
 
 	placed_ok = False
@@ -3808,7 +3828,7 @@ def pa_de_zone(defenseur: dict, zone: str | None = None):
 
 def calculer_degats(attaquant: dict, defenseur: dict, notation: str,
 					mult_degats: int = 1, jet: str = "cc", des_fn=None,
-					zone: str | None = None):
+					zone: str | None = None, perce_armure: int = 0):
 	"""SOURCE UNIQUE des dégâts d'un coup qui TOUCHE — le seul endroit à modifier pour
 	changer la façon dont une frappe blesse.
 
@@ -3853,6 +3873,9 @@ def calculer_degats(attaquant: dict, defenseur: dict, notation: str,
 	# `zone` = l'endroit frappé (cf. `tirer_localisation`). Absente ⇒ espérance des PA,
 	# ce qu'attendent les estimations ; la magie, elle, n'oppose aucune armure.
 	pa = 0 if jet == "magique" else pa_de_zone(defenseur, zone)
+	if perce_armure:
+		# PERCE-ARMURE de l'arme : retranché aux PA, jamais au-dessous de 0.
+		pa = max(min(pa, 0), pa - perce_armure)
 	return max(1, bruts - pa)
 
 
@@ -3885,11 +3908,19 @@ def _espece_midpoint(espece: dict) -> BaseStats:
 	)
 
 
+# % des dégâts infligés rendus en PV · PA ignorés (bloc `effets` d'une arme).
+EFFETS_DU_COUP = ("vol_vie", "perce_armure")
+
+
 def _poser_effets_arme(profil: dict, item: dict) -> None:
 	"""Pose sur un profil (ou un coup) la part DURATIVE du bloc `effets` de l'arme.
 	La part durative SEULE : les dégâts d'une arme passent par ses `bonus_degats*`, pas
 	par ce bloc. Rien à empiler ⇒ pas de clé, donc pas de test à l'impact."""
 	effets, cible = effets_d_arme(item)
+	# Effets du COUP sans durée : posés à part, clé absente sans l'effet.
+	for cle in EFFETS_DU_COUP:
+		if effets.get(cle):
+			profil[cle] = effets[cle]
 	if part_durative(effets):
 		profil["effets"] = effets
 		profil["effets_cible"] = cible
@@ -4065,9 +4096,9 @@ def coups_du_profil(acteur: dict, profil: dict) -> list:
 	for i, coup in enumerate(coups):
 		autres = [c for j, c in enumerate(coups) if j != i]
 		sous = {k: v for k, v in profil.items()
-				if k not in ("coups", "effets", "effets_cible", "effets_source_id")}
+				if k not in ("coups", "effets", "effets_cible", "effets_source_id", *EFFETS_DU_COUP)}
 		for k in ("label", "animation", "item_id", "toucher", "portee", "typologie",
-				  "effets", "effets_cible", "effets_source_id"):
+				  "effets", "effets_cible", "effets_source_id", *EFFETS_DU_COUP):
 			if k in coup:
 				sous[k] = coup[k]
 		skill = skill_du_profil(acteur, sous) - sum(int(c.get("bonus_cc", 0) or 0) for c in autres)
@@ -4296,7 +4327,8 @@ def build_joueur_snapshot(character: dict, joueur_index: int = 0) -> dict:
 		"riposte": _eff_int((character.get("competences_bonus") or {}).get("riposte")),
 		# LAME VENIMEUSE, VENGEANCE, FUREUR (passives) : clés absentes sans la compétence.
 		**{cle: (character.get("competences_bonus") or {})[cle]
-		   for cle in ("venin_arme", "vengeance", "fureur")
+		   for cle in ("venin_arme", "vengeance", "fureur",
+					   "epines", "morsure", "renaissance", "dette_sang", "veilleur")
 		   if (character.get("competences_bonus") or {}).get(cle)},
 		# Outils de crochetage du SAC (meilleur en tête) : ils n'augmentent le seuil que de qui
 		# sait déjà désamorcer — sans la compétence, inutile de relire l'inventaire.
@@ -6564,6 +6596,8 @@ def _traiter_ko(combat_doc: dict, defenseur: dict, attaquant: dict) -> None:
 	et la cargaison d'une monture ne se déverserait jamais à l'écran.
 	"""
 	est_joueur = str(defenseur.get("id", "")).startswith("joueur_")
+	if est_joueur and _renaitre(combat_doc, defenseur):
+		return
 	if est_joueur:
 		# KO d'un membre du groupe : le combat continue tant qu'il reste un
 		# joueur debout — la défaite n'arrive que TOUS à terre.
@@ -6632,6 +6666,56 @@ def _traiter_ko(combat_doc: dict, defenseur: dict, attaquant: dict) -> None:
 			"texte": f"{attaquant['nom']} abat {defenseur['nom']} !",
 		}, defenseur))
 		_check_victory(combat_doc)
+
+
+def _renaitre(combat_doc: dict, acteur: dict) -> bool:
+	"""RENAISSANCE (passive de relique, % des PV max) : une fois par combat, le porteur qui tombe
+	se relève aussitôt. True s'il est relevé — aucun KO n'a lieu."""
+	pct = _eff_int(acteur.get("renaissance"))
+	if pct <= 0 or acteur.get("renaissance_usee"):
+		return False
+	acteur["renaissance_usee"] = True
+	acteur["currentPV"] = max(1, -(-_eff_int(acteur.get("pv_max")) * pct // 100))
+	combat_doc["log"].append(_avec_etat({
+		"tour": combat_doc["tour"], "acteur": acteur.get("nom", "?"), "kind": "sys",
+		"texte": f"🔥 {acteur.get('nom', '?')} tombe… et renaît de ses cendres ! "
+				 f"(PV : {acteur['currentPV']}/{acteur.get('pv_max', 0)})",
+	}, acteur))
+	_recalculer_auras(combat_doc)
+	return True
+
+
+def _vol_de_vie(combat_doc: dict, attaquant: dict, profil: dict, infliges: int) -> None:
+	"""VOL DE VIE d'une arme (`effets.vol_vie`, %) : part des dégâts RÉELLEMENT infligés rendue à
+	qui la manie, au moins 1 PV, comme tout soin reçu (`_soin_recu`)."""
+	pct = _eff_int(profil.get("vol_vie"))
+	if pct <= 0 or infliges <= 0 or not _debout(attaquant):
+		return
+	avant = attaquant["currentPV"]
+	rendu = _soin_recu(attaquant, max(1, infliges * pct // 100))
+	attaquant["currentPV"] = min(attaquant.get("pv_max", avant), avant + rendu)
+	if attaquant["currentPV"] <= avant:
+		return
+	combat_doc["log"].append(_avec_etat({
+		"tour": combat_doc["tour"], "acteur": attaquant.get("nom", "?"), "kind": "sys",
+		"texte": f"🧛 {profil.get('label', 'Arme')} rend {attaquant['currentPV'] - avant} PV à "
+				 f"{attaquant.get('nom', '?')} (PV : {attaquant['currentPV']}/{attaquant.get('pv_max', 0)}).",
+	}, attaquant))
+
+
+def _reaction_au_contact(combat_doc: dict, porteur: dict, attaquant: dict, profil: dict) -> None:
+	"""Un coup de MÊLÉE d'un monstre a TOUCHÉ le porteur, encore debout : ÉPINES (dés automatiques,
+	sans armure, comme `_venger`) puis MORSURE (affaiblissement à durée)."""
+	if ((profil or {}).get("mode", "cac") != "cac" or combat_doc.get("status") != "active"
+			or not (porteur.get("epines") or porteur.get("morsure")) or not _debout(porteur)):
+		return
+	if porteur.get("epines") and _debout(attaquant):
+		_bruler(combat_doc, {"icon": "🦔", "nom": f"l'armure d'épines de {porteur.get('nom', '?')}",
+							 "phrase": "subit", "degats": porteur["epines"]}, porteur, attaquant)
+	if porteur.get("morsure") and _debout(attaquant):
+		_appliquer_effet_sur_cible(combat_doc, attaquant,
+								   {"id": "morsure", "nom": "Morsure du givre", "icon": "❄️"},
+								   porteur["morsure"], combat_doc["tour"])
 
 
 def _venger(combat_doc: dict, tombe: dict, attaquant: dict) -> None:
@@ -6706,7 +6790,8 @@ def _coup_sur(combat_doc: dict, attaquant: dict, defenseur: dict, profil: dict,
 		# La zone frappée décide des PA opposés (pièce couvrante + protections globales).
 		zone, ou = localiser_coup(attaquant, defenseur)
 		dmg = calculer_degats(attaquant, defenseur, notation,
-							  jet["mult_degats"], profil.get("toucher", "cc"), zone=zone)
+							  jet["mult_degats"], profil.get("toucher", "cc"), zone=zone,
+							  perce_armure=_eff_int(profil.get("perce_armure")))
 		if profil.get("facteur_degats"):
 			# Coup de QUEUE (utils/parties_corps.py) : une fraction du coup, plancher à 1.
 			dmg = max(1, int(dmg * profil["facteur_degats"]))
@@ -6775,6 +6860,9 @@ def _coup_sur(combat_doc: dict, attaquant: dict, defenseur: dict, profil: dict,
 		# chokepoint que le coup d'un joueur. Rien sur un corps à terre.
 		if defenseur.get("currentPV", 0) > 0 and defenseur.get("vivant", True):
 			_appliquer_effet_arme(combat_doc, attaquant, defenseur, profil)
+		_vol_de_vie(combat_doc, attaquant, profil, avant_pv_def - max(0, avant_pv_def - dmg_def))
+		if est_joueur:
+			_reaction_au_contact(combat_doc, defenseur, attaquant, profil)
 	else:
 		# Rien n'a changé chez le défenseur, mais l'attaquant vient peut-être d'arriver
 		# (chasse d'une proie, sans ligne de déplacement) : sa position doit se poser ici.
@@ -8847,7 +8935,8 @@ def _frapper_monstre_coup(combat_doc: dict, attaquant: dict, monstre: dict, prof
 
 	zone, ou = localiser_coup(attaquant, monstre)
 	dmg = calculer_degats(attaquant, monstre, notation, jet["mult_degats"],
-						  profil.get("toucher", "cc"), zone=zone)
+						  profil.get("toucher", "cc"), zone=zone,
+						  perce_armure=_eff_int(profil.get("perce_armure")))
 	avant_pv = monstre["currentPV"]
 	monstre["currentPV"] = max(0, monstre["currentPV"] - dmg)
 	_ailes_touchees(combat_doc, monstre, zone, avant_pv)
@@ -8882,6 +8971,7 @@ def _frapper_monstre_coup(combat_doc: dict, attaquant: dict, monstre: dict, prof
 		monstre))
 	# Après la mise à jour de `vivant` : le chokepoint refuse une cible morte.
 	effet_arme = _appliquer_effet_arme(combat_doc, attaquant, monstre, profil)
+	_vol_de_vie(combat_doc, attaquant, profil, avant_pv - monstre["currentPV"])
 	if _eff_int(attaquant.get("venin_arme")):
 		# LAME VENIMEUSE (passive) : poison (PV/tour) à chaque coup porté, rafraîchi sans cumul.
 		_appliquer_effet_sur_cible(
@@ -9169,7 +9259,7 @@ def _lancer_capacite(combat_doc: dict, joueur: dict, sdoc: dict, effets: dict,
 		cases, erreur = _verifier_mur(combat_doc, joueur, sdoc, dx, dy, grid, profil)
 		if erreur:
 			return erreur, None
-		joueur["currentPM"] -= cout_pm
+		_debiter_pm(combat_doc, joueur, cout_pm, sdoc)
 		return {cle: nom_capacite, "mur": _dresser_mur(combat_doc, joueur, sdoc, cases, profil)}, None
 	if effets.get("echo"):
 		sdoc, effets, kind_echo = _capacite_en_echo(joueur, sdoc)
@@ -9190,7 +9280,7 @@ def _lancer_capacite(combat_doc: dict, joueur: dict, sdoc: dict, effets: dict,
 		crees = invoquer(combat_doc, joueur, sdoc, grid)
 		if not crees:
 			return {"error": "Aucune place autour de vous pour faire apparaître la créature."}, None
-		joueur["currentPM"] -= cout_pm
+		_debiter_pm(combat_doc, joueur, cout_pm, sdoc)
 		noms = ", ".join(c["nom"] for c in crees)
 		# Tenue par concentration, la créature ne décompte pas ses tours : annoncer sa
 		# `duree` serait faux (cf. `_enregistrer_concentration`).
@@ -9217,7 +9307,7 @@ def _lancer_capacite(combat_doc: dict, joueur: dict, sdoc: dict, effets: dict,
 									  _portee_capacite(joueur, sdoc, profil)[0], grid)
 		if "error" in res_allie:
 			return res_allie, None   # PM NON débités : la capacité n'est jamais partie
-		joueur["currentPM"] -= cout_pm
+		_debiter_pm(combat_doc, joueur, cout_pm, sdoc)
 		result = {cle: nom_capacite, **res_allie}
 		# ZONE DE SOUTIEN : les alliés que la forme ajoute au désigné, lui déjà servi.
 		# ⚠️ Les gardes de `_lancer_sur_allie` (portée, ligne de vue, « à terre ») ne
@@ -9275,7 +9365,7 @@ def _lancer_capacite(combat_doc: dict, joueur: dict, sdoc: dict, effets: dict,
 			return {"error": "Cible hors de portée."}, None
 
 		# La capacité part : PM débités AVANT le jet (raté = PM quand même dépensés).
-		joueur["currentPM"] -= cout_pm
+		_debiter_pm(combat_doc, joueur, cout_pm, sdoc)
 		# Jet porté par la DONNÉE, exactement comme pour les compétences :
 		# `magique` (défaut des sorts) se résout sous toucher_magique contre la
 		# pm_def ; un sort de CONTACT marqué `cc`/`cd` (« au toucher ») exige
@@ -9338,7 +9428,7 @@ def _lancer_capacite(combat_doc: dict, joueur: dict, sdoc: dict, effets: dict,
 		_furtivite_apres_offensive(combat_doc, joueur, monstre, est_a_distance)
 	else:
 		# Capacité sur soi : toujours lançable ; débit PM puis part instantanée clampée.
-		joueur["currentPM"] -= cout_pm
+		_debiter_pm(combat_doc, joueur, cout_pm, sdoc)
 		avant_pv, avant_pm = joueur["currentPV"], joueur["currentPM"]
 		joueur["currentPV"] = min(joueur["pv_max"], avant_pv + _soin_recu(joueur, int(effets.get("pv", 0) or 0)))
 		joueur["currentPM"] = min(joueur["pm_max"], avant_pm + int(effets.get("pm", 0) or 0))
@@ -10108,7 +10198,7 @@ def _resoudre_action_joueur(
 			jet = None
 			_payer_cout_pv(combat_doc, joueur, sdoc, cout_pv)
 		else:
-			if joueur["currentPM"] < cout_pm:
+			if not pm_payables(joueur, cout_pm, "sort", cout_pv):
 				return {"error": "PM insuffisants."}
 			result, jet = _lancer_capacite(combat_doc, joueur, sdoc, effets,
 										   cible_id, dx, dy, grid, "sort")
