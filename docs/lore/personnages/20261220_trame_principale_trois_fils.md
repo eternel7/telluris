@@ -26,6 +26,8 @@ Leur héritage n'appartient à personne, et beaucoup le revendiquent. Il y a des
 
 L'**hénochien** suit l'aventurier dès ses premiers rangs. On en trouve une ligne au fond d'une crypte des catacombes, une autre près du portail de Jumièges, d'autres sur les gravures de la boîte de Villard. Personne ne les lit. On les remarque, on les recopie, on les oublie, et elles reviennent.
 
+À force d'être recopiées, elles ne s'accordent plus. D'une bibliothèque à l'autre, le même texte perd un signe, en gagne un autre. Quelques érudits posent les copies côte à côte et croient y suivre un chemin : les Grigori, puis les traditions anciennes, puis les philosophies et les religions. D'autres, devant les mêmes feuillets, n'y voient que des fautes de copistes. C'est une circulation possible, jamais une filiation sûre.
+
 Le **même lieu** que Maëlys a vu au fond de donjons ouverts par des portails différents (une tour inclinée, un arbre mort, une porte rouge, une inscription en hénochien) devient le fil qui relie les rangs. Chaque fois qu'il reparaît, il change de sens. Sous Saint-Pierre, un mur rouge encadre un arbre mort ; celui qui a tenu la liasse de Maëlys croit le reconnaître, et rien ne le lui confirme. Au puits d'Urd, des signes semblables courent sous les entailles des Nornes, plus vieux qu'elles. Les Veilleurs sont-ils venus jusque-là, ou n'ont-ils fait que recopier ? Nul ne le sait.
 
 ## Le fil des mondes
@@ -57,10 +59,6 @@ Aucun ne s'accorde avec un autre. Ceux que les cercles gardent, et qu'Aélis a f
 - Métatron est-il impliqué dans les malheurs de l'aventurier, et comment ?
 - Les dieux sont-ils soumis à des rôles, ou Métatron se trompe-t-il sur lui-même ?
 
-## Propositions
-
-- ?{La chaîne de transmission : Grigori, puis traditions anciennes, philosophies et religions, puis Révélateurs, jusqu'à la question « qui a créé ceux qui nous ont créés ? » ; une circulation possible, jamais une généalogie sûre.}?
-
 ## 🗂 Échanges de travail
 
 - **Source :** document « Trame principale de Telluris — propositions et philosophie de conception », remis par l'Auteur ; séance Claude Code.
@@ -68,6 +66,14 @@ Aucun ne s'accorde avec un autre. Ceux que les cercles gardent, et qu'Aélis a f
 - **Statut :** l'arbitrage de l'Auteur **fait foi** (questionnaire : Métatron, gardiens qui reviennent, Grigori, portée) ; le reste du document et les ajouts sont **proposés**. Hekla en jeu par `dev/gen_quetes_de_l_hekla.py` (gardiens interrogeables, Voix de Lucifer).
 - **Propositions tranchées le 22/12/2026 :** Métatron **est** Hénoch (jamais dit au joueur : une rumeur, et une ligne qui manque au livre de Pierre) ; il lit en hénochien puis traduit ; l'ordre ne nomme pas l'aventurier ; le mur rouge est reconnu, jamais prouvé ; les conservateurs de Rome parlent par l'influence (Pétronille). En jeu par `dev/gen_quetes_du_paradis.py`.
 - **Grands démons (22/12/2026) :** validés par l'Auteur (questionnaires) ; `docs/plan_enfer_grands_demons.md`, en jeu par `dev/gen_grands_demons.py`.
+- **Chaîne de transmission, tranchée le 24/12/2026 (questionnaire) :** hypothèse d'érudits, contestée, jamais prouvée ; elle va des Grigori aux Révélateurs, mais ce dernier maillon et la question « qui a créé ceux qui nous ont créés ? » restent réservés au plus haut rang. En jeu par des copies divergentes (Aélis en relais, Maëlys en mémoire) : cadrage dans `docs/plan_copies_divergentes.md`, à produire.
+- **Trois priorités narratives, tranchées le 24/12/2026 (questionnaire, six décisions) :**
+  - passé de l'aventurier : le doute est maintenu, aucun lien établi avec un ordre ancien, une part des malheurs reste ordinaire ;
+  - conséquences des choix : portées par le personnage (relations, dialogues, accès, influence, carnet), jamais par le monde commun ;
+  - savoir des Grigori : des observations et des méthodes, aux conclusions provisoires que les copistes ont changées en règles ;
+  - archives : chaque détenteur a une vraie raison de refuser, l'accès se gagne par l'influence ou un service, personne n'est l'ennemi ;
+  - fin du fil des Grigori : une enquête interrompue, arrêtée à une limite qu'ils n'ont pas franchie ;
+  - conclusion au rang S+ : que faire du savoir (transmettre, garder, chercher encore, revenir aux siens), choix qui se combinent, aucun n'est un échec.
 - **Échidna et le départ (24/12/2026, un questionnaire) :** croyance avouée, folie d'Héraclès racontée, doute après Cerbère, Aélis en contradicteur, retour après l'Hekla. En jeu par `dev/gen_fil_personnel_mu.py`.
 - **Yggdrasil, tranché le 22/12/2026 (deux questionnaires) :** les Nornes comme moteur, la baguette à graver ou à laisser vierge, Odin présent sur son trône, la quatrième écriture. Cadrage : `docs/plan_yggdrasil.md`.
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20261220_trame_principale_trois_fils.md`.

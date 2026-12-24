@@ -47,7 +47,7 @@ Rebelle contre les dieux, accusée d'être à l'origine de tous les monstres. **
 Séance `docs/lore/monde/20261125_archives_akashiques.md`.
 - **Une mémoire, mille noms** : mémoire du monde sous Telluris et les mondes divins, **pas un monde de plus** ; chaque culture l'a entrevue : **Tablette des destins** (Babylone), **puits d'Urd** et Nornes (Yggdrasil), **Livre de Thot** (Alexandrie), **Tables de Pierre** (Mu, « reflet » selon certains). « Archives akashiques » = nom **savant et tardif** d'érudits (*ākāśa*), jamais un nom ancien.
 - **Faillible** : traces, pas vérité (incomplètes, fausses, alternatives, modifiées par des interventions extérieures).
-- **Grigori** : la « structure du monde » qu'ils percevaient = cette mémoire. **Jésus** l'atteint en joueur (les dieux ne sont pas l'origine dernière) ; chaque **Révélateur** la lit selon sa culture. Sept Sages de Mu : non retenus.
+- **Grigori** : la « structure du monde » qu'ils percevaient = cette mémoire. **Jésus** l'atteint en joueur (les dieux ne sont pas l'origine dernière) ; chaque **Révélateur** la lit selon sa culture. Sept Sages de Mu : non retenus. **Transmission** (Auteur, 24/12) : Grigori → traditions → philosophies et religions → Révélateurs = **hypothèse d'érudits**, contestée, jamais prouvée (le maillon des Révélateurs réservé au plus haut rang), portée en jeu par des **copies divergentes** ; trois frères inspirés par l'hénochien = **rumeur d'Architectes**, les Grigori ne sont jamais la cause des portails. **Legs** (Auteur, 24/12) : observations et méthodes, conclusions provisoires devenues règles par les copies ; **enquête interrompue** ; archives refusées pour de **vraies raisons**, accès par l'influence ou un service, aucun ennemi. Les autres décisions du 24/12 (passé de l'aventurier, conséquences au personnage, conclusion S+) : séance `personnages/20261220_trame_principale_trois_fils.md`.
 - **Joueurs observateurs ou auteurs : jamais tranché** (mystère ouvert par décision, pas une proposition).
 - **Accès** : fragments au **rang S+, après le Paradis** (bibliothèques impossibles, salles de souvenirs) ; avant, rumeurs et copies déformées.
 - Propositions : inaccessibles aux dieux ; coût de consultation (mana, souvenirs, raison, sacrifices) — aucune mécanique.
@@ -70,8 +70,6 @@ Séance `docs/lore/monde/20261125_archives_akashiques.md`.
 - **Grigori** (04/10) :
 	- un **état de conscience**, pas une Lignée ;
 	- les premiers à soupçonner une structure cachée du monde ; **observateurs**, pas créateurs de portails ;
-	- leurs observations seraient devenues mythes et religions ;
-	- chaîne : Grigori → philosophes → religions → Révélateurs (Jésus) → « Qui a créé ceux qui nous ont créés ? ».
 - **Hārūt et Mārūt** (10/09) — leur **venue à Babylone au temps de Salomon** et les Nosferatu pour élèves sont **canon** (Auteur, 03/12 ; récit de `cites/20260819_histoire_de_babylone.md`) ; reste proposé :
 	- ils enseignent une magie dangereuse comme une **épreuve** (« Nous ne sommes qu'une épreuve. Ne renonce pas à ta sagesse. ») ;
 	- origine des écoles de magie et de la responsabilité du lanceur ;
