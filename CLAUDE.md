@@ -163,6 +163,8 @@ utils/
                          #   mêmes pièges en combat sur place ; ⚠️ sa `vue_client` SEUL filtre des cachés
   murs.py                # murs dressés en combat (pur) : bloc `mur` d'un sort/compétence, segments à PV et PA, 12 à 24 rounds,
                          #   grille MURÉE lue par tout le moteur (copie rendue par `combat.get_combat_grid`)
+  murs_visuels.py        # planches des murs dressés (pur, présentation) : slug de la capacité → montée / tenue / chute,
+                         #   images `icons/murs/` assemblées par `dev/gen_sprites_murs.py` (CC0) ; client : scripts/murs.js
   vol.py                 # vol magique (pur) : `effets.vol`, case d'atterrissage, chute en exploration ;
                          #   combat : `_can_fly` lit `vol_magique`, chute par `combat._atterrir`
   zones_effet.py         # zones d'effet des sorts/compétences (pur) : cercle, carré, rectangle, cône, ligne ;

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 
 import gen_competences_1_10  # noqa: E402
 import gen_murs_defis as gen  # noqa: E402
-from utils import combat as combat_mod, murs, sorts  # noqa: E402
+from utils import combat as combat_mod, murs, murs_visuels, sorts  # noqa: E402
 from utils.competences import normaliser_competence  # noqa: E402
 from utils.combat import resolve_action  # noqa: E402
 from _fixtures_magie import combat, joueur, monstre  # noqa: E402
@@ -91,3 +91,10 @@ def test_chaque_mur_se_dresse_12_a_24_rounds(doc, carac, monkeypatch):
 	attendu = doc["mur"]["cases"] - (1 if doc["mur"]["forme"] == "anneau" else 0)   # le lanceur en occupe une
 	assert len(segs) == attendu or doc["mur"]["cases"] > 5, "la carte borne les longues barres"
 	assert all(12 <= s["jusqu_a"] - cd["tour"] <= 24 and s["pv"] > 0 for s in segs)
+
+
+def test_chaque_mur_a_sa_planche():
+	slugs = {d["_id"].split(":", 1)[1] for d in gen.MURS + gen.AUTRES if d.get("mur")}
+	assert slugs <= set(murs_visuels.VISUELS)
+	assert all(bool(murs_visuels.VISUELS[d["_id"].split(":", 1)[1]].get("anneau"))
+			   == (d["mur"]["forme"] == "anneau") for d in gen.MURS)

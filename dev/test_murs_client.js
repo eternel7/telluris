@@ -9,7 +9,7 @@
 // case que le serveur refuse, ou grise une flèche ouverte. Les cas de géométrie sont ceux de
 // tests/test_murs.py, valeurs comprises.
 //
-// HORS DE PORTÉE (à vérifier en jeu) : le rendu des pans et leur barre de PV.
+// HORS DE PORTÉE (à vérifier en jeu) : le DOM des pans (`peindreMurs`) et leur barre de PV.
 
 const fs = require('fs');
 const path = require('path');
@@ -19,7 +19,7 @@ const vm = require('vm');
 const TEMPLATE = path.join(__dirname, '..', 'templates', 'combat_telluris.html');
 const src = fs.readFileSync(TEMPLATE, 'utf8');
 const js = (src.match(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/i) || [])[1];
-for (const f of ['nav.js', 'deplacement.js', 'zones_effet.js', 'jetons.js', 'capacites_texte.js']) {
+for (const f of ['nav.js', 'deplacement.js', 'zones_effet.js', 'jetons.js', 'capacites_texte.js', 'murs.js']) {
 	const p = path.join(__dirname, '..', 'templates', 'scripts', f);
 	vm.runInThisContext(fs.readFileSync(p, 'utf8'), { filename: p });
 }
@@ -124,6 +124,38 @@ t('le mur annonce cases, PV, PA, rounds et portée', () => {
 t('un défi annonce sa résistance et son malus ; une provocation ordinaire, rien', () => {
 	assert.ok(_sortEffetsLabel({ provocation: 1, provocation_resistible: 1, provocation_malus: 15 }).includes('−15'));
 	assert.strictEqual(_sortEffetsLabel({ provocation: 1 }), '📢 provocation');
+});
+
+console.log('\n── Planches (scripts/murs.js) ───────────────────────────────────────────────');
+// Catalogue d'essai : mêmes clés que utils/murs_visuels.catalogue(), valeurs rondes.
+const CAT = { montee: 4, chute: 2, montee_ms: 400, chute_ms: 200, visuels: {
+	glace: { tenue: 3, cadence: 100, variantes: 3 },
+	ronde: { tenue: 1, cadence: 100, variantes: 1, anneau: true },
+} };
+t('sans planche ou sans cadre d’anneau, le pan garde son emoji', () => {
+	assert.strictEqual(visuelMur(CAT, { visuel: 'inconnu' }), null);
+	assert.strictEqual(visuelMur(CAT, { visuel: 'constructor' }), null);
+	assert.strictEqual(visuelMur(CAT, {}), null);
+	assert.strictEqual(visuelMur(CAT, { visuel: 'ronde' }), null);
+	assert.ok(visuelMur(CAT, { visuel: 'glace' }) && visuelMur(CAT, { visuel: 'ronde', cadre: [0, 0, 3, 3] }));
+});
+t('montée, puis boucle de tenue, puis chute qui se termine', () => {
+	const col = (phase, age, h) => colonneMur(CAT, CAT.visuels.glace, phase, age, h || 0);
+	assert.deepStrictEqual([0, 150, 399].map(a => col('montee', a)), [0, 1, 3]);
+	assert.deepStrictEqual([0, 100, 200, 300].map(h => col('montee', 400, h)), [4, 5, 6, 4]);
+	assert.strictEqual(col('tenue', 0, 0), 4);
+	assert.deepStrictEqual([0, 100, 200].map(a => col('chute', a)), [7, 8, -1]);
+});
+t('deux cases voisines n’ont pas la même variante, coordonnées négatives comprises', () => {
+	const v = CAT.visuels.glace;
+	for (let x = -4; x < 4; x++) {
+		assert.notStrictEqual(varianteMur(v, x, 0), varianteMur(v, x + 1, 0));
+		assert.ok(varianteMur(v, x, 0) >= 0);
+	}
+});
+t('chaque case d’un anneau découpe sa part d’une seule image', () => {
+	const f = fondMur(CAT, CAT.visuels.ronde, { pos: { x: 7, y: 4 }, cadre: [5, 4, 3, 3] }, 2);
+	assert.deepStrictEqual(f, { hauteur: 1, taille: [3 * 7, 3], position: [-(2 * 3 + 2), -0] });
 });
 
 console.log(`\n${passes} réussite(s), ${echecs} échec(s)`);

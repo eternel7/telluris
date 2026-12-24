@@ -1,0 +1,36 @@
+PLANCHES DES MURS DRESSÉS - Telluris
+
+Assemblées et retouchées par dev/gen_sprites_murs.py à partir de ressources
+d'OpenGameArt.org, toutes proposées en CC0 (domaine public, aucune attribution
+exigée), relevées le 24/12/2026 :
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+mur_de_lianes, haie_d_aubepine
+  Spring VFX Pack - tiopalada
+  https://opengameart.org/content/spring-vfx-pack
+mur_de_force, voile_du_temple
+  barrier - sprite sheet - gfroad
+  https://opengameart.org/content/barrier-sprite-sheet
+mur_de_glace
+  Crystals - Chris Fiedler, Iwan Gabovitch, Jordan Irwin (AntumDeluge)
+  https://opengameart.org/content/crystals-0
+mur_de_pierre, muraille_cyclopeenne
+  31 RPG/Roguelike 2d Topdown Dungeon Wall Tilesets - LukeMS (lukems-br)
+  (plusieurs licences au choix, dont CC0, retenue ici)
+  https://opengameart.org/content/31-rpgroguelike-2d-topdown-dungeon-wall-tilesets-32px
+mur_d_ossements
+  Skull Rework - AntumDeluge, d'après Angry Amish
+  https://opengameart.org/content/skull-rework
+  Isometric props and tents - rubberduck
+  https://opengameart.org/content/isometric-props-and-tents
+barricade
+  Isometric props and tents - rubberduck
+grille_de_dite
+  Elevator Grate - OO
+  https://opengameart.org/content/elevator-grate
+pavois_plante
+  Great Shield 64x64 - LordNeo
+  https://opengameart.org/content/great-shield-64x64
+prison_de_viviane
+  Auras - Kutejnikov
+  https://opengameart.org/content/auras

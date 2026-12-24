@@ -104,6 +104,7 @@ from utils import courriel
 from utils import motdepasse as motdepasse_util
 from utils import journal as journal_util
 from utils import animations as animations_util
+from utils import murs_visuels as murs_visuels_util
 from utils import lint_dialogues
 from utils import exigence_caract
 from utils import banc_test as banc_test_util
@@ -1683,6 +1684,8 @@ def get_combat_page(
 			# Catalogue des animations ACTIVES : le journal porte l'id (`vfx.anim`), le
 			# client y lit la découpe de la feuille. Les brouillons en sont exclus.
 			"animations": animations_util.catalogue_payload(find_docs({"type": "animation"}) or []),
+			# Planches des murs dressés : le segment porte le slug (`visuel`), jamais l'image.
+			"murs_visuels": murs_visuels_util.catalogue(),
 			# Musique du DONJON (`musique` du doc `donjon:*`), jouée en boucle ; None hors donjon.
 			"musique": donjon_util.musique_du_donjon(
 				donjon_util.donjon_du_combat(combat_doc, get_doc, find_docs)),
