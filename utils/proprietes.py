@@ -42,6 +42,7 @@ from utils.characters import item_ref_weight, resolve_item_ref, poids_bounds, ti
 from utils import consommables
 from utils import enseignes_icones
 from utils import contenants
+from utils import images_relais
 from utils import marche
 from utils import negoce
 from utils import zones as zones_util
@@ -397,7 +398,7 @@ def images_du_type(tdef: dict, fichiers, regions: dict | None) -> list[dict]:
 	regions = regions or {}
 	presents = set(fichiers or [])
 	out = []
-	defaut = (tdef or {}).get("image")
+	defaut = images_relais.nom_present((tdef or {}).get("image"), presents)
 	if defaut and defaut in presents:
 		out.append({"fichier": defaut, "region": "", "label": "Image d'origine"})
 	if not type_id or not regions:
@@ -1398,7 +1399,8 @@ def _visage(metier_id, portraits_personnel, rand, pris=()) -> tuple | None:
 			if (m := PORTRAIT_PERSONNEL.match(p.lower())) and m.group(1) == groupe]
 	if not pool:
 		return None
-	pool = [v for v in pool if v[2] not in pris] or pool
+	pris = {images_relais.identite(p) for p in pris}   # un employé garde `x.jpg`, le dossier dit `x.webp`
+	pool = [v for v in pool if images_relais.identite(v[2]) not in pris] or pool
 	race = rand.choice(sorted({r for r, _, _ in pool}))
 	sexe = rand.choice(sorted({s for r, s, _ in pool if r == race}))
 	return race, sexe.upper(), rand.choice([p for r, s, p in pool if r == race and s == sexe])

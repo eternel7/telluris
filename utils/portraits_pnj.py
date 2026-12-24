@@ -17,11 +17,13 @@
 import os
 import random
 
+from utils import images_relais
+
 DOSSIER = os.path.join("templates", "resources", "pnj")
 
 
 def existe_portrait(nom: str) -> bool:
-	return os.path.isfile(os.path.join(DOSSIER, nom))
+	return images_relais.existe(os.path.join(DOSSIER, nom))
 
 
 def variantes(doc: dict, existe_fn=existe_portrait) -> list:

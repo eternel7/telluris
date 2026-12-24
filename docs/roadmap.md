@@ -210,13 +210,11 @@ Relevé du 19/12 (dump `20261219-134050`) : aucun lieu sans image, aucune image 
 - [ ] **Emprunts d'un autre lieu** : `la_penne_du_parvis` (empenneur) et `le_cierge_du_parvis` (cirier) ←
   `atelier_d_artisan_europe_lutecia04/02` ; `temple_portail_de_saint_austrelin` ← `temple_europe01`.
 - [ ] **Quais de Calais et de Douvres** : une image pour trois quais par port.
-- [ ] **Quatre paires JPG / WebP de même nom mais d'images différentes** (conversion du 19/12,
-  `dev/convertir_jpg_webp.py`) : `towns/armurerie_europe02`, `towns/armurerie_europe03`,
-  `pnj/diseur_de_loi_hobbit_m_reykjavik01`, `pnj/gouverneur_nain_m_reykjavik01`. La base cite le WebP ; le JPG
-  est à supprimer ou à renommer s'il doit servir.
-- [ ] **Treize portraits en double** dans les tirages (recrues, guides) : leur JPG, restauré parce qu'un doc
-  d'état le cite, coexiste avec son WebP. Les quelque 290 JPG gardés pour les docs d'état ne passeront en WebP
-  qu'avec une réécriture de ces docs.
+- [x] **Quinze images homonymes d'un WebP différent** : renumérotées en WebP le 24/12 (ancienne carte d'Orléans,
+  sans le port, supprimée). À placer : `towns/armurerie_europe06` à `09`, `towns/auberge_europe10/11`,
+  `battle_maps/map0026/0027`…
+- [x] **Treize portraits en double** et JPG des docs d'état : passés en WebP le 24/12 (relais serveur,
+  `convertir_jpg_webp.py relais appliquer joueurs`) ; ne restent en JPG que ceux que le WebP n'allège pas.
 - Voulu, à laisser : salles de combat de l'Enfer sur l'image de leur lieu (modèle `lieu → lieu`) ; cartes de combat
   génériques des rencontres (`map00NN`, `catacombes000N`) ; portraits d'un même PNJ dans plusieurs lieux (Aélis,
   le prêtre de Malakor qui se déplace…) ; images génériques des portes de rempart de France.

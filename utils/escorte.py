@@ -49,7 +49,7 @@ from models import character_stats
 from models.character_stats import BaseStats, compute_derived_stats
 from utils.characters import sync_equipment_bonus, tirer_poids
 from utils.consommables import caracts_avec_buffs
-from utils import acces, chasse, marche, quetes
+from utils import acces, chasse, images_relais, marche, quetes
 
 
 # Stats de repli quand la race du protégé est introuvable dans `rules:races` (contenu non
@@ -931,7 +931,7 @@ CHARACTERS_IMAGES_PATH = "templates/resources/characters"
 _DOSSIERS_PORTRAIT = (("/pnj", PNJ_IMAGES_PATH), ("/characters", CHARACTERS_IMAGES_PATH))
 
 
-def image_protege(image: str, existe_fn=os.path.isfile) -> tuple[str, str]:
+def image_protege(image: str, existe_fn=images_relais.existe) -> tuple[str, str]:
 	"""(route, dossier) du portrait d'un protégé : premier dossier où le fichier existe
 	(pnj → characters). Nom vide ou introuvable ⇒ `/characters`, le repli d'avant."""
 	if image:

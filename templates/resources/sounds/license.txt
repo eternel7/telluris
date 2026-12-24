@@ -1,10 +1,11 @@
-CRÉDITS AUDIO - Telluris
+CRÉDITS AUDIO ET IMAGES - Telluris
 
 Source d'obtention : OpenGameArt.org (https://opengameart.org)
-Toutes les musiques et tous les bruitages listés ci-dessous ont été
-obtenus sur OpenGameArt.org, à la page « Source » de chaque entrée.
-Aucun contenu n'a été modifié. Les musiques fournies en WAV ont seulement
-été converties en MP3 (changement de format, même durée).
+Toutes les musiques, tous les bruitages et toutes les images listés
+ci-dessous ont été obtenus sur OpenGameArt.org, à la page « Source » de
+chaque entrée. Aucun contenu audio n'a été modifié : les musiques
+fournies en WAV ont seulement été converties en MP3 (changement de
+format, même durée).
 
 Licences :
   CC-BY 3.0    https://creativecommons.org/licenses/by/3.0/
@@ -482,3 +483,64 @@ Power-Up Sound Effects
   Fichiers: power_up_sound_v0.ogg (ancienne version du pack),
             power_up_sound_v1.ogg, power_up_sound_v2.ogg, power_up_sound_v3.ogg
   Source  : https://opengameart.org/content/power-up-sound-effects
+
+#####################################################################
+IMAGES : MURS DRESSÉS EN COMBAT (dossier icons/murs/, .webp)
+#####################################################################
+
+Images recadrées, recolorées et assemblées en planches animées pour
+Telluris. Toutes sous licence CC0.
+
+Spring VFX Pack
+  Auteur  : tiopalada
+  Licence : CC0
+  Fichiers: mur_de_lianes, haie_d_aubepine
+  Source  : https://opengameart.org/content/spring-vfx-pack
+
+barrier - sprite sheet
+  Auteur  : gfroad
+  Licence : CC0
+  Fichiers: mur_de_force, voile_du_temple
+  Source  : https://opengameart.org/content/barrier-sprite-sheet
+
+Crystals
+  Auteur  : Chris Fiedler, Iwan Gabovitch, Jordan Irwin (AntumDeluge)
+  Licence : CC0
+  Fichiers: mur_de_glace
+  Source  : https://opengameart.org/content/crystals-0
+
+31 RPG/Roguelike 2d Topdown Dungeon Wall Tilesets (32px)
+  Auteur  : LukeMS (lukems-br)
+  Licence : CC0 (également CC-BY 3.0 / CC-BY 4.0 / OGA-BY 3.0, au choix)
+  Fichiers: mur_de_pierre, muraille_cyclopeenne
+  Source  : https://opengameart.org/content/31-rpgroguelike-2d-topdown-dungeon-wall-tilesets-32px
+
+Skull Rework
+  Auteur  : AntumDeluge, d'après Angry Amish
+  Licence : CC0
+  Fichiers: mur_d_ossements
+  Source  : https://opengameart.org/content/skull-rework
+
+Isometric props and tents
+  Auteur  : rubberduck
+  Licence : CC0
+  Fichiers: mur_d_ossements, barricade
+  Source  : https://opengameart.org/content/isometric-props-and-tents
+
+Elevator Grate
+  Auteur  : OO
+  Licence : CC0
+  Fichiers: grille_de_dite
+  Source  : https://opengameart.org/content/elevator-grate
+
+Great Shield 64x64
+  Auteur  : LordNeo
+  Licence : CC0
+  Fichiers: pavois_plante
+  Source  : https://opengameart.org/content/great-shield-64x64
+
+Auras
+  Auteur  : Kutejnikov
+  Licence : CC0
+  Fichiers: prison_de_viviane
+  Source  : https://opengameart.org/content/auras

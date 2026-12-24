@@ -23,6 +23,7 @@ import os
 import pytest
 
 from models import character_stats
+from utils import images_relais
 from utils import proprietes
 
 
@@ -470,7 +471,7 @@ def test_livre_images_presentes(livre):
 	cat, _ = livre
 	racine = os.path.join(os.path.dirname(__file__), "..", "templates", "resources", "towns")
 	for t in cat["types"]:
-		assert os.path.exists(os.path.join(racine, t["image"])), t["image"]
+		assert images_relais.existe(os.path.join(racine, t["image"])), t["image"]
 
 
 # ── Image du bien : choix parmi les images de son type ───────────────────────────

@@ -117,7 +117,7 @@ def placer(labels, candidats, deja):
 # Auberges : sans tenancier (aucun `pnj:marchand_auberge`) ; façade provisoire existante.
 AUBERGES = [
 	("La Halte des Fumées", "auberge_europe02.png"),
-	("Au Long Navire de la Baie", "auberge_europe05.png"),
+	("Au Long Navire de la Baie", "auberge_europe11.webp"),
 ]
 
 

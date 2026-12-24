@@ -51,6 +51,13 @@ def test_candidat_coherent_avec_son_portrait_sinon_regle_d_avant():
 	assert meunier["portrait"] == "p.jpg" and meunier["race"] == proprietes.RACE_PERSONNEL
 
 
+def test_visage_deja_pris_sous_son_ancien_nom():
+	"""Employé resté en `.jpg`, dossier passé en WebP : c'est le même visage (utils/images_relais.py)."""
+	pool = ["personnel_soin_f_nain01.webp", "personnel_soin_m_elfe02.webp"]
+	for graine in range(30):
+		assert proprietes._visage("medecin", pool, random.Random(graine), ["personnel_soin_f_nain01.jpg"])[2] == pool[1]
+
+
 METIERS_SOIN = [m for m, g in proprietes.GROUPE_PORTRAIT.items() if g == "soin"]
 IMAGES_SOIN = [f"personnel_soin_{s}_{r}01.jpg" for s in "fm" for r in ("nain", "elfe")]
 

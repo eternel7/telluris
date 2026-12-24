@@ -38,6 +38,7 @@ from collections import deque
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from dev import gen_grille_image as ggi  # noqa: E402
+from utils import images_relais  # noqa: E402
 from utils.lieux import nav_allows  # noqa: E402
 
 SORTIE = os.path.join(ggi.DOSSIER_JSONS, "guildes_cites_a_importer.json")
@@ -220,7 +221,7 @@ def main(argv):
 			if d["_id"] in par_id:
 				ecartes.append(f"{d['_id']} : déjà au dump, non réécrit")
 				continue
-			if d["type"] == "lieu" and not os.path.exists(os.path.join(TOWNS, d["image"])):
+			if d["type"] == "lieu" and not images_relais.existe(os.path.join(TOWNS, d["image"])):
 				ecartes.append(f"{d['_id']} : image absente {d['image']}")
 			sortie.append(d)
 		print(f"{cite_id:22} porte {porte}  « {nom} »")

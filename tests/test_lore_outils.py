@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 
 import pytest
 
+from utils import images_relais
 from utils import lore, lore_livre, lore_outils as lo
 
 
@@ -238,7 +239,7 @@ def test_vrai_corpus_entites_parcours_et_epub():
 		assert not e.get("page") or e["page"] in cles, (e["id"], e.get("page"))
 		if e.get("image"):
 			dossier, _, nom = e["image"].partition("/")
-			assert (lore.RACINE.parent / "templates" / "resources" / dossier / nom).is_file(), e["image"]
+			assert images_relais.existe(str(lore.RACINE.parent / "templates" / "resources" / dossier / nom)), e["image"]
 	for a, b in data["portails"] + data.get("portails_secrets", []):
 		assert a in ids and b in ids, (a, b)
 	parcours = json.loads((lore.RACINE / lo.FICHIER_PARCOURS).read_text(encoding="utf-8"))

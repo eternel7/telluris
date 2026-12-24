@@ -53,6 +53,7 @@ def _charger(nom):
 H = _charger("gen_quetes_de_l_hekla")
 IL = _charger("gen_influence_lutecia")
 import gen_monstres_paradis as M  # noqa: E402
+from utils import images_relais  # noqa: E402
 
 V = H.V
 choix, noeud, ajouter_choix, sans_rev = V.choix, V.noeud, V.ajouter_choix, V.sans_rev
@@ -201,7 +202,7 @@ PORTRAITS_COPIES = tuple(p for _d, p in IMAGES.values() if p.endswith("_transpar
 
 
 def _au_depot(nom):
-	return any(os.path.exists(os.path.join(RESSOURCES, d, nom)) for d in ("towns", "battle_maps", "maps", "pnj"))
+	return any(images_relais.existe(os.path.join(RESSOURCES, d, nom)) for d in ("towns", "battle_maps", "maps", "pnj"))
 
 
 def image_de(cle):

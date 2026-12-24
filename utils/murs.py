@@ -14,6 +14,8 @@ Le moteur (`utils/combat`) lit ces segments en trois points seulement :
 	• `_avancer_tour` : le mur tombe à son terme (`expirer`).
 Clé absente ⇒ aucun mur, comportement d'avant.
 """
+from utils import murs_visuels
+
 FORMES = ("barre", "anneau")
 # Bornes voulues par l'Auteur (24/12/2026) : un mur tient de 12 à 24 rounds.
 DUREE_MIN = 12
@@ -115,10 +117,15 @@ def case_de(seg: dict) -> tuple:
 def dresser(combat_doc: dict, lanceur: dict, source: dict, mur: dict, cases: list) -> list:
 	"""Pose les segments d'un mur RÉSOLU. Le mur précédent du lanceur disparaît."""
 	retirer_du_lanceur(combat_doc, lanceur.get("id"))
+	# Cadre de la ceinture ENTIÈRE, figé à la pose : une brèche ne doit pas déplacer le dessin.
+	xs, ys = [c[0] for c in cases], [c[1] for c in cases]
+	cadre = {"cadre": [min(xs), min(ys), max(xs) - min(xs) + 1, max(ys) - min(ys) + 1]} \
+		if mur["forme"] == "anneau" else {}
 	n = combat_doc["murs_poses"] = _entier(combat_doc.get("murs_poses")) + 1
 	poses = [{
 		"id": f"mur_{n}_{i}", "mur_id": f"mur_{n}",
 		"nom": source.get("nom", "Mur"), "icon": source.get("icon", "🧱"),
+		"visuel": murs_visuels.slug_de(source), **cadre,
 		"pos": {"x": x, "y": y},
 		"pv": mur["pv"], "pv_max": mur["pv"], "pa": mur["pa"],
 		"lanceur_id": lanceur.get("id"),

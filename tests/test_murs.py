@@ -3,9 +3,11 @@
 # MURS dressés (`utils/murs.py`) et leur branchement au moteur : pose, blocage, vue, assaut,
 # percée des monstres, terme. Géométrie : mêmes cas que dev/test_murs_client.js.
 
+import os
+
 import pytest
 
-from utils import capacites_monstre, combat as combat_mod, murs, sorts as sorts_util
+from utils import capacites_monstre, combat as combat_mod, murs, murs_visuels, sorts as sorts_util
 from utils.combat import (_line_of_sight, _occupied_set, _run_monster_turn, get_combat_grid,
 						  resolve_action)
 from _fixtures_magie import combat, joueur, monstre, sort, textes
@@ -256,3 +258,36 @@ def test_le_mur_tombe_a_son_terme():
 	combat_mod._avancer_tour(doc)
 	assert not murs.segments(doc)
 	assert sum("cède" in t for t in textes(doc)) == 1, "une ligne par mur, pas par case"
+
+
+# ── Habillage (`utils/murs_visuels.py`) ──────────────────────────────────────────
+
+def test_le_segment_porte_le_slug_de_sa_capacite():
+	assert murs_visuels.slug_de({"id": "sort:mur_de_glace"}) == "mur_de_glace"
+	assert murs_visuels.slug_de({"_id": "competence:barricade"}) == "barricade"
+	assert murs_visuels.slug_de({}) == ""
+
+
+def test_seul_un_anneau_porte_son_cadre_et_une_breche_ne_le_bouge_pas():
+	doc, cases = {"tour": 1}, [(4, 3), (5, 3), (6, 3), (4, 5)]
+	bloc = {"pv": 10, "duree": 12}
+	dresse = lambda forme: murs.dresser(doc, {"id": "j"}, {"id": "sort:x"}, murs.resoudre(  # noqa: E731
+		murs.normaliser_mur({**bloc, "forme": forme}), int), cases)
+	assert all("cadre" not in s for s in dresse("barre"))
+	segs = dresse("anneau")
+	murs.entamer(doc, segs[3], 99)
+	assert [s["cadre"] for s in murs.segments(doc)] == [[4, 3, 3, 3]] * 3
+
+
+@pytest.mark.parametrize("slug", sorted(murs_visuels.VISUELS))
+def test_chaque_planche_a_la_taille_de_son_catalogue(slug):
+	"""Colonnes et lignes ENTIÈRES : une planche régénérée sans son catalogue glisserait."""
+	image = pytest.importorskip("PIL.Image")
+	racine = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+	v = murs_visuels.VISUELS[slug]
+	with image.open(os.path.join(racine, "templates", "resources", "icons", "murs", slug + ".webp")) as im:
+		l, reste_l = divmod(im.width, murs_visuels.MONTEE + v["tenue"] + murs_visuels.CHUTE)
+		h, reste_h = divmod(im.height, v["variantes"])
+	assert reste_l == reste_h == 0
+	# Frame carrée pour un anneau ; sinon une case un quart de haut (`MUR_HAUTEUR` du client).
+	assert h / l == (1 if v.get("anneau") else 1.25)

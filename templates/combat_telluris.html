@@ -401,6 +401,38 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
 	background: rgba(0, 0, 0, 0.6);
 }
 .zone-case.mur .mur-pv > div { height: 100%; background: rgba(220, 190, 120, 0.95); }
+/* Pan DESSINÉ (`peindreMurs`) : la planche remplace la case grise et son emoji ; il ne reste au
+   sol qu'une ombre, pour lire la case fermée derrière un mur translucide. Le pan SURVIT d'un
+   rendu à l'autre : il glisse donc avec la caméra, comme un jeton. */
+#murs-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.zone-case.mur { transition: transform var(--map-anim, 260ms) ease-out; }
+#viewport.no-anim .zone-case.mur, #viewport.no-anim .mur-sprite { transition: none; }
+.zone-case.mur.dessine {
+	background: rgba(10, 8, 6, 0.28); border-color: transparent; box-shadow: none;
+}
+/* Au-dessus du quart de case que le pan de devant recouvre (MUR_HAUTEUR). */
+.zone-case.mur.dessine .mur-pv { bottom: 28%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7); }
+.zone-case.mur.dessine.assaillable { border-color: var(--gold2); }
+.zone-case.mur.tombe { background: none; border-color: transparent; pointer-events: none; }
+.zone-case.mur.tombe .mur-pv { display: none; }
+.mur-sprite {
+	position: absolute; left: -1.5px; bottom: -1.5px;   /* sur la bordure de la case */
+	width: var(--step);
+	pointer-events: none; background-repeat: no-repeat;
+	transition: transform var(--map-anim, 260ms) ease-out;
+}
+/* `translate` et non `transform` : l'anneau porte déjà la rotation de la caméra. */
+@keyframes mur-frappe {
+	0%, 100% { translate: 0 0; filter: none; }
+	20% { translate: -6% 0; filter: brightness(1.8); }
+	50% { translate: 5% 0; }
+	75% { translate: -3% 0; }
+}
+.zone-case.mur.frappe .mur-sprite { animation: mur-frappe 320ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+	.zone-case.mur, .mur-sprite { transition: none; }
+	.zone-case.mur.frappe .mur-sprite { animation: none; }
+}
 /* Cases que le mur visé occuperait, au survol de sa case centrale. */
 .zone-case.mur-apercu { background: rgba(214, 180, 110, 0.5); border-color: rgba(240, 210, 140, 0.95); z-index: 1; }
 /* Animation du sort JOUÉE EN BOUCLE sur chaque case de la zone (`peindreZonesPersistantes`) :
@@ -1998,6 +2030,7 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 {# `rendreDeplacable`/`placerPanneau` : la poignée du pavé (partagé avec play_town et l'éditeur). #}
 <!-- Libellés d'effets partagés avec l'onglet ⚡ de /play (murs, défis résistibles). -->
 <script src="{{ script_url('capacites_texte.js') }}"></script>
+<script src="{{ script_url('murs.js') }}"></script>
 <script src="{{ script_url('deplacable.js') }}"></script>
 {# Sons d'interface, coupe-son partagé avec /play, musique du donjon en boucle. #}
 <script src="{{ script_url('sons.js') }}"></script>
@@ -2058,6 +2091,8 @@ const GRID = {{ grid | tojson | safe }};
 // le SEUL canal possible, un tour de monstre étant résolu entièrement côté serveur.
 // Une animation absente du catalogue (brouillon, doc supprimé) ne joue rien.
 const ANIMATIONS = {{ animations | tojson | safe }};
+// Planches des murs dressés (utils/murs_visuels.py) — images dans /icons/murs.
+const MURS_VISUELS = {{ murs_visuels | tojson | safe }};
 // Musique du donjon, `{fichier, volume}` ou null (rencontre ordinaire) — scripts/sons.js.
 const MUSIQUE = {{ musique | tojson | safe }};
 
@@ -3117,32 +3152,139 @@ function murAssaillable(seg, mode) {
 	return chebyJM(j, seg) <= (prof.portee || 1) && peutFrapper(j, seg);
 }
 
-const _casesMurs = [];
+// ── Pans de mur : apparition, tenue en boucle, écroulement ────────
+// Un pan = un élément PERSISTANT par segment (`seg.id`), dans `#murs-layer`, sous les jetons.
+// Il se dresse la première fois qu'on le voit, tient tant que `state.murs` le porte, s'écroule
+// quand il en disparaît (brèche, terme, renvoi). Les murs déjà là au chargement de la page sont
+// montrés debout. Sans planche (`visuelMur` null) : la case grise et son emoji, d'un bloc.
+// ⚠️ Suit l'état FINAL, comme les zones persistantes. Sous `prefers-reduced-motion` : ni montée,
+// ni boucle, ni chute.
+const _pans = new Map();
+let _pansConnus = false, _pansRaf = 0;
+const _planchesMur = {};   // slug → {image, prete, absente}
+
+function _mouvementReduit() {
+	return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function _plancheMur(slug) {
+	if (_planchesMur[slug]) return _planchesMur[slug];
+	const p = _planchesMur[slug] = { url: '/icons/murs/' + encodeURIComponent(slug) + '.webp', prete: false, absente: false };
+	p.image = new Image();
+	p.image.onload = () => { p.prete = true; _animerPans(); };
+	p.image.onerror = () => { p.absente = true; renderTokens(); };
+	p.image.src = p.url;
+	return p;
+}
+
+function _creerPan(s, phase) {
+	const el = document.createElement('div');
+	const pan = { el, s, visuel: visuelMur(MURS_VISUELS, s), phase, debut: null, colonne: null, pv: s.pv };
+	el.innerHTML = '<div class="mur-sprite"></div><span class="mur-icone"></span><div class="mur-pv"><div></div></div>';
+	pan.sprite = el.querySelector('.mur-sprite');
+	pan.sprite.hidden = !pan.visuel;
+	if (pan.visuel) {
+		pan.planche = _plancheMur(s.visuel);
+		const f = fondMur(MURS_VISUELS, pan.visuel, s, 0);
+		pan.sprite.style.height = `calc(var(--step) * ${f.hauteur})`;
+		pan.sprite.style.backgroundSize = f.taille.map(n => `calc(var(--step) * ${n})`).join(' ');
+	}
+	return pan;
+}
+
+const _panDessine = pan => !!pan.visuel && !pan.planche.absente;
+
+function _retirerPan(id) {
+	const pan = _pans.get(id);
+	if (pan) pan.el.remove();
+	_pans.delete(id);
+}
+
+// Une image par pan. L'horloge d'une montée ne part qu'une fois la planche chargée.
+function _imagePans(maintenant) {
+	const fige = _mouvementReduit();
+	for (const [id, pan] of _pans) {
+		if (!_panDessine(pan) || !pan.planche.prete) continue;
+		if (pan.debut === null) {
+			pan.debut = maintenant;
+			pan.sprite.style.backgroundImage = `url('${pan.planche.url}')`;
+		}
+		const c = colonneMur(MURS_VISUELS, pan.visuel, fige ? 'tenue' : pan.phase, maintenant - pan.debut, fige ? 0 : maintenant);
+		if (c < 0) { _retirerPan(id); continue; }
+		if (c === pan.colonne) continue;
+		pan.colonne = c;
+		pan.sprite.style.backgroundPosition = fondMur(MURS_VISUELS, pan.visuel, pan.s, c).position
+			.map(n => `calc(var(--step) * ${n})`).join(' ');
+	}
+}
+
+function _animerPans() {
+	_imagePans(performance.now());
+	if (_pansRaf || !_pans.size || _mouvementReduit()) return;
+	const tick = (maintenant) => {
+		_imagePans(maintenant);
+		_pansRaf = _pans.size ? requestAnimationFrame(tick) : 0;
+	};
+	_pansRaf = requestAnimationFrame(tick);
+}
+
+function _calqueMurs(layer) {
+	let calque = document.getElementById('murs-layer');
+	if (!calque) {
+		calque = document.createElement('div');
+		calque.id = 'murs-layer';
+		layer.prepend(calque);
+	}
+	return calque;
+}
+
 function peindreMurs(layer, j, enVisee) {
-	while (_casesMurs.length) _casesMurs.pop().remove();
 	if (!j || !j.pos) return;
+	const calque = _calqueMurs(layer);
 	const main = !enVisee && state.status === 'active' && isPlayerTurn(state);
+	const debout = new Set();
 	segmentsMurs().forEach(s => {
-		const el = document.createElement('div');
+		debout.add(s.id);
+		let pan = _pans.get(s.id);
+		if (!pan) _pans.set(s.id, pan = _creerPan(s, _pansConnus ? 'montee' : 'tenue'));
+		pan.s = s;
+		const el = pan.el;
+		const dessine = _panDessine(pan);
 		const sien = main && s.lanceur_id === j.id;
 		const assaillable = main && !sien && j.actions_restantes > 0 && murAssaillable(s, currentMode);
-		el.className = 'zone-case mur' + (s.ajoure ? ' ajoure' : '')
+		const touche = s.pv < pan.pv;
+		pan.pv = s.pv;
+		el.className = 'zone-case mur' + (dessine ? ' dessine' : '') + (s.ajoure ? ' ajoure' : '')
 			+ (sien ? ' sien' : '') + (assaillable ? ' assaillable' : '');
-		el.textContent = s.icon || '🧱';
+		if (touche) { void el.offsetWidth; el.classList.add('frappe'); }
+		el.querySelector('.mur-icone').textContent = dessine ? '' : (s.icon || '🧱');
 		el.title = `${s.nom} — ${s.pv}/${s.pv_max} PV, ${s.pa} PA, encore ${Math.max(0, s.jusqu_a - state.tour)} rounds`
 			+ (sien ? ' — toucher pour le laisser tomber (gratuit)' : assaillable ? ' — toucher pour frapper' : '');
-		const barre = document.createElement('div');
-		barre.className = 'mur-pv';
-		const plein = document.createElement('div');
-		plein.style.width = pct(s.pv, s.pv_max) + '%';
-		barre.appendChild(plein);
-		el.appendChild(barre);
-		if (sien) el.onclick = () => { if (confirm(`Laisser tomber « ${s.nom} » ?`)) doAction('dissiper_mur', null); };
-		else if (assaillable) el.onclick = () => doAction('attaquer', s.id, null, null, null, currentMode);
-		_placerToken(el, s.pos.x - j.pos.x, s.pos.y - j.pos.y);
-		layer.appendChild(el);
-		_casesMurs.push(el);
+		el.querySelector('.mur-pv > div').style.width = pct(s.pv, s.pv_max) + '%';
+		el.onclick = sien ? () => { if (confirm(`Laisser tomber « ${s.nom} » ?`)) doAction('dissiper_mur', null); }
+			: assaillable ? () => doAction('attaquer', s.id, null, null, null, currentMode) : null;
 	});
+	for (const [id, pan] of [..._pans]) {
+		if (debout.has(id) || pan.phase === 'chute') continue;
+		if (!_panDessine(pan) || !pan.planche.prete || _mouvementReduit()) { _retirerPan(id); continue; }
+		pan.phase = 'chute';
+		pan.debut = performance.now();
+		pan.el.className = 'zone-case mur dessine tombe';
+		pan.el.onclick = null;
+		pan.el.title = '';
+	}
+	// Profondeur À L'ÉCRAN : le pan le plus bas passe devant celui dont il cache le pied.
+	const a = angleCamera(), rad = a * Math.PI / 180;
+	for (const pan of _pans.values()) {
+		const wx = pan.s.pos.x - j.pos.x, wy = pan.s.pos.y - j.pos.y;
+		_placerToken(pan.el, wx, wy);
+		pan.el.style.zIndex = 100 + Math.round(wx * Math.sin(rad) + wy * Math.cos(rad));
+		// La ceinture est UN dessin réparti sur ses cases : il tourne avec la carte.
+		if (pan.visuel && pan.visuel.anneau) pan.sprite.style.transform = `rotate(${a}deg)`;
+		if (!pan.el.parentNode) calque.appendChild(pan.el);   // posé APRÈS son placement
+	}
+	_pansConnus = true;
+	_animerPans();
 }
 
 // Arme (ou désarme) le survol d'aperçu sur un élément de ciblage — jeton ou badge. ⚠️ On

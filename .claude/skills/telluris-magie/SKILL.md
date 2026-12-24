@@ -152,6 +152,7 @@ Clé `abattre` (0/1) de `_bonus_dict`, **part à durée** posée sur le MONSTRE 
 - État : `combat_doc.murs`, un segment par case. `get_combat_grid` rend une grille MURÉE (copie, le doc n'est jamais muté) : déplacement, A*, vue et tirs la lisent sans rien savoir des murs. Jamais posé sur un corps.
 - Un monstre sans autre chemin perce le segment gênant (`_percer_mur`). ⚠️ Abîment un mur : les attaques d'arme et les zones de MONSTRE ; une zone du groupe l'épargne. Clic sur son propre mur = `dissiper_mur` (gratuit).
 - Composants : `mur_pv` (plat), `mur_duree` ; le renfort d'un consommé s'applique aux PV (+75 %).
+- Rendu : le segment porte `visuel` (slug de la capacité) et, pour un anneau, `cadre` ; planche `/icons/murs/<slug>.webp`, catalogue `utils/murs_visuels.py` → `MURS_VISUELS`, calcul d'image `scripts/murs.js`, DOM persistant `peindreMurs` (`#murs-layer`, sous les jetons ; montée, boucle, écroulement). Sans planche ⇒ case à emoji. Mur neuf : une fonction dans `dev/gen_sprites_murs.py --sources <dossier>` + une entrée du catalogue, aucun import.
 - Interdit en exploration, à l'IA des monstres et aux pouvoirs d'objet. Verrouillé par `tests/test_murs.py`, `dev/test_murs_client.js` ; contenu : `dev/gen_murs_defis.py`.
 
 ### Capacités retournées contre les monstres — cinq clés d'`effets`

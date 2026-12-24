@@ -1726,7 +1726,7 @@ async function openLieuForm(mode, destId) {
 		// la liste complète — sans quoi le `select` retomberait à vide et l'enregistrement
 		// refuserait « Image requise » sur un lieu qui en a une.
 		if (nlDocExistant.image
-				&& !_imagesPourCategorie(catDoc, _nlImagesLieu()).includes(nlDocExistant.image)) {
+				&& !_imagesPourCategorie(catDoc, _nlImagesLieu()).includes(_nlImageServie(nlDocExistant.image, _nlImagesLieu()))) {
 			_nlEl('nl-image-all').checked = true;
 		}
 		_nlEl('nl-nuit-messages').value = (nlDocExistant.nuit_messages || []).join('\n');
@@ -1743,7 +1743,7 @@ async function openLieuForm(mode, destId) {
 
 	_nlMajChrome();
 	_nlRepeuplerImages();
-	if (nlMode === 'edition' && nlDocExistant.image) _nlEl('nl-image').value = nlDocExistant.image;
+	if (nlMode === 'edition' && nlDocExistant.image) _nlEl('nl-image').value = _nlImageServie(nlDocExistant.image, _nlImagesLieu());
 	_nlMajVignetteImage();
 	_nlRemplirDatalists();
 	_nlRenderCapacites();
@@ -1824,6 +1824,12 @@ function _nlpPoserVisee(cx, cy) {
 function _nlImagesLieu() {
 	const parOrigine = creationOptions && creationOptions.images_lieu;
 	return parOrigine ? Object.keys(parOrigine) : ((creationOptions && creationOptions.images) || []);
+}
+// Nom servi d'une image citée par un doc : un PNG / JPG converti n'est plus dans la liste, son
+// WebP si (relais, utils/images_relais.py) — sans quoi le `select` retomberait à vide.
+function _nlImageServie(f, liste) {
+	const webp = String(f || '').replace(/\.(png|jpe?g)$/i, '.webp');
+	return liste.includes(f) || !liste.includes(webp) ? f : webp;
 }
 function _nlOrigineImage(f) {
 	const parOrigine = (creationOptions && creationOptions.images_lieu) || {};

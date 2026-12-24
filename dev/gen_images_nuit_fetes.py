@@ -38,6 +38,7 @@ import gen_images_magasins as magasins  # noqa: E402
 
 RACINE = magasins.RACINE
 sys.path.insert(0, RACINE)
+from utils import images_relais  # noqa: E402
 DOSSIER = os.path.join(RACINE, "dev", "batch", "nuit_fetes")
 PROMPTS = os.path.join(DOSSIER, "prompts.json")
 PROMPTS_MD = os.path.join(DOSSIER, "prompts.md")
@@ -464,7 +465,7 @@ def ratio_de(largeur, hauteur):
 # ── E/S ─────────────────────────────────────────────────────────────────────────
 
 def _existe(image):
-	return os.path.exists(os.path.join(TOWNS, image))
+	return images_relais.existe(os.path.join(TOWNS, image))
 
 
 def _docs_dump():
@@ -517,7 +518,7 @@ def compter():
 
 def _requete(e):
 	from PIL import Image
-	chemin = os.path.join(TOWNS, e["reference"])
+	chemin = images_relais.chemin(os.path.join(TOWNS, e["reference"]))
 	with Image.open(chemin) as im:
 		ratio = ratio_de(*im.size)
 	r = magasins.requete_gemini(e["prompt"], magasins._portrait_b64(chemin), "image/jpeg")

@@ -163,6 +163,8 @@ utils/
                          #   mêmes pièges en combat sur place ; ⚠️ sa `vue_client` SEUL filtre des cachés
   murs.py                # murs dressés en combat (pur) : bloc `mur` d'un sort/compétence, segments à PV et PA, 12 à 24 rounds,
                          #   grille MURÉE lue par tout le moteur (copie rendue par `combat.get_combat_grid`)
+  murs_visuels.py        # planches des murs dressés (pur, présentation) : slug de la capacité → montée / tenue / chute,
+                         #   images `icons/murs/` assemblées par `dev/gen_sprites_murs.py` (CC0) ; client : scripts/murs.js
   vol.py                 # vol magique (pur) : `effets.vol`, case d'atterrissage, chute en exploration ;
                          #   combat : `_can_fly` lit `vol_magique`, chute par `combat._atterrir`
   zones_effet.py         # zones d'effet des sorts/compétences (pur) : cercle, carré, rectangle, cône, ligne ;
@@ -191,6 +193,9 @@ utils/
   artisans_legende.py    # artisans de légende (pur) : bloc `artisan_legende` d'un lieu — toute pièce APPORTÉE de ses familles, même sans
                          #   recette, épreuve + offrande ; circuit de `routers/commande` sur une COPIE du lieu, jamais sauvée
   chasse_signee.py       # trophée signé (pur) : `chasse` sur la RÉFÉRENCE d'une dépouille rare+, suit découpe et commande
+  images_relais.py       # relais WebP (pur) : un doc qui cite `x.png`/`x.jpg` converti est servi par `x.webp` (mounts
+                         #   `statiques.RelaisWebp`) ; ⚠️ tout test d'existence ou ouverture d'une image nommée par la DONNÉE
+                         #   passe par `existe`/`chemin`, jamais `os.path.exists` ; conversion : `dev/convertir_jpg_webp.py relais`
   images_lieu.py         # image d'un lieu tirée au sort (pur) : liste EXPLICITE `images` du lieu (jamais le dossier), tirage
                          #   à l'ENTRÉE (`image_tiree`, comme `pnj_present`), fichier absent écarté ; sinon `image`
   enigmes.py             # énigmes (pur, docs/conception_enigmes.md) : doc `enigme:*`, six familles (déduction, crans, graphe,

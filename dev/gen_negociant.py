@@ -20,6 +20,10 @@ de l'import l'écraserait en silence). Relancer régénère le fichier à l'iden
 import glob
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from utils import images_relais  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = os.path.join(RACINE, "jsons", "negociant_a_importer.json")
@@ -75,7 +79,7 @@ def main() -> None:
 	if ID in ids_du_dump():
 		raise SystemExit(f"{ID} existe déjà dans le dump : l'import l'écraserait. Rien n'est écrit.")
 	portrait = os.path.join(RACINE, "templates", "resources", "pnj", DOC["portrait"])
-	if not os.path.exists(portrait):
+	if not images_relais.existe(portrait):
 		raise SystemExit(f"Portrait absent : {portrait}")
 	with open(SORTIE, "w", encoding="utf-8") as f:
 		json.dump([DOC], f, ensure_ascii=False, indent=2)

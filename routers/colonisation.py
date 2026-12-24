@@ -35,6 +35,7 @@ from utils import montures
 from utils import escorte
 from utils import traces
 from utils.zones import load_zone_defs_for_lieu, peupler_lieu
+from utils import images_relais
 from utils.lieux import connexions_du_lieu, get_lieu_links, passages_du_lieu, ORIGINES_IMAGE_LIEU, TOWNS_IMAGES_PATH
 # Sens d'import : `routers/colonisation` → `routers/user`, jamais l'inverse.
 from routers.user import _inventory_payload
@@ -100,7 +101,7 @@ def _vignettes(propositions: list) -> list:
 	for p in propositions:
 		m = p["modele"]
 		route = next((r for r, chemin in ORIGINES_IMAGE_LIEU
-					  if m.get("image") and os.path.exists(os.path.join(chemin, m["image"]))), None)
+					  if m.get("image") and images_relais.existe(os.path.join(chemin, m["image"]))), None)
 		if not colonisation.modele_valide(m) or not route:
 			continue
 		out.append({"id": m["_id"], "label": m.get("label", ""), "image": m["image"], "route": route,
@@ -212,7 +213,7 @@ def _images_des_villes() -> dict:
 	de colonie prend l'intérieur d'une boutique de ville du même métier."""
 	out = {}
 	for d in sorted(find_docs({"type": "lieu"}, ["_id", "categorie", "image"]) or [], key=lambda d: str(d.get("_id"))):
-		if d.get("categorie") and d.get("image") and os.path.exists(os.path.join(TOWNS_IMAGES_PATH, d["image"])):
+		if d.get("categorie") and d.get("image") and images_relais.existe(os.path.join(TOWNS_IMAGES_PATH, d["image"])):
 			out.setdefault(d["categorie"], d["image"])
 	return out
 
@@ -291,7 +292,7 @@ def _plan(imp: dict) -> dict | None:
 	`get_doc`) et ses entrées ; None sans grille ou sans image sur le disque."""
 	dims, image = imp.get("dimensions") or {}, imp.get("image")
 	route = next((r for r, chemin in ORIGINES_IMAGE_LIEU
-				  if image and os.path.exists(os.path.join(chemin, image))), None)
+				  if image and images_relais.existe(os.path.join(chemin, image))), None)
 	if not dims.get("x") or not dims.get("y") or not route:
 		return None
 	return {"image": f"/{route}/{image}", "dimensions": {"x": dims["x"], "y": dims["y"]},
@@ -773,7 +774,7 @@ async def renvoyer(current_user: Annotated[dict, Depends(get_current_user)], bod
 # ── Combats joués : défense du lieu et tanière (§ 6) ─────────────────────────────────
 
 def _route_image(image: str) -> str | None:
-	return next((r for r, chemin in ORIGINES_IMAGE_LIEU if image and os.path.exists(os.path.join(chemin, image))), None)
+	return next((r for r, chemin in ORIGINES_IMAGE_LIEU if image and images_relais.existe(os.path.join(chemin, image))), None)
 
 
 def _ouvrir_combat(character: dict, imp: dict, reg: dict, genre: str, battle_map: dict, image: str,

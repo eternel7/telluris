@@ -46,7 +46,7 @@ PAR_TYPE = 2  # ce que la ville doit compter de magasins de chaque type
 ENSEIGNES = [
 	# categorie,                  label,                              image
 	("apothicairerie",            "L'Herbier du Guet",                "apothicairerie_europe01.png"),
-	("armurerie",                 "La Forge du Rempart",              "armurerie_europe01.png"),
+	("armurerie",                 "La Forge du Rempart",              "armurerie_europe06.webp"),
 	("atelier_d_artisan",         "L'Etabli du Faubourg",             "atelier_d_artisan_europe01.webp"),
 	("atelier_d_artisan",         "Le Copeau d'Autessiodurum",        "atelier_d_artisan_europe03.png"),
 	("atelier_de_cirier",         "La Meche de Sainte-Colombe",       "atelier_de_cirier_europe01.webp"),

@@ -36,6 +36,7 @@ from utils.marche import (
 )
 from utils.lieux import get_lieu_links, get_lieu_directions, est_cite_de_depart, connexions_du_lieu, noeud_destination, lieu_est_ville_image
 from utils import donjon
+from utils import images_relais
 from utils import tresor as tresor_util
 from utils.combat import instantiate_monsters, instantiate_rencontre, create_combat_doc, resolve_first_turns, finalize_combat, build_monster_snapshot, _crediter_xp_membre
 from utils import combat_arrivee
@@ -259,7 +260,7 @@ async def add_character(response: Response, current_user: Annotated[User, Depend
 	characters_dir = os.path.join(os.path.dirname(__file__), "..", "templates", "resources", "characters")
 	if (not isinstance(image, str) or not image
 			or "/" in image or "\\" in image
-			or not os.path.isfile(os.path.join(characters_dir, image))):
+			or not images_relais.existe(os.path.join(characters_dir, image))):
 		raise HTTPException(status_code=422, detail="Un portrait valide est requis pour créer un personnage.")
 
 	# La cité de départ est obligatoire, au même titre que le portrait : sans elle le

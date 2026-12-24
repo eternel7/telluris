@@ -6,7 +6,7 @@ from pydantic import BaseModel
 from db.config import db, get_doc, save_doc, find_docs, champs_modele
 from utils.characters import get_selected_character
 from utils.auth import get_current_user
-from utils import acces, capacites, colonisation, enseignes, enseignes_icones, pnj as pnj_util, proprietes
+from utils import acces, capacites, colonisation, enseignes, enseignes_icones, images_relais, pnj as pnj_util, proprietes
 from models import character_stats
 
 # Répertoires d'images servis par les mounts /towns et /pnj (cf. main.py).
@@ -20,7 +20,7 @@ def lieu_est_ville_image(lieu: dict | None) -> bool:
 	`TOWN_PROFIL_NIVEAU_MAX` : `start_combat` ET la lecture des traces). Une scène de PORTRAIT servie en décor
 	(origine `pnj`, boutiques du marché du Dôme) l'est aussi : c'est l'étal d'un marchand, en ville."""
 	img = (lieu or {}).get("image")
-	return bool(img) and any(os.path.exists(os.path.join(d, img)) for d in (TOWNS_IMAGES_PATH, PNJ_IMAGES_PATH))
+	return bool(img) and any(images_relais.existe(os.path.join(d, img)) for d in (TOWNS_IMAGES_PATH, PNJ_IMAGES_PATH))
 
 
 class User(BaseModel):
@@ -522,6 +522,7 @@ async def get_creation_options(
 	sous_categories |= {str(s).strip() for cap in capacites.CAPACITES
 						for s in cap.get("sous_categories", []) if s}
 
+	facades = _lister_images(TOWNS_IMAGES_PATH)
 	return {
 		"categories": sorted(categories),
 		"sous_categories": sorted(sous_categories),
@@ -531,7 +532,7 @@ async def get_creation_options(
 		# `images` = façades de ville (`towns/`) : le lot, les portes de rempart et la maison
 		# de guilde n'habillent QUE des façades. Le formulaire de lieu, lui, lit
 		# `images_lieu` — toute origine servable, avec sa route pour la vignette.
-		"images": _lister_images(TOWNS_IMAGES_PATH),
+		"images": facades,
 		"images_lieu": images_de_lieu(),
 		"portraits": _lister_images(PNJ_IMAGES_PATH),
 		"pnj": sorted(
@@ -541,7 +542,8 @@ async def get_creation_options(
 		"lieu_ids": sorted(d["_id"] for d in lieux if d.get("_id")),
 		"lieux": sorted(
 			({"_id": d.get("_id"), "categorie": d.get("categorie") or "",
-			  "image": d.get("image") or "", "lieu_parent": d.get("lieu_parent") or "",
+			  # Nom SERVI (relais WebP) : comparé par le client aux façades ci-dessus.
+			  "image": images_relais.nom_present(d.get("image") or "", facades), "lieu_parent": d.get("lieu_parent") or "",
 			  "label": d.get("label") or "",
 			  "pnj": pnj_util.resume_presences(d)} for d in lieux if d.get("_id")),
 			key=lambda d: d["_id"]
@@ -770,9 +772,8 @@ async def get_grille_proposee(
 
 	chemin = None
 	for dossier in GRILLE_DOSSIERS_IMAGE:
-		candidat = os.path.join(dossier, nom_image)
-		if os.path.exists(candidat):
-			chemin = candidat
+		chemin = images_relais.chemin(os.path.join(dossier, nom_image))
+		if chemin:
 			break
 	if not chemin:
 		raise HTTPException(status_code=404, detail=f"Image introuvable sur le disque : {nom_image}")

@@ -62,7 +62,8 @@ from utils import horaires as horaires_util
 from utils import fetes as fetes_util
 from utils import evenements_admin as evenements_admin_util
 from utils import filtres_boutique
-from utils.statiques import PortraitsStatic
+from utils import images_relais
+from utils.statiques import PortraitsStatic, RelaisWebp
 from utils import quetes
 from utils import donjon as donjon_util
 from utils import musique as musique_util
@@ -104,6 +105,7 @@ from utils import courriel
 from utils import motdepasse as motdepasse_util
 from utils import journal as journal_util
 from utils import animations as animations_util
+from utils import murs_visuels as murs_visuels_util
 from utils import lint_dialogues
 from utils import exigence_caract
 from utils import banc_test as banc_test_util
@@ -267,14 +269,14 @@ CHARACTERS_IMAGES_PATH = "templates/resources/characters"
 PNJ_IMAGES_PATH = "templates/resources/pnj"
 app.mount("/characters", PortraitsStatic(directory=CHARACTERS_IMAGES_PATH, dossier_guides=PNJ_IMAGES_PATH), name="characters")
 BATTLE_MAPS_IMAGES_PATH = "templates/resources/battle_maps"
-app.mount("/battle_maps", StaticFiles(directory=BATTLE_MAPS_IMAGES_PATH), name="battle_maps")
+app.mount("/battle_maps", RelaisWebp(directory=BATTLE_MAPS_IMAGES_PATH), name="battle_maps")
 MAPS_IMAGES_PATH = "templates/resources/maps"
 app.mount("/maps", StaticFiles(directory=MAPS_IMAGES_PATH), name="maps")
 TOWNS_IMAGES_PATH = "templates/resources/towns"
-app.mount("/towns", StaticFiles(directory=TOWNS_IMAGES_PATH), name="towns")
+app.mount("/towns", RelaisWebp(directory=TOWNS_IMAGES_PATH), name="towns")
 MONSTERS_IMAGES_PATH = "templates/resources/monsters"
 app.mount("/monsters", StaticFiles(directory=MONSTERS_IMAGES_PATH), name="monsters")
-app.mount("/pnj", StaticFiles(directory=PNJ_IMAGES_PATH), name="pnj")
+app.mount("/pnj", RelaisWebp(directory=PNJ_IMAGES_PATH), name="pnj")
 # Scènes illustrées des énigmes (utils/enigmes.py, champ `image`) : sans image, le panneau
 # retombe sur ses commandes parchemin + SVG.
 ENIGMES_IMAGES_PATH = "templates/resources/enigmes"
@@ -362,7 +364,7 @@ def manifest():
 			# sans form_factor (mobile). `sizes` = dimensions RÉELLES du fichier.
 			# Illustrations du jeu en attendant de vraies captures d'écran.
 			"screenshots": [
-				{"src": "/towns/auberge_europe03.png", "sizes": "1408x768", "type": "image/png",
+				{"src": "/towns/auberge_europe03.webp", "sizes": "1408x768", "type": "image/webp",
 					"form_factor": "wide", "label": "Telluris — une auberge"},
 				{"src": "/towns/portail_de_temple_notre_dame.webp", "sizes": "896x1193", "type": "image/webp",
 					"label": "Telluris — un portail de temple"},
@@ -982,7 +984,7 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 		if pieges_util.parametres_du_tag(grid_doc.get("tags")) else ())
 	# Image tirée au sort parmi les `images` du lieu, au même instant que la présence des PNJ
 	# (utils/images_lieu.py) : un rafraîchissement ne retire pas, une nouvelle entrée si.
-	_image_servable = lambda f: any(os.path.exists(os.path.join(d, f)) for _r, d in ORIGINES_IMAGE_LIEU)
+	_image_servable = lambda f: any(images_relais.existe(os.path.join(d, f)) for _r, d in ORIGINES_IMAGE_LIEU)
 	# Événements des cités (utils/calendrier.py, utils/fetes.py) : fêtes EN COURS qui concernent
 	# ce lieu ou sa cité (forçage du banc 🧪 pour le seul personnage de test). L'image propre à
 	# l'événement se tire sur une VUE du lieu ; l'ambiance à l'entrée ; l'annonce une fois par
@@ -1132,11 +1134,11 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# Une image de fête ou de nuit EST la scène : aucune variante « avec le PNJ » (`variante_pnj`).
 	image = images_lieu_util.variante_pnj(
 		pnjs_presents, bool(vue_fete or vue_nuit),
-		lambda f: os.path.exists(os.path.join(TOWNS_IMAGES_PATH, f))) or image
+		lambda f: images_relais.existe(os.path.join(TOWNS_IMAGES_PATH, f))) or image
 	# Origines servables, dans l'ordre (utils/lieux.ORIGINES_IMAGE_LIEU) : towns, maps, battle_maps, puis pnj — la
 	# scène d'un portrait sert de décor sans copie (boutiques du marché du Dôme).
-	image_route, image_path = next(((r, os.path.join(d, image)) for r, d in ORIGINES_IMAGE_LIEU
-									if image and os.path.exists(os.path.join(d, image))), (None, None))
+	image_route, image_path = next(((r, images_relais.chemin(os.path.join(d, image))) for r, d in ORIGINES_IMAGE_LIEU
+									if image and images_relais.existe(os.path.join(d, image))), (None, None))
 	if not image_route:
 		raise HTTPException(status_code=404, detail=f"Image introuvable : {image}")
 	with Image.open(image_path) as img:
@@ -1574,7 +1576,7 @@ def get_combat_page(
 	# Taille native du portrait : permet de reproduire dans les jetons de combat la portion
 	# d'image cadrée par le joueur (portrait_zoom/portrait_translate), comme dans play_town.
 	try:
-		with Image.open(CHARACTERS_IMAGES_PATH + "/" + character.get("image", "")) as portrait:
+		with Image.open(images_relais.chemin(CHARACTERS_IMAGES_PATH + "/" + character.get("image", ""))) as portrait:
 			portrait_largeur, portrait_hauteur = portrait.size
 	except Exception:
 		portrait_largeur, portrait_hauteur = 100, 100
@@ -1625,7 +1627,7 @@ def get_combat_page(
 		else:
 			base, dossier = "/characters", CHARACTERS_IMAGES_PATH
 		try:
-			with Image.open(dossier + "/" + img) as p:
+			with Image.open(images_relais.chemin(dossier + "/" + img)) as p:
 				largeur, hauteur = p.size
 		except Exception:
 			largeur, hauteur = 100, 100
@@ -1683,6 +1685,8 @@ def get_combat_page(
 			# Catalogue des animations ACTIVES : le journal porte l'id (`vfx.anim`), le
 			# client y lit la découpe de la feuille. Les brouillons en sont exclus.
 			"animations": animations_util.catalogue_payload(find_docs({"type": "animation"}) or []),
+			# Planches des murs dressés : le segment porte le slug (`visuel`), jamais l'image.
+			"murs_visuels": murs_visuels_util.catalogue(),
 			# Musique du DONJON (`musique` du doc `donjon:*`), jouée en boucle ; None hors donjon.
 			"musique": donjon_util.musique_du_donjon(
 				donjon_util.donjon_du_combat(combat_doc, get_doc, find_docs)),
@@ -2077,7 +2081,7 @@ def admin_evenements(request: Request, current_user: Annotated[User, Depends(get
 		return redirect
 	events = find_docs({"type": "event"}) or []
 	pnjs = find_docs({"type": "pnj"}, fields=["_id", "services"]) or []
-	_image_servable = lambda f: any(os.path.exists(os.path.join(d, f)) for _r, d in ORIGINES_IMAGE_LIEU)
+	_image_servable = lambda f: any(images_relais.existe(os.path.join(d, f)) for _r, d in ORIGINES_IMAGE_LIEU)
 	return templates.TemplateResponse(
 		request=request,
 		name="admin_evenements.html",

@@ -26,6 +26,7 @@ import re
 import time
 import uuid
 
+from utils import images_relais
 from utils import proprietes
 from utils.recrutement import RANGS
 
@@ -905,6 +906,7 @@ def icone_affichee(imp: dict, reg: dict, fichiers, regions: dict | None = None) 
 	imposée, ou que le fondateur en voulait une (choix d'un palier précédent)."""
 	choix = (imp or {}).get("icone_carte")
 	offertes = icones_du_palier((imp or {}).get("palier"), fichiers, regions)
+	choix = choix and images_relais.nom_present(choix, [c["fichier"] for c in offertes])
 	if choix and any(c["fichier"] == choix for c in offertes):
 		return choix
 	if not offertes or (not choix and not icone_obligatoire(imp, reg)):
