@@ -93,7 +93,10 @@ Le texte est en langue lisible ; seule sa marge porte une ligne d'hénochien, qu
 
 ## 8. Existant à vérifier avant d'écrire
 
-- `pnj:marchand_grande_bibliotheque` et `pnj:marchand_bibliotheque` sont des fiches **génériques** (« Maître Callimaque », « Dame Guillemette ») ; Delphine et Ingrid ne sont que des noms posés sur le lieu. Il leur faut une fiche propre, services de comptoir conservés.
+- Delphine et Ingrid s'affichent sous ces noms, posés sur leur lieu, mais leurs fiches (`pnj:marchand_grande_bibliotheque`,
+  `pnj:marchand_bibliotheque`) sont **génériques** : « Maître Callimaque », « Dame Guillemette », dialogues de comptoir
+  seuls. Chaque fiche ne sert qu'à un lieu : à réécrire ou à remplacer.
+- **Aucun lieu « carrières »** au dump : sous Lutècia, seules les trois salles du donjon des catacombes existent.
 - `pnj:aelis_de_montfaucon_archives` : déjà trois escortes et la suite vers Mu ; ajouter sans gêner `quete:partir_pour_mu`.
 - `pnj:maelys` : quarante nœuds de rang B et A ; la quête ne prend pas la place d'une épreuve.
 - Énigme : famille `placement` ou `deduction`, à choisir sur ce que chacune sait faire.
@@ -105,9 +108,49 @@ Le texte est en langue lisible ; seule sa marge porte une ligne d'hénochien, qu
 - Quelque chose à faire : un transport, un combat, une dispute, une énigme, un choix.
 - Un après : trois gardes devant une porte ne se regardent plus de la même façon.
 
-## 10. Reste à l'Auteur
+## 10. Questions à élucider avant de programmer
 
-1. Les trois versions du texte (§ 3), et le **seuil** à la place de la porte dans l'original.
-2. Les trois services (§ 5).
-3. L'archiviste en chef : nom, Lignée, portrait.
-4. Le rappel au rang S (§ 6) : maintenant ou plus tard.
+Aucune ligne de générateur avant les réponses de A ; B et C se règlent en lisant le code et le dump.
+
+### A. À trancher par l'Auteur
+
+**Le texte et l'énigme**
+- [ ] A1. L'original parle-t-il bien d'un **seuil**, sans porte ni couleur (§ 3, chronologie) ?
+- [ ] A2. Les trois formulations du § 3 conviennent-elles, et quelle copie est la plus ancienne (proposée : la Bibliothèque) ?
+- [ ] A3. La règle des **trois veilleurs** vaut-elle pour tous les Templiers, ou pour ceux de Lutècia seuls ? Elle devient
+  une coutume du monde : à reporter au lore des institutions.
+- [ ] A4. Le vélin de Maëlys : relevé dans quel donjon ? Sert-il d'indice obligatoire ou de simple aide ?
+
+**Les services**
+- [ ] A5. Temple : quel **seuil** sous Lutècia reçoit la relève, et son changement de couleur est-il montré ?
+- [ ] A6. Institut : où est la **borne** (donjon des catacombes, ou un lieu de carrières à créer) et quels monstres l'occupent ?
+- [ ] A7. Bibliothèque : quel **ouvrage** Ingrid garde-t-elle, et que demande-t-elle en échange ?
+
+**Les personnages**
+- [ ] A8. L'**archiviste en chef** : nom, Lignée, caractère, portrait à produire (coût à annoncer).
+- [ ] A9. Delphine et Ingrid : Lignée, origine de leur dispute ; portraits actuels gardés ou refaits ?
+- [ ] A10. Aénor garde-t-elle elle-même la copie du Temple, ou un Templier du parvis ?
+
+**Les choix**
+- [ ] A11. Nommer Maëlys : quelle suite exacte (froideur, liasse refermée, au rang A seulement ou définitivement) ?
+- [ ] A12. La remise est-elle **définitive**, et peut-on refuser les trois voies ou laisser la quête ouverte ?
+- [ ] A13. Récompenses : XP, bourse, relation ; la copie de la version retenue est-elle un livre lisible ?
+- [ ] A14. Le **rappel à Rome** (rang S) : dans ce lot, ou plus tard ?
+
+### B. À vérifier dans le moteur
+
+- [ ] B1. Une seule quête à étapes, ou plusieurs quêtes enchaînées (une par détenteur) dans un **ordre libre** ? Comment
+  l'énigme attend-elle les trois copies ?
+- [ ] B2. Famille d'énigme : `placement` range-t-elle trois copies dans un ordre, ou faut-il `deduction` ?
+- [ ] B3. Trois remises **exclusives**, vers trois PNJ : le modèle à deux voies du Cocyte tient-il à trois ?
+- [ ] B4. Rapporter la borne : objet gagné au combat, trésor de salle ou objet au sol ? Que se passe-t-il s'il est perdu ou vendu ?
+- [ ] B5. Un choix de dialogue (nommer Maëlys) laisse-t-il une trace relisible **sans condition neuve** ?
+- [ ] B6. La quête facultative peut-elle rester active pendant une épreuve de rang B et pendant le départ pour Mu ?
+
+### C. À vérifier dans le contenu
+
+- [ ] C1. Aélis est-elle présente aux Archives des Seuils pendant tout le rang B, et après son départ pour Mu ? Même question
+  pour Aénor, dont le dialogue suit l'état des portails.
+- [ ] C2. Les fiches de Delphine et d'Ingrid gardent-elles courses, escortes et renseignements après réécriture ?
+- [ ] C3. Aucune réplique en jeu ne contredit la règle des trois (gardes de Jumièges, de l'arche éteinte, du parvis).
+- [ ] C4. Aucune collision d'`_id` ; test du générateur valable avant comme après l'import (CLAUDE.md § 14 bis).
