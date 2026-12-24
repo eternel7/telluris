@@ -272,6 +272,10 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 - [ ] Magie : l'exigence d'arme ne garde pas les capacités des monstres ; auras hostiles et aura à
   `condition` non prises en charge.
 - [ ] Traversées maritimes : la seule mer en jeu est la Manche (6 routes Calais ↔ Douvres).
+- [ ] **Plafonds et garde d'origine (PR #637) : à vérifier sur le serveur.** Avant la mise à jour :
+  `TRUST_PROXY_HOPS=1` dans `.env` si un reverse-proxy est devant l'app (sinon tous les joueurs partagent
+  les mêmes plafonds par IP), `APP_BASE_URL` = adresse publique, puis `docker compose up -d` (⟳ ne relit pas
+  `.env`). Après : connexion, une action en jeu, un message en taverne, connexion Apple si elle est active.
 
 # C. Évoqué ou décidé, jamais réalisé
 
