@@ -720,6 +720,10 @@ CHARGE_MAGIE_PALIERS: dict[str, float] = {
 # construction : la charge ne doit JAMAIS pouvoir être entièrement annulée, sinon
 # l'arbitrage « s'équiper ou canaliser » disparaît.
 CANALISATION_REDUCTION_MAX: int = 90
+# Renfort (%) d'un sort dont les composants CONSOMMÉS sont dépensés, EN PLUS de leur `bonus`
+# écrit : part des effets de base du sort, formules comprises (`sorts.renfort_effets`).
+# 0 = le bonus écrit seul.
+COMPOSANT_CONSOMME_RENFORT_PCT: int = 75
 
 # ── Recrutement d'aventuriers & compagnons ───────────────────────────────────────
 # Un lieu recruteur (tag "recrutement" ou guilde d'aventuriers) affiche un tableau de
@@ -1477,6 +1481,7 @@ def current_world_variables() -> dict:
 		"CHARGE_MAGIQUE_COEF_MAX": CHARGE_MAGIQUE_COEF_MAX,
 		"CHARGE_MAGIE_PALIERS": dict(CHARGE_MAGIE_PALIERS),
 		"CANALISATION_REDUCTION_MAX": CANALISATION_REDUCTION_MAX,
+		"COMPOSANT_CONSOMME_RENFORT_PCT": COMPOSANT_CONSOMME_RENFORT_PCT,
 		"RECRUTEMENT_OFFRE_PAR_SOUS_CATEGORIE": {k: dict(v) for k, v in RECRUTEMENT_OFFRE_PAR_SOUS_CATEGORIE.items()},
 		"RECRUTEMENT_GROUPE_TAILLE_MAX": RECRUTEMENT_GROUPE_TAILLE_MAX,
 		"RECRUTEMENT_BOARD_DUREE_SECONDES": RECRUTEMENT_BOARD_DUREE_SECONDES,
@@ -1657,7 +1662,7 @@ def load_world_variables() -> dict:
 	global SORT_COUT_COEFF, MAGIE_ECOLE_COUT_COEFF, COMPETENCE_COUT_COEFF
 	global CHARGE_MAGIE_FRANCHISE, CHARGE_MAGIE_PEN_MAX, CHARGE_MAGIE_PENTE_SURCHARGE
 	global CHARGE_MAGIE_PEN_PLAFOND, SENSIBILITE_CHARGE_DEFAUT, CHARGE_MAGIQUE_COEF_MAX
-	global CANALISATION_REDUCTION_MAX
+	global CANALISATION_REDUCTION_MAX, COMPOSANT_CONSOMME_RENFORT_PCT
 	global CONCENTRATION_VOL_DIV
 	global RECRUTEMENT_GROUPE_TAILLE_MAX, RECRUTEMENT_BOARD_DUREE_SECONDES, RECRUTEMENT_BOARD_DUREE_JITTER
 	global RECRUTEMENT_PART_BUTIN_MIN, RECRUTEMENT_PART_BUTIN_MAX, RECRUTEMENT_NIVEAU_POINTS_PAR_NIVEAU
@@ -2018,6 +2023,8 @@ def load_world_variables() -> dict:
 	# Borné à 99 : à 100 un seul objet annulerait la charge et l'arbitrage disparaîtrait.
 	CANALISATION_REDUCTION_MAX = min(99, max(0, int(
 		v.get("CANALISATION_REDUCTION_MAX", CANALISATION_REDUCTION_MAX))))
+	COMPOSANT_CONSOMME_RENFORT_PCT = max(0, int(
+		v.get("COMPOSANT_CONSOMME_RENFORT_PCT", COMPOSANT_CONSOMME_RENFORT_PCT)))
 	# Muté EN PLACE (utils/charge_magie lit la table par attribut de module à chaque appel).
 	# Les bornes illisibles sont écartées plutôt que de faire tomber le chargement ; une
 	# table vide ramène tout au palier de surcharge, ce qui reste lisible.
