@@ -18,7 +18,7 @@ FastAPI sur `http://localhost:8000`, CouchDB sur `http://localhost:5984`. Les d�
 
 **Carte 🖥 Serveur de `/admin`** : ⬇ mise à jour de la branche courante sur son amont, ⟳ redémarrage de FastAPI (re-exec du process, même conteneur). Exige `git` dans l'image (apt-get du `Dockerfile`) ; git tourne sous l'identité du **propriétaire du dépôt**, jamais root. ⚠️ Une NOUVELLE dépendance pip, ou une version changée dans `requirements.txt`, exige toujours de reconstruire l'image (`docker compose up -d --build`) ; un dépôt privé, des identifiants git dans le conteneur. Détail : compétence **telluris-admin-tools**.
 
-⚠️ **`TRUST_PROXY_HOPS`** (défaut `0`) — nombre de proxies de confiance devant l'app. À `0`, le plafond par IP compte `request.client.host` : **derrière un reverse-proxy, c'est le proxy**, donc tous les joueurs partagent un seul seau. À `N`, le Nième maillon en partant de la FIN de `X-Forwarded-For` (les précédents viennent du client et s'inventent).
+⚠️ **`TRUST_PROXY_HOPS`** (défaut `0`) — nombre de proxies de confiance devant l'app. À `0`, les plafonds par IP (sceau oublié, connexion, inscription) comptent `request.client.host` : **derrière un reverse-proxy, c'est le proxy**, donc tous les joueurs partagent un seul seau. À `N`, le Nième maillon en partant de la FIN de `X-Forwarded-For` (les précédents viennent du client et s'inventent).
 
 ## Running tests
 
@@ -356,7 +356,10 @@ utils/
                          #   l'inscription AUSSI (`verifier_force`) —, corps du courriel
   courriel.py            # envoi SMTP (stdlib) ; SANS `SMTP_HOST`, le message part dans le JOURNAL
                          #   et `/auth` NE PROPOSE PAS le volet « Sceau Secret oublié ? »
-  cadence.py             # plafond de requêtes par IP — état de PROCESS (dict), ni partagé entre
+  origine.py             # garde anti-CSRF (pur + middleware) : écriture venue d'un AUTRE site → 403
+                         #   (`Sec-Fetch-Site`, sinon `Origin` contre `Host` / `APP_BASE_URL`) ; exempt : retour Apple
+  cadence.py             # plafonds de requêtes par `seau` : sceau oublié, inscription, ÉCHECS de connexion (par IP,
+                         #   et par IP × compte), messages de taverne (par personnage) — état de PROCESS (dict), ni partagé entre
                          #   workers ni conservé au redémarrage ; `TRUST_PROXY_HOPS` pour X-Forwarded-For
   xlsx.py                # writer xlsx OOXML pur stdlib (zipfile) — partagé bestiaire + export tableau admin
   lint_dialogues.py      # contrôle des arbres de dialogue (pur) — partagé CLI dev + bouton /admin
