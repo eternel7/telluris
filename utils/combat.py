@@ -1029,31 +1029,52 @@ def skill_capacite(joueur: dict, source: dict, effets: dict, mode_jet: str, kind
 	return int(joueur.get("cc", 0) or 0)
 
 
-# ── Défis résistibles (duelliste) ─────────────────────────────────────────────────
-# `effets.provocation_resistible` : la cible jette sa VOLONTÉ contre le CHARISME du lanceur ;
-# `provocation_malus` (défis des niveaux supérieurs) retranche à ce jet. Résister ôte la
-# provocation, les états mentaux et l'`abattre` du défi ; ses dégâts, eux, sont pris.
+# ── Défis résistibles ─────────────────────────────────────────────────────────────
+# `effets.provocation_resistible` : la cible jette sa VOLONTÉ contre la `provocation_carac` du
+# lanceur (Cha à défaut) ; `provocation_malus` retranche à ce jet. Résister ôte la provocation,
+# les états mentaux et l'`abattre` du défi ; ses dégâts, eux, sont pris. Une espèce sans esprit
+# y est insensible, un berserker y cède plus volontiers (Auteur, 24/12/2026).
+# Lancé par un MONSTRE, le défi n'impose pas sa cible au joueur : `_malus_provoque`.
 RESISTANCE_PROVOCATION_BASE = 40
+RESISTANCE_PROVOCATION_BERSERKER = 15
+MALUS_PROVOQUE = 20
 
 
-def seuil_resistance_provocation(joueur: dict, monstre: dict, malus: int) -> int:
+def seuil_resistance_provocation(lanceur: dict, cible: dict, malus: int, carac: str = "") -> int:
 	"""d100 ≤ seuil ⇒ la cible résiste. Bornes [5, 95] de tout jet du jeu."""
-	vol = caracts_effectives(monstre).get("Vol", _eff_int(monstre.get("vol")))
-	cha = caracts_effectives(joueur).get("Cha", 0)
-	return max(5, min(95, RESISTANCE_PROVOCATION_BASE + (vol - cha) // 2 - malus))
+	vol = caracts_effectives(cible).get("Vol", _eff_int(cible.get("vol")))
+	affront = caracts_effectives(lanceur).get(carac or "Cha", 0)
+	if ia_monstre.berserker(cible.get("ia")):
+		malus += RESISTANCE_PROVOCATION_BERSERKER
+	return max(5, min(95, RESISTANCE_PROVOCATION_BASE + (vol - affront) // 2 - malus))
 
 
-def _resister_provocation(combat_doc: dict, joueur: dict, monstre: dict, effets: dict) -> dict:
+def _malus_provoque(combat_doc: dict, attaquant: dict, cible: dict) -> int:
+	"""Points de toucher que perd un acteur PROVOQUÉ PAR UN MONSTRE encore debout quand il
+	frappe un autre que lui ; le défi le plus récent l'emporte."""
+	for entree in reversed((attaquant or {}).get("effets_actifs") or []):
+		if entree.get("provocation"):
+			provocateur = _get_monstre(combat_doc, entree.get("provocateur_id"))
+			if provocateur is not None and _debout(provocateur):
+				return 0 if provocateur is cible else MALUS_PROVOQUE
+	return 0
+
+
+def _resister_provocation(combat_doc: dict, lanceur: dict, cible: dict, effets: dict) -> dict:
 	"""Jet de résistance ; rend les effets qui s'appliquent vraiment."""
-	seuil = seuil_resistance_provocation(joueur, monstre, _eff_int(effets.get("provocation_malus")))
-	roll = random.randint(1, 100)
-	resiste = roll <= seuil
+	if _sans_esprit(cible):
+		resiste, texte = True, f"🗿 {cible['nom']} n'a pas d'honneur à blesser : le défi glisse sur lui."
+	else:
+		seuil = seuil_resistance_provocation(lanceur, cible, _eff_int(effets.get("provocation_malus")),
+											 effets.get("provocation_carac") or "")
+		roll = random.randint(1, 100)
+		resiste = roll <= seuil
+		texte = ((f"🛑 {cible['nom']} garde son sang-froid et ignore le défi "
+				  if resiste else f"💢 {cible['nom']} ne supporte pas l'affront ")
+				 + f"(jet {roll} / résistance {seuil}).")
 	combat_doc["log"].append(_avec_etat({
-		"tour": combat_doc["tour"], "acteur": monstre["nom"], "kind": "sys",
-		"texte": (f"🛑 {monstre['nom']} garde son sang-froid et ignore le défi "
-				  if resiste else f"💢 {monstre['nom']} ne supporte pas l'affront ")
-				 + f"(jet {roll} / résistance {seuil}).",
-	}, monstre))
+		"tour": combat_doc["tour"], "acteur": cible["nom"], "kind": "sys", "texte": texte,
+	}, cible))
 	if not resiste:
 		return effets
 	return {k: v for k, v in effets.items()
@@ -1096,9 +1117,10 @@ def _resoudre_coup_capacite(combat_doc: dict, joueur: dict, monstre: dict, sourc
 	Rend `(resultat, jet)`.
 	"""
 	if mode_jet == "magique":
-		seuil = _magic_hit_threshold(joueur.get("toucher_magique", 0), monstre.get("pm_def", 0))
+		seuil = _magic_hit_threshold(joueur.get("toucher_magique", 0)
+									 - _malus_provoque(combat_doc, joueur, monstre), monstre.get("pm_def", 0))
 	else:
-		skill = skill_capacite(joueur, source, effets, mode_jet, canal)
+		skill = skill_capacite(joueur, source, effets, mode_jet, canal) - _malus_provoque(combat_doc, joueur, monstre)
 		seuil = _hit_threshold(skill, _defense_physique(monstre))
 	furtif_coup = _attaque_furtive(joueur, monstre)
 	resistible = _eff_int((effets or {}).get("provocation_resistible")) > 0
@@ -2977,14 +2999,15 @@ def _effets_a_reverser(snap: dict) -> list:
 	plus rien ne fait tomber — permanent et gratuit, donc un exploit. Même raison pour une
 	AURA : elle n'existe que tant que son porteur est à côté. Un effet en TEMPS RÉEL suit
 	tant que son échéance n'est pas passée (`effet_en_cours`). Un ÉTAT MENTAL non plus (sommeil
-	posé sur un joueur par un boss) : il ne gouverne qu'un tour de combat.
+	posé sur un joueur par un boss) : il ne gouverne qu'un tour de combat. Ni un DÉFI, qui
+	meurt avec la présence du monstre qui l'a lancé.
 	"""
 	maintenant = now_epoch()
 	return [
 		{k: v for k, v in eff.items() if k not in ("pose_tour", "maintenu", "maintien")}
 		for eff in (snap or {}).get("effets_actifs") or []
 		if effet_en_cours(eff, maintenant) and not eff.get("maintenu") and not eff.get("aura")
-		and not any(eff.get(c) for c in ETATS_MENTAUX)
+		and not any(eff.get(c) for c in (*ETATS_MENTAUX, "provocation"))
 	]
 
 
@@ -6999,6 +7022,9 @@ def _options_capacite_monstre(combat_doc: dict, monstre: dict, grid: dict) -> li
 								invocations_actives=actives))
 			continue
 		if cap["cible"] == "ennemi":
+			if effets.get("provocation") and provocation_pure(effets) and not any(
+					m is not monstre and _debout(m) for m in combat_doc["monstres"]):
+				continue   # seul, il n'a personne à couvrir : le défi ne servirait à rien
 			portee = max(1, int(portee_effective(cap, caracts) or 1))
 			for j in _cibles_visibles(combat_doc, monstre):
 				if _cheby(monstre, j) > portee or not _vue_acteurs(grid["cells"], monstre, j):
@@ -7028,7 +7054,12 @@ def _coup_capacite_monstre(combat_doc: dict, monstre: dict, victime: dict, cap: 
 	else:
 		skill = _eff_int(monstre.get("cd")) if mode_jet == "cd" and monstre.get("cd") else _eff_int(monstre.get("cc"))
 		seuil = _hit_threshold(skill, _defense_physique(victime))
-	jet = _resoudre_jet(monstre, victime, seuil)
+	resistible = _eff_int(effets.get("provocation_resistible")) > 0
+	if resistible and provocation_pure(effets):
+		jet = {"roll": 0, "seuil": seuil, "touche": True, "critique": False, "fumble": False,
+			   "mult_degats": 1, "furtif": False}   # DÉFI PUR : la volonté est le seul jet
+	else:
+		jet = _resoudre_jet(monstre, victime, seuil)
 	nom = cap.get("nom", "Capacité")
 	anim = cap.get("animation") or monstre.get("animation")
 	if not jet["touche"]:
@@ -7067,7 +7098,12 @@ def _coup_capacite_monstre(combat_doc: dict, monstre: dict, victime: dict, cap: 
 			}, victime))
 	if _debout(victime):
 		source = source or {"id": cap["id"], "nom": nom, "icon": cap.get("icon", "✨")}
-		_appliquer_effet_sur_cible(combat_doc, victime, source, effets, combat_doc["tour"])
+		if resistible:
+			effets = _resister_provocation(combat_doc, monstre, victime, effets)
+		pose = _appliquer_effet_sur_cible(combat_doc, victime, source, effets, combat_doc["tour"])
+		if pose and pose.get("provocation"):
+			pose.update(provocateur_id=monstre.get("id"), provocateur_nom=monstre["nom"],
+						malus_provoque=MALUS_PROVOQUE)
 	return avant - victime["currentPV"], jet
 
 
@@ -8791,7 +8827,7 @@ def _frapper_monstre_coup(combat_doc: dict, attaquant: dict, monstre: dict, prof
 						  skill: int, notation: str, furtif: bool) -> tuple:
 	"""UN coup d'une arme (cf. `_frapper_monstre`) : jet, localisation, dégâts, journal,
 	effet d'arme. `skill`/`notation` viennent de `coups_du_profil`, `furtif` de l'attaque."""
-	seuil = _hit_threshold(skill, _defense_physique(monstre))
+	seuil = _hit_threshold(skill - _malus_provoque(combat_doc, attaquant, monstre), _defense_physique(monstre))
 	jet = _resoudre_jet(attaquant, monstre, seuil, furtif=furtif)
 	roll = jet["roll"]
 	if not jet["touche"]:

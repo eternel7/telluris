@@ -60,7 +60,7 @@ ENTREES = [
 	  remplace="volee_de_taille"),
 	A(6, "Coup de grâce", "💀", "frappe", "saignee", "Là où l'ennemi a déjà cédé, il achève."),
 	L(6, "Cri de défi", "📢", "rage", "Il frappe son bouclier et hurle à travers la mêlée : la bête ne voit plus que lui, le temps que sa volonté tient.",
-	  {"cible": "ennemi", "jet": "cc", "portee": "3+{Vol/30}", "cout_pm": 25, "effets": {"provocation": 1, "duree": "2+{Vol/40}"}},
+	  {"cible": "ennemi", "jet": "cc", "portee": "3+{Vol/30}", "cout_pm": 25, "effets": {"provocation": 1, "provocation_resistible": 1, "provocation_malus": 25, "provocation_carac": "Vol", "duree": "2+{Vol/40}"}},
 	  remplace="defi"),
 	A(6, "Vague d'acier", "🌊", "zone_cone", "impact_eclat_dore/cone_tueur_demon", "Un revers en éventail qui ouvre la mêlée."),
 	# signature recalibrée (~1,15 × l'archétype généré du niveau)

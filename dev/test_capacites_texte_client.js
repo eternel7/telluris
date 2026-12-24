@@ -37,6 +37,13 @@ test('condition de terrain listée sous la compétence', () => {
 	assert.strictEqual(_compLigneDesc(pasFeutres),
 		'🥷 furtivité +4 · 🗺️ seulement en terrain : sous-terrain, grotte, mine');
 });
+test('défi résistible : caractéristique de la vocation, Cha à défaut', () => {
+	const defi = { provocation: 1, provocation_resistible: 1 };
+	assert.ok(_sortEffetsLabel(defi).includes('(résistance Vol/Cha)'));
+	assert.ok(_sortEffetsLabel({ ...defi, provocation_carac: 'R', provocation_malus: 20 })
+		.includes('(résistance Vol/R −20)'));
+	assert.ok(!_sortEffetsLabel({ provocation: 1 }).includes('résistance'));
+});
 test('sans condition : rien d\'ajouté', () => {
 	assert.strictEqual(_conditionLabel(furtivite), '');
 	assert.strictEqual(_conditionLabel({ condition: {} }), '');

@@ -312,6 +312,15 @@ CATALOGUE = [
 			"grimoires et recettes compris. N'écrit que les docs absents du dump le plus récent.",
 	},
 	{
+		"id": "gen_defis_elargis",
+		"label": "📢 Défis élargis (vocations, chefs humanoïdes)",
+		"argv": _py("gen_defis_elargis.py"),
+		"ecrit": "Écrit jsons/defis_elargis_a_importer.json.",
+		"description": "Résistance et malus sur sept capacités provocantes du duelliste, du guerrier, du "
+			"paladin et du templier ; « Défi du chef » aux boss et chefs humanoïdes qui se battent de "
+			"front. À importer après les murs et défis. N'écrit que les docs qui diffèrent du dump.",
+	},
+	{
 		"id": "gen_ambidextre",
 		"label": "⚔️ Passive Ambidextre (combat à deux armes)",
 		"argv": _py("gen_ambidextre.py"),

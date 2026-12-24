@@ -267,6 +267,8 @@ def verifier_competence(doc, prefixe, ids_existants=None, vocations_connues=None
 		if not (eff_norm.get("duree") or (eff_norm.get("formules") or {}).get("duree")):
 			erreurs.append(f"{prefixe} : `provocation` sans `duree` — l'effet ne serait "
 						   f"jamais posé (part à durée)")
+	if eff_norm.get("provocation_carac") and eff_norm["provocation_carac"] not in CARACTS_FORMULE:
+		erreurs.append(f"{prefixe} : `provocation_carac` inconnue : {eff_norm['provocation_carac']}")
 
 	# (4 quinquies) ÉCHANGE DE PLACE : il permute le lanceur et la cible DÉSIGNÉE (allié ou
 	# ennemi) — sur soi ou sur une passive, il n'y aurait personne avec qui permuter.
