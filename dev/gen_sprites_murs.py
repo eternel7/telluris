@@ -29,7 +29,7 @@ from utils.murs_visuels import CHUTE, MONTEE, VISUELS  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "templates", "resources", "icons", "murs")
 OGA = "https://opengameart.org/sites/default/files/"
-# Toutes CC0 (domaine public), relevées le 24/12/2026 — pages : icons/murs/license.txt.
+# Toutes CC0 (domaine public), relevées le 24/12/2026 — crédits : sounds/license.txt.
 SOURCES = {
 	"springvfxpack.zip": "springvfxpack.zip",
 	"barrier.png": "barrier000_0.png",
