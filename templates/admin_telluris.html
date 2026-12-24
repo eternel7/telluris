@@ -269,6 +269,7 @@
 					<button class="dl-btn menu-rapide-btn" type="button" title="Autres actions"
 						aria-label="Autres actions" aria-haspopup="menu" aria-expanded="false">⋮</button>
 					<div class="menu-rapide-liste" role="menu" hidden>
+						<button role="menuitem" type="button" data-srv-menu="longue">⬇ Mise à jour longue (arrière-plan)</button>
 						<button role="menuitem" type="button" data-srv-menu="modifs">📝 Voir les modifications locales</button>
 						<button role="menuitem" type="button" data-srv-menu="commit">⬆ Commit + push des modifications locales (PR)</button>
 						<button role="menuitem" type="button" data-srv-menu="revenir">↩ Revenir à un commit précédent</button>
@@ -1076,6 +1077,18 @@ async function srvVerifier() {
 
 srvVerif.addEventListener('click', srvVerifier);
 
+function srvBilanMaj(d) {
+	if (d.a_jour) { setStatusOn(srvStatus, '✓ Déjà à jour.', 'ok'); return; }
+	setStatusOn(srvStatus, '✓ ' + d.avant.hash + ' → ' + d.apres.hash + ' · ' + (d.nb_fichiers || 0)
+		+ ' fichier(s) modifié(s).' + (d.redemarrage_conseille ? ' Redémarrer pour appliquer.' : ''), 'ok');
+	srvJournal([
+		(d.commits || []).length ? 'Commits :\n' + d.commits.join('\n') : '',
+		d.instantane ? '\nInstantané de sécurité des modifs locales : ' + d.instantane + ' (git stash list)' : '',
+		(d.fichiers || []).length ? '\nFichiers :\n' + d.fichiers.join('\n') : '',
+	]);
+	srvRestart.classList.toggle('conseille', !!d.redemarrage_conseille);
+}
+
 srvMaj.addEventListener('click', async () => {
 	if (!confirm('Mettre à jour le code du serveur ?\nLes modifications locales non commitées seront conservées.')) return;
 	srvBoutons(false);
@@ -1085,15 +1098,7 @@ srvMaj.addEventListener('click', async () => {
 		const r = await fetch('/admin/serveur/mettre-a-jour', { method: 'POST' });
 		const d = await r.json().catch(() => ({}));
 		if (!r.ok) { setStatusOn(srvStatus, 'Refusé : ' + (d.detail || r.status), 'err'); return; }
-		if (d.a_jour) { setStatusOn(srvStatus, '✓ Déjà à jour.', 'ok'); return; }
-		setStatusOn(srvStatus, '✓ ' + d.avant.hash + ' → ' + d.apres.hash + ' · ' + (d.nb_fichiers || 0)
-			+ ' fichier(s) modifié(s).' + (d.redemarrage_conseille ? ' Redémarrer pour appliquer.' : ''), 'ok');
-		srvJournal([
-			(d.commits || []).length ? 'Commits :\n' + d.commits.join('\n') : '',
-			d.instantane ? '\nInstantané de sécurité des modifs locales : ' + d.instantane + ' (git stash list)' : '',
-			(d.fichiers || []).length ? '\nFichiers :\n' + d.fichiers.join('\n') : '',
-		]);
-		srvRestart.classList.toggle('conseille', !!d.redemarrage_conseille);
+		srvBilanMaj(d);
 	} catch (e) {
 		setStatusOn(srvStatus, 'Erreur réseau : ' + e.message, 'err');
 	} finally {
@@ -1138,7 +1143,8 @@ srvRestart.addEventListener('click', async () => {
 	setTimeout(sonder, 1500);
 });
 
-srvCharger(false).catch(e => setStatusOn(srvStatus, 'État indisponible : ' + e.message, 'err'));
+// Page rouverte pendant une mise à jour longue : on reprend le suivi.
+srvCharger(false).then(d => { if (d.maj_longue_en_cours) srvSuivreLongue(); }).catch(e => setStatusOn(srvStatus, 'État indisponible : ' + e.message, 'err'));
 
 // ── Serveur : menu ⋮ (modifs locales, commit + push, retour arrière, code, journal) ──
 // Un seul panneau sous la carte, rempli par l'entrée choisie ; ✕ le ferme sans rien engager.
@@ -1350,7 +1356,39 @@ async function srvJournalServeur() {
 	await charger();
 }
 
+// ⬇ Mise à jour longue : tâche de fond du serveur, suivie par sondage — ni proxy ni délai de git
+// ne la coupent, et fermer la page ne l'arrête pas.
+async function srvMajLongue() {
+	if (!confirm('Lancer la mise à jour en arrière-plan ?\nPour les grosses mises à jour : elle continue même si cette page est fermée. '
+		+ 'Les modifications locales non commitées seront conservées.')) return;
+	srvBoutons(false);
+	srvJournal([]);
+	setStatusOn(srvStatus, 'Lancement de la mise à jour longue…');
+	try { await srvPost('/admin/serveur/maj-longue'); }
+	catch (e) { setStatusOn(srvStatus, 'Refusé : ' + e.message, 'err'); srvBoutons(true); return; }
+	srvSuivreLongue();
+}
+
+async function srvSuivreLongue() {
+	srvBoutons(false);
+	let d = null;
+	try { d = await srvJson('/admin/serveur/maj-longue'); }
+	catch (e) { setStatusOn(srvStatus, 'Suivi momentanément coupé (' + e.message + '), nouvel essai…'); }
+	if (!d || d.en_cours) {
+		if (d) setStatusOn(srvStatus, 'Mise à jour longue : ' + d.etape + '… ' + srvDuree(d.secondes));
+		setTimeout(srvSuivreLongue, 2000);
+		return;
+	}
+	if (d.erreur) setStatusOn(srvStatus, 'Mise à jour longue : ' + d.erreur, 'err');
+	else if (d.resultat) srvBilanMaj(d.resultat);
+	else setStatusOn(srvStatus, 'Le serveur a redémarré pendant la mise à jour : cliquer sur « Vérifier ».', 'err');
+	srvBoutons(true);
+	srvCharger(false).catch(() => {});
+}
+function srvDuree(s) { return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + (s % 60) + ' s'; }
+
 const SRV_MENU = {
+	longue: srvMajLongue,
 	modifs: () => srvModifs(false), commit: () => srvModifs(true), revenir: srvRevenir,
 	code: srvVerifierCode, journal: srvJournalServeur,
 };

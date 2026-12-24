@@ -10,6 +10,8 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
+import time
 
 import pytest
 
@@ -139,6 +141,55 @@ def test_verrou_une_seule_mise_a_jour():
 		srv._VERROU.release()
 
 
+def _attendre_longue():
+	fin = time.time() + 10
+	while srv.etat_longue()["en_cours"] and time.time() < fin:
+		time.sleep(0.01)
+	return srv.etat_longue()
+
+
+def test_maj_longue_repond_aussitot_patiente_et_rend_le_bilan():
+	"""La requête n'attend pas git ; une seule à la fois ; aucune commande au délai court."""
+	feu, delais, f = threading.Event(), [], Faux(diff="a.webp\0")
+
+	def lent(argv, timeout=60, **kw):
+		delais.append(timeout)
+		if "merge" in argv:
+			feu.wait(10)
+		return f(argv, timeout)
+
+	try:
+		etat, err = srv.lancer_longue(lent)
+		assert err is None and etat["en_cours"] and etat["resultat"] is None
+		assert srv.lancer_longue(lent)[1][0] == 409
+	finally:
+		feu.set()
+	fin = _attendre_longue()
+	assert not fin["en_cours"] and fin["erreur"] is None and fin["resultat"]["nb_fichiers"] == 1
+	assert min(delais) >= srv.DELAI_LONG_S
+	assert not srv._VERROU.locked()
+
+
+def test_maj_longue_rend_le_refus_et_survit_a_une_exception():
+	srv.lancer_longue(Faux(status=" M main.py\0", diff="main.py\0"))
+	assert "main.py" in _attendre_longue()["erreur"]
+
+	def casse(argv, timeout=60, **kw):
+		raise OSError("disque")
+	srv.lancer_longue(casse)
+	assert "disque" in _attendre_longue()["erreur"]
+	assert not srv._VERROU.locked()
+
+
+def test_fusion_coupee_par_le_delai_ne_pretend_pas_l_arbre_intact():
+	f = Faux(diff="a.webp\0")
+
+	def coupe(argv, timeout=60, **kw):
+		return (124, "délai dépassé (60 s) : merge") if "merge" in argv else f(argv, timeout)
+	_, err = srv.mettre_a_jour(coupe)
+	assert err[0] == 504 and "intact" not in err[1]
+
+
 def test_redemarrage_reexec_meme_argv():
 	vu = []
 	t = srv.programmer_redemarrage(exec_fn=lambda p, a: vu.append((p, a)), delai=0, sleep=lambda s: None)
@@ -213,6 +264,16 @@ def test_git_reel_modif_locale_conservee(depots):
 	assert res["instantane"]
 	stash = subprocess.run(["git", "stash", "list"], cwd=serveur, capture_output=True, text=True).stdout
 	assert "admin-maj" in stash
+
+
+@pytestmark_git
+def test_git_reel_maj_longue(depots):
+	auteur, serveur = depots
+	_pousser(auteur, "a.py", "a = 2\n")
+	assert srv.lancer_longue()[1] is None
+	srv.etat(fetch=False)
+	fin = _attendre_longue()
+	assert fin["erreur"] is None and (serveur / "a.py").read_text(encoding="utf-8") == "a = 2\n"
 
 
 @pytestmark_git

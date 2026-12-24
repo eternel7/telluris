@@ -58,6 +58,14 @@ _IDENTITE_STASH = ("-c", "user.name=Telluris admin", "-c", "user.email=admin@tel
 
 _VERROU = threading.Lock()
 
+# Mise à jour LONGUE (menu ⋮) : plancher du délai accordé à CHAQUE commande git, en secondes. La
+# mise à jour ordinaire coupe la fusion à 60 s — trop court pour un millier d'images sur un NAS.
+DELAI_LONG_S = 1800
+_ETAPES = {"fetch": "téléchargement", "merge": "écriture des fichiers"}
+# État de la dernière mise à jour longue — de PROCESS : perdu au redémarrage.
+_LONGUE = {"en_cours": False}
+_VERROU_LONGUE = threading.Lock()
+
 
 class GitAbsent(RuntimeError):
 	"""L'exécutable git n'est pas installé dans le conteneur."""
@@ -208,7 +216,9 @@ def etat(run_fn=executer, fetch=True, diag_fn=diagnostic_droits) -> dict:
 		"locaux": [], "retard": None, "avance": None, "commits_retard": [],
 		"fetch_ok": None, "fetch_erreur": "",
 	}
-	ok, out = _ok(run_fn, "status", "--porcelain=v1", "-z", "--untracked-files=all")
+	# Pendant une mise à jour longue : ne pas prendre `index.lock`, la fusion échouerait dessus.
+	libre = {"env_extra": {"GIT_OPTIONAL_LOCKS": "0"}} if _LONGUE["en_cours"] else {}
+	ok, out = _ok(run_fn, "status", "--porcelain=v1", "-z", "--untracked-files=all", **libre)
 	if ok:
 		res["locaux"] = fichiers_locaux(out)
 	if not amont:
@@ -294,6 +304,10 @@ def _mettre_a_jour(run_fn, maintenant):
 
 	commits = _commits(run_fn, "HEAD..@{u}")
 	ok, out = _ok(run_fn, "merge", "--ff-only", "--no-edit", "@{u}")
+	if not ok and out.startswith("délai dépassé"):
+		return None, (504, "Fusion INTERROMPUE en cours d'écriture : une partie des fichiers est peut-être "
+						   "déjà à jour. Relancer par ⋮ « Mise à jour longue » ; si git signale "
+						   "« index.lock », ce verrou est resté de la fusion coupée. " + out.strip()[-400:])
 	if not ok:
 		return None, (409, "git merge --ff-only a refusé (arbre de travail intact) : "
 						   + out.strip()[-800:])
@@ -304,6 +318,42 @@ def _mettre_a_jour(run_fn, maintenant):
 		# Code Python ET templates : Jinja2 garde ses templates compilés en cache.
 		"redemarrage_conseille": bool(amont_modifie),
 	}, None
+
+
+def lancer_longue(run_fn=executer, maintenant=time.time) -> tuple:
+	"""La MÊME mise à jour, en tâche de fond et sans délai court : la réponse part aussitôt, donc
+	aucun proxy n'a le temps de couper (504). Le client suit par `etat_longue`."""
+	with _VERROU_LONGUE:
+		if _LONGUE["en_cours"] or _VERROU.locked():
+			return None, (409, "Une mise à jour est déjà en cours.")
+		_LONGUE.clear()
+		_LONGUE.update(en_cours=True, etape="contrôles", debut=maintenant(), resultat=None, erreur=None)
+
+	def patient(argv, timeout=60, **kw):
+		_LONGUE["etape"] = next((_ETAPES[a] for a in argv if a in _ETAPES), "contrôles")
+		return run_fn(argv, timeout=max(timeout, DELAI_LONG_S), **kw)
+
+	def _go():
+		res, erreur = None, None
+		try:
+			res, erreur = mettre_a_jour(patient, maintenant)
+		except GitAbsent:
+			erreur = (503, "git n'est pas installé dans le conteneur.")
+		except Exception as e:
+			erreur = (500, f"Mise à jour interrompue : {e}")
+		_LONGUE.update(resultat=res, erreur=erreur[1] if erreur else None, fin=maintenant())
+		_LONGUE["en_cours"] = False                         # en DERNIER : le client lit alors le bilan
+
+	threading.Thread(target=_go, name="telluris-maj-longue", daemon=True).start()
+	return etat_longue(maintenant), None
+
+
+def etat_longue(maintenant=time.time) -> dict:
+	"""Suivi, SANS appeler git : en cours, étape, durée, puis bilan ou erreur."""
+	e = dict(_LONGUE)
+	fin = maintenant() if e["en_cours"] else e.get("fin")
+	return {"en_cours": e["en_cours"], "etape": e.get("etape"), "resultat": e.get("resultat"),
+			"erreur": e.get("erreur"), "secondes": round(fin - e["debut"]) if fin and "debut" in e else None}
 
 
 def _identique_amont(run_fn, chemin) -> bool:
