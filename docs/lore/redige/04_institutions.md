@@ -47,7 +47,7 @@ On y fait reconnaître sa vocation, puis l'on gravit les rangs, chacun marqué d
 | Argent | D |
 | Or | C |
 | Platine | B |
-| Mythril | A |
+| Mithril | A |
 | Orichalque | S |
 | Adamantite | S+ |
 

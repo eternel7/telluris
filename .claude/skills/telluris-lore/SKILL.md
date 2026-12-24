@@ -90,7 +90,7 @@ Répétées en tête de presque chaque séance : elles valent pour **tout** text
 | Argent | D | 21 – 30 |
 | Or | C | 31 – 40 |
 | Platine | B | 41 – 50 |
-| Mythril | A | 51 – 60 |
+| Mithril | A | 51 – 60 |
 | Orichalque | S | 61 – 80 |
 | Adamantite | S+ | 81 + |
 

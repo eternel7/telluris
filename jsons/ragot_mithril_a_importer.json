@@ -1,0 +1,185 @@
+{
+  "docs": [
+    {
+      "_id": "pnj:ragot_archisuppot",
+      "type": "pnj",
+      "nom": "Ragot",
+      "race": "humain",
+      "vocation": "lettre",
+      "portrait": "archisuppot_humain_m_cour_des_miracles01.webp",
+      "description": "Archisuppôt de la Cour des Miracles : un ancien écolier de la Montagne, maigre, à qui manquent deux dents, qui enseigne l'argot aux gueux et reçoit les étrangers. Au-dessus de lui, le Grand Coësre, que personne ne nomme.",
+      "dialogue": {
+        "noeud_depart": "accueil",
+        "noeuds": {
+          "accueil": {
+            "texte": "Assis sur un tonneau, un homme maigre défait un bandage qui ne cachait rien et le roule avec soin. Ses yeux descendent jusqu'à votre bourse, s'y arrêtent, remontent. « Tiens. Quelqu'un qui n'est pas d'ici et qui entre quand même. Tu cherches ton chemin, ou tu cherches quelque chose ? »",
+            "choix": [
+              {
+                "id": "broche",
+                "label": "« Pourquoi tout le monde regarde ma carte de guilde ? »",
+                "next": "broche",
+                "condition": {
+                  "rang_min": {
+                    "cite": "lieu:lutecia",
+                    "rang": "A"
+                  }
+                }
+              },
+              {
+                "id": "coesre",
+                "label": "« Qui commande ici ? »",
+                "next": "coesre"
+              },
+              {
+                "id": "ecole",
+                "label": "« Vous enseignez quoi ? »",
+                "next": "ecole"
+              },
+              {
+                "id": "miracles",
+                "label": "« Ces infirmes… »",
+                "next": "miracles"
+              },
+              {
+                "id": "cristaux",
+                "label": "« On vend des cristaux jaunes, par ici ? »",
+                "next": "cristaux"
+              },
+              {
+                "id": "antichambre",
+                "label": "« Il y aurait du travail, pour le Grand Coësre ? »",
+                "next": "antichambre",
+                "influence": "pnj:grand_coesre"
+              },
+              {
+                "id": "partir",
+                "label": "« Je ne fais que passer. »",
+                "next": "passer"
+              }
+            ]
+          },
+          "broche": {
+            "texte": "« Du mithril. » Il siffle entre ses dents qui manquent. « Ici, on n'en voit qu'une fois l'an, et jamais au cou de quelqu'un qui marche tout seul. » Derrière vous, deux cagoux cessent de parler. « Garde-la sous ta chemise. Pas pour nous. Pour ceux qui passent la nuit à la Grève. »",
+            "choix": [
+              {
+                "id": "autre",
+                "label": "« Autre chose. »",
+                "next": "accueil"
+              },
+              {
+                "id": "partir",
+                "label": "« Je repasserai. »",
+                "next": "fin"
+              }
+            ]
+          },
+          "coesre": {
+            "texte": "Il rit sans bruit. « Personne, si on te demande. » Il se penche. « Le Grand Coësre. Tu ne le verras pas. Moi, je l'ai vu trois fois, et les trois fois ce n'était pas le même. » Il se redresse. « Les cagoux font la loi dans la cour, les archisuppôts font l'école. Moi, je fais l'école. »",
+            "choix": [
+              {
+                "id": "autre",
+                "label": "« Autre chose. »",
+                "next": "accueil"
+              },
+              {
+                "id": "partir",
+                "label": "« Je repasserai. »",
+                "next": "fin"
+              }
+            ]
+          },
+          "ecole": {
+            "texte": "« L'argot, pardi. » Il compte sur ses doigts : « le jobelin, le narquois, le blesche. Qui parle comme nous passe partout où nous passons. Qui ne parle pas… » Il désigne la ruelle tordue, derrière vous. « … retrouve rarement la sortie du premier coup. » Il lisse sa robe rapiécée. « J'étais écolier sur la Montagne. On m'y a appris le latin. Ici, l'argot rapporte davantage. »",
+            "choix": [
+              {
+                "id": "clerc",
+                "label": "« Et en ville, qui parle l'argot ? »",
+                "next": "clerc"
+              },
+              {
+                "id": "autre",
+                "label": "« Autre chose. »",
+                "next": "accueil"
+              },
+              {
+                "id": "partir",
+                "label": "« Je repasserai. »",
+                "next": "fin"
+              }
+            ]
+          },
+          "clerc": {
+            "texte": "« Plus de monde que tu ne crois. » Il tire un fil de son bandage, le casse. « Le petit clerc de la Maison aux Piliers, par exemple. Il tient deux registres, à ce qu'on raconte. Un pour le conseil, et un qu'il ne montre à personne. » Il hausse les épaules. « Ou bien c'est un cagou qui l'a inventé pour se rendre intéressant. Ici, on invente beaucoup. »",
+            "choix": [
+              {
+                "id": "autre",
+                "label": "« Autre chose. »",
+                "next": "accueil"
+              },
+              {
+                "id": "partir",
+                "label": "« Je repasserai. »",
+                "next": "fin"
+              }
+            ]
+          },
+          "miracles": {
+            "texte": "Près du feu, un aveugle compte ses pièces une à une à la lueur des braises ; un estropié se lève, étire son dos, accroche sa béquille à un clou. Ragot hausse les épaules. « Les miracles. Tous les soirs. » Il sourit de toutes les dents qui lui restent. « Le jour, la ville paie pour ne pas les voir. Le soir, ils lui rendent ses yeux et ses jambes. Personne ne se plaint. »",
+            "choix": [
+              {
+                "id": "autre",
+                "label": "« Autre chose. »",
+                "next": "accueil"
+              },
+              {
+                "id": "partir",
+                "label": "« Je repasserai. »",
+                "next": "fin"
+              }
+            ]
+          },
+          "cristaux": {
+            "texte": "Il regarde à droite, puis à gauche, puis éclate de rire. « Des jaunes ? Ici ? » Il baisse la voix. « Il en remonte des catacombes plus que les Templiers n'en comptent, à ce qu'on dit. Et pas tous par l'Enclos. » Il reprend son bandage. « Moi, j'en ai jamais vu un. Mais je connais trois cagoux qui jurent en avoir tenu. Ça fait trois histoires, et pas une qui se ressemble. »",
+            "choix": [
+              {
+                "id": "autre",
+                "label": "« Autre chose. »",
+                "next": "accueil"
+              },
+              {
+                "id": "partir",
+                "label": "« Je repasserai. »",
+                "next": "fin"
+              }
+            ]
+          },
+          "passer": {
+            "texte": "« C'est ce qu'ils disent tous. » Il reprend son bandage là où il l'avait laissé.",
+            "choix": [
+              {
+                "id": "partir",
+                "label": "« Je repasserai. »",
+                "next": "fin"
+              }
+            ]
+          },
+          "antichambre": {
+            "texte": "Il remet le bandage en place, sur un bras qui n'a rien. « Le Grand Coësre, il cause pas aux étrangers. » Un sourire où manquent deux dents. « Moi, si. Pour lui. »",
+            "choix": [
+              {
+                "id": "autre",
+                "label": "« Autre chose. »",
+                "next": "accueil"
+              },
+              {
+                "id": "partir",
+                "label": "« Je repasserai. »",
+                "next": "fin"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -16,7 +16,7 @@ Derrière les murailles, on se distingue par la richesse et le rang, jamais par 
 
 ## La Guilde et ses rangs
 
-La Guilde est le seul chemin légal vers la fortune pour qui n'est pas noble. Ses rangs vont du **Cuivre** (F) à l'**Adamantite** (S+), en passant par le Fer, l'Argent, l'Or, le Platine, le Mythril et l'Orichalque. Les quêtes les plus hautes engagent la survie d'une cité tout entière.
+La Guilde est le seul chemin légal vers la fortune pour qui n'est pas noble. Ses rangs vont du **Cuivre** (F) à l'**Adamantite** (S+), en passant par le Fer, l'Argent, l'Or, le Platine, le Mithril et l'Orichalque. Les quêtes les plus hautes engagent la survie d'une cité tout entière.
 
 ## Les portails
 
