@@ -333,8 +333,8 @@ Fait le 20/12 : la séance et ses reports, les gardiens de l'Hekla interrogeable
 les traces des Grigori de D à B, l'amorce d'Yggdrasil. Fait le 22/12 : le face-à-face avec Métatron, la révélation du
 Paradis selon la raison de départ, l'indice du mur rouge, la question propre d'Yggdrasil.
 
-- [ ] **Indices personnels à Mu** [§ 8 Acte II, § 11.3] : rien, à Mu, ne touche encore aux malheurs initiaux
-  du héros (`intro.raison`) ; seule l'Hekla le fait (registre de Minos). Sans causalité certaine.
+- [x] **Indices personnels à Mu** [§ 8 Acte II, § 11.3] (24/12) : `dev/gen_fil_personnel_mu.py`, à importer — Échidna
+  croit que les dieux font les héros en leur ôtant leur maison, puis en doute ; Aélis la contredit ; retour après l'Hekla.
 - [ ] **Courants d'héritiers des Grigori** [§ 6.4, § 7] : conservateurs, chercheurs, dissidents, héritiers
   autoproclamés — décidés, aucun en jeu. Forme et première voix à trancher (personnalité d'influence de Lutècia ?
   `plan_traces_grigori.md`) ; opposition par l'influence seulement.

@@ -131,7 +131,7 @@ Ces rencontres ne doivent jamais former une chronologie cohérente.
 
 ## 8 bis. Le registre des entrées : les origines du personnage
 
-À l'intro, le personnage a répondu à « Pourquoi avoir quitté les tiens ? ». Le moteur garde sa réponse dans `character.intro.raison` : `pillage`, `famine`, `exil` ou `secret`. Aucun contenu ne s'en servait encore ; la condition de dialogue `intro_raison` existe déjà dans `utils/pnj.py`. L'Enfer est le premier lieu où ce choix revient, parce que la prison **juge** et qu'elle **tient registre**.
+À l'intro, le personnage a répondu à « Pourquoi avoir quitté les tiens ? ». Le moteur garde sa réponse dans `character.intro.raison` : `pillage`, `famine`, `exil` ou `secret`. La condition de dialogue `intro_raison` le lit (`utils/pnj.py`). À Mu, Échidna **devine** à partir de ce que l'aventurier lui répond (`dev/gen_fil_personnel_mu.py`, 24/12/2026) ; l'Enfer est le premier lieu qui **sait**, parce que la prison **juge** et qu'elle **tient registre**.
 
 **Ouverture, la même pour tous** : au 2ᵉ cercle, Minos enroule sa queue pour assigner un cercle au vivant, puis s'arrête. « Tu n'es pas entré ici pour la première fois aujourd'hui. Tu es entré quand tu as quitté les tiens. » Comment le sait-il ? Le jeu ne le dit jamais.
 
