@@ -214,6 +214,9 @@ Relevé du 19/12 (dump `20261219-134050`) : aucun lieu sans image, aucune image 
   `dev/convertir_jpg_webp.py`) : `towns/armurerie_europe02`, `towns/armurerie_europe03`,
   `pnj/diseur_de_loi_hobbit_m_reykjavik01`, `pnj/gouverneur_nain_m_reykjavik01`. La base cite le WebP ; le JPG
   est à supprimer ou à renommer s'il doit servir.
+- [ ] **Quinze images dont le WebP de même nom montre AUTRE chose** (passe « relais » du 24/12, liste :
+  `python dev/convertir_jpg_webp.py relais compter`) : dont les quatre ci-dessus, `towns/armurerie_europe01/04`,
+  `towns/auberge_europe04/05`, `battle_maps/map0021/0022`. À renommer ou à supprimer.
 - [ ] **Treize portraits en double** dans les tirages (recrues, guides) : leur JPG, restauré parce qu'un doc
   d'état le cite, coexiste avec son WebP. Les quelque 290 JPG gardés pour les docs d'état ne passeront en WebP
   qu'avec une réécriture de ces docs.

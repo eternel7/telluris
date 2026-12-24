@@ -31,7 +31,7 @@ import json
 import re
 from pathlib import Path
 
-from utils import lore
+from utils import images_relais, lore
 
 CHEMIN = lore.RACINE / "lore" / "chronologie.json"
 # Images des cartouches et médaillons : préfixe = mount statique de main.py.
@@ -233,7 +233,7 @@ def image_existe(rel) -> bool:
 	parties = rel.split("/")
 	if parties[0] not in PREFIXES_IMAGE or ".." in parties or "" in parties:
 		return False
-	return (RESSOURCES / rel).is_file()
+	return images_relais.existe(str(RESSOURCES / rel))
 
 
 def url_image(rel: str) -> str:

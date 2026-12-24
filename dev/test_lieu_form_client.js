@@ -50,7 +50,7 @@ function extraire(nom) {
 }
 
 for (const f of ['_capaciteAccordee', '_capacitesDe', '_tagsApres', '_fusionLieu',
-				 '_escRe', '_portraitsPourCategorie', '_nomDepuisPortrait',
+				 '_escRe', '_nlImageServie', '_portraitsPourCategorie', '_nomDepuisPortrait',
 				 '_casesEnTexte', '_casesDepuisTexte', '_basculerCase',
 				 '_probaLue', '_nlLigneDepuisEntree', '_fusionPnjEntrees', '_pnjDoublons',
 				 '_probaPersonne', '_lieuxDuPnj',
@@ -752,6 +752,12 @@ t('le tenancier nommé garde son nom', () => {
 		_nomDepuisPortrait('marchand_clement_varnepierre_laboratoire_d_alchimie.png',
 						   'laboratoire_d_alchimie'),
 		'Clement Varnepierre');
+});
+
+t('une image convertie en WebP reste sélectionnée sous son nom servi', () => {
+	assert.strictEqual(_nlImageServie('a.png', ['a.webp']), 'a.webp');
+	assert.strictEqual(_nlImageServie('a.jpg', ['a.jpg', 'a.webp']), 'a.jpg');
+	assert.strictEqual(_nlImageServie('absente.png', ['a.webp']), 'absente.png');
 });
 
 console.log(`\n${passes} test(s) OK, ${echecs} échec(s).`);

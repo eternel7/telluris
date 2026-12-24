@@ -26,8 +26,10 @@ import sys
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import gen_images_magasins as magasins  # noqa: E402
 from detourer_image import detourer  # noqa: E402
+from utils import images_relais  # noqa: E402
 
 RACINE = magasins.RACINE
 TOWNS = magasins.DOSSIER_TOWNS
@@ -162,7 +164,7 @@ def toutes():
 									  "ratio": "3:2", "genre": "icone"}
 	for p in PALIERS_CARTE:
 		ref = generique(p)
-		with Image.open(os.path.join(TOWNS, ref)) as im:
+		with Image.open(images_relais.chemin(os.path.join(TOWNS, ref))) as im:
 			ratio = magasins_ratio(*im.size)
 		for m in MILIEUX:
 			out[f"colonie_{p}_{m}01"] = {"titre": f"{NOMS_PALIER[p]} — {MILIEUX[m][1]}", "prompt": prompt_carte(p, m),
@@ -181,7 +183,7 @@ def magasins_ratio(w, h):
 
 def _ref_b64(nom):
 	"""Image de référence ~1 Mpx ; une icône RGBA est posée sur le magenta du fond demandé."""
-	im = Image.open(os.path.join(TOWNS, nom))
+	im = Image.open(images_relais.chemin(os.path.join(TOWNS, nom)))
 	if im.mode in ("RGBA", "LA", "P"):
 		im = im.convert("RGBA")
 		fond = Image.new("RGBA", im.size, FOND_ICONE + (255,))
@@ -400,7 +402,7 @@ def modeles():
 		gen = par_id[f"lieu:modele_colonie_{p}"]
 		for m in MILIEUX:
 			image = man["images"].get(f"colonie_{p}_{m}01")
-			if not image or not os.path.exists(os.path.join(TOWNS, image)):
+			if not image or not images_relais.existe(os.path.join(TOWNS, image)):
 				continue
 			doc = modele_de_milieu(gen, p, m, image)
 			ancien = par_id.get(doc["_id"])

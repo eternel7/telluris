@@ -11,6 +11,10 @@
 # Usage : python dev/convertir_jpg_webp.py compter|appliquer
 #         python dev/convertir_jpg_webp.py reimporter [dump]   ← images déjà converties : fichier d'import
 #           refait sur un dump plus récent (remplacé = nom .jpg cité dont seul le .webp est sur le disque)
+#         python dev/convertir_jpg_webp.py relais compter|appliquer   ← PNG ET JPG de `DOSSIERS_RELAIS`,
+#           SANS import ni réécriture : le serveur sert le WebP sous l'ancien nom (utils/images_relais.py).
+#           Garde ce qu'un doc d'état cite dans N'IMPORTE LEQUEL des dumps présents, et l'original
+#           quand le WebP n'est pas plus léger.
 
 import glob
 import json
@@ -19,7 +23,7 @@ import re
 import sys
 from multiprocessing import Pool
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESSOURCES = os.path.join(RACINE, "templates", "resources")
@@ -33,6 +37,9 @@ CODE = ["main.py", "utils/**/*.py", "routers/**/*.py", "db/**/*.py", "models/**/
 		"templates/**/*.js", "dev/*.py", "dev/*.js", "tests/**/*.py", "tests/donnees/*.json", "docs/**/*.md",
 		"docs/lore/*.json", "CLAUDE.md", ".claude/skills/**/*.md"]
 HORS_CODE = ("docs/archives/",)   # sources du lore figées (telluris-lore)
+DOSSIERS_RELAIS = ("pnj", "towns", "characters", "battle_maps")
+EXT_RELAIS = (".png",) + EXT
+QUALITE_RELAIS = 90
 SEUIL_IDENTIQUE = 2.0   # écart moyen de gris (0-255) sous lequel deux images sont la même
 
 
@@ -65,9 +72,15 @@ def _noms(v, out):
 	return out
 
 
+def _gris(chemin):
+	"""Vignette de gris, posée sur un fond neutre : la couleur cachée sous un pixel transparent (que le
+	WebP ne garde pas) ne compte pas."""
+	im = Image.open(chemin).convert("RGBA")
+	return Image.alpha_composite(Image.new("RGBA", im.size, (128, 128, 128, 255)), im).convert("L").resize((64, 40))
+
+
 def _ecart(a, b):
-	A = Image.open(a).convert("L").resize((64, 40))
-	B = Image.open(b).convert("L").resize((64, 40))
+	A, B = _gris(a), _gris(b)
 	pa, pb = A.tobytes(), B.tobytes()
 	return sum(abs(x - y) for x, y in zip(pa, pb)) / len(pa)
 
@@ -184,12 +197,97 @@ def reimporter(nom=None):
 	print("→", os.path.relpath(SORTIE, RACINE))
 
 
+def _tous_les_noms(v, out):
+	"""Toute chaîne, clés comprises, réduite à son nom de fichier."""
+	if isinstance(v, str):
+		out.add(v.rsplit("/", 1)[-1].lower())
+		out.update(m.lower() for m in re.findall(r"[^\s\"'/\\(),:;<>=`|]+\.(?:png|jpe?g)", v, re.I))
+	elif isinstance(v, dict):
+		for k, x in v.items():
+			_tous_les_noms(k, out)
+			_tous_les_noms(x, out)
+	elif isinstance(v, list):
+		for x in v:
+			_tous_les_noms(x, out)
+	return out
+
+
+def plan_relais():
+	"""(à convertir, doublons identiques, homonymes différents, gardés) — listes de (source, cible)."""
+	joueurs = set()
+	for f in glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")):
+		for d in _dump(os.path.basename(f))[1]:
+			if _est_etat(d):
+				_tous_les_noms(d, joueurs)
+	assert joueurs, "aucun dump : impossible de savoir ce que les joueurs utilisent"
+	a_convertir, doublons, differents, gardes = [], [], [], []
+	for dossier in DOSSIERS_RELAIS:
+		chemin = os.path.join(RESSOURCES, dossier)
+		noms = sorted(os.listdir(chemin))
+		cibles = [_webp(n).lower() for n in noms if n.lower().endswith(EXT_RELAIS)]
+		for nom in noms:
+			if not nom.lower().endswith(EXT_RELAIS):
+				continue
+			paire = (os.path.join(chemin, nom), os.path.join(chemin, _webp(nom)))
+			if nom.lower() in joueurs:
+				gardes.append(paire)
+			elif os.path.exists(paire[1]):
+				with Image.open(paire[0]) as a, Image.open(paire[1]) as b:
+					memes = a.size == b.size
+				(doublons if memes and _ecart(*paire) < SEUIL_IDENTIQUE else differents).append(paire)
+			elif cibles.count(_webp(nom).lower()) > 1:   # x.png et x.jpg : une seule cible
+				differents.append(paire)
+			else:
+				a_convertir.append(paire)
+	return a_convertir, doublons, differents, gardes
+
+
+def _convertir_relais(paire):
+	"""Écrit le WebP, le RELIT, puis retire l'original. → (avant, après) ; après = None si gardé."""
+	src, cible = paire
+	with Image.open(src) as brut:
+		icc = brut.info.get("icc_profile")
+		im = ImageOps.exif_transpose(brut)
+		im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "PA") or "transparency" in im.info else "RGB")
+	im.save(cible, "WEBP", quality=QUALITE_RELAIS, method=6, **({"icc_profile": icc} if icc else {}))
+	avant, apres = os.path.getsize(src), os.path.getsize(cible)
+	with Image.open(cible) as w:
+		w.load()
+		bon = w.size == im.size and _ecart(src, cible) < SEUIL_IDENTIQUE
+	if not bon or apres >= avant:
+		os.remove(cible)
+		return src, avant, None
+	os.remove(src)
+	return src, avant, apres
+
+
+def relais(ecrire):
+	a_convertir, doublons, differents, gardes = plan_relais()
+	poids = lambda l: sum(os.path.getsize(s) for s, _ in l) / 1e6
+	for titre, l in (("à convertir", a_convertir), ("doublons d'un WebP identique (original retiré)", doublons),
+					 ("WebP homonyme d'une AUTRE image (rien ne bouge)", differents), ("utilisés par des joueurs (gardés)", gardes)):
+		print(f"{titre} : {len(l)} ({poids(l):.0f} Mo)")
+	for s, _ in differents:
+		print("   ≠", os.path.relpath(s, RESSOURCES))
+	if not ecrire:
+		return
+	with Pool() as pool:
+		res = pool.map(_convertir_relais, a_convertir, chunksize=2)
+	for s, _ in doublons:
+		os.remove(s)
+	faits = [r for r in res if r[2] is not None]
+	print(f"converties : {len(faits)}, {sum(r[1] for r in faits) / 1e6:.0f} → {sum(r[2] for r in faits) / 1e6:.0f} Mo")
+	print("gardées telles quelles (WebP plus lourd ou infidèle) :", [os.path.basename(r[0]) for r in res if r[2] is None])
+
+
 def main():
 	sys.stdout.reconfigure(encoding="utf-8")
+	if len(sys.argv) == 3 and sys.argv[1] == "relais" and sys.argv[2] in ("compter", "appliquer"):
+		return relais(sys.argv[2] == "appliquer")
 	if len(sys.argv) in (2, 3) and sys.argv[1] == "reimporter":
 		return reimporter(sys.argv[2] if len(sys.argv) == 3 else None)
 	if len(sys.argv) != 2 or sys.argv[1] not in ("compter", "appliquer"):
-		raise SystemExit("Usage : convertir_jpg_webp.py compter|appliquer")
+		raise SystemExit("Usage : convertir_jpg_webp.py [relais] compter|appliquer")
 	ecrire = sys.argv[1] == "appliquer"
 	nom_dump, docs, a_convertir, doublons, differents, gardes, remplaces = plan()
 	nouveaux = docs_reecrits(docs, remplaces)

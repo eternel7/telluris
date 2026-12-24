@@ -8,7 +8,7 @@ import json
 import os
 import random
 
-from utils import acces, combat
+from utils import acces, combat, images_relais
 
 RACINE = os.path.join(os.path.dirname(__file__), "..")
 RESSOURCES = os.path.join(RACINE, "templates", "resources")
@@ -69,7 +69,7 @@ def test_chaque_image_existe():
 
 def test_cinq_proteges_ont_un_portrait_dans_pnj():
 	for p in MISSIONS.PROTEGES_AMPOULE + MISSIONS.PROTEGES_DELEGATION + [MISSIONS.PROTEGE_HUGUES]:
-		assert os.path.isfile(os.path.join(RESSOURCES, "pnj", p["image"])), p["prenom"]
+		assert images_relais.existe(os.path.join(RESSOURCES, "pnj", p["image"])), p["prenom"]
 
 
 def _regions(cells, dims):

@@ -13,6 +13,7 @@ from db.config import get_doc, find_docs, save_doc
 from models import character_stats
 from utils import fabrication
 from utils import filtres_boutique
+from utils import images_relais
 from utils import montures
 from utils import recits
 from utils.characters import (
@@ -1277,7 +1278,7 @@ def _lieu_image_route(lieu_doc: dict) -> tuple[str | None, str | None]:
 	if img not in _image_route_memo:
 		trouve = (None, None)
 		for route, path in _IMAGE_ROUTES:
-			if os.path.exists(os.path.join(path, img)):
+			if images_relais.existe(os.path.join(path, img)):
 				trouve = (img, route)
 				break
 		_image_route_memo[img] = trouve

@@ -48,7 +48,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from utils import grille_image, image_bords  # noqa: E402
+from utils import grille_image, image_bords, images_relais  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOSSIER_JSONS = os.path.join(RACINE, "jsons")
@@ -86,12 +86,12 @@ def trouver_image(nom: str):
 	if os.path.isabs(nom) and os.path.exists(nom):
 		return nom
 	direct = os.path.join(RESSOURCES, nom)
-	if os.path.exists(direct):
-		return direct
+	if images_relais.existe(direct):
+		return images_relais.chemin(direct)
 	for dossier in DOSSIERS_IMAGE:
 		candidat = os.path.join(RESSOURCES, dossier, nom)
-		if os.path.exists(candidat):
-			return candidat
+		if images_relais.existe(candidat):
+			return images_relais.chemin(candidat)
 	return None
 
 

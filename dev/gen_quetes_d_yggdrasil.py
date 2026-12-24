@@ -47,7 +47,7 @@ def _charger(nom):
 H = _charger("gen_quetes_de_l_hekla")
 P = _charger("gen_quetes_du_paradis")
 import gen_monstres_yggdrasil as M  # noqa: E402
-from utils import calendrier, lint_dialogues  # noqa: E402
+from utils import calendrier, images_relais, lint_dialogues  # noqa: E402
 
 V = H.V
 choix, noeud, ajouter_choix, sans_rev = V.choix, V.noeud, V.ajouter_choix, V.sans_rev
@@ -174,7 +174,7 @@ PORTRAITS_COPIES = tuple(p for _d, p in IMAGES.values() if p.endswith(("_transpa
 
 
 def _au_depot(nom):
-	return any(os.path.exists(os.path.join(RESSOURCES, d, nom)) for d in ("towns", "battle_maps", "maps", "pnj"))
+	return any(images_relais.existe(os.path.join(RESSOURCES, d, nom)) for d in ("towns", "battle_maps", "maps", "pnj"))
 
 
 def image_de(cle):

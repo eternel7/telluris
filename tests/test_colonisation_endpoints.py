@@ -307,14 +307,14 @@ def test_le_mini_plan_vient_du_lieu_modele_et_reste_aux_gerants(monde, monkeypat
 	rc = monde["rc"]
 	fondateur = _perso()
 	imp_id = _fonder(monde, fondateur)
-	monkeypatch.setattr(rc.os.path, "exists", lambda chemin: True)
+	monkeypatch.setattr(rc.images_relais, "existe", lambda chemin: True)
 	modele = monde["get"](monde["docs"][imp_id]["modele"])
 	plan = _appel(monde, fondateur, rc.ici, None)["plan"]
 	assert plan["dimensions"] == {"x": modele["dimensions"]["x"], "y": modele["dimensions"]["y"]}
 	assert plan["entrees"] == modele["entrees"] and plan["image"].endswith("/" + modele["image"])
 	visiteur = _perso("v", lieu=imp_id, position=dict(fondateur["position"]))
 	assert "plan" not in _appel(monde, visiteur, rc.ici, None)
-	monkeypatch.setattr(rc.os.path, "exists", lambda chemin: False)
+	monkeypatch.setattr(rc.images_relais, "existe", lambda chemin: False)
 	assert _appel(monde, fondateur, rc.ici, None)["plan"] is None, "image absente du disque : pas de plan"
 
 

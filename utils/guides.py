@@ -27,6 +27,7 @@ import uuid
 from utils import escorte
 from utils.espece_source import espece_source
 from utils import focalisation
+from utils import images_relais
 from utils import montures
 from utils import quetes
 from utils import recrutement
@@ -329,7 +330,7 @@ def nom_cite_quittee(lieu_id: str, get_doc_fn) -> str:
 	return lieu_label(get_doc_fn(depart) or {}, depart)
 
 
-def image_adieu(guide: dict, existe_fn=os.path.isfile) -> str:
+def image_adieu(guide: dict, existe_fn=images_relais.existe) -> str:
 	"""URL de sa version « full » (le guide dans son décor), à défaut de son portrait : un guide
 	au portrait de repli (`portrait_voc`) n'a pas de version full. La version full peut être dans un
 	autre format que le portrait (portrait JPG gardé par un doc d'état, full passé en WebP)."""

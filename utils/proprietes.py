@@ -42,6 +42,7 @@ from utils.characters import item_ref_weight, resolve_item_ref, poids_bounds, ti
 from utils import consommables
 from utils import enseignes_icones
 from utils import contenants
+from utils import images_relais
 from utils import marche
 from utils import negoce
 from utils import zones as zones_util
@@ -397,7 +398,7 @@ def images_du_type(tdef: dict, fichiers, regions: dict | None) -> list[dict]:
 	regions = regions or {}
 	presents = set(fichiers or [])
 	out = []
-	defaut = (tdef or {}).get("image")
+	defaut = images_relais.nom_present((tdef or {}).get("image"), presents)
 	if defaut and defaut in presents:
 		out.append({"fichier": defaut, "region": "", "label": "Image d'origine"})
 	if not type_id or not regions:

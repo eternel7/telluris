@@ -99,6 +99,8 @@ CHEVEUX = ["aux cheveux noirs", "aux cheveux châtains", "aux cheveux roux", "au
 # dev/gabarits_metiers.py (consigne de l'auteur, 10/10). `METIERS` garde la forme d'avant (1re
 # variante) pour les appelants qui ne lisent que « qui » ou les clés.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from utils import images_relais  # noqa: E402
 from gabarits_metiers import (  # noqa: E402
 	BATIMENT_GRANDE_MAISON, FACADE as FACADE_VARIANTES, PORTRAIT as PORTRAIT_VARIANTES)
 
@@ -1067,7 +1069,7 @@ def _portrait_b64(chemin):
 	"""Portrait du tenancier ramené à ~1 Mpx en JPEG puis base64 : bruts, les 62 portraits
 	(~1,2 Mo chacun) gonflaient le JSONL du lot sans rien apporter à la référence."""
 	from PIL import Image
-	im = Image.open(chemin).convert("RGB")
+	im = Image.open(images_relais.chemin(chemin)).convert("RGB")
 	r = (1_000_000 / (im.width * im.height)) ** 0.5
 	if r < 1:
 		im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
@@ -1208,7 +1210,7 @@ def _liberer():
 
 def _envoyer_portrait(nom):
 	"""Dépose le portrait du tenancier dans le dossier `input/` de ComfyUI ; rend son nom là-bas."""
-	with open(os.path.join(DOSSIER_PNJ, nom), "rb") as f:
+	with open(images_relais.chemin(os.path.join(DOSSIER_PNJ, nom)), "rb") as f:
 		octets = f.read()
 	borne = "----telluris" + zlib.crc32(octets).__format__("x")
 	corps = (f"--{borne}\r\nContent-Disposition: form-data; name=\"overwrite\"\r\n\r\ntrue\r\n"
@@ -1545,8 +1547,8 @@ def portrait_facade(cite, facade, race, sexe, categorie):
 	"""Gemini INTERACTIF (~0,04 €) : portrait du tenancier d'une façade de `towns/` GARDÉE pour un
 	lieu ultérieur. Écrit dans `pnj/` (prochain nom libre) et inscrit la paire dans
 	dev/batch/<cite>/images/reserve.json — aucun lieu n'y est rattaché, aucun import."""
-	chemin = os.path.join(DOSSIER_TOWNS, facade)
-	if not os.path.exists(chemin):
+	chemin = images_relais.chemin(os.path.join(DOSSIER_TOWNS, facade))
+	if not chemin:
 		raise SystemExit(f"ERREUR : {facade} absente de towns/.")
 	cite_nom = (_lieux().get(cite) or {}).get("label") or NOMS_CITES.get(cite) or _slug(cite).capitalize()
 	requete = requete_gemini(prompt_tenancier_depuis_facade(race, sexe.upper(), categorie, cite_nom),
