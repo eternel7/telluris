@@ -8,8 +8,9 @@
 
 from utils import combat as combat_mod
 from utils.combat import build_joueur_snapshot, resolve_action
+from models import character_stats
 from utils.sorts import (
-	INVOCATION_NOMBRE_MAX, doc_effectif, effets_effectifs, normaliser_sort,
+	INVOCATION_NOMBRE_MAX, _part_entiere, doc_effectif, effets_effectifs, normaliser_sort,
 	sort_de_depart_valide, sorts_depart_par_vocation,
 )
 
@@ -85,7 +86,8 @@ def test_les_renforts_s_additionnent_au_bloc_invocation():
 	s = _invocation()
 	doc = doc_effectif(s, effets_effectifs(s, ["item:crocs", "item:os"]))
 	assert doc["invocation"]["nombre"] == 3
-	assert doc["invocation"]["duree"] == 6
+	# 3 + 2 (consommé) + 1 (catalyseur) + le renfort du consommé (test_sorts_composant_consomme)
+	assert doc["invocation"]["duree"] == 6 + _part_entiere(3, character_stats.COMPOSANT_CONSOMME_RENFORT_PCT)
 	assert s["invocation"] == {"espece": "espece:loup", "profil": "", "nombre": 2, "duree": 3}, \
 		"la vue normalisée n'est jamais mutée"
 
@@ -130,7 +132,8 @@ def test_une_invocation_renforcee_appelle_plus_de_creatures_plus_longtemps(monke
 
 	assert "error" not in res
 	assert len(res["invoques"]) == 2
-	assert all(i["restants"] == 5 for i in res["invoques"])
+	attendu = 5 + _part_entiere(3, character_stats.COMPOSANT_CONSOMME_RENFORT_PCT)
+	assert all(i["restants"] == attendu for i in res["invoques"])
 
 
 def test_un_entretien_reduit_est_celui_qui_est_preleve(monkeypatch):

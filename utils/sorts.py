@@ -4,7 +4,8 @@
 # étendu d'une clé `degats` (notation dés, ex. "2D6"). Deux modes d'utilisation :
 # sans composant (PM seuls, effet de base) ou avec composant(s) — chaque entrée de
 # `composants` [{item, consomme, bonus}] ajoute son `bonus` (même schéma qu'`effets`)
-# aux effets de base. Composant `consomme:true` = retiré du sac (gros bonus) ;
+# aux effets de base. Composant `consomme:true` = retiré du sac (gros bonus, PLUS un
+# pourcentage du sort lui-même : cf. `renfort_effets`) ;
 # `consomme:false` = catalyseur, il suffit de le porter (sac ou équipé, bonus moindre).
 #
 # Apprentissage : le personnage stocke `sorts_connus` (liste d'ids). Un sort de niveau n
@@ -203,6 +204,71 @@ def _fusionner_formules(a: dict, b: dict) -> dict:
 	return out
 
 
+# ── Renfort des composants CONSOMMÉS ─────────────────────────────────────────────
+# Dépenser un composant ajoute son `bonus` écrit ET `COMPOSANT_CONSOMME_RENFORT_PCT` % des
+# effets de BASE du sort : le gain suit donc le niveau et les caracts du lanceur. Jamais le
+# bonus d'un autre composant, ni ce qui changerait la nature du sort (saut, vol, lien de
+# vie, drain, partage, états, nombre de créatures), ni son coût en PV.
+RENFORT_CLES_ENTIERES = ("pv", "pm", "duree", "esquive", "furtivite", "regen_pv", "regen_pm")
+RENFORT_NOTATIONS = ("degats", "degats_pm", "soin")
+# PM d'entretien retirés en plus par round (plancher 1 PM, cf. `doc_effectif`).
+RENFORT_MAINTIEN = 1
+
+
+def _part_entiere(valeur: int, pct: float) -> int:
+	"""`pct` % d'un entier SIGNÉ, arrondi au plus proche, au moins 1 en valeur absolue."""
+	valeur = int(valeur or 0)
+	if not valeur or pct <= 0:
+		return 0
+	part = max(1, int(abs(valeur) * pct / 100 + 0.5))
+	return part if valeur > 0 else -part
+
+
+def _part_notation(notation: str, pct: float) -> str:
+	"""`pct` % d'une notation RÉSOLUE, en moyenne : dés entiers gardés, reste en bonus plat
+	(« 5D10+8 » à 75 % → « 3D10+10 »). Au moins 1."""
+	notation = str(notation or "").upper().replace(" ", "")
+	if not notation or pct <= 0:
+		return ""
+	des, plat = [], 0.0
+	for signe, n, faces in re.findall(r"([+-]?)(\d*)D(\d+)", notation):
+		part = int(n or "1") * pct / 100
+		entier = 0 if signe == "-" else int(part)
+		if entier:
+			des.append(f"{entier}D{faces}")
+		plat += (part - entier) * (int(faces) + 1) / 2 * (-1 if signe == "-" else 1)
+	for mod in re.findall(r"[+-]?\d+", re.sub(r"[+-]?\d*D\d+", "", notation)):
+		plat += int(mod) * pct / 100
+	fixe = int(max(0.0, plat) + 0.5)
+	if fixe or not des:
+		des.append(str(max(1, fixe)))
+	return "+".join(des)
+
+
+def renfort_effets(base: dict, caracts: dict, pct: float) -> dict:
+	"""`pct` % des effets de BASE d'un sort (vue normalisée) pour CE lanceur — bloc d'effets
+	partiel, sans aucun tirage."""
+	if pct <= 0:
+		return {}
+	soin = resoudre_notation((base or {}).get("soin") or "", caracts)
+	eff = {**resoudre_effets({**(base or {}), "soin": ""}, caracts), "soin": soin}
+	out = {cle: _part_notation(eff.get(cle), pct) for cle in RENFORT_NOTATIONS}
+	out.update({cle: _part_entiere(eff.get(cle), pct) for cle in RENFORT_CLES_ENTIERES})
+	out["buffs"] = {c: _part_entiere(v, pct) for c, v in (eff.get("buffs") or {}).items() if v}
+	return out
+
+
+def _renfort_doc(sort: dict, pct: float) -> dict:
+	"""Part du renfort qui porte sur le DOC (cf. `doc_effectif`) : tours d'une invocation
+	non maintenue, entretien d'un sort maintenu."""
+	if pct <= 0:
+		return {}
+	if est_maintenu(sort):
+		return {"maintien_reduction": RENFORT_MAINTIEN}
+	inv = (sort or {}).get("invocation")
+	return {"invocation_duree": _part_entiere(inv.get("duree"), pct)} if inv else {}
+
+
 def resoudre_effets(effets: dict, caracts: dict, des_fn=None) -> dict:
 	"""CHOKEPOINT de résolution d'un effet au LANCEMENT — copie, jamais de mutation.
 
@@ -210,10 +276,13 @@ def resoudre_effets(effets: dict, caracts: dict, des_fn=None) -> dict:
 	- `soin` : tiré UNE fois (`des_fn`, `combat.roll_dice` par défaut) et ajouté à `pv` —
 	  une zone de soin sert tous ses bénéficiaires du même jet ;
 	- `formules` : chaque champ entier reçoit sa valeur, puis le sous-bloc disparaît ;
+	- `amplification` (composants consommés, cf. `effets_effectifs`) : renfort ajouté, puis
+	  le sous-bloc disparaît ;
 	- re-clamps : champs non signés ≥ 0, pourcentages ≤ 100.
 	Un effet sans formule ni soin ressort à l'identique."""
 	eff = dict(effets or {})
 	formules = eff.pop("formules", None) or {}
+	amplification = eff.pop("amplification", None)
 	soin = str(eff.get("soin") or "").strip()
 	for cle in ("degats", "degats_pm"):
 		if est_formule(eff.get(cle)):
@@ -246,6 +315,17 @@ def resoudre_effets(effets: dict, caracts: dict, des_fn=None) -> dict:
 							 ("partage_soin", PARTAGE_SOIN_PCT_MAX), ("saut", SAUT_DISTANCE_MAX)):
 			if cle in eff:
 				eff[cle] = min(plafond, eff[cle])
+	if amplification:
+		renfort = renfort_effets(amplification["base"], caracts, amplification["pct"])
+		for cle in ("degats", "degats_pm"):
+			eff[cle] = concat_degats(eff.get(cle, ""), renfort.get(cle, ""))
+		soin = concat_degats(soin, renfort.get("soin", ""))
+		for cle in RENFORT_CLES_ENTIERES:
+			eff[cle] = int(eff.get(cle) or 0) + renfort.get(cle, 0)
+		buffs = dict(eff.get("buffs") or {})
+		for c, v in (renfort.get("buffs") or {}).items():
+			buffs[c] = int(buffs.get(c, 0) or 0) + v
+		eff["buffs"] = {c: v for c, v in buffs.items() if v}
 	if soin:
 		if des_fn is None:
 			# Import PARESSEUX : `utils.combat` importe ce module.
@@ -857,11 +937,28 @@ def composants_etat(sort: dict, character: dict) -> list:
 
 def effets_effectifs(sort: dict, composants_engages: list) -> dict:
 	"""Effets du sort avec les bonus des composants dont l'id figure dans
-	`composants_engages` (liste d'ids item, déjà re-vérifiés par l'appelant)."""
+	`composants_engages` (liste d'ids item, déjà re-vérifiés par l'appelant).
+
+	Un composant CONSOMMÉ engagé pose en plus `amplification` {pct, base} : `resoudre_effets`
+	l'applique une fois les caracts du lanceur connues. Les renforts du DOC (invocation,
+	entretien), sans formule, sont ajoutés ici."""
 	engages = set(composants_engages or [])
-	bonus = [c["bonus"] for c in (sort or {}).get("composants") or []
-			 if c.get("item") in engages]
-	return fusionner_effets((sort or {}).get("effets") or {}, bonus)
+	base = (sort or {}).get("effets") or {}
+	choisis = [c for c in (sort or {}).get("composants") or [] if c.get("item") in engages]
+	out = fusionner_effets(base, [c["bonus"] for c in choisis])
+	pct = _pct_renfort(sort) * sum(1 for c in choisis if c.get("consomme"))
+	if pct > 0:
+		out["amplification"] = {"pct": pct, "base": base}
+		for cle, v in _renfort_doc(sort, pct).items():
+			out[cle] = _as_int(out.get(cle)) + v
+	return out
+
+
+def _pct_renfort(sort: dict) -> float:
+	"""Renfort (%) apporté par CHAQUE composant consommé du sort : le total se partage entre
+	eux, un sort à deux consommés n'est donc pas renforcé deux fois."""
+	nb = sum(1 for c in (sort or {}).get("composants") or [] if c.get("consomme"))
+	return character_stats.COMPOSANT_CONSOMME_RENFORT_PCT / nb if nb else 0
 
 
 def doc_effectif(sort: dict, effets: dict) -> dict:
@@ -1487,9 +1584,12 @@ def sorts_depart_par_vocation(find_docs, rules_vocations) -> dict:
 
 # ── Payloads UI ──────────────────────────────────────────────────────────────────
 
-def _composants_payload(sort: dict, character: dict, resolve_ref_doc) -> list:
-	"""Composants avec disponibilité + nom/icône résolus pour l'affichage."""
+def _composants_payload(sort: dict, character: dict, resolve_ref_doc, caracts: dict) -> list:
+	"""Composants avec disponibilité + nom/icône résolus pour l'affichage. Le `bonus` d'un
+	consommé comprend son renfort : le joueur lit ce que sa dépense apporte VRAIMENT."""
 	out = []
+	pct = _pct_renfort(sort)
+	renfort = {**renfort_effets(sort.get("effets") or {}, caracts, pct), **_renfort_doc(sort, pct)}
 	for c in composants_etat(sort, character):
 		doc = resolve_ref_doc(c["item"]) or {}
 		out.append({
@@ -1497,7 +1597,7 @@ def _composants_payload(sort: dict, character: dict, resolve_ref_doc) -> list:
 			"nom": doc.get("nom", c["item"]),
 			"icon": doc.get("icon", "❔"),
 			"consomme": c["consomme"],
-			"bonus": c["bonus"],
+			"bonus": fusionner_effets(renfort, [c["bonus"]]) if c["consomme"] and pct > 0 else c["bonus"],
 			"disponible": c["disponible"],
 		})
 	return out
@@ -1568,7 +1668,7 @@ def liste_sorts_payload(character: dict, get_doc, contexte: str,
 			"sensibilite_charge": sort["sensibilite_charge"],
 			"cout_pm_effectif": charge_magie.cout_pm_effectif(sort["cout_pm"], _pen(sort)),
 			"maintien_effectif": charge_magie.maintien_effectif(temps["maintien"], _pen(sort)),
-			"composants": _composants_payload(sort, character, get_doc),
+			"composants": _composants_payload(sort, character, get_doc, caracts),
 			# Pouvoir d'un objet porté (🏆) : nom de l'objet, sinon None (sort appris).
 			"accorde_par": sort.get("accorde_par"),
 		})
