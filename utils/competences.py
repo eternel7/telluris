@@ -33,12 +33,13 @@ from utils.sorts import (
 	CIBLE_DEFAUT, CIBLES, INCANTATION_PA_DEFAUT, INCANTATION_PA_MAX, JETS,
 	MAINTIEN_PM_MAX, _bonus_dict, _portee_de_doc, _sensibilite_charge, _temps_de_doc,
 	apercu_effets, capacite_utilisable_combat, concat_degats, portee_effective, resoudre_temps,
-	capacite_utilisable_exploration, famille_de, familles_exclues, part_durative,
+	mur_effectif, capacite_utilisable_exploration, famille_de, familles_exclues, part_durative,
 )
 from utils.zones_effet import normaliser_zone
 from utils import pieges
 from utils import exigence_arme
 from utils import exigence_caract
+from utils import murs
 
 MODES = ("passive", "active")
 # JETS vient de utils.sorts (source unique partagée avec les sorts) ; seul le DÉFAUT
@@ -104,6 +105,8 @@ def normaliser_competence(doc) -> dict | None:
 		# Zone d'effet (ou None) — même bloc et même règle que les sorts
 		# (cf. utils/zones_effet.py). Absente ⇒ la seule case de la cible.
 		"zone": normaliser_zone(doc.get("zone")),
+		# Mur dressé (utils/murs.py), ou None — même bloc que les sorts.
+		"mur": murs.normaliser_mur(doc.get("mur")),
 		"effets": _bonus_dict(doc.get("effets")),
 		# Condition d'activation optionnelle : {"battle_map_tags": [...]} — la
 		# compétence n'agit en combat que si la carte porte l'un de ces tags
@@ -297,6 +300,8 @@ def bonus_passifs(character: dict, get_doc) -> dict:
 	auras: list = []
 	regen_pv = regen_pm = esquive = 0
 	detection_pieges = desamorcage = ambidextre = pistage = riposte = 0
+	venin_arme = vengeance = 0
+	fureur: dict = {}
 	armes = _ArmesPortees(character, get_doc)
 	for comp in competences_connues_docs(character, get_doc):
 		if not est_passive(comp) or comp.get("condition"):
@@ -341,6 +346,10 @@ def bonus_passifs(character: dict, get_doc) -> dict:
 		ambidextre = max(ambidextre, min(1, _as_int(eff.get("ambidextre"))))
 		pistage = max(pistage, min(1, _as_int(eff.get("pistage"))))
 		riposte = max(riposte, min(1, _as_int(eff.get("riposte"))))
+		venin_arme = max(venin_arme, _as_int(eff.get("venin_arme")))
+		vengeance = max(vengeance, _as_int(eff.get("vengeance")))
+		for k, v in (eff.get("fureur") or {}).items():
+			fureur[k] = max(fureur.get(k, 0), _as_int(v))
 	# Pièges, ambidextrie : clés lues `.get(…, 0)` partout (snapshot de combat) — un agrégat
 	# d'avant ne les porte pas, et n'en a pas besoin : apprendre la compétence le recalcule.
 	bonus = {"buffs": buffs, "regen_pv": regen_pv, "regen_pm": regen_pm, "esquive": esquive,
@@ -354,6 +363,9 @@ def bonus_passifs(character: dict, get_doc) -> dict:
 		bonus["pistage"] = pistage
 	if riposte:
 		bonus["riposte"] = riposte
+	for cle, valeur in (("venin_arme", venin_arme), ("vengeance", vengeance), ("fureur", fureur)):
+		if valeur:
+			bonus[cle] = valeur
 	return bonus
 
 
@@ -660,6 +672,7 @@ def liste_competences_payload(character: dict, get_doc, contexte: str,
 			"portee": max(1, portee_effective(comp, caracts) or 1),
 			# Étiquette de la case + aperçu des cases touchées, comme pour les sorts.
 			"zone": comp["zone"],
+			"mur": mur_effectif(comp, caracts),
 			# Condition de terrain (`battle_map_tags`) : affichée sous la compétence.
 			"condition": comp.get("condition") or {},
 			# Une PASSIVE se résout sur la caract BRUTE (cf. `consommables.competences_bonus_resolu`) :

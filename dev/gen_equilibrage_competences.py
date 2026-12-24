@@ -41,6 +41,7 @@ import sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 
+import gen_murs_defis  # noqa: E402
 from utils import exigence_caract   # noqa: E402
 
 SORTIE = "jsons/equilibrage_competences_a_importer.json"
@@ -259,7 +260,11 @@ def equilibrer(docs: list) -> tuple:
 	"""Passives au barème + exigences des hors-norme sur `docs` (contenu d'un dump, ou d'un
 	dump où un autre générateur a substitué ses docs) → `(ecrits, passives, hors_norme)` :
 	`ecrits` = docs qui CHANGENT, sans `_rev`. Ne lit ni n'écrit aucun fichier."""
-	comps = [d for d in docs if d.get("type") == "competence" and d.get("vocation") not in (None, "monstre")]
+	# Murs, défis et capacités reprises des monstres : HORS du compte (Auteur, 24/12/2026), ils ne
+	# déplacent la médiane d'aucun niveau.
+	hors_compte = {d["_id"] for d in gen_murs_defis.COMPETENCES}
+	comps = [d for d in docs if d.get("type") == "competence" and d.get("vocation") not in (None, "monstre")
+			 and d["_id"] not in hors_compte]
 	neufs = {d["_id"]: copy.deepcopy(d) for d in comps}
 	orphelins = [k for k in list(PRINCIPALES) + sorted(BUFFS_FIXES) if f"competence:{k}" not in neufs]
 	if orphelins:

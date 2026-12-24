@@ -110,6 +110,8 @@ vm.runInThisContext([
 	'let pendingSaut = null;',
 	extraire('casesSaut'),
 	extraire('peindreCasesSaut'),
+	'const _casesApercuMur = [];',
+	extraire('effacerApercuMur'),
 	extraire('effacerApercuZone'),
 	'globalThis.__setPendingSaut = (v) => { pendingSaut = v; };',
 	'globalThis.__getPendingSaut = () => pendingSaut;',

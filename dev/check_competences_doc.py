@@ -56,7 +56,7 @@ CHAMPS_ACTIFS_SEULEMENT = ("cout_pm", "cible", "jet", "portee")
 CHAMPS_DOC = ("_id", "_rev", "type", "nom", "icon", "description", "vocation", "famille",
 			  "niveau", "mode", "cout_pm", "maintien", "incantation", "sensibilite_charge",
 			  "cible", "jet", "portee", "zone", "effets", "condition", "animation",
-			  "animation_zone", "pose_piege")
+			  "animation_zone", "pose_piege", "arme", "exigences", "mur")
 # Clés que le moteur lit sur un SORT mais jamais sur une compétence. `_bonus_dict` les
 # normalise (elles ne « disparaissent » donc pas : le contrôle n°1 ne les verrait pas), et
 # `competence_utilisable_combat` en accepte même deux — mais AUCUNE branche de
@@ -76,6 +76,8 @@ EFFETS_INERTES_SUR_COMPETENCE = {
 	"invocation_duree":  "bonus de composant — une compétence n'a pas de composants",
 	"invocation_nombre": "bonus de composant — une compétence n'a pas de composants",
 	"maintien_reduction": "bonus de composant — une compétence n'a pas de composants",
+	"mur_pv": "bonus de composant — une compétence n'a pas de composants",
+	"mur_duree": "bonus de composant — une compétence n'a pas de composants",
 }
 # Champs de premier niveau encore réservés aux sorts.
 CHAMPS_INERTES_SUR_COMPETENCE = {

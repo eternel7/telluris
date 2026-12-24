@@ -45,6 +45,24 @@ function _regenFx(e, cle, unite) {
 	if (f && _formulesSeules()) return `${e[cle] < 0 ? '☠ ' : '+'}${f} ${unite}/tour`;
 	return regenTexte(e[cle], unite) + (f ? ` (${f})` : '');
 }
+// Défi RÉSISTIBLE (combat._resister_provocation) : la cible jette sa Volonté contre le Cha.
+function _resistanceTexte(e) {
+	if (!e.provocation_resistible) return '';
+	return ` (résistance Vol/Cha${e.provocation_malus ? ` −${e.provocation_malus}` : ''})`;
+}
+// Mur dressé (utils/murs.py) : chiffré pour le lanceur, ou en formules dans un catalogue.
+function _murLabel(s) {
+	const m = s && s.mur;
+	if (!m) return '';
+	const traits = [m.ajoure ? 'laisse passer la vue et les tirs' : 'arrête la vue et les tirs'];
+	if (m.passe_allies) traits.push('vos alliés le traversent');
+	if (m.riposte) traits.push(`rend ${m.riposte} à qui le frappe au contact`);
+	if (m.contact) traits.push('au contact : ' + Object.entries(m.contact.buffs)
+		.map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${k}`).join(', '));
+	if (m.craint_feu) traits.push('craint le feu');
+	return `🧱 ${m.forme === 'anneau' ? 'anneau autour de la cible' : `barre ${m.cases} case${m.cases > 1 ? 's' : ''}`}`
+		+ ` · ${m.pv} PV et ${m.pa} PA par case · ${m.duree} rounds · portée ${s.portee || 1} · ${traits.join(', ')}`;
+}
 function _sortEffetsLabel(e, prefixeDegats) {
 	if (!e) return '';
 	const parts = [];
@@ -72,7 +90,7 @@ function _sortEffetsLabel(e, prefixeDegats) {
 	if (e.drain_pv) parts.push(`🧛 drain ${e.drain_pv} % en PV`);
 	if (e.drain_pm) parts.push(`🧛 drain ${e.drain_pm} % en PM`);
 	if (e.saut) parts.push(`💨 saut ${_fx(e, 'saut', e.saut)} cases`);
-	if (e.provocation) parts.push('📢 provocation');
+	if (e.provocation) parts.push('📢 provocation' + _resistanceTexte(e));
 	if (e.echange) parts.push('🔄 échange de place');
 	if (e.vol) parts.push('🪽 vol (eau, falaises)');
 	if (e.abattre) parts.push('🪢 abat les volants');
@@ -95,6 +113,13 @@ function _sortEffetsLabel(e, prefixeDegats) {
 	if (e.pistage) parts.push('🐾 lit les traces (espèce et grade)');
 	// Passive : contre-attaque après un coup de mêlée raté (combat._riposter).
 	if (e.riposte) parts.push('↩️ riposte (1×/round, après un coup de mêlée raté)');
+	if (e.lutte) parts.push('🤼 lutte (ni vous ni la cible ne bougez)');
+	if (e.echo) parts.push('🔁 rejoue la dernière capacité ennemie subie');
+	// Passives de combat : poison à chaque coup d'arme, choc en retour, sursaut de blessé.
+	if (e.venin_arme) parts.push(`🗡️ ☠ −${e.venin_arme} PV/tour à chaque coup d'arme (3 tours)`);
+	if (e.vengeance) parts.push(`⚖️ ${e.vengeance}D6 à qui met un allié à terre (1×/round)`);
+	const fureur = Object.entries(e.fureur || {});
+	if (fureur.length) parts.push(`🩸 sous 30 % de PV : ${fureur.map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${k}`).join(', ')}`);
 	if (e.lien_vie) {
 		parts.push(`🔗 lien de vie ${_fx(e, 'lien_vie.part', e.lien_vie.part)} %`
 			+ (e.lien_vie.reduction ? ` (−${e.lien_vie.reduction} % absorbés)` : ''));
@@ -102,6 +127,8 @@ function _sortEffetsLabel(e, prefixeDegats) {
 	// Renforts de composant d'une invocation ou d'un sort maintenu (cf. sorts.doc_effectif).
 	if (e.invocation_nombre) parts.push(`🐾 +${e.invocation_nombre} créature${e.invocation_nombre > 1 ? 's' : ''}`);
 	if (e.invocation_duree) parts.push(`🐾 +${e.invocation_duree} tour${e.invocation_duree > 1 ? 's' : ''} d'invocation`);
+	if (e.mur_pv) parts.push(`🧱 +${e.mur_pv} PV par case`);
+	if (e.mur_duree) parts.push(`🧱 +${e.mur_duree} rounds`);
 	if (e.maintien_reduction) parts.push(`🔄 −${e.maintien_reduction} PM/round d'entretien`);
 	if (e.duree) parts.push(`${_fx(e, 'duree', e.duree)} tours`);
 	return parts.join(', ');
@@ -142,7 +169,7 @@ function _zoneLabel(capa) {
 // `combat._enregistrer_concentration`) — sa `duree` est inerte, l'annoncer serait faux.
 function _invocationLabel(s) {
 	const inv = s && s.invocation;
-	if (!inv) return '';
+	if (!inv) return _murLabel(s);   // un mur non plus n'a pas d'`effets`
 	return `🐾 invoque ${inv.nombre > 1 ? inv.nombre + ' créatures' : 'une créature'}`
 		+ (s.maintien ? ' tant que vous l\'entretenez' : ` pendant ${inv.duree} tours`);
 }
@@ -246,6 +273,6 @@ function _compLigneDesc(c, apprise = true) {
 	let portee = '';
 	if (c.mode === 'active' && c.cible === 'ennemi') portee = ` · portée ${c.portee}`;
 	else if (c.mode === 'active' && c.cible === 'allie') portee = ' · 🤝 sur un allié';
-	return `${_sortEffetsLabel(c.effets, _compArme(c) ? '+' : '')}${_sortTempsLabel(c)}${portee}${_zoneLabel(c)}${_conditionLabel(c)}`
+	return `${_murLabel(c)}${_sortEffetsLabel(c.effets, _compArme(c) ? '+' : '')}${_sortTempsLabel(c)}${portee}${_zoneLabel(c)}${_conditionLabel(c)}`
 		+ _armeLabel(c) + _exigenceLabel(c, apprise) + _accordeLabel(c);
 }

@@ -381,6 +381,28 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
 	border: 1px solid rgba(255, 140, 40, 0.95);
 	box-shadow: inset 0 0 10px rgba(255, 70, 0, 0.6);
 }
+/* MUR dressé (utils/murs.py) : un segment par case, avec sa barre de PV. Plein = pierre
+   opaque ; `ajoure` = hachures, on voit à travers. `assaillable` : à portée de l'arme (clic =
+   frapper) ; `sien` : clic = le laisser tomber. ⚠️ `pointer-events` rouvert pour eux seuls. */
+.zone-case.mur {
+	display: flex; align-items: center; justify-content: center;
+	font-size: calc(var(--step) * 0.5); line-height: 1;
+	background: rgba(92, 84, 74, 0.88);
+	border: 1.5px solid rgba(190, 175, 150, 0.95);
+	box-shadow: inset 0 0 10px rgba(20, 15, 10, 0.7);
+}
+.zone-case.mur.ajoure {
+	background: repeating-linear-gradient(45deg, rgba(92, 84, 74, 0.62) 0 5px, rgba(92, 84, 74, 0.12) 5px 10px);
+}
+.zone-case.mur.sien { pointer-events: auto; cursor: pointer; }
+.zone-case.mur.assaillable { pointer-events: auto; cursor: crosshair; border-color: var(--gold2); }
+.zone-case.mur .mur-pv {
+	position: absolute; left: 8%; right: 8%; bottom: 5%; height: 4px;
+	background: rgba(0, 0, 0, 0.6);
+}
+.zone-case.mur .mur-pv > div { height: 100%; background: rgba(220, 190, 120, 0.95); }
+/* Cases que le mur visé occuperait, au survol de sa case centrale. */
+.zone-case.mur-apercu { background: rgba(214, 180, 110, 0.5); border-color: rgba(240, 210, 140, 0.95); z-index: 1; }
 /* Animation du sort JOUÉE EN BOUCLE sur chaque case de la zone (`peindreZonesPersistantes`) :
    posée au PIED de la case et centrée, elle peut déborder vers le haut (`echelle` > 1).
    Enfant de la case, donc sous les jetons (z-index 0) : la créature reste lisible devant le
@@ -1974,6 +1996,8 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
    ancre de zone et dessin des grands acteurs ; le serveur reste seul juge. #}
 <script src="{{ script_url('jetons.js') }}"></script>
 {# `rendreDeplacable`/`placerPanneau` : la poignée du pavé (partagé avec play_town et l'éditeur). #}
+<!-- Libellés d'effets partagés avec l'onglet ⚡ de /play (murs, défis résistibles). -->
+<script src="{{ script_url('capacites_texte.js') }}"></script>
 <script src="{{ script_url('deplacable.js') }}"></script>
 {# Sons d'interface, coupe-son partagé avec /play, musique du donjon en boucle. #}
 <script src="{{ script_url('sons.js') }}"></script>
@@ -2002,6 +2026,8 @@ const SERVER_DATA = {
 	etages:               {{ (combat.etages or none) | tojson | safe }},
 	// Zones persistantes (Mur de feu) : [{id, nom, icon, cases: [[x, y]…], …}].
 	zones_persistantes:   {{ (combat.zones_persistantes or []) | tojson | safe }},
+	// Murs dressés : un segment par case [{id, mur_id, pos, pv, pv_max, pa, ajoure…}].
+	murs:                 {{ (combat.murs or []) | tojson | safe }},
 	// PIÈGES visibles du groupe (jamais les cachés, filtrés par `vue_client`) + ce que
 	// l'acteur courant peut en faire — calculé au serveur, le client ne rejuge pas.
 	pieges:               {{ (combat.pieges or []) | tojson | safe }},
@@ -2883,6 +2909,7 @@ function _placerToken(tok, wx, wy) {
 const _apercuZoneCases = [];
 
 function effacerApercuZone() {
+	effacerApercuMur();
 	while (_apercuZoneCases.length) _apercuZoneCases.pop().remove();
 }
 
@@ -2940,6 +2967,7 @@ let pendingSaut = null;
 
 // `s` est une CAPACITÉ — sort ou compétence : seuls `cible` et `effets.saut` sont lus.
 function casesSaut(s) {
+	if (s.mur) return casesVisablesMur(s);
 	const j = me();
 	const sauteur = (s.cible === 'allie' && pendingSaut && pendingSaut.sauteur)
 		? pendingSaut.sauteur : j;
@@ -2975,8 +3003,143 @@ function peindreCasesSaut() {
 		_placerToken(el, wx - j.pos.x, wy - j.pos.y);
 		el.onclick = () => doAction(pendingSaut.kind, pendingSaut.cible_id, wx, wy,
 									null, null, pendingSaut.payload);
+		if (pendingSaut.capacite.mur) {
+			const capa = pendingSaut.capacite;
+			el.onpointerenter = () => apercuMur(capa, wx, wy);
+			el.onpointerleave = effacerApercuMur;
+		}
 		layer.appendChild(el);
 		_apercuZoneCases.push(el);
+	});
+}
+
+// ── Murs dressés (utils/murs.py) ────────────────────────────────────────────────────
+// Un mur se vise comme un saut : une CASE du sol (`pendingSaut`, dont `casesSaut` délègue ici).
+function segmentsMurs() { return (typeof state !== 'undefined' && state.murs) || []; }
+
+// Segment qui ferme (x, y) à l'acteur courant — miroir de `murs.cases_bloquees` : un volant
+// passe au-dessus, `passe_allies` laisse passer le groupe.
+function murBarrant(x, y) {
+	const pan = segmentsMurs().find(s => s.pos.x === x && s.pos.y === y && !s.passe_allies);
+	return pan && !acteurVole(me()) ? pan : null;
+}
+
+// Corps vivant couvrant (x, y) — sans les murs (miroir de `_corps_occupes`).
+function corpsSurCase(x, y) {
+	return (state.joueurs || []).some(p => (p.currentPV || 0) > 0 && p.pos && couvreActeur(p, x, y))
+		|| (state.monstres || []).some(m => m.vivant && m.pos && couvreActeur(m, x, y));
+}
+
+// Terrain qui porte un pan de mur, et case libre — miroirs de `_verifier_mur` (le mur que ce
+// lanceur tient déjà ne gêne pas : il va tomber).
+function _murTient(x, y) {
+	const g = GRID || {}, d = g.dims || {};
+	return x >= 0 && y >= 0 && x < (d.x || 0) && y < (d.y || 0) && caseFranchissable(g.cells, x, y, false);
+}
+function _murLibre(x, y) {
+	return !corpsSurCase(x, y)
+		&& !segmentsMurs().some(s => s.pos.x === x && s.pos.y === y && s.lanceur_id !== me().id);
+}
+
+// Cases `[x, y]` que ce mur occuperait, visé en (wx, wy) — miroir de `murs.cases_barre` /
+// `murs.cases_anneau`. Vide ⇒ le serveur refuserait.
+function casesDuMur(s, wx, wy) {
+	const j = me();
+	if (s.mur.forme === 'anneau') {
+		const m = (state.monstres || []).find(a => a.vivant && a.pos && couvreActeur(a, wx, wy));
+		const dedans = m ? casesActeur(m) : [[wx, wy]];
+		const cle = c => c[0] + ',' + c[1];
+		const pris = new Set(dedans.map(cle));
+		const out = [];
+		dedans.forEach(([x, y]) => {
+			for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+				const c = [x + dx, y + dy];
+				if (pris.has(cle(c)) || !_murTient(c[0], c[1])) continue;
+				pris.add(cle(c));
+				if (_murLibre(c[0], c[1])) out.push(c);
+			}
+		});
+		return out;
+	}
+	if (!_murTient(wx, wy) || !_murLibre(wx, wy)) return [];
+	const pas = Math.abs(wx - j.pos.x) >= Math.abs(wy - j.pos.y) ? [0, 1] : [1, 0];
+	const out = [[wx, wy]];
+	const ouvert = { '1': true, '-1': true };
+	for (let n = 1; n <= s.mur.cases && out.length < s.mur.cases; n++) {
+		for (const sens of [1, -1]) {
+			if (out.length >= s.mur.cases || !ouvert[sens]) continue;
+			const c = [wx + pas[0] * n * sens, wy + pas[1] * n * sens];
+			if (_murTient(c[0], c[1])) out.push(c); else ouvert[sens] = false;
+		}
+	}
+	return out.filter(c => _murLibre(c[0], c[1]));
+}
+
+// Cases du sol qu'on peut viser : à portée, en vue, et où quelque chose se dresserait.
+function casesVisablesMur(s) {
+	const j = me();
+	if (!j || !j.pos) return [];
+	const { portee } = capaPortee(s);
+	const out = [];
+	for (let wy = j.pos.y - portee; wy <= j.pos.y + portee; wy++) {
+		for (let wx = j.pos.x - portee; wx <= j.pos.x + portee; wx++) {
+			const d = (GRID || {}).dims || {};
+			if (wx < 0 || wy < 0 || wx >= (d.x || 0) || wy >= (d.y || 0)) continue;
+			if (!lineOfSight(j.pos.x, j.pos.y, wx, wy)) continue;
+			if (casesDuMur(s, wx, wy).length) out.push([wx, wy]);
+		}
+	}
+	return out;
+}
+
+const _casesApercuMur = [];
+function effacerApercuMur() { while (_casesApercuMur.length) _casesApercuMur.pop().remove(); }
+function apercuMur(s, wx, wy) {
+	effacerApercuMur();
+	const j = me();
+	const layer = document.getElementById('tokens-layer');
+	casesDuMur(s, wx, wy).forEach(([x, y]) => {
+		const el = document.createElement('div');
+		el.className = 'zone-case mur-apercu';
+		_placerToken(el, x - j.pos.x, y - j.pos.y);
+		layer.appendChild(el);
+		_casesApercuMur.push(el);
+	});
+}
+
+// Pan de mur que l'arme du mode courant atteint : mêmes gardes qu'un ennemi (`targetableMonsters`).
+function murAssaillable(seg, mode) {
+	const j = me();
+	const prof = attackProfile(mode);
+	if (prof.ranged && isEngaged()) return false;
+	return chebyJM(j, seg) <= (prof.portee || 1) && peutFrapper(j, seg);
+}
+
+const _casesMurs = [];
+function peindreMurs(layer, j, enVisee) {
+	while (_casesMurs.length) _casesMurs.pop().remove();
+	if (!j || !j.pos) return;
+	const main = !enVisee && state.status === 'active' && isPlayerTurn(state);
+	segmentsMurs().forEach(s => {
+		const el = document.createElement('div');
+		const sien = main && s.lanceur_id === j.id;
+		const assaillable = main && !sien && j.actions_restantes > 0 && murAssaillable(s, currentMode);
+		el.className = 'zone-case mur' + (s.ajoure ? ' ajoure' : '')
+			+ (sien ? ' sien' : '') + (assaillable ? ' assaillable' : '');
+		el.textContent = s.icon || '🧱';
+		el.title = `${s.nom} — ${s.pv}/${s.pv_max} PV, ${s.pa} PA, encore ${Math.max(0, s.jusqu_a - state.tour)} rounds`
+			+ (sien ? ' — toucher pour le laisser tomber (gratuit)' : assaillable ? ' — toucher pour frapper' : '');
+		const barre = document.createElement('div');
+		barre.className = 'mur-pv';
+		const plein = document.createElement('div');
+		plein.style.width = pct(s.pv, s.pv_max) + '%';
+		barre.appendChild(plein);
+		el.appendChild(barre);
+		if (sien) el.onclick = () => { if (confirm(`Laisser tomber « ${s.nom} » ?`)) doAction('dissiper_mur', null); };
+		else if (assaillable) el.onclick = () => doAction('attaquer', s.id, null, null, null, currentMode);
+		_placerToken(el, s.pos.x - j.pos.x, s.pos.y - j.pos.y);
+		layer.appendChild(el);
+		_casesMurs.push(el);
 	});
 }
 
@@ -3399,6 +3562,7 @@ function renderTokens() {
 	peindrePieges(layer, j);
 	// Ciblage de sort/compétence en attente : cibles violettes au lieu de l'attaque.
 	const casting = !!(pendingSort || pendingComp);
+	peindreMurs(layer, j, casting || !!(pendingSaut || pendingPose || pendingDesamorcage));
 	const capa = casting ? (pendingSort ? pendingSort.sort : pendingComp.comp) : null;
 	// Une capacité bénéfique cible les ALLIÉS : les monstres sortent alors du ciblage,
 	// et ce sont les jetons alliés qui s'allument (en vert).
@@ -4454,7 +4618,8 @@ function sortCastable(s) {
 	const j = me() || {};
 	return (j.currentPM || 0) >= coutPmCharge(s)
 		&& coutPvPayable(s) && !canalise()
-		&& (s.cible === 'soi' || capaCibles(s).length > 0);
+		&& (s.mur ? casesVisablesMur(s).length > 0
+			: s.cible === 'soi' || capaCibles(s).length > 0);
 }
 
 // ── Compétences actives (1 action + PM éventuels) — miroir exact des sorts ──────
@@ -4467,7 +4632,8 @@ function compCastable(c) {
 	// Exigence de caractéristique : `exigence_ok` décidé au serveur, qui refuse aussi.
 	return c.arme_ok !== false && c.exigence_ok !== false && (j.currentPM || 0) >= coutPmCharge(c)
 		&& coutPvPayable(c) && !canalise()
-		&& (c.cible === 'soi' || capaCibles(c).length > 0);
+		&& (c.mur ? casesVisablesMur(c).length > 0
+			: c.cible === 'soi' || capaCibles(c).length > 0);
 }
 
 // ── Disponibilité d'une direction : miroir exact de la validation serveur `deplacer`.
@@ -4479,7 +4645,9 @@ function seeThroughCell(x, y) {
 	if (!g || !g.cells) return true;
 	if (x < 0 || x >= g.dims.x || y < 0 || y >= g.dims.y) return false;
 	const row = g.cells[y];
-	return !!row && row[x] >= 1;
+	if (!row || row[x] < 1) return false;
+	// Un mur dressé PLEIN coupe la vue (miroir de `murs.GrilleMuree.opaque`).
+	return !segmentsMurs().some(s => s.pos.x === x && s.pos.y === y && !s.ajoure);
 }
 // Prédicat de DÉPLACEMENT (miroir serveur `_walkable`) : praticable (>= 1) et, sauf vol, pas
 // une falaise. ⚠️ La RÈGLE elle-même vit dans `scripts/deplacement.js` (`caseFranchissable`),
@@ -4493,6 +4661,7 @@ function cellWalkable(x, y) {
 	return caseFranchissable(g.cells, x, y, acteurVole(me()));
 }
 function cellOccupied(x, y) {
+	if (murBarrant(x, y)) return true;
 	// Toutes les cases de chaque emprise VIVANTE bloquent (miroir serveur _occupied_set), sauf
 	// celles d'un GRAND allié non jouable : le joueur le traverse (miroir `_traversable_par`),
 	// l'échange de places étant impossible avec une emprise de plusieurs cases.
@@ -4812,7 +4981,10 @@ function sortLabel(s) {
 	if (s.effets.pm) parts.push(`+${s.effets.pm} PM`);
 	if (s.effets.furtivite) parts.push('🥷 furtivité');
 	// Provocation : le monstre touché vise le lanceur (cf. combat._cible_joueur).
-	if (s.effets.provocation) parts.push(`📢 provoque${s.effets.duree ? ` ${s.effets.duree} tours` : ''}`);
+	if (s.effets.provocation) parts.push(`📢 provoque${s.effets.duree ? ` ${s.effets.duree} tours` : ''}${_resistanceTexte(s.effets)}`);
+	if (s.effets.lutte) parts.push('🤼 lutte');
+	if (s.effets.echo) parts.push('🔁 rejoue la dernière capacité ennemie subie');
+	if (s.mur) parts.push(_murLabel(s));
 	if (s.effets.echange) parts.push('🔄 échange de place');
 	if (s.effets.abattre) parts.push(`🪢 abat les volants${s.effets.duree ? ` ${s.effets.duree} tours` : ''}`);
 	// États mentaux (sorts.ETATS_MENTAUX) : `libellesEtatsMentaux`.
@@ -4839,6 +5011,13 @@ function startSortCast(s, composants) {
 	// naturellement `cible: 'soi'` et tomberait dans le `else` ci-dessous, qui le lancerait
 	// immédiatement — sans destination, donc refusé par le serveur sans que le joueur ait
 	// jamais pu désigner sa case.
+	if (s.mur) {   // on vise le sol, comme pour un saut
+		pendingSort = null;
+		pendingSaut = { kind: 'sort', capacite: s, sauteur: me(), cible_id: null,
+						payload: { sort_id: s.sort_id, composants } };
+		renderTokens(); refreshBadgeTargets();
+		return;
+	}
 	if ((s.effets || {}).saut) {
 		if (s.cible === 'allie') {
 			// Deux temps : on désigne d'abord QUI saute (ciblage vert habituel), les cases
@@ -5093,7 +5272,10 @@ function compLabel(c) {
 	if (c.effets.pm) parts.push(`+${c.effets.pm} PM`);
 	if (c.effets.furtivite) parts.push('🥷 furtivité');
 	// Provocation : le monstre touché vise le porteur (cf. combat._cible_joueur).
-	if (c.effets.provocation) parts.push(`📢 provoque${c.effets.duree ? ` ${c.effets.duree} tours` : ''}`);
+	if (c.effets.provocation) parts.push(`📢 provoque${c.effets.duree ? ` ${c.effets.duree} tours` : ''}${_resistanceTexte(c.effets)}`);
+	if (c.effets.lutte) parts.push('🤼 lutte');
+	if (c.effets.echo) parts.push('🔁 rejoue la dernière capacité ennemie subie');
+	if (c.mur) parts.push(_murLabel(c));
 	if (c.effets.echange) parts.push('🔄 échange de place');
 	if (c.effets.abattre) parts.push(`🪢 abat les volants${c.effets.duree ? ` ${c.effets.duree} tours` : ''}`);
 	// États mentaux (sorts.ETATS_MENTAUX) : `libellesEtatsMentaux`.
@@ -5119,6 +5301,13 @@ function startCompUse(c) {
 	// `startSortCast` : une compétence de téléportation s'écrit naturellement
 	// `cible: 'soi'` et tomberait dans le `else`, qui la lancerait SANS destination —
 	// refusée par le serveur sans que le joueur ait pu désigner sa case.
+	if (c.mur) {   // on vise le sol, comme pour un saut
+		pendingComp = null;
+		pendingSaut = { kind: 'competence', capacite: c, sauteur: me(), cible_id: null,
+						payload: { competence_id: c.competence_id } };
+		renderTokens(); refreshBadgeTargets();
+		return;
+	}
 	if ((c.effets || {}).saut) {
 		if (c.cible === 'allie') {
 			const allies = capaCibles(c);

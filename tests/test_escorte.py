@@ -1178,13 +1178,19 @@ def test_protege_est_une_cible_valide(dbc):
 	assert combat_util._cible_joueur(doc, m)["id"] == "joueur_1"
 
 
-def test_escortee_debout_n_empeche_pas_la_defaite(dbc):
+def _jets_sans_critique(monkeypatch):
+	"""d100 à 50 (touche, jamais un échec critique), tout autre dé au maximum."""
+	monkeypatch.setattr(combat_util.random, "randint", lambda a, b: 50 if b == 100 else b)
+
+
+def test_escortee_debout_n_empeche_pas_la_defaite(dbc, monkeypatch):
 	"""RÉGRESSION CRITIQUE (miroir des montures) : si elle comptait comme un survivant,
 	la défaite ne serait jamais déclarée et le combat resterait bloqué."""
 	j0 = joueur_snap("joueur_0", "character:u_1", x=0, y=0, pv=1)
 	prot = protege_snap(x=1, y=1, pv=80)
 	m = monstre_snap(x=0, y=1, cc=100, degats_cc="100D6")
 	doc = combat_doc([j0, prot], [m])
+	_jets_sans_critique(monkeypatch)
 
 	combat_util._do_attack_on(doc, m, j0)
 
@@ -1194,11 +1200,12 @@ def test_escortee_debout_n_empeche_pas_la_defaite(dbc):
 	assert combat_util._combattants_vivants(doc) == []
 
 
-def test_protege_abattu_marque_morte_et_ne_perd_pas_le_combat(dbc):
+def test_protege_abattu_marque_morte_et_ne_perd_pas_le_combat(dbc, monkeypatch):
 	j0 = joueur_snap("joueur_0", "character:u_1", x=0, y=0, pv=50)
 	prot = protege_snap(x=1, y=1, pv=1)
 	m = monstre_snap(x=1, y=2, cc=100, degats_cc="100D6")
 	doc = combat_doc([j0, prot], [m])
+	_jets_sans_critique(monkeypatch)
 
 	combat_util._do_attack_on(doc, m, prot)
 

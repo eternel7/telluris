@@ -365,6 +365,8 @@ globalThis.me = () => ({ id: 'joueur_0', pos: { x: 2, y: 2 }, facing: 0 });
 // serait pas visible des fonctions chargées séparément.
 vm.runInThisContext([
 	'const _apercuZoneCases = [];',
+	'const _casesApercuMur = [];',
+	extraire('effacerApercuMur'),
 	extraire('effacerApercuZone'),
 	extraire('apercuZone'),
 	extraire('_armerApercuZone'),

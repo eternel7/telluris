@@ -39,7 +39,7 @@ function extraire(nom) {
 	throw new Error('accolades déséquilibrées dans ' + nom);
 }
 
-vm.runInThisContext(['rot', 'seeThroughCell', 'lineOfSight', 'vueActeurs', 'chebyJM',
+vm.runInThisContext(['rot', 'segmentsMurs', 'seeThroughCell', 'lineOfSight', 'vueActeurs', 'chebyJM',
 	'axeActeur', 'dansLeDos', 'peutFrapper', 'targetableMonsters'].map(extraire).join('\n'),
 	{ filename: TEMPLATE });
 
