@@ -221,6 +221,7 @@
 			<summary id="filtres-resume">⚙ Filtres</summary>
 			<div class="filtres">
 				<div class="rangee" id="f-familles"></div>
+				<div class="rangee" id="f-provenances"></div>
 				<div class="rangee" id="f-raretes"></div>
 				<div class="rangee" id="f-groupes"></div>
 			</div>
@@ -284,13 +285,16 @@ function indexRecherche(e) {
 		e.rarete, (e.tags || []).join(' '), (e.familles_matiere || []).join(' ')].join(' '));
 }
 
-/** Filtres cumulés : terme (plié), tag `fabrication_*` (un seul ou ''), raretés (Set, vide = toutes). */
+/** Filtres cumulés : terme (plié), tag `fabrication_*` (un seul ou ''), raretés et
+ *  provenances (Set, vide = toutes). */
 function filtrerEntrees(entrees, f) {
 	const terme = plier((f && f.terme) || '').trim();
 	const tag = (f && f.tag) || '';
 	const raretes = (f && f.raretes) || new Set();
+	const provenances = (f && f.provenances) || new Set();
 	return entrees.filter(e => (!tag || (e.tags || []).includes(tag))
 		&& (!raretes.size || raretes.has(e.rarete))
+		&& (!provenances.size || provenances.has(e.provenance))
 		&& (!terme || (e._idx || indexRecherche(e)).includes(terme)));
 }
 
@@ -363,7 +367,7 @@ function csvCellule(v) {
 // ── État ───────────────────────────────────────────────────────────────────
 let DATA = null;
 let etat = {
-	vue: 'tableau', terme: '', tag: '', raretes: new Set(),
+	vue: 'tableau', terme: '', tag: '', raretes: new Set(), provenances: new Set(),
 	groupes: new Set(['attaque', 'defense', 'caracs', 'economie']),
 	tri: 'nom', sens: 'asc', chaleur: false,
 	axeX: '', axeY: '', etaler: true, masquerZero: true, selPoint: null,
@@ -410,13 +414,15 @@ function rendreFiltres() {
 	document.getElementById('f-familles').innerHTML = `<span class="rangee-titre">Pièce</span>`
 		+ `<button type="button" class="pastille${etat.tag ? '' : ' actif'}" data-tag="">Toutes</button>`
 		+ DATA.familles.map(f => `<button type="button" class="pastille${etat.tag === f.tag ? ' actif' : ''}${f.pieces ? '' : ' vide'}" data-tag="${escapeHtml(f.tag)}" title="${f.pieces} pièce(s) l'acceptent — famille : ${escapeHtml(f.familles.join(', ') || 'aucune')}">${escapeHtml(f.label)} <span class="nb">${nbTag(f.tag)}</span></button>`).join('');
+	document.getElementById('f-provenances').innerHTML = `<span class="rangee-titre">Provenance</span>`
+		+ DATA.provenances.map(p => `<button type="button" class="pastille${etat.provenances.has(p.cle) ? ' actif' : ''}" data-provenance="${escapeHtml(p.cle)}" title="${escapeHtml(p.aide)}">${escapeHtml(p.label)} <span class="nb">${DATA.entrees.filter(e => e.provenance === p.cle).length}</span></button>`).join('');
 	document.getElementById('f-raretes').innerHTML = `<span class="rangee-titre">Rareté</span>`
 		+ DATA.raretes.filter(r => DATA.entrees.some(e => e.rarete === r)).map(r =>
 			`<button type="button" class="pastille${etat.raretes.has(r) ? ' actif' : ''}" data-rarete="${escapeHtml(r)}"><span class="dot" style="background:${COULEURS_RARETE[r] || '#9aa3b2'}"></span>${escapeHtml(r.replace('_', ' '))}</button>`).join('');
 	document.getElementById('f-groupes').innerHTML = `<span class="rangee-titre">Colonnes</span>`
 		+ DATA.groupes.filter(g => DATA.colonnes.some(c => c.groupe === g.cle)).map(g =>
 			`<button type="button" class="pastille${etat.groupes.has(g.cle) ? ' actif' : ''}" data-groupe="${escapeHtml(g.cle)}">${escapeHtml(g.label)}</button>`).join('');
-	const actifs = [etat.tag && etat.tag.replace('fabrication_', ''), ...[...etat.raretes].map(x => x.replace('_', ' '))].filter(Boolean);
+	const actifs = [etat.tag && etat.tag.replace('fabrication_', ''), ...DATA.provenances.filter(p => etat.provenances.has(p.cle)).map(p => p.label), ...[...etat.raretes].map(x => x.replace('_', ' '))].filter(Boolean);
 	document.getElementById('filtres-resume').textContent = `⚙ Filtres${actifs.length ? ' : ' + actifs.join(', ') : ''}`;
 	const fam = famillesActives();
 	const f = etat.tag && DATA.familles.find(x => x.tag === etat.tag);
@@ -617,7 +623,7 @@ function exporterCsv() {
 
 // ── Événements (délégués : le markup est redessiné) ────────────────────────
 document.addEventListener('click', ev => {
-	const t = ev.target.closest('[data-epingle],[data-detail],[data-tri],[data-tag],[data-rarete],[data-groupe],[data-vue],[data-point]');
+	const t = ev.target.closest('[data-epingle],[data-detail],[data-tri],[data-tag],[data-provenance],[data-rarete],[data-groupe],[data-vue],[data-point]');
 	if (!t || !DATA) return;
 	if (t.dataset.epingle !== undefined) return basculer(t.dataset.epingle);
 	if (t.dataset.detail !== undefined) return ouvrirDetail(t.dataset.detail);
@@ -630,6 +636,11 @@ document.addEventListener('click', ev => {
 		return rendre();
 	}
 	if (t.dataset.tag !== undefined) { etat.tag = t.dataset.tag; return rendre(); }
+	if (t.dataset.provenance !== undefined) {
+		const p = t.dataset.provenance;
+		etat.provenances.has(p) ? etat.provenances.delete(p) : etat.provenances.add(p);
+		return rendre();
+	}
 	if (t.dataset.rarete !== undefined) {
 		const r = t.dataset.rarete;
 		etat.raretes.has(r) ? etat.raretes.delete(r) : etat.raretes.add(r);

@@ -72,3 +72,16 @@ def test_regles_de_famille_servies_telles_que_le_moteur():
 	assert set(cat["cles_filtrees"]) == set(fabrication.CLES_FILTREES_FAMILLE)
 	# Chaque colonne fixe déclare la clé de fabrication qu'elle lit : sinon le grisé mentirait.
 	assert all(src in fabrication.CLES_MODIFIABLES for _c, _l, _g, src in cm.COLONNES_FIXES)
+
+
+@pytest.mark.parametrize("champs, attendu", [
+	({"source_espece": "espece:abaddon", "loot_defaut": True}, "butin"),
+	({"source_espece": "espece:geryon", "portion_de": "item:geryon"}, "decoupe"),
+	# Matière légendaire : elle garde la trace de l'espèce, mais sort d'un atelier.
+	({"source_espece": "espece:tarasque", "sous_categorie": "matiere_legendaire"}, "autre"),
+	({}, "autre"),
+])
+def test_provenance_deduite_du_doc(champs, attendu):
+	cat = cm.catalogue([_matiere("item:a", {"bonus_cc": 1}, **champs)])
+	assert cat["entrees"][0]["provenance"] == attendu
+	assert attendu in {p["cle"] for p in cat["provenances"]}

@@ -52,6 +52,16 @@ GROUPES = (
 	{"cle": "economie", "label": "💰 Économie"},
 )
 
+# Provenance d'une matière, dans l'ordre des pastilles (cf. `provenance_matiere`).
+PROVENANCES = (
+	{"cle": "butin", "label": "🦴 Butin unique",
+	 "aide": "Ne s'obtient qu'en dépouille d'un monstre vaincu, telle quelle (Dard d'Abaddon, carcasse de Géryon…)"},
+	{"cle": "decoupe", "label": "🪓 Découpe",
+	 "aide": "Portion ou morceau tiré d'une carcasse"},
+	{"cle": "autre", "label": "Autre",
+	 "aide": "Récolte, artisanat, commerce, don, dépeçage…"},
+)
+
 _TERME_DES = re.compile(r"([+-]?)(\d*)D(\d+)|([+-]?)(\d+)")
 
 
@@ -136,6 +146,16 @@ def tags_matiere(doc: dict) -> list:
 	return sorted(t for t in (doc.get("tags") or []) if str(t).startswith(PREFIXE_TAG))
 
 
+def provenance_matiere(doc: dict) -> str:
+	"""`butin` = dépouille laissée telle quelle par une espèce (`loot_defaut` + `source_espece`,
+	posés par `combat._build_loot_item` et les générateurs) ; `decoupe` = pièce d'une carcasse
+	(`portion_de`) ; sinon `autre`. ⚠️ `source_espece` seul ne suffit pas : les matières
+	légendaires le portent alors qu'elles sortent d'un atelier."""
+	if doc.get("portion_de"):
+		return "decoupe"
+	return "butin" if doc.get("loot_defaut") and doc.get("source_espece") else "autre"
+
+
 def entree_matiere(doc: dict, echelle=None) -> dict:
 	mods = fabrication.proprietes_matiere(doc)["modificateurs"]
 	return {
@@ -151,6 +171,7 @@ def entree_matiere(doc: dict, echelle=None) -> dict:
 		"tags": tags_matiere(doc),
 		"familles_matiere": fabrication.familles_matiere(doc),
 		"creature": fabrication.creature_matiere(doc),
+		"provenance": provenance_matiere(doc),
 		"valeurs": valeurs_matiere(doc, echelle),
 		"doc": doc,
 	}
@@ -221,6 +242,7 @@ def catalogue(item_docs: list) -> dict:
 		"groupes": list(GROUPES),
 		"familles": familles_pieces(item_docs or [], tags),
 		"raretes": echelle,
+		"provenances": list(PROVENANCES),
 		"cles_par_famille": {f: sorted(c) for f, c in fabrication.CLES_PAR_FAMILLE.items()},
 		"cles_filtrees": sorted(set(fabrication.CLES_FILTREES_FAMILLE)),
 		"libelles_familles_matiere": dict(fabrication.LIBELLES_FAMILLE),
