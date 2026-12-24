@@ -310,5 +310,17 @@ t('marque furtive : ni repéré, ni à terre, ni absent', () => {
 	assert.strictEqual(_membreFurtif(null), false);
 });
 
+// ── Pastille des actions : libellé raccourci faute de place (`_choisirLibelleActions`) ──
+vm.runInThisContext(extraire('_choisirLibelleActions'));
+const LIBELLES = vm.runInThisContext((js.match(/^const LIBELLES_ACTIONS = (.*);/m) || [])[1]);
+
+t('libellé des actions : Actions → Act → A → rien, le plus long qui tient', () => {
+	const pour = max => _choisirLibelleActions(LIBELLES, l => l.length <= max);
+	assert.deepStrictEqual([99, 5, 3, 0].map(pour), ['Actions :', 'Act :', 'A :', '']);
+});
+t('libellé des actions : rien ne tient ⇒ null (pips à la ligne)', () => {
+	assert.strictEqual(_choisirLibelleActions(LIBELLES, () => false), null);
+});
+
 console.log(`\n${passes} test(s) OK, ${echecs} échec(s).\n`);
 process.exit(echecs ? 1 : 0);
