@@ -5,6 +5,7 @@
 
 import glob
 import importlib.util
+import copy
 import json
 import os
 import re
@@ -126,9 +127,11 @@ def test_regeneration_idempotente():
 def test_rejouer_le_paradis_ne_defait_pas_celui_ci():
 	"""Aélis (Rome) et Métatron sont écrits par le générateur du Paradis, Saint-Ange par les deux."""
 	relu = _relu()
-	for d in _gen("gen_quetes_du_paradis").generer(relu, lambda docs: {"espece:" + s: "B" for s in (*G.P.M.NOUVELLES, *G.H.M.NOUVELLES)}):
+	paradis = _gen("gen_quetes_du_paradis")
+	for d in paradis.generer(relu, lambda docs: {"espece:" + s: "B" for s in (*G.P.M.NOUVELLES, *G.H.M.NOUVELLES)}):
 		if d["_id"] in G.RELUS:
-			assert d == G.sans_rev(relu[d["_id"]]), d["_id"]
+			# Les images définitives peuvent n'être pas encore importées : posées des deux côtés.
+			assert [d] == paradis.images_a_jour([copy.deepcopy(G.sans_rev(relu[d["_id"]]))]), d["_id"]
 
 
 def test_aucun_texte_ne_livre_ce_qui_doit_rester_tu():

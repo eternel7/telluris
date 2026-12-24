@@ -180,7 +180,7 @@ IMAGES = {
 	GREGOIRE: ("pape_gregoire_elfe_m_rome01.webp", "commandeur_elfe_m_temple_portail_d_auxerre01.webp"),
 	HILAIRE: ("greffier_hobbit_m_saint_ange01.webp", "full_personnel_lettre_m_hobbit01.webp"),
 	OTHON: ("sergent_nain_m_saint_ange01.webp", "full_personnel_garde_m_nain01.webp"),
-	AELIS_ROME: (H.PORTRAIT_AELIS, H.PORTRAIT_AELIS),
+	AELIS_ROME: ("architecte_Aélis_de_Montfaucon_saint_ange.webp", H.PORTRAIT_AELIS),  # animé
 	SPICULUS: ("maitre_des_jeux_ogre_m_colisee01.webp", "full_personnel_garde_m_ogre01.webp"),
 	CASSIA: ("bibliothecaire_elfe_f_senat01.webp", "full_personnel_lettre_f_elfe01.webp"),
 	FABIA: ("gardienne_hobbit_f_grotte_de_la_louve01.webp", "full_personnel_garde_f_hobbit01.webp"),
@@ -197,6 +197,8 @@ IMAGES = {
 	METATRON: ("metatron_paradis01.webp", "seraphin_transparent.webp"),
 }
 IMAGES[MICHEL_TRONE] = IMAGES[MICHEL_CONTUMACE] = IMAGES[MICHEL]
+# Décor du lieu quand le PNJ y est présent (`image` de son entrée, dossier towns).
+IMAGES_PRESENCE = {AELIS_ROME: "pnj_architecte_Aelis_de_Montfaucon_humain_f_chateau_saint_ange.webp"}
 # Portraits provisoires tirés d'images de monstre : à copier sous `pnj/` (seul dossier que lit un portrait).
 PORTRAITS_COPIES = tuple(p for _d, p in IMAGES.values() if p.endswith("_transparent.webp"))
 
@@ -1909,6 +1911,8 @@ def images_a_jour(docs):
 			p2, d2 = provisoires.get(e.get("character"), (None, None))
 			if p2 and e.get("portrait") == p2:
 				e["portrait"] = d2
+			if e.get("character") in IMAGES_PRESENCE:
+				e.setdefault("image", IMAGES_PRESENCE[e["character"]])
 	return docs
 
 
@@ -1939,6 +1943,7 @@ def fautes_images(docs):
 		if d.get("type") == "lieu":
 			attendus.append((d.get("image"), ("towns", "battle_maps", "maps")))
 			attendus += [(e.get("portrait"), ("pnj",)) for e in d.get("pnj") or []]
+			attendus += [(e["image"], ("towns",)) for e in d.get("pnj") or [] if e.get("image")]
 		elif d.get("type") == "pnj":
 			attendus.append((d.get("portrait"), ("pnj",)))
 		elif d.get("type") == "espece":
