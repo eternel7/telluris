@@ -272,8 +272,6 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 - [ ] Magie : l'exigence d'arme ne garde pas les capacités des monstres ; auras hostiles et aura à
   `condition` non prises en charge.
 - [ ] Traversées maritimes : la seule mer en jeu est la Manche (6 routes Calais ↔ Douvres).
-- [ ] Aucun jeton CSRF (cookies `SameSite=Lax` seuls) ; le plafond par IP ne garde que la demande de
-  réinitialisation du mot de passe, pas les écritures publiques des tavernes.
 
 # C. Évoqué ou décidé, jamais réalisé
 

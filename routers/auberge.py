@@ -23,6 +23,7 @@ from utils.auth import get_current_user
 from utils.characters import get_selected_character, cuivre_to_purse, money_to_cuivre
 from utils.marche import debit_character, tick_atelier, appro_leaves_lieu, flux_cite, persister_flux
 from utils import auberge
+from utils import cadence
 from utils import calendrier
 from utils import recrutement
 from utils import mercenaires
@@ -381,6 +382,8 @@ async def poster_message(
 	texte = auberge.nettoyer_ligne(body.get("texte"), int(character_stats.AUBERGE_ANNONCE_LONGUEUR_MAX))
 	if not texte:
 		raise HTTPException(status_code=422, detail="Un message vide ne se dit pas.")
+	if cadence.message_trop_rapide(char_id):
+		raise HTTPException(status_code=429, detail="Reprenez votre souffle avant de poursuivre.")
 
 	doc = auberge.nouveau_message(lieu_id, character, texte,
 								  support=auberge.SUPPORT_TABLE, table_id=table.get("_id"))

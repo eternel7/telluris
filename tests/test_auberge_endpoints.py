@@ -25,6 +25,7 @@ import pytest
 
 from models import character_stats
 from utils import auberge
+from utils import cadence
 
 
 AUBERGE = {"_id": "lieu:auberge", "type": "lieu", "categorie": "auberge",
@@ -87,6 +88,9 @@ def monde(monkeypatch):
 		# Écriture groupée (`db.config.save_docs`) : même base en mémoire, un booléen par doc.
 		monkeypatch.setattr(mod, "save_docs", lambda ds: [bool(save_doc_fn(d)) for d in ds],
 							raising=False)
+	# Débit des messages neutralisé : ces tests parlent en rafale (cf. le test dédié).
+	cadence.reinitialiser()
+	monkeypatch.setattr(cadence, "MESSAGES_MAX", 10_000)
 	return {"docs": docs, "supprimes": supprimes, "ra": ra}
 
 
@@ -175,6 +179,22 @@ def test_parler_sans_table_est_refuse(monde):
 	with pytest.raises(HTTPException) as e:
 		_appel(monde, _perso(), monde["ra"].poster_message, None, {"texte": "ohé"})
 	assert e.value.status_code == 409
+
+
+def test_une_rafale_de_messages_est_arretee_par_personnage(monde, monkeypatch):
+	from fastapi import HTTPException
+	monkeypatch.setattr(cadence, "MESSAGES_MAX", 2)
+	ra = monde["ra"]
+	bavard, autre = _perso(), _perso(_id="character:u_2")
+	for char in (bavard, autre):
+		_appel(monde, char, ra.prendre_table, None, {})
+	for i in range(2):
+		_appel(monde, bavard, ra.poster_message, None, {"texte": f"m{i}"})
+	with pytest.raises(HTTPException) as e:
+		_appel(monde, bavard, ra.poster_message, None, {"texte": "de trop"})
+	assert e.value.status_code == 429
+	assert not any(d.get("texte") == "de trop" for d in monde["docs"].values())
+	_appel(monde, autre, ra.poster_message, None, {"texte": "moi, je parle"})
 
 
 def test_un_message_vide_est_refuse(monde):
