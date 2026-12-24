@@ -50,7 +50,7 @@ GRAINE = 20261008
 PAR_METIER = 2
 AUBERGES = [
 	("Auberge du Sacre", "auberge_europe02.png"),
-	("Au Bon Vigneron", "auberge_europe05.png"),
+	("Au Bon Vigneron", "auberge_europe11.webp"),
 	("La Crayère", "auberge_europe06.webp"),
 ]
 
@@ -61,7 +61,7 @@ VILLES = {
 		"auberges": [
 			("Aux Deux Flèches", "auberge_europe01.webp"),       # les deux flèches de la cathédrale
 			("Le Relais de l'Eure", "auberge_europe03.png"),
-			("Au Grenier de Beauce", "auberge_europe04.png"),   # la Beauce, grenier à blé de Chartres
+			("Au Grenier de Beauce", "auberge_europe10.webp"),   # la Beauce, grenier à blé de Chartres
 			("La Halte des Pèlerins", "auberge_europe07.webp"),
 		],
 		"graine": 20261009,

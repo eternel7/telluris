@@ -82,7 +82,7 @@ BOUTIQUES = [
 AUBERGES = [
 	("Au Passeur de Loire", "auberge_europe01.webp"),
 	("La Gabarre Amarrée", "auberge_europe03.png"),
-	("L'Auberge du Huit-Mai", "auberge_europe04.png"),
+	("L'Auberge du Huit-Mai", "auberge_europe10.webp"),
 	("À l'Étendard de Dunois", "auberge_europe07.webp"),
 ]
 
