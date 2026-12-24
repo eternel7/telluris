@@ -335,18 +335,18 @@ Paradis selon la raison de départ, l'indice du mur rouge, la question propre d'
   à porter par le système d'influence (dépend du § 14.1) ; à Rome, Pétronille en tient lieu (22/12).
 - [ ] **Coût des révélations et conséquences différées** [§ 9.4, § 9.5] : aucune trace des Grigori n'a encore de
   suite (Maëlys : « ne les montrer qu'à moi ») ; choix de Mu et de l'Hekla à faire peser sur Rome et Yggdrasil.
+  Décidé (24/12) : les conséquences suivent le personnage, jamais le monde commun.
 - [ ] **Quête « Les copies divergentes »** (Auteur, 24/12) : porte la chaîne de transmission Grigori → Révélateurs, retenue
   comme **hypothèse d'érudits**, jamais prouvée. Copies d'un même texte qui ne s'accordent pas, dans les bibliothèques et
   scriptoriums ; Aélis en relais, Maëlys en mémoire. À cadrer (rang B ou A) depuis
   `docs/a trier/propositions-trois-priorites-narratives.md` § 3.9, puis à produire.
 - [ ] **Rumeur d'Architectes** (Auteur, 24/12) : les trois frères auraient lu l'idée des portails dans des inscriptions
   hénochiennes ; aucune réplique ne la porte encore.
-- [ ] **Trois priorités narratives** (à trier, 21/12) : `docs/a trier/propositions-trois-priorites-narratives.md`,
-  propositions à arbitrer — protagoniste acteur (décisions, pas destinée), matrice des révélations par arc,
-  fil des Grigori matériel et institutionnel ; sept décisions en fin de document, dont la 3ᵉ (Métatron et l'hénochien)
-  est tranchée depuis le 22/12 : restent six, puis report dans la séance des trois fils et les lignes ci-dessus.
+- [ ] **Trois priorités narratives** : les sept décisions de `docs/a trier/propositions-trois-priorites-narratives.md` sont
+  tranchées (22/12, 24/12 ; reportées dans la séance des trois fils). Restent la fiche de décisions de l'aventurier par arc,
+  la matrice des révélations et l'inventaire des traces des Grigori (chantiers 1 à 3 du document).
 - [ ] **Acte VI, S+** [§ 8 Acte VI] : Archives akashiques comme mémoire faillible, observateurs ou auteurs —
-  cadrage à faire (§ 12).
+  cadrage à faire (§ 12). Conclusion décidée (24/12) : que faire du savoir, choix personnels qui se combinent.
 
 ## 13. Le monde
 

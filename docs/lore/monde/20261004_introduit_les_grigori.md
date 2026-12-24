@@ -14,6 +14,8 @@ L'un de leurs enseignements était une question : qu'est-ce qui dure au-delà de
 
 Nul ne sait ce que sont devenus les Grigori. Pour les uns, ils se sont dispersés, et leurs leçons sont devenues des mythes. Pour d'autres, on les a enchaînés sous la terre. Certains disent qu'ils ont choisi de disparaître. D'autres encore disent qu'ils veillent toujours. Personne ne sait qui les aurait punis, ni pourquoi, et rien ne permet d'en accuser les dieux. Ils ont observé et posé des questions ; cela ne veut pas dire qu'ils connaissaient les réponses. À Rhemi, certains voient dans l'Ange au Sourire de la cathédrale le portrait de l'un d'eux, et d'autres croient l'Ampoule du Sacre venue de leurs mains.
 
+Ce qui reste d'eux tient surtout du travail : des relevés, des mesures, des conclusions données pour provisoires. À force de copies, le « peut-être » du scribe est tombé, et l'on applique comme une règle ce qui n'était qu'un essai. Ils sont allés jusqu'à une limite et ne l'ont pas franchie.
+
 Quelques érudits soutiennent que leurs observations, dispersées, sont devenues des philosophies, puis des religions. Ils comparent des copies d'un même texte, et les copies ne s'accordent pas ; leurs confrères leur répondent qu'on ne bâtit pas une filiation sur des fautes de scribes. L'hypothèse court toujours, sans preuve.
 
 Chez les Architectes, une rumeur va plus loin : les trois frères auraient tiré d'inscriptions en hénochien l'idée qu'un lieu peut être relié à un autre. Certains la racontent, aucun ne la prouve, et rien ne fait des Grigori la cause des portails.
@@ -30,4 +32,5 @@ Les Nephilim, les géants que le Livre d'Hénoch fait naître des Veilleurs, n'e
 - **Créée :** 04/10/2026 · **mise à jour :** 04/10/2026
 - **Messages :** 2
 - **Tranché le 24/12/2026 (questionnaire) :** la chaîne de transmission est une hypothèse d'érudits (son aboutissement aux Révélateurs reste réservé au plus haut rang) ; le lien entre l'hénochien et les trois frères, une rumeur d'Architectes.
+- **Tranché le 24/12/2026 (second questionnaire) :** ils ont laissé des observations et des méthodes ; leur enquête est interrompue ; les institutions qui gardent leurs textes ont chacune une vraie raison de refuser.
 - **Séance complète :** archivée dans `docs/archives/lore/monde/20261004_introduit_les_grigori.md`.

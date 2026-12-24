@@ -752,6 +752,8 @@ Relire les arcs pour vérifier que :
 
 # Décisions à arbitrer avant rédaction détaillée
 
+> **Toutes tranchées** (Auteur, 22/12 pour la 3ᵉ, 24/12/2026 pour les autres) : réponses dans `docs/lore/personnages/20261220_trame_principale_trois_fils.md`, « Échanges de travail ».
+
 Les questions suivantes sont des points de conception à trancher progressivement. Elles ne présupposent pas une réponse.
 
 1. **Passé du protagoniste :** jusqu'où les événements de l'Hekla et les paroles de Métatron doivent-ils relier le passé personnel à des ordres anciens ?

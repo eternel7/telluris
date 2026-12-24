@@ -65,5 +65,12 @@ Aucun ne s'accorde avec un autre. Ceux que les cercles gardent, et qu'Aélis a f
 - **Propositions tranchées le 22/12/2026 :** Métatron **est** Hénoch (jamais dit au joueur : une rumeur, et une ligne qui manque au livre de Pierre) ; il lit en hénochien puis traduit ; l'ordre ne nomme pas l'aventurier ; le mur rouge est reconnu, jamais prouvé ; les conservateurs de Rome parlent par l'influence (Pétronille). En jeu par `dev/gen_quetes_du_paradis.py`.
 - **Grands démons (22/12/2026) :** validés par l'Auteur (questionnaires) ; `docs/plan_enfer_grands_demons.md`, en jeu par `dev/gen_grands_demons.py`.
 - **Chaîne de transmission, tranchée le 24/12/2026 (questionnaire) :** hypothèse d'érudits, contestée, jamais prouvée ; elle va des Grigori aux Révélateurs, mais ce dernier maillon et la question « qui a créé ceux qui nous ont créés ? » restent réservés au plus haut rang. En jeu par des copies divergentes (Aélis en relais, Maëlys en mémoire) : à produire.
+- **Trois priorités narratives, tranchées le 24/12/2026 (questionnaire, six décisions) :**
+  - passé de l'aventurier : le doute est maintenu, aucun lien établi avec un ordre ancien, une part des malheurs reste ordinaire ;
+  - conséquences des choix : portées par le personnage (relations, dialogues, accès, influence, carnet), jamais par le monde commun ;
+  - savoir des Grigori : des observations et des méthodes, aux conclusions provisoires que les copistes ont changées en règles ;
+  - archives : chaque détenteur a une vraie raison de refuser, l'accès se gagne par l'influence ou un service, personne n'est l'ennemi ;
+  - fin du fil des Grigori : une enquête interrompue, arrêtée à une limite qu'ils n'ont pas franchie ;
+  - conclusion au rang S+ : que faire du savoir (transmettre, garder, chercher encore, revenir aux siens), choix qui se combinent, aucun n'est un échec.
 - **Yggdrasil, tranché le 22/12/2026 (deux questionnaires) :** les Nornes comme moteur, la baguette à graver ou à laisser vierge, Odin présent sur son trône, la quatrième écriture. Cadrage : `docs/plan_yggdrasil.md`.
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20261220_trame_principale_trois_fils.md`.
