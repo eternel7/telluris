@@ -211,3 +211,94 @@ def test_fureur_sous_30_pour_cent_et_retiree_au_dessus():
 def test_cles_neuves_survivent_a_la_normalisation():
 	eff = sorts_util._bonus_dict({"provocation_malus": 15, "lutte": 2, "echo": 1, "fureur": {"F": 0}})
 	assert (eff["provocation_malus"], eff["lutte"], eff["echo"], eff["fureur"]) == (15, 1, 1, {})
+
+
+# ── Défis élargis : carac du lanceur, sans esprit, berserker ─────────────────────
+
+def test_la_carac_du_lanceur_est_celle_de_la_capacite():
+	j, m = joueur(), monstre()
+	c = combat_mod.caracts_effectives(j)
+	assert c["Vol"] != c["Cha"]
+	vol = combat_mod.caracts_effectives(m)["Vol"]
+	assert combat_mod.seuil_resistance_provocation(j, m, 0, "Vol") == max(
+		5, combat_mod.RESISTANCE_PROVOCATION_BASE + (vol - c["Vol"]) // 2)
+
+
+def test_un_berserker_resiste_moins():
+	j, m = joueur(), monstre()
+	avant = combat_mod.seuil_resistance_provocation(j, m, 0)
+	m["ia"] = {"cible": "berserker"}
+	assert combat_mod.seuil_resistance_provocation(j, m, 0) == \
+		avant - combat_mod.RESISTANCE_PROVOCATION_BERSERKER
+
+
+@pytest.mark.parametrize("effets, provoque", [
+	({"provocation_resistible": 1}, False),
+	({}, True),   # sort qui attire : inchangé
+])
+def test_sans_esprit_immunise_contre_les_seuls_defis(monkeypatch, effets, provoque):
+	m = monstre(tags=[sorts_util.TAG_SANS_ESPRIT])
+	doc = combat([joueur()], [m])
+	_d100(monkeypatch, 50, 99)
+	resolve_action(doc, "sort", cible_id=m["id"], sort=sort(
+		cout_pm=5, cible="ennemi", portee=8, effets={"provocation": 1, "duree": 2, **effets}))
+	assert bool(_entree(m, "provocation")) is provoque
+
+
+# ── Défi lancé par un monstre ────────────────────────────────────────────────────
+
+DEFI_MONSTRE = {"id": "competence:monstre_defi_du_chef", "nom": "Défi du chef", "jet": "magique"}
+EFFETS_DEFI = {"provocation": 1, "provocation_resistible": 1, "provocation_carac": "Vol", "duree": 2}
+
+
+def _joueur_provoque(monkeypatch, jet=99):
+	j, chef, autre = joueur(), monstre(0), monstre(1, x=4, y=5)
+	doc = combat([j], [chef, autre])
+	_d100(monkeypatch, jet)
+	combat_mod._coup_capacite_monstre(doc, chef, j, DEFI_MONSTRE, sorts_util._bonus_dict(EFFETS_DEFI))
+	return doc, j, chef, autre
+
+
+def test_le_joueur_provoque_vise_moins_bien_les_autres(monkeypatch):
+	doc, j, chef, autre = _joueur_provoque(monkeypatch)
+	entree = _entree(j, "provocation")
+	assert entree["provocateur_id"] == chef["id"] and entree["malus_provoque"] == combat_mod.MALUS_PROVOQUE
+	assert combat_mod._malus_provoque(doc, j, chef) == 0
+	assert combat_mod._malus_provoque(doc, j, autre) == combat_mod.MALUS_PROVOQUE
+	chef["vivant"], chef["currentPV"] = False, 0
+	assert combat_mod._malus_provoque(doc, j, autre) == 0
+
+
+def test_le_malus_pese_sur_l_arme_et_sur_le_sort(monkeypatch):
+	doc, j, chef, autre = _joueur_provoque(monkeypatch)
+	j["cc"] = combat_mod._defense_physique(autre)
+	j["toucher_magique"] = autre["pm_def"]
+	libre = combat([joueur()], [autre])
+	_d100(monkeypatch, 95)   # rate toujours, sans échec critique : le résultat porte le seuil
+	frappe = lambda d: combat_mod._frapper_monstre_coup(d, j, autre, {}, j["cc"], "1D6", False)[0]["seuil"]  # noqa: E731
+	incante = lambda d: combat_mod._resoudre_coup_capacite(  # noqa: E731
+		d, j, autre, {}, {"degats": "1D6"}, "1D6", "magique", "sort",
+		{"miss": "raté", "fumble": "raté"}, {})[0]["seuil"]
+	assert (frappe(libre), incante(libre)) == (50, 50)
+	assert (frappe(doc), incante(doc)) == (50 - combat_mod.MALUS_PROVOQUE,) * 2
+
+
+def test_le_joueur_qui_resiste_n_a_rien(monkeypatch):
+	_doc, j, _chef, _autre = _joueur_provoque(monkeypatch, jet=1)
+	assert not _entree(j, "provocation")
+
+
+def test_le_defi_ne_sort_pas_du_combat(monkeypatch):
+	_doc, j, _chef, _autre = _joueur_provoque(monkeypatch)
+	assert combat_mod._effets_a_reverser(j) == []
+
+
+def test_un_monstre_seul_ne_defie_personne(monkeypatch):
+	comp = dict(DEFI_MONSTRE, _id=DEFI_MONSTRE["id"], type="competence", vocation="monstre", niveau=0,
+				mode="active", cible="ennemi", portee=8, effets=EFFETS_DEFI)
+	monkeypatch.setattr(combat_mod, "get_doc", lambda i: comp if i == comp["_id"] else None)
+	chef, autre = monstre(0, competences_monstre=[comp["_id"]]), monstre(1, x=8, y=5)
+	doc = combat([joueur()], [chef, autre])
+	assert combat_mod._options_capacite_monstre(doc, chef, get_combat_grid(doc))
+	autre["vivant"], autre["currentPV"] = False, 0
+	assert not combat_mod._options_capacite_monstre(doc, chef, get_combat_grid(doc))

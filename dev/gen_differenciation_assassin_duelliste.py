@@ -37,7 +37,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_competences_1_10 as lot_1_10  # noqa: E402
 import gen_competences_armes as armes  # noqa: E402
 import gen_equilibrage_competences as equilibrage  # noqa: E402
-from gen_murs_defis import RENOMMEE  # noqa: E402
+from gen_defis_elargis import RESISTANCES  # noqa: E402
 
 VOCATIONS = ("assassin", "duelliste")
 SORTIE = os.path.join(RACINE, "jsons", "differenciation_assassin_duelliste_a_importer.json")
@@ -53,8 +53,8 @@ def construire():
 	lot, a_emettre, erreurs, compte = lot_1_10.construire(ref)
 	if erreurs:
 		return [], erreurs, None
-	# Le « Cri de défi » du guerrier est livré par gen_murs_defis, pas par ce lot-ci.
-	a_emettre = [d for d in a_emettre if d["_id"] != RENOMMEE]
+	# Les défis résistibles (« Cri de défi » compris) sont livrés par gen_defis_elargis.
+	a_emettre = [d for d in a_emettre if d["_id"] not in RESISTANCES]
 	etrangers = sorted(d["_id"] for d in a_emettre if d.get("vocation") not in VOCATIONS)
 	if etrangers:
 		return [], [f"gen_competences_1_10 réémet hors de la demande : {etrangers}"], None

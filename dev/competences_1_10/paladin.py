@@ -26,7 +26,7 @@ ENTREES = [
 	  remplace="masse_de_lumiere"),
 	A(4, "Soins du champ de bataille", "⛑️", "regen_allie", "soin_sacre", "Il impose les mains et laisse la grâce agir."),
 	L(4, "Jugement", "⚖️", "lame_sacree", "Il désigne le coupable du plat de sa lame : désormais, c'est à lui que l'impie doit répondre.",
-	  {"cible": "ennemi", "jet": "cc", "portee": 1, "cout_pm": 18, "effets": {"degats": "1D8+{Vol/15}", "buffs": {"F": -9}, "provocation": 1, "duree": 3}},
+	  {"cible": "ennemi", "jet": "cc", "portee": 1, "cout_pm": 18, "effets": {"degats": "1D8+{Vol/15}", "buffs": {"F": -9}, "provocation": 1, "provocation_resistible": 1, "provocation_malus": 20, "provocation_carac": "Vol", "duree": 3}},
 	  remplace="jugement"),
 	A(4, "Aura de courage", "🦁", "cri", "aura_sacree", "Autour de lui, plus personne ne recule.", stats=("Vol", "R")),
 	# ── Niveau 5 ──
@@ -50,7 +50,7 @@ ENTREES = [
 	A(7, "Grâce restauratrice", "💫", "soin", "soin_sacre", "Une grâce qui relève les plus touchés."),
 	# ── Niveau 8 ──
 	L(8, "Défi sacré", "📯", "aura_sacree", "Il élève sa lumière : tous les ennemis proches se détournent de ses compagnons pour lui.",
-	  {"cible": "ennemi", "jet": "magique", "portee": 1, "cout_pm": 33, "zone": {"forme": "carre", "origine": "lanceur", "rayon": 2}, "effets": {"provocation": 1, "duree": 3}},
+	  {"cible": "ennemi", "jet": "magique", "portee": 1, "cout_pm": 33, "zone": {"forme": "carre", "origine": "lanceur", "rayon": 2}, "effets": {"provocation": 1, "provocation_resistible": 1, "provocation_malus": 30, "provocation_carac": "Vol", "duree": 3}},
 	  remplace="colere_divine"),
 	A(8, "Purge", "🔥", "poison", "lumiere", "Une flamme sacrée qui ronge l'impur.", **MAG),
 	A(8, "Vœu du protecteur", "🤝", "buff_allie", "lien", "Il jure de protéger un compagnon, et celui-ci se sent invincible.", stats=("R", "Vol")),

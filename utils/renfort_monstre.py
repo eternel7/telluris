@@ -36,7 +36,8 @@ POOLS = (
 	(("nuee", "insecte"), ("competence:monstre_toile",)),
 	(("geant",), (HURLEMENT, "competence:monstre_etreinte")),
 	(("predateur", "animal"), (HURLEMENT, "competence:monstre_hurlement_de_meute")),
-	(("humanoide",), (HURLEMENT, "competence:monstre_entaille_infectee")),
+	(("humanoide",), (HURLEMENT, "competence:monstre_entaille_infectee",
+					  "competence:monstre_defi_du_chef")),
 )
 POOL_DEFAUT = (HURLEMENT,)
 

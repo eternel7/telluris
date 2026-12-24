@@ -574,11 +574,13 @@ def _bonus_dict(raw) -> dict:
 		"pistage": min(1, _as_int(raw.get("pistage"))),
 		# RIPOSTE (1, passive) : contre-attaque après un coup de mêlée raté (combat._riposter).
 		"riposte": min(1, _as_int(raw.get("riposte"))),
-		# PROVOCATION RÉSISTIBLE (1) : la cible jette sa volonté contre le Cha du lanceur
-		# (combat `seuil_resistance_provocation`) ; `provocation_malus` retranche à ce jet.
+		# PROVOCATION RÉSISTIBLE (1) : la cible jette sa volonté contre `provocation_carac` du
+		# lanceur (Cha à défaut ; combat `seuil_resistance_provocation`) ; `provocation_malus`
+		# retranche à ce jet.
 		# Absents ⇒ la provocation prend sans résistance, comme avant.
 		"provocation_resistible": min(1, _as_int(raw.get("provocation_resistible"))),
 		"provocation_malus": _as_int(raw.get("provocation_malus")),
+		"provocation_carac": str(raw.get("provocation_carac") or ""),
 		# LUTTE (1) : part à DURÉE posée sur un MONSTRE touché au contact — ni lui ni le
 		# lanceur ne quittent leur case tant que l'étreinte tient (combat `_etreint_par`).
 		"lutte": min(1, _as_int(raw.get("lutte"))),
@@ -889,6 +891,7 @@ def fusionner_effets(base: dict, bonus_list: list) -> dict:
 		"anti_soin": min(100, _as_int(base.get("anti_soin"))),
 		**{cle: min(1, _as_int(base.get(cle))) for cle in ETATS_MENTAUX},
 		**{cle: _as_int(base.get(cle)) for cle in EFFETS_SIMPLES},
+		"provocation_carac": str(base.get("provocation_carac") or ""),
 	}
 	formules = _fusionner_formules(base.get("formules"), {})
 	for bonus in bonus_list or []:

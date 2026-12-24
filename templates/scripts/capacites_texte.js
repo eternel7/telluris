@@ -45,10 +45,11 @@ function _regenFx(e, cle, unite) {
 	if (f && _formulesSeules()) return `${e[cle] < 0 ? '☠ ' : '+'}${f} ${unite}/tour`;
 	return regenTexte(e[cle], unite) + (f ? ` (${f})` : '');
 }
-// Défi RÉSISTIBLE (combat._resister_provocation) : la cible jette sa Volonté contre le Cha.
+// Défi RÉSISTIBLE (combat._resister_provocation) : la cible jette sa Volonté contre
+// `provocation_carac` du lanceur, Cha à défaut.
 function _resistanceTexte(e) {
 	if (!e.provocation_resistible) return '';
-	return ` (résistance Vol/Cha${e.provocation_malus ? ` −${e.provocation_malus}` : ''})`;
+	return ` (résistance Vol/${e.provocation_carac || 'Cha'}${e.provocation_malus ? ` −${e.provocation_malus}` : ''})`;
 }
 // Mur dressé (utils/murs.py) : chiffré pour le lanceur, ou en formules dans un catalogue.
 function _murLabel(s) {

@@ -39,7 +39,7 @@ ENTREES = [
 	# PROVOCATION + buff du LANCEUR (Auteur, 14/12) : il force le duel et s'y échauffe
 	L(2, "Défi d'honneur", "🧤", "aura_bataille", "Il jette le gant : l'adversaire ne voit plus que lui, et son propre sang s'échauffe.",
 	  {"cible": "ennemi", "jet": "cc", "portee": "2+{Cha/30}", "cout_pm": 12,
-	   "effets": {"provocation": 1, "buffs_lanceur": {"Ag": "4+{Cha/7}", "Cha": 4}, "duree": 4}},
+	   "effets": {"provocation": 1, "provocation_resistible": 1, "provocation_malus": 5, "provocation_carac": "Cha", "buffs_lanceur": {"Ag": "4+{Cha/7}", "Cha": 4}, "duree": 4}},
 	  remplace="defi_d_honneur"),
 	# ── Niveau 3 ──
 	P(3, "Grâce naturelle", "🦢", "p_carac", "Chacun de ses gestes semble avoir été répété mille fois.", stats=("Ag",)),
@@ -90,7 +90,7 @@ ENTREES = [
 	  remplace="coup_de_maitre"),
 	# PROVOCATION (Auteur, 14/12) : l'humilié ne cherche plus que son offenseur
 	L(6, "Humiliation", "😏", "lame", "Un coup du plat de la lame et un bon mot : l'adversaire perd la face, puis le courage, et ne voit plus que lui.",
-	  {"cible": "ennemi", "jet": "cc", "portee": 1, "cout_pm": 15, "effets": {"degats": "1D6", "buffs": {"Vol": "-2-{Cha/8}"}, "provocation": 1, "duree": 3}},
+	  {"cible": "ennemi", "jet": "cc", "portee": 1, "cout_pm": 15, "effets": {"degats": "1D6", "buffs": {"Vol": "-2-{Cha/8}"}, "provocation": 1, "provocation_resistible": 1, "provocation_malus": 20, "provocation_carac": "Cha", "duree": 3}},
 	  remplace="feinte_double"),
 	A(6, "Éventail d'acier", "🪭", "zone_cone", "impact_eclat_dore/cone_tueur_demon", "La lame se déploie en éventail devant lui."),
 	A(6, "Pas de l'ombre", "👣", "saut", "furtif", "Il glisse d'une ombre à l'autre."),

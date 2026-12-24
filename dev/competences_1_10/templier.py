@@ -33,7 +33,7 @@ ENTREES = [
 	  remplace="mur_de_l_ordre"),
 	A(5, "Fer rouge", "🔥", "poison", "feu", "Une lame chauffée à blanc qui marque l'ennemi."),
 	L(5, "Rune de défi", "📯", "aura_bataille", "Une rune de défi s'embrase : les ennemis proches n'ont plus d'yeux que pour lui.",
-	  {"cible": "ennemi", "jet": "magique", "portee": 1, "cout_pm": 21, "zone": {"forme": "carre", "origine": "lanceur", "rayon": 1}, "effets": {"provocation": 1, "duree": 2}},
+	  {"cible": "ennemi", "jet": "magique", "portee": 1, "cout_pm": 21, "zone": {"forme": "carre", "origine": "lanceur", "rayon": 1}, "effets": {"provocation": 1, "provocation_resistible": 1, "provocation_malus": 20, "provocation_carac": "R", "duree": 2}},
 	  remplace="explosion_runique"),
 	# ── Niveau 6 ──
 	A(6, "Taille du gardien des temples", "⚔️", "frappe", "lame", "Un coup appris dans le cloître, pour défendre l'autel."),
@@ -50,7 +50,7 @@ ENTREES = [
 	  remplace="feu_de_l_autel", zone_persistante=True),
 	A(8, "Bastion", "🏯", "cri", "bouclier", "Il fait de ses compagnons un bastion.", stats=("R", "Vol"), rayon=2),
 	L(8, "Défi de l'ordre", "🛡️", "bouclier", "Il plante son étendard et appelle tout ce qui l'entoure au combat : qu'on frappe le templier, pas ses frères.",
-	  {"cible": "ennemi", "jet": "cc", "portee": 1, "cout_pm": 29, "zone": {"forme": "carre", "origine": "lanceur", "rayon": 2}, "effets": {"provocation": 1, "duree": "1+{R/30}"}},
+	  {"cible": "ennemi", "jet": "cc", "portee": 1, "cout_pm": 29, "zone": {"forme": "carre", "origine": "lanceur", "rayon": 2}, "effets": {"provocation": 1, "provocation_resistible": 1, "provocation_malus": 30, "provocation_carac": "R", "duree": "1+{R/30}"}},
 	  remplace="dissipation"),
 	# ── Niveau 9 ──
 	A(9, "Épée de l'institution", "🗡️", "frappe", "lame", "Le coup qui fait respecter la loi."),
