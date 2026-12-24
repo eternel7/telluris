@@ -2138,6 +2138,7 @@ def admin_serveur_etat(
 		res = {"git_ok": False, "git_erreur": _GIT_ABSENT}
 	res["demarre_a"] = serveur_util.DEMARRE_A
 	res["outil_en_cours"] = dev_tools.en_cours()
+	res["maj_longue_en_cours"] = serveur_util.etat_longue()["en_cours"]
 	return res
 
 
@@ -2163,6 +2164,8 @@ def admin_serveur_redemarrer(current_user: Annotated[User, Depends(get_current_u
 	outil = dev_tools.en_cours()
 	if outil:
 		raise HTTPException(status_code=409, detail=f"« {outil} » tourne encore (outils de développement) : attendre sa fin ou l'arrêter.")
+	if serveur_util.etat_longue()["en_cours"]:
+		raise HTTPException(status_code=409, detail="Une mise à jour longue écrit encore les fichiers : attendre sa fin.")
 	erreurs = serveur_util.verifier_code()
 	if erreurs:
 		raise HTTPException(status_code=422, detail="Redémarrage refusé, erreur de syntaxe : " + " · ".join(erreurs[:10]))
@@ -2180,6 +2183,20 @@ def _git_ou_503(fn, *args, **kw):
 	if erreur:
 		raise HTTPException(status_code=erreur[0], detail=erreur[1])
 	return res
+
+
+@app.post("/admin/serveur/maj-longue")
+def admin_serveur_maj_longue(current_user: Annotated[User, Depends(get_current_user)]):
+	"""La mise à jour en tâche de fond, sans délai court ; répond aussitôt (409 si déjà en cours)."""
+	_require_admin_api(current_user)
+	return _git_ou_503(serveur_util.lancer_longue)
+
+
+@app.get("/admin/serveur/maj-longue")
+def admin_serveur_maj_longue_etat(current_user: Annotated[User, Depends(get_current_user)]):
+	"""Suivi de la mise à jour longue (aucun appel git)."""
+	_require_admin_api(current_user)
+	return serveur_util.etat_longue()
 
 
 @app.get("/admin/serveur/diff")
