@@ -3445,6 +3445,15 @@
 			<button class="sheet-tab-btn close-sheet-btn" onclick="closeRenseignement()" role="button">⟵ Retour</button>
 		</div>
 		<div id="rens-resultat" class="rens-resultat" aria-live="polite"></div>
+		{# « Où se trouve ce donjon ? » : gratuit, tavernes et guildes (utils/localisation_donjons). #}
+		<form id="rens-donjons" class="aub-table rens-donjons" hidden onsubmit="event.preventDefault(); localiserDonjon();">
+			<label class="aub-table-titre" for="rens-donjon-nom">🗺️ Où se trouve ce donjon ? <span class="aub-table-occ">gratuit</span></label>
+			<div class="rens-donjon-ligne">
+				<input id="rens-donjon-nom" class="aub-annonce-txt" type="search" placeholder="Nom d'un donjon ou d'un étage…" maxlength="80">
+				<button type="submit" class="sub-loc-btn">Demander</button>
+			</div>
+			<div id="rens-donjons-liste" class="rens-cibles"></div>
+		</form>
 		<div id="rens-methodes" class="rens-methodes"></div>
 		<div id="rens-modes" class="rens-modes"></div>
 		<input id="rens-recherche" class="aub-annonce-txt rens-recherche" type="search" placeholder="Nom d'une créature ou d'une matière…" maxlength="40" hidden>
@@ -3726,6 +3735,11 @@
 		/* ── 🔎 Se renseigner (#rens-panel) : méthodes en cartes (réutilise .aub-table),
 		   cibles en boutons, dernier résultat en tête. */
 		.rens-methodes { display: flex; flex-direction: column; gap: .5rem; }
+		.rens-donjons { margin-bottom: .6rem; }
+		.rens-donjons[hidden] { display: none; }
+		.rens-donjon-ligne { display: flex; gap: .4rem; margin: .4rem 0; }
+		.rens-donjon-ligne input { flex: 1; min-width: 0; box-sizing: border-box; }
+		.rens-donjon-ligne .sub-loc-btn { flex: none; width: auto; }
 		.rens-methode { cursor: pointer; }
 		.rens-methode.choisie { border-color: var(--accent, #b98c4a); }
 		.rens-modes { display: flex; flex-wrap: wrap; gap: .3rem; margin: .6rem 0 .3rem; }
@@ -14333,8 +14347,32 @@ function _rensRenderCibles() {
 	}
 }
 
+// « Où se trouve ce donjon ? » : les donjons dont on parle ici, et un nom libre (étages compris).
+function _rensRenderDonjons() {
+	const liste = _rensEtat.donjons_proches;
+	document.getElementById('rens-donjons').hidden = !liste;
+	const box = document.getElementById('rens-donjons-liste');
+	box.replaceChildren();
+	for (const d of liste || []) {
+		const b = _rensEl('button', 'sub-loc-btn', d.nom);
+		b.type = 'button';
+		b.addEventListener('click', () => localiserDonjon(d.id));
+		box.appendChild(b);
+	}
+}
+
+async function localiserDonjon(donjonId) {
+	const texte = document.getElementById('rens-donjon-nom').value.trim();
+	if (!donjonId && texte.length < 3) { showToast('Donnez un nom d\'au moins trois lettres.'); return; }
+	const data = await _aubFetch('api/renseignement/localiser', donjonId ? { donjon: donjonId } : { texte });
+	if (!data) return;
+	document.getElementById('rens-resultat').textContent = data.texte || '';
+	if (data.journal) renderFicheJournal(data.journal);
+}
+
 function _rensRender() {
 	if (!_rensEtat) return;
+	_rensRenderDonjons();
 	document.getElementById('rens-lieu').textContent = _rensEtat.lieu || '';
 	if (!(_rensEtat.methodes || []).some(m => m.cle === _rensMethode)) _rensMethode = ((_rensEtat.methodes || [])[0] || {}).cle || '';
 	_rensRenderMethodes();
@@ -14347,7 +14385,8 @@ async function openRenseignement(pnjId) {
 	if (!data) return;
 	_rensEtat = data;
 	document.getElementById('rens-resultat').textContent = '';
-	if (!(data.methodes || []).length) { showToast('Personne ici ne sait rien vous apprendre.'); return; }
+	document.getElementById('rens-donjon-nom').value = '';
+	if (!(data.methodes || []).length && !data.donjons_proches) { showToast('Personne ici ne sait rien vous apprendre.'); return; }
 	const parPnj = pnjId ? (data.methodes || []).find(m => m.interlocuteur_id === pnjId) : null;
 	if (parPnj) { _rensMethode = parPnj.cle; _rensMode = ''; }
 	_rensRender();
@@ -14404,7 +14443,7 @@ async function chercherRenseignement(body, bouton) {
 	if (data.inventaire_payload) _applyInventoryPayload(data.inventaire_payload);
 	if (data.fiche) _appliquerFiche(data.fiche);
 	showToast(`🔎 ${r.niveau_label ? r.niveau_label.charAt(0).toUpperCase() + r.niveau_label.slice(1) : 'Rien'} — consigné au carnet.`);
-	_rensEtat = Object.assign({}, _rensEtat, { methodes: data.methodes, lieu: data.lieu });
+	_rensEtat = Object.assign({}, _rensEtat, { methodes: data.methodes, lieu: data.lieu, donjons_proches: data.donjons_proches });
 	_rensRender();
 }
 

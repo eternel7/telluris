@@ -82,5 +82,12 @@ Spécification validée par l'Auteur (13-14/11/2026), implémentée. Module pur 
 - ⚠️ Un pays sans `rencontres`/`ressources` ⇒ aucun sujet « du coin » : lacune de contenu, pas de repli.
 - Verrouillé par `tests/test_renseignement.py` § Salle commune et `tests/test_renseignement_endpoints.py` (fixture `guilde`).
 
+## « Où se trouve ce donjon ? » (Auteur, 24/12/2026)
+`utils/localisation_donjons.py` (pur) + `POST /renseignement/localiser {donjon | texte}` ; bloc `donjons_proches` de l'offre (`None` = pas ici), formulaire `#rens-donjons` du panneau. Verrouillé par `tests/test_localisation_donjons.py`.
+- **Où** : taverne, réception, comptoir (`lieu_renseigne`). Bouton 🔎 toujours là en taverne et réception ; au comptoir, par le dialogue du réceptionniste. Certain, gratuit, sans jet ni délai ; carnet une seule fois.
+- **Portée** : cases sur les cartes de pays, connexions `portail` exclues. Rayon = distance de la ville la plus proche × `RENS_DONJON_TOLERANCE`, jamais sous `RENS_DONJON_RAYON_MIN`. ⚠️ Jamais en nombre de liens : les portails mettent Orléans à 6 liens de Reykjavík.
+- **Secrets** : `acces` sur l'entrée ou un parent ⇒ tu tant que l'entrée n'est pas dans `lieux_visites` (la forteresse de l'Hekla couvre ainsi tout l'Enfer) ; puis `borne_rang` sur le rang du joueur seul. Une salle gardée ne tait rien. Tous les refus rendent la MÊME réponse (`INCONNU`).
+- **Phrase** dérivée : « sous » si une connexion `descente` part de l'entrée, « à » sinon ; hors d'une ville, « non loin de » la plus proche ; `dans_pays` pour la préposition (nouveau pays au masculin ⇒ compléter `_AU`).
+
 ## Variables de monde
-`RENS_DELAI_MINUTES` 240 · `RENS_PORTEE_LIEUX` 12 · `RENS_FAUSSE_PCT` 20 · `RENS_EXACT_FACTEUR` 0,5 · `RENS_RELATION_POIDS` 0,2 · `RENS_RELATION_MAX` 15 · `RENS_COUT_MULT` {rumeur 1, region 1,5, exact 2} · `RENS_BRAS_DE_FER_PV` 1D6 · `RENS_INFORMATEUR_MULT` 1,5 · `RENS_INFORMATEUR_PROBA` 0,5 · `RENS_POURBOIRE_FACTEUR` 2 · `RENS_POURBOIRE_DES` 1D10 · `RENS_XP_BELLE` 10 · `RENS_RECRUE_POURBOIRE` 5 · `RENS_RECRUE_ORIGINE_BONUS` 15 · `RENS_RECRUE_AFFINITE` 1.
+`RENS_DELAI_MINUTES` 240 · `RENS_PORTEE_LIEUX` 12 · `RENS_FAUSSE_PCT` 20 · `RENS_EXACT_FACTEUR` 0,5 · `RENS_RELATION_POIDS` 0,2 · `RENS_RELATION_MAX` 15 · `RENS_COUT_MULT` {rumeur 1, region 1,5, exact 2} · `RENS_BRAS_DE_FER_PV` 1D6 · `RENS_INFORMATEUR_MULT` 1,5 · `RENS_INFORMATEUR_PROBA` 0,5 · `RENS_POURBOIRE_FACTEUR` 2 · `RENS_POURBOIRE_DES` 1D10 · `RENS_XP_BELLE` 10 · `RENS_RECRUE_POURBOIRE` 5 · `RENS_RECRUE_ORIGINE_BONUS` 15 · `RENS_RECRUE_AFFINITE` 1 · `RENS_DONJON_RAYON_MIN` 15 · `RENS_DONJON_TOLERANCE` 1,25.

@@ -11,7 +11,7 @@ from fastapi import APIRouter, Body, Depends, HTTPException
 
 from db.config import find_docs, get_doc, save_doc
 from models import character_stats
-from utils import artisans_legende
+from utils import artisans_legende, chasse, localisation_donjons
 from utils import donjon as donjon_util
 from utils import expedition, fiche, focalisation, journal, marche, pouvoirs_objets, quetes, recrutement
 from utils import renseignement as rens
@@ -311,6 +311,50 @@ def _vue_app(character: dict, app: dict, ctx: dict, extra: dict | None = None) -
 	return vue
 
 
+# ── « Où se trouve ce donjon ? » (utils/localisation_donjons) : gratuit, sans jet ni délai ──
+
+CHAMPS_ROUTE = ["_id", "label", "nom", "lieu_parent", "categorie", "sous_categorie", "tags", "acces"]
+
+
+def _donjons_connus(character: dict, lieu_doc: dict) -> tuple:
+	"""(donjons dont on parle ici, index des lieux, connexions) : portée, secret, puis borne de rang
+	de la Guilde — le rang du joueur seul, la salle entière répondant."""
+	index = {d["_id"]: d for d in (find_docs({"type": "lieu"}, fields=CHAMPS_ROUTE) or []) if d.get("_id")}
+	connexions = find_docs({"type": "connection"}) or []
+	lieu_id = lieu_doc.get("_id", "")
+	pos = character.get("position") or {}
+	proches = localisation_donjons.connus(
+		lieu_id, index, connexions, find_docs({"type": "donjon"}) or [], character.get("lieux_visites"),
+		character_stats.RENS_DONJON_RAYON_MIN, character_stats.RENS_DONJON_TOLERANCE,
+		(int(pos.get("x") or 0), int(pos.get("y") or 0)))
+	rang = _coin(character, {"index": index, "lieu": lieu_doc})["rang_joueur"]
+	dits = [d for _, d in proches if not rens.borne_rang(rens.grade_sujet(d["_id"], [d], _rang), None, rang)]
+	return dits, index, connexions
+
+
+@renseignement_router.post("/renseignement/localiser")
+def localiser(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
+	"""Body {donjon} (proposé par l'offre) ou {texte} (nom d'un donjon ou d'un étage). Hors portée,
+	secret, rang trop bas et inconnu reçoivent la même réponse : rien ne filtre."""
+	character = _perso(current_user)
+	lieu_doc = get_doc(character.get("lieu", "")) or {}
+	if not localisation_donjons.lieu_renseigne(lieu_doc):
+		raise HTTPException(status_code=403, detail="Personne ici ne peut vous renseigner.")
+	texte, voulu = str(body.get("texte") or "")[:80], str(body.get("donjon") or "")
+	if not voulu and len(localisation_donjons.normaliser(texte)) < localisation_donjons.LETTRES_MIN:
+		raise HTTPException(status_code=422, detail="Donnez un nom d'au moins trois lettres.")
+	dits, index, connexions = _donjons_connus(character, lieu_doc)
+	trouve = (next(((d, None) for d in dits if d["_id"] == voulu), None) if voulu
+			  else localisation_donjons.chercher(texte, dits, index))
+	if not trouve:
+		return {"texte": localisation_donjons.INCONNU, "trouve": False}
+	reponse = localisation_donjons.phrase(*trouve, index, connexions)
+	piste = {"texte": reponse, "cible": "", "niveau": "exact", "lieu_id": None}
+	if rens.apprendre(character, piste, lieu_label(lieu_doc, lieu_doc.get("_id", ""))) and save_doc(character) is None:
+		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+	return {"texte": reponse, "trouve": True, "journal": journal.journal_payload(character, get_doc)}
+
+
 def _offre(character: dict, ctx: dict) -> dict:
 	lieu_id = ctx["lieu"].get("_id", "")
 	extra = None
@@ -319,14 +363,22 @@ def _offre(character: dict, ctx: dict) -> dict:
 	return {
 		"lieu": lieu_label(ctx["lieu"], lieu_id),
 		"methodes": [_vue_app(character, a, ctx, extra) for a in ctx["apps"]],
+		# None = ici, on ne demande pas où est un donjon ; liste vide = on peut demander quand même.
+		"donjons_proches": ([{"id": d["_id"], "nom": d.get("nom") or d["_id"]}
+							 for d in _donjons_connus(character, ctx["lieu"])[0]]
+							if localisation_donjons.lieu_renseigne(ctx["lieu"]) else None),
 		"purse": cuivre_to_purse(money_to_cuivre(character)),
 	}
 
 
 def disponible(character: dict) -> bool:
 	"""Le bouton 🔎 s'affiche-t-il ? (contexte de /play). Une méthode `via_pnj` (le réceptionniste)
-	s'ouvre par le dialogue de son PNJ, pas par ce bouton."""
+	s'ouvre par le dialogue de son PNJ, pas par ce bouton. Taverne et guilde : toujours, on y
+	demande où se trouve un donjon — sauf au COMPTOIR, qui passe par le dialogue de son réceptionniste."""
 	try:
+		lieu_doc = get_doc(character.get("lieu", "")) or {}
+		if localisation_donjons.lieu_renseigne(lieu_doc) and not chasse.est_comptoir(lieu_doc):
+			return True
 		return any(not a["methode"]["via_pnj"] for a in _contexte(character, complet=False)["apps"])
 	except Exception as e:
 		print(f"[renseignement] disponibilité illisible : {e}")
