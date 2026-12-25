@@ -100,7 +100,10 @@ _CACHEABLE_PREFIXES = ("item:", "espece:", "profil:", "recette:", "sort:",
 					   "georef:",
 					   # `event:lutecia_lendit`… : événements des cités (utils/calendrier.py), contenu
 					   # jamais muté en jeu ; lus à chaque /play (fêtes en cours, annonces).
-					   "event:")
+					   "event:",
+					   # `arene:colisee` : affiches d'une arène rejouable (utils/arene.py), contenu jamais
+					   # muté en jeu (l'état vit sur le personnage).
+					   "arene:")
 # ⚠️ Les docs d'ÉTAT (lieu:, character:, user:, relation:…) n'en sont PAS : le cache de contenu
 # rend une copie de SURFACE, or leurs mutations sont IMBRIQUÉES (`stock_vente[i]["qty"]`,
 # `stock_matieres[cle]`) — `buy_item` ou `tick_atelier` empoisonneraient le mémo.

@@ -1020,14 +1020,18 @@ def appliquer_recompenses(character: dict, q: dict, compagnons: list | None = No
 
 
 def _recompense_de_fete(character: dict, q: dict) -> dict | None:
-	from utils import calendrier, journal
+	from utils import calendrier
 	try:
 		events = calendrier.events_du_monde(find_docs)
 	except Exception:
 		return None
 	fete = calendrier.recompense_de_fete(character, q.get("id"), events)
-	if not fete:
-		return None
+	return remettre_fete(character, fete) if fete else None
+
+
+def remettre_fete(character: dict, fete: dict) -> dict:
+	"""Pose au sac le souvenir et au carnet la ligne d'un succès de fête (`calendrier.crediter_fete`)."""
+	from utils import journal
 	if fete["souvenir"]:
 		inv = character.get("inventaire", [])
 		inv.append({"item": fete["souvenir"], "poids": _poids_souvenir(fete["souvenir"])})

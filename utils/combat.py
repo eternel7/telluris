@@ -12,6 +12,7 @@ from models.character_stats import (
 )
 from utils.lieux import nav_allows, MOVE_OFFSETS
 from utils.characters import (
+	cuivre_to_purse,
 	grant_xp, sync_equipment_bonus, carried_weight, poids_bounds, tirer_poids, item_ref_id,
 	lieu_label, noter_victoire, noter_garde_levee, resolve_item_ref, recompute_equipment_bonus, autre_main,
 	credit_character, marquer_joue, charge_max_of,
@@ -31,7 +32,7 @@ from utils.sorts import (
 	provocation_pure, mur_effectif, normaliser_sort, ETATS_MENTAUX, ETATS_TOUR, ETATS_ROMPUS_AU_DEGAT, TAG_SANS_ESPRIT,
 )
 from utils.zones_effet import axe_facing, cases_effet, placement_visuel
-from utils.quetes import maj_progress_kills, maj_progress_chasse
+from utils.quetes import maj_progress_kills, maj_progress_chasse, recompenser_lieux, remettre_fete
 # `utils/zones.py` est une FEUILLE (math/random seulement) : aucun cycle possible.
 from utils.zones import profils_compatibles, profils_candidats
 from utils.focalisation import effacer_si_objectif_atteint
@@ -64,6 +65,8 @@ from utils import exigence_arme
 from utils import composition_rencontre as composition
 from utils import combat_arrivee
 from utils import murs as murs_util
+from utils import arene as arene_util
+from utils import calendrier
 
 BATTLE_MAPS = [
 	"map0001.webp", "map0002.webp", "map0003.webp", "map0004.webp",
@@ -10943,6 +10946,11 @@ def finalize_combat(combat_doc: dict) -> bool:
 		# s'ouvre depuis son dialogue, le personnage n'a pas quitté ce lieu) : à CHAQUE victoire,
 		# une revanche comprise (`characters.gardien_a_son_poste`).
 		noter_garde_levee(character, combat_doc["salle_gardee"], character.get("lieu"))
+	# Arène rejouable (utils/arene.py) : bourse et, à la première victoire d'une édition des
+	# grands jeux, souvenir et carnet — même save que l'XP, donc même garde exactly-once.
+	gain_arene = None
+	if status == "victoire" and combat_doc.get("arene"):
+		gain_arene = _gagner_arene(character, combat_doc["arene"])
 	# Donjon à étages : remontée par un passage vers la surface — le groupe réapparaît à
 	# l'arrivée de la connexion (une défaite le laisse au lieu d'où il est descendu).
 	# Même save que l'XP, donc même garde exactly-once. Le sol est transitoire (§6).
@@ -10972,9 +10980,29 @@ def finalize_combat(combat_doc: dict) -> bool:
 	if not _finalize_membre(combat_doc, joueur_principal, character, status):
 		return False  # échec de sauvegarde → ne pas marquer, on réessaiera
 
+	if gain_arene:
+		combat_doc["arene"]["gain"] = gain_arene
+		if gain_arene["premiere"]:
+			# Doc `relation:*` annexe : APRÈS le personnage (autoritatif), au mieux.
+			arene_doc = get_doc(combat_doc["arene"]["id"]) or {}
+			recompenser_lieux(character, [get_doc(arene_doc.get("cite"))], get_doc, save_doc)
 	_noter_gardien_abattu(combat_doc)
 	combat_doc["recompense_appliquee"] = True
 	return True
+
+
+def _gagner_arene(character: dict, bloc: dict) -> dict:
+	"""Gains d'un combat d'arène gagné (mute `character`, sans sauver) → `{bourse, purse, premiere, souvenir}`."""
+	gain = arene_util.noter_victoire(character, bloc)
+	credit_character(character, gain["bourse"])
+	gain["purse"] = cuivre_to_purse(gain["bourse"])
+	gain["souvenir"] = None
+	event = get_doc(bloc["jeux"]["edition"].rsplit("@", 1)[0]) if gain["premiere"] else None
+	if event:
+		fete = remettre_fete(character, calendrier.crediter_fete(character, event))
+		if fete["souvenir"]:
+			gain["souvenir"] = (get_doc(fete["souvenir"]) or {}).get("nom")
+	return gain
 
 
 def _noter_gardien_abattu(combat_doc: dict) -> None:

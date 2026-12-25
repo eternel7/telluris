@@ -741,8 +741,11 @@ def recompense_de_fete(character: dict, quete_id: str | None, events: list) -> d
 	"""Ce que rapporte une épreuve de fête réussie (mute `events_souvenirs`, sans sauver) :
 	{event, souvenir (id d'item ou None si déjà reçu), carnet}. None hors épreuve de fête."""
 	e = event_de_quete(quete_id, events)
-	if e is None:
-		return None
+	return None if e is None else crediter_fete(character, e)
+
+
+def crediter_fete(character: dict, e: dict) -> dict:
+	"""Le succès à une fête, quelle que soit l'épreuve (quête, combat des grands jeux) — cf. `recompense_de_fete`."""
 	recus = [x for x in (character or {}).get(CHAMP_SOUVENIRS) or [] if isinstance(x, str)]
 	souvenir = None
 	if e.get("souvenir") and e["_id"] not in recus:

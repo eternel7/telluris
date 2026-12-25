@@ -57,6 +57,8 @@ PLACEHOLDERS_CONNUS = {
 	"quantite", "reste",
 	# Service `evenements` : la réplique calculée sur les fêtes de la cité du PNJ.
 	"evenements",
+	# Service `arene` : le prochain combat des grands jeux.
+	"jeux_combat",
 	# Traversée maritime (service `traversee`) : port d'arrivée, prix pour CE groupe, têtes.
 	"port_arrivee", "tarif", "passagers",
 	# Portail de Notre-Dame (service `portail`) : fin de la tranche courante, seuils de la
@@ -160,6 +162,9 @@ FLAGS_CONNUS = {
 	"boutique_fermee",
 	# La nuit, services `vente` / `rachat` d'un lieu clos (marché, commanderie… — utils/horaires.py).
 	"vente_close",
+	# Service `arene` (utils/arene.py) : combat du jour libre / déjà pris / aucun rang de guilde ;
+	# grands jeux : une étape à prendre / l'édition entièrement gagnée.
+	"arene_ouverte", "arene_deja", "arene_sans_rang", "jeux_ouverts", "jeux_gagnes",
 	"transport_offert", "transport_a_livrer", "transport_a_rapporter",
 	"transport_en_cours", "transport_accompli", "transport_mefiance",
 	"rang_offert", "rang_a_rapporter", "rang_max",
@@ -238,6 +243,8 @@ NOEUDS_REQUIS = {
 	"portail": {"ouvert", "ferme", "refus_cristal"},
 	# Enseignement d'un maître : sort transmis, ou refus (règle d'apprentissage non remplie).
 	"enseignement": {"appris", "refus"},
+	# Arène rejouable : la grille monte, combat du jour déjà pris, affiche qui n'est plus offerte.
+	"arene": {"entre", "deja", "refus"},
 	# Renseignement (réceptionniste de guilde) : le nœud affiché pendant que le panneau 🔎 s'ouvre.
 	"renseignement": {"ouvre"},
 	# Vente à prix fixe : objet remis, bourse trop légère, ou sac trop lourd.

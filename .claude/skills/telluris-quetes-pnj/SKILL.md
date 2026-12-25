@@ -220,6 +220,16 @@ Verrouillé par `tests/test_offres_multiples.py`.
   - **Rencontre garantie** : `localisation.rencontre = {espece, accompagnants:[…], nb_accompagnants}` (`apport.rencontre_spec`, illisible ⇒ toute la localisation tombe). Tant que l'objet n'est pas remis, un combat dans le 3×3 (`apport.rencontre_situee_ici`, après l'épreuve de rang) oppose UNE cible + `nb_accompagnants` (+1 par 2 compagnons) tirés parmi les seuls accompagnants (`combat.instantiate_rencontre`), grades de la zone. Verrouillé par `test_la_bete_vient_avec_ses_loups_et_rien_d_autre` (`start_combat` réel sur le dump).
 
 
+### Arène rejouable — service `arene` (`utils/arene.py`)
+Le Colisée : Spiculus vend des combats qu'on refait chaque jour. Conception `docs/plan_colisee.md`, contenu `dev/gen_combats_du_colisee.py`.
+- **Doc** `arene:*` (préfixe de contenu en cache) : `affiches` (`{id, rang, titre, lieu, composition, renfort?, niveau_min, niveau_max}`, `titre` dit après « Rang X : »), `cites` (où le rang compte), `cite` (relation), `texte_defaite`, `jeux {event, rang_min, etapes}`. ⚠️ Pas un `donjon:*` : ses salles deviendraient des repaires de secours.
+- **Service** `services.arene = {arene, choix, noeuds:{entre, deja, refus}}`, ops `combattre` (choix gabarit remplacé par une réplique par affiche ouverte, comme `portail`) et `jeux` (étape suivante, `{jeux_combat}`). Flags `arene_ouverte` `arene_deja` `arene_sans_rang` `jeux_ouverts` `jeux_gagnes`.
+- Une affiche par rang et par **jour de Telluris**, tirage déterministe ; un combat par jour et par personnage, compté à l'entrée. Rang au REGISTRE d'une des `cites`, jamais le F de repli.
+- Le combat porte `arene`, **jamais `salle_gardee`** : la fosse du pape partage la carte. Bêtes `sans_butin` + `loote` ; escortés laissés dehors.
+- Fin de combat : bourse dans le save de l'XP ; première victoire d'une édition ⇒ souvenir, carnet (`calendrier.crediter_fete`), +1 relation de la `cite`.
+
+Verrouillé par `tests/test_arene.py`.
+
 ### Traversées maritimes — service `traversee`
 Un capitaine, sur les quais d'un port, vend le passage ; le joueur perd la main jusqu'aux quais d'en face (`utils/traversee.py`, `routers/traversee.py`, contenu `dev/gen_ports_manche.py` : Calais ↔ Douvres).
 - **Route** `traversee:<a>_<b>` : `depart.lieu` (quais), `arrivee {lieu, pos}`, `carte` (lieu de mer, sans connexion), `chemin` (points de passage → cases contiguës), `segments [{de, zone, intensite}]` (le DANGER est porté par la route, la carte de mer reste nue), `rencontres`, `profil_weights`, `prix {passager_cuivre, monture_cuivre}`.

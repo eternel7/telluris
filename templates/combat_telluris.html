@@ -1562,6 +1562,7 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 .end-icon  { font-size: 52px; margin-bottom: 10px; }
 .end-title { font-size: 26px; font-weight: bold; margin-bottom: 8px; }
 .end-xp    { font-size: 18px; color: #ffd700; margin-bottom: 12px; min-height: 24px; }
+.end-arene { font-size: 14px; line-height: 1.5; color: #d9cba6; margin: 0 0 16px; }
 
 /* ── Butin (sélection à la victoire) ── */
 .loot-section { margin: 4px 0 20px; text-align: left; }
@@ -1995,6 +1996,7 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 		<div class="end-icon" id="end-icon"></div>
 		<div class="end-title" id="end-title"></div>
 		<div class="end-xp" id="end-xp"></div>
+		<p class="end-arene" id="end-arene" hidden></p>
 
 		<!-- Butin : affiché uniquement à la victoire. Aucun objet n'est pris
 		     automatiquement — le joueur choisit QUI emporte chaque carcasse (défaut =
@@ -5777,6 +5779,7 @@ function showButinEtage(passageId, dispo) {
 	document.getElementById('end-icon').textContent  = '🎒';
 	document.getElementById('end-title').textContent = 'Étage nettoyé';
 	document.getElementById('end-xp').textContent    = '';
+	document.getElementById('end-arene').hidden      = true;
 	document.getElementById('loot-hint').textContent =
 		"Ce qui n'est attribué à personne reste à cet étage.";
 	document.getElementById('charge-label').textContent = '';
@@ -5807,6 +5810,19 @@ document.getElementById('end-overlay').addEventListener('click', e => {
 	if (e.target.id === 'end-overlay') fermerButinEtage();
 });
 
+// Combat d'ARÈNE (bloc `arene` du combat, utils/arene.py) : la bourse et le souvenir d'une victoire, les nettoyeurs
+// d'une défaite. '' hors arène.
+function texteFinArene(arene, status) {
+	if (!arene) return '';
+	if (status === 'defaite') return arene.texte_defaite || '';
+	const gain = arene.gain;
+	if (status !== 'victoire' || !gain) return '';
+	const p = gain.purse || {};
+	const bourse = [[p.or, 'or'], [p.argent, 'argent'], [p.cuivre, 'cuivre']]
+		.filter(([n]) => n > 0).map(([n, nom]) => `${n} ${nom}`).join(', ');
+	return [bourse && `Bourse : ${bourse}.`, gain.souvenir && `Souvenir : ${gain.souvenir}.`].filter(Boolean).join(' ');
+}
+
 function showEndOverlay(status, xp) {
 	lootEtagePassage = null;
 	// Contenant plein à la finalisation : l'excédent est tombé au sol. /combat n'a pas de
@@ -5828,6 +5844,11 @@ function showEndOverlay(status, xp) {
 	document.getElementById('end-icon').textContent  = icons[status]  || '❓';
 	document.getElementById('end-title').textContent = titles[status] || status;
 	document.getElementById('end-xp').textContent    = status === 'victoire' && xp > 0 ? `+${xp} XP` : '';
+
+	const texteArene = texteFinArene(state.arene, status);
+	const zoneArene = document.getElementById('end-arene');
+	zoneArene.textContent = texteArene;
+	zoneArene.hidden = !texteArene;
 
 	// Le butin n'est proposé qu'à la victoire ; aucun objet n'est pris d'office.
 	const dispo = (status === 'victoire') ? (state.butin_disponible || []) : [];
