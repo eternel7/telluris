@@ -2,7 +2,9 @@
 
 Demande de l'Auteur (25/12/2026), d'après deux images de l'amphithéâtre antique : bâtiment **intact**, couronne de mâts, grands **stores rouges** qui couvrent les gradins et laissent le sable au soleil. Règles : `docs/prompts_images.md`. À générer sans joindre ces images (une image jointe est recopiée). Dossier `towns/`, 16:9, sauf l'arène inondée (`battle_maps/`).
 
-`colisee_gradins01` devient l'image **ordinaire** de `lieu:colisee` ; `colisee_de_rome01`, la foule sur le sable, est réservée au **Repas du sable** (`event:rome_repas_du_sable`).
+`colisee_gradins01` est l'image **ordinaire** de `lieu:colisee` ; `colisee_de_rome01`, la foule sur le sable, est réservée au **Repas du sable** (`event:rome_repas_du_sable`).
+
+**Lot du 25/12/2026** (`dev/gen_images_colisee.py`) : neuf images validées. Quatre écartées, gardées dans `dev/batch/colisee/ecartees/`, à refaire seulement sur accord de l'Auteur : n° 5 (ogres verts), n° 6 et 8 (Colisée ébréché au fond), n° 13 (gradins délabrés).
 
 ## 1. La façade, le jour
 

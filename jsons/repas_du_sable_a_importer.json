@@ -1093,7 +1093,7 @@
     "_id": "lieu:colisee",
     "type": "lieu",
     "label": "Le Colisée",
-    "image": "colisee_de_rome01.webp",
+    "image": "colisee_gradins01.webp",
     "categorie": "arene",
     "lieu_parent": "lieu:rome",
     "texte": "Quatre étages d'arcades, et la clameur avant même qu'on entre. Sous les gradins, des cages de fer noir ; quelque chose de lourd s'y retourne. Les loges de marbre portent des noms de familles. Le sable a été ratissé, sauf un angle.",

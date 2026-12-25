@@ -13,10 +13,8 @@
 #   · trois énigmes de paris, une par édition (`event.enigmes`), proposées par Vettius ;
 #   · la fiole de sable (souvenir : un cran de relation à Rome), donnée UNE fois à qui a vu juste.
 #
-# Delta seul, contre le dump le plus récent. Le Colisée est RELU : il ne reçoit que Tullia et le tag
-# `ouvert_nuit` (elle vend aussi la nuit). Un doc du lot déjà en base y fait foi (rien n'est effacé).
-# ⚠️ L'image ORDINAIRE du Colisée n'est pas touchée : elle change quand la vue des gradins existe
-# (prompts : docs/prompts_colisee.md).
+# Delta seul, contre le dump le plus récent. Le Colisée est RELU : il ne reçoit que Tullia, le tag
+# `ouvert_nuit` (elle vend aussi la nuit) et la vue des gradins, à la place de l'image réservée à la fête. Un doc du lot déjà en base y fait foi (rien n'est effacé).
 #
 #   python dev/gen_repas_du_sable.py [dump.json]   → jsons/repas_du_sable_a_importer.json
 
@@ -44,6 +42,7 @@ PRIX_JETON = 100          # deux nuits d'auberge : il faut avoir pu se le payer
 VENTE_JOURS_AVANT = 3     # Tullia s'installe trois jours de Telluris avant le repas
 
 IMAGE_SABLE = "colisee_de_rome01.webp"
+IMAGE_GRADINS = "colisee_gradins01.webp"    # image ORDINAIRE du Colisée (dev/gen_images_colisee.py)
 
 TULLIA = "pnj:tullia_des_jetons"
 CARPOPHORE = "pnj:carpophore_le_nettoyeur"
@@ -406,8 +405,11 @@ def sans_rev(doc: dict) -> dict:
 
 
 def colisee(doc: dict) -> dict:
-	"""Le Colisée RELU, avec Tullia en fin de présence et son comptoir ouvert la nuit."""
+	"""Le Colisée RELU, avec Tullia en fin de présence son comptoir ouvert la nuit et la vue des gradins (une
+	image choisie depuis par l'Auteur est gardée)."""
 	d = sans_rev(doc)
+	if d.get("image") == IMAGE_SABLE:
+		d["image"] = IMAGE_GRADINS
 	if all(e.get("character") != TULLIA for e in d.get("pnj") or []):
 		d.setdefault("pnj", []).append(entree(TULLIA, VENTE_OUVERTE))
 	if "ouvert_nuit" not in (d.get("tags") or []):
@@ -416,7 +418,7 @@ def colisee(doc: dict) -> dict:
 
 
 def images_manquantes() -> list:
-	out = [] if os.path.isfile(os.path.join(TOWNS, IMAGE_SABLE)) else [IMAGE_SABLE]
+	out = [i for i in (IMAGE_SABLE, IMAGE_GRADINS) if not os.path.isfile(os.path.join(TOWNS, i))]
 	return out + [p for p in PORTRAITS.values() if not os.path.isfile(os.path.join(PNJ_DIR, p))]
 
 

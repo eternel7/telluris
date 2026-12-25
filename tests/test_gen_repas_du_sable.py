@@ -115,8 +115,12 @@ def test_le_colisee_garde_ce_qu_il_avait():
 		d = G.sans_rev(doc)
 		d["pnj"] = [e for e in d.get("pnj") or [] if e["character"] != G.TULLIA]
 		d["tags"] = [t for t in d.get("tags") or [] if t != "ouvert_nuit"]
+		if d["image"] == G.IMAGE_GRADINS:
+			d["image"] = G.IMAGE_SABLE
 		return d
 	assert prive(MONDE[G.COLISEE]) == prive(BASE[G.COLISEE])
+	# L'image de la foule sur le sable n'est plus celle du lieu ordinaire.
+	assert MONDE[G.COLISEE]["image"] != G.IMAGE_SABLE == MONDE[G.SABLE]["image"]
 
 
 def test_regeneration_idempotente():
