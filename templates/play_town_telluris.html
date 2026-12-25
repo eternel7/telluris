@@ -3922,6 +3922,12 @@
 			background: rgba(0, 0, 0, .35); color: inherit; font: inherit;
 		}
 		.pnj-saisie .sub-loc-btn { flex: 0 0 auto; width: auto; }
+		/* Illustration d'une réplique (`image` du nœud) : cadre réservé, rien ne saute au chargement. */
+		.pnj-noeud-image {
+			display: block; width: 100%; max-width: 65ch; aspect-ratio: 16 / 9; object-fit: cover;
+			margin-bottom: .8rem; border-radius: 8px; border: 1px solid rgba(200, 169, 110, .35);
+		}
+		.pnj-noeud-image[hidden] { display: none; }
 		.pnj-ambiance { font-style: italic; opacity: .85; font-size: .9rem; margin-bottom: .6rem; }
 		/* ── Couche commune des dialogues (scripts/conversation.js) ────────────────────────
 		   Fil : répliques passées, estompées ; la réponse du joueur, en écho, à droite. */
@@ -4463,6 +4469,7 @@
 				<div class="pnj-ambiance" id="pnj-ambiance" style="display:none"></div>
 				{# Fil de la conversation (scripts/conversation.js) : dernières répliques + réponses en écho. #}
 				<div id="pnj-fil" class="dlg-fil" hidden aria-live="off"></div>
+				<img id="pnj-noeud-image" class="pnj-noeud-image" alt="" hidden onerror="this.hidden=true">
 				<div id="pnj-noeud-texte" aria-live="polite"></div>
 				<ul id="pnj-choix" class="sub-locations-list" style="list-style:none;padding:0;margin:0"></ul>
 			</div>
@@ -16103,6 +16110,14 @@ async function _pnjSeuilsRafraichir() {
 	} catch(err) { console.error('Erreur rafraîchissement des seuils', err); }
 }
 
+// Illustration du nœud (fichier de towns/) ; la même d'une réplique à l'autre n'est pas rechargée.
+function _pnjIllustrer(fichier) {
+	const img = document.getElementById('pnj-noeud-image');
+	const src = fichier ? '/towns/' + encodeURIComponent(fichier) : '';
+	img.hidden = !src;
+	if (src && img.getAttribute('src') !== src) img.src = src;
+}
+
 function renderPnjNoeud(noeud) {
 	_pnjReboursArreter();
 	const memeNoeud = !!noeud && noeud.id === _pnjNoeudCourant && (noeud.texte || '') === _pnjTexteAffiche
@@ -16118,6 +16133,7 @@ function renderPnjNoeud(noeud) {
 	conversationRendreFil(document.getElementById('pnj-fil'), _pnjFil);
 	_pnjNoeudCourant = noeud ? noeud.id : null;
 	_pnjTexteAffiche = noeud ? (noeud.texte || '') : '';
+	_pnjIllustrer(noeud && noeud.image);
 	const texte = document.getElementById('pnj-noeud-texte');
 	const liste = document.getElementById('pnj-choix');
 	if (!noeud) { conversationTerminer(texte); texte.textContent = ''; liste.innerHTML = ''; return; }

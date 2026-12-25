@@ -156,7 +156,7 @@ IMAGES = {
 	PANTHEON: ("pantheon_de_rome01.webp", "temple_petra_corinthien.webp"),
 	COLISEE: ("colisee_de_rome01.webp", "temple_petra_palais.webp"),
 	BIBLIOTHEQUE: ("bibliotheque_du_senat01.webp", "grande_bibliotheque_europe_lutecia01.webp"),
-	GROTTE: ("grotte_de_la_louve01.webp", "grottes_du_hraun_reykjavik01.webp"),
+	GROTTE: ("grotte_de_la_louve02.webp", "grottes_du_hraun_reykjavik01.webp"),
 	CAPITOLE: ("porte_du_capitole01.webp", "porte_du_nord_de_reykjavik01.webp"),
 	ANTICHAMBRE: ("antichambre_de_marozia01.webp", "demeure_europe01.webp"),
 	CABINET: ("cabinet_de_marozia01.webp", "demeure_europe01.webp"),

@@ -5538,10 +5538,34 @@
 		}
 	},
 	{
+		"_id": "link:guilde_aventurier_exterieur01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					40,
+					19
+				]
+			},
+			{
+				"lieu": "lieu:la_maison_des_sept_collines_exterieur",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "guilde_aventurier_exterieur",
+			"status": "ouvert"
+		}
+	},
+	{
 		"_id": "lieu:grotte_de_la_louve",
 		"type": "lieu",
 		"label": "La grotte de la Louve",
-		"image": "grotte_de_la_louve01.webp",
+		"image": "grotte_de_la_louve02.webp",
 		"categorie": "grotte",
 		"lieu_parent": "lieu:basilique_saint_pierre",
 		"texte": "Sous la nef, la grotte basse autour de laquelle on a bâti Saint-Pierre, le sol usé en creux par des siècles de veilles. Des manteaux de peau pendent à des chevilles. Sur la paroi, une louve au charbon, repassée tant de fois qu'elle a pris du relief.",
@@ -5742,6 +5766,387 @@
 					"accepte": "accepte",
 					"partiel": "partiel",
 					"remis": "remis"
+				}
+			}
+		}
+	},
+	{
+		"_id": "pnj:faustulus_de_la_porte",
+		"type": "pnj",
+		"nom": "Frère Faustulus",
+		"race": "ogre",
+		"vocation": "templier",
+		"portrait": "maitre_faustulus_de_la_porte01.webp",
+		"description": "Templier de la garde de la porte, à Rome. Il porte le nom du berger qui aurait recueilli Romulus et Rémus. Il répond que tous les gardiens de la porte s'appellent ainsi, depuis toujours.",
+		"services": {
+			"apport": {
+				"offre": {
+					"id": "quete:epreuve_egide_de_la_garde_interieure",
+					"titre": "La manticore des sept collines",
+					"description": "Une manticore rôde sur les collines autour de Rome et attaque les gardes de nuit. Frère Faustulus veut sa tête avant de vous enseigner la garde intérieure.",
+					"item": "item:manticore_tete",
+					"quantite": 1,
+					"unique": true,
+					"recompenses": {
+						"xp": 300,
+						"cuivre": 2750
+					}
+				},
+				"noeuds": {
+					"accepte": "epreuve_accepte",
+					"partiel": "epreuve_partiel",
+					"remis": "epreuve_remis"
+				}
+			},
+			"enseignement": {
+				"sort": "sort:egide_de_la_garde_interieure",
+				"noeuds": {
+					"appris": "appris",
+					"refus": "refus"
+				}
+			}
+		},
+		"dialogue": {
+			"noeud_depart": "accueil",
+			"noeuds": {
+				"accueil": {
+					"texte": "Frère Faustulus ne bouge pas du rempart. « La porte d'abord. Vous, ensuite. »",
+					"choix": [
+						{
+							"id": "sort",
+							"label": "« On parle d'une Égide de la garde intérieure. »",
+							"next": "sort_01"
+						},
+						{
+							"id": "epreuve",
+							"label": "« Que faut-il pour l'apprendre ? »",
+							"condition": {
+								"apport_offert": true
+							},
+							"next": "epreuve_propose"
+						},
+						{
+							"id": "remettre",
+							"label": "(Montrer ce que vous rapportez.)",
+							"condition": {
+								"apport_possible": true
+							},
+							"action": {
+								"service": "apport",
+								"op": "remettre"
+							}
+						},
+						{
+							"id": "rappel",
+							"label": "« Où en est l'épreuve ? »",
+							"condition": {
+								"apport_en_cours": true,
+								"apport_possible": false
+							},
+							"next": "epreuve_rappel"
+						},
+						{
+							"id": "apprendre",
+							"label": "« Je viens apprendre la forme : Égide de la garde intérieure. »",
+							"condition": {
+								"quete_reussie": {
+									"id": "quete:epreuve_egide_de_la_garde_interieure"
+								},
+								"enseignement_possible": true
+							},
+							"action": {
+								"service": "enseignement",
+								"op": "apprendre"
+							}
+						},
+						{
+							"id": "base",
+							"label": "« Je viens apprendre la forme : Égide de la garde intérieure. »",
+							"condition": {
+								"quete_reussie": {
+									"id": "quete:epreuve_egide_de_la_garde_interieure"
+								},
+								"enseignement_connu": false,
+								"enseignement_prerequis_manquant": true
+							},
+							"next": "pas_pret_base"
+						},
+						{
+							"id": "niveau",
+							"label": "« Je viens apprendre la forme : Égide de la garde intérieure. »",
+							"condition": {
+								"quete_reussie": {
+									"id": "quete:epreuve_egide_de_la_garde_interieure"
+								},
+								"enseignement_connu": false,
+								"enseignement_prerequis_manquant": false,
+								"enseignement_niveau_insuffisant": true
+							},
+							"next": "pas_pret_niveau"
+						},
+						{
+							"id": "points",
+							"label": "« Je viens apprendre la forme : Égide de la garde intérieure. »",
+							"condition": {
+								"quete_reussie": {
+									"id": "quete:epreuve_egide_de_la_garde_interieure"
+								},
+								"enseignement_connu": false,
+								"enseignement_prerequis_manquant": false,
+								"enseignement_niveau_insuffisant": false,
+								"enseignement_points_insuffisants": true
+							},
+							"next": "pas_pret_points"
+						},
+						{
+							"id": "deja",
+							"label": "« Une question sur la forme : Égide de la garde intérieure. »",
+							"condition": {
+								"enseignement_connu": true
+							},
+							"next": "deja"
+						},
+						{
+							"id": "origines",
+							"label": "« D'où vient Rome ? »",
+							"next": "origines_grotte"
+						},
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					]
+				},
+				"sort_01": {
+					"texte": "« L'Égide de la porte protège un homme. La garde intérieure protège tous ceux qui se tiennent autour de lui, tant qu'il tient. »",
+					"choix": [
+						{
+							"id": "suite",
+							"label": "« Et s'il tombe ? »",
+							"next": "sort_02"
+						}
+					]
+				},
+				"sort_02": {
+					"texte": "« Il ne tombe pas. C'est tout ce qu'on lui demande. Rémus le savait. »",
+					"choix": [
+						{
+							"id": "retour",
+							"label": "(Revenir à la conversation.)",
+							"next": "accueil"
+						},
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					]
+				},
+				"epreuve_propose": {
+					"texte": "« La manticore des collines a tué deux gardes de nuit. Rapportez-moi sa tête. » (Récompense : {xp} XP, {prime}.)",
+					"choix": [
+						{
+							"id": "accepter",
+							"label": "« J'y vais. »",
+							"action": {
+								"service": "apport",
+								"op": "accepter"
+							}
+						},
+						{
+							"id": "plus_tard",
+							"label": "« Pas encore. »",
+							"next": "fin"
+						}
+					]
+				},
+				"epreuve_accepte": {
+					"texte": "« {quantite} × {objet}. Je serai là. »",
+					"choix": [
+						{
+							"id": "fin",
+							"label": "(Partir.)",
+							"next": "fin"
+						}
+					]
+				},
+				"epreuve_partiel": {
+					"texte": "{pnj} examine ce que vous rapportez et le pose de côté. « Il en manque encore {reste}. »",
+					"choix": [
+						{
+							"id": "fin",
+							"label": "(Repartir.)",
+							"next": "fin"
+						}
+					]
+				},
+				"epreuve_rappel": {
+					"texte": "« Il m'en manque encore {reste} : {objet}. Je vous attends. »",
+					"choix": [
+						{
+							"id": "retour",
+							"label": "(Revenir à la conversation.)",
+							"next": "accueil"
+						},
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					]
+				},
+				"epreuve_remis": {
+					"texte": "« Vous avez tenu contre elle. Si l'Égide de la porte vous obéit déjà, je vous apprends à la tenir pour les autres. »",
+					"choix": [
+						{
+							"id": "retour",
+							"label": "(Revenir à la conversation.)",
+							"next": "accueil"
+						},
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					]
+				},
+				"appris": {
+					"texte": "{pnj} vous fait tenir la porte une nuit entière, sans bouger. À l'aube, il hoche la tête. « Maintenant, vous savez combien de temps c'est. »",
+					"choix": [
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					]
+				},
+				"refus": {
+					"texte": "{pnj} secoue la tête. « Pas aujourd'hui. Revenez plus tard. »",
+					"choix": [
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					]
+				},
+				"pas_pret_base": {
+					"texte": "« Tout part de la forme simple : Égide de la porte. Apprenez-la d'abord, dans un grimoire. Ensuite, revenez. »",
+					"choix": [
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					]
+				},
+				"pas_pret_niveau": {
+					"texte": "« Votre magie de bataille n'est pas encore assez sûre pour ça. Revenez plus tard. »",
+					"choix": [
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					]
+				},
+				"pas_pret_points": {
+					"texte": "« Il vous faudra {cout} points pour la retenir. Vous ne les avez pas encore. »",
+					"choix": [
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					]
+				},
+				"deja": {
+					"texte": "« Vous l'avez. Ne lâchez pas avant les autres. »",
+					"choix": [
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					]
+				},
+				"origines_grotte": {
+					"texte": "« D'une grotte. » Il montre la basilique du menton. « Avant Saint-Pierre, elle s'ouvrait sur la butte. Au fond, une porte. Personne ne sait qui l'a faite. Devant, une louve. » Il écarte les bras, et ce sont des bras d'ogre. « Plus grande que ça. »",
+					"choix": [
+						{
+							"id": "suite",
+							"label": "« Et les jumeaux ? »",
+							"next": "origines_jumeaux"
+						},
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					],
+					"image": "grotte_de_la_louve01.webp"
+				},
+				"origines_jumeaux": {
+					"texte": "« Le Tibre a posé leur panier à ses pieds. Elle les a nourris sur le seuil. Quand ils rampaient vers le fond, elle les ramenait par les langes. Elle ne les a jamais laissés passer. »",
+					"choix": [
+						{
+							"id": "suite",
+							"label": "« Et une fois grands ? »",
+							"next": "origines_freres"
+						},
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					],
+					"image": "grotte_de_la_louve01.webp"
+				},
+				"origines_freres": {
+					"texte": "« Romulus a tracé l'enceinte, de l'autre côté du fleuve. Rémus a enjambé le sillon et il est revenu ici, garder la porte. En ville, on raconte que son frère l'a tué. » Il hausse les épaules. « Un homme hors des murs, pour eux, c'est un mort. »",
+					"choix": [
+						{
+							"id": "suite",
+							"label": "« Et la grotte, aujourd'hui ? »",
+							"next": "origines_garde"
+						},
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					]
+				},
+				"origines_garde": {
+					"texte": "« Les frères de la Louve la veillent toujours. On a bâti Saint-Pierre par-dessus, pour qu'elle ne s'ouvre plus sur rien. On y descend par la nef, si mes frères lèvent leurs lances. »",
+					"choix": [
+						{
+							"id": "suite",
+							"label": "« Qu'est devenue la Louve ? »",
+							"next": "origines_louve"
+						},
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					]
+				},
+				"origines_louve": {
+					"texte": "Frère Faustulus remonte sur ses épaules son manteau de peau de loup. « On ne sait pas. » Il regarde de nouveau le rempart.",
+					"choix": [
+						{
+							"id": "suite",
+							"label": "(Revenir à la conversation.)",
+							"next": "accueil"
+						},
+						{
+							"id": "fin",
+							"label": "(Prendre congé.)",
+							"next": "fin"
+						}
+					]
 				}
 			}
 		}

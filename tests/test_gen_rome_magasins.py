@@ -1,5 +1,6 @@
 # Marchands de Rome (Auteur, 25/12/2026) : contenu authoré, cases, règle de nuit par visage, prompts.
 # Le dump le plus récent peut DÉJÀ contenir le lot (CLAUDE.md §14 bis) : on construit contre le dump privé de lui.
+import json
 import os
 import sys
 
@@ -14,7 +15,7 @@ import gen_images_nuit_rome as nuit_rome  # noqa: E402
 import gen_quetes_du_paradis as paradis  # noqa: E402
 import grille_rome  # noqa: E402
 import gen_rome_magasins as lot  # noqa: E402
-from utils import enseignes, horaires  # noqa: E402
+from utils import enseignes, horaires, images_relais, lint_dialogues  # noqa: E402
 
 LABELS = [b[1] for b in rome.SAINTE + rome.IVRE + rome.PEUPLE] + rome.AUBERGES
 IDS = {"lieu:" + rome.slug(l) for l in LABELS}
@@ -90,6 +91,12 @@ def test_les_lieux_existants_et_les_pnj_tiennent_sur_la_grille(base, cite):
 	assert all(tuple(c) in tout for e in doc["pnj"] for c in e.get("cases") or [])
 
 
+def test_la_guilde_est_dans_les_murs_entre_vatican_et_rome_ivre(cite):
+	x, y = next(n["pos"] for n in cite[lot.GUILDE]["nodes"] if n["lieu"] == rome.CITE)
+	assert (x, y) in grille_rome.intra_muros(cite[rome.CITE]["cells"], cite[rome.CITE]["nav"])
+	assert lot.ANCRES["de Saint-Pierre"][0] < x < lot.ANCRES["du Panthéon"][0]
+
+
 def test_la_grotte_de_la_louve_n_a_d_acces_que_par_saint_pierre(base, cite):
 	"""Auteur, 25/12 : contrôle des Templiers, aucune connexion directe avec Rome."""
 	liens = [cite.get(d["_id"], d) for d in base if d.get("type") == "connection"]
@@ -98,6 +105,19 @@ def test_la_grotte_de_la_louve_n_a_d_acces_que_par_saint_pierre(base, cite):
 	grotte = cite[paradis.GROTTE]
 	assert grotte["lieu_parent"] == paradis.BASILIQUE
 	assert grotte["acces"]["conditions"] == [paradis.EPREUVE_FAITE] and "Templiers" in grotte["acces"]["refus"]
+
+
+def test_faustulus_raconte_l_origine_devant_la_grotte_ouverte(cite):
+	doc = cite[lot.FAUSTULUS]
+	assert not lint_dialogues.analyser_doc(doc)
+	noeuds = doc["dialogue"]["noeuds"]
+	avant = json.dumps(doc)
+	lot.raconter_les_origines(doc)                                        # rejouable : le choix n'est pas doublé
+	assert json.dumps(doc) == avant
+	assert [c["id"] for c in noeuds["accueil"]["choix"]].count("origines") == 1
+	images = {n["image"] for n in noeuds.values() if n.get("image")} | {cite[paradis.GROTTE]["image"]}
+	assert len(images) == 2                                               # la grotte d'autrefois, celle d'aujourd'hui
+	assert all(images_relais.existe(os.path.join(lot.RACINE, "templates/resources/towns", i)) for i in images)
 
 
 def test_la_nuit_la_ville_sainte_ferme_et_l_ivre_reste_ouverte(docs):

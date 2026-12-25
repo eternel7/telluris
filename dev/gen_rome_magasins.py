@@ -58,15 +58,19 @@ ANCRES = {
 	"de l'Aventin": (59, 41), "du Champ de Mars": (34, 21), "de Ripa": (44, 38),
 }
 ECART_MIN = 2
-# Lieux déjà en base dont la case ne tient plus sur la grille relue ; les autres ne bougent pas.
+GUILDE = "link:guilde_aventurier_exterieur01_to_rome"
+# Lieux déjà en base à déplacer (case perdue sur la grille relue, guilde) ; les autres ne bougent pas.
 DEPLACES = {
 	"link:basilique_saint_pierre_to_rome": (17, 17),      # au pied des marches, sur la place
 	"link:chateau_saint_ange_to_rome": (23, 17),          # devant le tambour
 	"link:pantheon_de_rome_to_rome": (49, 24),            # sous le portique
 	"link:bibliotheque_du_senat_to_rome": (55, 28),
 	"link:antichambre_de_marozia_to_rome": (65, 37),
+	GUILDE: (40, 19),      # rive gauche, entre le Vatican et la Rome ivre (Auteur, 25/12) ; elle était hors les murs
 }
-PNJ_DEPLACES = {"pnj:faustulus_de_la_porte": [[15, 22]]}      # toujours adossé au rempart
+FAUSTULUS = "pnj:faustulus_de_la_porte"
+GROTTE_OUVERTE = "grotte_de_la_louve01.webp"      # l'ancienne vue, bouche ouverte sur la butte
+PNJ_DEPLACES = {FAUSTULUS: [[15, 22]]}      # toujours adossé au rempart
 LIGNEES = tuple(r for r in lignees.POIDS if r not in lignees.MINORITAIRES)
 
 
@@ -103,10 +107,46 @@ def tags_nuit(visage):
 	return {"ivre": [TAG_OUVERT], "sainte": [TAG_FERME]}.get(visage, [])
 
 
+def raconter_les_origines(faustulus):
+	"""Mute : Frère Faustulus raconte l'origine de Rome, devant la grotte telle qu'elle s'ouvrait avant Saint-Pierre
+	(Auteur, 25/12). Canon : frise fusionnée du 11/10 ; ni le père des jumeaux ni la fin de la Louve ne sont dits."""
+	noeuds = faustulus["dialogue"]["noeuds"]
+	choix = [c for c in noeuds["accueil"]["choix"] if c["id"] != "origines"]
+	fin = next(i for i, c in enumerate(choix) if c["id"] == "fin")
+	choix.insert(fin, {"id": "origines", "label": "« D'où vient Rome ? »", "next": "origines_grotte"})
+	noeuds["accueil"]["choix"] = choix
+	conge = {"id": "fin", "label": "(Prendre congé.)", "next": "fin"}
+
+	def noeud(texte, suite, label, image=None):
+		return {"texte": texte, "choix": [{"id": "suite", "label": label, "next": suite}, dict(conge)],
+				**({"image": image} if image else {})}
+	noeuds.update({
+		"origines_grotte": noeud(
+			"« D'une grotte. » Il montre la basilique du menton. « Avant Saint-Pierre, elle s'ouvrait sur la butte. Au fond, "
+			"une porte. Personne ne sait qui l'a faite. Devant, une louve. » Il écarte les bras, et ce sont des bras d'ogre. "
+			"« Plus grande que ça. »", "origines_jumeaux", "« Et les jumeaux ? »", GROTTE_OUVERTE),
+		"origines_jumeaux": noeud(
+			"« Le Tibre a posé leur panier à ses pieds. Elle les a nourris sur le seuil. Quand ils rampaient vers le fond, "
+			"elle les ramenait par les langes. Elle ne les a jamais laissés passer. »",
+			"origines_freres", "« Et une fois grands ? »", GROTTE_OUVERTE),
+		"origines_freres": noeud(
+			"« Romulus a tracé l'enceinte, de l'autre côté du fleuve. Rémus a enjambé le sillon et il est revenu ici, garder "
+			"la porte. En ville, on raconte que son frère l'a tué. » Il hausse les épaules. « Un homme hors des murs, pour "
+			"eux, c'est un mort. »", "origines_garde", "« Et la grotte, aujourd'hui ? »"),
+		"origines_garde": noeud(
+			"« Les frères de la Louve la veillent toujours. On a bâti Saint-Pierre par-dessus, pour qu'elle ne s'ouvre plus "
+			"sur rien. On y descend par la nef, si mes frères lèvent leurs lances. »",
+			"origines_louve", "« Qu'est devenue la Louve ? »"),
+		"origines_louve": noeud(
+			"Frère Faustulus remonte sur ses épaules son manteau de peau de loup. « On ne sait pas. » Il regarde de nouveau "
+			"le rempart.", "accueil", "(Revenir à la conversation.)"),
+	})
+
+
 def refaire_la_cite(docs):
 	"""Docs existants à réécrire : la cité (grille, PNJ), les liens déplacés, la grotte sous la basilique."""
 	par_id = {d["_id"]: json.loads(json.dumps(d)) for d in docs
-			  if d.get("_id") in {rome.CITE, paradis.GROTTE, paradis.FABIA, *DEPLACES}}
+			  if d.get("_id") in {rome.CITE, paradis.GROTTE, paradis.FABIA, FAUSTULUS, *DEPLACES}}
 	cite = grille_rome.relire(par_id[rome.CITE])
 	for e in cite["pnj"]:
 		if e["character"] in PNJ_DEPLACES:
@@ -114,9 +154,11 @@ def refaire_la_cite(docs):
 	for lid, case in DEPLACES.items():
 		next(n for n in par_id[lid]["nodes"] if n["lieu"] == rome.CITE)["pos"] = list(case)
 	grotte = dict(par_id[paradis.GROTTE], **{c: v for c, v in paradis.la_grotte().items()
-											 if c in ("texte", "tags", "lieu_parent", "acces")})
+											 if c in ("texte", "tags", "lieu_parent", "acces")},
+				  image="grotte_de_la_louve02.webp")
 	fabia = dict(par_id[paradis.FABIA], dialogue=paradis.fabia()["dialogue"])
-	sortie = [cite, *(par_id[i] for i in DEPLACES), grotte, fabia, paradis.lien_de_la_grotte()]
+	raconter_les_origines(par_id[FAUSTULUS])
+	sortie = [cite, *(par_id[i] for i in DEPLACES), grotte, fabia, par_id[FAUSTULUS], paradis.lien_de_la_grotte()]
 	for d in sortie:
 		d.pop("_rev", None)
 	return sortie
