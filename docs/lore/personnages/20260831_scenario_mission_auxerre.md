@@ -12,7 +12,7 @@ On les retrouve vivants, cachés dans une **grotte** dont l'entrée est trop ét
 
 ## Le départ pour Lutècia
 
-La mission s'achève sur le **voyage vers Lutècia**, sous escorte paladine, avec la **dernière livraison de cristaux** de mana et Aélis. La paladine **Dame Éléonore de Rochefort**, une elfe qui commande les convois de cristaux d'Auxerre, mène l'escorte avec son second, **Frère Martin de Clairvaux**, un hobbit. À Lutècia, Dame Éléonore attend ensuite ses ordres sur le parvis de Notre-Dame, et l'Institut des Architectes réclame Aélis dès le premier soir.
+La mission s'achève sur le **voyage vers Lutècia**, sous escorte paladine, avec la **dernière livraison de cristaux** de mana, des caisses de jaunes surtout, et Aélis. La paladine **Dame Éléonore de Rochefort**, une elfe qui commande les convois de cristaux d'Auxerre, mène l'escorte avec son second, **Frère Martin de Clairvaux**, un hobbit. À Lutècia, Dame Éléonore attend ensuite ses ordres sur le parvis de Notre-Dame, et l'Institut des Architectes réclame Aélis dès le premier soir.
 
 Les trois bûcherons sont **Armand Renaud**, un humain, **Étienne Morel**, un nain, et **Matthieu Perrin**, un ogre.
 

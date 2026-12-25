@@ -373,8 +373,9 @@ Arbitrés par l'Auteur le 25/12/2026 (cinq questionnaires) ; décisions et point
   jaunes en un jour réel, vol de nuit à la cathédrale (jets d'Agilité, puis de Chance), caisse que le joueur peut garder ;
   échec : un œil en moins et de la rancœur ; réussite : 1 ou 2 cristaux redemandés à chaque rencontre. À coder d'abord :
   délai en minutes, recherche en retard qui n'échoue pas.
-- [ ] **Lore — les cristaux d'Auxerre** : la mine donne surtout des jaunes, parfois des violets, et les convois les livrent à
-  Lutècia, dont la production est faible ; à reporter dans les récits qui ne citent que les catacombes.
+- [ ] **Répliques sur les cristaux** à accorder au lore (corrigé le 25/12 : Auxerre, première source de jaunes) : Aénor
+  de Sully ne cite que les catacombes et Chartres ; Dame Éléonore, à Notre-Dame, dit les caisses d'Auxerre taillées en
+  gemmes violettes et décrit un passage payé d'une gemme.
 - [ ] **Lutècia — ceux qui restent** : un proche de Milo, un proche d'Élise, présents seulement si le mort concerné l'est.
 - [ ] **Rome — le guide du pape** : accompagne partout sauf au Colisée, part avant Saint-Pierre ; fautes découvertes après
   trois des sept affaires (sinon il part sans explication), choix définitif (dénoncer, couvrir, rompre) ; le pape l'a choisi

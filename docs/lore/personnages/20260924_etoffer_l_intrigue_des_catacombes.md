@@ -4,7 +4,7 @@ Sous Lutècia, les catacombes sont un donjon où l'on chasse les goules et les s
 
 ## La France d'abord, le monde ensuite
 
-Quand les portails ouvrent le monde à l'aventurier, au **rang A** ([le Bastion paladin](../cites/20260917_bastion_paladin_aerien.md)), chaque passage par Notre-Dame se paie d'un **cristal jaune**, et les cristaux jaunes se trouvent tout au fond des catacombes. ?{Les catacombes prennent ainsi après coup une autre importance : on y descendait pour survivre, on y redescend pour voyager. Le rang A devient un vrai changement d'échelle.}?
+Quand les portails ouvrent le monde à l'aventurier, au **rang A** ([le Bastion paladin](../cites/20260917_bastion_paladin_aerien.md)), chaque passage par Notre-Dame se paie d'un **cristal jaune**, et l'on en trouve quelques-uns tout au fond des catacombes, quand les autres arrivent d'Auxerre par convoi. ?{Les catacombes prennent ainsi après coup une autre importance : on y descendait pour survivre, on y redescend pour voyager. Le rang A devient un vrai changement d'échelle.}?
 
 ## Les monstres précèdent les donjons
 

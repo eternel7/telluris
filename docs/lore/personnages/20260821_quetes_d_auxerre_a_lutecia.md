@@ -6,7 +6,7 @@ L'aventurier commence sa vie à **Auxerre**, une ville moyenne derrière ses rem
 
 Ses premières missions se déroulent à l'intérieur des murs : porter des marchandises d'une boutique à l'autre. Puis il ose franchir les remparts, sans jamais trop s'en éloigner. Ses premières proies sont des écureuils agressifs, puis des renards, des cerfs, des sangliers, des loups, des sangliers géants, et enfin des gobelins. Devenu le chasseur de la guilde, il aide à retrouver les enfants égarés des commerçants.
 
-Un jour, le maître de la guilde demande à le voir, et l'envoie dans le **portail du temple d'Auxerre**. Ce donjon est une **mine** de cristaux et de minéraux rares, qui se réinitialise périodiquement ; à chaque fois, il faut la nettoyer de ses araignées géantes, de ses rats géants et de ses gobelins chamanes. Le temple est le plus grand monument de la ville : les Templiers y gardent le portail, et les Paladins y entreposent les marchandises et organisent les départs groupés vers Lutècia. Auxerre n'a pas de portail transversal.
+Un jour, le maître de la guilde demande à le voir, et l'envoie dans le **portail du temple d'Auxerre**. Ce donjon est une **mine** de cristaux, jaunes pour la plupart, violets parfois, et de minéraux rares, qui se réinitialise périodiquement ; à chaque fois, il faut la nettoyer de ses araignées géantes, de ses rats géants et de ses gobelins chamanes. Le temple est le plus grand monument de la ville : les Templiers y gardent le portail, et les Paladins y entreposent les marchandises et organisent les départs groupés vers Lutècia. Auxerre n'a pas de portail transversal.
 
 ## La dernière quête d'Auxerre
 
@@ -20,7 +20,7 @@ Le maître de la guilde confie alors à l'aventurier une dernière mission propr
 
 ## Le gouvernement d'Auxerre
 
-Auxerre a un comte, mais il ne gouverne pas seul. Le conseil de la ville réunit les échevins, les Templiers du temple de la mine, les Paladins qui mènent les convois vers Lutècia et le maître de la Guilde, Gautier de Valcroix : sans les aventuriers qui nettoient la mine à chaque réinitialisation, il n'y aurait ni cristaux ni convois, et le comte le sait. Son titre se transmet ; ses pouvoirs se négocient au conseil.
+Auxerre a un comte, mais il ne gouverne pas seul. Le conseil de la ville réunit les échevins, les Templiers du temple de la mine, les Paladins qui mènent les convois vers Lutècia et le maître de la Guilde, Gautier de Valcroix : sans les aventuriers qui nettoient la mine à chaque réinitialisation, il n'y aurait ni cristaux ni convois, et le comte le sait. Son titre se transmet ; ses pouvoirs se négocient au conseil. Il sait aussi ce que valent ces caisses : la mine donne surtout des cristaux **jaunes**, ceux qui stabilisent les portails, et de temps en temps des **violets**. Lutècia en tire bien peu de ses catacombes, et Auxerre pèse par là plus lourd que sa taille.
 
 ## 🗂 Échanges de travail
 

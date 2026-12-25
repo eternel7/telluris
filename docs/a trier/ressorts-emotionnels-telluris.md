@@ -247,7 +247,6 @@ Ces décisions **font foi** sur les propositions qui précèdent. Rien n'est enc
 
 - **Le délai de 45 minutes** : l'escorte écrite de Malakor (Aline) n'en a aucun. Le moteur compte en heures entières (`expire_h`), et un délai dépassé y fait **échouer** la recherche : l'enfant retrouvée trop tard et blessée demande un traitement propre.
 - **La cathédrale** : l'entrepôt y est déjà, tenu par l'ogre Gervais d'Appoigny, avec les Paladins des convois.
-- **La couleur des cristaux d'Auxerre** est à reporter dans le lore, qui place les jaunes au fond des catacombes de Lutècia.
 - **Vingt cristaux gardés** paient vingt passages par Notre-Dame : le vol ne doit réussir qu'une fois par personnage.
 - **La nuit** revient plusieurs fois par jour réel : plusieurs tentatives tiennent dans le délai.
 - **Le guide** : l'accorder aux quatre familles et à la seconde voie du Colisée (`docs/plan_rome_credible.md`). **Asmodée** n'est jamais nommé.
