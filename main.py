@@ -66,6 +66,7 @@ from utils import fetes as fetes_util
 from utils import evenements_admin as evenements_admin_util
 from utils import filtres_boutique
 from utils import images_relais
+from utils import kit_presse
 from utils.statiques import PortraitsStatic, RelaisWebp
 from utils import quetes
 from utils import donjon as donjon_util
@@ -3002,7 +3003,13 @@ def presse_info(request: Request, current_user: Annotated[User, Depends(get_curr
 	return templates.TemplateResponse(
 		request=request,
 		name="presse_telluris.html",
-		context={"title": "Presse"},
+		context={"title": "Presse",
+				 "taille_kit": f"{len(kit_presse.archive()) / 1e6:.1f}".replace(".", ",")},
 	)
+
+@app.get("/presse/telluris_logos.zip")
+def presse_logos():
+	return Response(kit_presse.archive(), media_type="application/zip",
+					headers={"Content-Disposition": 'attachment; filename="telluris_logos.zip"'})
 	
 	

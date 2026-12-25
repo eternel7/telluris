@@ -196,6 +196,7 @@ utils/
   images_relais.py       # relais WebP (pur) : un doc qui cite `x.png`/`x.jpg` converti est servi par `x.webp` (mounts
                          #   `statiques.RelaisWebp`) ; ⚠️ tout test d'existence ou ouverture d'une image nommée par la DONNÉE
                          #   passe par `existe`/`chemin`, jamais `os.path.exists` ; conversion : `dev/convertir_jpg_webp.py relais`
+  kit_presse.py          # ZIP des logos de /presse (pur), assemblé depuis `icons/` : fichiers relus, jamais recopiés
   images_lieu.py         # image d'un lieu tirée au sort (pur) : liste EXPLICITE `images` du lieu (jamais le dossier), tirage
                          #   à l'ENTRÉE (`image_tiree`, comme `pnj_present`), fichier absent écarté ; sinon `image`
   enigmes.py             # énigmes (pur, docs/conception_enigmes.md) : doc `enigme:*`, six familles (déduction, crans, graphe,
