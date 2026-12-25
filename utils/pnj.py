@@ -977,11 +977,15 @@ def noeud_client(pnj_doc: dict, noeud_id: str, contexte: dict, soin: dict | None
 		}
 		for choix in _choix_visibles(pnj_doc, noeud_id, contexte)
 	]
-	return {
+	vue = {
 		"id": noeud_id,
 		"texte": _substituer(texte, contexte, soin),
 		"choix": choix_visibles,
 	}
+	# Illustration de la réplique : fichier de `towns/`, montré au-dessus du texte.
+	if noeud.get("image"):
+		vue["image"] = noeud["image"]
+	return vue
 
 
 def choix_valide(pnj_doc: dict, noeud_id: str, choix_id: str, contexte: dict) -> dict | None:

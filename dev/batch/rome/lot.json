@@ -1,0 +1,3632 @@
+[
+	{
+		"_id": "lieu:le_silence_des_copistes_de_saint_pierre",
+		"type": "lieu",
+		"label": "Le Silence des Copistes de Saint-Pierre",
+		"image": "grand_scriptorium_europe01.webp",
+		"categorie": "grand_scriptorium",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grand_scriptorium",
+				"portrait": "marchand_elfe_f_grand_scriptorium01.webp",
+				"nom": "Akinyi Fleurépine"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:grand_scriptorium01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					18,
+					18
+				]
+			},
+			{
+				"lieu": "lieu:le_silence_des_copistes_de_saint_pierre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grand_scriptorium",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_plume_droite_du_vatican",
+		"type": "lieu",
+		"label": "La Plume Droite du Vatican",
+		"image": "scriptorium_europe01.webp",
+		"categorie": "scriptorium",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_scriptorium",
+				"portrait": "marchand_hobbit_m_scriptorium01.webp",
+				"nom": "Geoffroy Verte-Herbe"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:scriptorium01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					12,
+					19
+				]
+			},
+			{
+				"lieu": "lieu:la_plume_droite_du_vatican",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "scriptorium",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_memoire_des_pontifes_du_vatican",
+		"type": "lieu",
+		"label": "La Mémoire des Pontifes du Vatican",
+		"image": "grande_bibliotheque_europe01.webp",
+		"categorie": "grande_bibliotheque",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grande_bibliotheque",
+				"portrait": "marchand_nain_f_grande_bibliotheque01.webp",
+				"nom": "Dis Rudemarteau"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:grande_bibliotheque01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					12,
+					15
+				]
+			},
+			{
+				"lieu": "lieu:la_memoire_des_pontifes_du_vatican",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grande_bibliotheque",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_cire_blanche_de_saint_pierre",
+		"type": "lieu",
+		"label": "La Cire Blanche de Saint-Pierre",
+		"image": "atelier_de_cirier_europe01.webp",
+		"categorie": "atelier_de_cirier",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_atelier_de_cirier",
+				"portrait": "marchand_ogre_m_atelier_de_cirier01.webp",
+				"nom": "Dhurk Deux-Massues"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:atelier_de_cirier01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					20,
+					18
+				]
+			},
+			{
+				"lieu": "lieu:la_cire_blanche_de_saint_pierre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "atelier_de_cirier",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_veilleuse_du_borgo",
+		"type": "lieu",
+		"label": "La Veilleuse du Borgo",
+		"image": "atelier_de_cirier_europe01.webp",
+		"categorie": "atelier_de_cirier",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_atelier_de_cirier",
+				"portrait": "marchand_felin_f_atelier_de_cirier01.webp",
+				"nom": "Emi Nishimura"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:atelier_de_cirier02_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					24,
+					14
+				]
+			},
+			{
+				"lieu": "lieu:la_veilleuse_du_borgo",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "atelier_de_cirier",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_pain_simple_du_borgo",
+		"type": "lieu",
+		"label": "Le Pain Simple du Borgo",
+		"image": "boulangerie_europe01.webp",
+		"categorie": "boulangerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boulangerie",
+				"portrait": "marchand_elfe_m_boulangerie01.webp",
+				"nom": "Koda Lunevoile"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:boulangerie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					23,
+					11
+				]
+			},
+			{
+				"lieu": "lieu:le_pain_simple_du_borgo",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "boulangerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_fournee_de_l_aube_de_saint_ange",
+		"type": "lieu",
+		"label": "La Fournée de l'Aube de Saint-Ange",
+		"image": "boulangerie_europe01.webp",
+		"categorie": "boulangerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boulangerie",
+				"portrait": "marchand_hobbit_m_boulangerie01.webp",
+				"nom": "Dorian Fouilleterre"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:boulangerie02_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					30,
+					14
+				]
+			},
+			{
+				"lieu": "lieu:la_fournee_de_l_aube_de_saint_ange",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "boulangerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_mille_simples_du_vatican",
+		"type": "lieu",
+		"label": "Les Mille Simples du Vatican",
+		"image": "grande_apothicairerie_europe01.webp",
+		"categorie": "grande_apothicairerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grande_apothicairerie",
+				"portrait": "marchand_elfe_f_grande_apothicairerie01.webp",
+				"nom": "Tinuviel Cielazur"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:grande_apothicairerie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					14,
+					20
+				]
+			},
+			{
+				"lieu": "lieu:les_mille_simples_du_vatican",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grande_apothicairerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_baume_du_pelerin_du_borgo",
+		"type": "lieu",
+		"label": "Le Baume du Pèlerin du Borgo",
+		"image": "apothicairerie_europe01.webp",
+		"categorie": "apothicairerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_apothicairerie",
+				"portrait": "marchand_hobbit_m_apothicairerie01.webp",
+				"nom": "Ghislain Bonpré"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:apothicairerie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					25,
+					10
+				]
+			},
+			{
+				"lieu": "lieu:le_baume_du_pelerin_du_borgo",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "apothicairerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_jardin_clos_du_vatican",
+		"type": "lieu",
+		"label": "Le Jardin Clos du Vatican",
+		"image": "jardinier_europe01.webp",
+		"categorie": "jardinier",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_jardinier",
+				"portrait": "marchand_ogre_m_jardinier01.webp",
+				"nom": "Thok Avale-Tout"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:jardinier01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					10,
+					13
+				]
+			},
+			{
+				"lieu": "lieu:le_jardin_clos_du_vatican",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "jardinier",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_lauriers_de_la_louve",
+		"type": "lieu",
+		"label": "Les Lauriers de la Louve",
+		"image": "jardinier_europe01.webp",
+		"categorie": "jardinier",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_jardinier",
+				"portrait": "marchand_humain_m_jardinier01.webp",
+				"nom": "Yìchén Njoroge"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:jardinier02_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					7,
+					13
+				]
+			},
+			{
+				"lieu": "lieu:les_lauriers_de_la_louve",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "jardinier",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_mains_propres_du_borgo",
+		"type": "lieu",
+		"label": "Les Mains Propres du Borgo",
+		"image": "savonnerie_europe01.webp",
+		"categorie": "savonnerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_savonnerie",
+				"portrait": "marchand_hobbit_m_savonnerie01.webp",
+				"nom": "Olo Souscolline"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:savonnerie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					22,
+					13
+				]
+			},
+			{
+				"lieu": "lieu:les_mains_propres_du_borgo",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "savonnerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_lin_blanc_de_saint_pierre",
+		"type": "lieu",
+		"label": "Le Lin Blanc de Saint-Pierre",
+		"image": "tissage_europe01.webp",
+		"categorie": "tissage",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_tissage",
+				"portrait": "marchand_ogre_f_tissage01.webp",
+				"nom": "Rakka Brise-Os"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:tissage01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					17,
+					16
+				]
+			},
+			{
+				"lieu": "lieu:le_lin_blanc_de_saint_pierre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "tissage",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_note_juste_du_vatican",
+		"type": "lieu",
+		"label": "La Note Juste du Vatican",
+		"image": "lutherie_europe01.webp",
+		"categorie": "lutherie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_lutherie",
+				"portrait": "marchand_humain_m_lutherie01.webp",
+				"nom": "Arthur Boucher"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:lutherie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					12,
+					13
+				]
+			},
+			{
+				"lieu": "lieu:la_note_juste_du_vatican",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "lutherie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_reliquaire_de_saint_pierre",
+		"type": "lieu",
+		"label": "Le Reliquaire de Saint-Pierre",
+		"image": "bijouterie_europe01.webp",
+		"categorie": "bijouterie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_bijouterie",
+				"portrait": "marchand_nain_m_bijouterie01.webp",
+				"nom": "Hervé Brise-Mine"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:bijouterie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					19,
+					16
+				]
+			},
+			{
+				"lieu": "lieu:le_reliquaire_de_saint_pierre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "bijouterie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_sandale_du_pelerin_du_borgo",
+		"type": "lieu",
+		"label": "La Sandale du Pèlerin du Borgo",
+		"image": "cordonnerie_europe01.webp",
+		"categorie": "cordonnerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cordonnerie",
+				"portrait": "marchand_elfe_m_cordonnerie01.webp",
+				"nom": "Valandil Briseflammes"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:cordonnerie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					22,
+					15
+				]
+			},
+			{
+				"lieu": "lieu:la_sandale_du_pelerin_du_borgo",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cordonnerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_vin_coupe_d_eau_du_borgo",
+		"type": "lieu",
+		"label": "Le Vin Coupé d'Eau du Borgo",
+		"image": "cave_europe01.webp",
+		"categorie": "cave",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cave",
+				"portrait": "marchand_hobbit_f_cave01.webp",
+				"nom": "Camélia Chaud-Chaudron"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:cave01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					21,
+					11
+				]
+			},
+			{
+				"lieu": "lieu:le_vin_coupe_d_eau_du_borgo",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cave",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:l_epee_au_repos_de_saint_ange",
+		"type": "lieu",
+		"label": "L'Épée au Repos de Saint-Ange",
+		"image": "armurerie_europe01.webp",
+		"categorie": "armurerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_armurerie",
+				"portrait": "marchand_oni_m_armurerie01.webp",
+				"nom": "Gaël Ogawa"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:armurerie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					28,
+					14
+				]
+			},
+			{
+				"lieu": "lieu:l_epee_au_repos_de_saint_ange",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "armurerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:l_infirmerie_des_gardiens_du_vatican",
+		"type": "lieu",
+		"label": "L'Infirmerie des Gardiens du Vatican",
+		"image": "institut_medico_alchimique_europe01.webp",
+		"categorie": "institut_medico_alchimique",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_institut_medico_alchimique",
+				"portrait": "marchand_elfe_m_institut_medico_alchimique01.webp",
+				"nom": "Earendil Fleurépine"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:institut_medico_alchimique01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					5,
+					16
+				]
+			},
+			{
+				"lieu": "lieu:l_infirmerie_des_gardiens_du_vatican",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "institut_medico_alchimique",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_juste_mesure_du_borgo",
+		"type": "lieu",
+		"label": "La Juste Mesure du Borgo",
+		"image": "negoce_europe01.webp",
+		"categorie": "negociant",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_negociant",
+				"portrait": "marchand_humain_f_negociant01.webp",
+				"nom": "Violante de Montargis"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:negociant01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					20,
+					13
+				]
+			},
+			{
+				"lieu": "lieu:la_juste_mesure_du_borgo",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "negociant",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_soupe_des_pelerins_de_saint_ange",
+		"type": "lieu",
+		"label": "La Soupe des Pèlerins de Saint-Ange",
+		"image": "cuisine_europe01.webp",
+		"categorie": "cuisine",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cuisine",
+				"portrait": "marchand_ogre_m_cuisine01.webp",
+				"nom": "Hector Deux-Massues"
+			}
+		],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:cuisine01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					29,
+					10
+				]
+			},
+			{
+				"lieu": "lieu:la_soupe_des_pelerins_de_saint_ange",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cuisine",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_coupe_renversee_du_palatin",
+		"type": "lieu",
+		"label": "La Coupe Renversée du Palatin",
+		"image": "cave_europe01.webp",
+		"categorie": "cave",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cave",
+				"portrait": "marchand_elfe_f_cave01.webp",
+				"nom": "Beatricia Ventelame"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:cave02_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					63,
+					34
+				]
+			},
+			{
+				"lieu": "lieu:la_coupe_renversee_du_palatin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cave",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_lie_de_pourpre_du_forum",
+		"type": "lieu",
+		"label": "La Lie de Pourpre du Forum",
+		"image": "cave_europe01.webp",
+		"categorie": "cave",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cave",
+				"portrait": "marchand_nain_m_cave01.webp",
+				"nom": "Théodore Barbeforge"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:cave03_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					54,
+					31
+				]
+			},
+			{
+				"lieu": "lieu:la_lie_de_pourpre_du_forum",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cave",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_derniere_amphore_du_colisee",
+		"type": "lieu",
+		"label": "La Dernière Amphore du Colisée",
+		"image": "cave_europe01.webp",
+		"categorie": "cave",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cave",
+				"portrait": "marchand_hobbit_m_cave01.webp",
+				"nom": "Michel Douce-Amande"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:cave04_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					67,
+					25
+				]
+			},
+			{
+				"lieu": "lieu:la_derniere_amphore_du_colisee",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cave",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_soif_sans_fin_de_suburre",
+		"type": "lieu",
+		"label": "La Soif sans Fin de Suburre",
+		"image": "cave_europe01.webp",
+		"categorie": "cave",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cave",
+				"portrait": "marchand_elfe_f_cave01.webp",
+				"nom": "Alexandra Feuillargent"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:cave05_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					59,
+					18
+				]
+			},
+			{
+				"lieu": "lieu:la_soif_sans_fin_de_suburre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cave",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_paon_roti_du_palatin",
+		"type": "lieu",
+		"label": "Le Paon Rôti du Palatin",
+		"image": "boucherie_europe01.webp",
+		"categorie": "boucherie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boucherie",
+				"portrait": "marchand_nain_f_boucherie01.webp",
+				"nom": "Safiya Fouille-Filons"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:boucherie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					65,
+					34
+				]
+			},
+			{
+				"lieu": "lieu:le_paon_roti_du_palatin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "boucherie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_part_du_lion_du_colisee",
+		"type": "lieu",
+		"label": "La Part du Lion du Colisée",
+		"image": "boucherie_europe01.webp",
+		"categorie": "boucherie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boucherie",
+				"portrait": "marchand_ogre_f_boucherie01.webp",
+				"nom": "Noémie Croque-Pierre"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:boucherie02_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					67,
+					23
+				]
+			},
+			{
+				"lieu": "lieu:la_part_du_lion_du_colisee",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "boucherie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_sanglier_troyen_du_forum",
+		"type": "lieu",
+		"label": "Le Sanglier Troyen du Forum",
+		"image": "boucherie_europe01.webp",
+		"categorie": "boucherie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boucherie",
+				"portrait": "marchand_humain_f_boucherie01.webp",
+				"nom": "Georgette Thompson"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:boucherie03_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					54,
+					29
+				]
+			},
+			{
+				"lieu": "lieu:le_sanglier_troyen_du_forum",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "boucherie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_banquet_perpetuel_du_pantheon",
+		"type": "lieu",
+		"label": "Le Banquet Perpétuel du Panthéon",
+		"image": "cuisine_europe01.webp",
+		"categorie": "cuisine",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cuisine",
+				"portrait": "marchand_ogre_f_cuisine01.webp",
+				"nom": "Groka Grande-Faim"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:cuisine02_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					48,
+					22
+				]
+			},
+			{
+				"lieu": "lieu:le_banquet_perpetuel_du_pantheon",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cuisine",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_langues_de_flamants_de_suburre",
+		"type": "lieu",
+		"label": "Les Langues de Flamants de Suburre",
+		"image": "cuisine_europe01.webp",
+		"categorie": "cuisine",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cuisine",
+				"portrait": "marchand_ogre_f_cuisine01.webp",
+				"nom": "Zouga Pousse-Rocs"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:cuisine03_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					57,
+					18
+				]
+			},
+			{
+				"lieu": "lieu:les_langues_de_flamants_de_suburre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cuisine",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_veau_d_or_du_pantheon",
+		"type": "lieu",
+		"label": "Le Veau d'Or du Panthéon",
+		"image": "grande_orfevrerie_europe01.webp",
+		"categorie": "grande_orfevrerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grande_orfevrerie",
+				"portrait": "marchand_elfe_m_grande_orfevrerie01.webp",
+				"nom": "Adalbert Astrebrillant"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:grande_orfevrerie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					49,
+					18
+				]
+			},
+			{
+				"lieu": "lieu:le_veau_d_or_du_pantheon",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grande_orfevrerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_bague_de_trop_du_forum",
+		"type": "lieu",
+		"label": "La Bague de Trop du Forum",
+		"image": "bijouterie_europe01.webp",
+		"categorie": "bijouterie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_bijouterie",
+				"portrait": "marchand_ogre_m_bijouterie01.webp",
+				"nom": "Gor Mâche-Fer"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:bijouterie02_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					56,
+					31
+				]
+			},
+			{
+				"lieu": "lieu:la_bague_de_trop_du_forum",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "bijouterie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_bains_de_lait_du_palatin",
+		"type": "lieu",
+		"label": "Les Bains de Lait du Palatin",
+		"image": "manufacture_des_savons_et_parfums_europe01.webp",
+		"categorie": "manufacture_des_savons_et_parfums",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_manufacture_des_savons_et_parfums",
+				"portrait": "marchand_humain_m_manufacture_des_savons_et_parfums01.webp",
+				"nom": "Tao Li"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:manufacture_des_savons_et_parfums01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					64,
+					36
+				]
+			},
+			{
+				"lieu": "lieu:les_bains_de_lait_du_palatin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "manufacture_des_savons_et_parfums",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_pourpre_et_la_soie_du_forum",
+		"type": "lieu",
+		"label": "La Pourpre et la Soie du Forum",
+		"image": "grande_manufacture_textile_europe01.webp",
+		"categorie": "grande_manufacture_textile",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grande_manufacture_textile",
+				"portrait": "marchand_elfe_f_grande_manufacture_textile01.webp",
+				"nom": "Joanne Cielazur"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:grande_manufacture_textile01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					54,
+					33
+				]
+			},
+			{
+				"lieu": "lieu:la_pourpre_et_la_soie_du_forum",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grande_manufacture_textile",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_masque_de_plumes_de_suburre",
+		"type": "lieu",
+		"label": "Le Masque de Plumes de Suburre",
+		"image": "plumasserie_europe01.webp",
+		"categorie": "plumasserie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_plumasserie",
+				"portrait": "marchand_felin_m_plumasserie01.webp",
+				"nom": "Shinji Hayashi"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:plumasserie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					61,
+					18
+				]
+			},
+			{
+				"lieu": "lieu:le_masque_de_plumes_de_suburre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "plumasserie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:l_armurerie_des_jeux_du_colisee",
+		"type": "lieu",
+		"label": "L'Armurerie des Jeux du Colisée",
+		"image": "grand_arsenal_europe01.webp",
+		"categorie": "grand_arsenal",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grand_arsenal",
+				"portrait": "marchand_elfe_m_grand_arsenal01.webp",
+				"nom": "Finrod Lunevoile"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:grand_arsenal01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					67,
+					27
+				]
+			},
+			{
+				"lieu": "lieu:l_armurerie_des_jeux_du_colisee",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grand_arsenal",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_vaincu_du_colisee",
+		"type": "lieu",
+		"label": "Le Vaincu du Colisée",
+		"image": "taxidermie_europe01.webp",
+		"categorie": "taxidermie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_taxidermie",
+				"portrait": "marchand_nain_f_taxidermie01.webp",
+				"nom": "Jimena Cœur-d'Acier"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:taxidermie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					65,
+					24
+				]
+			},
+			{
+				"lieu": "lieu:le_vaincu_du_colisee",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "taxidermie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_menagerie_morte_du_colisee",
+		"type": "lieu",
+		"label": "La Ménagerie Morte du Colisée",
+		"image": "cabinet_des_specimens_europe01.webp",
+		"categorie": "cabinet_des_specimens",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cabinet_des_specimens",
+				"portrait": "marchand_ogre_m_cabinet_des_specimens01.webp",
+				"nom": "Sylvain Croque-Pierre"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:cabinet_des_specimens01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					69,
+					24
+				]
+			},
+			{
+				"lieu": "lieu:la_menagerie_morte_du_colisee",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cabinet_des_specimens",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_cabinet_des_merveilles_du_palatin",
+		"type": "lieu",
+		"label": "Le Cabinet des Merveilles du Palatin",
+		"image": "cabinet_des_specimens_europe01.webp",
+		"categorie": "cabinet_des_specimens",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cabinet_des_specimens",
+				"portrait": "marchand_elfe_m_cabinet_des_specimens01.webp",
+				"nom": "Faelor Ventelame"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:cabinet_des_specimens02_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					62,
+					32
+				]
+			},
+			{
+				"lieu": "lieu:le_cabinet_des_merveilles_du_palatin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cabinet_des_specimens",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_convive_d_os_du_forum",
+		"type": "lieu",
+		"label": "Le Convive d'Os du Forum",
+		"image": "necromancie_europe01.webp",
+		"categorie": "necromancie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_necromancie",
+				"portrait": "marchand_hobbit_f_necromancie01.webp",
+				"nom": "Myrtille Basse-Vallée"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:necromancie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					52,
+					29
+				]
+			},
+			{
+				"lieu": "lieu:le_convive_d_os_du_forum",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "necromancie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_derniere_toilette_du_pantheon",
+		"type": "lieu",
+		"label": "La Dernière Toilette du Panthéon",
+		"image": "institut_de_thanaturgie_europe01.webp",
+		"categorie": "institut_de_thanaturgie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_institut_de_thanaturgie",
+				"portrait": "marchand_elfe_f_institut_de_thanaturgie01.webp",
+				"nom": "Galadriel Sombrefrêne"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:institut_de_thanaturgie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					49,
+					24
+				]
+			},
+			{
+				"lieu": "lieu:la_derniere_toilette_du_pantheon",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "institut_de_thanaturgie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_philtres_d_insomnie_du_forum",
+		"type": "lieu",
+		"label": "Les Philtres d'Insomnie du Forum",
+		"image": "grand_laboratoire_alchimique_europe01.webp",
+		"categorie": "grand_laboratoire_alchimique",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grand_laboratoire_alchimique",
+				"portrait": "marchand_oni_m_grand_laboratoire_alchimique01.webp",
+				"nom": "Kazuo Ishikawa"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:grand_laboratoire_alchimique01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					52,
+					33
+				]
+			},
+			{
+				"lieu": "lieu:les_philtres_d_insomnie_du_forum",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grand_laboratoire_alchimique",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_palais_de_sucre_du_palatin",
+		"type": "lieu",
+		"label": "Le Palais de Sucre du Palatin",
+		"image": "grande_boulangerie_europe01.webp",
+		"categorie": "grande_boulangerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grande_boulangerie",
+				"portrait": "marchand_ogre_m_grande_boulangerie01.webp",
+				"nom": "Krosh Brise-Os"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:grande_boulangerie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					62,
+					36
+				]
+			},
+			{
+				"lieu": "lieu:le_palais_de_sucre_du_palatin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grande_boulangerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_halles_de_l_abondance_du_pantheon",
+		"type": "lieu",
+		"label": "Les Halles de l'Abondance du Panthéon",
+		"image": "grandes_halles_alimentaires_europe01.webp",
+		"categorie": "grandes_halles_alimentaires",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grandes_halles_alimentaires",
+				"portrait": "marchand_ogre_m_grandes_halles_alimentaires01.webp",
+				"nom": "Karim Gros-Bide"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:grandes_halles_alimentaires01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					46,
+					22
+				]
+			},
+			{
+				"lieu": "lieu:les_halles_de_l_abondance_du_pantheon",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grandes_halles_alimentaires",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_bourse_vide_de_suburre",
+		"type": "lieu",
+		"label": "La Bourse Vide de Suburre",
+		"image": "maroquinerie_europe01.webp",
+		"categorie": "maroquinerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_maroquinerie",
+				"portrait": "marchand_nain_m_maroquinerie01.webp",
+				"nom": "Louis Lourde-Hache"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:maroquinerie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					59,
+					20
+				]
+			},
+			{
+				"lieu": "lieu:la_bourse_vide_de_suburre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "maroquinerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_des_d_ivoire_de_suburre",
+		"type": "lieu",
+		"label": "Les Dés d'Ivoire de Suburre",
+		"image": "tabletterie_europe01.webp",
+		"categorie": "tabletterie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_tabletterie",
+				"portrait": "marchand_elfe_f_tabletterie01.webp",
+				"nom": "Laurelin Lunevoile"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:tabletterie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					58,
+					16
+				]
+			},
+			{
+				"lieu": "lieu:les_des_d_ivoire_de_suburre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "tabletterie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_statues_sans_visage_du_pantheon",
+		"type": "lieu",
+		"label": "Les Statues sans Visage du Panthéon",
+		"image": "grande_maison_des_arts_europe01.webp",
+		"categorie": "grande_maison_des_arts",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grande_maison_des_arts",
+				"portrait": "marchand_ogre_f_grande_maison_des_arts01.webp",
+				"nom": "Garka Deux-Massues"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:grande_maison_des_arts01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					47,
+					18
+				]
+			},
+			{
+				"lieu": "lieu:les_statues_sans_visage_du_pantheon",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grande_maison_des_arts",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_lyre_de_l_incendie_du_palatin",
+		"type": "lieu",
+		"label": "La Lyre de l'Incendie du Palatin",
+		"image": "manufacture_des_instruments_europe01.webp",
+		"categorie": "manufacture_des_instruments",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_manufacture_des_instruments",
+				"portrait": "marchand_humain_f_manufacture_des_instruments01.webp",
+				"nom": "Margarete Zhao"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:manufacture_des_instruments01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					61,
+					34
+				]
+			},
+			{
+				"lieu": "lieu:la_lyre_de_l_incendie_du_palatin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "manufacture_des_instruments",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_chars_du_colisee",
+		"type": "lieu",
+		"label": "Les Chars du Colisée",
+		"image": "etable_europe01.webp",
+		"categorie": "etable",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_etable",
+				"portrait": "marchand_hobbit_f_etable01.webp",
+				"nom": "Eglantine Verte-Herbe"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:etable01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					70,
+					26
+				]
+			},
+			{
+				"lieu": "lieu:les_chars_du_colisee",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "etable",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_roses_fanees_du_palatin",
+		"type": "lieu",
+		"label": "Les Roses Fanées du Palatin",
+		"image": "jardinier_europe01.webp",
+		"categorie": "jardinier",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_jardinier",
+				"portrait": "marchand_nain_m_jardinier01.webp",
+				"nom": "Dorin Fouille-Filons"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:jardinier03_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					68,
+					34
+				]
+			},
+			{
+				"lieu": "lieu:les_roses_fanees_du_palatin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "jardinier",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_prix_de_tout_du_forum",
+		"type": "lieu",
+		"label": "Le Prix de Tout du Forum",
+		"image": "negoce_europe01.webp",
+		"categorie": "negociant",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_negociant",
+				"portrait": "marchand_hobbit_f_negociant01.webp",
+				"nom": "Émilie Chaud-Chaudron"
+			}
+		],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:negociant02_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					57,
+					33
+				]
+			},
+			{
+				"lieu": "lieu:le_prix_de_tout_du_forum",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "negociant",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_croute_noire_du_trastevere",
+		"type": "lieu",
+		"label": "La Croûte Noire du Trastevere",
+		"image": "boulangerie_europe01.webp",
+		"categorie": "boulangerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boulangerie",
+				"portrait": "marchand_humain_f_boulangerie01.webp",
+				"nom": "Beatriz Forgepierre"
+			}
+		]
+	},
+	{
+		"_id": "link:boulangerie03_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					24,
+					34
+				]
+			},
+			{
+				"lieu": "lieu:la_croute_noire_du_trastevere",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "boulangerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_four_de_quartier_de_l_aventin",
+		"type": "lieu",
+		"label": "Le Four de Quartier de l'Aventin",
+		"image": "boulangerie_europe01.webp",
+		"categorie": "boulangerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boulangerie",
+				"portrait": "marchand_nain_f_boulangerie01.webp",
+				"nom": "Claire Cœur-d'Acier"
+			}
+		]
+	},
+	{
+		"_id": "link:boulangerie04_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					59,
+					41
+				]
+			},
+			{
+				"lieu": "lieu:le_four_de_quartier_de_l_aventin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "boulangerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_cinquieme_quartier_du_trastevere",
+		"type": "lieu",
+		"label": "Le Cinquième Quartier du Trastevere",
+		"image": "boucherie_europe01.webp",
+		"categorie": "boucherie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boucherie",
+				"portrait": "marchand_humain_f_boucherie01.webp",
+				"nom": "Sofia May"
+			}
+		]
+	},
+	{
+		"_id": "link:boucherie04_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					24,
+					32
+				]
+			},
+			{
+				"lieu": "lieu:le_cinquieme_quartier_du_trastevere",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "boucherie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:l_os_a_moelle_de_ripa",
+		"type": "lieu",
+		"label": "L'Os à Moelle de Ripa",
+		"image": "boucherie_europe01.webp",
+		"categorie": "boucherie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boucherie",
+				"portrait": "marchand_hobbit_f_boucherie01.webp",
+				"nom": "Éléonore Chaud-Chaudron"
+			}
+		]
+	},
+	{
+		"_id": "link:boucherie05_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					44,
+					37
+				]
+			},
+			{
+				"lieu": "lieu:l_os_a_moelle_de_ripa",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "boucherie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_couteau_franc_du_champ_de_mars",
+		"type": "lieu",
+		"label": "Le Couteau Franc du Champ de Mars",
+		"image": "boucherie_europe01.webp",
+		"categorie": "boucherie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boucherie",
+				"portrait": "marchand_nain_m_boucherie01.webp",
+				"nom": "Gimli Brise-Mine"
+			}
+		]
+	},
+	{
+		"_id": "link:boucherie06_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					34,
+					20
+				]
+			},
+			{
+				"lieu": "lieu:le_couteau_franc_du_champ_de_mars",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "boucherie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_marmite_de_la_nonna_du_trastevere",
+		"type": "lieu",
+		"label": "La Marmite de la Nonna du Trastevere",
+		"image": "cuisine_europe01.webp",
+		"categorie": "cuisine",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cuisine",
+				"portrait": "marchand_humain_f_cuisine01.webp",
+				"nom": "Tsumugi Campbell"
+			}
+		]
+	},
+	{
+		"_id": "link:cuisine04_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					26,
+					35
+				]
+			},
+			{
+				"lieu": "lieu:la_marmite_de_la_nonna_du_trastevere",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cuisine",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_petit_blanc_des_collines_de_l_aventin",
+		"type": "lieu",
+		"label": "Le Petit Blanc des Collines de l'Aventin",
+		"image": "cave_europe01.webp",
+		"categorie": "cave",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_cave",
+				"portrait": "marchand_hobbit_f_cave01.webp",
+				"nom": "Lobelia Chaud-Chaudron"
+			}
+		]
+	},
+	{
+		"_id": "link:cave06_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					57,
+					41
+				]
+			},
+			{
+				"lieu": "lieu:le_petit_blanc_des_collines_de_l_aventin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "cave",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_fumee_d_olivier_de_ripa",
+		"type": "lieu",
+		"label": "La Fumée d'Olivier de Ripa",
+		"image": "fumoir_europe01.webp",
+		"categorie": "fumoir",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_fumoir",
+				"portrait": "marchand_felin_f_fumoir01.webp",
+				"nom": "Tamaki Aoki"
+			}
+		]
+	},
+	{
+		"_id": "link:fumoir01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					46,
+					38
+				]
+			},
+			{
+				"lieu": "lieu:la_fumee_d_olivier_de_ripa",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "fumoir",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_jarre_a_garum_de_ripa",
+		"type": "lieu",
+		"label": "La Jarre à Garum de Ripa",
+		"image": "salaison_europe01.webp",
+		"categorie": "salaison",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_salaison",
+				"portrait": "marchand_nain_f_salaison01.webp",
+				"nom": "Ingrid Fouille-Filons"
+			}
+		]
+	},
+	{
+		"_id": "link:salaison01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					44,
+					35
+				]
+			},
+			{
+				"lieu": "lieu:la_jarre_a_garum_de_ripa",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "salaison",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_grenier_du_port_de_ripa",
+		"type": "lieu",
+		"label": "Le Grenier du Port de Ripa",
+		"image": "maison_des_conserves_europe01.webp",
+		"categorie": "maison_des_conserves",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_maison_des_conserves",
+				"portrait": "marchand_humain_f_maison_des_conserves01.webp",
+				"nom": "Monique Balam"
+			}
+		]
+	},
+	{
+		"_id": "link:maison_des_conserves01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					47,
+					40
+				]
+			},
+			{
+				"lieu": "lieu:le_grenier_du_port_de_ripa",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "maison_des_conserves",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_cordage_des_haleurs_du_tibre",
+		"type": "lieu",
+		"label": "Le Cordage des Haleurs du Tibre",
+		"image": "corderie_europe01.webp",
+		"categorie": "corderie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_corderie",
+				"portrait": "marchand_humain_f_corderie01.webp",
+				"nom": "Lara Cauich"
+			}
+		]
+	},
+	{
+		"_id": "link:corderie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					39,
+					28
+				]
+			},
+			{
+				"lieu": "lieu:le_cordage_des_haleurs_du_tibre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "corderie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_longue_corderie_du_tibre",
+		"type": "lieu",
+		"label": "La Longue Corderie du Tibre",
+		"image": "grande_corderie_europe01.webp",
+		"categorie": "grande_corderie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grande_corderie",
+				"portrait": "marchand_ogre_f_grande_corderie01.webp",
+				"nom": "Évelyne Tord-Boyaux"
+			}
+		]
+	},
+	{
+		"_id": "link:grande_corderie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					37,
+					27
+				]
+			},
+			{
+				"lieu": "lieu:la_longue_corderie_du_tibre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grande_corderie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_peau_rouge_du_tibre",
+		"type": "lieu",
+		"label": "La Peau Rouge du Tibre",
+		"image": "tannerie_europe01.webp",
+		"categorie": "tannerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_tannerie",
+				"portrait": "marchand_nain_m_tannerie01.webp",
+				"nom": "Dwalin Fendroc"
+			}
+		]
+	},
+	{
+		"_id": "link:tannerie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					39,
+					26
+				]
+			},
+			{
+				"lieu": "lieu:la_peau_rouge_du_tibre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "tannerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_maison_des_cuirs_du_trastevere",
+		"type": "lieu",
+		"label": "La Maison des Cuirs du Trastevere",
+		"image": "grande_manufacture_du_cuir_europe01.webp",
+		"categorie": "grande_manufacture_du_cuir",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grande_manufacture_du_cuir",
+				"portrait": "marchand_nain_f_grande_manufacture_du_cuir01.webp",
+				"nom": "Dis Fort-Armure"
+			}
+		]
+	},
+	{
+		"_id": "link:grande_manufacture_du_cuir01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					21,
+					34
+				]
+			},
+			{
+				"lieu": "lieu:la_maison_des_cuirs_du_trastevere",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grande_manufacture_du_cuir",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_bat_du_muletier_du_champ_de_mars",
+		"type": "lieu",
+		"label": "Le Bât du Muletier du Champ de Mars",
+		"image": "bourrellerie_europe01.webp",
+		"categorie": "bourrellerie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_bourrellerie",
+				"portrait": "marchand_hobbit_m_bourrellerie01.webp",
+				"nom": "Yves Souscolline"
+			}
+		]
+	},
+	{
+		"_id": "link:bourrellerie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					34,
+					22
+				]
+			},
+			{
+				"lieu": "lieu:le_bat_du_muletier_du_champ_de_mars",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "bourrellerie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:l_arc_du_veilleur_du_champ_de_mars",
+		"type": "lieu",
+		"label": "L'Arc du Veilleur du Champ de Mars",
+		"image": "archerie_europe01.webp",
+		"categorie": "fletcher",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_fletcher",
+				"portrait": "marchand_humain_m_fletcher01.webp",
+				"nom": "Grégoire Wang"
+			}
+		]
+	},
+	{
+		"_id": "link:fletcher01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					36,
+					21
+				]
+			},
+			{
+				"lieu": "lieu:l_arc_du_veilleur_du_champ_de_mars",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "fletcher",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_plume_d_oie_du_champ_de_mars",
+		"type": "lieu",
+		"label": "La Plume d'Oie du Champ de Mars",
+		"image": "atelier_de_l_empenneur_europe01.webp",
+		"categorie": "atelier_de_l_empenneur",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_atelier_de_l_empenneur",
+				"portrait": "marchand_nain_m_atelier_de_l_empenneur01.webp",
+				"nom": "Thorin Rudemarteau"
+			}
+		]
+	},
+	{
+		"_id": "link:atelier_de_l_empenneur01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					36,
+					19
+				]
+			},
+			{
+				"lieu": "lieu:la_plume_d_oie_du_champ_de_mars",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "atelier_de_l_empenneur",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_volee_de_fleches_du_champ_de_mars",
+		"type": "lieu",
+		"label": "La Volée de Flèches du Champ de Mars",
+		"image": "grand_atelier_d_empennage_europe01.webp",
+		"categorie": "grand_atelier_d_empennage",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_grand_atelier_d_empennage",
+				"portrait": "marchand_ogre_m_grand_atelier_d_empennage01.webp",
+				"nom": "Ao Brise-Os"
+			}
+		]
+	},
+	{
+		"_id": "link:grand_atelier_d_empennage01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					32,
+					23
+				]
+			},
+			{
+				"lieu": "lieu:la_volee_de_fleches_du_champ_de_mars",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "grand_atelier_d_empennage",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_corde_tendue_du_trastevere",
+		"type": "lieu",
+		"label": "La Corde Tendue du Trastevere",
+		"image": "boyauderie_europe01.webp",
+		"categorie": "boyauderie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_boyauderie",
+				"portrait": "marchand_oni_f_boyauderie01.webp",
+				"nom": "Sophie Kondo"
+			}
+		]
+	},
+	{
+		"_id": "link:boyauderie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					24,
+					37
+				]
+			},
+			{
+				"lieu": "lieu:la_corde_tendue_du_trastevere",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "boyauderie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_crin_et_la_main_de_l_aventin",
+		"type": "lieu",
+		"label": "Le Crin et la Main de l'Aventin",
+		"image": "brosserie_europe01.webp",
+		"categorie": "brosserie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_brosserie",
+				"portrait": "marchand_nain_f_brosserie01.webp",
+				"nom": "Clotilde Fouille-Filons"
+			}
+		]
+	},
+	{
+		"_id": "link:brosserie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					58,
+					39
+				]
+			},
+			{
+				"lieu": "lieu:le_crin_et_la_main_de_l_aventin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "brosserie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:l_etabli_des_trois_freres_du_champ_de_mars",
+		"type": "lieu",
+		"label": "L'Établi des Trois Frères du Champ de Mars",
+		"image": "atelier_d_artisan_europe01.webp",
+		"categorie": "atelier_d_artisan",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_atelier_d_artisan",
+				"portrait": "marchand_ogre_f_atelier_d_artisan01.webp",
+				"nom": "Zouga Croque-Pierre"
+			}
+		]
+	},
+	{
+		"_id": "link:atelier_d_artisan01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					34,
+					18
+				]
+			},
+			{
+				"lieu": "lieu:l_etabli_des_trois_freres_du_champ_de_mars",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "atelier_d_artisan",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_creuset_fele_de_l_aventin",
+		"type": "lieu",
+		"label": "Le Creuset Fêlé de l'Aventin",
+		"image": "cabinet_alchimie_europe01.webp",
+		"categorie": "laboratoire_d_alchimie",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_laboratoire_d_alchimie",
+				"portrait": "marchand_elfe_m_laboratoire_d_alchimie01.webp",
+				"nom": "Faelor Cielazur"
+			}
+		]
+	},
+	{
+		"_id": "link:laboratoire_d_alchimie01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					61,
+					42
+				]
+			},
+			{
+				"lieu": "lieu:le_creuset_fele_de_l_aventin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "laboratoire_d_alchimie",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_mules_de_l_aventin",
+		"type": "lieu",
+		"label": "Les Mules de l'Aventin",
+		"image": "etable_europe01.webp",
+		"categorie": "etable",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_etable",
+				"portrait": "marchand_hobbit_m_etable01.webp",
+				"nom": "Matthieu Bonpré"
+			}
+		]
+	},
+	{
+		"_id": "link:etable02_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					61,
+					39
+				]
+			},
+			{
+				"lieu": "lieu:les_mules_de_l_aventin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "etable",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_comptoir_des_barges_du_tibre",
+		"type": "lieu",
+		"label": "Le Comptoir des Barges du Tibre",
+		"image": "negoce_europe01.webp",
+		"categorie": "negociant",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_negociant",
+				"portrait": "marchand_elfe_m_negociant01.webp",
+				"nom": "Filippo Sombrefrêne"
+			}
+		]
+	},
+	{
+		"_id": "link:negociant03_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					41,
+					28
+				]
+			},
+			{
+				"lieu": "lieu:le_comptoir_des_barges_du_tibre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "negociant",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_bonne_affaire_du_champ_de_mars",
+		"type": "lieu",
+		"label": "La Bonne Affaire du Champ de Mars",
+		"image": "negoce_europe01.webp",
+		"categorie": "negociant",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"pnj": [
+			{
+				"character": "pnj:marchand_negociant",
+				"portrait": "marchand_humain_m_negociant01.webp",
+				"nom": "Minato Fournier"
+			}
+		]
+	},
+	{
+		"_id": "link:negociant04_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					30,
+					20
+				]
+			},
+			{
+				"lieu": "lieu:la_bonne_affaire_du_champ_de_mars",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "negociant",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:l_hospice_des_marcheurs_du_borgo",
+		"type": "lieu",
+		"label": "L'Hospice des Marcheurs du Borgo",
+		"image": "auberge_europe01.webp",
+		"categorie": "auberge",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:auberge01_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					19,
+					11
+				]
+			},
+			{
+				"lieu": "lieu:l_hospice_des_marcheurs_du_borgo",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "auberge",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:l_hospice_de_la_cle_de_saint_ange",
+		"type": "lieu",
+		"label": "L'Hospice de la Clé de Saint-Ange",
+		"image": "auberge_europe01.webp",
+		"categorie": "auberge",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:auberge02_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					27,
+					10
+				]
+			},
+			{
+				"lieu": "lieu:l_hospice_de_la_cle_de_saint_ange",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "auberge",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_dortoir_blanc_de_saint_pierre",
+		"type": "lieu",
+		"label": "Le Dortoir Blanc de Saint-Pierre",
+		"image": "auberge_europe01.webp",
+		"categorie": "auberge",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"tags": [
+			"ferme_nuit"
+		]
+	},
+	{
+		"_id": "link:auberge03_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					22,
+					17
+				]
+			},
+			{
+				"lieu": "lieu:le_dortoir_blanc_de_saint_pierre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "auberge",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_table_des_sept_peches_du_palatin",
+		"type": "lieu",
+		"label": "La Table des Sept Péchés du Palatin",
+		"image": "auberge_europe01.webp",
+		"categorie": "auberge",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:auberge04_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					65,
+					30
+				]
+			},
+			{
+				"lieu": "lieu:la_table_des_sept_peches_du_palatin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "auberge",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:le_lendemain_difficile_de_suburre",
+		"type": "lieu",
+		"label": "Le Lendemain Difficile de Suburre",
+		"image": "auberge_europe01.webp",
+		"categorie": "auberge",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:auberge05_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					57,
+					20
+				]
+			},
+			{
+				"lieu": "lieu:le_lendemain_difficile_de_suburre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "auberge",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:au_pouce_baisse_du_colisee",
+		"type": "lieu",
+		"label": "Au Pouce Baissé du Colisée",
+		"image": "auberge_europe01.webp",
+		"categorie": "auberge",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:auberge06_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					69,
+					28
+				]
+			},
+			{
+				"lieu": "lieu:au_pouce_baisse_du_colisee",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "auberge",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_nuit_sans_fin_du_pantheon",
+		"type": "lieu",
+		"label": "La Nuit sans Fin du Panthéon",
+		"image": "auberge_europe01.webp",
+		"categorie": "auberge",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": [],
+		"tags": [
+			"ouvert_nuit"
+		]
+	},
+	{
+		"_id": "link:auberge07_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					47,
+					24
+				]
+			},
+			{
+				"lieu": "lieu:la_nuit_sans_fin_du_pantheon",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "auberge",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:au_batelier_sec_du_tibre",
+		"type": "lieu",
+		"label": "Au Batelier Sec du Tibre",
+		"image": "auberge_europe01.webp",
+		"categorie": "auberge",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": []
+	},
+	{
+		"_id": "link:auberge08_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					35,
+					27
+				]
+			},
+			{
+				"lieu": "lieu:au_batelier_sec_du_tibre",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "auberge",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:la_treille_du_trastevere",
+		"type": "lieu",
+		"label": "La Treille du Trastevere",
+		"image": "auberge_europe01.webp",
+		"categorie": "auberge",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": []
+	},
+	{
+		"_id": "link:auberge09_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					27,
+					33
+				]
+			},
+			{
+				"lieu": "lieu:la_treille_du_trastevere",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "auberge",
+			"status": "ouvert"
+		}
+	},
+	{
+		"_id": "lieu:les_trois_oies_de_l_aventin",
+		"type": "lieu",
+		"label": "Les Trois Oies de l'Aventin",
+		"image": "auberge_europe01.webp",
+		"categorie": "auberge",
+		"lieu_parent": "lieu:rome",
+		"stock_matieres": {},
+		"stock_vente": []
+	},
+	{
+		"_id": "link:auberge10_to_rome",
+		"type": "connection",
+		"nodes": [
+			{
+				"lieu": "lieu:rome",
+				"pos": [
+					56,
+					39
+				]
+			},
+			{
+				"lieu": "lieu:les_trois_oies_de_l_aventin",
+				"pos": [
+					0,
+					0
+				]
+			}
+		],
+		"metadata": {
+			"type": "auberge",
+			"status": "ouvert"
+		}
+	}
+]

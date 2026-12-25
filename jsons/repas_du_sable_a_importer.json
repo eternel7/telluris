@@ -1,0 +1,1127 @@
+[
+  {
+    "_id": "event:rome_repas_du_sable",
+    "type": "event",
+    "nom": "Repas du sable",
+    "categorie": "commemoration",
+    "cite": "lieu:rome",
+    "lieux": [
+      "lieu:colisee",
+      "lieu:sable_du_colisee"
+    ],
+    "debut": {
+      "mois": 9,
+      "jour": 3
+    },
+    "duree_jours": 1,
+    "recurrence": {
+      "annees": 1
+    },
+    "quetes": [],
+    "souvenir": "item:souvenir_repas_du_sable",
+    "enigmes": [
+      "enigme:repas_du_sable_le_banc",
+      "enigme:repas_du_sable_les_mains",
+      "enigme:repas_du_sable_la_cage"
+    ],
+    "carnet": "Vous avez marché sur le sable du Colisée, la veille des grands jeux.",
+    "annonce": "Au Colisée, on a dressé des tables sur le sable : ce soir, qui a son jeton mange avec ceux qui combattront demain.",
+    "rumeurs": [
+      "Le trois septembre, au Colisée, on ouvre l'escalier du sable. Cent cuivres. Ma rue s'est cotisée, et c'est la petite Quinta qui a tiré la bonne paille.",
+      "On leur sert tout ce qu'ils demandent, la veille des jeux. L'an dernier, il y en a un qui a voulu des lentilles, comme chez sa mère.",
+      "Quand c'est la bête qui gagne, les gradins se taisent, et les nettoyeurs entrent. J'aime mieux regarder ailleurs. On n'entend que la chaîne."
+    ],
+    "ambiances": [
+      "De longues tables ont été dressées sur le sable. D'un côté mangent ceux qui combattront demain ; de l'autre, ceux qui ont payé pour les voir manger. On se passe le pain.",
+      "Un nettoyeur ratisse derrière les visiteurs, pas à pas, et efface leurs traces. Il ne lève pas la tête.",
+      "Trois petits hobbits courent les bras en l'air jusqu'au milieu de l'arène, saluent les gradins, et s'arrêtent net. Là-haut, quelqu'un a applaudi.",
+      "Une bête souffle derrière une grille. Les conversations tombent d'un coup, puis reprennent, un ton plus haut."
+    ],
+    "images": {
+      "lieu:sable_du_colisee": [
+        "colisee_de_rome01.webp"
+      ]
+    }
+  },
+  {
+    "_id": "lieu:sable_du_colisee",
+    "type": "lieu",
+    "label": "Le sable du Colisée",
+    "categorie": "arene",
+    "lieu_parent": "lieu:rome",
+    "image": "colisee_de_rome01.webp",
+    "tags": [
+      "fete"
+    ],
+    "texte": "Le sable est plus profond qu'il n'en a l'air de là-haut. On y marche lentement, et tout le monde finit par regarder ses pieds. Derrière les grilles, des formes vont et viennent. Contre le mur, un rang de piques plus hautes qu'un ogre ; à côté, un tas de chaîne que personne n'enjambe.",
+    "acces": {
+      "gardien": "pnj:tullia_des_jetons",
+      "cycle": 1,
+      "refus": "Une corde rouge barre l'escalier qui descend. Le sable est aux combattants et aux nettoyeurs. On ne l'ouvre qu'un soir l'an, et il faut un jeton.",
+      "conditions": [
+        {
+          "event": {
+            "id": "event:rome_repas_du_sable"
+          }
+        },
+        {
+          "item": {
+            "item": "item:jeton_du_sable"
+          }
+        }
+      ]
+    },
+    "pnj": [
+      {
+        "character": "pnj:carpophore_le_nettoyeur",
+        "portrait": "nettoyeur_nain_m_colisee01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "event": {
+              "id": "event:rome_repas_du_sable"
+            }
+          }
+        ]
+      },
+      {
+        "character": "pnj:achillia",
+        "portrait": "gladiatrice_elfe_f_colisee01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "event": {
+              "id": "event:rome_repas_du_sable"
+            }
+          }
+        ]
+      },
+      {
+        "character": "pnj:vettius_le_parieur",
+        "portrait": "parieur_humain_m_colisee01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "event": {
+              "id": "event:rome_repas_du_sable"
+            }
+          }
+        ]
+      },
+      {
+        "character": "pnj:quinta_du_sable",
+        "portrait": "enfant_hobbit_f_colisee01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "event": {
+              "id": "event:rome_repas_du_sable"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "link:colisee_to_sable_du_colisee",
+    "type": "connection",
+    "nodes": [
+      {
+        "lieu": "lieu:colisee",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Remonter dans les gradins"
+      },
+      {
+        "lieu": "lieu:sable_du_colisee",
+        "pos": [
+          0,
+          0
+        ],
+        "label": "Descendre sur le sable"
+      }
+    ],
+    "metadata": {
+      "type": "chemin",
+      "status": "ouvert"
+    }
+  },
+  {
+    "_id": "item:jeton_du_sable",
+    "type": "item",
+    "nom": "Jeton du sable",
+    "categorie": "document",
+    "sous_categorie": "jeton",
+    "icon": "🦴",
+    "rarete": "commun",
+    "slots": [],
+    "poids": 0.1,
+    "tags": [
+      "quete",
+      "fete"
+    ],
+    "description": "Un disque d'os poli, un numéro gravé d'un côté, une vague de sable de l'autre. Il ouvre l'escalier de l'arène le soir du Repas du sable, et vous garde la même place d'une année sur l'autre."
+  },
+  {
+    "_id": "item:souvenir_repas_du_sable",
+    "type": "item",
+    "nom": "Fiole de sable de l'arène",
+    "categorie": "document",
+    "sous_categorie": "souvenir",
+    "icon": "⏳",
+    "rarete": "commun",
+    "slots": [],
+    "poids": 0.1,
+    "tags": [
+      "souvenir"
+    ],
+    "souvenir": {
+      "cite": "lieu:rome"
+    },
+    "description": "Du sable du Colisée dans un verre épais, bouché à la cire. Il est presque blanc. Dans le fond, quelques grains ne le sont pas. Un Romain qui la voit à votre ceinture sait où vous étiez la veille des jeux."
+  },
+  {
+    "_id": "enigme:repas_du_sable_le_banc",
+    "type": "enigme",
+    "nom": "Le banc des trois",
+    "famille": "deduction",
+    "lieux": [
+      "lieu:sable_du_colisee"
+    ],
+    "texte": "Trois combattants mangent au bout de la même table. « L'un des trois n'a rien dit au médecin », souffle Vettius. « Je veux savoir lequel avant de poser ma bourse. »",
+    "elements": {
+      "indices": [
+        {
+          "id": "gauche",
+          "label": "La main qui tient le pain",
+          "fait": "L'homme au filet mange de la main gauche. Sa main droite reste sous la table."
+        },
+        {
+          "id": "corne",
+          "label": "Ses paumes, quand il se lève",
+          "fait": "La corne est épaisse à droite, presque absente à gauche. C'est de la droite qu'il tient son trident."
+        },
+        {
+          "id": "bandage",
+          "label": "Le bandage de son voisin",
+          "fait": "Une bande propre autour de la cuisse, un nœud de médecin. Il va chercher du pain à grands pas et revient sans y penser."
+        },
+        {
+          "id": "coupe",
+          "label": "La coupe pleine du troisième",
+          "fait": "Il n'a pas bu une goutte. Le serviteur ne s'arrête même plus devant lui."
+        },
+        {
+          "id": "gobelet",
+          "label": "Le gobelet renversé",
+          "fait": "L'homme au filet a voulu le prendre à droite. Les doigts ne se sont pas refermés."
+        }
+      ],
+      "conclusions": [
+        {
+          "id": "voisin",
+          "label": "Celui au bandage : sa cuisse le lâchera."
+        },
+        {
+          "id": "filet",
+          "label": "L'homme au filet : sa main droite ne serre plus."
+        },
+        {
+          "id": "sobre",
+          "label": "Celui qui ne boit pas : il est malade."
+        }
+      ]
+    },
+    "solution": {
+      "conclusion": "filet",
+      "indices": [
+        "gauche",
+        "corne",
+        "gobelet"
+      ],
+      "seuil": 2
+    },
+    "reussite": "La main droite, donc. L'homme au filet suit votre regard, et la ramène lentement sur ses genoux. Il secoue la tête, à peine. Vettius a déjà refermé sa bourse. « Je ne parierai pas contre lui », dit-il. « Je ne parierai pas du tout. »",
+    "echec": "Vettius fait la moue. « Non. Celui-là, le médecin l'a vu, ou il n'y a rien à voir. »",
+    "commentaires": [
+      {
+        "quand": "examen:bandage",
+        "qui": {
+          "vocation": "pretre"
+        },
+        "texte": "Un nœud de médecin. Celui-là, on s'en est occupé."
+      },
+      {
+        "quand": "examen:corne",
+        "qui": {
+          "vocation": "guerrier"
+        },
+        "texte": "On ne change pas de main la veille."
+      }
+    ],
+    "conditions": [
+      {
+        "event": {
+          "id": "event:rome_repas_du_sable",
+          "enigme": "enigme:repas_du_sable_le_banc"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "enigme:repas_du_sable_les_mains",
+    "type": "enigme",
+    "nom": "Quatre paires de mains",
+    "famille": "association",
+    "lieux": [
+      "lieu:sable_du_colisee"
+    ],
+    "texte": "Quatre combattants dînent sans leurs armes : elles restent au râtelier jusqu'au matin. « Dites-moi qui porte quoi », dit Vettius. « Les mains ne savent pas mentir. »",
+    "elements": {
+      "gauche": [
+        {
+          "id": "corde",
+          "texte": "Des brûlures de corde en travers d'une paume, et l'épaule nue du même côté."
+        },
+        {
+          "id": "deux",
+          "texte": "Deux avant-bras aussi épais l'un que l'autre, la même corne dans les deux paumes."
+        },
+        {
+          "id": "tibia",
+          "texte": "Une épaule plus basse que l'autre, et un vieux bleu au tibia, droit comme une règle."
+        },
+        {
+          "id": "genoux",
+          "texte": "L'intérieur des genoux poli comme du cuir, et la démarche de quelqu'un qui préférerait ne pas marcher."
+        }
+      ],
+      "droite": [
+        {
+          "id": "bouclier",
+          "texte": "Le grand bouclier et le glaive."
+        },
+        {
+          "id": "monture",
+          "texte": "La lance, et un cheval à l'écurie."
+        },
+        {
+          "id": "filet",
+          "texte": "Le filet et le trident."
+        },
+        {
+          "id": "lames",
+          "texte": "Deux lames courtes, rien pour se couvrir."
+        }
+      ]
+    },
+    "solution": {
+      "paires": {
+        "corde": "filet",
+        "deux": "lames",
+        "tibia": "bouclier",
+        "genoux": "monture"
+      },
+      "seuil": 3
+    },
+    "reussite": "Au bout de la table, quelqu'un a entendu et rit : « Montrez-moi les vôtres, maintenant. » Vettius les regarde aussi, vos mains. Un peu trop longtemps.",
+    "echec": "« Regardez mieux », dit Vettius. « Où ça frotte, où ça pèse. »",
+    "commentaires": [
+      {
+        "quand": "ouverture",
+        "qui": {
+          "vocation": "guerrier"
+        },
+        "texte": "Un bouclier, ça se porte du matin au soir. Ça finit par se voir."
+      },
+      {
+        "quand": "echec",
+        "qui": {
+          "vocation": "voleur"
+        },
+        "texte": "Une corde qui file brûle toujours la main qui retient."
+      }
+    ],
+    "conditions": [
+      {
+        "event": {
+          "id": "event:rome_repas_du_sable",
+          "enigme": "enigme:repas_du_sable_les_mains"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "enigme:repas_du_sable_la_cage",
+    "type": "enigme",
+    "nom": "La cage de demain",
+    "famille": "deduction",
+    "lieux": [
+      "lieu:sable_du_colisee"
+    ],
+    "texte": "Trois cages occupées sous le mur. « L'ordre des bêtes est secret », dit Vettius. « Celle qui ouvre demain est là, derrière une de ces grilles. Les nettoyeurs le savent. Regardez leurs gestes. »",
+    "elements": {
+      "indices": [
+        {
+          "id": "os",
+          "label": "Devant le lion",
+          "fait": "Des os encore rouges. Il dort sur le flanc, le ventre plein."
+        },
+        {
+          "id": "auge",
+          "label": "Devant la manticore",
+          "fait": "L'auge a été raclée. De l'eau fraîche, rien d'autre. Elle marche d'un mur à l'autre."
+        },
+        {
+          "id": "chaine",
+          "label": "La chaîne au sol",
+          "fait": "On l'a graissée et lovée devant la grille de la manticore, le crochet vers la porte."
+        },
+        {
+          "id": "ours",
+          "label": "Devant l'ours",
+          "fait": "Un nettoyeur, à genoux, lui retire quelque chose de la patte à travers les barreaux. L'ours se laisse faire."
+        },
+        {
+          "id": "paille",
+          "label": "La paille de l'ours",
+          "fait": "Neuve, épaisse, pour plusieurs jours."
+        }
+      ],
+      "conclusions": [
+        {
+          "id": "lion",
+          "label": "Le lion."
+        },
+        {
+          "id": "manticore",
+          "label": "La manticore."
+        },
+        {
+          "id": "ours",
+          "label": "L'ours."
+        }
+      ]
+    },
+    "solution": {
+      "conclusion": "manticore",
+      "indices": [
+        "auge",
+        "chaine"
+      ],
+      "seuil": 2
+    },
+    "reussite": "On ne nourrit pas celle qui ouvre, et l'on prépare déjà de quoi la ramener. La manticore s'est arrêtée de marcher. Elle vous regarde, vous. Un nettoyeur tire un rideau devant la grille.",
+    "echec": "« On ne fait pas ça à une bête qui ouvre », dit Vettius. « Cherchez encore. »",
+    "commentaires": [
+      {
+        "quand": "examen:os",
+        "qui": {
+          "vocation": "forestier"
+        },
+        "texte": "Repu, il ne chassera pas avant deux jours."
+      },
+      {
+        "quand": "examen:auge",
+        "qui": {
+          "vocation": "forestier"
+        },
+        "texte": "La faim. C'est fait exprès."
+      }
+    ],
+    "conditions": [
+      {
+        "event": {
+          "id": "event:rome_repas_du_sable",
+          "enigme": "enigme:repas_du_sable_la_cage"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "pnj:tullia_des_jetons",
+    "type": "pnj",
+    "nom": "Tullia",
+    "race": "hobbit",
+    "vocation": null,
+    "portrait": "marchande_de_jetons_hobbit_f_colisee01.webp",
+    "description": "Une hobbit au foulard rouge, assise sous une arcade du Colisée, une planche de jetons d'os sur les genoux.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Une hobbit au foulard rouge passe un jeton d'os sur sa manche, le regarde, le raccroche à sa planche. Derrière elle, une corde barre l'escalier qui descend.",
+          "choix": [
+            {
+              "id": "sable",
+              "label": "« Qu'est-ce qu'il y a derrière la corde ? »",
+              "next": "sable"
+            },
+            {
+              "id": "prix",
+              "label": "« Combien, le jeton ? »",
+              "next": "prix"
+            },
+            {
+              "id": "numero",
+              "label": "« Pourquoi des numéros ? »",
+              "next": "numero"
+            },
+            {
+              "id": "fin",
+              "label": "(S'éloigner.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "sable": {
+          "texte": "« Le sable. Les combattants, les nettoyeurs, et personne d'autre. » Elle tapote la corde. « Sauf le soir du Repas, la veille des grands jeux. On dresse des tables, on ouvre l'escalier, et on descend voir de près ceux qu'on regardera de loin le lendemain. »",
+          "choix": [
+            {
+              "id": "prix",
+              "label": "« Combien, le jeton ? »",
+              "next": "prix"
+            },
+            {
+              "id": "nettoyeurs",
+              "label": "« Les nettoyeurs ? »",
+              "next": "nettoyeurs"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "nettoyeurs": {
+          "texte": "« Quand la bête gagne, il faut bien que quelqu'un la rentre. » Elle souffle sur un jeton. « Mon frère faisait ça. Demandez-leur la chaîne, ils aiment bien la montrer. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "prix": {
+          "texte": "« Cent cuivres. Ceux d'en haut trouvent que c'est donné. » Elle regarde vos bottes. « Ceux d'en bas se cotisent, et tirent au sort celui qui descend. »",
+          "choix": [
+            {
+              "id": "acheter",
+              "label": "Acheter un jeton du sable.",
+              "action": {
+                "service": "vente",
+                "op": "acheter",
+                "item": "item:jeton_du_sable"
+              }
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "numero": {
+          "texte": "« C'est votre place à table. La même tous les ans, alors ne le perdez pas. » Elle en montre un, jauni, percé, pendu à part. « Le quarante et un. Trois générations qu'il descend. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "vendu": {
+          "texte": "Elle décroche un jeton sans choisir et vous le pose dans la paume. « Gardez-le au fond du sac. Le soir du Repas, l'escalier vous connaîtra. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "(S'éloigner.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "sans_fonds": {
+          "texte": "Elle compte des yeux, plus vite que vous. « Il en manque. Les gradins, eux, sont là toute l'année. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "trop_charge": {
+          "texte": "« Vous ne tiendriez pas un jeton de plus. Posez donc quelque chose. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "services": {
+      "vente": {
+        "articles": [
+          {
+            "item": "item:jeton_du_sable",
+            "cout_cuivre": 100
+          }
+        ],
+        "noeuds": {
+          "fait": "vendu",
+          "sans_fonds": "sans_fonds",
+          "trop_charge": "trop_charge"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:carpophore_le_nettoyeur",
+    "type": "pnj",
+    "nom": "Carpophore",
+    "race": "nain",
+    "vocation": null,
+    "portrait": "nettoyeur_nain_m_colisee01.webp",
+    "description": "Un nain aux bras couverts de griffures, gladiateur et chef des nettoyeurs du Colisée.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un nain au crâne rasé tient une pique trois fois haute comme lui. Il s'est placé entre les tables et les grilles, et il n'a pas l'air de s'en rendre compte.",
+          "choix": [
+            {
+              "id": "metier",
+              "label": "« C'est vous, les nettoyeurs ? »",
+              "next": "metier"
+            },
+            {
+              "id": "chaine",
+              "label": "« À quoi sert la chaîne ? »",
+              "next": "chaine"
+            },
+            {
+              "id": "piques",
+              "label": "« Pourquoi des piques si longues ? »",
+              "next": "piques"
+            },
+            {
+              "id": "soir",
+              "label": "« Vous ne mangez pas ? »",
+              "next": "soir"
+            },
+            {
+              "id": "fin",
+              "label": "(S'éloigner.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "metier": {
+          "texte": "« C'est les gradins qui disent ça. » Il gratte une croûte sur son avant-bras. « Quand un gladiateur gagne, on l'applaudit. Quand c'est la bête, on nous ouvre la porte. On est quatre, parfois six. On la rentre vivante. Elle a gagné, elle. »",
+          "choix": [
+            {
+              "id": "lui",
+              "label": "« Et celui qui a perdu ? »",
+              "next": "lui"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "lui": {
+          "texte": "« On passe devant. » Il change la pique de main. « On met les piques entre elle et lui, et on ne le regarde pas. Après, on y retourne. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "chaine": {
+          "texte": "Il en soulève un maillon du bout du pied. Des rainures y courent, et luisent un instant. « Une bête lancée, ça casse le fer. Celle-là, il y a quelqu'un derrière la grille qui la tient aussi, sans la toucher. Une mage. Tant qu'elle parle, la chaîne tient. » Il la repose sans bruit. « Alors on ne lui parle pas. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "piques": {
+          "texte": "« Les bouts sont ronds, touchez. On ne la blesse pas, on lui montre où est la porte. » Il mesure la pique du regard. « La longueur, c'est pour la manticore. Avant, elles étaient plus courtes. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "soir": {
+          "texte": "« Ce soir, on leur donne ce qu'ils veulent, à ceux qui combattent. Du paon, du vin, n'importe quoi. Nous, on mange après la fermeture. » Un choc sourd contre une grille ; il a déjà tourné la tête. « Faut bien que quelqu'un écoute. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:achillia",
+    "type": "pnj",
+    "nom": "Achillia",
+    "race": "elfe",
+    "vocation": null,
+    "portrait": "gladiatrice_elfe_f_colisee01.webp",
+    "description": "Une gladiatrice elfe, assise au bout de la longue table, qui combat demain.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Une elfe aux tresses serrées est assise au bout de la table. Des inconnus défilent, lui touchent l'épaule pour la chance, repartent. Son assiette est pleine.",
+          "choix": [
+            {
+              "id": "assiette",
+              "label": "« Vous n'avez rien mangé. »",
+              "next": "assiette"
+            },
+            {
+              "id": "toucher",
+              "label": "« Ça ne vous gêne pas, tous ces gens ? »",
+              "next": "toucher"
+            },
+            {
+              "id": "demain",
+              "label": "« Vous combattez quoi, demain ? »",
+              "next": "demain"
+            },
+            {
+              "id": "nettoyeurs",
+              "label": "« Vous connaissez les nettoyeurs ? »",
+              "next": "nettoyeurs"
+            },
+            {
+              "id": "fin",
+              "label": "(S'éloigner.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "assiette": {
+          "texte": "« C'est pour les petits, après. » Elle désigne du menton trois enfants assis sous la table d'à côté. « Le ventre plein, on tombe plus lourd. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "toucher": {
+          "texte": "Une femme lui effleure la manche, rougit, s'enfuit presque. « Ils ont payé cent cuivres. » Elle remet sa manche droite. « Demain, ils crieront mon nom. Ce soir, il y en a deux qui me l'ont demandé. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "demain": {
+          "texte": "« On ne nous le dit pas. » Elle regarde les grilles, l'une après l'autre. « Ce matin, il y en a une qu'ils n'ont pas nourrie. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "nettoyeurs": {
+          "texte": "« Carpophore m'a sortie d'ici, une fois. La bête avait gagné. » Elle passe un doigt sur la cicatrice de sa joue. « Il a mis sa pique entre nous. Il n'aurait pas dû passer si près. On n'en a jamais parlé. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:vettius_le_parieur",
+    "type": "pnj",
+    "nom": "Vettius",
+    "race": "humain",
+    "vocation": null,
+    "portrait": "parieur_humain_m_colisee01.webp",
+    "description": "Un parieur de Rome, trois bourses à la ceinture, qui regarde les gens marcher.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Un homme à la courte barbe noire regarde les combattants marcher. Pas leurs visages. Leurs genoux.",
+          "choix": [
+            {
+              "id": "pari_banc",
+              "label": "« Vous cherchez quelque chose ? »",
+              "next": "parole_banc",
+              "condition": {
+                "event": {
+                  "id": "event:rome_repas_du_sable",
+                  "enigme": "enigme:repas_du_sable_le_banc"
+                },
+                "enigme_resolue": {
+                  "id": "enigme:repas_du_sable_le_banc",
+                  "attendu": false
+                }
+              },
+              "enigme": "enigme:repas_du_sable_le_banc"
+            },
+            {
+              "id": "prix_banc",
+              "label": "« J'avais vu juste. »",
+              "condition": {
+                "event": {
+                  "id": "event:rome_repas_du_sable",
+                  "enigme": "enigme:repas_du_sable_le_banc"
+                },
+                "enigme_resolue": {
+                  "id": "enigme:repas_du_sable_le_banc"
+                },
+                "don_recu": false
+              },
+              "action": {
+                "service": "don"
+              }
+            },
+            {
+              "id": "pari_armes",
+              "label": "« Vous cherchez quelque chose ? »",
+              "next": "parole_armes",
+              "condition": {
+                "event": {
+                  "id": "event:rome_repas_du_sable",
+                  "enigme": "enigme:repas_du_sable_les_mains"
+                },
+                "enigme_resolue": {
+                  "id": "enigme:repas_du_sable_les_mains",
+                  "attendu": false
+                }
+              },
+              "enigme": "enigme:repas_du_sable_les_mains"
+            },
+            {
+              "id": "prix_armes",
+              "label": "« J'avais vu juste. »",
+              "condition": {
+                "event": {
+                  "id": "event:rome_repas_du_sable",
+                  "enigme": "enigme:repas_du_sable_les_mains"
+                },
+                "enigme_resolue": {
+                  "id": "enigme:repas_du_sable_les_mains"
+                },
+                "don_recu": false
+              },
+              "action": {
+                "service": "don"
+              }
+            },
+            {
+              "id": "pari_cage",
+              "label": "« Vous cherchez quelque chose ? »",
+              "next": "parole_cage",
+              "condition": {
+                "event": {
+                  "id": "event:rome_repas_du_sable",
+                  "enigme": "enigme:repas_du_sable_la_cage"
+                },
+                "enigme_resolue": {
+                  "id": "enigme:repas_du_sable_la_cage",
+                  "attendu": false
+                }
+              },
+              "enigme": "enigme:repas_du_sable_la_cage"
+            },
+            {
+              "id": "prix_cage",
+              "label": "« J'avais vu juste. »",
+              "condition": {
+                "event": {
+                  "id": "event:rome_repas_du_sable",
+                  "enigme": "enigme:repas_du_sable_la_cage"
+                },
+                "enigme_resolue": {
+                  "id": "enigme:repas_du_sable_la_cage"
+                },
+                "don_recu": false
+              },
+              "action": {
+                "service": "don"
+              }
+            },
+            {
+              "id": "paris",
+              "label": "« Vous pariez gros ? »",
+              "next": "paris"
+            },
+            {
+              "id": "loges",
+              "label": "« Et ceux des loges ? »",
+              "next": "loges"
+            },
+            {
+              "id": "fiole",
+              "label": "« J'ai toujours la fiole. »",
+              "next": "fiole",
+              "condition": {
+                "don_recu": true
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(S'éloigner.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "parole_banc": {
+          "texte": "« Je cherche celui qui ment à son médecin. Le banc, là-bas. Prenez votre temps, ils ne vont nulle part. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "parole_armes": {
+          "texte": "« Je cherche qui porte quoi. Regardez leurs mains, et dites-moi. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "parole_cage": {
+          "texte": "« Je cherche qui ouvre, demain. Les cages, là-bas. Ne passez pas la main. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "paris": {
+          "texte": "« Trois bourses. Celle que je peux perdre, celle que je ne dois pas perdre, et celle que ma femme croit perdue. » Il les touche dans l'ordre. « On ne se trompe jamais de bourse. On se trompe d'homme. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "loges": {
+          "texte": "« Là-haut ? Ils parient des domaines, et ils ne descendent pas. » Il ramasse une pincée de sable, la laisse couler. « C'est pour ça qu'ils perdent. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "remise": {
+          "texte": "Il vous tend une fiole de verre bouchée à la cire, pleine de sable. « Celui d'ici. Portez-la à la ceinture : à Rome, on vous fera un meilleur prix, et on vous demandera qui a gagné. » Il hésite. « Ne la secouez pas trop. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "remise_pleine": {
+          "texte": "« Avec tout ce que vous portez ? Faites de la place, je vous la garde. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "fiole": {
+          "texte": "Il la regarde à contre-jour. « Le mien vient d'avant mon père. On ne sait plus qui c'est, au fond. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    },
+    "services": {
+      "don": {
+        "item": "item:souvenir_repas_du_sable",
+        "quantite": 1,
+        "cout_cuivre": 0,
+        "une_fois": true,
+        "noeuds": {
+          "fait": "remise",
+          "sans_fonds": "remise",
+          "trop_charge": "remise_pleine"
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:quinta_du_sable",
+    "type": "pnj",
+    "nom": "Quinta",
+    "race": "hobbit",
+    "vocation": null,
+    "portrait": "enfant_hobbit_f_colisee01.webp",
+    "description": "Une petite hobbit de huit ans, descendue sur le sable avec le jeton de toute sa rue.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Une petite hobbit est accroupie devant le tas de chaîne, un doigt tendu. Le doigt ne bouge pas. Le maillon non plus.",
+          "choix": [
+            {
+              "id": "chaine",
+              "label": "« Tu peux la toucher, tu sais. »",
+              "next": "chaine"
+            },
+            {
+              "id": "jeton",
+              "label": "« Qui t'a payé ton jeton ? »",
+              "next": "jeton"
+            },
+            {
+              "id": "bete",
+              "label": "« Tu n'as pas peur des bêtes ? »",
+              "next": "bete"
+            },
+            {
+              "id": "fin",
+              "label": "(S'éloigner.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "chaine": {
+          "texte": "« Le nain a dit oui. Ma sœur a dit que ça brûle. » Elle réfléchit. « Vous d'abord. »",
+          "choix": [
+            {
+              "id": "toucher",
+              "label": "(Poser la main sur le maillon.)",
+              "next": "toucher"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "toucher": {
+          "texte": "Le fer est tiède, et il bat, très lentement. La petite pose sa main à côté de la vôtre et compte tout bas. « C'est la dame qui parle dedans », dit-elle.",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "jeton": {
+          "texte": "« Toute la rue. On a tiré une paille. » Elle ouvre le poing : le jeton y a laissé sa marque. « Je dois tout raconter. Même ce qui sent mauvais. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "bete": {
+          "texte": "« Celle du fond, elle fait que marcher. » Elle fait marcher deux doigts dans le sable, aller, retour, aller. « Moi aussi, je fais ça, quand on m'enferme. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "lieu:colisee",
+    "type": "lieu",
+    "label": "Le Colisée",
+    "image": "colisee_gradins01.webp",
+    "categorie": "arene",
+    "lieu_parent": "lieu:rome",
+    "texte": "Quatre étages d'arcades, et la clameur avant même qu'on entre. Sous les gradins, des cages de fer noir ; quelque chose de lourd s'y retourne. Les loges de marbre portent des noms de familles. Le sable a été ratissé, sauf un angle.",
+    "pnj": [
+      {
+        "character": "pnj:spiculus_maitre_des_jeux",
+        "nom": "Spiculus",
+        "portrait": "maitre_des_jeux_ogre_m_colisee01.webp",
+        "probabilite": 1,
+        "conditions": [],
+        "description": "Un ogre au torse barré de cicatrices, un trousseau de clés de cage à la ceinture."
+      },
+      {
+        "character": "pnj:tullia_des_jetons",
+        "portrait": "marchande_de_jetons_hobbit_f_colisee01.webp",
+        "probabilite": 1,
+        "conditions": [
+          {
+            "event": {
+              "id": "event:rome_repas_du_sable",
+              "dans_jours": 3
+            }
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "ouvert_nuit"
+    ]
+  }
+]

@@ -168,9 +168,9 @@ Dans les deux cas, les dialogues changent, la quête close reste au carnet, et r
 
 | Décision | Contexte | PNJ | Conséquence immédiate | Différée |
 |---|---|---|---|---|
-| Épreuve A ou B | Acte I | Marozia | Voix du Sénat | Relation avec Marozia (influence) |
+| Épreuve A ou B | Acte I | Marozia | Voix du Sénat | Relation avec Marozia (influence) ; Raphaël voit la marque du sable, ou la cire sous l'ongle |
 | Livre ouvert ou refermé (`secret`) | Acte II | Saint Pierre | Carnet | — |
-| Sceller ou non l'issue du Cocyte | Acte III | Michel, Gizurr | Issue fermée, ou jugé par contumace | Dialogues de Gizurr, d'Aélis, des anges et de Lucifer |
+| Sceller ou non l'issue du Cocyte | Acte III | Michel, Gizurr | Issue fermée, ou jugé par contumace | Dialogues de Gizurr, d'Aélis, des anges et de Lucifer ; au Colisée, Spiculus reconnaît la gorge qui brûle, et les loges se taisent si l'on a refusé |
 | Ce qu'on tait à Aélis | Acte IV | Aélis | Fragments seulement | Yggdrasil, S+ |
 | Ce que Métatron a lu | Acte III | Métatron | Carnet | Le récit personnel ne tient plus : Yggdrasil, S+ |
 

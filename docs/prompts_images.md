@@ -16,7 +16,7 @@ Gabarits de prompts pour générer les illustrations du jeu (Gemini). Chaque gab
 
 > Des ogres, des nains, des hobbits, des elfes et des humains vaquent à leur occupation, et parmi eux quelques Félins aux oreilles de chat et quelques Oni cornus.
 
-(Phrase de l'auteur, à garder **telle quelle** dans tout prompt peuplé — portraits de tenanciers compris ; Félins et Oni ajoutés le 11/12/2026, minorité visible, plus nombreux dans l'archipel qui correspond au Japon.) ⚠️ **Répartition ÉGALE entre les cinq premières Lignées** (consigne de l'auteur, 10/10/2026) : avec un tenancier humain, le modèle peuplait la rue d'humains — le prompt précise « en proportions égales… les humains ne sont pas plus nombreux que les autres, même si le tenancier est humain » (`FOULE_FR` / `FOULE` de `dev/gen_images_magasins.py`).
+(Phrase de l'auteur, à garder **telle quelle** dans tout prompt peuplé — portraits de tenanciers compris ; Félins et Oni ajoutés le 11/12/2026, minorité visible, plus nombreux dans l'archipel qui correspond au Japon.) ⚠️ **Sept Lignées** : tenanciers et clients tirés selon `dev/lignees.py` (cinq à parts égales, Félins et Oni à un cinquième de ce poids, comme `frequence` de `rules:races`). ⚠️ **Répartition ÉGALE entre les cinq premières Lignées** (consigne de l'auteur, 10/10/2026) : avec un tenancier humain, le modèle peuplait la rue d'humains — le prompt précise « en proportions égales… les humains ne sont pas plus nombreux que les autres, même si le tenancier est humain » (`FOULE_FR` / `FOULE` de `dev/gen_images_magasins.py`).
 
 - ⚠️ **Combien de monde** (Auteur, 11/11/2026 : rue toujours bondée) : `FOULE` ne dit que QUI passe ; la densité est tirée par lieu (`animation_rue`, `ANIMATIONS_RUE` pondérées : presque déserte → bondée, la cohue en exception), façades ET auberges.
 - ⚠️ **Échelle du tenancier en façade** (même date : tenancier peint plus grand que tout le monde, pire en nain/hobbit — le portrait joint est un gros plan dont le modèle gardait la taille) : `echelle_scene` pose un repère absolu (humain = un tiers de l'image), la taille de la lignée, « jamais la plus grande figure », plan moyen.
@@ -28,7 +28,8 @@ Gabarits de prompts pour générer les illustrations du jeu (Gemini). Chaque gab
 
 - Formule : « une naine **sans barbe**, aux longues tresses grises… » ; pour un personnage au premier plan : « au visage parfaitement imberbe, sans barbe ni moustache ».
 - Foule : « les nains sont barbus, les naines sont **sans barbe** ».
-- Constat du même lot (23/12/2026) : « aucune peau verte » a rendu des ogres et un elfe VERTS ; dire les teints en positif (« peau claire et rosée ») plutôt que nommer la couleur interdite.
+- L'inverse n'est pas un défaut (Auteur, 25/12/2026) : un **nain sans barbe** est accepté, ne pas refaire une image pour ça ; seule une **naine barbue** se refait.
+- Constat du même lot (23/12/2026) : « aucune peau verte » a rendu des ogres et un elfe VERTS ; dire les teints en positif (« peau claire et rosée ») plutôt que nommer la couleur interdite.  Appliqué à la foule des façades (`FOULE`) le 25/12, lot de Rome.
 - PNJ visible dans un décor ET sur un portrait : les deux prompts portent la même description (barbe ou non, cheveux, teint), portrait joint en référence (§ 0.5).
 
 ### 0.2 bis Modèle
@@ -157,6 +158,8 @@ Script : `dev/gen_images_magasins.py --cite lieu:<cite>` — **un seul générat
 | hobbit | toute petite taille d'adulte, pieds nus | rond·e ou fluet·te, enfantin·e ou ridé·e, soigné·e ou débraillé·e |
 | elfe | oreilles longues et pointues | élancé·e ou râblé·e, d'apparence jeune ou visiblement ancien·ne |
 | ogre | bien plus grand·e et massif·ve qu'un humain, peau épaisse | imposant·e ou voûté·e, défenses ou non, sage ou rustre ; un ogre d'allure presque humaine est admis — les Lignées sont interfécondes, il n'est peut-être pas de pur sang (Auteur, 22/11, Hemi Taurua) : ne pas refaire une image pour ça |
+| félin (minoritaire) | corps et **visage humains**, sans fourrure ni museau ; oreilles de chat haut sur le crâne, longue queue, yeux félins | tout l'éventail humain |
+| oni (minoritaire) | **visage humain** ordinaire, deux cornes sur le front, teint à peine bleuté ou grisé, jamais un diable | tout l'éventail humain |
 | humain·e | *(aucun marqueur)* | tout est ouvert |
 
 Exemple : « Une naine maigre et âgée, aux mains noueuses, nettement plus petite qu'un humain… » — et non « une naine trapue » par défaut.
@@ -190,7 +193,7 @@ Traduction des tags en `{posture}` :
 >
 > **Point de vue :** la caméra est **sur la route, à l'extérieur de la cité**, face aux remparts. Une seule porte monumentale, grande ouverte, perce les remparts. À travers l'ouverture, on voit une rue pavée qui s'enfonce **dans la ville** : maisons de pierre et de bois, toits, tours. Au premier plan, la route de campagne arrive jusqu'à la porte.
 >
-> **Garde :** cinq gardes contrôlent les voyageurs qui entrent ; un seul garde surveille ceux qui sortent. Les gardes sont de différentes Lignées (humains, elfes, nains, hobbits, ogres), en armure médiévale fantastique cohérente.
+> **Garde :** cinq gardes contrôlent les voyageurs qui entrent ; un seul garde surveille ceux qui sortent. Les gardes sont de différentes Lignées (humains, elfes, nains, hobbits, ogres, plus rarement un Félin ou un Oni), en armure médiévale fantastique cohérente.
 >
 > **Architecture :** remparts de pierre hauts et massifs, tours défensives, créneaux, chemin de ronde, herse relevée. {repere_cite}.
 >

@@ -63,7 +63,9 @@ RATIO = "16:9"
 EUR_PAR_IMAGE_INTERACTIF = 0.04
 REMISE_BATCH = 0.5
 
-PORTRAIT_GENERIQUE = re.compile(r"^marchand_(elfe|hobbit|humaine?|nain|ogre)_([mf])_")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lignees  # noqa: E402
+PORTRAIT_GENERIQUE = re.compile(rf"^marchand_({lignees.MOTIF})_([mf])_")
 
 # Cités dont le doc `lieu:*` n'a pas de label.
 NOMS_CITES = {"lieu:rhemi": "Reims"}
@@ -82,6 +84,13 @@ LIGNEES = {
 	"ogre": ("Une ogresse", "Un ogre",
 			 "bien plus grand{e} et massi{ve} qu'un humain, peau épaisse au teint humain, jamais verte ni gris-vert, parfois de petits crocs pointant de la lèvre inférieure — un humain au même plan lui arrive à la poitrine"),
 	"humain": ("Une humaine", "Un humain", ""),
+	# Visage HUMAIN pour les deux (revue du 19/12 : têtes de chat, diables rouges) ; mêmes mots que les nuits.
+	"felin": ("Une Féline", "Un Félin",
+			  "au corps et au visage entièrement humains — nez, bouche et peau humains, sans fourrure ni museau —, aux "
+			  "oreilles de chat pointues posées haut sur le crâne, à la longue queue de chat et aux yeux félins"),
+	"oni": ("Une Oni", "Un Oni",
+			"au visage entièrement humain, aux traits ordinaires et à l'expression naturelle, au teint humain à peine "
+			"bleuté ou grisé, avec deux cornes nettes sur le front — ni diable, ni démon, ni ogre"),
 }
 # Lot de Lutecia (10/10) : des tenanciers trop vieux par défaut (consigne de l'auteur) — huit âges
 # ADULTES, la vieillesse n'en est plus qu'un ; plus de « très âgé » ni de « voûté », un seul gris.
@@ -149,8 +158,9 @@ FOULE_FR = ("Des ogres, des nains, des hobbits, des elfes et des humains vaquent
 			"hâlés, jamais verts ni gris-vert — ce ne sont ni des orcs ni des trolls ; certains ont de petits "
 			"crocs pointant de la lèvre inférieure ; humains de toutes origines, aventuriers, gardes, marchands, pèlerins. Tout le monde, "
 			"elfes compris, a un teint de peau humain naturel. Parmi eux passent aussi quelques Félins, aux "
-			"oreilles et à la queue de chat, aux yeux félins, et quelques Oni, aux cornes sur le front, à la "
-			"peau parfois légèrement rougeâtre, bleutée ou grisée, plus rarement d'un blanc immaculé ou presque noire ; ils sont bien moins nombreux que les autres.")
+			"oreilles et à la queue de chat, aux yeux félins, au visage humain sans fourrure ni museau, et quelques Oni, "
+			"des personnes au visage humain ordinaire avec des cornes sur le front, au teint parfois à peine bleuté "
+			"ou grisé, jamais des diables ; ils sont bien moins nombreux que les autres.")
 
 
 # Créativité laissée au modèle (consigne de l'auteur, 10/10) : les exemples du métier ne sont pas
@@ -163,9 +173,11 @@ LIBERTE = ("Compose the framing, light, colors and details freely: this shop sho
 
 # Taille de chaque Lignée en fraction d'un humain (repères du §2 : un nain arrive à la taille d'un
 # humain, un hobbit est dépassé de deux têtes, un ogre fait une tête et demie de plus).
-TAILLES = {"humain": 1.0, "elfe": 1.05, "nain": 0.6, "hobbit": 0.5, "ogre": 1.6}
+TAILLES = {"humain": 1.0, "elfe": 1.05, "nain": 0.6, "hobbit": 0.5, "ogre": 1.6, "felin": 1.0, "oni": 1.0}
 CLIENTS = {"humain": "un client humain", "elfe": "un client elfe", "nain": "un client nain",
-		   "hobbit": "un client hobbit", "ogre": "un client ogre au teint humain, jamais vert"}
+		   "hobbit": "un client hobbit", "ogre": "un client ogre au teint humain, jamais vert",
+		   "felin": "un client félin aux oreilles et à la queue de chat, au visage humain",
+		   "oni": "un client oni aux deux cornes sur le front, au visage humain"}
 
 
 def _fois(x):
@@ -173,8 +185,9 @@ def _fois(x):
 
 
 def client_de(lid):
-	"""PURE. Lignée du client posté à côté d'un petit tenancier : graine propre au lieu, chances égales."""
-	return random.Random(zlib.crc32(("client|" + str(lid)).encode())).choice(LIGNEES_TIRAGE)
+	"""PURE. Lignée du client posté à côté d'un petit tenancier : graine propre au lieu,
+	Félins et Oni minoritaires."""
+	return lignees.tirer(random.Random(zlib.crc32(("client|" + str(lid)).encode())))
 
 
 def comparatif_client(race, client, f):
@@ -208,13 +221,21 @@ def tirage_tenancier(rng):
 	return [rng.choice(AGES), rng.choice(CORPS), rng.choice(CHEVEUX), rng.choice(ALLURES)]
 
 
-def prompt_tenancier(race, sexe, categorie, cite_nom, tirage, variante=0, client=None):
+TENUE_FR = "Tenue de travail usée et crédible"
+
+
+def prompt_tenancier(race, sexe, categorie, cite_nom, tirage, variante=0, client=None, gabarit=None, visage=None):
 	"""PURE. Prompt du gabarit §2 pour un tenancier (aucun nom propre) ; `variante` choisit
-	l'exemple d'objet, de tenue et de décor du métier."""
+	l'exemple d'objet, de tenue et de décor du métier. `gabarit` (écrit pour CE lieu) les remplace ;
+	`visage` : ton de la tenue et du lieu, propre au quartier."""
 	f = sexe == "F"
 	une_f, un_m, marqueur = LIGNEES.get(race, LIGNEES["humain"])
-	qui, variantes = PORTRAIT_VARIANTES[categorie]
-	objet, tenue, decor = variantes[variante % len(variantes)]
+	if gabarit:
+		qui, objet, tenue, decor = (gabarit[k] for k in ("qui", "objet", "tenue", "decor"))
+	else:
+		qui, variantes = PORTRAIT_VARIANTES[categorie]
+		objet, tenue, decor = variantes[variante % len(variantes)]
+	visage = visage or {}
 	corps = ", ".join(_accord(t, f) for t in tirage)
 	il = "Elle" if f else "Il"
 	sujet = (une_f if f else un_m) + (f" {corps}" if corps else "") + (f", {_accord(marqueur, f)}" if marqueur else "")
@@ -243,9 +264,9 @@ def prompt_tenancier(race, sexe, categorie, cite_nom, tirage, variante=0, client
 			f"derrière son comptoir, légèrement décalé{'e' if f else ''} du centre, et regarde droit vers le "
 			f"spectateur avec l'assurance d'un{'e' if f else ''} commerçant{'e' if f else ''} ; "
 			f"{il.lower()} lui présente un produit de son métier — {objet}, par exemple, ou tout autre qui "
-			f"te paraît plus parlant. {echelle}Tenue de travail usée et crédible, à inventer : on pourrait y voir "
+			f"te paraît plus parlant. {echelle}{visage.get('tenue_fr', TENUE_FR)}, à inventer : on pourrait y voir "
 			f"{tenue}, mais rien n'est imposé. Tout autour, l'intérieur de la boutique, par exemple : {decor}. "
-			f"{LIBERTE_FR} "
+			f"{visage.get('ambiance_fr', '')}{LIBERTE_FR} "
 			f"La rue n'apparaît qu'au fond, petite, à travers la porte ou la vitrine. "
 			f"{FOULE_FR} {STYLE_FR}")
 
@@ -406,14 +427,28 @@ ARCHITECTURE_EN = {
 }
 
 
-def architecture(cite):
-	"""PURE. Bloc d'architecture de `cite` (repli : le gabarit pierre et colombages)."""
-	return {**ARCHITECTURE_DEFAUT, **ARCHITECTURE_EN.get(cite, {})}
+# Cité à plusieurs VISAGES (Auteur, 25/12 : Rome sainte, ivre, du peuple) : chaque toponyme en porte un, qui
+# prime sur l'architecture de la cité (dev/gabarits_rome.py). Cité absente ⇒ un seul visage, rien ne change.
+from gabarits_rome import (  # noqa: E402
+	CITE as ROME, GABARITS as GABARITS_LIEU, QUARTIERS as QUARTIERS_ROME, VISAGES as VISAGES_ROME)
+QUARTIERS_EN[ROME] = {t: decor for t, (_, decor) in QUARTIERS_ROME.items()}
+VISAGES = {ROME: VISAGES_ROME}
+VISAGE_DU_QUARTIER = {ROME: {t: v for t, (v, _) in QUARTIERS_ROME.items()}}
 
 
-def style_en(cite):
+def visage_de(cite, quartier):
+	"""PURE. Le bloc du visage que porte ce quartier, {} pour une cité d'un seul tenant."""
+	return VISAGES.get(cite, {}).get(VISAGE_DU_QUARTIER.get(cite, {}).get(quartier), {})
+
+
+def architecture(cite, quartier=None):
+	"""PURE. Bloc d'architecture de `cite` (repli : le gabarit pierre et colombages), visage du quartier compris."""
+	return {**ARCHITECTURE_DEFAUT, **ARCHITECTURE_EN.get(cite, {}), **visage_de(cite, quartier)}
+
+
+def style_en(cite, quartier=None):
 	"""PURE. `STYLE` dont la phrase d'architecture suit la cité."""
-	return STYLE.replace(ARCHITECTURE_DEFAUT["style"], architecture(cite)["style"])
+	return STYLE.replace(ARCHITECTURE_DEFAUT["style"], architecture(cite, quartier)["style"])
 
 # Lignée : (homme, femme, repère d'échelle) — repère reconnaissable, jamais une règle de corps.
 LIGNEES_EN = {
@@ -422,8 +457,10 @@ LIGNEES_EN = {
 	"nain": ("a dwarf man", "a dwarf woman", "so short that the head only reaches the waist of the humans walking past, large head and hands for the size"),
 	"hobbit": ("a halfling man", "a halfling woman", "a grown adult with an adult face, barely reaching the hips of the humans around, barefoot with large hairy feet"),
 	"elfe": ("an elf man", "an elf woman", "ears only slightly elongated to a subtle point"),
-	"ogre": ("an ogre man", "an ogress woman", "towering head and shoulders above the humans around, massive, thick human-toned skin never green, dressed in work clothes"),
+	"ogre": ("an ogre man", "an ogress woman", "towering head and shoulders above the humans around, massive, thick skin of an ordinary fair, rosy or tanned human tone, dressed in work clothes"),
 	"humain": ("a human man", "a human woman", ""),
+	"felin": ("a cat-folk man", "a cat-folk woman", "a fully human face and body with human skin, no fur and no muzzle, pointed cat ears high on the head, a long cat tail and feline eyes"),
+	"oni": ("an oni man", "an oni woman", "a fully human ordinary face with a natural expression, human skin with a barely bluish or greyish tint, two clear horns on the forehead, not a devil nor a demon nor an ogre"),
 }
 
 # Traduction des gabarits de `tirage_tenancier` (NON accordés : la façade est en anglais).
@@ -485,14 +522,16 @@ FOULE = ("The people in the street are ogres, dwarves, halflings, elves and huma
 		 "hair, in plate armor, smith's aprons or merchant clothes; halflings the height of a human child "
 		 "but grown adults with adult faces, plump or slim, young or wrinkled, barefoot with curly hair, in "
 		 "colorful waistcoats and skirts; "
-		 # Jamais verts (consigne de l'auteur, 09/10) : les teints restent humains, en plus rude.
-		 "huge ogres with human skin tones, weathered, ruddy, tanned or ashen, never green or grey-green — "
-		 "they are not orcs, goblins or trolls; some have small tusks jutting up from the lower lip —, in tunics, furs "
+		 # Jamais verts (consigne de l'auteur, 09/10), dit en POSITIF : nommer la couleur interdite la faisait peindre
+		 # (constat du 23/12, revu à Rome le 25/12).
+		 "huge ogres, massive people with human faces and the very same skin as the humans — fair, rosy, tanned or "
+		 "dark brown —, some with small tusks jutting up from the lower lip, in tunics, furs "
 		 "or armor, towering over the crowd; humans of every origin: adventurers, guards, merchants, "
 		 "pilgrims, peasants. Everyone, elves included, has a natural human skin tone. Everyone wears "
-		 "medieval clothing; nothing modern. A few cat-folk also pass by — human in every way but for cat ears, "
-		 "a cat tail and feline eyes — and a few oni, human in build but with one or more horns on the "
-		 "forehead and skin sometimes faintly reddish, bluish or greyish, more rarely pure white or near-black; they are far fewer than the others.")
+		 "medieval clothing; nothing modern. A few cat-folk also pass by — human in every way, face included, "
+		 "no fur and no muzzle, but for cat ears, a cat tail and feline eyes — and a few oni, ordinary people with "
+		 "human faces and one or more horns on the forehead, skin sometimes barely bluish or greyish, never "
+		 "devils; they are far fewer than the others.")
 
 # Animation de la rue, tirée par lieu (consigne de l'auteur, 11/11 : les façades se ressemblent, la
 # rue est TOUJOURS bondée). Poids : les rues calmes l'emportent, la cohue devient l'exception.
@@ -579,15 +618,16 @@ def tirage_axe(axe, options, cle):
 	return random.Random(zlib.crc32(f"{axe}|{cle}".encode())).choice(options)
 
 
-def variete_facade(cle, categorie=None, cite=None):
+def variete_facade(cle, categorie=None, cite=None, quartier=None):
 	"""PURE. Point de vue, scène de rue, état de la maison, densité — dans cet ordre, en une phrase.
 	Grand magasin ou grand atelier (`CATEGORIES_GRANDES`) : aucun état dépréciatif. États de la maison
 	propres à la cité s'il y en a (`ARCHITECTURE_EN[cite]["etats"]`)."""
-	tous = architecture(cite).get("etats") or ETATS_MAISON
+	archi = architecture(cite, quartier)
+	tous = archi.get("etats") or ETATS_MAISON
 	etats = ([e for e in tous if e[0] not in ETATS_DEPRECIATIFS] if categorie in CATEGORIES_GRANDES
 			 else tous)
 	return " ".join(tirage_axe(axe, opts, cle)[1] for axe, opts in
-					(("vue", POINTS_DE_VUE), ("scene", SCENES_RUE), ("etat", etats))) \
+					(("vue", POINTS_DE_VUE), ("scene", archi.get("scenes") or SCENES_RUE), ("etat", etats))) \
 		+ " " + animation_rue(cle)[1]
 
 
@@ -596,7 +636,8 @@ def variete_facade(cle, categorie=None, cite=None):
 # taille et posait le tenancier au premier plan. Repère absolu (un humain = un tiers de l'image) +
 # taille de la lignée + interdiction d'être la plus grande figure.
 FRACTIONS_IMAGE = {2: "half", 3: "a third", 4: "a quarter", 5: "a fifth", 6: "a sixth"}
-PEUPLES_EN = {"humain": "a human", "elfe": "an elf", "nain": "a dwarf", "hobbit": "a halfling", "ogre": "an ogre"}
+PEUPLES_EN = {"humain": "a human", "elfe": "an elf", "nain": "a dwarf", "hobbit": "a halfling", "ogre": "an ogre",
+			  "felin": "a cat-folk", "oni": "an oni"}
 
 
 def echelle_scene(race):
@@ -653,12 +694,16 @@ def quartier_de(label, cite):
 	return None
 
 
-def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variante=0, lid=None):
+def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variante=0, lid=None, gabarit=None):
 	"""PURE. Prompt du gabarit §1 bis, en phrases. Ni le nom de la boutique ni celui du tenancier.
 	Le tenancier EST la personne de l'image 1 (son portrait, joint en référence) ; lignée et traits
 	— ceux qui ont servi à générer ce portrait — ne font que la confirmer."""
-	boutique, variantes = FACADE_VARIANTES[categorie]
-	marchandises = variantes[variante % len(variantes)]
+	if gabarit:
+		boutique, marchandises = gabarit["boutique"], gabarit["marchandises"]
+	else:
+		boutique, variantes = FACADE_VARIANTES[categorie]
+		marchandises = variantes[variante % len(variantes)]
+	batiment = (gabarit or {}).get("batiment") or BATIMENT_GRANDE_MAISON.get(categorie)
 	t = quartier_de(label, cite)
 	lieu = QUARTIERS_EN[cite][t] if t else f"in a street of the walled city of {cite_nom}"
 	# Boutique HORS LES MURS (`HORS_LES_MURS`) : son hameau remplace la rue de la cité.
@@ -685,17 +730,17 @@ def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variant
 				   "shopkeeper's chest, the furniture and tools are made for humans and look large "
 				   "next to the shopkeeper, and any human customer at the window is twice as tall.")
 	echelle = " " + echelle_scene(race) + echelle.lstrip()
-	rue = variete_facade(lid or label, categorie, cite)
-	archi = architecture(cite)
+	rue = variete_facade(lid or label, categorie, cite, t)
+	archi = architecture(cite, t)
 	# Grande maison : un grand bâtiment (`BATIMENT_GRANDE_MAISON`), pas la maison-boutique d'un
 	# seul comptoir — mêmes garde-fous de tenancier, d'écriture, de foule et de style.
-	if categorie in BATIMENT_GRANDE_MAISON:
+	if batiment:
 		return (f"The person shown in image 1 is the shopkeeper: keep exactly the same face, hair, facial hair, "
 				f"body, skin and clothes as in image 1{tenancier}, but NOT the same pose or expression. "
 				f"Do not reuse the background of image 1. Show this shopkeeper at work at the main entrance "
 				f"of a medieval fantasy {boutique} {situation}, busy with the trade, absorbed in the task, "
 				f"not looking at the camera, not posing, not presenting anything to the viewer. "
-				f"The building is {BATIMENT_GRANDE_MAISON[categorie]}. {archi['local']}It is one large permanent building, "
+				f"The building is {batiment}. {archi['local']}It is one large permanent building, "
 				f"much bigger than an ordinary shop, and fills about 80% of the image, seen from the street "
 				f"at a slight angle so that its full size reads at once. The shopkeeper stands in the "
 				f"middle ground at a counter or table just inside the main entrance, clearly visible and "
@@ -704,7 +749,7 @@ def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variant
 				f"The goods of the house are displayed and handled everywhere through its open doors and "
 				f"arches, and are immediately recognizable — for instance {marchandises}, or any other "
 				f"goods of the trade you find more telling. {LIBERTE}"
-				f"{echelle} {rue} {FOULE} {style_en(cite)}")
+				f"{echelle} {rue} {FOULE} {style_en(cite, t)}")
 	# Le portrait le montre face à nous, souriant, qui vend ; la boutique le montre AU TRAVAIL :
 	# lot du 09/10, la pose du portrait était recopiée (consigne de l'auteur).
 	return (f"The person shown in image 1 is the shopkeeper: keep exactly the same face, hair, facial hair, "
@@ -731,7 +776,7 @@ def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variant
 			f"The goods are displayed on shelves, racks and counters seen through the window and the "
 			f"door, and on the shutter counter, and are immediately recognizable — for instance "
 			f"{marchandises}, or any other goods of the trade you find more telling. {LIBERTE}"
-			f"{echelle} {rue} {FOULE} {style_en(cite)}")
+			f"{echelle} {rue} {FOULE} {style_en(cite, t)}")
 
 
 # Lieux HORS LES MURS : leur décor remplace la rue de la cité (consigne de l'auteur, 10/10 :
@@ -753,6 +798,10 @@ HORS_LES_MURS = {
 }
 
 
+AUBERGE_SCENE = ("wide open door and windows revealing a warm firelit common room with long tables, travelers "
+				 "eating and drinking, barrels and benches outside the door, a stable yard to one side")
+
+
 def prompt_auberge(cite, cite_nom, quartier, lid=None):
 	"""PURE. Façade d'auberge (§1 bis sans tenancier : aucun PNJ n'y est posté). Aucun nom propre.
 	`lid` dans `HORS_LES_MURS` : relais de hameau, hors de la cité."""
@@ -761,14 +810,14 @@ def prompt_auberge(cite, cite_nom, quartier, lid=None):
 	else:
 		lieu = QUARTIERS_EN.get(cite, {}).get(quartier) or f"in a street of the walled city of {cite_nom}"
 		cadre = f"inn and tavern in the city of {cite_nom}, {lieu}"
+	archi = architecture(cite, quartier)
 	return (f"The front of a large medieval fantasy {cadre}. The inn "
 			# Pas d'enseigne : « a hanging sign showing only a painted emblem » → faux texte peint ; sans
 			# enseigne, il l'a écrit sur un bandeau de façade (essais du 09/10).
 			f"fills about 80% of the image, seen from the street in a three-quarter view: "
-			f"{architecture(cite)['auberge']} — no hanging sign, no signboard, no name board "
-			f"or plaque above the door —, wide open door and "
-			f"windows revealing a warm firelit common room with long tables, travelers eating and drinking, "
-			f"barrels and benches outside the door, a stable yard to one side. {variete_facade(lid or quartier or cite, None, cite)} {FOULE} {style_en(cite)}")
+			f"{archi['auberge']} — no hanging sign, no signboard, no name board "
+			f"or plaque above the door —, {archi.get('auberge_scene', AUBERGE_SCENE)}. "
+			f"{variete_facade(lid or quartier or cite, None, cite, quartier)} {FOULE} {style_en(cite, quartier)}")
 
 
 # ══ Lot ═══════════════════════════════════════════════════════════════════════════
@@ -796,7 +845,8 @@ def entrees_de_cite(lieux, cite, cite_nom, sauf=()):
 			continue
 		pnj = (lieu.get("pnj") or [{}])[0]
 		m = PORTRAIT_GENERIQUE.match(str(pnj.get("portrait") or ""))
-		if not m or cat not in METIERS or not lieu.get("image"):
+		gabarit = GABARITS_LIEU.get(lid)
+		if not m or not (gabarit or cat in METIERS) or not lieu.get("image"):
 			ignores.append(f"{lid} ({cat}, portrait {pnj.get('portrait') or '—'}, image {lieu.get('image') or '—'})")
 			continue
 		race = "humain" if m.group(1) == "humaine" else m.group(1)
@@ -807,22 +857,20 @@ def entrees_de_cite(lieux, cite, cite_nom, sauf=()):
 			"key": lid, "categorie": cat, "race": race, "sexe": sexe, "tenancier": pnj.get("nom"),
 			"quartier": quartier_de(label, cite), "tirage": tirage, "variante": v,
 			"portrait": {"base": f"marchand_{race}_{sexe.lower()}_{cat}",
-						 "prompt": prompt_tenancier(race, sexe, cat, cite_nom, tirage, v, client_de(lid))},
+						 "prompt": prompt_tenancier(race, sexe, cat, cite_nom, tirage, v, client_de(lid), gabarit,
+												   visage_de(cite, quartier_de(label, cite)))},
 			"image": {"base": base_image(lieu["image"], cite),
-					  "prompt": prompt_magasin(cat, race, sexe, traits_en(tirage), cite, cite_nom, label, v, lid)},
+					  "prompt": prompt_magasin(cat, race, sexe, traits_en(tirage), cite, cite_nom, label, v, lid,
+											   gabarit)},
 		})
 	return entrees, ignores
-
-
-# Lignée d'un tenancier nouveau : chances ÉGALES (consigne de l'auteur, 10/10).
-LIGNEES_TIRAGE = ["humain", "elfe", "nain", "hobbit", "ogre"]
 
 
 def _entree_refaite(lid, lieu, cite, cite_nom, refaire_por, refaire_img, conserves):
 	"""PURE. Entrée du manifeste pour UNE boutique dont on refait le portrait et/ou la façade ; la
 	partie gardée est inscrite dans `conserves` (fichier actuel, jamais régénéré). Lignée et sexe :
-	ceux du portrait générique s'il l'était, sinon tirés par une graine propre au lieu — à chances
-	ÉGALES (consigne de l'auteur, 10/10) — quand le portrait est refait, inconnus sinon."""
+	ceux du portrait générique s'il l'était, sinon tirés par une graine propre au lieu (`lignees.POIDS` :
+	cinq à parts égales, Félins et Oni minoritaires) quand le portrait est refait, inconnus sinon."""
 	pnj = (lieu.get("pnj") or [{}])[0]
 	cat, label, por = lieu.get("categorie"), lieu.get("label"), pnj.get("portrait") or ""
 	rng = random.Random(zlib.crc32(lid.encode()))
@@ -831,7 +879,7 @@ def _entree_refaite(lid, lieu, cite, cite_nom, refaire_por, refaire_img, conserv
 	race = ("humain" if m.group(1) == "humaine" else m.group(1)) if m else None
 	sexe = m.group(2).upper() if m else None
 	if refaire_por and not m:
-		race, sexe = rng.choice(LIGNEES_TIRAGE), rng.choice("MF")
+		race, sexe = lignees.tirer(rng), rng.choice("MF")
 	if not refaire_por:
 		conserves["portraits"][lid] = por
 	if not refaire_img:
@@ -1342,6 +1390,12 @@ def preparer(cite, sauf, doublons=False, refaire=(), source=None, ecraser=False,
 	for genre in ("portraits", "images"):
 		for k in refaire:
 			(ancien.get(genre) or {}).pop(k, None)
+	# Tenancier dont la Lignée ou le sexe a changé depuis : son portrait ET sa façade repartent.
+	for e in entrees:
+		m = PORTRAIT_GENERIQUE.match((ancien.get("portraits") or {}).get(e["key"]) or "")
+		if m and e.get("race") and (m.group(1).replace("humaine", "humain"), m.group(2).upper()) != (e["race"], e["sexe"]):
+			for genre in ("portraits", "images"):
+				(ancien.get(genre) or {}).pop(e["key"], None)
 	# Images déjà générées conservées : seules les manquantes repartent. Mode doublons : la partie
 	# qui n'est PAS en doublon compte comme acquise (fichier actuel), donc jamais régénérée.
 	man = {"cite": cite, "modele": MODELE_GEMINI, "entrees": entrees, "batch": None, "source": source,
@@ -1635,7 +1689,7 @@ def main():
 	p.add_argument("--limite", type=int, default=0, help="nombre maximal de lieux à générer")
 	p.add_argument("--essai", action="store_true", help="générer dans dev/batch/<cite>/images/essais/")
 	p.add_argument("--facade", default="", help="portrait_facade : image de towns/ dont on tire le tenancier")
-	p.add_argument("--race", default="", help="portrait_facade : lignée du tenancier (humain, elfe, nain, hobbit, ogre)")
+	p.add_argument("--race", default="", help="portrait_facade : lignée du tenancier (humain, elfe, nain, hobbit, ogre, felin, oni)")
 	p.add_argument("--sexe", default="", help="portrait_facade : M ou F")
 	p.add_argument("--categorie", default="", help="portrait_facade : métier (clé de METIERS)")
 	p.add_argument("--source", default="",

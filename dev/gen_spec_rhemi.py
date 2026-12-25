@@ -92,8 +92,10 @@ ALIAS_METIER = {
 	"tisserie": "tissage",
 	"negoce": "negociant",
 }
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lignees  # noqa: E402
 ALIAS_RACE = {"humaine": "humain"}
-PORTRAIT_GENERIQUE = re.compile(r"^marchand_(elfe|hobbit|humaine?|nain|ogre)_([mf])_(.+?)(\d*)\.(png|jpe?g|webp)$")
+PORTRAIT_GENERIQUE = re.compile(rf"^marchand_({lignees.MOTIF})_([mf])_(.+?)(\d*)\.(png|jpe?g|webp)$")
 
 # Image de lieu d'un métier qui n'a pas de fichier `<categorie>_europeNN` à son nom.
 PREFIXE_IMAGE = {

@@ -345,6 +345,13 @@ def test_noeud_client_texte_gratuit_et_cout():
     assert noeud2["choix"][0]["action"] is True
 
 
+def test_noeud_client_porte_l_illustration_seulement_si_elle_est_ecrite():
+	doc = {"dialogue": {"noeuds": {"a": {"texte": "x", "image": "grotte.webp", "choix": []},
+								   "b": {"texte": "y", "choix": []}}}}
+	assert pnj.noeud_client(doc, "a", {})["image"] == "grotte.webp"
+	assert "image" not in pnj.noeud_client(doc, "b", {})
+
+
 def test_noeud_client_inconnu():
     assert pnj.noeud_client(_pnj_doc(), "nexiste_pas", _ctx()) is None
     assert pnj.noeud_client({}, "accueil", _ctx()) is None

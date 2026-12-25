@@ -72,6 +72,7 @@ On compte les jours par mois, sans millésime : Orléans fête Jeanne le 8 mai, 
 | 25 août – 4 septembre | Onam | Muziris | Courses de barques, foire du poivre |
 | **Septembre** | | | |
 | 1er – 15 septembre | Foire de la soie | Caffa, Trébizonde | Les caravanes de la steppe et de la Colchide |
+| 3 septembre | Repas du sable | Rome | La veille des jeux, le public payant descend dans l'arène |
 | 4 – 19 septembre | Jeux du Colisée | Rome | Gladiateurs et aventuriers contre les monstres |
 | 6 septembre | Régate de l'Arsenal | Venise | Gondoles, galères et prouesse de l'Arsenal |
 | 11 – 13 septembre | Fête du haras royal | Aksoum | Les pégases présentés à la reine |
@@ -126,6 +127,10 @@ En décembre, la Rome pécheresse se retourne comme un gant. Les maîtres serven
 ### Les courses du Corso
 
 À la fin de l'hiver, le peuple a sa fête à lui : des chevaux sans cavalier, des boules à pointes sur le dos, lâchés d'un bout à l'autre de la grande rue entre deux murs de spectateurs. La dernière nuit, chacun porte une chandelle et tente d'éteindre celle des autres en criant ; quand la rue est enfin noire, la fête est finie. *(Modèle : le carnaval romain de la Renaissance.)*
+
+### Le Repas du sable
+
+La veille des grands jeux, le Colisée dresse de longues tables sur le sable. Le reste de l'année, on n'y laisse descendre que les combattants et les nettoyeurs, ces gladiateurs qui ramènent à la chaîne et à la pique la bête qui a gagné. Ce soir-là, on lève la corde pour qui a payé son jeton d'os. Ceux qui combattront demain mangent ce qu'ils ont demandé, ou n'y touchent pas ; les autres leur touchent l'épaule, regardent leurs mains et parient. Derrière les grilles, les bêtes écoutent. *(Modèle : la cena libera, repas public des gladiateurs la veille des jeux.)*
 
 ### Les Jeux du Colisée
 

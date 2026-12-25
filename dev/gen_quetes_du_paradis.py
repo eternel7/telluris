@@ -156,7 +156,7 @@ IMAGES = {
 	PANTHEON: ("pantheon_de_rome01.webp", "temple_petra_corinthien.webp"),
 	COLISEE: ("colisee_de_rome01.webp", "temple_petra_palais.webp"),
 	BIBLIOTHEQUE: ("bibliotheque_du_senat01.webp", "grande_bibliotheque_europe_lutecia01.webp"),
-	GROTTE: ("grotte_de_la_louve01.webp", "grottes_du_hraun_reykjavik01.webp"),
+	GROTTE: ("grotte_de_la_louve02.webp", "grottes_du_hraun_reykjavik01.webp"),
 	CAPITOLE: ("porte_du_capitole01.webp", "porte_du_nord_de_reykjavik01.webp"),
 	ANTICHAMBRE: ("antichambre_de_marozia01.webp", "demeure_europe01.webp"),
 	CABINET: ("cabinet_de_marozia01.webp", "demeure_europe01.webp"),
@@ -602,11 +602,7 @@ def les_lieux_de_rome():
 			"veulent bien laisser lire. Une place est vide sur une étagère, juste assez large pour un cahier.",
 			"bibliotheque", tags=["interieur"],
 			pnj=[present(CASSIA, "Cassia", "Une elfe aux manches épinglées, qui compte les serrures en passant.")]),
-		lieu(GROTTE, "La grotte de la Louve",
-			"Une grotte basse au flanc de la butte, le sol usé en creux par des siècles de veilles. Des manteaux de peau "
-			"pendent à des chevilles. Sur la paroi, une louve au charbon, repassée tant de fois qu'elle a pris du relief.",
-			"grotte", tags=["interieur"],
-			pnj=[present(FABIA, "Fabia", "Une hobbite en manteau de peau, qui repasse au charbon les contours de la louve.")]),
+		la_grotte(),
 		lieu(CAPITOLE, "La porte du Capitole",
 			"Sous la butte du Capitole, deux battants de bronze, hauts comme trois ogres, sans gond ni serrure. Un aigle y "
 			"est gravé, la foudre dans les serres. L'air sent l'orage. On dit que derrière commence l'Olympe. Rien ne "
@@ -642,6 +638,25 @@ def les_lieux_de_rome():
 			pnj=[present(ACCA, "Acca", "Une elfe en manteau de peau, une lampe à la main, qui n'éclaire jamais le mur "
 						 "en entier.")]),
 	]
+
+
+def la_grotte():
+	"""Sous Saint-Pierre, bâtie autour d'elle pour la cacher (Auteur, 25/12/2026) : on n'y descend que par la basilique,
+	sous le contrôle des Templiers (même accord que la nécropole). Aucun lien direct avec Rome."""
+	return lieu(GROTTE, "La grotte de la Louve",
+		"Sous la nef, la grotte basse autour de laquelle on a bâti Saint-Pierre, le sol usé en creux par des siècles de "
+		"veilles. Des manteaux de peau pendent à des chevilles. Sur la paroi, une louve au charbon, repassée tant de fois "
+		"qu'elle a pris du relief.",
+		"grotte", parent=BASILIQUE, tags=["interieur", "sous-terrain"],
+		acces=barriere("Deux Templiers croisent leurs lances devant l'escalier. « En bas, c'est la Louve. Pas sans l'accord "
+					   "des deux maîtres. »", EPREUVE_FAITE),
+		pnj=[present(FABIA, "Fabia", "Une hobbite en manteau de peau, qui repasse au charbon les contours de la louve.")])
+
+
+def lien_de_la_grotte():
+	"""⚠️ `_id` d'origine gardé : un import ne supprime rien, l'ancien lien vers Rome serait resté ouvert."""
+	return lien(BASILIQUE, (0, 0), "Descendre à la grotte de la Louve", GROTTE, "Remonter dans la basilique",
+				slug="grotte_de_la_louve_to_rome")
 
 
 def les_sanctuaires():
@@ -806,6 +821,10 @@ def spiculus():
 			choix("loges", "« À qui sont les loges ? »", "loges"),
 			choix("metier", "« Vous avez combattu ici ? »", "metier"),
 			choix("apres", "« On parle encore des jeux ? »", "apres", condition=apres(q)),
+			# Échos du retour (docs/plan_paradis.md § 8) : ouverts aux deux voies, Colisée ou Marozia.
+			*[choix(f"silence_{s}", "« Sous la basilique, il y a… »", "silence", condition=apres(qe))
+			  for s, qe in (("scelle", Q_SCELLER), ("refuse", Q_REFUSER))],
+			choix("muettes", "« On ne rit plus, là-haut. »", "muettes", condition=apres(Q_REFUSER)),
 			choix("fin", "(Le laisser à ses verrous.)", "fin")),
 		"loges": noeud(
 			"« Celle du milieu, plein soleil, c'est les Frangipani. » Il ricane. « Trois ans qu'ils réclament l'ombre. Trois "
@@ -829,6 +848,16 @@ def spiculus():
 			choix("fin", "(Quitter le sable.)", "fin")),
 		"trop_lourd": noeud("« Vous tenez à peine sous ce sac. Posez quelque chose. »", ok()),
 		"apres": noeud("« Non. » Il teste un verrou. « C'est mieux. Ceux dont on parle encore, on les fait revenir. »", ok()),
+		"silence": noeud(
+			"Une chaleur vous monte à la gorge, et la phrase s'arrête là. Spiculus a cessé de compter ses clés. Il pousse vers "
+			"vous un seau et une louche. « Buvez. Ça l'éteint pas, mais ça occupe les mains. »\n\nIl attend que la louche soit "
+			"vide. « Quarante-deux fois, je suis ressorti par cette grille, et tout un gradin demandait comment "
+			"c'était. » Il raccroche la louche. « J'ai toujours dit : chaud. »", ok()),
+		"muettes": noeud(
+			"« Depuis que vous êtes sur l'escalier. » Dans la loge des Frangipani, un éventail s'est arrêté à mi-course. Personne "
+			"ne se penche. « Il paraît que quelqu'un a dit non, et plus haut que leurs coussins. Où ça, je demande pas. » Il fait "
+			"tourner une clé autour de son doigt. « Ici, on lève le pouce ou on le baisse. Moi, en quarante-deux fois, j'ai "
+			"jamais pensé à leur répondre. »", ok()),
 	}, vocation="guerrier",
 		services={"acces": {"lieu": ARENE, "noeuds": {"ouvre": "ouvre", "refus": "refus"}},
 				  "don": don(PALME, "donne", "trop_lourd")})
@@ -1109,7 +1138,7 @@ def fabia():
 				choix("louve", "« Elle gardait cette grotte ? »", "louve"),
 				*choix_apport("« Ces manteaux ont vu trop d'hivers. »", "« Les peaux… »", "Déposer les peaux brutes."),
 				choix("apres", "« Les manteaux tiennent ? »", "apres", condition=apres(Q_LOUVE)),
-				choix("fin", "(Ressortir à la lumière.)", "fin")),
+				choix("fin", "(Remonter vers la nef.)", "fin")),
 			"louve": noeud("« Elle gardait. Personne sait quoi : la grotte était vide, ou la porte était déjà là. Elle, elle "
 						   "savait, et elle est restée. Nous, on fait pareil. »", ok()),
 			"propose": noeud(
@@ -1386,6 +1415,15 @@ def les_archanges():
 		 ("limbes", "« Il y a des ombres, en bas, qui attendent un juge. »", None,
 		  "« Je sais qu'il en manque. » Il montre les plateaux rangés contre le mur, trop nombreux. « On m'a donné une balance "
 		  "pour bien plus d'âmes que je n'en vois passer. »"),
+		 # Écho de l'épreuve d'accès : le sang (Colisée) ou l'encre (Marozia). Les deux quêtes s'excluent.
+		 ("sang", "« À Rome, la porte s'est gagnée sur le sable. »", apres(Q_JEUX),
+		  "« Faites voir. » Il prend votre bras, remonte la manche, et suit du pouce une marque pâle. « Trois bêtes. Personne ne "
+		  "m'a demandé de les peser. » Il rabat le tissu avec soin. « En bas, on criait. D'ici, on n'a pas distingué si c'était "
+		  "pour vous. »"),
+		 ("encre", "« À Rome, la porte s'est gagnée avec des mots. »", apres(Q_MAROZIA),
+		  "« Faites voir. » Il ne regarde pas votre bras, il retourne votre main. Un peu de cire est restée sous un ongle. « Quatre "
+		  "noms, et ce qui les fait plier. » Il gratte de la pointe de l'aiguille ; la cire tient. « Le sang, je sais "
+		  "l'ôter. »"),
 		 ("loi", loi, None,
 		  "« Je l'ai recopiée. Ma main tremblait, il y a une tache au septième article. » Il réfléchit. « En bas, ils ont "
 		  "recopié la tache. »")])
@@ -1820,14 +1858,13 @@ def poser_influence(docs):
 # Repère de chaque monument sur la carte de Rome ; la porte se pose sur la case praticable la plus proche, reliée aux
 # portes de la cité, à l'écart des portes déjà là. Première pose seulement (`garder_portes_de_la_base`).
 REPERES_ROME = (
-	(SAINT_ANGE, (26, 16)), (BASILIQUE, (14, 17)), (GROTTE, (9, 16)), (PANTHEON, (51, 22)), (COLISEE, (62, 26)),
+	(SAINT_ANGE, (23, 17)), (BASILIQUE, (17, 17)), (PANTHEON, (51, 22)), (COLISEE, (62, 26)),
 	(CAPITOLE, (51, 31)), (BIBLIOTHEQUE, (57, 28)), (ANTICHAMBRE, (66, 36)), (SAINTE_SOPHIE, (17, 23)),
 )
 ENTREE_ROME = (32, 6)
 BOUTONS_ROME = {
 	SAINT_ANGE: ("Entrer au Château Saint-Ange", "Sortir dans Rome"),
 	BASILIQUE: ("Entrer à la basilique Saint-Pierre", "Sortir dans Rome"),
-	GROTTE: ("Entrer dans la grotte de la Louve", "Ressortir dans Rome"),
 	PANTHEON: ("Entrer au Panthéon", "Sortir dans Rome"),
 	COLISEE: ("Entrer au Colisée", "Sortir dans Rome"),
 	CAPITOLE: ("Descendre à la porte du Capitole", "Remonter dans Rome"),
@@ -1873,6 +1910,7 @@ def les_liens(par_id):
 		lien(SAINT_ANGE, (0, 0), "Monter à la salle d'audience", AUDIENCE, "Redescendre au mausolée"),
 		lien(ANTICHAMBRE, (0, 0), "Entrer dans le cabinet de Marozia", CABINET, "Revenir à l'antichambre"),
 		lien(BASILIQUE, (0, 0), "Descendre à la nécropole", NECROPOLE, "Remonter dans la basilique"),
+		lien_de_la_grotte(),
 		lien(NECROPOLE, (0, 0), "Passer le mur rouge", PORTE, "Remonter vers la nécropole"),
 		lien(PORTE, (0, 0), "Franchir le seuil", PARVIS, "Revenir devant la porte", pos_b=P[PARVIS]["entree"]),
 		lien(PARVIS, P[PARVIS]["sortie"], "Monter à la salle où l'on pèse", BALANCE, "Redescendre au parvis",

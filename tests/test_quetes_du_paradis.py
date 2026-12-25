@@ -365,3 +365,34 @@ def test_les_grilles_font_la_taille_d_une_carte():
 	for lieu in (*[s for s, *_r in G.GARDIENS.values()], G.ARENE, G.SALLE_CONTUMACE):
 		cells = MONDE[lieu]["cells"]
 		assert len(cells) == G.H.H_CARTE and {len(r) for r in cells} == {G.H.L_CARTE}, lieu
+
+
+# ── Échos du Colisée (dev/gen_echos_du_colisee.py) ──────────────────────────────
+
+def test_raphael_reconnait_la_voie_prise_a_rome():
+	assert not {"sang", "encre"} & _visibles(G.RAPHAEL, "questions")
+	assert {"sang", "encre"} & _visibles(G.RAPHAEL, "questions", reussies=[G.Q_JEUX]) == {"sang"}
+	assert {"sang", "encre"} & _visibles(G.RAPHAEL, "questions", reussies=[G.Q_MAROZIA]) == {"encre"}
+
+
+def test_spiculus_reconnait_le_silence_et_les_loges_ne_se_taisent_qu_au_refus():
+	silences = {"silence_scelle", "silence_refuse"}
+	for avant in ([], [G.Q_JEUX], [G.Q_MAROZIA]):  # pas encore monté : rien ne trahit la suite
+		assert not (silences | {"muettes"}) & _visibles(G.SPICULUS, reussies=avant)
+	for voie in EPREUVES:  # ouvert aux deux voies, une seule réplique à la fois
+		assert (silences | {"muettes"}) & _visibles(G.SPICULUS, reussies=[voie, G.Q_SCELLER]) == {"silence_scelle"}
+		assert (silences | {"muettes"}) & _visibles(G.SPICULUS, reussies=[voie, G.Q_REFUSER]) == {"silence_refuse", "muettes"}
+
+
+def test_les_echos_ne_touchent_que_leurs_choix_et_se_rejouent():
+	E = _gen("gen_echos_du_colisee")
+	docs = {d["_id"]: d for d in E.generer(BASE)}
+	assert {d["_id"]: d for d in E.generer({**BASE, **docs})} == docs
+	for pid, (depart, choix, noeuds) in E.ECHOS.items():
+		avant, apres = (json.loads(json.dumps(G.sans_rev(d))) for d in (BASE[pid], docs[pid]))
+		for d in (avant, apres):
+			arbre = d["dialogue"]["noeuds"]
+			arbre[depart]["choix"] = [c for c in arbre[depart]["choix"] if c["id"] not in choix]
+			for n in noeuds:
+				arbre.pop(n, None)
+		assert avant == apres

@@ -410,6 +410,13 @@ TOPONYMES_PAR_LIEU = {
 	"lieu:nidaros": [
 		"de Skipakrók", "d'Eyrar", "de Hlaðir", "du Kaupang", "de la Nið", "de Nidarhólmr", "de la Nef",
 	],
+	# Rome aux trois visages (Auteur, 25/12) : la sainte, l'ivre, celle du peuple — visage et décor de chaque
+	# toponyme dans dev/gabarits_rome.QUARTIERS.
+	"lieu:rome": [
+		"de Saint-Pierre", "du Vatican", "du Borgo", "de Saint-Ange", "de la Louve",
+		"du Colisée", "du Panthéon", "du Forum", "du Palatin", "de Suburre",
+		"du Trastevere", "du Tibre", "de l'Aventin", "du Champ de Mars", "de Ripa",
+	],
 }
 
 TOPONYMES_DEFAUT = [

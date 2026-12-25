@@ -453,7 +453,7 @@ def test_lot_des_caves_ni_ecriteau_ni_orc_ni_naine_a_taille_humaine():
 	assert "enfant humain" not in prompt_tenancier("ogre", "M", "cave", "Reims", [])
 	facade = prompt_magasin("cave", "ogre", "M", [], "lieu:lutecia", "Lutecia", "Le Chai du Petit-Pont")
 	assert "no written label" in facade
-	assert "not orcs, goblins or trolls" in facade
+	assert "the very same skin as the humans" in facade
 	assert "never as a corner building" in facade and "side walls of the house are closed masonry" in facade
 
 def test_grande_maison_un_grand_batiment_pas_une_maison_boutique():
@@ -472,7 +472,7 @@ def test_grande_maison_un_grand_batiment_pas_une_maison_boutique():
 		assert batiment in f
 		assert "town house of two or three storeys" not in f and "town house of two or three storeys" in ordinaire
 		assert "image 1" in f and "No hanging shop sign" in f
-		assert "no written label" in f and "not orcs, goblins or trolls" in f
+		assert "no written label" in f and "the very same skin as the humans" in f
 		assert "small size inside the shop" in f   # échelle d'un hobbit gardée
 
 
