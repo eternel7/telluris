@@ -61,7 +61,7 @@
 
 - **Arrivée** : par Notre-Dame, au gré du tableau des seuils, avec le cachet aux clés. Audience au **Château Saint-Ange**.
 - **Audience** : Grégoire entend le rapport sur l'issue du Cocyte. Il promet la porte au rang S, si le Sénat y consent.
-- **Épreuve d'accès, deux épreuves au choix, une seule suffit** :
+- **Épreuve d'accès, deux épreuves au choix, une seule suffit** (depuis le 25/12, l'autre reste faisable ensuite, chez un opposant : `docs/plan_rome_credible.md` § 3) :
   - **A, le Colisée** (combat) : la Guilde fournit les monstres de l'arène ; une victoire devant le Sénat lui gagne sa voix ;
   - **B, l'antichambre de Marozia** (diplomatie, `utils/influence.py`) : il faut gagner Marozia par des offres d'influence.
 - **Quatre quêtes facultatives** (ordre libre, indices indépendants, sans effet sur la trame) :
@@ -108,12 +108,12 @@ La prison de l'Hekla exécute les sentences ; ici, on les prononce.
 
 ### Le choix définitif
 
-Le tribunal présente l'**issue du Cocyte** comme une sentence à exécuter : il faut la **sceller**. Le choix est **inscrit sur le personnage**, il ne revient pas, et aucune voie n'est « bonne ».
+Le tribunal présente l'**issue du Cocyte** comme une sentence à exécuter : il faut la **sceller**. Le choix est **inscrit sur le personnage**, il ne revient pas, et aucune voie n'est « bonne ». On peut aussi **suspendre** (« Pas sans savoir. », Auteur, 25/12) : rien n'est inscrit, la décision reste ouverte.
 
 | Choix | Ce qu'il signifie | Conséquence |
 |---|---|---|
-| **Sceller** | croire les anges | L'issue ne s'ouvre plus pour ce personnage (barrière d'accès sur la sortie du Cocyte). **Gizurr l'apprend** : une main venue d'ailleurs a fermé sa porte de trop, ce qui l'inquiète autant que cela le soulage. |
-| **Refuser** | croire Lucifer | **Jugé par contumace** : il peut revenir, mais une instance du tribunal se dresse contre lui à chaque passage et **barre** le chemin (**Michel**, à la porte de la cité : combat obligatoire à chaque montée ; les autres gardiens restent un défi facultatif ; aucune fermeture). |
+| **Sceller** | exécuter une ligne que nul ne sait expliquer | L'issue ne s'ouvre plus pour ce personnage (barrière d'accès sur la sortie du Cocyte). **Gizurr l'apprend** : une main venue d'ailleurs a fermé sa porte de trop, ce qui l'inquiète autant que cela le soulage. |
+| **Refuser** | ne pas croire la Voix, sans croire Lucifer pour autant | **Jugé par contumace** : il peut revenir, mais une instance du tribunal se dresse contre lui à chaque passage et **barre** le chemin (**Michel**, à la porte de la cité : combat obligatoire à chaque montée ; les autres gardiens restent un défi facultatif ; aucune fermeture). |
 
 L'acte est un objet : Métatron remet le **sceau de l'issue** ; on le pose sur la marche du trône (*sceller*), ou on le rend à Michel (*refuser*). Deux quêtes exclusives gardent la trace du choix.
 
@@ -201,4 +201,5 @@ Dans les deux cas, les dialogues changent, la quête close reste au carnet, et r
   - Raphaël, qui l'enchaîna, retrouve sur la balance le même défaut chez des Romains de générations différentes ; il accuse la balance.
 - **Douzième phrase** : tue volontairement. Grégoire s'en doute ; ni la raison ni le contenu ne sont révélés.
 - **Porte du Capitole** : gardée en secret par les Templiers ; Junia l'ignore.
+- **Trois archanges de plus, l'enquête, les traces du choix, la seconde voie, deux quêtes facultatives** : `docs/plan_rome_credible.md`.
 - **Cinquième facultative, rang S : la Porte du grain.** Trois rumeurs (Aventin, Circus Maximus, greniers de Ripa), trois témoins ; on peut conclure sans trouver l'arche. À développer (`telluris-scenarios`).

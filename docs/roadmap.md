@@ -316,6 +316,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
   dans l'éditeur.
 - [ ] **Rome — la Porte du grain** : enquête facultative de rang S, à cadrer (les trois traces d'Asmodée sont écrites, `dev/gen_traces_d_asmodee.py`)
   (`docs/plan_paradis.md` § 13).
+- [ ] **Rome plus crédible** : écrit le 25/12, **à importer** (`jsons/rome_credible_a_importer.json`, `docs/plan_rome_credible.md`).
 - [ ] **Sept affaires de Rome** : en jeu (importées le 25/12) ; restent les positions des sept lieux dans l'éditeur (`docs/plan_sept_affaires_de_rome.md`).
 - [ ] **Condition `influence_min`** (proposée) : aucune condition ne lit l'étape d'influence ; l'épreuve de Marozia est
   donc une quête. À trancher avant le prochain arc politique.

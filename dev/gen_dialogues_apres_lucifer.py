@@ -237,6 +237,8 @@ def _inserer(liste, neuf):
 	liste = [c for c in liste if c.get("id") != neuf["id"]]
 	ids = [c.get("id") for c in liste]
 	rang = next((ids.index(i) for i in ("combattre", "defier") if i in ids), max(0, len(liste) - 1))
+	while rang and ids[rang - 1].startswith("rc_"):   # le lot « Rome crédible » se pose APRÈS celui-ci
+		rang -= 1
 	return liste[:rang] + [neuf] + liste[rang:]
 
 

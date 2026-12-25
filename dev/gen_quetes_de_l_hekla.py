@@ -1719,6 +1719,7 @@ def generer(par_id, rangs_fn=None):
 		if d.get("type") == "pnj":
 			APRES_LUCIFER.adapter(ajouter_repliques_caracteristiques(d))
 	garder_dialogues_de_la_base(neufs, par_id)
+	_charger("gen_rome_credible").reporter([d for d in neufs if d["_id"] not in DIALOGUES_PARTAGES], par_id)
 	return M.docs_monstres(par_id, rangs_fn) + relus + garder_grilles_de_la_base(garder_portes_de_la_base(garder_lieux_de_la_base(neufs, par_id), par_id), par_id)
 
 

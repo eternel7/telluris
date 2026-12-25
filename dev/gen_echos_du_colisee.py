@@ -34,6 +34,8 @@ def generer(par_id):
 		# Insérés devant le premier choix qui les suit dans la source (« la loi », la sortie).
 		suivant = ordre[max(ordre.index(c) for c in choix) + 1]
 		i = next((i for i, c in enumerate(garde) if c["id"] == suivant), len(garde))
+		# Déjà posés : ils gardent leur place (d'autres lots ont pu écrire après eux).
+		i = next((i for i, c in enumerate(arbre[depart]["choix"]) if c["id"] in choix), i)
 		arbre[depart]["choix"] = garde[:i] + ajout + garde[i:]
 		arbre.update({n: neuf[n] for n in noeuds})
 		docs.append(doc)

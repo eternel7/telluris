@@ -73,6 +73,8 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 **Auteur**
 - **Avant les trois frères** ; le portail de Saint-Pierre existe **avant Rome**, au fond d'une grotte sur une butte (11/10). Un groupe spécialisé de Templiers le garde avant Jésus. **Adopté (11/10)** : Romulus, Rémus et la Louve — la Louve garde la grotte du Vatican, les jumeaux ne franchissent pas la porte, Rémus et les Luperques fondent la garde de la porte, Romulus et ses Celeres celle du rempart ; le chef de l'ordre devient **pontife** (frise fusionnée § 10).
 - **Grotte de la Louve** (Auteur, 25/12) : **sous Saint-Pierre**, accès **uniquement par la basilique**, sous contrôle des Templiers ; aucune entrée depuis Rome.
+- **Blocus du Panthéon** (Auteur, 25/12) : avant la Vague, un hiver, les familles ferment la porte aux Templiers (droit de regard sur Saint-Pierre) ; des relèves ne rentrent pas ; la papauté bâtit Saint-Ange l'année suivante, dans le tombeau des Crescentii.
+- **Quatre familles** (25/12) : Crescentii (carrières ; reprendre Saint-Ange), Pierleoni (quais ; péage sur les portails), Frangipani (jeux ; première place), Colonna (terres, eaux ; faiseurs de majorité, ne proposent jamais rien). **Le peuple** n'a pas de voix, mais le **pouvoir d'arrêter**. ⚠️ Auteur seul : l'arche du grain, murée par le Sénat seul. Détail : `docs/plan_rome_credible.md`.
 - **La ville aux deux visages.**
 	- La pieuse : le pape et Saint-Pierre.
 	- La pécheresse : orgies de l'aristocratie, gladiateurs contre les pires monstres au **Colisée**. Personne ne sait pourquoi elle s'est pervertie ; « la Rome actuelle semble ivre de son passé ».
