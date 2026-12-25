@@ -79,7 +79,7 @@ lot.IMAGES = {
 		"Réalise l'image de nuit de la cour montrée par l'image 1, format paysage large 16:9 : même cadrage, mêmes murs, mêmes poutres nues, même rempart, même porche, "
 		"mêmes objets à la même place. Nuit claire, ciel bleu profond et étoiles entre les poutres, un croissant de lune au-dessus du rempart. La seule lumière chaude vient "
 		"des braises du brasero et de la lueur rouge du mur de la forge ; la lanterne de la ruelle est éteinte. Les enfants dorment sur les paillasses contre le mur "
-		"tiède, serrés sous les couvertures, seuls leurs cheveux dépassent ; un seul veille, assis près des braises, une couverture sur les épaules : un petit "
+		"tiède, serrés sous les couvertures, tout habillés, seuls leurs cheveux dépassent ; un seul veille, assis près des braises, une couverture sur les épaules : un petit "
 		"humain. Les moineaux dorment en boule sur les poutres. Plus personne debout ni attablé, le pain rangé. " + lot.STYLE),
 }
 
