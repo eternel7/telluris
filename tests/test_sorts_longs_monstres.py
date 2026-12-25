@@ -172,7 +172,7 @@ def test_un_monstre_qui_canalise_ne_bouge_ni_ne_frappe():
 
 def test_un_coup_peut_rompre_l_incantation_d_un_monstre(monkeypatch):
 	doc, mage, j = _armer_rituel()
-	monkeypatch.setattr(combat_mod, "_resoudre_jet", lambda a, d, s, furtif=False: {
+	monkeypatch.setattr(combat_mod, "_resoudre_jet", lambda a, d, s, furtif=False, arme=None: {
 		"roll": 99, "seuil": s, "touche": False, "critique": False, "fumble": False,
 		"mult_degats": 1})
 	combat_mod._concentration_monstre(doc, mage, j, 15)

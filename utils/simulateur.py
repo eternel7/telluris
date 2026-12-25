@@ -743,7 +743,7 @@ def options_offensives_statiques(snapshot: dict, arsenal: dict) -> list:
 		option = {"kind": "competence", "label": comp["nom"], "jet": comp.get("jet", "cc"),
 				  "portee": portee, "ranged": ranged,
 				  "notation": notation, "cout_pm": comp["cout_pm"],
-				  "skill": _skill_competence(snapshot, comp)}
+				  "skill": _skill_competence(snapshot, comp), **_critique_competence(snapshot, comp)}
 		coups = _coups_competence(snapshot, comp, notation)
 		if coups:
 			option["coups"] = coups
@@ -780,7 +780,19 @@ def _coups_competence(actor: dict, comp: dict, notation: str, distance: int | No
 		if distance is None or c["portee"] >= distance]
 	if not secondes:
 		return None
-	return [{"notation": notation, "jet": jet, "skill": _skill_competence(actor, comp)}] + secondes
+	return [{"notation": notation, "jet": jet, "skill": _skill_competence(actor, comp),
+			 **_critique_competence(actor, comp)}] + secondes
+
+
+def _critique_competence(actor: dict, comp: dict) -> dict:
+	return _critique_de(combat.arme_de_capacite(
+		actor, comp, comp.get("effets") or {}, comp.get("jet", "cc"), "competence"))
+
+
+def _critique_de(arme: dict | None) -> dict:
+	"""Critique de l'arme qui porte un coup (`combat.CLES_CRITIQUE`), 0 sans elle — toujours
+	posé, pour qu'un coup n'hérite jamais du critique d'un autre."""
+	return {cle: (arme or {}).get(cle, 0) for cle in combat.CLES_CRITIQUE}
 
 
 def _coups_de(triplets) -> list:
@@ -793,6 +805,7 @@ def _coups_de(triplets) -> list:
 					  "effets": sous.get("effets"),
 					  "effets_cible": sous.get("effets_cible", "ennemi"),
 					  "perce_armure": sous.get("perce_armure", 0),
+					  **_critique_de(sous),
 					  "source": {"id": sous.get("effets_source_id") or sous.get("item_id", ""),
 								 "nom": sous.get("label", "Arme"), "icon": "⚔"}})
 	return coups
@@ -802,13 +815,32 @@ def esperance_option(actor: dict, cible: dict, option: dict, seuil_fn) -> float:
 	"""Espérance de dégâts d'UNE action pour une option : Σ sur ses coups de
 	p(touche) × E[dégâts] par la formule partagée — deux termes en combat à deux armes.
 	`seuil_fn(coup) -> int` donne le seuil de chaque coup (duel : contre la cible ;
-	potentiels : contre l'étalon)."""
+	potentiels : contre l'étalon). Le critique ordinaire reste hors du score ; ce que l'ARME y
+	ajoute (`gain_critique`) y entre — elle l'a payé en précision."""
 	total = 0.0
 	for coup in option.get("coups") or [option]:
-		total += (seuil_fn(coup) / 100.0) * combat.calculer_degats(
-			actor, cible, coup["notation"], 1, coup["jet"], des_fn=moyenne_de_des,
-			perce_armure=coup.get("perce_armure") or 0)
+		seuil = seuil_fn(coup)
+		total += (seuil / 100.0) * _degats_moyens(actor, cible, coup, 1)
+		total += gain_critique(actor, cible, coup, seuil)
 	return total
+
+
+def _degats_moyens(actor: dict, cible: dict, coup: dict, mult) -> float:
+	return combat.calculer_degats(actor, cible, coup["notation"], mult, coup["jet"],
+								  des_fn=moyenne_de_des, perce_armure=coup.get("perce_armure") or 0)
+
+
+def gain_critique(actor: dict, cible: dict, coup: dict, seuil: int) -> float:
+	"""Espérance de dégâts que le critique PROPRE de l'arme ajoute au coup : fenêtre élargie et
+	multiplicateur relevé, contre la même arme sans eux. 0 sans `CLES_CRITIQUE`."""
+	if not any(coup.get(cle) for cle in combat.CLES_CRITIQUE):
+		return 0.0
+
+	def esperance(arme):
+		fenetre = combat._seuils_critiques(actor, cible, arme)[0]
+		return (fenetre * _degats_moyens(actor, cible, coup, combat.mult_critique(arme))
+				+ max(0, seuil - fenetre) * _degats_moyens(actor, cible, coup, 1)) / 100.0
+	return esperance(coup) - esperance(None)
 
 
 # ── Politique de duel ────────────────────────────────────────────────────────────────
@@ -900,7 +932,7 @@ def _options_jouables(actor: dict, arsenal: dict, distance: int):
 			continue
 		option = {"kind": "competence", "label": comp["nom"], "jet": comp.get("jet", "cc"),
 				  "notation": notation, "cout_pm": cout_pm, "effets": comp["effets"],
-				  "skill": _skill_competence(actor, comp),
+				  "skill": _skill_competence(actor, comp), **_critique_competence(actor, comp),
 				  "ranged": ranged,
 				  "effets_cible": "ennemi", "source": comp, "compteur": "competences"}
 		# Deux armes : la seconde arme suit la compétence (moteur : `_coups_seconde_arme`).
@@ -1008,7 +1040,7 @@ def _executer_attaque(actor: dict, cible: dict, option: dict, etat: dict) -> Non
 def _coup_simule(actor: dict, cible: dict, option: dict, pseudo: dict, furtif: bool) -> bool:
 	"""UN coup de `_executer_attaque`. Renvoie True sur un échec critique."""
 	seuil = _seuil_de(actor, cible, option)
-	jet = combat._resoudre_jet(actor, cible, seuil, furtif=furtif)
+	jet = combat._resoudre_jet(actor, cible, seuil, furtif=furtif, arme=option)
 	if jet["touche"] and not option.get("notation"):
 		_log(pseudo, actor, "hit",
 			 f"{actor.get('nom', '?')} atteint {cible.get('nom', '?')} avec {option['label']}.")
@@ -1024,7 +1056,7 @@ def _coup_simule(actor: dict, cible: dict, option: dict, pseudo: dict, furtif: b
 		cible["currentPV"] = max(0, int(cible.get("currentPV", 0)) - dmg)
 		cible["vivant"] = cible["currentPV"] > 0
 		libelle = combat.libelle_sournois(jet) or "CRITIQUE"
-		suffixe = f" — {libelle} ×{jet['mult_degats']}" if jet["critique"] else ""
+		suffixe = f" — {libelle} ×{jet['mult_degats']:g}" if jet["critique"] else ""
 		_log(pseudo, actor, "crit" if jet["critique"] else "hit",
 			 f"{actor.get('nom', '?')} touche {cible.get('nom', '?')}{ou} avec "
 			 f"{option['label']} : {dmg} dégâts{suffixe} "
@@ -1045,7 +1077,7 @@ def _affaiblir(actor: dict, cible: dict, option: dict, pseudo: dict, jet: dict) 
 		return
 	if effets.get("degats_pm") and option.get("kind") != "arme":
 		avant = int(cible.get("currentPM", 0) or 0)
-		cible["currentPM"] = max(0, avant - combat.roll_dice(effets["degats_pm"]) * jet["mult_degats"])
+		cible["currentPM"] = max(0, avant - int(combat.roll_dice(effets["degats_pm"]) * jet["mult_degats"]))
 		if cible["currentPM"] != avant:
 			_log(pseudo, actor, "hit",
 				 f"{cible.get('nom', '?')} voit sa magie se vider : −{avant - cible['currentPM']} PM "

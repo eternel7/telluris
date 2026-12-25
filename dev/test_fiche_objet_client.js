@@ -42,7 +42,7 @@ const capacites = fs.readFileSync(path.join(__dirname, '..', 'templates', 'scrip
 vm.runInThisContext(extraire('regenTexte', capacites));
 globalThis._sortEffetsLabel = e => e.riposte ? '↩️ riposte' : '';
 globalThis.escapeHtml = t => String(t).replace(/</g, '&lt;');
-for (const nom of ['_itemMode', '_porteeArme', '_effetsLecture', '_effetsChips', '_cibleCoup', '_effetsRow',
+for (const nom of ['_itemMode', '_weaponModeText', '_porteeArme', '_effetsLecture', '_effetsChips', '_cibleCoup', '_effetsRow',
 	'_pouvoirsText', '_textRow', '_desamorcageBonus', '_desamorcageText', '_desamorcageNote']) {
 	vm.runInThisContext(extraire(nom));
 }
@@ -131,6 +131,21 @@ test('arme : vol de vie et perce-armure affichés, hors arme tus', () => {
 	assert.deepStrictEqual(_effetsChips({ categorie: 'armure', effets }), []);
 	assert.ok(_effetsRow({ categorie: 'arme', effets: { ...effets, regen_pv: -7, duree: 3 } }, null, false)
 		.includes('🔩 ignore 3 PA'));
+});
+test('critique d\'arme : deux lignes distinctes du toucher', () => {
+	const debut = js.indexOf('const _CMP_ATTRS = [');
+	const attrs = vm.runInThisContext('(' + js.slice(js.indexOf('[', debut), js.indexOf('\n];', debut) + 2) + ')');
+	const lire = (label, it) => { const a = attrs.find(x => x.label === label); return a.fmt(a.get(it)); };
+	const hache = { bonus_cc: 1, bonus_crit: 3, bonus_crit_degats: 50 };
+	assert.strictEqual(lire('Toucher CàC', hache), '+1');
+	assert.strictEqual(lire('Critique (chance)', hache), '+3 %');
+	assert.strictEqual(lire('Critique (puissance)', hache), '+50 %');
+});
+test('mode : typologie au corps à corps seul, tir et jet touchent sous CD', () => {
+	const mode = tags => _weaponModeText({ categorie: 'arme', tags });
+	assert.strictEqual(mode(['cac', 'lourde']), 'Corps à corps · arme lourde');
+	assert.strictEqual(mode(['jet', 'lourde']), 'Jet');
+	assert.strictEqual(mode(['tir']), 'Tir');
 });
 test('pouvoirs : nom échappé, effet et exigence dits ; aucun pouvoir, aucune ligne', () => {
 	const t = _pouvoirsText({ pouvoirs: [{ nom: 'Ergot <vif', icon: '↩️', effets: { riposte: 1 }, restriction: { F: 40 } }] });

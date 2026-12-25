@@ -426,6 +426,18 @@ CATALOGUE = [
 			"déjà façonnées gardent leurs chiffres.",
 	},
 	{
+		"id": "gen_critiques_armes",
+		"label": "🎯 Critique des armes (chance, puissance) contre toucher",
+		"argv_fn": lambda v, f: _py("gen_critiques_armes.py", "--dump", f["dump"]),
+		"dump_frais": True,
+		"sortie": "jsons/critiques_armes_a_importer.json",
+		"ecrit": "Régénère un dump, écrit jsons/critiques_armes_a_importer.json. "
+			"Rien en base avant 📥 Importer.",
+		"description": "Échange du toucher contre du critique sur les armes (barème par famille et "
+			"exceptions de dev/critiques_table.py), les matières concernées et les variantes sur mesure. "
+			"Le fichier ne porte que le DIFF ; base à jour ⇒ aucun fichier écrit.",
+	},
+	{
 		"id": "gen_reliques_uniques",
 		"label": "🏆 Matières des créatures uniques (bonus records, pouvoirs)",
 		"argv_fn": lambda v, f: _py("gen_reliques_uniques.py", "--dump", f["dump"]),

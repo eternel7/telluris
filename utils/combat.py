@@ -1032,6 +1032,16 @@ def skill_capacite(joueur: dict, source: dict, effets: dict, mode_jet: str, kind
 	return int(joueur.get("cc", 0) or 0)
 
 
+def arme_de_capacite(joueur: dict, source: dict, effets: dict, mode_jet: str, kind: str) -> dict | None:
+	"""Profil de l'arme dont une capacité emprunte le CRITIQUE (`CLES_CRITIQUE`) — SOURCE UNIQUE
+	du moteur et du simulateur : une frappe martiale de compétence, portée avec l'arme
+	(`_profil_emprunte`, main droite à deux armes). Sort, magie, pur affaiblissement ⇒ None."""
+	if kind != "competence" or mode_jet == "magique":
+		return None
+	profil = _profil_emprunte(joueur, dict(source or {}, effets=effets))
+	return coups_du_profil(joueur, profil)[0][0] if profil is not None else None
+
+
 # ── Défis résistibles ─────────────────────────────────────────────────────────────
 # `effets.provocation_resistible` : la cible jette sa VOLONTÉ contre la `provocation_carac` du
 # lanceur (Cha à défaut) ; `provocation_malus` retranche à ce jet. Résister ôte la provocation,
@@ -1132,7 +1142,8 @@ def _resoudre_coup_capacite(combat_doc: dict, joueur: dict, monstre: dict, sourc
 		jet = {"roll": 0, "seuil": seuil, "touche": True, "critique": False, "fumble": False,
 			   "mult_degats": 1, "furtif": False}
 	else:
-		jet = _resoudre_jet(joueur, monstre, seuil, furtif=furtif_coup)
+		jet = _resoudre_jet(joueur, monstre, seuil, furtif=furtif_coup,
+							arme=arme_de_capacite(joueur, source, effets, mode_jet, canal))
 	_marquer_agression(monstre, joueur, combat_doc, furtif_coup, source)
 	ctx = {"acteur": joueur["nom"], "cible": monstre["nom"], "roll": jet["roll"],
 		   "seuil": seuil, "ou": "", "dmg": 0,
@@ -1172,7 +1183,7 @@ def _resoudre_coup_capacite(combat_doc: dict, joueur: dict, monstre: dict, sourc
 	dmg_pm = 0
 	notation_pm = (effets or {}).get("degats_pm") or ""
 	if notation_pm:
-		dmg_pm = roll_dice(notation_pm) * jet["mult_degats"]
+		dmg_pm = int(roll_dice(notation_pm) * jet["mult_degats"])
 		avant_pm = _eff_int(monstre.get("currentPM"))
 		monstre["currentPM"] = max(0, avant_pm - dmg_pm)
 		dmg_pm = avant_pm - monstre["currentPM"]
@@ -3873,6 +3884,8 @@ def calculer_degats(attaquant: dict, defenseur: dict, notation: str,
 	   par `defenseur["pa"]`, qui reste le total toutes pièces confondues.
 	"""
 	bruts = (des_fn or roll_dice)(notation) * mult_degats
+	if des_fn is None:
+		bruts = int(bruts)   # ×2,5 d'une arme à critique puissant : un coup joué reste entier
 	# `zone` = l'endroit frappé (cf. `tirer_localisation`). Absente ⇒ espérance des PA,
 	# ce qu'attendent les estimations ; la magie, elle, n'oppose aucune armure.
 	pa = 0 if jet == "magique" else pa_de_zone(defenseur, zone)
@@ -3913,6 +3926,12 @@ def _espece_midpoint(espece: dict) -> BaseStats:
 
 # % des dégâts infligés rendus en PV · PA ignorés (bloc `effets` d'une arme).
 EFFETS_DU_COUP = ("vol_vie", "perce_armure")
+# CRITIQUE D'ARME (Auteur, 25/12/2026), champs de l'item, propres à l'arme qui frappe :
+# `bonus_crit` = points ajoutés à la fenêtre de réussite critique (d100) ;
+# `bonus_crit_degats` = % ajoutés au multiplicateur d'une VRAIE réussite critique (50 ⇒ ×2,5).
+CLES_CRITIQUE = ("bonus_crit", "bonus_crit_degats")
+# Tout ce qui, sur un profil, n'appartient qu'à UNE arme (deux armes : jamais à l'autre).
+CLES_DU_COUP = EFFETS_DU_COUP + CLES_CRITIQUE
 
 
 def _poser_effets_arme(profil: dict, item: dict) -> None:
@@ -3924,6 +3943,9 @@ def _poser_effets_arme(profil: dict, item: dict) -> None:
 	for cle in EFFETS_DU_COUP:
 		if effets.get(cle):
 			profil[cle] = effets[cle]
+	for cle in CLES_CRITIQUE:
+		if _eff_int(item.get(cle)) > 0:
+			profil[cle] = _eff_int(item[cle])
 	if part_durative(effets):
 		profil["effets"] = effets
 		profil["effets_cible"] = cible
@@ -3944,7 +3966,8 @@ def _weapon_attacks(character: dict, base: BaseStats) -> list:
 
 	- cac : toucher selon la TYPOLOGIE de l'arme (tag `lourde`/`legere`, sinon équilibrée ;
 	  `cc` = légère), dégâts degats_cc (basé F), portée = item.portee (>=1).
-	- jet : même typologie, dégâts degats_cc (basé F), portée = item.portee + F//JET_PORTEE_F_DIV.
+	- jet : toucher cd comme le tir (Auteur, 25/12/2026), dégâts degats_cc (basé F), portée =
+	  item.portee + F//JET_PORTEE_F_DIV.
 	- tir : toucher cd, dégâts degats_cd (basé Ag), portée = item.portee.
 	- deux armes de mêlée en main : le profil `cac` porte `coups` (une entrée par arme, main
 	  droite d'abord), résolus en deux jets par `coups_du_profil`.
@@ -3993,13 +4016,13 @@ def _weapon_attacks(character: dict, base: BaseStats) -> list:
 		tags = set(item.get("tags", []))
 		base_portee = int(item.get("portee", 1) or 1)
 		# TYPOLOGIE (lourde / équilibrée / légère) : décide de la clé de précision du profil
-		# pour la mêlée ET le jet ; le tir reste sous `cd`.
+		# pour la mêlée ; tir ET jet lisent `cd`.
 		typo = character_stats.typologie_arme(item)
 		cle = character_stats.CLE_PRECISION_TYPOLOGIE[typo]
 		if "tir" in tags:
 			consider("tir", base_portee, True, "cd", "degats_cd", item)
 		elif "jet" in tags:
-			consider("jet", base_portee + base.f // jet_div, True, cle, "degats_cc", item, typo)
+			consider("jet", base_portee + base.f // jet_div, True, "cd", "degats_cc", item)
 		else:  # cac par défaut (inclut les armes d'hast, portee >= 2)
 			consider("cac", base_portee, False, cle, "degats_cc", item, typo)
 			if slot in ("main_droite", "main_gauche"):
@@ -4051,7 +4074,7 @@ def _profil_attaque(joueur: dict, mode: str | None = None) -> dict:
 
 def skill_du_profil(acteur: dict, profil: dict) -> int:
 	"""Précision d'un acteur pour un profil d'attaque — SOURCE UNIQUE des sites qui
-	résolvent (ou estiment) un coup d'arme. `toucher` nomme la clé du snapshot : `cd` au tir,
+	résolvent (ou estiment) un coup d'arme. `toucher` nomme la clé du snapshot : `cd` au tir et au jet,
 	sinon la clé de la typologie (`cc`, `cc_equilibree`, `cc_lourde`). Clé absente (combat
 	déjà en base, snapshot d'avant la typologie) ⇒ `cc` : aucune migration."""
 	cle = (profil or {}).get("toucher", "cc")
@@ -4099,9 +4122,9 @@ def coups_du_profil(acteur: dict, profil: dict) -> list:
 	for i, coup in enumerate(coups):
 		autres = [c for j, c in enumerate(coups) if j != i]
 		sous = {k: v for k, v in profil.items()
-				if k not in ("coups", "effets", "effets_cible", "effets_source_id", *EFFETS_DU_COUP)}
+				if k not in ("coups", "effets", "effets_cible", "effets_source_id", *CLES_DU_COUP)}
 		for k in ("label", "animation", "item_id", "toucher", "portee", "typologie",
-				  "effets", "effets_cible", "effets_source_id", *EFFETS_DU_COUP):
+				  "effets", "effets_cible", "effets_source_id", *CLES_DU_COUP):
 			if k in coup:
 				sous[k] = coup[k]
 		skill = skill_du_profil(acteur, sous) - sum(int(c.get("bonus_cc", 0) or 0) for c in autres)
@@ -5865,7 +5888,7 @@ def _magic_hit_threshold(toucher_magique: int, cible_pm_def: int) -> int:
 	return max(5, min(95, 50 + toucher_magique - cible_pm_def))
 
 
-def _seuils_critiques(attaquant: dict, defenseur: dict) -> tuple:
+def _seuils_critiques(attaquant: dict, defenseur: dict, arme: dict | None = None) -> tuple:
 	"""Fenêtres de critique d'un jet d100 offensif, glissées par l'écart de Chance.
 
 	delta = Ch attaquant − Ch cible, divisé par CRIT_CHANCE_DIVISEUR : la chance élargit
@@ -5875,7 +5898,17 @@ def _seuils_critiques(attaquant: dict, defenseur: dict) -> tuple:
 	jouer en faveur du plus chanceux. Renvoie (seuil_reussite, seuil_echec).
 
 	Snapshot sans `ch` (combat créé avant la feature) → delta 0 = fenêtres de base.
+
+	`arme` = profil de l'arme qui frappe : son `bonus_crit` élargit la seule réussite critique,
+	APRÈS le jeu de la Chance, sans jamais mordre sur l'échec critique.
 	"""
+	ok, ko = _seuils_de_chance(attaquant, defenseur)
+	bonus = max(0, _eff_int((arme or {}).get("bonus_crit")))
+	return (max(ok, min(ok + bonus, ko - 1)) if bonus else ok), ko
+
+
+def _seuils_de_chance(attaquant: dict, defenseur: dict) -> tuple:
+	"""Fenêtres `(réussite, échec)` de la seule Chance (cf. `_seuils_critiques`)."""
 	base_ok = int(character_stats.CRIT_REUSSITE_MAX)
 	base_ko = int(character_stats.CRIT_ECHEC_MIN)
 	div = int(character_stats.CRIT_CHANCE_DIVISEUR)
@@ -5897,10 +5930,19 @@ def libelle_sournois(jet: dict) -> str:
 	réussite critique en furtivité (×4) une « ATTAQUE SOURNOISE CRITIQUE »."""
 	if not (jet.get("furtif") and jet.get("critique")):
 		return ""
-	return "ATTAQUE SOURNOISE CRITIQUE" if jet.get("mult_degats") == 4 else "ATTAQUE SOURNOISE"
+	return "ATTAQUE SOURNOISE CRITIQUE" if jet.get("mult_degats", 0) >= 4 else "ATTAQUE SOURNOISE"
 
 
-def _resoudre_jet(attaquant: dict, defenseur: dict, seuil: int, furtif: bool = False) -> dict:
+def mult_critique(arme: dict | None, furtif: bool = False):
+	"""Multiplicateur d'une vraie réussite critique : ×2 (×4 en furtivité) + la puissance de
+	l'arme. Entier sans elle, comme avant."""
+	base = 4 if furtif else 2
+	pct = max(0, _eff_int((arme or {}).get("bonus_crit_degats")))
+	return base + pct / 100 if pct else base
+
+
+def _resoudre_jet(attaquant: dict, defenseur: dict, seuil: int, furtif: bool = False,
+				  arme: dict | None = None) -> dict:
 	"""Un jet d100 offensif : {roll, seuil, touche, critique, fumble, mult_degats, furtif}.
 
 	Le critique PRIME sur le seuil de toucher : une réussite critique touche même si le
@@ -5910,8 +5952,12 @@ def _resoudre_jet(attaquant: dict, defenseur: dict, seuil: int, furtif: bool = F
 	`furtif` (cf. `_attaque_furtive`, passé EXPLICITEMENT par les seuls sites offensifs du
 	camp du joueur) : le jet reste fait — raté et échec critique possibles —, mais un coup
 	qui TOUCHE devient un critique automatique (×2), et une vraie réussite critique fait ×4.
+
+	`arme` = profil de l'arme qui frappe (`CLES_CRITIQUE`) : `bonus_crit` élargit la fenêtre,
+	`bonus_crit_degats` ajoute au multiplicateur — sur une VRAIE réussite critique seulement,
+	jamais sur le critique automatique d'un coup furtif ou d'une cible endormie.
 	"""
-	crit_ok, crit_ko = _seuils_critiques(attaquant, defenseur)
+	crit_ok, crit_ko = _seuils_critiques(attaquant, defenseur, arme)
 	roll = random.randint(1, 100)
 	if _endormi(defenseur):
 		# ENDORMI (état mental `sommeil`) : tout coup touche, et critique — le jet ne sert
@@ -5920,7 +5966,7 @@ def _resoudre_jet(attaquant: dict, defenseur: dict, seuil: int, furtif: bool = F
 				"fumble": False, "mult_degats": 4 if furtif else 2, "furtif": furtif}
 	if roll <= crit_ok:
 		return {"roll": roll, "seuil": seuil, "touche": True,
-				"critique": True, "fumble": False, "mult_degats": 4 if furtif else 2,
+				"critique": True, "fumble": False, "mult_degats": mult_critique(arme, furtif),
 				"furtif": furtif}
 	if roll >= crit_ko:
 		return {"roll": roll, "seuil": seuil, "touche": False,
@@ -6786,7 +6832,7 @@ def _coup_sur(combat_doc: dict, attaquant: dict, defenseur: dict, profil: dict,
 	seuil = _hit_threshold(skill, _defense_physique(defenseur))
 	# CHASSEUR FURTIF qui surgit de l'ombre (`_tour_cache`) : son premier coup est sournois.
 	jet = _resoudre_jet(attaquant, defenseur, seuil,
-						furtif=bool(attaquant.pop("frappe_sournoise", False)))
+						furtif=bool(attaquant.pop("frappe_sournoise", False)), arme=profil)
 	roll = jet["roll"]
 	if jet["touche"]:
 		# Formule partagée avec le joueur, les sorts, les compétences et le simulateur.
@@ -8919,7 +8965,7 @@ def _frapper_monstre_coup(combat_doc: dict, attaquant: dict, monstre: dict, prof
 	"""UN coup d'une arme (cf. `_frapper_monstre`) : jet, localisation, dégâts, journal,
 	effet d'arme. `skill`/`notation` viennent de `coups_du_profil`, `furtif` de l'attaque."""
 	seuil = _hit_threshold(skill - _malus_provoque(combat_doc, attaquant, monstre), _defense_physique(monstre))
-	jet = _resoudre_jet(attaquant, monstre, seuil, furtif=furtif)
+	jet = _resoudre_jet(attaquant, monstre, seuil, furtif=furtif, arme=profil)
 	roll = jet["roll"]
 	if not jet["touche"]:
 		combat_doc["log"].append(_avec_vfx({

@@ -32,6 +32,8 @@ COLONNES_FIXES = (
 	("des", "Dés (moy.)", "attaque", fabrication.CLE_DES),
 	("bonus_cc", "CC", "attaque", "bonus_cc"),
 	("bonus_cd", "CD", "attaque", "bonus_cd"),
+	("bonus_crit", "Crit. %", "attaque", "bonus_crit"),
+	("bonus_crit_degats", "Dég. crit. %", "attaque", "bonus_crit_degats"),
 	("portee", "Portée", "attaque", "portee"),
 	("bonus_initiative", "Init.", "attaque", "bonus_initiative"),
 	("bonus_pa", "PA", "defense", "bonus_pa"),

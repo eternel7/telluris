@@ -225,6 +225,8 @@ def puissance(doc: dict, fam: str, zones: dict, characters, character_stats) -> 
 		c["toucher"] = cc * POIDS["toucher"]
 	else:
 		c["toucher"] = (cc + cd) / 2 * POIDS["toucher"]
+	# Critique d'arme : 1 point de fenêtre ≈ 1,5 de toucher, 15 % de puissance ≈ 1 (critiques_table).
+	c["critique"] = (_num(doc.get("bonus_crit")) * 1.5 + _num(doc.get("bonus_crit_degats")) / 15) * POIDS["toucher"]
 	# PA : la zone de la pièce, ou partout si aucun de ses slots n'en couvre une.
 	pzone = 1.0
 	for s in doc.get("slots") or []:
