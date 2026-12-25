@@ -480,7 +480,7 @@ Remarque de l'Auteur : « La règle un gardien vaincu ne revient pas, et peut ê
 | Le démon | Asmodée |
 | Son moyen | Un pacte ancien, transmis par le sang |
 | Lucifer | Il l'ignore |
-| Indices | Des traces ambiguës, jamais confirmées |
+| Indices | Des traces ambiguës, jamais confirmées : le convive qui boite, les roses du Palatin, le défaut de la balance |
 | Parallèle Grégoire / Métatron | Gardé, suggéré |
 | Douzième phrase | Tue volontairement ; Grégoire s'en doute, rien de plus |
 | Le peuple | Oublié des deux visages |

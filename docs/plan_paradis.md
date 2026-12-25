@@ -195,7 +195,7 @@ Dans les deux cas, les dialogues changent, la quête close reste au carnet, et r
 ## 13. Arbitrages du 25/12/2026 — rien en jeu
 
 - ⚠️ **Vérité pour l'Auteur seul** : **Asmodée** corrompt les grandes familles par un **pacte ancien** qui passe par le sang ; il vise le pied-à-terre du Paradis sur Telluris. Lucifer l'ignore. Jamais confirmé au joueur.
-- **Traces ambiguës** (propositions, à valider) :
+- **Traces ambiguës** (les trois validées par l'Auteur, à écrire en jeu) :
   - chez Marozia, sous les visages repeints des fresques, un convive couronné qui boite ; Albéric parle d'un aïeul goutteux ;
   - dans les chambres du vent (Hekla), Asmodée demande des nouvelles des roses du Palatin ; il en demande aussi d'autres cités ;
   - Raphaël, qui l'enchaîna, retrouve sur la balance le même défaut chez des Romains de générations différentes ; il accuse la balance.
