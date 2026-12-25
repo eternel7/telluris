@@ -1,0 +1,109 @@
+# Marchands de Rome (Auteur, 25/12/2026) : contenu authoré, cases, règle de nuit par visage, prompts.
+# Le dump le plus récent peut DÉJÀ contenir le lot (CLAUDE.md §14 bis) : on construit contre le dump privé de lui.
+import os
+import sys
+
+import pytest
+
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RACINE, "dev"))
+
+import gabarits_rome as rome  # noqa: E402
+import gen_images_magasins as images  # noqa: E402
+import gen_images_nuit_rome as nuit_rome  # noqa: E402
+import gen_rome_magasins as lot  # noqa: E402
+from utils import enseignes, horaires  # noqa: E402
+
+LABELS = [b[1] for b in rome.SAINTE + rome.IVRE + rome.PEUPLE] + rome.AUBERGES
+IDS = {"lieu:" + rome.slug(l) for l in LABELS}
+
+
+@pytest.fixture(scope="module")
+def base():
+	docs = lot.spec_outils.charger(lot.spec_outils._dump_le_plus_recent())
+	return [d for d in docs if d["_id"] not in IDS
+			and not (d.get("type") == "connection" and any(n.get("lieu") in IDS for n in d.get("nodes") or []))]
+
+
+@pytest.fixture(scope="module")
+def docs(base):
+	repertoire = lot.spec_outils.constantes_source(
+		os.path.join(RACINE, "utils", "recrutement.py"),
+		{"PRENOMS", "NOMS", "PRENOM_RACE_MUTUALISEE", "PRENOM_MUTUALISE_PROBA"})
+	return lot.construire(base, repertoire)[0]
+
+
+def test_chaque_toponyme_a_son_visage_son_decor_et_son_ancre():
+	assert set(rome.QUARTIERS) == set(enseignes.TOPONYMES_PAR_LIEU[rome.CITE]) == set(lot.ANCRES)
+	assert {v for v, _ in rome.QUARTIERS.values()} == set(rome.VISAGES) == set(lot.ENCEINTES)
+	assert {rome.quartier(l) for l in LABELS} == set(rome.QUARTIERS)      # aucun quartier vide
+	assert len(IDS) == len(LABELS)
+	for visage, boutiques in (("sainte", rome.SAINTE), ("ivre", rome.IVRE), ("peuple", rome.PEUPLE)):
+		assert {rome.visage(b[1]) for b in boutiques} == {visage}
+
+
+def test_chaque_lieu_est_atteignable_et_dans_son_quartier(docs, base):
+	cells = next(d for d in base if d["_id"] == rome.CITE)["cells"]
+	visages = {d["_id"]: rome.visage(d["label"]) for d in docs if d["type"] == "lieu"}
+	assert set(visages) == IDS
+	cases = []
+	for d in docs:
+		if d["type"] == "connection":
+			ici, la = d["nodes"]
+			x, y = ici["pos"]
+			assert cells[y][x] == 1 and lot.permise(visages[la["lieu"]], x, y), la["lieu"]
+			cases.append((x, y))
+	assert len(set(cases)) == len(IDS)
+
+
+def test_la_nuit_la_ville_sainte_ferme_et_l_ivre_reste_ouverte(docs):
+	for d in docs:
+		if d["type"] == "lieu" and rome.visage(d["label"]) != "peuple":
+			assert horaires.ouvert_la_nuit(d) == (rome.visage(d["label"]) == "ivre"), d["_id"]
+
+
+def test_chaque_boutique_a_un_tenancier_en_base(docs, base):
+	pnj = {d["_id"] for d in base if d["_id"].startswith("pnj:marchand_")}
+	noms = []
+	for d in docs:
+		if d["type"] == "lieu" and d["categorie"] != "auberge":
+			assert d["pnj"][0]["character"] in pnj
+			noms.append(d["pnj"][0]["nom"])
+	assert len(set(noms)) == len(noms)
+
+
+def test_les_prompts_suivent_le_visage_du_quartier(docs):
+	entrees, ignores = images.entrees_de_cite({d["_id"]: d for d in docs if d["type"] == "lieu"}, rome.CITE, "Rome")
+	assert not ignores and {e["key"] for e in entrees} == IDS
+	labels = {d["_id"]: d["label"] for d in docs if d["type"] == "lieu"}
+	for e in entrees:
+		v = rome.VISAGES[rome.visage(labels[e["key"]])]
+		assert v["style"] in e["image"]["prompt"], e["key"]
+		assert images.ARCHITECTURE_DEFAUT["style"] not in e["image"]["prompt"]
+		assert labels[e["key"]] not in e["image"]["prompt"]              # aucun nom propre peint en enseigne
+		if e["portrait"]:
+			assert v.get("tenue_fr", images.TENUE_FR) in e["portrait"]["prompt"]
+
+
+def test_une_autre_cite_garde_son_gabarit():
+	assert images.visage_de("lieu:orleans", "du Martroi") == {}
+	assert images.architecture("lieu:orleans", "du Martroi") == images.ARCHITECTURE_DEFAUT
+
+
+def test_prompt_de_nuit_par_visage(docs):
+	jour = {d["_id"]: "x01.jpg" for d in docs if d["type"] == "lieu"}
+	entrees = nuit_rome.entrees(docs, jour)
+	assert set(entrees) == IDS
+	for lid, e in entrees.items():
+		visage = rome.visage(e["label"])
+		assert (nuit_rome.OUVERT_IVRE in e["prompt"]) == (visage == "ivre"), lid
+		assert ("CLOS pour la nuit" in e["prompt"]) == (visage == "sainte"), lid
+
+
+def test_aucun_import_sans_toutes_ses_images(docs):
+	complets = {d["_id"]: "i.jpg" for d in docs if d["type"] == "lieu"}
+	jour, nuit = {"images": complets, "portraits": complets}, {"images": complets}
+	finis, manques = lot.poser_images(docs, jour, nuit, lambda genre, f: True)
+	assert not manques and all(d["images_nuit"] == ["i.jpg"] for d in finis if d["type"] == "lieu")
+	assert lot.poser_images(docs, jour, {}, lambda genre, f: True)[1]
+	assert lot.poser_images(docs, jour, nuit, lambda genre, f: False)[1]

@@ -208,13 +208,21 @@ def tirage_tenancier(rng):
 	return [rng.choice(AGES), rng.choice(CORPS), rng.choice(CHEVEUX), rng.choice(ALLURES)]
 
 
-def prompt_tenancier(race, sexe, categorie, cite_nom, tirage, variante=0, client=None):
+TENUE_FR = "Tenue de travail usée et crédible"
+
+
+def prompt_tenancier(race, sexe, categorie, cite_nom, tirage, variante=0, client=None, gabarit=None, visage=None):
 	"""PURE. Prompt du gabarit §2 pour un tenancier (aucun nom propre) ; `variante` choisit
-	l'exemple d'objet, de tenue et de décor du métier."""
+	l'exemple d'objet, de tenue et de décor du métier. `gabarit` (écrit pour CE lieu) les remplace ;
+	`visage` : ton de la tenue et du lieu, propre au quartier."""
 	f = sexe == "F"
 	une_f, un_m, marqueur = LIGNEES.get(race, LIGNEES["humain"])
-	qui, variantes = PORTRAIT_VARIANTES[categorie]
-	objet, tenue, decor = variantes[variante % len(variantes)]
+	if gabarit:
+		qui, objet, tenue, decor = (gabarit[k] for k in ("qui", "objet", "tenue", "decor"))
+	else:
+		qui, variantes = PORTRAIT_VARIANTES[categorie]
+		objet, tenue, decor = variantes[variante % len(variantes)]
+	visage = visage or {}
 	corps = ", ".join(_accord(t, f) for t in tirage)
 	il = "Elle" if f else "Il"
 	sujet = (une_f if f else un_m) + (f" {corps}" if corps else "") + (f", {_accord(marqueur, f)}" if marqueur else "")
@@ -243,9 +251,9 @@ def prompt_tenancier(race, sexe, categorie, cite_nom, tirage, variante=0, client
 			f"derrière son comptoir, légèrement décalé{'e' if f else ''} du centre, et regarde droit vers le "
 			f"spectateur avec l'assurance d'un{'e' if f else ''} commerçant{'e' if f else ''} ; "
 			f"{il.lower()} lui présente un produit de son métier — {objet}, par exemple, ou tout autre qui "
-			f"te paraît plus parlant. {echelle}Tenue de travail usée et crédible, à inventer : on pourrait y voir "
+			f"te paraît plus parlant. {echelle}{visage.get('tenue_fr', TENUE_FR)}, à inventer : on pourrait y voir "
 			f"{tenue}, mais rien n'est imposé. Tout autour, l'intérieur de la boutique, par exemple : {decor}. "
-			f"{LIBERTE_FR} "
+			f"{visage.get('ambiance_fr', '')}{LIBERTE_FR} "
 			f"La rue n'apparaît qu'au fond, petite, à travers la porte ou la vitrine. "
 			f"{FOULE_FR} {STYLE_FR}")
 
@@ -406,14 +414,28 @@ ARCHITECTURE_EN = {
 }
 
 
-def architecture(cite):
-	"""PURE. Bloc d'architecture de `cite` (repli : le gabarit pierre et colombages)."""
-	return {**ARCHITECTURE_DEFAUT, **ARCHITECTURE_EN.get(cite, {})}
+# Cité à plusieurs VISAGES (Auteur, 25/12 : Rome sainte, ivre, du peuple) : chaque toponyme en porte un, qui
+# prime sur l'architecture de la cité (dev/gabarits_rome.py). Cité absente ⇒ un seul visage, rien ne change.
+from gabarits_rome import (  # noqa: E402
+	CITE as ROME, GABARITS as GABARITS_LIEU, QUARTIERS as QUARTIERS_ROME, VISAGES as VISAGES_ROME)
+QUARTIERS_EN[ROME] = {t: decor for t, (_, decor) in QUARTIERS_ROME.items()}
+VISAGES = {ROME: VISAGES_ROME}
+VISAGE_DU_QUARTIER = {ROME: {t: v for t, (v, _) in QUARTIERS_ROME.items()}}
 
 
-def style_en(cite):
+def visage_de(cite, quartier):
+	"""PURE. Le bloc du visage que porte ce quartier, {} pour une cité d'un seul tenant."""
+	return VISAGES.get(cite, {}).get(VISAGE_DU_QUARTIER.get(cite, {}).get(quartier), {})
+
+
+def architecture(cite, quartier=None):
+	"""PURE. Bloc d'architecture de `cite` (repli : le gabarit pierre et colombages), visage du quartier compris."""
+	return {**ARCHITECTURE_DEFAUT, **ARCHITECTURE_EN.get(cite, {}), **visage_de(cite, quartier)}
+
+
+def style_en(cite, quartier=None):
 	"""PURE. `STYLE` dont la phrase d'architecture suit la cité."""
-	return STYLE.replace(ARCHITECTURE_DEFAUT["style"], architecture(cite)["style"])
+	return STYLE.replace(ARCHITECTURE_DEFAUT["style"], architecture(cite, quartier)["style"])
 
 # Lignée : (homme, femme, repère d'échelle) — repère reconnaissable, jamais une règle de corps.
 LIGNEES_EN = {
@@ -579,15 +601,16 @@ def tirage_axe(axe, options, cle):
 	return random.Random(zlib.crc32(f"{axe}|{cle}".encode())).choice(options)
 
 
-def variete_facade(cle, categorie=None, cite=None):
+def variete_facade(cle, categorie=None, cite=None, quartier=None):
 	"""PURE. Point de vue, scène de rue, état de la maison, densité — dans cet ordre, en une phrase.
 	Grand magasin ou grand atelier (`CATEGORIES_GRANDES`) : aucun état dépréciatif. États de la maison
 	propres à la cité s'il y en a (`ARCHITECTURE_EN[cite]["etats"]`)."""
-	tous = architecture(cite).get("etats") or ETATS_MAISON
+	archi = architecture(cite, quartier)
+	tous = archi.get("etats") or ETATS_MAISON
 	etats = ([e for e in tous if e[0] not in ETATS_DEPRECIATIFS] if categorie in CATEGORIES_GRANDES
 			 else tous)
 	return " ".join(tirage_axe(axe, opts, cle)[1] for axe, opts in
-					(("vue", POINTS_DE_VUE), ("scene", SCENES_RUE), ("etat", etats))) \
+					(("vue", POINTS_DE_VUE), ("scene", archi.get("scenes") or SCENES_RUE), ("etat", etats))) \
 		+ " " + animation_rue(cle)[1]
 
 
@@ -653,12 +676,16 @@ def quartier_de(label, cite):
 	return None
 
 
-def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variante=0, lid=None):
+def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variante=0, lid=None, gabarit=None):
 	"""PURE. Prompt du gabarit §1 bis, en phrases. Ni le nom de la boutique ni celui du tenancier.
 	Le tenancier EST la personne de l'image 1 (son portrait, joint en référence) ; lignée et traits
 	— ceux qui ont servi à générer ce portrait — ne font que la confirmer."""
-	boutique, variantes = FACADE_VARIANTES[categorie]
-	marchandises = variantes[variante % len(variantes)]
+	if gabarit:
+		boutique, marchandises = gabarit["boutique"], gabarit["marchandises"]
+	else:
+		boutique, variantes = FACADE_VARIANTES[categorie]
+		marchandises = variantes[variante % len(variantes)]
+	batiment = (gabarit or {}).get("batiment") or BATIMENT_GRANDE_MAISON.get(categorie)
 	t = quartier_de(label, cite)
 	lieu = QUARTIERS_EN[cite][t] if t else f"in a street of the walled city of {cite_nom}"
 	# Boutique HORS LES MURS (`HORS_LES_MURS`) : son hameau remplace la rue de la cité.
@@ -685,17 +712,17 @@ def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variant
 				   "shopkeeper's chest, the furniture and tools are made for humans and look large "
 				   "next to the shopkeeper, and any human customer at the window is twice as tall.")
 	echelle = " " + echelle_scene(race) + echelle.lstrip()
-	rue = variete_facade(lid or label, categorie, cite)
-	archi = architecture(cite)
+	rue = variete_facade(lid or label, categorie, cite, t)
+	archi = architecture(cite, t)
 	# Grande maison : un grand bâtiment (`BATIMENT_GRANDE_MAISON`), pas la maison-boutique d'un
 	# seul comptoir — mêmes garde-fous de tenancier, d'écriture, de foule et de style.
-	if categorie in BATIMENT_GRANDE_MAISON:
+	if batiment:
 		return (f"The person shown in image 1 is the shopkeeper: keep exactly the same face, hair, facial hair, "
 				f"body, skin and clothes as in image 1{tenancier}, but NOT the same pose or expression. "
 				f"Do not reuse the background of image 1. Show this shopkeeper at work at the main entrance "
 				f"of a medieval fantasy {boutique} {situation}, busy with the trade, absorbed in the task, "
 				f"not looking at the camera, not posing, not presenting anything to the viewer. "
-				f"The building is {BATIMENT_GRANDE_MAISON[categorie]}. {archi['local']}It is one large permanent building, "
+				f"The building is {batiment}. {archi['local']}It is one large permanent building, "
 				f"much bigger than an ordinary shop, and fills about 80% of the image, seen from the street "
 				f"at a slight angle so that its full size reads at once. The shopkeeper stands in the "
 				f"middle ground at a counter or table just inside the main entrance, clearly visible and "
@@ -704,7 +731,7 @@ def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variant
 				f"The goods of the house are displayed and handled everywhere through its open doors and "
 				f"arches, and are immediately recognizable — for instance {marchandises}, or any other "
 				f"goods of the trade you find more telling. {LIBERTE}"
-				f"{echelle} {rue} {FOULE} {style_en(cite)}")
+				f"{echelle} {rue} {FOULE} {style_en(cite, t)}")
 	# Le portrait le montre face à nous, souriant, qui vend ; la boutique le montre AU TRAVAIL :
 	# lot du 09/10, la pose du portrait était recopiée (consigne de l'auteur).
 	return (f"The person shown in image 1 is the shopkeeper: keep exactly the same face, hair, facial hair, "
@@ -731,7 +758,7 @@ def prompt_magasin(categorie, race, sexe, traits, cite, cite_nom, label, variant
 			f"The goods are displayed on shelves, racks and counters seen through the window and the "
 			f"door, and on the shutter counter, and are immediately recognizable — for instance "
 			f"{marchandises}, or any other goods of the trade you find more telling. {LIBERTE}"
-			f"{echelle} {rue} {FOULE} {style_en(cite)}")
+			f"{echelle} {rue} {FOULE} {style_en(cite, t)}")
 
 
 # Lieux HORS LES MURS : leur décor remplace la rue de la cité (consigne de l'auteur, 10/10 :
@@ -753,6 +780,10 @@ HORS_LES_MURS = {
 }
 
 
+AUBERGE_SCENE = ("wide open door and windows revealing a warm firelit common room with long tables, travelers "
+				 "eating and drinking, barrels and benches outside the door, a stable yard to one side")
+
+
 def prompt_auberge(cite, cite_nom, quartier, lid=None):
 	"""PURE. Façade d'auberge (§1 bis sans tenancier : aucun PNJ n'y est posté). Aucun nom propre.
 	`lid` dans `HORS_LES_MURS` : relais de hameau, hors de la cité."""
@@ -761,14 +792,14 @@ def prompt_auberge(cite, cite_nom, quartier, lid=None):
 	else:
 		lieu = QUARTIERS_EN.get(cite, {}).get(quartier) or f"in a street of the walled city of {cite_nom}"
 		cadre = f"inn and tavern in the city of {cite_nom}, {lieu}"
+	archi = architecture(cite, quartier)
 	return (f"The front of a large medieval fantasy {cadre}. The inn "
 			# Pas d'enseigne : « a hanging sign showing only a painted emblem » → faux texte peint ; sans
 			# enseigne, il l'a écrit sur un bandeau de façade (essais du 09/10).
 			f"fills about 80% of the image, seen from the street in a three-quarter view: "
-			f"{architecture(cite)['auberge']} — no hanging sign, no signboard, no name board "
-			f"or plaque above the door —, wide open door and "
-			f"windows revealing a warm firelit common room with long tables, travelers eating and drinking, "
-			f"barrels and benches outside the door, a stable yard to one side. {variete_facade(lid or quartier or cite, None, cite)} {FOULE} {style_en(cite)}")
+			f"{archi['auberge']} — no hanging sign, no signboard, no name board "
+			f"or plaque above the door —, {archi.get('auberge_scene', AUBERGE_SCENE)}. "
+			f"{variete_facade(lid or quartier or cite, None, cite, quartier)} {FOULE} {style_en(cite, quartier)}")
 
 
 # ══ Lot ═══════════════════════════════════════════════════════════════════════════
@@ -796,7 +827,8 @@ def entrees_de_cite(lieux, cite, cite_nom, sauf=()):
 			continue
 		pnj = (lieu.get("pnj") or [{}])[0]
 		m = PORTRAIT_GENERIQUE.match(str(pnj.get("portrait") or ""))
-		if not m or cat not in METIERS or not lieu.get("image"):
+		gabarit = GABARITS_LIEU.get(lid)
+		if not m or not (gabarit or cat in METIERS) or not lieu.get("image"):
 			ignores.append(f"{lid} ({cat}, portrait {pnj.get('portrait') or '—'}, image {lieu.get('image') or '—'})")
 			continue
 		race = "humain" if m.group(1) == "humaine" else m.group(1)
@@ -807,9 +839,11 @@ def entrees_de_cite(lieux, cite, cite_nom, sauf=()):
 			"key": lid, "categorie": cat, "race": race, "sexe": sexe, "tenancier": pnj.get("nom"),
 			"quartier": quartier_de(label, cite), "tirage": tirage, "variante": v,
 			"portrait": {"base": f"marchand_{race}_{sexe.lower()}_{cat}",
-						 "prompt": prompt_tenancier(race, sexe, cat, cite_nom, tirage, v, client_de(lid))},
+						 "prompt": prompt_tenancier(race, sexe, cat, cite_nom, tirage, v, client_de(lid), gabarit,
+												   visage_de(cite, quartier_de(label, cite)))},
 			"image": {"base": base_image(lieu["image"], cite),
-					  "prompt": prompt_magasin(cat, race, sexe, traits_en(tirage), cite, cite_nom, label, v, lid)},
+					  "prompt": prompt_magasin(cat, race, sexe, traits_en(tirage), cite, cite_nom, label, v, lid,
+											   gabarit)},
 		})
 	return entrees, ignores
 
