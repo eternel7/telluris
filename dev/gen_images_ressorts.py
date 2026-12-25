@@ -75,18 +75,31 @@ lot.IMAGES = {
 		"planche, une jeune naine sans barbe souffle sur les braises, un enfant ogre plus haut que les autres, au teint de peau humain, jamais vert, porte un seau, un "
 		"hobbit et un elfe jouent aux osselets, un enfant félin aux oreilles de chat guette par-dessus la planche. Lumière dorée de fin d'après-midi, fumée "
 		"fine, linge qui sèche sur une corde. " + lot.STYLE),
+	"cour_des_moineaux_auxerre01_nuit01.webp": ("La cour des Moineaux, la nuit", lot.cur.TOWNS,
+		"Réalise l'image de nuit de la cour montrée par l'image 1, format paysage large 16:9 : même cadrage, mêmes murs, mêmes poutres nues, même rempart, même porche, "
+		"mêmes objets à la même place. Nuit claire, ciel bleu profond et étoiles entre les poutres, un croissant de lune au-dessus du rempart. La seule lumière chaude vient "
+		"des braises du brasero et de la lueur rouge du mur de la forge ; la lanterne de la ruelle est éteinte. Les enfants dorment sur les paillasses contre le mur "
+		"tiède, serrés sous les couvertures, tout habillés, seuls leurs cheveux dépassent ; un seul veille, assis près des braises, une couverture sur les épaules : un petit "
+		"humain. Les moineaux dorment en boule sur les poutres. Plus personne debout ni attablé, le pain rangé. " + lot.STYLE),
 }
 
 ENFANT, CHEFFE, BORGNE = list(lot.IMAGES)[:3]
-REFERENCES = {CHEFFE: [ENFANT], BORGNE: [ENFANT, CHEFFE]}
+COUR, COUR_NUIT = list(lot.IMAGES)[-2:]
+REFERENCES = {CHEFFE: [ENFANT], BORGNE: [ENFANT, CHEFFE], COUR_NUIT: [COUR]}
 # Portraits déjà au dépôt joints en référence
-MODELES = {"architecte_Aélis_de_Montfaucon_pied_de_l_arbre01.webp": ["architecte_Aélis_de_Montfaucon_transparent.webp"]}
+MODELES = {"architecte_Aélis_de_Montfaucon_pied_de_l_arbre01.webp": ["architecte_Aélis_de_Montfaucon_transparent.webp"],
+		   COUR: [COUR]}   # en place : la v1 (ogre gardé par l'Auteur) + le Félin de la v2, montés à la main ; v1 et v2 dans anciennes/
 MEME = {
 	CHEFFE: ("L'image 1 montre cette même personne six ans plus tôt, enfant. Garde exactement son visage, vieilli de six ans : mêmes "
 			 "yeux, mêmes taches de rousseur, même nez, mêmes oreilles, même couleur de cheveux, même manteau, plus usé et mieux à "
 			 "sa taille. Ne reprends ni sa pose, ni son décor. "),
 	BORGNE: ("L'image 1 montre cette même personne enfant, l'image 2 la montre à l'âge voulu. Garde exactement le visage, les "
 			 "cheveux, la carrure et la tenue de l'image 2. Ne reprends ni sa pose, ni son expression. "),
+	COUR: ("L'image 1 montre déjà cette scène : reproduis-la à l'identique (cadrage, décor, lumière, objets, tous les autres enfants) et corrige seulement deux personnages. "
+		   "1) À droite, l'enfant accoudé à la planche : un enfant au visage humain, à la peau humaine lisse, au nez humain, avec des cheveux bruns en bataille d'où dépassent deux "
+		   "petites oreilles de chat, et une fine queue ; des mains humaines, des chausses et des souliers ; aucune fourrure, aucun museau, aucune moustache de chat. "
+		   "2) Au fond, celui qui porte les seaux : un enfant ogre d'une dizaine d'années, au visage rond et enfantin, aux joues pleines, aux cheveux châtains ébouriffés, à la "
+		   "peau claire et rosée, à peine plus grand et plus large que les autres enfants, dans des vêtements trop grands. "),
 }
 
 
@@ -95,7 +108,7 @@ def requete(cle):
 	req = lot.magasins.requete_gemini(lot.IMAGES[cle][2] + (" " + MEME[cle].strip() if cle in MEME else ""))
 	refs = []
 	for r in REFERENCES.get(cle, []) + MODELES.get(cle, []):
-		with open(os.path.join(PNJ_DIR, r), "rb") as f:
+		with open(os.path.join(lot.IMAGES[r][1] if r in lot.IMAGES else PNJ_DIR, r), "rb") as f:
 			refs.append({"inlineData": {"mimeType": "image/webp", "data": base64.b64encode(f.read()).decode()}})
 	req["contents"][0]["parts"][:0] = refs
 	return req
