@@ -5394,8 +5394,7 @@
     },
     "bonus_degats": 6,
     "bonus_degats_dice": 8,
-    "bonus_cd": 3,
-    "bonus_cc": -4,
+    "bonus_cc": -1,
     "deux_mains": true,
     "bonus_crit_degats": 50
   },
@@ -5844,10 +5843,8 @@
     },
     "bonus_degats": 5,
     "bonus_degats_dice": 10,
-    "bonus_cd": 2,
     "bonus_malus_depl": -1,
     "deux_mains": true,
-    "bonus_cc": -2,
     "bonus_crit_degats": 30
   },
   {
@@ -11860,7 +11857,7 @@
     },
     "bonus_degats": 2,
     "bonus_degats_dice": 4,
-    "bonus_cd": 2,
+    "bonus_cc": 2,
     "bonus_crit": 2,
     "bonus_crit_degats": 15
   },

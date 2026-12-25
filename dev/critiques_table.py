@@ -99,7 +99,13 @@ def cle_toucher(doc: dict) -> str:
 
 def convertir_arme(doc: dict) -> dict:
 	"""Copie de l'arme de BASE `doc` après l'échange ; `doc` lui-même si rien ne change ou si l'arme
-	porte déjà du critique (relance sans effet)."""
+	porte déjà du critique (relance sans effet). Une arme de MÊLÉE touche sous CC : son `bonus_cd`,
+	inerte, passe d'abord en `bonus_cc` (Épée de bourreau, Flamberge, Yoroi-doshi)."""
+	if cle_toucher(doc) == "bonus_cc" and doc.get("bonus_cd"):
+		doc = dict(doc)
+		doc["bonus_cc"] = int(doc.get("bonus_cc") or 0) + int(doc.pop("bonus_cd"))
+		if not doc["bonus_cc"]:
+			doc.pop("bonus_cc")
 	if any(doc.get(cle) for cle in CLES):
 		return doc
 	cede, fenetre, puissance = EXCEPTIONS.get(slug(doc.get("_id"))) or BAREME[famille(doc)]

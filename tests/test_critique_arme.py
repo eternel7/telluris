@@ -191,22 +191,33 @@ def test_variante_faconnee_entre_le_dump_et_l_import_rattrapee():
 	assert lot["item:v"]["bonus_crit_degats"] == base["bonus_crit_degats"]
 
 
-# ── Armes de jet : toucher sous CD (Auteur, 25/12/2026) ──────────────────────────
+# ── Armes de tir et de jet : toucher sous CD (Auteur, 25/12/2026) ──────────────────────────
 
-def test_le_toucher_d_une_matiere_vaut_cd_sur_une_arme_de_jet():
+@pytest.mark.parametrize("tag", ["jet", "tir"])
+def test_le_toucher_d_une_matiere_vaut_cd_a_distance(tag):
 	mat = {"_id": "item:m", "fabrication": {"nom": "m", "modificateurs": {"bonus_cc": 2}}}
-	jet = fabrication.appliquer_modificateurs(_arme("j", ["jet", "legere"], bonus_cd=1), [(mat, 1)])
+	jet = fabrication.appliquer_modificateurs(_arme("j", [tag], bonus_cd=1), [(mat, 1)])
 	assert jet["bonus_cd"] == 3 and "bonus_cc" not in jet
 	cac = fabrication.appliquer_modificateurs(_arme("c", ["cac", "legere"], bonus_cc=1), [(mat, 1)])
 	assert cac["bonus_cc"] == 3 and "bonus_cd" not in cac
 
 
-def test_variante_de_jet_en_base_son_toucher_passe_sous_cd():
+def test_le_cd_d_une_arme_de_melee_passe_en_cc_meme_deja_critique():
+	cede, _f, _p = table.BAREME["lourde_tranchante"]
+	tags = ["cac", "tranchant", "lourde"]
+	neuf = table.convertir_arme(_arme("x", tags, bonus_cc=-1, bonus_cd=cede + 2))
+	assert neuf["bonus_cc"] == 1 and "bonus_cd" not in neuf
+	deja = table.convertir_arme(_arme("x", tags, bonus_cd=2, bonus_crit_degats=30))
+	assert deja["bonus_cc"] == 2 and "bonus_cd" not in deja and deja["bonus_crit_degats"] == 30
+
+
+@pytest.mark.parametrize("tag", ["jet", "tir"])
+def test_variante_a_distance_en_base_son_toucher_passe_sous_cd(tag):
 	docs = {d["_id"]: d for d in (
-		_arme("j", ["jet", "legere"], sous_categorie="", bonus_cd=0),
+		_arme("j", [tag], sous_categorie="", bonus_cd=0),
 		{"_id": "item:m", "type": "item", "categorie": "composant",
 		 "fabrication": {"nom": "m", "modificateurs": {"bonus_cc": 2}}},
-		_arme("v", ["jet", "legere"], bonus_cc=2, fabrication={
+		_arme("v", [tag], bonus_cc=2, fabrication={
 			"base_item": "item:j", "matieres": [{"item": "item:m", "quantite": 1}]}))}
 	lot, _ = gen.generer(docs)
 	assert lot["item:v"]["bonus_cd"] == 2 and "bonus_cc" not in lot["item:v"]

@@ -478,11 +478,11 @@ def _composer_des(des_base, des_matieres: list):
 	return "+".join(termes)
 
 
-def toucher_du_jet(base_doc, valeurs: dict) -> dict:
-	"""Une arme de JET touche sous CD : la précision `bonus_cc` apportée par une matière y vaut
+def toucher_a_distance(base_doc, valeurs: dict) -> dict:
+	"""Une arme de TIR ou de JET touche sous CD : la précision `bonus_cc` apportée par une matière y vaut
 	`bonus_cd` (sinon elle serait inerte). `valeurs` mutée et rendue ; autres pièces intactes."""
 	base = base_doc or {}
-	if base.get("categorie") != "arme" or "jet" not in (base.get("tags") or []):
+	if base.get("categorie") != "arme" or not {"tir", "jet"} & set(base.get("tags") or []):
 		return valeurs
 	cc = valeurs.pop("bonus_cc", 0) or 0
 	if cc:
@@ -562,7 +562,7 @@ def appliquer_modificateurs(base_doc: dict, matieres_docs: list) -> dict:
 		if nettoye:
 			sortie[cle] = nettoye
 	borner_hors_famille(base_doc, sortie)
-	toucher_du_jet(base_doc, sortie)
+	toucher_a_distance(base_doc, sortie)
 	if pouvoirs:
 		# Les pouvoirs du base restent (un trophée légendaire retravaillé garde le sien).
 		propres = [e for e in (base_doc or {}).get(CLE_POUVOIRS) or []]

@@ -6,7 +6,7 @@ UN SEUL lot, le DELTA seul, doc complet repris du dump (PUT complet à l'import)
   1. armes de base ;
   2. matières de fabrication concernées (bloc de `gen_fabrication_matieres.MATIERES`) ;
   3. variantes sur mesure des deux, recalculées (`fabrication.appliquer_modificateurs`), seuls le toucher
-     et le critique bougent ; sur une arme de JET (touche sous CD), leur `bonus_cc` devient `bonus_cd`.
+     et le critique bougent ; sur une arme de TIR ou de JET (touche sous CD), leur `bonus_cc` devient `bonus_cd`.
 Relance sur base à jour ⇒ aucun fichier. `--avec` : lot pas encore importé, joint à la sortie (un seul
 fichier à importer).
 
@@ -60,8 +60,8 @@ def _arme(doc: dict) -> dict:
 	return table.convertir_arme(doc)
 
 
-def _toucher_du_jet(doc: dict) -> dict:
-	return fabrication.toucher_du_jet(doc, dict(doc)) if doc.get("bonus_cc") else doc
+def _toucher_a_distance(doc: dict) -> dict:
+	return fabrication.toucher_a_distance(doc, dict(doc)) if doc.get("bonus_cc") else doc
 
 
 def _matiere(doc: dict) -> dict:
@@ -92,7 +92,7 @@ def generer(docs: dict) -> tuple[dict, list]:
 		if base_id not in items or any(m not in items for m, _q in mats):
 			avis.append(f"{item_id} : base ou matière absente — ignorée")
 			continue
-		doc = _toucher_du_jet(doc)
+		doc = _toucher_a_distance(doc)
 		apres = fabrication.appliquer_modificateurs(neufs[base_id], [(neufs[m], q) for m, q in mats])
 		if all(neufs[i] is items[i] for i in [base_id] + [m for m, _q in mats]):
 			# Façonnée en jeu entre le dump et l'import : sa recette a le critique, pas elle.
