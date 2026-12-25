@@ -371,7 +371,7 @@ décisions et points à vérifier en fin de `docs/archives/lore/personnages/2026
 - [x] **En jeu** (`dev/gen_ressorts_emotionnels.py`, un fichier à importer) : Églantine à Auxerre (recherche en 45 min, cour des
   Moineaux, caisse, vol de nuit), Colombe et Marjolaine à Lutècia, Pasquino à Rome (registre, trois issues), Aélis qui s'arrête,
   Élise à la seconde visite. Moteur : `retard_min` (escorte), `expire_h` (apport), conditions `quete_echouee` / `quete_retard`.
-- [ ] **Image propre à la cour des Moineaux** : elle montre pour l'instant une vue de la cour des Miracles de Lutècia.
+- [x] **Image de la cour des Moineaux** générée (jour) ; la nuit affiche la même vue.
 - [ ] **Babylone** : Aélis y propose la suite ; à ouvrir avec la cité (§ 13).
 
 ## 13. Le monde

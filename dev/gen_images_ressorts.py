@@ -3,6 +3,7 @@
 # Portraits des ressorts émotionnels (lot accepté par l'Auteur le 25/12/2026), en LOT Gemini (CLAUDE.md règle 22) : Pasquino,
 # et Églantine en TROIS lots successifs, chaque portrait joint en référence au suivant (`REFERENCES`) pour garder le même visage.
 # Puis Marjolaine et Aélis au pied de l'arbre, d'après son portrait en jeu (accord du même jour). Moteur : dev/gen_images_curiosites.py.
+# Enfin la cour des Moineaux (lieu, accord du même jour).
 # Récit : docs/lore/personnages/20260925_creer_trois_revirements_emotionnels.md.
 #
 #   python dev/gen_images_ressorts.py preparer|compter|avancer   (avancer = PAYANT, accord de l'Auteur ; à rejouer jusqu'à « Terminé »)
@@ -64,6 +65,16 @@ lot.IMAGES = {
 		"après une décision prise. Ne reprends pas la pose de l'image 1.",
 		"le pied d'un arbre colossal : ses racines noueuses, hautes comme des maisons, forment une arche ouverte sur une vallée lointaine et "
 		"une mer pâle ; dalles et marches de pierre moussues, fougères, lumière voilée d'un sous-bois brumeux", f=True)),
+	"cour_des_moineaux_auxerre01.webp": ("La cour des Moineaux (Auxerre)", lot.cur.TOWNS,
+		"Réalise l'image d'une petite cour abandonnée où vit une bande d'enfants, format paysage large 16:9, au pied d'un haut rempart de pierre blonde, "
+		"dans une ville médiévale de Bourgogne. La cour n'a plus de toit : des poutres nues traversent le ciel, et des moineaux s'y sont posés en rang. À gauche, le "
+		"mur noirci d'une forge voisine ; contre ses pierres tièdes, des paillasses, des couvertures dépareillées et des manteaux d'adultes servent de lits. "
+		"Au centre, un brasero fait d'une marmite percée, et tout près un tonneau vide sur lequel personne n'est assis. À droite, une planche posée en travers d'un "
+		"porche bas qui donne sur une ruelle pavée, maisons à colombages et toits de tuiles brunes. Une demi-douzaine d'enfants de cinq à treize ans, "
+		"habillés et chaussés de vêtements rapiécés trop grands, vus de loin à l'échelle de la cour : un petit humain range des croûtons par taille sur une "
+		"planche, une jeune naine sans barbe souffle sur les braises, un enfant ogre plus haut que les autres, au teint de peau humain, jamais vert, porte un seau, un "
+		"hobbit et un elfe jouent aux osselets, un enfant félin aux oreilles de chat guette par-dessus la planche. Lumière dorée de fin d'après-midi, fumée "
+		"fine, linge qui sèche sur une corde. " + lot.STYLE),
 }
 
 ENFANT, CHEFFE, BORGNE = list(lot.IMAGES)[:3]

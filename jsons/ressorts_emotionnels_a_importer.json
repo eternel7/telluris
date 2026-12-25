@@ -2084,7 +2084,7 @@
     "_id": "lieu:la_cour_des_moineaux",
     "type": "lieu",
     "label": "La cour des Moineaux",
-    "image": "cour_des_miracles_lutecia02.webp",
+    "image": "cour_des_moineaux_auxerre01.webp",
     "categorie": "cour_des_miracles",
     "lieu_parent": "lieu:auxerre",
     "texte": "Une cour sans toit au pied du rempart. Des enfants y dorment contre le mur de la forge voisine, qui reste tiède jusqu'au matin.",
@@ -2162,9 +2162,6 @@
         ],
         "description": "Une elfe rousse, debout, un bandeau sur l'œil."
       }
-    ],
-    "images_nuit": [
-      "cour_des_miracles_lutecia01_nuit01.webp"
     ]
   },
   {
