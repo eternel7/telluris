@@ -457,7 +457,7 @@ LIGNEES_EN = {
 	"nain": ("a dwarf man", "a dwarf woman", "so short that the head only reaches the waist of the humans walking past, large head and hands for the size"),
 	"hobbit": ("a halfling man", "a halfling woman", "a grown adult with an adult face, barely reaching the hips of the humans around, barefoot with large hairy feet"),
 	"elfe": ("an elf man", "an elf woman", "ears only slightly elongated to a subtle point"),
-	"ogre": ("an ogre man", "an ogress woman", "towering head and shoulders above the humans around, massive, thick human-toned skin never green, dressed in work clothes"),
+	"ogre": ("an ogre man", "an ogress woman", "towering head and shoulders above the humans around, massive, thick skin of an ordinary fair, rosy or tanned human tone, dressed in work clothes"),
 	"humain": ("a human man", "a human woman", ""),
 	"felin": ("a cat-folk man", "a cat-folk woman", "a fully human face and body with human skin, no fur and no muzzle, pointed cat ears high on the head, a long cat tail and feline eyes"),
 	"oni": ("an oni man", "an oni woman", "a fully human ordinary face with a natural expression, human skin with a barely bluish or greyish tint, two clear horns on the forehead, not a devil nor a demon nor an ogre"),
@@ -522,9 +522,10 @@ FOULE = ("The people in the street are ogres, dwarves, halflings, elves and huma
 		 "hair, in plate armor, smith's aprons or merchant clothes; halflings the height of a human child "
 		 "but grown adults with adult faces, plump or slim, young or wrinkled, barefoot with curly hair, in "
 		 "colorful waistcoats and skirts; "
-		 # Jamais verts (consigne de l'auteur, 09/10) : les teints restent humains, en plus rude.
-		 "huge ogres with human skin tones, weathered, ruddy, tanned or ashen, never green or grey-green — "
-		 "they are not orcs, goblins or trolls; some have small tusks jutting up from the lower lip —, in tunics, furs "
+		 # Jamais verts (consigne de l'auteur, 09/10), dit en POSITIF : nommer la couleur interdite la faisait peindre
+		 # (constat du 23/12, revu à Rome le 25/12).
+		 "huge ogres, massive people with human faces and the very same skin as the humans — fair, rosy, tanned or "
+		 "dark brown —, some with small tusks jutting up from the lower lip, in tunics, furs "
 		 "or armor, towering over the crowd; humans of every origin: adventurers, guards, merchants, "
 		 "pilgrims, peasants. Everyone, elves included, has a natural human skin tone. Everyone wears "
 		 "medieval clothing; nothing modern. A few cat-folk also pass by — human in every way, face included, "

@@ -18,8 +18,9 @@ CITE = "lieu:rome"
 
 # Auteur, 25/12 : le Colisée est en BON ÉTAT — jamais la ruine ébréchée d'aujourd'hui. ⚠️ Écrit dans les seuls quartiers
 # d'où on le voit : mis dans tous les prompts, il apparaissait au bout de presque chaque rue, parfois en ruine (lot 2).
-COLISEE_INTACT = ("a colossal oval arena stands there in perfect condition, complete and undamaged, freshly maintained "
-				  "and in daily use, its top cornice one unbroken level line without any notch or gap, never a ruin")
+COLISEE_INTACT = ("a colossal oval arena stands there exactly as on the day it was finished: four full storeys of "
+				  "smooth clean stone, a statue in every arch, coloured banners on masts all along a perfectly straight, "
+				  "continuous top cornice")
 
 # Toponyme final de l'enseigne → (visage, décor de la rue). Clés = `enseignes.TOPONYMES_PAR_LIEU[CITE]` (testé).
 QUARTIERS = {

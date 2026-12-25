@@ -28,7 +28,7 @@ Gabarits de prompts pour générer les illustrations du jeu (Gemini). Chaque gab
 
 - Formule : « une naine **sans barbe**, aux longues tresses grises… » ; pour un personnage au premier plan : « au visage parfaitement imberbe, sans barbe ni moustache ».
 - Foule : « les nains sont barbus, les naines sont **sans barbe** ».
-- Constat du même lot (23/12/2026) : « aucune peau verte » a rendu des ogres et un elfe VERTS ; dire les teints en positif (« peau claire et rosée ») plutôt que nommer la couleur interdite.
+- Constat du même lot (23/12/2026) : « aucune peau verte » a rendu des ogres et un elfe VERTS ; dire les teints en positif (« peau claire et rosée ») plutôt que nommer la couleur interdite.  Appliqué à la foule des façades (`FOULE`) le 25/12, lot de Rome.
 - PNJ visible dans un décor ET sur un portrait : les deux prompts portent la même description (barbe ou non, cheveux, teint), portrait joint en référence (§ 0.5).
 
 ### 0.2 bis Modèle
