@@ -368,7 +368,7 @@ décisions et points à vérifier en fin de `docs/archives/lore/personnages/2026
 - [x] **Noms et Lignées** (Auteur, 25/12) : Églantine (elfe), Colombe Mercier (hobbit, sœur de Milo, `lieu:la_maison_des_conserves`), Marjolaine (humaine, apprentie
   d'Élise), Pasquino (Félin, guide du pape).
 - [x] **Portraits** générés (`dev/gen_images_ressorts.py`) : Églantine ×3, Pasquino, Marjolaine, Aélis au pied de l'arbre.
-- [x] **En jeu** (`dev/gen_ressorts_emotionnels.py`, un fichier à importer) : Églantine à Auxerre (recherche en 45 min, cour des
+- [x] **En jeu** (importé le 25/12, `dev/gen_ressorts_emotionnels.py`) : Églantine à Auxerre (recherche en 45 min, cour des
   Moineaux, caisse, vol de nuit), Colombe et Marjolaine à Lutècia, Pasquino à Rome (registre, trois issues), Aélis qui s'arrête,
   Élise à la seconde visite. Moteur : `retard_min` (escorte), `expire_h` (apport), conditions `quete_echouee` / `quete_retard`.
 - [x] **Image de la cour des Moineaux** générée, de jour et de nuit.

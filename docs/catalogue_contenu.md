@@ -282,7 +282,7 @@ Verrouillé par `tests/test_traces_grigori.py`.
 
 ### Escortes de progéniture
 - Contenu : `dev/retires/gen_escorte_marchands.py`, `dev/gen_progeniture.py`, `dev/retires/gen_escorte_guilde.py`, `jsons/escorte_aline_varnepierre_a_importer.json`. ⚠️ Aline Varnepierre est dans les DEUX canaux et partage le même id — renommer le lieu ou corriger son prénom ferait diverger les ids **en silence** : `gen_progeniture.py` et cet import se retouchent ensemble.
-- **Ressorts émotionnels** (Auteur 25/12) : `dev/gen_ressorts_emotionnels.py` (textes : `dev/ressorts_emotionnels_textes.py`) → `jsons/ressorts_emotionnels_a_importer.json`, préfixe `re_` sur tout ajout à un arbre existant.
+- **Ressorts émotionnels** (Auteur 25/12) : `dev/gen_ressorts_emotionnels.py` (textes : `dev/ressorts_emotionnels_textes.py`) → `jsons/ressorts_emotionnels_a_importer.json`, préfixe `re_` sur tout ajout à un arbre existant ; en jeu depuis le 25/12.
   - Auxerre : `quete:la_petite_du_lavoir` (Hersende, rang E, `retard_min` 45), `lieu:la_cour_des_moineaux` (rang C à Auxerre ou Lutècia), `quete:la_caisse_des_moineaux` (20 cristaux, `expire_h` 24), vol de nuit par `pnj:eglantine_sous_le_porche` (jets Ag puis Ch, `don` `une_fois`). Gervais reste présent : il tient l'antichambre de Dame Éléonore.
   - Lutècia : Colombe a SON doc (`pnj:colombe_mercier`, copie du tenancier générique : une retouche du générique ne la suit pas sans rejouer le script) ; Marjolaine paraît au Coq dès la 10ᵉ entrée (Élise retrouvée morte).
   - Rome : Pasquino dans neuf lieux, `enigme:le_registre_des_guides` après trois affaires, une issue sur trois : Junia (dénoncer), Livilla (rompre), lui-même (couvrir) — un apport par PNJ.
