@@ -39,7 +39,7 @@ Contenu : `dev/gen_grands_demons.py`. Onze zones **facultatives** à l'écart de
 
 ## Asmodée et Rome (Auteur, 25/12/2026)
 
-⚠️ Vérité pour l'Auteur seul : un pacte ancien, transmis par le sang, livre les grandes familles de Rome à Asmodée. Lucifer l'ignore. Rien ne le confirme au joueur (`docs/plan_paradis.md` § 13).
+⚠️ Vérité pour l'Auteur seul : un pacte ancien, transmis par le sang, livre les grandes familles de Rome à Asmodée. Lucifer l'ignore. Rien ne le confirme au joueur (`docs/plan_paradis.md` § 13). Sa trace : il demande des nouvelles de trois jardins, dont les roses du Palatin (`dev/gen_traces_d_asmodee.py`).
 
 ## Garde-fous d'écriture
 

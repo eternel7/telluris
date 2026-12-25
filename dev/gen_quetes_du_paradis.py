@@ -891,10 +891,17 @@ def alberic():
 				choix("recue", "« Elle me reçoit ? »", "recue",
 					  condition={"quete_active": {"id": q}, "enigme_resolue": {"id": E_FAMILLES}}),
 				choix("qui", "« Qui est Marozia ? »", "qui"),
+				choix("visages", "« Qui a repeint ces visages ? »", "visages"),
 				choix("fin", "(Prendre place sur le banc.)", "fin")),
 			"qui": noeud(
 				"« Une senatrix. » Il redresse une tablette d'un cheveu. « Il y en a douze. On dit “le Sénat” quand elle est "
 				"d'accord, et “certains sénateurs” quand elle ne l'est pas. »", ok()),
+			# Trace ambiguë (docs/plan_paradis.md § 13) : la fève explique la couronne, la goutte explique la jambe.
+			"visages": noeud(
+				"« La famille. On hérite, on fait effacer un cousin. » Au bout de la table peinte, la couleur s'écaille. "
+				"Dessous, un autre convive : une couronne, une jambe emmaillotée, posée sur un tabouret. Albéric suit votre "
+				"regard. « Un aïeul. La couronne, c'est la fève des Saturnales. La jambe, c'est la goutte. » Il souffle sur "
+				"une tablette qui n'a pas de poussière. « Ils boivent bien, dans cette maison. »", ok()),
 			"familles": noeud(
 				"« Sa voix en vaut une. Il lui en faut quatre autres. » Il pousse devant vous quatre tablettes gravées et "
 				"quatre blanches. « Elle sait qui convaincre. Elle ne sait pas avec quoi, et elle déteste demander. Vous "
@@ -945,6 +952,7 @@ def marozia():
 					  action={"service": "don"}),
 				choix("pourquoi", "« Qu'y gagnez-vous ? »", "pourquoi"),
 				choix("plan", "« Il manque un quartier, sur votre plan. »", "plan"),
+				choix("fresques", "« Sur vos fresques, un convive ne pose pas le pied par terre. »", "fresques"),
 				choix("parole", "« À Mu, j'ai parlé avec Échidna. »", "parole", condition=apres(Q_PAROLE)),
 				choix("retour_scelle", "« J'ai franchi la porte. »", "retour_scelle", condition=apres(Q_SCELLER)),
 				choix("retour_refuse", "« J'ai franchi la porte. »", "retour_refuse", condition=apres(Q_REFUSER)),
@@ -954,6 +962,10 @@ def marozia():
 				"je le tiens de ceux qui la gardent. Vous achèteriez un cheval, vous, sur la parole du vendeur ? »", ok()),
 			"plan": noeud("« Je n'y mets que ce que j'ai vu. » Elle suit du doigt le bord du blanc. « J'ai quarante-six ans. "
 						  "J'habite à mille pas. »", ok()),
+			"fresques": noeud(
+				"« Lequel ? » Elle n'attend pas la réponse. « Quatre banquets, quatre maîtres de maison, quatre peintres. Et "
+				"quatre fois la jambe sur un tabouret. » Elle trace un trait net dans la cire. « Mon père l'avait aussi. La "
+				"goutte est la seule chose que nous nous léguions sans testament. »", ok()),
 			"parole": noeud(
 				"Le stylet reste en l'air. « Parlé. Avec elle. » Elle repose l'outil bien droit. « Au Sénat, on m'explique "
 				"qu'on ne parle pas à ces choses. Je leur dirai que cela dépend de qui parle. »", ok()),
@@ -1415,6 +1427,12 @@ def les_archanges():
 		 ("limbes", "« Il y a des ombres, en bas, qui attendent un juge. »", None,
 		  "« Je sais qu'il en manque. » Il montre les plateaux rangés contre le mur, trop nombreux. « On m'a donné une balance "
 		  "pour bien plus d'âmes que je n'en vois passer. »"),
+		 # Trace ambiguë (docs/plan_paradis.md § 13) : l'usure de la balance explique tout, et il s'en contente.
+		 ("penche", "« Elle penche, votre balance. »", None,
+		  "Il pose un poids à gauche, le même à droite. Les plateaux s'égalisent. « Vous voyez. » Il ne retire pas les poids. "
+		  "« Une maison de Rome. L'aïeul, un grain de trop. Le fils, deux. La petite-fille, trois. Toujours du même côté, et ils "
+		  "n'avaient pas vécu pareil. » Il passe le pouce sur le fléau, cherche l'entaille, ne la trouve pas. « Une balance "
+		  "s'use. J'ai commandé un autre fléau. »"),
 		 # Écho de l'épreuve d'accès : le sang (Colisée) ou l'encre (Marozia). Les deux quêtes s'excluent.
 		 ("sang", "« À Rome, la porte s'est gagnée sur le sable. »", apres(Q_JEUX),
 		  "« Faites voir. » Il prend votre bras, remonte la manche, et suit du pouce une marque pâle. « Trois bêtes. Personne ne "
