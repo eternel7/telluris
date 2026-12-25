@@ -72,6 +72,8 @@ Sur un point, les deux rives se taisent ensemble. Autrefois, une porte de Cartha
 
 Un cachet aux clés l'a convoqué. Il est seul à avoir vu, au fond de l'Hekla, l'issue par laquelle on remonte du Cocyte, et le grand maître des Templiers veut l'entendre. Grégoire l'écoute au Château Saint-Ange, puis lui promet la porte de Saint-Pierre, si le Sénat y consent.
 
+Plus haut dans l'Hekla, dans les chambres du vent, un démon assis sur un trône trop petit lui avait demandé des nouvelles de trois jardins : les orangers de Cordoue, les terrasses de Babylone, les roses du Palatin. « Personne ne pense jamais à me parler des jardins. »
+
 ### Le prix de chaque rive
 
 Le consentement s'obtient de deux façons, et une seule suffit.
