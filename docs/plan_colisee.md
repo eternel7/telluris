@@ -1,6 +1,6 @@
-# Le Colisée rejouable — bestiaire et proposition
+# Le Colisée rejouable — bestiaire et conception
 
-**État :** proposition du 25/12/2026, **rien n'est en jeu** ; choix à trancher par l'Auteur. Cadre déjà décidé (`docs/lore/systemes/20261215_fetes_en_jeu.md` § 6) : combats ordinaires toute l'année ; grands jeux du 4 au 19 septembre, plus gros monstres, bourse, souvenir, relation avec Rome, image des Jeux.
+**État :** choix tranchés par l'Auteur le 25/12/2026 (questionnaire), **rien n'est encore en jeu**. Cadre déjà décidé (`docs/lore/systemes/20261215_fetes_en_jeu.md` § 6) : combats ordinaires toute l'année ; grands jeux du 4 au 19 septembre, plus gros monstres, bourse, souvenir, relation avec Rome, image des Jeux.
 
 ## 1. Les monstres, par dangerosité
 
@@ -20,7 +20,7 @@
 | **E** | Éale 49 · Grands singes 47 · Hippopotames 47 · Ours 47 · Bonnacon 45 · Golem de Fer 45 · Crocodile 42 · Bisons 39 · Buffles 39 · Taureau 39 · Fauves 39 · Troglodyte 39 · Hyènes 38 · Loup 38 · Gorgone 35 · Basilic 34 · Golem de Pierre 34 · Gobelin des Marais 31 · Ichneumon 31 · Sanglier 30 · Golem de Chair 30 · Gobelin 26 |
 | **F** | Gobelin Chamanique 22 · Lapin cornu 20 · Rat géant 17 · Slime 12 · Serpent 11 · Araignée 10 |
 
-### L'arène inondée (naumachie) — demande une carte d'eau
+### L'arène inondée (naumachie, retenue) — demande une carte de combat d'eau
 | Rang | Monstres (mesure du jeu) |
 |---|---|
 | **A** | Mokele-Mbembe 269 |
@@ -28,8 +28,7 @@
 | **D** | Murène de bassin 98 · Dobhar-chú 89 · Ahuizotl 83 · Kappa 65 |
 | **E** | Bunyip 48 · Hippopotames 47 · Hydrus 45 · Crocodile 42 |
 
-### À arbitrer
-Morts-vivants (des Anthropes morts, donnés en spectacle) :
+### Les morts-vivants (retenus)
 
 | Rang | Monstres (mesure du jeu) |
 |---|---|
@@ -39,7 +38,7 @@ Morts-vivants (des Anthropes morts, donnés en spectacle) :
 | **E** | Squelette 35 |
 | **F** | Goule 23 · Zombie 12 |
 
-Démons sans nom (tirés de donjons) :
+### Écartés par l'Auteur : les démons sans nom
 
 | Rang | Monstres (mesure du jeu) |
 |---|---|
@@ -48,13 +47,14 @@ Démons sans nom (tirés de donjons) :
 | **E** | Rejeton démoniaque 41 |
 | **F** | Démon Servant 24 |
 
-## 2. Combats réguliers, par rang (proposé)
+## 2. Combats réguliers, par rang (décidé)
 - Spiculus tient l'affiche : un combat par rang de guilde, de F à A, ouvert à qui a ce rang à Rome ou à Lutècia. On peut toujours redescendre d'un rang, jamais monter au-dessus du sien.
 - Réutilise les commissions répétables (`services.commission.donjons`), les salles gardées, `composition` et l'arène existante. À écrire : ouvrir la bonne salle parmi plusieurs chez un même PNJ (`services.acces` n'en connaît qu'une).
+- **Rythme** : un combat par jour de Telluris (2 heures réelles) et par personnage. À écrire : ce délai n'existe pas sur une commission.
 - Gains : l'XP des monstres, une bourse modeste. Aucune épreuve de rang : la Guilde garde les siennes.
 - La fosse de l'arc (quête du pape) reste à part.
 
-## 3. Grands jeux (4 – 19 septembre, proposé)
+## 3. Grands jeux (4 – 19 septembre, décidé)
 - `event:rome_jeux_du_colisee` : seize jours de Telluris, soit 32 heures réelles, une fois par mois réel.
-- Trois journées de combats enchaînés, des rangs B, A et S, puis la bête de l'année, tirée par édition (un S+ de la liste).
+- Trois combats livrés dans l'ordre, de rang B, A puis S, puis la bête de l'année, tirée par édition (un S+ de la liste).
 - Au premier succès : le souvenir ; à chaque édition : bourse, relation avec Rome, ligne au carnet.
