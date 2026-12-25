@@ -187,8 +187,8 @@
 		"pnj": [
 			{
 				"character": "pnj:marchand_atelier_de_cirier",
-				"portrait": "marchand_nain_f_atelier_de_cirier01.webp",
-				"nom": "Charlène Fendroc"
+				"portrait": "marchand_felin_f_atelier_de_cirier01.webp",
+				"nom": "Emi Nishimura"
 			}
 		],
 		"tags": [
@@ -759,8 +759,8 @@
 		"pnj": [
 			{
 				"character": "pnj:marchand_armurerie",
-				"portrait": "marchand_humain_m_armurerie01.webp",
-				"nom": "Kofi de Brévannes"
+				"portrait": "marchand_oni_m_armurerie01.webp",
+				"nom": "Gaël Ogawa"
 			}
 		],
 		"tags": [
@@ -1507,8 +1507,8 @@
 		"pnj": [
 			{
 				"character": "pnj:marchand_plumasserie",
-				"portrait": "marchand_hobbit_m_plumasserie01.webp",
-				"nom": "Friedrich Chaud-Chaudron"
+				"portrait": "marchand_felin_m_plumasserie01.webp",
+				"nom": "Shinji Hayashi"
 			}
 		],
 		"tags": [
@@ -1815,8 +1815,8 @@
 		"pnj": [
 			{
 				"character": "pnj:marchand_grand_laboratoire_alchimique",
-				"portrait": "marchand_humain_m_grand_laboratoire_alchimique01.webp",
-				"nom": "Olivier Tamay"
+				"portrait": "marchand_oni_m_grand_laboratoire_alchimique01.webp",
+				"nom": "Kazuo Ishikawa"
 			}
 		],
 		"tags": [
@@ -2542,8 +2542,8 @@
 		"pnj": [
 			{
 				"character": "pnj:marchand_fumoir",
-				"portrait": "marchand_hobbit_f_fumoir01.webp",
-				"nom": "Pâquerette Fouilleterre"
+				"portrait": "marchand_felin_f_fumoir01.webp",
+				"nom": "Tamaki Aoki"
 			}
 		]
 	},
@@ -2993,8 +2993,8 @@
 		"pnj": [
 			{
 				"character": "pnj:marchand_boyauderie",
-				"portrait": "marchand_humain_m_boyauderie01.webp",
-				"nom": "Enrico Soleil-Levant"
+				"portrait": "marchand_oni_f_boyauderie01.webp",
+				"nom": "Sophie Kondo"
 			}
 		]
 	},

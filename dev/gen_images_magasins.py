@@ -63,7 +63,9 @@ RATIO = "16:9"
 EUR_PAR_IMAGE_INTERACTIF = 0.04
 REMISE_BATCH = 0.5
 
-PORTRAIT_GENERIQUE = re.compile(r"^marchand_(elfe|hobbit|humaine?|nain|ogre)_([mf])_")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lignees  # noqa: E402
+PORTRAIT_GENERIQUE = re.compile(rf"^marchand_({lignees.MOTIF})_([mf])_")
 
 # Cités dont le doc `lieu:*` n'a pas de label.
 NOMS_CITES = {"lieu:rhemi": "Reims"}
@@ -82,6 +84,13 @@ LIGNEES = {
 	"ogre": ("Une ogresse", "Un ogre",
 			 "bien plus grand{e} et massi{ve} qu'un humain, peau épaisse au teint humain, jamais verte ni gris-vert, parfois de petits crocs pointant de la lèvre inférieure — un humain au même plan lui arrive à la poitrine"),
 	"humain": ("Une humaine", "Un humain", ""),
+	# Visage HUMAIN pour les deux (revue du 19/12 : têtes de chat, diables rouges) ; mêmes mots que les nuits.
+	"felin": ("Une Féline", "Un Félin",
+			  "au corps et au visage entièrement humains — nez, bouche et peau humains, sans fourrure ni museau —, aux "
+			  "oreilles de chat pointues posées haut sur le crâne, à la longue queue de chat et aux yeux félins"),
+	"oni": ("Une Oni", "Un Oni",
+			"au visage entièrement humain, aux traits ordinaires et à l'expression naturelle, au teint humain à peine "
+			"bleuté ou grisé, avec deux cornes nettes sur le front — ni diable, ni démon, ni ogre"),
 }
 # Lot de Lutecia (10/10) : des tenanciers trop vieux par défaut (consigne de l'auteur) — huit âges
 # ADULTES, la vieillesse n'en est plus qu'un ; plus de « très âgé » ni de « voûté », un seul gris.
@@ -149,8 +158,9 @@ FOULE_FR = ("Des ogres, des nains, des hobbits, des elfes et des humains vaquent
 			"hâlés, jamais verts ni gris-vert — ce ne sont ni des orcs ni des trolls ; certains ont de petits "
 			"crocs pointant de la lèvre inférieure ; humains de toutes origines, aventuriers, gardes, marchands, pèlerins. Tout le monde, "
 			"elfes compris, a un teint de peau humain naturel. Parmi eux passent aussi quelques Félins, aux "
-			"oreilles et à la queue de chat, aux yeux félins, et quelques Oni, aux cornes sur le front, à la "
-			"peau parfois légèrement rougeâtre, bleutée ou grisée, plus rarement d'un blanc immaculé ou presque noire ; ils sont bien moins nombreux que les autres.")
+			"oreilles et à la queue de chat, aux yeux félins, au visage humain sans fourrure ni museau, et quelques Oni, "
+			"des personnes au visage humain ordinaire avec des cornes sur le front, au teint parfois à peine bleuté "
+			"ou grisé, jamais des diables ; ils sont bien moins nombreux que les autres.")
 
 
 # Créativité laissée au modèle (consigne de l'auteur, 10/10) : les exemples du métier ne sont pas
@@ -163,9 +173,11 @@ LIBERTE = ("Compose the framing, light, colors and details freely: this shop sho
 
 # Taille de chaque Lignée en fraction d'un humain (repères du §2 : un nain arrive à la taille d'un
 # humain, un hobbit est dépassé de deux têtes, un ogre fait une tête et demie de plus).
-TAILLES = {"humain": 1.0, "elfe": 1.05, "nain": 0.6, "hobbit": 0.5, "ogre": 1.6}
+TAILLES = {"humain": 1.0, "elfe": 1.05, "nain": 0.6, "hobbit": 0.5, "ogre": 1.6, "felin": 1.0, "oni": 1.0}
 CLIENTS = {"humain": "un client humain", "elfe": "un client elfe", "nain": "un client nain",
-		   "hobbit": "un client hobbit", "ogre": "un client ogre au teint humain, jamais vert"}
+		   "hobbit": "un client hobbit", "ogre": "un client ogre au teint humain, jamais vert",
+		   "felin": "un client félin aux oreilles et à la queue de chat, au visage humain",
+		   "oni": "un client oni aux deux cornes sur le front, au visage humain"}
 
 
 def _fois(x):
@@ -173,8 +185,9 @@ def _fois(x):
 
 
 def client_de(lid):
-	"""PURE. Lignée du client posté à côté d'un petit tenancier : graine propre au lieu, chances égales."""
-	return random.Random(zlib.crc32(("client|" + str(lid)).encode())).choice(LIGNEES_TIRAGE)
+	"""PURE. Lignée du client posté à côté d'un petit tenancier : graine propre au lieu,
+	Félins et Oni minoritaires."""
+	return lignees.tirer(random.Random(zlib.crc32(("client|" + str(lid)).encode())))
 
 
 def comparatif_client(race, client, f):
@@ -446,6 +459,8 @@ LIGNEES_EN = {
 	"elfe": ("an elf man", "an elf woman", "ears only slightly elongated to a subtle point"),
 	"ogre": ("an ogre man", "an ogress woman", "towering head and shoulders above the humans around, massive, thick human-toned skin never green, dressed in work clothes"),
 	"humain": ("a human man", "a human woman", ""),
+	"felin": ("a cat-folk man", "a cat-folk woman", "a fully human face and body with human skin, no fur and no muzzle, pointed cat ears high on the head, a long cat tail and feline eyes"),
+	"oni": ("an oni man", "an oni woman", "a fully human ordinary face with a natural expression, human skin with a barely bluish or greyish tint, two clear horns on the forehead, not a devil nor a demon nor an ogre"),
 }
 
 # Traduction des gabarits de `tirage_tenancier` (NON accordés : la façade est en anglais).
@@ -512,9 +527,10 @@ FOULE = ("The people in the street are ogres, dwarves, halflings, elves and huma
 		 "they are not orcs, goblins or trolls; some have small tusks jutting up from the lower lip —, in tunics, furs "
 		 "or armor, towering over the crowd; humans of every origin: adventurers, guards, merchants, "
 		 "pilgrims, peasants. Everyone, elves included, has a natural human skin tone. Everyone wears "
-		 "medieval clothing; nothing modern. A few cat-folk also pass by — human in every way but for cat ears, "
-		 "a cat tail and feline eyes — and a few oni, human in build but with one or more horns on the "
-		 "forehead and skin sometimes faintly reddish, bluish or greyish, more rarely pure white or near-black; they are far fewer than the others.")
+		 "medieval clothing; nothing modern. A few cat-folk also pass by — human in every way, face included, "
+		 "no fur and no muzzle, but for cat ears, a cat tail and feline eyes — and a few oni, ordinary people with "
+		 "human faces and one or more horns on the forehead, skin sometimes barely bluish or greyish, never "
+		 "devils; they are far fewer than the others.")
 
 # Animation de la rue, tirée par lieu (consigne de l'auteur, 11/11 : les façades se ressemblent, la
 # rue est TOUJOURS bondée). Poids : les rues calmes l'emportent, la cohue devient l'exception.
@@ -619,7 +635,8 @@ def variete_facade(cle, categorie=None, cite=None, quartier=None):
 # taille et posait le tenancier au premier plan. Repère absolu (un humain = un tiers de l'image) +
 # taille de la lignée + interdiction d'être la plus grande figure.
 FRACTIONS_IMAGE = {2: "half", 3: "a third", 4: "a quarter", 5: "a fifth", 6: "a sixth"}
-PEUPLES_EN = {"humain": "a human", "elfe": "an elf", "nain": "a dwarf", "hobbit": "a halfling", "ogre": "an ogre"}
+PEUPLES_EN = {"humain": "a human", "elfe": "an elf", "nain": "a dwarf", "hobbit": "a halfling", "ogre": "an ogre",
+			  "felin": "a cat-folk", "oni": "an oni"}
 
 
 def echelle_scene(race):
@@ -848,15 +865,11 @@ def entrees_de_cite(lieux, cite, cite_nom, sauf=()):
 	return entrees, ignores
 
 
-# Lignée d'un tenancier nouveau : chances ÉGALES (consigne de l'auteur, 10/10).
-LIGNEES_TIRAGE = ["humain", "elfe", "nain", "hobbit", "ogre"]
-
-
 def _entree_refaite(lid, lieu, cite, cite_nom, refaire_por, refaire_img, conserves):
 	"""PURE. Entrée du manifeste pour UNE boutique dont on refait le portrait et/ou la façade ; la
 	partie gardée est inscrite dans `conserves` (fichier actuel, jamais régénéré). Lignée et sexe :
-	ceux du portrait générique s'il l'était, sinon tirés par une graine propre au lieu — à chances
-	ÉGALES (consigne de l'auteur, 10/10) — quand le portrait est refait, inconnus sinon."""
+	ceux du portrait générique s'il l'était, sinon tirés par une graine propre au lieu (`lignees.POIDS` :
+	cinq à parts égales, Félins et Oni minoritaires) quand le portrait est refait, inconnus sinon."""
 	pnj = (lieu.get("pnj") or [{}])[0]
 	cat, label, por = lieu.get("categorie"), lieu.get("label"), pnj.get("portrait") or ""
 	rng = random.Random(zlib.crc32(lid.encode()))
@@ -865,7 +878,7 @@ def _entree_refaite(lid, lieu, cite, cite_nom, refaire_por, refaire_img, conserv
 	race = ("humain" if m.group(1) == "humaine" else m.group(1)) if m else None
 	sexe = m.group(2).upper() if m else None
 	if refaire_por and not m:
-		race, sexe = rng.choice(LIGNEES_TIRAGE), rng.choice("MF")
+		race, sexe = lignees.tirer(rng), rng.choice("MF")
 	if not refaire_por:
 		conserves["portraits"][lid] = por
 	if not refaire_img:
@@ -1376,6 +1389,12 @@ def preparer(cite, sauf, doublons=False, refaire=(), source=None, ecraser=False,
 	for genre in ("portraits", "images"):
 		for k in refaire:
 			(ancien.get(genre) or {}).pop(k, None)
+	# Tenancier dont la Lignée ou le sexe a changé depuis : son portrait ET sa façade repartent.
+	for e in entrees:
+		m = PORTRAIT_GENERIQUE.match((ancien.get("portraits") or {}).get(e["key"]) or "")
+		if m and e.get("race") and (m.group(1).replace("humaine", "humain"), m.group(2).upper()) != (e["race"], e["sexe"]):
+			for genre in ("portraits", "images"):
+				(ancien.get(genre) or {}).pop(e["key"], None)
 	# Images déjà générées conservées : seules les manquantes repartent. Mode doublons : la partie
 	# qui n'est PAS en doublon compte comme acquise (fichier actuel), donc jamais régénérée.
 	man = {"cite": cite, "modele": MODELE_GEMINI, "entrees": entrees, "batch": None, "source": source,
@@ -1669,7 +1688,7 @@ def main():
 	p.add_argument("--limite", type=int, default=0, help="nombre maximal de lieux à générer")
 	p.add_argument("--essai", action="store_true", help="générer dans dev/batch/<cite>/images/essais/")
 	p.add_argument("--facade", default="", help="portrait_facade : image de towns/ dont on tire le tenancier")
-	p.add_argument("--race", default="", help="portrait_facade : lignée du tenancier (humain, elfe, nain, hobbit, ogre)")
+	p.add_argument("--race", default="", help="portrait_facade : lignée du tenancier (humain, elfe, nain, hobbit, ogre, felin, oni)")
 	p.add_argument("--sexe", default="", help="portrait_facade : M ou F")
 	p.add_argument("--categorie", default="", help="portrait_facade : métier (clé de METIERS)")
 	p.add_argument("--source", default="",

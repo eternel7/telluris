@@ -26,6 +26,7 @@ import gabarits_rome as rome  # noqa: E402
 import gen_magasins  # noqa: E402
 import gen_orleans_magasins as orleans  # noqa: E402
 import gen_spec_rhemi as spec_outils  # noqa: E402
+import lignees  # noqa: E402
 from gen_reykjavik_magasins import dans  # noqa: E402
 from utils.horaires import TAG_FERME, TAG_OUVERT  # noqa: E402
 
@@ -53,7 +54,7 @@ ANCRES = {
 	"de l'Aventin": (59, 41), "du Champ de Mars": (34, 21), "de Ripa": (44, 38),
 }
 ECART_MIN = 2
-LIGNEES = ("humain", "elfe", "nain", "hobbit", "ogre")
+LIGNEES = tuple(r for r in lignees.POIDS if r not in lignees.MINORITAIRES)
 
 
 def permise(visage, x, y):
@@ -100,13 +101,18 @@ def construire(docs, repertoire):
 	rng = random.Random(GRAINE)
 	noms_pris = {e.get("nom") for d in docs if isinstance(d.get("pnj"), list) for e in d["pnj"]
 				 if isinstance(e, dict) and e.get("nom")}
-	# Tous les portraits sont neufs : Lignées et sexes à parts ÉGALES, mêlés.
-	tenanciers = [(LIGNEES[i % 5], "MF"[(i // 5) % 2]) for i in range(len(boutiques))]
+	# Tous les portraits sont neufs : cinq Lignées à parts égales, mêlées ; Félins et Oni,
+	# minoritaires, là où `rome.TENANCIERS_RARES` les écrit.
+	tenanciers = [(LIGNEES[i % len(LIGNEES)], "MF"[(i // len(LIGNEES)) % 2]) for i in range(len(boutiques))]
 	rng.shuffle(tenanciers)
 	magasins, rapport = [], []
 	for (cat, label), (race, sexe) in zip(boutiques, tenanciers):
 		nom = spec_outils.tirer_nom(race, sexe, rng, repertoire, noms_pris)
 		noms_pris.add(nom)
+		if label in rome.TENANCIERS_RARES:      # graine à part : les autres tenanciers ne bougent pas
+			race, sexe = rome.TENANCIERS_RARES[label]
+			nom = spec_outils.tirer_nom(race, sexe, random.Random(f"{GRAINE}|{label}"), repertoire, noms_pris)
+			noms_pris.add(nom)
 		magasins.append({"categorie": cat, "label": label, "pos": list(cases[label]), "nom": nom,
 						 "image": spec_outils.PREFIXE_IMAGE.get(cat, cat + "_europe") + "01.webp",
 						 "portrait": f"marchand_{race}_{sexe.lower()}_{cat}01.webp",

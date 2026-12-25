@@ -8,6 +8,7 @@
 #
 # ⚠️ Lore (docs/lore/cites/20260820_decrire_rome_dans_telluris.md) : la piété est celle des Templiers et du pape,
 # gardien d'une porte, SANS lien avec le christianisme ; personne n'explique la décadence.
+# ⚠️ Le Colisée est en bon état (Auteur, 25/12) : `COLISEE_INTACT` dans le style des trois visages.
 # ⚠️ Images : aucun nom propre, aucun texte, aucun symbole religieux ; tout le monde est habillé.
 
 import re
@@ -26,7 +27,9 @@ QUARTIERS = {
 								"stone bridge nearby"),
 	"de la Louve": ("sainte", "on a small grassy rise near the mouth of an ancient guarded grotto, a weathered stone "
 							  "she-wolf beside the path"),
-	"du Colisée": ("ivre", "in the shadow of a colossal oval arena with tiers of stone arches"),
+	"du Colisée": ("ivre", ("in the shadow of a colossal oval arena in perfect condition, complete and "
+						   "undamaged, its four full tiers of stone arches and its high outer wall whole all "
+						   "the way round, statues in the arches, still in daily use"),
 	"du Panthéon": ("ivre", "on a square dominated by a massive round domed temple with a portico of tall granite "
 							"columns"),
 	"du Forum": ("ivre", "among the broken marble columns and half-buried arches of an ancient forum"),
@@ -43,8 +46,12 @@ QUARTIERS = {
 						  "unloaded"),
 }
 
+# Auteur, 25/12 : le Colisée est en BON ÉTAT — jamais la ruine ébréchée d'aujourd'hui, même au loin.
+COLISEE_INTACT = ("If the great oval arena of the city is visible, even far away, it is intact and in use, its outer "
+				  "wall complete and of even height all the way round, never a ruin.")
+
 _SANS_COLOMBAGES = ("Every building is medieval and Roman, {murs}, with low-pitched roofs of terracotta tiles; no "
-					"timber framing; nothing modern.")
+					"timber framing; nothing modern. " + COLISEE_INTACT)
 
 VISAGES = {
 	"sainte": {
@@ -265,6 +272,14 @@ AUBERGES = [
 	"La Nuit sans Fin du Panthéon",
 	"Au Batelier Sec du Tibre", "La Treille du Trastevere", "Les Trois Oies de l'Aventin",
 ]
+
+# Félins et Oni : 3 de chaque sur 76 tenanciers (poids de dev/lignees.py), un par visage de la ville.
+TENANCIERS_RARES = {
+	"La Veilleuse du Borgo": ("felin", "F"), "Le Masque de Plumes de Suburre": ("felin", "M"),
+	"La Fumée d'Olivier de Ripa": ("felin", "F"),
+	"L'Épée au Repos de Saint-Ange": ("oni", "M"), "Les Philtres d'Insomnie du Forum": ("oni", "M"),
+	"La Corde Tendue du Trastevere": ("oni", "F"),
+}
 
 # Tenue et décor du portrait par visage (tirés par lieu) ; `peuple` garde ceux du métier.
 TENUES = {

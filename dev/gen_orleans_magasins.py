@@ -30,6 +30,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RACINE, "dev"))
 
 import gen_magasins  # noqa: E402
+import lignees  # noqa: E402
 import gen_spec_rhemi as spec_outils  # noqa: E402
 
 CITE = "lieu:orleans"
@@ -141,8 +142,9 @@ def portes_de(docs, par_id, cite):
 
 
 def choisir_portrait(dispo, compte_races, rng):
-	"""Portrait générique du métier dont la Lignée est la moins présente dans le lot (ex æquo : tirage)."""
-	races = sorted({r for _, r, _ in dispo}, key=lambda r: (compte_races.get(r, 0), rng.random()))
+	"""Portrait générique du métier dont la Lignée est la moins présente dans le lot, à
+	proportion de son poids (Félins et Oni minoritaires ; ex æquo : tirage)."""
+	races = sorted({r for _, r, _ in dispo}, key=lambda r: ((compte_races.get(r, 0) + 1) / lignees.POIDS[r], rng.random()))
 	race = races[0]
 	choix = [p for p in dispo if p[1] == race]
 	fichier, race, sexe = rng.choice(choix)

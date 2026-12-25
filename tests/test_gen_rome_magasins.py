@@ -79,6 +79,7 @@ def test_les_prompts_suivent_le_visage_du_quartier(docs):
 	for e in entrees:
 		v = rome.VISAGES[rome.visage(labels[e["key"]])]
 		assert v["style"] in e["image"]["prompt"], e["key"]
+		assert rome.COLISEE_INTACT in e["image"]["prompt"]               # Auteur, 25/12 : jamais en ruine
 		assert images.ARCHITECTURE_DEFAUT["style"] not in e["image"]["prompt"]
 		assert labels[e["key"]] not in e["image"]["prompt"]              # aucun nom propre peint en enseigne
 		if e["portrait"]:
