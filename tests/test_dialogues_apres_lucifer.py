@@ -113,12 +113,14 @@ def test_regeneration_idempotente():
 
 
 def test_rejouer_l_hekla_le_paradis_et_les_grands_demons_garde_l_adaptation():
+	# Les traces d'Asmodée vivent dans la source des grands démons : le monde comparé les porte, importées ou non.
+	monde = {**MONDE, **{d["_id"]: d for d in _gen("gen_traces_d_asmodee").generer(MONDE)}}
 	for nom in ("gen_quetes_de_l_hekla", "gen_quetes_du_paradis", "gen_grands_demons"):
 		mod = _gen(nom)
-		vus = [d for d in mod.generer(MONDE, lambda docs: {d["_id"]: "B" for d in docs}) if d["_id"] in G.PNJ]
+		vus = [d for d in mod.generer(monde, lambda docs: {d["_id"]: "B" for d in docs}) if d["_id"] in G.PNJ]
 		assert vus
 		for d in vus:
-			assert d == {k: v for k, v in MONDE[d["_id"]].items() if k != "_rev"}, (nom, d["_id"])
+			assert d == {k: v for k, v in monde[d["_id"]].items() if k != "_rev"}, (nom, d["_id"])
 
 
 def test_le_joueur_reste_au_neutre():

@@ -191,3 +191,14 @@ Dans les deux cas, les dialogues changent, la quête close reste au carnet, et r
 | Images | Script de prompts et images provisoires |
 
 **Épreuve B, en jeu** : le moteur ne sait pas lire l'étape d'influence dans un dialogue. L'épreuve est donc une quête de l'antichambre (*Les trois familles* : une énigme d'association dont les indices se cueillent dans Rome) ; réussie, elle monte l'opinion de Marozia, et ses offres d'influence suivent. Une condition d'étape d'influence reste **à proposer** à l'Auteur.
+
+## 13. Arbitrages du 25/12/2026
+
+- ⚠️ **Vérité pour l'Auteur seul** : **Asmodée** corrompt les grandes familles par un **pacte ancien** qui passe par le sang ; il vise le pied-à-terre du Paradis sur Telluris. Lucifer l'ignore. Jamais confirmé au joueur.
+- **Traces ambiguës** (les trois validées par l'Auteur ; écrites, à importer : `dev/gen_traces_d_asmodee.py`). Chacune garde une explication banale, aucun PNJ ne relie deux traces :
+  - chez Marozia, sous les visages repeints des fresques, un convive couronné qui boite ; Albéric parle d'un aïeul goutteux ;
+  - dans les chambres du vent (Hekla), Asmodée demande des nouvelles des roses du Palatin ; il en demande aussi d'autres cités ;
+  - Raphaël, qui l'enchaîna, retrouve sur la balance le même défaut chez des Romains de générations différentes ; il accuse la balance.
+- **Douzième phrase** : tue volontairement. Grégoire s'en doute ; ni la raison ni le contenu ne sont révélés.
+- **Porte du Capitole** : gardée en secret par les Templiers ; Junia l'ignore.
+- **Cinquième facultative, rang S : la Porte du grain.** Trois rumeurs (Aventin, Circus Maximus, greniers de Ripa), trois témoins ; on peut conclure sans trouver l'arche. À développer (`telluris-scenarios`).

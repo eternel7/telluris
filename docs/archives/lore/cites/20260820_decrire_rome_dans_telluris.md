@@ -471,3 +471,20 @@ Remarque de l'Auteur : « La règle un gardien vaincu ne revient pas, et peut ê
 | Rang S | Reconnu à Rome **ou** à Lutècia |
 | Contumace | **Michel**, à la porte de la cité, à chaque montée |
 | Étendue | Tout l'arc d'un coup ; images par lot, repli provisoire en attendant |
+
+## Arbitrage de l'Auteur — Rome aux deux visages (25/12/2026, quatre questionnaires)
+
+| Sujet | Décision |
+|---|---|
+| Cause de la décadence | Vraie et cachée : « L'enfer tente en secret de corrompre le pied à terre du Paradis sur terre. L'un des maître démon est à l'œuvre. […] Il a influencé les riches familles de Rome qui sombrent de génération en génération dans la décadence et les extrêmes. » |
+| Le démon | Asmodée |
+| Son moyen | Un pacte ancien, transmis par le sang |
+| Lucifer | Il l'ignore |
+| Indices | Des traces ambiguës, jamais confirmées : le convive qui boite, les roses du Palatin, le défaut de la balance |
+| Parallèle Grégoire / Métatron | Gardé, suggéré |
+| Douzième phrase | Tue volontairement ; Grégoire s'en doute, rien de plus |
+| Le peuple | Oublié des deux visages |
+| Porte du Capitole | Gardée en secret par les Templiers |
+| Porte du grain | Enquête sur trois rumeurs, rang S, facultative |
+| Numa, routes, bibliothèques | Adoptés |
+| Texte « Rome aux deux visages » | Reste en `redige/23` |

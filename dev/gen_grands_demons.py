@@ -384,9 +384,10 @@ DEFIER = {"service": "acces", "op": "passer"}
 
 
 def demon(cle, nom, description, accueil, questions, defi, ouvre, suite, a_terre, quand,
-		  demande, revelation, souvenir, revenu, vocation="monstre"):
+		  demande, revelation, souvenir, revenu, vocation="monstre", relances=()):
 	"""`questions` : (id, libellé, réponse, condition). `quand` : « terre » (révélation dans la visite de sa défaite) ou
-	« retour » (il a repris son poste). `suite` : ce qu'il dit quand on reprend la conversation."""
+	« retour » (il a repris son poste). `suite` : ce qu'il dit quand on reprend la conversation. `relances` : (id de la
+	question, id, libellé, réponse), offertes sur la réponse à cette question seulement."""
 	sid, _zone, pid, *_ = GARDIENS[cle]
 	assert quand in ("terre", "retour"), quand
 	demandes = [choix(i, lab, i, **({"condition": c} if c else {})) for i, lab, _t, c in questions]
@@ -408,6 +409,10 @@ def demon(cle, nom, description, accueil, questions, defi, ouvre, suite, a_terre
 	}
 	for i, _lab, texte, _c in questions:
 		assert i not in noeuds, i
+		noeuds[i] = noeud(texte, ok("parler"))
+	for question, i, lab, texte in relances:
+		assert i not in noeuds, i
+		noeuds[question]["choix"].insert(0, choix(i, lab, i))
 		noeuds[i] = noeud(texte, ok("parler"))
 	doc = pnj_doc(pid, nom, "demon" if cle != "leviathan" else "monstre", description, PORTRAITS[pid], noeuds,
 				  vocation=vocation,
@@ -443,7 +448,12 @@ def les_demons():
 			 ("vous", "« Vous savez qui je suis ? »",
 			  "Il vous regarde des bottes au front, longtemps, avec gourmandise. « Quelqu'un que l'on a mis en route. Vous avez la "
 			  "démarche. » Il bâille. « J'en ai vu passer d'aussi décidés. Le vent me les rapporte, parfois. Pas entiers. »",
-			  None)],
+			  None),
+			 # Trace ambiguë (docs/plan_paradis.md § 13) : trois jardins, et c'est le joueur qui en choisit un.
+			 ("jardins", "« Le vent vous apporte des nouvelles ? »",
+			  "« Des soupirs. Jamais rien d'utile. » Il se redresse un peu. « Les orangers de Cordoue, on les a taillés ? Et les "
+			  "roses du Palatin, elles tiennent ? À Babylone, on m'a juré que les terrasses fuyaient. » Il attend, la tête "
+			  "penchée. « Personne ne pense jamais à me parler des jardins. »", None)],
 			"Tendre la main vers la couronne.",
 			"Il se lève. Il boite, et cela le rend plus rapide. « On ne me l'a prise qu'une fois. »",
 			"Il pose le menton sur son poing. « Continuez. Ici, on n'a que des soupirs pour conversation. »",
@@ -458,7 +468,10 @@ def les_demons():
 			"Asmodée a remis la couronne, un peu de travers. « Tiens. On vient usurper l'usurpateur. » Il ramène sa patte sous le "
 			"trône pour vous laisser la place de passer.",
 			"« J'ai pris la place d'un roi, et personne n'a rien vu. » Il hausse une épaule. « Qui vous dit que c'est moi que vous "
-			"avez abattu ? »"),
+			"avez abattu ? »",
+			relances=[("jardins", "roses", "« Pourquoi les roses du Palatin ? »",
+				"« J'ai dit les orangers, aussi. Et les terrasses. » Il recompte sur ses doigts, sans se presser. « De trois "
+				"jardins, vous en gardez un. » Il ramène sa patte de coq sous lui. « Vous en venez, ou vous y allez ? »")]),
 		demon("belzebuth", "Belzébuth",
 			"Belzébuth, le seigneur des mouches. Autrefois, au Levant, on venait lui demander si l'on guérirait.",
 			"Le bourdonnement cesse d'un seul coup. Au fond du temple, un géant barbu se tient à côté du socle, pas dessus. Les "
