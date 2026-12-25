@@ -61,7 +61,7 @@ La porte d'Uppsala dort au fond du puits. Elle s'ouvre à qui y laisse tomber un
 
 Sur chacune de ces routes, on croise un vieux borgne au large chapeau, jamais sous le même nom. Il pose des questions et garde les réponses. **Odin**, lui, est assis sur son trône, et il parle à qui vient. Il a payé d'un œil pour en savoir un peu plus ; ce qu'il a lu, il ne l'a pas écrit. Il tient sa place, nourrit ses loups, et sait qu'il ne décide pas.
 
-Au puits d'Urd, les trois **Nornes** gravent sur le bois. Sous leurs plus vieilles entailles court une quatrième écriture. Elle était là quand elles ont commencé, disent-elles, et elles continuent d'arroser. C'est devant cette écriture, sur un copeau rapporté du puits, qu'**Aélis** décide de ne pas aller plus loin ([Aélis](../personnages/20260916_ecrire_deux_histoires_d_aelis.md)).
+Au puits d'Urd, les trois **Nornes** gravent sur le bois. Sous leurs plus vieilles entailles court une quatrième écriture. Elle était là quand elles ont commencé, disent-elles, et elles continuent d'arroser. C'est devant cette écriture, sur un copeau rapporté du puits, qu'**Aélis** décide de ne pas aller plus loin : la suite, pense-t-elle, n'appartient plus à la connaissance de Telluris ([Aélis](../personnages/20260916_ecrire_deux_histoires_d_aelis.md)).
 
 Le puits d'Urd est l'un des noms des Archives akashiques. ?{Deux questions en remontent : les dieux savent-ils qu'ils sont écrits eux aussi ? et qui a planté l'arbre ?}?
 

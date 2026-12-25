@@ -377,8 +377,9 @@ décisions et points à vérifier en fin de `docs/archives/lore/personnages/2026
 - [ ] **Rome — le guide du pape** : accompagne partout sauf au Colisée, part avant Saint-Pierre ; fautes découvertes après
   trois des sept affaires (sinon il part sans explication), choix définitif (dénoncer, couvrir, rompre) ; le pape l'a choisi
   pour que cela se sache. À cadrer avec les sept affaires et `docs/plan_rome_credible.md`.
-- [ ] **Yggdrasil — Aélis s'arrête** : au retour du puits d'Urd, elle annonce qu'elle n'ira pas plus loin (la vérité n'est pas
-  forcément une victoire). Pèse sur le cadrage du S+.
+- [ ] **Yggdrasil — Aélis s'arrête** : au retour du puits d'Urd, elle annonce qu'elle n'ira pas plus loin (la suite est la quête
+  d'identité du héros, plus de la connaissance de Telluris ; elle pense ne pas la mériter), puis propose **Babylone** pour sa
+  propre recherche sur les portails (§ 13). Pèse sur le cadrage du S+.
 - [ ] **Enfer — Élise reste** : seconde visite des Limbes, elle a compris et ne veut pas revenir ; la première visite ne change pas.
 
 ## 13. Le monde

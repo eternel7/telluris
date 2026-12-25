@@ -42,7 +42,7 @@ Chaque monde divin rend l'explication précédente insuffisante :
 
 Aucune de ces étapes ne prouve que Telluris est le terrain de jeu d'êtres venus d'ailleurs. Elles le rendent seulement de plus en plus difficile à écarter.
 
-**Aélis**, qui suit ce fil depuis Jumièges, le lâche au retour du puits d'Urd. Elle a compris que la vérité n'est pas forcément une victoire, et préfère garder ses questions ouvertes. L'aventurier va seul vers « Celui qui était avant » ([Aélis](20260916_ecrire_deux_histoires_d_aelis.md)).
+**Aélis**, qui suit ce fil depuis Jumièges, le lâche au retour du puits d'Urd. Elle a l'intuition que l'arbre mène hors de ce qu'on peut connaître de Telluris : ce n'est plus une recherche, c'est la quête d'identité de l'aventurier. Elle garde la sienne, les portails et les dimensions, et propose d'aller à **Babylone**. L'aventurier va seul vers « Celui qui était avant » ([Aélis](20260916_ecrire_deux_histoires_d_aelis.md)).
 
 ## Les grands démons
 
@@ -78,5 +78,5 @@ Aucun ne s'accorde avec un autre. Ceux que les cercles gardent, et qu'Aélis a f
   - conclusion au rang S+ : que faire du savoir (transmettre, garder, chercher encore, revenir aux siens), choix qui se combinent, aucun n'est un échec.
 - **Échidna et le départ (24/12/2026, un questionnaire) :** croyance avouée, folie d'Héraclès racontée, doute après Cerbère, Aélis en contradicteur, retour après l'Hekla. En jeu par `dev/gen_fil_personnel_mu.py`.
 - **Yggdrasil, tranché le 22/12/2026 (deux questionnaires) :** les Nornes comme moteur, la baguette à graver ou à laisser vierge, Odin présent sur son trône, la quatrième écriture. Cadrage : `docs/plan_yggdrasil.md`.
-- **Aélis s'arrête (25/12/2026, questionnaire) :** au retour du puits d'Urd ; elle n'est donc pas de l'acte du rang S+. Décision : `docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`.
+- **Aélis s'arrête (25/12/2026, questionnaire) :** au retour du puits d'Urd ; elle n'est donc pas de l'acte du rang S+. Sa raison : la suite est une quête d'identité, sans but scientifique, dont elle pense ne pas mériter l'expérience ; elle peut proposer Babylone pour sa propre recherche. Décision : `docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`.
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20261220_trame_principale_trois_fils.md`.

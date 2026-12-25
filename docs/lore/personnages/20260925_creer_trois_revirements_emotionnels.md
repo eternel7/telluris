@@ -49,7 +49,7 @@ Le pape **Grégoire** donne à l'aventurier quelqu'un pour le conduire dans Rome
 
 ## Celle qui s'arrête
 
-Au retour du puits d'Urd, **Aélis** annonce qu'elle n'ira pas plus loin. Ni mort, ni trahison : elle a choisi ([Aélis](20260916_ecrire_deux_histoires_d_aelis.md)).
+Au retour du puits d'Urd, **Aélis** annonce qu'elle n'ira pas plus loin. Ni mort, ni trahison : ce qui vient ensuite est la quête de l'aventurier, pas la sienne, et elle pense ne pas mériter d'y assister. La sienne passe par Babylone, et elle propose d'y aller ensemble ([Aélis](20260916_ecrire_deux_histoires_d_aelis.md)).
 
 ## Celle qui reste
 

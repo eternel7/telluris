@@ -18,9 +18,11 @@ Plus tard, quand ils auront partagé quelques aventures à Lutècia, on offrira 
 
 À l'Hekla, à Rome, Aélis attend au seuil et taille ses plumes. À Uppsala, pour la première fois, elle passe la porte, et s'arrête entre deux racines : jusque-là, elle sait ce qu'elle mesure.
 
-L'aventurier remonte du **puits d'Urd** avec un copeau où court une quatrième écriture, plus vieille que celles qui gravent. Elle le tourne vers la lumière, longtemps. Puis elle le dit : elle **n'ira pas plus loin**. Ce n'est ni la peur ni la fatigue. Elle a vu ce qu'il y a au bout de chaque réponse, et elle a compris que la vérité n'est pas forcément une victoire. Elle préfère garder ses questions ouvertes, et ses théories, celle du matin comme celle de la veille.
+L'aventurier remonte du **puits d'Urd** avec un copeau où court une quatrième écriture, plus vieille que celles qui gravent. Elle le tourne vers la lumière, longtemps. Puis elle le dit : elle **n'ira pas plus loin**. Ce n'est ni la peur ni la fatigue. L'arbre mène trop loin. Elle ne saurait pas le démontrer, et c'est justement ce qui l'arrête : elle a l'**intuition** que ce qui commence là n'est plus de l'ordre de la connaissance de Telluris. Son compas n'a plus rien à y faire.
 
-Elle ne retient personne. La suite, vers ce qui était avant, se fait sans elle.
+Elle a vu, aussi, à qui les Nornes ont tendu la baguette. Ce chemin-là est celui de l'aventurier : il y cherche qui il est, et cela ne se relève pas dans un carnet. Elle pense ne pas mériter d'y assister. Elle le dit simplement, en rendant le copeau.
+
+Sa propre quête, elle, continue : comprendre les **portails**, et les dimensions qu'ils relient. On lui a parlé d'une tablette, à **Babylone**. Elle propose à l'aventurier de faire la route avec elle, quand il voudra. La suite d'Yggdrasil, vers ce qui était avant, se fera sans elle ; Babylone peut se faire à deux.
 
 ## 🗂 Échanges de travail
 
@@ -28,4 +30,4 @@ Elle ne retient personne. La suite, vers ce qui était avant, se fait sans elle.
 - **Créée :** 16/09/2026 · **mise à jour :** 16/09/2026
 - **Messages :** 4
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20260916_ecrire_deux_histoires_d_aelis.md`.
-- **Son arrêt au retour du puits d'Urd :** arbitré le 25/12/2026 (`docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`). Son attente au pied de l'arbre est en jeu ; l'annonce ne l'est pas encore.
+- **Son arrêt au retour du puits d'Urd :** arbitré le 25/12/2026 (`docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`), avec sa raison et la proposition de Babylone. Son attente au pied de l'arbre est en jeu ; l'annonce ne l'est pas encore.

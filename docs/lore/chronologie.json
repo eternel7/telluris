@@ -1623,7 +1623,7 @@
 			"id": "aelis_s_arrete",
 			"titre": "Aélis s'arrête au retour du puits d'Urd",
 			"titre_court": "Aélis s'arrête",
-			"resume": "Devant la quatrième écriture, Aélis annonce qu'elle n'ira pas plus loin : la vérité n'est pas forcément une victoire.",
+			"resume": "Devant la quatrième écriture, Aélis annonce qu'elle n'ira pas plus loin : la suite est la quête d'identité de l'aventurier, plus une recherche. Elle propose Babylone.",
 			"quand": {"moment": {"ere": "jeu", "rang": "S"}, "autorite": "auteur"},
 			"couche": "present", "categorie": "evenement", "autorite": "auteur", "visibilite": "secret",
 			"origine": ["au_dela"],

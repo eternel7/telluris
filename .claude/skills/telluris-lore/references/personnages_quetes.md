@@ -57,7 +57,7 @@ L'Auteur veut des événements **traumatiques** : la mort d'un PNJ amical.
 	- **Églantine**, l'enfant du village (Auxerre) : elfe, plus jeune ; perdue en forêt (Malakor, 45 min réelles, trop tard = blessée) ; bande d'enfants des rues ; rang C ou B, **20 cristaux jaunes** en un jour réel, vol de nuit possible à la cathédrale ; échec = un œil en moins et rancœur, réussite = 1 ou 2 redemandés à chaque rencontre ; **vit toujours**.
 	- **Ceux qui restent** (Lutècia) : **Pernelle** (hobbit, sœur aînée de Milo), **Marjolaine** (humaine, quinze ans, apprentie d'Élise), présentes seulement si le mort l'est.
 	- **Pasquino**, Félin, guide du pape (Rome) : partout sauf au Colisée ; innocents livrés, captifs fournis, silence payé ; découvert après trois des sept affaires, part avant Saint-Pierre ; dénoncer / couvrir / rompre, définitif ; Grégoire savait et l'a choisi pour cela.
-	- **Aélis s'arrête** au retour du puits d'Urd, par choix : **absente du S+**.
+	- **Aélis s'arrête** au retour du puits d'Urd, par choix : **absente du S+** ; intuition que la suite n'est plus de l'ordre de la connaissance de Telluris, quête d'**identité** du héros dont elle pense ne pas mériter l'expérience ; propose **Babylone** pour sa propre recherche (portails, dimensions).
 	- **Élise** : à la seconde visite des Limbes, elle a compris et ne veut pas revenir ; vraie âme ou reflet, toujours ouvert.
 
 ## Trame des quêtes par rang — [cites/20261124_de_mu_aux_mondes_divins.md], [personnages/20260924_etoffer_l_intrigue_des_catacombes.md]
