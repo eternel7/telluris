@@ -8,9 +8,11 @@ Les Romains disent que leur cité a deux visages, la **pieuse** et la **péchere
 
 Avant la ville, il y avait une butte sur la rive droite du Tibre, et au fond de sa grotte un **portail** que personne n'avait bâti. Une **louve** immense le gardait. Le fleuve lui apporta deux jumeaux dans un panier ; elle les allaita sur le seuil et ne les laissa jamais le franchir.
 
-Devenus hommes, **Romulus et Rémus** ne se disputèrent pas un trône. Romulus alla tracer l'enceinte de la ville, à l'écart de la porte, et ses Celeres en tinrent les murs. Rémus passa le sillon dans l'autre sens et resta garder la grotte avec ses Luperques. Rome a raconté ce départ comme une mort, parce qu'un homme hors des murs est un homme perdu.
+Devenus hommes, **Romulus et Rémus** ne se disputèrent pas un trône. Romulus alla tracer l'enceinte de la ville, à l'écart de la porte, et ses Celeres en tinrent les murs. Rémus passa le sillon dans l'autre sens et resta garder la grotte avec ses Luperques. Les Templiers de la porte descendent d'eux : même butte, même veille. Rome a raconté ce départ comme une mort, parce qu'un homme hors des murs est un homme perdu.
 
 La cité est donc née de deux gardes, celle du rempart et celle de la porte. Le chef de la seconde prit le titre de **pontife**, « celui qui fait le pont » ; c'est aujourd'hui le **pape**, grand maître des Templiers.
+
+La Louve, elle, n'a jamais dit de quel côté elle montait la garde. Les uns racontent qu'elle protégeait la porte des hommes. Les autres, qu'elle dormait le museau vers la grotte.
 
 ## La pieuse
 
@@ -18,9 +20,11 @@ Sous le dôme de **Saint-Pierre**, on ne prie pas : on monte la garde. Des Templ
 
 Autour, du Vatican au Borgo et au pied du Château Saint-Ange, tout est clair, sobre et tenu : cire blanche, lin plié, pain simple, soupe pour les marcheurs. Le soir, chaque volet se ferme.
 
-Cette piété n'adore rien. Elle veille, et elle se tait. Seuls les plus hauts dignitaires de l'ordre savent ce que l'on fait de la porte, et quiconque tente de le révéler **s'embrase sur-le-champ**. **Flamma**, le maître de la Guilde, a vu un homme prendre feu au milieu d'une phrase, sans que personne le touche. Il conseille depuis de parler d'autre chose.
+Cette piété n'adore rien. Elle veille, et elle se tait. Le garde sait qu'il y a une porte ; la doyenne sait qui en est remonté ; seuls les plus hauts dignitaires de l'ordre savent ce que l'on en fait, et quiconque tente de le révéler **s'embrase sur-le-champ**. **Flamma**, le maître de la Guilde, a vu un homme prendre feu au milieu d'une phrase, sans que personne le touche. Il conseille depuis de parler d'autre chose.
 
 Le pape **Grégoire**, un elfe âgé, garde la porte depuis trente ans et ne l'a jamais franchie. Le secret lui est venu par fragments : « On m'a transmis onze phrases. Mon prédécesseur en avait douze. » Il ne croit pas la douzième perdue. Il croit qu'on la lui a tue, et il ne sait pas pourquoi.
+
+On veille bien, à la pieuse. On écoute moins. Au Château Saint-Ange, la scribe **Marcia** range chaque matin le rapport de la nuit sur ceux des nuits d'avant. Les cachets sont intacts, et le plus vieux a trente ans. On compte les rapports, un oubli coûte une semaine de solde, et personne ne demande ce qu'ils racontent. Tous commencent par « Rien à signaler ». Tous ont une deuxième ligne.
 
 ## La pécheresse
 
@@ -44,7 +48,7 @@ Au **Colisée**, intact, de grands stores rouges gardent les gradins à l'ombre 
 
 Sous les gradins, le Colisée a son envers. Dans les geôles, la paille piétinée s'arrête à un bras des barreaux. Aux treuils, personne ne parle : tous ont la tête levée vers la cage qui monte. À l'infirmerie, chaque clameur fait tomber un peu de poussière du soupirail, et au bout de la rangée un lit est fait au carré, un casque posé sur l'oreiller. Deux portes donnent sur le sable. Devant celle de bronze, il est plein de pas ; devant la porte basse, quelqu'un l'a ratissé. Tout en haut, dans une loge de marbre et de pourpre, on se serre la main sous un éventail, le dos à l'arène. Une vieille servante est la seule à regarder.
 
-La ville a été grande, et elle s'en souvient trop bien. Numa y avait réglé les rites et le calendrier ; ses routes étaient gardées pour les marchands et les savants ; Vitruve, Pline et Ptolémée ont laissé leur nom à ses bibliothèques. ?{On accuse tour à tour la richesse accumulée des vieilles familles, les flux magiques de leurs quartiers, ou une influence plus ancienne.}? Les mêmes familles tiennent sous clé les livres de la bibliothèque du Sénat et réservent les meilleures loges de l'arène.
+La ville a été grande, et elle s'en souvient trop bien. Numa y avait réglé les rites et le calendrier ; ses routes étaient gardées pour les marchands et les savants ; Vitruve, Pline et Ptolémée ont laissé leur nom à ses bibliothèques. Demandez pourquoi elle est devenue ce qu'elle est : le vieux du comptoir dira l'argent, le Templier dira l'oisiveté, le mage de la rue des Potiers parlera de courants sous les pavés, et chacun montrera la maison d'à côté. Les mêmes familles tiennent sous clé les livres de la bibliothèque du Sénat et réservent les meilleures loges de l'arène.
 
 ## Ceux qui n'ont pas de visage
 
@@ -55,6 +59,8 @@ Le pain y a rétréci de deux doigts, au même prix. À Ripa, le négociant **Ra
 Ruelle des Porteuses-d'Eau, la fontaine à tête de lion a la gueule sèche. Les seaux font la queue tout seuls, dans l'ordre où on les a posés. **Rufilla**, la sergente des vigiles, avait douze seaux contre le feu ; on lui en a pris six pour rafraîchir du vin.
 
 On nourrit cette plèbe et on l'amuse au Colisée, mais elle n'a pas de voix au Sénat, et n'en a pas davantage dans l'élection du pape. Quand on parle des deux visages de Rome, on oublie le plus souvent de la compter.
+
+Elle tient pourtant la ville dans ses mains. Ses haleurs tirent le marbre des statues, ses porteuses rafraîchissent le vin du Palatin, ses portefaix passent les cages du Colisée, ses boulangères cuisent avant l'aube. Que ces mains se posent sur des genoux un seul matin, et les deux rives s'arrêtent. Les deux maîtres le savent. Ils n'en parlent pas devant elle. À Ripa, **Carbo**, le chef des haleurs, s'est assis l'autre jour sur une bitte d'amarrage, en plein travail, pour voir ce que cela faisait.
 
 ## Deux maîtres, et des portes
 
@@ -68,9 +74,9 @@ Aucun des deux visages ne commande à l'autre.
 | **Ce qui le fonde** | un secret | l'ancienneté et les jeux |
 | **La nuit** | tout est clos | tout reste ouvert |
 
-La papauté a fait bâtir la porte de **Saint-Ange** pour ne plus dépendre d'une aristocratie déclinante. Depuis, tout ce qui touche aux portails se négocie à deux. Quand les deux maîtres tombent d'accord, le greffier **Hilaire** note la date : « Cela n'arrive pas tous les ans. »
+Il n'y eut longtemps que le Panthéon. Un hiver, avant la grande Vague, les familles en fermèrent la porte aux Templiers : elles voulaient un droit de regard sur Saint-Pierre. Des relèves se trouvaient de l'autre côté. Au printemps, on rouvrit, et il en manquait. La papauté fit bâtir l'année suivante la porte de **Saint-Ange**, sur la rive droite, dans le vieux tombeau que tenaient les Crescentii. Elle n'a plus jamais attendu qu'on lui ouvre. Depuis, tout ce qui touche aux portails se négocie à deux. Quand les deux maîtres tombent d'accord, le greffier **Hilaire** note la date : « Cela n'arrive pas tous les ans. »
 
-Le Sénat lui-même est fait de vieilles blessures. Les **Crescentii** demandent chaque année qu'on regrave leur nom, martelé au-dessus de la porte de Saint-Ange. Les **Pierleoni** ont perdu le péage d'un pont et comptent encore les charrettes de leur balcon. Les **Frangipani** réclament une loge à l'ombre. Les **Colonna** veulent seulement qu'on leur demande.
+Le Sénat lui-même est fait de vieilles blessures. Les **Crescentii** ont les carrières et les maçons ; ils ont vendu la pierre qui les a mis dehors, et demandent chaque année qu'on regrave leur nom, martelé au-dessus de la porte de Saint-Ange. Les **Pierleoni** ont les quais ; ils ont perdu le péage d'un pont, comptent encore les charrettes, et verraient bien un cuivre à l'entrée de chaque portail. Les **Frangipani** ont les jeux et les paris ; ils réclament une loge à l'ombre, et pensent à la première place. Les **Colonna** ont les terres et les sources. Ils ne proposent jamais rien, et rien ne se vote sans eux. Marozia leur offre des vignes depuis onze ans. Ils voulaient seulement qu'on leur demande.
 
 À la **Curie**, la poussière dessine le même rond intact sur presque tous les coussins. La réparation des eaux du Trastevere y attend depuis trente-huit ans : l'argent est voté, le plomb est au dépôt, les maçons sont prêts, et chaque séance la remet à la suivante. L'après-midi, Hilaire y écrit pour ceux qui ne sont pas venus. « Présents : moi. » Il a tout noté, les dates et les noms. « Je conserve les décisions. Je ne les prends pas. »
 
@@ -82,26 +88,32 @@ Il en reste des creux. Dans les registres du grain, une colonne ne porte que des
 
 - **Lupercales**, le 15 février. Les gardiens de la porte, qui ne disent jamais rien, courent autour du Palatin avec le peuple, des lanières de chèvre à la main.
 - **Courses du Corso**, du 21 au 28 février. Des chevaux sans cavalier traversent la ville ; la dernière nuit, chacun souffle la chandelle des autres jusqu'à ce que la rue soit noire.
-- **Repas du sable**, le 3 septembre. Qui a payé son jeton d'os descend manger dans l'arène, à côté de ceux qui combattront le lendemain.
+- **Repas du sable**, le 3 septembre. Qui a payé son jeton d'os descend manger dans l'arène, à côté de ceux qui combattront le lendemain. Un jeton coûte dix jours de farine à Nonia, qui cuit le pain de ces tables-là, et qu'on paie au printemps.
 - **Jeux du Colisée**, du 4 au 19 septembre. L'aristocratie parie, le peuple hurle, et les alliances se nouent dans les loges. Trois combats se livrent dans l'ordre, chacun pire que le précédent, puis vient la bête de l'année, dont on tait le nom jusqu'au dernier soir.
-- **Saturnales**, du 17 au 23 décembre. Les maîtres servent leurs serviteurs. Le huitième jour, chacun reprend sa place, et personne ne parle de ce qu'il a dû faire.
+- **Saturnales**, du 17 au 23 décembre. Les maîtres servent leurs serviteurs. Le huitième jour, chacun reprend sa place, et personne ne parle de ce qu'il a dû faire. On se souvient en revanche très bien de ce que l'autre a commandé.
 
 ## Quand l'aventurier arrive
 
 Un cachet aux clés l'a convoqué. Il est seul à avoir vu, au fond de l'Hekla, l'issue par laquelle on remonte du Cocyte, et le grand maître des Templiers veut l'entendre. Grégoire l'écoute au Château Saint-Ange, puis lui promet la porte de Saint-Pierre, si le Sénat y consent.
 
+Dans la même cour, une architecte assise sur une caisse d'instruments n'a encore rien déballé. **Aélis de Montfaucon** a fait le voyage pour entendre un récit, et elle ne descendra pas. Elle a taillé trois plumes d'avance.
+
+Chacun attend autre chose de ce voyage. Grégoire voudrait savoir ce que disait sa douzième phrase, et certaines nuits il espère qu'on ne la trouvera pas. Le sergent **Othon** regarde les bottes du témoin et se demande pourquoi l'Enfer l'a laissé repartir. Les Pierleoni demandent combien de gens passent.
+
 Plus haut dans l'Hekla, dans les chambres du vent, un démon assis sur un trône trop petit lui avait demandé des nouvelles de trois jardins : les orangers de Cordoue, les terrasses de Babylone, les roses du Palatin. « Personne ne pense jamais à me parler des jardins. »
 
 ### Le prix de chaque rive
 
-Le consentement s'obtient de deux façons, et une seule suffit.
+Le consentement s'obtient de deux façons. Une seule ouvre la porte ; l'autre se paie d'une rancune.
 
 - **Par le sable.** Deux minotaures et une manticore, devant les loges. Spiculus remet une palme à qui sort debout : « Ils se souviendront de vous jusqu'au dîner. » Grégoire ne la touche pas. Il n'entre jamais au Colisée.
 - **Par la cire.** Il faut patienter chez **Marozia**, *senatrix* humaine, et trouver ce qui ralliera les quatre familles. Son anneau dans la cire engage la voix du Sénat.
 
-Marozia veut un témoin à elle de l'autre côté. Tout ce qu'elle sait de la porte, elle le tient de ceux qui la gardent : « Vous achèteriez un cheval, vous, sur la parole du vendeur ? » Elle a quarante-six ans et habite à mille pas.
+Qui a choisi l'une trouvera devant lui ceux de l'autre. Au Colisée, **Cencio**, qui tient les paris des Frangipani, crache sur la cire : on a voté pour un nom, personne n'a vu de visage. Dans l'antichambre, **Stefania Colonna** reste debout : quarante mains se sont levées, et l'on n'a pas demandé la leur. Il faut savoir leur répondre. Alors, de mauvaise grâce, ils proposent la seconde épreuve, et la ville change d'avis sur vous.
 
-En face d'elle, assise en travers de l'escalier, la doyenne **Pétronille** tricote, une hache sur les genoux. Cette naine a vu descendre onze personnes et en a vu remonter quatre. Elle laisse descendre. « C'est remonter que j'aime pas. »
+Marozia veut un témoin à elle de l'autre côté. Tout ce qu'elle sait de la porte, elle le tient de ceux qui la gardent : « Vous achèteriez un cheval, vous, sur la parole du vendeur ? » Elle a quarante-six ans et habite à mille pas. Ce qu'elle veut, au juste, c'est l'apprendre avant les autres.
+
+De l'autre côté du Tibre, dans la basilique, la doyenne de la garde s'est assise en travers des marches qui mènent à la porte. **Pétronille** tricote, une hache sur les genoux. Elle n'a jamais mis les pieds chez Marozia. Cette naine a vu descendre onze personnes et en a vu remonter quatre. Du premier, on a retrouvé la femme. Un autre ne dort plus qu'assis. Une troisième ne ment plus. Le quatrième est redescendu. Elle laisse descendre. « C'est remonter que j'aime pas. »
 
 La pécheresse voudrait savoir, la pieuse voudrait qu'on ne sache pas. Ni l'une ni l'autre n'est allée voir.
 
@@ -111,23 +123,35 @@ Dans la nécropole, un mur enduit de rouge porte les traces de ceux qui sont pas
 
 Au bout, **saint Pierre** attend sur un banc, un livre ouvert sur les genoux. Derrière lui s'étend une cité céleste qui reçoit les âmes, les pèse, les inscrit et les envoie. **Gabriel**, **Raphaël**, **Uriel** et **Michel** y tiennent chacun une salle et ne cèdent le passage que vaincus. Tout en haut, les anges jurent que le trône est occupé. « Je n'ai pas dit que j'avais regardé », finit par lâcher Michel.
 
+Trois autres ne se battent pas. On les trouve par une porte de côté, si l'on pense à la pousser. **Rémiel** est assis au bout d'un banc, devant une porte sans poignée : derrière elle, ceux que personne n'a jugés demandent « jusqu'à quand ? ». Il a transmis. On lui a répondu que c'était bien transmis. **Sariel** superpose deux copies de la loi ; à l'article neuf, l'une dit « nulle issue », l'autre « nul recours ». Même main, même encre. **Raguël** marche sur une muraille dont les créneaux regardent vers l'intérieur, et surveille les autres. On lui a dit de faire le tour ; on ne lui a pas dit combien de fois.
+
+Mis bout à bout, cela ne fait pas un mensonge. Chacun copie, transmet ou monte la garde, et aucun n'a de nouvelles de celui qui a dicté.
+
 Raphaël répare la balance, et il lui reste un souci dont il ne parle que si on le questionne. Pour une même maison de Rome, elle a penché d'un grain à l'aïeul, de deux au fils, de trois à la petite-fille, toujours du même côté, alors qu'ils n'avaient pas vécu pareil. Il cherche du pouce l'entaille du fléau et ne la trouve pas. « Une balance s'use. J'ai commandé un autre fléau. »
 
 Au pied de ce trône vide, **Métatron**, la Voix, lit des ordres gravés dans ses ailes. « Je ne l'ai pas écrit. Je le dis. » On murmure qu'il fut un homme.
 
-L'aventurier avait quitté une ville où le pape veille sur une porte qu'il n'a jamais passée, avec onze phrases qu'on lui a léguées. Il trouve là-haut un scribe qui applique des ordres sans savoir s'ils valent encore.
+L'aventurier avait quitté une ville où le pape veille sur une porte qu'il n'a jamais passée, avec onze phrases qu'on lui a léguées. Il trouve là-haut un scribe qui applique des ordres sans savoir s'ils valent encore. La toute première ligne que porte Métatron commence par « et ».
 
 ### Le choix et le retour
 
-Le tribunal demande à l'aventurier de **sceller** l'issue du Cocyte. Sceller, c'est croire les anges. Refuser, c'est croire Lucifer, et être jugé par contumace : Michel l'attendra à la porte, à chaque montée. La décision ne revient pas.
+Le tribunal demande à l'aventurier de **sceller** l'issue du Cocyte. Sceller, c'est exécuter une ligne que personne ne sait expliquer. Refuser, c'est ne pas croire la Voix, ce qui n'oblige à croire personne d'autre, et être jugé par contumace : Michel l'attendra à la porte, à chaque montée. Ces deux décisions ne reviennent pas.
+
+On peut aussi répondre : « Pas sans savoir. » Métatron n'a pas de ligne pour cela. On redescend alors le sceau en poche, l'issue reste ouverte, et la question aussi.
 
 Puis il faut redescendre, et raconter. Le récit va jusqu'aux marches, à la balance, au siège. Dès qu'il approche de ce que l'ordre fait de sa porte, une chaleur monte à la gorge et la phrase s'arrête. Chacun reçoit ce silence à sa manière :
 
-- **Grégoire** demande si la lumière vient d'en haut, ou si l'on demande de leurs nouvelles. À qui a refusé, il répète tout bas, comme on essaie une clé : « On peut refuser. »
+- **Grégoire** demande si la lumière vient d'en haut, ou si l'on demande de leurs nouvelles. À qui a refusé, il répète tout bas, comme on essaie une clé : « On peut refuser. » À qui n'a rien décidé : « On peut leur dire cela ? »
 - **Marozia** note l'endroit exact où la voix s'est arrêtée. « C'est là que je creuserai. »
 - **Pétronille** compte sur ses doigts : « Cinq. » Elle fait une place à côté d'elle et tend une gourde.
 - **Spiculus** pousse un seau et une louche. Au-dessus de lui, si l'on a dit non là-haut, les loges se taisent.
 - **Aélis**, qui attendait à Saint-Ange, trace un trait sur sa page, là où les mots ont manqué.
+
+Les jours suivants, Rome bouge d'un cran. Le pape change la garde de l'escalier et refuse de dire pourquoi ; Othon l'écrit, et Pétronille dort mal. Marozia a planté cinq aiguilles sur un plan de la basilique. Au Colisée, Spiculus ne crie plus le nombre des morts, il crie leurs noms, et les loges paient double pour vous voir. En ville, on assure que vous avez porté du pain aux défunts, volé une plume au bronze de Saint-Ange, ou dîné chez un démon.
+
+D'autres traces sont plus discrètes, et personne ne les rapproche. Si l'issue est close, le mur rouge a refroidi, les hommes de l'Hekla n'arrivent plus à dormir, et les vieillards des Limbes ont cessé d'attendre. Si elle ne l'est pas, le mur tiédit vers la quatrième heure, des pas sortent de la glace et n'y retournent pas, et en bas on s'est remis à regarder la même paroi.
+
+Hilaire, lui, a ressorti une page très ancienne. Onze lignes, et à la place de la douzième un trou gratté dans le parchemin. Il ne reste que la ponctuation. C'était une question. Depuis, Grégoire pense à son successeur. Selon ce qu'on lui a raconté, il songe à taire une phrase, et comprend d'un coup celui qui l'a précédé ; ou bien il en écrit une douzième, la sienne.
 
 La doyenne de la pieuse et le vieux gladiateur de la pécheresse ont eu le même geste, donner à boire, et presque les mêmes mots : ça n'éteint pas, mais ça occupe.
 
@@ -153,12 +177,21 @@ L'eau peut même faire passer un visage sur l'autre rive. Si l'on confie la cond
 
 Quand les sept histoires sont dites, Livilla tire de sous un tonneau une tablette de pierre venue des fondations d'un vieux bâtiment du Capitole. Un arbre sans feuilles y est gravé, aux racines aussi longues que les branches. Dessous, une ligne à demi mangée : « La cité ne tombe pas lorsqu'elle perd ses murs. Elle tombe lorsqu'elle ne sait plus pourquoi elle les a bâtis. » Les uns y voient la main des premiers rois, les autres un faux. Qui est descendu dans la nécropole a déjà vu cet arbre.
 
+### Deux autres portes
+
+Deux personnes ne demandent rien de tel, et attendent quand même quelqu'un.
+
+Marcia voudrait savoir à qui donner ses rapports. Le pape les lirait seul, la nuit, et n'en dirait rien. Pétronille les ferait lire à voix haute, par celui qui arrive à celui qui s'en va. Marozia les lirait tous, en quatre jours, et ne les rendrait pas.
+
+Carbo a une corde à quatre nœuds, un par métier. On peut l'aider à choisir son matin. On peut porter sa demande à la Curie, où un Colonna saurait poser la question debout, puis se taire. On peut aussi vendre le jour aux Pierleoni ; ce matin-là, il y aura des gardes sur chaque corde.
+
 ## Ce que Rome ne dit pas
 
 - Pourquoi la cité s'est pervertie.
 - Qui était le père des jumeaux, ce qu'était la Louve, comment finit Romulus.
 - Ce que l'ordre fait de la porte, et si la malédiction qui le protège vient d'un pacte avec les anges ou avec les démons.
 - Si un ange s'est posé, il y a peu, au sommet de Saint-Ange. Cette nuit-là, les oies du Capitole n'ont pas crié. Elles se sont couchées.
+- Qui dicta la loi que l'on recopie là-haut, et à qui s'adressait la question qu'on a grattée en bas.
 - Qui a gravé la pierre de Livilla, et si son arbre est celui du mur rouge.
 - Ce qui se tient derrière les battants de bronze du Capitole, où l'air sent l'orage. On dit que c'est l'Olympe. Personne n'a jamais frappé, d'aucun côté.
 
