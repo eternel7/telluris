@@ -29,7 +29,7 @@ QUARTIERS = {
 							  "she-wolf beside the path"),
 	"du Colisée": ("ivre", ("in the shadow of a colossal oval arena in perfect condition, complete and "
 						   "undamaged, its four full tiers of stone arches and its high outer wall whole all "
-						   "the way round, statues in the arches, still in daily use"),
+						   "the way round, statues in the arches, still in daily use")),
 	"du Panthéon": ("ivre", "on a square dominated by a massive round domed temple with a portico of tall granite "
 							"columns"),
 	"du Forum": ("ivre", "among the broken marble columns and half-buried arches of an ancient forum"),
