@@ -27,6 +27,7 @@ Sources brutes sorties de `docs/lore/` : **hors canon** et hors de `/admin/lore`
 | `contenu/20260802_reverend_malakor_quete.md` | en jeu : l'escorte d'Aline Varnepierre (`docs/catalogue_contenu.md`) |
 | `contenu/20261012_ports_de_la_manche.md` | en jeu pour Calais ↔ Douvres (`dev/gen_ports_manche.py`) ; les autres ports restent des idées |
 | `contenu/20261115_liste_de_monstres_mythologiques.md`, `contenu/20261115_monstres_pop_culture.md` | `docs/monstres_a_creer.md` (sélection de l'Auteur) ; le reste est une réserve d'idées |
+| `cites/20261225_sept_quetes_romaines.md` | `redige/23_rome_aux_deux_visages.md` et `cites/20260820_decrire_rome_dans_telluris.md` |
 | `contenu/20261004_monstres_mythologiques_nord_africains.md` | en grande partie au bestiaire ; le reste est une réserve d'idées |
 | `contenu/` (listes de noms, recettes, prompts) | — (contenu de jeu, pas du lore) |
 

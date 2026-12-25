@@ -26,7 +26,7 @@ Prose tirée du seul canon (dump, messages de l'Auteur, réponses adoptées) ; u
 - [La magie, les vocations et la vie de l'aventurier](redige/20_la_vie_de_l_aventurier.md) — 02/12/2026 — Magie à coût réel, vocations, guilde et contrats, auberges, logis, artisans.
 - [Le chemin de l'aventurier](redige/21_le_chemin_de_l_aventurier.md) — 02/12/2026 — D'Auxerre à Lutècia, les PNJ (Aélis, Maëlys, Milo, Élise…), la trame des rangs D à S+, le monde qui s'ouvre rang après rang, les trois fins.
 - [Quêtes et enquêtes](redige/22_quetes_et_enquetes.md) — 02/12/2026 — La bête de Dun-les-Places (E), les morts d'Escolives (D), la route de Saint-Denis et la pièce derrière le mur (C), les épreuves des rangs B et A de Lutècia et les vestiges du premier passage, les nuits de l'aventurier.
-- [Rome aux deux visages](redige/23_rome_aux_deux_visages.md) — 25/12/2026 — La pieuse et la pécheresse, nées de deux gardes (Romulus, Rémus) ; le peuple entre les deux ; le pape et le Sénat, leurs portes et leurs fêtes ; l'arc du Paradis vu depuis Rome (Grégoire, Marozia, Pétronille, Spiculus), et ce que la cité tait.
+- [Rome aux deux visages](redige/23_rome_aux_deux_visages.md) — 25/12/2026 — La pieuse et la pécheresse, nées de deux gardes (Romulus, Rémus) ; le peuple entre les deux ; le pape et le Sénat, leurs portes et leurs fêtes ; l'arc du Paradis vu depuis Rome (Grégoire, Marozia, Pétronille, Spiculus), les sept affaires du Palatin, de Ripa, de Suburre et du Trastevere (Livilla, la tablette à l'arbre mort) ; ce que la cité tait.
 
 ## 🌍 Monde, cosmologie et chronologie
 

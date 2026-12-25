@@ -26,11 +26,21 @@ Le pape **Grégoire**, un elfe âgé, garde la porte depuis trente ans et ne l'a
 
 Quand le Borgo s'éteint, le Palatin s'allume. Du Panthéon au Forum, du Colisée aux ruelles de Suburre, rien ne ferme. On y sert des paons rôtis remontés avec toutes leurs plumes et des fruits qui commencent à tourner sous les dorures. Les roses fanent sur les marches avant qu'on les remplace.
 
+Sur la colline, trois rues sont barrées pour un pied de marbre haut comme une porte. Le reste de la statue arrive par morceaux. **Anicius** s'y fait tailler en empereur, et il recule de trois pas pour juger de l'effet : « Il faut qu'on le voie du Tibre. » Rome n'a plus d'empire, il le sait. « Une ville qui ne croit plus en sa grandeur n'a plus de raison de se défendre. » Au bas du socle, un vieux garde du rempart grave des bâtons au clou, un par jour qu'on ne lui a pas payé.
+
+Chez **Apicius**, le banquet compte vingt-deux services. L'ogre goûte à la cuillère d'argent, ferme les yeux et fait jeter le reste. Contre le mur, quatre serviteurs en tunique blanche avalent la première bouchée de chaque plat, posent les mains sur leurs genoux et attendent.
+
+À Suburre, la **maison des lampes** en allume une par porte, chacune de sa couleur. On ne vous y demande pas votre nom, on le note. On cause, on joue, on boit, et ce qui s'est dit reparaît un jour, sous la plume d'un notaire. Certains de ceux qui servent sont là pour la dette d'un père. À l'étage, une porte n'a pas de lampe. « À Rome, personne ne disparaît, dit Marozia. On cesse seulement de demander où il est. »
+
 Dans l'antichambre de **Marozia**, les visages des fresques de banquet ont été repeints : on hérite, on fait effacer un cousin. Là où la couleur s'écaille, un convive plus ancien reparaît au bout de la table, une couronne sur la tête, une jambe emmaillotée posée sur un tabouret. Un aïeul, dit **Albéric**, le secrétaire ogre ; la couronne vient de la fève des Saturnales, et la jambe, de la goutte. Quatre banquets, quatre maîtres de maison, quatre peintres, et quatre fois ce tabouret. Le père de Marozia avait la jambe aussi. « La goutte est la seule chose que nous nous léguions sans testament. »
+
+On n'efface pas que sur les fresques. Près du Capitole, le graveur **Filocalus** retaillait le marbre depuis quarante ans, un nom de famille par-dessus un autre. Il n'est plus là pour dire lesquels : son échafaudage est couché dans l'atelier, et son apprentie balaie autour de la place où il est tombé.
 
 Au **Colisée**, intact, de grands stores rouges gardent les gradins à l'ombre ; le soleil ne tombe que sur le sable. On y livre combat toute l'année, un par jour et par combattant, contre des bêtes que la Guilde fournit et que les loges paient très cher. Certains jours, on noie l'arène, et ce qui vient nage. Quand un gladiateur gagne, on l'applaudit. Quand c'est la bête, les gradins se taisent, une grille s'ouvre, et les **nettoyeurs** viennent la rentrer vivante, à la pique et à la chaîne. « Elle a gagné, elle », dit **Carpophore**, leur chef.
 
 **Spiculus**, le maître des jeux, est ressorti quarante-deux fois par cette grille. La foule criait son nom, puis celui d'en face. « C'est le même cri. »
+
+**Titus**, lui, saluait toujours du côté où l'on paie moins. Une corne l'a pris au flanc. **Galien**, le médecin des gladiateurs, a compté aussi trois côtes cassées depuis dix jours, et quelqu'un avait signé qu'il pouvait combattre. Dans la loge, le maître de troupe **Batiatus** tient le livre des paris. Une petite croix y précède certains noms.
 
 Sous les gradins, le Colisée a son envers. Dans les geôles, la paille piétinée s'arrête à un bras des barreaux. Aux treuils, personne ne parle : tous ont la tête levée vers la cage qui monte. À l'infirmerie, chaque clameur fait tomber un peu de poussière du soupirail, et au bout de la rangée un lit est fait au carré, un casque posé sur l'oreiller. Deux portes donnent sur le sable. Devant celle de bronze, il est plein de pas ; devant la porte basse, quelqu'un l'a ratissé. Tout en haut, dans une loge de marbre et de pourpre, on se serre la main sous un éventail, le dos à l'arène. Une vieille servante est la seule à regarder.
 
@@ -39,6 +49,10 @@ La ville a été grande, et elle s'en souvient trop bien. Numa y avait réglé l
 ## Ceux qui n'ont pas de visage
 
 Entre les deux, il y a tous les autres. Au Trastevere, le linge pend au-dessus des rues ocre ; à Ripa, on décharge les amphores ; sur l'Aventin, les mules rentrent le soir et les orangers dépassent des murs. On y tanne, on y sale, on y tresse la corde des haleurs.
+
+Le pain y a rétréci de deux doigts, au même prix. À Ripa, le négociant **Rabirius** pleure trois convois perdus, dans un entrepôt plein jusqu'aux poutres où trois chats sont devenus trop gros pour chasser. La boulangère **Nonia** allonge sa farine de fève. Ses voisins font semblant de ne pas le sentir.
+
+Ruelle des Porteuses-d'Eau, la fontaine à tête de lion a la gueule sèche. Les seaux font la queue tout seuls, dans l'ordre où on les a posés. **Rufilla**, la sergente des vigiles, avait douze seaux contre le feu ; on lui en a pris six pour rafraîchir du vin.
 
 On nourrit cette plèbe et on l'amuse au Colisée, mais elle n'a pas de voix au Sénat, et n'en a pas davantage dans l'élection du pape. Quand on parle des deux visages de Rome, on oublie le plus souvent de la compter.
 
@@ -58,7 +72,11 @@ La papauté a fait bâtir la porte de **Saint-Ange** pour ne plus dépendre d'un
 
 Le Sénat lui-même est fait de vieilles blessures. Les **Crescentii** demandent chaque année qu'on regrave leur nom, martelé au-dessus de la porte de Saint-Ange. Les **Pierleoni** ont perdu le péage d'un pont et comptent encore les charrettes de leur balcon. Les **Frangipani** réclament une loge à l'ombre. Les **Colonna** veulent seulement qu'on leur demande.
 
+À la **Curie**, la poussière dessine le même rond intact sur presque tous les coussins. La réparation des eaux du Trastevere y attend depuis trente-huit ans : l'argent est voté, le plomb est au dépôt, les maçons sont prêts, et chaque séance la remet à la suivante. L'après-midi, Hilaire y écrit pour ceux qui ne sont pas venus. « Présents : moi. » Il a tout noté, les dates et les noms. « Je conserve les décisions. Je ne les prends pas. »
+
 Sur un point, les deux rives se taisent ensemble. Autrefois, une porte de Carthage ouvrait dans Rome et lui apportait le grain d'Afrique. C'est par elle qu'**Hannibal** et ses éléphants vinrent la sauver d'une marée de monstres. Rome raconte qu'il a franchi les Alpes et n'est jamais entré dans ses murs. L'arche est murée, et personne ne sait plus où : sur l'Aventin, sous le Circus Maximus, dans les greniers du port. L'aventurier qui s'en mêle trouvera un témoin pour chaque lieu, et repartira peut-être sans avoir vu l'arche.
+
+Il en reste des creux. Dans les registres du grain, une colonne ne porte que des zéros, recopiés de maître en commis sans que personne dise pourquoi. Et sous quatre noms retaillés par Filocalus, des familles qui ne se parlent plus avaient juré ensemble de garder une arche.
 
 ## Les jours où les visages se croisent
 
@@ -113,12 +131,35 @@ Puis il faut redescendre, et raconter. Le récit va jusqu'aux marches, à la bal
 
 La doyenne de la pieuse et le vieux gladiateur de la pécheresse ont eu le même geste, donner à boire, et presque les mêmes mots : ça n'éteint pas, mais ça occupe.
 
+### Sept tables au Palatin
+
+À **La Table des Sept Péchés**, l'aubergiste **Livilla** essuie toujours le même gobelet. L'enseigne lui vient de son grand-père. « Il avait sept tables, et chacune lui a fait perdre quelque chose. Il disait que les clients trouveraient tout seuls lesquelles. » Elle ne dit pas le mot de l'enseigne à table. Elle sert, elle écoute, et elle envoie l'aventurier voir une statue, un entrepôt, un banquet, une maison trop éclairée, un échafaudage, un lit d'infirmerie, une fontaine.
+
+Partout il trouve la même chose : quelqu'un savait, quelqu'un l'avait écrit, et on l'a rangé. Il repart de chaque endroit avec une preuve, et une seule main où la remettre.
+
+| L'affaire | Ce qu'il tient | À qui le rendre | Ce qui reste, quoi qu'on fasse |
+|---|---|---|---|
+| **Le dernier empereur** | la vraie généalogie d'Anicius, qui commence par un marchand de sel | l'historien qui l'a cachée, la sculptrice, l'intendante, Anicius | un homme qui pleure le soir devant les bustes |
+| **Le prix du grain** | dix ans de registres recopiés la nuit | Marozia, la boulangère, Rabirius | un pain plus petit qu'avant, ou du grain qu'il faut cacher |
+| **Le banquet des derniers jours** | la clé des celliers et de la citerne, le soir où le Trastevere brûle | la sergente, l'édile, le cuisinier renvoyé, Apicius | une ruelle noire ; et trois maisons de moins, si l'eau n'est pas venue d'abord |
+| **Les chambres de Marozia** | le carnet où l'on notait ce que chacun a dit | le jeune **Lucius**, la servante **Syra**, Marozia, un Pierleoni | Lucius dîne chez sa mère, et n'en parle pas |
+| **Les noms effacés** | les quatre plaques du serment | l'apprentie, le crieur, Hilaire, un Colonna | un mort, et des familles qui se saluent trop bas |
+| **Le sang du Colisée** | le livre des paris | Batiatus, les révoltés, Carpophore, Spiculus | des jeux, le lendemain |
+| **Le Sénat des absents** | quarante ans de procès-verbaux | les maçons du quartier, le curateur des eaux, Pétronille, un sénateur | une fontaine qui coule au prix de quelqu'un, ou qui ne coule pas |
+
+Aucune de ces mains n'est tout à fait propre, et aucune n'est tout à fait sale. Que Marozia prenne le carnet, et la maison des lampes change de main avant l'aube. On dit que les dettes ont été brûlées ; on dit aussi : recopiées. « On me dira que je suis devenue pire. Les gens de cette maison dormiront chez eux. Notez les deux. »
+
+L'eau peut même faire passer un visage sur l'autre rive. Si l'on confie la conduite à Pétronille, les Templiers la tiennent : l'eau est claire, la garde se relève toutes les quatre heures, et plus un volet ne s'ouvre au Trastevere après la cloche. Les gens disent merci. Ils le disent tout bas.
+
+Quand les sept histoires sont dites, Livilla tire de sous un tonneau une tablette de pierre venue des fondations d'un vieux bâtiment du Capitole. Un arbre sans feuilles y est gravé, aux racines aussi longues que les branches. Dessous, une ligne à demi mangée : « La cité ne tombe pas lorsqu'elle perd ses murs. Elle tombe lorsqu'elle ne sait plus pourquoi elle les a bâtis. » Les uns y voient la main des premiers rois, les autres un faux. Qui est descendu dans la nécropole a déjà vu cet arbre.
+
 ## Ce que Rome ne dit pas
 
 - Pourquoi la cité s'est pervertie.
 - Qui était le père des jumeaux, ce qu'était la Louve, comment finit Romulus.
 - Ce que l'ordre fait de la porte, et si la malédiction qui le protège vient d'un pacte avec les anges ou avec les démons.
 - Si un ange s'est posé, il y a peu, au sommet de Saint-Ange. Cette nuit-là, les oies du Capitole n'ont pas crié. Elles se sont couchées.
+- Qui a gravé la pierre de Livilla, et si son arbre est celui du mur rouge.
 - Ce qui se tient derrière les battants de bronze du Capitole, où l'air sent l'orage. On dit que c'est l'Olympe. Personne n'a jamais frappé, d'aucun côté.
 
 ---
