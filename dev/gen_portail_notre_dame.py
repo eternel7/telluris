@@ -130,7 +130,7 @@ def aenor():
 					],
 				},
 				"refus_cristal": {
-					"texte": "« Sans cristal jaune, la roue ne tient rien, et vous non plus. » Aénor retire ses mains. « On en trouve tout au fond des catacombes, et, dit-on, dans le coffre du puits de Chartres. Revenez avec un cristal. »",
+					"texte": "« Sans cristal jaune, la roue ne tient rien, et vous non plus. » Aénor retire ses mains. « Les nôtres viennent d'Auxerre, par caisses, et chacun est compté avant d'entrer ici. Pour le vôtre, descendez. Il en reste quelques-uns tout au fond des catacombes, et, dit-on, dans le coffre du puits de Chartres. Revenez avec un cristal. »",
 					"choix": [
 						{"id": "accueil", "label": "« Autre chose. »", "next": "accueil"},
 						fin(),

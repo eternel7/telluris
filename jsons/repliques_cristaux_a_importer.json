@@ -1,0 +1,795 @@
+[
+  {
+    "_id": "pnj:aenor_de_sully",
+    "type": "pnj",
+    "nom": "Aénor de Sully",
+    "race": "elfe",
+    "vocation": "magicien",
+    "portrait": "templier_elfe_f_magicienne_notre_dame01.webp",
+    "description": "Commanderesse des Templiers de Notre-Dame. Elfe et magicienne, elle tient l'autel d'ancrage et sait sur quel seuil du monde il peut prendre pied, et pour combien de temps.",
+    "services": {
+      "portail": {
+        "ancrage": "lieu:notre_dame_portail",
+        "cout": {
+          "item": "item:cristal_de_mana_jaune",
+          "quantite": 1
+        },
+        "choix": "franchir",
+        "noeuds": {
+          "ouvert": "ouvert",
+          "ferme": "ferme",
+          "refus_cristal": "refus_cristal",
+          "refus_acces": "mu_refus"
+        }
+      },
+      "transport": {
+        "noeuds": {
+          "livre": "livraison_recue",
+          "incomplet": "livraison_incomplete"
+        }
+      }
+    },
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Au pied de l'autel d'ancrage, une elfe en manteau blanc de Templière garde une main posée sur la roue de pierre, comme on sent battre un pouls. Elle ne se retourne qu'une fois la roue immobile. « Aénor de Sully. Je commande ceux qui gardent ce cercle. Vous êtes venu pour le seuil. »",
+          "choix": [
+            {
+              "id": "mu_pendant",
+              "label": "« L'Institut envoie Aélis de Montfaucon à Mu. »",
+              "next": "mu_pendant",
+              "condition": {
+                "quete_active": {
+                  "id": "quete:partir_pour_mu"
+                }
+              }
+            },
+            {
+              "id": "mu_apres",
+              "label": "« Mu… »",
+              "next": "mu_apres",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:partir_pour_mu"
+                }
+              }
+            },
+            {
+              "id": "seuils",
+              "label": "« Où peut-on aller, en ce moment ? »",
+              "next": "seuils"
+            },
+            {
+              "id": "comment",
+              "label": "« Comment ce portail choisit-il où il mène ? »",
+              "next": "comment"
+            },
+            {
+              "id": "retour",
+              "label": "« Et pour revenir ? »",
+              "next": "retour"
+            },
+            {
+              "id": "livrer",
+              "label": "« J'ai un pli pour vous, venu de Mu. »",
+              "condition": {
+                "transport_a_livrer": true
+              },
+              "action": {
+                "service": "transport",
+                "op": "livrer"
+              }
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "comment": {
+          "texte": "« Il ne choisit pas. Les portails du monde vont chacun d'un lieu à un autre, toujours le même. Celui-ci n'a pas d'autre bout. » Elle fait tourner la roue d'un cran. « La gemme violette tient l'ancrage ouvert. Quand quelqu'un, ailleurs, franchit son propre seuil, l'ancrage peut se glisser dans son passage et en prendre l'arrivée, le temps que ce seuil reste chaud. Le cristal jaune tient votre prise sur le passage d'un autre. Sans lui, vous n'arriveriez nulle part. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Montrez-moi les seuils. »",
+              "next": "seuils"
+            },
+            {
+              "id": "accueil",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            }
+          ]
+        },
+        "retour": {
+          "texte": "« Rien ne ramène ici. » Aénor le dit sans regret. « Presque personne n'arrive à Notre-Dame : un seul lieu y mène, et je ne vous dirai pas lequel. Vous rentrerez par les routes, ou par le portail que vous trouverez là-bas. Arrivé de l'autre côté, vous serez où arrivent ceux qui l'ont pris, et pas ailleurs. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Montrez-moi les seuils. »",
+              "next": "seuils"
+            },
+            {
+              "id": "accueil",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            }
+          ]
+        },
+        "seuils": {
+          "texte": "Aénor pose les deux mains sur la roue. Les runes s'allument une à une, puis s'éteignent, sauf quelques-unes. « Voilà ceux qu'on franchit ailleurs, en ce moment. Je peux vous y glisser encore {fermeture}. Ensuite viendront {seuils_suivants}. Le passage coûte un {cristal}, et il fond dans la roue. »",
+          "choix": [
+            {
+              "id": "franchir",
+              "label": "Franchir un seuil.",
+              "condition": {
+                "cristal_jaune_porte": true
+              },
+              "action": {
+                "service": "portail",
+                "op": "franchir"
+              }
+            },
+            {
+              "id": "sans_cristal",
+              "label": "« Je n'ai pas de cristal jaune. »",
+              "condition": {
+                "cristal_jaune_porte": false
+              },
+              "next": "refus_cristal"
+            },
+            {
+              "id": "attendre",
+              "label": "« J'attends les suivants. »",
+              "next": "seuils"
+            },
+            {
+              "id": "accueil",
+              "label": "« Pas maintenant. »",
+              "next": "accueil"
+            }
+          ]
+        },
+        "ouvert": {
+          "texte": "Le cristal jaune fond au creux de la roue. Une lumière jaune tient le vortex immobile le temps d'un pas. Vous arrivez à {destination}, là où arrivent ceux qui ont pris ce portail.",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "Avancer.",
+              "next": "fin"
+            }
+          ]
+        },
+        "ferme": {
+          "texte": "« Trop tard. » La rune s'éteint sous la main d'Aénor. « Ce seuil s'est refroidi derrière les derniers qui l'ont pris. D'autres s'ouvrent. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Lesquels ? »",
+              "next": "seuils"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "refus_cristal": {
+          "texte": "« Sans cristal jaune, la roue ne tient rien, et vous non plus. » Aénor retire ses mains. « Les nôtres viennent d'Auxerre, par caisses, et chacun est compté avant d'entrer ici. Pour le vôtre, descendez. Il en reste quelques-uns tout au fond des catacombes, et, dit-on, dans le coffre du puits de Chartres. Revenez avec un cristal. »",
+          "choix": [
+            {
+              "id": "accueil",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "mu_pendant": {
+          "texte": "Aénor quitte la roue des yeux pour la première fois. Elle regarde Aélis, la lettre au cachet de la coupole, puis vous. « Je vous ai dit qu'un seul lieu menait ici. » Elle pose la paume sur une rune que vous n'aviez pas vue s'allumer. « Celle-ci ne tourne pas avec les autres. Elle ne s'ouvre qu'à ceux qu'on attend de l'autre côté. Le prix ne change pas : un cristal jaune. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Montrez-moi les seuils. »",
+              "next": "seuils"
+            },
+            {
+              "id": "mu_retour",
+              "label": "« Et pour revenir de là-bas ? »",
+              "next": "mu_retour"
+            }
+          ]
+        },
+        "mu_retour": {
+          "texte": "« De ce côté-là aussi, quelqu'un tient une roue. Il vous demandera la même chose que moi. » Elle hausse à peine les épaules. « Ils ont de quoi payer, là-bas. Ils ne le donnent pas. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Montrez-moi les seuils. »",
+              "next": "seuils"
+            },
+            {
+              "id": "accueil",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            }
+          ]
+        },
+        "mu_apres": {
+          "texte": "« Ne le dites pas trop fort, sous ces voûtes. » Aénor fait tourner la roue d'un cran. « Les Templiers de Notre-Dame gardent ce nom depuis plus longtemps que je ne garde ce cercle. Vous êtes revenu par la rune qui ne tourne pas. Elle s'ouvrira encore pour vous, au même prix. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Montrez-moi les seuils. »",
+              "next": "seuils"
+            },
+            {
+              "id": "accueil",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            }
+          ]
+        },
+        "mu_refus": {
+          "texte": "La rune qui ne tourne pas s'est éteinte sous la main d'Aénor. « Pas pour vous, pas maintenant. »",
+          "choix": [
+            {
+              "id": "seuils",
+              "label": "« Les autres seuils ? »",
+              "next": "seuils"
+            },
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "livraison_recue": {
+          "texte": "Aénor de Sully prend le registre scellé, reconnaît la cire et ne l'ouvre pas devant vous. « Hemi Taurua. » Elle le glisse sous son manteau, contre la poitrine. « Il n'écrit jamais pour rien. Je lui répondrai par le même chemin, s'il en reste un. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        },
+        "livraison_incomplete": {
+          "texte": "Elle tend la main, attend, la referme sur rien. « On m'avait annoncé un pli. Ce que vous me tendez n'est pas tout. Retrouvez le reste avant de repasser cette porte. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "(Prendre congé.)",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    },
+    "influence": {
+      "siege": "Templiers de Notre-Dame",
+      "cite": "lieu:lutecia",
+      "antichambre": "lieu:notre_dame",
+      "intermediaire": "pnj:templier_florian_bouzereau",
+      "offres": [
+        {
+          "cle": "gargouilles_du_fleuve",
+          "titre": "Patrouille sur le fleuve",
+          "description": "Des gargouilles nichent le long du fleuve, hors les murs, et remontent la nuit vers le parvis. Florian en a compté deux de trop cette semaine.",
+          "etape_min": "inconnu",
+          "objectif": {
+            "type": "kill",
+            "cible": "espece:gargouille",
+            "quantite": 2
+          },
+          "impacts": {
+            "respect": "+"
+          },
+          "recompenses": {
+            "xp": 60,
+            "cuivre": 40
+          }
+        },
+        {
+          "cle": "cristal_pour_l_autel",
+          "titre": "Un cristal pour l'autel",
+          "description": "Un cristal de mana jaune, remis à Notre-Dame plutôt que vendu. Les Templiers rationnent les passages ; chaque cristal qui leur revient en est un que la Hanse ne vendra pas.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "collect",
+            "cible": "item:cristal_de_mana_jaune",
+            "quantite": 1
+          },
+          "impacts": {
+            "dependance": "++",
+            "confiance": "+"
+          },
+          "recompenses": {
+            "xp": 80,
+            "cuivre": 0
+          },
+          "perdant": {
+            "personnalite": "pnj:hanse_de_l_eau",
+            "impacts": {
+              "interet": "-"
+            }
+          }
+        },
+        {
+          "cle": "la_gargouille_du_clocher_mort",
+          "titre": "La gargouille du clocher mort",
+          "description": "Une gargouille a pris un clocher abandonné, hors les murs. Elle descend sur qui lève la tête. Montmartre dit que le ciel est son affaire ; Aénor de Sully ne compte pas attendre que Montmartre s'en souvienne.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "chasse",
+            "cible": "espece:gargouille",
+            "lieu": "lieu:france",
+            "profil": "profil:veteran"
+          },
+          "impacts": {
+            "respect": "++"
+          },
+          "recompenses": {
+            "xp": 200,
+            "cuivre": 160
+          },
+          "perdant": {
+            "personnalite": "pnj:commandeur_de_montmartre",
+            "impacts": {
+              "interet": "-"
+            }
+          }
+        },
+        {
+          "cle": "deux_noms_sans_mandat",
+          "titre": "Deux noms sans mandat",
+          "description": "Deux aventuriers sont remontés des catacombes sans mandat, de la poussière jaune sous les ongles. Ils dorment au Coq de Lutèce et paient d'avance. Allez y relever leurs noms. La Guilde voudrait les connaître avant l'ordre.",
+          "etape_min": "connu",
+          "objectif": {
+            "type": "visite",
+            "cible": "lieu:le_coq_de_lutece"
+          },
+          "impacts": {
+            "confiance": "++"
+          },
+          "recompenses": {
+            "xp": 60,
+            "cuivre": 60
+          },
+          "perdant": {
+            "personnalite": "pnj:maelys",
+            "impacts": {
+              "interet": "-"
+            }
+          },
+          "rendus": {
+            "preuve": "les deux noms",
+            "concerne": "pnj:maelys",
+            "prix": 120,
+            "autre": "pnj:maelys",
+            "pegre": "pnj:grand_coesre"
+          }
+        }
+      ],
+      "faveurs": [
+        {
+          "cle": "les_carnets_de_la_garde",
+          "titre": "Les carnets de la garde",
+          "type": "renseignement",
+          "description": "Les Templiers notent qui passe et d'où il revient. Bouzereau y cherche l'endroit exact où trouver ce que demande l'une de vos quêtes."
+        }
+      ]
+    }
+  },
+  {
+    "_id": "pnj:dame_eleonore_de_rochefort_lutecia",
+    "type": "pnj",
+    "nom": "Dame Éléonore de Rochefort",
+    "race": "elfe",
+    "vocation": "paladin",
+    "portrait": "paladin_Dame_Eleonore_de_Rochefort_elfe_f.jpg",
+    "description": "Paladine, commandante des convois de cristaux d'Auxerre. Depuis l'arrivée du dernier convoi, elle attend ses ordres sur le parvis de Notre-Dame, à Lutècia.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Au pied des marches de la nef, Dame Éléonore regarde deux templiers faire entrer une dernière caisse par les grandes portes. Tout au fond, la lueur du portail tourne sans fin, et son bourdonnement fait trembler l'encre de son registre ouvert. Elle vous reconnaît avant que vous ayez fait trois pas. « {prenom}. Les sept sont entrées, comptées deux fois — Frère Martin y a veillé. » Elle referme le registre. « L'ordre nous garde ici jusqu'à nouvel ordre. »",
+          "choix": [
+            {
+              "id": "portail",
+              "label": "« Pourquoi porter à un portail ce qui appelle ? »",
+              "next": "portail"
+            },
+            {
+              "id": "garde",
+              "label": "« Le templier des marches ne laisse passer personne. »",
+              "next": "garde"
+            },
+            {
+              "id": "aelis",
+              "label": "« Et mademoiselle de Montfaucon ? »",
+              "next": "aelis"
+            },
+            {
+              "id": "fin",
+              "label": "« Je vous laisse à votre garde. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "portail": {
+          "texte": "« Parce qu'ici, ce qui appelle est enfin employé. » Elle désigne la lueur, au fond de la nef. « Une caisse de cristaux qui dort dans un entrepôt attire les bêtes à trois lieues. La même caisse, ici, ouvre des routes. Ce sont des jaunes, presque tous : un cristal fond dans la roue de l'autel, et quelqu'un passe, vers n'importe quel point du monde connu. Les violets sont rares. Ceux-là, on les taille, et ils tiennent l'ancrage. » Un temps. « À Auxerre, on cache le mana. Lutècia n'en a presque pas, alors elle l'achète, et elle en fait des chemins. C'est toute la différence entre un coffre et une route. »",
+          "choix": [
+            {
+              "id": "garde",
+              "label": "« Et qui garde ces chemins ? »",
+              "next": "garde"
+            },
+            {
+              "id": "aelis",
+              "label": "« Et la demoiselle, dans tout cela ? »",
+              "next": "aelis"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "garde": {
+          "texte": "« Bouzereau ? » L'ombre d'un sourire. « Il ne laisse entrer que les porteurs d'une carte de la guilde de Lutècia, et seulement au rang A. Moi-même, je n'ai passé ces portes que derrière mes caisses, un ordre écrit du chapitre à la main, et il l'a lu deux fois. » Elle suit du regard un voyageur qui ressort de la nef en titubant, les cheveux encore dressés par l'orage du passage. « Un chemin qui mène partout mène aussi à ce qu'on ne voudrait pas voir revenir. Je ne lui en veux pas d'être prudent : je fais le même métier, sur les routes. »",
+          "choix": [
+            {
+              "id": "portail",
+              "label": "« Ce portail vaut tant de précautions ? »",
+              "next": "portail"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "aelis": {
+          "texte": "« L'Institut des Architectes l'a réclamée dès le premier soir. » L'ombre d'un sourire. « Elle a mesuré l'autel d'ancrage avant même d'avoir retiré son manteau. Les Architectes ne sont à Lutècia que pour ce portail : un Frère Aborigène l'a bâti, la grande vague ne l'a pas dérangé, et personne depuis n'a su en faire un pareil. Elle dit que ses bâtisseurs savaient ce qu'ils faisaient, et qu'ils ne l'ont écrit nulle part. Je crois qu'elle compte réparer cet oubli. »",
+          "choix": [
+            {
+              "id": "portail",
+              "label": "« Et ce portail, justement ? »",
+              "next": "portail"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:frere_martin_de_clairvaux_lutecia",
+    "type": "pnj",
+    "nom": "Frère Martin de Clairvaux",
+    "race": "hobbit",
+    "vocation": "paladin",
+    "portrait": "paladin_Frere_Martin_de_Clairvaux_hobbit_m.jpg",
+    "description": "Paladin hobbit, second de Dame Éléonore. Il tient sur le parvis de Notre-Dame le registre des caisses du dernier convoi d'Auxerre, jusqu'à nouvel ordre.",
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Assis sur la dernière marche du parvis, dos aux grandes portes de la nef, Frère Martin compare une empreinte de cire à celle qu'il a relevée à Auxerre, puis la range dans son carnet avec un soin de relique. Chaque fois que le bourdonnement du portail enfle derrière lui, son fusain tremble et il grommelle. « Sept. » Il lève le nez. « Sept parties, sept arrivées, sept intactes, et pas un essieu de cassé entre l'Yonne et la Seine. J'ai failli ne pas le croire. Asseyez-vous, {prenom} — pas sur la craie. »",
+          "choix": [
+            {
+              "id": "route",
+              "label": "« Que retenez-vous de la route ? »",
+              "next": "route"
+            },
+            {
+              "id": "bruit",
+              "label": "« Ce grondement ne vous gêne pas ? »",
+              "next": "bruit"
+            },
+            {
+              "id": "garde",
+              "label": "« Qui garde ces portes ? »",
+              "next": "garde"
+            },
+            {
+              "id": "ordre",
+              "label": "« Combien de temps restez-vous ici ? »",
+              "next": "ordre"
+            },
+            {
+              "id": "fin",
+              "label": "« Bonne garde, frère. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "route": {
+          "texte": "Il compte sur ses doigts. « Un : les bêtes sentent les caisses bien avant qu'on les voie. Deux : un paladin qui ne quitte pas sa place vaut mieux qu'un paladin qui court. Trois : la demoiselle avait raison sur le point trois, et je ne le lui dirai jamais. »",
+          "choix": [
+            {
+              "id": "ordre",
+              "label": "« Et maintenant ? »",
+              "next": "ordre"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "bruit": {
+          "texte": "« Il me gêne depuis notre arrivée, et il gênera encore mes petits-enfants. » Il pointe son fusain par-dessus son épaule. « C'est le portail qui tourne. Un bourdonnement pour dire qu'il tient, un claquement pour dire que quelqu'un arrive, et une odeur d'orage pour dire d'où — les habitués reconnaissent la mer ou la neige rien qu'au nez. » Il souffle sur son carnet. « Nos caisses sont pleines de jaunes, avec un violet de temps en temps, que les tailleurs du quartier gardent pour l'autel. Un cristal jaune, un voyage. J'ai fait le calcul pour les sept caisses. Je ne vous dirai pas le résultat : vous ne dormiriez plus. »",
+          "choix": [
+            {
+              "id": "garde",
+              "label": "« Et qui décide qui voyage ? »",
+              "next": "garde"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "garde": {
+          "texte": "« Bouzereau. » Il baisse la voix, par prudence plus que par crainte. « Un ogre qui sait lire, ce qui est rare, et qui lit tout, ce qui est pire. Carte de la guilde de Lutècia, rang A, et rien d'autre — pas de recommandation, pas de sceau d'Auxerre, pas même le mien. » Il tapote son carnet. « J'ai essayé, avec mon sceau d'ordre. Il l'a regardé longtemps, puis il m'a demandé où je comptais aller. J'ai dit : nulle part. Il a dit : alors vous n'avez pas besoin d'entrer. » Il range son fusain. « Je n'ai rien trouvé à répondre. C'est la première fois depuis Clairvaux. »",
+          "choix": [
+            {
+              "id": "bruit",
+              "label": "« Et ce grondement, d'où vient-il ? »",
+              "next": "bruit"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "ordre": {
+          "texte": "« Jusqu'à nouvel ordre, nous restons sur ce parvis. » Il hausse les épaules. « Dame Éléonore tient le registre du convoi, je tiens celui des caisses, et le chapitre tient les deux. Quand Auxerre aura une autre livraison, on nous le fera savoir — tard, comme d'habitude. »",
+          "choix": [
+            {
+              "id": "route",
+              "label": "« Parlez-moi encore de la route. »",
+              "next": "route"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "_id": "pnj:templier_florian_bouzereau",
+    "type": "pnj",
+    "nom": "Florian Bouzereau",
+    "race": "ogre",
+    "vocation": "garde",
+    "portrait": "templier_ogre_m_garde_temple02.webp",
+    "description": "Templier ogre de la garde de Notre-Dame. Il se tient devant les portes de la nef, là où le parvis cesse d'être à tout le monde, et ne laisse approcher le portail des Frères Aborigènes qu'aux aventuriers de rang A de la guilde de Lutècia.",
+    "services": {
+      "acces": {
+        "lieu": "lieu:notre_dame_portail",
+        "noeuds": {
+          "ouvre": "acces_ouvre",
+          "refus": "acces_refus",
+          "deja": "acces_deja"
+        }
+      }
+    },
+    "dialogue": {
+      "noeud_depart": "accueil",
+      "noeuds": {
+        "accueil": {
+          "texte": "Au sommet des marches, devant les grandes portes de la nef, {pnj} barre le passage de toute sa carrure d'ogre, une épée parcourue d'éclairs plantée à côté de lui comme une borne. Derrière lui, tout au fond, la lueur du portail tourne sans fin, et un bourdonnement grave fait vibrer les dalles jusque sous vos pieds. « Halte. Le parvis est à tout le monde. La nef, non. »",
+          "choix": [
+            {
+              "id": "passer",
+              "label": "« Laissez-moi passer. »",
+              "condition": {
+                "acces_ouvrable": true
+              },
+              "action": {
+                "service": "acces",
+                "op": "passer"
+              }
+            },
+            {
+              "id": "deja",
+              "label": "« C'est encore moi. »",
+              "condition": {
+                "acces_ouvert": true
+              },
+              "next": "acces_deja"
+            },
+            {
+              "id": "pourquoi",
+              "label": "« Qui a le droit d'entrer ? »",
+              "condition": {
+                "acces_refuse": true
+              },
+              "next": "acces_refus"
+            },
+            {
+              "id": "convoi",
+              "label": "« Les caisses d'Auxerre sont entrées. Pourquoi pas moi ? »",
+              "condition": {
+                "quete_reussie": {
+                  "id": "quete:escorte_convoi_de_lutecia"
+                },
+                "acces_refuse": true
+              },
+              "next": "convoi"
+            },
+            {
+              "id": "bruit",
+              "label": "« Ce grondement, c'est le portail ? »",
+              "next": "bruit"
+            },
+            {
+              "id": "gemmes",
+              "label": "« De quoi se nourrit-il ? »",
+              "next": "gemmes"
+            },
+            {
+              "id": "architectes",
+              "label": "« Pourquoi tant d'architectes sur le parvis ? »",
+              "next": "architectes"
+            },
+            {
+              "id": "antichambre",
+              "label": "« Dame Aénor a-t-elle besoin de quelqu'un ? »",
+              "next": "antichambre",
+              "influence": "pnj:aenor_de_sully"
+            },
+            {
+              "id": "rien",
+              "label": "« Rien, je repars. »",
+              "next": "fin"
+            }
+          ]
+        },
+        "acces_ouvre": {
+          "texte": "{pnj} prend votre carte d'aventurier, la retourne, suit d'un doigt énorme le sceau de la guilde de Lutècia et le rang inscrit en marge, puis vous la rend. Il s'écarte d'un pas, et le bourdonnement de la nef vous arrive d'un coup, plein, comme une porte qu'on ouvre sur une forge. « Passez. Ne touchez pas à l'autel, ne marchez pas dans les tracés des Architectes, et si l'arche change de couleur, reculez sans discuter. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "Entrer dans la nef.",
+              "next": "fin",
+              "deplacer": "lieu:notre_dame_portail"
+            }
+          ]
+        },
+        "acces_refus": {
+          "texte": "« {portail}, ce n'est pas un passage de foire. » Il ne bouge pas d'un pouce. « Deux choses, et les deux ensemble : une carte de la guilde des aventuriers de Lutècia — pas celle d'Auxerre, pas celle d'ailleurs — et le rang A inscrit dessus. » Il désigne la lueur du fond d'un mouvement de menton. « Cette arche vous pose n'importe où dans le monde connu. La guilde de Lutècia répond de ceux qu'elle y envoie. Les autres, personne ne sait où ils finissent, ni ce qu'ils ramènent avec eux. »",
+          "choix": [
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            },
+            {
+              "id": "fin",
+              "label": "S'en aller.",
+              "next": "fin"
+            }
+          ]
+        },
+        "acces_deja": {
+          "texte": "« Vous, je vous connais. » {pnj} s'écarte avant que vous ayez sorti votre carte. « Passez, {prenom}. L'autel est chargé : les Architectes ont posé une gemme neuve ce matin. »",
+          "choix": [
+            {
+              "id": "fin",
+              "label": "Entrer dans la nef.",
+              "next": "fin",
+              "deplacer": "lieu:notre_dame_portail"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "convoi": {
+          "texte": "Il a un grognement qui ressemble à un rire. « Les caisses d'Auxerre, je les ai fait porter jusqu'aux cryptes par mes propres templiers. Elles ne vont nulle part, les caisses : on les taille en gemmes, et l'autel les mange. » Il vous regarde de haut, ce qui ne lui demande aucun effort. « Vous, vous iriez quelque part. Dame Éléonore répond de vous sur la route de l'Yonne, et je la crois. Mais la route de l'Yonne n'est pas le monde. Revenez avec la carte de Lutècia et le rang A. »",
+          "choix": [
+            {
+              "id": "gemmes",
+              "label": "« On les taille en gemmes ? »",
+              "next": "gemmes"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "bruit": {
+          "texte": "« Le portail. » Il le dit comme on nomme un voisin bruyant. « Il tourne jour et nuit. Le bourdonnement, c'est l'arche qui tient son ancrage. Le claquement sec, de temps en temps, c'est quelqu'un qui arrive d'un bout du monde. » Il tend l'oreille, et vous l'entendez aussi : un craquement bref, puis une odeur d'orage qui descend les marches. « Tenez, en voilà un. Le jour où ça se tait, on court tous. Ça ne s'est jamais tu. »",
+          "choix": [
+            {
+              "id": "gemmes",
+              "label": "« Et qu'est-ce qui le fait tourner ? »",
+              "next": "gemmes"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "gemmes": {
+          "texte": "« Des pierres de mana. » Il lève un poing gros comme un melon. « Une gemme violette de deux cent cinquante grammes, pas plus lourde que ça, posée au cœur de l'autel, et l'arche tient. Après, c'est un cristal jaune par tête, et elle vous ouvre un chemin jusqu'à l'autre bout du monde connu. Les portails que la grande vague a dérangés en avalent des caisses entières pour trois cités de distance, quand ils ne vous recrachent pas de travers. » Il frappe le pavé du talon. « Celui-ci, la vague ne l'a pas touché : il n'y a presque pas de mana par ici, et c'est justement ce qui l'a sauvé. Les pierres, on les fait venir de loin, et on les garde en bas, dans les cryptes. »",
+          "choix": [
+            {
+              "id": "architectes",
+              "label": "« Qui les pose, ces pierres ? »",
+              "next": "architectes"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "architectes": {
+          "texte": "« L'Institut. » Il jette un regard vers un groupe en manteaux gris qui mesure une colonne du porche à la chaîne d'arpenteur. « Les Architectes ne sont à Lutècia que pour ce portail. Un des Frères Aborigènes l'a posé sur cette île avant qu'il y ait une cité autour, et personne depuis n'a su en bâtir un pareil. Alors ils viennent l'étudier : l'arche, les runes de l'autel, les ancrages. Ceux qui finissent par comprendre partent entretenir les portails des autres cités. » Il hausse les épaules, ce qui fait grincer ses plates. « Ceux qui ne comprennent pas restent ici et mesurent mes colonnes. »",
+          "choix": [
+            {
+              "id": "bruit",
+              "label": "« Et ce grondement, ils savent l'expliquer ? »",
+              "next": "bruit"
+            },
+            {
+              "id": "retour",
+              "label": "Revenir.",
+              "next": "accueil"
+            }
+          ]
+        },
+        "antichambre": {
+          "texte": "Il ne quitte pas les portes. « Dame Aénor ne reçoit pas. Elle fait savoir. » De sa ceinture, il tire un rouleau scellé de cire rouge et le soupèse. « Et c'est moi qui sais. »",
+          "choix": [
+            {
+              "id": "autre",
+              "label": "« Autre chose. »",
+              "next": "accueil"
+            },
+            {
+              "id": "partir",
+              "label": "« Je repasserai. »",
+              "next": "fin"
+            }
+          ]
+        }
+      }
+    }
+  }
+]
