@@ -1,7 +1,9 @@
 #!/usr/bin/env python
 # dev/gen_images_rome_credible.py
 # Images de dev/gen_rome_credible.py, en LOT Gemini (CLAUDE.md règle 22) : trois archanges et leurs trois lieux au Paradis,
-# deux portraits de Rome. Lot accepté par l'Auteur le 25/12/2026 (8 images). Moteur : dev/gen_images_curiosites.py.
+# deux portraits de Rome. Lot accepté par l'Auteur le 25/12/2026 (8 images),
+# puis Rémiel et Carbo refaits à sa demande ; leurs premières versions attendent un PNJ : pnj/archange_a_la_lanterne01.webp,
+# pnj/batelier_humain_m01.webp. Moteur : dev/gen_images_curiosites.py.
 #
 #   python dev/gen_images_rome_credible.py preparer|compter|avancer   (avancer = PAYANT ; à rejouer jusqu'à « Terminé »)
 
@@ -39,8 +41,8 @@ lot.IMAGES = {
 		"l'intérieur, vers les toits de la cité, et non vers le vide. Une guérite étroite, une lance appuyée au mur.")),
 	"remiel_paradis01.webp": ("Rémiel (archange)", PNJ_DIR, P(
 		"Un archange au visage las et bienveillant, d'âge mûr, la peau brune, les cheveux noirs bouclés mêlés de gris, deux grandes ailes gris de cendre repliées bas, une longue robe de laine "
-		"couleur de terre ; il tient une lanterne allumée contre lui, une oreille tournée vers une porte derrière lui.",
-		f"une longue salle claire aux bancs de pierre creusés, une porte étroite fermée au fond, dans {CITE}. {SANS}")),
+		"couleur de terre ; il tient une lanterne allumée contre lui, une oreille tournée vers la paroi du fond.",
+		f"une longue salle claire aux bancs de pierre creusés ; au fond, une haute dalle étroite de pierre polie, entièrement lisse et nue, close dans son encadrement : ni poignée, ni serrure, ni anneau, ni gonds, ni ferrure, dans {CITE}. {SANS}")),
 	"sariel_paradis01.webp": ("Sariel (archange)", PNJ_DIR, P(
 		"Une archange d'apparence jeune et sévère, le visage fin, la peau très pâle, les cheveux blancs coupés au menton, deux ailes d'un bleu nuit mat, une robe grise de copiste aux poignets "
 		"tachés d'encre ; elle tient une feuille dans chaque main et son regard va de l'une à l'autre avant de se poser sur le spectateur.",
@@ -54,9 +56,9 @@ lot.IMAGES = {
 		"scribe aux manches usées ; elle serre contre elle une pile de rouleaux de parchemin tous encore fermés d'un cordon poussiéreux, et souffle la poussière du premier.",
 		"une réserve voûtée de pierre ocre dans une vieille forteresse, des casiers de bois pleins de rouleaux fermés jusqu'au plafond, une lampe à huile. " + SANS, f=True)),
 	"chef_des_haleurs_humain_m_ripa01.webp": ("Carbo, chef des haleurs (humain)", PNJ_DIR, P(
-		"Un humain d'une cinquantaine d'années au visage humain ordinaire, trapu, la nuque épaisse, la peau brûlée de soleil, cheveux gris ras, une large marque pâle de corde en travers de l'épaule nue, tunique "
-		"courte de toile ; assis sur une bitte d'amarrage, un énorme cordage de halage enroulé à ses pieds, les mains au repos.",
-		"un quai de brique au bord d'un fleuve vert, des barges basses chargées de sacs, amarrées en rang, quelques haleurs flous à l'arrière-plan")),
+		"Un humain d'une cinquantaine d'années au visage humain ordinaire, trapu, la nuque épaisse, la peau brûlée de soleil, cheveux gris ras, torse et épaule droite nus hors d'une tunique "
+		"courte romaine de toile écrue ; de l'épaule à la poitrine, bien visible en pleine lumière, une large bande de peau pâle et calleuse, la trace laissée par des années de corde ; assis sur une bitte d'amarrage, un énorme cordage de halage enroulé à ses pieds, les mains au repos.",
+		"un quai de brique d'une cité antique romaine au bord d'un fleuve vert, longs entrepôts de brique ocre à arcades en plein cintre et toits bas de tuiles rondes, pins parasols, aucune maison à colombages, aucun toit pointu ; des barges basses chargées de sacs, amarrées en rang, quelques haleurs flous à l'arrière-plan")),
 }
 
 if __name__ == "__main__":

@@ -61,4 +61,5 @@
 
 ## 7. Reste à faire
 - **La Porte du grain**, enquête de rang S : à cadrer (`telluris-scenarios`).
+- **Deux portraits en réserve** (Auteur, 25/12), pour un PNJ à venir : `pnj/archange_a_la_lanterne01.webp`, `pnj/batelier_humain_m01.webp`.
 - Cases des trois passages du Paradis : à ajuster dans l'éditeur au besoin.
