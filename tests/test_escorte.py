@@ -1538,3 +1538,25 @@ def test_lint_deplacer_illisible_ne_dispense_pas_d_accepte():
 
 def test_lint_sans_acceptation_l_avertissement_demeure():
 	assert _avertit_accepte(_donneur_escorte())
+
+
+# ── Échéance SOUPLE (`retard_min`) : trop tard, on retrouve quand même la personne ───────
+
+@pytest.mark.parametrize("ecoule, retard", [(0, False), (45 * 60, False), (45 * 60 + 1, True)])
+def test_retrouver_trop_tard_n_echoue_pas(db, ecoule, retard):
+	spec = {**SPEC, "retard_min": 45, "proteges": [{**SPEC["proteges"][0], "en_retard": {"pv_depart": 0.1}}]}
+	perso, offre = character(), _offre(db, spec)
+	escorte_util.accepter_escorte(perso, offre, db["get"])
+	q = perso["quetes_actives"][0]
+	debut = q["expire_at"] - 45 * 60
+	from utils import secours, transport
+	secours.expirer(perso, debut + ecoule, db["get"])
+	transport.traiter_expirations(perso, debut + ecoule, db["get"], db["save"], db["find"])
+	assert perso["quetes_actives"] == [q], "une échéance souple n'expire rien"
+	doc = escorte_util.incarner(perso, q, db["get"], now=debut + ecoule)[0]
+	plein = escorte_util.creer_protege(SPEC["proteges"][0], perso, "quete:x", db["get"])
+	assert (doc["currentPV"] < plein["currentPV"]) is retard
+	assert "expire_at" not in q
+	escorte_util.archiver(perso, q, echec=False, now=debut + ecoule)
+	assert quetes_util.quete_reussie(perso, spec["id"])
+	assert (spec["id"] in quetes_util.quetes_en_retard(perso)) is retard

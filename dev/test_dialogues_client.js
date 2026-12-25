@@ -556,7 +556,7 @@ t('aperçu : les cases cochées deviennent l\'état du serveur, les champs vides
 		intro: '',
 	});
 	assert.deepStrictEqual(etat, {
-		flags: ['transport_offert'], quetes_reussies: ['quete:a'], quetes_actives: [],
+		flags: ['transport_offert'], quetes_reussies: ['quete:a'], quetes_actives: [], quetes_echouees: [], quetes_en_retard: [],
 		enigmes_resolues: ['enigme:s'], events_en_cours: [], offres_retenues: [], donjons_commission: [],
 		rangs_guilde: { 'lieu:cite': 'C' }, relations: { 'lieu:cite': 7 }, passages: { 'lieu:cite': 2 },
 		caracts: { Int: 45 },

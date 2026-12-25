@@ -53,6 +53,12 @@ L'Auteur veut des événements **traumatiques** : la mort d'un PNJ amical.
 		- Le dernier dialogue est **volontairement anodin** (« À tout à l'heure. »).
 		- Les quatre dialogues de référence sont dans les messages de l'Auteur ([personnages/20261003_scenario_d_elise.md]).
 	- **Après la mort** (Auteur, 07/12) : tous deux reparaissent aux **Limbes** de l'Hekla, s'ils sont morts — ombres qui se souviennent mal, sans savoir qu'elles sont mortes ; vraies âmes ou reflet du registre, jamais tranché ; la mort d'Élise reste inexpliquée (`docs/plan_hekla.md` § 8).
+- **Cinq autres moments** (Auteur, 25/12 ; pas en jeu ; détail et chiffres : `docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`) :
+	- **Églantine**, l'enfant du village (Auxerre) : elfe, plus jeune ; perdue en forêt (Malakor, 45 min réelles, trop tard = blessée) ; bande d'enfants des rues ; rang C ou B, **20 cristaux jaunes** en un jour réel, vol de nuit possible à la cathédrale ; échec = un œil en moins et rancœur, réussite = 1 ou 2 redemandés à chaque rencontre ; **vit toujours**.
+	- **Ceux qui restent** (Lutècia) : **Colombe Mercier** (hobbit, sœur aînée de Milo, marchande de `lieu:la_maison_des_conserves`), **Marjolaine** (humaine, quinze ans, apprentie d'Élise), scène seulement si le mort l'est.
+	- **Pasquino**, Félin, guide du pape (Rome) : partout sauf au Colisée ; innocents livrés, captifs fournis, silence payé ; découvert après trois des sept affaires, part avant Saint-Pierre ; dénoncer / couvrir / rompre, définitif ; Grégoire savait et l'a choisi pour cela.
+	- **Aélis s'arrête** au retour du puits d'Urd, par choix : **absente du S+** ; intuition que la suite n'est plus de l'ordre de la connaissance de Telluris, quête d'**identité** du héros dont elle pense ne pas mériter l'expérience ; propose **Babylone** pour sa propre recherche (portails, dimensions).
+	- **Élise** : à la seconde visite des Limbes, elle a compris et ne veut pas revenir ; vraie âme ou reflet, toujours ouvert.
 
 ## Trame des quêtes par rang — [cites/20261124_de_mu_aux_mondes_divins.md], [personnages/20260924_etoffer_l_intrigue_des_catacombes.md]
 **Auteur** :

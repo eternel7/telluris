@@ -6,6 +6,7 @@
 ## 1. Pourquoi elle
 
 - **Tablette des destins** : l'autre nom du puits d'Urd. Aélis la cite déjà au retour du Paradis.
+- **Aélis** (Auteur, 25/12/2026) : elle s'arrête au retour du puits d'Urd, mais peut proposer au personnage de partir pour Babylone, où elle poursuit sa propre recherche sur les portails et les dimensions. Sa réplique au pied de l'arbre l'annonce déjà.
 - **Tour de Babel** : la « tour inclinée » de Maëlys, comme l'arbre mort est Yggdrasil.
 - Les deux chantiers sont **indépendants** : aucun ne bloque l'autre, aucune quête de Babylone n'est requise pour Yggdrasil. Ensemble, ils préparent le rang S+.
 

@@ -87,11 +87,12 @@ PLACEHOLDERS_DE_L_INSTANT = {"moment"}
 # clé de trop laisserait passer une vraie faute.
 CONDITIONS_STRUCTUREES = {
 	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
-	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event", "periode"}
+	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event", "periode",
+	"quete_echouee", "quete_retard"}
 
 # Les conditions qui NOMMENT une quête. ⚠️ Miroir de `utils.pnj.CONDITIONS_QUETE` : elles
 # partagent la forme `{id, attendu}` et le même prédicat côté moteur, donc le même contrôle.
-CONDITIONS_QUETE = {"quete_reussie", "quete_active"}
+CONDITIONS_QUETE = {"quete_reussie", "quete_active", "quete_echouee", "quete_retard"}
 
 # Sous-clés de ces conditions. ⚠️ Les valider est le contrôle qui COMPTE, exactement comme
 # pour `acces.SOUS_FILTRES_CONNUS` : une clé de premier niveau inconnue est refusée par le

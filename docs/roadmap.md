@@ -302,8 +302,6 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
   `docs/a trier/apres-yggdrasil-archives-akashiques-et-joueur.md`, toute en proposition — trois gardiens, Archives
   akashiques, rencontre avec le Joueur, trois voies, suites. À arbitrer (questionnaire) sur les huit points de canon
   listés en fin de document, puis séance de lore ; elle sert de matière au cadrage du S+ (§ 12).
-- [ ] **Ressorts émotionnels** (25/12) : `docs/a trier/ressorts-emotionnels-telluris.md`, cinq moments **arbitrés** par
-  l'Auteur ; à produire, § 12 ter.
 
 # D. Long terme — les étapes suivantes
 
@@ -363,23 +361,18 @@ Paradis selon la raison de départ, l'indice du mur rouge, la question propre d'
 
 ### 12 ter. Ressorts émotionnels — cinq moments à produire
 
-Arbitrés par l'Auteur le 25/12/2026 (cinq questionnaires) ; décisions et points à vérifier en fin de
-`docs/a trier/ressorts-emotionnels-telluris.md`.
+Arbitrés par l'Auteur le 25/12/2026 (cinq questionnaires) ; récit : `docs/lore/personnages/20260925_creer_trois_revirements_emotionnels.md` ;
+décisions et points à vérifier en fin de `docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`.
 
-- [ ] **Séance de lore** : reporter les cinq décisions dans les récits concernés (deuils, Aélis, trois fils, Rome, Hekla),
-  puis sortir le document de `a trier`.
-- [ ] **Auxerre — l'enfant du village** : une fille elfe, reconnue en ville, à retrouver en forêt pour Malakor en 45 min
-  réelles (trop tard, elle est blessée), puis à la tête d'une bande d'enfants ; vers le rang C ou B, caisse de 20 cristaux
-  jaunes en un jour réel, vol de nuit à la cathédrale (jets d'Agilité, puis de Chance), caisse que le joueur peut garder ;
-  échec : un œil en moins et de la rancœur ; réussite : 1 ou 2 cristaux redemandés à chaque rencontre. À coder d'abord :
-  délai en minutes, recherche en retard qui n'échoue pas.
-- [ ] **Lutècia — ceux qui restent** : un proche de Milo, un proche d'Élise, présents seulement si le mort concerné l'est.
-- [ ] **Rome — le guide du pape** : accompagne partout sauf au Colisée, part avant Saint-Pierre ; fautes découvertes après
-  trois des sept affaires (sinon il part sans explication), choix définitif (dénoncer, couvrir, rompre) ; le pape l'a choisi
-  pour que cela se sache. À cadrer avec les sept affaires et `docs/plan_rome_credible.md`.
-- [ ] **Yggdrasil — Aélis s'arrête** : au retour du puits d'Urd, elle annonce qu'elle n'ira pas plus loin (la vérité n'est pas
-  forcément une victoire). Pèse sur le cadrage du S+.
-- [ ] **Enfer — Élise reste** : seconde visite des Limbes, elle a compris et ne veut pas revenir ; la première visite ne change pas.
+- [x] **Séance de lore** (25/12) : cinq décisions reportées dans les récits, le rédigé et la frise ; document archivé.
+- [x] **Noms et Lignées** (Auteur, 25/12) : Églantine (elfe), Colombe Mercier (hobbit, sœur de Milo, `lieu:la_maison_des_conserves`), Marjolaine (humaine, apprentie
+  d'Élise), Pasquino (Félin, guide du pape).
+- [x] **Portraits** générés (`dev/gen_images_ressorts.py`) : Églantine ×3, Pasquino, Marjolaine, Aélis au pied de l'arbre.
+- [x] **En jeu** (`dev/gen_ressorts_emotionnels.py`, un fichier à importer) : Églantine à Auxerre (recherche en 45 min, cour des
+  Moineaux, caisse, vol de nuit), Colombe et Marjolaine à Lutècia, Pasquino à Rome (registre, trois issues), Aélis qui s'arrête,
+  Élise à la seconde visite. Moteur : `retard_min` (escorte), `expire_h` (apport), conditions `quete_echouee` / `quete_retard`.
+- [ ] **Image propre à la cour des Moineaux** : elle montre pour l'instant une vue de la cour des Miracles de Lutècia.
+- [ ] **Babylone** : Aélis y propose la suite ; à ouvrir avec la cité (§ 13).
 
 ## 13. Le monde
 

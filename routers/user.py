@@ -654,7 +654,8 @@ def _zone_event_payload(zone_event: dict | None) -> dict | None:
 
 def _echecs_payload(echues: list) -> list:
 	"""Courses de transport dont le délai vient d'expirer, pour le toast client."""
-	return [{"titre": q.get("titre", "—")} for q in echues or []]
+	return [{"titre": q.get("titre", "—"), **({"sans_sanction": True} if q.get("sans_sanction") else {})}
+			for q in echues or []]
 
 
 def _recolte_payload(character: dict) -> dict | None:

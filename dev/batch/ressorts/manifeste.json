@@ -1,0 +1,19 @@
+{
+	"modele": "gemini-3.1-flash-lite-image",
+	"batch": null,
+	"lots": [
+		"batches/h4tsvs8zrw15550e3rflpcxajemyjv3iliug",
+		"batches/3a3rof0x0876qpvjei99jteb5axr63imf7a9",
+		"batches/3vuwan4htjeo019eb8w6obqsrwfuc1qn2cqb",
+		"batches/yuanfz6ylsrlw3e8r7qfut0xug6oexd76kp5"
+	],
+	"images": {
+		"enfant_elfe_f_auxerre01.webp": "enfant_elfe_f_auxerre01.webp",
+		"pasquino_felin_m_rome01.webp": "pasquino_felin_m_rome01.webp",
+		"cheffe_de_bande_elfe_f_auxerre01.webp": "cheffe_de_bande_elfe_f_auxerre01.webp",
+		"cheffe_de_bande_elfe_f_auxerre_borgne01.webp": "cheffe_de_bande_elfe_f_auxerre_borgne01.webp",
+		"apprentie_herboriste_humaine_f_lutecia01.webp": "apprentie_herboriste_humaine_f_lutecia01.webp",
+		"architecte_Aélis_de_Montfaucon_pied_de_l_arbre01.webp": "architecte_Aélis_de_Montfaucon_pied_de_l_arbre01.webp"
+	},
+	"echecs": []
+}

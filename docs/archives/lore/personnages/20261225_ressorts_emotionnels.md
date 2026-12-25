@@ -236,7 +236,9 @@ Ces décisions **font foi** sur les propositions qui précèdent. Rien n'est enc
 
 - **Le compagnon qui ne continue pas est Aélis.**
 - **Où** : au **retour du puits d'Urd**. Après la quatrième écriture, elle annonce qu'elle n'ira pas plus loin. Son arrêt au pied de l'arbre, déjà en jeu, en est le premier signe.
-- **Pourquoi** : elle a compris que la vérité n'est pas forcément une victoire. Elle préfère garder ses questions et ses théories ouvertes.
+- **Pourquoi** (précisé par l'Auteur ensuite) : elle pense qu'Yggdrasil mène trop loin ; elle a l'intuition que ce n'est plus de l'ordre de la connaissance de Telluris. C'est la quête personnelle du héros, une quête d'identité sans but scientifique, dont elle pense ne pas mériter l'expérience.
+- **Réplique possible** (Auteur) : « La vérité n'est pas forcément une victoire. »
+- **Après** : elle peut toujours proposer au personnage de partir pour Babylone, afin de continuer sa quête personnelle à elle sur la compréhension des portails et des dimensions.
 
 ### 5. Enfer — Élise ne veut pas revenir
 
@@ -252,4 +254,4 @@ Ces décisions **font foi** sur les propositions qui précèdent. Rien n'est enc
 - **Le guide** : l'accorder aux quatre familles et à la seconde voie du Colisée (`docs/plan_rome_credible.md`). **Asmodée** n'est jamais nommé.
 - **Trois affaires sur sept, au choix** : chacune doit pouvoir porter un indice contre lui.
 - **L'ordre des arcs** : l'Hekla (rang A) précède Rome et Yggdrasil (rang S). La seconde visite à Élise se place donc quand on veut après la première.
-- **Restent à choisir** : le nom de l'enfant ; le nom, la Lignée et le portrait des deux proches et du guide.
+- **Choisis ensuite (Auteur, 25/12/2026, questionnaire)** : Églantine (elfe) ; Colombe Mercier, hobbit, marchande déjà en jeu, sœur de Milo ; Marjolaine, humaine, apprentie d'Élise ; Pasquino, **Félin** (proposé en hobbit), guide du pape.

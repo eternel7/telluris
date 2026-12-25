@@ -1529,7 +1529,8 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 			"lieux_marques": lieux_marques,
 			# Courses échues pendant l'absence du joueur : toast d'échec au rendu.
 			"transports_echoues": [
-				{"titre": q.get("titre", "—")} for q in transports_echoues
+				{"titre": q.get("titre", "—"), "sans_sanction": bool(q.get("sans_sanction"))}
+				for q in transports_echoues
 			],
 			"chambres_reprises": chambres_reprises,
 			# Événements des cités : date de Telluris (en-tête), fêtes en cours ici, ambiance

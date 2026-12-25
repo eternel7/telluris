@@ -1307,14 +1307,17 @@ def traiter_expirations(character: dict, now: int, get_doc_fn, save_doc_fn, find
 	en persistant chaque doc `relation` (doc annexe : il n'est pas dans le character).
 	`find_docs_fn` est optionnel (repli sur celui de db.config) : il n'est là que pour l'injection.
 	Le personnage est muté SANS save — l'appelant le sauvegarde s'il reçoit une liste non
-	vide. Renvoie les quêtes échues (pour le toast client)."""
+	vide. Renvoie les quêtes échues (pour le toast client), apports à échéance compris
+	(`apport.expirer`, sans sanction : `sans_sanction` sur la copie renvoyée)."""
+	from utils import apport   # paresseux : apport tire quetes, comme ce module
+	apports = [{**q, "sans_sanction": True} for q in apport.expirer(character, now)]
 	echues = expirer_transports(character, now)
 	for q in echues:
 		lieu_doc = get_doc_fn(q.get("giver")) if q.get("giver") else None
 		if not lieu_doc:
 			continue
 		quetes.sanctionner_renoncement(character, lieu_doc, get_doc_fn, save_doc_fn, find_docs_fn)
-	return echues
+	return echues + apports
 
 
 def _solder(character: dict, q: dict, get_doc_fn, save_doc_fn, now: int,

@@ -596,8 +596,10 @@ def avec_lecture_mine(doc, label, texte):
 
 
 def avec_presence(doc, presence):
-	"""Présence ajoutée (ou remplacée) à la FIN de la liste du lieu relu : pnj[0] ne change pas."""
-	doc["pnj"] = [p for p in doc.get("pnj") or [] if p.get("character") != presence["character"]] + [dict(presence)]
+	"""Présence ajoutée à la FIN de la liste du lieu relu : pnj[0] ne change pas. Déjà posée, elle reste telle
+	quelle, à sa place : un lot plus récent a pu en poser d'autres après elle."""
+	if not any(p.get("character") == presence["character"] for p in doc.get("pnj") or []):
+		doc["pnj"] = [*(doc.get("pnj") or []), dict(presence)]
 	return doc
 
 

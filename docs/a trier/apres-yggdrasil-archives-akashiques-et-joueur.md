@@ -603,4 +603,4 @@ Notes de relecture, **rien n'est tranché** : tout ce qui précède est une prop
 | Le personnage peut refuser une décision du Joueur | Aucun mécanisme en jeu | Garder en dialogue, ou en faire un système |
 | Miracles, distincts de la magie | Aucun mécanisme en jeu | Récit seul, ou effet très rare |
 
-**Lien avec les ressorts émotionnels** (`ressorts-emotionnels-telluris.md`) : Aélis s'arrête au retour du puits d'Urd ; elle n'est donc pas de la quête des Archives.
+**Lien avec les ressorts émotionnels** (`docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`) : Aélis s'arrête au retour du puits d'Urd ; elle n'est donc pas de la quête des Archives.
