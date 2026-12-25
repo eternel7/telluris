@@ -22,6 +22,10 @@ L'aristocratie de Rome est décadente. Elle passe des **orgies** de ses palais a
 
 ?{Les chroniqueurs citent Néron comme le symbole de cette démesure. Sur l'origine de la décadence, les avis divergent : la richesse accumulée des vieilles familles, les flux magiques des quartiers les plus chargés qui auraient altéré les élites, ou une influence plus ancienne. Les mêmes familles financent les bibliothèques les plus prestigieuses et les combats les plus sanglants de l'arène.}?
 
+Cette ivresse a ses adresses. Au Palatin, Anicius se fait dresser une statue d'empereur pendant que les gardes du rempart attendent leur solde, et Apicius jette des plats qu'on a fait goûter à d'autres. À Suburre, une maison éclairée de lampes de couleur note ce que ses hôtes laissent échapper, et retient par leurs dettes ceux qui les servent. À Ripa, le grain dort sous les poutres pendant que le pain rétrécit. Au Colisée, on déclare aptes des blessés sur qui l'on a parié. Près du Capitole, on retaille les noms des familles sur le marbre. À la Curie, le Sénat remet depuis trente-huit ans la réparation d'une fontaine du Trastevere.
+
+Rien de tout cela n'est ignoré. Un comptable, une goûteuse, un médecin, un greffier l'ont écrit, et ont rangé leurs pages. L'aventurier que Livilla envoie d'une table à l'autre, à **La Table des Sept Péchés**, retrouve sept de ces preuves et décide à qui les rendre. La dernière chose qu'elle lui montre est une tablette venue des fondations du Capitole : un arbre mort, et une phrase sur les cités qui oublient pourquoi elles ont bâti leurs murs. Personne ne s'accorde sur son âge, ni sur sa main.
+
 ## Le Colisée
 
 Le Colisée est debout, entier, sans une pierre qui manque. Au sommet, une couronne de mâts tend de grands stores rouges qui avancent au-dessus des gradins ; il fait frais partout, sauf au centre, où le soleil tombe sur le sable. ?{Ce sont des marins de la flotte qui les manœuvrent, au sifflet, comme une voilure.}?
