@@ -298,6 +298,12 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
   retenu, cadrage du système (services bancaires d'abord).
 - [ ] **Jérusalem** (à trier) : réponse ChatGPT `docs/a trier/decrire-jerusalem-telluris.md`, toute en proposition ;
   à arbitrer (questionnaire), puis séance de lore.
+- [ ] **L'après-Yggdrasil** (à trier, 25/12) : réponse ChatGPT
+  `docs/a trier/apres-yggdrasil-archives-akashiques-et-joueur.md`, toute en proposition — trois gardiens, Archives
+  akashiques, rencontre avec le Joueur, trois voies, suites. À arbitrer (questionnaire) sur les huit points de canon
+  listés en fin de document, puis séance de lore ; elle sert de matière au cadrage du S+ (§ 12).
+- [ ] **Ressorts émotionnels** (25/12) : `docs/a trier/ressorts-emotionnels-telluris.md`, cinq moments **arbitrés** par
+  l'Auteur ; à produire, § 12 ter.
 
 # D. Long terme — les étapes suivantes
 
@@ -321,7 +327,8 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 - [ ] **Condition `influence_min`** (proposée) : aucune condition ne lit l'étape d'influence ; l'épreuve de Marozia est
   donc une quête. À trancher avant le prochain arc politique.
 - [ ] **Quête « Les rats de la crypte »** (rang D, trame) : absente du jeu ; seuls le donjon des catacombes et l'épreuve de Philibert existent.
-- [ ] **S+** : cadrage, Yggdrasil étant arbitré depuis le 22/12.
+- [ ] **S+** : cadrage, Yggdrasil étant arbitré depuis le 22/12. Matière à trier :
+  `docs/a trier/apres-yggdrasil-archives-akashiques-et-joueur.md` (§ C).
 
 ### 12 bis. Trame en trois fils — ce qui reste à faire
 
@@ -353,6 +360,24 @@ Paradis selon la raison de départ, l'indice du mur rouge, la question propre d'
   la matrice des révélations et l'inventaire des traces des Grigori (chantiers 1 à 3 du document).
 - [ ] **Acte VI, S+** [§ 8 Acte VI] : Archives akashiques comme mémoire faillible, observateurs ou auteurs —
   cadrage à faire (§ 12). Conclusion décidée (24/12) : que faire du savoir, choix personnels qui se combinent.
+
+### 12 ter. Ressorts émotionnels — cinq moments à produire
+
+Arbitrés par l'Auteur le 25/12/2026 (trois questionnaires) ; décisions et points à vérifier en fin de
+`docs/a trier/ressorts-emotionnels-telluris.md`.
+
+- [ ] **Séance de lore** : reporter les cinq décisions dans les récits concernés (deuils, Aélis, trois fils, Rome, Hekla),
+  puis sortir le document de `a trier`.
+- [ ] **Auxerre — l'enfant du village** : reconnu en ville, à retrouver en forêt pour Malakor (délai réduit d'un quart ; trop
+  tard, il est blessé), puis chef d'une bande d'enfants ; caisse de 20 cristaux jaunes en un jour réel, vol de nuit à la
+  cathédrale (jets d'Agilité, puis de Chance) ; échec : un œil en moins et de la rancœur ; réussite : 1 ou 2 cristaux
+  redemandés à chaque rencontre. À fixer d'abord : durée de base, recherche en retard qui n'échoue pas, prix des 20 cristaux.
+- [ ] **Lutècia — ceux qui restent** : un proche de Milo, un proche d'Élise, présents seulement si le mort concerné l'est.
+- [ ] **Rome — le guide du pape** : accompagne partout sauf au Colisée, fautes découvertes, départ avant Saint-Pierre ;
+  choix définitif (dénoncer, couvrir, rompre) ; le pape savait. À cadrer avec les sept affaires, déjà en jeu.
+- [ ] **Yggdrasil — Aélis s'arrête** : au retour du puits d'Urd, elle annonce qu'elle n'ira pas plus loin (la vérité n'est pas
+  forcément une victoire). Pèse sur le cadrage du S+.
+- [ ] **Enfer — Élise reste** : seconde visite des Limbes, elle a compris et ne veut pas revenir ; la première visite ne change pas.
 
 ## 13. Le monde
 
