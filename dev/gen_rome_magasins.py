@@ -140,7 +140,9 @@ def poser_images(docs, jour, nuit, existe_fn):
 				voulus.append(("portrait", (jour.get("portraits") or {}).get(lid)))
 			manques += [f"{lid} : {genre}" for genre, f in voulus if not f or not existe_fn(genre, f)]
 			f = dict(voulus)
-			d["image"], d["images_nuit"] = f["image"], [f["nuit"]]
+			plus = (nuit.get("supplements") or {}).get(lid, [])       # secondes versions gardées : tirées au sort
+			manques += [f"{lid} : nuit {n}" for n in plus if not existe_fn("nuit", n)]
+			d["image"], d["images_nuit"] = f["image"], [f["nuit"], *plus]
 			if d.get("pnj"):
 				d["pnj"][0]["portrait"] = f["portrait"]
 		sortie.append(d)

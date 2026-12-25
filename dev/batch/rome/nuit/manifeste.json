@@ -87,5 +87,10 @@
 		"lieu:la_table_des_sept_peches_du_palatin": "auberge_europe_rome06_nuit01.jpg"
 	},
 	"echecs": [],
-	"noms_forces": {}
+	"noms_forces": {},
+	"supplements": {
+		"lieu:la_table_des_sept_peches_du_palatin": [
+			"auberge_europe_rome06_nuit02.jpg"
+		]
+	}
 }

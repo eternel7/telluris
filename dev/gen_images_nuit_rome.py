@@ -53,7 +53,7 @@ IVRES = [
 OUVERT_IVRE = ("Le lieu est OUVERT et brille au cœur de la nuit, plus vivant que le jour : portes et volets grands ouverts, "
 			   "lampes dorées et colorées, braseros, marchandises étalées, fumée de brûle-parfums, vin renversé et "
 			   "pétales fanés au sol. La beauté du lieu est malsaine : visages fardés et épuisés, or terni, ombres trop "
-			   "profondes. Tout le monde est habillé, convives aperçus à l'intérieur compris : tuniques longues, robes et manteaux ; rien d'indécent, aucun sang.")
+			   "profondes. Tout le monde est habillé ; rien d'indécent, aucun sang.")
 
 
 def prompt(cle, visage, categorie):
