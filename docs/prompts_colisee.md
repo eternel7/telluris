@@ -4,7 +4,7 @@ Demande de l'Auteur (25/12/2026), d'après deux images de l'amphithéâtre antiq
 
 `colisee_gradins01` est l'image **ordinaire** de `lieu:colisee` ; `colisee_de_rome01`, la foule sur le sable, est réservée au **Repas du sable** (`event:rome_repas_du_sable`).
 
-**Lot du 25/12/2026** (`dev/gen_images_colisee.py`) : neuf images validées. N° 5, 6, 8 et 13 écartées (ogres verts, Colisée ébréché, gradins délabrés), gardées dans `dev/batch/colisee/ecartees/`, prompts corrigés et relancés le même jour avec l'accord de l'Auteur (n° 13 : gradins pleins de monde).
+**Lots du 25/12/2026** (`dev/gen_images_colisee.py`) : douze images validées. Écartées, gardées dans `dev/batch/colisee/ecartees/` : premières versions des n° 5, 6, 8 et 13 (ogres verts, Colisée ébréché, gradins délabrés) et deuxième version du n° 5 (Colisée encore ébréché) — le n° 5 reste à refaire, seulement sur accord de l'Auteur.
 
 ## 1. La façade, le jour
 
