@@ -322,5 +322,17 @@ t('libellé des actions : rien ne tient ⇒ null (pips à la ligne)', () => {
 	assert.strictEqual(_choisirLibelleActions(LIBELLES, () => false), null);
 });
 
+// ── Fin d'un combat d'arène (`texteFinArene`) ──
+vm.runInThisContext(extraire('texteFinArene'));
+
+t("fin d'arène : bourse et souvenir à la victoire, nettoyeurs à la défaite, rien ailleurs", () => {
+	const gain = { purse: { or: 0, argent: 4, cuivre: 24 }, souvenir: 'Anneau du velum' };
+	assert.strictEqual(texteFinArene({ gain }, 'victoire'), 'Bourse : 4 argent, 24 cuivre. Souvenir : Anneau du velum.');
+	assert.strictEqual(texteFinArene({ gain: { purse: { or: 1 } } }, 'victoire'), 'Bourse : 1 or.');
+	assert.strictEqual(texteFinArene({ texte_defaite: 'La chaîne chante.' }, 'defaite'), 'La chaîne chante.');
+	assert.strictEqual(texteFinArene({ texte_defaite: 'La chaîne chante.' }, 'fuite'), '');
+	assert.strictEqual(texteFinArene(undefined, 'victoire'), '');
+});
+
 console.log(`\n${passes} test(s) OK, ${echecs} échec(s).\n`);
 process.exit(echecs ? 1 : 0);

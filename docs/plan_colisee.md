@@ -1,6 +1,6 @@
 # Le Colisée rejouable — bestiaire et conception
 
-**État :** choix tranchés par l'Auteur le 25/12/2026 (questionnaire), **les combats ne sont pas encore en jeu** (le Repas du sable, § 2 bis, l'est à l'import). Cadre déjà décidé (`docs/lore/systemes/20261215_fetes_en_jeu.md` § 6) : combats ordinaires toute l'année ; grands jeux du 4 au 19 septembre, plus gros monstres, bourse, souvenir, relation avec Rome, image des Jeux.
+**État :** choix tranchés par l'Auteur le 25/12/2026 (questionnaire), **construits le même jour** : moteur `utils/arene.py`, contenu `dev/gen_combats_du_colisee.py` → `jsons/combats_du_colisee_a_importer.json` (Repas du sable, § 2 bis : son propre import). Cadre déjà décidé (`docs/lore/systemes/20261215_fetes_en_jeu.md` § 6) : combats ordinaires toute l'année ; grands jeux du 4 au 19 septembre, plus gros monstres, bourse, souvenir, relation avec Rome, image des Jeux.
 
 ## 1. Les monstres, par dangerosité
 
@@ -49,9 +49,9 @@
 
 ## 2. Combats réguliers, par rang (décidé)
 - Spiculus tient l'affiche : un combat par rang de guilde, de F à A, ouvert à qui a ce rang à Rome ou à Lutècia. On peut toujours redescendre d'un rang, jamais monter au-dessus du sien.
-- Réutilise les commissions répétables (`services.commission.donjons`), les salles gardées, `composition` et l'arène existante. À écrire : ouvrir la bonne salle parmi plusieurs chez un même PNJ (`services.acces` n'en connaît qu'une).
-- **Rythme** : un combat par jour de Telluris (2 heures réelles) et par personnage. À écrire : ce délai n'existe pas sur une commission.
-- Gains : l'XP des monstres, une bourse modeste. Aucune épreuve de rang : la Guilde garde les siennes.
+- En jeu : service `arene`, doc `arene:colisee`. Trois ou quatre affiches par rang (sable, morts-vivants, eau), une tirée par jour de Telluris, la même pour tous.
+- **Rythme** : un combat par jour de Telluris (2 heures réelles) et par personnage.
+- Gains : l'XP des monstres, une bourse modeste (XP des bêtes × `ARENE_CUIVRE_PAR_XP`), aucune dépouille. Aucune épreuve de rang : la Guilde garde les siennes.
 - La fosse de l'arc (quête du pape) reste à part.
 
 ## 2 bis. Le sable, les nettoyeurs, le Repas (décidé, Auteur 25/12)
@@ -63,3 +63,4 @@
 - `event:rome_jeux_du_colisee` : seize jours de Telluris, soit 32 heures réelles, une fois par mois réel.
 - Trois combats livrés dans l'ordre, de rang B, A puis S, puis la bête de l'année, tirée par édition (un S+ de la liste).
 - Au premier succès : le souvenir ; à chaque édition : bourse, relation avec Rome, ligne au carnet.
+- **Précisé à la construction** (à confirmer par l'Auteur) : inscription dès le rang **B**, puis chaque étape s'ouvre par la victoire précédente, bête S+ comprise ; souvenir, carnet et relation dès la **première** victoire de l'édition ; bourse × `ARENE_JEUX_FACTEUR` ; le combat des jeux prend le combat du jour.

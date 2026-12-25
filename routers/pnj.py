@@ -32,6 +32,7 @@ from utils import quetes
 from utils import focalisation
 from utils import acces
 from utils import donjon
+from utils import arene
 from utils import recrutement
 from utils import montures
 from utils import escorte
@@ -397,6 +398,14 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 		if cout.get("item"):
 			nom_cout = _nom_item(cout["item"])
 			placeholders["cristal"] = nom_cout[:1].lower() + nom_cout[1:]
+	# ARÈNE rejouable (`services.arene`, utils/arene.py) : rang, combat du jour, grands jeux.
+	conf_a = (pnj_doc.get("services") or {}).get("arene") or {}
+	arene_doc = get_doc(conf_a["arene"]) if conf_a.get("arene") else None
+	if arene_doc:
+		flags_a, dits_a = arene.etat_dialogue(character, arene_doc, calendrier.events_du_monde(find_docs),
+											  quetes.now_epoch(), calendrier.events_forces(character))
+		flags.update(flags_a)
+		placeholders.update(dits_a)
 	# ENSEIGNEMENT d'un MAÎTRE (`services.enseignement.sort`) : ce que le maître peut
 	# transmettre à CE personnage — l'épreuve, elle, est une condition `quete_reussie` écrite.
 	conf_e = (pnj_doc.get("services") or {}).get("enseignement")
@@ -1196,6 +1205,7 @@ async def pnj_dialogue(current_user: Annotated[dict, Depends(get_current_user)],
 			reponse["noeud"]["texte"], contexte.get("flags"), pnj_doc)
 	_ajouter_recherche(character, pnj_doc, reponse["noeud"], depart)
 	_choix_portail(character, pnj_doc, reponse["noeud"])
+	_choix_arene(character, pnj_doc, reponse["noeud"])
 	_aide_saisie_direction(pnj_doc, lieu_doc, reponse["noeud"])
 	# Badge du bouton 🗣 : recalculé sur le contexte SERVI (une course échue vient peut-être
 	# de faire tomber une offre). Marque de lieux gratuite (0 lecture), cf. utils/indicateurs.
@@ -1449,6 +1459,9 @@ async def pnj_dialogue_choix(
 										 action.get("op"), reponse)
 		contexte = _contexte(character, pnj_doc, lieu_doc, entree)
 		contexte["placeholders"].update(dits)
+	elif action.get("service") == "arene":
+		suivant = _resoudre_arene(character, pnj_doc, action.get("op"), body.get("saisie"), reponse)
+		contexte = _contexte(character, pnj_doc, lieu_doc, entree)
 	elif action.get("service") == "apport":
 		suivant, dits = _resoudre_apport(character, pnj_doc, lieu_doc, action.get("op"), reponse)
 		# Quête prise ou remise → refiltrer les choix sur les nouveaux flags.
@@ -1540,6 +1553,7 @@ async def pnj_dialogue_choix(
 		if reponse["noeud"] and suggestions_direction:
 			reponse["noeud"]["choix"] = suggestions_direction + reponse["noeud"]["choix"]
 		_choix_portail(character, pnj_doc, reponse["noeud"])
+		_choix_arene(character, pnj_doc, reponse["noeud"])
 		_aide_saisie_direction(pnj_doc, lieu_doc, reponse["noeud"])
 		# Retour au nœud de départ : « Je cherche quelqu'un… » y revient aussi.
 		_ajouter_recherche(character, pnj_doc, reponse["noeud"], pnj.noeud_depart_effectif(
@@ -2088,9 +2102,9 @@ def _declencher_combat_donjon(character: dict, lieu_garde: dict) -> str | None:
 
 	Anti-doublon repris tel quel : un combat déjà actif est REPRIS plutôt que doublé, sinon
 	repasser devant le gardien laisserait des combats orphelins en base."""
-	for c in (find_docs({"type": "combat", "user_id": character["user_id"]}) or []):
-		if c.get("character_id") == character["_id"] and c.get("status") == "active":
-			return c["_id"]
+	en_cours = _combat_actif(character)
+	if en_cours:
+		return en_cours
 
 	donjon_doc = donjon.donjon_de_lieu(lieu_garde.get("_id"), find_docs)
 	if not donjon_doc:
@@ -2146,6 +2160,79 @@ def _declencher_combat_donjon(character: dict, lieu_garde: dict) -> str | None:
 		finalize_combat(combat_doc)
 	save_doc(combat_doc)
 	return combat_doc["_id"]
+
+
+def _choix_arene(character: dict, pnj_doc: dict, noeud: dict | None) -> None:
+	"""Remplace, dans le nœud RENDU, le choix gabarit `services.arene.choix` par une réplique par affiche que le rang
+	du personnage lui ouvre aujourd'hui (`arene.choix_affiches`, même mécanique que `_choix_portail`)."""
+	conf = (pnj_doc.get("services") or {}).get("arene")
+	if not conf or not noeud:
+		return
+	gabarit = conf.get("choix", "combat")
+	idx = next((i for i, c in enumerate(noeud.get("choix") or []) if c.get("id") == gabarit), None)
+	if idx is None:
+		return
+	ouvertes = arene.affiches_ouvertes(character, get_doc(conf.get("arene")) or {},
+									   calendrier.jour_absolu(quetes.now_epoch()))
+	noeud["choix"][idx:idx + 1] = arene.choix_affiches(gabarit, noeud["id"], ouvertes)
+
+
+def _resoudre_arene(character: dict, pnj_doc: dict, op: str, saisie, reponse: dict) -> str | None:
+	"""Service `arene` : `combattre` (l'affiche du jour nommée par `saisie`) ou `jeux` (l'étape suivante des grands
+	jeux). Tout est revérifié ici — rang, jour, affiche. Renvoie le nœud de résultat ; `combat_id` dans la réponse.
+
+	⚠️ Ordre des écritures : le combat est PRÊT, le personnage est sauvé (jour pris, 409), puis le combat. Un combat
+	déjà actif est repris, sans prendre le jour."""
+	conf = (pnj_doc.get("services") or {}).get("arene") or {}
+	noeuds = conf.get("noeuds") or {}
+	arene_doc = get_doc(conf["arene"]) if conf.get("arene") else None
+	if not arene_doc or op not in ("combattre", "jeux"):
+		raise HTTPException(status_code=422, detail="Ce personnage ne tient aucune arène.")
+	en_cours = _combat_actif(character)
+	if en_cours:
+		reponse["combat_id"] = en_cours
+		return noeuds.get("entre")
+	now = quetes.now_epoch()
+	jour = calendrier.jour_absolu(now)
+	if arene.deja_combattu(character, arene_doc["_id"], jour):
+		return noeuds.get("deja")
+	edition = etape = None
+	if op == "jeux":
+		edition = arene.edition_des_jeux(arene_doc, calendrier.events_du_monde(find_docs), now,
+										 calendrier.events_forces(character))
+		etape = arene.etape_des_jeux(character, arene_doc, edition)
+		affiche = arene.affiche_des_jeux(arene_doc, edition, etape) if etape is not None else None
+	else:
+		affiche = next((a for a in arene.affiches_ouvertes(character, arene_doc, jour) if a["id"] == saisie), None)
+	if not affiche:
+		# L'affiche a tourné (minuit de Telluris), les jeux sont finis, ou le rang manque.
+		return noeuds.get("refus")
+	salle = get_doc(affiche.get("lieu"))
+	compagnons = recrutement.groupe_effectif(character, get_doc)
+	monstres = arene.monstres_de(affiche, find_docs({"type": "profil"}) or [], len(compagnons), get_doc,
+								 instantiate_monsters) if salle else []
+	if not monstres:
+		raise HTTPException(status_code=422, detail="Les cages sont vides.")
+	# Les personnes escortées restent dans les gradins : le sable est aux combattants.
+	combat_doc = create_combat_doc(
+		character, monstres, list(salle.get("tags") or []), salle.get("image", ""), battle_map=salle,
+		compagnons=compagnons, montures=montures.montures_effectives(character, get_doc), proteges=[])
+	combat_doc["arene"] = arene.bloc_combat(arene_doc, affiche, monstres, edition, etape)
+	arene.noter_combat(character, arene_doc["_id"], jour)
+	if save_doc(character) is None:
+		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+	resolve_first_turns(combat_doc)
+	if combat_doc["status"] != "active":
+		finalize_combat(combat_doc)
+	save_doc(combat_doc)
+	reponse["combat_id"] = combat_doc["_id"]
+	return noeuds.get("entre")
+
+
+def _combat_actif(character: dict) -> str | None:
+	"""Le combat encore ouvert de ce personnage : on le REPREND plutôt que d'en doubler un."""
+	return next((c["_id"] for c in find_docs({"type": "combat", "user_id": character["user_id"]}) or []
+				 if c.get("character_id") == character["_id"] and c.get("status") == "active"), None)
 
 
 def _resoudre_acces(current_user: dict, character: dict, pnj_doc: dict, lieu_doc: dict,
