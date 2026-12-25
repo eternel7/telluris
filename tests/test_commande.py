@@ -403,6 +403,40 @@ def test_matiere_sans_bonus_ni_malus_pour_la_piece_non_proposee(index_semes):
 	assert "item:perle_pm" not in _ids(_dispo(ARTISAN, [joueur]))
 
 
+def test_matiere_aux_seuls_bonus_inutiles_non_proposee(index_semes, monkeypatch):
+	"""Auteur 25/12 : un bonus que le jeu ne lit pas sur la pièce ne suffit pas à proposer la
+	matière ; accompagné d'un bonus utile, il ne l'écarte pas."""
+	def matiere(**mods):
+		return {"_id": "item:m", "type": "item", "categorie": "composant", "tags": ["fabrication_arme"],
+				"fabrication": {"nom": "de test", "modificateurs": mods}}
+	epee = _DB["item:Epee_longue"]   # mêlée
+	jet = dict(epee, tags=["jet"])
+	joueur = {"_id": "character:j", "inventaire": ["item:m"]}
+	for piece, inerte, utile in ((epee, "bonus_cd", "bonus_cc"), (jet, "bonus_cc", "bonus_cd")):
+		for mods, attendue in (({inerte: 2}, False), ({utile: 2}, True), ({inerte: 2, "bonus_degats": 1}, True)):
+			monkeypatch.setitem(_DB, "item:m", matiere(**mods))
+			assert ("item:m" in _ids(_dispo(ARTISAN, [joueur], piece))) is attendue, (piece["tags"], mods)
+
+
+@pytest.mark.parametrize("categorie, effets, utiles", [
+	("arme", {"pv": 5, "canalisation": 1, "duree": 3}, {}),
+	("arme", {"canalisation": 1, "pv": 5}, {"canalisation": 1}),
+	("arme", {"vol_vie": 10}, {"vol_vie": 10}),
+	("arme", {"buffs": {"V": -1}, "duree": 2, "pv": 1}, {"buffs": {"V": -1}, "duree": 2}),
+	("armure", {"vol_vie": 10, "pv": 5, "esquive": 1, "duree": 2}, {"esquive": 1}),
+	("consommable", {"canalisation": 1, "regen_pv": 1}, {}),
+	("consommable", {"pv": 5, "canalisation": 1, "duree": 3}, {"pv": 5, "canalisation": 1, "duree": 3}),
+	("consommable", {"vol_vie": 10}, {}),
+])
+def test_effets_utiles_selon_la_piece(categorie, effets, utiles):
+	assert fabrication.effets_utiles({"categorie": categorie}, effets) == utiles
+
+
+def test_les_effets_du_coup_sont_ceux_du_combat():
+	from utils import combat
+	assert fabrication._EFFETS_COUP == combat.EFFETS_DU_COUP
+
+
 def test_le_catalogue_respecte_le_tour_de_main(index_semes):
 	# La cire apporte quelque chose, mais un armurier ne la travaille pas et elle ne porte
 	# aucun tag d'arme : l'élargissement n'ouvre pas la porte à tout le monde (§10).

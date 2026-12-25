@@ -212,14 +212,53 @@ def apporte(item_doc) -> bool:
 _HORS_BONUS_MALUS = ("_facteurs", "rarete")
 
 
+# Clés d'`effets` LUES selon l'usage de la pièce ; les autres y sont écrites mais inertes.
+_EFFETS_PORTES = ("regen_pv", "regen_pm", "esquive", "canalisation")   # characters (pièce portée)
+_EFFETS_COUP = ("vol_vie", "perce_armure")                             # combat.EFFETS_DU_COUP
+_EFFETS_INSTANTANES = ("pv", "pm")                                     # consommable avalé
+
+
+def effets_utiles(base_doc, effets) -> dict:
+	"""Part du bloc `effets` que le jeu LIT sur cette pièce : au porteur (`_EFFETS_PORTES`), au coup
+	d'une arme (`_EFFETS_COUP` + ce qui dure sur la cible), à l'ingestion d'un consommable. Une
+	`duree` sans rien à prolonger ne vaut rien."""
+	lus = {k: v for k, v in (effets or {}).items() if v}
+	categorie = (base_doc or {}).get("categorie")
+	if categorie not in ("arme", "consommable"):
+		return {k: v for k, v in lus.items() if k in _EFFETS_PORTES}
+	immediats = _EFFETS_COUP if categorie == "arme" else _EFFETS_INSTANTANES
+	utiles = {k: v for k, v in lus.items() if k in immediats}
+	if _nombre(lus.get("duree")) > 0:
+		# Au coup, ni PV/PM instantanés ni canalisation n'atteignent la cible.
+		inertes = ("pv", "pm", "canalisation") if categorie == "arme" else _EFFETS_COUP
+		durables = {k: v for k, v in lus.items() if k not in inertes + immediats + ("duree",)}
+		if durables:
+			utiles.update(durables, duree=lus["duree"])
+	elif categorie == "arme":   # sans durée, le bloc d'une arme sert son porteur
+		utiles.update({k: v for k, v in lus.items() if k in _EFFETS_PORTES})
+	return utiles
+
+
+def toucher_inerte(base_doc) -> str | None:
+	"""Le bonus de toucher que cette ARME ne lit pas : `bonus_cc` au tir et au jet (CD), `bonus_cd`
+	en mêlée (CC). `None` hors arme."""
+	if (base_doc or {}).get("categorie") != "arme":
+		return None
+	return "bonus_cc" if {"tir", "jet"} & set(base_doc.get("tags") or []) else "bonus_cd"
+
+
 def change_la_piece(base_doc, item_doc) -> bool:
-	"""Cette matière donne-t-elle à CETTE pièce au moins un bonus ou un malus ? Comparaison de
-	la pièce façonnée (une unité) à la pièce nue, règle de famille comprise
-	(`borner_hors_famille`) : une gemme à +PM sur une épée sans PM ne change rien.
-	Prix, poids et rareté ne comptent pas (`_HORS_BONUS_MALUS`)."""
+	"""Cette matière donne-t-elle à CETTE pièce au moins un bonus ou un malus UTILE ? Comparaison
+	de la pièce façonnée (une unité) à la pièce nue, règle de famille comprise
+	(`borner_hors_famille`) : une gemme à +PM sur une épée sans PM ne change rien. Ce que le jeu
+	ne lit pas sur la pièce (`toucher_inerte`, hors `effets_utiles`) ne compte pas, ni prix,
+	poids et rareté (`_HORS_BONUS_MALUS`)."""
+	ignores = _HORS_BONUS_MALUS + (toucher_inerte(base_doc), "effets")
+
 	def _vue(matieres):
 		vals = appliquer_modificateurs(base_doc or {}, matieres)
-		return {k: v for k, v in vals.items() if k not in _HORS_BONUS_MALUS}
+		return ({k: v for k, v in vals.items() if k not in ignores},
+				effets_utiles(base_doc, vals.get("effets")))
 	return _vue([(item_doc, 1)]) != _vue([])
 
 
