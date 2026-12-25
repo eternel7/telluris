@@ -44,14 +44,16 @@ def test_chaque_toponyme_a_son_visage_son_decor_et_son_ancre():
 
 def test_chaque_lieu_est_atteignable_et_dans_son_quartier(docs, base):
 	cells = next(d for d in base if d["_id"] == rome.CITE)["cells"]
-	visages = {d["_id"]: rome.visage(d["label"]) for d in docs if d["type"] == "lieu"}
-	assert set(visages) == IDS
+	quartiers = {d["_id"]: rome.quartier(d["label"]) for d in docs if d["type"] == "lieu"}
+	assert set(quartiers) == IDS
 	cases = []
+	# Rien hors les murs du Vatican ni sur le toit de la basilique (revu sur la carte, 25/12).
+	assert not any(lot.permise("du Borgo", x, y) for x, y in ((19, 11), (25, 10), (14, 20), (12, 13), (12, 15), (5, 16)))
 	for d in docs:
 		if d["type"] == "connection":
 			ici, la = d["nodes"]
 			x, y = ici["pos"]
-			assert cells[y][x] == 1 and lot.permise(visages[la["lieu"]], x, y), la["lieu"]
+			assert cells[y][x] == 1 and lot.permise(quartiers[la["lieu"]], x, y), la["lieu"]
 			cases.append((x, y))
 	assert len(set(cases)) == len(IDS)
 

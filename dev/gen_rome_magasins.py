@@ -43,12 +43,21 @@ RIVE_GAUCHE = [(36, 9), (40.6, 7), (44, 11), (54, 8), (60, 8), (66, 10), (74, 18
 TRASTEVERE = [(16, 23), (20, 23), (28, 29), (39, 33), (34, 38), (28, 39), (19, 38), (17, 33)]
 CITE_IVRE = [(46, 14), (60, 12), (74, 18), (85, 28), (75, 32), (68, 38), (56, 39), (49, 33), (46, 28)]
 ENCEINTES = {
-	"sainte": ([[(4, 14), (10, 12), (20, 11.2), (25, 10.4), (32, 10), (33, 15), (22, 18), (20, 20), (10, 21), (4, 20)]], []),
+	# Place Saint-Pierre et rampe du Borgo, puis la ruelle derrière la basilique : seules cases praticables DANS les murs.
+	"sainte": ([[(17, 16), (19, 15), (20, 13), (23, 13), (25, 14), (25, 15), (23, 16), (23, 19),
+				 (21, 20), (18, 20), (17, 19)],
+				[(12, 18), (13, 18), (13, 20), (12, 20)]], []),
 	"ivre": ([CITE_IVRE], []),
 	"peuple": ([RIVE_GAUCHE, TRASTEVERE], [CITE_IVRE]),
 }
+# Quartiers qui sortent de l'enceinte de leur visage : pied du château et abords du pont ; la grotte est hors les murs.
+ENCEINTES_QUARTIER = {
+	"de Saint-Ange": ([[(27, 14), (32, 14), (32, 15), (27, 15)],
+					   [(23, 20), (29, 20), (29, 23), (23, 23)]], []),
+	"de la Louve": ([[(6, 13), (10, 13), (10, 15), (6, 15)]], []),
+}
 ANCRES = {
-	"de Saint-Pierre": (18, 18), "du Vatican": (10, 18), "du Borgo": (25, 13), "de Saint-Ange": (30, 13),
+	"de Saint-Pierre": (18, 18), "du Vatican": (10, 18), "du Borgo": (25, 13), "de Saint-Ange": (27, 17),
 	"de la Louve": (7, 15), "du Colisée": (67, 25), "du Panthéon": (49, 21), "du Forum": (54, 31),
 	"du Palatin": (64, 34), "de Suburre": (59, 18), "du Trastevere": (24, 34), "du Tibre": (38, 28),
 	"de l'Aventin": (59, 41), "du Champ de Mars": (34, 21), "de Ripa": (44, 38),
@@ -57,24 +66,27 @@ ECART_MIN = 2
 LIGNEES = tuple(r for r in lignees.POIDS if r not in lignees.MINORITAIRES)
 
 
-def permise(visage, x, y):
-	"""PURE. La case est-elle dans l'enceinte de ce visage ?"""
-	dedans, dehors = ENCEINTES[visage]
+def permise(quartier, x, y):
+	"""PURE. La case est-elle dans l'enceinte de ce quartier (la sienne, sinon celle de son visage) ?"""
+	dedans, dehors = ENCEINTES_QUARTIER.get(quartier) or ENCEINTES[rome.QUARTIERS[quartier][0]]
 	return any(dans(p, x, y) for p in dedans) and not any(dans(p, x, y) for p in dehors)
 
 
 def placer(labels, candidats, deja):
-	"""PURE. {label: case libre la plus proche de l'ancre, à `ECART_MIN` au moins des cases prises}. Un quartier
+	"""PURE. {label: case libre la plus proche de l'ancre, à `ECART_MIN` au moins des cases prises — à défaut
+	(Vatican, enceinte exiguë) en diagonale d'une prise, puis à côté}. Un quartier
 	après l'autre se sert tour à tour, pour qu'aucun ne déborde sur le voisin."""
 	files = {}
 	for l in labels:
 		files.setdefault(rome.quartier(l), []).append(l)
 	ordre = [f[i] for i in range(max(map(len, files.values()))) for f in files.values() if i < len(f)]
-	prises, sortie = list(deja), {}
+	prises, sortie = [tuple(p) for p in deja], {}
 	for label in ordre:
 		ax, ay = ANCRES[rome.quartier(label)]
-		libres = [c for c in candidats if permise(rome.visage(label), *c)
-				  and all(max(abs(c[0] - p[0]), abs(c[1] - p[1])) >= ECART_MIN for p in prises)]
+		dedans = [c for c in candidats if permise(rome.quartier(label), *c)]
+		libres = ([c for c in dedans if all(max(abs(c[0] - p[0]), abs(c[1] - p[1])) >= ECART_MIN for p in prises)]
+				  or [c for c in dedans if all(abs(c[0] - p[0]) + abs(c[1] - p[1]) >= ECART_MIN for p in prises)]
+				  or [c for c in dedans if c not in prises])
 		if not libres:
 			raise SystemExit(f"ERREUR : plus de case libre pour « {label} ».")
 		sortie[label] = min(libres, key=lambda c: ((c[0] - ax) ** 2 + (c[1] - ay) ** 2, c[1], c[0]))
@@ -93,6 +105,9 @@ def construire(docs, repertoire):
 	cite = par_id[rome.CITE]
 	boutiques = [(b[0], b[1]) for b in rome.SAINTE + rome.IVRE + rome.PEUPLE]
 	labels = [l for _, l in boutiques] + rome.AUBERGES
+	poses = {d.get("label") for d in docs if d.get("lieu_parent") == rome.CITE} & set(labels)
+	if poses:
+		raise SystemExit(f"Déjà importé : {len(poses)} lieu(x) de Rome au dump, rien n'est réémis.")
 	portes = orleans.portes_de(docs, par_id, rome.CITE)
 	region = orleans.region_ville(cite, [list(p) for p in portes])
 	candidats = sorted((tuple(c) for c in region["cases"]), key=lambda c: (c[1], c[0]))
