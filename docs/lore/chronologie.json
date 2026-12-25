@@ -1519,6 +1519,18 @@
 			"sources": [{"fichier": "monde/20260812_monde_medieval_fantastique.md", "date": "2026-08-12", "citation": "Pour commencer, tout personnage fuit son petit village (pillage, famine,...)", "archive": "monde/20260812_monde_medieval_fantastique.md"}]
 		},
 		{
+			"id": "enfant_du_village",
+			"titre": "L'enfant du village retrouvée à Auxerre",
+			"titre_court": "Enfant du village",
+			"resume": "Une jeune elfe du village natal, reconnue dans les rues d'Auxerre, puis à ramener de la forêt pour le révérend Malakor. Trop tard, elle en garde une blessure.",
+			"quand": {"moment": {"ere": "jeu", "entre_rangs": ["F", "E"]}, "autorite": "proposition", "note": "Une fois les murs franchis ; rang non fixé."},
+			"couche": "present", "categorie": "figure", "autorite": "auteur", "visibilite": "public",
+			"origine": ["gaule"],
+			"tags": {"lieux": ["auxerre"]},
+			"sources": [{"fichier": "personnages/20260925_creer_trois_revirements_emotionnels.md", "date": "2026-12-25", "citation": "Ils se reconnaissent."}],
+			"apres": ["fuite_village"]
+		},
+		{
 			"id": "milo",
 			"titre": "Milo, l'aide-cartographe",
 			"titre_court": "Milo",
@@ -1594,6 +1606,30 @@
 			"tags": {"lieux": ["mu", "lutecia"], "institutions": ["architectes"], "themes": ["portails", "cristaux"]},
 			"sources": [{"fichier": "personnages/20260916_ecrire_deux_histoires_d_aelis.md", "date": "2026-09-16", "citation": "Aélis"}],
 			"apres": ["jumieges_rang_c"]
+		},
+		{
+			"id": "caisse_de_cristaux",
+			"titre": "Vingt cristaux jaunes avant le lendemain",
+			"titre_court": "La caisse de cristaux",
+			"resume": "L'enfant du village, à la tête d'une bande des rues, demande vingt cristaux jaunes ; ils dorment sous la cathédrale d'Auxerre. Sans eux, elle perd un œil ; avec eux, elle en redemande.",
+			"quand": {"moment": {"ere": "jeu", "entre_rangs": ["C", "B"]}, "autorite": "auteur"},
+			"couche": "present", "categorie": "quete", "autorite": "auteur", "visibilite": "public",
+			"origine": ["gaule"],
+			"tags": {"lieux": ["auxerre"], "institutions": ["paladins"], "themes": ["cristaux"]},
+			"sources": [{"fichier": "personnages/20260925_creer_trois_revirements_emotionnels.md", "date": "2026-12-25", "citation": "vingt cristaux jaunes"}],
+			"apres": ["enfant_du_village"]
+		},
+		{
+			"id": "aelis_s_arrete",
+			"titre": "Aélis s'arrête au retour du puits d'Urd",
+			"titre_court": "Aélis s'arrête",
+			"resume": "Devant la quatrième écriture, Aélis annonce qu'elle n'ira pas plus loin : la vérité n'est pas forcément une victoire.",
+			"quand": {"moment": {"ere": "jeu", "rang": "S"}, "autorite": "auteur"},
+			"couche": "present", "categorie": "evenement", "autorite": "auteur", "visibilite": "secret",
+			"origine": ["au_dela"],
+			"tags": {"lieux": ["yggdrasil"], "institutions": ["architectes"], "themes": ["mystere"]},
+			"sources": [{"fichier": "personnages/20260916_ecrire_deux_histoires_d_aelis.md", "date": "2026-12-25", "citation": "n'ira pas plus loin"}],
+			"apres": ["aelis_mu"]
 		},
 		{
 			"id": "trame_d",

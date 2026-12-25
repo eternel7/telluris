@@ -102,6 +102,16 @@ Chacun attend autre chose de ce voyage. Grégoire voudrait savoir ce que disait 
 
 Plus haut dans l'Hekla, dans les chambres du vent, un démon assis sur un trône trop petit lui avait demandé des nouvelles de trois jardins : les orangers de Cordoue, les terrasses de Babylone, les roses du Palatin. « Personne ne pense jamais à me parler des jardins. »
 
+### Celui qui connaît toutes les portes
+
+Grégoire ne laisse pas l'aventurier marcher seul. Il lui donne un **guide**. Le guide salue les portefaix par leur nom, sait quelle fontaine coule encore et quelle table éviter, et passe d'une rive à l'autre sans changer de pas. À la grille du Colisée, il s'arrête. Il attend dehors, le dos au mur. « Allez-y. Je connais. »
+
+Au bout de quelques affaires, son nom sort des papiers des autres. Une liste de gens livrés aux grandes familles, l'année où il a failli perdre sa place. Un reçu de l'arène, pour des captifs. Une somme, en face des eaux, du grain, de l'incendie, et rien d'écrit dans la colonne du motif.
+
+Il s'en va avant Saint-Pierre. On peut le dénoncer, le couvrir, ou le laisser partir sans un mot. Aucune des trois ne fait dormir mieux. Qui n'a pas cherché le voit disparaître un matin, et ne saura jamais pourquoi il attendait dehors.
+
+Le pape savait. Une accusation signée de sa main aurait levé quatre familles contre lui. Il a choisi ce guide-là, et un étranger pour marcher à côté.
+
 ### Le prix de chaque rive
 
 Le consentement s'obtient de deux façons. Une seule ouvre la porte ; l'autre se paie d'une rancune.
@@ -197,4 +207,4 @@ Carbo a une corde à quatre nœuds, un par métier. On peut l'aider à choisir s
 
 ---
 
-Sources : [Décrire Rome dans Telluris](../cites/20260820_decrire_rome_dans_telluris.md) · [Les Cités-États d'Occident](05_cites_d_occident.md) · [Le chemin de l'aventurier](21_le_chemin_de_l_aventurier.md) · [Frise chronologique fusionnée](../monde/20261011_frise_chronologique_fusionnee.md) · [Le calendrier des fêtes](../monde/20261215_calendrier_des_fetes.md) · [L'influence politique](../systemes/20261201_influence_politique.md) · [Carthage](../cites/20261129_histoire_de_carthage.md)
+Sources : [Les attaches de l'aventurier](../personnages/20260925_creer_trois_revirements_emotionnels.md) · [Décrire Rome dans Telluris](../cites/20260820_decrire_rome_dans_telluris.md) · [Les Cités-États d'Occident](05_cites_d_occident.md) · [Le chemin de l'aventurier](21_le_chemin_de_l_aventurier.md) · [Frise chronologique fusionnée](../monde/20261011_frise_chronologique_fusionnee.md) · [Le calendrier des fêtes](../monde/20261215_calendrier_des_fetes.md) · [L'influence politique](../systemes/20261201_influence_politique.md) · [Carthage](../cites/20261129_histoire_de_carthage.md)

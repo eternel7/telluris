@@ -68,6 +68,8 @@ Aélis attend toujours. Elle n'a rien vu de l'Enfer et note les différences ent
 
 ?{Dans le jeu : la descente se fait en trois donjons à étages enchaînés (cercles I à III, IV à VI, VII et VIII), puis le Cocyte ; chacun s'ouvre une fois vaincu le gardien qui clôt le précédent. Un gardien par cercle, combats secondaires rares. Quatre détenus parlent sans rien prouver : un vieillard des Limbes qui se dit enfermé avant Lucifer, un prisonnier cornu qui jure que les geôliers pourraient partir, une femme couverte de cendres enfermée après la disparition de son dieu, un ancien serviteur aux ailes brisées pour qui Lucifer « n'a pas toujours été prisonnier ». Aux Limbes, s'ils sont morts, Milo et Élise : deux ombres qui se souviennent mal, ne savent pas qu'elles sont mortes, et dont rien ne dit si ce sont elles ou un reflet du registre. Méduse menace à Dité sans être un second gardien ; des Centaures servent au septième cercle.}?
 
+Qui redescend aux Limbes après y avoir revu **Élise** la trouve changée : elle a compris, et ne veut pas revenir ([Élise](../personnages/20261003_scenario_d_elise.md)). Cela ne dit toujours pas si c'est elle.
+
 ## Le gouvernement de Reykjavik
 
 Le gouverneur de Reykjavik est élu par l'Althing, l'assemblée des libres de l'île, qui vote aussi les lois. Nul ne sait que les élus font parfois les mêmes rêves avant de voter.
