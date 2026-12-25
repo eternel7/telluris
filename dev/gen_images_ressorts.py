@@ -88,7 +88,7 @@ COUR, COUR_NUIT = list(lot.IMAGES)[-2:]
 REFERENCES = {CHEFFE: [ENFANT], BORGNE: [ENFANT, CHEFFE], COUR_NUIT: [COUR]}
 # Portraits déjà au dépôt joints en référence
 MODELES = {"architecte_Aélis_de_Montfaucon_pied_de_l_arbre01.webp": ["architecte_Aélis_de_Montfaucon_transparent.webp"],
-		   COUR: [COUR]}   # refaite d'après elle-même : deux enfants à corriger
+		   COUR: [COUR]}   # en place : la v1 (ogre gardé par l'Auteur) + le Félin de la v2, montés à la main ; v1 et v2 dans anciennes/
 MEME = {
 	CHEFFE: ("L'image 1 montre cette même personne six ans plus tôt, enfant. Garde exactement son visage, vieilli de six ans : mêmes "
 			 "yeux, mêmes taches de rousseur, même nez, mêmes oreilles, même couleur de cheveux, même manteau, plus usé et mieux à "
