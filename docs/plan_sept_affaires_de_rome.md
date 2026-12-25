@@ -1,6 +1,6 @@
 # Les sept affaires de Rome — conception
 
-**État :** écrites le 25/12/2026, à importer (`jsons/sept_affaires_de_rome_a_importer.json`) **après** le dépôt des images. Source de l'Auteur : `docs/archives/lore/cites/20261225_sept_quetes_romaines.md`.
+**État :** écrites le 25/12/2026, à importer (`jsons/sept_affaires_de_rome_a_importer.json`) **après** le déploiement des images (générées, sur la branche). Source de l'Auteur : `docs/archives/lore/cites/20261225_sept_quetes_romaines.md`.
 
 ## 1. Cadre (questionnaire de l'Auteur, 25/12/2026)
 - Sept quêtes facultatives, **sans rang**, ordre libre, dans la Rome pécheresse ; la difficulté tient aux trois combats.
@@ -56,6 +56,6 @@ Sept affaires closes : Livilla pose un objet par table, le joueur dit ce qu'il a
 - Relus, une issue ajoutée : Albéric, Spiculus, Pétronille.
 - Salles de combat : grilles et images existantes (`modele`), aucune battlemap neuve.
 - Positions des sept lieux dans Rome : cases praticables proches du quartier, **à ajuster dans l'éditeur**.
-- Images : `dev/gen_images_sept_affaires.py` (31 portraits, 7 lieux, 2 illustrations), prompts `dev/batch/sept_affaires/prompts.md` ; ≈ 0,80 € en lot. **Non soumis** : accord de l'Auteur attendu.
+- Images : `dev/gen_images_sept_affaires.py` (31 portraits, 7 lieux, 2 illustrations), prompts `dev/batch/sept_affaires/prompts.md` ; générées en deux lots le 25/12/2026 (40 puis 11 reprises, ≈ 1,02 €) ; `ruelle_des_porteuses_d_eau01` retouchée à la main (filet d'eau, peau verte) : une régénération effacerait la retouche. Livilla garde un museau de chat.
 
 Verrouillé par `tests/test_sept_affaires_de_rome.py`.

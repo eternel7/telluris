@@ -317,7 +317,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
   dans l'éditeur.
 - [ ] **Rome — la Porte du grain** : enquête facultative de rang S, à cadrer (les trois traces d'Asmodée sont écrites, `dev/gen_traces_d_asmodee.py`)
   (`docs/plan_paradis.md` § 13).
-- [ ] **Sept affaires de Rome** : écrites et testées ; restent les images (≈ 0,80 € en lot, accord attendu), l'import et les positions des sept lieux dans l'éditeur (`docs/plan_sept_affaires_de_rome.md`).
+- [ ] **Sept affaires de Rome** : écrites, testées, images générées ; restent l'import et les positions des sept lieux dans l'éditeur (`docs/plan_sept_affaires_de_rome.md`).
 - [ ] **Condition `influence_min`** (proposée) : aucune condition ne lit l'étape d'influence ; l'épreuve de Marozia est
   donc une quête. À trancher avant le prochain arc politique.
 - [ ] **Quête « Les rats de la crypte »** (rang D, trame) : absente du jeu ; seuls le donjon des catacombes et l'épreuve de Philibert existent.

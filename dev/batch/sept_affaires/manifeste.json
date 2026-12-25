@@ -1,8 +1,9 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/e7z4yocwrau3vve4kv47rwc5s17kueoopnaz",
+	"batch": null,
 	"lots": [
-		"batches/xa6e230dov3tdjud7uaacy4of3xsls489m7c"
+		"batches/xa6e230dov3tdjud7uaacy4of3xsls489m7c",
+		"batches/e7z4yocwrau3vve4kv47rwc5s17kueoopnaz"
 	],
 	"images": {
 		"salle_du_grand_banquet01.webp": "salle_du_grand_banquet01.webp",
@@ -33,7 +34,18 @@
 		"cethegus_humain_m_rome01.webp": "cethegus_humain_m_rome01.webp",
 		"galien_humain_m_rome01.webp": "galien_humain_m_rome01.webp",
 		"crixus_elfe_m_rome01.webp": "crixus_elfe_m_rome01.webp",
-		"batiatus_humain_m_rome01.webp": "batiatus_humain_m_rome01.webp"
+		"batiatus_humain_m_rome01.webp": "batiatus_humain_m_rome01.webp",
+		"chantier_du_triomphe01.webp": "chantier_du_triomphe01.webp",
+		"quai_aux_grains_de_ripa01.webp": "quai_aux_grains_de_ripa01.webp",
+		"ruelle_des_porteuses_d_eau01.webp": "ruelle_des_porteuses_d_eau01.webp",
+		"livilla_felin_f_rome01.webp": "livilla_felin_f_rome01.webp",
+		"caecilia_hobbit_f_rome01.webp": "caecilia_hobbit_f_rome01.webp",
+		"decimus_ogre_m_rome01.webp": "decimus_ogre_m_rome01.webp",
+		"jordan_felin_m_rome01.webp": "jordan_felin_m_rome01.webp",
+		"matius_elfe_m_rome01.webp": "matius_elfe_m_rome01.webp",
+		"rufilla_oni_f_rome01.webp": "rufilla_oni_f_rome01.webp",
+		"aurelia_ogre_f_rome01.webp": "aurelia_ogre_f_rome01.webp",
+		"lucius_hobbit_m_rome01.webp": "lucius_hobbit_m_rome01.webp"
 	},
 	"echecs": []
 }
