@@ -20,23 +20,27 @@ CHANTIER = ("un chantier de sculpture sur une colline de palais, un pied de marb
 			"des guirlandes de laurier, une tête de statue sous une bâche, flous à l'arrière-plan")
 QUAI = "un entrepôt à grain au bord d'un fleuve, sacs de toile empilés jusqu'aux poutres, balance de bronze, chats endormis, flous à l'arrière-plan"
 RUELLE = "une ruelle populaire en brique ocre, une fontaine de pierre à tête de lion dont la gueule est sèche, linge tendu, seaux alignés, flous à l'arrière-plan"
+# Sans fontaine : le modèle y fait toujours couler l'eau, or elle est à sec (reprise du 25/12/2026).
+RUELLE_SECHE = "une ruelle populaire en brique ocre, volets de bois, linge raide tendu d'un mur à l'autre, file de seaux de bois vides posés sur le pavé sec, sans fontaine ni eau, flous à l'arrière-plan"
 BANQUET = "une salle de banquet somptueuse aux colonnes de marbre, lits de table, pétales au sol, plats d'argent, lampes nombreuses, flous à l'arrière-plan"
 LAMPES = "une grande maison la nuit, couloir à plusieurs portes, chacune sous une lampe de verre d'une couleur différente, musiciens flous à l'arrière-plan"
 CURIE = "une salle de conseil en marbre, trois rangées de sièges vides garnis de coussins, une table couverte de dossiers, rais de lumière poussiéreux"
 GRAVEUR = "un atelier de graveur sur pierre, plaques de marbre appuyées au mur, vierges ou tournées de dos, échafaudage de bois couché, poussière blanche"
 AUBERGE = "la salle d'une auberge ancienne à sept tables de bois sombre, tonneaux, cruches, lampes à huile, clients flous à l'arrière-plan"
+AUBERGE_NUE = "la salle d'une auberge antique à sept tables de bois sombre, murs de pierre entièrement nus, sans enseigne, sans panneau ni plaque, amphores et cruches de terre, lampes à huile, clients flous à l'arrière-plan"
+HUMAIN = "un visage entièrement humain (nez, bouche et peau humains, sans museau, sans moustaches de chat ni fourrure sur le visage)"
 BIBLIO = "une bibliothèque antique aux hautes niches pleines de rouleaux, longue table de bois, lumière de fin de jour"
 SOUS_SOL = "les souterrains de brique d'un immense amphithéâtre, grilles de fer, torches, paille au sol"
 
 PORTRAITS = {
-	"livilla_felin_f": ("Livilla, aubergiste (Féline)", "Une Féline d'âge mûr, oreilles de chat dressées sur la tête, tempes grises dans un pelage de cheveux bruns, yeux ambrés "
-		"aux pupilles fendues, fin duvet sur les joues, robe de laine rouille et tablier ; elle essuie un gobelet de terre, une oreille tournée vers la salle.", AUBERGE),
+	"livilla_felin_f": ("Livilla, aubergiste (Féline)", f"Une Féline d'âge mûr : une femme au corps humain et à {HUMAIN}, avec seulement deux oreilles de chat dressées dans des cheveux bruns aux tempes "
+		"grises, une queue de chat et des yeux ambrés aux pupilles fendues ; robe de laine rouille et tablier ; elle essuie un gobelet de terre, une oreille tournée vers la salle.", AUBERGE_NUE),
 	"caecilia_hobbit_f": ("Cæcilia, mère inquiète (hobbit)", "Une hobbit de toute petite taille d'adulte, la cinquantaine, digne, voile gris perle sur des cheveux argentés, robe fine et "
-		"sobre, un seul bijou ; assise devant deux couverts, les mains posées de part et d'autre d'un bol de soupe intact.", AUBERGE),
+		"sobre, un seul bijou ; assise devant deux couverts, les mains posées de part et d'autre d'un bol de soupe intact.", AUBERGE_NUE),
 	"anicius_humain_m": ("Anicius, aristocrate (humain)", "Un humain d'une cinquantaine d'années, menton levé, cheveux poivre et sel ramenés en avant, toge pourpre un peu élimée à l'ourlet, "
 		"un doigt nu à la place d'une bague ; il se tient comme une statue sur un socle, un bras à demi levé.", CHANTIER),
-	"decimus_ogre_m": ("Decimus, vétéran du rempart (ogre)", "Un vieil ogre bien plus grand et massif qu'un humain, au teint de peau humain hâlé, jamais vert, sans cornes, borgne, une cicatrice "
-		"ancienne sur la paupière close, barbe blanche rase, vieux manteau de garde rapiécé ; assis contre un socle, un clou de fer à la main.", CHANTIER),
+	"decimus_ogre_m": ("Decimus, vétéran du rempart (ogre)", "Un vieil ogre bien plus grand et massif qu'un humain, au teint de peau humain hâlé, jamais vert, sans cornes, à qui il ne reste qu'un œil : "
+		"l'œil gauche est ouvert, le droit est couvert d'un bandeau de cuir noir noué autour du crâne, une vieille cicatrice en dépasse, barbe blanche rase, vieux manteau de garde rapiécé ; assis contre un socle, un clou de fer à la main.", CHANTIER),
 	"paccia_nain_f": ("Paccia, sculptrice (naine)", "Une naine trapue sans barbe, visage lisse et large, la quarantaine, bras puissants, cheveux noirs sous un foulard, entièrement poudrée de "
 		"poussière de marbre blanc ; maillet dans une main, ciseau dans l'autre, sourcil levé.", CHANTIER),
 	"mucia_hobbit_f": ("Mucia, intendante (hobbit)", "Une hobbit de toute petite taille d'adulte, la quarantaine, chignon très serré, robe brune impeccable, un trousseau de clés à la ceinture, un "
@@ -49,16 +53,16 @@ PORTRAITS = {
 		"farine, cheveux roux noués, corsage de toile ; un sac sur l'épaule, une barre de fer passée dans la ceinture.", QUAI),
 	"vibius_hobbit_m": ("Vibius, ancien comptable (hobbit)", "Un vieux hobbit de toute petite taille d'adulte, chauve sur le dessus, cernes profonds, tunique grise soigneusement reprisée ; il serre contre lui "
 		"un gros cahier fermé et pointe un doigt vers des sacs, comme s'il comptait.", QUAI),
-	"jordan_felin_m": ("Jordan Pierleoni, noble (Félin)", "Un Félin d'une trentaine d'années, oreilles de chat noires, yeux verts aux pupilles fendues, fine moustache, pourpoint vert brodé, élégant et un peu "
+	"jordan_felin_m": ("Jordan Pierleoni, noble (Félin)", f"Un Félin d'une trentaine d'années : un homme au corps humain et à {HUMAIN}, avec seulement deux oreilles de chat noires dans des cheveux noirs, une queue de chat noire et des yeux verts aux pupilles fendues ; fine moustache d'homme bien taillée, pourpoint vert brodé, élégant et un peu "
 		"voyant ; il tient une longue ficelle couverte de nœuds.", QUAI),
 	"nonia_humain_f": ("Nonia, boulangère (humaine)", "Une humaine d'une quarantaine d'années, solide, peau mate, avant-bras blancs de farine, cheveux noirs sous un linge, robe simple ; un grand panier de miches "
 		"rondes à chaque coude, l'air pressé et doux.", RUELLE),
 	"matius_elfe_m": ("Matius, cuisinier renvoyé (elfe)", "Un elfe mince aux longues oreilles pointues, cheveux châtains sous un bonnet, tablier très taché, grande cuillère de bois passée à la ceinture ; il remplit un "
-		"bol au-dessus d'un chaudron fumant posé dans la rue.", RUELLE),
+		"bol au-dessus d'un chaudron fumant posé dans la rue.", RUELLE_SECHE),
 	"rufilla_oni_f": ("Rufilla, sergente des vigiles (Oni)", "Une Oni à la peau rouge brique, deux courtes cornes sombres au front, carrure athlétique d'humaine, visage calme et doux sans rien de démoniaque, la "
-		"trentaine, cheveux noirs courts, cuir épais noirci de suie ; hache à crochet dans le dos, un seau dans chaque main.", RUELLE),
+		"trentaine, cheveux noirs courts, cuir épais noirci de suie ; hache à crochet dans le dos, un seau de bois vide dans chaque main.", RUELLE_SECHE),
 	"aurelia_ogre_f": ("Aurelia, porteuse d'eau (ogresse)", "Une ogresse bien plus grande et massive qu'une humaine, au teint de peau humain, jamais vert, sans cornes, la cinquantaine, larges épaules, tresse grise, "
-		"robe bleue délavée ; un joug de bois sur la nuque et deux seaux vides, le regard direct.", RUELLE),
+		"robe bleue délavée ; un joug de bois sur la nuque et deux seaux vides, le regard direct.", RUELLE_SECHE),
 	"cocceius_nain_m": ("Cocceius, maître maçon (nain)", "Un nain large et court, barbe grise pleine de poussière de mortier, mains énormes, tunique de travail ; accroupi, la paume à plat sur une grande dalle de rue, la "
 		"tête penchée comme s'il l'écoutait.", RUELLE),
 	"apicius_ogre_m": ("Apicius, amphitryon (ogre)", "Un ogre immense et opulent, au teint de peau humain, jamais vert, sans cornes, visage soigné, cheveux bouclés parfumés, robe de soie safran, bagues à chaque doigt ; il tient "
@@ -69,8 +73,8 @@ PORTRAITS = {
 		"doigts, le regard ailleurs.", BANQUET),
 	"thais_elfe_f": ("Thaïs, hôtesse (elfe)", "Une elfe d'âge mûr aux longues oreilles pointues, cheveux noirs relevés, robe sombre, élégante et couvrante, à manches longues ; elle baisse la mèche d'une lampe de verre bleu, la moitié du "
 		"visage dans l'ombre, l'air attentif.", LAMPES),
-	"lucius_hobbit_m": ("Lucius, jeune aristocrate (hobbit)", "Un hobbit adulte de vingt-six ans, de toute petite taille mais aux proportions et au visage d'adulte, barbe naissante, cheveux châtains en désordre, cernes, belle tunique froissée "
-		"boutonnée jusqu'au col ; assis au bord d'un lit étroit, la main fermée sur un anneau.", "une petite chambre nue éclairée par une lucarne, une porte entrouverte sur un couloir aux lampes colorées"),
+	"lucius_hobbit_m": ("Lucius, jeune aristocrate (hobbit)", "Un jeune hobbit adulte de vingt-six ans, de toute petite taille mais aux proportions d'adulte, peau brune et lisse, visage long et fin aux pommettes hautes, cheveux noirs très courts et lissés, "
+		"sourcils droits, légères cernes, menton rasé ; visage original qui ne ressemble à aucun acteur ni personnage connu ; élégante tunique romaine de lin blanc à bande pourpre, froissée ; assis au bord d'un lit étroit, la main fermée sur un anneau.", "une petite chambre antique presque nue, murs d'enduit lisses et vides sans aucun objet moderne, éclairée par une lucarne et une lampe à huile de terre cuite, une porte entrouverte sur un couloir aux lampes colorées"),
 	"syra_ogre_f": ("Syra, servante (ogresse)", "Une ogresse d'une trentaine d'années, bien plus grande et massive qu'une humaine, au teint de peau humain, jamais vert, sans cornes, tresse brune, robe de service simple et couvrante, à manches "
 		"longues ; elle porte à bout de bras un plateau de verres pleins dont aucun ne penche, le visage fermé.", LAMPES),
 	"prisca_humain_f": ("Prisca, apprentie graveuse (humaine)", "Une jeune humaine de vingt-deux ans, doigts gris de poussière, cheveux blonds coupés court, tablier de cuir trop grand pour elle ; assise par terre, un petit ciseau dans la main, "
@@ -98,14 +102,18 @@ def _lieu(quoi, *phrases, foule=True):
 
 LIEUX = {
 	"chantier_du_triomphe01.webp": ("Le chantier du triomphe", _lieu("d'un chantier de statue colossale sur la colline des palais",
-		"Un pied de marbre blanc haut comme une porte repose sur un immense socle nu ; plus loin, une tête de statue attend sous une bâche. Les guirlandes de laurier et les tentures pourpres sont déjà accrochées à des échafaudages "
-		"inachevés. Au bas du socle, des rangées de petits bâtons gravés au clou, comme un compte de jours. Des ouvriers taillent la pierre, un contremaître attend, un porteur s'assoit sur un bloc.")),
+		"La statue n'existe pas encore : aucun corps, aucune silhouette debout. Un seul pied de marbre blanc, haut comme une porte et coupé net à la cheville, repose sur un immense socle, et au-dessus il n'y a que le ciel ; plus loin, au sol, "
+		"une tête de statue attend sous une bâche. Les guirlandes de laurier et les tentures pourpres sont déjà accrochées à des échafaudages "
+		"inachevés. Au bas du socle, des rangées de petits bâtons gravés au clou, comme un compte de jours. Des ouvriers taillent la pierre, un contremaître attend, un porteur s'assoit sur un bloc. À l'horizon, des toits et des "
+		"collines vertes, sans mer. " "Les quelques Oni sont des personnes au corps et au visage humains ordinaires, calmes et habillées, à la peau à peine rougeâtre, avec deux petites cornes sur le front : jamais des démons.")),
 	"quai_aux_grains_de_ripa01.webp": ("Le quai aux grains", _lieu("d'un quai et d'un entrepôt à grain au bord du fleuve",
 		"Une grande halle ouverte sur l'eau, des sacs de toile empilés jusqu'aux poutres, une balance de bronze dont un plateau penche à vide, trois chats très gros couchés sur les sacs. Au sol, une trappe de fer barrée. Dehors, des "
-		"barges et des charrettes lourdement chargées ; au loin, des gens font la queue, un panier vide au bras.")),
+		"barges et des charrettes lourdement chargées ; au loin, des gens font la queue, un panier vide au bras. Les elfes ont une peau humaine claire ou brune, jamais verte ; "
+		"personne n'a la peau verte. " "Les quelques Oni sont des personnes au corps et au visage humains ordinaires, calmes et habillées, à la peau à peine rougeâtre, avec deux petites cornes sur le front : jamais des démons.")),
 	"ruelle_des_porteuses_d_eau01.webp": ("La ruelle des Porteuses-d'Eau", _lieu("d'une ruelle populaire et pauvre, étroite et vivante",
-		"Hautes maisons de brique ocre, volets de bois, linge raide tendu d'un mur à l'autre. Au centre, une fontaine de pierre à tête de lion, la gueule sèche ; devant elle, une longue file de seaux posés tout seuls, sans personne. "
-		"Au fond, une grande dalle au milieu du pavé, un chaudron qui fume, des enfants avec des bols.")),
+		"Hautes maisons de brique ocre, volets de bois, linge raide tendu d'un mur à l'autre. Au centre, une fontaine de pierre à tête de lion, tarie : gueule vide, sans robinet ni tuyau, vasque sèche et fendue, pleine de poussière, pas une goutte d'eau. "
+		"Devant elle, une longue file de seaux de bois cerclés et de cruches de terre cuite, tous vides, posés tout seuls, sans personne ; aucun récipient de plastique ni de métal moderne. "
+		"Au fond, une grande dalle au milieu du pavé, un chaudron qui fume, des enfants avec des bols. " "Les quelques Oni sont des personnes au corps et au visage humains ordinaires, calmes et habillées, à la peau à peine rougeâtre, avec deux petites cornes sur le front : jamais des démons.")),
 	"salle_du_grand_banquet01.webp": ("La salle du grand banquet", _lieu("d'un banquet d'une richesse excessive, la nuit, dans un palais",
 		"Hautes colonnes de marbre, lits de table, montagnes de fruits et de viandes, un paon rôti dressé avec toutes ses plumes, pétales jusqu'aux chevilles, fontaine de vin. Des serviteurs emportent des plats à peine entamés. "
 		"Contre un mur, à l'écart, quatre serviteurs en tunique blanche sont assis devant des coupelles et attendent. Les convives, élégamment et entièrement vêtus, rient.")),
