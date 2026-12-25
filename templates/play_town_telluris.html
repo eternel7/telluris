@@ -7956,6 +7956,8 @@ const _CMP_ATTRS = [
 	{ label: 'PM',           get: it => +(it.bonus_pm || 0),          better: 1,  fmt: v => '+' + v },
 	{ label: 'Toucher CàC',  get: it => +(it.bonus_cc || 0),          better: 1,  fmt: v => '+' + v },
 	{ label: 'Toucher dist.',get: it => +(it.bonus_cd || 0),          better: 1,  fmt: v => '+' + v },
+	{ label: 'Critique (chance)',    get: it => +(it.bonus_crit || 0),        better: 1, fmt: v => '+' + v + ' %' },
+	{ label: 'Critique (puissance)', get: it => +(it.bonus_crit_degats || 0), better: 1, fmt: v => '+' + v + ' %' },
 	{ label: 'Dégâts',       get: it => +(it.bonus_degats || 0),      better: 1,  fmt: v => '+' + v },
 	{ label: 'Initiative',   get: it => +(it.bonus_initiative || 0),  better: 1,  fmt: v => '+' + v },
 	{ label: '🐴 Charge',    get: it => +((it.monture || {}).charge_pct || 0), better: 1, fmt: v => '+' + v + ' %' },

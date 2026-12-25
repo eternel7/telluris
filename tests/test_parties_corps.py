@@ -111,7 +111,7 @@ DRAGON_GEANT = dict(_espece("espece:dragon_rouge", "Dragon rouge",
 
 
 def _toujours_touche(monkeypatch, des=20):
-	monkeypatch.setattr(combat_mod, "_resoudre_jet", lambda a, d, s, furtif=False: {
+	monkeypatch.setattr(combat_mod, "_resoudre_jet", lambda a, d, s, furtif=False, arme=None: {
 		"roll": 10, "seuil": s, "touche": True, "critique": False, "fumble": False,
 		"mult_degats": 1, "furtif": False})
 	monkeypatch.setattr(combat_mod, "roll_dice", lambda notation: des)

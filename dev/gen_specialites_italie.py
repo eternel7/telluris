@@ -190,7 +190,7 @@ OBJETS = {
 	"Cinquedea": ("armurerie", {
 		"nom": "Cinquedea", "icon": "🗡️", "rarete": "peu_commun", "categorie": "arme",
 		"slots": ["main_droite", "main_gauche"], "poids": 0.7, "tags": ["cac", "tranchant", "legere"], "portee": 1,
-		"bonus_cc": 4, "bonus_degats": 2, "bonus_degats_dice": 6, "bonus_initiative": 2, "bonus": {"Cha": 1},
+		"bonus_crit": 2, "bonus_degats": 2, "bonus_degats_dice": 6, "bonus_initiative": 2, "bonus": {"Cha": 1},
 		"description": "Dague de Ferrare, large de cinq doigts à la garde et finie en pointe. Les élégants la "
 		"portent au creux des reins, lame gravée, pour qu'on la voie."},
 		[("acier", 1), ("fer", 1), ("peaux", 1), ("manche", 1)], 1),

@@ -54,7 +54,7 @@ SIGNATURE_LONGUEUR = 8
 #   FACTEUR      : `poids` et `valeur` sont multiplicatifs ({"facteur": 1.1}), parce qu'ils
 #                  varient avec la taille de l'objet et non par un delta absolu.
 CLES_ADDITIVES = (
-	"bonus_degats", "bonus_degats_dice", "bonus_cc", "bonus_cd",
+	"bonus_degats", "bonus_degats_dice", "bonus_cc", "bonus_cd", "bonus_crit", "bonus_crit_degats",
 	"bonus_pa", "bonus_pm", "bonus_pv", "bonus_initiative", "bonus_malus_depl",
 	"portee",
 )
@@ -90,6 +90,7 @@ CLES_FILTREES_FAMILLE = CLES_ADDITIVES + ("bonus",)
 _PORTE = frozenset({"bonus_pv", "bonus_pm", "bonus"})
 CLES_PAR_FAMILLE = {
 	"arme": frozenset({"bonus_degats", "bonus_degats_dice", "bonus_cc", "bonus_cd", "portee",
+					   "bonus_crit", "bonus_crit_degats",
 					   "bonus_initiative", "bonus"}),
 	"armure": _PORTE | {"bonus_pa", "bonus_malus_depl"},
 	"bijou": _PORTE,

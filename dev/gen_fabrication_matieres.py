@@ -105,6 +105,8 @@ PLAFOND_CARAC = 6
 # Poids d'un point de modificateur dans le score. Tout ce qui n'est pas cité vaut 0.
 POIDS_SCORE = {
 	"bonus_degats": 1, "bonus_degats_dice": 1, "bonus_cc": 1, "bonus_cd": 1, "bonus_pa": 1,
+	# Un point de fenêtre critique vaut un point de toucher ; 15 % de puissance aussi.
+	"bonus_crit": 1, "bonus_crit_degats": 1 / 15,
 	"bonus_initiative": 1, "portee": 1, "bonus_pm": 0.5, "bonus_pv": 0.5,
 }
 POIDS_REGEN = 2
@@ -624,6 +626,14 @@ for _esp, (_palier, _theme, _sorte, _du, _parties) in NOUVEAUX_BOSS.items():
 						  else legendaires_table.NOM_PARTIE[_nom_p], _du)
 		MATIERES.setdefault(legendaires_table.item_partie(_esp, _p),
 							_partie(_nom, _palier, "tete", _mods, _tags))
+
+
+# ── Critiques (Auteur, 25/12/2026) : griffes, poings, crocs et acier plissé rendent leur toucher
+# contre du critique ; les tables ci-dessus gardent leur `bonus_cc` d'origine.
+import critiques_table  # noqa: E402
+
+for _id, _entree in MATIERES.items():
+	_entree["modificateurs"] = critiques_table.convertir_matiere(_id, _entree.get("modificateurs") or {})
 
 
 # ── Barème ──────────────────────────────────────────────────────────────────────

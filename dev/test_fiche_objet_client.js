@@ -132,6 +132,15 @@ test('arme : vol de vie et perce-armure affichés, hors arme tus', () => {
 	assert.ok(_effetsRow({ categorie: 'arme', effets: { ...effets, regen_pv: -7, duree: 3 } }, null, false)
 		.includes('🔩 ignore 3 PA'));
 });
+test('critique d\'arme : deux lignes distinctes du toucher', () => {
+	const debut = js.indexOf('const _CMP_ATTRS = [');
+	const attrs = vm.runInThisContext('(' + js.slice(js.indexOf('[', debut), js.indexOf('\n];', debut) + 2) + ')');
+	const lire = (label, it) => { const a = attrs.find(x => x.label === label); return a.fmt(a.get(it)); };
+	const hache = { bonus_cc: 1, bonus_crit: 3, bonus_crit_degats: 50 };
+	assert.strictEqual(lire('Toucher CàC', hache), '+1');
+	assert.strictEqual(lire('Critique (chance)', hache), '+3 %');
+	assert.strictEqual(lire('Critique (puissance)', hache), '+50 %');
+});
 test('pouvoirs : nom échappé, effet et exigence dits ; aucun pouvoir, aucune ligne', () => {
 	const t = _pouvoirsText({ pouvoirs: [{ nom: 'Ergot <vif', icon: '↩️', effets: { riposte: 1 }, restriction: { F: 40 } }] });
 	assert.strictEqual(t, '↩️ Ergot &lt;vif : ↩️ riposte (exige F 40)');

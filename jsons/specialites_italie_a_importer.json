@@ -1208,7 +1208,7 @@
       "legere"
     ],
     "portee": 1,
-    "bonus_cc": 4,
+    "bonus_crit": 2,
     "bonus_degats": 2,
     "bonus_degats_dice": 6,
     "bonus_initiative": 2,

@@ -38,7 +38,7 @@ _FICHE_ITEM_KEYS = (
 	"deux_mains",
 	# `magies` = écoles enseignées, posé sur les seuls grimoires par resolve_item_ref.
 	"bonus", "magies",
-	"bonus_pa", "bonus_pv", "bonus_pm", "bonus_cc", "bonus_cd",
+	"bonus_pa", "bonus_pv", "bonus_pm", "bonus_cc", "bonus_cd", "bonus_crit", "bonus_crit_degats",
 	"bonus_degats", "bonus_degats_dice", "bonus_initiative", "bonus_malus_depl",
 	# `bonus_desamorcage` : outil de crochetage (utils/pieges.py) — la fiche dit son usage et son bonus.
 	"bonus_desamorcage",

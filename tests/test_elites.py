@@ -246,7 +246,7 @@ def test_le_frapper_le_debusque():
 def test_il_surgit_d_un_coup_sournois(monkeypatch):
 	vus = []
 	monkeypatch.setattr(combat_mod, "_resoudre_jet",
-						lambda a, d, s, furtif=False: vus.append(furtif) or
+						lambda a, d, s, furtif=False, arme=None: vus.append(furtif) or
 						{"roll": 99, "seuil": s, "touche": False, "critique": False,
 						 "fumble": False, "mult_degats": 1, "furtif": furtif})
 	m = _monstre(cache=True, cc=50, ag=50, attaques=0, actions_max=3, actions_restantes=3,
