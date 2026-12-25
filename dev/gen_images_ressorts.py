@@ -2,7 +2,7 @@
 # dev/gen_images_ressorts.py
 # Portraits des ressorts émotionnels (lot accepté par l'Auteur le 25/12/2026), en LOT Gemini (CLAUDE.md règle 22) : Pasquino,
 # et Églantine en TROIS lots successifs, chaque portrait joint en référence au suivant (`REFERENCES`) pour garder le même visage.
-# Pernelle et Marjolaine : portraits pris en stock. Moteur : dev/gen_images_curiosites.py.
+# Puis Marjolaine et Aélis au pied de l'arbre, d'après son portrait en jeu (accord du même jour). Moteur : dev/gen_images_curiosites.py.
 # Récit : docs/lore/personnages/20260925_creer_trois_revirements_emotionnels.md.
 #
 #   python dev/gen_images_ressorts.py preparer|compter|avancer   (avancer = PAYANT, accord de l'Auteur ; à rejouer jusqu'à « Terminé »)
@@ -51,10 +51,25 @@ lot.IMAGES = {
 		"inviter à le suivre, avec un sourire charmant ; ses oreilles, elles, sont tournées vers l'arrière.",
 		"une rue ocre d'une cité antique romaine, façades de brique, linge aux fenêtres, pins parasols, aucune maison à colombages ; tout au "
 		"fond, flou, l'étage d'arcades d'un grand amphithéâtre intact")),
+	"apprentie_herboriste_humaine_f_lutecia01.webp": ("Marjolaine, apprentie d'Élise (humaine)", PNJ_DIR, P(
+		"Une jeune humaine de quinze ans, mince, la peau mate, les cheveux noirs en une longue tresse, un brin de marjolaine glissé derrière "
+		"l'oreille. Elle porte un tablier d'herboriste de lin vert délavé, à poches et à fioles, bien trop long et trop large, replié deux fois à la "
+		"taille, et serre contre elle un carnet de cuir ouvert dont la moitié des pages sont blanches, l'autre moitié couverte de simples croquis de plantes.",
+		"le coin d'herboristerie d'une auberge médiévale, bottes d'herbes sèches pendues aux poutres, mortier, bocaux ; sur le comptoir, "
+		"la place d'un panier absent dessinée par la poussière", f=True)),
+	"architecte_Aélis_de_Montfaucon_pied_de_l_arbre01.webp": ("Aélis au pied de l'arbre (humaine)", PNJ_DIR, P(
+		"L'image 1 montre cette Architecte humaine : garde exactement son visage, ses yeux, sa longue tresse brune, son manteau bleu-vert "
+		"et sa sacoche de cuir à instruments. Elle est debout entre deux racines plus hautes qu'elle, une main posée à plat sur l'écorce ; de "
+		"l'autre, elle tient contre elle un carnet fermé, un compas de laiton replié glissé dedans. Visage calme et grave, un demi-sourire, comme "
+		"après une décision prise. Ne reprends pas la pose de l'image 1.",
+		"le pied d'un arbre colossal : ses racines noueuses, hautes comme des maisons, forment une arche ouverte sur une vallée lointaine et "
+		"une mer pâle ; dalles et marches de pierre moussues, fougères, lumière voilée d'un sous-bois brumeux", f=True)),
 }
 
 ENFANT, CHEFFE, BORGNE = list(lot.IMAGES)[:3]
 REFERENCES = {CHEFFE: [ENFANT], BORGNE: [ENFANT, CHEFFE]}
+# Portraits déjà au dépôt joints en référence
+MODELES = {"architecte_Aélis_de_Montfaucon_pied_de_l_arbre01.webp": ["architecte_Aélis_de_Montfaucon_transparent.webp"]}
 MEME = {
 	CHEFFE: ("L'image 1 montre cette même personne six ans plus tôt, enfant. Garde exactement son visage, vieilli de six ans : mêmes "
 			 "yeux, mêmes taches de rousseur, même nez, mêmes oreilles, même couleur de cheveux, même manteau, plus usé et mieux à "
@@ -68,8 +83,8 @@ def requete(cle):
 	"""Corps de la requête : les portraits de référence AVANT le texte (image 1, image 2…)."""
 	req = lot.magasins.requete_gemini(lot.IMAGES[cle][2] + (" " + MEME[cle].strip() if cle in MEME else ""))
 	refs = []
-	for r in REFERENCES.get(cle, []):
-		with open(os.path.join(lot.IMAGES[r][1], r), "rb") as f:
+	for r in REFERENCES.get(cle, []) + MODELES.get(cle, []):
+		with open(os.path.join(PNJ_DIR, r), "rb") as f:
 			refs.append({"inlineData": {"mimeType": "image/webp", "data": base64.b64encode(f.read()).decode()}})
 	req["contents"][0]["parts"][:0] = refs
 	return req

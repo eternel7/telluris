@@ -365,9 +365,9 @@ Arbitrés par l'Auteur le 25/12/2026 (cinq questionnaires) ; récit : `docs/lore
 décisions et points à vérifier en fin de `docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`.
 
 - [x] **Séance de lore** (25/12) : cinq décisions reportées dans les récits, le rédigé et la frise ; document archivé.
-- [x] **Noms et Lignées** (Auteur, 25/12) : Églantine (elfe), Pernelle (hobbit, sœur de Milo), Marjolaine (humaine, apprentie
+- [x] **Noms et Lignées** (Auteur, 25/12) : Églantine (elfe), Colombe Mercier (hobbit, sœur de Milo, `lieu:la_maison_des_conserves`), Marjolaine (humaine, apprentie
   d'Élise), Pasquino (Félin, guide du pape).
-- [ ] **Portraits** : six, prompts prêts (`dev/gen_images_ressorts.py`) ; lot Gemini à accepter par l'Auteur.
+- [ ] **Portraits** (`dev/gen_images_ressorts.py`) : Églantine ×3, Pasquino, Marjolaine, Aélis au pied de l'arbre ; à brancher en jeu.
 - [ ] **Auxerre — l'enfant du village** : une fille elfe, reconnue en ville, à retrouver en forêt pour Malakor en 45 min
   réelles (trop tard, elle est blessée), puis à la tête d'une bande d'enfants ; vers le rang C ou B, caisse de 20 cristaux
   jaunes en un jour réel, vol de nuit à la cathédrale (jets d'Agilité, puis de Chance), caisse que le joueur peut garder ;

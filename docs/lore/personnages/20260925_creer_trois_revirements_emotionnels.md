@@ -20,9 +20,9 @@ Dans les deux cas, la mort est **banale**. Ni héroïsme, ni monstre exceptionne
 
 Milo et Élise manquent à d'autres qu'à l'aventurier. À Lutècia, chacun des deux a laissé quelqu'un qui n'a pas vu la fin et cherche à qui la demander.
 
-**Pernelle**, hobbit, est la sœur aînée de Milo. C'est elle qui lui a appris à lire les bornes des routes, et elle met toujours un bol de trop sur la table. **Marjolaine**, une humaine de quinze ans, était l'apprentie d'Élise. Ce matin-là, Élise lui avait dit de rester. Elle porte le tablier de sa maîtresse, trop long pour elle, et un carnet de recettes recopié à moitié.
+**Colombe Mercier**, hobbit, tient **La Maison des Conserves** et sourit à tout le monde ; c'est la sœur aînée de Milo. C'est elle qui lui a appris à lire les bornes des routes, et elle met toujours un bol de trop sur la table. **Marjolaine**, une humaine de quinze ans, était l'apprentie d'Élise. Ce matin-là, Élise lui avait dit de rester. Elle porte le tablier de sa maîtresse, trop long pour elle, et un carnet de recettes recopié à moitié.
 
-On ne croise Pernelle que si Milo est mort, Marjolaine que si Élise n'est pas revenue.
+On passe devant la boutique de Colombe bien avant de savoir qui elle est. Elle ne parle de Milo que s'il est mort ; Marjolaine ne paraît que si Élise n'est pas revenue.
 
 ## L'enfant du village
 
@@ -62,4 +62,4 @@ Aux Limbes, la première fois, l'ombre d'Élise trie des herbes que personne d'a
 - **Messages :** 4
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20260925_creer_trois_revirements_emotionnels.md`.
 - **Cinq moments arbitrés le 25/12/2026 (cinq questionnaires) :** l'enfant du village, ceux qui restent, le guide du pape, Aélis s'arrête, Élise reste. Échange ChatGPT, décisions (délais, épreuves du vol) et points à vérifier : `docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`. Rien n'est encore en jeu.
-- **Noms et Lignées, choisis par l'Auteur le 25/12/2026 (questionnaire) :** Églantine (elfe), Pernelle (hobbit), Marjolaine (humaine), Pasquino (Félin). Portraits : `dev/gen_images_ressorts.py`, pas encore générés.
+- **Noms et Lignées, choisis par l'Auteur le 25/12/2026 (questionnaire) :** Églantine (elfe), Marjolaine (humaine), Pasquino (Félin). La sœur de Milo est Colombe Mercier, hobbit déjà en jeu (`lieu:la_maison_des_conserves`), avec son portrait. Les autres portraits : `dev/gen_images_ressorts.py`.
