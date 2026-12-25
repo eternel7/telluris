@@ -1,9 +1,10 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/n201l9phr9y3n7ejeiapu6daj60avmq527yy",
+	"batch": null,
 	"lots": [
 		"batches/xa6e230dov3tdjud7uaacy4of3xsls489m7c",
-		"batches/e7z4yocwrau3vve4kv47rwc5s17kueoopnaz"
+		"batches/e7z4yocwrau3vve4kv47rwc5s17kueoopnaz",
+		"batches/n201l9phr9y3n7ejeiapu6daj60avmq527yy"
 	],
 	"images": {
 		"salle_du_grand_banquet01.webp": "salle_du_grand_banquet01.webp",
@@ -44,7 +45,8 @@
 		"matius_elfe_m_rome01.webp": "matius_elfe_m_rome01.webp",
 		"rufilla_oni_f_rome01.webp": "rufilla_oni_f_rome01.webp",
 		"aurelia_ogre_f_rome01.webp": "aurelia_ogre_f_rome01.webp",
-		"lucius_hobbit_m_rome01.webp": "lucius_hobbit_m_rome01.webp"
+		"lucius_hobbit_m_rome01.webp": "lucius_hobbit_m_rome01.webp",
+		"livilla_felin_f_rome01.webp": "livilla_felin_f_rome01.webp"
 	},
 	"echecs": []
 }

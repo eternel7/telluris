@@ -56,6 +56,6 @@ Sept affaires closes : Livilla pose un objet par table, le joueur dit ce qu'il a
 - Relus, une issue ajoutée : Albéric, Spiculus, Pétronille.
 - Salles de combat : grilles et images existantes (`modele`), aucune battlemap neuve.
 - Positions des sept lieux dans Rome : cases praticables proches du quartier, **à ajuster dans l'éditeur**.
-- Images : `dev/gen_images_sept_affaires.py` (31 portraits, 7 lieux, 2 illustrations), prompts `dev/batch/sept_affaires/prompts.md` ; générées en deux lots le 25/12/2026 (40 puis 11 reprises, ≈ 1,02 €) ; `ruelle_des_porteuses_d_eau01` retouchée à la main (filet d'eau, peau verte) : une régénération effacerait la retouche. Livilla garde un museau de chat.
+- Images : `dev/gen_images_sept_affaires.py` (31 portraits, 7 lieux, 2 illustrations), prompts `dev/batch/sept_affaires/prompts.md` ; générées en trois lots le 25/12/2026 (40, puis 11 et 1 reprises, ≈ 1,04 €) ; `ruelle_des_porteuses_d_eau01` retouchée à la main (filet d'eau, peau verte) : une régénération effacerait la retouche.
 
 Verrouillé par `tests/test_sept_affaires_de_rome.py`.
