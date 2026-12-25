@@ -1,7 +1,15 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/39mfau6cxasije47589e7cfgp4anxs63u7mv",
-	"lots": [],
-	"images": {},
+	"batch": null,
+	"lots": [
+		"batches/39mfau6cxasije47589e7cfgp4anxs63u7mv"
+	],
+	"images": {
+		"marchande_de_jetons_hobbit_f_colisee01.webp": "marchande_de_jetons_hobbit_f_colisee01.webp",
+		"nettoyeur_nain_m_colisee01.webp": "nettoyeur_nain_m_colisee01.webp",
+		"gladiatrice_elfe_f_colisee01.webp": "gladiatrice_elfe_f_colisee01.webp",
+		"parieur_humain_m_colisee01.webp": "parieur_humain_m_colisee01.webp",
+		"enfant_hobbit_f_colisee01.webp": "enfant_hobbit_f_colisee01.webp"
+	},
 	"echecs": []
 }
