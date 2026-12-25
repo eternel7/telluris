@@ -33,8 +33,9 @@ BIBLIO = "une bibliothèque antique aux hautes niches pleines de rouleaux, longu
 SOUS_SOL = "les souterrains de brique d'un immense amphithéâtre, grilles de fer, torches, paille au sol"
 
 PORTRAITS = {
-	"livilla_felin_f": ("Livilla, aubergiste (Féline)", f"Une Féline d'âge mûr : une femme au corps humain et à {HUMAIN}, avec seulement deux oreilles de chat dressées dans des cheveux bruns aux tempes "
-		"grises, une queue de chat et des yeux ambrés aux pupilles fendues ; robe de laine rouille et tablier ; elle essuie un gobelet de terre, une oreille tournée vers la salle.", AUBERGE_NUE),
+	"livilla_felin_f": ("Livilla, aubergiste (Féline)", "Une femme de cinquante ans au visage de femme ordinaire : peau claire et lisse au teint rosé, nez droit, lèvres roses, joues nues, quelques rides au coin des yeux, sourcils bruns. "
+		"Cheveux bruns aux tempes grises, noués en chignon lâche, d'où sortent deux petites oreilles de chat brunes, seul trait animal de son visage ; yeux ambrés ; mains de femme à la peau nue ; "
+		"une fine queue de chat brune dépasse derrière sa jupe. Robe de laine rouille et tablier ; elle essuie un gobelet de terre, l'air attentif.", AUBERGE_NUE),
 	"caecilia_hobbit_f": ("Cæcilia, mère inquiète (hobbit)", "Une hobbit de toute petite taille d'adulte, la cinquantaine, digne, voile gris perle sur des cheveux argentés, robe fine et "
 		"sobre, un seul bijou ; assise devant deux couverts, les mains posées de part et d'autre d'un bol de soupe intact.", AUBERGE_NUE),
 	"anicius_humain_m": ("Anicius, aristocrate (humain)", "Un humain d'une cinquantaine d'années, menton levé, cheveux poivre et sel ramenés en avant, toge pourpre un peu élimée à l'ourlet, "
