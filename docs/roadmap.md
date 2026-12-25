@@ -131,8 +131,7 @@ se poser ; ces cités n'en ont presque pas :
 
 ## 5. Fichiers à importer en attente (`jsons/` comparé au dump)
 
-- [ ] `fil_personnel_mu_a_importer.json` : trois fiches de PNJ (Échidna, Aélis à l'antre et à Mu), absentes ou différentes dans
-  le dump du 24/12 (15:24).
+- Aucun : tous les lots sont en base au dump du 25/12 (10:27).
 
 # B. Fait, mais pas fini ou pas appliqué partout
 
