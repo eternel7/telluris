@@ -1,14 +1,16 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/3vuwan4htjeo019eb8w6obqsrwfuc1qn2cqb",
+	"batch": "batches/yuanfz6ylsrlw3e8r7qfut0xug6oexd76kp5",
 	"lots": [
 		"batches/h4tsvs8zrw15550e3rflpcxajemyjv3iliug",
-		"batches/3a3rof0x0876qpvjei99jteb5axr63imf7a9"
+		"batches/3a3rof0x0876qpvjei99jteb5axr63imf7a9",
+		"batches/3vuwan4htjeo019eb8w6obqsrwfuc1qn2cqb"
 	],
 	"images": {
 		"enfant_elfe_f_auxerre01.webp": "enfant_elfe_f_auxerre01.webp",
 		"guide_felin_m_rome01.webp": "guide_felin_m_rome01.webp",
-		"cheffe_de_bande_elfe_f_auxerre01.webp": "cheffe_de_bande_elfe_f_auxerre01.webp"
+		"cheffe_de_bande_elfe_f_auxerre01.webp": "cheffe_de_bande_elfe_f_auxerre01.webp",
+		"cheffe_de_bande_elfe_f_auxerre_borgne01.webp": "cheffe_de_bande_elfe_f_auxerre_borgne01.webp"
 	},
 	"echecs": []
 }
