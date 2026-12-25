@@ -821,6 +821,10 @@ def spiculus():
 			choix("loges", "« À qui sont les loges ? »", "loges"),
 			choix("metier", "« Vous avez combattu ici ? »", "metier"),
 			choix("apres", "« On parle encore des jeux ? »", "apres", condition=apres(q)),
+			# Échos du retour (docs/plan_paradis.md § 8) : ouverts aux deux voies, Colisée ou Marozia.
+			*[choix(f"silence_{s}", "« Sous la basilique, il y a… »", "silence", condition=apres(qe))
+			  for s, qe in (("scelle", Q_SCELLER), ("refuse", Q_REFUSER))],
+			choix("muettes", "« On ne rit plus, là-haut. »", "muettes", condition=apres(Q_REFUSER)),
 			choix("fin", "(Le laisser à ses verrous.)", "fin")),
 		"loges": noeud(
 			"« Celle du milieu, plein soleil, c'est les Frangipani. » Il ricane. « Trois ans qu'ils réclament l'ombre. Trois "
@@ -844,6 +848,16 @@ def spiculus():
 			choix("fin", "(Quitter le sable.)", "fin")),
 		"trop_lourd": noeud("« Vous tenez à peine sous ce sac. Posez quelque chose. »", ok()),
 		"apres": noeud("« Non. » Il teste un verrou. « C'est mieux. Ceux dont on parle encore, on les fait revenir. »", ok()),
+		"silence": noeud(
+			"Une chaleur vous monte à la gorge, et la phrase s'arrête là. Spiculus a cessé de compter ses clés. Il pousse vers "
+			"vous un seau et une louche. « Buvez. Ça l'éteint pas, mais ça occupe les mains. »\n\nIl attend que la louche soit "
+			"vide. « Quarante-deux fois, je suis ressorti par cette grille, et tout un gradin demandait comment "
+			"c'était. » Il raccroche la louche. « J'ai toujours dit : chaud. »", ok()),
+		"muettes": noeud(
+			"« Depuis que vous êtes sur l'escalier. » Dans la loge des Frangipani, un éventail s'est arrêté à mi-course. Personne "
+			"ne se penche. « Il paraît que quelqu'un a dit non, et plus haut que leurs coussins. Où ça, je demande pas. » Il fait "
+			"tourner une clé autour de son doigt. « Ici, on lève le pouce ou on le baisse. Moi, en quarante-deux fois, j'ai "
+			"jamais pensé à leur répondre. »", ok()),
 	}, vocation="guerrier",
 		services={"acces": {"lieu": ARENE, "noeuds": {"ouvre": "ouvre", "refus": "refus"}},
 				  "don": don(PALME, "donne", "trop_lourd")})
@@ -1401,6 +1415,15 @@ def les_archanges():
 		 ("limbes", "« Il y a des ombres, en bas, qui attendent un juge. »", None,
 		  "« Je sais qu'il en manque. » Il montre les plateaux rangés contre le mur, trop nombreux. « On m'a donné une balance "
 		  "pour bien plus d'âmes que je n'en vois passer. »"),
+		 # Écho de l'épreuve d'accès : le sang (Colisée) ou l'encre (Marozia). Les deux quêtes s'excluent.
+		 ("sang", "« À Rome, la porte s'est gagnée sur le sable. »", apres(Q_JEUX),
+		  "« Faites voir. » Il prend votre bras, remonte la manche, et suit du pouce une marque pâle. « Trois bêtes. Personne ne "
+		  "m'a demandé de les peser. » Il rabat le tissu avec soin. « En bas, on criait. D'ici, on n'a pas distingué si c'était "
+		  "pour vous. »"),
+		 ("encre", "« À Rome, la porte s'est gagnée avec des mots. »", apres(Q_MAROZIA),
+		  "« Faites voir. » Il ne regarde pas votre bras, il retourne votre main. Un peu de cire est restée sous un ongle. « Quatre "
+		  "noms, et ce qui les fait plier. » Il gratte de la pointe de l'aiguille ; la cire tient. « Le sang, je sais "
+		  "l'ôter. »"),
 		 ("loi", loi, None,
 		  "« Je l'ai recopiée. Ma main tremblait, il y a une tache au septième article. » Il réfléchit. « En bas, ils ont "
 		  "recopié la tache. »")])

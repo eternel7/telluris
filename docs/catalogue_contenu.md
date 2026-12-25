@@ -164,6 +164,8 @@ Contenu : `dev/gen_quetes_d_yggdrasil.py` (+ espèces `dev/gen_monstres_yggdrasi
 - ⚠️ Images `(définitive, provisoire)` : la définitive est prise dès qu'elle est au dépôt ; une carte de combat refaite exige de relever sa grille (1 = sol ; 3 = FALAISE, volants seuls).
 - Livré dans `jsons/influence_paradis_enfer_a_importer.json` (fusionné avec les quêtes politiques et les dépouilles de l'Enfer et du Paradis, 22/12).
 
+- **Échos du Colisée** (25/12) : `dev/gen_echos_du_colisee.py` → `jsons/echos_du_colisee_a_importer.json` (Raphaël, Spiculus) ; textes dans `gen_quetes_du_paradis.py`, à ne plus rejouer en entier (il ressort cinq docs dans un état antérieur). Suite proposée : `docs/plan_colisee.md`.
+
 Verrouillé par `tests/test_quetes_du_paradis.py`.
 
 ### Les grands démons de l'Enfer — onze zones facultatives de l'Hekla
