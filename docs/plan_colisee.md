@@ -1,6 +1,6 @@
 # Le Colisée rejouable — bestiaire et conception
 
-**État :** choix tranchés par l'Auteur le 25/12/2026 (questionnaire), **construits le même jour** : moteur `utils/arene.py`, contenu `dev/gen_combats_du_colisee.py` → `jsons/combats_du_colisee_a_importer.json` (Repas du sable, § 2 bis : son propre import). Cadre déjà décidé (`docs/lore/systemes/20261215_fetes_en_jeu.md` § 6) : combats ordinaires toute l'année ; grands jeux du 4 au 19 septembre, plus gros monstres, bourse, souvenir, relation avec Rome, image des Jeux.
+**État :** choix tranchés par l'Auteur le 25/12/2026 (questionnaire), **construits le même jour** : moteur `utils/arene.py`, contenu `dev/gen_combats_du_colisee.py`, salles à visiter `dev/gen_salles_du_colisee.py` ; tout s'importe par `jsons/rome_a_importer.json`. Cadre déjà décidé (`docs/lore/systemes/20261215_fetes_en_jeu.md` § 6) : combats ordinaires toute l'année ; grands jeux du 4 au 19 septembre, plus gros monstres, bourse, souvenir, relation avec Rome, image des Jeux.
 
 ## 1. Les monstres, par dangerosité
 
