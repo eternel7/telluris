@@ -30,3 +30,6 @@ node_modules/
 
 # Lecture audio du lore (utils/lore_audio.py) : voix Piper téléchargées + tronçons générés.
 /.cache/
+
+# Requêtes des lots de Rome : portraits joints en base64 (des dizaines de Mo), réécrites par le générateur.
+/dev/batch/rome/**/requetes.jsonl
