@@ -327,7 +327,7 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Exclus** : qui n'appartient à aucune institution (artisans, petit peuple) n'a pas de siège, seulement le cercle local.
 - **Guilde** : un des cinq sièges du conseil ; le Grand Relais des Frontières, Maëlys de Valombre.
 - **Ordres** : les Templiers de Notre-Dame (Aénor de Sully), les Paladins de Montmartre et les Architectes de la Cour des Arches siègent tous.
-- **Dépendances** : cristaux jaunes (catacombes, Auxerre) ; grain de la Beauce ; voies d'Orléans contre ses Architectes.
+- **Dépendances** : cristaux jaunes (Auxerre surtout, un peu les catacombes) ; grain de la Beauce ; voies d'Orléans contre ses Architectes.
 - **Conflit** : les cristaux jaunes de Notre-Dame — la Guilde veut des passages pour ses rangs A, les Templiers les rationnent, les marchands veulent ouvrir le commerce.
 - **Succession** : le prévôt est élu par le conseil pour sept ans, puis sacré à Rhemi.
 
@@ -374,7 +374,8 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 #### Rome
 
 - **Légitimité** : le Sénat, par l'ancienneté et les jeux ; la papauté, par Saint-Pierre et son secret.
-- **Exclus** : la plèbe, qu'on nourrit et divertit au Colisée sans lui donner de voix.
+- **Exclus** : la plèbe, qu'on nourrit et divertit au Colisée sans lui donner de voix ; elle garde le pouvoir d'arrêter la ville (haleurs, boulangers, porteuses d'eau).
+- **Familles** : Crescentii (carrières, maçons), Pierleoni (quais, péages), Frangipani (jeux, paris), Colonna (terres, eaux, faiseurs de majorité).
 - **Guilde** : tolérée ; elle fournit les monstres du Colisée, et le Sénat l'en remercie mieux que la papauté.
 - **Ordres** : le pape est grand maître des Templiers ; Paladins discrets ; Architectes au service des deux pouvoirs (Panthéon, Saint-Ange).
 - **Dépendances** : les portails vers Athènes, Jérusalem et Constantinople ; la faune capturée pour les jeux.

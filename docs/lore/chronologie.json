@@ -533,7 +533,7 @@
 			"titre": "Le portail de Notre-Dame",
 			"titre_court": "Notre-Dame",
 			"image": "towns/portail_de_temple_notre_dame.webp",
-			"resume": "Œuvre de l'un des frères, programmable, intact grâce au mana faible de Lutècia : il relie tout le monde connu (gemme violette) et Mu (cristal jaune).",
+			"resume": "Œuvre de l'un des frères, programmable, intact grâce au mana faible de Lutècia : il relie tout le monde connu et Mu, contre un cristal jaune par passage ; la gemme violette tient l'ancrage.",
 			"quand": {"de": {"ere": "portails", "entre": [3000, 2500]}, "a": {"ere": "donjons", "ouvert": true}, "autorite": "auteur"},
 			"couche": "histoire", "categorie": "portail", "autorite": "auteur", "visibilite": "public",
 			"origine": ["gaule"],
@@ -580,6 +580,45 @@
 			"sources": [{"fichier": "cites/20260824_decrit_constantinople_telluris.md", "date": "2026-08-24", "citation": "Son portail transversal actif la relie à Rome de manière stable depuis des millénaires.", "archive": "cites/20260824_decrit_constantinople_telluris.md"}],
 			"apres": ["trois_freres"],
 			"liens": ["justinien"]
+		},
+		{
+			"id": "blocus_du_pantheon",
+			"titre": "L'hiver où le Panthéon se ferma aux Templiers",
+			"titre_court": "Blocus du Panthéon",
+			"resume": "Les familles du Sénat ferment la porte du Panthéon aux Templiers pour obtenir un droit de regard sur Saint-Pierre. Au printemps, des relèves manquent. La papauté bâtit l'année suivante sa propre porte, au Château Saint-Ange, dans le tombeau que tenaient les Crescentii.",
+			"quand": {
+				"moment": {
+					"ere": "portails",
+					"inconnu": true
+				},
+				"autorite": "auteur",
+				"note": "Avant la Vague (Auteur, 25/12)."
+			},
+			"couche": "histoire",
+			"categorie": "portail",
+			"autorite": "auteur",
+			"visibilite": "public",
+			"origine": [
+				"italie"
+			],
+			"tags": {
+				"peuples": [
+					"romains"
+				],
+				"lieux": [
+					"rome"
+				],
+				"themes": [
+					"portails"
+				]
+			},
+			"sources": [
+				{
+					"fichier": "cites/20260820_decrire_rome_dans_telluris.md",
+					"date": "2026-12-25",
+					"citation": "des relèves ne rentrèrent jamais"
+				}
+			]
 		},
 		{
 			"id": "pantheon",
@@ -1596,7 +1635,7 @@
 			"id": "notre_dame_rang_a",
 			"titre": "Notre-Dame ouvre ses portes",
 			"titre_court": "Notre-Dame s'ouvre",
-			"resume": "Au rang A, l'aventurier quitte la France : gemme violette vers le reste du monde, cristal jaune (du fond des catacombes) vers Mu.",
+			"resume": "Au rang A, l'aventurier quitte la France par Notre-Dame, vers le reste du monde ou vers Mu : un cristal jaune par passage.",
 			"quand": {"moment": {"ere": "jeu", "rang": "A"}, "autorite": "auteur"},
 			"couche": "trame", "categorie": "evenement", "autorite": "auteur", "visibilite": "public",
 			"origine": ["gaule", "mu"],

@@ -14,7 +14,7 @@ L'**Institut des Architectes** occupe la **Cour des Arches**, dans l'ancien ense
 
 Au nord, sur la butte de **Montmartre**, les Paladins tiennent la basilique du **Sacré-Cœur** : c'est leur bastion de défense aérienne, où se perfectionne la Lance de lumière, et le point de départ des escortes vers la France lointaine. Les murailles de Lutècia arrêtent les monstres terrestres ; ce sont les monstres du ciel qu'il faut guetter.
 
-Sous la ville s'étendent d'anciennes **carrières et catacombes**. Gargouilles éveillées, goules des ossuaires, un grand chat noir aveugle qui attire les imprudents vers les effondrements, un basilic de calcaire au regard pétrifiant y rôdent. Les catacombes sont un donjon, et c'est tout au fond que l'on trouve les cristaux jaunes.
+Sous la ville s'étendent d'anciennes **carrières et catacombes**. Gargouilles éveillées, goules des ossuaires, un grand chat noir aveugle qui attire les imprudents vers les effondrements, un basilic de calcaire au regard pétrifiant y rôdent. Les catacombes sont un donjon, et l'on trouve tout au fond des cristaux jaunes, en petit nombre : l'essentiel de ceux que la cité emploie lui vient d'Auxerre.
 
 La guilde de Lutècia siège au **Grand Relais des Frontières**. Sa maîtresse, **Maëlys de Valombre**, est une naine d'âge mûr, ancienne aventurière, qui a succédé à un vieil elfe aujourd'hui porté disparu.
 
@@ -30,7 +30,7 @@ Le portail du temple mène à un **donjon-mine** de cristaux et de minéraux rar
 
 La guilde d'Auxerre se nomme le **Bastion de l'Yonne**. Son maître est **Gautier de Valcroix**, et c'est le nain **Borin Barbe-de-Jais** qui accueille les nouveaux venus.
 
-Auxerre a un comte, mais il ne gouverne pas seul. Le conseil de la ville réunit les échevins, les Templiers du temple de la mine, les Paladins qui mènent les convois vers Lutècia et le maître de la Guilde, Gautier de Valcroix : sans les aventuriers qui nettoient la mine à chaque réinitialisation, il n'y aurait ni cristaux ni convois, et le comte le sait. Son titre se transmet ; ses pouvoirs se négocient au conseil.
+Auxerre a un comte, mais il ne gouverne pas seul. Le conseil de la ville réunit les échevins, les Templiers du temple de la mine, les Paladins qui mènent les convois vers Lutècia et le maître de la Guilde, Gautier de Valcroix : sans les aventuriers qui nettoient la mine à chaque réinitialisation, il n'y aurait ni cristaux ni convois, et le comte le sait. Son titre se transmet ; ses pouvoirs se négocient au conseil. Il sait aussi ce que valent ces caisses : la mine donne surtout des cristaux **jaunes**, ceux qui stabilisent les portails, et de temps en temps des **violets**. Les mineurs les tirent de la roche et les remettent aux Paladins, qui scellent les caisses. Lutècia en tire bien peu de ses catacombes, et Auxerre pèse par là plus lourd que sa taille.
 
 **Ses fêtes.** Le **1er avril**, la ville entière se masse le long de la route pour le **premier convoi** de l'année : la mine du temple a rouvert, et les Paladins partent vers Lutècia avec ses premiers cristaux. Du **25 au 30 septembre**, les **vendanges de l'Auxerrois** vident les coteaux d'Irancy et de Chablis dans les cuves, et le cortège des vignerons remonte jusqu'au temple.
 

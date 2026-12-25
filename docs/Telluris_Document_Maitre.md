@@ -235,7 +235,7 @@ La trame principale peut n'en exploiter qu'une partie.
 
 La transformation des portails crée également une nouvelle économie.
 
-Certains donjons contiennent des **cristaux de mana**, parfois de couleurs différentes : le **violet** est un cristal de **puissance pure de mana**, le **jaune** un cristal de **stabilisation des effets des portails**. Par Notre-Dame, chaque passage se paie d'**un cristal jaune** ; la gemme violette de l'autel tient l'ancrage.
+Certains donjons contiennent des **cristaux de mana**, parfois de couleurs différentes : le **violet** est un cristal de **puissance pure de mana**, le **jaune** un cristal de **stabilisation des effets des portails**. Par Notre-Dame, chaque passage se paie d'**un cristal jaune** ; la gemme violette de l'autel tient l'ancrage. La mine du temple d'**Auxerre** est la première source de jaunes, avec parfois des violets : les mineurs les remettent aux Paladins, dont les convois approvisionnent Lutècia ; les catacombes de la cité en donnent peu.
 
 Les portails **originaux** des frères s'en passent presque toujours — leur magie était peut-être plus intense, ou leur maîtrise plus innée. Ceux de leurs **héritiers** en demandent dès avant la Vague. Les cristaux sont l'une des choses qui permettent aux Architectes de maîtriser les portails de nos jours.
 

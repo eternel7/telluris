@@ -1989,7 +1989,7 @@ def generer(par_id, rangs_fn=None):
 	portes = par_id if redirigee else {i: d for i, d in par_id.items() if i != LIEN_ISSUE}
 	neufs = H.garder_grilles_de_la_base(
 		H.garder_portes_de_la_base(H.garder_lieux_de_la_base(neufs, par_id), portes), par_id)
-	return M.docs_monstres(par_id, rangs_fn) + relus + images_a_jour(neufs)
+	return M.docs_monstres(par_id, rangs_fn) + _charger("gen_rome_credible").reporter(relus + images_a_jour(neufs), par_id)
 
 
 def fautes_images(docs):
