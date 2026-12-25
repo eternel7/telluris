@@ -327,7 +327,7 @@ Arbitrées le 04/12/2026, par lots de quatre cités.
 - **Exclus** : qui n'appartient à aucune institution (artisans, petit peuple) n'a pas de siège, seulement le cercle local.
 - **Guilde** : un des cinq sièges du conseil ; le Grand Relais des Frontières, Maëlys de Valombre.
 - **Ordres** : les Templiers de Notre-Dame (Aénor de Sully), les Paladins de Montmartre et les Architectes de la Cour des Arches siègent tous.
-- **Dépendances** : cristaux jaunes (catacombes, Auxerre) ; grain de la Beauce ; voies d'Orléans contre ses Architectes.
+- **Dépendances** : cristaux jaunes (Auxerre surtout, un peu les catacombes) ; grain de la Beauce ; voies d'Orléans contre ses Architectes.
 - **Conflit** : les cristaux jaunes de Notre-Dame — la Guilde veut des passages pour ses rangs A, les Templiers les rationnent, les marchands veulent ouvrir le commerce.
 - **Succession** : le prévôt est élu par le conseil pour sept ans, puis sacré à Rhemi.
 

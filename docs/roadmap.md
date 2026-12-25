@@ -363,18 +363,21 @@ Paradis selon la raison de départ, l'indice du mur rouge, la question propre d'
 
 ### 12 ter. Ressorts émotionnels — cinq moments à produire
 
-Arbitrés par l'Auteur le 25/12/2026 (trois questionnaires) ; décisions et points à vérifier en fin de
+Arbitrés par l'Auteur le 25/12/2026 (cinq questionnaires) ; décisions et points à vérifier en fin de
 `docs/a trier/ressorts-emotionnels-telluris.md`.
 
 - [ ] **Séance de lore** : reporter les cinq décisions dans les récits concernés (deuils, Aélis, trois fils, Rome, Hekla),
   puis sortir le document de `a trier`.
-- [ ] **Auxerre — l'enfant du village** : reconnu en ville, à retrouver en forêt pour Malakor (délai réduit d'un quart ; trop
-  tard, il est blessé), puis chef d'une bande d'enfants ; caisse de 20 cristaux jaunes en un jour réel, vol de nuit à la
-  cathédrale (jets d'Agilité, puis de Chance) ; échec : un œil en moins et de la rancœur ; réussite : 1 ou 2 cristaux
-  redemandés à chaque rencontre. À fixer d'abord : durée de base, recherche en retard qui n'échoue pas, prix des 20 cristaux.
+- [ ] **Auxerre — l'enfant du village** : une fille elfe, reconnue en ville, à retrouver en forêt pour Malakor en 45 min
+  réelles (trop tard, elle est blessée), puis à la tête d'une bande d'enfants ; vers le rang C ou B, caisse de 20 cristaux
+  jaunes en un jour réel, vol de nuit à la cathédrale (jets d'Agilité, puis de Chance), caisse que le joueur peut garder ;
+  échec : un œil en moins et de la rancœur ; réussite : 1 ou 2 cristaux redemandés à chaque rencontre. À coder d'abord :
+  délai en minutes, recherche en retard qui n'échoue pas.
+- [ ] **Répliques sur les cristaux** : importer `jsons/repliques_cristaux_a_importer.json` (`dev/gen_repliques_cristaux.py`).
 - [ ] **Lutècia — ceux qui restent** : un proche de Milo, un proche d'Élise, présents seulement si le mort concerné l'est.
-- [ ] **Rome — le guide du pape** : accompagne partout sauf au Colisée, fautes découvertes, départ avant Saint-Pierre ;
-  choix définitif (dénoncer, couvrir, rompre) ; le pape savait. À cadrer avec les sept affaires, déjà en jeu.
+- [ ] **Rome — le guide du pape** : accompagne partout sauf au Colisée, part avant Saint-Pierre ; fautes découvertes après
+  trois des sept affaires (sinon il part sans explication), choix définitif (dénoncer, couvrir, rompre) ; le pape l'a choisi
+  pour que cela se sache. À cadrer avec les sept affaires et `docs/plan_rome_credible.md`.
 - [ ] **Yggdrasil — Aélis s'arrête** : au retour du puits d'Urd, elle annonce qu'elle n'ira pas plus loin (la vérité n'est pas
   forcément une victoire). Pèse sur le cadrage du S+.
 - [ ] **Enfer — Élise reste** : seconde visite des Limbes, elle a compris et ne veut pas revenir ; la première visite ne change pas.

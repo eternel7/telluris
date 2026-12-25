@@ -12,7 +12,7 @@ C'est sa limite, parce que les grandes écoles de magie ne s'y sont jamais insta
 
 ## Notre-Dame aujourd'hui
 
-On n'arrive presque jamais à Notre-Dame. Le portail n'a pas de liens fixes : il **court-circuite** un portail du monde et prend son point d'arrivée le temps que son seuil reste chaud. Seule Mu y mène : son dernier portail débouche sous les voûtes de la cathédrale, et Notre-Dame sait en retour aller à Mu ; ce passage, la ville l'ignore, et seuls les grands Architectes et les Templiers de Notre-Dame le connaissent. Qui part par Notre-Dame revient par le réseau des portails jusqu'à Orléans, Bruges ou Aix, puis par la route ou la Loire, sous escorte paladine. La gemme violette posée sur l'autel tient l'ancrage, et chaque passage se paie d'**un cristal jaune**, celui qui stabilise les effets des portails ; on en trouve au fond des catacombes de la cité et dans le coffre du puits de Chartres. La commanderesse des Templiers de Notre-Dame est **Aénor de Sully**, une elfe magicienne. La cathédrale n'ouvre ses portes aux aventuriers qu'au **rang A**.
+On n'arrive presque jamais à Notre-Dame. Le portail n'a pas de liens fixes : il **court-circuite** un portail du monde et prend son point d'arrivée le temps que son seuil reste chaud. Seule Mu y mène : son dernier portail débouche sous les voûtes de la cathédrale, et Notre-Dame sait en retour aller à Mu ; ce passage, la ville l'ignore, et seuls les grands Architectes et les Templiers de Notre-Dame le connaissent. Qui part par Notre-Dame revient par le réseau des portails jusqu'à Orléans, Bruges ou Aix, puis par la route ou la Loire, sous escorte paladine. La gemme violette posée sur l'autel tient l'ancrage, et chaque passage se paie d'**un cristal jaune**, celui qui stabilise les effets des portails ; la plupart viennent de la mine d'Auxerre, par les convois des Paladins ; les catacombes de la cité n'en donnent que peu, tout au fond, et le coffre du puits de Chartres en garde aussi. La commanderesse des Templiers de Notre-Dame est **Aénor de Sully**, une elfe magicienne. La cathédrale n'ouvre ses portes aux aventuriers qu'au **rang A**.
 
 ## Les murailles et le ciel
 
@@ -20,7 +20,7 @@ Les murailles de Lutècia la protègent efficacement des monstres terrestres. Le
 
 ## Sous la ville
 
-Sous Lutècia s'étendent d'anciennes carrières et les catacombes. On y chasse les goules et les squelettes des ossuaires, des gargouilles de calcaire éveillées, un grand chat noir aveugle, le **Matagot**, qui attire les imprudents vers les effondrements, un **basilic de calcaire** au regard pétrifiant, et les **Gardiens de la Voie**, poseurs de pièges des roches. Tout au fond dorment les cristaux jaunes.
+Sous Lutècia s'étendent d'anciennes carrières et les catacombes. On y chasse les goules et les squelettes des ossuaires, des gargouilles de calcaire éveillées, un grand chat noir aveugle, le **Matagot**, qui attire les imprudents vers les effondrements, un **basilic de calcaire** au regard pétrifiant, et les **Gardiens de la Voie**, poseurs de pièges des roches. Tout au fond dorment quelques cristaux jaunes, bien moins que n'en livre Auxerre.
 
 ## La guilde
 

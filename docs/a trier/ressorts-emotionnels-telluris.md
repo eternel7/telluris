@@ -194,24 +194,27 @@ C'est à mon sens une excellente manière de relier la dimension émotionnelle d
 
 ---
 
-## ✍️ Arbitrage de l'Auteur (25/12/2026, trois questionnaires)
+## ✍️ Arbitrage de l'Auteur (25/12/2026, cinq questionnaires)
 
 Ces décisions **font foi** sur les propositions qui précèdent. Rien n'est encore en jeu.
 
 ### 1. Auxerre — l'enfant du village
 
-- **Qui** : un enfant du village natal, plus jeune que l'aventurier. Ils ont grandi en partie ensemble. Il n'a pas fui avec l'aventurier ; il peut avoir été à Auxerre avant même l'événement qui a causé la fuite.
+- **Qui** : une **fille elfe** du village natal, plus jeune que l'aventurier, la même pour tous les joueurs. Ils ont grandi en partie ensemble. Elle n'a pas fui avec l'aventurier ; elle peut avoir été à Auxerre avant même l'événement qui a causé la fuite.
 - **Retrouvailles** : à Auxerre, une fois les murs franchis. Ils se reconnaissent.
-- **La forêt** : il fait partie des enfants à aller chercher en forêt à la demande du révérend Malakor. Pour lui, le temps est **réduit d'un quart**. Délai dépassé : on le retrouve quand même, mais avec une **blessure traumatisante**.
-- **Ensuite** : il reste toujours à Auxerre. Il y devient le petit roi d'une **bande d'enfants des rues** ; des adultes de la pègre font pression sur lui.
-- **La caisse** : il demande **20 cristaux jaunes**, en **un jour de temps réel**. Il joue sur la corde sensible : sans eux, il aura des problèmes.
+- **La forêt** : elle fait partie des enfants à aller chercher en forêt à la demande du révérend Malakor. Délai : **45 minutes réelles** (une heure, réduite d'un quart). Délai dépassé : on la retrouve quand même, mais avec une **blessure traumatisante**.
+- **Ensuite** : elle reste toujours à Auxerre. Elle y règne sur une **bande d'enfants des rues** ; des adultes de la pègre font pression sur elle.
+- **La caisse** : lors d'un retour, **vers le rang C ou B**, elle demande **20 cristaux jaunes**, en **un jour de temps réel**. Elle joue sur la corde sensible : sans eux, elle aura des problèmes.
 - **Trouver les cristaux** : par tout moyen, ou en les volant **de nuit**, à la cathédrale d'Auxerre, entrepôt des cristaux.
   - Une série de jets d'**Agilité** ; avant chacun, le joueur confirme qu'il continue à s'introduire illégalement pour voler.
   - Puis un jet de **Chance**. Réussi, il épargne **deux jets d'Agilité supplémentaires**, plus difficiles ; raté, il faut les passer.
   - Un jet d'Agilité raté : **pris et chassé**, réputation perdue à Auxerre, plus de tentative cette nuit-là. Le délai d'un jour continue de courir.
-- **Échec de la quête** : on le revoit avec **un œil en moins** ; il en garde rancœur.
-- **Réussite** : à **chaque rencontre**, il redemande **1 ou 2 cristaux**.
-- **Il vit dans tous les cas.**
+  - Le vol donne 20 **vrais** cristaux : le joueur **peut les garder**. La quête échoue alors comme si rien n'avait été remis.
+- **Échec de la quête** : on la revoit avec **un œil en moins** ; elle en garde rancœur.
+- **Réussite** : à **chaque rencontre**, elle redemande **1 ou 2 cristaux**. À force de refus, la relation **se refroidit**, sans autre suite ; elle redemande quand même.
+- **Elle vit dans tous les cas.**
+
+**Les cristaux d'Auxerre** : le donjon d'Auxerre, une mine, donne surtout des cristaux **jaunes**, parfois des **violets**. Les convois vers Lutècia livrent ces caisses. C'est ce qui rend Auxerre plus importante que la faible production de Lutècia.
 
 ### 2. Lutècia — ceux qui restent
 
@@ -226,7 +229,8 @@ Ces décisions **font foi** sur les propositions qui précèdent. Rien n'est enc
   - il **savait** (le grain, les eaux, l'incendie) et s'est tu contre de l'argent.
 - **La rupture** : ses agissements découverts, il quitte l'aventurier **avant Saint-Pierre**.
 - **Choix définitif, trois voies** : le dénoncer, le couvrir, ou rompre sans rien dire. Aucune n'est la bonne.
-- **Le pape savait** qui il donnait pour guide.
+- **La découverte** : après **trois** des sept affaires de Rome. Avec moins de trois, il part sans explication et ses fautes restent cachées ; le choix ne se présente pas.
+- **Le pape savait** qui il donnait pour guide, et l'a choisi **pour que cela se sache** : l'accuser lui-même heurterait les grandes familles, il laisse un étranger découvrir la vérité.
 
 ### 4. Yggdrasil — Aélis s'arrête
 
@@ -241,11 +245,11 @@ Ces décisions **font foi** sur les propositions qui précèdent. Rien n'est enc
 
 ## 🗂 À vérifier avant d'écrire
 
-- **« Réduit d'un quart »** se lit : trois quarts du délai normal. L'escorte écrite de Malakor (Aline) n'a **aucun délai** aujourd'hui ; il faut fixer la durée de base. Le moteur sait en poser un (`expire_h`), mais un délai dépassé y fait **échouer** la recherche : l'enfant retrouvé trop tard et blessé demande un traitement propre.
-- **La cathédrale** : l'entrepôt y est déjà, tenu par l'ogre Gervais d'Appoigny, avec les Paladins des convois. La couleur des cristaux qu'on y garde est à accorder au lore : les jaunes sont dits trouvés au fond des catacombes de Lutècia.
-- **Le prix de 20 cristaux jaunes** : chacun paie un passage par Notre-Dame. Peser l'effort demandé à un personnage de bas rang, et ce que rapporte le vol s'il garde les cristaux.
+- **Le délai de 45 minutes** : l'escorte écrite de Malakor (Aline) n'en a aucun. Le moteur compte en heures entières (`expire_h`), et un délai dépassé y fait **échouer** la recherche : l'enfant retrouvée trop tard et blessée demande un traitement propre.
+- **La cathédrale** : l'entrepôt y est déjà, tenu par l'ogre Gervais d'Appoigny, avec les Paladins des convois.
+- **Vingt cristaux gardés** paient vingt passages par Notre-Dame : le vol ne doit réussir qu'une fois par personnage.
 - **La nuit** revient plusieurs fois par jour réel : plusieurs tentatives tiennent dans le délai.
-- **Le guide et les sept affaires** : elles sont facultatives, en jeu depuis le 25/12. La découverte doit rester possible sans les avoir toutes faites. **Asmodée** n'est jamais nommé. Accorder aussi le guide aux quatre familles et à la seconde voie du Colisée (`docs/plan_rome_credible.md`).
-- **Le pape savait** : pourquoi l'a-t-il choisi ? Aucune raison n'est décidée, ni ce qu'il en avoue.
+- **Le guide** : l'accorder aux quatre familles et à la seconde voie du Colisée (`docs/plan_rome_credible.md`). **Asmodée** n'est jamais nommé.
+- **Trois affaires sur sept, au choix** : chacune doit pouvoir porter un indice contre lui.
 - **L'ordre des arcs** : l'Hekla (rang A) précède Rome et Yggdrasil (rang S). La seconde visite à Élise se place donc quand on veut après la première.
-- **Les noms, Lignées et portraits** de l'enfant, des deux proches et du guide restent à choisir.
+- **Restent à choisir** : le nom de l'enfant ; le nom, la Lignée et le portrait des deux proches et du guide.
