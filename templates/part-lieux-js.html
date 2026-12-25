@@ -3236,7 +3236,7 @@ function lfVoirPortrait(i) {
 	if (!p || !p.portrait) return;
 	lfEtat.portraitAffiche = true;
 	_lfRendreMap(
-		`<button class="lf-backbtn" onclick="lfImageLieu()">⬅ Revenir à l'image du lieu</button>`
+		`<button class="lf-backbtn" onclick="lfImageLieu()"><span class="chevron-retour" aria-hidden="true">‹</span> Revenir à l'image du lieu</button>`
 		+ `<div class="lf-portrait-nom">${_escHtml(p.nom)}</div>`
 		+ `<div class="lf-map-scroll"><img class="lf-img-fit" src="{{ url_for('pnj', path='') }}${encodeURIComponent(p.portrait)}" alt="${_escHtml(p.nom)}"></div>`);
 }

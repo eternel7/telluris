@@ -876,7 +876,7 @@ function colEmbaucheHtml(d) {
 		<strong>${_colE(e.nom)}</strong><span class="q-desc">${_colE(e.metier_label)}</span></div>
 		<button class="sh-drop-btn" data-id="${_colE(e.id)}" onclick="colRenvoyer(this)">Renvoyer</button></div>`).join('');
 	return `<section class="prop-section"><div class="prop-ligne"><div class="prop-txt"></div>
-			<button class="sh-drop-btn" onclick="openColonie()">⟵ L'implantation</button></div></section>
+			<button class="sh-drop-btn" onclick="openColonie()"><span class="chevron-retour" aria-hidden="true">‹</span> L'implantation</button></div></section>
 		<section class="prop-section"><h3>🤝 Candidats</h3><div class="prop-liste">${cands || '<div class="sell-empty">Aucun poste libre : construisez un bâtiment qui en ouvre.</div>'}</div></section>
 		<section class="prop-section"><h3>👥 En poste</h3><div class="prop-liste">${emp || '<div class="sell-empty">Personne encore.</div>'}</div></section>`;
 }

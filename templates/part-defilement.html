@@ -10,6 +10,7 @@
 	les pseudo-éléments ; `::-webkit-scrollbar` : Safari et les Chromium plus anciens.
 	Usage : `{% include "part-defilement.html" %}` dans le <head>.
 #}
+{% include "part-retour-css.html" %}
 <style>
 	* { scrollbar-width: thin; scrollbar-color: var(--defilement-pouce, var(--border-color, #4a4a5a)) transparent; }
 	::-webkit-scrollbar { width: 8px; height: 8px; }

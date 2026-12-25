@@ -1,0 +1,18 @@
+{#
+	Symbole de retour UNIQUE de l'application : le chevron « ‹ » du bandeau de /embleme (Cinzel,
+	discret au repos, avivé et glissé vers la gauche au survol). Inclus par part-defilement.html,
+	donc présent dans le <head> de chaque page.
+	Usage : `<span class="chevron-retour" aria-hidden="true">‹</span> Libellé`, dans un lien ou un bouton.
+	`line-height: 0` : le chevron, plus grand que le libellé, ne change pas la hauteur du bouton.
+#}
+<style>
+	.chevron-retour {
+		display: inline-block; font-family: 'Cinzel', serif; font-size: 1.43em; font-weight: 700;
+		line-height: 0; letter-spacing: 0; opacity: 0.65; transition: transform 0.2s, opacity 0.2s;
+	}
+	:is(a, button):is(:hover, :focus-visible) .chevron-retour { opacity: 1; transform: translateX(-3px); }
+	@media (prefers-reduced-motion: reduce) {
+		.chevron-retour { transition: none; }
+		:is(a, button):is(:hover, :focus-visible) .chevron-retour { transform: none; }
+	}
+</style>

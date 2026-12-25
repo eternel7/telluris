@@ -395,7 +395,8 @@ templates/
                          #    part-logo : macro `dragon(nom, …)` du logo animé (`icons/logo/dragon_<nom>.webp` + `_fixe` si animations réduites),
                          #    introuvable_telluris : 404 d'une NAVIGATION seule (`main.page_introuvable`, le reste garde son JSON),
                          #    part-polices : polices HÉBERGÉES (mount /polices), jamais Google Fonts,
-                         #    part-defilement : barre de défilement UNIQUE, dans le <head> de CHAQUE page — n'en redéfinir aucune)
+                         #    part-defilement : barre de défilement UNIQUE, dans le <head> de CHAQUE page — n'en redéfinir aucune),
+                         #    part-retour-css : symbole de retour UNIQUE `.chevron-retour` « ‹ » (inclus par part-defilement), jamais ← ni ⟵)
   scripts/               # JS partagé, servi par le mount /scripts — ⚠️ toujours `{{ script_url('x.js') }}`
                          #   (URL versionnée par mtime : sinon Chrome garde l'ancien fichier en cache)
                          #   nav.js (bitmask nav) · deplacement.js (règles de marche)

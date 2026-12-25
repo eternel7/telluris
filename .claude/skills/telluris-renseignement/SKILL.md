@@ -68,7 +68,7 @@ Spécification validée par l'Auteur (13-14/11/2026), implémentée. Module pur 
   - **`ciel_ouvert`** (faucon) : des zones actives ⇒ aucune urbaine (pas de nature exigée) ; hors zone ⇒ carte de pays seule.
   - Accès seul : les tags ne modulent pas le jet.
 - **`salle_d_armes`** : recopié dans `utils/capacites.py` (case de l'éditeur), verrouillé par `tests/test_capacites.py`. ⚠️ Le prédicat `scriptorium` est recopié de `scriptorium.lieu_est_scriptorium` (verrouillé par `test_predicat_scriptorium_identique_au_vrai`).
-- Bouton 🔎 de `/play` : `routers/renseignement.disponible` (index réduit à la chaîne du lieu, pas les 700 lieux) ; panneau `#rens-panel` (⟵ / Échap ferment sans rien payer).
+- Bouton 🔎 de `/play` : `routers/renseignement.disponible` (index réduit à la chaîne du lieu, pas les 700 lieux) ; panneau `#rens-panel` (‹ / Échap ferment sans rien payer).
 
 ## Salle commune de guilde (Auteur, 14/11/2026)
 - **Interlocuteurs** : méthode à `interlocuteur` ⇒ une entrée PAR PNJ (`applicables(..., interlocuteurs=)`, `cle` = `methode|pnj`, qui porte le délai — une question par interlocuteur).

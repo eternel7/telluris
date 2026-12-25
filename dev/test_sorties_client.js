@@ -4,11 +4,11 @@
 //
 //   node dev/test_sorties_client.js     # sort en code 1 au premier échec
 //
-// POURQUOI : « ⟵ Retour » (ex-« ✕ Fermer ») referme un panneau ; 🛡 Emblème, au même bord
+// POURQUOI : « ‹ Retour » (ex-« ✕ Fermer ») referme un panneau ; 🛡 Emblème, au même bord
 // du bandeau, QUITTE /play. Classes de bug :
 //
 //   1. Garde anti double-clic : 🛡 doit rester inerte `RETOUR_GARDE_MS` après la réapparition
-//      de la vue du lieu — sinon un double-clic sur « ⟵ Retour » fait quitter la partie.
+//      de la vue du lieu — sinon un double-clic sur « ‹ Retour » fait quitter la partie.
 //   2. Un « ✕ Fermer » oublié sur un panneau (deux vocabulaires pour le même geste).
 //   3. Le 🛡 du bandeau appelé SANS son bouton : la garde ne s'appliquerait plus ; à
 //      l'inverse, le menu ⚙️ appelé AVEC : un geste délibéré bloqué pour rien.
@@ -70,24 +70,24 @@ test('jamais armée (vue du lieu dès le chargement) : 🛡 libre', () => {
 	assert.strictEqual(_emblemePermis(0, Date.now(), GARDE), true);
 });
 
-test('plus aucun « ✕ Fermer » sur les panneaux : tous disent « ⟵ Retour »', () => {
+test('plus aucun « ✕ Fermer » sur les panneaux : tous disent « ‹ Retour »', () => {
 	const boutons = play.match(/<button[^>]*close-sheet-btn[^>]*>[\s\S]*?<\/button>/g) || [];
 	assert.ok(boutons.length > 0, 'aucun bouton .close-sheet-btn trouvé');
 	for (const b of boutons) {
 		assert.ok(!/✕\s*Fermer/.test(b), 'reste un « ✕ Fermer » : ' + b);
-		assert.ok(/⟵ Retour/.test(b), 'bouton sans « ⟵ Retour » : ' + b);
+		assert.ok(/<span class="chevron-retour" aria-hidden="true">‹<\/span> Retour/.test(b), 'bouton sans « ‹ Retour » : ' + b);
 	}
 });
 
-test('fiche : « ⟵ Groupe » en mode compagnon, basculé par body.sheet-compagnon', () => {
+test('fiche : « ‹ Groupe » en mode compagnon, basculé par body.sheet-compagnon', () => {
 	const fiche = play.match(/<button id="close-sheet"[\s\S]*?<\/button>/);
-	assert.ok(fiche && /retour-lib-compagnon">⟵ Groupe/.test(fiche[0]), 'libellé compagnon absent');
+	assert.ok(fiche && /retour-lib-compagnon"><span class="chevron-retour" aria-hidden="true">‹<\/span> Groupe/.test(fiche[0]), 'libellé compagnon absent');
 	assert.ok(/body\.sheet-compagnon \.retour-lib-compagnon\s*\{\s*display:\s*inline/.test(play));
 	// la classe que la CSS attend est bien celle que pose openCompagnonSheet
 	assert.ok(/classList\.add\('sheet-compagnon'\)/.test(jsPlay), 'openCompagnonSheet ne pose plus sheet-compagnon');
 });
 
-test('⟵ du bandeau passe son bouton (garde) ; le menu ⚙️ non (geste délibéré)', () => {
+test('‹ du bandeau passe son bouton (garde) ; le menu ⚙️ non (geste délibéré)', () => {
 	const bandeau = play.match(/<button[^>]*id="retour-embleme"[^>]*>/);
 	assert.ok(bandeau, 'bouton #retour-embleme absent');
 	assert.ok(/onclick="allerEmbleme\(this\)"/.test(bandeau[0]), bandeau[0]);
@@ -109,7 +109,7 @@ test('les deux pages déconnectent par la même route, qui existe côté serveur
 test('/embleme : le logo du bandeau est le SEUL retour à l\'accueil, et la liste des personnages hors du bandeau fixe', () => {
 	assert.ok(/<a href="\/" class="nav-logo"[^>]*title="Revenir à l'accueil/.test(embleme), 'logo du bandeau absent ou sans libellé de retour');
 	assert.ok(/\.nav-logo::before\s*\{[^}]*content:\s*'‹'/.test(embleme), 'le logo n\'affiche plus de chevron de retour');
-	assert.ok(!/class="retour-accueil"/.test(embleme), 'doublon « ⟵ Accueil » revenu dans la carte');
+	assert.ok(!/class="retour-accueil"/.test(embleme), 'doublon « ‹ Accueil » revenu dans la carte');
 	assert.ok(/\bnav\s*\{[^}]*position:\s*fixed/.test(embleme), 'part-nav-css n\'est plus inclus');
 	const reset = embleme.match(/nav\.char-list\s*\{([^}]*)\}/);
 	assert.ok(reset && /position:\s*static/.test(reset[1]), 'la liste des personnages hérite du bandeau fixe');

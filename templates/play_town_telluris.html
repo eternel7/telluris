@@ -93,7 +93,7 @@
 			--panel-bg: #2c2c38;
 			--border-color: #4a4a5a;
 			--accent-color: #ffd700;
-			/* Bronze des retours (⟵) : même famille que l'or des titres, assez en retrait pour
+			/* Bronze des retours (‹) : même famille que l'or des titres, assez en retrait pour
 			   que la commande ne se confonde pas avec le contenu. Or vif au survol. */
 			--retour-color: #c8a96e;
 			--text-color: #e0e0e0;
@@ -783,7 +783,7 @@
 			border-color: var(--accent-color);
 			color: var(--accent-color);
 		}
-		/* « ⟵ Retour » (ex-« ✕ Fermer ») : remonter d'un cran, jamais quitter — d'où le bronze
+		/* « ‹ Retour » (ex-« ✕ Fermer ») : remonter d'un cran, jamais quitter — d'où le bronze
 		   (--retour-color) et non le rouge. La sortie vers l'Emblème est un bouton à part (#retour-embleme). */
 		.close-sheet-btn {
 			flex-shrink: 0;
@@ -798,11 +798,11 @@
 		.retour-lib-compagnon { display: none; }
 		body.sheet-compagnon .retour-lib-joueur { display: none; }
 		body.sheet-compagnon .retour-lib-compagnon { display: inline; }
-		/* ⟵ Emblème : dernier cran, au bout du titre du lieu (il en fait partie : ni marge ni
-		   padding), calé à GAUCHE du bandeau — à l'opposé des « ⟵ Retour » des panneaux (à droite),
-		   pour qu'on ne confonde jamais quitter /play avec refermer un panneau. Sans cadre (le bandeau en a déjà un), flèche bronze comme
-		   les « ⟵ Retour » des panneaux — pas le SVG du pavé de déplacement. La zone cliquable court
-		   sur toute la hauteur du bandeau (titre sur plusieurs lignes compris), flèche au milieu. Le bandeau réserve la largeur du
+		/* ‹ Emblème : dernier cran, au bout du titre du lieu (il en fait partie : ni marge ni
+		   padding), calé à GAUCHE du bandeau — à l'opposé des « ‹ Retour » des panneaux (à droite),
+		   pour qu'on ne confonde jamais quitter /play avec refermer un panneau. Sans cadre (le bandeau en a déjà un), chevron bronze comme
+		   les « ‹ Retour » des panneaux — pas le SVG du pavé de déplacement. La zone cliquable court
+		   sur toute la hauteur du bandeau (titre sur plusieurs lignes compris), chevron au milieu. Le bandeau réserve la largeur du
 		   bouton des DEUX côtés : le titre reste centré et ne passe jamais dessous. */
 		#game-container > .location-desc { position: relative; padding: 0 var(--embleme-l); --embleme-l: 1.87rem; }
 		.retour-embleme {
@@ -815,6 +815,8 @@
 			transition: opacity .2s, color .2s;
 		}
 		.retour-embleme:hover { color: var(--accent-color); }
+		/* Seul, sans libellé : plus grand que devant un « Retour ». */
+		.retour-embleme .chevron-retour { font-size: 1.9em; }
 		.retour-embleme:focus-visible { outline: 2px solid var(--text-color); outline-offset: 2px; }
 		/* Garde anti double-clic : inerte un instant après la fermeture d'un panneau. */
 		.retour-embleme.inerte { opacity: .45; cursor: wait; }
@@ -2394,10 +2396,10 @@
 			   infobulle par `_dateTellurisTitre` (heure locale du navigateur). #}
 			{% if date_telluris %}<span id="date-telluris" class="date-telluris"
 				data-jour-suivant="{{ date_telluris.jour_suivant_epoch }}"><span id="date-telluris-libelle">{{ date_telluris.libelle }}</span>{% if cycle %} · <span id="heure-telluris" class="heure-telluris">{% if not cycle.sans_icone %}{{ '🌙' if (cycle.forcee or cycle.periode) == 'nuit' else '☀' }} {% endif %}{{ cycle.heure }}</span>{% endif %}{% for f in fetes_ici or [] %}<span class="fete-ici"> · 🎉 {{ f.nom }}</span>{% endfor %}</span>{% endif %}
-			{# Dernier cran de « ⟵ Retour » : la liste des personnages. Fait partie du titre (calé
-			   à gauche, à l'opposé des « ⟵ Retour » des panneaux), inerte un instant après la fermeture d'un panneau (allerEmbleme). #}
+			{# Dernier cran de « ‹ Retour » : la liste des personnages. Fait partie du titre (calé
+			   à gauche, à l'opposé des « ‹ Retour » des panneaux), inerte un instant après la fermeture d'un panneau (allerEmbleme). #}
 			<button type="button" id="retour-embleme" class="retour-embleme" onclick="allerEmbleme(this)"
-				title="Revenir à la liste de vos personnages" aria-label="Emblème : revenir à la liste de vos personnages"><span aria-hidden="true">⟵</span></button>
+				title="Revenir à la liste de vos personnages" aria-label="Emblème : revenir à la liste de vos personnages"><span class="chevron-retour" aria-hidden="true">‹</span></button>
 		</header>
 		<main class="map-area{% if dimensions %} map-grille{% endif %}">
 			{% if dimensions %}
@@ -2456,7 +2458,7 @@
 							{# Écriture progressive des répliques (scripts/conversation.js) : un clic l'achève de toute façon. #}
 							<button type="button" role="menuitemcheckbox" class="affichage-item" id="affichage-defilement" aria-checked="true" onclick="basculerDefilementMenu()">💬 Répliques écrites au fil</button>
 							<button type="button" role="menuitem" class="affichage-item" id="affichage-fs" aria-pressed="false" hidden onclick="fermerMenuAffichage()"><span id="affichage-fs-ico" aria-hidden="true">⛶</span> <span id="affichage-fs-txt">Plein écran</span></button>
-							{# Sorties de /play : mêmes gestes que ⟵ du bandeau de titre (allerEmbleme), plus la
+							{# Sorties de /play : mêmes gestes que ‹ du bandeau de titre (allerEmbleme), plus la
 							   déconnexion. Ici, aucune garde : ouvrir le menu est déjà un geste délibéré. #}
 							<span class="affichage-sep" role="separator"></span>
 							<button type="button" role="menuitem" class="affichage-item" onclick="allerEmbleme()">🛡 Changer de personnage</button>
@@ -2701,7 +2703,7 @@
 						<button class="sheet-tab-btn tab-principal-only" onclick="sheetTab('relations', this)"  role="tab">🤝 Relations</button>
 						<button class="sheet-tab-btn tab-principal-only" onclick="sheetTab('journal', this)"    role="tab">📖 Journal</button>
 					</div>
-					<button id="close-sheet" class="sheet-tab-btn close-sheet-btn" onclick="closeSheet()" role="button"><span class="retour-lib-joueur">⟵ Retour</span><span class="retour-lib-compagnon">⟵ Groupe</span></button>
+					<button id="close-sheet" class="sheet-tab-btn close-sheet-btn" onclick="closeSheet()" role="button"><span class="retour-lib-joueur"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</span><span class="retour-lib-compagnon"><span class="chevron-retour" aria-hidden="true">‹</span> Groupe</span></button>
 				</nav>
 				<div class="sheet-body">
 					<!-- ── STATS ── -->
@@ -3172,7 +3174,7 @@
 			<header class="location-desc" aria-label="Magasin - vente au marchand">
 			<h2>{{title}}</h2>
 			</header>
-			<button class="sheet-tab-btn  close-sheet-btn" style="" onclick="closeSellPanel()" role="button">⟵ Retour</button>
+			<button class="sheet-tab-btn  close-sheet-btn" style="" onclick="closeSellPanel()" role="button"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</button>
 		</div>
 		<div class="sh-finance-row">
 			<div class="sell-relation" id="sell-relation">🤝 Relation : —</div>
@@ -3264,7 +3266,7 @@
 			<header class="location-desc" aria-label="Guilde - tableau des quêtes">
 			<h2>📜 {{title}}</h2>
 			</header>
-			<button class="sheet-tab-btn close-sheet-btn" onclick="closeQuetesPanel()" role="button">⟵ Retour</button>
+			<button class="sheet-tab-btn close-sheet-btn" onclick="closeQuetesPanel()" role="button"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</button>
 		</div>
 		<h2 style="margin:.6rem 0 0">⚔️ Quêtes en cours</h2>
 		<ul id="quetes-actives-list" class="sub-locations-list" style="list-style:none;padding:0;margin:0"></ul>
@@ -3276,7 +3278,7 @@
 			<header class="location-desc" aria-label="Recrutement d'aventuriers">
 			<h2>🤝 {{title}}</h2>
 			</header>
-			<button class="sheet-tab-btn close-sheet-btn" onclick="closeRecrutementPanel()" role="button">⟵ Retour</button>
+			<button class="sheet-tab-btn close-sheet-btn" onclick="closeRecrutementPanel()" role="button"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</button>
 		</div>
 		<h2 style="margin:.6rem 0 0">👥 Votre groupe (<span id="rec-plafond"></span>)</h2>
 		<div id="rec-groupe-list" class="cards-list"></div>
@@ -3288,7 +3290,7 @@
 			<header class="location-desc" aria-label="Montures de transport">
 			<h2>🐴 {{title}}</h2>
 			</header>
-			<button class="sheet-tab-btn close-sheet-btn" onclick="closeEtable()" role="button">⟵ Retour</button>
+			<button class="sheet-tab-btn close-sheet-btn" onclick="closeEtable()" role="button"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</button>
 		</div>
 		<h2 style="margin:.6rem 0 0">🐴 Vos montures (<span id="mnt-plafond"></span>)</h2>
 		<div id="mnt-possedees-list" class="cards-list"></div>
@@ -3305,7 +3307,7 @@
 			<header class="location-desc" aria-label="Implantation">
 			<h2 id="colonie-titre">🏕️ Implantation</h2>
 			</header>
-			<button class="sheet-tab-btn close-sheet-btn" onclick="closeColonie()" role="button">⟵ Retour</button>
+			<button class="sheet-tab-btn close-sheet-btn" onclick="closeColonie()" role="button"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</button>
 		</div>
 		<div id="colonie-contenu"></div>
 	</div><!-- /#colonie-panel -->
@@ -3314,7 +3316,7 @@
 			<header class="location-desc" aria-label="Propriétés">
 			<h2>🏠 {{title}}</h2>
 			</header>
-			<button class="sheet-tab-btn close-sheet-btn" onclick="closeProprietes()" role="button">⟵ Retour</button>
+			<button class="sheet-tab-btn close-sheet-btn" onclick="closeProprietes()" role="button"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</button>
 		</div>
 		<div id="prop-contenu"></div>
 	</div><!-- /#proprietes-panel -->
@@ -3326,7 +3328,7 @@
 			<header class="location-desc" aria-label="Rangement">
 			<h2>📦 {{title}}</h2>
 			</header>
-			<button class="sheet-tab-btn close-sheet-btn" onclick="closeCoffre()" role="button">⟵ Retour</button>
+			<button class="sheet-tab-btn close-sheet-btn" onclick="closeCoffre()" role="button"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</button>
 		</div>
 		<p id="pcf-etat" class="q-desc"></p>
 		<div class="grp-inv-wrap">
@@ -3355,7 +3357,7 @@
 			<header class="location-desc" aria-label="Embauche">
 			<h2>🤝 {{title}}</h2>
 			</header>
-			<button class="sheet-tab-btn close-sheet-btn" onclick="closeEmbauche()" role="button">⟵ Retour</button>
+			<button class="sheet-tab-btn close-sheet-btn" onclick="closeEmbauche()" role="button"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</button>
 		</div>
 		<h2 style="margin:.6rem 0 0">👥 Votre personnel (<span id="pem-plafond"></span>)</h2>
 		<div id="pem-employes" class="cards-list"></div>
@@ -3367,7 +3369,7 @@
 			<header class="location-desc" aria-label="Salle commune">
 			<h2>🍺 {{title}}</h2>
 			</header>
-			<button class="sheet-tab-btn close-sheet-btn" onclick="closeAuberge()" role="button">⟵ Retour</button>
+			<button class="sheet-tab-btn close-sheet-btn" onclick="closeAuberge()" role="button"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</button>
 		</div>
 		<div id="aub-guides-bloc" hidden>
 			<h2 style="margin:.6rem 0 0">🧭 Guides locaux</h2>
@@ -3416,7 +3418,7 @@
 			<header class="location-desc" aria-label="Scriptorium">
 			<h2>🖋️ {{title}}</h2>
 			</header>
-			<button class="sheet-tab-btn close-sheet-btn" onclick="closeScriptorium()" role="button">⟵ Retour</button>
+			<button class="sheet-tab-btn close-sheet-btn" onclick="closeScriptorium()" role="button"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</button>
 		</div>
 		<h2 style="margin:.6rem 0 0">✒️ Écrire un manuscrit</h2>
 		<div class="aub-ecrire">
@@ -3436,13 +3438,13 @@
 		</div>
 	</div><!-- /#scriptorium-panel -->
 	{# 🔎 Se renseigner (routers/renseignement.py) : rien n'est payé avant le clic sur une
-	   cible ; ⟵ Retour / Échap ferment sans rien engager. #}
+	   cible ; ‹ Retour / Échap ferment sans rien engager. #}
 	<div id="rens-panel" class="panel-hidden panel-frame board-panel" aria-label="Se renseigner">
 		<div class="sell-topbar">
 			<header class="location-desc" aria-label="Se renseigner">
 			<h2>🔎 Se renseigner — <span id="rens-lieu"></span></h2>
 			</header>
-			<button class="sheet-tab-btn close-sheet-btn" onclick="closeRenseignement()" role="button">⟵ Retour</button>
+			<button class="sheet-tab-btn close-sheet-btn" onclick="closeRenseignement()" role="button"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</button>
 		</div>
 		<div id="rens-resultat" class="rens-resultat" aria-live="polite"></div>
 		{# « Où se trouve ce donjon ? » : gratuit, tavernes et guildes (utils/localisation_donjons). #}
@@ -3483,7 +3485,7 @@
 				<button class="sh-drop-btn" onclick="annulerRenommageCompagnie()">Annuler</button>
 			</div>
 			</header>
-			<button class="sheet-tab-btn close-sheet-btn" onclick="closeGroupe()" role="button">⟵ Retour</button>
+			<button class="sheet-tab-btn close-sheet-btn" onclick="closeGroupe()" role="button"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</button>
 		</div>
 		<!-- Accordéon : une section ouverte à la fois (choix mémorisé par personnage). -->
 		<section class="acc-section">
@@ -4458,7 +4460,7 @@
 			   d'ouvrir — c'est le payload de `/api/pnj/dialogue` qui le nomme. #}
 			<h2>🗣 <span id="pnj-nom"></span></h2>
 			</header>
-			<button class="sheet-tab-btn close-sheet-btn" onclick="closePnjPanel()" role="button">⟵ Retour</button>
+			<button class="sheet-tab-btn close-sheet-btn" onclick="closePnjPanel()" role="button"><span class="chevron-retour" aria-hidden="true">‹</span> Retour</button>
 		</div>
 		<div class="pnj-corps">
 			<img class="pnj-portrait" id="pnj-portrait" src="" alt="" style="display:none">
@@ -4535,7 +4537,7 @@
 		<div class="item-detail-card">
 			<button type="button" class="item-detail-close" onclick="fermerAide()" aria-label="Fermer">✕</button>
 			<div class="aide-tete">
-				<button type="button" class="aide-retour" id="aide-retour" onclick="aideAller(0)" hidden>← Sommaire</button>
+				<button type="button" class="aide-retour" id="aide-retour" onclick="aideAller(0)" hidden><span class="chevron-retour" aria-hidden="true">‹</span> Sommaire</button>
 				<h3 id="aide-titre">❓ Premiers pas</h3>
 				<span class="aide-compteur" id="aide-compteur"></span>
 			</div>
@@ -5985,10 +5987,10 @@
 	});
 	document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerMenuAffichage(); });
 
-	// ── Sorties de /play : ⟵ Emblème et 🚪 déconnexion ──────────────────────────
-	// « ⟵ Retour » (à droite) referme un panneau et rend la vue du lieu ; ⟵ du bandeau, au bord GAUCHE, quitte /play.
-	// Garde anti double-clic : ⟵ reste INERTE `RETOUR_GARDE_MS` après que la vue du lieu
-	// réapparaît, sans quoi un double-clic sur « ⟵ Retour » ferait quitter la partie. Rien à
+	// ── Sorties de /play : ‹ Emblème et 🚪 déconnexion ──────────────────────────
+	// « ‹ Retour » (à droite) referme un panneau et rend la vue du lieu ; ‹ du bandeau, au bord GAUCHE, quitte /play.
+	// Garde anti double-clic : ‹ reste INERTE `RETOUR_GARDE_MS` après que la vue du lieu
+	// réapparaît, sans quoi un double-clic sur « ‹ Retour » ferait quitter la partie. Rien à
 	// sauver avant de partir : chaque action est déjà un POST. Échap ne quitte jamais (il
 	// referme les panneaux, cf. la cascade de keydown).
 	const RETOUR_GARDE_MS = 600;
@@ -6748,7 +6750,7 @@ function openSheet() {
 	window.scrollTo({ top: 0, behavior: 'instant' });
 }
 function closeSheet() {
-	// En mode compagnon, « ⟵ Retour » (et Échap) rendent la main au groupe, pas à la ville :
+	// En mode compagnon, « ‹ Retour » (et Échap) rendent la main au groupe, pas à la ville :
 	// on restaure d'abord la fiche du joueur (cf. closeCompagnonSheet).
 	if (_compagnonActif) { closeCompagnonSheet(); return; }
 	document.getElementById('game-container').classList.remove('panel-hidden');
