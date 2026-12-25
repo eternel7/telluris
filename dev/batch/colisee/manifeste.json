@@ -1,6 +1,6 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": null,
+	"batch": "batches/ne91exj7tx34jii3vx4qr8dd0gr293jnw9ev",
 	"lots": [
 		"batches/xgecott3ncl7pexhp1t22ibw5zr5qf6zw5xx"
 	],
@@ -9,15 +9,11 @@
 		"colisee_facade_nuit01.webp": "colisee_facade_nuit01.webp",
 		"colisee_gradins01.webp": "colisee_gradins01.webp",
 		"colisee_geoles01.webp": "colisee_geoles01.webp",
-		"colisee_machines01.webp": "colisee_machines01.webp",
-		"colisee_salle_des_nettoyeurs01.webp": "colisee_salle_des_nettoyeurs01.webp",
 		"colisee_nettoyeurs01.webp": "colisee_nettoyeurs01.webp",
-		"colisee_salle_d_armes01.webp": "colisee_salle_d_armes01.webp",
 		"colisee_infirmerie01.webp": "colisee_infirmerie01.webp",
 		"colisee_deux_portes01.webp": "colisee_deux_portes01.webp",
 		"colisee_loge01.webp": "colisee_loge01.webp",
-		"colisee_grands_jeux01.webp": "colisee_grands_jeux01.webp",
-		"arene_inondee_du_colisee01.webp": "arene_inondee_du_colisee01.webp"
+		"colisee_grands_jeux01.webp": "colisee_grands_jeux01.webp"
 	},
 	"echecs": []
 }
