@@ -189,3 +189,25 @@ def test_variante_faconnee_entre_le_dump_et_l_import_rattrapee():
 		"base_item": "item:x", "matieres": []})}
 	lot, _ = gen.generer(docs)
 	assert lot["item:v"]["bonus_crit_degats"] == base["bonus_crit_degats"]
+
+
+# ── Armes de jet : toucher sous CD (Auteur, 25/12/2026) ──────────────────────────
+
+def test_le_toucher_d_une_matiere_vaut_cd_sur_une_arme_de_jet():
+	mat = {"_id": "item:m", "fabrication": {"nom": "m", "modificateurs": {"bonus_cc": 2}}}
+	jet = fabrication.appliquer_modificateurs(_arme("j", ["jet", "legere"], bonus_cd=1), [(mat, 1)])
+	assert jet["bonus_cd"] == 3 and "bonus_cc" not in jet
+	cac = fabrication.appliquer_modificateurs(_arme("c", ["cac", "legere"], bonus_cc=1), [(mat, 1)])
+	assert cac["bonus_cc"] == 3 and "bonus_cd" not in cac
+
+
+def test_variante_de_jet_en_base_son_toucher_passe_sous_cd():
+	docs = {d["_id"]: d for d in (
+		_arme("j", ["jet", "legere"], sous_categorie="", bonus_cd=0),
+		{"_id": "item:m", "type": "item", "categorie": "composant",
+		 "fabrication": {"nom": "m", "modificateurs": {"bonus_cc": 2}}},
+		_arme("v", ["jet", "legere"], bonus_cc=2, fabrication={
+			"base_item": "item:j", "matieres": [{"item": "item:m", "quantite": 1}]}))}
+	lot, _ = gen.generer(docs)
+	assert lot["item:v"]["bonus_cd"] == 2 and "bonus_cc" not in lot["item:v"]
+	assert gen.generer({**docs, **lot})[0] == {}

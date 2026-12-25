@@ -155,9 +155,11 @@ def test_mains_nues_restent_sous_cc():
 	assert profil["toucher"] == "cc" and "coups" not in profil
 
 
-def test_le_jet_suit_la_typologie_et_le_tir_reste_sous_cd():
+def test_le_jet_et_le_tir_touchent_sous_cd():
 	joueur = build_joueur_snapshot(_character({"main_droite": "item:Pilum"}))
-	assert next(p for p in joueur["attaque_profils"] if p["mode"] == "jet")["toucher"] == "cc_lourde"
+	jet = next(p for p in joueur["attaque_profils"] if p["mode"] == "jet")
+	assert (jet["toucher"], jet["degats"]) == ("cd", "degats_cc")   # précision CD, dégâts de Force
+	assert combat_mod.skill_du_profil(joueur, jet) == joueur["cd"]
 	joueur = build_joueur_snapshot(_character({"main_droite": "item:Arc"}))
 	assert next(p for p in joueur["attaque_profils"] if p["mode"] == "tir")["toucher"] == "cd"
 

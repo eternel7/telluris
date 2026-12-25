@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 # dev/gen_typologie_armes.py
-# Pose la TYPOLOGIE de précision des armes de corps à corps et de jet :
+# Pose la TYPOLOGIE des armes de corps à corps et de jet (au jet, elle ne règle plus la précision,
+# qui est `cd`, mais encore les familles de dev/critiques_table.py) :
 #   · tag `lourde`  → touche sous (3·F + Ag) // 4
 #   · tag `legere`  → touche sous (F + 3·Ag) // 4   (le `cc` d'avant la typologie)
 #   · aucun des deux → arme ÉQUILIBRÉE, (2·F + 2·Ag) // 4

@@ -3966,7 +3966,8 @@ def _weapon_attacks(character: dict, base: BaseStats) -> list:
 
 	- cac : toucher selon la TYPOLOGIE de l'arme (tag `lourde`/`legere`, sinon équilibrée ;
 	  `cc` = légère), dégâts degats_cc (basé F), portée = item.portee (>=1).
-	- jet : même typologie, dégâts degats_cc (basé F), portée = item.portee + F//JET_PORTEE_F_DIV.
+	- jet : toucher cd comme le tir (Auteur, 25/12/2026), dégâts degats_cc (basé F), portée =
+	  item.portee + F//JET_PORTEE_F_DIV.
 	- tir : toucher cd, dégâts degats_cd (basé Ag), portée = item.portee.
 	- deux armes de mêlée en main : le profil `cac` porte `coups` (une entrée par arme, main
 	  droite d'abord), résolus en deux jets par `coups_du_profil`.
@@ -4015,13 +4016,13 @@ def _weapon_attacks(character: dict, base: BaseStats) -> list:
 		tags = set(item.get("tags", []))
 		base_portee = int(item.get("portee", 1) or 1)
 		# TYPOLOGIE (lourde / équilibrée / légère) : décide de la clé de précision du profil
-		# pour la mêlée ET le jet ; le tir reste sous `cd`.
+		# pour la mêlée ; tir ET jet lisent `cd`.
 		typo = character_stats.typologie_arme(item)
 		cle = character_stats.CLE_PRECISION_TYPOLOGIE[typo]
 		if "tir" in tags:
 			consider("tir", base_portee, True, "cd", "degats_cd", item)
 		elif "jet" in tags:
-			consider("jet", base_portee + base.f // jet_div, True, cle, "degats_cc", item, typo)
+			consider("jet", base_portee + base.f // jet_div, True, "cd", "degats_cc", item)
 		else:  # cac par défaut (inclut les armes d'hast, portee >= 2)
 			consider("cac", base_portee, False, cle, "degats_cc", item, typo)
 			if slot in ("main_droite", "main_gauche"):
@@ -4073,7 +4074,7 @@ def _profil_attaque(joueur: dict, mode: str | None = None) -> dict:
 
 def skill_du_profil(acteur: dict, profil: dict) -> int:
 	"""Précision d'un acteur pour un profil d'attaque — SOURCE UNIQUE des sites qui
-	résolvent (ou estiment) un coup d'arme. `toucher` nomme la clé du snapshot : `cd` au tir,
+	résolvent (ou estiment) un coup d'arme. `toucher` nomme la clé du snapshot : `cd` au tir et au jet,
 	sinon la clé de la typologie (`cc`, `cc_equilibree`, `cc_lourde`). Clé absente (combat
 	déjà en base, snapshot d'avant la typologie) ⇒ `cc` : aucune migration."""
 	cle = (profil or {}).get("toucher", "cc")

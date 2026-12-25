@@ -22,8 +22,8 @@ BAREME = {
 	"masse_lourde": (3, 0, 50),
 	"arc": (3, 2, 0),
 	"arbalete": (2, 0, 30),
-	"jet_leger": (2, 1, 0),
-	"jet_lourd": (2, 0, 20),
+	"jet_leger": (3, 2, 0),
+	"jet_lourd": (2, 0, 30),
 	"neutre": (0, 0, 0),           # bâtons, fouets, instruments, sceptres, outils, frondes
 }
 
@@ -57,8 +57,8 @@ EXCEPTIONS = {
 	"Arc_tendon_de_cath_palug": (5, 4, 0),
 	"Arbalete_lourde": (4, 0, 50),
 	"Epee_de_bourreau": (2, 0, 50),         # un seul coup, le bon
-	"Shuriken": (3, 2, 0),
-	"Harpon_epine_du_leviathan": (3, 0, 30),
+	"Shuriken": (4, 3, 0),
+	"Harpon_epine_du_leviathan": (3, 0, 40),
 	"Masse_poing_de_troll": (4, 0, 60),
 	"Bidenhander": (3, 0, 40),
 }

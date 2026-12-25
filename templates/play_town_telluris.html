@@ -4600,10 +4600,10 @@
 							<tr><td>🔷 PM max</td><td><code>Vol × 2 + Int × 2</code> + objets</td><td>La réserve qui paie les sorts et certaines compétences.</td></tr>
 							<tr><td>⚡ Initiative</td><td><code>(Ag + V × 20) ÷ 3</code> + objets</td><td>Ordre de jeu en combat ; aide aussi à <strong>fuir</strong>.</td></tr>
 							<tr><td>🚶 Déplacement</td><td><code>V</code> (au moins 1)</td><td>Cases parcourues par action de déplacement. Divisé par deux si vous portez plus de la moitié de votre charge max.</td></tr>
-							<tr><td>🗡️ Arme lourde</td><td><code>(F × 3 + Ag) ÷ 4</code> + arme</td><td>Chance de toucher avec une arme lourde (corps à corps ou jet).</td></tr>
-							<tr><td>🗡️ Arme équilibrée</td><td><code>(F × 2 + Ag × 2) ÷ 4</code> + arme</td><td>Chance de toucher avec une arme équilibrée (corps à corps ou jet).</td></tr>
+							<tr><td>🗡️ Arme lourde</td><td><code>(F × 3 + Ag) ÷ 4</code> + arme</td><td>Chance de toucher avec une arme lourde au corps à corps.</td></tr>
+							<tr><td>🗡️ Arme équilibrée</td><td><code>(F × 2 + Ag × 2) ÷ 4</code> + arme</td><td>Chance de toucher avec une arme équilibrée au corps à corps.</td></tr>
 							<tr><td>🗡️ Arme légère</td><td><code>(F + Ag × 3) ÷ 4</code> + arme</td><td>Chance de toucher avec une arme légère ou à mains nues. Avec une arme dans chaque main, chacune frappe à son tour : un jet par arme.</td></tr>
-							<tr><td>🏹 Tir</td><td><code>(Ag × 3 + V × 10) ÷ 4</code> + arme</td><td>Chance de toucher à l'arc, à l'arbalète, à la fronde.</td></tr>
+							<tr><td>🏹 Tir et jet</td><td><code>(Ag × 3 + V × 10) ÷ 4</code> + arme</td><td>Chance de toucher à l'arc, à l'arbalète, à la fronde ou avec une arme de jet.</td></tr>
 							<tr><td>💥 Dégâts contact</td><td>dé selon F <code>+ F ÷ {{ _fa }}</code> + arme</td><td>Dégâts d'un coup au corps à corps.</td></tr>
 							<tr><td>💥 Dégâts distance</td><td>dé selon Ag <code>+ Ag ÷ {{ _fa }}</code> + arme</td><td>Dégâts d'un tir.</td></tr>
 							<tr><td>🛡️ Armure (PA)</td><td><code>R ÷ {{ _fa }}</code> + pièces portées</td><td>Retranchée des dégâts physiques. Une pièce ne protège que la partie du corps qu'elle couvre ; l'armure naturelle et le bouclier protègent partout. N'arrête pas la magie.</td></tr>
@@ -7995,7 +7995,7 @@ function _weaponModeText(item) {
 	if (!item || item.categorie !== 'arme') return '';
 	const m = _itemMode(item);
 	const mode = m === 'tir' ? 'Tir' : (m === 'jet' ? 'Jet' : 'Corps à corps');
-	if (m === 'tir') return mode;
+	if (m !== 'cac') return mode;   // tir et jet touchent sous CD, sans typologie
 	// Typologie de précision (tags `lourde` / `legere`, aucun = équilibrée) :
 	// miroir de models/character_stats.typologie_arme.
 	const tags = item.tags || [];

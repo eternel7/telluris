@@ -189,11 +189,11 @@ JET_PORTEE_F_DIV: int = 20
 # levé par la passive `ambidextre` (cf. combat.coups_du_profil). 0 = aucun malus.
 DEUX_ARMES_MALUS_SECOND: int = 20
 
-# TYPOLOGIE de précision des armes de corps à corps ET de jet, posée par tag sur l'item :
+# TYPOLOGIE de précision des armes de corps à corps, posée par tag sur l'item :
 # `lourde`, `legere`, aucun des deux ⇒ « equilibree ». Poids (F, Ag) de la précision,
 # divisée par 4 : lourde (3F+Ag), équilibrée (2F+2Ag), légère (F+3Ag). La légère EST le `cc`
 # d'avant la typologie : mains nues et attaques naturelles des monstres la gardent. Le tir
-# n'est pas concerné (`cd`). Tags posés par `dev/gen_typologie_armes.py`.
+# et le jet ne sont pas concernés (`cd`). Tags posés par `dev/gen_typologie_armes.py`.
 TAG_ARME_LOURDE: str = "lourde"
 TAG_ARME_LEGERE: str = "legere"
 TYPOLOGIE_CC: dict[str, tuple] = {
@@ -2537,7 +2537,7 @@ def _format_damage(base_die: int, stat_bonus: int, equipment: EquipmentBonus,
 
 
 def precision_typologie(f: int, ag: int, typologie: str) -> int:
-	"""Précision de corps à corps/jet d'une TYPOLOGIE d'arme, sans bonus d'équipement :
+	"""Précision de corps à corps d'une TYPOLOGIE d'arme, sans bonus d'équipement :
 	(poids_F·F + poids_Ag·Ag) // 4 d'après `TYPOLOGIE_CC`. Typologie inconnue ⇒ légère."""
 	wf, wag = TYPOLOGIE_CC.get(typologie) or TYPOLOGIE_CC["legere"]
 	return (wf * int(f or 0) + wag * int(ag or 0)) // 4

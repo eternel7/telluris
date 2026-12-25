@@ -6,8 +6,9 @@ UN SEUL lot, le DELTA seul, doc complet repris du dump (PUT complet à l'import)
   1. armes de base ;
   2. matières de fabrication concernées (bloc de `gen_fabrication_matieres.MATIERES`) ;
   3. variantes sur mesure des deux, recalculées (`fabrication.appliquer_modificateurs`), seuls le toucher
-     et le critique bougent.
-Relance sur base à jour ⇒ aucun fichier. Les armes d'un lot pas encore importé passent par `--avec`.
+     et le critique bougent ; sur une arme de JET (touche sous CD), leur `bonus_cc` devient `bonus_cd`.
+Relance sur base à jour ⇒ aucun fichier. `--avec` : lot pas encore importé, joint à la sortie (un seul
+fichier à importer).
 
 Usage : python dev/gen_critiques_armes.py [--dump jsons/telluris-dump-….json] [--avec jsons/….json]
 Sortie : jsons/critiques_armes_a_importer.json"""
@@ -59,6 +60,10 @@ def _arme(doc: dict) -> dict:
 	return table.convertir_arme(doc)
 
 
+def _toucher_du_jet(doc: dict) -> dict:
+	return fabrication.toucher_du_jet(doc, dict(doc)) if doc.get("bonus_cc") else doc
+
+
 def _matiere(doc: dict) -> dict:
 	"""Bloc de la matière aux clés touchées de la table ; le reste du bloc en base ne bouge pas."""
 	entree = gfm.MATIERES.get(doc["_id"])
@@ -87,11 +92,13 @@ def generer(docs: dict) -> tuple[dict, list]:
 		if base_id not in items or any(m not in items for m, _q in mats):
 			avis.append(f"{item_id} : base ou matière absente — ignorée")
 			continue
+		doc = _toucher_du_jet(doc)
 		apres = fabrication.appliquer_modificateurs(neufs[base_id], [(neufs[m], q) for m, q in mats])
 		if all(neufs[i] is items[i] for i in [base_id] + [m for m, _q in mats]):
 			# Façonnée en jeu entre le dump et l'import : sa recette a le critique, pas elle.
 			if any(apres.get(c) for c in table.CLES) and not any(doc.get(c) for c in table.CLES):
-				neufs[item_id] = _reporter(doc, apres)
+				doc = _reporter(doc, apres)
+			neufs[item_id] = doc
 			continue
 		# DELTA de la recette : un toucher qui s'en écartait déjà garde son écart.
 		avant = fabrication.appliquer_modificateurs(items[base_id], [(items[m], q) for m, q in mats])
@@ -106,10 +113,12 @@ def main() -> None:
 	parser.add_argument("--avec", action="append", default=[], help="lot pas encore importé, relu en plus")
 	args = parser.parse_args()
 	docs, nom = charger(args.dump)
+	joints = {}
 	for chemin in args.avec:
 		with open(chemin, encoding="utf-8") as f:
-			for doc in json.load(f):
-				docs.setdefault(doc["_id"], doc)
+			joints.update({doc["_id"]: doc for doc in json.load(f)})
+	joints = {i: d for i, d in joints.items() if _sans_rev(docs.get(i) or {}) != d}
+	docs.update(joints)
 	erreurs = gfm.erreurs_de_forme(gfm.MATIERES) + gfm.erreurs_de_budget(gfm.MATIERES)
 	inconnus = [s for s in list(table.FAMILLES) + list(table.EXCEPTIONS) if "item:" + s not in docs]
 	erreurs += ["%s : arme de la table absente du dump" % s for s in inconnus]
@@ -131,11 +140,12 @@ def main() -> None:
 	if rejeu:
 		sys.exit("ERREUR : rejeu non idempotent : " + ", ".join(rejeu))
 	with open(SORTIE, "w", encoding="utf-8") as f:
-		json.dump(list(lot.values()), f, ensure_ascii=False, indent=2)
+		json.dump(list({**joints, **lot}.values()), f, ensure_ascii=False, indent=2)
 		f.write("\n")
 	variantes = sum(1 for d in lot.values() if _base_de(d))
 	matieres = sum(1 for d in lot.values() if d.get("categorie") != "arme")
-	print(f"{nom} : {len(lot) - variantes - matieres} armes, {matieres} matières, {variantes} variantes "
+	print(f"{nom} : {len(lot) - variantes - matieres} armes, {matieres} matières, {variantes} variantes, "
+		  f"{len(set(joints) - set(lot))} docs joints "
 		  f"→ {os.path.relpath(SORTIE, RACINE)}")
 
 
