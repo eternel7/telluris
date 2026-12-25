@@ -245,7 +245,7 @@ Ces décisions **font foi** sur les propositions qui précèdent. Rien n'est enc
 - **La cathédrale** : l'entrepôt y est déjà, tenu par l'ogre Gervais d'Appoigny, avec les Paladins des convois. La couleur des cristaux qu'on y garde est à accorder au lore : les jaunes sont dits trouvés au fond des catacombes de Lutècia.
 - **Le prix de 20 cristaux jaunes** : chacun paie un passage par Notre-Dame. Peser l'effort demandé à un personnage de bas rang, et ce que rapporte le vol s'il garde les cristaux.
 - **La nuit** revient plusieurs fois par jour réel : plusieurs tentatives tiennent dans le délai.
-- **Le guide et les sept affaires** : elles sont facultatives, en jeu depuis le 25/12. La découverte doit rester possible sans les avoir toutes faites. **Asmodée** n'est jamais nommé.
+- **Le guide et les sept affaires** : elles sont facultatives, en jeu depuis le 25/12. La découverte doit rester possible sans les avoir toutes faites. **Asmodée** n'est jamais nommé. Accorder aussi le guide aux quatre familles et à la seconde voie du Colisée (`docs/plan_rome_credible.md`).
 - **Le pape savait** : pourquoi l'a-t-il choisi ? Aucune raison n'est décidée, ni ce qu'il en avoue.
 - **L'ordre des arcs** : l'Hekla (rang A) précède Rome et Yggdrasil (rang S). La seconde visite à Élise se place donc quand on veut après la première.
 - **Les noms, Lignées et portraits** de l'enfant, des deux proches et du guide restent à choisir.
