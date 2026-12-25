@@ -191,15 +191,13 @@ def test_variante_faconnee_entre_le_dump_et_l_import_rattrapee():
 	assert lot["item:v"]["bonus_crit_degats"] == base["bonus_crit_degats"]
 
 
-# ── Armes de tir et de jet : toucher sous CD (Auteur, 25/12/2026) ──────────────────────────
+# ── Toucher : CC au contact, CD à distance (Auteur, 25/12/2026) ──────────────────────────
 
-@pytest.mark.parametrize("tag", ["jet", "tir"])
-def test_le_toucher_d_une_matiere_vaut_cd_a_distance(tag):
-	mat = {"_id": "item:m", "fabrication": {"nom": "m", "modificateurs": {"bonus_cc": 2}}}
-	jet = fabrication.appliquer_modificateurs(_arme("j", [tag], bonus_cd=1), [(mat, 1)])
-	assert jet["bonus_cd"] == 3 and "bonus_cc" not in jet
-	cac = fabrication.appliquer_modificateurs(_arme("c", ["cac", "legere"], bonus_cc=1), [(mat, 1)])
-	assert cac["bonus_cc"] == 3 and "bonus_cd" not in cac
+@pytest.mark.parametrize("tag, cle", [("jet", "bonus_cc"), ("tir", "bonus_cc"), ("cac", "bonus_cd")])
+def test_le_toucher_d_une_matiere_n_est_jamais_converti(tag, cle):
+	mat = {"_id": "item:m", "fabrication": {"nom": "m", "modificateurs": {cle: 2}}}
+	piece = fabrication.appliquer_modificateurs(_arme("j", [tag]), [(mat, 1)])
+	assert {c: piece.get(c) for c in ("bonus_cc", "bonus_cd") if piece.get(c)} == {cle: 2}
 
 
 def test_le_cd_d_une_arme_de_melee_passe_en_cc_meme_deja_critique():
@@ -211,14 +209,13 @@ def test_le_cd_d_une_arme_de_melee_passe_en_cc_meme_deja_critique():
 	assert deja["bonus_cc"] == 2 and "bonus_cd" not in deja and deja["bonus_crit_degats"] == 30
 
 
-@pytest.mark.parametrize("tag", ["jet", "tir"])
-def test_variante_a_distance_en_base_son_toucher_passe_sous_cd(tag):
-	docs = {d["_id"]: d for d in (
-		_arme("j", [tag], sous_categorie="", bonus_cd=0),
-		{"_id": "item:m", "type": "item", "categorie": "composant",
-		 "fabrication": {"nom": "m", "modificateurs": {"bonus_cc": 2}}},
-		_arme("v", [tag], bonus_cc=2, fabrication={
-			"base_item": "item:j", "matieres": [{"item": "item:m", "quantite": 1}]}))}
+def test_seules_les_variantes_listees_passent_leur_cd_en_cc():
+	listee = sorted(table.VARIANTES_CD_EN_CC)[0]
+	def variante(slug, tags, **bonus):
+		return _arme(slug, tags, fabrication={"base_item": "item:b", "matieres": []}, **bonus)
+	docs = {d["_id"]: d for d in (_arme("b", ["cac", "hast"]), variante(listee, ["cac"], bonus_cc=1, bonus_cd=2),
+								  variante("neuve", ["cac"], bonus_cd=2), variante("lancer", ["jet"], bonus_cc=2))}
 	lot, _ = gen.generer(docs)
-	assert lot["item:v"]["bonus_cd"] == 2 and "bonus_cc" not in lot["item:v"]
+	assert set(lot) == {"item:" + listee}
+	assert lot["item:" + listee]["bonus_cc"] == 3 and "bonus_cd" not in lot["item:" + listee]
 	assert gen.generer({**docs, **lot})[0] == {}

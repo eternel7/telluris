@@ -69,6 +69,17 @@ MATIERES_FENETRE = ("item:crocs", "item:Griffe_montee", "item:acier_plisse")
 PUISSANCE_PAR_POINT = 15
 
 
+# Variantes de mêlée en base au 25/12/2026 dont le `bonus_cd` a été passé en `bonus_cc` à la demande de
+# l'Auteur. Liste FERMÉE : la CC ou la CD d'une matière ne se convertit pas dans l'autre.
+VARIANTES_CD_EN_CC = frozenset("""
+	Baton_cornu_b96d7155 Chaine_de_combat_dad4ed9a Dague_27672376 Dague_57113a0d Dague_8f32ae28
+	Dague_91ce6cee Dague_de_scene_15cea185 Dague_de_scene_29e4f60d Dague_de_scene_a5b04c17
+	Dague_de_scene_f5a879b8 Epee_courte_3bd432d4 Epee_courte_82d3c2b5 Epee_courte_f2ace607
+	Epee_longue_cd69d608 Fleau_arme_10787739 Fleau_arme_b74a6d59 Fleau_arme_d66f4cda
+	Fleau_arme_f0ab692f Fleau_asiatique_2ab22ba9 Kanabo_5f7a37c5 Lance_rituelle_26b48628
+	Pique_c40f9666 Pique_d63248f9 dague_rituelle_2cf4c3c5""".split())
+
+
 def slug(item_id: str) -> str:
 	return str(item_id or "").split(":", 1)[-1]
 
@@ -97,15 +108,28 @@ def cle_toucher(doc: dict) -> str:
 	return "bonus_cd" if {"tir", "jet"} & set(doc.get("tags") or []) else "bonus_cc"
 
 
+def cd_de_melee_en_cc(doc: dict) -> dict:
+	"""Une arme de MÊLÉE touche sous CC : son `bonus_cd`, inerte, passe en `bonus_cc`. `doc` lui-même
+	s'il n'y a rien à passer."""
+	if cle_toucher(doc) != "bonus_cc" or not doc.get("bonus_cd"):
+		return doc
+	doc = dict(doc)
+	doc["bonus_cc"] = int(doc.get("bonus_cc") or 0) + int(doc.pop("bonus_cd"))
+	if not doc["bonus_cc"]:
+		doc.pop("bonus_cc")
+	return doc
+
+
+def convertir_variante(doc: dict) -> dict:
+	"""Conversion ponctuelle : les seules variantes listées, jamais une nouvelle."""
+	return cd_de_melee_en_cc(doc) if slug(doc.get("_id")) in VARIANTES_CD_EN_CC else doc
+
+
 def convertir_arme(doc: dict) -> dict:
 	"""Copie de l'arme de BASE `doc` après l'échange ; `doc` lui-même si rien ne change ou si l'arme
-	porte déjà du critique (relance sans effet). Une arme de MÊLÉE touche sous CC : son `bonus_cd`,
-	inerte, passe d'abord en `bonus_cc` (Épée de bourreau, Flamberge, Yoroi-doshi)."""
-	if cle_toucher(doc) == "bonus_cc" and doc.get("bonus_cd"):
-		doc = dict(doc)
-		doc["bonus_cc"] = int(doc.get("bonus_cc") or 0) + int(doc.pop("bonus_cd"))
-		if not doc["bonus_cc"]:
-			doc.pop("bonus_cc")
+	porte déjà du critique (relance sans effet). Le `bonus_cd` d'une arme de mêlée
+	passe d'abord en `bonus_cc` (Épée de bourreau, Flamberge, Yoroi-doshi)."""
+	doc = cd_de_melee_en_cc(doc)
 	if any(doc.get(cle) for cle in CLES):
 		return doc
 	cede, fenetre, puissance = EXCEPTIONS.get(slug(doc.get("_id"))) or BAREME[famille(doc)]

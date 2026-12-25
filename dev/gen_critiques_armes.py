@@ -6,7 +6,8 @@ UN SEUL lot, le DELTA seul, doc complet repris du dump (PUT complet à l'import)
   1. armes de base ;
   2. matières de fabrication concernées (bloc de `gen_fabrication_matieres.MATIERES`) ;
   3. variantes sur mesure des deux, recalculées (`fabrication.appliquer_modificateurs`), seuls le toucher
-     et le critique bougent ; sur une arme de TIR ou de JET (touche sous CD), leur `bonus_cc` devient `bonus_cd`.
+     et le critique bougent. ⚠️ La CC ou la CD d'une matière ne se convertit JAMAIS dans l'autre (Auteur, 25/12) ; seules les
+     24 variantes de `critiques_table.VARIANTES_CD_EN_CC` l'ont été, une fois.
 Relance sur base à jour ⇒ aucun fichier. `--avec` : lot pas encore importé, joint à la sortie (un seul
 fichier à importer).
 
@@ -60,10 +61,6 @@ def _arme(doc: dict) -> dict:
 	return table.convertir_arme(doc)
 
 
-def _toucher_a_distance(doc: dict) -> dict:
-	return fabrication.toucher_a_distance(doc, dict(doc)) if doc.get("bonus_cc") else doc
-
-
 def _matiere(doc: dict) -> dict:
 	"""Bloc de la matière aux clés touchées de la table ; le reste du bloc en base ne bouge pas."""
 	entree = gfm.MATIERES.get(doc["_id"])
@@ -92,18 +89,17 @@ def generer(docs: dict) -> tuple[dict, list]:
 		if base_id not in items or any(m not in items for m, _q in mats):
 			avis.append(f"{item_id} : base ou matière absente — ignorée")
 			continue
-		doc = _toucher_a_distance(doc)
 		apres = fabrication.appliquer_modificateurs(neufs[base_id], [(neufs[m], q) for m, q in mats])
 		if all(neufs[i] is items[i] for i in [base_id] + [m for m, _q in mats]):
 			# Façonnée en jeu entre le dump et l'import : sa recette a le critique, pas elle.
 			if any(apres.get(c) for c in table.CLES) and not any(doc.get(c) for c in table.CLES):
 				doc = _reporter(doc, apres)
-			neufs[item_id] = doc
+			neufs[item_id] = table.convertir_variante(doc)
 			continue
 		# DELTA de la recette : un toucher qui s'en écartait déjà garde son écart.
 		avant = fabrication.appliquer_modificateurs(items[base_id], [(items[m], q) for m, q in mats])
-		neufs[item_id] = _reporter(doc, {c: (doc.get(c) or 0) + (apres.get(c) or 0) - (avant.get(c) or 0)
-										 for c in CLES_TOUCHEES})
+		neufs[item_id] = table.convertir_variante(_reporter(doc, {c: (doc.get(c) or 0) + (apres.get(c) or 0) - (avant.get(c) or 0)
+										 for c in CLES_TOUCHEES}))
 	return {i: d for i, d in neufs.items() if d != items[i]}, avis
 
 
