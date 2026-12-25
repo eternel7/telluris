@@ -4,6 +4,7 @@
 {%- set cibles = (transitions_voc or {}).get(vid) or [] -%}
 {%- if cibles %}<p class="voc-transitions">Transitions → <span>{% for c in cibles %}{{ (voc_labels or {}).get(c, c) }}{% if not loop.last %}, {% endif %}{% endfor %}</span></p>{% endif -%}
 {%- endmacro -%}
+{% from "part-logo.html" import dragon %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -38,6 +39,19 @@
 			radial-gradient(ellipse 120% 80% at 50% 50%, rgba(14,11,8,0.95) 0%, rgba(20,15,10,0.7) 60%, rgba(14,11,8,0.98) 100%);
 		z-index: 0;
 	}
+
+	/* Le dragon déploie ses ailes UNE fois (boucle = 1 dans le fichier), puis reste.
+	   Fondu d'entrée : la première image, à fond blanc, ne passe jamais à pleine force. */
+	.hero-dragon {
+		position: absolute;
+		inset: 0;
+		width: 100%; height: 100%;
+		object-fit: cover;
+		opacity: 0.3;
+		z-index: 0;
+		animation: dragonParait 2.5s ease both;
+	}
+	@keyframes dragonParait { from { opacity: 0; } }
 
 	.hero-grid {
 		position: absolute;
@@ -102,6 +116,7 @@
 		font-size: 13px;
 		letter-spacing: 0.35em;
 		color: var(--gold3);
+		text-shadow: 0 0 6px var(--ink), 0 0 14px var(--ink); /* lisible sur le dragon */
 		text-transform: uppercase;
 		margin-bottom: 14px;
 		text-align: center;
@@ -702,7 +717,7 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.reveal { transition: none; transform: none; opacity: 1; }
-		.hero-grid { animation: none; }
+		.hero-grid, .hero-dragon { animation: none; }
 		.globe-ring { animation: none; }
 		.orbit-dot { animation: none; }
 	}
@@ -750,6 +765,7 @@
 <main id="main-content">
 	<section class="hero" aria-labelledby="hero-title">
 		<div class="hero-map" role="presentation"></div>
+		{{ dragon("ailes", "hero-dragon", 640, 360) }}
 		<div class="hero-grid" role="presentation"></div>
 
 		<div class="hero-content">

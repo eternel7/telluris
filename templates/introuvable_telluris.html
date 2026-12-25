@@ -1,0 +1,70 @@
+{% from "part-logo.html" import dragon %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex, nofollow">
+	<title>Telluris — {{ title }}</title>
+	<link rel="icon" type="image/png" href="{{ url_for('icons', path='favicon.svg') }}" sizes="any">
+	{% include "part-polices.html" %}
+	<style>
+	{% include "part-root-css.html" without context %}
+	{% include "part-footer-css.html" without context %}
+	{% include "part-nav-css.html" without context %}
+	{% include "part-accessibility-css.html" without context %}
+
+	.perdu {
+		min-height: 100vh; min-height: 100svh;
+		box-sizing: border-box;
+		display: flex; flex-direction: column; align-items: center; justify-content: center;
+		padding: 100px 24px 48px;
+		text-align: center;
+	}
+	.perdu-dragon {
+		width: min(260px, 60vw); height: auto; aspect-ratio: 1;
+		border-radius: 50%;
+		box-shadow: 0 0 0 2px var(--gold), 0 0 60px rgba(201,146,42,0.25);
+	}
+	.perdu h1 {
+		font-family: 'Cinzel', serif; font-size: clamp(22px, 4vw, 34px); font-weight: 500;
+		color: var(--parch); letter-spacing: 0.05em; margin: 32px 0 12px;
+	}
+	.perdu p {
+		font-family: 'IM Fell English', serif; font-size: 18px; line-height: 1.6;
+		color: var(--parch2); max-width: 560px; margin: 0 0 8px;
+	}
+	.perdu-retour {
+		display: inline-flex; align-items: center; min-height: 44px; margin-top: 24px; padding: 0 25px;
+		font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+		color: var(--ink); background: var(--gold2);
+	}
+	.perdu-retour:hover { background: var(--gold3); }
+	</style>
+	{% include "part-defilement.html" %}
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+<nav role="navigation" aria-label="Menu principal">
+	<a href="/" class="nav-logo">Telluris</a>
+	<ul class="nav-links">
+		<li><a href="/#monde">Le monde</a></li>
+		<li><a href="/#guildes">Guildes</a></li>
+		<li><a href="/#vocations">Vocations</a></li>
+		<li><a href="/auth">Jouer</a></li>
+	</ul>
+</nav>
+
+<main id="main-content" class="perdu">
+	{{ dragon("rugit", "perdu-dragon", 414, 414) }}
+	<h1>Ici finissent les cartes</h1>
+	<p>Aucun chemin ne mène à cette page.</p>
+	{% if detail %}<p>{{ detail }}</p>{% endif %}
+	<a href="/" class="perdu-retour">Revenir à l'accueil</a>
+</main>
+
+{% include "part-main-footer.html" %}
+</body>
+</html>

@@ -37,7 +37,7 @@
 		   il s'affiche comme un lien de navigation — chevron « ‹ », soulignement doré au survol/focus. */
 		.nav-logo { display: inline-flex; align-items: center; gap: 0.55em; padding: 4px 0; }
 		.nav-logo::before {
-			content: '‹' / '';
+			content: '‹' / ''; order: -2; /* devant le médaillon (part-nav-css) */
 			font-size: 20px; line-height: 1; letter-spacing: 0; opacity: 0.65; margin-top: -4px;
 			transition: transform 0.2s, opacity 0.2s;
 		}

@@ -18,6 +18,26 @@
 		color: var(--gold2);
 		text-transform: uppercase;
 		text-decoration: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+	}
+	/* Médaillon du dragon : fixe au repos, l'œil s'illumine au survol / focus.
+	   En `::after` passé devant : `::before` est le chevron de user_home. */
+	.nav-logo::after {
+		content: '';
+		order: -1;
+		width: 40px; height: 40px;
+		flex: none;
+		border-radius: 50%;
+		background: url(/icons/logo/dragon_regard_fixe.webp) center / cover;
+		box-shadow: 0 0 0 1px var(--gold);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.nav-logo:hover::after, .nav-logo:focus-visible::after {
+			/* L'image fixe dessous : rien ne clignote le temps que l'animation arrive. */
+			background-image: url(/icons/logo/dragon_regard.webp), url(/icons/logo/dragon_regard_fixe.webp);
+		}
 	}
 
 	.nav-links {

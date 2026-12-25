@@ -1560,6 +1560,8 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 }
 .end-close:hover { color: #fff; }
 .end-icon  { font-size: 52px; margin-bottom: 10px; }
+.end-dragon { display: block; width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; box-shadow: 0 0 0 2px #c9922a; }
+.end-dragon.defaite { filter: grayscale(0.7) brightness(0.8); box-shadow: 0 0 0 2px #7a1e1e; }
 .end-title { font-size: 26px; font-weight: bold; margin-bottom: 8px; }
 .end-xp    { font-size: 18px; color: #ffd700; margin-bottom: 12px; min-height: 24px; }
 .end-arene { font-size: 14px; line-height: 1.5; color: #d9cba6; margin: 0 0 16px; }
@@ -5823,6 +5825,15 @@ function texteFinArene(arene, status) {
 	return [bourse && `Bourse : ${bourse}.`, gain.souvenir && `Souvenir : ${gain.souvenir}.`].filter(Boolean).join(' ');
 }
 
+// Médaillon du logo à la fin du combat (part-logo.html, version fixe si animations réduites).
+const DRAGONS_FIN = { victoire: 'eveil', defaite: 'rugit' };
+function iconeFin(status) {
+	const nom = DRAGONS_FIN[status];
+	if (!nom) return status === 'fuite' ? '🏃' : '❓';
+	const fixe = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? '_fixe' : '';
+	return `<img class="end-dragon ${status}" src="/icons/logo/dragon_${nom}${fixe}.webp" width="120" height="120" alt="">`;
+}
+
 function showEndOverlay(status, xp) {
 	lootEtagePassage = null;
 	// Contenant plein à la finalisation : l'excédent est tombé au sol. /combat n'a pas de
@@ -5836,12 +5847,11 @@ function showEndOverlay(status, xp) {
 	if (status === 'victoire' || status === 'defaite') jouerSonUi(status);
 	document.getElementById('end-close').style.display = 'none';
 	document.getElementById('loot-hint').textContent = LOOT_HINT_FIN;
-	const icons  = { victoire: '🏆', defaite: '💀', fuite: '🏃' };
 	const solo   = (state.joueurs || []).length <= 1;
 	const titles = { victoire: state.etages ? 'De retour à la surface' : 'Victoire !',
 					 defaite: solo ? 'Défaite...' : 'Tout le groupe est à terre…',
 					 fuite: solo ? 'Vous fuyez !' : 'Le groupe prend la fuite !' };
-	document.getElementById('end-icon').textContent  = icons[status]  || '❓';
+	document.getElementById('end-icon').innerHTML   = iconeFin(status);
 	document.getElementById('end-title').textContent = titles[status] || status;
 	document.getElementById('end-xp').textContent    = status === 'victoire' && xp > 0 ? `+${xp} XP` : '';
 

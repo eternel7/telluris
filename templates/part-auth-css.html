@@ -46,6 +46,18 @@
 		opacity: 0.5;
 	}
 
+	.auth-dragon {
+		display: block;
+		width: 96px; height: 96px;
+		margin: 0 auto 12px;
+		border-radius: 50%;
+		box-shadow: 0 0 0 2px var(--gold);
+	}
+	/* Le corps ne défile pas : sur un écran bas, la place va au formulaire. */
+	@media (max-height: 860px) { .auth-dragon { width: 64px; height: 64px; } }
+	@media (max-height: 740px) { .auth-dragon { display: none; } }
+	@media (max-height: 930px) { .auth-container:has(#signup-form:not(.hidden)) .auth-dragon { display: none; } }
+
 	.logo {
 		font-family: 'Cinzel Decorative', serif;
 		font-size: clamp(28px, 8vw, 60px);
