@@ -11,6 +11,8 @@ sys.path.insert(0, os.path.join(RACINE, "dev"))
 import gabarits_rome as rome  # noqa: E402
 import gen_images_magasins as images  # noqa: E402
 import gen_images_nuit_rome as nuit_rome  # noqa: E402
+import gen_quetes_du_paradis as paradis  # noqa: E402
+import grille_rome  # noqa: E402
 import gen_rome_magasins as lot  # noqa: E402
 from utils import enseignes, horaires  # noqa: E402
 
@@ -26,11 +28,17 @@ def base():
 
 
 @pytest.fixture(scope="module")
-def docs(base):
+def cite(base):
+	"""{_id: doc} : la cité à la grille relue et les docs existants que le lot réécrit."""
+	return {d["_id"]: d for d in lot.refaire_la_cite(base)}
+
+
+@pytest.fixture(scope="module")
+def docs(base, cite):
 	repertoire = lot.spec_outils.constantes_source(
 		os.path.join(RACINE, "utils", "recrutement.py"),
 		{"PRENOMS", "NOMS", "PRENOM_RACE_MUTUALISEE", "PRENOM_MUTUALISE_PROBA"})
-	return lot.construire(base, repertoire)[0]
+	return lot.construire([cite.get(d["_id"], d) for d in base], repertoire)[0]
 
 
 def test_chaque_toponyme_a_son_visage_son_decor_et_son_ancre():
@@ -42,20 +50,54 @@ def test_chaque_toponyme_a_son_visage_son_decor_et_son_ancre():
 		assert {rome.visage(b[1]) for b in boutiques} == {visage}
 
 
-def test_chaque_lieu_est_atteignable_et_dans_son_quartier(docs, base):
-	cells = next(d for d in base if d["_id"] == rome.CITE)["cells"]
+def test_chaque_lieu_est_atteignable_et_dans_son_quartier(docs, cite):
+	dedans = grille_rome.intra_muros(cite[rome.CITE]["cells"], cite[rome.CITE]["nav"])
 	quartiers = {d["_id"]: rome.quartier(d["label"]) for d in docs if d["type"] == "lieu"}
 	assert set(quartiers) == IDS
 	cases = []
-	# Rien hors les murs du Vatican ni sur le toit de la basilique (revu sur la carte, 25/12).
-	assert not any(lot.permise("du Borgo", x, y) for x, y in ((19, 11), (25, 10), (14, 20), (12, 13), (12, 15), (5, 16)))
 	for d in docs:
 		if d["type"] == "connection":
 			ici, la = d["nodes"]
 			x, y = ici["pos"]
-			assert cells[y][x] == 1 and lot.permise(quartiers[la["lieu"]], x, y), la["lieu"]
+			assert (x, y) in dedans and lot.permise(quartiers[la["lieu"]], x, y), la["lieu"]
 			cases.append((x, y))
 	assert len(set(cases)) == len(IDS)
+
+
+def test_le_rempart_ne_se_franchit_que_par_ses_portes(cite):
+	doc = cite[rome.CITE]
+	cells, nav = doc["cells"], doc["nav"]
+	assert (len(cells[0]), len(cells)) == (doc["dimensions"]["x"], doc["dimensions"]["y"])
+	place = grille_rome.PLACE_SAINT_PIERRE
+	tout = grille_rome.joignables(cells, nav, place)
+	assert len(tout) == sum(ligne.count(1) for ligne in cells)            # aucune zone isolée
+	dedans = grille_rome.intra_muros(cells, nav)
+	portes = [*grille_rome.PORTES.values(), grille_rome.PONTS["pont_du_sud"]]
+	for p in portes:                                                      # un bout dedans, l'autre dehors
+		assert (p[0] in dedans) != (p[-1] in dedans), p
+	# Le ciel, un toit, le Colisée, le dôme : jamais praticables.
+	assert not any(cells[y][x] == 1 for x, y in ((40, 3), (12, 12), (61, 24), (50, 19)))
+
+
+def test_les_lieux_existants_et_les_pnj_tiennent_sur_la_grille(base, cite):
+	doc = cite[rome.CITE]
+	tout = grille_rome.joignables(doc["cells"], doc["nav"], grille_rome.PLACE_SAINT_PIERRE)
+	for d in base:
+		d = cite.get(d["_id"], d)
+		if d.get("type") == "connection":
+			for n in d["nodes"]:
+				assert n["lieu"] != rome.CITE or tuple(n["pos"]) in tout, d["_id"]
+	assert all(tuple(c) in tout for e in doc["pnj"] for c in e.get("cases") or [])
+
+
+def test_la_grotte_de_la_louve_n_a_d_acces_que_par_saint_pierre(base, cite):
+	"""Auteur, 25/12 : contrôle des Templiers, aucune connexion directe avec Rome."""
+	liens = [cite.get(d["_id"], d) for d in base if d.get("type") == "connection"]
+	voisins = {n["lieu"] for l in liens for n in l["nodes"] if paradis.GROTTE in {m["lieu"] for m in l["nodes"]}}
+	assert voisins == {paradis.GROTTE, paradis.BASILIQUE}
+	grotte = cite[paradis.GROTTE]
+	assert grotte["lieu_parent"] == paradis.BASILIQUE
+	assert grotte["acces"]["conditions"] == [paradis.EPREUVE_FAITE] and "Templiers" in grotte["acces"]["refus"]
 
 
 def test_la_nuit_la_ville_sainte_ferme_et_l_ivre_reste_ouverte(docs):

@@ -8,7 +8,9 @@
 #   python dev/gen_images_nuit_rome.py preparer   puis `avancer`
 #   python dev/gen_rome_magasins.py            → jsons/rome_magasins_a_importer.json (refuse s'il manque une image)
 #
-# Cases : dans l'enceinte lue sur towns/rome_capital.webp (16 px par case), au plus près de l'ancre du quartier.
+# Le fichier porte aussi la CITÉ (Auteur, 25/12) : grille relue par dev/grille_rome.py, lieux existants et PNJ remis
+# sur une case praticable, grotte de la Louve passée SOUS Saint-Pierre (`refaire_la_cite`).
+# Cases : intra-muros sur la grille relue, au plus près de l'ancre du quartier.
 # Nuit (`utils/horaires.py`) : Rome ivre `ouvert_nuit`, Rome sainte `ferme_nuit` (hospices et métiers de garde
 # compris), peuple sans tag. Tirages seedés : relancer sur le même dump redonne le même fichier.
 # ⚠️ Déjà importé (ids au dump) : rien n'est réémis, un PUT complet effacerait les stocks.
@@ -23,8 +25,10 @@ sys.path.insert(0, RACINE)
 sys.path.insert(0, os.path.join(RACINE, "dev"))
 
 import gabarits_rome as rome  # noqa: E402
+import grille_rome  # noqa: E402
 import gen_magasins  # noqa: E402
 import gen_orleans_magasins as orleans  # noqa: E402
+import gen_quetes_du_paradis as paradis  # noqa: E402
 import gen_spec_rhemi as spec_outils  # noqa: E402
 import lignees  # noqa: E402
 from gen_reykjavik_magasins import dans  # noqa: E402
@@ -43,32 +47,32 @@ RIVE_GAUCHE = [(36, 9), (40.6, 7), (44, 11), (54, 8), (60, 8), (66, 10), (74, 18
 TRASTEVERE = [(16, 23), (20, 23), (28, 29), (39, 33), (34, 38), (28, 39), (19, 38), (17, 33)]
 CITE_IVRE = [(46, 14), (60, 12), (74, 18), (85, 28), (75, 32), (68, 38), (56, 39), (49, 33), (46, 28)]
 ENCEINTES = {
-	# Place Saint-Pierre et rampe du Borgo, puis la ruelle derrière la basilique : seules cases praticables DANS les murs.
-	"sainte": ([[(17, 16), (19, 15), (20, 13), (23, 13), (25, 14), (25, 15), (23, 16), (23, 19),
-				 (21, 20), (18, 20), (17, 19)],
-				[(12, 18), (13, 18), (13, 20), (12, 20)]], []),
+	"sainte": ([[(5, 11), (33, 11), (33, 16), (23.5, 18.5), (21, 19.6), (5, 20)]], []),
 	"ivre": ([CITE_IVRE], []),
 	"peuple": ([RIVE_GAUCHE, TRASTEVERE], [CITE_IVRE]),
 }
-# Quartiers qui sortent de l'enceinte de leur visage : pied du château et abords du pont ; la grotte est hors les murs.
-ENCEINTES_QUARTIER = {
-	"de Saint-Ange": ([[(27, 14), (32, 14), (32, 15), (27, 15)],
-					   [(23, 20), (29, 20), (29, 23), (23, 23)]], []),
-	"de la Louve": ([[(6, 13), (10, 13), (10, 15), (6, 15)]], []),
-}
 ANCRES = {
-	"de Saint-Pierre": (18, 18), "du Vatican": (10, 18), "du Borgo": (25, 13), "de Saint-Ange": (27, 17),
-	"de la Louve": (7, 15), "du Colisée": (67, 25), "du Panthéon": (49, 21), "du Forum": (54, 31),
+	"de Saint-Pierre": (20, 17), "du Vatican": (12, 19), "du Borgo": (23, 13), "de Saint-Ange": (30, 14),
+	"de la Louve": (9, 17), "du Colisée": (67, 25), "du Panthéon": (49, 21), "du Forum": (54, 31),
 	"du Palatin": (64, 34), "de Suburre": (59, 18), "du Trastevere": (24, 34), "du Tibre": (38, 28),
 	"de l'Aventin": (59, 41), "du Champ de Mars": (34, 21), "de Ripa": (44, 38),
 }
 ECART_MIN = 2
+# Lieux déjà en base dont la case ne tient plus sur la grille relue ; les autres ne bougent pas.
+DEPLACES = {
+	"link:basilique_saint_pierre_to_rome": (17, 17),      # au pied des marches, sur la place
+	"link:chateau_saint_ange_to_rome": (23, 17),          # devant le tambour
+	"link:pantheon_de_rome_to_rome": (49, 24),            # sous le portique
+	"link:bibliotheque_du_senat_to_rome": (55, 28),
+	"link:antichambre_de_marozia_to_rome": (65, 37),
+}
+PNJ_DEPLACES = {"pnj:faustulus_de_la_porte": [[15, 22]]}      # toujours adossé au rempart
 LIGNEES = tuple(r for r in lignees.POIDS if r not in lignees.MINORITAIRES)
 
 
 def permise(quartier, x, y):
-	"""PURE. La case est-elle dans l'enceinte de ce quartier (la sienne, sinon celle de son visage) ?"""
-	dedans, dehors = ENCEINTES_QUARTIER.get(quartier) or ENCEINTES[rome.QUARTIERS[quartier][0]]
+	"""PURE. La case est-elle dans l'enceinte de ce quartier, celle de son visage ?"""
+	dedans, dehors = ENCEINTES[rome.QUARTIERS[quartier][0]]
 	return any(dans(p, x, y) for p in dedans) and not any(dans(p, x, y) for p in dehors)
 
 
@@ -99,6 +103,25 @@ def tags_nuit(visage):
 	return {"ivre": [TAG_OUVERT], "sainte": [TAG_FERME]}.get(visage, [])
 
 
+def refaire_la_cite(docs):
+	"""Docs existants à réécrire : la cité (grille, PNJ), les liens déplacés, la grotte sous la basilique."""
+	par_id = {d["_id"]: json.loads(json.dumps(d)) for d in docs
+			  if d.get("_id") in {rome.CITE, paradis.GROTTE, paradis.FABIA, *DEPLACES}}
+	cite = grille_rome.relire(par_id[rome.CITE])
+	for e in cite["pnj"]:
+		if e["character"] in PNJ_DEPLACES:
+			e["cases"] = PNJ_DEPLACES[e["character"]]
+	for lid, case in DEPLACES.items():
+		next(n for n in par_id[lid]["nodes"] if n["lieu"] == rome.CITE)["pos"] = list(case)
+	grotte = dict(par_id[paradis.GROTTE], **{c: v for c, v in paradis.la_grotte().items()
+											 if c in ("texte", "tags", "lieu_parent", "acces")})
+	fabia = dict(par_id[paradis.FABIA], dialogue=paradis.fabia()["dialogue"])
+	sortie = [cite, *(par_id[i] for i in DEPLACES), grotte, fabia, paradis.lien_de_la_grotte()]
+	for d in sortie:
+		d.pop("_rev", None)
+	return sortie
+
+
 def construire(docs, repertoire):
 	"""PURE. (docs du lot aux images PROVISOIRES, rapport)."""
 	par_id = {d["_id"]: d for d in docs if isinstance(d, dict) and d.get("_id")}
@@ -109,9 +132,10 @@ def construire(docs, repertoire):
 	if poses:
 		raise SystemExit(f"Déjà importé : {len(poses)} lieu(x) de Rome au dump, rien n'est réémis.")
 	portes = orleans.portes_de(docs, par_id, rome.CITE)
-	region = orleans.region_ville(cite, [list(p) for p in portes])
-	candidats = sorted((tuple(c) for c in region["cases"]), key=lambda c: (c[1], c[0]))
-	cases = placer(labels, candidats, portes)
+	pnj = [c for e in cite.get("pnj") or [] for c in e.get("cases") or []]
+	passages = {c for p in [*grille_rome.PONTS.values(), *grille_rome.PORTES.values()] for c in p}
+	candidats = sorted(grille_rome.intra_muros(cite["cells"], cite["nav"]) - passages, key=lambda c: (c[1], c[0]))
+	cases = placer(labels, candidats, [*portes, *pnj])
 
 	rng = random.Random(GRAINE)
 	noms_pris = {e.get("nom") for d in docs if isinstance(d.get("pnj"), list) for e in d["pnj"]
@@ -186,7 +210,9 @@ def main():
 	repertoire = spec_outils.constantes_source(
 		os.path.join(RACINE, "utils", "recrutement.py"),
 		{"PRENOMS", "NOMS", "PRENOM_RACE_MUTUALISEE", "PRENOM_MUTUALISE_PROBA"})
-	docs, rapport = construire(base, repertoire)
+	cite = refaire_la_cite(base)
+	neufs = {d["_id"]: d for d in cite}
+	docs, rapport = construire([neufs.get(d.get("_id"), d) for d in base], repertoire)
 	print(f"relu {os.path.relpath(source, RACINE)}")
 	if sys.argv[1:] == ["provisoire"]:
 		print("\n".join(rapport))
@@ -197,7 +223,7 @@ def main():
 								 lambda genre, f: images_relais.existe(os.path.join(dossiers[genre], f)))
 	if manques:
 		raise SystemExit(f"ERREUR : {len(manques)} image(s) manquante(s) :\n  " + "\n  ".join(manques))
-	_ecrire(SORTIE, docs)
+	_ecrire(SORTIE, cite + docs)
 	return 0
 
 

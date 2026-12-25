@@ -72,6 +72,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 ## Rome — `lieu:rome` · [cites/20260820_decrire_rome_dans_telluris.md], [cites/20260820_decrire_akureyri_fortifiee.md]
 **Auteur**
 - **Avant les trois frères** ; le portail de Saint-Pierre existe **avant Rome**, au fond d'une grotte sur une butte (11/10). Un groupe spécialisé de Templiers le garde avant Jésus. **Adopté (11/10)** : Romulus, Rémus et la Louve — la Louve garde la grotte du Vatican, les jumeaux ne franchissent pas la porte, Rémus et les Luperques fondent la garde de la porte, Romulus et ses Celeres celle du rempart ; le chef de l'ordre devient **pontife** (frise fusionnée § 10).
+- **Grotte de la Louve** (Auteur, 25/12) : **sous Saint-Pierre**, accès **uniquement par la basilique**, sous contrôle des Templiers ; aucune entrée depuis Rome.
 - **La ville aux deux visages.**
 	- La pieuse : le pape et Saint-Pierre.
 	- La pécheresse : orgies de l'aristocratie, gladiateurs contre les pires monstres au **Colisée**. Personne ne sait pourquoi elle s'est pervertie ; « la Rome actuelle semble ivre de son passé ».
