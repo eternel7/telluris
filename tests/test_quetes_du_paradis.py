@@ -98,7 +98,10 @@ def test_toute_quete_nommee_existe():
 	"""Un id de quête mal recopié masquerait un choix en silence (fail-closed)."""
 	propres = [d for d in LOT if d["_id"] not in G.RELUS]
 	nommees = set(re.findall(r'"(quete:[a-z0-9_]+)"', json.dumps(propres, ensure_ascii=False)))
-	assert nommees <= set(G.QUETES) | set(G.QUETES_CITEES)
+	# Un lieu relu porte aussi les présences d'autres lots (les sept affaires de Rome) : leurs quêtes sont des offres du monde.
+	du_dump = {serv["offre"]["id"] for d in BASE.values() if d.get("type") == "pnj" for serv in (d.get("services") or {}).values()
+			   if isinstance(serv, dict) and isinstance(serv.get("offre"), dict)}
+	assert nommees <= set(G.QUETES) | set(G.QUETES_CITEES) | du_dump
 	offres = {serv["offre"]["id"] for d in LOT for serv in (d.get("services") or {}).values()
 			  if isinstance(serv, dict) and isinstance(serv.get("offre"), dict)}
 	assert set(G.QUETES) <= offres

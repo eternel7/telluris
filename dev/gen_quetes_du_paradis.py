@@ -1993,13 +1993,14 @@ def generer(par_id, rangs_fn=None):
 
 
 def fautes_images(docs):
-	"""Toute image citée est au dépôt, dans le dossier que le jeu lit."""
-	fautes = []
+	"""Toute image citée est au dépôt, dans le dossier que le jeu lit. Un PNJ d'un AUTRE lot, posé dans un
+	lieu relu ici, répond de son portrait devant son propre générateur."""
+	fautes, propres = [], {d["_id"] for d in docs}
 	for d in docs:
 		attendus = []
 		if d.get("type") == "lieu":
 			attendus.append((d.get("image"), ("towns", "battle_maps", "maps")))
-			attendus += [(e.get("portrait"), ("pnj",)) for e in d.get("pnj") or []]
+			attendus += [(e.get("portrait"), ("pnj",)) for e in d.get("pnj") or [] if e.get("character") in propres]
 		elif d.get("type") == "pnj":
 			attendus += [(p, ("pnj",)) for p in [d.get("portrait"), *(d.get("portraits") or [])]]
 		elif d.get("type") == "espece":

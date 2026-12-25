@@ -113,12 +113,29 @@ Puis il faut redescendre, et raconter. Le récit va jusqu'aux marches, à la bal
 
 La doyenne de la pieuse et le vieux gladiateur de la pécheresse ont eu le même geste, donner à boire, et presque les mêmes mots : ça n'éteint pas, mais ça occupe.
 
+### Sept tables au Palatin
+
+Dans une auberge du Palatin, **Livilla** essuie toujours le même gobelet. Elle a sept tables et sept histoires, et elle envoie l'aventurier les chercher.
+
+- **La statue.** Anicius se fait tailler en empereur et cherche le sceau de ses pères. « Une ville qui ne croit plus en sa grandeur n'a plus de raison de se défendre. » Au bas du socle, un vieux garde du rempart grave des bâtons : trente et un mois de solde.
+- **Le pain.** Il a rétréci de deux doigts. Rabirius pleure trois convois perdus, dans un entrepôt plein jusqu'aux poutres.
+- **Le banquet.** Vingt-deux services chez Apicius, et des goûteurs couchés. Quand le Trastevere brûle, on promet d'envoyer les gardes après le dessert.
+- **Les lampes.** Un jeune homme n'est pas rentré d'une réception. « À Rome, personne ne disparaît, dit Marozia. On cesse seulement de demander où il est. »
+- **Le graveur.** Filocalus est tombé de son échafaudage après un billet à Hilaire. Sous chaque nom de famille, sa pierre en gardait un autre. Quatre d'entre elles avaient juré ensemble de garder une arche.
+- **Le gladiateur.** Titus est mort d'une corne au flanc, mais ses côtes étaient cassées depuis dix jours. Quelqu'un avait signé.
+- **L'eau.** Au Trastevere, les seaux font la queue tout seuls. L'argent, le plomb et les maçons sont là. Il manque une décision depuis trente-huit ans. « Je conserve les décisions, dit Hilaire. Je ne les prends pas. »
+
+De chaque affaire, l'aventurier garde une preuve et ne peut la remettre qu'à une main. Aucune n'est tout à fait propre. Le grain rendu, la fontaine rendue à l'eau, un nom regravé laissent toujours quelqu'un dehors.
+
+Quand les sept histoires sont dites, Livilla tire de sous un tonneau une pierre venue des fondations d'un bâtiment du Capitole. Un arbre sans feuilles y est gravé. Dessous, une ligne à demi mangée : « La cité ne tombe pas lorsqu'elle perd ses murs. Elle tombe lorsqu'elle ne sait plus pourquoi elle les a bâtis. » Un maçon dit : les premiers rois. Un historien dit : un faux.
+
 ## Ce que Rome ne dit pas
 
 - Pourquoi la cité s'est pervertie.
 - Qui était le père des jumeaux, ce qu'était la Louve, comment finit Romulus.
 - Ce que l'ordre fait de la porte, et si la malédiction qui le protège vient d'un pacte avec les anges ou avec les démons.
 - Si un ange s'est posé, il y a peu, au sommet de Saint-Ange. Cette nuit-là, les oies du Capitole n'ont pas crié. Elles se sont couchées.
+- Qui a gravé la pierre de Livilla, et si son arbre est celui du mur rouge.
 - Ce qui se tient derrière les battants de bronze du Capitole, où l'air sent l'orage. On dit que c'est l'Olympe. Personne n'a jamais frappé, d'aucun côté.
 
 ---
