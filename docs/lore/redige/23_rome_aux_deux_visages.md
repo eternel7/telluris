@@ -20,7 +20,7 @@ Autour, du Vatican au Borgo et au pied du Château Saint-Ange, tout est clair, s
 
 Cette piété n'adore rien. Elle veille, et elle se tait. Seuls les plus hauts dignitaires de l'ordre savent ce que l'on fait de la porte, et quiconque tente de le révéler **s'embrase sur-le-champ**. **Flamma**, le maître de la Guilde, a vu un homme prendre feu au milieu d'une phrase, sans que personne le touche. Il conseille depuis de parler d'autre chose.
 
-Le pape **Grégoire**, un elfe âgé, garde la porte depuis trente ans et ne l'a jamais franchie. Le secret lui est venu par fragments : « On m'a transmis onze phrases. Mon prédécesseur en avait douze. »
+Le pape **Grégoire**, un elfe âgé, garde la porte depuis trente ans et ne l'a jamais franchie. Le secret lui est venu par fragments : « On m'a transmis onze phrases. Mon prédécesseur en avait douze. » Il ne croit pas la douzième perdue. Il croit qu'on la lui a tue, et il ne sait pas pourquoi.
 
 ## La pécheresse
 
@@ -30,7 +30,7 @@ Au **Colisée**, intact, de grands stores rouges gardent les gradins à l'ombre 
 
 **Spiculus**, le maître des jeux, est ressorti quarante-deux fois par cette grille. La foule criait son nom, puis celui d'en face. « C'est le même cri. »
 
-La ville a été grande, et elle s'en souvient trop bien. ?{On accuse tour à tour la richesse accumulée des vieilles familles, les flux magiques de leurs quartiers, ou une influence plus ancienne.}? Les mêmes familles tiennent sous clé les livres de la bibliothèque du Sénat et réservent les meilleures loges de l'arène.
+La ville a été grande, et elle s'en souvient trop bien. Numa y avait réglé les rites et le calendrier ; ses routes étaient gardées pour les marchands et les savants ; Vitruve, Pline et Ptolémée ont laissé leur nom à ses bibliothèques. ?{On accuse tour à tour la richesse accumulée des vieilles familles, les flux magiques de leurs quartiers, ou une influence plus ancienne.}? Les mêmes familles tiennent sous clé les livres de la bibliothèque du Sénat et réservent les meilleures loges de l'arène.
 
 ## Ceux qui n'ont pas de visage
 
@@ -54,7 +54,7 @@ La papauté a fait bâtir la porte de **Saint-Ange** pour ne plus dépendre d'un
 
 Le Sénat lui-même est fait de vieilles blessures. Les **Crescentii** demandent chaque année qu'on regrave leur nom, martelé au-dessus de la porte de Saint-Ange. Les **Pierleoni** ont perdu le péage d'un pont et comptent encore les charrettes de leur balcon. Les **Frangipani** réclament une loge à l'ombre. Les **Colonna** veulent seulement qu'on leur demande.
 
-Sur un point, les deux rives se taisent ensemble. Autrefois, une porte de Carthage ouvrait dans Rome et lui apportait le grain d'Afrique. C'est par elle qu'**Hannibal** et ses éléphants vinrent la sauver d'une marée de monstres. Rome raconte qu'il a franchi les Alpes et n'est jamais entré dans ses murs. L'arche est murée, et personne ne sait plus où.
+Sur un point, les deux rives se taisent ensemble. Autrefois, une porte de Carthage ouvrait dans Rome et lui apportait le grain d'Afrique. C'est par elle qu'**Hannibal** et ses éléphants vinrent la sauver d'une marée de monstres. Rome raconte qu'il a franchi les Alpes et n'est jamais entré dans ses murs. L'arche est murée, et personne ne sait plus où : sur l'Aventin, sous le Circus Maximus, dans les greniers du port. L'aventurier qui s'en mêle trouvera un témoin pour chaque lieu, et repartira peut-être sans avoir vu l'arche.
 
 ## Les jours où les visages se croisent
 

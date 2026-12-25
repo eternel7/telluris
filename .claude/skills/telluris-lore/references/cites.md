@@ -88,6 +88,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - **Château Saint-Ange** : portail transversal actif, géré par la papauté, créé pour s'affranchir d'une aristocratie déclinante.
 - **Panthéon** : second portail transversal, plus ancien, aux mains des institutions romaines.
 - **Constantinople ↔ Rome** par Sainte-Sophie.
+- **Décisions du 25/12** : ⚠️ vérité cachée, jamais confirmée au joueur : la décadence vient d'**Asmodée** (pacte ancien des grandes familles, transmis par le sang ; Lucifer l'ignore), traces ambiguës seulement ; douzième phrase du pape **tue volontairement**, Grégoire s'en doute ; porte du Capitole gardée **en secret** par les Templiers (Junia l'ignore) ; Numa et la grandeur passée adoptés ; enquête facultative de rang S sur la Porte du grain (à écrire) ; peuple oublié des deux visages. Prose : `redige/23_rome_aux_deux_visages.md`.
 - **Gouvernement** (Auteur, 04/12) : Sénat aristocratique (ville, Panthéon) face à la papauté (Saint-Pierre, Château Saint-Ange) ; aucun ne commande à l'autre.
 
 ## Venise — [cites/20260822_decrire_venise_dans_telluris.md]

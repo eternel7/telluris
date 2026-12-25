@@ -43,7 +43,7 @@ Ce sont des **portes endormies**. Elles ne s'ouvrent qu'à un moment que le rite
 
 ### Jupiter — la même cour sous un autre nom ?
 
-Sous le temple de Jupiter Capitolin, à **Rome**, une porte mène au **même monde que l'Olympe** : deux portes, un seul autre monde. ?{C'est une salle fermée que les Templiers de la cité gardent sans en parler, distincte de Saint-Pierre et de la grotte de la Louve.}?
+Sous le temple de Jupiter Capitolin, à **Rome**, une porte mène au **même monde que l'Olympe** : deux portes, un seul autre monde. Elle est close. Une famille d'éleveurs d'oies la garde aux yeux de tous ; les Templiers de la cité la gardent aussi, sans en parler. Elle est distincte de Saint-Pierre et de la grotte de la Louve.
 
 Les prêtres romains affirment que Jupiter est Zeus ; les Grecs, que Rome a volé leur roi. Ceux qui ont franchi les deux portes rapportent une même cour et deux récits qui ne se recousent pas. Nul ne tranche.
 

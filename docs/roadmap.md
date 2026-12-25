@@ -315,6 +315,8 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 
 - [ ] **Paradis — portes de Rome** : neuf cases posées sur le sol praticable le plus proche du monument, à ajuster
   dans l'éditeur.
+- [ ] **Rome — la Porte du grain** : enquête facultative de rang S, à cadrer ; traces d'Asmodée à valider
+  (`docs/plan_paradis.md` § 13).
 - [ ] **Condition `influence_min`** (proposée) : aucune condition ne lit l'étape d'influence ; l'épreuve de Marozia est
   donc une quête. À trancher avant le prochain arc politique.
 - [ ] **Quête « Les rats de la crypte »** (rang D, trame) : absente du jeu ; seuls le donjon des catacombes et l'épreuve de Philibert existent.
