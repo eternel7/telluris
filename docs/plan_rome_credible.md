@@ -1,6 +1,6 @@
 # Rome plus crédible — conception
 
-**État :** écrit le 25/12/2026, à importer (`jsons/rome_credible_a_importer.json`). Source : critique remise par l'Auteur, `docs/archives/lore/cites/20261225_critique_du_recit_de_rome.md`. Complète `docs/plan_paradis.md`.
+**État :** écrit et importé le 25/12/2026. Source : critique remise par l'Auteur, `docs/archives/lore/cites/20261225_critique_du_recit_de_rome.md`. Complète `docs/plan_paradis.md`.
 
 ## 1. Arbitrages de l'Auteur (25/12/2026)
 
