@@ -1,13 +1,14 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/3msct4bk422p1g1mpsuian9nljc8scf6z0da",
+	"batch": null,
 	"lots": [
 		"batches/h4tsvs8zrw15550e3rflpcxajemyjv3iliug",
 		"batches/3a3rof0x0876qpvjei99jteb5axr63imf7a9",
 		"batches/3vuwan4htjeo019eb8w6obqsrwfuc1qn2cqb",
 		"batches/yuanfz6ylsrlw3e8r7qfut0xug6oexd76kp5",
 		"batches/d29m3sbz4u2ao969mvu01jrxfcdhgs1d27lr",
-		"batches/f1t9p5ck4jxkswlqzenirkl7hbqcold84fgt"
+		"batches/f1t9p5ck4jxkswlqzenirkl7hbqcold84fgt",
+		"batches/3msct4bk422p1g1mpsuian9nljc8scf6z0da"
 	],
 	"images": {
 		"enfant_elfe_f_auxerre01.webp": "enfant_elfe_f_auxerre01.webp",
@@ -16,7 +17,8 @@
 		"cheffe_de_bande_elfe_f_auxerre_borgne01.webp": "cheffe_de_bande_elfe_f_auxerre_borgne01.webp",
 		"apprentie_herboriste_humaine_f_lutecia01.webp": "apprentie_herboriste_humaine_f_lutecia01.webp",
 		"architecte_Aélis_de_Montfaucon_pied_de_l_arbre01.webp": "architecte_Aélis_de_Montfaucon_pied_de_l_arbre01.webp",
-		"cour_des_moineaux_auxerre01.webp": "cour_des_moineaux_auxerre01.webp"
+		"cour_des_moineaux_auxerre01.webp": "cour_des_moineaux_auxerre01.webp",
+		"cour_des_moineaux_auxerre01_nuit01.webp": "cour_des_moineaux_auxerre01_nuit01.webp"
 	},
 	"echecs": []
 }
