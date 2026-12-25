@@ -1,8 +1,9 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/wgwm51ct9sj0w0nao7g5qnb2wyp5p99qjjgi",
+	"batch": "batches/bh0gbi1t2225hwps41bercrv8nhjhg6yivfo",
 	"lots": [
-		"batches/ohy7yyk8gmwx59nb9foqrfmpzxguad5smb7v"
+		"batches/ohy7yyk8gmwx59nb9foqrfmpzxguad5smb7v",
+		"batches/wgwm51ct9sj0w0nao7g5qnb2wyp5p99qjjgi"
 	],
 	"images": {
 		"lieu:la_plume_droite_du_vatican": "scriptorium_europe_rome01_nuit01.jpg",
@@ -62,14 +63,29 @@
 		"lieu:la_nuit_sans_fin_du_pantheon": "auberge_europe_rome05_nuit01.jpg",
 		"lieu:au_batelier_sec_du_tibre": "auberge_europe_rome01_nuit01.jpg",
 		"lieu:la_treille_du_trastevere": "auberge_europe_rome07_nuit01.jpg",
-		"lieu:les_trois_oies_de_l_aventin": "auberge_europe_rome10_nuit01.jpg"
-	},
-	"echecs": [],
-	"noms_forces": {
+		"lieu:les_trois_oies_de_l_aventin": "auberge_europe_rome10_nuit01.jpg",
 		"lieu:le_silence_des_copistes_de_saint_pierre": "grand_scriptorium_europe_rome01_nuit01.jpg",
 		"lieu:le_jardin_clos_du_vatican": "jardinier_europe_rome01_nuit01.jpg",
-		"lieu:le_cinquieme_quartier_du_trastevere": "boucherie_europe_rome02_nuit01.jpg",
+		"lieu:les_lauriers_de_la_louve": "jardinier_europe_rome02_nuit01.jpg",
+		"lieu:les_mains_propres_du_borgo": "savonnerie_europe_rome01_nuit01.jpg",
+		"lieu:la_sandale_du_pelerin_du_borgo": "cordonnerie_europe_rome01_nuit01.jpg",
+		"lieu:l_epee_au_repos_de_saint_ange": "armurerie_europe_rome01_nuit01.jpg",
 		"lieu:l_infirmerie_des_gardiens_du_vatican": "institut_medico_alchimique_europe_rome01_nuit01.jpg",
+		"lieu:la_soupe_des_pelerins_de_saint_ange": "cuisine_europe_rome02_nuit01.jpg",
+		"lieu:la_bague_de_trop_du_forum": "bijouterie_europe_rome01_nuit01.jpg",
+		"lieu:le_masque_de_plumes_de_suburre": "plumasserie_europe_rome01_nuit01.jpg",
+		"lieu:le_convive_d_os_du_forum": "necromancie_europe_rome01_nuit01.jpg",
+		"lieu:le_palais_de_sucre_du_palatin": "grande_boulangerie_europe_rome01_nuit01.jpg",
+		"lieu:la_croute_noire_du_trastevere": "boulangerie_europe_rome01_nuit01.jpg",
+		"lieu:le_cinquieme_quartier_du_trastevere": "boucherie_europe_rome02_nuit01.jpg",
+		"lieu:la_fumee_d_olivier_de_ripa": "fumoir_europe_rome01_nuit01.jpg",
+		"lieu:la_maison_des_cuirs_du_trastevere": "grande_manufacture_du_cuir_europe_rome01_nuit01.jpg",
+		"lieu:la_corde_tendue_du_trastevere": "boyauderie_europe_rome01_nuit01.jpg",
+		"lieu:le_crin_et_la_main_de_l_aventin": "brosserie_europe_rome01_nuit01.jpg",
+		"lieu:l_etabli_des_trois_freres_du_champ_de_mars": "atelier_d_artisan_europe_rome01_nuit01.jpg",
+		"lieu:le_creuset_fele_de_l_aventin": "cabinet_alchimie_europe_rome01_nuit01.jpg",
 		"lieu:la_table_des_sept_peches_du_palatin": "auberge_europe_rome06_nuit01.jpg"
-	}
+	},
+	"echecs": [],
+	"noms_forces": {}
 }

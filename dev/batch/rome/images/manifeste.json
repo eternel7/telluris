@@ -1851,7 +1851,7 @@
 			}
 		}
 	],
-	"batch": "batches/4qobq94jlg68a39w6jikiggrxb1qaeo8fs0s",
+	"batch": null,
 	"source": null,
 	"portraits": {
 		"lieu:l_arc_du_veilleur_du_champ_de_mars": "marchand_humain_m_fletcher01.jpg",
@@ -2010,11 +2010,19 @@
 		"lieu:le_masque_de_plumes_de_suburre": "plumasserie_europe_rome01.jpg",
 		"lieu:le_palais_de_sucre_du_palatin": "grande_boulangerie_europe_rome01.jpg",
 		"lieu:les_lauriers_de_la_louve": "jardinier_europe_rome02.jpg",
-		"lieu:les_mains_propres_du_borgo": "savonnerie_europe_rome01.jpg"
+		"lieu:les_mains_propres_du_borgo": "savonnerie_europe_rome01.jpg",
+		"lieu:l_os_a_moelle_de_ripa": "boucherie_europe_rome06.jpg",
+		"lieu:la_jarre_a_garum_de_ripa": "salaison_europe_rome01.jpg",
+		"lieu:la_veilleuse_du_borgo": "atelier_de_cirier_europe_rome02.jpg",
+		"lieu:les_bains_de_lait_du_palatin": "manufacture_des_savons_et_parfums_europe_rome01.jpg",
+		"lieu:les_mules_de_l_aventin": "etable_europe_rome02.jpg",
+		"lieu:les_philtres_d_insomnie_du_forum": "grand_laboratoire_alchimique_europe_rome01.jpg",
+		"lieu:les_roses_fanees_du_palatin": "jardinier_europe_rome03.jpg"
 	},
 	"lots": [
 		"batches/ut4rgeo798w3qqxka12l6qr0u6u8jm3z3mbj",
 		"batches/0pivco7wkkwyox6ev6bvbc1ekb0tue9vjo39",
-		"batches/n27iioo6o7hx4eaul37cyn2ak43d1xbfgeif"
+		"batches/n27iioo6o7hx4eaul37cyn2ak43d1xbfgeif",
+		"batches/4qobq94jlg68a39w6jikiggrxb1qaeo8fs0s"
 	]
 }
