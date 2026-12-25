@@ -24,11 +24,15 @@ Le pape **Grégoire**, un elfe âgé, garde la porte depuis trente ans et ne l'a
 
 ## La pécheresse
 
-Quand le Borgo s'éteint, le Palatin s'allume. Du Panthéon au Forum, du Colisée aux ruelles de Suburre, rien ne ferme. On y sert des paons rôtis remontés avec toutes leurs plumes et des fruits qui commencent à tourner sous les dorures. Les roses fanent sur les marches avant qu'on les remplace. Dans l'antichambre de **Marozia**, les visages des fresques de banquet ont été repeints.
+Quand le Borgo s'éteint, le Palatin s'allume. Du Panthéon au Forum, du Colisée aux ruelles de Suburre, rien ne ferme. On y sert des paons rôtis remontés avec toutes leurs plumes et des fruits qui commencent à tourner sous les dorures. Les roses fanent sur les marches avant qu'on les remplace.
 
-Au **Colisée**, intact, de grands stores rouges gardent les gradins à l'ombre ; le soleil ne tombe que sur le sable. On y livre combat toute l'année contre des bêtes que la Guilde fournit et que les loges paient très cher. Quand un gladiateur gagne, on l'applaudit. Quand c'est la bête, les gradins se taisent, une grille s'ouvre, et les **nettoyeurs** viennent la rentrer vivante, à la pique et à la chaîne. « Elle a gagné, elle », dit **Carpophore**, leur chef.
+Dans l'antichambre de **Marozia**, les visages des fresques de banquet ont été repeints : on hérite, on fait effacer un cousin. Là où la couleur s'écaille, un convive plus ancien reparaît au bout de la table, une couronne sur la tête, une jambe emmaillotée posée sur un tabouret. Un aïeul, dit **Albéric**, le secrétaire ogre ; la couronne vient de la fève des Saturnales, et la jambe, de la goutte. Quatre banquets, quatre maîtres de maison, quatre peintres, et quatre fois ce tabouret. Le père de Marozia avait la jambe aussi. « La goutte est la seule chose que nous nous léguions sans testament. »
+
+Au **Colisée**, intact, de grands stores rouges gardent les gradins à l'ombre ; le soleil ne tombe que sur le sable. On y livre combat toute l'année, un par jour et par combattant, contre des bêtes que la Guilde fournit et que les loges paient très cher. Certains jours, on noie l'arène, et ce qui vient nage. Quand un gladiateur gagne, on l'applaudit. Quand c'est la bête, les gradins se taisent, une grille s'ouvre, et les **nettoyeurs** viennent la rentrer vivante, à la pique et à la chaîne. « Elle a gagné, elle », dit **Carpophore**, leur chef.
 
 **Spiculus**, le maître des jeux, est ressorti quarante-deux fois par cette grille. La foule criait son nom, puis celui d'en face. « C'est le même cri. »
+
+Sous les gradins, le Colisée a son envers. Dans les geôles, la paille piétinée s'arrête à un bras des barreaux. Aux treuils, personne ne parle : tous ont la tête levée vers la cage qui monte. À l'infirmerie, chaque clameur fait tomber un peu de poussière du soupirail, et au bout de la rangée un lit est fait au carré, un casque posé sur l'oreiller. Deux portes donnent sur le sable. Devant celle de bronze, il est plein de pas ; devant la porte basse, quelqu'un l'a ratissé. Tout en haut, dans une loge de marbre et de pourpre, on se serre la main sous un éventail, le dos à l'arène. Une vieille servante est la seule à regarder.
 
 La ville a été grande, et elle s'en souvient trop bien. Numa y avait réglé les rites et le calendrier ; ses routes étaient gardées pour les marchands et les savants ; Vitruve, Pline et Ptolémée ont laissé leur nom à ses bibliothèques. ?{On accuse tour à tour la richesse accumulée des vieilles familles, les flux magiques de leurs quartiers, ou une influence plus ancienne.}? Les mêmes familles tiennent sous clé les livres de la bibliothèque du Sénat et réservent les meilleures loges de l'arène.
 
@@ -61,7 +65,7 @@ Sur un point, les deux rives se taisent ensemble. Autrefois, une porte de Cartha
 - **Lupercales**, le 15 février. Les gardiens de la porte, qui ne disent jamais rien, courent autour du Palatin avec le peuple, des lanières de chèvre à la main.
 - **Courses du Corso**, du 21 au 28 février. Des chevaux sans cavalier traversent la ville ; la dernière nuit, chacun souffle la chandelle des autres jusqu'à ce que la rue soit noire.
 - **Repas du sable**, le 3 septembre. Qui a payé son jeton d'os descend manger dans l'arène, à côté de ceux qui combattront le lendemain.
-- **Jeux du Colisée**, du 4 au 19 septembre. L'aristocratie parie, le peuple hurle, et les alliances se nouent dans les loges.
+- **Jeux du Colisée**, du 4 au 19 septembre. L'aristocratie parie, le peuple hurle, et les alliances se nouent dans les loges. Trois combats se livrent dans l'ordre, chacun pire que le précédent, puis vient la bête de l'année, dont on tait le nom jusqu'au dernier soir.
 - **Saturnales**, du 17 au 23 décembre. Les maîtres servent leurs serviteurs. Le huitième jour, chacun reprend sa place, et personne ne parle de ce qu'il a dû faire.
 
 ## Quand l'aventurier arrive
@@ -86,6 +90,8 @@ La pécheresse voudrait savoir, la pieuse voudrait qu'on ne sache pas. Ni l'une 
 Dans la nécropole, un mur enduit de rouge porte les traces de ceux qui sont passés, dans des langues qui ne se sont croisées nulle part ailleurs. L'une d'elles ne se rattache à personne : un arbre mort, gravé profond, que le rouge encadre comme un chambranle. **Acca**, la gardienne, répond très vite que c'est l'enduit.
 
 Au bout, **saint Pierre** attend sur un banc, un livre ouvert sur les genoux. Derrière lui s'étend une cité céleste qui reçoit les âmes, les pèse, les inscrit et les envoie. **Gabriel**, **Raphaël**, **Uriel** et **Michel** y tiennent chacun une salle et ne cèdent le passage que vaincus. Tout en haut, les anges jurent que le trône est occupé. « Je n'ai pas dit que j'avais regardé », finit par lâcher Michel.
+
+Raphaël répare la balance, et il lui reste un souci dont il ne parle que si on le questionne. Pour une même maison de Rome, elle a penché d'un grain à l'aïeul, de deux au fils, de trois à la petite-fille, toujours du même côté, alors qu'ils n'avaient pas vécu pareil. Il cherche du pouce l'entaille du fléau et ne la trouve pas. « Une balance s'use. J'ai commandé un autre fléau. »
 
 Au pied de ce trône vide, **Métatron**, la Voix, lit des ordres gravés dans ses ailes. « Je ne l'ai pas écrit. Je le dis. » On murmure qu'il fut un homme.
 
