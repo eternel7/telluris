@@ -1,4 +1,4 @@
-# Curiosités des Arches — 40 prompts (Gemini, lot)
+# Sept affaires de Rome — 40 prompts (Gemini, lot)
 
 **`chantier_du_triomphe01.webp` — Le chantier du triomphe**
 ```
