@@ -47,3 +47,15 @@ def test_portrait_tire_disparu_du_disque_repli():
 	c = _perso()
 	P.tirer(c, DOC, "lieu:l", EXISTE, choix_fn=lambda l: l[-1])
 	assert P.portrait_effectif(c, DOC, "lieu:l", {"a01.webp", "a03.webp"}.__contains__) == "a01.webp"
+
+
+def test_portrait_de_dialogue_tirage_ou_identite_du_lieu():
+	c = _perso()
+	P.tirer(c, DOC, "lieu:l", EXISTE, choix_fn=lambda l: l[-1])
+	assert P.portrait_dialogue(c, DOC, "lieu:l", None, EXISTE) == "a02.webp"
+	assert P.portrait_dialogue(c, DOC, "lieu:l", "a01.webp", EXISTE) == "a02.webp"
+	# Un portrait propre au lieu, hors de la liste, prime.
+	assert P.portrait_dialogue(c, DOC, "lieu:l", "tenancier.webp", EXISTE) == "tenancier.webp"
+	# Sans liste : l'entrée prime, sinon le doc.
+	assert P.portrait_dialogue(c, {"_id": "pnj:y", "portrait": "b.webp"}, "lieu:l", None, EXISTE) == "b.webp"
+	assert P.portrait_dialogue(c, {"_id": "pnj:y", "portrait": "b.webp"}, "lieu:l", "c.webp", EXISTE) == "c.webp"

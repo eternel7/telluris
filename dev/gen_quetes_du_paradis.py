@@ -197,8 +197,9 @@ IMAGES = {
 	METATRON: ("metatron_paradis01.webp", "seraphin_transparent.webp"),
 }
 IMAGES[MICHEL_TRONE] = IMAGES[MICHEL_CONTUMACE] = IMAGES[MICHEL]
-# Décor du lieu quand le PNJ y est présent (`image` de son entrée, dossier towns).
-IMAGES_PRESENCE = {AELIS_ROME: "pnj_architecte_Aelis_de_Montfaucon_humain_f_chateau_saint_ange.webp"}
+# Portraits de dialogue tirés au sort par passage (utils/portraits_pnj.py) : l'animé et le fixe.
+PORTRAITS_VARIANTES = {AELIS_ROME: ["architecte_Aélis_de_Montfaucon_saint_ange.webp",
+									"architecte_Aélis_de_Montfaucon_saint_ange02.webp"]}
 # Portraits provisoires tirés d'images de monstre : à copier sous `pnj/` (seul dossier que lit un portrait).
 PORTRAITS_COPIES = tuple(p for _d, p in IMAGES.values() if p.endswith("_transparent.webp"))
 
@@ -1907,12 +1908,12 @@ def images_a_jour(docs):
 		for champ in ("image", "portrait"):
 			if p and doc.get(champ) == p:
 				doc[champ] = d
+		if doc["_id"] in PORTRAITS_VARIANTES:
+			doc["portraits"] = list(PORTRAITS_VARIANTES[doc["_id"]])
 		for e in doc.get("pnj") or [] if doc.get("type") == "lieu" else []:
 			p2, d2 = provisoires.get(e.get("character"), (None, None))
 			if p2 and e.get("portrait") == p2:
 				e["portrait"] = d2
-			if e.get("character") in IMAGES_PRESENCE:
-				e.setdefault("image", IMAGES_PRESENCE[e["character"]])
 	return docs
 
 
@@ -1943,9 +1944,8 @@ def fautes_images(docs):
 		if d.get("type") == "lieu":
 			attendus.append((d.get("image"), ("towns", "battle_maps", "maps")))
 			attendus += [(e.get("portrait"), ("pnj",)) for e in d.get("pnj") or []]
-			attendus += [(e["image"], ("towns",)) for e in d.get("pnj") or [] if e.get("image")]
 		elif d.get("type") == "pnj":
-			attendus.append((d.get("portrait"), ("pnj",)))
+			attendus += [(p, ("pnj",)) for p in [d.get("portrait"), *(d.get("portraits") or [])]]
 		elif d.get("type") == "espece":
 			attendus.append((d.get("image"), ("monsters",)))
 		for nom, dossiers in attendus:
