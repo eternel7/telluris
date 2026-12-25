@@ -1,0 +1,222 @@
+[
+  {
+    "_id": "item:Falerne",
+    "type": "item",
+    "nom": "Falerne",
+    "description": "Vin ambré des coteaux de Campanie, vieilli en amphore jusqu'à prendre la couleur du miel. À Rome, on casse le sceau devant l'invité, pour qu'il voie ce qu'il vaut.",
+    "icon": "🍷",
+    "rarete": "rare",
+    "categorie": "consommable",
+    "sous_categorie": "boisson",
+    "slots": [],
+    "tags": [],
+    "poids": 1.0,
+    "effets": {
+      "pm": 18,
+      "duree": 8,
+      "buffs": {
+        "Cha": 4
+      }
+    }
+  },
+  {
+    "_id": "recette:specialite_falerne",
+    "type": "recette",
+    "lieu_categorie": "cave",
+    "lieu_portee": "lieu:italie",
+    "objet_final": "Falerne",
+    "quantite_produite": 2,
+    "matieres_premieres": [
+      {
+        "item": "item:Raisin",
+        "quantite": 8
+      },
+      {
+        "item": "item:Miel",
+        "quantite": 1
+      }
+    ]
+  },
+  {
+    "_id": "item:Grappa",
+    "type": "item",
+    "nom": "Grappa",
+    "description": "Peaux et pépins du pressoir, passés au feu de l'alambic. Une gorgée réchauffe, deux font parler fort, et à la troisième on se découvre des amis dans toute la salle.",
+    "icon": "🥃",
+    "rarete": "peu_commun",
+    "categorie": "consommable",
+    "sous_categorie": "boisson",
+    "slots": [],
+    "tags": [],
+    "poids": 0.7,
+    "effets": {
+      "pm": 16,
+      "duree": 8,
+      "buffs": {
+        "Vol": 3
+      }
+    }
+  },
+  {
+    "_id": "recette:specialite_grappa",
+    "type": "recette",
+    "lieu_categorie": "cave",
+    "lieu_portee": "lieu:italie",
+    "objet_final": "Grappa",
+    "quantite_produite": 2,
+    "matieres_premieres": [
+      {
+        "item": "item:Raisin",
+        "quantite": 5
+      }
+    ]
+  },
+  {
+    "_id": "item:Passum",
+    "type": "item",
+    "nom": "Passum",
+    "description": "Vin doux de raisins séchés sur la paille, puis gonflés dans le vin avant d'être pressés. Les gens de plume en gardent un gobelet près de l'encrier.",
+    "icon": "🍇",
+    "rarete": "peu_commun",
+    "categorie": "consommable",
+    "sous_categorie": "boisson",
+    "slots": [],
+    "tags": [],
+    "poids": 0.8,
+    "effets": {
+      "pm": 14,
+      "duree": 6,
+      "buffs": {
+        "Int": 3
+      }
+    }
+  },
+  {
+    "_id": "recette:specialite_passum",
+    "type": "recette",
+    "lieu_categorie": "cave",
+    "lieu_portee": "lieu:italie",
+    "objet_final": "Passum",
+    "quantite_produite": 2,
+    "matieres_premieres": [
+      {
+        "item": "item:raisins_secs",
+        "quantite": 4
+      },
+      {
+        "item": "item:Vin_de_pays",
+        "quantite": 1
+      }
+    ]
+  },
+  {
+    "_id": "item:Mulsum",
+    "type": "item",
+    "nom": "Mulsum",
+    "description": "Vin où l'on a fondu du miel, servi tiède en ouverture de repas. Les vieux Romains lui doivent leur grand âge, à les entendre.",
+    "icon": "🍯",
+    "rarete": "peu_commun",
+    "categorie": "consommable",
+    "sous_categorie": "boisson",
+    "slots": [],
+    "tags": [],
+    "poids": 1.0,
+    "effets": {
+      "pv": 10,
+      "duree": 6,
+      "buffs": {
+        "R": 3
+      }
+    }
+  },
+  {
+    "_id": "recette:specialite_mulsum",
+    "type": "recette",
+    "lieu_categorie": "cave",
+    "lieu_portee": "lieu:italie",
+    "objet_final": "Mulsum",
+    "quantite_produite": 2,
+    "matieres_premieres": [
+      {
+        "item": "item:Vin_de_pays",
+        "quantite": 2
+      },
+      {
+        "item": "item:Miel",
+        "quantite": 1
+      }
+    ]
+  },
+  {
+    "_id": "item:Vin_des_collines_d_Albe",
+    "type": "item",
+    "nom": "Vin des collines d'Albe",
+    "description": "Petit blanc des collines au sud de Rome, tiré du tonneau et bu dans l'année. On le trouve sur toutes les tables du peuple, à côté du pain et des olives.",
+    "icon": "🥂",
+    "rarete": "commun",
+    "categorie": "consommable",
+    "sous_categorie": "boisson",
+    "slots": [],
+    "tags": [],
+    "poids": 1.0,
+    "effets": {
+      "pv": 8,
+      "duree": 6,
+      "buffs": {
+        "Ag": 2
+      }
+    }
+  },
+  {
+    "_id": "recette:specialite_vin_des_collines_d_albe",
+    "type": "recette",
+    "lieu_categorie": "cave",
+    "lieu_portee": "lieu:italie",
+    "objet_final": "Vin_des_collines_d_Albe",
+    "quantite_produite": 2,
+    "matieres_premieres": [
+      {
+        "item": "item:Raisin",
+        "quantite": 4
+      }
+    ]
+  },
+  {
+    "_id": "item:Posca",
+    "type": "item",
+    "nom": "Posca",
+    "description": "Vin tourné, noyé d'eau fraîche. C'est aigre et ça coupe la soif : les gladiateurs en vident une cruche entre deux passes d'armes.",
+    "icon": "🏺",
+    "rarete": "commun",
+    "categorie": "consommable",
+    "sous_categorie": "boisson",
+    "slots": [],
+    "tags": [],
+    "poids": 1.0,
+    "effets": {
+      "pv": 10,
+      "duree": 6,
+      "buffs": {
+        "F": 2
+      }
+    }
+  },
+  {
+    "_id": "recette:specialite_posca",
+    "type": "recette",
+    "lieu_categorie": "cave",
+    "lieu_portee": "lieu:italie",
+    "objet_final": "Posca",
+    "quantite_produite": 3,
+    "matieres_premieres": [
+      {
+        "item": "item:Vin_de_pays",
+        "quantite": 1
+      },
+      {
+        "item": "item:Eau_de_source",
+        "quantite": 2
+      }
+    ]
+  }
+]
