@@ -1,0 +1,8 @@
+{#- Logo animé (dragon) : `/icons/logo/dragon_<nom>.webp` et son image fixe `_fixe.webp`,
+    servie seule quand le joueur a demandé moins d'animations. Décoratif (alt vide). -#}
+{% macro dragon(nom, classe, largeur, hauteur) -%}
+<picture>
+	<source media="(prefers-reduced-motion: reduce)" srcset="/icons/logo/dragon_{{ nom }}_fixe.webp">
+	<img class="{{ classe }}" src="/icons/logo/dragon_{{ nom }}.webp" width="{{ largeur }}" height="{{ hauteur }}" alt="" decoding="async">
+</picture>
+{%- endmacro %}

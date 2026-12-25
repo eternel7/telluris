@@ -12,6 +12,8 @@ from fastapi.templating import Jinja2Templates
 from jinja2 import pass_context
 from jinja2.utils import htmlsafe_json_dumps
 from fastapi.staticfiles import StaticFiles
+from fastapi.exception_handlers import http_exception_handler
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 from PIL import Image
 from routers.user import user_router, User
@@ -293,6 +295,21 @@ app.mount("/livres", StaticFiles(directory=LIVRES_IMAGES_PATH), name="livres")
 # passe par encodeURIComponent, comme les feuilles d'effets.
 SOUNDS_PATH = "templates/resources/sounds"
 app.mount("/sounds", StaticFiles(directory=SOUNDS_PATH), name="sounds")
+
+@app.exception_handler(StarletteHTTPException)
+async def page_introuvable(request: Request, exc: StarletteHTTPException):
+	"""404 d'une NAVIGATION (le navigateur demande du HTML) : page illustrée. Tout le reste —
+	`/api`, fetch, images, autres codes — garde la réponse JSON que le client sait lire."""
+	if (exc.status_code != 404 or request.method != "GET" or request.url.path.startswith("/api/")
+			or "text/html" not in request.headers.get("accept", "")):
+		return await http_exception_handler(request, exc)
+	return templates.TemplateResponse(
+		request=request,
+		name="introuvable_telluris.html",
+		status_code=404,
+		context={"title": "Page introuvable",
+				 "detail": exc.detail if exc.detail != "Not Found" else ""},
+	)
 
 app.include_router(user_router, prefix="/api")
 app.include_router(lieu_router, prefix="/api")

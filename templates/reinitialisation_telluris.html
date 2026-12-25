@@ -1,3 +1,4 @@
+{% from "part-logo.html" import dragon %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -73,6 +74,7 @@
 		<section class="auth-main" aria-labelledby="reinitialisation">
 		<div class="auth-container">
 			<div class="ornament"></div>
+			{{ dragon("respire", "auth-dragon", 96, 96) }}
 			<div class="logo">Telluris</div>
 			<div class="subtitle">Nouveau Sceau Secret</div>
 			<div class="hero-rule"></div>

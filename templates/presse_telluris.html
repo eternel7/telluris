@@ -1,3 +1,4 @@
+{% from "part-logo.html" import dragon %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -45,6 +46,15 @@
 		height: 0.5px;
 		background: linear-gradient(90deg, transparent, var(--gold), transparent);
 		margin: 0 auto 60px;
+	}
+
+	/* ── BANNIÈRE : le dragon s'arrache du T, une seule fois ───── */
+	.presse-banniere {
+		display: block;
+		width: 100%; max-width: 640px; height: auto;
+		margin: 0 auto 48px;
+		border: 1px solid var(--gold);
+		box-shadow: 0 0 60px rgba(201, 146, 42, 0.18);
 	}
 
 	/* ── GRILLE DE CARTES ─────────────────────────────────────── */
@@ -218,6 +228,7 @@
 		<p class="section-eyebrow">Ressources & Médias</p>
 		<h1 id="press-title" class="section-title">Espace Presse</h1>
 		<div class="section-divider" role="presentation"></div>
+		{{ dragon("feu", "presse-banniere", 640, 360) }}
 
 		<div class="features-grid">
 			<article class="feature-card">
