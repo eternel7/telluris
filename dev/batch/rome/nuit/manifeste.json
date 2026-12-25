@@ -91,6 +91,9 @@
 	"supplements": {
 		"lieu:la_table_des_sept_peches_du_palatin": [
 			"auberge_europe_rome06_nuit02.jpg"
+		],
+		"lieu:le_cinquieme_quartier_du_trastevere": [
+			"boucherie_europe_rome02_nuit02.jpg"
 		]
 	}
 }
