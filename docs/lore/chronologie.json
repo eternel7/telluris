@@ -582,6 +582,45 @@
 			"liens": ["justinien"]
 		},
 		{
+			"id": "blocus_du_pantheon",
+			"titre": "L'hiver où le Panthéon se ferma aux Templiers",
+			"titre_court": "Blocus du Panthéon",
+			"resume": "Les familles du Sénat ferment la porte du Panthéon aux Templiers pour obtenir un droit de regard sur Saint-Pierre. Au printemps, des relèves manquent. La papauté bâtit l'année suivante sa propre porte, au Château Saint-Ange, dans le tombeau que tenaient les Crescentii.",
+			"quand": {
+				"moment": {
+					"ere": "portails",
+					"inconnu": true
+				},
+				"autorite": "auteur",
+				"note": "Avant la Vague (Auteur, 25/12)."
+			},
+			"couche": "histoire",
+			"categorie": "portail",
+			"autorite": "auteur",
+			"visibilite": "public",
+			"origine": [
+				"italie"
+			],
+			"tags": {
+				"peuples": [
+					"romains"
+				],
+				"lieux": [
+					"rome"
+				],
+				"themes": [
+					"portails"
+				]
+			},
+			"sources": [
+				{
+					"fichier": "cites/20260820_decrire_rome_dans_telluris.md",
+					"date": "2026-12-25",
+					"citation": "des relèves ne rentrèrent jamais"
+				}
+			]
+		},
+		{
 			"id": "pantheon",
 			"titre": "Le portail du Panthéon",
 			"titre_court": "Panthéon",
