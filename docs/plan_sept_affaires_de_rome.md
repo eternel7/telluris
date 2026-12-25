@@ -1,6 +1,6 @@
 # Les sept affaires de Rome — conception
 
-**État :** écrites le 25/12/2026, à importer (`jsons/sept_affaires_de_rome_a_importer.json`) **après** le déploiement des images (générées, sur la branche). Source de l'Auteur : `docs/archives/lore/cites/20261225_sept_quetes_romaines.md`.
+**État :** en jeu, importées le 25/12/2026 ; positions des sept lieux à ajuster dans l'éditeur. Source de l'Auteur : `docs/archives/lore/cites/20261225_sept_quetes_romaines.md`.
 
 ## 1. Cadre (questionnaire de l'Auteur, 25/12/2026)
 - Sept quêtes facultatives, **sans rang**, ordre libre, dans la Rome pécheresse ; la difficulté tient aux trois combats.
