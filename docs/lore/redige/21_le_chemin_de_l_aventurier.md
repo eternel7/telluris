@@ -10,7 +10,7 @@ Puis la route s'allonge. Survie, compétence, réputation, richesse, exploration
 
 Au **Bastion de l'Yonne**, le nain **Borin Barbe-de-Jais** accueille les nouveaux venus, et le maître de guilde, **Gautier de Valcroix**, distribue les missions. Les premières se déroulent entre les murs : transports, petites besognes. Puis vient la mine du temple, et les forêts alentour, où le chasseur apprend son métier, de l'écureuil enragé jusqu'au sanglier géant et aux gobelins.
 
-Entre ces murs, l'aventurier reconnaît quelqu'un : une **jeune elfe** de son village, avec qui il a grandi en partie. Quand des enfants se perdent en forêt et que le révérend **Malakor** cherche qui les ramènera, elle est du nombre. Ramenée vite, elle s'en tire ; ramenée tard, elle en garde une blessure. Elle ne quittera jamais Auxerre. Bien des rangs plus tard, on la retrouve à la tête d'une bande d'enfants des rues, serrée de près par la pègre. Il lui faut vingt cristaux jaunes avant le lendemain, et tout Auxerre sait que les caisses dorment sous la cathédrale. Sans eux, elle perd un œil et garde rancune. Avec eux, elle en redemandera à chaque rencontre.
+Entre ces murs, l'aventurier reconnaît quelqu'un : **Églantine**, une jeune elfe de son village, avec qui il a grandi en partie. Quand des enfants se perdent en forêt et que le révérend **Malakor** cherche qui les ramènera, elle est du nombre. Ramenée vite, elle s'en tire ; ramenée tard, elle en garde une blessure. Elle ne quittera jamais Auxerre. Bien des rangs plus tard, on la retrouve à la tête d'une bande d'enfants des rues, serrée de près par la pègre. Il lui faut vingt cristaux jaunes avant le lendemain, et tout Auxerre sait que les caisses dorment sous la cathédrale. Sans eux, elle perd un œil et garde rancune. Avec eux, elle en redemandera à chaque rencontre.
 
 La dernière mission d'Auxerre est celle des **bûcherons disparus**. Partis trop loin dans les forêts denses, ils ne sont pas revenus. L'aventurier les retrouve cachés dans une grotte, assiégés par trois loups géants trop gros pour en franchir l'entrée. Avec eux se trouve une jeune femme, **Aélis de Montfaucon**, une Architecte qui tentait de rejoindre Auxerre pour étudier les cristaux.
 
@@ -32,9 +32,9 @@ Telluris n'épargne pas ceux que l'on aime, et leurs morts sont banales.
 
 **Élise** est une naine, herboriste au **Coq de Lutèce**, dans les faubourgs. Elle soigne en plaisantant, reconnaît vite les habitudes de l'aventurier, lui demande une plante, puis devient familière. Un jour, elle part chercher des herbes dans une forêt qu'elle connaît depuis des années, et elle ne revient pas. C'est l'aubergiste qui l'annonce. Aucun monstre exceptionnel, aucune explication : elle était simplement partie chercher des herbes. Leur dernier échange avait été « À tout à l'heure ».
 
-Tous deux laissent à Lutècia un proche qui n'a pas vu la fin, et qui demande à l'aventurier de la raconter. Tous deux reparaissent aux Limbes de l'Hekla, ombres qui ne savent pas qu'elles sont mortes. À qui redescend la voir, Élise répond autrement : elle a compris, et elle ne veut pas revenir. Était-ce elle ? Nul ne le sait.
+Tous deux laissent quelqu'un à Lutècia. **Pernelle**, la sœur aînée de Milo, met encore un bol pour lui ; **Marjolaine**, l'apprentie d'Élise, porte un tablier trop long et un carnet de recettes à moitié recopié. Elles n'ont pas vu la fin, et demandent à l'aventurier de la raconter. Les deux morts reparaissent aux Limbes de l'Hekla, ombres qui ne savent pas qu'elles sont mortes. À qui redescend la voir, Élise répond autrement : elle a compris, et elle ne veut pas revenir. Était-ce elle ? Nul ne le sait.
 
-On perd aussi ceux qui vivent. À Rome, le guide que le pape a donné se révèle avoir vendu des innocents. Au pied d'Yggdrasil, Aélis pose son compas : la vérité n'est pas forcément une victoire, et elle préfère garder ses questions.
+On perd aussi ceux qui vivent. À Rome, **Pasquino**, le guide que le pape a donné, se révèle avoir vendu des innocents. Au pied d'Yggdrasil, Aélis pose son compas : la vérité n'est pas forcément une victoire, et elle préfère garder ses questions.
 
 ## La trame, de rang en rang
 

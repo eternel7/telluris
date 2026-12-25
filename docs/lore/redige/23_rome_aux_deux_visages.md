@@ -104,7 +104,7 @@ Plus haut dans l'Hekla, dans les chambres du vent, un démon assis sur un trône
 
 ### Celui qui connaît toutes les portes
 
-Grégoire ne laisse pas l'aventurier marcher seul. Il lui donne un **guide**. Le guide salue les portefaix par leur nom, sait quelle fontaine coule encore et quelle table éviter, et passe d'une rive à l'autre sans changer de pas. À la grille du Colisée, il s'arrête. Il attend dehors, le dos au mur. « Allez-y. Je connais. »
+Grégoire ne laisse pas l'aventurier marcher seul. Il lui donne un guide. **Pasquino**, un Félin aux tempes grises, drôle et bien mis, salue les portefaix par leur nom, sait quelle fontaine coule encore et quelle table éviter, et passe d'une rive à l'autre sans changer de pas. À la grille du Colisée, il s'arrête. Il attend dehors, le dos au mur, les oreilles couchées. ?{« Trop de bruit pour moi. Allez-y. Je connais. »}?
 
 Au bout de quelques affaires, son nom sort des papiers des autres. Une liste de gens livrés aux grandes familles, l'année où il a failli perdre sa place. Un reçu de l'arène, pour des captifs. Une somme, en face des eaux, du grain, de l'incendie, et rien d'écrit dans la colonne du motif.
 

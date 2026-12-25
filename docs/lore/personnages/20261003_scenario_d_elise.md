@@ -22,7 +22,7 @@ On organise des recherches. On retrouve son panier et quelques herbes près d'un
 
 Élise ne meurt pas en héroïne. Son « À tout à l'heure » n'était pas une promesse faite au joueur : c'était une phrase ordinaire, prononcée par quelqu'un qui pensait sincèrement revenir. C'est cette banalité qui rend sa disparition si forte.
 
-À Lutècia, un proche l'attend encore. Il n'a eu que les mots de l'aubergiste, et il voudrait ceux de quelqu'un qui l'a vue le dernier matin.
+À Lutècia, **Marjolaine** l'attend encore. Son apprentie a quinze ans. Ce matin-là, Élise lui avait dit de rester. Elle n'a eu que les mots de l'aubergiste, et elle voudrait ceux de quelqu'un qui l'a vue avant qu'elle parte. En attendant, elle recopie les recettes ; il en manque la moitié.
 
 ## Aux Limbes
 
@@ -38,4 +38,4 @@ Est-ce Élise, ou le reflet que le registre garde d'elle ? Rien ne le dit, pas m
 - **Créée :** 03/10/2026 · **mise à jour :** 03/10/2026
 - **Messages :** 4
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20261003_scenario_d_elise.md`.
-- **Le proche et la seconde visite aux Limbes :** arbitrés le 25/12/2026 (`docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`), pas encore en jeu ; la première visite, en jeu, ne change pas.
+- **Marjolaine et la seconde visite aux Limbes :** arbitrés le 25/12/2026 (`docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`), pas encore en jeu ; la première visite, en jeu, ne change pas.

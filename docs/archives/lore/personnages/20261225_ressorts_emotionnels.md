@@ -252,4 +252,4 @@ Ces décisions **font foi** sur les propositions qui précèdent. Rien n'est enc
 - **Le guide** : l'accorder aux quatre familles et à la seconde voie du Colisée (`docs/plan_rome_credible.md`). **Asmodée** n'est jamais nommé.
 - **Trois affaires sur sept, au choix** : chacune doit pouvoir porter un indice contre lui.
 - **L'ordre des arcs** : l'Hekla (rang A) précède Rome et Yggdrasil (rang S). La seconde visite à Élise se place donc quand on veut après la première.
-- **Restent à choisir** : le nom de l'enfant ; le nom, la Lignée et le portrait des deux proches et du guide.
+- **Choisis ensuite (Auteur, 25/12/2026, questionnaire)** : Églantine (elfe) ; Pernelle, hobbit, sœur de Milo ; Marjolaine, humaine, apprentie d'Élise ; Pasquino, **Félin** (proposé en hobbit), guide du pape.
