@@ -23,6 +23,7 @@ from utils.marche import (
 	relations_lieux_payload, _lieu_image_route,
 )
 from utils import pnj
+from utils import portraits_pnj
 from utils import intro
 from utils import transport
 from utils import offres
@@ -1180,6 +1181,12 @@ async def pnj_dialogue(current_user: Annotated[dict, Depends(get_current_user)],
 	if _appliquer_effets_noeud(character, pnj_doc, lieu_doc, depart, reponse, armer=False):
 		contexte = _contexte(character, pnj_doc, lieu_doc, entree)
 	reponse["pnj"] = pnj.pnj_payload(entree, pnj_doc)
+	# Plusieurs portraits : tirage gardé pour le passage. Save best-effort (perdu ⇒ simple retirage).
+	lieu_id = (lieu_doc or {}).get("_id")
+	if portraits_pnj.tirer(character, pnj_doc, lieu_id):
+		save_doc(character)
+	reponse["pnj"]["portrait"] = portraits_pnj.portrait_dialogue(
+		character, pnj_doc, lieu_id, entree.get("portrait"))
 	reponse["noeud"] = pnj.noeud_client(pnj_doc, depart, contexte,
 										pnj.soin_effectif(pnj_doc, contexte))
 	if reponse["noeud"]:

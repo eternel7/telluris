@@ -10,7 +10,7 @@
 # `pnj.poser_pnj_present`) : un rafraîchissement ne retire pas, ressortir puis revenir retire. Gardé sur
 # `character["portraits_tires"][pid] = {"lieu", "passage", "portrait"}`. Liste absente, ou moins de deux
 # fichiers présents ⇒ `portrait` du doc, comportement d'avant (convention 4).
-# Branché : antichambre d'influence (`routers/influence.py`).
+# Branché : antichambre d'influence (`routers/influence.py`), panneau de dialogue (`routers/pnj.py`).
 #
 # Module PUR : l'existence des fichiers et le hasard sont injectés.
 
@@ -72,3 +72,12 @@ def portrait_effectif(character: dict, doc: dict, lieu_id, existe_fn=existe_port
 		if gardee:
 			return gardee
 	return (doc or {}).get("portrait")
+
+
+def portrait_dialogue(character: dict, doc: dict, lieu_id, portrait_entree: str | None,
+					  existe_fn=existe_portrait) -> str | None:
+	"""Le portrait du panneau de dialogue. Celui de l'entrée du lieu prime (tenancier nommé d'une boutique),
+	sauf s'il est lui-même l'une des `portraits` du doc : le tirage du passage s'applique alors."""
+	if portrait_entree and portrait_entree not in variantes(doc, existe_fn):
+		return portrait_entree
+	return portrait_effectif(character, doc, lieu_id, existe_fn)

@@ -154,7 +154,7 @@ Contenu : `dev/gen_quetes_du_paradis.py` (+ espèces `dev/gen_monstres_paradis.p
 - **Cinq noms d'un vieil homme** (Gangleri, Gagnráðr, Vegtam, Grímnir, Odin) : aucun texte ne les relie. ⚠️ `REPONSES` est la seule source des mots que le joueur dit aux masques et qu'Odin répète.
 - **Choix exclusif sans XP** : `quete:graver_la_baguette` (Skuld) / `quete:laisser_la_baguette_vierge` (Urd). Puis `quete:celles_qui_gravent` (Aélis, 1 600 XP) contre le copeau de Verdandi. Facultative : `quete:le_messager_du_tronc`.
 - ⚠️ Aélis (Rome) et Métatron ont deux nœuds de plus, écrits dans `gen_quetes_du_paradis.py` et livrés ici. Aélis quitte Saint-Ange après la première visite de l'enclos.
-- **Images d'Aélis à Saint-Ange** (Auteur, 24/12) : portrait animé en dialogue, image fixe en décor du lieu quand elle y est (`IMAGES_PRESENCE`) → `jsons/aelis_saint_ange_a_importer.json`.
+- **Images d'Aélis à Saint-Ange** (Auteur, 24/12) : deux portraits de dialogue, l'animé et le fixe, tirés au sort par passage (`PORTRAITS_VARIANTES`, `utils/portraits_pnj.py`) ; le lieu garde son image → `jsons/aelis_saint_ange_a_importer.json`.
 
 Contenu : `dev/gen_quetes_d_yggdrasil.py` (+ espèces `dev/gen_monstres_yggdrasil.py`, images `dev/gen_images_yggdrasil.py`) → **un seul** `jsons/quetes_d_yggdrasil_a_importer.json`. Conception : `docs/plan_yggdrasil.md`. Verrouillé par `tests/test_quetes_d_yggdrasil.py`.
 - **Moteur** : constructeurs et gardes de `gen_quetes_de_l_hekla` chargé en instance privée, globales remplacées ; ⚠️ Gizurr, Lucifer, la commanderie et l'issue du Cocyte sont écrits par les DEUX générateurs, chacun garde les ajouts de l'autre.

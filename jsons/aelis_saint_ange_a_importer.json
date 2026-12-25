@@ -45,8 +45,7 @@
           }
         ],
         "description": "Aélis, assise sur une caisse d'instruments qu'elle n'a pas déballés.",
-        "reste_la_visite": true,
-        "image": "pnj_architecte_Aelis_de_Montfaucon_humain_f_chateau_saint_ange.webp"
+        "reste_la_visite": true
       }
     ],
     "tags": [
@@ -328,6 +327,10 @@
           "remis": "remis"
         }
       }
-    }
+    },
+    "portraits": [
+      "architecte_Aélis_de_Montfaucon_saint_ange.webp",
+      "architecte_Aélis_de_Montfaucon_saint_ange02.webp"
+    ]
   }
 ]
