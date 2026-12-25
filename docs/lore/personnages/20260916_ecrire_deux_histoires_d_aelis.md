@@ -20,7 +20,7 @@ Plus tard, quand ils auront partagé quelques aventures à Lutècia, on offrira 
 
 L'aventurier remonte du **puits d'Urd** avec un copeau où court une quatrième écriture, plus vieille que celles qui gravent. Elle le tourne vers la lumière, longtemps. Puis elle le dit : elle **n'ira pas plus loin**. Ce n'est ni la peur ni la fatigue. L'arbre mène trop loin. Elle ne saurait pas le démontrer, et c'est justement ce qui l'arrête : elle a l'**intuition** que ce qui commence là n'est plus de l'ordre de la connaissance de Telluris. Son compas n'a plus rien à y faire.
 
-Elle a vu, aussi, à qui les Nornes ont tendu la baguette. Ce chemin-là est celui de l'aventurier : il y cherche qui il est, et cela ne se relève pas dans un carnet. Elle pense ne pas mériter d'y assister. Elle le dit simplement, en rendant le copeau.
+Elle a vu, aussi, à qui les Nornes ont tendu la baguette. Ce chemin-là est celui de l'aventurier : il y cherche qui il est, et cela ne se relève pas dans un carnet. Elle pense ne pas mériter d'y assister. Elle le dit simplement, en rendant le copeau. ?{« La vérité n'est pas forcément une victoire. »}?
 
 Sa propre quête, elle, continue : comprendre les **portails**, et les dimensions qu'ils relient. On lui a parlé d'une tablette, à **Babylone**. Elle propose à l'aventurier de faire la route avec elle, quand il voudra. La suite d'Yggdrasil, vers ce qui était avant, se fera sans elle ; Babylone peut se faire à deux.
 

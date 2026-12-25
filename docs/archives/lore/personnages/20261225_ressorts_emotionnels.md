@@ -237,7 +237,8 @@ Ces décisions **font foi** sur les propositions qui précèdent. Rien n'est enc
 - **Le compagnon qui ne continue pas est Aélis.**
 - **Où** : au **retour du puits d'Urd**. Après la quatrième écriture, elle annonce qu'elle n'ira pas plus loin. Son arrêt au pied de l'arbre, déjà en jeu, en est le premier signe.
 - **Pourquoi** (précisé par l'Auteur ensuite) : elle pense qu'Yggdrasil mène trop loin ; elle a l'intuition que ce n'est plus de l'ordre de la connaissance de Telluris. C'est la quête personnelle du héros, une quête d'identité sans but scientifique, dont elle pense ne pas mériter l'expérience.
-- **Après** : elle peut toujours proposer au personnage de partir pour Babylone, afin de continuer sa quête personnelle sur la compréhension des portails et des dimensions.
+- **Réplique possible** (Auteur) : « La vérité n'est pas forcément une victoire. »
+- **Après** : elle peut toujours proposer au personnage de partir pour Babylone, afin de continuer sa quête personnelle à elle sur la compréhension des portails et des dimensions.
 
 ### 5. Enfer — Élise ne veut pas revenir
 
