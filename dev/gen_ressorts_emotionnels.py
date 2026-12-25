@@ -175,7 +175,7 @@ def la_cour():
 	entree = lambda portrait, desc, *si: G.H.entree_pnj(CHEFFE, "Églantine", portrait, desc, list(si))  # noqa: E731
 	return G.lieu(T.COUR, "La cour des Moineaux",
 		"Une cour sans toit au pied du rempart. Des enfants y dorment contre le mur de la forge voisine, qui reste tiède jusqu'au matin.",
-		"cour_des_miracles", parent=T.AUXERRE, image="cour_des_miracles_lutecia02.webp", images_nuit=["cour_des_miracles_lutecia01_nuit01.webp"],
+		"cour_des_miracles", parent=T.AUXERRE, image="cour_des_moineaux_auxerre01.webp",
 		acces=G.barriere("Une planche en travers, et derrière, des chuchotements. Personne ne vous ouvre.", recherche,
 						 {"ou": [{"rang_min": {"cite": c, "rang": "C"}} for c in (T.AUXERRE, "lieu:lutecia")]}),
 		pnj=[entree(P_CHEFFE, "Une elfe rousse assise sur un tonneau, une fleur sèche au col.", {"quete_echouee": T.fait(T.Q_CAISSE, False)}, copie(NUIT_DE_CAISSE_NON)),
