@@ -291,6 +291,10 @@ def generer_escorte_authoree(spec: dict, giver_doc: dict, find_docs_fn, get_doc_
 		offre["type_secours"] = True
 	if spec.get("expire_h"):
 		offre["expire_h"] = int(spec["expire_h"])
+	# Échéance SOUPLE (minutes réelles jusqu'à la rencontre) : dépassée, la quête n'échoue pas,
+	# on retrouve la personne `en_retard` (cf. `incarner`).
+	if spec.get("retard_min"):
+		offre["retard_min"] = int(spec["retard_min"])
 	return offre
 
 
@@ -785,6 +789,10 @@ def accepter_escorte(character: dict, offre: dict, get_doc_fn,
 	if int(offre.get("expire_h", 0) or 0) > 0:
 		# Délai PARESSEUX (`secours.expirer`, au déplacement et à l'entrée du dialogue).
 		snapshot["expire_at"] = now + int(offre["expire_h"]) * 3600
+	elif int(offre.get("retard_min", 0) or 0) > 0:
+		# Même chrono sur la fiche, mais rien ne l'expire : jugé à la rencontre (`incarner`).
+		snapshot["expire_at"] = now + int(offre["retard_min"]) * 60
+		snapshot["retard_admis"] = True
 	character.setdefault("quetes_actives", []).append(snapshot)
 	character["escorte_offerte"] = None
 	docs = []
@@ -1048,13 +1056,20 @@ def incarner(character: dict, q: dict, get_doc_fn, now: int | None = None) -> li
 	déplacement idempotent, alors qu'il est appelé à CHAQUE pas dans le 3×3."""
 	if q.get("rencontre_at"):
 		return []
+	now = int(quetes.now_epoch() if now is None else now)
+	if q.get("retard_admis"):
+		# Échéance souple : le chrono s'arrête ici. Trop tard ⇒ `en_retard` du protégé prend le
+		# pas sur sa spec (ex. `pv_depart`), et l'archive gardera `retard` (condition `quete_retard`).
+		q["retard"] = now > int(q.pop("expire_at", now) or now)
 	docs = []
 	qid = q.get("id") or q.get("_id")
 	for spec_p in q.get("proteges") or []:
+		if q.get("retard") and isinstance(spec_p.get("en_retard"), dict):
+			spec_p = {**spec_p, **spec_p["en_retard"]}
 		doc = creer_protege(spec_p, character, qid, get_doc_fn, q.get("giver"))
 		attacher(character, doc)
 		docs.append(doc)
-	q["rencontre_at"] = int(quetes.now_epoch() if now is None else now)
+	q["rencontre_at"] = now
 	return docs
 
 
@@ -1076,6 +1091,7 @@ def archiver(character: dict, q: dict, echec: bool, now: int) -> None:
 		"echec": bool(echec),
 		"recompenses": {} if echec else dict(q.get("recompenses", {})),
 		"giver": q.get("giver"),   # lu par acces.quete_reussie_cite
+		**({"retard": True} if q.get("retard") else {}),
 		# Escorte d'INFLUENCE : le donneur est un PNJ, la cité est figée au bloc (cf. transport.archiver).
 		**({"cite": q["influence"]["cite"]} if (q.get("influence") or {}).get("cite") else {}),
 		"termine_at": now,

@@ -11855,7 +11855,8 @@ function _majMarquesNuit(periode) {
 // (rendu de la page, déplacement, dialogue) : on ne fait qu'en informer le joueur.
 function _notifierTransportsEchoues(rep) {
 	((rep && rep.transports_echoues) || []).forEach(q => {
-		showToast('📦 Course échouée : ' + q.titre + ' — réputation en baisse.');
+		showToast(q.sans_sanction ? '⏳ Trop tard : ' + q.titre
+			: '📦 Course échouée : ' + q.titre + ' — réputation en baisse.');
 	});
 }
 

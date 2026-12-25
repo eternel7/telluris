@@ -38,4 +38,4 @@ Est-ce Élise, ou le reflet que le registre garde d'elle ? Rien ne le dit, pas m
 - **Créée :** 03/10/2026 · **mise à jour :** 03/10/2026
 - **Messages :** 4
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20261003_scenario_d_elise.md`.
-- **Marjolaine et la seconde visite aux Limbes :** arbitrés le 25/12/2026 (`docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`), pas encore en jeu ; la première visite, en jeu, ne change pas.
+- **Marjolaine et la seconde visite aux Limbes :** arbitrés le 25/12/2026 (`docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`), en jeu : `dev/gen_ressorts_emotionnels.py` ; la première visite ne change pas.

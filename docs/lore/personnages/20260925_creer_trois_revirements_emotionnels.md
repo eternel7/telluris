@@ -61,5 +61,5 @@ Aux Limbes, la première fois, l'ombre d'Élise trie des herbes que personne d'a
 - **Créée :** 25/09/2026 · **mise à jour :** 03/10/2026
 - **Messages :** 4
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20260925_creer_trois_revirements_emotionnels.md`.
-- **Cinq moments arbitrés le 25/12/2026 (cinq questionnaires) :** l'enfant du village, ceux qui restent, le guide du pape, Aélis s'arrête, Élise reste. Échange ChatGPT, décisions (délais, épreuves du vol) et points à vérifier : `docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`. Rien n'est encore en jeu.
+- **Cinq moments arbitrés le 25/12/2026 (cinq questionnaires) :** l'enfant du village, ceux qui restent, le guide du pape, Aélis s'arrête, Élise reste. Échange ChatGPT, décisions (délais, épreuves du vol) et points à vérifier : `docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`. En jeu : `dev/gen_ressorts_emotionnels.py` ; c'est Hersende de Courson, sur les marches du temple, qui confie la recherche au nom de Malakor.
 - **Noms et Lignées, choisis par l'Auteur le 25/12/2026 (questionnaire) :** Églantine (elfe), Marjolaine (humaine), Pasquino (Félin). La sœur de Milo est Colombe Mercier, hobbit déjà en jeu (`lieu:la_maison_des_conserves`), avec son portrait. Les autres portraits : `dev/gen_images_ressorts.py`.

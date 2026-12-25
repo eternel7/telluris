@@ -65,6 +65,24 @@ def quetes_reussies(character: dict) -> set:
 	}
 
 
+def quetes_echouees(character: dict) -> set:
+	"""Ids des quêtes archivées EN ÉCHEC et jamais menées à bien ensuite (condition
+	`quete_echouee`, dialogues et présences). Un abandon sans archive n'y figure pas."""
+	return {
+		t.get("id") for t in (character or {}).get("quetes_terminees", [])
+		if t.get("id") and t.get("echec")
+	} - quetes_reussies(character)
+
+
+def quetes_en_retard(character: dict) -> set:
+	"""Ids des quêtes menées à bien APRÈS leur échéance souple (`retard_min` d'une escorte :
+	la quête n'échoue pas, elle s'archive `retard`) — condition `quete_retard`."""
+	return {
+		t.get("id") for t in (character or {}).get("quetes_terminees", [])
+		if t.get("id") and t.get("retard") and not t.get("echec")
+	}
+
+
 def _cached_getter(fn):
 	"""Mémoïse `fn(doc_id)` (typiquement `get_doc`) dans un dict LOCAL À L'APPEL — jamais partagé
 	entre requêtes (pas de staleness), juste évite de re-fetcher le même lieu/espèce/profil/zone

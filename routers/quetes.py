@@ -13,6 +13,7 @@ from utils.characters import (
 	get_selected_character, cuivre_to_purse, money_to_cuivre,
 	resolve_item_ref, charge_max_of,
 )
+from utils import apport
 from utils import quetes
 from utils import focalisation
 from utils import rang_quete
@@ -396,6 +397,9 @@ async def quetes_abandonner(
 	character["quetes_actives"] = [
 		a for a in character.get("quetes_actives", []) if a.get("id") != quete_id
 	]
+	# Un apport à délai dur ne se reprend pas à zéro : y renoncer, c'est échouer.
+	if apport.a_echeance(q):
+		apport.archiver(character, q, quetes.now_epoch(), echec=True)
 	if save_doc(character) is None:
 		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 	for doc in proteges_liberes:

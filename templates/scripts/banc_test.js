@@ -17,6 +17,8 @@
 const BANC_CHAMPS_CONDITION = {
 	rang_min: ['cite', 'rang'],
 	quete_reussie: ['ident'],
+	quete_echouee: ['ident'],
+	quete_retard: ['ident'],
 	enigme_resolue: ['ident'],
 	lieu_visite: ['ident'],
 	combat_gagne: ['ident'],
@@ -26,6 +28,8 @@ const BANC_CHAMPS_CONDITION = {
 };
 const BANC_INDICE_IDENT = {
 	quete_reussie: 'quete:…',
+	quete_echouee: 'quete:… (échouée pour de bon)',
+	quete_retard: 'quete:… (réussie trop tard)',
 	enigme_resolue: 'enigme:…',
 	lieu_visite: 'lieu:…',
 	combat_gagne: 'lieu:… (salle gardée)',

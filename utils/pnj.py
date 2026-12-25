@@ -454,7 +454,9 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 					  quetes_actives: set | None = None,
 					  donjons_commission: set | None = None,
 					  events_etat: dict | None = None,
-					  periode: str | None = None) -> dict:
+					  periode: str | None = None,
+					  quetes_echouees: set | None = None,
+					  quetes_en_retard: set | None = None) -> dict:
 	"""Contexte d'évaluation des conditions : relations du personnage avec les lieux
 	cités par l'arbre/les services (`relation_value_fn(lieu_id) -> int`, injectée par le
 	router) + raison d'intro éventuelle. Ajoute aussi `prenom` pour les placeholders.
@@ -486,6 +488,8 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 		"placeholders": dict(placeholders or {}),
 		"quetes_reussies": set(quetes_reussies or ()),
 		"quetes_actives": set(quetes_actives or ()),
+		"quetes_echouees": set(quetes_echouees or ()),
+		"quetes_en_retard": set(quetes_en_retard or ()),
 		# Lu par la condition `passages` (cf. « Passages dans un lieu »).
 		"passages": dict((character or {}).get("passages") or {}),
 		# Lu par la condition `rang_min` (rang de guilde PAR CITÉ).
@@ -522,7 +526,8 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 # linter serait signalée comme flag inconnu, et l'inverse ferait passer une faute en silence.
 CONDITIONS_STRUCTUREES = frozenset({
 	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
-	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event", "periode"})
+	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event", "periode",
+	"quete_echouee", "quete_retard"})
 
 
 def _seuils_caract(filtre) -> dict | None:
@@ -575,6 +580,8 @@ def stats_de_condition(condition: dict | None) -> list:
 CONDITIONS_QUETE = {
 	"quete_reussie": "quetes_reussies",
 	"quete_active": "quetes_actives",
+	"quete_echouee": "quetes_echouees",
+	"quete_retard": "quetes_en_retard",
 }
 
 

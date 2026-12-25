@@ -22,4 +22,4 @@ De retour, l'aventurier ouvre la carte. Une région entière reste vierge. Pour 
 - **Créée :** 03/10/2026 · **mise à jour :** 03/10/2026
 - **Messages :** 6
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20261003_ecrire_dialogues_de_milo.md`.
-- **Colombe Mercier :** marchande déjà en jeu, sœur de Milo par décision de l'Auteur ; scène arbitrée le 25/12/2026 (`docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`), pas encore en jeu ; elle ne parle de lui que s'il est mort.
+- **Colombe Mercier :** marchande déjà en jeu, sœur de Milo par décision de l'Auteur ; scène arbitrée le 25/12/2026 (`docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`), en jeu : `dev/gen_ressorts_emotionnels.py` ; elle ne parle de lui que s'il est mort.

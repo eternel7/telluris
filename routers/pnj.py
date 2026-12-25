@@ -458,7 +458,9 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 									 {don_com["_id"]} if don_com and don_com.get("_id") else None,
 									 calendrier.etats_events(events_monde, now_ev,
 															 calendrier.events_forces(character)),
-									 periode_ici)
+									 periode_ici,
+									 quetes.quetes_echouees(character),
+									 quetes.quetes_en_retard(character))
 	# Horloge des jets de caractéristique (`retenter_apres`, `pnj.jet_acquis`).
 	contexte["now"] = quetes.now_epoch()
 	return contexte

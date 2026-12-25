@@ -287,3 +287,44 @@ def test_router_cycle_complet(monkeypatch):
 	from fastapi import HTTPException
 	with pytest.raises(HTTPException):
 		rp._resoudre_apport(c, elise, lieu, "remettre", {})
+
+
+# ── Échéance DURE (`expire_h`) ───────────────────────────────────────────────
+
+def test_un_apport_a_echeance_echoue_sans_sanction_et_ne_revient_pas(monkeypatch):
+	from utils import transport
+	perso, donneur = {"_id": "character:u_1", "lieu": COQ, "inventaire": []}, _donneur(expire_h=24)
+	monkeypatch.setattr(quetes, "now_epoch", lambda: 1000)
+	apport.accepter(perso, donneur, COQ)
+	fin = 1000 + 24 * 3600
+	appels = []
+	assert transport.traiter_expirations(perso, fin - 1, appels.append, appels.append) == []
+	echues = transport.traiter_expirations(perso, fin, appels.append, appels.append)
+	assert [q["id"] for q in echues] == [QID] and echues[0]["sans_sanction"] and not appels
+	assert perso["quetes_actives"] == [] and quetes.quetes_echouees(perso) == {QID}
+	assert not quetes.quete_reussie(perso, QID)
+	assert not apport.etat(perso, donneur, COQ)["apport_offert"], "une seule chance"
+
+
+def test_sans_echeance_rien_n_expire():
+	perso = {"_id": "character:u_1", "lieu": COQ, "inventaire": []}
+	apport.accepter(perso, _donneur(), COQ)
+	assert apport.expirer(perso, 10 ** 12) == [] and "expire_at" not in perso["quetes_actives"][0]
+	for illisible in (0, -1, True, "24"):
+		assert apport.offre_spec(_donneur(expire_h=illisible))["expire_h"] == 0
+
+
+def test_echec_et_retard_se_lisent_pareil_en_dialogue_et_a_la_porte():
+	"""`quete_echouee` / `quete_retard` : mêmes ensembles des deux côtés, inversibles, fail-closed."""
+	from utils import acces, pnj
+	perso = {"quetes_terminees": [{"id": "quete:a", "echec": True}, {"id": "quete:b", "retard": True},
+								  {"id": "quete:c", "echec": True}, {"id": "quete:c"}]}
+	contexte = pnj.contexte_dialogue(perso, {}, lambda *_a: 50, quetes_echouees=quetes.quetes_echouees(perso), quetes_en_retard=quetes.quetes_en_retard(perso))
+	for cle, vraie in (("quete_echouee", "quete:a"), ("quete_retard", "quete:b")):
+		for q in ("quete:a", "quete:b", "quete:c", "quete:z"):
+			for attendu in (True, False):
+				cond = {cle: {"id": q, "attendu": attendu}}
+				voulu = (q == vraie) is attendu
+				assert pnj.condition_ok(cond, contexte) is voulu, cond
+				assert acces.clauses_remplies(perso, [cond], lambda _i: None) is voulu, cond
+		assert not acces.clauses_remplies(perso, [{cle: {}}], lambda _i: None)

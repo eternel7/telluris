@@ -44,7 +44,7 @@ lot.IMAGES = {
 		"sans blessure visible. Debout, les bras croisés, le menton haut, elle fixe sans sourire de son œil droit.",
 		f"une cour abandonnée donnant sur {RUELLE}, sous une pluie fine, le feu éteint dans une marmite percée ; des enfants des rues flous se "
 		"tiennent serrés derrière elle", f=True)),
-	"guide_felin_m_rome01.webp": ("Pasquino, guide du pape (Félin)", PNJ_DIR, P(
+	"pasquino_felin_m_rome01.webp": ("Pasquino, guide du pape (Félin)", PNJ_DIR, P(
 		"Un Félin d'une cinquantaine d'années au corps et au visage humains, sans fourrure ni museau, deux oreilles de chat noires posées haut sur "
 		"le crâne, une longue queue noire, des yeux dorés aux pupilles fendues ; cheveux noirs, tempes grises, fines rides de rire, courte barbe "
 		"soignée. Tunique de lin crème bien coupée, manteau bordeaux, un lourd trousseau de clés à la ceinture. Il ouvre la main comme pour "

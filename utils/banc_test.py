@@ -77,7 +77,8 @@ IDENT_MAX = 200
 TYPES_AVANCABLES = ("kill", "collect", "visite", "chasse", "enigme")
 
 # Conditions forçables : la clé est celle de `utils/acces` / des dialogues.
-CONDITIONS_FORCABLES = ("rang_min", "quete_reussie", "enigme_resolue", "lieu_visite",
+CONDITIONS_FORCABLES = ("rang_min", "quete_reussie", "quete_echouee", "quete_retard",
+						"enigme_resolue", "lieu_visite",
 						"combat_gagne", "laissez_passer", "event", "periode")
 
 
@@ -346,13 +347,14 @@ def forcer_condition(character: dict, cle: str, filtre: dict, valeur: bool, get_
 	ident = filtre.get("id") or filtre.get("lieu")
 	if not _ident_valide(ident):
 		raise ValueError(f"{cle} exige un identifiant.")
-	if cle == "quete_reussie":
+	if cle in ("quete_reussie", "quete_echouee", "quete_retard"):
 		terminees = character.setdefault("quetes_terminees", [])
 		terminees[:] = [t for t in terminees if t.get("id") != ident]
 		if valeur:
 			character["quetes_actives"] = [
 				q for q in character.get("quetes_actives") or [] if q.get("id") != ident]
-			terminees.append({"id": ident, "titre": "(banc de test)", "echec": False,
+			terminees.append({"id": ident, "titre": "(banc de test)", "echec": cle == "quete_echouee",
+							  **({"retard": True} if cle == "quete_retard" else {}),
 							  "recompenses": {}, "termine_at": int(now), "banc_test": True})
 	elif cle == "enigme_resolue":
 		if valeur:

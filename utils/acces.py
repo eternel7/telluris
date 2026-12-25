@@ -87,7 +87,8 @@ def now_epoch() -> int:
 
 # Clés de condition reconnues par `conditions_remplies`. Toute autre clé fait échouer
 # `conditions_invalides` (signalée par le linter) ET `conditions_remplies` (fail-closed).
-CONDITIONS_CONNUES = {"quete_active", "quete_reussie", "quete_reussie_cite", "item",
+CONDITIONS_CONNUES = {"quete_active", "quete_reussie", "quete_echouee", "quete_retard",
+					  "quete_reussie_cite", "item",
 					  "rang_min", "combat_gagne", "gardien_a_son_poste", "lieu_visite", "passages",
 					  "enigme_resolue", "event", "periode", "ou"}
 
@@ -104,6 +105,9 @@ SOUS_FILTRES_CONNUS = {
 	# Une quête MENÉE À BIEN, nommée par son id — l'état d'APRÈS, que `quete_active` ne voit
 	# plus (la quête a quitté `quetes_actives`). Même `attendu` que partout ailleurs.
 	"quete_reussie": {"id", "attendu"},
+	# Archivée en ÉCHEC et jamais réussie / réussie APRÈS son échéance souple (escorte `retard_min`).
+	"quete_echouee": {"id", "attendu"},
+	"quete_retard": {"id", "attendu"},
 	"quete_reussie_cite": {"cite", "attendu"},
 	"item": {"item", "lieu_parent"},
 	"rang_min": {"cite", "rang"},
@@ -415,14 +419,14 @@ def _condition_rang_min(character: dict, filtre: dict) -> bool:
 	return rang_min_satisfait(character, filtre)
 
 
-def _condition_quete_reussie(character: dict, filtre: dict) -> bool:
+def _condition_quete_nommee(character: dict, cle: str, filtre: dict) -> bool:
 	"""Cette quête a-t-elle été MENÉE À BIEN ? `attendu: false` pour l'inverse — c'est ainsi
 	qu'un PNJ quitte un lieu une fois sa mission accomplie (les paladins du parvis d'Auxerre,
 	partis à Notre-Dame avec le convoi de Lutecia).
 
 	Complément de `quete_active`, qui ne voit plus une quête sortie de `quetes_actives`.
-	Délègue au prédicat PARTAGÉ avec la condition de dialogue homonyme (`quetes.quete_reussie` :
-	archive sans échec), par import PARESSEUX — même idiome que `objectif_atteint`, pour la même
+	Même forme pour `quete_echouee` et `quete_retard`. Délègue aux ensembles PARTAGÉS avec les
+	conditions de dialogue homonymes (`quetes.quetes_reussies` : archive sans échec), par import PARESSEUX — même idiome que `objectif_atteint`, pour la même
 	raison : `utils.quetes` tire bois/expedition/recrutement/marche.
 
 	⚠️ `id` obligatoire (chaîne non vide) et `attendu` booléen, fail-closed sinon — SOUS LA
@@ -434,8 +438,10 @@ def _condition_quete_reussie(character: dict, filtre: dict) -> bool:
 	attendu = (filtre or {}).get("attendu", True)
 	if not isinstance(attendu, bool):
 		return False
-	from utils.quetes import quete_reussie
-	return bool(quete_reussie(character, qid)) is attendu
+	from utils import quetes
+	ids = {"quete_reussie": quetes.quetes_reussies, "quete_echouee": quetes.quetes_echouees,
+		   "quete_retard": quetes.quetes_en_retard}[cle]
+	return (qid in ids(character)) is attendu
 
 
 # Garde-fou de la remontée `lieu_parent` : une chaîne cyclique ou absurdement longue ne doit
@@ -496,8 +502,8 @@ def _clause_remplie(character: dict, condition, get_doc_fn) -> bool:
 	(cle, filtre), = condition.items()
 	if cle == "quete_active":
 		return _condition_quete_active(character, filtre or {}, get_doc_fn)
-	if cle == "quete_reussie":
-		return _condition_quete_reussie(character, filtre or {})
+	if cle in ("quete_reussie", "quete_echouee", "quete_retard"):
+		return _condition_quete_nommee(character, cle, filtre or {})
 	if cle == "quete_reussie_cite":
 		return _condition_quete_reussie_cite(character, filtre or {}, get_doc_fn)
 	if cle == "item":

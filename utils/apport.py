@@ -120,6 +120,10 @@ def offre_spec(pnj_doc: dict) -> dict | None:
 		"recompenses": dict(offre.get("recompenses") or {}),
 		# Rang AFFICHÉ de la quête (badge de la fiche) ; absent ⇒ le défaut du snapshot.
 		"rang": offre.get("rang"),
+		# Échéance DURE en heures réelles : passée, la quête échoue, sans sanction, et ne se
+		# repropose pas (`expirer`). 0 ⇒ sans délai.
+		"expire_h": offre["expire_h"] if isinstance(offre.get("expire_h"), int)
+					and not isinstance(offre["expire_h"], bool) and offre["expire_h"] > 0 else 0,
 		# Où chercher (bouton 🗺️) ; None ⇒ aucune carte.
 		"localisation": localisation_spec(offre.get("localisation")),
 	}
@@ -171,7 +175,8 @@ def etat(character: dict, pnj_doc: dict, lieu_id: str | None, porteurs: list | N
 	reussie = bool(qid) and quetes.quete_reussie(character, qid)
 	return {
 		"apport_offert": bool(spec) and q is None and quetes.quete_active(character, qid) is None
-						 and not (spec["unique"] and reussie),
+						 and not (spec["unique"] and reussie)
+						 and not (spec["expire_h"] and qid in quetes.quetes_echouees(character)),
 		"apport_en_cours": q is not None,
 		"apport_possible": q is not None and reste_a_remettre(q) > 0 and nb_portes(character, q, porteurs) > 0,
 		"apport_accompli": reussie,
@@ -222,6 +227,8 @@ def accepter(character: dict, pnj_doc: dict, lieu_id: str, get_doc_fn=None) -> d
 		# Hors de `objectif` : une collecte n'a pas de lieu de remise ailleurs que chez le donneur.
 		# Copie PROFONDE : le snapshot ne partage rien avec l'offre du doc PNJ.
 		q["localisation"] = copy.deepcopy(spec["localisation"])
+	if spec["expire_h"]:
+		q["expire_at"] = int(quetes.now_epoch()) + spec["expire_h"] * 3600
 	character.setdefault("quetes_actives", []).append(q)
 	return q
 
@@ -239,9 +246,24 @@ def remettre(character: dict, pnj_doc: dict, lieu_id: str,
 	return q, n, quetes.objectif_atteint(character, q), touches
 
 
-def archiver(character: dict, q: dict, now: int) -> None:
-	"""Sort la quête des actives et l'archive RÉUSSIE (mute sans save) — même forme que les
-	autres voies d'archivage (`giver` recopié, lu par `acces.quete_reussie_cite`)."""
+def a_echeance(q: dict) -> bool:
+	"""Collecte confiée par un PNJ avec un délai dur (`expire_h` de l'offre)."""
+	return (q.get("objectif") or {}).get("type") == "collect" and bool(q.get("expire_at"))
+
+
+def expirer(character: dict, now: int) -> list:
+	"""Apports dont le délai est passé : archivés EN ÉCHEC, SANS sanction de réputation (mute
+	sans save). Appelé par `transport.traiter_expirations`. Renvoie les quêtes échues."""
+	echues = [q for q in character.get("quetes_actives", [])
+			  if a_echeance(q) and int(now) >= int(q["expire_at"])]
+	for q in echues:
+		archiver(character, q, int(now), echec=True)
+	return echues
+
+
+def archiver(character: dict, q: dict, now: int, echec: bool = False) -> None:
+	"""Sort la quête des actives et l'archive (mute sans save) — même forme que les autres
+	voies d'archivage (`giver` recopié, lu par `acces.quete_reussie_cite`)."""
 	character["quetes_actives"] = [
 		a for a in character.get("quetes_actives", []) if a.get("id") != q.get("id")
 	]
@@ -249,7 +271,8 @@ def archiver(character: dict, q: dict, now: int) -> None:
 		"id": q.get("id"),
 		"titre": q.get("titre", "—"),
 		"rang": q.get("rang", "F"),
-		"recompenses": dict(q.get("recompenses") or {}),
+		"recompenses": {} if echec else dict(q.get("recompenses") or {}),
+		**({"echec": True} if echec else {}),
 		"giver": q.get("giver"),
 		"termine_at": now,
 	})

@@ -838,6 +838,8 @@ function _apEtat(saisies) {
 		flags: [...(c.flags || [])],
 		quetes_reussies: [...(c.quete_reussie || [])],
 		quetes_actives: [...(c.quete_active || [])],
+		quetes_echouees: [...(c.quete_echouee || [])],
+		quetes_en_retard: [...(c.quete_retard || [])],
 		enigmes_resolues: [...(c.enigme_resolue || [])],
 		events_en_cours: [...(c.event || [])],
 		offres_retenues: [...(c.offre || [])],
@@ -895,6 +897,8 @@ function apercuRendreConditions(inv) {
 	cases('flags', 'Flags');
 	cases('quete_active', 'Quêtes en cours');
 	cases('quete_reussie', 'Quêtes réussies');
+	cases('quete_echouee', 'Quêtes échouées');
+	cases('quete_retard', 'Quêtes réussies en retard');
 	cases('enigme_resolue', 'Énigmes résolues');
 	cases('event', 'Événements en cours');
 	cases('offre', 'Offres retenues');

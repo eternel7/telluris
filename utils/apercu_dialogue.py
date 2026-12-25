@@ -14,7 +14,7 @@
 from utils import pnj
 
 # Clés de condition structurées dont la valeur porte un IDENTIFIANT à inventorier.
-_IDS = ("quete_reussie", "quete_active", "enigme_resolue", "event")
+_IDS = ("quete_reussie", "quete_active", "quete_echouee", "quete_retard", "enigme_resolue", "event")
 
 
 def _conditions(pnj_doc: dict):
@@ -36,7 +36,8 @@ def inventaire_conditions(pnj_doc: dict) -> dict:
 	"""Ce que les conditions de cet arbre testent — de quoi bâtir les cases de l'aperçu."""
 	inv = {"flags": [], "quete_reussie": [], "quete_active": [], "enigme_resolue": [],
 		   "rang_min": [], "relation_min": [], "intro_raison": [], "passages": [],
-		   "offre": [], "commission_donjon": [], "caract_min": [], "event": [], "periode": []}
+		   "offre": [], "commission_donjon": [], "caract_min": [], "event": [], "periode": [],
+		   "quete_echouee": [], "quete_retard": []}
 	for cond in _conditions(pnj_doc):
 		for cle, val in cond.items():
 			if cle in _IDS:
@@ -62,14 +63,16 @@ def inventaire_conditions(pnj_doc: dict) -> dict:
 			elif cle not in pnj.CONDITIONS_STRUCTUREES:
 				_ajouter(inv["flags"], cle)
 	for cle in ("flags", "quete_reussie", "quete_active", "enigme_resolue", "event", "relation_min",
-				"intro_raison", "passages", "offre", "commission_donjon", "caract_min", "periode"):
+				"intro_raison", "passages", "offre", "commission_donjon", "caract_min", "periode",
+				"quete_echouee", "quete_retard"):
 		inv[cle].sort(key=str)
 	return inv
 
 
 def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 	"""Le contexte de `condition_ok` pour l'état coché. `etat` :
-	`{flags: [..], quetes_reussies: [..], quetes_actives: [..], enigmes_resolues: [..],
+	`{flags: [..], quetes_reussies: [..], quetes_actives: [..], quetes_echouees: [..],
+	quetes_en_retard: [..], enigmes_resolues: [..],
 	rangs_guilde: {cite: rang}, relations: {lieu: n}, intro_raison: str, passages: {lieu: n},
 	offres_retenues: [..], donjons_commission: [..], events_en_cours: [..], caracts: {stat: n},
 	periode: "jour" | "nuit", prenom: str}` — tout
@@ -112,6 +115,8 @@ def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 		events_etat={e: {"jours": 0, "enigme": None} for e in textes("events_en_cours")},
 		# Période choisie (aucune ⇒ toute condition `periode` est fausse, comme sans heure).
 		periode=etat.get("periode") if etat.get("periode") in ("jour", "nuit") else None,
+		quetes_echouees=set(textes("quetes_echouees")),
+		quetes_en_retard=set(textes("quetes_en_retard")),
 	)
 
 

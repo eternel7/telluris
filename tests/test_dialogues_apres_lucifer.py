@@ -34,6 +34,8 @@ if _DUMPS:
 	LOT = G.generer(BASE)
 	MONDE = {**BASE, **{d["_id"]: d for d in LOT}}
 
+# Retouchés ensuite par dev/gen_ressorts_emotionnels.py (préfixe `re_`).
+RESSORTS = {"pnj:ombre_d_elise"}
 # Sæmundr reste chez lui (Akureyri) : adapté, mais hors de la forteresse.
 FORTERESSE = "lieu:forteresse_de_l_hekla"
 # Hors sujet : Lucifer lui-même, l'Aélis des témoins (présente seulement APRÈS la descente), le Paradis (au-delà).
@@ -120,7 +122,10 @@ def test_rejouer_l_hekla_le_paradis_et_les_grands_demons_garde_l_adaptation():
 		vus = [d for d in mod.generer(monde, lambda docs: {d["_id"]: "B" for d in docs}) if d["_id"] in G.PNJ]
 		assert vus
 		for d in vus:
-			assert d == {k: v for k, v in monde[d["_id"]].items() if k != "_rev"}, (nom, d["_id"])
+			attendu = copy.deepcopy({k: v for k, v in monde[d["_id"]].items() if k != "_rev"})
+			if d["_id"] in RESSORTS:   # une fois ce lot importé, ses scènes s'ajoutent à l'arbre rejoué
+				_gen("gen_ressorts_emotionnels").nettoyer(attendu)
+			assert d == attendu, (nom, d["_id"])
 
 
 def test_le_joueur_reste_au_neutre():

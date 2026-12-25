@@ -30,4 +30,4 @@ Sa propre quête, elle, continue : comprendre les **portails**, et les dimension
 - **Créée :** 16/09/2026 · **mise à jour :** 16/09/2026
 - **Messages :** 4
 - **Séance complète :** archivée dans `docs/archives/lore/personnages/20260916_ecrire_deux_histoires_d_aelis.md`.
-- **Son arrêt au retour du puits d'Urd :** arbitré le 25/12/2026 (`docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`), avec sa raison et la proposition de Babylone. Son attente au pied de l'arbre est en jeu ; l'annonce ne l'est pas encore.
+- **Son arrêt au retour du puits d'Urd :** arbitré le 25/12/2026 (`docs/archives/lore/personnages/20261225_ressorts_emotionnels.md`), avec sa raison et la proposition de Babylone. En jeu : `dev/gen_ressorts_emotionnels.py`.
