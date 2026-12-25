@@ -77,6 +77,7 @@ Nouvel opérateur de condition **`event`**, accepté **partout** — barrières 
 | Curiosités des Arches, Cour de la merveille, Grande Procession | Service **apport** : rapporter un objet ou une dépouille rare (offre d'un PNJ juré, visible sous la condition `event`) |
 | Pèlerinages d'Aix et de Chartres, Assemblée de Chartres | Service **escorte** : conduire pèlerins ou délégation |
 | Grand Tournoi, jeu de balle de Teotihuacan | **Combat à l'arrivée** dans l'arène ouverte par la fête (`combat_arrivee`) ; défaite à 1 PV comme partout, aucun PvP |
+| Repas du sable | 3 septembre (Auteur, 25/12) : `lieu:sable_du_colisee` ouvert à la fête ET avec un jeton acheté (100 cuivres, vendu dès trois jours avant) ; rencontres, une énigme de paris par édition, fiole en souvenir ; image de la foule sur le sable |
 | Jeux du Colisée | Le **Colisée est accessible hors fête** avec ses combats ordinaires ; pendant les Jeux (4 – 19 septembre), des **offres d'épreuve** sous condition `event` y mettent en scène de plus gros monstres, avec bourse, souvenir et relation de Rome, et le Colisée prend l'**image des Jeux** (§ 3) |
 | Lanternes de Pékin, concours des fêtes | **Énigmes** (`enigme:*`) posées dans un lieu de fête : `event.enigmes` en liste, **une par édition**, tirée de façon **déterministe** par l'année de Telluris ; résolue pour toujours, si bien qu'un joueur qui a tout résolu n'a plus de concours à cette fête |
 

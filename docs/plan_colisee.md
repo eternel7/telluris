@@ -1,6 +1,6 @@
 # Le Colisée rejouable — bestiaire et conception
 
-**État :** choix tranchés par l'Auteur le 25/12/2026 (questionnaire), **rien n'est encore en jeu**. Cadre déjà décidé (`docs/lore/systemes/20261215_fetes_en_jeu.md` § 6) : combats ordinaires toute l'année ; grands jeux du 4 au 19 septembre, plus gros monstres, bourse, souvenir, relation avec Rome, image des Jeux.
+**État :** choix tranchés par l'Auteur le 25/12/2026 (questionnaire), **les combats ne sont pas encore en jeu** (le Repas du sable, § 2 bis, l'est à l'import). Cadre déjà décidé (`docs/lore/systemes/20261215_fetes_en_jeu.md` § 6) : combats ordinaires toute l'année ; grands jeux du 4 au 19 septembre, plus gros monstres, bourse, souvenir, relation avec Rome, image des Jeux.
 
 ## 1. Les monstres, par dangerosité
 
@@ -53,6 +53,11 @@
 - **Rythme** : un combat par jour de Telluris (2 heures réelles) et par personnage. À écrire : ce délai n'existe pas sur une commission.
 - Gains : l'XP des monstres, une bourse modeste. Aucune épreuve de rang : la Guilde garde les siennes.
 - La fosse de l'arc (quête du pape) reste à part.
+
+## 2 bis. Le sable, les nettoyeurs, le Repas (décidé, Auteur 25/12)
+- Le public reste dans les gradins. Le sable est aux combattants et aux **nettoyeurs** : gladiateurs qui rentrent vivante la bête victorieuse (chaîne, magie, longues piques) → le texte d'une **défaite** dans l'arène les montre.
+- **Repas du sable**, 3 septembre : `dev/gen_repas_du_sable.py` (lieu, jeton, cinq PNJ, trois énigmes, souvenir). L'image `colisee_de_rome01` y est réservée.
+- Images à produire, dont la vue ordinaire des gradins et la carte d'eau : `docs/prompts_colisee.md`.
 
 ## 3. Grands jeux (4 – 19 septembre, décidé)
 - `event:rome_jeux_du_colisee` : seize jours de Telluris, soit 32 heures réelles, une fois par mois réel.

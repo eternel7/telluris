@@ -22,6 +22,16 @@ L'aristocratie de Rome est décadente. Elle passe des **orgies** de ses palais a
 
 ?{Les chroniqueurs citent Néron comme le symbole de cette démesure. Sur l'origine de la décadence, les avis divergent : la richesse accumulée des vieilles familles, les flux magiques des quartiers les plus chargés qui auraient altéré les élites, ou une influence plus ancienne. Les mêmes familles financent les bibliothèques les plus prestigieuses et les combats les plus sanglants de l'arène.}?
 
+## Le Colisée
+
+Le Colisée est debout, entier, sans une pierre qui manque. Au sommet, une couronne de mâts tend de grands stores rouges qui avancent au-dessus des gradins ; il fait frais partout, sauf au centre, où le soleil tombe sur le sable. ?{Ce sont des marins de la flotte qui les manœuvrent, au sifflet, comme une voilure.}?
+
+Le sable n'appartient pas au public. Deux sortes de gens y posent le pied : ceux qui combattent, et les **nettoyeurs**. Quand un gladiateur gagne, on l'applaudit. Quand c'est la bête, les gradins se taisent et une grille s'ouvre. Les nettoyeurs sont des gladiateurs, eux aussi ; leur travail est de rentrer vivante celle qui a vaincu. Ils avancent en demi-cercle, de longues piques tendues qui ne la touchent pas, et lui passent une chaîne qu'aucune force ne suffirait à tenir : c'est la magie qui la tient. On n'entend plus que les maillons. Quelqu'un reste au sol, derrière eux, et ils ne le regardent pas encore.
+
+On combat ici toute l'année, un combat par jour et par combattant, chacun à son rang de guilde ou en dessous, jamais au-dessus. Les cages livrent des bêtes et des morts qui marchent ; certains jours, on noie l'arène, et ce qui vient nage. Les **grands jeux** de septembre demandent trois combats dans l'ordre, chacun pire que le précédent, puis la bête de l'année, dont on tait le nom jusqu'au dernier soir.
+
+La veille des grands jeux, une seule fois l'an, on lève la corde de l'escalier : c'est le **Repas du sable**. Des tables sont dressées dans l'arène, les combattants y reçoivent tout ce qu'ils demandent, et qui a pu payer son jeton d'os descend manger parmi eux. On leur touche l'épaule pour la chance, on compare leurs mains, on parie. Les enfants courent saluer les gradins. Avant la nuit, les nettoyeurs ratissent derrière les derniers visiteurs, et le lendemain le sable est lisse.
+
 ## Les portails de Rome
 
 Outre Saint-Pierre, Rome a deux portails transversaux :
@@ -64,3 +74,4 @@ Au retour, le secret de Saint-Pierre pèse aussi sur l'aventurier, **en partie**
 - **Gouvernement :** arbitré le 04/12/2026, avec celui des autres cités, dans la séance [L'influence politique](../systemes/20261201_influence_politique.md) (archive : `docs/archives/lore/systemes/20261201_influence_politique.md`).
 - **La porte de Saint-Pierre (arc du Paradis, rang S) :** cadrage arbitré le 10/12/2026 (convocation papale, cité céleste qui juge, sceller l'issue du Cocyte, malédiction en partie), puis tout le reste le 11/12/2026 (Grégoire elfe, Marozia humaine, épreuve Colisée ou antichambre, quatre facultatives, mur rouge, Gabriel, Raphaël, Uriel et Michel, trace du Révélateur, refus jugé par contumace). Questionnaires reportés dans l'archive ; conception : `docs/plan_paradis.md`.
 - **Métatron, Pétronille, archanges combattus (arbitré le 22/12/2026) :** Métatron **est** Hénoch, qui fut un homme ; le jeu n'en laisse qu'une rumeur et une faille, la vérité n'est jamais dite au joueur. L'ordre gravé ne désigne pas l'aventurier. Mur rouge et porte rouge de Maëlys : reconnus, jamais prouvés. Contumace : Michel, à la porte. En jeu par `dev/gen_quetes_du_paradis.py`.
+- **Le Colisée (arbitré le 25/12/2026) :** l'Auteur réserve le sable aux combattants et aux nettoyeurs (gladiateurs qui ramènent les bêtes victorieuses : chaîne, magie, longues piques) ; ouverture exceptionnelle à qui a payé. Questionnaire : l'occasion est le Repas du sable (3 septembre, veille des jeux), jeton acheté à prix fixe, rencontres, énigme de paris, souvenir. Combats rejouables : bêtes, morts-vivants et arène inondée, son rang et dessous, un par jour, trois combats et une bête aux grands jeux (`docs/plan_colisee.md`, pas encore en jeu). Modèle du Repas : la *cena libera* ; stores et mâts : le *velarium*. Fête en jeu : `dev/gen_repas_du_sable.py`.

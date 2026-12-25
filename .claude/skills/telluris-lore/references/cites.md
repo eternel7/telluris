@@ -76,6 +76,7 @@ Peuplée en jeu ; quartiers : Porte Guillaume, Eure, Basse-Ville, Cloître, Tert
 - **La ville aux deux visages.**
 	- La pieuse : le pape et Saint-Pierre.
 	- La pécheresse : orgies de l'aristocratie, gladiateurs contre les pires monstres au **Colisée**. Personne ne sait pourquoi elle s'est pervertie ; « la Rome actuelle semble ivre de son passé ».
+	- Colisée **intact**, stores rouges sur une couronne de mâts ; sable réservé aux combattants et aux **nettoyeurs** (gladiateurs qui rentrent vivante la bête victorieuse : chaîne, magie, longues piques) ; public payant sur le sable au seul **Repas du sable**, 3 septembre (Auteur, 25/12).
 - **Portail de Saint-Pierre** :
 	- **naturel**, antérieur aux frères ;
 	- peu accessible ;
