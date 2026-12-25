@@ -8,13 +8,18 @@
 #
 # ⚠️ Lore (docs/lore/cites/20260820_decrire_rome_dans_telluris.md) : la piété est celle des Templiers et du pape,
 # gardien d'une porte, SANS lien avec le christianisme ; personne n'explique la décadence.
-# ⚠️ Le Colisée est en bon état (Auteur, 25/12) : `COLISEE_INTACT` dans le style des trois visages.
+# ⚠️ Le Colisée est en bon état (Auteur, 25/12) : `COLISEE_INTACT`, dans les quartiers qui le voient.
 # ⚠️ Images : aucun nom propre, aucun texte, aucun symbole religieux ; tout le monde est habillé.
 
 import re
 import unicodedata
 
 CITE = "lieu:rome"
+
+# Auteur, 25/12 : le Colisée est en BON ÉTAT — jamais la ruine ébréchée d'aujourd'hui. ⚠️ Écrit dans les seuls quartiers
+# d'où on le voit : mis dans tous les prompts, il apparaissait au bout de presque chaque rue, parfois en ruine (lot 2).
+COLISEE_INTACT = ("a colossal oval arena stands there in perfect condition, complete and undamaged, freshly maintained "
+				  "and in daily use, its top cornice one unbroken level line without any notch or gap, never a ruin")
 
 # Toponyme final de l'enseigne → (visage, décor de la rue). Clés = `enseignes.TOPONYMES_PAR_LIEU[CITE]` (testé).
 QUARTIERS = {
@@ -27,13 +32,11 @@ QUARTIERS = {
 								"stone bridge nearby"),
 	"de la Louve": ("sainte", "on a small grassy rise near the mouth of an ancient guarded grotto, a weathered stone "
 							  "she-wolf beside the path"),
-	"du Colisée": ("ivre", ("in the shadow of a colossal oval arena in perfect condition, complete and "
-						   "undamaged, its four full tiers of stone arches and its high outer wall whole all "
-						   "the way round, statues in the arches, still in daily use")),
+	"du Colisée": ("ivre", "in the shadow of the arches of the games: " + COLISEE_INTACT),
 	"du Panthéon": ("ivre", "on a square dominated by a massive round domed temple with a portico of tall granite "
 							"columns"),
-	"du Forum": ("ivre", "among the broken marble columns and half-buried arches of an ancient forum"),
-	"du Palatin": ("ivre", "on a hill of old aristocratic palaces, terraces, umbrella pines and colonnades"),
+	"du Forum": ("ivre", "among the broken marble columns and half-buried arches of an ancient forum; at the far end " + COLISEE_INTACT),
+	"du Palatin": ("ivre", "on a hill of old aristocratic palaces, terraces, umbrella pines and colonnades; far below " + COLISEE_INTACT),
 	"de Suburre": ("ivre", "in a deep narrow lane of tall crowded houses hung with coloured lamps and awnings"),
 	"du Trastevere": ("peuple", "in a winding lane of ochre houses on the working side of the river, laundry strung "
 								"overhead"),
@@ -46,12 +49,9 @@ QUARTIERS = {
 						  "unloaded"),
 }
 
-# Auteur, 25/12 : le Colisée est en BON ÉTAT — jamais la ruine ébréchée d'aujourd'hui, même au loin.
-COLISEE_INTACT = ("If the great oval arena of the city is visible, even far away, it is intact and in use, its outer "
-				  "wall complete and of even height all the way round, never a ruin.")
-
 _SANS_COLOMBAGES = ("Every building is medieval and Roman, {murs}, with low-pitched roofs of terracotta tiles; no "
-					"timber framing; nothing modern. " + COLISEE_INTACT)
+					"timber framing; nothing modern. The shopkeeper "
+					"appears only ONCE in the image, never at both the door and the window.")
 
 VISAGES = {
 	"sainte": {
@@ -273,12 +273,14 @@ AUBERGES = [
 	"Au Batelier Sec du Tibre", "La Treille du Trastevere", "Les Trois Oies de l'Aventin",
 ]
 
-# Félins et Oni : 3 de chaque sur 76 tenanciers (poids de dev/lignees.py), un par visage de la ville.
-TENANCIERS_RARES = {
+# Tenanciers écrits à la main. Félins et Oni : 3 de chaque sur 76 (poids de dev/lignees.py), un par visage de la ville.
+# La brossière : naine sur les deux portraits rendus pour un nain, gardée.
+TENANCIERS_ECRITS = {
 	"La Veilleuse du Borgo": ("felin", "F"), "Le Masque de Plumes de Suburre": ("felin", "M"),
 	"La Fumée d'Olivier de Ripa": ("felin", "F"),
 	"L'Épée au Repos de Saint-Ange": ("oni", "M"), "Les Philtres d'Insomnie du Forum": ("oni", "M"),
 	"La Corde Tendue du Trastevere": ("oni", "F"),
+	"Le Crin et la Main de l'Aventin": ("nain", "F"),
 }
 
 # Tenue et décor du portrait par visage (tirés par lieu) ; `peuple` garde ceux du métier.

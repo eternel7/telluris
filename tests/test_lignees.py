@@ -44,6 +44,6 @@ def test_minoritaires_au_tirage_et_au_choix_de_portrait():
 
 def test_rome_a_ses_felins_et_ses_oni_dans_chaque_visage():
 	labels = {b[1] for b in rome.SAINTE + rome.IVRE + rome.PEUPLE}
-	assert set(rome.TENANCIERS_RARES) <= labels
+	assert set(rome.TENANCIERS_ECRITS) <= labels
 	for r in lignees.MINORITAIRES:
-		assert {rome.visage(l) for l, (race, _) in rome.TENANCIERS_RARES.items() if race == r} == set(rome.VISAGES)
+		assert {rome.visage(l) for l, (race, _) in rome.TENANCIERS_ECRITS.items() if race == r} == set(rome.VISAGES)

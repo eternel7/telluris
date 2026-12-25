@@ -102,15 +102,15 @@ def construire(docs, repertoire):
 	noms_pris = {e.get("nom") for d in docs if isinstance(d.get("pnj"), list) for e in d["pnj"]
 				 if isinstance(e, dict) and e.get("nom")}
 	# Tous les portraits sont neufs : cinq Lignées à parts égales, mêlées ; Félins et Oni,
-	# minoritaires, là où `rome.TENANCIERS_RARES` les écrit.
+	# minoritaires, là où `rome.TENANCIERS_ECRITS` les écrit.
 	tenanciers = [(LIGNEES[i % len(LIGNEES)], "MF"[(i // len(LIGNEES)) % 2]) for i in range(len(boutiques))]
 	rng.shuffle(tenanciers)
 	magasins, rapport = [], []
 	for (cat, label), (race, sexe) in zip(boutiques, tenanciers):
 		nom = spec_outils.tirer_nom(race, sexe, rng, repertoire, noms_pris)
 		noms_pris.add(nom)
-		if label in rome.TENANCIERS_RARES:      # graine à part : les autres tenanciers ne bougent pas
-			race, sexe = rome.TENANCIERS_RARES[label]
+		if label in rome.TENANCIERS_ECRITS:      # graine à part : les autres tenanciers ne bougent pas
+			race, sexe = rome.TENANCIERS_ECRITS[label]
 			nom = spec_outils.tirer_nom(race, sexe, random.Random(f"{GRAINE}|{label}"), repertoire, noms_pris)
 			noms_pris.add(nom)
 		magasins.append({"categorie": cat, "label": label, "pos": list(cases[label]), "nom": nom,

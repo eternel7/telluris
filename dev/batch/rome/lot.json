@@ -3034,8 +3034,8 @@
 		"pnj": [
 			{
 				"character": "pnj:marchand_brosserie",
-				"portrait": "marchand_nain_m_brosserie01.webp",
-				"nom": "Gundar Fouille-Filons"
+				"portrait": "marchand_nain_f_brosserie01.webp",
+				"nom": "Clotilde Fouille-Filons"
 			}
 		]
 	},
