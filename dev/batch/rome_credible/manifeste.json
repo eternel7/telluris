@@ -1,8 +1,9 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/trasvi2mshsel0l1mgot9qmtzh8m370sxkjt",
+	"batch": null,
 	"lots": [
-		"batches/x8tt26fsvxjua1tadqkfa12tqfmh0o7ch09j"
+		"batches/x8tt26fsvxjua1tadqkfa12tqfmh0o7ch09j",
+		"batches/trasvi2mshsel0l1mgot9qmtzh8m370sxkjt"
 	],
 	"images": {
 		"salle_de_l_attente01.webp": "salle_de_l_attente01.webp",
@@ -10,7 +11,9 @@
 		"chemin_de_ronde_celeste01.webp": "chemin_de_ronde_celeste01.webp",
 		"sariel_paradis01.webp": "sariel_paradis01.webp",
 		"raguel_paradis01.webp": "raguel_paradis01.webp",
-		"scribe_oni_f_saint_ange01.webp": "scribe_oni_f_saint_ange01.webp"
+		"scribe_oni_f_saint_ange01.webp": "scribe_oni_f_saint_ange01.webp",
+		"remiel_paradis01.webp": "remiel_paradis01.webp",
+		"chef_des_haleurs_humain_m_ripa01.webp": "chef_des_haleurs_humain_m_ripa01.webp"
 	},
 	"echecs": []
 }
