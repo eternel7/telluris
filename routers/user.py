@@ -63,6 +63,7 @@ from utils import transport
 from utils import recrutement
 from utils import mercenaires
 from utils import acces
+from utils import traces_vecues
 from utils import passe_muraille
 from utils import pnj as pnj_util
 from utils import proprietes
@@ -777,6 +778,9 @@ def _effets_arrivee(character: dict, destination: str, destination_pos: dict,
 	Renvoie le payload `{"moved": 1, …}` de la branche lien."""
 	character["lieu"] = destination
 	character["position"] = destination_pos
+	# Puits d'Uppsala passé pendant le blót, les mains pleines (livre des Archives) : AVANT `lieux_visites`.
+	traces_vecues.noter_puits(character, destination,
+		lambda conds: acces.clauses_remplies(character, conds, get_doc), quetes.now_epoch())
 	# Progression des quêtes « aller en X » (persistée avec le déplacement).
 	quetes.maj_progress_visite(character, destination)
 	# Focalisation : arrivée au lieu guidé → effacée + toast côté client.

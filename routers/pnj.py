@@ -25,6 +25,7 @@ from utils.marche import (
 from utils import pnj
 from utils import portraits_pnj
 from utils import intro
+from utils import traces_vecues
 from utils import transport
 from utils import offres
 from utils import chasse
@@ -1579,6 +1580,9 @@ async def pnj_dialogue_choix(
 		dits_courants = dict(contexte.get("placeholders") or {})
 		contexte = _contexte(character, pnj_doc, lieu_doc, entree)
 		contexte["placeholders"].update(dits_courants)
+	# Scène facultative dont un livre des Archives dépend (utils/traces_vecues) : best-effort.
+	if traces_vecues.noter_dialogue(character, pnj_doc.get("_id"), suivant):
+		save_doc(character)
 	if not suivant or suivant == "fin":
 		reponse["noeud"] = None
 	else:
