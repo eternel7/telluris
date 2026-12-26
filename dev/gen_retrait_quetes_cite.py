@@ -58,24 +58,29 @@ def retirer(perso, cite, par_id, gain=1):
 	return c, relations, retirees
 
 
+def personnage(par_id, nom):
+	persos = [d for d in par_id.values() if d.get("type") == "character" and f"{d.get('prenom')} {d.get('nom')}" == nom]
+	if len(persos) != 1:
+		sys.exit(f"ERREUR : {len(persos)} personnage(s) nommé(s) {nom}")
+	return persos[0]
+
+
 def main():
 	from models.character_stats import QUETE_REUSSITE_RELATION_DELTA
 	if len(sys.argv) < 3:
-		sys.exit(__doc__ or "Usage : gen_retrait_quetes_cite.py \"Prénom Nom\" lieu:cite [dump.json]")
+		sys.exit("Usage : gen_retrait_quetes_cite.py \"Prénom Nom\" lieu:cite [dump.json]")
 	dump = sys.argv[3] if len(sys.argv) > 3 else sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))[-1]
 	with open(dump, encoding="utf-8") as f:
 		par_id = {d["_id"]: d for d in json.load(f)["docs"]}
-	persos = [d for d in par_id.values() if d.get("type") == "character" and f"{d.get('prenom')} {d.get('nom')}" == sys.argv[1]]
-	if len(persos) != 1:
-		sys.exit(f"ERREUR : {len(persos)} personnage(s) nommé(s) {sys.argv[1]}")
-	c, relations, retirees = retirer(persos[0], sys.argv[2], par_id, QUETE_REUSSITE_RELATION_DELTA)
+	perso = personnage(par_id, sys.argv[1])
+	c, relations, retirees = retirer(perso, sys.argv[2], par_id, QUETE_REUSSITE_RELATION_DELTA)
 	with open(SORTIE, "w", encoding="utf-8") as f:
 		json.dump([c, *relations], f, ensure_ascii=False, indent=1)
 	print(f"{len(retirees)} quête(s) retirée(s), {len(relations)} relation(s) corrigée(s) → {SORTIE}")
 	print("Gardés :", sum((q.get("recompenses") or {}).get("xp") or 0 for q in retirees), "XP et",
 		  sum((q.get("recompenses") or {}).get("cuivre") or 0 for q in retirees), "cuivre")
 	for k in c:
-		if c[k] != persos[0].get(k):
+		if c[k] != perso.get(k):
 			print("  modifié :", k)
 	for r in relations:
 		print("  ", r["lieu_id"], par_id[r["_id"]]["value"], "→", r["value"])

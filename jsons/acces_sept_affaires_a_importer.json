@@ -1,5 +1,2197 @@
 [
  {
+  "_id": "pnj:anicius_sept_affaires",
+  "type": "pnj",
+  "nom": "Anicius",
+  "race": "humain",
+  "portrait": "anicius_humain_m_rome01.webp",
+  "description": "Aristocrate du Palatin. Il se dit du sang des anciens césars, et il le croit.",
+  "dialogue": {
+   "noeud_depart": "accueil",
+   "noeuds": {
+    "accueil": {
+     "texte": "Un homme en toge pourpre recule de trois pas, regarde le pied de marbre, avance de deux. « Plus haut, dit-il à personne. Il faut qu'on le voie du Tibre. »",
+     "choix": [
+      {
+       "id": "offre",
+       "label": "« Il vous manque quelque chose ? »",
+       "next": "mefie",
+       "condition": {
+        "apport_offert": true
+       }
+      },
+      {
+       "id": "rappel",
+       "label": "« Pour le sceau… »",
+       "next": "rappel",
+       "condition": {
+        "apport_en_cours": true,
+        "apport_possible": false
+       }
+      },
+      {
+       "id": "remettre",
+       "label": "(Lui tendre le sceau aux lauriers.)",
+       "condition": {
+        "apport_possible": true
+       },
+       "action": {
+        "service": "apport",
+        "op": "remettre"
+       }
+      },
+      {
+       "id": "apres",
+       "label": "« Le sceau vous va bien. »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:le_dernier_empereur"
+        }
+       }
+      },
+      {
+       "id": "rome",
+       "label": "« Rome n'est plus un empire. »",
+       "next": "dit_rome"
+      },
+      {
+       "id": "fin",
+       "label": "(Le laisser à son socle.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "propose": {
+     "texte": "« Le sceau de mes pères. » Il montre son doigt nu. « Sans lui, ce ne sera qu'une statue. Un vieux garde du rempart l'a gardé par-devers lui, Decimus. Il traîne au pied de l'échafaudage. Il dit que je lui dois quelque chose. Tout le monde dit cela. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je lui parlerai. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "accepte": {
+     "texte": "« Ne parlez pas d'argent. Cela gâche les cérémonies. » Il a déjà repris ses trois pas en arrière.",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "rappel": {
+     "texte": "« Decimus. Un ogre, un seul œil, et une mémoire très désagréable. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "remis": {
+     "texte": "Il ne le prend pas tout de suite. Puis il le presse dans sa paume, si fort que la couronne s'y imprime. « Vous voyez. Il me va. » Son regard glisse vers votre sac. « On m'a dit qu'Eutrope vous avait confié des papiers. Quand vous aurez choisi à qui les montrer, repassez me voir. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "apres": {
+     "texte": "Il regarde sa paume. La couronne s'y voit encore.",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "dit_rome": {
+     "texte": "« Vous l'avez dit trop fort. » Il regarde si quelqu'un a entendu. « Les routes se perdent, les alliés comptent leurs sous. Je sais tout cela. Une ville qui ne croit plus en sa grandeur n'a plus de raison de se défendre. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "mefie": {
+     "texte": "« Rien qui regarde un passant. » Il vous détaille des bottes jusqu'au col, et s'arrête au col. « Votre nom ? Vous voyez, il ne me dit rien. Dans cette ville, on est quelqu'un, ou l'on marche derrière quelqu'un. »",
+     "choix": [
+      {
+       "id": "connu",
+       "label": "« On me connaît, à Rome. Demandez. »",
+       "next": "propose",
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "guide",
+       "label": "« Pasquino marche devant moi. »",
+       "next": "propose_guide",
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "plus_tard",
+       "label": "« Je reviendrai. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "propose_guide": {
+     "texte": "Il cherche l'autre toge pourpre des yeux, la trouve, et rajuste la sienne. « Ah. Le guide du pape. » Il baisse la voix. « Qu'il reste où il est. Il s'agit du sceau de mes pères. Un vieux garde du rempart, Decimus, l'a gardé par-devers lui. Il traîne au pied de l'échafaudage. Il dit que je lui dois quelque chose. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je lui parlerai. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    }
+   }
+  },
+  "services": {
+   "apport": {
+    "offre": {
+     "id": "quete:le_dernier_empereur",
+     "titre": "Le dernier empereur",
+     "description": "Anicius fait dresser sa statue au Palatin et veut l'ancien sceau aux lauriers pour la cérémonie. Il dit qu'un vétéran du chantier, Decimus, le lui a volé. Rapportez le sceau à Anicius, au chantier du triomphe.",
+     "item": "item:sceau_des_anicii",
+     "quantite": 1,
+     "unique": true,
+     "recompenses": {
+      "xp": 300,
+      "cuivre": 1500
+     }
+    },
+    "noeuds": {
+     "accepte": "accepte",
+     "partiel": "rappel",
+     "remis": "remis"
+    }
+   }
+  }
+ },
+ {
+  "_id": "pnj:rabirius_sept_affaires",
+  "type": "pnj",
+  "nom": "Rabirius",
+  "race": "nain",
+  "portrait": "rabirius_nain_m_rome01.webp",
+  "description": "Négociant en grain de Ripa. Il prête à plusieurs sénateurs, et ne leur réclame jamais rien.",
+  "dialogue": {
+   "noeud_depart": "accueil",
+   "noeuds": {
+    "accueil": {
+     "texte": "Un nain en fourrure soupèse une poignée de grain et la laisse retomber en écoutant le bruit. « Sec. Dieux merci, sec. »",
+     "choix": [
+      {
+       "id": "offre",
+       "label": "« On dit que vous avez perdu des convois. »",
+       "next": "mefie",
+       "condition": {
+        "apport_offert": true
+       }
+      },
+      {
+       "id": "rappel",
+       "label": "« Vos bordereaux… »",
+       "next": "rappel",
+       "condition": {
+        "apport_en_cours": true,
+        "apport_possible": false
+       }
+      },
+      {
+       "id": "remettre",
+       "label": "(Lui remettre les trois bordereaux.)",
+       "condition": {
+        "apport_possible": true
+       },
+       "action": {
+        "service": "apport",
+        "op": "remettre"
+       }
+      },
+      {
+       "id": "apres",
+       "label": "« Vos associés sont rassurés ? »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:le_prix_du_grain"
+        }
+       }
+      },
+      {
+       "id": "prix",
+       "label": "« Le pain est cher. »",
+       "next": "dit_prix"
+      },
+      {
+       "id": "fin",
+       "label": "(Le laisser à ses sacs.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "propose": {
+     "texte": "« Trois. » Il essuie un œil sec. « Retrouvez-moi les bordereaux, que mes associés du Sénat voient bien que je n'y suis pour rien. Ils doivent traîner dans les caves. On n'y descend plus trop, à cause des bêtes. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je descendrai. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "accepte": {
+     "texte": "« Fausta a la barre de la trappe. Et n'écoutez pas trop le vieux Vibius. Il compte tout haut. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "rappel": {
+     "texte": "« Trois feuillets, dans les caves. Fausta vous ouvrira. Prenez une lampe, et pas de fromage. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "remis": {
+     "texte": "Il les lit à bout de bras, et un coin de sa bouche remonte. « Perdus. C'est écrit. » Il les plie très petit. « Vous avez causé avec Vibius, on m'a dit. Un homme fatigué. S'il vous a donné quelque chose, revenez m'en parler avant d'en parler. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "apres": {
+     "texte": "« Ils dorment. » Il n'a pas l'air d'en dire autant de lui.",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "dit_prix": {
+     "texte": "« Le grain est rare. » Un sac crève derrière lui ; il y pose le pied sans se retourner. « On m'accuse, vous savez. On accuse toujours celui qui en a encore. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "mefie": {
+     "texte": "« Perdu ? Qui dit perdu ? » Le grain lui file entre les doigts. « Votre tête ne me dit rien. Je ne parle de mes pertes qu'aux gens qu'on connaît en ville. Ou à ceux que quelqu'un m'amène. »",
+     "choix": [
+      {
+       "id": "connu",
+       "label": "« Demandez mon nom sur le quai. »",
+       "next": "propose",
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "guide",
+       "label": "« C'est Pasquino qui m'amène. »",
+       "next": "propose_guide",
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "plus_tard",
+       "label": "« Je reviendrai. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "propose_guide": {
+     "texte": "Le nain referme le poing sur son grain. « Lui. » Il compte les pas qui le séparent du guide, puis ceux qui le séparent de l'eau. « Trois convois. Retrouvez-moi les bordereaux, ils doivent traîner dans les caves. On n'y descend plus trop, à cause des bêtes. Et lui, qu'il ne descende pas derrière vous. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je descendrai. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    }
+   }
+  },
+  "services": {
+   "apport": {
+    "offre": {
+     "id": "quete:le_prix_du_grain",
+     "titre": "Le prix du grain",
+     "description": "Rabirius, négociant à Ripa, a perdu trois convois de grain entre le port et ses entrepôts. Il veut qu'on en retrouve les bordereaux. Voyez les gens du quai : Fausta, qui tient la trappe des caves, et l'ancien comptable Vibius.",
+     "item": "item:bordereaux_des_trois_convois",
+     "quantite": 1,
+     "unique": true,
+     "recompenses": {
+      "xp": 300,
+      "cuivre": 1500
+     }
+    },
+    "noeuds": {
+     "accepte": "accepte",
+     "partiel": "rappel",
+     "remis": "remis"
+    }
+   }
+  }
+ },
+ {
+  "_id": "pnj:apicius_sept_affaires",
+  "type": "pnj",
+  "nom": "Apicius",
+  "race": "ogre",
+  "portrait": "apicius_ogre_m_rome01.webp",
+  "description": "Le meilleur hôte du Palatin. Ses menus sont copiés dans toute la ville, par des gens qui n'en ont mangé que l'odeur.",
+  "dialogue": {
+   "noeud_depart": "accueil",
+   "noeuds": {
+    "accueil": {
+     "texte": "Un ogre immense tient une cuillère minuscule. Il goûte, ferme les yeux, et fait signe qu'on jette le reste.",
+     "choix": [
+      {
+       "id": "offre",
+       "label": "« Vous cherchez des bras ? »",
+       "next": "mefie",
+       "condition": {
+        "apport_offert": true
+       }
+      },
+      {
+       "id": "rappel",
+       "label": "« Votre caisse… »",
+       "next": "rappel",
+       "condition": {
+        "apport_en_cours": true,
+        "apport_possible": false
+       }
+      },
+      {
+       "id": "remettre",
+       "label": "(Déposer la caisse froide à ses pieds.)",
+       "condition": {
+        "apport_possible": true
+       },
+       "action": {
+        "service": "apport",
+        "op": "remettre"
+       }
+      },
+      {
+       "id": "apres",
+       "label": "« Il reste du dessert ? »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:le_banquet_des_derniers_jours"
+        }
+       }
+      },
+      {
+       "id": "danger",
+       "label": "« Vos goûteurs sont malades. »",
+       "next": "dit_danger"
+      },
+      {
+       "id": "fin",
+       "label": "(S'incliner.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "propose": {
+     "texte": "« Je cherche une caisse. » La cuillère fait un petit rond. « Mon dernier service. On me l'a apportée de très loin, et de très bas. Mon cuisinier est parti avec, par dépit. Matius. Il doit cuire des soupes au Trastevere. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je vous la ramène. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "accepte": {
+     "texte": "« Gardez-la froide. Et ne l'ouvrez pas, vous auriez faim. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "rappel": {
+     "texte": "« Le vingt-deuxième service ! Que voulez-vous que je serve après le vingt et unième ? Du fromage ? »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "remis": {
+     "texte": "On applaudit la caisse. Puis un serviteur entre en courant, de la suie au visage, et s'arrête, parce que personne ne s'arrête. « Le Trastevere brûle. La fontaine est à sec. » Derrière les colonnes, le ciel est orange. Les convives se tournent vers leur hôte. « Après le dessert, dit Apicius. On enverra les gardes. »\n\nUne naine vous regarde, près du mur. Elle touche la clé pendue à son cou.",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ],
+     "image": "incendie_du_trastevere01.webp"
+    },
+    "apres": {
+     "texte": "« Toujours. » Il regarde la porte par où l'on emporte les plats.",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "dit_danger": {
+     "texte": "« Un plat sans danger est un plat que n'importe qui peut manger. » Il choisit un pétale et le pose sur sa langue. « Demain, ils raconteront qu'ils en étaient. Vous verrez. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "mefie": {
+     "texte": "« Des bras, j'en ai quarante. » La cuillère vous désigne. « Un visage, cela se présente. Je ne confie rien à un convive que personne n'a invité. Que Rome me dise votre nom, ou que l'on vous tienne la porte. »",
+     "choix": [
+      {
+       "id": "connu",
+       "label": "« Rome connaît mon nom. »",
+       "next": "propose",
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "guide",
+       "label": "« Pasquino m'a tenu la porte. »",
+       "next": "propose_guide",
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "plus_tard",
+       "label": "« Je reviendrai. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "propose_guide": {
+     "texte": "La cuillère s'arrête en l'air. « Il a mangé ? » Il fait signe qu'on lui porte un plat, n'importe lequel, vite. « Qu'on le serve, et qu'il ne compte pas mes goûteurs. » Puis, plus bas : « Je cherche une caisse. Mon dernier service. Mon cuisinier est parti avec, Matius. Il doit cuire des soupes au Trastevere. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je vous la ramène. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    }
+   }
+  },
+  "services": {
+   "apport": {
+    "offre": {
+     "id": "quete:le_banquet_des_derniers_jours",
+     "titre": "Le banquet des derniers jours",
+     "description": "Apicius donne un banquet de vingt-deux services. La caisse du dernier a disparu avec le cuisinier Matius, renvoyé, qui loge au Trastevere, ruelle des Porteuses-d'Eau. Rapportez-la dans la salle du grand banquet. Sur place, la goûteuse Chreste sait pourquoi il est parti.",
+     "item": "item:caisse_du_dernier_service",
+     "quantite": 1,
+     "unique": true,
+     "recompenses": {
+      "xp": 300,
+      "cuivre": 1500
+     }
+    },
+    "noeuds": {
+     "accepte": "accepte",
+     "partiel": "rappel",
+     "remis": "remis"
+    }
+   }
+  }
+ },
+ {
+  "_id": "pnj:caecilia_sept_affaires",
+  "type": "pnj",
+  "nom": "Cæcilia",
+  "race": "hobbit",
+  "portrait": "caecilia_hobbit_f_rome01.webp",
+  "description": "Dame d'une bonne famille du Palatin. Elle cherche son fils sans le dire.",
+  "dialogue": {
+   "noeud_depart": "accueil",
+   "noeuds": {
+    "accueil": {
+     "texte": "Une hobbit voilée est assise devant deux couverts. La soupe ne fume plus. Quand la porte s'ouvre, elle regarde d'abord la taille de qui entre.",
+     "choix": [
+      {
+       "id": "offre",
+       "label": "« Vous attendez quelqu'un ? »",
+       "next": "mefie",
+       "condition": {
+        "apport_offert": true
+       }
+      },
+      {
+       "id": "rappel",
+       "label": "« À propos de Lucius… »",
+       "next": "rappel",
+       "condition": {
+        "apport_en_cours": true,
+        "apport_possible": false
+       }
+      },
+      {
+       "id": "remettre",
+       "label": "(Poser l'anneau devant elle.)",
+       "condition": {
+        "apport_possible": true
+       },
+       "action": {
+        "service": "apport",
+        "op": "remettre"
+       }
+      },
+      {
+       "id": "apres",
+       "label": "« Des nouvelles de Lucius ? »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:les_chambres_de_marozia_liberer"
+        }
+       }
+      },
+      {
+       "id": "apres_1",
+       "label": "« Des nouvelles de Lucius ? »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:les_chambres_de_marozia_proteger"
+        }
+       }
+      },
+      {
+       "id": "apres_2",
+       "label": "« Des nouvelles de Lucius ? »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:les_chambres_de_marozia_allier"
+        }
+       }
+      },
+      {
+       "id": "apres_3",
+       "label": "« Des nouvelles de Lucius ? »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:les_chambres_de_marozia_exploiter"
+        }
+       }
+      },
+      {
+       "id": "fin",
+       "label": "(La laisser à sa soupe.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "propose": {
+     "texte": "« Mon fils dîne ici le mardi. » On n'est pas mardi. « Il a vingt-six ans, il fait ce qu'il veut. Il est allé à une réception, chez Marozia. Il n'en est pas revenu fâché, ni ivre. Il n'en est pas revenu. » Elle redresse le second couvert. « Demandez sans demander. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Comment s'appelle-t-il ? »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "accepte": {
+     "texte": "« Lucius. » Elle regarde autour d'elle, comme si le prénom avait fait du bruit. « Marozia vous parlera peut-être, dans l'antichambre. Elle parle volontiers aux gens qui ne sont personne. Pardon. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "rappel": {
+     "texte": "« Chez Marozia. Et puis à Suburre, il parlait d'une maison avec des lampes. Il disait : tu ne comprendrais pas. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "remis": {
+     "texte": "Elle le passe à son pouce. Il tient. « Il est vivant. » Elle ne pose pas la question suivante tout de suite. « Il aurait pu sortir, et il ne l'a pas fait. Il y a quelqu'un d'autre, dans cette maison. » Elle pousse vers vous le second couvert. « Faites ce que vous croyez juste. Mais faites-le vite. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "apres": {
+     "texte": "« Il a mangé, mardi. » Elle remue sa soupe, qui fume. « Il n'a pas parlé. Il a mangé. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "mefie": {
+     "texte": "« Personne. » Elle pose la main sur le second couvert. « On m'a déjà posé des questions. Des gens très aimables, que nul ici ne connaissait. » Elle regarde la porte, puis vous. « Qui répond de vous ? »",
+     "choix": [
+      {
+       "id": "connu",
+       "label": "« Interrogez la salle. On me connaît. »",
+       "next": "propose",
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "guide",
+       "label": "« Pasquino, le guide du pape. »",
+       "next": "propose_guide",
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "plus_tard",
+       "label": "« Je reviendrai. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "propose_guide": {
+     "texte": "« Il dîne là, parfois. Dos au mur. » Elle tire le second couvert vers elle. « Mon fils dîne ici le mardi. Il a vingt-six ans. Il est allé à une réception, chez Marozia. Il n'en est pas revenu. » Ses doigts lissent la nappe, longtemps. « Demandez sans demander. Et ne lui demandez pas, à lui. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Comment s'appelle-t-il ? »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    }
+   }
+  },
+  "services": {
+   "apport": {
+    "offre": {
+     "id": "quete:les_chambres_de_marozia",
+     "titre": "Les chambres de Marozia",
+     "description": "Lucius, le fils adulte de Cæcilia, a disparu après une réception chez Marozia. Cherchez-le discrètement : l'antichambre de Marozia, puis la maison des lampes, à Suburre. Rapportez à Cæcilia, à La Table des Sept Péchés, une preuve qu'il est en vie.",
+     "item": "item:anneau_de_lucius",
+     "quantite": 1,
+     "unique": true,
+     "recompenses": {
+      "xp": 300,
+      "cuivre": 1500
+     }
+    },
+    "noeuds": {
+     "accepte": "accepte",
+     "partiel": "rappel",
+     "remis": "remis"
+    }
+   }
+  }
+ },
+ {
+  "_id": "pnj:hilaire_curie_sept_affaires",
+  "type": "pnj",
+  "nom": "Hilaire",
+  "race": "hobbit",
+  "portrait": "greffier_hobbit_m_saint_ange01.webp",
+  "description": "Greffier du Château Saint-Ange le matin, de la Curie l'après-midi.",
+  "dialogue": {
+   "noeud_depart": "accueil",
+   "noeuds": {
+    "accueil": {
+     "texte": "Hilaire écrit devant douze coussins vides. « Séance ouverte. Présents : moi. » Il trempe sa plume. « Le matin, j'écris pour le pape. L'après-midi, pour ceux qui ne sont pas venus. »",
+     "choix": [
+      {
+       "id": "offre",
+       "label": "« C'est votre ami qui est tombé ? »",
+       "next": "mefie",
+       "condition": {
+        "apport_offert": true
+       }
+      },
+      {
+       "id": "rappel",
+       "label": "« Pour Filocalus… »",
+       "next": "rappel",
+       "condition": {
+        "apport_en_cours": true,
+        "apport_possible": false
+       }
+      },
+      {
+       "id": "remettre",
+       "label": "(Lui remettre l'estampage.)",
+       "condition": {
+        "apport_possible": true
+       },
+       "action": {
+        "service": "apport",
+        "op": "remettre"
+       }
+      },
+      {
+       "id": "apres",
+       "label": "« Vous pensez encore à lui ? »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:les_noms_effaces"
+        }
+       }
+      },
+      {
+       "id": "don",
+       "label": "« Frontin dit que tout est écrit chez vous. »",
+       "condition": {
+        "don_recu": false,
+        "enigme_resolue": {
+         "id": "enigme:le_senat_des_absents"
+        },
+        "quete_active": {
+         "id": "quete:le_senat_des_absents"
+        }
+       },
+       "action": {
+        "service": "don"
+       }
+      },
+      {
+       "id": "don_apres",
+       "label": "« Frontin dit que tout est écrit chez vous. »",
+       "condition": {
+        "don_recu": false,
+        "enigme_resolue": {
+         "id": "enigme:le_senat_des_absents"
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:le_senat_des_absents"
+         },
+         {
+          "id": "quete:le_senat_des_absents_batir",
+          "attendu": false
+         },
+         {
+          "id": "quete:le_senat_des_absents_forcer",
+          "attendu": false
+         },
+         {
+          "id": "quete:le_senat_des_absents_temple",
+          "attendu": false
+         },
+         {
+          "id": "quete:le_senat_des_absents_abandonner",
+          "attendu": false
+         }
+        ]
+       },
+       "action": {
+        "service": "don"
+       }
+      },
+      {
+       "id": "savoir",
+       "label": "« Vous saviez, et vous n'avez rien dit ? »",
+       "next": "dit_savoir",
+       "condition": {
+        "enigme_resolue": {
+         "id": "enigme:le_senat_des_absents"
+        }
+       }
+      },
+      {
+       "id": "rc_familles",
+       "label": "« Que veulent les quatre familles ? »",
+       "next": "rc_familles"
+      },
+      {
+       "id": "fin",
+       "label": "(Laisser la plume courir.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "propose": {
+     "texte": "« Nous nous écrivions. Trente ans. Nous nous étions vus deux fois. » Il déplie un billet et le lit sans l'intonation : « Les noms que vous m'avez demandé de graver ne sont pas ceux qui devraient être là. » Il le replie dans les mêmes plis. « C'est moi qui lui avais transmis la commande. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je vais voir l'atelier. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "accepte": {
+     "texte": "« Prisca, son apprentie, n'a rien voulu déplacer. Dites-lui… » Il cherche. Il écrit. Il barre. « Ne lui dites rien. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "rappel": {
+     "texte": "« L'atelier est près du Capitole. Je veux savoir ce qu'il a vu sur cette pierre. Seulement cela. Pour commencer. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "remis": {
+     "texte": "Il l'approche de la lampe. Sous le nom des Crescentii, un autre apparaît, puis un troisième. « Ils se grattent les uns les autres. Depuis toujours. » Sa plume court, s'arrête. « J'ai recopié tout cela, moi, sans regarder dessous. » Il range le billet dans la page. « S'il existe d'autres pierres, réfléchissez avant de me les apporter. Je ne sais que garder. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "apres": {
+     "texte": "« Il y a une lettre, sur mon bureau. Je l'avais commencée avant. » Il trempe sa plume. « Je la finis un peu chaque jour. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "don_fait": {
+     "texte": "Il descend de son tabouret, ce qui l'oblige à lâcher sa plume. Quarante ans de séances, sanglés de cuir. « Les dates, les signatures, le dépôt où dort le plomb. Personne ne me les a jamais demandés. » Il hésite. « Je conserve les décisions. Je ne les prends pas. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "don_trop_lourd": {
+     "texte": "« Vous n'avez plus de place. Videz vos poches, et revenez. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "dit_savoir": {
+     "texte": "La plume s'arrête. « J'ai tout écrit. » Il regarde la page, puis ses doigts, tachés jusqu'à la deuxième phalange. « J'ai cru que c'était la même chose. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "rc_familles": {
+     "texte": "Il tire quatre rubans d'un tiroir. « Crescentii : les carrières, les maçons, et un château qu'on leur rendrait. Pierleoni : les quais, et un péage partout où l'on passe. Frangipani : les jeux, les paris, la première place. » Il pose le quatrième, tout seul. « Colonna : néant. J'écris cela depuis vingt ans. Et rien ne se vote quand ils toussent. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "mefie": {
+     "texte": "La plume reste en l'air. « Je dois écrire qui me le demande. » Il attend, la pointe au-dessus de la page. « Un nom que la ville connaît, ou le nom de qui vous conduit. L'un des deux. Sinon la ligne reste blanche, et moi, je me tais. »",
+     "choix": [
+      {
+       "id": "connu",
+       "label": "« Écrivez le mien. On le connaît. »",
+       "next": "propose",
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "guide",
+       "label": "« Pasquino me conduit. »",
+       "next": "propose_guide",
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "plus_tard",
+       "label": "« Je reviendrai. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "propose_guide": {
+     "texte": "Il écrit quatre lettres et s'arrête. « Je le mets souvent, ce nom-là. » Son doigt remonte la colonne, hésite, et il tourne la page. « Filocalus m'écrivait depuis trente ans. Son dernier billet dit que les noms qu'on lui a fait graver ne sont pas ceux qui devraient être là. C'est moi qui lui avais transmis la commande. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je vais voir l'atelier. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    }
+   }
+  },
+  "services": {
+   "apport": {
+    "offre": {
+     "id": "quete:les_noms_effaces",
+     "titre": "Les noms effacés",
+     "description": "Le graveur Filocalus est tombé de son échafaudage après avoir envoyé un message au greffier Hilaire. Voyez son atelier, près du Capitole, et son apprentie Prisca. Hilaire, à la Curie, veut savoir ce qu'il y avait sur la dernière pierre.",
+     "item": "item:estampage_de_la_derniere_pierre",
+     "quantite": 1,
+     "unique": true,
+     "recompenses": {
+      "xp": 300,
+      "cuivre": 1000
+     }
+    },
+    "noeuds": {
+     "accepte": "accepte",
+     "partiel": "rappel",
+     "remis": "remis"
+    }
+   },
+   "don": {
+    "item": "item:proces_verbaux_d_hilaire",
+    "quantite": 1,
+    "cout_cuivre": 0,
+    "unique": true,
+    "unique_porteurs": true,
+    "noeuds": {
+     "fait": "don_fait",
+     "sans_fonds": "don_fait",
+     "trop_charge": "don_trop_lourd"
+    }
+   }
+  }
+ },
+ {
+  "_id": "pnj:carpophore_salle_sept_affaires",
+  "type": "pnj",
+  "nom": "Carpophore",
+  "race": "nain",
+  "portrait": "nettoyeur_nain_m_colisee01.webp",
+  "description": "Gladiateur et chef des nettoyeurs du Colisée.",
+  "dialogue": {
+   "noeud_depart": "accueil",
+   "noeuds": {
+    "accueil": {
+     "texte": "Carpophore graisse une chaîne déjà grasse. Il s'est assis de façon à voir la porte, et le tablier pendu au dernier clou.",
+     "choix": [
+      {
+       "id": "offre",
+       "label": "« On m'a dit que vous ne dormiez plus. »",
+       "next": "mefie",
+       "condition": {
+        "apport_offert": true
+       }
+      },
+      {
+       "id": "rappel",
+       "label": "« Pour Titus… »",
+       "next": "rappel",
+       "condition": {
+        "apport_en_cours": true,
+        "apport_possible": false
+       }
+      },
+      {
+       "id": "remettre",
+       "label": "(Lui donner le constat de Galien.)",
+       "condition": {
+        "apport_possible": true
+       },
+       "action": {
+        "service": "apport",
+        "op": "remettre"
+       }
+      },
+      {
+       "id": "apres",
+       "label": "« On les entend d'ici. »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:le_sang_du_colisee"
+        }
+       }
+      },
+      {
+       "id": "tablier",
+       "label": "« À qui est ce tablier ? »",
+       "next": "dit_tablier"
+      },
+      {
+       "id": "fin",
+       "label": "(Le laisser à la porte.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "propose": {
+     "texte": "« Quand c'est la bête qui gagne, on passe devant. On le regarde pas. » Il arrête la chaîne. « Lui, je l'ai regardé. Il avait un bandage sous le gant. On met pas un bandage à un mort. » Il montre l'escalier du menton. « Le médecin écrit tout. Il me dira rien, à moi. J'ai pas les mots. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« J'irai lui parler. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "accepte": {
+     "texte": "« Je veux le nom de celui qui a dit oui. Pas la bête. La bête, je l'ai rentrée. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "rappel": {
+     "texte": "« Galien, à l'infirmerie. Le lit du fond. On l'a laissé fait. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "remis": {
+     "texte": "Il lit en suivant du doigt. Il y arrive. « Batiatus. » Dehors, quelque chose cède, puis des cris, puis la chaîne d'une herse. Un nettoyeur passe la tête. « C'est Crixus et les autres. Ils ont pris les geôles. Ils ont ouvert les cages. » Carpophore se lève. Dans les gradins, au-dessus, la foule tape des pieds : elle croit que c'est au programme.",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "apres": {
+     "texte": "« Ils sont à trois portes. » Il n'a pas repris la chaîne.",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "dit_tablier": {
+     "texte": "« Au prochain. » Il tire un maillon vers lui. « Titus devait venir avec nous, après la saison. Il avait déjà choisi sa pique. Une trop courte. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "mefie": {
+     "texte": "« On dit. » La chaîne repart. « Qui, on ? Vous, je vous remets pas. Ceux que je remets pas, ici, c'est des parieurs. » Il trempe son chiffon. « Trouvez quelqu'un qui réponde de vous. Ou toute la ville, ça m'ira. »",
+     "choix": [
+      {
+       "id": "connu",
+       "label": "« La ville me connaît. »",
+       "next": "propose",
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "guide",
+       "label": "« Pasquino m'attend à la grille. »",
+       "next": "propose_guide",
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "plus_tard",
+       "label": "« Je reviendrai. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "propose_guide": {
+     "texte": "La graisse goutte sur sa botte. Il ne l'essuie pas. « À la grille. Oui. » Il vous regarde les épaules, puis les pieds, comme on prend une mesure. « Ceux qu'il amène, d'habitude, j'ai pas l'occasion de leur parler. » Il pousse un tabouret vers vous. « Titus. C'est la bête qui a gagné, il paraît. Il avait un bandage sous le gant. On met pas un bandage à un mort. Le médecin écrit tout, là-haut. Il me dira rien, à moi. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« J'irai lui parler. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    }
+   }
+  },
+  "services": {
+   "apport": {
+    "offre": {
+     "id": "quete:le_sang_du_colisee",
+     "titre": "Le sang du Colisée",
+     "description": "Titus est mort sur le sable. Carpophore, chef des nettoyeurs, a vu sur son corps des blessures plus vieilles que le combat. Voyez Galien, à l'infirmerie du Colisée, et rapportez à Carpophore le nom de celui qui l'a envoyé là.",
+     "item": "item:constat_de_galien",
+     "quantite": 1,
+     "unique": true,
+     "recompenses": {
+      "xp": 300,
+      "cuivre": 500
+     }
+    },
+    "noeuds": {
+     "accepte": "accepte",
+     "partiel": "rappel",
+     "remis": "remis"
+    }
+   }
+  }
+ },
+ {
+  "_id": "pnj:aurelia_sept_affaires",
+  "type": "pnj",
+  "nom": "Aurelia",
+  "race": "ogre",
+  "portrait": "aurelia_ogre_f_rome01.webp",
+  "description": "Porteuse d'eau du Trastevere. Trente voisins l'ont choisie pour parler au Sénat, parce qu'on l'entend.",
+  "dialogue": {
+   "noeud_depart": "accueil",
+   "noeuds": {
+    "accueil": {
+     "texte": "Une ogresse pose son joug contre la fontaine sèche. Il y a deux creux dans la pierre, à sa mesure. « Si c'est pour boire, faut aller au Champ de Mars. Si c'est pour regarder, regardez. »",
+     "choix": [
+      {
+       "id": "offre",
+       "label": "« Que vous a répondu le Sénat ? »",
+       "next": "mefie",
+       "condition": {
+        "apport_offert": true
+       }
+      },
+      {
+       "id": "rappel",
+       "label": "« Pour le relevé… »",
+       "next": "rappel",
+       "condition": {
+        "apport_en_cours": true,
+        "apport_possible": false
+       }
+      },
+      {
+       "id": "remettre",
+       "label": "(Lui donner le relevé de la conduite.)",
+       "condition": {
+        "apport_possible": true
+       },
+       "action": {
+        "service": "apport",
+        "op": "remettre"
+       }
+      },
+      {
+       "id": "apres",
+       "label": "« Comment va le petit de la veuve ? »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:le_senat_des_absents_batir"
+        }
+       }
+      },
+      {
+       "id": "apres_1",
+       "label": "« Comment va le petit de la veuve ? »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:le_senat_des_absents_forcer"
+        }
+       }
+      },
+      {
+       "id": "apres_2",
+       "label": "« Comment va le petit de la veuve ? »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:le_senat_des_absents_temple"
+        }
+       }
+      },
+      {
+       "id": "apres_abandonner",
+       "label": "« Comment va le petit de la veuve ? »",
+       "next": "apres_abandonner",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:le_senat_des_absents_abandonner"
+        }
+       }
+      },
+      {
+       "id": "rc_course",
+       "label": "« Carbo attend un jour. »",
+       "next": "rc_course",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:le_jour_sans_barges"
+         },
+         {
+          "id": "quete:le_jour_sans_barges_soutenir",
+          "attendu": false
+         },
+         {
+          "id": "quete:le_jour_sans_barges_vendre",
+          "attendu": false
+         },
+         {
+          "id": "quete:le_jour_sans_barges_negocier",
+          "attendu": false
+         }
+        ],
+        "transport_offert": true
+       }
+      },
+      {
+       "id": "rc_relance",
+       "label": "« Votre cordon… »",
+       "next": "rc_relance",
+       "condition": {
+        "quete_active": {
+         "id": "quete:le_jour_sans_barges_soutenir"
+        }
+       }
+      },
+      {
+       "id": "rc_course_apres",
+       "label": "« Vous avez posé votre joug ? »",
+       "next": "rc_course_apres",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:le_jour_sans_barges_soutenir"
+         }
+        ]
+       }
+      },
+      {
+       "id": "rc_joug",
+       "label": "« Si vous posiez votre joug, un matin ? »",
+       "next": "rc_joug",
+       "condition": {
+        "quete_active": {
+         "id": "quete:le_jour_sans_barges"
+        }
+       }
+      },
+      {
+       "id": "fin",
+       "label": "(La laisser à ses seaux.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "propose": {
+     "texte": "« De m'asseoir. » Elle rit, mais ses seaux ne bougent pas. « On était trente. Ils ont été très polis. Y a de l'argent, y a des maçons, y a tout. Il manque un papier. Le petit de la veuve a la fièvre, lui, il sait pas qu'il manque un papier. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je vais le chercher, ce papier. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "accepte": {
+     "texte": "« Frontin, à la Curie. C'est un brave homme. C'est ça, le pire. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "rappel": {
+     "texte": "« Frontin en haut, Cocceius ici. Moi, je fais la route du Champ de Mars. Huit voyages, aujourd'hui. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "remis": {
+     "texte": "Elle le tient à l'envers, puis à l'endroit. « C'est tout ? » Un trait, une voûte, six mesures. « Trente-huit ans pour ça. » Elle le passe à Cocceius, qui le passe à la veuve, qui le passe au tanneur. « Bon. Maintenant, faut quelqu'un pour décider. Et vous avez déjà vu ce qui se passe, quand on attend quelqu'un. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "apres": {
+     "texte": "« Il a mangé. » Elle touche le bois de son joug.",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "apres_abandonner": {
+     "texte": "« On lui rapporte l'eau du Champ de Mars. » Elle remet le joug sur ses épaules. « Douze voyages, maintenant. Mon fils commence demain. »",
+     "choix": [
+      {
+       "id": "retour",
+       "label": "(Revenir à la conversation.)",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "rc_course": {
+     "texte": "« Le jour, c'est l'eau qui le dit. » Elle dénoue le cordon d'un seau. « On prévient personne. Si on prévient, c'est une demande. Si on prévient pas, c'est un matin. » Elle vous regarde. « Y aura rien à manger non plus chez nous, ce jour-là. »",
+     "choix": [
+      {
+       "id": "rc_course_accepter",
+       "label": "« Je lui porte. »",
+       "condition": {
+        "transport_offert": true
+       },
+       "action": {
+        "service": "transport",
+        "op": "accepter"
+       }
+      },
+      {
+       "id": "rc_course_refuser",
+       "label": "« Je vais y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rc_course_accepte": {
+     "texte": "Elle fait un seul nœud, au bout. « Il saura compter. »",
+     "choix": [
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "rc_course_charge": {
+     "texte": "Vos bras sont pleins. Il faudra poser quelque chose avant de repartir.",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rc_relance": {
+     "texte": "« Au quai. Dans sa main à lui. Si vous le montrez à quelqu'un, on aura prévenu. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rc_course_apres": {
+     "texte": "« Toute une matinée. » Elle se frotte la nuque. « Au Palatin, ils ont envoyé un petit demander si on était malades. On lui a donné à boire. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rc_joug": {
+     "texte": "« Ici, on aurait soif. On a l'habitude. » Elle regarde vers le Palatin. « Là-haut, leurs fontaines à vin, qui est-ce qui les tient fraîches ? » Elle n'avait jamais posé la question à voix haute.",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "mefie": {
+     "texte": "« Et ça vous fait quoi ? » Elle ne lâche pas le joug. « Des gens qui posent la question, j'en ai eu trois. Ils notent, ils s'en vont. On vous connaît, en ville ? Quelqu'un vous amène ? »",
+     "choix": [
+      {
+       "id": "connu",
+       "label": "« On me connaît, oui. Que vous a-t-on répondu ? »",
+       "next": "propose",
+       "condition": {
+        "renom_min": {
+         "cite": "lieu:rome",
+         "palier": "connu"
+        }
+       }
+      },
+      {
+       "id": "guide",
+       "label": "« Pasquino m'a conduit jusqu'ici. »",
+       "next": "propose_guide",
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "plus_tard",
+       "label": "« Je reviendrai. »",
+       "next": "accueil"
+      }
+     ]
+    },
+    "propose_guide": {
+     "texte": "« Ici ? Lui ? » Elle regarde par-dessus votre épaule, et tire ses seaux derrière elle. « Il vous a dit qu'y avait rien à voir, je parie. » Elle parle plus bas. « Le Sénat, il m'a dit de m'asseoir. Y a de l'argent, y a des maçons, y a tout. Il manque un papier. Le petit de la veuve a la fièvre, lui, il sait pas qu'il manque un papier. Allez-y. Mais revenez sans lui. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je vais le chercher, ce papier. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       },
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "reflechir",
+       "label": "« Laissez-moi y réfléchir. »",
+       "next": "accueil"
+      }
+     ]
+    }
+   }
+  },
+  "services": {
+   "apport": {
+    "offre": {
+     "id": "quete:le_senat_des_absents",
+     "titre": "Le Sénat des absents",
+     "description": "La conduite du Trastevere s'est effondrée, l'eau manque, on tombe malade. Le Sénat n'a pas dit non : il attend un relevé. Voyez Frontin, curateur des eaux, à la Curie, puis Cocceius, le maçon de la ruelle. Rapportez le relevé de la conduite à Aurelia, ruelle des Porteuses-d'Eau.",
+     "item": "item:releve_de_la_conduite",
+     "quantite": 1,
+     "unique": true,
+     "recompenses": {
+      "xp": 300,
+      "cuivre": 300
+     }
+    },
+    "noeuds": {
+     "accepte": "accepte",
+     "partiel": "rappel",
+     "remis": "remis"
+    }
+   },
+   "transport": {
+    "offre": {
+     "id": "quete:le_jour_sans_barges_soutenir",
+     "destination": "lieu:quai_aux_grains_de_ripa",
+     "cargaison": [
+      {
+       "item": "item:cordon_d_aurelia",
+       "quantite": 1,
+       "poids": 0.2
+      }
+     ],
+     "duree": 86400,
+     "unique": true,
+     "titre": "Le jour dit",
+     "description": "Les métiers s'arrêteront ensemble, un matin, sans prévenir. Portez le cordon d'Aurelia à Carbo, au quai aux grains de Ripa. Ce choix est définitif.",
+     "recompenses": {
+      "xp": 200,
+      "cuivre": 0
+     }
+    },
+    "noeuds": {
+     "propose": "rc_course",
+     "accepte": "rc_course_accepte",
+     "trop_charge": "rc_course_charge"
+    }
+   }
+  }
+ },
+ {
   "_id": "character:user:eternel7@gmail.com_797cf945-fd8b-4ae2-b138-a9e293e1b566",
   "user_id": "user:eternel7@gmail.com",
   "type": "character",

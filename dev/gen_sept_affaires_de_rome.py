@@ -10,6 +10,7 @@
 # Aucun code moteur. Deux docs pour un donneur qui est AUSSI destinataire (`variante_de`) : un PNJ ne porte qu'une offre.
 # Salles de combat : grilles d'autres salles (`modele`), aucune carte neuve.
 # Delta seul, contre le dump le plus récent ; docs déjà en jeu RELUS, ajouts seuls (présence en FIN de liste).
+# ⚠️ Donneurs réécrits de zéro : rejouer ENSUITE dev/gen_acces_sept_affaires.py (accès par le renom ou le guide du pape).
 # ⚠️ Les images neuves (dev/gen_images_sept_affaires.py) sont citées par leur nom définitif : importer APRÈS les avoir déposées.
 #
 #   python dev/gen_sept_affaires_de_rome.py [dump.json]   → jsons/sept_affaires_de_rome_a_importer.json
