@@ -88,7 +88,7 @@ PLACEHOLDERS_DE_L_INSTANT = {"moment"}
 CONDITIONS_STRUCTUREES = {
 	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
 	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event", "periode",
-	"quete_echouee", "quete_retard"}
+	"quete_echouee", "quete_retard", "renom_min"}
 
 # Les conditions qui NOMMENT une quête. ⚠️ Miroir de `utils.pnj.CONDITIONS_QUETE` : elles
 # partagent la forme `{id, attendu}` et le même prédicat côté moteur, donc le même contrôle.
@@ -151,6 +151,21 @@ def fautes_rang_min(filtre) -> list:
 		fautes.append("`cite` doit être un id de lieu (`lieu:...`)")
 	if filtre.get("rang") not in acces.RANGS:
 		fautes.append(f"`rang` doit être l'un de {', '.join(acces.RANGS)}")
+	return fautes
+
+
+def fautes_renom_min(filtre) -> list:
+	"""Ce qui rend une condition `renom_min` FAUSSE POUR TOUJOURS (`renom.condition_ok`,
+	fail-closed), en clair — vide si elle est bien formée."""
+	from utils import renom
+	if not isinstance(filtre, dict):
+		return ["doit être un objet `{\"cite\": \"lieu:...\", \"palier\": \"connu\"}`"]
+	fautes = [f"sous-clé `{s}` inconnue" for s in sorted(set(filtre) - acces.SOUS_FILTRES_CONNUS["renom_min"])]
+	cite = filtre.get("cite")
+	if not isinstance(cite, str) or not cite.startswith(("lieu:", "implantation:")):
+		fautes.append("`cite` doit être un id de lieu (`lieu:...`)")
+	if renom.palier_de_cle(filtre.get("palier")) is None:
+		fautes.append(f"`palier` doit être l'un de {', '.join(renom.CLES)}")
 	return fautes
 
 
@@ -750,6 +765,12 @@ def analyser_doc(doc: dict) -> list:
 			if "rang_min" in conditions:
 				for faute in fautes_rang_min((choix.get("condition") or {}).get("rang_min")):
 					erreur(f"choix `{cid}` : `rang_min` {faute} — fail-closed, le choix "
+						   f"ne s'affichera JAMAIS.", nid)
+
+			# `renom_min` : palier de renom dans une cité, même comparateur que la barrière de lieu.
+			if "renom_min" in conditions:
+				for faute in fautes_renom_min((choix.get("condition") or {}).get("renom_min")):
+					erreur(f"choix `{cid}` : `renom_min` {faute} — fail-closed, le choix "
 						   f"ne s'affichera JAMAIS.", nid)
 
 			# Hook de déplacement automatique : `"deplacer": "lieu:xxx"`. On ne peut pas

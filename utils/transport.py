@@ -816,16 +816,16 @@ def items_livrables(giver_doc: dict, dest_doc: dict, get_doc_fn) -> list:
 	return out
 
 
-def choisir_cargaison(items: list, rand_fn=random.random) -> list:
+def choisir_cargaison(items: list, rand_fn=random.random, facteur: float = 1.0) -> list:
 	"""Empile des instances tirées au hasard parmi `items` (docs) tant que ni le poids
 	cumulé (QUETE_TRANSPORT_POIDS_MAX) ni le nombre d'objets (QUETE_TRANSPORT_NB_MAX) ne
 	seraient franchis : on s'arrête AVANT l'instance qui dépasserait l'une des deux bornes
 	et on garde l'état précédent. Renvoie des références `{item, poids}` (liste vide si
-	même un objet seul est trop lourd → pas d'offre)."""
+	même un objet seul est trop lourd → pas d'offre). `facteur` élargit les deux bornes (renom)."""
 	if not items:
 		return []
-	poids_max = float(character_stats.QUETE_TRANSPORT_POIDS_MAX)
-	nb_max = int(character_stats.QUETE_TRANSPORT_NB_MAX)
+	poids_max = float(character_stats.QUETE_TRANSPORT_POIDS_MAX) * facteur
+	nb_max = int(round(int(character_stats.QUETE_TRANSPORT_NB_MAX) * facteur))
 	cargaison: list = []
 	total = 0.0
 	while len(cargaison) < nb_max:
@@ -853,7 +853,7 @@ def poids_cargaison(cargaison: list) -> float:
 
 
 def confiance_suffisante(character: dict, lieu_doc: dict, get_doc_fn,
-						 now: int | None = None) -> bool:
+						 now: int | None = None, find_docs_fn=None) -> bool:
 	"""Le tenancier a-t-il assez confiance pour remettre sa marchandise ? DEUX refus, une seule
 	porte fermée :
 	- **relation < QUETE_TRANSPORT_RELATION_MIN** (50 = la relation neutre ; 0 = garde-fou
@@ -872,7 +872,9 @@ def confiance_suffisante(character: dict, lieu_doc: dict, get_doc_fn,
 	seuil = int(character_stats.QUETE_TRANSPORT_RELATION_MIN)
 	if seuil <= 0:
 		return True
-	return marche.relation_value(relation) >= seuil
+	from utils import renom    # le renom de la cité appuie la cote (utils/renom.py)
+	return renom.confiance_avec_renom(marche.relation_value(relation), seuil, character, lieu_doc,
+									  get_doc_fn, find_docs_fn)
 
 
 def mefiance(character: dict, lieu_doc: dict, pnj_doc: dict | None, get_doc_fn,
@@ -893,10 +895,11 @@ def mefiance(character: dict, lieu_doc: dict, pnj_doc: dict | None, get_doc_fn,
 
 
 def generer_transport(giver_doc: dict, find_docs_fn, get_doc_fn,
-					  rand_fn=random.random) -> dict | None:
+					  rand_fn=random.random, facteur: float = 1.0) -> dict | None:
 	"""Construit une offre de transport depuis le magasin X (non persistée, pas encore
 	acceptée). None si aucun magasin destinataire ne rachète ce que X peut fournir, ou si
-	la cargaison tirée est vide (objet unique trop lourd)."""
+	la cargaison tirée est vide (objet unique trop lourd). `facteur` (renom de cité) élargit la
+	cargaison ET sa prime."""
 	candidats = magasins_candidats(giver_doc, find_docs_fn)
 	rand_fn_ = rand_fn
 	# On essaie les destinations dans un ordre aléatoire jusqu'à en trouver une qui rachète.
@@ -905,13 +908,13 @@ def generer_transport(giver_doc: dict, find_docs_fn, get_doc_fn,
 		items = items_livrables(giver_doc, dest_doc, get_doc_fn)
 		if not items:
 			continue
-		cargaison = choisir_cargaison(items, rand_fn)
+		cargaison = choisir_cargaison(items, rand_fn, facteur)
 		if not cargaison:
 			continue
 		dest_id = dest_doc.get("_id")
 		indice = indice_destination(giver_doc, dest_id, find_docs_fn, get_doc_fn)
 		xp = _xp_transport(indice)
-		cuivre = max(0, round(xp * float(character_stats.QUETE_CUIVRE_PAR_XP)))
+		cuivre = max(0, round(xp * float(character_stats.QUETE_CUIVRE_PAR_XP) * facteur))
 		nb = len(cargaison)
 		giver_nom = (giver_doc or {}).get("label") or (giver_doc or {}).get("nom") or "Le marchand"
 		return {
@@ -1113,9 +1116,12 @@ def poser_transport_offert(character: dict, lieu_doc: dict, find_docs_fn, get_do
 			deja = bool(spec.get("unique")) and deja_reussie(character, spec.get("id"))
 			if not deja and rand_fn() < float(spec.get("proba", 1.0)):
 				quete = generer_transport_authore(spec, lieu_doc, find_docs_fn, get_doc_fn, rand_fn)
-		elif (confiance_suffisante(character, lieu_doc, get_doc_fn)
-				and rand_fn() < float(character_stats.QUETE_TRANSPORT_PROBA)):
-			quete = generer_transport(lieu_doc, find_docs_fn, get_doc_fn, rand_fn)
+		elif confiance_suffisante(character, lieu_doc, get_doc_fn, find_docs_fn=find_docs_fn):
+			from utils import renom
+			palier = renom.palier_ici(character, lieu_doc, get_doc_fn, find_docs_fn)
+			if rand_fn() < float(character_stats.QUETE_TRANSPORT_PROBA) * renom.facteur_frequence(palier):
+				quete = generer_transport(lieu_doc, find_docs_fn, get_doc_fn, rand_fn,
+										  renom.facteur_cargaison(palier))
 	character["transport_offert"] = {"lieu": lieu_id, "quete": quete}
 	return True
 

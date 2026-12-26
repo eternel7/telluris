@@ -22,6 +22,7 @@ from utils import recrutement
 from utils import expedition
 from utils import mercenaires
 from utils import montures
+from utils import renom
 from utils import escorte
 from utils import fiche as fiche_util
 from utils import contenants
@@ -64,6 +65,11 @@ def _acces_tableau(current_user: dict) -> tuple[dict, dict]:
 	return character, lieu_doc
 
 
+def _remise(character: dict, lieu_doc: dict) -> float:
+	"""Remise du renom de cité sur un contrat de mission — affichée ET débitée."""
+	return renom.remise(character, lieu_doc, get_doc, find_docs) if recrutement.lieu_de_guilde(lieu_doc) else 0.0
+
+
 def _recrue_du_tableau(lieu_doc: dict, body: dict) -> dict:
 	"""Doc de la recrue visée par le corps de requête, vérifié comme proposée PAR CE LIEU.
 	Le statut (`offert` ?) est laissé aux gardes métier, qui remontent en 409."""
@@ -80,7 +86,7 @@ def _nom_de(av: dict) -> str:
 	return f"{av.get('prenom', '')} {av.get('nom', '')}".strip()
 
 
-def _recrue_view(character: dict, av: dict, lieu_doc: dict | None = None) -> dict:
+def _recrue_view(character: dict, av: dict, lieu_doc: dict | None = None, remise: float = 0.0) -> dict:
 	"""Vue d'une recrue pour le client : identité + conditions EFFECTIVES (affinité
 	déduite) + mémoire du lien (`affinite` brute — None si jamais rencontrée).
 
@@ -126,7 +132,7 @@ def _recrue_view(character: dict, av: dict, lieu_doc: dict | None = None) -> dic
 	# signé, lui, voyage dans `exigences_effectives.mode` — source unique, propagée par
 	# `conditions_effectives` aux quatre vues qui l'appellent.
 	if lieu_doc is not None and recrutement.lieu_de_guilde(lieu_doc):
-		vue["mission"] = recrutement.offre_mission(av)
+		vue["mission"] = recrutement.offre_mission(av, remise)
 	return vue
 
 
@@ -223,7 +229,8 @@ def _payload(character: dict, recrues: list | None = None, lieu_doc: dict | None
 		# en tire ses libellés (l'accord offert, le texte de la confirmation de rupture).
 		payload["lieu_de_guilde"] = recrutement.lieu_de_guilde(lieu_doc)
 	if recrues is not None:
-		payload["recrues"] = [_recrue_view(character, av, lieu_doc) for av in recrues]
+		remise = _remise(character, lieu_doc) if lieu_doc else 0.0
+		payload["recrues"] = [_recrue_view(character, av, lieu_doc, remise) for av in recrues]
 	return payload
 
 
@@ -261,7 +268,7 @@ async def recrutement_embaucher(
 	if body.get("mode") == "mission":
 		if not recrutement.lieu_de_guilde(lieu_doc):
 			raise HTTPException(status_code=403, detail="Un contrat de mission se signe à la guilde.")
-		termes = recrutement.offre_mission(av)
+		termes = recrutement.offre_mission(av, _remise(character, lieu_doc))
 		ok, raison = recrutement.peut_embaucher(character, av)
 		if not ok:
 			raise HTTPException(status_code=409, detail=raison)
@@ -316,7 +323,7 @@ async def recrutement_reprendre(
 	if not ok:
 		raise HTTPException(status_code=409, detail=raison)
 
-	termes = recrutement.offre_mission(av)
+	termes = recrutement.offre_mission(av, _remise(character, lieu_doc))
 	if debit_character(character, termes["cout_cuivre"]) is None:
 		raise HTTPException(status_code=409, detail="Fonds insuffisants.")
 	contrat = {"mode": "mission", "part_butin_pct": termes["part_butin_pct"],

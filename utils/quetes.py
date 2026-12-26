@@ -538,7 +538,10 @@ def remplir_tableau(guild_doc: dict) -> list:
 	# aussitôt repeuplées par la complétion ci-dessous.
 	offres = lister_offres(guild_doc)
 	generees = [o for o in offres if o.get("source") == "genere"]
-	manquantes = max(0, int(character_stats.QUETE_BOARD_TAILLE) - len(generees))
+	reservees = sum(1 for o in generees if o.get("reservee"))
+	# Places ordinaires, puis places RÉSERVÉES au renom (utils/renom.py), complétées en dernier.
+	manque_ordinaires = max(0, int(character_stats.QUETE_BOARD_TAILLE) - (len(generees) - reservees))
+	manquantes = manque_ordinaires + max(0, int(character_stats.QUETE_BOARD_RESERVEES) - reservees)
 
 	if manquantes > 0 and parent_doc:
 		# Caches mémoïsés LOCAUX à cette passe : `_candidats_chasse` relit les mêmes docs
@@ -570,20 +573,34 @@ def remplir_tableau(guild_doc: dict) -> list:
 						candidats.append((t, c, pays))
 				candidats += [(t, c, pays) for t, c in _candidats_chasse(parent_id, get_doc_c, find_docs_c, [pays])]
 		random.shuffle(candidats)
+		vivier = []              # candidates à la place réservée : la plus rémunératrice la prend
 		for type_obj, cible, pays in candidats:
-			if manquantes <= 0:
+			if manquantes <= 0 or len(vivier) >= RESERVEE_ESSAIS:
 				break
 			key = ("chasse", cible) if type_obj == "chasse" else (type_obj, cible)
 			if key in existants:
 				continue
 			niv = niveaux[pays["_id"]] if pays else niveau
 			q = generer_quete(guild_doc, parent_doc, type_obj, cible, niv, get_doc_c, pays_doc=pays)
-			if q is None or save_doc(q) is None:
+			if q is None:
 				continue
+			if manque_ordinaires <= 0:
+				vivier.append({**q, "reservee": True})
+				existants.add(key)
+				continue
+			if save_doc(q) is None:
+				continue
+			manque_ordinaires -= 1
 			offres.append(q)
 			existants.add(key)
 			manquantes -= 1
+		vivier.sort(key=lambda q: -int((q.get("recompenses") or {}).get("xp", 0) or 0))
+		offres.extend(q for q in vivier[:max(0, manquantes)] if save_doc(q) is not None)
 	return offres
+
+
+# Quêtes comparées pour une place RÉSERVÉE au renom : un tirage unique y mettait souvent une corvée.
+RESERVEE_ESSAIS = 6
 
 
 def _offre_key(objectif: dict):
@@ -1103,9 +1120,10 @@ def lieux_solidaires(giver_doc: dict, find_docs_fn=None) -> list:
 	return lieux
 
 
-def sanctionner_renoncement(character: dict, giver_doc: dict, get_doc_fn, save_doc_fn, find_docs_fn=None) -> dict:
-	"""Renoncer à une quête (abandon volontaire ou délai laissé filer) coûte
-	QUETE_TRANSPORT_RELATION_DELTA de réputation chez le donneur ET chez tous les lieux de sa
+def sanctionner_renoncement(character: dict, giver_doc: dict, get_doc_fn, save_doc_fn, find_docs_fn=None,
+							perte: int | None = None) -> dict:
+	"""Renoncer à une quête coûte `perte` points (QUETE_TRANSPORT_RELATION_DELTA par défaut : délai
+	laissé filer, escorté mort ; QUETE_ABANDON_RELATION_DELTA pour l'abandon volontaire) de réputation chez le donneur ET chez tous les lieux de sa
 	maison : lâcher la mission du comptoir fâche aussi la réception. Les docs `relation` sont
 	ANNEXES (hors character) → persistés ici, un par DOC relation. Renvoie
 	{lieu_id: nouvelle_valeur}.
@@ -1117,7 +1135,7 @@ def sanctionner_renoncement(character: dict, giver_doc: dict, get_doc_fn, save_d
 	if influence.est_personnalite(giver_doc):
 		influence.renoncer(character, giver_doc.get("_id"))
 		return {}
-	delta = -int(character_stats.QUETE_TRANSPORT_RELATION_DELTA)
+	delta = -int(character_stats.QUETE_TRANSPORT_RELATION_DELTA if perte is None else perte)
 	valeurs = {}
 	# ⚠️ Dédup par DOC RELATION et non par id de lieu : deux lieux d'une maison peuvent
 	# déléguer leur réputation au même porteur (`marche.lieu_de_relation`) — les traiter

@@ -34,7 +34,8 @@ def commission(relation_doc: dict | None) -> float:
 	"""Commission LINÉAIRE en relation : `NEGOCE_COMMISSION_MAX` à 0, `_MIN` à 100."""
 	cmin = float(character_stats.NEGOCE_COMMISSION_MIN)
 	cmax = float(character_stats.NEGOCE_COMMISSION_MAX)
-	r = marche.relation_value(relation_doc)
+	# Renom de cité compris (`bonus_renom`) ; ni faveur ni souvenir, comme avant.
+	r = min(100, marche.relation_value(relation_doc) + int((relation_doc or {}).get("bonus_renom") or 0))
 	return cmax - (cmax - cmin) * r / 100.0
 
 

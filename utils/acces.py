@@ -90,7 +90,7 @@ def now_epoch() -> int:
 CONDITIONS_CONNUES = {"quete_active", "quete_reussie", "quete_echouee", "quete_retard",
 					  "quete_reussie_cite", "item",
 					  "rang_min", "combat_gagne", "gardien_a_son_poste", "lieu_visite", "passages",
-					  "enigme_resolue", "event", "periode", "ou"}
+					  "enigme_resolue", "event", "periode", "renom_min", "ou"}
 
 # Sous-filtres reconnus par condition. ⚠️ Les valider AUSSI : une clé de premier niveau
 # inconnue refuse (fail-closed, donc visible en jeu), mais un SOUS-filtre inconnu était
@@ -111,6 +111,8 @@ SOUS_FILTRES_CONNUS = {
 	"quete_reussie_cite": {"cite", "attendu"},
 	"item": {"item", "lieu_parent"},
 	"rang_min": {"cite", "rang"},
+	# Palier de RENOM dans une cité (utils/renom.CLES) — même prédicat que les dialogues.
+	"renom_min": {"cite", "palier"},
 	"combat_gagne": {"lieu", "attendu"},
 	# Le gardien de cette SALLE tient-il son poste (`characters.gardien_a_son_poste`) ? Vaincu, il
 	# le reprend à la visite suivante : présence du gardien ET barrière de sa salle.
@@ -139,11 +141,14 @@ def vocabulaire_conditions() -> dict:
 	présence d'un PNJ du formulaire de lieu de `/admin/editor`. Servi, JAMAIS recopié en JS.
 
 	`rangs` garde l'ORDRE de l'échelle `recrutement.RANGS` : c'est une échelle, pas un
-	ensemble — la trier alphabétiquement mettrait « A » sous « F »."""
+	ensemble — la trier alphabétiquement mettrait « A » sous « F ». `paliers` : l'échelle du renom
+	de cité, dans son ordre aussi."""
+	from utils import renom
 	return {
 		"cles": sorted(CONDITIONS_CONNUES),
 		"sous_filtres": {c: sorted(s) for c, s in SOUS_FILTRES_CONNUS.items()},
 		"rangs": list(RANGS),
+		"paliers": list(renom.CLES),
 	}
 
 
@@ -510,6 +515,9 @@ def _clause_remplie(character: dict, condition, get_doc_fn) -> bool:
 		return _condition_item(character, filtre or {}, get_doc_fn)
 	if cle == "rang_min":
 		return _condition_rang_min(character, filtre or {})
+	if cle == "renom_min":
+		from utils import renom    # paresseux : tire `marche` (même raison que `quetes`)
+		return renom.filtre_valide(filtre) and renom.condition_ok(filtre, renom.renoms(character))
 	if cle == "combat_gagne":
 		return _condition_combat_gagne(character, filtre or {})
 	if cle == "gardien_a_son_poste":

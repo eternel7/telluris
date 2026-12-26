@@ -11,7 +11,7 @@ from db.config import get_doc, save_doc, delete_doc, find_docs
 from utils.auth import get_current_user
 from utils.characters import get_selected_character, cuivre_to_purse, money_to_cuivre, lieu_label
 from utils.marche import debit_character
-from utils import auberge, escorte, focalisation, guides, montures, quetes, recrutement, transport
+from utils import auberge, escorte, focalisation, guides, montures, quetes, recrutement, renom, transport
 from routers.montures import _monture_view
 
 guides_router = APIRouter()
@@ -38,8 +38,13 @@ def _guide(character: dict) -> dict:
 	return guide
 
 
-def _offre_view(g: dict, regles: dict, index: dict) -> dict:
-	contrat = guides.vue_contrat(g, regles)
+def _remise(character: dict) -> float:
+	"""Remise du renom de cité, au lieu où l'on se trouve (un guide n'en sort pas)."""
+	return renom.remise(character, get_doc(character.get("lieu", "")) or {}, get_doc, find_docs)
+
+
+def _offre_view(g: dict, regles: dict, index: dict, remise: float = 0.0) -> dict:
+	contrat = guides.vue_contrat(g, regles, remise)
 	return {
 		"id": g["_id"], "prenom": g.get("prenom", ""), "nom": g.get("nom", ""),
 		"race": g.get("race", ""), "sex": g.get("sex", ""), "image": g.get("image", ""),
@@ -72,7 +77,8 @@ def _tableau(character: dict, lieu_doc: dict) -> dict:
 	offres = guides.remplir_tableau(lieu_doc, index, regles, races, recrutement.portraits_disponibles(),
 									find_docs, save_doc, delete_doc, get_doc_fn=get_doc,
 									portraits_guide=guides.portraits_guide_disponibles())
-	return {"offres": [_offre_view(o, regles, index) for o in offres], **_resync(character)}
+	remise = _remise(character)
+	return {"offres": [_offre_view(o, regles, index, remise) for o in offres], **_resync(character)}
 
 
 @guides_router.get("/guides/tableau")
@@ -92,7 +98,7 @@ async def engager(current_user: Annotated[dict, Depends(get_current_user)], body
 	if not guide or not montures.est_guide(guide) or guide.get("giver") != lieu_doc.get("_id"):
 		raise HTTPException(status_code=403, detail="Ce guide n'est pas proposé ici.")
 	regles = guides.regles_de(get_doc)
-	cout, _ = guides.tarifs(guides.metier_de(guide, regles))
+	cout, _ = guides.tarifs(guides.metier_de(guide, regles), _remise(character))
 	if money_to_cuivre(character) < cout:
 		raise HTTPException(status_code=409, detail="Vous n'avez pas de quoi payer ses arrhes.")
 	ok, raison = guides.engager(character, guide)
@@ -142,7 +148,7 @@ def _poser_cap_paye(character: dict, guide: dict, regles: dict, lieu_id: str, no
 	"""Le seul geste payant. Bourse trop légère : il le dit, sans cap ni dette. Le débit mute le
 	personnage ; `demander` persiste, et un conflit de sauvegarde ne coûte donc rien."""
 	if not guides.cap_deja_pose(character, guide, lieu_id):
-		_, prix = guides.tarifs(guides.metier_de(guide, regles))
+		_, prix = guides.tarifs(guides.metier_de(guide, regles), _remise(character))
 		if debit_character(character, prix) is None:
 			return guides.replique(guide, regles, "sans_le_sou", lieu=nom, prix=prix)
 	guides.poser_cap(character, guide, lieu_id, quete_id)

@@ -101,6 +101,7 @@ from utils import renseignement as renseignement_util
 from utils import artisans_legende
 from utils import commande as commande_util
 from utils import escorte as escorte_util
+from utils import secours as secours_util
 from utils import offres as offres_util
 from utils import indicateurs as indicateurs_util
 from utils import fiche as fiche_util
@@ -1065,6 +1066,9 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# Offre d'ESCORTE : même sémantique, même recherche de donneur. L'ENTRÉE du lieu part avec —
 	# c'est elle qui porte la `progeniture` d'un tenancier (le doc `pnj:marchand_*` est
 	# générique, deux boutiques d'un même métier le partagent).
+	# Demande de SECOURS entendue au comptoir et laissée sans réponse : quitter le lieu, c'est refuser.
+	secours_refuse = secours_util.refus_au_depart(character, grid_doc.get("_id"))
+	change |= bool(secours_refuse)
 	entree_esc, pnj_doc_esc = escorte_util.donneur_present(pnj_paires, character)
 	change |= escorte_util.poser_escorte_offerte(character, grid_doc, find_docs, get_doc,
 												 pnj_doc=pnj_doc_esc, entree=entree_esc)
@@ -1116,8 +1120,11 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 	# Intervalle : recharger la page n'écrit pas le personnage à chaque fois.
 	if marquer_joue(character, intervalle=60):
 		change = True
-	if change:
-		save_doc(character)
+	sauve = save_doc(character) is not None if change else True
+	# Cote du comptoir : APRÈS le save (conflit ⇒ le refus se rejouera au prochain rendu, une fois).
+	if not sauve or not (secours_refuse and secours_util.sanctionner(
+			character, secours_refuse, secours_util.perte_refus(), get_doc, save_doc)):
+		secours_refuse = None
 	# Combats terminés : supprimés SEULEMENT une fois le personnage sauvé — sur conflit, le
 	# butin resté au doc combat sera reversé au sol au prochain /play plutôt que de partir
 	# avec lui. La garde `butin_collectes` rend ce rattrapage inoffensif s'il a déjà eu lieu.
@@ -1514,6 +1521,9 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 			"groupe_visible": recrutement_util.groupe_visible(character, get_doc),
 			# Compagnons partis d'eux-mêmes pendant l'absence (affinité sous le seuil) : toast.
 			"gains_services": {"xp": gains_services["xp"], "cuivre": gains_services["cuivre"]},
+			# Demande de secours laissée sans réponse au comptoir qu'on vient de quitter : toast.
+			"secours_refuse": ({"titre": secours_refuse.get("titre"), "perte": secours_util.perte_refus()}
+							   if secours_refuse else None),
 			"compagnons_partis": [
 				f"{av.get('prenom', '')} {av.get('nom', '')}".strip() for av in compagnons_partis
 			],
@@ -1888,6 +1898,7 @@ def _vocabulaire_dialogues() -> dict:
 		"relation_cles": sorted(lint_dialogues.RELATION_CLES),
 		# Échelle des rangs de guilde, DANS L'ORDRE (sélecteurs de l'aperçu pas à pas).
 		"rangs": acces.vocabulaire_conditions()["rangs"],
+		"paliers": acces.vocabulaire_conditions()["paliers"],
 		"fin": lint_dialogues.FIN,
 		# Jet de caractéristique d'un choix (`pnj.jet_de`) : stats lançables.
 		"stats": list(exigence_caract.STATS),

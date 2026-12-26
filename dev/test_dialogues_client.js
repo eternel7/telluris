@@ -550,6 +550,7 @@ t('aperçu : les cases cochées deviennent l\'état du serveur, les champs vides
 	const etat = _apEtat({
 		coches: { flags: ['transport_offert'], quete_reussie: ['quete:a'], enigme_resolue: ['enigme:s'] },
 		rangs: { 'lieu:cite': 'C', 'lieu:autre': '' },
+		renoms: { 'lieu:cite': 'estime', 'lieu:autre': '' },
 		relations: { 'lieu:cite': '7', 'lieu:x': '' },
 		passages: { 'lieu:cite': '2.9', 'lieu:y': 'abc' },
 		caracts: { Int: '45', Cha: '' },
@@ -560,6 +561,7 @@ t('aperçu : les cases cochées deviennent l\'état du serveur, les champs vides
 		enigmes_resolues: ['enigme:s'], events_en_cours: [], offres_retenues: [], donjons_commission: [],
 		rangs_guilde: { 'lieu:cite': 'C' }, relations: { 'lieu:cite': 7 }, passages: { 'lieu:cite': 2 },
 		caracts: { Int: 45 },
+		renoms: { 'lieu:cite': 'estime' },
 		intro_raison: null,
 		periode: null,
 	});

@@ -170,6 +170,8 @@ def reset_prix_cache() -> None:
 	_recettes_fusion_memo.clear()
 	_portees_memo.clear()
 	_cite_memo.clear()
+	from utils import renom    # paresseux : renom importe ce module
+	renom.reset()
 	# ⚠️ Sans cette ligne, poser le tag `commandable` sur un item depuis /admin resterait
 	# sans effet jusqu'au redémarrage du process — le symptôme le plus coûteux à diagnostiquer
 	# de toute la chaîne (même piège que l'import de recette avant l'ajout de `_recettes_all`).
@@ -997,9 +999,15 @@ def prix_courant(relation_doc: dict, item_id: str, pmin: int, pmax: int, sens: s
 	neg = prix_negocie(relation_doc, item_id, sens, pmin, pmax)
 	if neg is not None:
 		return max(1, neg)
-	valeur = max(min(100, relation_value(relation_doc) + int((relation_doc or {}).get("bonus_souvenir") or 0)),
-				 int((relation_doc or {}).get("faveur") or 0))
-	return prix_base_cuivre(pmin, pmax, valeur, sens)
+	return prix_base_cuivre(pmin, pmax, cote_de_prix(relation_doc), sens)
+
+
+def cote_de_prix(relation_doc: dict | None) -> int:
+	"""Cote qui sert aux PRIX : la cote, un souvenir de fête porté (`bonus_souvenir`), le renom de
+	cité (`bonus_renom`, posé par `renom.avec_renom`), et au moins la `faveur`."""
+	rel = relation_doc or {}
+	valeur = relation_value(rel) + int(rel.get("bonus_souvenir") or 0) + int(rel.get("bonus_renom") or 0)
+	return max(min(100, valeur), int(rel.get("faveur") or 0))
 
 
 # ── Prix offre/demande (stock cible) ──────────────────────────────────────────────
@@ -1112,6 +1120,7 @@ def _avec_faveur(relation_doc: dict, character: dict, lieu_doc: dict, get_doc_fn
 	RECALCULÉ à chaque lecture (posé ou retiré) : une valeur restée en base après une exclusion
 	ne vaut rien. Seul `prix_courant` le lit — la relation elle-même (`value`) ne bouge pas."""
 	_avec_souvenir(relation_doc, character, lieu_doc, get_doc_fn)
+	relation_doc.pop("bonus_renom", None)    # posé par les seuls écrans de prix (`renom.avec_renom`)
 	faveur = 0
 	if (lieu_doc or {}).get("colonie"):
 		from utils import colonisation
@@ -1338,6 +1347,11 @@ def relations_lieux_payload(character: dict) -> list[dict]:
 				  if p and p not in lieux]
 	parent_cache: dict[str, dict | None] = dict(lieux)
 	parent_cache.update(_lieux_par_id(parent_ids, _CHAMPS_RELATION_LIEU))
+	# Renom de chaque cité (utils/renom.py), DÉRIVÉ des docs relation déjà lus : porté par toute
+	# entrée du groupe de la ville, dont l'en-tête existe même si la ville n'a pas été visitée.
+	from utils import renom
+	valeurs = renom.renoms(character, relations=list(rels_by_lieu.values()))
+	vues_renom: dict = {}
 	relations = []
 	for lieu_id in lieu_ids:
 		lieu_doc = lieux.get(lieu_id)
@@ -1359,6 +1373,10 @@ def relations_lieux_payload(character: dict) -> list[dict]:
 		if lieu_doc.get("cells"):
 			img = None
 			img_route = None
+		tete = lieu_id if est_cite(lieu_doc) else parent_id
+		if tete and tete not in vues_renom:
+			vues_renom[tete] = (renom.vue(valeurs.get(tete, 0))
+								if tete in valeurs or est_cite(lieux.get(tete) or parent_cache.get(tete)) else None)
 		relations.append({
 			"lieu_id": lieu_id,
 			"nom": lieu_label(lieu_doc, lieu_id),
@@ -1372,6 +1390,7 @@ def relations_lieux_payload(character: dict) -> list[dict]:
 			"parent_nom": parent_nom,
 			"parent_image": parent_img,
 			"parent_image_route": parent_route,
+			"renom": vues_renom.get(tete),
 		})
 	relations.sort(key=lambda r: r["value"], reverse=True)
 	return relations

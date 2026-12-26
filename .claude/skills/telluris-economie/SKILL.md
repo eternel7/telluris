@@ -86,6 +86,8 @@ Chaque ligne de `vendables`, `achetables` (`resolve_stock_vente`) et du `catalog
 
 
 ### Marchandage & relations
+⚠️ **Renom de cité** : `renom.avec_renom` pose `bonus_renom` sur la relation LUE (`routers/user._relation_prix`, `routers/commande._relation_prix`) ; seul `marche.cote_de_prix` le lit (prix et commission du négociant), jamais `value`, ni le seuil de marchandage, ni les échanges d'atelier (`echanges_cite`) ; retiré avant toute écriture.
+
 `prix_courant` = prix négocié ou prix de base pondéré par la relation (0-100, neutre 50) ; **prix appliqué** = `prix_marche` (re-clampé par le facteur de stock). La négociation est persistée comme **FRACTION de la fourchette**, pas comme montant fixe. Relation = doc `type:"relation"` (char × lieu), avec crit ok/fail sur `POST /api/marchander` et blocage temporaire en cas d'échec critique. Formules, fidélité (`marche.compter_transaction`, +1 relation tous les N échanges sous un seuil) et persistance sont couverts par `tests/test_marche_recettes.py` et `tests/test_quetes_relation.py`.
 
 

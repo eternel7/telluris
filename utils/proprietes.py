@@ -323,8 +323,9 @@ def voisinage(connexions: list, cite_id, x: int, y: int, rayon: int, get_doc_fn=
 	return {"voisins": voisins, "proprietes_case": n}
 
 
-def prix_achat(tdef: dict, cat: dict, vois: dict) -> dict:
-	"""Prix majoré d'un type sur une case dont `vois` est le `voisinage`."""
+def prix_achat(tdef: dict, cat: dict, vois: dict, remise: float = 0.0) -> dict:
+	"""Prix majoré d'un type sur une case dont `vois` est le `voisinage`. `remise` : renom de cité —
+	la revente part du prix PAYÉ (`prix_revente`), elle ne rend donc jamais la remise."""
 	regl = reglages_prix(cat)
 	rayon = max(0, _int(regl.get("rayon")))
 	bonus = regl.get("bonus") or {}
@@ -335,7 +336,8 @@ def prix_achat(tdef: dict, cat: dict, vois: dict) -> dict:
 	occupation_facteur = float(regl.get("multiplicateur_occupation") or 1) ** n
 	base = _int((tdef or {}).get("prix_cuivre"))
 	return {
-		"prix": int(round(base * voisinage_facteur * occupation_facteur)),
+		"prix": int(round(base * voisinage_facteur * occupation_facteur * (1 - remise))),
+		"renom_pct": int(round(remise * 100)),
 		"base": base,
 		"voisinage_pct": int(round((voisinage_facteur - 1) * 100)),
 		"occupation_facteur": occupation_facteur,

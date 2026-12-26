@@ -17,9 +17,10 @@
 # Lignée. Les personnes à secourir passent par {protege}, le lieu par {lieu_rencontre}.
 #
 # ⚠️ POURQUOI UN SCRIPT : `admin_import_bulk` fait un PUT COMPLET. Le doc relu du dump est
-# réécrit entier avec nos ajouts (régénération IDEMPOTENTE : nos choix sont retirés puis
-# réinsérés juste avant la porte de sortie). Un nœud déjà présent sous l'un de nos ids, au
-# contenu différent, ARRÊTE le script : jamais d'écrasement silencieux.
+# réécrit entier avec nos ajouts (régénération IDEMPOTENTE : nos deux choix d'accueil, absents,
+# s'insèrent juste avant la porte de sortie ; présents, ils ne bougent pas). Un nœud déjà en base garde son texte (certains ont été
+# réécrits à la main) : seul le geste de refus y est posé (`sanctionner_refus`, 26/12/2026).
+# La sortie ne porte que les comptoirs que ce passage MODIFIE (règle 18).
 #
 # Usage : python dev/gen_secours.py
 # Sortie (à charger dans /admin -> Import en masse) : jsons/secours_a_importer.json
@@ -45,7 +46,8 @@ NOEUDS = {
 		),
 		"choix": [
 			{"id": "secours_details", "label": "Qu'attend la Guilde ?", "next": "secours_details"},
-			{"id": "secours_refuser", "label": "Ce n'est pas pour moi.", "next": "accueil"},
+			{"id": "secours_refuser", "label": "Ce n'est pas pour moi.",
+			 "action": {"service": "escorte", "op": "refuser"}},
 		],
 	},
 	"secours_details": {
@@ -58,7 +60,18 @@ NOEUDS = {
 		"choix": [
 			{"id": "secours_accepter", "label": "J'y vais.",
 			 "action": {"service": "escorte", "op": "accepter"}},
-			{"id": "secours_refuser", "label": "Laissez-moi y réfléchir.", "next": "accueil"},
+			{"id": "secours_reflechir", "label": "Laissez-moi y réfléchir.", "next": "accueil"},
+		],
+	},
+	"secours_refusee": {
+		"texte": (
+			"Le registre reste ouvert un instant de trop. « C'est noté, {prenom}. » La plume barre "
+			"une ligne. « On demandera à d'autres, si d'autres passent à temps. Ces gens-là ont "
+			"de la famille en ville : ne vous étonnez pas qu'on en parle. »"
+		),
+		"choix": [
+			{"id": "retour", "label": "Autre chose…", "next": "accueil"},
+			{"id": "fin", "label": "Je m'en vais.", "next": "fin"},
 		],
 	},
 	"secours_acceptee": {
@@ -85,6 +98,34 @@ NOEUDS = {
 		],
 	},
 }
+
+# Refus dans la voix des comptoirs dont l'Auteur a réécrit les répliques.
+REFUS_PROPRES = {
+	"pnj:borin_barbe_de_jais": (
+		"Le registre reste ouvert un instant de trop. « C'est noté, {prenom}. » La plume barre une "
+		"ligne. « On demandera à d'autres, si d'autres passent à temps. Ces gens-là ont de la "
+		"famille en ville : ne t'étonne pas qu'on en parle. »"
+	),
+	"pnj:finnr_des_neuf_bancs": (
+		"Il ne dit rien d'abord. Il retire le caillou, tourne la page, puis la retourne. « Bon. Je "
+		"demanderai à quelqu'un d'autre, {prenom}. » Il souffle sur ses doigts. « Ils ont de la "
+		"famille ici. Les gens parlent, l'hiver. »"
+	),
+}
+
+
+def sanctionner_refus(noeud: dict, nid: str) -> dict:
+	"""Un nœud déjà en base garde son TEXTE et ses libellés (Borin, Finnr : réécrits à la main) ;
+	seul le geste change : dire non porte l'action `refuser`, y réfléchir a son id propre."""
+	noeud = copie(noeud)
+	for c in noeud.get("choix") or []:
+		if c.get("id") == "secours_refuser" and nid == "secours_propose":
+			c.pop("next", None)
+			c["action"] = {"service": "escorte", "op": "refuser"}
+		elif c.get("id") == "secours_refuser" and nid == "secours_details":
+			c["id"] = "secours_reflechir"
+	return noeud
+
 
 CHOIX_ACCUEIL = [
 	{"id": "secours_offre", "label": "Des aventuriers à secourir ?",
@@ -118,6 +159,7 @@ def ouvrir_secours(doc: dict, cite: str) -> dict:
 	escorte["secours"] = {"cite": cite}
 	noeuds_service = escorte.setdefault("noeuds", {})
 	noeuds_service["secours_accepte"] = "secours_acceptee"
+	noeuds_service["secours_refuse"] = "secours_refusee"
 	# Un comptoir sans autre escorte n'a pas d'`accepte` : le secours le devient (le linter
 	# l'exige). Celui d'un comptoir qui en a déjà un (Borin, enfants disparus) n'est pas touché.
 	noeuds_service.setdefault("accepte", "secours_acceptee")
@@ -125,15 +167,16 @@ def ouvrir_secours(doc: dict, cite: str) -> dict:
 	dialogue = doc.setdefault("dialogue", {})
 	noeuds = dialogue.setdefault("noeuds", {})
 	for nid, contenu in NOEUDS.items():
-		if nid in noeuds and noeuds[nid] != contenu:
-			raise SystemExit(f"{doc['_id']} : le nœud « {nid} » existe déjà avec un autre "
-							 f"contenu — collision, rien n'est écrit.")
-		noeuds[nid] = copie(contenu)
+		noeuds[nid] = sanctionner_refus(noeuds[nid], nid) if nid in noeuds else copie(contenu)
+		if nid == "secours_refusee" and doc["_id"] in REFUS_PROPRES:
+			noeuds[nid]["texte"] = REFUS_PROPRES[doc["_id"]]
 	depart = dialogue.get("noeud_depart") or "accueil"
 	accueil = noeuds.get(depart)
 	if accueil is None:
 		raise SystemExit(f"{doc['_id']} : pas de nœud d'accueil « {depart} ».")
 	nouveaux = {c["id"] for c in CHOIX_ACCUEIL}
+	if nouveaux <= {c.get("id") for c in accueil.get("choix") or []}:
+		return doc                                # déjà ouvert : ordre et libellés de l'accueil gardés
 	restants = [c for c in accueil.get("choix") or [] if c.get("id") not in nouveaux]
 	sorties = [c for c in restants if c.get("next") == "fin" and not c.get("condition")]
 	avant = [c for c in restants if c not in sorties]
@@ -161,6 +204,7 @@ def main() -> None:
 			print(f"  ⚠️ {pid} absent du dump — ignoré")
 			continue
 		sortie.append(ouvrir_secours(doc, cite))
+	total = len(sortie)
 
 	from utils import lint_dialogues
 	rapport = lint_dialogues.analyser(sortie)
@@ -169,6 +213,10 @@ def main() -> None:
 			print(f"  ❌ {t.get('doc_id')} [{t.get('noeud')}] {t.get('message')}")
 	if rapport.get("erreurs"):
 		raise SystemExit(f"{rapport['erreurs']} erreur(s) de dialogue — rien n'est écrit.")
+	sortie = [d for d in sortie if d != par_id[d["_id"]]]
+	if not sortie:
+		print(f"{total} comptoir(s) déjà à jour (dump : {os.path.basename(src)}) — rien à importer.")
+		return
 
 	with open(os.path.join(RACINE, SORTIE), "w", encoding="utf-8") as f:
 		json.dump(sortie, f, ensure_ascii=False, indent=2)

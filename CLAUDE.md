@@ -29,7 +29,7 @@ node dev/check_js.js               # syntaxe du JS inline des templates ET de te
 node dev/test_<x>_client.js        # EXÉCUTION du JS client, sans dépendance, code 1 en échec
 ```
 
-Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde` · `banc` · `transaction` · `butin_tout` · `influence` · `attente` · `matieres` · `conversation` · `bulle_fiche` · `fetes` · `cycle` · `pieges` · `carte_vocations` · `murs`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
+Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde` · `banc` · `transaction` · `butin_tout` · `influence` · `attente` · `matieres` · `conversation` · `bulle_fiche` · `fetes` · `cycle` · `pieges` · `carte_vocations` · `murs` · `renom`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
 
 - ⚠️ **Aucune règle de marche côté serveur** (`move_character` ne valide que les bornes) : `scripts/deplacement.js` EST la règle, `test_deplacement_client.js` son seul test.
 - **Environnement local de l'agent** : Node (`C:\Program Files\nodejs\`) et Python (`C:\Python314\`) souvent **hors `PATH`** — `"/c/Program Files/nodejs/node.exe"` depuis Bash, `python -m pytest`. CouchDB injoignable en local ; Docker et l'app tournent côté utilisateur.
@@ -203,6 +203,8 @@ utils/
                          #   association, placement, réseau), état sur `character.enigmes` (résolue pour toujours), échec sans
                          #   perte, condition `enigme_resolue` (dialogue + accès), aucun indice système : commentaires des escortés
                          #   et compagnons ; ⚠️ `vue_client` SEUL filtre de la solution ; `valider_enigme` / `cycles_prerequis`
+  renom.py               # renom de cité (pur) : SOMME des (cote − 50) dans la cité, jamais stocké ; paliers → verrous et prime du
+                         #   tableau, courses, prix (`bonus_renom`, jamais `value`), remises, condition `renom_min` (dialogue + accès)
   influence.py           # influence politique (pur) : six opinions CACHÉES sur `character.influence[pnj:*]`, étape
                          #   et rival DÉRIVÉS, deux indices, rendement décroissant par offre, aucune usure ; offres écrites du doc
                          #   bloc `influence` d'un `pnj:*` (la personnalité) tirées par passage ; réussite par `quetes.appliquer_recompenses` (donneur + perdant)
@@ -265,6 +267,7 @@ utils/
   escorte.py             # escortes (pur) : personne à retrouver, à protéger, à déposer vivante
   secours.py             # secours (pur) : aventuriers en péril autour de la cité / dans un donjon proche, 4ᵉ source
                          #   d'escorte (comptoir), périmètre DÉRIVÉ opt-out, délai, rendez-vous EN COMBAT de donjon
+                         #   refus (dit, ou départ après avoir entendu) et retard sanctionnés au comptoir
   offres.py              # PLUSIEURS offres écrites par service (`offres`, pur) : vue du PNJ réduite au bloc retenu
                          #   (quête active, sinon tirée à l'entrée), épreuve de rang au seul cran du dessous ; condition `offre`
   expedition.py          # capacités MISES EN COMMUN par le groupe (pur) : membres, outil partagé, négociateur

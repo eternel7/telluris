@@ -497,7 +497,7 @@ def generer_escorte_progeniture(character: dict, magasin_doc: dict, bloc: dict, 
 # ── La confiance du tenancier ────────────────────────────────────────────────────
 
 def confiance_suffisante(character: dict, lieu_doc: dict, get_doc_fn,
-						 now: int | None = None) -> bool:
+						 now: int | None = None, find_docs_fn=None) -> bool:
 	"""Le tenancier a-t-il assez confiance pour parler de sa famille ? Miroir de
 	`transport.confiance_suffisante`, avec son propre seuil (on confie plus volontiers un
 	colis qu'un enfant) : relation < ESCORTE_PROGENITURE_RELATION_MIN, ou marchandage bloqué
@@ -512,7 +512,9 @@ def confiance_suffisante(character: dict, lieu_doc: dict, get_doc_fn,
 	seuil = int(character_stats.ESCORTE_PROGENITURE_RELATION_MIN)
 	if seuil <= 0:
 		return True
-	return marche.relation_value(relation) >= seuil
+	from utils import renom    # le renom de la cité appuie la cote (utils/renom.py)
+	return renom.confiance_avec_renom(marche.relation_value(relation), seuil, character, lieu_doc,
+									  get_doc_fn, find_docs_fn)
 
 
 def mefiance(character: dict, lieu_doc: dict, entree: dict | None, pnj_doc: dict | None,
@@ -692,8 +694,8 @@ def poser_escorte_offerte(character: dict, lieu_doc: dict, find_docs_fn, get_doc
 		elif bloc:
 			proba = float(bloc.get("proba", character_stats.ESCORTE_PROGENITURE_PROBA))
 			if (rang_suffisant(character, bloc)
-					and confiance_suffisante(character, lieu_doc, get_doc_fn, now)
-					and rand_fn() < proba):
+					and confiance_suffisante(character, lieu_doc, get_doc_fn, now, find_docs_fn)
+					and rand_fn() < proba * _frequence_renom(character, lieu_doc, get_doc_fn, find_docs_fn)):
 				quete = generer_escorte_progeniture(character, lieu_doc, bloc, lieu_doc,
 													find_docs_fn, get_doc_fn, pnj_doc, choix_fn)
 		else:
@@ -706,6 +708,11 @@ def poser_escorte_offerte(character: dict, lieu_doc: dict, find_docs_fn, get_doc
 											  generer_fn, now)
 	character["escorte_offerte"] = {"lieu": lieu_id, "quete": quete}
 	return True
+
+
+def _frequence_renom(character: dict, lieu_doc: dict, get_doc_fn, find_docs_fn) -> float:
+	from utils import renom
+	return renom.facteur_frequence(renom.palier_ici(character, lieu_doc, get_doc_fn, find_docs_fn))
 
 
 def offre_courante(character: dict, lieu_doc: dict, pnj_doc: dict | None = None) -> dict | None:
@@ -1211,11 +1218,13 @@ def traiter_deplacement(character: dict, lieu_doc: dict, position: dict | None,
 	lieu_id = (lieu_doc or {}).get("_id")
 	rencontres: list = []
 	depose = None
-	# Secours dont le délai est passé (paresseux, comme les courses) : échec SANS sanction.
+	# Secours dont le délai est passé (paresseux, comme les courses) : échec, le comptoir s'en souvient.
 	from utils import secours
 	echus, liberes = secours.expirer(character, now, get_doc_fn)
 	for doc in liberes:
 		save_doc_fn(doc)
+	for q in echus:
+		secours.sanctionner(character, q, secours.perte_retard(), get_doc_fn, save_doc_fn)
 	secours_echoues = [{"titre": q.get("titre", "—")} for q in echus]
 	if not lieu_id:
 		return {"rencontres": rencontres, "depose": depose, "secours_echoues": secours_echoues}
