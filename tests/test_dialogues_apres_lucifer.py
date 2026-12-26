@@ -125,6 +125,7 @@ def test_rejouer_l_hekla_le_paradis_et_les_grands_demons_garde_l_adaptation():
 			attendu = copy.deepcopy({k: v for k, v in monde[d["_id"]].items() if k != "_rev"})
 			if d["_id"] in RESSORTS:   # une fois ce lot importé, ses scènes s'ajoutent à l'arbre rejoué
 				_gen("gen_ressorts_emotionnels").nettoyer(attendu)
+			_gen("gen_orientation_gizurr").nettoyer(attendu)   # posé après ces lots, à rejouer après eux
 			assert d == attendu, (nom, d["_id"])
 
 
