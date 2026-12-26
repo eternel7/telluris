@@ -25,6 +25,7 @@ from models import character_stats
 from utils import auberge
 from utils import marche
 from utils.characters import item_sous_categorie, lieu_label
+from utils.commun import now_epoch
 
 ITEM_LIVRE_ECRIT_ID = "item:livre_ecrit"
 SOUS_CATEGORIE_LIVRE_ECRIT = "livre_ecrit"
@@ -40,12 +41,6 @@ PREFIXE_LIVRE_CARTE = "livre_carte_"
 # (`marche.resolve_stock_vente`), lisibles une fois dans un sac. `livre_ecrit` n'en est pas :
 # un manuscrit personnel ne passe pas en rayon.
 SOUS_CATEGORIES_LIVRE_CONTENU = frozenset({"livre_sort", "livre_recette", "livre_carte"})
-
-
-def now_epoch() -> int:
-	"""Epoch entier — miroir de `auberge.now_epoch`. Local pour ne pas tirer `utils.quetes`
-	(la source unique du jeu) derrière ce module."""
-	return int(time.time())
 
 
 def lieu_est_scriptorium(lieu_doc: dict) -> bool:

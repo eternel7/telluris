@@ -28,7 +28,6 @@
 # Usage : python dev/gen_vestiges_premier_passage.py [jsons/telluris-dump-….json]
 
 import copy
-import glob
 import json
 import os
 import sys
@@ -38,6 +37,7 @@ sys.path.insert(0, RACINE)
 
 from utils import enigmes as enigmes_util  # noqa: E402
 from utils import lint_dialogues  # noqa: E402
+from dumps import dump_demande as dernier_dump  # noqa: E402
 
 JSONS = os.path.join(RACINE, "jsons")
 SORTIE = os.path.join(JSONS, "vestiges_premier_passage_a_importer.json")
@@ -91,15 +91,6 @@ RANG_B = {"cite": LUTECIA, "rang": "B"}
 # ---------------------------------------------------------------------------------------------
 # Outils (mêmes formes que gen_piece_derriere_le_mur.py)
 # ---------------------------------------------------------------------------------------------
-
-def dernier_dump(argv):
-	if len(argv) > 1:
-		return argv[1]
-	dumps = sorted(glob.glob(os.path.join(JSONS, "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("Aucun dump jsons/telluris-dump-*.json")
-	return dumps[-1]
-
 
 def sans_rev(doc):
 	doc = copy.deepcopy(doc)

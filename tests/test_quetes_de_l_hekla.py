@@ -16,6 +16,7 @@ import pytest
 from utils import acces, combat_arrivee, lieux, lint_dialogues, pnj, portails
 from tests.libelles_liens import libelles_inverses
 from tests.vue_generee import VueGeneree
+from tests.choix_visibles import visibles  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -59,10 +60,7 @@ def _perso(actives=(), reussies=(), victoires=(), enigmes=(), inventaire=()):
 
 
 def _visibles(pnj_id, noeud="accueil", actives=(), reussies=(), flags=None, enigmes=(), raison=None):
-	contexte = {"quetes_actives": set(actives), "quetes_reussies": set(reussies), "flags": flags or {},
-				"enigmes_resolues": set(enigmes), "passages": {}, "intro_raison": raison}
-	contexte.update(flags or {})
-	return {c["id"] for c in pnj._choix_visibles(DOCS[pnj_id], noeud, contexte)}
+	return visibles(DOCS[pnj_id], noeud, actives=actives, reussies=reussies, flags=flags, enigmes=enigmes, raison=raison)
 
 
 def _salle(cle):

@@ -166,15 +166,7 @@ def _prompts():
 
 
 def _manifeste(nouveau=None):
-	os.makedirs(DOSSIER, exist_ok=True)
-	if nouveau is not None:
-		with open(MANIFESTE, "w", encoding="utf-8") as f:
-			json.dump(nouveau, f, ensure_ascii=False, indent="\t")
-		return nouveau
-	if os.path.exists(MANIFESTE):
-		with open(MANIFESTE, encoding="utf-8") as f:
-			return json.load(f)
-	return _manifeste({"modele": magasins.MODELE_GEMINI, "batch": None, "lots": [], "images": {}, "echecs": []})
+	return magasins.manifeste_lot(MANIFESTE, nouveau)
 
 
 def requete(v):
@@ -234,9 +226,7 @@ def _recuperer(man):
 		print(f"  ✓ {v['genre']} → {nom}")
 		man["images"][cle] = nom
 		ecrites += 1
-	man["lots"].append(man["batch"])
-	man["batch"] = None
-	_manifeste(man)
+	magasins.solder_lot(man, _manifeste)
 	print(f"{ecrites} image(s) écrite(s), {len(erreurs)} échec(s), {len(man['images'])}/{len(prompts)} au total")
 	for err in erreurs:
 		print("  ✗", err)
@@ -245,18 +235,7 @@ def _recuperer(man):
 def avancer():
 	man = _manifeste()
 	if man.get("batch"):
-		statut = magasins.statut_lot(man["batch"])
-		meta = statut.get("metadata") or statut
-		etat = meta.get("state")
-		print(man["batch"], "→", etat, "|", meta.get("batchStats"))
-		if etat in magasins.ETATS_ECHOUES:
-			print("⚠ Lot en échec : ses requêtes repartiront au prochain `avancer`.")
-			man["lots"].append(man["batch"])
-			man["batch"] = None
-			_manifeste(man)
-			return
-		if etat not in magasins.ETATS_REUSSIS and not statut.get("done"):
-			print("En cours : rejouer `avancer` plus tard.")
+		if not magasins.lot_a_recuperer(man, _manifeste):
 			return
 		_recuperer(man)
 		return  # bilan d'abord : le lot suivant (échecs) part au prochain `avancer`
@@ -273,18 +252,7 @@ def avancer():
 
 
 def refaire(cles):
-	man, prompts = _manifeste(), _prompts()
-	inconnues = [c for c in cles if c not in prompts]
-	if inconnues:
-		raise SystemExit(f"ERREUR : clé(s) inconnue(s) : {', '.join(inconnues)}")
-	if man.get("batch"):
-		raise SystemExit("ERREUR : un lot est en cours ; le terminer d'abord (`avancer`).")
-	for c in cles:
-		ancien = man["images"].pop(c, None)
-		if ancien:
-			man.setdefault("remplacees", []).append({"cle": c, "fichier": ancien})
-	_manifeste(man)
-	print(f"{len(cles)} clé(s) à refaire : {', '.join(cles)}")
+	magasins.refaire_cles(_manifeste(), cles, _prompts(), _manifeste)
 
 
 def main():

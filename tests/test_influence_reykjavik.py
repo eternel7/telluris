@@ -11,8 +11,9 @@ import os
 
 import pytest
 
-from utils import influence, lint_dialogues, pnj
+from utils import influence, lint_dialogues
 from tests.vue_generee import VueGeneree
+from tests.choix_visibles import visibles  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -44,9 +45,7 @@ MEMOIRE = {G.HALLGERDR: "cairn", G.ERPR: "lance", G.ODDI: "aelis", G.BJARNI: "re
 
 
 def _visibles(pnj_id, reussies=()):
-	contexte = {"quetes_actives": set(), "quetes_reussies": set(reussies), "enigmes_resolues": set(),
-				"passages": {}, "flags": {}, "rangs_guilde": {}}
-	return {c["id"] for c in pnj._choix_visibles(MONDE[pnj_id], "accueil", contexte)}
+	return visibles(MONDE[pnj_id], "accueil", reussies=reussies)
 
 
 def test_dix_sieges_une_personnalite_chacun():

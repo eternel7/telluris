@@ -93,16 +93,7 @@ def prompt_monstre(doc):
 
 
 def _manifeste(nouveau=None):
-	os.makedirs(DOSSIER, exist_ok=True)
-	if nouveau is not None:
-		with open(MANIFESTE, "w", encoding="utf-8") as f:
-			json.dump(nouveau, f, ensure_ascii=False, indent="\t")
-		return nouveau
-	if os.path.exists(MANIFESTE):
-		with open(MANIFESTE, encoding="utf-8") as f:
-			return json.load(f)
-	return _manifeste({"modele": nettoyage.MODELE, "taille": nettoyage.TAILLE, "batch": None, "lots": [],
-					   "images": {}, "echecs": []})
+	return magasins.manifeste_lot(MANIFESTE, nouveau, {"modele": nettoyage.MODELE, "taille": nettoyage.TAILLE, "batch": None, "lots": [], "images": {}, "echecs": []})
 
 
 def _prompts():
@@ -173,9 +164,7 @@ def _recuperer(man, prompts):
 		man["images"][cle] = prompts[cle]["fichier"]
 		ecrites += 1
 		print(f"  ✓ {prompts[cle]['fichier']} {taille[0]}x{taille[1]}")
-	man["lots"].append(man["batch"])
-	man["batch"] = None
-	_manifeste(man)
+	magasins.solder_lot(man, _manifeste)
 	print(f"{ecrites} image(s) écrite(s), {len(erreurs)} échec(s), {len(man['images'])}/{len(prompts)} au total")
 	for err in erreurs:
 		print("  ✗", err)
@@ -190,9 +179,7 @@ def avancer():
 		print(man["batch"], "→", etat, "|", meta.get("batchStats"))
 		if etat in magasins.ETATS_ECHOUES:
 			print("⚠ Lot en échec :", json.dumps(statut.get("error") or meta, ensure_ascii=False)[:600])
-			man["lots"].append(man["batch"])
-			man["batch"] = None
-			_manifeste(man)
+			magasins.solder_lot(man, _manifeste)
 		elif etat not in magasins.ETATS_REUSSIS and not statut.get("done"):
 			print("En cours : rejouer `avancer` plus tard.")
 		else:

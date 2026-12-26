@@ -15,6 +15,7 @@ import pytest
 from models import character_stats as cs
 from utils import horaires, influence, lint_dialogues, pnj
 from tests.vue_generee import VueGeneree
+from tests.choix_visibles import visibles  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -45,9 +46,7 @@ MEMOIRE = {G.TIPENE: "descente", G.HONE: "naga", G.KIRI: "poissons", G.POU: "hem
 
 
 def _visibles(pnj_id, reussies=(), flags=None):
-	contexte = {"quetes_actives": set(), "quetes_reussies": set(reussies), "enigmes_resolues": set(),
-				"passages": {}, "flags": flags or {}, "rangs_guilde": {}}
-	return {c["id"] for c in pnj._choix_visibles(MONDE[pnj_id], MONDE[pnj_id]["dialogue"]["noeud_depart"], contexte)}
+	return visibles(MONDE[pnj_id], reussies=reussies, flags=flags)
 
 
 def test_huit_sieges_une_personnalite_chacun():

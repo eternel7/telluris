@@ -23,7 +23,6 @@
 # Sortie (à coller dans /admin → Import en masse) :
 #   jsons/descriptions_items_a_importer.json
 
-import glob
 import json
 import os
 import sys
@@ -32,6 +31,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 
 from utils import fabrication  # noqa: E402
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 SORTIE = "jsons/descriptions_items_a_importer.json"
 
@@ -524,13 +524,6 @@ def generer(docs: list):
 	utilisees |= {_slug((items[i].get("fabrication") or {}).get("base_item") or "") for i in neuves}
 	inutiles = sorted(s for s in DESCRIPTIONS if s not in utilisees)
 	return sortie, sorted(manquants), inutiles
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("ERREUR : aucun jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def charger(chemin: str) -> list:

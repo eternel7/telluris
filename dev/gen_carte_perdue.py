@@ -20,10 +20,10 @@
 # Usage : python dev/gen_carte_perdue.py
 
 import copy
-import glob
 import json
 import os
 import sys
+from dumps import docs_du_dernier_dump as dernier_dump  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = os.path.join(RACINE, "jsons", "carte_perdue_a_importer.json")
@@ -206,14 +206,6 @@ BORIN_NOEUDS = {
 		"texte": "« Une carte refaite ne coûte rien au Bastion, {prenom}. Si quelqu'un t'a dit le contraire, envoie-le-moi. »",
 		"choix": [{"id": "ok", "label": "Je reviendrai.", "next": "fin"}]},
 }
-
-
-def dernier_dump():
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("ERREUR : aucun dump jsons/telluris-dump-*.json")
-	with open(dumps[-1], encoding="utf-8") as f:
-		return {d["_id"]: d for d in json.load(f)["docs"]}, os.path.basename(dumps[-1])
 
 
 def receptionnistes(docs):

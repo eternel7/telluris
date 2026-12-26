@@ -33,7 +33,6 @@
 import os
 import random
 import re
-import time
 import uuid
 
 from db.config import get_doc
@@ -47,6 +46,7 @@ from utils import marche
 from utils import negoce
 from utils import zones as zones_util
 from utils import recrutement
+from utils.commun import now_epoch, entier as _int
 
 CATALOGUE_ID = "rules:proprietes"
 TYPE_DOC = "propriete"
@@ -74,10 +74,6 @@ VISITEUR = "visiteur"
 # Race dont on tire le nom du personnel : on recrute en cité humaine (même pool que
 # `recrutement.PRENOM_RACE_MUTUALISEE`, relu et non recopié).
 RACE_PERSONNEL = recrutement.PRENOM_RACE_MUTUALISEE
-
-
-def now_epoch() -> int:
-	return int(time.time())
 
 
 # ── Catalogue ────────────────────────────────────────────────────────────────────
@@ -113,13 +109,6 @@ def metier_def(cat: dict, metier_id) -> dict | None:
 
 def est_propriete(doc: dict) -> bool:
 	return (doc or {}).get("type") == TYPE_DOC
-
-
-def _int(v, defaut=0) -> int:
-	try:
-		return int(v)
-	except (TypeError, ValueError):
-		return defaut
 
 
 # ── Capacités DÉRIVÉES ───────────────────────────────────────────────────────────

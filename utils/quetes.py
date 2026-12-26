@@ -11,7 +11,6 @@
 # helpers d'état (progression/récompenses) mutent les docs en place ; l'endpoint persiste.
 
 import random
-import time
 import uuid
 
 from db.config import get_doc, find_docs, save_doc, delete_doc
@@ -25,10 +24,7 @@ from utils import recrutement
 from utils import xp_monstre
 from utils import rang_quete
 from utils import zones as zones_util
-
-
-def now_epoch() -> int:
-	return int(time.time())
+from utils.commun import now_epoch
 
 
 # ---------------------------------------------------------------------------

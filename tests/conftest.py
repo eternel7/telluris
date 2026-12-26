@@ -1,6 +1,12 @@
 """Fixtures partagées de la suite."""
 
+import os
+import sys
+
 import pytest
+
+# Les générateurs de dev/ partagent `dumps.py` : importables comme lancés à la main (dossier en FIN de chemin).
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dev"))
 
 
 @pytest.fixture

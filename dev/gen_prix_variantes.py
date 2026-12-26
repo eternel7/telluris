@@ -30,10 +30,10 @@ dev/audit_economy.py.
 
 import argparse
 import copy
-import glob
 import json
 import os
 import sys
+from dumps import dernier_dump  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOSSIER_JSONS = os.path.join(RACINE, "jsons")
@@ -41,13 +41,6 @@ SORTIE = os.path.join(DOSSIER_JSONS, "prix_variantes_a_importer.json")
 
 sys.path.insert(0, RACINE)
 sys.path.insert(0, os.path.join(RACINE, "dev"))
-
-
-def dernier_dump() -> str:
-	dumps = sorted(glob.glob(os.path.join(DOSSIER_JSONS, "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("Aucun dump jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def _sans_rev(doc: dict) -> dict:

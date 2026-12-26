@@ -16,10 +16,10 @@
 # ⚠️ Les générateurs qui ont posé ces portes (gen_petra, gen_camelot, gen_ports_manche…) les recréeraient s'ils
 # étaient rejoués tels quels.
 
-import glob
 import json
 import os
 import sys
+from dumps import dump_demande as dernier_dump  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = os.path.join(RACINE, "jsons", "portes_en_passages_a_importer.json")
@@ -89,15 +89,6 @@ def convertir(par_id):
 		erreurs.append(f"{len(portes)} portes, {len(paires)} paires, {len(vers_carte)} liens vers une carte")
 	suppressions = [{"_id": i, "_deleted": True} for i in sorted(portes | {l["_id"] for l in liens})]
 	return neufs, suppressions, erreurs
-
-
-def dernier_dump(argv):
-	if len(argv) > 1:
-		return argv[1]
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("ERREUR : aucun jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def main(argv):

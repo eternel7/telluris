@@ -22,6 +22,7 @@ from utils.characters import (
 	item_sous_categorie, item_sale_price_cuivre, valeur_entry_to_cuivre,
 	lieu_label,
 )
+from utils.commun import now_epoch
 
 
 def _clamp(x, lo, hi):
@@ -1055,11 +1056,6 @@ def prix_marche(relation_doc: dict, item_id: str, pmin: int, pmax: int, sens: st
 
 
 # ── Doc relation (réputation perso × lieu) ───────────────────────────────────────
-
-def now_epoch() -> int:
-	"""Epoch UTC en secondes (isolé pour les tests / le monkeypatch)."""
-	return int(time.time())
-
 
 def lieu_de_relation(lieu_doc: dict) -> str:
 	"""Id du lieu qui PORTE la réputation de `lieu_doc` — lui-même par défaut.

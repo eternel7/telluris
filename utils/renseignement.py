@@ -12,12 +12,12 @@
 
 import random
 import re
-import time
 
 from models import character_stats
 from utils.characters import lieu_label
 from utils.zones import zone_de_cle
 from utils.espece_source import espece_source
+from utils.commun import now_epoch
 
 REGLES_ID = "rules:renseignement"
 ITEM_NOTE_ID = "item:note_renseignement"
@@ -60,10 +60,6 @@ TERRAINS = {
 	"plaine": "dans les plaines", "colline": "dans les collines", "clairiere": "dans une clairière",
 	"donjon": "au fond d'un donjon",
 }
-
-
-def now_epoch() -> int:
-	return int(time.time())
 
 
 def lancer(notation, rand=random) -> int:

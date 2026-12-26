@@ -9,11 +9,12 @@ import sys
 
 import pytest
 
-from utils import acces, lint_dialogues, pnj
+from utils import acces, lint_dialogues
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RACINE, "dev"))
 import gen_orientation_gizurr as G  # noqa: E402
+from tests.choix_visibles import visibles  # noqa: E402
 
 _DUMPS = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
 pytestmark = pytest.mark.skipif(not _DUMPS, reason="aucun dump jsons/telluris-dump-*.json")
@@ -26,9 +27,7 @@ ENTREES = [(i, noeud) for i, (_, entrees) in G.VOIX.items() for noeud, _ in entr
 
 
 def _vus(doc, noeud, reussies=(), passages=None, sac=()):
-	return {c["id"] for c in pnj._choix_visibles(doc, noeud, {
-		"flags": {}, "passages": passages or {}, "quetes_reussies": set(reussies), "quetes_actives": set(),
-		"clause_fn": lambda c: acces.clauses_remplies({"inventaire": list(sac)}, [c], lambda _i: None)})}
+	return visibles(doc, noeud, passages=passages, reussies=reussies, sac=sac)
 
 
 @pytest.mark.parametrize("i,noeud", ENTREES)

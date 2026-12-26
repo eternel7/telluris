@@ -22,10 +22,10 @@
 # Sortie : jsons/traces_grigori_a_importer.json
 
 import copy
-import glob
 import json
 import os
 import sys
+from dumps import dump_demande as dernier_dump  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = os.path.join(RACINE, "jsons", "traces_grigori_a_importer.json")
@@ -164,15 +164,6 @@ def generer(par_id):
 			sys.exit(f"ERREUR : {pid} n'a pas de nœud « {ou} »")
 		poser(docs[pid], ou, le_choix, noeuds)
 	return [docs[p] for p in PNJ]
-
-
-def dernier_dump(argv):
-	if len(argv) > 1:
-		return argv[1]
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("ERREUR : aucun dump jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def main(argv):

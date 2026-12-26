@@ -23,12 +23,12 @@ colons escortés, coffre d'associé."""
 import math
 import random
 import re
-import time
 import uuid
 
 from utils import images_relais
 from utils import proprietes
 from utils.recrutement import RANGS
+from utils.commun import now_epoch, entier as _int
 
 REGLES_ID = "rules:colonisation"
 TYPE_DOC = "implantation"
@@ -356,17 +356,6 @@ DEFAUTS = {
 				 "4": "sa tanière est localisée"},
 	},
 }
-
-
-def now_epoch() -> int:
-	return int(time.time())
-
-
-def _int(v, defaut=0) -> int:
-	try:
-		return int(v)
-	except (TypeError, ValueError):
-		return defaut
 
 
 def _num(v, defaut=0.0) -> float:

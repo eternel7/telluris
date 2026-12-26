@@ -15,10 +15,10 @@
 # Sortie : jsons/amenagements_stockage_descriptions_a_importer.json
 """
 
-import glob
 import json
 import os
 import sys
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = "jsons/amenagements_stockage_descriptions_a_importer.json"
@@ -104,13 +104,6 @@ DESCRIPTIONS = {
 	"dependances": "Remises, appentis et logis annexes autour de la demeure : de la place pour ranger, et pour loger du monde.",
 	"terrain_prive": "Des terres closes autour du domaine : chaque jour, de quoi récolter.",
 }
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("ERREUR : aucun jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def generer(docs: list) -> tuple[dict, list]:

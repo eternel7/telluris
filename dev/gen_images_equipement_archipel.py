@@ -101,15 +101,7 @@ def _requete(e):
 
 
 def _manifeste(nouveau=None):
-	os.makedirs(DOSSIER, exist_ok=True)
-	if nouveau is not None:
-		with open(MANIFESTE, "w", encoding="utf-8") as f:
-			json.dump(nouveau, f, ensure_ascii=False, indent="\t")
-		return nouveau
-	if os.path.exists(MANIFESTE):
-		with open(MANIFESTE, encoding="utf-8") as f:
-			return json.load(f)
-	return _manifeste({"modele": magasins.MODELE_GEMINI, "batch": None, "lots": [], "images": {}})
+	return magasins.manifeste_lot(MANIFESTE, nouveau, {"modele": magasins.MODELE_GEMINI, "batch": None, "lots": [], "images": {}})
 
 
 def compter():
@@ -134,16 +126,7 @@ def _detourer(brut, sortie):
 def avancer():
 	man = _manifeste()
 	if man.get("batch"):
-		statut = magasins.statut_lot(man["batch"])
-		meta = statut.get("metadata") or statut
-		etat = meta.get("state")
-		print(man["batch"], "→", etat, "|", meta.get("batchStats"))
-		if etat in magasins.ETATS_ECHOUES:
-			man["lots"].append(man["batch"]); man["batch"] = None; _manifeste(man)
-			print("⚠ Lot en échec : ses requêtes repartiront au prochain `avancer`.")
-			return
-		if etat not in magasins.ETATS_REUSSIS and not statut.get("done"):
-			print("En cours : rejouer `avancer` plus tard.")
+		if not magasins.lot_a_recuperer(man, _manifeste):
 			return
 		par_cle = {e["key"]: e for e in entrees()}
 		for cle, part, r in magasins.reponses_lot(man["batch"]):

@@ -11,8 +11,8 @@ import re
 import pytest
 
 from dev import gen_direction_dun_les_places as g
-from utils import pnj
 from utils.lint_dialogues import analyser
+from tests.choix_visibles import visibles  # noqa: E402
 
 MORVAN = "quete:la_bete_de_dun_les_places"
 
@@ -32,8 +32,7 @@ def docs():
 
 
 def _visibles(doc, actives=(), reussies=(), flags=None):
-	contexte = {"quetes_actives": set(actives), "quetes_reussies": set(reussies), "flags": flags or {}}
-	return {c["id"] for c in pnj._choix_visibles(doc, doc["dialogue"]["noeud_depart"], contexte)}
+	return visibles(doc, actives=actives, reussies=reussies, flags=flags)
 
 
 def test_passe_le_linter(docs):

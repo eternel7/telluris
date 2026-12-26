@@ -67,7 +67,6 @@
 # le `cycle` qui l'a émis : si `lieu["acces"]["cycle"]` change (futur reset de donjon),
 # il est périmé sans une ligne de code supplémentaire.
 
-import time
 
 from models import character_stats
 from utils.characters import item_ref_id, item_ref_lieu, victoire_acquise, gardien_a_son_poste
@@ -82,10 +81,8 @@ from utils.pnj import (CONDITIONS_QUETE, PASSAGES_CLES, QUETE_ACTIVE_DESCRIPTIFS
 from utils import exigence_caract
 # Condition `enigme_resolue` : prédicat partagé avec les choix de dialogue (module pur).
 from utils.enigmes import enigme_resolue_ok
+from utils.commun import now_epoch
 
-
-def now_epoch() -> int:
-	return int(time.time())
 
 # Clés de condition reconnues par `conditions_remplies`. Toute autre clé fait échouer
 # `conditions_invalides` (signalée par le linter) ET `conditions_remplies` (fail-closed).

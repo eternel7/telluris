@@ -12,9 +12,9 @@
 # (surcharge), ni permettre d'équiper/monter ce qu'on ne pourrait pas sans lui.
 
 import math
-import time
 
 from utils.characters import item_ref_id
+from utils.commun import now_epoch
 
 
 def _as_int(x) -> int:
@@ -458,10 +458,6 @@ def appliquer_instantane(character: dict, item_doc: dict, pv_max: int, pm_max: i
 # contrôle PARESSEUX aux points de passage (pas, tour de combat, sortie de combat, `/play`).
 # Posée par le réveil chez soi (`proprietes.entree_reveil`). Sans `expire_a` : compte à rebours
 # `restants` en tours, comme avant (aucune migration).
-
-def now_epoch() -> int:
-	return int(time.time())
-
 
 def en_temps_reel(eff: dict) -> bool:
 	return (eff or {}).get("expire_a") is not None

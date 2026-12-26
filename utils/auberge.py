@@ -18,7 +18,6 @@
 # en `from … import` (la valeur serait figée à l'import, le réglage à chaud sans effet).
 
 import re
-import time
 import uuid
 
 from models import character_stats
@@ -28,6 +27,7 @@ from utils.consommables import caracts_avec_buffs
 from utils import expedition
 from utils import calendrier
 from utils.animations import est_son
+from utils.commun import now_epoch
 
 TYPE_TABLE = "table"
 TYPE_MESSAGE = "message"
@@ -209,13 +209,6 @@ MESSAGES_NUIT_LOGEMENT = [
     "Pourquoi les anciens récits parlent-ils parfois de choses que personne ne peut plus expliquer aujourd'hui ?",
     "Est-ce que les Architectes comprennent réellement les portails, ou savent-ils seulement reproduire ce que les anciens leur ont transmis ?",
 ]
-
-def now_epoch() -> int:
-	"""Epoch entier — miroir de `montures.now_epoch`. Local et non emprunté à `utils.quetes`
-	(sa `now_epoch` est la source unique du jeu) : ce module doit rester léger, et importer
-	`quetes` tirerait bois + expedition + recrutement + marche derrière lui."""
-	return int(time.time())
-
 
 def lieu_est_taverne(lieu_doc: dict) -> bool:
 	"""Une taverne = `categorie: "auberge"` OU tag `"taverne"`. Miroir exact de

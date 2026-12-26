@@ -33,6 +33,7 @@ from utils import marche
 from utils import montures
 from utils import proprietes
 from utils.characters import item_ref_weight, resolve_item_ref
+from utils.commun import entier as _int
 
 
 # ── Réglages (défauts ; `rules:proprietes.reglages.echanges` / `.negociant` les remplacent) ──
@@ -70,13 +71,6 @@ def reglages(cat: dict) -> dict:
 
 def reglages_negociant(cat: dict) -> dict:
 	return {**NEGOCIANT_DEFAUT, **(proprietes.reglages(cat).get("negociant") or {})}
-
-
-def _int(v, defaut=0) -> int:
-	try:
-		return int(v)
-	except (TypeError, ValueError):
-		return defaut
 
 
 def _item_id(item_doc: dict | None):

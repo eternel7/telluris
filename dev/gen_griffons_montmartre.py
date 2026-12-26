@@ -21,10 +21,10 @@
 # Sortie (UN seul fichier, CLAUDE.md §18) : jsons/griffons_montmartre_a_importer.json
 
 import copy
-import glob
 import json
 import os
 import sys
+from dumps import dump_demande as dernier_dump  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
@@ -36,15 +36,6 @@ GRIFFON = "espece:griffon"
 ZONE = "zone:zone_danger_1"
 # Le placement au nord des connexions de Lutecia (portes France en (44,12) et (45,12)).
 GEOMETRIE = {"x": 45, "y": 11, "w": 4, "h": 2, "zone": ZONE}
-
-
-def dernier_dump(argv):
-	if len(argv) > 1:
-		return argv[1]
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("Aucun dump jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def charger(chemin: str) -> dict:

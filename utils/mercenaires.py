@@ -20,13 +20,13 @@
 
 import copy
 import hashlib
-import time
 import uuid
 
 from models import character_stats
 from models.character_stats import BaseStats, compute_derived_stats
 from utils.characters import sync_equipment_bonus, grant_xp, credit_character
 from utils.consommables import caracts_avec_buffs
+from utils.commun import now_epoch
 
 TYPE_OFFRE = "offre_service"
 PREFIXE_OFFRE = "service:"
@@ -40,10 +40,6 @@ CHAMPS_SYNCHRO = (
 	"max_bonus_used",
 )
 IDENTITE = ("prenom", "nom", "sex", "race", "image", "portrait_zoom", "portrait_translate")
-
-
-def now_epoch() -> int:
-	return int(time.time())
 
 
 def id_offre(character_id: str) -> str:

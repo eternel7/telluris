@@ -23,10 +23,10 @@
 # Usage : python dev/gen_correctifs_dialogues.py
 
 import copy
-import glob
 import json
 import os
 import sys
+from dumps import docs_du_dernier_dump as dernier_dump  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = os.path.join(RACINE, "jsons", "correctifs_dialogues_a_importer.json")
@@ -40,14 +40,6 @@ DELAI_UNE_FOIS = 315360000   # dix ans : la scène ne se rejoue pas (même valeu
 CONVOI_ACTIF_FILTRE = {"types": ["escorte"], "cible": "lieu:notre_dame", "giver_categorie": "cathedral"}
 BUCHERONS_ACTIF_FILTRE = {"types": ["escorte"], "cible": "lieu:bureau_du_maitre_de_guilde_d_auxerre",
 						  "giver_categorie": "bureau_maitre_guilde"}
-
-
-def dernier_dump():
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("ERREUR : aucun dump jsons/telluris-dump-*.json")
-	with open(dumps[-1], encoding="utf-8") as f:
-		return {d["_id"]: d for d in json.load(f)["docs"]}, os.path.basename(dumps[-1])
 
 
 # ── Primitives (idempotentes) ────────────────────────────────────────────────────

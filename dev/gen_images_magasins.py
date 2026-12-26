@@ -38,7 +38,6 @@
 
 import argparse
 import base64
-import glob
 import io
 import json
 import os
@@ -112,6 +111,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils import images_relais  # noqa: E402
 from gabarits_metiers import (  # noqa: E402
 	BATIMENT_GRANDE_MAISON, FACADE as FACADE_VARIANTES, PORTRAIT as PORTRAIT_VARIANTES)
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 METIERS = {cat: (qui, *variantes[0]) for cat, (qui, variantes) in PORTRAIT_VARIANTES.items()}
 NB_VARIANTES = 10
@@ -1051,13 +1051,6 @@ def _slug(cite):
 	return cite.split(":", 1)[-1]
 
 
-def _dump_le_plus_recent():
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json.")
-	return dumps[-1]
-
-
 def _docs(chemin):
 	with open(chemin, encoding="utf-8") as f:
 		d = json.load(f)
@@ -1223,6 +1216,106 @@ def reponses_lot(lot):
 			r = json.loads(ligne)
 			sortie.append((r.get("key"), image_de_reponse(r.get("response")), r))
 	return sortie
+
+
+# ── Suivi d'un lot, commun aux scripts d'images (compter → avancer) ─────────────
+# Manifeste d'un lot : {modele, batch: lot en cours | None, lots: [soldés], images: {clé: fichier}, echecs: […]}.
+
+def manifeste_lot(chemin, nouveau=None, defaut=None):
+	"""Lit le manifeste (créé depuis `defaut` au premier appel), ou écrit `nouveau`. Renvoie l'état courant."""
+	os.makedirs(os.path.dirname(chemin), exist_ok=True)
+	if nouveau is None and os.path.exists(chemin):
+		with open(chemin, encoding="utf-8") as f:
+			return json.load(f)
+	if nouveau is None:
+		nouveau = defaut if defaut is not None else {
+			"modele": MODELE_GEMINI, "batch": None, "lots": [], "images": {}, "echecs": []}
+	with open(chemin, "w", encoding="utf-8") as f:
+		json.dump(nouveau, f, ensure_ascii=False, indent="\t")
+	return nouveau
+
+
+def solder_lot(man, enregistrer):
+	"""Le lot en cours est réglé (récupéré ou en échec) : le prochain `avancer` peut en soumettre un autre."""
+	man["lots"].append(man["batch"])
+	man["batch"] = None
+	enregistrer(man)
+
+
+def lot_a_recuperer(man, enregistrer) -> bool:
+	"""Le lot en cours est-il terminé avec succès ? Dit son état ; un lot en échec est soldé (ses requêtes
+	repartiront), un lot en cours laissé tel quel."""
+	statut = statut_lot(man["batch"])
+	meta = statut.get("metadata") or statut
+	etat = meta.get("state")
+	print(man["batch"], "→", etat, "|", meta.get("batchStats"))
+	if etat in ETATS_ECHOUES:
+		print("⚠ Lot en échec : ses requêtes repartiront au prochain `avancer`.")
+		solder_lot(man, enregistrer)
+		return False
+	if etat not in ETATS_REUSSIS and not statut.get("done"):
+		print("En cours : rejouer `avancer` plus tard.")
+		return False
+	return True
+
+
+def annoncer_cout(reste, total, precision=""):
+	"""« n/total image(s) à générer ; en lot ≈ … € » : à dire AVANT de soumettre (CLAUDE.md § 22)."""
+	unit = EUR_PAR_IMAGE_INTERACTIF * REMISE_BATCH
+	print(f"{reste}/{total} image(s) à générer{precision} ; en lot ≈ {reste * unit:.2f} € ({unit:.3f} €/image)")
+
+
+def refaire_cles(man, cles, connues, enregistrer):
+	"""Remet des images à générer ; l'ancien fichier reste noté dans `remplacees`."""
+	inconnues = [c for c in cles if c not in connues]
+	if inconnues:
+		raise SystemExit(f"ERREUR : clé(s) inconnue(s) : {', '.join(inconnues)}")
+	if man.get("batch"):
+		raise SystemExit("ERREUR : un lot est en cours ; le terminer d'abord (`avancer`).")
+	for c in cles:
+		ancien = man["images"].pop(c, None)
+		if ancien:
+			man.setdefault("remplacees", []).append({"cle": c, "fichier": ancien})
+	enregistrer(man)
+	print(f"{len(cles)} clé(s) à refaire : {', '.join(cles)}")
+
+
+def recuperer_illustrations(man, dossiers, anciennes, enregistrer):
+	"""Écrit en WebP les images d'un lot terminé, chacune dans `dossiers[clé]` ; image dégénérée refusée, fichier
+	remplacé rangé dans `anciennes`. Solde le lot."""
+	import io
+	import shutil
+
+	from PIL import Image
+	os.makedirs(anciennes, exist_ok=True)
+	ecrites, erreurs = 0, []
+	for cle, part, r in reponses_lot(man["batch"]):
+		if cle not in dossiers or cle in man["images"]:
+			continue
+		if not part:
+			erreurs.append(f"{cle} : {json.dumps(r.get('error') or r, ensure_ascii=False)[:300]}")
+			man["echecs"].append({"cle": cle, "lot": man["batch"]})
+			continue
+		octets = base64.b64decode(part["inlineData"]["data"])
+		rejet = image_degeneree(*_mesures(octets))
+		if rejet:
+			erreurs.append(f"{cle} : image {rejet}")
+			man["echecs"].append({"cle": cle, "motif": rejet, "lot": man["batch"]})
+			continue
+		cible = os.path.join(dossiers[cle], cle + ".webp")
+		if os.path.exists(cible):
+			n = 1
+			while os.path.exists(os.path.join(anciennes, f"{cle}_v{n}.webp")):
+				n += 1
+			shutil.move(cible, os.path.join(anciennes, f"{cle}_v{n}.webp"))
+		Image.open(io.BytesIO(octets)).convert("RGB").save(cible, "WEBP", quality=85)
+		man["images"][cle] = cle + ".webp"
+		ecrites += 1
+		print("  ✓", cle + ".webp")
+	solder_lot(man, enregistrer)
+	print(f"{ecrites} image(s) écrite(s), {len(erreurs)} échec(s), {len(man['images'])}/{len(dossiers)} au total")
+	for e in erreurs:
+		print("  ✗", e)
 
 
 # ── ComfyUI (repli local, façades seulement) ────────────────────────────────────

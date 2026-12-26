@@ -17,7 +17,6 @@ Prévient (sans refuser) quand une espèce n'a pas les PM d'une capacité qui en
 """
 
 import argparse
-import glob
 import json
 import os
 import sys
@@ -28,6 +27,7 @@ sys.path.insert(0, RACINE)
 from utils.capacites_monstre import VOCATION_MONSTRE, magies_de_tags  # noqa: E402
 from utils.competences import normaliser_competence  # noqa: E402
 from utils.ia_monstre import _lire_tag  # noqa: E402
+from dumps import dernier_dump  # noqa: E402
 
 DOSSIER_JSONS = os.path.join(RACINE, "jsons")
 SORTIE = os.path.join(DOSSIER_JSONS, "capacites_monstres_a_importer.json")
@@ -625,13 +625,6 @@ def construire(docs: list) -> tuple:
 	if erreurs:
 		raise ValueError("\n".join(erreurs))
 	return sortie, avertissements
-
-
-def dernier_dump() -> str:
-	dumps = sorted(glob.glob(os.path.join(DOSSIER_JSONS, "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("Aucun dump dans jsons/ : passer --dump.")
-	return dumps[-1]
 
 
 def main():

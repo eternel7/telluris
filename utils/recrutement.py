@@ -38,10 +38,7 @@ from utils.consommables import caracts_avec_buffs, effet_en_cours
 from utils import contenants
 from utils import montures
 from utils import mercenaires
-
-
-def now_epoch() -> int:
-	return int(time.time())
+from utils.commun import now_epoch
 
 
 # La carte d'aventurier est un objet GÉNÉRIQUE (un seul doc pour toutes les guildes) :

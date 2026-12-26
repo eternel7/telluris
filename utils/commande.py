@@ -45,7 +45,6 @@ cahier des charges).
 """
 
 import random
-import time
 import uuid
 
 from models import character_stats
@@ -53,6 +52,7 @@ from utils import fabrication, marche, montures
 from utils.characters import (
 	item_ref_id, item_sous_categorie, poids_bounds, tirer_poids, resolve_item_ref,
 )
+from utils.commun import now_epoch
 
 TAG_SUR_MESURE = "sur_mesure"
 
@@ -83,12 +83,6 @@ ETATS_FIGES = frozenset({ETAT_ATTENTE_MATERIAUX, ETAT_LIVREE, ETAT_ANNULEE, ETAT
 # visible au joueur qui revient trop tard, sinon elle s'évapore sans qu'il sache pourquoi. Il
 # l'écarte lui-même (`oublier`).
 ETATS_PURGEABLES = frozenset({ETAT_LIVREE, ETAT_ANNULEE, ETAT_IMPOSSIBLE})
-
-
-def now_epoch() -> int:
-	"""Epoch entier — miroir de `scriptorium.now_epoch`. Local pour ne pas tirer `utils.quetes`
-	derrière ce module."""
-	return int(time.time())
 
 
 # ── Les deux capacités ──────────────────────────────────────────────────────────

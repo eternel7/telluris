@@ -35,7 +35,6 @@
 # Sortie : jsons/durcissement_hekla_a_importer.json
 
 import copy
-import glob
 import json
 import os
 import sys
@@ -43,6 +42,7 @@ import sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RACINE, "dev"))
 from objets_uniques_table import retoucher  # noqa: E402 — chiffres du 24/12/2026
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 SORTIE = "jsons/durcissement_hekla_a_importer.json"
 
 TAG_HUMANOIDE = "humanoide"
@@ -403,13 +403,6 @@ def kits_humanoides() -> dict:
 	"""slug → kit (sans préfixe) des boss que ce lot arme, pour la table EXHAUSTIVE de
 	`gen_equipement_humanoides` (qui y ajoute elle-même les variantes, au kit de leur source)."""
 	return {slug: list(spec["items"]) for slug, spec in BOSS.items() if spec["items"]}
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
-	return dumps[-1]
 
 
 def charger(chemin: str) -> list:

@@ -21,10 +21,10 @@ le PLUS RÉCENT juste avant d'importer, sinon l'import (PUT complet) ramène la 
 """
 
 import argparse
-import glob
 import json
 import os
 import sys
+from dumps import dernier_dump  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = os.path.join(RACINE, "jsons", "zones_islande_a_importer.json")
@@ -112,13 +112,6 @@ EXCLUES = [
 	"espece:cu_sidhe", "espece:dullahan", "espece:barghest", "espece:kappa", "espece:ahuizotl",
 	"espece:tortues_marines", "espece:kulullu", "espece:lalomena", "espece:fanany",
 ]
-
-
-def dernier_dump():
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("ERREUR : aucun jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def _cle(p):

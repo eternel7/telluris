@@ -14,10 +14,10 @@
 #
 # Usage : python dev/gen_categories_antichambres_mu.py
 
-import glob
 import json
 import os
 import sys
+from dumps import docs_du_dernier_dump as dernier_dump  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
@@ -31,14 +31,6 @@ CATEGORIES = {
 	"lieu:temple_de_tangaroa_de_mu": "temple",
 	"lieu:quai_des_pecheurs_de_mu": "quai",
 }
-
-
-def dernier_dump():
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("ERREUR : aucun dump jsons/telluris-dump-*.json")
-	with open(dumps[-1], encoding="utf-8") as f:
-		return {d["_id"]: d for d in json.load(f)["docs"]}, os.path.basename(dumps[-1])
 
 
 def corrections(docs):

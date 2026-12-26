@@ -32,7 +32,6 @@
 # Sortie (à coller dans /admin → Import en masse) :
 #   jsons/equipement_humanoides_a_importer.json
 
-import glob
 import json
 import os
 import sys
@@ -343,19 +342,13 @@ SLOTS_INTERDITS = {
 # dev/gen_durcissement_hekla.py, qui fait foi (kits des boss) ; une variante reprend le kit de sa source.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_durcissement_hekla as _hekla  # noqa: E402
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 TABLE.update(_hekla.kits_humanoides())
 for _slug, _variante in _hekla.VARIANTES.items():
 	if _variante["source"] in TABLE:
 		TABLE[_slug] = TABLE[_variante["source"]]
 SLOTS_INTERDITS.update(_hekla.SLOTS_INTERDITS)
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
-	return dumps[-1]
 
 
 def charger(chemin: str) -> list:

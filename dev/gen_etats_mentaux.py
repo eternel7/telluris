@@ -35,7 +35,6 @@
 
 import argparse
 import copy
-import glob
 import json
 import os
 import sys
@@ -47,6 +46,7 @@ SORTIE = os.path.join(DOSSIER_JSONS, "etats_mentaux_a_importer.json")
 
 from utils import grimoires  # noqa: E402
 from utils.sorts import FAMILLE_ENVOUTEMENT, TAG_SANS_ESPRIT  # noqa: E402
+from dumps import dernier_dump  # noqa: E402
 
 POUDRE = "item:Poudre_de_miroir"
 PLUME = "item:Plume_d_oie"
@@ -261,13 +261,6 @@ SANS_ESPRIT = [
 	"espece:slime", "espece:nuee_de_scarabees", "espece:zombie", "espece:squelette",
 	"espece:dragon_zombie", "espece:monture_squelette", "espece:gashadokuro",
 ]
-
-
-def dernier_dump() -> str:
-	dumps = sorted(glob.glob(os.path.join(DOSSIER_JSONS, "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("Aucun telluris-dump-*.json dans jsons/ — passez --dump.")
-	return dumps[-1]
 
 
 def deja_importe(genere: dict, existant: dict) -> bool:

@@ -30,10 +30,10 @@
 # Usage : python dev/gen_missions_rang_b_a_lutecia.py [jsons/telluris-dump-….json]
 
 import copy
-import glob
 import json
 import os
 import sys
+from dumps import dump_demande as dernier_dump  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSONS = os.path.join(RACINE, "jsons")
@@ -205,15 +205,6 @@ def charger(chemin):
 def ecrire(chemin, docs):
 	with open(chemin, "w", encoding="utf-8", newline="\n") as f:
 		f.write(json.dumps(docs, ensure_ascii=False, indent=2) + "\n")
-
-
-def dernier_dump(argv):
-	if len(argv) > 1:
-		return argv[1]
-	dumps = sorted(glob.glob(os.path.join(JSONS, "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("Aucun dump jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def sans_rev(doc):

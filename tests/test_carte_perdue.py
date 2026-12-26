@@ -18,6 +18,7 @@ from fastapi import HTTPException
 
 from dev import gen_carte_perdue as g
 from utils import lint_dialogues, pnj
+from tests.choix_visibles import visibles  # noqa: E402
 
 CITE = "lieu:lutecia"
 DON = {"item": "item:carte_aventurier", "unique": True, "lieu_parent": "auto"}
@@ -66,8 +67,7 @@ def _docs_generes():
 
 
 def _visibles(doc, flags):
-	ctx = {"flags": flags, "prenom": "Greta", "placeholders": {}}
-	return {c["id"] for c in pnj._choix_visibles(doc, doc["dialogue"]["noeud_depart"], ctx)}
+	return visibles(doc, flags=flags, prenom="Greta", placeholders={})
 
 
 def test_chaque_receptionniste_a_sa_moquerie():

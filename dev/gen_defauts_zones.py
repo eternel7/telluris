@@ -18,7 +18,6 @@ sont pas réémises ; rien à émettre ⇒ aucun fichier.
 """
 
 import argparse
-import glob
 import json
 import os
 import sys
@@ -27,6 +26,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 
 from utils import zones  # noqa: E402
+from dumps import dernier_dump  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "jsons", "defauts_zones_a_importer.json")
 SEUIL_LIEUX = 2
@@ -52,13 +52,6 @@ REGIONS = {
 	]),
 	"oceanie": ("Océanie", ["lieu:australie"]),
 }
-
-
-def dernier_dump() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("Aucun dump jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def regles_regions(existant: dict | None) -> dict:

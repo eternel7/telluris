@@ -17,7 +17,6 @@
 # Usage : python dev/gen_direction_dun_les_places.py
 
 import copy
-import glob
 import json
 import os
 import sys
@@ -25,6 +24,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import gen_correctifs_dialogues as correctifs  # noqa: E402
+from dumps import docs_du_dernier_dump as dernier_dump  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = os.path.join(RACINE, "jsons", "direction_dun_les_places_a_importer.json")
@@ -85,14 +85,6 @@ DIRECTIONS = {
 		},
 	),
 }
-
-
-def dernier_dump():
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("ERREUR : aucun dump jsons/telluris-dump-*.json")
-	with open(dumps[-1], encoding="utf-8") as f:
-		return {d["_id"]: d for d in json.load(f)["docs"]}, os.path.basename(dumps[-1])
 
 
 def appliquer(doc):

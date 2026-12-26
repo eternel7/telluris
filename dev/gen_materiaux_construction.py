@@ -20,7 +20,6 @@ entrée le sont, seuls les objets à qui le tag manque. Régénération idempote
 
 import argparse
 import copy
-import glob
 import json
 import os
 import sys
@@ -29,6 +28,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 
 from utils import zones  # noqa: E402
+from dumps import dernier_dump  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "jsons", "materiaux_construction_a_importer.json")
 SORTIE_OBJETS = os.path.join(RACINE, "jsons", "materiaux_construction_objets_a_importer.json")
@@ -119,13 +119,6 @@ TABLE = {
 	"marais": ["argile"],
 	"estuaire": ["argile"],
 }
-
-
-def dernier_dump() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("Aucun dump dans jsons/.")
-	return dumps[-1]
 
 
 def doc_objet(ident: str) -> dict:

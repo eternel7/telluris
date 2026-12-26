@@ -13,8 +13,9 @@ import re
 import pytest
 
 from models import character_stats
-from utils import acces, lint_dialogues, marche, pnj
+from utils import acces, lint_dialogues, marche
 from tests.vue_generee import VueGeneree
+from tests.choix_visibles import visibles  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -66,10 +67,7 @@ REMISES = [
 
 
 def _visibles(pnj_id, noeud="accueil", actives=(), reussies=(), flags=None, enigmes=(), passages=None):
-	contexte = {"quetes_actives": set(actives), "quetes_reussies": set(reussies), "flags": flags or {},
-				"enigmes_resolues": set(enigmes), "passages": passages or {}}
-	contexte.update(flags or {})
-	return {c["id"] for c in pnj._choix_visibles(DOCS[pnj_id], noeud, contexte)}
+	return visibles(DOCS[pnj_id], noeud, actives=actives, reussies=reussies, flags=flags, enigmes=enigmes, passages=passages)
 
 
 def _perso(actives=(), reussies=(), victoires=(), enigmes=(), inventaire=()):

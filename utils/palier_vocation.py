@@ -14,13 +14,7 @@
 
 from models import character_stats
 from utils import sorts as sorts_util
-
-
-def _as_int(v) -> int:
-	try:
-		return int(v or 0)
-	except (TypeError, ValueError):
-		return 0
+from utils.commun import entier as _as_int
 
 
 def etat_palier(character: dict, find_docs, rules_vocations) -> dict:

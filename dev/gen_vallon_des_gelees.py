@@ -20,7 +20,6 @@
 #   python dev/gen_vallon_des_gelees.py [dump.json]   → jsons/vallon_des_gelees_a_importer.json (delta seul)
 
 import copy
-import glob
 import json
 import os
 import sys
@@ -30,6 +29,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 
 from utils import grille_image  # noqa: E402
+from dumps import dump_demande as dernier_dump  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "jsons", "vallon_des_gelees_a_importer.json")
 
@@ -274,15 +274,6 @@ def controler(docs, par_id):
 			if n.get("lieu") == FRANCE and list(n.get("pos") or []) == ENTREE_FRANCE:
 				fautes.append(f"France {ENTREE_FRANCE} déjà prise par {d['_id']}")
 	return fautes
-
-
-def dernier_dump(argv):
-	if len(argv) > 1:
-		return argv[1]
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("Aucun dump jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def main(argv):
