@@ -1,11 +1,11 @@
 # Les Archives akashiques — cadrage du rang S+
 
-**État :** phase A de `telluris-scenarios`, première séance (26/12/2026). **Rien en jeu.**
+**État :** phase A de `telluris-scenarios`, première séance et premier questionnaire (26/12/2026). **Rien en jeu.**
 **Place :** après *Yggdrasil* (S). C'est l'acte *Celui qui était avant* (S+).
 **Matière :** document ChatGPT `docs/a trier/apres-yggdrasil-archives-akashiques-et-joueur.md` ; message de l'Auteur du 26/12 (§ 1).
 **Canon :** `docs/lore/monde/20261125_archives_akashiques.md`, `docs/lore/personnages/20261220_trame_principale_trois_fils.md`.
 
-> Le § 1 est la parole de l'Auteur. Tout le reste est **proposé**, sauf mention « décidé ». Le § 11 liste ce qui revient à l'Auteur.
+> Les § 1 et 1 bis sont la parole de l'Auteur. Tout le reste est **proposé**, sauf mention « décidé ». Le § 11 liste ce qui revient à l'Auteur.
 
 ---
 
@@ -22,6 +22,17 @@
 - Au fond du blanc, c'est **lui qui parle le premier** au joueur. L'idée de l'œil est écartée.
 - L'échange est vivant : le personnage réagit aux réponses, et à leur **vitesse**.
 - Les **fins** du document ChatGPT plaisent.
+
+## 1 bis. Décisions de l'Auteur (26/12/2026, questionnaire)
+
+| Sujet | Décision |
+|---|---|
+| Qui choisit la fin | **Le personnage**, d'après les réponses du joueur et ce qu'ils ont vécu |
+| Qui a écrit | Il accuse le joueur ; le joueur **a le droit de répondre** qu'il ne fait que jouer à un jeu écrit par un autre, et que ses décisions tenaient dans un nombre limité de choix qu'on lui proposait |
+| Autres vies | Le livre d'un autre personnage **du même joueur**, avec son vrai nom et le lieu où il a été laissé |
+| Premier étage | Les textes du **lore rédigé** seulement, **rien du système** ; plus les **idées abandonnées** |
+| Comment on lit | **En se déplaçant** : chaque case offre une nouvelle lecture |
+| Voix haute | Se lance **d'elle-même** : c'est le personnage qui lit, sa voix suit son sexe ; le bouton d'arrêt reste au joueur |
 
 ## 2. Ce que le jeu contient déjà
 
@@ -46,11 +57,11 @@
 
 **Ce qui coince**
 
-1. **Deux mains, pas une.** Le joueur a choisi ; il n'a pas écrit. Il n'a pas voulu la mort de Milo, il l'a apprise en même temps que le personnage. Si on les confond, le personnage accuse la mauvaise personne. → En faire le **cœur de la scène** : il accuse, puis découvre que le joueur choisissait lui aussi dans une liste. Celui qui a écrit la liste n'est pas dans la pièce. Le mystère décidé (observateurs ou auteurs) reste entier.
+1. **Deux mains, pas une.** Le joueur a choisi ; il n'a pas écrit. Il n'a pas voulu la mort de Milo, il l'a apprise en même temps que le personnage. Si on les confond, le personnage accuse la mauvaise personne. → En faire le **cœur de la scène** : il accuse, puis le joueur peut répondre qu'il choisissait lui aussi dans une liste, écrite par un autre (décidé). Celui-là n'est pas dans la pièce. ⚠️ Les Archives, elles, ne tranchent toujours rien (observateurs ou auteurs) : c'est la parole du joueur, et le personnage est libre d'en douter.
 2. **« Plusieurs fins prévues » est faux pour Milo et Élise.** → C'est mieux ainsi : après des livres à plusieurs fins, deux livres n'en ont qu'une. Le personnage cherche l'autre page. Il n'y en a pas.
 3. **Lire n'est pas jouer.** Deux étages de livres peuvent lasser avant la meilleure scène. → Peu de livres, courts, et un geste à chaque étage (§ 5).
 4. **Une boucle sans règle frustre.** → Elle compte les livres ouverts, jamais les tours, et elle change à chaque passage.
-5. **Montrer l'administration telle quelle** trahirait les mystères et les notes de travail, et le canon dit que les Archives **se trompent**. → Une sélection en lecture seule, avec des livres qui se contredisent.
+5. **Montrer l'administration telle quelle** trahirait les mystères et les notes de travail, et le canon dit que les Archives **se trompent**. → Décidé : les seuls textes du lore rédigé, rien du système.
 6. **La vitesse punit les lecteurs rapides** et ceux qui relisent. → Le soupçon se vérifie par une question, il ne condamne pas (§ 7).
 7. **Le joueur choisirait la fin du personnage** : cela viderait la révélation. → C'est le personnage qui décide (§ 8).
 8. **Sommet ou fond ?** Le canon place cette mémoire **sous** les mondes. → Garder la montée : en haut de l'arbre, le portail donne sur ce qui est dessous. Personne ne l'explique.
@@ -78,11 +89,12 @@
 *Question : qui a écrit le monde ?*
 
 - Des allées droites, rangées, sans poussière. Un livre se remet seul en place. Le catalogue est tenu dans l'écriture d'avant les Nornes.
-- **Ce qu'on lit** : des planches tirées des vrais écrans, en lecture seule. La chronologie, la carte des portails, la roue des vocations, une page du bestiaire avec son propre nombre de rencontres.
-- **Deux livres pour un même fait** : la Vague, racontée deux fois, inconciliable.
-- **Le rayon des quatre** : Échidna disait vrai ; les dieux sont des victimes ; les mythes traduisent une même chose ; Échidna ment. Quatre livres, même épaisseur, aucun conclu.
-- **Les brouillons** : des pages raturées de Telluris, tirées de vraies idées abandonnées. Le canon l'admet : les Archives gardent « des réalités qui n'ont jamais eu lieu ».
-- **Geste** : remettre à leur place trois livres mal rangés. L'étage s'ouvre quand les trois se contredisent côte à côte.
+- **Une case, une lecture** (décidé) : à chaque pas, un passage neuf, dit par le personnage. Un pas de plus l'interrompt et ouvre le suivant.
+- **Source** : chapitres `01` à `11` de `docs/lore/redige/` (≈ 23 000 mots, soit plus de deux heures de voix) découpés en passages de 60 à 120 mots, autonomes. Une case déjà lue garde le sien ; la boucle suivante en propose d'autres.
+- **Écartés** : `00` (cahier des règles, notes de conception), `20` à `23` (temps de l'aventurier). ⚠️ Au chapitre `11`, le passage sur les joueurs et Jésus dirait tout trop tôt : réservé au bord du blanc, ou retiré. Relire aussi le sacrifice de Mu, qu'un joueur venu par le combat ne connaît pas.
+- **Les brouillons** (décidé) : de vraies idées abandonnées, tirées de `docs/archives/lore/`, lues comme les autres, sans avertissement. Le canon l'admet : « des réalités qui n'ont jamais eu lieu ». Le personnage bute : « Ça, ce n'est pas arrivé. » Liste à valider par l'Auteur.
+- **Le rayon des quatre** : Échidna disait vrai ; les dieux sont des victimes ; les mythes traduisent une même chose ; Échidna ment. Aucun livre n'est conclu.
+- **Sortie** : l'escalier paraît après un nombre de lectures ouvertes (douze ?), entendues jusqu'au bout ou non.
 
 ### Deuxième étage — Lui
 *Question : qui a écrit mon histoire ?*
@@ -101,9 +113,18 @@
 - **Un livre qui n'est pas le sien** : même écriture, même doigt sur la page, un autre nom (§ 6).
 - **Geste** : choisir le livre qu'il emporte. Il le tiendra dans le blanc, et en parlera.
 
+### La voix (étages 1 et 2)
+
+- **Existe** : `utils/lore_audio.py`, une voix d'homme (Tom) et deux de femme (Siwis, UPMC). La route est réservée à `/admin` : il en faut une pour `/play`, bornée aux passages des Archives.
+- **À préparer d'avance** : tous les passages, dans chaque voix, sinon le premier pas attend la synthèse. Les livres du personnage, eux, se génèrent à l'entrée de l'étage.
+- **Arrêt** : le bouton coupe la lecture **et** le départ automatique ; le texte reste affiché. Reprise d'un geste.
+- Sans Piper : voix du navigateur, dont on ne garantit pas le sexe.
+- La musique baisse pendant la lecture.
+
 ### Troisième étage — Le blanc
 *Question : qui est là ?*
 
+- **La même voix** : elle a lu pendant deux étages. Ici, elle dit une phrase qui n'est dans aucun livre.
 - Les rayons perdent leurs livres, puis leurs planches, puis leur ombre.
 - **Les Grigori** : un pupitre, une ligne en hénochien qui s'arrête au milieu d'un signe. Décidé le 24/12 : leur enquête s'arrête à une limite qu'ils n'ont pas franchie. Lui la franchit.
 - **L'interface s'efface** avec la salle : le sac, la carte, les jauges, puis les flèches. Il ne reste qu'une phrase, et des réponses. C'est ce qui remplace l'œil. ⚠️ Réglages et sortie restent toujours accessibles.
@@ -113,11 +134,11 @@
 
 | Idée | Effet | Appui |
 |---|---|---|
-| **Tes autres vies** | Il lit le nom d'un autre personnage du même joueur, laissé quelque part. « Elle t'attend depuis combien de temps ? » | Personnages du compte et leur dernière partie. Rien si c'est le seul |
+| **Tes autres vies** (décidé) | Il lit le nom d'un autre personnage du même joueur, laissé quelque part. « Elle t'attend depuis combien de temps ? » | Personnages du compte et leur dernière partie. Rien si c'est le seul |
 | **L'absence** | Le joueur ferme le jeu en pleine scène. Au retour : « Tu es parti. J'ai compté. » | Heure de la dernière réplique |
 | **Les habitudes** | Il cite un vrai fait : le lieu le plus visité, une quête abandonnée, un compagnon congédié | Passages, quêtes, carnet |
 | **Rôles inversés** | Les boutons sont les mots du **joueur**. « D'habitude, c'est moi qui les dis. » | Aucun moteur |
-| **La liste** | Il voit que les réponses du joueur sont écrites, elles aussi. « Toi non plus, alors. » | Retournement central (§ 3, point 1) |
+| **La liste** (décidé) | Le joueur peut dire que ses choix étaient comptés, écrits par un autre. Il regarde les réponses. « Celles-ci aussi ? » Un temps. « Toi non plus, alors. » | Retournement central (§ 3, point 1) |
 | **La contradiction** | Deux réponses s'opposent, il relève les deux | Réponses gardées dans la scène |
 | **Le silence** | Ne rien répondre est une réponse. Il s'assoit. | Délai |
 | **La phrase libre** | Une seule fois, le joueur écrit ses propres mots. Il les plie et les garde | Texte borné, échappé, objet au sac. **Il n'y répond pas** : il avoue ne pas tout comprendre |
@@ -126,12 +147,16 @@
 
 ## 7. L'échange
 
-**Mouvement** : il constate → il accuse → il découvre la liste → il demande → il décide.
+**Mouvement** : il constate → il accuse → **le joueur se défend** → il demande → il décide.
 
 1. « Tu es là. » Il ne demande pas qui.
 2. Il parle du livre qu'il a emporté.
 3. « Si tu peux décider, pourquoi m'as-tu laissé souffrir ? »
-4. Le joueur peut répondre qu'il n'a pas choisi. « Tu l'as lu en même temps que moi. »
+4. **La défense** (décidé), jamais imposée. Trois attitudes au moins :
+   - « Je joue à un jeu. C'est un autre qui l'a écrit. »
+   - « On me donnait trois phrases. J'en prenais une. »
+   - « C'est moi. J'ai choisi. » Il peut aussi assumer.
+   Il oppose alors un vrai fait : à Rome, avec Pasquino, il y avait trois voies. « Là, tu avais le choix. » Pour Milo, il ne trouve rien. « Là, non. »
 5. « Alors qui ? » Personne ne répond. Le blanc continue derrière eux.
 6. Il pose les questions auxquelles seul le joueur peut répondre : « Tu reviendras ? »
 
@@ -143,6 +168,8 @@
 - **Troisième fois** : il se tait et s'assoit. Les réponses reviennent après quelques secondes. Il reprend sa question, plus courte.
 - Aussi : toujours le premier bouton (« Tu prends toujours celle du haut ») ; une longue hésitation (« Tu as mis du temps. Merci. »).
 - **Jamais de perte** : ni récompense, ni fin fermée. Réglage pour couper la mesure (lecteur d'écran, dyslexie).
+
+- **Avec la voix** : couper la lecture pour répondre n'est pas répondre au hasard. Seul compte le temps qu'il faut pour lire le texte affiché.
 
 **Taille** : 25 à 35 répliques, une seule fois, reprise possible où l'on s'est arrêté.
 
@@ -157,14 +184,14 @@ Décidé le 24/12 : **transmettre, garder, chercher encore, revenir aux siens** 
 | **L'Indépendant** | chercher encore | de rares gestes à lui : un livre qu'il n'ouvre pas, une phrase qu'il ne dit pas |
 | *(absente)* | garder | il n'en reparle jamais, et le joueur sait pourquoi |
 
-- **C'est lui qui choisit**, d'après ce que le joueur a répondu et ce qu'ils ont vécu. Le joueur peut plaider, une fois.
+- **C'est lui qui choisit** (décidé), d'après ce que le joueur a répondu et ce qu'ils ont vécu. Le joueur peut plaider, une fois.
 - **Dernière image** : il revient à la cime. Les flèches reparaissent. Il attend que le joueur appuie.
 - ⚠️ Aucune fin ne bloque ni n'efface un personnage.
 - Dernière réplique possible : « Ne me demande plus pourquoi je veux continuer. »
 
 ## 9. Cohérence
 
-- **Ce qu'il apprend** : quelqu'un l'accompagne. **Ce qu'il n'apprend pas** : qui a écrit, qui a fait le monde. « Jeu », « joueur », « personnage » ne sortent jamais de sa bouche ; le joueur, lui, peut les dire.
+- **Ce qu'il apprend** : quelqu'un l'accompagne. **Ce qu'il n'apprend pas** : le nom de celui qui a écrit, ni pourquoi. « Jeu » vient du joueur, s'il le dit ; le personnage peut alors reprendre le mot, jamais avant.
 - **Les faits vécus restent vrais** (fil personnel).
 - **Jésus** n'est pas nommé : un livre aux dernières pages blanches, quelqu'un est passé avant.
 - **Aélis** n'y est pas (décidé). On la retrouve après ; elle demande seulement s'il est redescendu entier.
@@ -173,15 +200,14 @@ Décidé le 24/12 : **transmettre, garder, chercher encore, revenir aux siens** 
 ## 10. Production
 
 - **Existe** : lieux et connexions vers soi-même, image tirée à l'entrée (rayons qui changent), livres illustrés, conditions (raison de départ, quêtes, énigmes, passages), énigme de placement.
-- **À écrire** : le panneau de l'échange (temps, reprise, réponses gardées), les livres tirés du personnage, l'effacement de l'interface, les planches en lecture seule.
+- **À écrire** : le panneau de l'échange (temps, reprise, réponses gardées), les livres tirés du personnage, l'effacement de l'interface, le découpage du lore rédigé en passages, la lecture par case et sa voix.
 - **À éviter** : une réponse produite par une IA à la phrase libre. Coût, imprévu, et une voix qui ne serait plus la sienne.
 
 ## 11. À trancher par l'Auteur
 
-1. Qui choisit la fin : lui, le joueur, ou les deux.
-2. Jusqu'où il comprend le rôle de celui qui a écrit.
-3. Les « autres vies » du joueur : montrées ou non.
-4. Ce que l'on montre de l'administration, et les brouillons.
-5. La phrase libre.
-6. Le livre d'Aélis, refusé.
-7. Archives rouvertes ensuite (étages 1 et 2), ou une seule visite.
+1. La voix dans le blanc : la même, parlée, ou le silence.
+2. La phrase libre du joueur.
+3. La sortie du premier étage.
+4. Archives rouvertes ensuite (étages 1 et 2), ou une seule visite.
+5. Le livre d'Aélis, refusé.
+6. La liste des idées abandonnées à montrer.
