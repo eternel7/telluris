@@ -41,6 +41,7 @@
 | Brouillons | **Les quinze** (§ 5 bis), rangés **selon le sujet**, sans rien qui les distingue |
 | Escalier | **Passage libre** : on monte quand on veut. Qui n'a rien lu se l'entend dire dans le blanc |
 | Livre d'Aélis | Le personnage **refuse** de l'ouvrir |
+| Chapitre `11`, joueurs et Jésus | **Au bord du blanc, réécrit** sans nommer personne ; le mot « joueur » reste au joueur |
 
 ## 2. Ce que le jeu contient déjà
 
@@ -109,7 +110,7 @@
 - Des allées droites, rangées, sans poussière. Un livre se remet seul en place. Le catalogue est tenu dans l'écriture d'avant les Nornes.
 - **Un clic, une lecture** (décidé) : dans une travée, les boutons « 📖 *Titre* » ; un clic ouvre le livre et le personnage le lit. Un autre clic, ou un pas hors de la travée, l'arrête. Même place que les énigmes d'un lieu dans le panneau. Un titre déjà lu porte une coche.
 - **Source** : chapitres `01` à `11` de `docs/lore/redige/` (≈ 23 000 mots, soit plus de deux heures de voix) découpés en passages de 60 à 120 mots, autonomes, chacun avec son **titre** (il devient le bouton). Une travée garde ses livres.
-- **Écartés** : `00` (cahier des règles, notes de conception), `20` à `23` (temps de l'aventurier). ⚠️ Au chapitre `11`, le passage sur les joueurs et Jésus dirait tout trop tôt : réservé au bord du blanc, ou retiré. Relire aussi le sacrifice de Mu, qu'un joueur venu par le combat ne connaît pas.
+- **Écartés** : `00` (cahier des règles, notes de conception), `20` à `23` (temps de l'aventurier). ⚠️ Au chapitre `11`, le passage sur les joueurs et Jésus dirait tout trop tôt : ôté d'ici, réécrit au bord du blanc (décidé). Relire aussi le sacrifice de Mu, qu'un joueur venu par le combat ne connaît pas.
 - **Les brouillons** (décidé) : de vraies idées abandonnées, rangées parmi les autres sans avertissement. Le personnage bute : « Ça, ce n'est pas arrivé. » Liste : § 5 bis.
 - **Le rayon des quatre** : Échidna disait vrai ; les dieux sont des victimes ; les mythes traduisent une même chose ; Échidna ment. Aucun livre n'est conclu.
 - **Sortie** (décidé) : l'escalier est au bout de la carte, passage libre, même sans rien avoir lu.
@@ -144,6 +145,7 @@
 
 - **La même voix** (décidé) : elle a lu pendant deux étages. Ici, elle dit une phrase qui n'est dans aucun livre.
 - Les rayons perdent leurs livres, puis leurs planches, puis leur ombre.
+- **Les derniers rayonnages** portent deux livres : *Derrière l'œil* (§ 5 bis), et celui de quelqu'un qui est déjà passé, et n'a trouvé que des images pour le dire. Ses dernières pages sont blanches. Aucun nom.
 - **Les Grigori** : un pupitre, une ligne en hénochien qui s'arrête au milieu d'un signe. Décidé le 24/12 : leur enquête s'arrête à une limite qu'ils n'ont pas franchie. Lui la franchit.
 - **L'interface s'efface** avec le marbre : le sac, la carte, les jauges, puis les flèches. Il ne reste qu'une phrase, et des réponses. C'est ce qui remplace l'œil. ⚠️ Réglages et sortie restent toujours accessibles.
 - Plus un rayonnage en vue : il cesse d'avancer. Le joueur appuie, rien ne bouge. « Attends. »
@@ -265,6 +267,12 @@ Décidé le 24/12 : **transmettre, garder, chercher encore, revenir aux siens** 
 - **Images** : deux cartes (bibliothèque, blanc), la cime, les scènes de l'échange. Lot Gemini, coût annoncé avant.
 - **À éviter** : une réponse produite par une IA à la phrase libre. Coût, imprévu, et une voix qui ne serait plus la sienne.
 
-## 11. À trancher par l'Auteur
+## 11. Suite
 
-1. Le passage du chapitre `11` sur les joueurs et Jésus : réécrit au bord du blanc sans nommer personne (recommandé), tel quel, ou retiré.
+Cadrage arbitré le 26/12/2026 ; plus rien à trancher à ce stade.
+
+1. Prompts des images : la bibliothèque (étages 1 et 2), le blanc, la cime. Aucun lot sans accord de l'Auteur.
+2. Écrire l'échange du blanc, en entier, à relire à voix haute.
+3. Écrire les quinze brouillons et les livres du personnage.
+4. Découper le lore rédigé en passages titrés, puis fixer la taille des cartes.
+5. Moteur (§ 10), puis générateur.
