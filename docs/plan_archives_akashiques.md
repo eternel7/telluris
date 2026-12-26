@@ -126,7 +126,7 @@
   - **Pasquino** : dénoncé, couvert, quitté sans un mot. Le pape l'avait choisi **pour que cela se sache** : une main plaçait déjà quelqu'un sur son chemin ;
   - **Échidna**, **l'issue du Cocyte**, **la baguette**.
   - La fin vécue est à l'encre ; les autres sont sèches, jamais ouvertes.
-- **Les livres à une seule fin** : **Milo**, où toutes les réponses mènent au convoi ; **Élise**, où une marge compte les passages au Coq : un, deux… huit.
+- **Les livres à une seule fin** : **Milo**, dont la dernière page n'offre qu'une réponse par ligne ; **Élise**, où une marge compte les passages au Coq : un, deux… huit.
 - **Aélis** (décidé) : le personnage **refuse d'ouvrir**. « Pas celui-là. » Il le repose. C'est la première fois qu'il n'obéit pas au clic.
 - **Le dernier livre** s'écrit pendant qu'on le lit : « Vous ouvrez le livre. »
 - **Un livre qui n'est pas le sien** : même écriture, même doigt sur la page, un autre nom (§ 6).
@@ -196,7 +196,7 @@ Toutes viennent des séances archivées ; aucune n'est inventée pour l'occasion
 | Idée | Effet | Appui |
 |---|---|---|
 | **Tes autres vies** (décidé) | Il lit le nom d'un autre personnage du même joueur, laissé quelque part. « Elle t'attend depuis combien de temps ? » | Personnages du compte et leur dernière partie. Rien si c'est le seul |
-| **L'absence** | Le joueur ferme le jeu en pleine scène. Au retour : « Tu es parti. J'ai compté. » | Heure de la dernière réplique |
+| **L'absence** | Le joueur ferme le jeu en pleine scène. Au retour : « Tu n'étais plus là. » | Heure de la dernière réplique |
 | **Les habitudes** | Il cite un vrai fait : le lieu le plus visité, une quête abandonnée, un compagnon congédié | Passages, quêtes, carnet |
 | **Rôles inversés** | Les boutons sont les mots du **joueur**. « D'habitude, c'est moi qui les dis. » | Aucun moteur |
 | **La liste** (décidé) | Le joueur peut dire que ses choix étaient comptés, écrits par un autre. Il regarde les réponses. « Celles-ci aussi ? » Un temps. « Toi non plus, alors. » | Retournement central (§ 3, point 1) |
@@ -207,6 +207,8 @@ Toutes viennent des séances archivées ; aucune n'est inventée pour l'occasion
 ⚠️ Il ne cite que des faits **du jeu** : jamais le courriel, le vrai nom, ni un autre joueur.
 
 ## 7. L'échange
+
+**Écrit en entier** : `docs/dialogue_du_blanc.md`, qui fait foi sur le texte. Ci-dessous, l'intention.
 
 **Mouvement** : il constate → il accuse → **le joueur se défend** → il demande → il décide.
 
@@ -272,7 +274,7 @@ Décidé le 24/12 : **transmettre, garder, chercher encore, revenir aux siens** 
 Cadrage arbitré le 26/12/2026 ; plus rien à trancher à ce stade.
 
 1. Prompts des images : la bibliothèque (étages 1 et 2), le blanc, la cime. Aucun lot sans accord de l'Auteur.
-2. Écrire l'échange du blanc, en entier, à relire à voix haute.
+2. L'échange du blanc : écrit (`docs/dialogue_du_blanc.md`), à relire par l'Auteur.
 3. Écrire les quinze brouillons et les livres du personnage.
 4. Découper le lore rédigé en passages titrés, puis fixer la taille des cartes.
 5. Moteur (§ 10), puis générateur.
