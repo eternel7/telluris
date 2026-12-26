@@ -96,8 +96,8 @@ def test_vocabulaire_servi_aux_editeurs():
 
 
 def test_linter_signale_un_filtre_toujours_faux():
-	assert lint_dialogues.fautes_passages({"lieu": COQ, "max": 2}) == []
-	assert lint_dialogues.fautes_passages({"lieu": COQ})
-	assert lint_dialogues.fautes_passages({"lieu": COQ, "min": 3, "max": 2})
-	assert lint_dialogues.fautes_passages({"lieu": "coq", "max": 2})
-	assert lint_dialogues.fautes_passages({"lieu": COQ, "max": "2"})
+	assert lint_dialogues.fautes_condition("passages", {"lieu": COQ, "max": 2}) == []
+	assert lint_dialogues.fautes_condition("passages", {"lieu": COQ})
+	assert lint_dialogues.fautes_condition("passages", {"lieu": COQ, "min": 3, "max": 2})
+	assert lint_dialogues.fautes_condition("passages", {"lieu": "coq", "max": 2})
+	assert lint_dialogues.fautes_condition("passages", {"lieu": COQ, "max": "2"})

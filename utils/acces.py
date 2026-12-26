@@ -77,7 +77,7 @@ from utils.recrutement import RANGS, refs_du_groupe
 # Condition `passages` : le prédicat vit dans `utils/pnj` (module minimal : random +
 # character_stats), qui le partage avec les choix de dialogue — aucun cycle.
 from utils.pnj import (CONDITIONS_QUETE, PASSAGES_CLES, QUETE_ACTIVE_DESCRIPTIFS, RELATION_MIN_CLES, _quete_nommee_ok,
-					   caract_min_ok, passages_ok, relation_min_ok)
+					   caract_min_ok, passages_ok, quete_decrite, relation_min_ok)
 from utils import exigence_caract
 # Condition `enigme_resolue` : prédicat partagé avec les choix de dialogue (module pur).
 from utils.enigmes import enigme_resolue_ok
@@ -90,13 +90,13 @@ CONDITIONS_CONNUES = {"quete_active", "quete_reussie", "quete_echouee", "quete_r
 					  "quete_reussie_cite", "item",
 					  "rang_min", "combat_gagne", "gardien_a_son_poste", "lieu_visite", "passages",
 					  "enigme_resolue", "event", "periode", "renom_min", "ou",
-					  "caract_min", "relation_min", "intro_raison", "commission_donjon"}
+					  "caract_min", "relation_min", "intro_raison", "commission_donjon", "marque_dialogue"}
 # ⚠️ Le MÊME vocabulaire que les dialogues (`pnj.CONDITIONS_STRUCTUREES`), moins `offre` et les flags,
 # qui parlent du PNJ à qui l'on s'adresse : ajouter une condition, c'est l'ajouter des deux côtés
 # (verrouillé par tests/test_conditions_communes.py).
 
 # Conditions dont la valeur est un TEXTE, pas un objet de sous-filtres.
-CONDITIONS_TEXTE = {"intro_raison": "", "commission_donjon": "donjon:"}
+CONDITIONS_TEXTE = {"intro_raison": "", "commission_donjon": "donjon:", "marque_dialogue": ""}
 
 # Sous-filtres reconnus par condition. ⚠️ Les valider AUSSI : une clé de premier niveau
 # inconnue refuse (fail-closed, donc visible en jeu), mais un SOUS-filtre inconnu était
@@ -141,9 +141,11 @@ SOUS_FILTRES_CONNUS = {
 	# Caractéristiques BRUTES : les sous-clés sont les stats (`pnj.caract_min_ok`).
 	"caract_min": set(exigence_caract.STATS),
 	"relation_min": set(RELATION_MIN_CLES),
-	# Textes (`CONDITIONS_TEXTE`) : raison de l'intro ; donjon visé par la commission en cours.
+	# Textes (`CONDITIONS_TEXTE`) : raison de l'intro ; donjon visé par la commission en cours ; clé d'une
+	# récompense de relation `unique` déjà versée par un dialogue (ce qui retient une issue PARLÉE).
 	"intro_raison": set(),
 	"commission_donjon": set(),
+	"marque_dialogue": set(),
 }
 
 
@@ -161,6 +163,7 @@ def vocabulaire_conditions() -> dict:
 		"sous_filtres": {c: sorted(s) for c, s in SOUS_FILTRES_CONNUS.items()},
 		"rangs": list(RANGS),
 		"paliers": list(renom.CLES),
+		"textes": dict(CONDITIONS_TEXTE),   # valeur = un texte, avec son préfixe d'id
 	}
 
 
@@ -176,75 +179,118 @@ def cycle_de(lieu_doc: dict) -> int:
 
 
 def conditions_invalides(lieu_doc: dict) -> list[str]:
-	"""Clés de condition hors vocabulaire connu, pour le linter — CLÉS de premier niveau
-	(que le moteur refuse déjà, fail-closed) **et** SOUS-FILTRES (que le moteur ignore
-	silencieusement, donc bien plus dangereux : ils rendent la barrière plus permissive).
-	Un sous-filtre fautif est rendu `quete_active.objectifatteint` pour être repérable."""
-	gate = gate_de(lieu_doc)
-	if not gate:
-		return []
-	invalides = []
-	_invalides_des_clauses(gate.get("conditions") or [], invalides)
-	return invalides
+	"""Chemins fautifs des conditions de la barrière (`quete_active.objectifatteint`), sans doublon."""
+	return list(dict.fromkeys(chemin for chemin, _ in fautes_acces(lieu_doc)))
 
 
-def _invalides_des_clauses(conditions, invalides: list, prefixe: str = "") -> None:
-	"""Remplit `invalides` en place. ⚠️ RÉCURSIVE : les sous-clauses d'un `ou` doivent
-	être contrôlées comme les autres — une clé fautive enfouie dans une disjonction est
-	encore moins visible qu'ailleurs, la clause restant vraie par son autre branche."""
-	for condition in conditions or []:
-		if not isinstance(condition, dict):
+def fautes_acces(lieu_doc: dict) -> list[tuple]:
+	"""`[(chemin, faute en clair)]` des conditions de la barrière du lieu."""
+	return fautes_clauses((gate_de(lieu_doc) or {}).get("conditions") or [])
+
+
+def fautes_clauses(conditions, libres=frozenset(), prefixe: str = "") -> list[tuple]:
+	"""`[(chemin, faute)]` d'une LISTE de clauses d'une clé (barrière, présence d'un PNJ, offre d'influence, branche d'un
+	`ou`). `libres` = clés admises en plus du vocabulaire commun (flags et `offre` d'un dialogue)."""
+	if not isinstance(conditions, list):
+		return [(prefixe.rstrip(".") or "conditions", "doit être une liste de clauses")]
+	fautes = []
+	for i, clause in enumerate(conditions):
+		if not isinstance(clause, dict) or len(clause) != 1:
+			fautes.append((f"{prefixe}clause {i + 1}", "exactement une clé attendue"))
 			continue
-		for cle, filtre in condition.items():
-			nom = f"{prefixe}{cle}"
-			if cle not in CONDITIONS_CONNUES:
-				if nom not in invalides:
-					invalides.append(nom)
-				continue
-			if cle == "ou":
-				if not isinstance(filtre, list) or not filtre:
-					if nom not in invalides:
-						invalides.append(nom)
-					continue
-				_invalides_des_clauses(filtre, invalides, f"{nom}.")
-				continue
-			if cle == "periode":
-				from utils import calendrier
-				if not calendrier.filtre_periode_valide(filtre) and nom not in invalides:
-					invalides.append(nom)
-				continue
-			if cle in CONDITIONS_TEXTE:
-				if not _texte_valide(cle, filtre) and nom not in invalides:
-					invalides.append(nom)
-				continue
-			connus = SOUS_FILTRES_CONNUS.get(cle, set())
-			for f in (filtre if isinstance(filtre, list) else [filtre]):
-				for sous in (f if isinstance(f, dict) else {}):
-					if sous not in connus and f"{nom}.{sous}" not in invalides:
-						invalides.append(f"{nom}.{sous}")
+		(cle, filtre), = clause.items()
+		fautes += fautes_condition(cle, filtre, libres, prefixe)
+	return fautes
+
+
+def fautes_condition(cle: str, filtre, libres=frozenset(), prefixe: str = "") -> list[tuple]:
+	"""CONTRÔLE UNIQUE d'une condition, dans un dialogue comme sur un lieu : `[(chemin, faute)]`, vide si bien formée.
+	Une clé inconnue refuse (donc se voit en jeu) ; une SOUS-clé inconnue est ignorée par le moteur, la condition devient
+	permissive sans symptôme : c'est ici qu'elle s'attrape. ⚠️ RÉCURSIF par `ou`."""
+	nom = f"{prefixe}{cle}"
+	if cle in libres:
+		return []
+	if cle not in CONDITIONS_CONNUES:
+		return [(nom, "inconnue du moteur")]
+	if cle == "ou":
+		if not isinstance(filtre, list) or not filtre:
+			return [(nom, "doit être une liste non vide de clauses")]
+		return fautes_clauses(filtre, libres, f"{nom}.")
+	if cle in CONDITIONS_QUETE and isinstance(filtre, list):
+		if not filtre:
+			return [(nom, "est une liste vide")]
+		return [x for f in filtre for x in fautes_condition(cle, f, libres, prefixe)]
+	if cle == "periode":
+		from utils import calendrier
+		return [] if calendrier.filtre_periode_valide(filtre) else [(nom, 'doit valoir "jour" ou "nuit"')]
+	if cle in CONDITIONS_TEXTE:
+		p = CONDITIONS_TEXTE[cle]
+		return [] if _texte_valide(cle, filtre) else [
+			(nom, f"doit être un id (`{p}...`), reçu {filtre!r}" if p else f"doit être un texte, reçu {filtre!r}")]
+	if not isinstance(filtre, dict):
+		return [(nom, "doit être un objet")]
+	fautes = [(f"{nom}.{s}", "sous-clé inconnue") for s in sorted(set(filtre) - SOUS_FILTRES_CONNUS[cle])]
+	# Une sous-clé mal orthographiée explique d'ordinaire la valeur manquante : une faute à la fois.
+	return fautes or [(nom, f) for f in _fautes_de_valeur(cle, filtre)]
 
 
 def _texte_valide(cle: str, filtre) -> bool:
+	if cle == "intro_raison" and filtre is None:
+		return True   # `null` = « arrivé sans raison d'intro »
 	return isinstance(filtre, str) and bool(filtre) and filtre.startswith(CONDITIONS_TEXTE[cle])
 
 
-# Sous-filtre sans lequel la clause est fausse pour toujours, et préfixe d'id attendu.
+# Sous-filtre sans lequel la clause est fausse pour toujours, et préfixes d'id attendus.
 _CIBLE_OBLIGATOIRE = {"item": ("item", "item:"), "quete_reussie_cite": ("cite", "lieu:"),
 					  "combat_gagne": ("lieu", "lieu:"), "gardien_a_son_poste": ("lieu", "lieu:"),
-					  "lieu_visite": ("lieu", "lieu:")}
+					  "lieu_visite": ("lieu", "lieu:"), "passages": ("lieu", "lieu:"), "event": ("id", "event:"),
+					  "enigme_resolue": ("id", "enigme:"), "rang_min": ("cite", "lieu:"),
+					  "renom_min": ("cite", ("lieu:", "implantation:")),
+					  **{c: ("id", "quete:") for c in CONDITIONS_QUETE}}
 
 
-def fautes_clause(cle: str, filtre) -> list[str]:
-	"""Ce qui fausse une clause posée dans un DIALOGUE et évaluée ici, en clair (linter) — vide si bien formée."""
-	if not isinstance(filtre, dict):
-		return ["doit être un objet"]
-	fautes = [f"sous-clé `{s}` inconnue" for s in sorted(set(filtre) - SOUS_FILTRES_CONNUS[cle])]
-	if cle in _CIBLE_OBLIGATOIRE:
+def _entier(v) -> bool:
+	return isinstance(v, int) and not isinstance(v, bool)
+
+
+def _fautes_de_valeur(cle: str, filtre: dict) -> list[str]:
+	"""Valeurs qui rendent un filtre (un dict) faux pour toujours, en clair."""
+	fautes = []
+	if cle in _CIBLE_OBLIGATOIRE and not quete_decrite(cle, filtre):
 		sous, prefixe = _CIBLE_OBLIGATOIRE[cle]
 		if not isinstance(filtre.get(sous), str) or not filtre[sous].startswith(prefixe):
-			fautes.append(f"`{sous}` doit être un id (`{prefixe}...`)")
+			attendu = prefixe if isinstance(prefixe, str) else prefixe[0]
+			fautes.append(f"`{sous}` doit être un id (`{attendu}...`)")
 	if not isinstance(filtre.get("attendu", True), bool):
 		fautes.append("`attendu` doit être un booléen (`true`/`false`)")
+	if cle == "passages":
+		fautes += [f"`{b}` doit être un entier" for b in ("min", "max") if b in filtre and not _entier(filtre[b])]
+		if "min" not in filtre and "max" not in filtre:
+			fautes.append("sans `min` ni `max`")
+		if _entier(filtre.get("min")) and _entier(filtre.get("max")) and filtre["min"] > filtre["max"]:
+			fautes.append("`min` > `max`")
+	elif cle == "event":
+		if "dans_jours" in filtre and not (_entier(filtre["dans_jours"]) and filtre["dans_jours"] >= 0):
+			fautes.append("`dans_jours` doit être un entier ≥ 0")
+		if "enigme" in filtre and not str(filtre["enigme"] or "").startswith("enigme:"):
+			fautes.append("`enigme` doit être un id (`enigme:...`)")
+	elif cle == "rang_min" and filtre.get("rang") not in RANGS:
+		fautes.append(f"`rang` doit être l'un de {', '.join(RANGS)}")
+	elif cle == "renom_min":
+		from utils import renom
+		if renom.palier_de_cle(filtre.get("palier")) is None:
+			fautes.append(f"`palier` doit être l'un de {', '.join(renom.CLES)}")
+	elif cle == "caract_min":
+		if not filtre:
+			fautes.append('doit être un objet non vide `{"Int": 45}`')
+		fautes += [f"seuil de `{s}` : un entier > 0 attendu, reçu {v!r}" for s, v in filtre.items()
+				   if not _entier(v) or v <= 0]
+	elif cle == "relation_min":
+		lieux, seuil = filtre.get("lieux"), filtre.get("seuil", 0)
+		if not isinstance(lieux, list) or not lieux or not all(isinstance(l, str) and l for l in lieux):
+			fautes.append("`lieux` doit être une liste non vide d'ids de lieu")
+		if isinstance(seuil, bool) or not isinstance(seuil, (int, float)):
+			fautes.append("`seuil` doit être un nombre")
 	return fautes
 
 
@@ -601,6 +647,8 @@ def _clause_remplie(character: dict, condition, get_doc_fn) -> bool:
 		return _texte_valide(cle, filtre) and ((character or {}).get("intro") or {}).get("raison") == filtre
 	if cle == "commission_donjon":
 		return _condition_commission_donjon(character, filtre, get_doc_fn)
+	if cle == "marque_dialogue":
+		return _texte_valide(cle, filtre) and filtre in ((character or {}).get("dialogues_relations") or {})
 	if cle == "ou":
 		if not isinstance(filtre, list) or not filtre:
 			return False
@@ -619,24 +667,19 @@ def clauses_remplies(character: dict, conditions, get_doc_fn) -> bool:
 	return all(_clause_remplie(character, c, get_doc_fn) for c in (conditions or []))
 
 
-def conditions_pnj_invalides(lieu_doc: dict) -> list[str]:
-	"""Clés fautives dans les `conditions` des entrées `pnj` du lieu, pour le linter.
-	
+def fautes_presence(lieu_doc: dict) -> list[tuple]:
+	"""`[(chemin, faute en clair)]` des `conditions` de présence des PNJ du lieu, pour le linter.
+
 	⚠️ Même danger qu'une barrière, à l'envers : fail-closed veut dire ici que le PNJ ne se
 	montre JAMAIS. Sur un gardien, c'est un lieu devenu inatteignable — et rien ne le dit
 	en jeu, le seuil paraît simplement désert."""
-	invalides = []
-	for i, entree in enumerate((lieu_doc or {}).get("pnj") or []):
-		if not isinstance(entree, dict):
-			continue
-		conditions = entree.get("conditions")
-		if not conditions:
-			continue
-		if not isinstance(conditions, list):
-			invalides.append(f"pnj[{i}].conditions")
-			continue
-		_invalides_des_clauses(conditions, invalides, f"pnj[{i}].conditions.")
-	return invalides
+	return [f for i, e in enumerate((lieu_doc or {}).get("pnj") or []) if isinstance(e, dict) and e.get("conditions")
+			for f in fautes_clauses(e["conditions"], prefixe=f"pnj[{i}].conditions.")]
+
+
+def conditions_pnj_invalides(lieu_doc: dict) -> list[str]:
+	"""Chemins fautifs seuls de `fautes_presence`, sans doublon."""
+	return list(dict.fromkeys(chemin for chemin, _ in fautes_presence(lieu_doc)))
 
 
 def conditions_remplies(character: dict, lieu_doc: dict, get_doc_fn) -> tuple[bool, str]:

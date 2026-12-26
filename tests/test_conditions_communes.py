@@ -14,7 +14,7 @@ PERSO = {
 	"_id": "character:x", "inventaire": [{"item": "item:cle", "lieu_parent": "lieu:ville"}],
 	"slots": {"main": "item:epee"}, "caracteristiques_current": {"Int": 40},
 	"intro": {"raison": "exil"}, "passages": {"lieu:ville": 3}, "rangs_guilde": {"lieu:ville": "D"},
-	"lieux_visites": ["lieu:ville"], "battle_maps_gagnees": ["lieu:salle"],
+	"dialogues_relations": {"parole:hemo": 1}, "lieux_visites": ["lieu:ville"], "battle_maps_gagnees": ["lieu:salle"],
 	"quetes_actives": [{"id": "quete:c", "source": "commission", "giver": "lieu:guilde",
 						"objectif": {"type": "chasse", "lieu": "lieu:salle"}}],
 	"quetes_terminees": [{"id": "quete:faite", "giver": "lieu:guilde"}],
@@ -44,7 +44,8 @@ def test_le_vocabulaire_est_le_meme_a_l_offre_pres():
 	assert acces.CONDITIONS_CONNUES == set(pnj.CONDITIONS_STRUCTUREES) - pnj.CONDITIONS_DU_PNJ
 	assert set(acces.SOUS_FILTRES_CONNUS) == acces.CONDITIONS_CONNUES
 	assert pnj.CONDITIONS_PAR_CLAUSE <= acces.CONDITIONS_CONNUES
-	assert set(acces._CIBLE_OBLIGATOIRE) == pnj.CONDITIONS_PAR_CLAUSE
+	assert pnj.CONDITIONS_PAR_CLAUSE <= set(acces._CIBLE_OBLIGATOIRE) | set(acces.CONDITIONS_TEXTE)
+	assert set(acces.CONDITIONS_TEXTE) <= acces.CONDITIONS_CONNUES
 
 
 NEUTRE = acces_relation(PERSO, "lieu:ville")       # cote d'un lieu sans relation enregistrée
@@ -75,6 +76,8 @@ VERDICTS = [
 	({"relation_min": {"lieux": ["lieu:ville"], "seuil": NEUTRE + 1}}, False),
 	({"intro_raison": "exil"}, True),
 	({"intro_raison": "autre"}, False),
+	({"marque_dialogue": "parole:hemo"}, True),
+	({"marque_dialogue": "parole:autre"}, False),
 	({"commission_donjon": "donjon:mine"}, True),
 	({"commission_donjon": "donjon:autre"}, False),
 	({"ou": [{"item": {"item": "item:autre"}}, {"caract_min": {"Int": 1}}]}, True),
@@ -95,7 +98,7 @@ def test_meme_verdict_dans_un_dialogue_et_sur_un_lieu(clause, attendu):
 	{"quete_active": {"id": "", "attendu": False}}, {"quete_active": {"id": "quete:x", "attendu": 0}},
 	{"quete_reussie": {"id": "quete:x", "attendu": 0}}, {"quete_reussie": []}, {"quete_active": []},
 	{"caract_min": {}}, {"relation_min": {}}, {"relation_min": {"lieux": ["lieu:ville"], "seuil": "x"}},
-	{"commission_donjon": 3}, {"ou": []}, {"ou": [{}]}, {"ou": [{"caract_min": {"Int": 1}, "intro_raison": "exil"}]},
+	{"commission_donjon": 3}, {"marque_dialogue": ""}, {"marque_dialogue": {"id": "x"}}, {"ou": []}, {"ou": [{}]}, {"ou": [{"caract_min": {"Int": 1}, "intro_raison": "exil"}]},
 ])
 def test_mal_forme_refuse_des_deux_cotes(clause):
 	assert not _dialogue(clause)
@@ -154,3 +157,47 @@ def test_apercu_coche_un_fait():
 	assert vue["noeud"]["choix"][0]["visible"]
 	assert not apercu_dialogue.apercu(_doc(cond), None, {"clauses_vraies": [fait]})["noeud"]["choix"][0]["visible"]
 	assert apercu_dialogue.apercu(_doc({"quete_active": {"types": ["kill"]}}), None, {})["inventaire"]["quete_active"] == []
+
+
+@pytest.mark.parametrize("clause", [
+	{"passages": {"lieu": "lieu:v"}}, {"rang_min": {"cite": "lieu:v", "rang": "Z"}}, {"item": {"item": "cle"}},
+	{"event": {"id": "event:x", "dans_jours": -1}}, {"periode": "matin"}, {"caract_min": {"Int": 0}},
+	{"relation_min": {"lieux": []}}, {"enigme_resolue": {"id": "x"}}, {"quete_reussie": {"id": "x"}},
+	{"quete_active": {"types": ["kill"], "cibl": "x"}}, {"ou": [{"item": {"item": "item:x", "attendus": True}}]},
+])
+def test_meme_faute_signalee_dans_un_dialogue_et_sur_un_lieu(clause):
+	(chemin, faute), = acces.fautes_acces({"acces": {"conditions": [clause]}})
+	(dite,) = _erreurs(clause)
+	assert f"`{chemin}` {faute}" in dite["message"]
+	lieu = {"_id": "lieu:x", "pnj": [{"character": "pnj:a", "conditions": [clause]}]}
+	assert any(faute in t["message"] for t in lint_dialogues.analyser_doc(lieu))
+
+
+def _service(gratuit):
+	return {"_id": "pnj:x", "services": {"soin": {"cout_cuivre": 9, "gratuit_si": gratuit},
+										 "don": {"item": "item:x", "cout_cuivre": 9, "gratuit_si": gratuit}}}
+
+
+@pytest.mark.parametrize("gratuit,attendu", [
+	({"lieux": ["lieu:ville"], "seuil": 5}, True),
+	({"lieux": ["lieu:ville"], "seuil": 6}, False),
+	({"conditions": [{"quete_reussie": {"id": "quete:faite"}}]}, True),
+	({"conditions": [{"rang_min": {"cite": "lieu:ville", "rang": "C"}}]}, False),
+	({"lieux": ["lieu:ville"], "seuil": 6, "conditions": [{"item": {"item": "item:cle"}}]}, True),   # OU
+	({"conditions": [{"item": {"item": "item:cle"}}, {"quete_reussie": {"id": "quete:x"}}]}, False),   # ET
+	({"conditions": []}, False), ({"conditions": {"don_recu": True}}, False), ({}, False),
+])
+def test_gratuite_d_un_soin_ou_d_un_don(gratuit, attendu):
+	doc = _service(gratuit)
+	ctx = pnj.contexte_dialogue(PERSO, doc, lambda _l: 5, quetes_reussies={"quete:faite"},
+								clause_fn=lambda c: acces.clauses_remplies(PERSO, [c], get_doc))
+	assert pnj.soin_effectif(doc, ctx)["gratuit"] is attendu
+	assert pnj.don_effectif(doc, ctx)["gratuit"] is attendu
+
+
+def test_gratuite_cite_ses_lieux_et_se_controle():
+	doc = _service({"conditions": [{"relation_min": {"lieux": ["lieu:cour"], "seuil": 1}}]})
+	assert pnj.contexte_dialogue({}, doc, lambda _l: 3)["relations"] == {"lieu:cour": 3}
+	assert lint_dialogues.analyser_doc(doc) == []
+	assert lint_dialogues.analyser_doc(_service({"conditions": [{"item": {"item": "cle"}}]}))
+	assert lint_dialogues.analyser_doc(_service({"lieu": ["lieu:v"]}))

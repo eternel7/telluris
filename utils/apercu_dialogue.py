@@ -116,7 +116,7 @@ def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 
 	def clause_ok(clause):
 		(_, filtre), = clause.items()
-		attendu = filtre.get("attendu", True) if isinstance(filtre, dict) else None
+		attendu = filtre.get("attendu", True) if isinstance(filtre, dict) else True
 		return isinstance(attendu, bool) and (_cle_clause(clause) in vraies) is attendu
 
 	doc = dict(pnj_doc or {})

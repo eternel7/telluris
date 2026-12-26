@@ -44,9 +44,8 @@
 #     les opinions. DÉRIVÉ, jamais stocké : il compte une seule fois, quoi qu'il arrive ensuite ;
 #   • `offres[].conditions` = l'offre n'est proposée qu'une fois ces conditions remplies.
 # Opinion lue = part STOCKÉE (les actes de la relation, bornée à l'écriture) + départ + souvenirs, bornée.
-# Vocabulaire des conditions (`CONDITIONS`, liste en ET, fail-closed) : `quete_reussie` (id d'une quête
-# menée à bien) · `marque_dialogue` (clé d'une récompense de relation `unique` déjà versée par un dialogue
-# — ce qui retient une issue PARLÉE, comme celle de Hemo).
+# Conditions : le vocabulaire COMMUN des lieux et des dialogues (`acces.CONDITIONS_CONNUES`), liste en ET, fail-closed ;
+# forme courte `{"quete_reussie": "quete:x"}` admise. `marque_dialogue` retient une issue PARLÉE, comme celle de Hemo.
 
 import random
 import uuid
@@ -156,41 +155,31 @@ def _bloc(character: dict, pid: str, creer: bool = False) -> dict:
 	return bloc
 
 
-CONDITIONS = ("quete_reussie", "marque_dialogue")
+def _clauses(conds):
+	"""Clauses au format COMMUN : `{"quete_reussie": "quete:x"}` (forme courte des docs en base) → `{"id": …}`."""
+	if not isinstance(conds, list):
+		return conds
+	return [{"quete_reussie": {"id": c["quete_reussie"]}}
+			if isinstance(c, dict) and len(c) == 1 and isinstance(c.get("quete_reussie"), str) else c for c in conds]
 
 
 def fautes_conditions(conds) -> list:
-	"""Fautes d'une liste de conditions (vide = lisible). Chaque entrée = un dict à UNE clé de CONDITIONS,
-	valeur = chaîne non vide (`quete:…` pour une quête)."""
+	"""Fautes d'une liste de conditions (vide = lisible) : contrôle commun aux lieux et aux dialogues."""
+	from utils import acces  # paresseux : acces importe characters et recrutement
 	if not isinstance(conds, list) or not conds:
 		return ["`conditions` = liste non vide"]
-	fautes = []
-	for c in conds:
-		if not (isinstance(c, dict) and len(c) == 1):
-			fautes.append(f"condition illisible : {c!r}")
-			continue
-		(cle, v), = c.items()
-		if cle not in CONDITIONS or not isinstance(v, str) or not v:
-			fautes.append(f"condition hors {CONDITIONS} : {c!r}")
-		elif cle == "quete_reussie" and not v.startswith("quete:"):
-			fautes.append(f"`quete_reussie` attend un id quete:… : {v!r}")
-	return fautes
+	return [f"condition `{chemin}` : {faute}" for chemin, faute in acces.fautes_clauses(_clauses(conds))]
 
 
-def conditions_ok(character: dict, conds) -> bool:
-	"""Toutes remplies ? Absentes ⇒ vrai ; illisibles ⇒ FAUX (fail-closed, le générateur les refuse)."""
+def conditions_ok(character: dict, conds, get_doc_fn=None) -> bool:
+	"""Toutes remplies ? Absentes ⇒ vrai ; illisibles ⇒ FAUX (fail-closed, le générateur les refuse). Sans
+	`get_doc_fn`, une condition qui relit un lieu ou un événement ne tient pas."""
 	if conds is None:
 		return True
 	if fautes_conditions(conds):
 		return False
-	from utils.quetes import quete_reussie  # paresseux : quetes importe déjà ce module
-	for c in conds:
-		(cle, v), = c.items()
-		if cle == "quete_reussie" and not quete_reussie(character, v):
-			return False
-		if cle == "marque_dialogue" and v not in ((character or {}).get("dialogues_relations") or {}):
-			return False
-	return True
+	from utils import acces
+	return acces.clauses_remplies(character, _clauses(conds), get_doc_fn or (lambda _i: None))
 
 
 def _stockees(character: dict, pid: str) -> dict:
@@ -202,13 +191,13 @@ def _stockees(character: dict, pid: str) -> dict:
 	return out
 
 
-def base_opinions(character: dict, perso_doc: dict | None) -> dict:
+def base_opinions(character: dict, perso_doc: dict | None, get_doc_fn=None) -> dict:
 	"""Part DÉRIVÉE des opinions : départ de la personnalité + souvenirs remplis. {opinion: valeur}."""
 	b = bloc_perso(perso_doc)
 	out = {o: 0.0 for o in OPINIONS}
 	sources = [b.get("opinions_depart")]
 	for s in b.get("souvenirs") or []:
-		if isinstance(s, dict) and conditions_ok(character, s.get("conditions")):
+		if isinstance(s, dict) and conditions_ok(character, s.get("conditions"), get_doc_fn):
 			sources.append(s.get("impacts"))
 	for impacts in sources:
 		if impacts_valides(impacts):
@@ -217,12 +206,12 @@ def base_opinions(character: dict, perso_doc: dict | None) -> dict:
 	return out
 
 
-def opinions(character: dict, pid: str, perso_doc: dict | None = None) -> dict:
+def opinions(character: dict, pid: str, perso_doc: dict | None = None, get_doc_fn=None) -> dict:
 	"""Les six opinions de la personnalité `pid` sur ce personnage (0 pour toute valeur absente ou illisible).
 	Avec son doc : la part dérivée (départ, souvenirs) s'y ajoute, et le tout reste dans la borne."""
 	out = _stockees(character, pid)
 	if perso_doc:
-		base = base_opinions(character, perso_doc)
+		base = base_opinions(character, perso_doc, get_doc_fn)
 		out = {o: _borner(out[o] + base[o]) for o in OPINIONS}
 	return out
 
@@ -248,8 +237,8 @@ def etape(op: dict) -> str:
 	return "inconnu"
 
 
-def etape_de(character: dict, pid: str, perso_doc: dict | None = None) -> str:
-	return etape(opinions(character, pid, perso_doc))
+def etape_de(character: dict, pid: str, perso_doc: dict | None = None, get_doc_fn=None) -> str:
+	return etape(opinions(character, pid, perso_doc, get_doc_fn))
 
 
 def etape_atteinte(et: str, minimum: str) -> bool:
@@ -348,11 +337,11 @@ def appliquer_reussite(character: dict, q: dict, get_doc_fn=None) -> dict | None
 	if issue and issue != "remettre":
 		# Étapes rendues : celles de la personnalité chez qui l'on se trouve.
 		ici = bloc["rendus"][{"autre": "autre", "vendre": "pegre"}[issue]] if issue in ("autre", "vendre") else pid
-		avant = etape_de(character, ici, _doc(ici))
+		avant = etape_de(character, ici, _doc(ici), get_doc_fn)
 		_appliquer_issue(character, bloc)
-		return {"personnalite": ici, "issue": issue, "etape_avant": avant, "etape": etape_de(character, ici, _doc(ici))}
+		return {"personnalite": ici, "issue": issue, "etape_avant": avant, "etape": etape_de(character, ici, _doc(ici), get_doc_fn)}
 	perso = _doc(pid)
-	avant = etape_de(character, pid, perso)
+	avant = etape_de(character, pid, perso, get_doc_fn)
 	du = _stockees(character, pid)["dette"]
 	appliquer(character, pid, bloc.get("impacts") or {}, repetitions(character, pid, sorte))
 	if du < 0:
@@ -361,13 +350,13 @@ def appliquer_reussite(character: dict, q: dict, get_doc_fn=None) -> dict | None
 		sortes = _bloc(character, pid, creer=True).setdefault("sortes", {})
 		sortes[sorte] = repetitions(character, pid, sorte) + 1
 	out = {"personnalite": pid, "nom": bloc.get("nom"), "etape_avant": avant,
-		   "etape": etape_de(character, pid, perso)}
+		   "etape": etape_de(character, pid, perso, get_doc_fn)}
 	perdant = bloc.get("perdant")
 	if isinstance(perdant, dict) and id_personnalite(perdant.get("personnalite")) \
 			and perdant["personnalite"] != pid:
 		appliquer(character, perdant["personnalite"], perdant.get("impacts") or {})
 		out["perdant"] = {"personnalite": perdant["personnalite"],
-						  "etape": etape_de(character, perdant["personnalite"], _doc(perdant["personnalite"]))}
+						  "etape": etape_de(character, perdant["personnalite"], _doc(perdant["personnalite"]), get_doc_fn)}
 	return out
 
 
@@ -528,7 +517,7 @@ def duree_txt(secondes: int) -> str:
 
 def refus_faveur(character: dict, perso_doc: dict, f: dict, now: int, get_doc_fn) -> str | None:
 	"""Pourquoi cette faveur ne s'obtient pas maintenant, dit au joueur ; None si elle s'accorde."""
-	op = opinions(character, perso_doc.get("_id"), perso_doc)
+	op = opinions(character, perso_doc.get("_id"), perso_doc, get_doc_fn)
 	if etape(op) == RIVAL:
 		return "On ne vous accorde plus rien ici."
 	if op["dette"] < 0:
@@ -550,7 +539,7 @@ def refus_faveur(character: dict, perso_doc: dict, f: dict, now: int, get_doc_fn
 def vue_faveurs(character: dict, perso_doc: dict, now: int, get_doc_fn) -> list:
 	"""Faveurs montrées au joueur, dès l'étape `connu` ou tant qu'il doit un service (rien chez une inconnue
 	ou une rivale). `refus` = pourquoi le bouton manque ; `quetes` = ce qu'on peut faire chercher."""
-	op = opinions(character, perso_doc.get("_id"), perso_doc)
+	op = opinions(character, perso_doc.get("_id"), perso_doc, get_doc_fn)
 	if etape(op) == RIVAL or not (etape_atteinte(etape(op), "connu") or op["dette"] < 0):
 		return []
 	out = []
@@ -719,14 +708,14 @@ def _objectif_ouvert(tpl: dict, character: dict, pid: str) -> bool:
 	return True
 
 
-def offres_eligibles(perso_doc: dict, character: dict) -> list:
+def offres_eligibles(perso_doc: dict, character: dict, get_doc_fn=None) -> list:
 	"""Offres écrites jouables, ouvertes par l'étape et leurs `conditions`, sans quête de la même offre en
 	cours, et dont l'objectif reste ouvert (`_objectif_ouvert`). Rival ⇒ aucune."""
 	pid = perso_doc.get("_id")
-	et = etape_de(character, pid, perso_doc)
+	et = etape_de(character, pid, perso_doc, get_doc_fn)
 	return [tpl for tpl in bloc_perso(perso_doc).get("offres") or []
 			if not fautes_offre(tpl) and etape_atteinte(et, tpl.get("etape_min", "inconnu"))
-			and conditions_ok(character, tpl.get("conditions"))
+			and conditions_ok(character, tpl.get("conditions"), get_doc_fn)
 			and not quete_en_cours(character, pid, tpl["cle"])
 			and _objectif_ouvert(tpl, character, pid)]
 
@@ -737,7 +726,8 @@ def passage_courant(character: dict, lieu_id: str) -> int:
 	return n if isinstance(n, int) and not isinstance(n, bool) else 0
 
 
-def offres_tirees(character: dict, perso_doc: dict, rand_fn=random.random, possible_fn=None) -> tuple:
+def offres_tirees(character: dict, perso_doc: dict, rand_fn=random.random, possible_fn=None,
+				  get_doc_fn=None) -> tuple:
 	"""Les clés d'offres tirées pour CE passage dans l'antichambre ; tire si le passage a changé.
 	`possible_fn(tpl)` (facultatif) écarte du TIRAGE ce que le monde ne permet pas (secours sans personne à
 	secourir). Mute `character["influence_offres"]`. → (cles, a_sauver)."""
@@ -750,7 +740,7 @@ def offres_tirees(character: dict, perso_doc: dict, rand_fn=random.random, possi
 	if isinstance(tirage, dict) and tirage.get("lieu") == lieu and tirage.get("passage") == passage \
 			and isinstance(tirage.get("cles"), list):
 		return list(tirage["cles"]), False
-	eligibles = [tpl["cle"] for tpl in offres_eligibles(perso_doc, character)
+	eligibles = [tpl["cle"] for tpl in offres_eligibles(perso_doc, character, get_doc_fn)
 				 if possible_fn is None or possible_fn(tpl)]
 	nb = max(0, int(character_stats.INFLUENCE_OFFRES_MAX))
 	cles = []
@@ -761,9 +751,9 @@ def offres_tirees(character: dict, perso_doc: dict, rand_fn=random.random, possi
 	return cles, True
 
 
-def offres_proposees(character: dict, perso_doc: dict, cles: list) -> list:
+def offres_proposees(character: dict, perso_doc: dict, cles: list, get_doc_fn=None) -> list:
 	"""Les offres tirées encore valables (étape, aucune quête de la même offre), dans l'ordre du tirage."""
-	par_cle = {tpl["cle"]: tpl for tpl in offres_eligibles(perso_doc, character)}
+	par_cle = {tpl["cle"]: tpl for tpl in offres_eligibles(perso_doc, character, get_doc_fn)}
 	return [par_cle[c] for c in cles if c in par_cle]
 
 

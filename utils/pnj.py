@@ -27,9 +27,9 @@
 #   `relation` (sur un NŒUD) = {delta, lieu?, unique?} : le RENDRE fait bouger la réputation
 #   du joueur, UNE SEULE FOIS ; `relation_reinit` (sur un autre nœud) rouvre ce versement —
 #   cf. section « Récompense de relation portée par un nœud ».
-# - `services.soin` : {cout_cuivre, fraction_pv, gratuit_si:{lieux, seuil, fraction_pv},
+# - `services.soin` : {cout_cuivre, fraction_pv, gratuit_si:{lieux, seuil, conditions?, fraction_pv},
 #   noeuds:{fait, sans_fonds, inutile}} — data-driven, seuil par défaut en world-var
-#   PNJ_REPUTATION_SEUIL.
+#   PNJ_REPUTATION_SEUIL ; `conditions` = clauses du vocabulaire commun (`gratuit_ok`).
 # - `services.don` : {item, quantite, cout_cuivre, gratuit_si:{lieux, seuil},
 #   noeuds:{fait, sans_fonds, trop_charge}} — remise d'un objet (ex. eau bénite),
 #   gratuit si bonne réputation ; contrôle de charge côté router.
@@ -447,12 +447,16 @@ def _lieux_cites(pnj_doc: dict) -> set:
 
 def conditions_de_l_arbre(pnj_doc: dict, departs: bool = True):
 	"""Chaque condition de l'arbre (dict non vide) : choix de tous les nœuds, `departs`, et les
-	sous-clauses de tout `ou`. SEUL parcours des conditions d'un dialogue."""
+	sous-clauses de tout `ou`, `gratuit_si.conditions` des services. SEUL parcours des conditions d'un dialogue."""
 	dialogue = (pnj_doc or {}).get("dialogue") or {}
 	porteurs = [c for noeud in (dialogue.get("noeuds") or {}).values() for c in (noeud or {}).get("choix") or []]
 	if departs and isinstance(dialogue.get("departs"), list):
 		porteurs += dialogue["departs"]
 	file = [p.get("condition") for p in porteurs if isinstance(p, dict)]
+	for service in ((pnj_doc or {}).get("services") or {}).values():
+		gratuit = service.get("gratuit_si") if isinstance(service, dict) else None
+		if isinstance(gratuit, dict) and isinstance(gratuit.get("conditions"), list):
+			file += gratuit["conditions"]
 	while file:
 		cond = file.pop(0)
 		if not isinstance(cond, dict) or not cond:
@@ -549,21 +553,21 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 
 
 # Clés de `condition` traitées comme des FORMES STRUCTURÉES ; tout le reste est un flag
-# booléen du contexte. ⚠️ `utils/lint_dialogues.CONDITIONS_STRUCTUREES` doit rester le miroir
-# exact de cet ensemble (épinglé par un test) : une clé structurée absente de la liste du
-# linter serait signalée comme flag inconnu, et l'inverse ferait passer une faute en silence.
+# booléen du contexte. Le linter (`utils/lint_dialogues`) lit cet ensemble.
 CONDITIONS_STRUCTUREES = frozenset({
 	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
 	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event", "periode",
 	"quete_echouee", "quete_retard", "renom_min",
-	"item", "quete_reussie_cite", "combat_gagne", "gardien_a_son_poste", "lieu_visite", "ou"})
+	"item", "quete_reussie_cite", "combat_gagne", "gardien_a_son_poste", "lieu_visite",
+	"marque_dialogue", "ou"})
 
 # ⚠️ UN SEUL vocabulaire pour les dialogues et les lieux (barrière `acces`, présence d'un PNJ) :
 # `acces.CONDITIONS_CONNUES` = cet ensemble, moins ce qui parle du PNJ à qui l'on s'adresse
 # (verrouillé par tests/test_conditions_communes.py).
 CONDITIONS_DU_PNJ = frozenset({"offre"})
 # Celles que le dialogue confie à l'évaluateur des lieux (`contexte["clause_fn"]`).
-CONDITIONS_PAR_CLAUSE = frozenset({"item", "quete_reussie_cite", "combat_gagne", "gardien_a_son_poste", "lieu_visite"})
+CONDITIONS_PAR_CLAUSE = frozenset({"item", "quete_reussie_cite", "combat_gagne", "gardien_a_son_poste", "lieu_visite",
+								   "marque_dialogue"})
 # Filtres de `quete_active` qui décrivent une quête sans la nommer : même délégation.
 QUETE_ACTIVE_DESCRIPTIFS = frozenset({"lieu", "types", "giver_categorie", "cible", "objectif_atteint"})
 RELATION_MIN_CLES = frozenset({"lieux", "seuil"})
@@ -606,7 +610,7 @@ def caract_min_ok(filtre, caracts_brutes) -> bool:
 	"""Condition `caract_min` = `{stat: seuil}`, ET logique, bornes INCLUSES, sur les caracts
 	BRUTES (`caracteristiques_current`). ⚠️ FAIL-CLOSED : un filtre mal formé (stat inconnue,
 	seuil non entier ou ≤ 0, objet vide) masque le choix — le linter le signale
-	(`lint_dialogues.fautes_caract_min`)."""
+	(`acces.fautes_condition`)."""
 	seuils = _seuils_caract(filtre)
 	if seuils is None:
 		return False
@@ -1265,6 +1269,20 @@ def oublier_relations_versees(character: dict, cles) -> bool:
 # Service de soin
 # ---------------------------------------------------------------------------
 
+def gratuit_ok(gratuit_si, contexte: dict) -> bool:
+	"""`gratuit_si` d'un service (soin, don) : la réputation (`lieux` + `seuil`, règle de `relation_min`) OU
+	`conditions`, une liste non vide de clauses du vocabulaire commun qui tiennent TOUTES. Fail-closed."""
+	if not isinstance(gratuit_si, dict):
+		return False
+	relations = contexte.get("relations") or {}
+	filtre = {k: gratuit_si[k] for k in RELATION_MIN_CLES if k in gratuit_si}
+	if relation_min_ok(filtre, lambda lid: relations.get(lid, 0)):
+		return True
+	conditions = gratuit_si.get("conditions")
+	return isinstance(conditions, list) and bool(conditions) and all(
+		isinstance(c, dict) and len(c) == 1 and condition_ok(c, contexte) for c in conditions)
+
+
 def soin_effectif(pnj_doc: dict, contexte: dict) -> dict | None:
 	"""Paramètres effectifs du soin pour CE personnage : gratuit et plus efficace si
 	l'une des relations de `gratuit_si.lieux` atteint le seuil (défaut world-var
@@ -1273,9 +1291,7 @@ def soin_effectif(pnj_doc: dict, contexte: dict) -> dict | None:
 	if not service:
 		return None
 	gratuit_si = service.get("gratuit_si") or {}
-	seuil = int(gratuit_si.get("seuil", character_stats.PNJ_REPUTATION_SEUIL))
-	relations = contexte.get("relations") or {}
-	gratuit = any(relations.get(lid, 0) >= seuil for lid in gratuit_si.get("lieux") or [])
+	gratuit = gratuit_ok(gratuit_si, contexte)
 	if gratuit:
 		fraction = float(gratuit_si.get("fraction_pv", 1.0))
 		cout = 0
@@ -1316,10 +1332,7 @@ def don_effectif(pnj_doc: dict, contexte: dict) -> dict | None:
 	service = (((pnj_doc or {}).get("services") or {}).get("don"))
 	if not service or not service.get("item"):
 		return None
-	gratuit_si = service.get("gratuit_si") or {}
-	seuil = int(gratuit_si.get("seuil", character_stats.PNJ_REPUTATION_SEUIL))
-	relations = contexte.get("relations") or {}
-	gratuit = any(relations.get(lid, 0) >= seuil for lid in gratuit_si.get("lieux") or [])
+	gratuit = gratuit_ok(service.get("gratuit_si"), contexte)
 	cout = 0 if gratuit else max(0, int(service.get("cout_cuivre", 0)))
 	return {
 		"item": service.get("item"),

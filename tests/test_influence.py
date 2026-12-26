@@ -223,6 +223,18 @@ def test_conditions_d_offre_et_fautes():
 	assert any("opinions_depart" in f for f in fautes) and any("souvenir" in f for f in fautes)
 
 
+def test_conditions_d_offre_du_vocabulaire_commun():
+	"""Une offre s'ouvre selon tout ce que lisent portes et dialogues ; un lieu se relit par `get_doc_fn`."""
+	perso = {"inventaire": [{"item": "item:sceau"}], "rangs_guilde": {"lieu:v": "C"}, "relations": {}}
+	assert influence.conditions_ok(perso, [{"item": {"item": "item:sceau"}}, {"rang_min": {"cite": "lieu:v", "rang": "D"}}])
+	assert not influence.conditions_ok(perso, [{"item": {"item": "item:autre"}}])
+	assert influence.fautes_conditions([{"item": {"item": "sceau"}}])
+	fini = {"quetes_terminees": [{"id": "quete:q", "giver": "lieu:g"}]}
+	docs = {"lieu:g": {"_id": "lieu:g", "lieu_parent": "lieu:v"}}
+	conds = [{"quete_reussie_cite": {"cite": "lieu:v"}}]
+	assert influence.conditions_ok(fini, conds, docs.get) and not influence.conditions_ok(fini, conds)
+
+
 def test_reussite_compte_la_part_derivee_quand_le_doc_est_relu():
 	tpl = PERSO_MU["influence"]["offres"][0]
 	q = {"influence": influence.bloc_influence(PERSO_MU, tpl)}
