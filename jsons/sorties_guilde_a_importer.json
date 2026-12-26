@@ -1,0 +1,1434 @@
+{
+  "docs": [
+    {
+      "_id": "link:sortie_directe_bureau_du_maitre_de_guilde_d_auxerre_to_auxerre",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:auxerre",
+          "pos": [
+            26,
+            22
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:bureau_du_maitre_de_guilde_d_auxerre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_halle_des_breches_bureau_du_maitre_to_camelot",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:camelot",
+          "pos": [
+            49,
+            27
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_halle_des_breches_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_halle_des_breches_interieur_to_camelot",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:camelot",
+          "pos": [
+            49,
+            27
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_halle_des_breches_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_halle_des_fumees_bureau_du_maitre_to_reykjavik",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:reykjavik",
+          "pos": [
+            45,
+            23
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_halle_des_fumees_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_halle_des_fumees_interieur_to_reykjavik",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:reykjavik",
+          "pos": [
+            45,
+            23
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_halle_des_fumees_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_halle_des_neuf_bancs_bureau_du_maitre_to_uppsala",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:uppsala",
+          "pos": [
+            30,
+            23
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_halle_des_neuf_bancs_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_halle_des_neuf_bancs_interieur_to_uppsala",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:uppsala",
+          "pos": [
+            30,
+            23
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_halle_des_neuf_bancs_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_de_la_chaussee_bureau_du_maitre_to_teotihuacan",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:teotihuacan",
+          "pos": [
+            46,
+            24
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_de_la_chaussee_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_de_la_chaussee_interieur_to_teotihuacan",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:teotihuacan",
+          "pos": [
+            46,
+            24
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_de_la_chaussee_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_de_la_grande_baie_bureau_du_maitre_to_sydney",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:sydney",
+          "pos": [
+            43,
+            18
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_de_la_grande_baie_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_de_la_grande_baie_interieur_to_sydney",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:sydney",
+          "pos": [
+            43,
+            18
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_de_la_grande_baie_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_de_la_yarra_bureau_du_maitre_to_melbourne",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:melbourne",
+          "pos": [
+            43,
+            22
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_de_la_yarra_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_de_la_yarra_interieur_to_melbourne",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:melbourne",
+          "pos": [
+            43,
+            22
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_de_la_yarra_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_des_deux_fleuves_bureau_du_maitre_to_lyon",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:lyon",
+          "pos": [
+            42,
+            28
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_des_deux_fleuves_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_des_deux_fleuves_interieur_to_lyon",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:lyon",
+          "pos": [
+            42,
+            28
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_des_deux_fleuves_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_des_deux_rives_bureau_du_maitre_to_abou_simbel",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:abou_simbel",
+          "pos": [
+            15,
+            37
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_des_deux_rives_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_des_deux_rives_interieur_to_abou_simbel",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:abou_simbel",
+          "pos": [
+            15,
+            37
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_des_deux_rives_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_des_neuf_portes_bureau_du_maitre_to_pekin",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:pekin",
+          "pos": [
+            39,
+            41
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_des_neuf_portes_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_des_neuf_portes_interieur_to_pekin",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:pekin",
+          "pos": [
+            39,
+            41
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_des_neuf_portes_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_des_partants_bureau_du_maitre_to_nidaros",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:nidaros",
+          "pos": [
+            44,
+            20
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_des_partants_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_des_partants_interieur_to_nidaros",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:nidaros",
+          "pos": [
+            44,
+            20
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_des_partants_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_des_sept_collines_bureau_du_maitre_to_rome",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:rome",
+          "pos": [
+            40,
+            19
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_des_sept_collines_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_des_sept_collines_interieur_to_rome",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:rome",
+          "pos": [
+            40,
+            19
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_des_sept_collines_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_du_pont_d_edo_bureau_du_maitre_to_tokyo",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:tokyo",
+          "pos": [
+            43,
+            26
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_du_pont_d_edo_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_du_pont_d_edo_interieur_to_tokyo",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:tokyo",
+          "pos": [
+            43,
+            26
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_du_pont_d_edo_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_du_port_exterieur_bureau_du_maitre_to_atlantis",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:atlantis",
+          "pos": [
+            61,
+            33
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_du_port_exterieur_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_du_port_exterieur_interieur_to_atlantis",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:atlantis",
+          "pos": [
+            61,
+            33
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_du_port_exterieur_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_du_zwin_bureau_du_maitre_to_bruges",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:bruges",
+          "pos": [
+            45,
+            8
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_du_zwin_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_maison_du_zwin_interieur_to_bruges",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:bruges",
+          "pos": [
+            45,
+            8
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_maison_du_zwin_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_salle_ronde_bureau_du_maitre_to_london",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:london",
+          "pos": [
+            33,
+            23
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_salle_ronde_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_salle_ronde_interieur_to_london",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:london",
+          "pos": [
+            33,
+            23
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_salle_ronde_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_tour_des_falaises_bureau_du_maitre_to_douvres",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:douvres",
+          "pos": [
+            37,
+            20
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_tour_des_falaises_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_tour_des_falaises_interieur_to_douvres",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:douvres",
+          "pos": [
+            37,
+            20
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_tour_des_falaises_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_wakala_du_nil_bureau_du_maitre_to_cairo",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:cairo",
+          "pos": [
+            52,
+            26
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_wakala_du_nil_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_la_wakala_du_nil_interieur_to_cairo",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:cairo",
+          "pos": [
+            52,
+            26
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:la_wakala_du_nil_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_bastion_de_l_yonne_interieur_to_auxerre",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:auxerre",
+          "pos": [
+            26,
+            22
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_bastion_de_l_yonne_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_caravanserail_des_seuils_bureau_du_maitre_to_petra",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:petra",
+          "pos": [
+            43,
+            24
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_caravanserail_des_seuils_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_carrefour_des_remes_bureau_du_maitre_to_rhemi",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:rhemi",
+          "pos": [
+            41,
+            30
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_carrefour_des_remes_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_carrefour_des_remes_interieur_to_rhemi",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:rhemi",
+          "pos": [
+            41,
+            30
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_carrefour_des_remes_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_fanal_du_detroit_bureau_du_maitre_to_calais",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:calais",
+          "pos": [
+            44,
+            20
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_fanal_du_detroit_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_fanal_du_detroit_interieur_to_calais",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:calais",
+          "pos": [
+            44,
+            20
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_fanal_du_detroit_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_grand_relais_des_frontieres_bureau_du_maitre_to_lutecia",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:lutecia",
+          "pos": [
+            34,
+            20
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_grand_relais_des_frontieres_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_grand_relais_des_frontieres_interieur_to_lutecia",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:lutecia",
+          "pos": [
+            34,
+            20
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_grand_relais_des_frontieres_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_han_de_la_dambovita_bureau_du_maitre_to_bucarest",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:bucarest",
+          "pos": [
+            41,
+            29
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_han_de_la_dambovita_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_han_de_la_dambovita_interieur_to_bucarest",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:bucarest",
+          "pos": [
+            41,
+            29
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_han_de_la_dambovita_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_refuge_du_fjord_bureau_du_maitre_to_akureyri",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:akureyri",
+          "pos": [
+            36,
+            42
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_refuge_du_fjord_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_refuge_du_fjord_interieur_to_akureyri",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:akureyri",
+          "pos": [
+            36,
+            42
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_refuge_du_fjord_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_relais_de_la_beauce_bureau_du_maitre_to_chartres",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:chartres",
+          "pos": [
+            41,
+            24
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_relais_de_la_beauce_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_relais_de_la_beauce_interieur_to_chartres",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:chartres",
+          "pos": [
+            41,
+            24
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_relais_de_la_beauce_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_relais_de_la_loire_bureau_du_maitre_to_orleans",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:orleans",
+          "pos": [
+            49,
+            27
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_relais_de_la_loire_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_relais_de_la_loire_interieur_to_orleans",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:orleans",
+          "pos": [
+            49,
+            27
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_relais_de_la_loire_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_relais_du_phare_bureau_du_maitre_to_alexandrie",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:alexandrie",
+          "pos": [
+            56,
+            25
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_relais_du_phare_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_relais_du_phare_interieur_to_alexandrie",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:alexandrie",
+          "pos": [
+            56,
+            25
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_relais_du_phare_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_relais_palatin_bureau_du_maitre_to_aix_la_chapelle",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:aix_la_chapelle",
+          "pos": [
+            44,
+            26
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_relais_palatin_bureau_du_maitre",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    },
+    {
+      "_id": "link:sortie_directe_le_relais_palatin_interieur_to_aix_la_chapelle",
+      "type": "connection",
+      "nodes": [
+        {
+          "lieu": "lieu:aix_la_chapelle",
+          "pos": [
+            44,
+            26
+          ],
+          "label": "Ressortir dans la ville",
+          "bouton": false
+        },
+        {
+          "lieu": "lieu:le_relais_palatin_interieur",
+          "pos": [
+            0,
+            0
+          ]
+        }
+      ],
+      "metadata": {
+        "type": "guilde_aventurier",
+        "status": "ouvert"
+      }
+    }
+  ]
+}

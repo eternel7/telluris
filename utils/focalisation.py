@@ -172,9 +172,11 @@ def reset_graphe_cache() -> None:
 
 
 def charger_graphe(find_docs_fn) -> dict:
-	"""Adjacence bidirectionnelle du graphe des lieux, depuis les docs `connection` :
+	"""Adjacence du graphe des lieux, dans les deux sens, depuis les docs `connection` :
 	{lieu_id: [{"link_id", "voisin", "porte": (x, y)}, …]} — `porte` = pos du node
 	CÔTÉ lieu_id (la case du lieu où le lien est franchissable). Cache TTL court.
+	Sens unique : aucune arête ne PART d'un nœud `bouton: false` (`lieux.depart_interdit`), sinon
+	le guidage enverrait vers un bouton absent. Sauf `portail` : un PNJ y fait passer.
 	"""
 	now = time.time()
 	if _graphe_cache["graphe"] is not None and now - _graphe_cache["at"] < _GRAPHE_TTL:
@@ -188,6 +190,8 @@ def charger_graphe(find_docs_fn) -> dict:
 			la, lb = nodes[a].get("lieu"), nodes[b].get("lieu")
 			pos = nodes[a].get("pos") or [0, 0]
 			if not la or not lb:
+				continue
+			if nodes[a].get("bouton") is False and (link.get("metadata") or {}).get("type") != "portail":
 				continue
 			graphe.setdefault(la, []).append({
 				"link_id": link.get("_id"),
