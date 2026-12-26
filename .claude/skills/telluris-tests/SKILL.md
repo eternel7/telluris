@@ -64,6 +64,7 @@ Aucune dépendance (ni `package.json`, ni second écosystème), code 1 en échec
 | `test_pieges_client` | `play_town` | pièges hors combat : cases contournées par le trajet au clic, textes des toasts |
 | `test_deplacement_client` | `scripts/deplacement.js` | les **seules** règles de marche du jeu — aucune n'existe côté serveur |
 | `test_voies_client` | `scripts/voies.js` | régions, goulots (coin, eau, brèche de 2), Tarjan itératif, chemins, coupe |
+| `test_archives_client` | `scripts/archives.js` | livre resté ouvert loin de son rayon ; id de livre dans un `onclick` ; temps de réponse compté mesure débranchée ; route appelée inexistante |
 | `test_banc_client` | `scripts/banc_test.js` | corps de condition (id / lieu / rang, poser-retirer), échéance, carte de quête échappée sans `onclick`, part inclus SOUS `{% if banc_test %}` |
 | `test_voies_monde_client` | `scripts/voies_monde.js` | trous isolés, `bouton:false` (piège), traversée (sans entrée), porte sur 0, portail écarté, mer/bord, chemin A→B, `navAllows` nav vide |
 | `test_zones_effet_client` | `scripts/zones_effet.js` + `apercuZone` du combat | géométrie d'aperçu qui MENT sur ce qui va brûler (mêmes cas que `tests/test_zones_effet.py`, valeurs comprises) ; survol laissé armé sur un jeton réutilisé |

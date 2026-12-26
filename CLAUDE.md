@@ -29,7 +29,7 @@ node dev/check_js.js               # syntaxe du JS inline des templates ET de te
 node dev/test_<x>_client.js        # EXÉCUTION du JS client, sans dépendance, code 1 en échec
 ```
 
-Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde` · `banc` · `transaction` · `butin_tout` · `influence` · `attente` · `matieres` · `conversation` · `bulle_fiche` · `fetes` · `cycle` · `pieges` · `carte_vocations` · `murs` · `renom`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
+Harnais : `vocation` · `slots` · `resize` · `deplacement` · `voies` · `zones_effet` · `lot_lieux` · `lieu_form` · `donjon_form` · `connexions` · `dialogues` · `portes` · `guilde` · `gestion_lieux` · `jetons` · `vue_combat` · `saut` · `charge_magie` · `proprietes` · `graphe_recettes` · `provocation` · `echange` · `chronologie` · `lecture_lore` · `lore` · `passages` · `traversee` · `dos` · `fiche_objet` · `sons` · `session` · `guide` · `contenants` · `sorties` · `filtres_boutique` · `capacites_texte` · `conflit` · `partage` · `colonisation` · `exigence_arme` · `defauts_zones` · `aide_editeur` · `enigmes` · `transmettre` · `livres` · `filtre_lieux` · `voies_monde` · `banc` · `transaction` · `butin_tout` · `influence` · `attente` · `matieres` · `conversation` · `bulle_fiche` · `fetes` · `cycle` · `pieges` · `carte_vocations` · `murs` · `renom` · `archives`. Méthode (extraction par nom, `runInThisContext`, globales semées), portée de chacun, collecte pytest en local : compétence **telluris-tests**.
 
 - ⚠️ **Aucune règle de marche côté serveur** (`move_character` ne valide que les bornes) : `scripts/deplacement.js` EST la règle, `test_deplacement_client.js` son seul test.
 - **Environnement local de l'agent** : Node (`C:\Program Files\nodejs\`) et Python (`C:\Python314\`) souvent **hors `PATH`** — `"/c/Program Files/nodejs/node.exe"` depuis Bash, `python -m pytest`. CouchDB injoignable en local ; Docker et l'app tournent côté utilisateur.
@@ -74,6 +74,8 @@ routers/
   contenants.py          # /api/contenant (+ /ranger, /sortir) : ouvrir un contenant du sac (porteur via _acteur, hors combat)
   transmission.py        # /api/transmettre : menu ⇄ — sac / contenant / sol → tout autre emplacement du groupe
   enigmes.py             # /api/enigme (+ /action) : panneau d'énigme — le SERVEUR tranche, ouverture revérifiée à chaque requête
+  archives.py            # /api/archives/* (lire, emporter, voix, blanc, blanc/sortir) : Archives akashiques — livre revérifié à la travée,
+                         #   échange REJOUÉ depuis ses réponses, voix bornée à ce qui est sous les yeux
   influence.py           # /api/influence (+ /accepter, /rendre, /silence, /faveur) : antichambre d'une personnalité (lieu + intermédiaire revérifiés)
   colonisation.py        # /api/colonisation/* : charte (bureau d'un maître de guilde), site, fonder (carte d'un pays),
                          #   colons (auberge d'une cité), puis DANS l'implantation : ici, donner, feu, construire, poser,
@@ -206,6 +208,11 @@ utils/
                          #   et compagnons ; ⚠️ `vue_client` SEUL filtre de la solution ; `valider_enigme` / `cycles_prerequis`
   renom.py               # renom de cité (pur) : SOMME des (cote − 50) dans la cité, jamais stocké ; paliers → verrous et prime du
                          #   tableau, courses, prix (`bonus_renom`, jamais `value`), remises, condition `renom_min` (dialogue + accès)
+  archives.py            # livres des Archives akashiques (pur) : lore LU dans docs/lore/redige/01-11 (jamais recopié), brouillons et livres du
+                         #   personnage dans docs/livres_des_archives.md, conditions ici ; travées du bloc `archives` d'un lieu,
+                         #   réflexion après lecture (**Après** / **Réflexion**) ; `fautes()` = adresses mortes
+  archives_blanc.py      # l'échange du blanc (pur) : scène = générateur rejoué depuis les réponses, vitesse de lecture, quatre décisions ;
+                         #   texte = docs/dialogue_du_blanc.md, phrase à phrase (test_archives_blanc)
   influence.py           # influence politique (pur) : six opinions CACHÉES sur `character.influence[pnj:*]`, étape
                          #   et rival DÉRIVÉS, deux indices, rendement décroissant par offre, aucune usure ; offres écrites du doc
                          #   bloc `influence` d'un `pnj:*` (la personnalité) tirées par passage ; réussite par `quetes.appliquer_recompenses` (donneur + perdant)
@@ -430,6 +437,7 @@ templates/
                          #   transmettre.js (menu contextuel ⇄ Transmettre au point du clic : remplace « Poser », le 🤝 du sol, le ⬇ des contenants ;
                          #     sacs de la fiche, fiche d'objet, panneau 👥, fenêtre 👜, colonne gauche des rangements)
                          #   enigmes.js (panneau d'énigme de /play : scène illustrée `/enigmes` + commandes parchemin/SVG ; hook `enigme` d'un choix)
+                         #   archives.js (livres des rayonnages, réplique du personnage après la page, voix, échange du blanc)
                          #   influence.js (antichambre d'une personnalité : étape, indices, offres, rapport ; hook `influence` d'un choix)
                          #   sons.js (sons d'action : chokepoint `installerSonsApi` des POST, coupe-son /play ↔ /combat, musique de donjon)
                          #   lecture.js (lecture à voix haute : fonctions pures du lore ↔ ▶ Lire et images d'un livre dans la fiche d'objet de /play)

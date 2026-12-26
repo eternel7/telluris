@@ -269,18 +269,16 @@ Décidé le 24/12 : **transmettre, garder, chercher encore, revenir aux siens** 
 - **Aélis** n'y est pas (décidé). On la retrouve après ; elle demande seulement s'il est redescendu entier.
 - **Voix** : aux deux premiers étages, narration au « vous ». Dans le blanc, plus de narration : il dit « je » et « tu ».
 
-## 10. Production
+## 10. En jeu
 
-- **Existe** : lieux et connexions, livres illustrés, conditions (raison de départ, quêtes, énigmes, passages), énigme de placement.
-- **À écrire** : le panneau de l'échange (temps, reprise, réponses gardées), les livres tirés du personnage, les deux traces à garder (`dialogues_vus`, `puits_sans_offrande` ; à poser **en premier**, elles ne se rattrapent pas), l'effacement de l'interface, la lecture du lore rédigé par section pour `/play` (`utils/lore`, `entites_citees`), les livres d'une travée dans le panneau d'actions et leur voix.
-- **Images** : deux cartes (bibliothèque, blanc), la cime, les scènes de l'échange. Lot Gemini, coût annoncé avant.
+- **Moteur** : `utils/archives.py` (livres, travées, réflexions), `utils/archives_blanc.py` (échange), `routers/archives.py`, `templates/scripts/archives.js`. Traces : `utils/traces_vecues.py`.
+- **Contenu** : `dev/gen_archives_akashiques.py` → cime, trois étages (le deuxième lit la grille du premier, `modele`), quatre liaisons, `item:une_phrase_pliee`. Les textes ne s'importent pas : lus dans `docs/` à l'ouverture.
+- **Accès à la cime** : puits d'Urd vu, baguette gravée ou laissée vierge, rang S+ dans une cité dont le comptoir le délivre.
+- **Réflexions** : une page lue, il parle parfois — réplique avec son portrait, écrite au fil, et sa voix enchaîne après la page. Textes : `docs/livres_des_archives.md` (**Après**, **Réflexion**) ; ce qui suppose un vécu est conditionné (`REFLEXIONS_VECUES`).
+- **Images** : trois cartes, `dev/gen_images_archives.py` (repeintes sur le plan tiré des grilles).
 - **À éviter** : une réponse produite par une IA à la phrase libre. Coût, imprévu, et une voix qui ne serait plus la sienne.
 
 ## 11. Suite
 
-Cadrage arbitré le 26/12/2026 ; plus rien à trancher à ce stade.
-
-1. Prompts des images : la bibliothèque (étages 1 et 2), le blanc, la cime. Aucun lot sans accord de l'Auteur.
-2. L'échange du blanc : écrit (`docs/dialogue_du_blanc.md`), à relire par l'Auteur.
-3. Les quinze brouillons et les livres du personnage : écrits (`docs/livres_des_archives.md`), à relire par l'Auteur.
-4. Moteur (§ 10), puis générateur.
+- [ ] Relecture par l'Auteur, à voix haute : l'échange, les livres, les réflexions.
+- [ ] Ce que les quatre fins changent chez les PNJ : rien d'écrit. La décision est gardée comme quête réussie, `quete:apres_le_blanc_<revenir|transmettre|garder|chercher>`, donc utilisable dans toute condition.

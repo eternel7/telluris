@@ -1,6 +1,6 @@
 # Les livres des Archives — brouillons et livres du personnage
 
-**État :** première écriture complète (26/12/2026), à relire à voix haute. **Rien en jeu.**
+**État :** première écriture complète (26/12/2026), à relire à voix haute. **Lu par le jeu** (`utils/archives.py`) : corriger une phrase ici la corrige en jeu.
 **Cadrage :** `docs/plan_archives_akashiques.md` § 5, § 5 bis. **La suite :** `docs/dialogue_du_blanc.md`, qui cite ces livres.
 
 ## Lire ce texte
@@ -8,6 +8,7 @@
 - **Un titre `###` = un bouton** « 📖 *Titre* ». Un clic, une page, lue par la voix du personnage.
 - *Italique entre crochets* : la condition. Jamais affiché. Sans condition, le livre est toujours là.
 - **Après** : ce que le personnage ajoute, une fois la page lue. Pas toujours.
+- **Réflexion** : pareil, pour les pages où il n'a rien vérifié ni corrigé (§ 1 bis et livres du § 2) ; dite seulement si aucun **Après** ne l'est. À l'écran, les deux se jouent de même : la voix finit la page, puis il parle, portrait à côté, et sa voix enchaîne.
 - Les livres disent « vous ». Une seule voix dit « tu » : celle de l'introduction, sur la route d'Auxerre.
 - Tout est au **neutre** : aucun accord avec le personnage.
 - **Trois origines de texte** : le **lore** se lit à la source, dans les pages de `/admin/lore`, et n'est jamais recopié ici ; les **brouillons** sont écrits, parce qu'aucune page publiée ne les contient ; les **livres du personnage** sont des textes à trous, ouverts et remplis d'après ce que le jeu a gardé. Sources, trous et conditions : § 4.
@@ -149,6 +150,260 @@
 
 ---
 
+# 1 bis. Premier étage — Ses réflexions
+
+*[Une page du monde lue, il lui arrive d'ajouter quelque chose. Une phrase, jamais un commentaire : les pages sans ligne ici se referment en silence. Avec une condition, il ne parle que de ce qu'il a vécu ; sinon, silence.]*
+
+### Réflexion : Un monde sur la carte de la Terre
+
+**Réflexion** — « “Notre Terre.” La nôtre à qui ? »
+
+### Réflexion : Les remparts, frontière de la civilisation
+
+**Réflexion** — « Mon village n'y est pas. Ni sur la carte, ni dans le blanc. »
+
+### Réflexion : Les mythes ont eu lieu
+
+**Réflexion** — « Grossis, rétrécis, inversés. Et moi, on me racontera comment ? »
+
+### Réflexion : Les quatre ères
+
+**Réflexion** — « D'abord rien, puis un mur, puis des portes, puis des donjons. J'ai fait les quatre, dans l'ordre. »
+
+### Réflexion : L'antédiluvien
+
+**Réflexion** — « Ils se disputent tous le premier jour. Pas un ne dit qu'il y était. »
+
+### Réflexion : L'Âge des Remparts
+
+**Réflexion** — « Il l'avait dans la main. Il est allé se baigner. »
+
+### Réflexion : L'Âge des Portails
+
+**Réflexion** — « Une seule a dit non. C'est d'elle qu'on rit, sur les quais. »
+
+### Réflexion : L'Âge des Donjons
+
+**Réflexion** *[a entendu Échidna raconter le sacrifice]* — « Elle m'a parlé du continent. De la Vague, elle n'a rien dit. Elle ne le sait peut-être pas. »
+
+### Réflexion : Ce qui distingue chaque Lignée
+
+**Réflexion** — « “Des tendances, jamais des destins.” Quelqu'un tenait à l'écrire. »
+
+### Réflexion : La Lignée est secondaire
+
+**Réflexion** — « À Auxerre, on m'a demandé ce que je savais faire. Pas d'où venaient mes oreilles. »
+
+### Réflexion : Les trois frères
+
+**Réflexion** — « Une bolas. On la fait tourner, et la route n'existe plus. »
+
+### Réflexion : Des portails plus anciens que les frères
+
+**Réflexion** *[a vu le gouffre de l'Hekla]* — « Celui de l'Hekla, je me suis mis au bord. Il ne m'a pas dit son âge non plus. »
+
+### Réflexion : La dégradation du savoir
+
+**Réflexion** — « On entretient, et on ne sait plus pourquoi. Le geste reste. C'est déjà ça. »
+
+### Réflexion : La Vague de mana
+
+**Réflexion** — « Quatre raisons. Et chaque fois, une voix qui dit non. J'aimerais bien la connaître, cette voix. »
+
+### Réflexion : Le réseau des portails
+
+**Réflexion** — « “Le monde l'ignore.” C'est écrit là, sur un rayon, à hauteur de main. »
+
+### Réflexion : Les donjons
+
+**Réflexion** *[a vu la mine d'Auxerre]* — « La mine d'Auxerre s'est remplie derrière moi. Je n'avais pas fini de m'essuyer les bottes. »
+
+### Réflexion : Les cristaux de mana
+
+**Réflexion** *[a vu Mu]* — « Un jaune à chaque passage. Il s'éteint dans la main, et c'est tout. Je n'ai jamais demandé où ça allait. »
+
+### Réflexion : Ce qui reste inconnu
+
+**Réflexion** — « Une page pour tout ce qu'on ignore. Elle est courte. »
+
+### Réflexion : Les Paladins, gardiens des routes
+
+**Réflexion** *[a ramené les bûcherons d'Auxerre]* — « Il y en a eu deux, pour qu'une inconnue coure jusqu'à la grotte. Leurs noms n'y sont pas. Je ne les ai pas demandés non plus. »
+
+### Réflexion : Les Templiers, gardiens des portes
+
+**Réflexion** *[a vu la salle du trône]* — « Ils gardent la porte depuis avant Rome. Derrière, le trône est vide. Il faudrait que quelqu'un le leur dise. »
+
+### Réflexion : Les Architectes, maîtres des passages
+
+**Réflexion** *[a travaillé avec Aélis à Mu]* — « “Ils parlent peu.” J'en connais une qui fait exception. »
+
+### Réflexion : La Guilde des Aventuriers
+
+**Réflexion** — « Adamantite. Après, il n'y a plus de ligne. »
+
+### Réflexion : Lutècia, la capitale du passage
+
+**Réflexion** *[a poussé la porte du Coq]* — « Rien sur le Coq. Rien sur le bruit que fait l'escalier. »
+
+### Réflexion : Auxerre, la ville du départ
+
+**Réflexion** — « “La ville du départ.” Pour moi, c'était celle où l'on s'arrête enfin. »
+
+### Réflexion : Rhemi, la cité du Sacre
+
+**Réflexion** — « Des gens qui envoient quelqu'un parler, avant de fermer la porte. »
+
+### Réflexion : Chartres, le labyrinthe, l'école et le grenier
+
+**Réflexion** — « Un portail par le chemin. Alors, en marchant assez longtemps… »
+
+### Réflexion : Orléans, la cité du fleuve et des passages
+
+**Réflexion** — « Pas un pouce de terre conquis, et tout le monde passe à la caisse. »
+
+### Réflexion : Rome, la ville aux deux visages
+
+**Réflexion** *[a fini l'affaire du guide]* — « Il manque Pasquino. Deux visages, et ils oublient celui qui avait les clés. »
+
+### Réflexion : Venise, la Sérénissime
+
+**Réflexion** — « Le Conseil des Dix. » *(Il attend.)* « Voilà. À voix haute. Et rien. »
+
+### Réflexion : Gênes, la Superba
+
+**Réflexion** — « On le tire de la gueule d'un dragon, puis on l'enferme pour ce qu'il écrit. »
+
+### Réflexion : Reykjavik et Akureyri, l'Islande des dragons
+
+**Réflexion** — « “Personne ne sait que certains votes ont été rêvés.” Personne. Et c'est écrit. »
+
+### Réflexion : Nidaros, la cité des départs
+
+**Réflexion** — « Eux, ils ont emporté jusqu'aux montants de leurs portes. Moi, un balluchon. »
+
+### Réflexion : Uppsala, la cité de l'arbre et du puits
+
+**Réflexion** — « Leur faute, ils la disent tout haut, nom par nom. Ailleurs, on gratte le nom. »
+
+### Réflexion : Cordoue, le Nœud des Mille Portails
+
+**Réflexion** — « Un trou sans fond, au milieu, et tout autour des gens qui lisent. »
+
+### Réflexion : Alexandrie et Abou Simbel, l'Égypte coupée en deux
+
+**Réflexion** — « “Sans reconnaître personne.” Des siècles pour ne pas mourir, et après, on écoute poliment. »
+
+### Réflexion : Tyr, la cité de la pourpre
+
+**Réflexion** — « Ça pue jusqu'en mer, et c'est avec ça qu'on habille les rois. »
+
+### Réflexion : Carthage, la cité du Cothon
+
+**Réflexion** — « Il avait dit une peau. Il n'avait pas dit comment la couper. »
+
+### Réflexion : Babylone
+
+**Réflexion** *[a vu la salle du trône]* — « Une fois l'an, on ôte ses insignes au roi, et on regarde ce qui reste. Là-haut, personne n'a essayé. »
+
+### Réflexion : Petra, la cité des roches et des sources
+
+**Réflexion** — « La première eau, sans un mot. Je vois très bien. »
+
+### Réflexion : Aksoum, la cité de la reine
+
+**Réflexion** — « On vient la consulter, et nul ne sait à quoi elle sert. On repart avec quoi ? »
+
+### Réflexion : Mu, la cité sous la mer
+
+**Réflexion** *[a entendu Échidna raconter le sacrifice]* — « Tout un continent. Et la seule qui s'en souvienne, on l'appelle la mère des monstres. »
+
+### Réflexion : Atlantis
+
+**Réflexion** — « Le nom rayé. Je pensais qu'ici, au moins, on l'aurait. »
+
+### Réflexion : Les cités au bout des portes
+
+**Réflexion** — « “Que l'aventurier y soit ou non.” » *(Un temps.)* « Merci. »
+
+### Réflexion : Ceux qui ne sont pas des monstres
+
+**Réflexion** — « Chaque nuit, on le repousse, et chaque nuit il revient. Je connais ce métier. »
+
+### Réflexion : La licorne et la Dame du Lac
+
+**Réflexion** — « “À ceux qu'elle tient en estime.” Il manque le prix. »
+
+### Réflexion : Pégase et Persée
+
+**Réflexion** — « Le cavalier a changé. Le cheval, non. »
+
+### Réflexion : Les aristocrates de Dracula
+
+**Réflexion** — « Un faux message. Celui-là aussi, quelqu'un l'a écrit. »
+
+### Réflexion : Les Strigoï
+
+**Réflexion** *[a fini l'affaire d'Escolives]* — « À Escolives, le fossoyeur disait ce mot-là. La guérisseuse en disait un autre. Les tombes étaient ouvertes pour les deux. »
+
+### Réflexion : Les dragons de sang
+
+**Réflexion** — « Autant de déchus que de fidèles. Qui est allé compter ? »
+
+### Réflexion : Les lamies
+
+**Réflexion** — « Personne ne sait qui l'a fait sortir. Un mur, pourtant, ça s'ouvre de l'extérieur. »
+
+### Réflexion : Les gardiens d'Irlande
+
+**Réflexion** — « Une porte fermée, un soir de pluie. À Auxerre, on m'a ouvert. »
+
+### Réflexion : Lycaon
+
+**Réflexion** — « Neuf ans sans y toucher. Il le sait. C'est ça, le pire. »
+
+### Réflexion : Les Chiens des dieux de Livonie
+
+**Réflexion** — « Trois nuits à se battre pour du blé. Et au matin, on leur ferme la bergerie. »
+
+### Réflexion : Les loups-garous de France
+
+**Réflexion** *[a fini l'affaire de Dun-les-Places]* — « “Appelé par son nom.” » *(Il relit la ligne.)* « Jacotte le savait, son nom. Et moi, je n'ai pas demandé deux fois. »
+
+### Réflexion : Les contenants des légendes
+
+**Réflexion** — « Deux cents ans qu'elle vit chez lui, et il en fait un sac. »
+
+### Réflexion : Les reliques interdites
+
+**Réflexion** — « “Lui ne s'en aperçoit pas toujours.” Je vais relire celle-là. »
+
+### Réflexion : Le Necronomicon
+
+**Réflexion** — « Pas la même page pour deux lecteurs. Il faudrait être deux pour le savoir. »
+
+### Réflexion : Les objets
+
+**Réflexion** — « Un miroir qui montre au loin. Et au loin, ça se sent, qu'on regarde ? »
+
+### Réflexion : Les autres mondes
+
+**Réflexion** — « “Telluris vue de l'arbre.” J'en viens. De là-haut, on ne voit pas les gens. »
+
+### Réflexion : Échidna
+
+**Réflexion** *[a entendu Échidna raconter le sacrifice]* — « “On l'accuse.” Moi, elle m'a donné leurs noms. Un par un. »
+
+### Réflexion : Les Grigori, les Veilleurs
+
+**Réflexion** — « Ils regardaient. On ne dit pas si quelqu'un leur a fait signe. »
+
+### Réflexion : Hārūt et Mārūt
+
+**Réflexion** — « “Celui qui le lance répond de son intention.” Et celui qui le lui fait lancer ? »
+
+---
+
 # 2. Deuxième étage — Ses livres
 
 ## 2.1 Le départ
@@ -198,6 +453,8 @@
 >
 > Tu ne vas jamais plus loin que la porte nord. De là, on voit venir.
 
+**Réflexion** *[ni la première ouverte, ni la dernière]* — « Le seau a servi. Une année. Il a bien fait. »
+
 ### Tu n'avais jamais imaginé… (le grain)
 
 > Tu n'avais jamais imaginé quitter ton village. Personne n'a été dupe, mais tous t'ont serré fort.
@@ -208,6 +465,8 @@
 >
 > Tu as chargé le chariot quand même.
 
+**Réflexion** *[idem]* — « Il a chargé le chariot quand même. »
+
 ### Tu n'avais jamais imaginé… (la sentence)
 
 > Tu n'avais jamais imaginé quitter ton village. Tu ne sauras jamais si la sentence était juste.
@@ -217,6 +476,8 @@
 > Un matin, on t'amène quelqu'un que son village ne veut plus. Il a un balluchon, et il n'a pas compris. Toute la salle se tourne vers toi.
 >
 > Tu demandes qu'on ouvre une fenêtre.
+
+**Réflexion** *[idem]* — « Le livre s'arrête à la fenêtre. »
 
 ### Tu n'avais jamais imaginé… (le silence)
 
@@ -231,6 +492,8 @@
 **Après** *[la première ouverte]* — « Ça commence comme moi. Mot pour mot. »
 **Après** *[toutes ouvertes, si Milo est mort]* — « Aucun ne parle de Milo. Ils n'ont pas dû s'asseoir à sa table. Il vit peut-être, là-dedans. »
 
+**Réflexion** *[idem]* — « Il aurait pu le laisser parler. »
+
 ## 2.3 Églantine
 
 *[« quete:la_caisse_des_moineaux » finie, ou les douze nuits passées. L'enfance dépend de ce qu'on a gardé des enfants perdus.]*
@@ -244,6 +507,8 @@
 > « Toi. »
 >
 > Elle a encore ce doigt replié, certains jours. Le garde lui garde un bout de pain. Il croit qu'elle vient pour ça.
+
+**Réflexion** — « Elle criait pour qu'on descende. Je croyais que c'était pour nous dénoncer. »
 
 ### Églantine — Le trou du rempart
 
@@ -268,6 +533,9 @@
 > « Tu m'as rendu service. »
 >
 > *Le livre ne dit pas sur quel ton.*
+
+**Réflexion** *[sans retard]* — « Elle marchait dans mes pas. Je les faisais plus petits. »
+**Réflexion** *[en retard]* — « J'avais fait un détour. Il ne dit pas lequel, le livre. »
 
 ### Églantine — Les vingt cristaux
 
@@ -323,6 +591,8 @@
 >
 > Vous avez pris l'habitude de passer par cette table. Il disait que c'était une coïncidence, et vous poussait un tabouret.
 
+**Réflexion** *[s'il se souvient de cette soirée]* — « Une coïncidence. Avec deux tabourets. »
+
 ### Milo — Notre carte
 
 > Vous rentriez avec deux jours de retard. Il ne vous attendait pas : il avait vu passer la caravane, et refait trois fois le même calcul dans la marge.
@@ -334,6 +604,8 @@
 > Vous avez relu le mot dans l'air. Lui dessinait déjà un pont, à moitié.
 >
 > « Tu la tiens toujours à l'envers », dit-il ensuite. Lequel des deux la tenait à l'envers, le livre ne le dit pas.
+
+**Réflexion** *[s'il se souvient de cette soirée]* — « C'était lui. C'était lui qui la tenait à l'envers. »
 
 ### Milo — La sacoche
 
@@ -379,6 +651,8 @@
 >
 > *Dans la marge, à l'encre brune, des traits. {traits_1}.*
 
+**Réflexion** *[s'il se souvient de cette soirée]* — « Depuis, je pose mon sac doucement. »
+
 ### Élise — Le panier
 
 > *Cinq. Six. Sept.*
@@ -412,6 +686,8 @@
 > Il menait partout. Il attendait toujours dehors.
 >
 > Puis vous avez ouvert le registre de Saint-Ange. Onze étrangers conduits à la grille, un par ligne. À la douzième, c'était votre nom.
+
+**Réflexion** — « Onze avant moi. Pas un n'a laissé un mot dans la marge. »
 
 ### Pasquino — La page criée
 
@@ -465,6 +741,8 @@
 >
 > Elle a demandé qui vous envoyait. Puis elle a dit qu'une déesse, un jour, avait troublé la raison d'un homme pour le mettre en route, et son regard est monté de vos bottes à votre front.
 
+**Réflexion** — « Elle n'a pas haussé la voix. Pour aucun des noms. »
+
 ### Échidna — Le passage
 
 *[A choisi de l'entendre ; Cerbère passé]*
@@ -508,6 +786,8 @@
 > Sur l'aile de Métatron, une ligne s'est éteinte. Il l'a cherchée un instant, comme on tâte une dent tombée. « C'est fait », dit-il.
 >
 > En bas, derrière celui qui vous avait montré la sortie, la glace est lisse, d'un seul tenant. On remonte à pied, désormais. Comme tout le monde.
+
+**Réflexion** — « En bas, il y en a un qui m'avait montré par où passer. Il n'en dit pas plus, le livre. »
 
 ### L'issue — La main de Michel
 
@@ -573,6 +853,8 @@
 
 **Après** *[une offrande]* — « Je l'ai encore cherché ce matin, dans mon sac. »
 
+**Réflexion** *[rien offert]* — « J'avais le sac plein. Je n'ai rien trouvé qui me manquerait. »
+
 ## 2.10 La baguette
 
 *[A tenu la baguette vierge.]*
@@ -586,6 +868,8 @@
 > Elles étaient trois, ce jour-là comme les autres. Le couteau, la margelle, la goutte d'eau. Et vous, quelque part entre deux coups de lame, un balluchon sur l'épaule.
 >
 > Sous le plus bas des rangs, d'autres signes, plus anciens que les leurs. Trois traits, une boucle, un point. Elles n'en ont pas parlé les premières.
+
+**Réflexion** — « “On n'a rien vu.” J'y étais, pourtant. »
 
 ### La baguette — Une ligne
 
@@ -696,6 +980,8 @@
 >
 > Il y avait aussi une inconnue, sous une capuche de bûcheron, un quignon à la main. Deux paladins étaient morts pour qu'elle coure jusque-là. Vous leur avez ouvert la route à tous les quatre. Elle est sortie la dernière, son carnet contre elle.
 
+**Réflexion** — « La dernière, avec son carnet. Je ne savais pas encore que je la reverrais. »
+
 ### La bête de Dun-les-Places
 
 > Une bergère a perdu son frère. Un charbonnier porte un bandage. Une vieille joue de la musette, et les loups la suivent. Chacun vous a raconté une histoire, et aucune n'allait avec les deux autres.
@@ -705,6 +991,8 @@
 > Borin a défait le linge et reculé d'un demi-pas. Il a écrit un mot au registre.
 >
 > La cabane du charbonnier est vide. Ses meules se sont éteintes. Jacotte connaissait un nom. Elle ne l'a pas dit, et vous n'avez pas demandé deux fois.
+
+**Réflexion** — « Elle attendait que je redemande. J'ai bien vu qu'elle attendait. »
 
 ### Les morts d'Escolives
 
@@ -718,6 +1006,8 @@
 >
 > *Le livre donne trois noms. L'un d'eux est gratté.*
 
+**Réflexion** — « J'avais la réponse. Je crois qu'elle l'avait aussi. »
+
 ### La route de Saint-Denis
 
 > Trois convois griffés, et pas un mort. C'est ce qui ôtait le sommeil à Bouchard : trois croix au crayon, serrées au même coude.
@@ -727,6 +1017,8 @@
 > Le frère portier dit que la bête suivait Denis, qui portait sa tête. Les faubourgs disent qu'un vieil homme l'a sortie de la ville, avec un bâton. Les Templiers disent qu'il n'y a pas de donjon à deux lieues.
 >
 > On avait fait un coude pour l'éviter. Puis on avait oublié pourquoi.
+
+**Réflexion** — « On fait un coude, on oublie pourquoi, et un jour quelqu'un coupe tout droit. »
 
 ### La boîte de Villard
 
@@ -740,6 +1032,8 @@
 >
 > Quand tout fut fini, l'enfant a refermé la porte derrière vous. Elle a attendu que vous ayez passé le seuil. On a entendu le loquet, puis des pas, puis plus rien.
 
+**Réflexion** — « Le loquet. C'est la seule porte qu'on m'ait fermée au nez et qui m'ait fait plaisir. »
+
 ### La porte tiède
 
 *[« La porte qui ne devait pas s'ouvrir », rang B]*
@@ -751,6 +1045,8 @@
 > Il pense qu'elle a toujours été là. Son second pense que c'est le bruit des pioches qui la fait venir, comme l'eau fait venir une racine. Ils continuent de creuser, tous les deux, chacun pour prouver que l'autre a tort.
 >
 > Elle est toujours fermée.
+
+**Réflexion** — « Tiède, oui. Je ne l'ai mis dans aucun rapport non plus. »
 
 ### L'Hekla
 
@@ -778,6 +1074,8 @@
 >
 > Tout en haut de ses ailes, là où la lumière est ébréchée, il y a la première de toutes les lignes. Elle commence par « et ».
 
+**Réflexion** — « “Et.” Et quoi, avant ? »
+
 ### Celles qui gravent
 
 > Trois branches partent du tronc, et chacune a son souverain. L'un est mort et tient sa maison. L'autre règne et sait qu'il ne décide pas.
@@ -789,6 +1087,8 @@
 > Sous leurs entailles, d'autres entailles. Le bois en avait déjà quand elles se sont assises.
 >
 > Vous avez levé la tête. L'arbre montait encore.
+
+**Réflexion** — « L'arbre montait encore. Alors je suis là. »
 
 ### Le contrat
 

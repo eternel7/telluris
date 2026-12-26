@@ -170,6 +170,12 @@ Contenu : `dev/gen_quetes_d_yggdrasil.py` (+ espèces `dev/gen_monstres_yggdrasi
 
 Verrouillé par `tests/test_quetes_du_paradis.py`.
 
+### Les Archives akashiques — rang S+, après Yggdrasil (26/12)
+
+- `dev/gen_archives_akashiques.py` → `jsons/archives_akashiques_a_importer.json` : cime, trois étages, quatre liaisons, la feuille pliée.
+- Bloc de lieu `archives: {etage, travees: [[[x,y]…]…], blanc?: colonne, sortie?: {lieu, position}}`. Déplacer un meuble = grille ET travées ET image.
+- `docs/plan_archives_akashiques.md` § 10.
+
 ### Les grands démons de l'Enfer — onze zones facultatives de l'Hekla
 Contenu : `dev/gen_grands_demons.py` (+ espèces `dev/gen_monstres_grands_demons.py`, reliques `dev/grands_demons_table.py`, images `dev/gen_images_grands_demons.py`) → `jsons/grands_demons_a_importer.json`. Conception : `docs/plan_enfer_grands_demons.md`.
 - **Moteur** : `gen_quetes_de_l_hekla` en instance privée, comme le Paradis ; ⚠️ Lucifer et le seuil sont relus, l'ordre de ses choix peut tourner si l'on rejoue l'un des trois.

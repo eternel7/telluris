@@ -17,6 +17,8 @@ from fastapi import HTTPException
 HORS_BOUCLE = {
 	"main": ["get_playground", "get_embleme", "get_combat_page"],
 	"routers.traversee": ["traversee_avancer"],
+	"routers.archives": ["archives_lire", "archives_emporter", "archives_voix", "archives_blanc_lire",
+		"archives_blanc_repondre", "archives_blanc_sortir"],
 	"routers.user": [
 		"move_character", "renommer_personnage", "renommer_objet", "focaliser", "consommer_item",
 		"ecrire_journal", "slot_action", "slot_deplacer", "pickup_item",

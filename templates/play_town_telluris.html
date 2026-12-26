@@ -2583,6 +2583,8 @@
 					{%- for e in enigmes_ici %}<li><button class="sub-loc-btn" data-enigme="{{ e.id }}" onclick="ouvrirEnigme(this.dataset.enigme)">{% if e.resolue %}✓{% else %}🔍{% endif %} {{ e.nom }}</button></li>{% endfor -%}
 				</ul>{% endif -%}
 				</div>
+				{# Archives akashiques : livres de la travée (scripts/archives.js ; vide partout ailleurs). #}
+				<div id="archives-bloc"></div>
 				{# Récolte et Cap 🧭 : premier état rendu ICI (rien ne surgit au chargement), puis tenu
 				   par `_refreshRecolte` / `_refreshGuidage`, qui DÉPLIENT/REPLIENT le bloc
 				   (`_basculerDepliable`) au lieu de le faire apparaître d'un coup. Textes = miroirs
@@ -4876,6 +4878,8 @@
 <script src="{{ script_url('cycle.js') }}"></script>
 {# Lecture à voix haute des livres (▶ Lire de la fiche d'objet), partagée avec /admin/lore. #}
 <script src="{{ script_url('lecture.js') }}"></script>
+{# Archives akashiques : livres d'une travée, voix du personnage, échange du blanc. #}
+<script src="{{ script_url('archives.js') }}"></script>
 <script>
 	let POSITIONS = { "x" : {{ position["x"] | tojson | safe }}, "y": {{ position["y"] | tojson | safe }} }
 	let LINKS = {{ links | tojson | safe }};
@@ -5362,6 +5366,7 @@
 	// erreur. Les flèches et `waitTurn` ignorent ce retour.
 	async function move(viewDx, viewDy) {
 		if (isMoving) return false;
+		if (archivesRetient()) return false;   // au bord du blanc, il n'avance plus
 		isMoving = true;
 		let continuer = false;
 		setMoveButtonsDisabled(true);
@@ -5439,6 +5444,8 @@
 				_majProprietesOffre(rep.proprietes_offre);
 				_majColonieOffre(rep.colonie_offre);
 				_majPnjsIci(rep.pnjs_ici);
+				archivesMaj(rep.archives);
+				if (rep.archives_dit) showToast(rep.archives_dit, { major: true });
 				// Effets actifs : décrémentés/expirés à chaque tour monde côté serveur.
 				_renderEffetsActifs(rep.effets_actifs);
 				_renderCaractsMod(rep.caracts_detail);
@@ -7616,6 +7623,7 @@ async function spendXp(statKey, useMaxBonus = false) {
 	// (`_musiqueFonduSortie` = `fondu_sortie`, 0 pour l'intro) avant de recharger.
 	if (PAGE_MUSIQUE) _musiqueFonduSortie = PAGE_MUSIQUE.fondu_sortie || 0;
 	demarrerMusique(PAGE_MUSIQUE);
+	archivesDemarrer({{ archives | tojson | safe }});
 	// Couche commune des dialogues (scripts/conversation.js) : texte écrit au fil, raisons
 	// numérotées (touches 1–9) et tenues en attente jusqu'à la fin du texte.
 	function _introEcrire(texte) {

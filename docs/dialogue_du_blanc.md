@@ -1,6 +1,6 @@
 # Le blanc — l'échange entre le personnage et le joueur
 
-**État :** première écriture complète (26/12/2026), à relire à voix haute. **Rien en jeu.**
+**État :** première écriture complète (26/12/2026), à relire à voix haute. **En jeu** (`utils/archives_blanc.py`) : une phrase changée ici se change aussi là-bas, un test compare les deux.
 **Cadrage :** `docs/plan_archives_akashiques.md` § 5 (troisième étage), § 7, § 8.
 
 ## Lire ce texte
@@ -449,7 +449,7 @@
 
 > Je ne dirai rien.
 >
-> Pas parce que c'est un secret. Tu vois Marjolaine, au Coq, qui compte ses gouttes en remuant les lèvres ? *[si Élise est morte ; sinon :]* Tu vois le garçon d'écurie qui parle à ses chevaux ? Je ne vais pas aller lui dire que quelqu'un la regarde faire.
+> Pas parce que c'est un secret. *[si Élise est morte]* Tu vois Marjolaine, au Coq, qui compte ses gouttes en remuant les lèvres ? Je ne vais pas aller lui dire que quelqu'un la regarde faire. *[sinon]* Tu vois le garçon d'écurie qui parle à ses chevaux ? Je ne vais pas aller lui dire que quelqu'un le regarde faire.
 >
 > Je le saurai, et tu le sauras. Ça fait deux. C'est assez pour porter quelque chose.
 
@@ -502,7 +502,7 @@
 
 ## La vitesse
 
-**Quand** : le temps court une fois la réplique entière affichée. Trop vite = moins du tiers du temps que ce joueur met d'habitude, mesuré sur ses cinq premières réponses. Jamais compté : un clic qui finit l'affichage, une voix qu'on coupe, une réplique de moins de huit mots, la phrase libre. Se débranche dans les réglages.
+**Quand** : le temps se compte par mot, depuis le début de l'affichage : laisser la réplique s'écrire jusqu'au bout n'est donc jamais « trop vite ». Trop vite = moins du tiers du temps que ce joueur met d'habitude, mesuré sur ses cinq premières réponses ; avant la cinquième, le rythme d'une lecture ordinaire (250 mots par minute). Personne n'est compté plus rapide que 500 mots par minute : sinon, tout sauter dès le début deviendrait son rythme. Jamais compté : un clic qui finit l'affichage, une voix qu'on coupe, une réplique de moins de huit mots, la phrase libre. La première alerte n'arrive qu'après une réplique dont il peut vérifier la lecture (tableau ci-dessous). Se débranche dans les réglages.
 
 **Première fois**
 > Tu n'as pas lu.

@@ -64,6 +64,7 @@ from utils import recrutement
 from utils import mercenaires
 from utils import acces
 from utils import traces_vecues
+from utils import archives
 from utils import passe_muraille
 from utils import pnj as pnj_util
 from utils import proprietes
@@ -1072,6 +1073,9 @@ def move_character(
 				pieges_pas = (pieges_exploration.au_pas(
 					character_to_update, compagnons, vol_util.vol_actif(character_to_update),
 					crediter_fn=_crediter_xp_membre) if ground_cleared or chute else None)
+				# Archives akashiques : ce qu'il dit à ce pas (utils/archives.py).
+				archives_dit = (archives.au_pas(character_to_update, lieu_doc, ancienne_pos, get_doc, find_docs)
+								if ground_cleared else None)
 				marquer_joue(character_to_update)
 				# Hors de la boucle d'événements, une autre action du MÊME joueur peut avoir
 				# écrit entre-temps : CouchDB refuse (`_rev`) — le dire, le client rebondit.
@@ -1090,7 +1094,7 @@ def move_character(
 				# docs relation + un doc lieu complet par lieu connu).
 				relations_lieux = (relations_lieux_payload(character_to_update)
 								   if (transports_echoues or escorte_maj["depose"] or escorte_maj["secours_echoues"]) else None)
-				return {"transports_echoues": _echecs_payload(transports_echoues), "escorte": escorte_maj, "relations_lieux": relations_lieux, "position": character_to_update["position"], "links": links, "lieux_marques": indicateurs.marques_lieux(character_to_update), "access": access, "volant": vol_util.vol_actif(character_to_update), "chute": chute, "pieges": pieges_exploration.vue_client(character_to_update, compagnons), "pieges_pas": pieges_pas, "fiche": fiche_util.fiche_resync(character_to_update, get_doc, find_docs) if pieges_pas and pieges_pas["reperes"] else None, "zone_event": _zone_event_payload(zone_event), "activites": activites.activites_du_lieu(lieu_peuple, get_doc, character_to_update["position"]), "vitals": _vitals_payload(character_to_update), "bruit": _bruit_payload(character_to_update, lieu_doc), "ground_cleared": ground_cleared, "ressource_recoltable": _recolte_payload(character_to_update), "effets_actifs": consommables.effets_actifs_payload(character_to_update), "caracts_detail": _caracts_payload(character_to_update), "affinites_detail": recrutement.affinites_detail_payload(character_to_update, get_doc), "guidage": focalisation.guidage(character_to_update, lieu_doc, find_docs, get_doc), "intro_terminee": intro_terminee, "intro_xp": intro_xp, "colonie_offre": colonisation.offre_fonder(character_to_update, lieu_doc, character_to_update["position"], get_doc, find_docs, connexions_du_lieu), "proprietes_offre": proprietes.offre_ici(lieu_doc, character_to_update["position"], auberge.lieu_est_taverne(lieu_doc), proprietes.catalogue(get_doc), get_doc), "pnjs_ici": _pnjs_ici(character_to_update, lieu_doc), "traces": traces_util.traces_ici(character_to_update, lieu_doc, get_doc, find_docs, expedition.membres(character_to_update, get_doc), lieu_est_ville_image(lieu_doc))}
+				return {"transports_echoues": _echecs_payload(transports_echoues), "escorte": escorte_maj, "relations_lieux": relations_lieux, "position": character_to_update["position"], "links": links, "lieux_marques": indicateurs.marques_lieux(character_to_update), "access": access, "volant": vol_util.vol_actif(character_to_update), "chute": chute, "pieges": pieges_exploration.vue_client(character_to_update, compagnons), "pieges_pas": pieges_pas, "fiche": fiche_util.fiche_resync(character_to_update, get_doc, find_docs) if pieges_pas and pieges_pas["reperes"] else None, "zone_event": _zone_event_payload(zone_event), "activites": activites.activites_du_lieu(lieu_peuple, get_doc, character_to_update["position"]), "vitals": _vitals_payload(character_to_update), "bruit": _bruit_payload(character_to_update, lieu_doc), "ground_cleared": ground_cleared, "ressource_recoltable": _recolte_payload(character_to_update), "effets_actifs": consommables.effets_actifs_payload(character_to_update), "caracts_detail": _caracts_payload(character_to_update), "affinites_detail": recrutement.affinites_detail_payload(character_to_update, get_doc), "guidage": focalisation.guidage(character_to_update, lieu_doc, find_docs, get_doc), "intro_terminee": intro_terminee, "intro_xp": intro_xp, "colonie_offre": colonisation.offre_fonder(character_to_update, lieu_doc, character_to_update["position"], get_doc, find_docs, connexions_du_lieu), "proprietes_offre": proprietes.offre_ici(lieu_doc, character_to_update["position"], auberge.lieu_est_taverne(lieu_doc), proprietes.catalogue(get_doc), get_doc), "pnjs_ici": _pnjs_ici(character_to_update, lieu_doc), "archives": archives.payload(character_to_update, lieu_doc, get_doc, find_docs), "archives_dit": archives_dit, "traces": traces_util.traces_ici(character_to_update, lieu_doc, get_doc, find_docs, expedition.membres(character_to_update, get_doc), lieu_est_ville_image(lieu_doc))}
 	raise HTTPException(status_code=404, detail="Incorrect movement info")
 
 

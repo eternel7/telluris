@@ -191,10 +191,11 @@ _RE_JETON_HTML = re.compile(r"(<[^>]+>)")
 _INTERDITS = {"a", "code", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "mark"}
 
 
-def lier_entites(corps: str, donnees: dict, cle_courante: str) -> str:
+def lier_entites(corps: str, donnees: dict, cle_courante: str, url_fn=None) -> str:
 	"""Pose un lien sur la PREMIÈRE mention de chaque entité dans le texte (hors liens,
 	code, titres), vers sa page principale (l'encyclopédie à défaut), avec son résumé en
-	infobulle. Une entité dont la page est la page lue n'est pas liée."""
+	infobulle. Une entité dont la page est la page lue n'est pas liée.
+	`url_fn(entité)` (Archives akashiques) remplace l'adresse, sans infobulle ; None ⇒ du texte."""
 	motif = donnees.get("motif")
 	if not motif:
 		return corps
@@ -209,6 +210,9 @@ def lier_entites(corps: str, donnees: dict, cle_courante: str) -> str:
 		if e["id"] in vus or e.get("page") == cle_courante:
 			return m.group(0)
 		vus.add(e["id"])
+		if url_fn:
+			url = url_fn(e)
+			return f'<a class="entite" href="{html.escape(url)}">{m.group(0)}</a>' if url else m.group(0)
 		titre = html.escape(f"{e['nom']} — {e.get('resume', '')}")
 		return (f'<a class="entite" href="{html.escape(url_entite(e))}" title="{titre}" '
 				f'data-entite="{html.escape(e["id"])}">{m.group(0)}</a>')

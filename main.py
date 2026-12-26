@@ -36,6 +36,7 @@ from routers.traversee import traversee_router, payload_play as traversee_payloa
 from routers.contenants import contenants_router
 from routers.transmission import transmission_router
 from routers.enigmes import enigmes_router
+from routers.archives import archives_router
 from routers.influence import influence_router
 from routers.renseignement import renseignement_router
 from routers import renseignement as renseignement_routes
@@ -57,6 +58,7 @@ from utils import derniers_joues as derniers_joues_util
 from utils import superposition_monde as superposition_monde_util
 from utils import aide as aide_util
 from utils import enigmes as enigmes_util
+from utils import archives as archives_util
 from utils import pieges as pieges_util
 from utils import pieges_exploration
 from utils import images_lieu as images_lieu_util
@@ -333,6 +335,7 @@ app.include_router(traversee_router, prefix="/api")
 app.include_router(contenants_router, prefix="/api")
 app.include_router(transmission_router, prefix="/api")
 app.include_router(enigmes_router, prefix="/api")
+app.include_router(archives_router, prefix="/api")
 app.include_router(renseignement_router, prefix="/api")
 # Sans préfixe : ce router porte des chemins des DEUX familles (`/api/admin/...` en
 # lecture, `/admin/...` en écriture, comme les endpoints d'admin de main.py).
@@ -1533,6 +1536,8 @@ def get_playground(request: Request, current_user: Annotated[User, Depends(get_c
 			# Personnes escortées qui ont une voix (`voix_protege`) : on leur parle où que l'on soit.
 			"voix_proteges": escorte_util.voix_payload(escorte_util.voix_des_proteges(character, get_doc, find_docs)),
 			"enigmes_ici": enigmes_ici,
+			# Archives akashiques : livres de la travée (None partout ailleurs, aucune lecture).
+			"archives": archives_util.payload(character, grid_doc, get_doc, find_docs),
 			# Map {lieu_id: "?"} des lieux où une quête active attend une remise. Elle porte
 			# TOUS les lieux concernés (courant compris) — c'est le client qui l'intersecte
 			# avec les portes qu'il affiche.
