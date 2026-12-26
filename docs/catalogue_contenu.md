@@ -292,6 +292,8 @@ Verrouillé par `tests/test_traces_grigori.py`.
 Un générateur par entrée (non exhaustif — `ls dev/gen_*.py`) ; règles d'écriture : compétence `telluris-admin-tools` § Générateurs de contenu.
 
 - `gen_marchands.py` — tenanciers génériques `pnj:marchand_*` (une catégorie à recettes = un tenancier).
+- `gen_acces_sept_affaires.py` — accès aux sept affaires de Rome : renom « Connu » OU Pasquino à votre service ; à rejouer après `gen_sept_affaires_de_rome.py`.
+- `gen_retrait_quetes_cite.py "Prénom Nom" lieu:cite` — un personnage remis à zéro sur les quêtes d'une cité (dump FRAIS obligatoire : PUT complet du personnage).
 - `gen_events.py` — fêtes des cités, premier lot (France) : événements, plaine du Lendit et étals, PNJ de fête, service `evenements`, énigmes, souvenirs.
 - `gen_curiosites_des_arches.py` — Curiosités des Arches étoffées : salle, quatre PNJ, concours du jury, rachat des Archives, ambiances.
 - `gen_magasins_auxerre.py` — boutiques d'Auxerre (même forme que le lot de lieux de l'éditeur).

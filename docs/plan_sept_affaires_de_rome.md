@@ -59,3 +59,10 @@ Sept affaires closes : Livilla pose un objet par table, le joueur dit ce qu'il a
 - Images : `dev/gen_images_sept_affaires.py` (31 portraits, 7 lieux, 2 illustrations), prompts `dev/batch/sept_affaires/prompts.md` ; générées en trois lots le 25/12/2026 (40, puis 11 et 1 reprises, ≈ 1,04 €) ; `ruelle_des_porteuses_d_eau01` retouchée à la main (filet d'eau, peau verte) : une régénération effacerait la retouche.
 
 Verrouillé par `tests/test_sept_affaires_de_rome.py`.
+
+## 7. Accès (questionnaire de l'Auteur, 26/12/2026)
+- Le commanditaire se méfie d'un inconnu ; il parle à qui est **Connu** à Rome (renom ≥ `RENOM_SEUIL_CONNU`), **ou** à qui a Pasquino à son service (reçu chez le pape, guide pas encore parti). Même règle pour les sept.
+- Pasquino compte même là où il n'est pas posté (Table des Sept Péchés, Colisée : il attend à la grille).
+- Passer par lui laisse voir un malaise chez chaque donneur ; rien n'est révélé du registre des guides.
+- Une affaire déjà acceptée n'est pas touchée ; abandonnée, elle repasse par la méfiance.
+- `dev/gen_acces_sept_affaires.py`, à rejouer après `gen_sept_affaires_de_rome.py`. Verrouillé par `tests/test_acces_sept_affaires.py`.
