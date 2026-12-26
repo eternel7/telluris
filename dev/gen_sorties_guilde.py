@@ -1,11 +1,12 @@
-"""Sortie directe des maisons de guilde (Auteur, 26/12/2026) : depuis la réception, le comptoir et le
-bureau du maître, un bouton « Ressortir dans la ville » qui saute les pièces restantes et la façade.
+"""Sortie directe des maisons de guilde (Auteur, 26/12/2026) : depuis le comptoir et le bureau du
+maître, un bouton « Ressortir dans la ville » qui saute les pièces restantes et la façade.
 
 - Une connexion par lieu de départ, vers la case de la cité où s'ouvre la maison (relue sur sa porte
   actuelle, jamais recopiée).
 - SENS UNIQUE : `"bouton": false` sur le nœud de la cité (`lieux.depart_interdit`) — aucun bouton ni
   marqueur depuis la rue, on entre toujours par la façade, et le bureau reste gardé.
-- Une réception qui donne déjà sur la ville (Pétra, sans façade) n'en reçoit pas.
+- Pas depuis la réception (Auteur, 26/12) : « sortir dans la rue » y est déjà, le bouton ferait double
+  emploi. Une sortie en base que ce lot ne veut plus part en `_deleted`.
 - Rien pour une implantation : sa maison de guilde (`guilde_colonie`) n'a qu'une pièce, dont le lien
   posé par `colonisation.creer_sous_lieu` donne déjà sur la carte.
 - Le label d'un nœud est le bouton qui MÈNE à ce nœud (CLAUDE.md §11 bis).
@@ -28,9 +29,9 @@ from dev.dumps import dump_demande  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "jsons", "sorties_guilde_a_importer.json")
 LABEL = "Ressortir dans la ville"
-DEPARTS = {"guilde_aventurier", "guilde_aventurier_comptoir", "bureau_maitre_guilde"}
+DEPARTS = {"guilde_aventurier_comptoir", "bureau_maitre_guilde"}
 # Les pièces d'une maison, traversées pour retrouver sa porte sur la cité.
-MAISON = DEPARTS | {"guilde_aventurier_exterieur"}
+MAISON = DEPARTS | {"guilde_aventurier", "guilde_aventurier_exterieur"}
 PREFIXE = "link:sortie_directe_"
 
 
@@ -90,7 +91,10 @@ def sorties(par_id: dict) -> list:
 
 def delta(par_id: dict) -> list:
 	sans_rev = lambda d: {k: v for k, v in (d or {}).items() if k != "_rev"}  # noqa: E731
-	return [d for d in sorties(par_id) if sans_rev(par_id.get(d["_id"])) != d]
+	voulues = sorties(par_id)
+	ids = {d["_id"] for d in voulues}
+	perimees = [{"_id": i, "_deleted": True} for i in sorted(par_id) if i.startswith(PREFIXE) and i not in ids]
+	return [d for d in voulues if sans_rev(par_id.get(d["_id"])) != d] + perimees
 
 
 def main(argv) -> None:

@@ -439,13 +439,13 @@ CATALOGUE = [
 	},
 	{
 		"id": "gen_sorties_guilde",
-		"label": "🚪 Sortie directe des maisons de guilde (réception, comptoir, bureau du maître)",
+		"label": "🚪 Sortie directe des maisons de guilde (comptoir, bureau du maître)",
 		"argv_fn": lambda v, f: _py("gen_sorties_guilde.py", f["dump"]),
 		"dump_frais": True,
 		"sortie": "jsons/sorties_guilde_a_importer.json",
 		"ecrit": "Régénère un dump, écrit jsons/sorties_guilde_a_importer.json. "
 			"Rien en base avant 📥 Importer.",
-		"description": "Un bouton « Ressortir dans la ville » depuis la réception, le comptoir et le bureau du maître, "
+		"description": "Un bouton « Ressortir dans la ville » depuis le comptoir et le bureau du maître, "
 			"à sens unique. À relancer après avoir déplacé la porte d'une guilde ou bâti une nouvelle maison. "
 			"Le fichier ne porte que le DIFF ; base à jour ⇒ aucun fichier écrit.",
 	},

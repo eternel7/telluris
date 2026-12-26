@@ -44,9 +44,9 @@ def _graphe(monde):
 	return g
 
 
-def test_reception_comptoir_et_bureau_ressortent_sur_la_case_de_la_porte():
+def test_comptoir_et_bureau_ressortent_sur_la_case_de_la_porte():
 	lot = gen.sorties(_monde())
-	assert {d["nodes"][1]["lieu"] for d in lot} == {"lieu:reception", "lieu:comptoir", "lieu:bureau"}
+	assert {d["nodes"][1]["lieu"] for d in lot} == {"lieu:comptoir", "lieu:bureau"}
 	for d in lot:
 		assert d["nodes"][0]["lieu"] == "lieu:ville" and d["nodes"][0]["pos"] == [7, 9]
 	assert libelles_inverses(lot, _monde()) == []
@@ -58,15 +58,24 @@ def test_sens_unique_du_dedans():
 		assert not depart_interdit(d, d["nodes"][1]["lieu"], {"x": 0, "y": 0})
 
 
-def test_reception_deja_sur_la_ville_ne_recoit_rien():
-	assert [d["nodes"][1]["lieu"] for d in gen.sorties(_monde(facade=False))] == ["lieu:bureau", "lieu:comptoir"]
+def test_une_maison_sans_facade_sort_par_sa_reception():
+	lot = gen.sorties(_monde(facade=False))
+	assert [d["nodes"][1]["lieu"] for d in lot] == ["lieu:bureau", "lieu:comptoir"]
+	assert all(d["nodes"][0]["pos"] == [7, 9] for d in lot)
+
+
+def test_une_sortie_de_reception_deja_en_base_est_retiree():
+	vieux = "link:sortie_directe_reception_to_ville"
+	monde = _importe(_monde())
+	monde[vieux] = {**_lien(vieux, "lieu:ville", [7, 9], "lieu:reception"), "_rev": "1-a"}
+	assert gen.delta(monde) == [{"_id": vieux, "_deleted": True}]
 
 
 def test_rejouable_et_realigne_sur_une_porte_deplacee():
 	monde = _importe(_monde())
 	assert gen.delta(monde) == []
 	monde["link:b"]["nodes"][0]["pos"] = [3, 4]
-	assert [d["nodes"][0]["pos"] for d in gen.delta(monde)] == [[3, 4]] * 3
+	assert [d["nodes"][0]["pos"] for d in gen.delta(monde)] == [[3, 4]] * 2
 
 
 def test_maison_sans_porte_refusee():
