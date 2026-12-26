@@ -116,6 +116,8 @@
 - **Sortie** (décidé) : l'escalier est au bout de la carte, passage libre, même sans rien avoir lu.
 
 ### Deuxième étage — Lui
+**Écrit** : `docs/livres_des_archives.md` § 2, qui fait foi sur le texte et les conditions.
+
 *Question : qui a écrit mon histoire ?*
 
 - Les rayons se resserrent, les livres sont usés aux endroits où il s'est arrêté.
@@ -189,7 +191,7 @@ Toutes viennent des séances archivées ; aucune n'est inventée pour l'occasion
 - **Le plus fort est le 13** : quelqu'un a hésité. Il l'emporte dans le blanc, s'il l'a lu : « Elle devait mourir. On a changé d'avis. Pour Milo, non. »
 - **Le 12** prépare le blanc ; **le 15** se lit en dernier, sur le dernier rayonnage.
 - **Laissée de côté** : la première version des retrouvailles avec Aélis, que l'Auteur avait écartée comme trop ambiguë.
-- ⚠️ Ces textes sont à écrire : l'archive donne l'idée, pas la page. Le 11 raconte une bataille annoncée, jamais une guerre.
+- **Écrits** : `docs/livres_des_archives.md`, qui fait foi sur le texte. Le 11 raconte une bataille annoncée, jamais une guerre.
 
 ## 6. D'autres interactions proposées
 
@@ -275,6 +277,6 @@ Cadrage arbitré le 26/12/2026 ; plus rien à trancher à ce stade.
 
 1. Prompts des images : la bibliothèque (étages 1 et 2), le blanc, la cime. Aucun lot sans accord de l'Auteur.
 2. L'échange du blanc : écrit (`docs/dialogue_du_blanc.md`), à relire par l'Auteur.
-3. Écrire les quinze brouillons et les livres du personnage.
+3. Les quinze brouillons et les livres du personnage : écrits (`docs/livres_des_archives.md`), à relire par l'Auteur.
 4. Découper le lore rédigé en passages titrés, puis fixer la taille des cartes.
 5. Moteur (§ 10), puis générateur.
