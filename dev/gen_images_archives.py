@@ -1,11 +1,12 @@
 #!/usr/bin/env python
 # dev/gen_images_archives.py
 # Cartes des Archives akashiques, en LOT Gemini (batch, -50 %) : la cime et son portail, la bibliothèque (étages 1 et 2),
-# le blanc. Chaque requête joint la carte dessinée par Pillow depuis les grilles de dev/gen_archives_akashiques.py : le
-# modèle la REPEINT, meubles et passages restent sur leurs cases. Du blanc, seule la moitié gauche se peint (rayonnages,
+# le blanc. Les deux intérieurs joignent la carte dessinée par Pillow depuis les grilles de dev/gen_archives_akashiques.py :
+# le modèle la REPEINT, meubles et passages restent sur leurs cases. La cime se peint SANS modèle (sinon trop géométrique,
+# Auteur) : c'est sa grille, dans le générateur, qui se relève sur l'image. Du blanc, seule la moitié gauche se peint (rayonnages,
 # pupitre) ; le fondu et les vingt colonnes vides sont posés ici.
 #
-#   python dev/gen_images_archives.py provisoires → les trois cartes dessinées seules (gratuit)
+#   python dev/gen_images_archives.py provisoires → les deux intérieurs dessinés seuls (gratuit)
 #   python dev/gen_images_archives.py compter     → images restantes et coût estimé
 #   python dev/gen_images_archives.py avancer     → soumet le lot / suit / récupère (PAYANT), jusqu'à « Terminé »
 #   python dev/gen_images_archives.py refaire <clé>…
@@ -128,52 +129,6 @@ def fondre(gauche):
 	return im
 
 
-def cime():
-	r = random.Random(12)
-	l, h = G.LC * C, G.HC * C
-	im = Image.new("RGB", (l, h))
-	d = ImageDraw.Draw(im)
-	for y in range(h):
-		t = y / h
-		d.line([0, y, l, y], fill=(int(150 + 50 * t), int(178 + 36 * t), int(200 + 22 * t)))
-	nuages = Image.new("L", (l, h), 0)
-	dn = ImageDraw.Draw(nuages)
-	for _ in range(46):
-		x, y, w = r.randint(-60, l), r.randint(0, h), r.randint(60, 190)
-		dn.ellipse([x, y, x + w, y + w // 4], fill=r.randint(70, 170))
-	im.paste((245, 247, 248), mask=nuages.filter(ImageFilter.GaussianBlur(16)))
-	d = ImageDraw.Draw(im)
-	g = G.grille_cime()
-	masque = Image.new("L", (l, h), 0)
-	dm = ImageDraw.Draw(masque)
-	for y, rang in enumerate(g):
-		for x, v in enumerate(rang):
-			if v:
-				dm.rectangle([x * C - 8, y * C - 8, (x + 1) * C + 8, (y + 1) * C + 8], fill=255)
-	masque = masque.filter(ImageFilter.GaussianBlur(14)).point(lambda v: 255 if v > 120 else 0)
-	ecorce = Image.new("RGB", (l, h), (122, 104, 80))
-	de = ImageDraw.Draw(ecorce)
-	for k in range(60):
-		rx, ry = l * (.012 * k + .02), h * (.012 * k + .02)
-		de.ellipse([l / 2 - rx, h / 2 - ry, l / 2 + rx, h / 2 + ry], outline=(104 + (k % 3) * 9, 88 + (k % 3) * 8, 66 + (k % 3) * 6), width=2)
-	ombre = Image.new("L", (l, h), 0)
-	ombre.paste(110, (10, 16), masque)
-	im.paste((60, 78, 92), mask=ombre.filter(ImageFilter.GaussianBlur(12)))
-	im.paste(ecorce, mask=masque)
-	d = ImageDraw.Draw(im)
-	for _ in range(520):
-		x, y = r.randint(0, l), r.randint(0, h)
-		if not masque.getpixel((min(x, l - 1), min(y, h - 1))):
-			if min(x, y, l - x, h - y) < 90:
-				d.ellipse([x, y, x + 26, y + 13], fill=(r.randint(70, 110), r.randint(108, 140), r.randint(70, 92)))
-	px, py = (G.CIME_PORTAIL[0] + .5) * C, (G.CIME_PORTAIL[1] + .2) * C
-	halo = Image.new("L", (l, h), 0)
-	ImageDraw.Draw(halo).ellipse([px - 70, py - 88, px + 70, py + 64], fill=210)
-	im.paste((255, 255, 255), mask=halo.filter(ImageFilter.GaussianBlur(20)))
-	ImageDraw.Draw(im).ellipse([px - 34, py - 58, px + 34, py + 36], fill=(255, 255, 255))
-	return im
-
-
 # ── Le lot ──────────────────────────────────────────────────────────────────────
 
 STYLE = ("Illustration de fantasy médiévale semi-réaliste, dans le style d'un RPG narratif 2D haut de gamme : peinture "
@@ -185,14 +140,21 @@ PLAN = ("L'image jointe est le plan de cette carte, dessiné à plat. Repeins-la
 		"aucune bordure, aucun cadre.")
 FIN = "La vue est aérienne. C'est une battlemap."
 CARTES = {
-	"cime_d_yggdrasil01": (cime, "16:9", (
-		"Réalise l'image de la cime d'un arbre immense, plus haut que les nuages, vue à la verticale. Au centre, une large "
-		"plate-forme naturelle d'écorce brune, usée et plane, faite des dernières branches soudées entre elles, aux cernes et "
-		"aux nervures profondes, avec un peu de mousse et de givre dans les creux. Tout autour, des feuilles de frêne vertes et "
-		"argentées et de fins rameaux, puis le vide : très loin en dessous, une mer de nuages pâles, trouée par endroits sur des "
-		"terres sauvages, sans aucune construction. En haut au centre de la plate-forme, entre deux rameaux qui se courbent l'un "
-		"vers l'autre, un portail ovale de lumière blanche, parfaitement lisse, sans cadre de pierre et sans ombre. Lumière "
-		"d'altitude, claire et froide.")),
+	"cime_d_yggdrasil01": (None, "16:9", (
+		"Réalise l'image du sommet d'un frêne immense, plus haut que les nuages, vu à la verticale par un oiseau qui le survole. "
+		"Des branches maîtresses larges comme des routes, noueuses, tordues, d'épaisseurs toutes différentes, montent de plusieurs "
+		"côtés et s'enchevêtrent ; là où elles se croisent, elles se sont soudées avec les siècles et forment un sol d'écorce "
+		"accidenté mais praticable, étalé de travers dans l'image, au contour déchiqueté, sans aucune symétrie. L'écorce gris-brun "
+		"est crevassée, avec des nœuds, des cicatrices, des creux où dorment un peu de terre, de la mousse et du givre. Une branche "
+		"cassée, d'autres qui plongent dans le vide. Le feuillage de frêne, dense par endroits, clairsemé ailleurs, recouvre les "
+		"bords par grappes désordonnées et laisse passer la lumière ; quelques feuilles jaunies, quelques rameaux nus. Entre les "
+		"branches, le vide : très loin en dessous, des bancs de nuages déchirés par le vent et, dans leurs trouées, un pays sauvage "
+		"minuscule, forêts, fleuve et montagnes. Vers le haut de l'image, au bout de ce sol, deux vieux rameaux vivants se sont "
+		"penchés l'un vers l'autre ; dans l'espace irrégulier qu'ils laissent se tient une lueur blanche, unie, sans cadre ni "
+		"ornement, qui éclaire à peine l'écorce voisine. Formes entièrement organiques, comme poussées seules : aucun cercle, aucun "
+		"ovale régulier, aucune plate-forme ronde, aucune souche coupée, aucun cerne concentrique, aucune planche ni construction. "
+		"Lumière rasante du matin, ombres longues et douces. Vue strictement à la verticale, jusqu'aux quatre bords de l'image. "
+		"Aucun personnage, aucun animal, aucune grille dessinée, aucune bordure, aucun cadre.")),
 	"archives_akashiques01": (bibliotheque, "3:2", (
 		"Réalise l'image de l'intérieur d'une bibliothèque immense et silencieuse, vue à la verticale, comme si le plafond "
 		"n'existait pas. Sol de grandes dalles de marbre blanc aux veines gris pâle, propres, sans poussière. De longs meubles de "
@@ -212,7 +174,7 @@ CARTES = {
 
 
 def prompt(cle) -> str:
-	return f"{CARTES[cle][2]} {PLAN} {STYLE} {FIN}"
+	return " ".join(t for t in (CARTES[cle][2], CARTES[cle][0] and PLAN, STYLE, FIN) if t)
 
 
 def _manifeste(nouveau=None):
@@ -227,12 +189,17 @@ def finir(cle, im):
 	"""Image du modèle → carte du jeu, aux proportions exactes de la grille."""
 	if cle == "archives_akashiques_blanc01":
 		return fondre(im)
-	l, h = (G.LC, G.HC) if cle.startswith("cime") else (G.L1, G.H1)
-	return im.convert("RGB").resize((l * 80, h * 80), Image.LANCZOS)
+	if cle.startswith("cime"):  # rognée sur les côtés, jamais étirée
+		large = im.height * G.LC / G.HC
+		x = (im.width - large) / 2
+		return im.convert("RGB").resize((G.LC * 80, G.HC * 80), Image.LANCZOS, box=(x, 0, x + large, im.height))
+	return im.convert("RGB").resize((G.L1 * 80, G.H1 * 80), Image.LANCZOS)
 
 
 def provisoires():
 	for cle, (dessin, _, _) in CARTES.items():
+		if not dessin:
+			continue
 		im = dessin()
 		_ecrire(cle, fondre(im) if dessin is blanc_gauche else im)
 
@@ -268,9 +235,12 @@ def avancer():
 	with open(chemin, "w", encoding="utf-8") as f:
 		for cle in rest:
 			dessin, ratio, _ = CARTES[cle]
-			tampon = io.BytesIO()
-			dessin().resize((1376, 774) if ratio == "16:9" else (1296, 864)).save(tampon, "JPEG", quality=90)
-			r = magasins.requete_gemini(prompt(cle), base64.b64encode(tampon.getvalue()).decode())
+			plan = None
+			if dessin:
+				tampon = io.BytesIO()
+				dessin().resize((1296, 864)).save(tampon, "JPEG", quality=90)
+				plan = base64.b64encode(tampon.getvalue()).decode()
+			r = magasins.requete_gemini(prompt(cle), plan)
 			r["generationConfig"]["imageConfig"]["aspectRatio"] = ratio
 			f.write(json.dumps({"key": cle, "request": r}, ensure_ascii=False) + "\n")
 	man["batch"] = magasins.soumettre_lot(chemin, man["modele"], f"images-archives-{len(man['lots']) + 1}")
