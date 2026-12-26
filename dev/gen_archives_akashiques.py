@@ -33,7 +33,7 @@ ENTREE_3 = [1, 6]
 SEUIL_BLANC = 26
 
 LC, HC = 15, 9
-CIME_ARRIVEE, CIME_PORTAIL = [7, 7], [7, 2]
+CIME_ARRIVEE, CIME_PORTAIL = [7, 8], [7, 1]
 
 
 def grille_bibliotheque() -> list:
@@ -81,8 +81,17 @@ def travees_blanc() -> list:
 
 
 def grille_cime() -> list:
-	"""Une plate-forme d'écorce, ronde ; tout autour, le vide."""
-	return [[1 if ((x - 7) / 6.4) ** 2 + ((y - 4) / 3.9) ** 2 <= 1 else 0 for x in range(LC)] for y in range(HC)]
+	"""Relevée sur l'image : on marche sur l'écorce des grosses branches, le portail est au cœur de la lueur."""
+	return [[int(c == "#") for c in ligne] for ligne in (
+		"...............",
+		".......#.......",
+		".......##...#..",
+		".......##..#...",
+		".....#######...",
+		"..######..###..",
+		"..##..##....#..",
+		".......#.......",
+		".....###.......")]
 
 
 # ── Documents ───────────────────────────────────────────────────────────────────

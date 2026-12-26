@@ -1,12 +1,14 @@
 {
 	"modele": "gemini-3.1-flash-lite-image",
-	"batch": "batches/bxqu8hebmelhrsmvg47clmgtwdsgk0amxi0x",
+	"batch": null,
 	"lots": [
-		"batches/0kfiha7dxqtnmamkdxhjz3fc5tjg71t7vo1z"
+		"batches/0kfiha7dxqtnmamkdxhjz3fc5tjg71t7vo1z",
+		"batches/bxqu8hebmelhrsmvg47clmgtwdsgk0amxi0x"
 	],
 	"images": {
 		"archives_akashiques01": "archives_akashiques01.webp",
-		"archives_akashiques_blanc01": "archives_akashiques_blanc01.webp"
+		"archives_akashiques_blanc01": "archives_akashiques_blanc01.webp",
+		"cime_d_yggdrasil01": "cime_d_yggdrasil01.webp"
 	},
 	"echecs": [],
 	"remplacees": [
