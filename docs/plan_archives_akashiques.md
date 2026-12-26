@@ -38,6 +38,9 @@
 | Troisième carte | **Plus grande.** De grands carreaux de marbre blanc qui se fondent peu à peu dans le blanc. L'échange commence quand on ne voit **plus les rayonnages** derrière soi |
 | Phrase libre | **Une seule fois**, avec les mots du joueur |
 | Retour | Les **deux premiers étages** restent ouverts ; le blanc ne se rouvre pas |
+| Brouillons | **Les quinze** (§ 5 bis), rangés **selon le sujet**, sans rien qui les distingue |
+| Escalier | **Passage libre** : on monte quand on veut. Qui n'a rien lu se l'entend dire dans le blanc |
+| Livre d'Aélis | Le personnage **refuse** de l'ouvrir |
 
 ## 2. Ce que le jeu contient déjà
 
@@ -109,7 +112,7 @@
 - **Écartés** : `00` (cahier des règles, notes de conception), `20` à `23` (temps de l'aventurier). ⚠️ Au chapitre `11`, le passage sur les joueurs et Jésus dirait tout trop tôt : réservé au bord du blanc, ou retiré. Relire aussi le sacrifice de Mu, qu'un joueur venu par le combat ne connaît pas.
 - **Les brouillons** (décidé) : de vraies idées abandonnées, rangées parmi les autres sans avertissement. Le personnage bute : « Ça, ce n'est pas arrivé. » Liste : § 5 bis.
 - **Le rayon des quatre** : Échidna disait vrai ; les dieux sont des victimes ; les mythes traduisent une même chose ; Échidna ment. Aucun livre n'est conclu.
-- **Sortie** : l'escalier est au bout de la carte (décidé). ⚠️ Lire demande un clic : on peut donc traverser sans rien lire, à trancher (§ 11).
+- **Sortie** (décidé) : l'escalier est au bout de la carte, passage libre, même sans rien avoir lu.
 
 ### Deuxième étage — Lui
 *Question : qui a écrit mon histoire ?*
@@ -123,10 +126,10 @@
   - **Échidna**, **l'issue du Cocyte**, **la baguette**.
   - La fin vécue est à l'encre ; les autres sont sèches, jamais ouvertes.
 - **Les livres à une seule fin** : **Milo**, où toutes les réponses mènent au convoi ; **Élise**, où une marge compte les passages au Coq : un, deux… huit.
-- **Aélis** : le personnage **refuse d'ouvrir**. « Pas celui-là. » Il le repose. C'est le premier geste que le joueur n'a pas choisi.
+- **Aélis** (décidé) : le personnage **refuse d'ouvrir**. « Pas celui-là. » Il le repose. C'est la première fois qu'il n'obéit pas au clic.
 - **Le dernier livre** s'écrit pendant qu'on le lit : « Vous ouvrez le livre. »
 - **Un livre qui n'est pas le sien** : même écriture, même doigt sur la page, un autre nom (§ 6).
-- **Geste** : choisir le livre qu'il emporte. Il le tiendra dans le blanc, et en parlera.
+- **Geste** : choisir le livre qu'il emporte. Il le tiendra dans le blanc, et en parlera. Si le joueur n'a rien choisi, **c'est lui qui a pris** : celui de Milo, sinon d'Élise, sinon celui du départ.
 
 ### La voix (étages 1 et 2)
 
@@ -146,6 +149,8 @@
 - Plus un rayonnage en vue : il cesse d'avancer. Le joueur appuie, rien ne bouge. « Attends. »
 
 ## 5 bis. Les brouillons — idées abandonnées
+
+**Retenues toutes les quinze** (Auteur, 26/12). 1 à 12 au premier étage, 13 et 14 au deuxième parmi ses propres livres, 15 au bord du blanc.
 
 Toutes viennent des séances archivées ; aucune n'est inventée pour l'occasion. Titre = libellé du bouton. Chemins sous `docs/archives/lore/`, sauf mention.
 
@@ -204,7 +209,8 @@ Toutes viennent des séances archivées ; aucune n'est inventée pour l'occasion
 **Mouvement** : il constate → il accuse → **le joueur se défend** → il demande → il décide.
 
 1. « Tu es là. » Il ne demande pas qui.
-2. Il parle du livre qu'il a emporté.
+2. Il parle du livre qu'il a emporté. **Si le joueur n'a rien lu** : « Tu es passé devant sans t'arrêter. Moi, j'ai regardé. » Il raconte alors lui-même, en deux phrases.
+   ⚠️ L'échange s'appuie sur les **faits vécus**, jamais sur les livres ouverts : il doit tenir debout sans une seule lecture.
 3. « Si tu peux décider, pourquoi m'as-tu laissé souffrir ? »
 4. **La défense** (décidé), jamais imposée. Trois attitudes au moins :
    - « Je joue à un jeu. C'est un autre qui l'a écrit. »
@@ -261,7 +267,4 @@ Décidé le 24/12 : **transmettre, garder, chercher encore, revenir aux siens** 
 
 ## 11. À trancher par l'Auteur
 
-1. La liste des brouillons (§ 5 bis), et leur étage.
-2. Faut-il avoir lu pour monter ?
-3. Le livre d'Aélis, que le personnage refuse d'ouvrir.
-4. Le passage du chapitre `11` sur les joueurs et Jésus.
+1. Le passage du chapitre `11` sur les joueurs et Jésus : réécrit au bord du blanc sans nommer personne (recommandé), tel quel, ou retiré.
