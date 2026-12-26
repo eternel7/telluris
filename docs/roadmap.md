@@ -325,7 +325,7 @@ retrait de nuit chez les artisans, `{moment}` contrôlé par le linter (18/12). 
 - [ ] **Condition `influence_min`** (proposée) : aucune condition ne lit l'étape d'influence ; l'épreuve de Marozia est
   donc une quête. À trancher avant le prochain arc politique.
 - [ ] **Quête « Les rats de la crypte »** (rang D, trame) : absente du jeu ; seuls le donjon des catacombes et l'épreuve de Philibert existent.
-- [ ] **S+** : cadrage, Yggdrasil étant arbitré depuis le 22/12. Matière à trier :
+- [ ] **S+** : cadrage commencé le 26/12, `docs/plan_archives_akashiques.md` (à arbitrer, § 11). Matière :
   `docs/a trier/apres-yggdrasil-archives-akashiques-et-joueur.md` (§ C).
 
 ### 12 bis. Trame en trois fils — ce qui reste à faire
