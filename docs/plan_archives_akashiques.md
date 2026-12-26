@@ -30,8 +30,8 @@
 | Qui a écrit | Il accuse le joueur ; le joueur **a le droit de répondre** qu'il ne fait que jouer à un jeu écrit par un autre, et que ses décisions tenaient dans un nombre limité de choix qu'on lui proposait |
 | Autres vies | Le livre d'un autre personnage **du même joueur**, avec son vrai nom et le lieu où il a été laissé |
 | Premier étage | Les textes du **lore rédigé** seulement, **rien du système** ; plus les **idées abandonnées** |
-| Comment on lit | **En se déplaçant** : chaque case offre une nouvelle lecture |
-| Voix haute | Se lance **d'elle-même** : c'est le personnage qui lit, sa voix suit son sexe ; le bouton d'arrêt reste au joueur |
+| Comment on lit | **Entre les rayonnages, sur un clic.** Toutes les cases ne portent pas une lecture. Là où il y en a, le panneau d'actions propose un bouton par livre, au **titre** du livre |
+| Voix haute | Le clic la lance : c'est le personnage qui lit, sa voix suit son sexe ; le bouton d'arrêt reste au joueur |
 | La voix dans le blanc | **La même**, adressée au joueur |
 | Cartes | **De taille fixe, sans boucle** : une grande bibliothèque, des rangées de livres, un sol plutôt blanc. La **même** aux deux premiers étages ; sa taille suit le nombre de lectures disponibles |
 | Passage d'un étage à l'autre | Un **escalier en colimaçon**, au bout de la carte |
@@ -93,8 +93,9 @@
 ### Les cartes
 
 - **Étages 1 et 2** : une seule image. Des rangées de hauts rayonnages en travers, des allées, un sol de marbre très clair, l'escalier en colimaçon à l'autre bout. Au bord du cadre, les rayons continuent.
-- **Taille** : une case praticable par lecture. Avec 200 à 230 passages, une carte d'environ **30 × 14** (rayonnages compris). À recalculer une fois le découpage fait.
-- ⚠️ **L'étage 2 a moins de lectures** que de cases, et leur nombre dépend de ce qui a été vécu. Les moments forts sont posés sur le chemin de l'escalier ; ailleurs, une quête finie par case ; le reste se tait. Plus on a vécu, plus l'étage parle.
+- **Taille** : elle suit le nombre de **travées** (cases d'allée devant un rayon), de un à cinq livres chacune. Pour 200 à 230 passages, une soixantaine de travées, soit une carte d'environ **26 × 14**. À recalculer une fois le découpage fait.
+- **Cases muettes** : allée centrale, abords de l'escalier.
+- ⚠️ **L'étage 2 a moins de livres**, et leur nombre dépend de ce qui a été vécu. Les moments forts sont sur le chemin de l'escalier ; ailleurs, les quêtes finies ; les autres travées sont vides. Plus on a vécu, plus l'étage est plein.
 - **Vivant** : un livre qui se range, une poussière de lumière, sans rien déplacer sur la grille. Coupé si les animations sont réduites.
 - **Étage 3** : une image plus longue, environ **40 × 14**. Premier quart : marbre et derniers rayons. Puis les joints des carreaux s'effacent. Puis rien.
 - **Déclencheur** : la première case d'où aucun rayonnage n'est visible à l'écran. ⚠️ Un grand écran en voit plus : fixer la case une fois pour toutes, assez loin, et masquer ce qui dépasserait.
@@ -103,12 +104,12 @@
 *Question : qui a écrit le monde ?*
 
 - Des allées droites, rangées, sans poussière. Un livre se remet seul en place. Le catalogue est tenu dans l'écriture d'avant les Nornes.
-- **Une case, une lecture** (décidé) : à chaque pas, un passage neuf, dit par le personnage. Un pas de plus l'interrompt et ouvre le suivant.
-- **Source** : chapitres `01` à `11` de `docs/lore/redige/` (≈ 23 000 mots, soit plus de deux heures de voix) découpés en passages de 60 à 120 mots, autonomes. Une case garde sa lecture.
+- **Un clic, une lecture** (décidé) : dans une travée, les boutons « 📖 *Titre* » ; un clic ouvre le livre et le personnage le lit. Un autre clic, ou un pas hors de la travée, l'arrête. Même place que les énigmes d'un lieu dans le panneau. Un titre déjà lu porte une coche.
+- **Source** : chapitres `01` à `11` de `docs/lore/redige/` (≈ 23 000 mots, soit plus de deux heures de voix) découpés en passages de 60 à 120 mots, autonomes, chacun avec son **titre** (il devient le bouton). Une travée garde ses livres.
 - **Écartés** : `00` (cahier des règles, notes de conception), `20` à `23` (temps de l'aventurier). ⚠️ Au chapitre `11`, le passage sur les joueurs et Jésus dirait tout trop tôt : réservé au bord du blanc, ou retiré. Relire aussi le sacrifice de Mu, qu'un joueur venu par le combat ne connaît pas.
-- **Les brouillons** (décidé) : de vraies idées abandonnées, tirées de `docs/archives/lore/`, lues comme les autres, sans avertissement. Le canon l'admet : « des réalités qui n'ont jamais eu lieu ». Le personnage bute : « Ça, ce n'est pas arrivé. » Liste à valider par l'Auteur.
+- **Les brouillons** (décidé) : de vraies idées abandonnées, rangées parmi les autres sans avertissement. Le personnage bute : « Ça, ce n'est pas arrivé. » Liste : § 5 bis.
 - **Le rayon des quatre** : Échidna disait vrai ; les dieux sont des victimes ; les mythes traduisent une même chose ; Échidna ment. Aucun livre n'est conclu.
-- **Sortie** (décidé) : l'escalier est au bout de la carte. Traverser suffit : une vingtaine de lectures croisées au moins, et le reste pour qui flâne.
+- **Sortie** : l'escalier est au bout de la carte (décidé). ⚠️ Lire demande un clic : on peut donc traverser sans rien lire, à trancher (§ 11).
 
 ### Deuxième étage — Lui
 *Question : qui a écrit mon histoire ?*
@@ -130,8 +131,8 @@
 ### La voix (étages 1 et 2)
 
 - **Existe** : `utils/lore_audio.py`, une voix d'homme (Tom) et deux de femme (Siwis, UPMC). La route est réservée à `/admin` : il en faut une pour `/play`, bornée aux passages des Archives.
-- **À préparer d'avance** : tous les passages, dans chaque voix, sinon le premier pas attend la synthèse. Les livres du personnage, eux, se génèrent à l'entrée de l'étage.
-- **Arrêt** : le bouton coupe la lecture **et** le départ automatique ; le texte reste affiché. Reprise d'un geste.
+- **À préparer d'avance** : tous les passages, dans chaque voix, sinon le premier clic attend la synthèse. Les livres du personnage, eux, se génèrent à l'entrée de l'étage.
+- **Arrêt** : le bouton coupe la voix, le texte reste affiché. Coupée une fois, elle ne repart qu'à la demande.
 - Sans Piper : voix du navigateur, dont on ne garantit pas le sexe.
 - La musique baisse pendant la lecture.
 
@@ -143,6 +144,45 @@
 - **Les Grigori** : un pupitre, une ligne en hénochien qui s'arrête au milieu d'un signe. Décidé le 24/12 : leur enquête s'arrête à une limite qu'ils n'ont pas franchie. Lui la franchit.
 - **L'interface s'efface** avec le marbre : le sac, la carte, les jauges, puis les flèches. Il ne reste qu'une phrase, et des réponses. C'est ce qui remplace l'œil. ⚠️ Réglages et sortie restent toujours accessibles.
 - Plus un rayonnage en vue : il cesse d'avancer. Le joueur appuie, rien ne bouge. « Attends. »
+
+## 5 bis. Les brouillons — idées abandonnées
+
+Toutes viennent des séances archivées ; aucune n'est inventée pour l'occasion. Titre = libellé du bouton. Chemins sous `docs/archives/lore/`, sauf mention.
+
+**Le monde qui n'a pas eu lieu**
+
+| | Titre | Ce qu'on y lit | Source |
+|---|---|---|---|
+| 1 | *Mu, noyée par le Déluge* | Le continent sombre des âges plus tôt, sans portail à fermer ni sacrifice | `cites/20261011_histoire_de_mu_chatgpt.md` |
+| 2 | *Le trident d'or de Mu* | La cité a des murailles en anneaux, un trident au faîte du temple : le visage d'Atlantis | même fichier |
+| 3 | *Une seule mère* | Kadru et Échidna sont deux noms d'une même mère des serpents | même fichier |
+| 4 | *Les pierres qui se souviennent* | À Mu, un mur rend ses souvenirs à qui le touche | `cites/20261120_quetes_de_mu_avec_aelis.md` |
+| 5 | *Ce qu'Atlantis apprit de Mu* | Atlantis se ferme au monde parce qu'elle a vu Mu sombrer | `cites/20261012_histoire_d_atlantis.md` |
+| 6 | *Winchester, dite Camelot* | Le bourg voisin et la cité d'Arthur ne font qu'un | `cites/20261021_camelot_winchester.md` |
+| 7 | *Le duc d'Orléans* | Un cadet de Lutècia tient la cité par le sang, et non par un pacte | `cites/20261111_histoire_d_orleans.md` |
+| 8 | *Le fil de Chartres* | Un héros nommé Thésée descend dans le puits, et en remonte | `cites/20261011_rhemi_et_chartres.md` |
+
+**La route qu'on ne lui a pas fait prendre**
+
+| | Titre | Ce qu'on y lit | Source |
+|---|---|---|---|
+| 9 | *Le bélier de Mu* | Une expédition, une cité ruinée, un dragon céleste que les habitants disent gardien | `personnages/20260924_idees_de_quetes_a_lutecia.md` |
+| 10 | *Le dernier voyage d'Orphée* | Un musicien a retrouvé sa morte, et ne veut plus repartir | même fichier |
+| 11 | *Le crépuscule des dieux* | Dans le Nord, des gens préparent leur fin parce qu'un récit l'annonce | même fichier |
+| 12 | *Le jardin derrière le ciel* | Un être dit : « Nous aussi, nous avons cru que notre monde était le premier. » | même fichier |
+
+**Les siens, autrement**
+
+| | Titre | Ce qu'on y lit | Source |
+|---|---|---|---|
+| 13 | *La mort d'Éléonore de Rochefort* | La paladine tombe en défendant une caravane ; Frère Martin raconte. Elle vit : l'idée est tombée, **Milo et Élise sont restés** | `personnages/20260925_creer_trois_revirements_emotionnels.md` |
+| 14 | *Hugues, Martin et le jeune Étienne* | Trois autres bûcherons dans la même grotte, trois humains | `personnages/20260831_scenario_mission_auxerre.md` |
+| 15 | *Derrière l'œil* | Au fond du blanc, il n'y a personne à qui parler : seulement un œil, et lui derrière, qui regarde | message de l'Auteur, 26/12/2026 |
+
+- **Le plus fort est le 13** : quelqu'un a hésité. Il l'emporte dans le blanc, s'il l'a lu : « Elle devait mourir. On a changé d'avis. Pour Milo, non. »
+- **Le 12** prépare le blanc ; **le 15** se lit en dernier, sur le dernier rayonnage.
+- **Laissée de côté** : la première version des retrouvailles avec Aélis, que l'Auteur avait écartée comme trop ambiguë.
+- ⚠️ Ces textes sont à écrire : l'archive donne l'idée, pas la page. Le 11 raconte une bataille annoncée, jamais une guerre.
 
 ## 6. D'autres interactions proposées
 
@@ -215,12 +255,13 @@ Décidé le 24/12 : **transmettre, garder, chercher encore, revenir aux siens** 
 ## 10. Production
 
 - **Existe** : lieux et connexions, livres illustrés, conditions (raison de départ, quêtes, énigmes, passages), énigme de placement.
-- **À écrire** : le panneau de l'échange (temps, reprise, réponses gardées), les livres tirés du personnage, l'effacement de l'interface, le découpage du lore rédigé en passages, la lecture par case et sa voix.
+- **À écrire** : le panneau de l'échange (temps, reprise, réponses gardées), les livres tirés du personnage, l'effacement de l'interface, le découpage du lore rédigé en passages, les livres d'une travée dans le panneau d'actions et leur voix.
 - **Images** : deux cartes (bibliothèque, blanc), la cime, les scènes de l'échange. Lot Gemini, coût annoncé avant.
 - **À éviter** : une réponse produite par une IA à la phrase libre. Coût, imprévu, et une voix qui ne serait plus la sienne.
 
 ## 11. À trancher par l'Auteur
 
-1. Le livre d'Aélis, que le personnage refuse d'ouvrir.
-2. La liste des idées abandonnées à montrer.
-3. Le passage du chapitre `11` sur les joueurs et Jésus : au bord du blanc, ou retiré.
+1. La liste des brouillons (§ 5 bis), et leur étage.
+2. Faut-il avoir lu pour monter ?
+3. Le livre d'Aélis, que le personnage refuse d'ouvrir.
+4. Le passage du chapitre `11` sur les joueurs et Jésus.
