@@ -17,10 +17,9 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
-globalThis.escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-	.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 globalThis._prixTexte = c => `${c} cu`;
 globalThis._purseEnCuivre = p => (p || {}).cuivre || 0;
 const toasts = [];

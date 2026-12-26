@@ -19,10 +19,10 @@
 # Sortie : jsons/echanges_cite_a_importer.json
 """
 
-import glob
 import json
 import os
 import sys
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
@@ -72,13 +72,6 @@ EFFETS_POSTE = {
 	"potager": {"autoproduction": True},
 	"verger": {"autoproduction": True},
 }
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("ERREUR : aucun jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def _reglages_moteur() -> tuple[dict, dict]:

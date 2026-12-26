@@ -27,9 +27,9 @@
 #   `relation` (sur un NŒUD) = {delta, lieu?, unique?} : le RENDRE fait bouger la réputation
 #   du joueur, UNE SEULE FOIS ; `relation_reinit` (sur un autre nœud) rouvre ce versement —
 #   cf. section « Récompense de relation portée par un nœud ».
-# - `services.soin` : {cout_cuivre, fraction_pv, gratuit_si:{lieux, seuil, fraction_pv},
+# - `services.soin` : {cout_cuivre, fraction_pv, gratuit_si:{lieux, seuil, conditions?, fraction_pv},
 #   noeuds:{fait, sans_fonds, inutile}} — data-driven, seuil par défaut en world-var
-#   PNJ_REPUTATION_SEUIL.
+#   PNJ_REPUTATION_SEUIL ; `conditions` = clauses du vocabulaire commun (`gratuit_ok`).
 # - `services.don` : {item, quantite, cout_cuivre, gratuit_si:{lieux, seuil},
 #   noeuds:{fait, sans_fonds, trop_charge}} — remise d'un objet (ex. eau bénite),
 #   gratuit si bonne réputation ; contrôle de charge côté router.
@@ -439,22 +439,37 @@ def _lieux_cites(pnj_doc: dict) -> set:
 	for service in ((pnj_doc or {}).get("services") or {}).values():
 		for lid in ((service or {}).get("gratuit_si") or {}).get("lieux") or []:
 			lieux.add(lid)
-	noeuds = (((pnj_doc or {}).get("dialogue") or {}).get("noeuds") or {})
-	for noeud in noeuds.values():
-		for choix in (noeud or {}).get("choix") or []:
-			cond = (choix or {}).get("condition") or {}
-			for lid in (cond.get("relation_min") or {}).get("lieux") or []:
-				lieux.add(lid)
+	for cond in conditions_de_l_arbre(pnj_doc):
+		filtre = cond.get("relation_min")
+		lieux.update(l for l in ((filtre if isinstance(filtre, dict) else {}).get("lieux") or []) if isinstance(l, str))
 	return lieux
+
+
+def conditions_de_l_arbre(pnj_doc: dict, departs: bool = True):
+	"""Chaque condition de l'arbre (dict non vide) : choix de tous les nœuds, `departs`, et les
+	sous-clauses de tout `ou`, `gratuit_si.conditions` des services. SEUL parcours des conditions d'un dialogue."""
+	dialogue = (pnj_doc or {}).get("dialogue") or {}
+	porteurs = [c for noeud in (dialogue.get("noeuds") or {}).values() for c in (noeud or {}).get("choix") or []]
+	if departs and isinstance(dialogue.get("departs"), list):
+		porteurs += dialogue["departs"]
+	file = [p.get("condition") for p in porteurs if isinstance(p, dict)]
+	for service in ((pnj_doc or {}).get("services") or {}).values():
+		gratuit = service.get("gratuit_si") if isinstance(service, dict) else None
+		if isinstance(gratuit, dict) and isinstance(gratuit.get("conditions"), list):
+			file += gratuit["conditions"]
+	while file:
+		cond = file.pop(0)
+		if not isinstance(cond, dict) or not cond:
+			continue
+		yield cond
+		if isinstance(cond.get("ou"), list):
+			file = cond["ou"] + file
 
 
 def cite_un_renom(pnj_doc: dict) -> bool:
 	"""L'arbre teste-t-il un `renom_min` ? Le renom relit toutes les cotes du personnage : le router
 	ne le calcule que pour ces arbres-là."""
-	for noeud in (((pnj_doc or {}).get("dialogue") or {}).get("noeuds") or {}).values():
-		if any("renom_min" in ((c or {}).get("condition") or {}) for c in (noeud or {}).get("choix") or []):
-			return True
-	return False
+	return any("renom_min" in cond for cond in conditions_de_l_arbre(pnj_doc))
 
 
 def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
@@ -466,7 +481,8 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 					  periode: str | None = None,
 					  quetes_echouees: set | None = None,
 					  quetes_en_retard: set | None = None,
-					  renoms: dict | None = None) -> dict:
+					  renoms: dict | None = None,
+					  clause_fn=None) -> dict:
 	"""Contexte d'évaluation des conditions : relations du personnage avec les lieux
 	cités par l'arbre/les services (`relation_value_fn(lieu_id) -> int`, injectée par le
 	router) + raison d'intro éventuelle. Ajoute aussi `prenom` pour les placeholders.
@@ -526,6 +542,9 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 		# Lu par la condition `renom_min` : {cité: valeur} (`renom.renoms`), INJECTÉ par le router
 		# si l'arbre en teste un (`cite_un_renom`) ; absent ⇒ renom nul partout.
 		"renoms": dict(renoms or {}),
+		# Évalue une clause du vocabulaire des LIEUX (`acces.clauses_remplies` sur ce personnage),
+		# INJECTÉE par le router, appelée seulement si l'arbre en pose une ; absente ⇒ faux.
+		"clause_fn": clause_fn,
 		# Lus par les JETS de caractéristique d'un choix (`jet`) : résultats déjà tirés, clés
 		# `cle_jet` — la chance et le « déjà tenté » du libellé en dépendent.
 		"pnj_id": (pnj_doc or {}).get("_id"),
@@ -534,13 +553,47 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 
 
 # Clés de `condition` traitées comme des FORMES STRUCTURÉES ; tout le reste est un flag
-# booléen du contexte. ⚠️ `utils/lint_dialogues.CONDITIONS_STRUCTUREES` doit rester le miroir
-# exact de cet ensemble (épinglé par un test) : une clé structurée absente de la liste du
-# linter serait signalée comme flag inconnu, et l'inverse ferait passer une faute en silence.
+# booléen du contexte. Le linter (`utils/lint_dialogues`) lit cet ensemble.
 CONDITIONS_STRUCTUREES = frozenset({
 	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
 	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event", "periode",
-	"quete_echouee", "quete_retard", "renom_min"})
+	"quete_echouee", "quete_retard", "renom_min",
+	"item", "quete_reussie_cite", "combat_gagne", "gardien_a_son_poste", "lieu_visite",
+	"marque_dialogue", "ou"})
+
+# ⚠️ UN SEUL vocabulaire pour les dialogues et les lieux (barrière `acces`, présence d'un PNJ) :
+# `acces.CONDITIONS_CONNUES` = cet ensemble, moins ce qui parle du PNJ à qui l'on s'adresse
+# (verrouillé par tests/test_conditions_communes.py).
+CONDITIONS_DU_PNJ = frozenset({"offre"})
+# Celles que le dialogue confie à l'évaluateur des lieux (`contexte["clause_fn"]`).
+CONDITIONS_PAR_CLAUSE = frozenset({"item", "quete_reussie_cite", "combat_gagne", "gardien_a_son_poste", "lieu_visite",
+								   "marque_dialogue"})
+# Filtres de `quete_active` qui décrivent une quête sans la nommer : même délégation.
+QUETE_ACTIVE_DESCRIPTIFS = frozenset({"lieu", "types", "giver_categorie", "cible", "objectif_atteint"})
+RELATION_MIN_CLES = frozenset({"lieux", "seuil"})
+
+
+def quete_decrite(cle: str, filtre) -> bool:
+	"""Un `quete_active` qui DÉCRIT sa quête (type, cible, donneur…), forme venue des barrières ; sans aucun
+	filtre, « une quête quelconque en cours »."""
+	return cle == "quete_active" and isinstance(filtre, dict) and (
+		bool(QUETE_ACTIVE_DESCRIPTIFS & set(filtre)) or not set(filtre) - {"attendu"})
+
+
+def relation_min_ok(filtre, relation_fn) -> bool:
+	"""Condition `relation_min: {lieux: [...], seuil?}` : OU sur les lieux, seuil par défaut
+	`PNJ_REPUTATION_SEUIL`. PARTAGÉ dialogues / lieux. `relation_fn(lieu_id) -> int`. Fail-closed."""
+	if not isinstance(filtre, dict) or not isinstance(filtre.get("lieux"), list):
+		return False
+	seuil = filtre.get("seuil", character_stats.PNJ_REPUTATION_SEUIL)
+	if isinstance(seuil, bool) or not isinstance(seuil, (int, float)):
+		return False
+	return any(relation_fn(lid) >= seuil for lid in filtre["lieux"] if isinstance(lid, str))
+
+
+def _clause_du_lieu_ok(clause: dict, contexte: dict) -> bool:
+	evaluer = contexte.get("clause_fn")
+	return bool(evaluer and evaluer(clause))
 
 
 def _seuils_caract(filtre) -> dict | None:
@@ -559,7 +612,7 @@ def caract_min_ok(filtre, caracts_brutes) -> bool:
 	"""Condition `caract_min` = `{stat: seuil}`, ET logique, bornes INCLUSES, sur les caracts
 	BRUTES (`caracteristiques_current`). ⚠️ FAIL-CLOSED : un filtre mal formé (stat inconnue,
 	seuil non entier ou ≤ 0, objet vide) masque le choix — le linter le signale
-	(`lint_dialogues.fautes_caract_min`)."""
+	(`acces.fautes_condition`)."""
 	seuils = _seuils_caract(filtre)
 	if seuils is None:
 		return False
@@ -631,7 +684,9 @@ def _quete_nommee_ok(filtre, ids) -> bool:
 	if not quete_id or not isinstance(quete_id, str):
 		return False
 	attendu = filtre.get("attendu", True)
-	return (quete_id in (ids or set())) is bool(attendu)
+	if not isinstance(attendu, bool):
+		return False
+	return (quete_id in (ids or set())) is attendu
 
 
 def condition_ok(condition: dict | None, contexte: dict) -> bool:
@@ -644,17 +699,29 @@ def condition_ok(condition: dict | None, contexte: dict) -> bool:
 	le choix."""
 	if not condition:
 		return True
-	rel_min = condition.get("relation_min")
-	if rel_min:
-		seuil = int(rel_min.get("seuil", character_stats.PNJ_REPUTATION_SEUIL))
+	if "relation_min" in condition:
 		relations = contexte.get("relations") or {}
-		if not any(relations.get(lid, 0) >= seuil for lid in rel_min.get("lieux") or []):
+		if not relation_min_ok(condition["relation_min"], lambda lid: relations.get(lid, 0)):
+			return False
+	for cle in CONDITIONS_PAR_CLAUSE & set(condition):
+		if not _clause_du_lieu_ok({cle: condition[cle]}, contexte):
+			return False
+	if "ou" in condition:
+		# Même forme que dans une barrière : liste NON VIDE de clauses d'UNE clé, dont une au moins tient.
+		sous = condition["ou"]
+		if not isinstance(sous, list) or not any(
+				isinstance(c, dict) and len(c) == 1 and condition_ok(c, contexte) for c in sous):
 			return False
 	if "intro_raison" in condition:
 		if contexte.get("intro_raison") != condition["intro_raison"]:
 			return False
 	for cle, source in CONDITIONS_QUETE.items():
-		if cle in condition and not _quete_nommee_ok(condition[cle], contexte.get(source)):
+		if cle not in condition:
+			continue
+		filtres = condition[cle] if isinstance(condition[cle], list) else [condition[cle]]
+		if not filtres or not all(
+				_clause_du_lieu_ok({cle: f}, contexte) if quete_decrite(cle, f)
+				else _quete_nommee_ok(f, contexte.get(source)) for f in filtres):
 			return False
 	if "passages" in condition and not passages_ok(contexte.get("passages"), condition["passages"]):
 		return False
@@ -1204,6 +1271,20 @@ def oublier_relations_versees(character: dict, cles) -> bool:
 # Service de soin
 # ---------------------------------------------------------------------------
 
+def gratuit_ok(gratuit_si, contexte: dict) -> bool:
+	"""`gratuit_si` d'un service (soin, don) : la réputation (`lieux` + `seuil`, règle de `relation_min`) OU
+	`conditions`, une liste non vide de clauses du vocabulaire commun qui tiennent TOUTES. Fail-closed."""
+	if not isinstance(gratuit_si, dict):
+		return False
+	relations = contexte.get("relations") or {}
+	filtre = {k: gratuit_si[k] for k in RELATION_MIN_CLES if k in gratuit_si}
+	if relation_min_ok(filtre, lambda lid: relations.get(lid, 0)):
+		return True
+	conditions = gratuit_si.get("conditions")
+	return isinstance(conditions, list) and bool(conditions) and all(
+		isinstance(c, dict) and len(c) == 1 and condition_ok(c, contexte) for c in conditions)
+
+
 def soin_effectif(pnj_doc: dict, contexte: dict) -> dict | None:
 	"""Paramètres effectifs du soin pour CE personnage : gratuit et plus efficace si
 	l'une des relations de `gratuit_si.lieux` atteint le seuil (défaut world-var
@@ -1212,9 +1293,7 @@ def soin_effectif(pnj_doc: dict, contexte: dict) -> dict | None:
 	if not service:
 		return None
 	gratuit_si = service.get("gratuit_si") or {}
-	seuil = int(gratuit_si.get("seuil", character_stats.PNJ_REPUTATION_SEUIL))
-	relations = contexte.get("relations") or {}
-	gratuit = any(relations.get(lid, 0) >= seuil for lid in gratuit_si.get("lieux") or [])
+	gratuit = gratuit_ok(gratuit_si, contexte)
 	if gratuit:
 		fraction = float(gratuit_si.get("fraction_pv", 1.0))
 		cout = 0
@@ -1255,10 +1334,7 @@ def don_effectif(pnj_doc: dict, contexte: dict) -> dict | None:
 	service = (((pnj_doc or {}).get("services") or {}).get("don"))
 	if not service or not service.get("item"):
 		return None
-	gratuit_si = service.get("gratuit_si") or {}
-	seuil = int(gratuit_si.get("seuil", character_stats.PNJ_REPUTATION_SEUIL))
-	relations = contexte.get("relations") or {}
-	gratuit = any(relations.get(lid, 0) >= seuil for lid in gratuit_si.get("lieux") or [])
+	gratuit = gratuit_ok(service.get("gratuit_si"), contexte)
 	cout = 0 if gratuit else max(0, int(service.get("cout_cuivre", 0)))
 	return {
 		"item": service.get("item"),

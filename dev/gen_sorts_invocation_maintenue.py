@@ -59,6 +59,7 @@ from utils import grimoires  # noqa: E402
 from utils.combat import _espece_midpoint  # noqa: E402
 from utils.sorts import INVOCATION_NOMBRE_MAX, MAINTIEN_PM_MAX  # noqa: E402
 from utils.zones import profil_compatible  # noqa: E402
+from dumps import dernier_dump  # noqa: E402
 
 FAMILLE_INVOCATION = "invocation"
 # Écoles dont la magie est AXÉE sur l'invocation (même parti pris que la courbe
@@ -143,13 +144,6 @@ def _affiche(chemin) -> str:
 		return os.path.relpath(chemin, RACINE)
 	except ValueError:
 		return os.path.abspath(chemin)
-
-
-def dernier_dump() -> str:
-	dumps = sorted(glob.glob(os.path.join(DOSSIER_JSONS, "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("Aucun telluris-dump-*.json dans jsons/ — passez --dump.")
-	return dumps[-1]
 
 
 def docs_des_autres_imports() -> dict:

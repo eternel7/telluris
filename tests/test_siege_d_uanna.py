@@ -10,8 +10,9 @@ import os
 
 import pytest
 
-from utils import acces, lint_dialogues, pnj
+from utils import acces, lint_dialogues
 from tests.vue_generee import VueGeneree
+from tests.choix_visibles import visibles  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -35,10 +36,7 @@ if _DUMPS:
 
 
 def _visibles(pnj_id, actives=(), reussies=(), enigmes=(), flags=None):
-	contexte = {"quetes_actives": set(actives), "quetes_reussies": set(reussies),
-				"enigmes_resolues": set(enigmes), "passages": {}, "flags": flags or {}}
-	contexte.update(flags or {})
-	return {c["id"] for c in pnj._choix_visibles(DOCS[pnj_id], "accueil", contexte)}
+	return visibles(DOCS[pnj_id], "accueil", actives=actives, reussies=reussies, enigmes=enigmes, flags=flags)
 
 
 def _perso(actives=(), reussies=()):

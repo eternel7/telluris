@@ -41,10 +41,10 @@ Les recettes sont relues depuis le **dump** (source unique) : régénérer est i
 	python dev/gen_armures.py
 """
 
-import glob
 import json
 import os
 import unicodedata
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOSSIER_JSONS = os.path.join(RACINE, "jsons")
@@ -259,17 +259,6 @@ def _slug(texte: str) -> str:
 		if unicodedata.category(c) != "Mn"
 	)
 	return "".join(c if (c.isalnum() or c == "_") else "_" for c in sans_accent).lower()
-
-
-def _dump_le_plus_recent() -> str:
-	"""Chemin du dump CouchDB le plus récent (source unique des docs à réémettre)."""
-	candidats = sorted(glob.glob(os.path.join(DOSSIER_JSONS, "telluris-dump-*.json")))
-	if not candidats:
-		raise SystemExit(
-			"Aucun dump `jsons/telluris-dump-*.json` — exporter d'abord via "
-			"GET /admin/exports/couchdb."
-		)
-	return candidats[-1]
 
 
 def _charger_docs(chemin: str) -> list:

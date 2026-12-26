@@ -25,7 +25,6 @@
 # Sortie : jsons/sort_vol_a_importer.json (📥 Importer depuis /admin)
 
 import argparse
-import glob
 import json
 import os
 import sys
@@ -36,6 +35,7 @@ DOSSIER_JSONS = os.path.join(RACINE, "jsons")
 SORTIE = os.path.join(DOSSIER_JSONS, "sort_vol_a_importer.json")
 
 from utils import grimoires  # noqa: E402
+from dumps import dernier_dump  # noqa: E402
 
 # Buff de vitesse par niveau (cf. en-tête).
 V_JUSQU_AU_NIVEAU_4 = 1
@@ -126,13 +126,6 @@ SORTS = [
 
 def slugs() -> set:
 	return {s["_id"][len("sort:"):] for s in SORTS}
-
-
-def dernier_dump() -> str:
-	dumps = sorted(glob.glob(os.path.join(DOSSIER_JSONS, "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("Aucun telluris-dump-*.json dans jsons/ — passez --dump.")
-	return dumps[-1]
 
 
 def deja_importe(genere: dict, existant: dict) -> bool:

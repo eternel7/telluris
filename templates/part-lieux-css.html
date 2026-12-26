@@ -189,12 +189,12 @@
 	.nlp-carte.inerte { border-style: dashed; }
 	.nlp-entete { display: flex; align-items: center; gap: 6px; padding: 4px 6px; }
 	.nlp-ordre { display: flex; flex-direction: column; }
-	.nlp-ordre button, .nlp-x {
+	.nlp-ordre button {
 		background: none; border: none; color: var(--muted); cursor: pointer;
 		font-size: 0.62rem; line-height: 1; padding: 1px 3px;
 	}
 	.nlp-ordre button:disabled { opacity: 0.25; cursor: default; }
-	.nlp-ordre button:hover:not(:disabled), .nlp-x:hover { color: var(--accent); }
+	.nlp-ordre button:hover:not(:disabled) { color: var(--accent); }
 	.nlp-rang {
 		font-family: 'Share Tech Mono', monospace; font-size: 0.7rem;
 		color: var(--accent2); min-width: 1.2em; text-align: center;
@@ -226,23 +226,7 @@
 	.nlp-proba input[type=range] { flex: 1; min-width: 0; }
 	.nlp-proba input[type=number] { width: 80px; margin-bottom: 0; }
 	.nlp-cond-tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 8px; }
-	.nlp-mini { font-size: 0.6rem; }
-	.nlp-clauses { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; align-items: stretch; }
-	.nlp-clauses > .nlp-mini { align-self: flex-start; }
-	.nlp-clauses .nlp-clauses { margin-left: 10px; padding-left: 8px; border-left: 2px solid var(--border); }
-	.nlp-clause { border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; padding: 4px 6px; }
-	.nlp-clause-json { border-style: dashed; }
-	.nlp-clause-tete { display: flex; align-items: center; gap: 6px; font-size: 0.64rem; color: var(--muted); }
-	.nlp-clause-tete select { width: auto; margin-bottom: 0; }
-	.nlp-clause-tete .nlp-aide { flex: 1; min-width: 0; color: #777; }
-	.nlp-liant { font-family: 'Share Tech Mono', monospace; color: var(--accent2); min-width: 2em; }
-	.nlp-sousfiltres {
-		display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-		gap: 4px 8px; margin-top: 4px;
-	}
-	.nlp-sf { display: flex; flex-direction: column; font-size: 0.6rem; color: #888; margin: 0; }
-	.nlp-sf input, .nlp-sf select { margin-bottom: 0; }
-	.nlp-json { width: 100%; font-family: 'Share Tech Mono', monospace; font-size: 0.66rem; margin-top: 4px; }
+	{% include "part-conditions-css.html" %}
 	.nlp-autres { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 	.nlp-lien {
 		background: none; border: 1px solid var(--border); border-radius: 4px; cursor: pointer;

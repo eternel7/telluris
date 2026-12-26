@@ -12,7 +12,6 @@
 # Usage : python dev/gen_debuffs_monstres.py
 # Sortie (à charger dans /admin → Import en masse) : jsons/debuffs_monstres_a_importer.json
 
-import glob
 import json
 import os
 import sys
@@ -22,6 +21,7 @@ sys.path.insert(0, RACINE)
 SORTIE = "jsons/debuffs_monstres_a_importer.json"
 
 from utils import debuffs_monstre  # noqa: E402
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 DOCS = [
 	{
@@ -56,13 +56,6 @@ DOCS = [
 		"animation": "animation:capa_griffe",
 	},
 ]
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
-	return dumps[-1]
 
 
 def main() -> None:

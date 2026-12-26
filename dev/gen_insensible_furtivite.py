@@ -14,9 +14,9 @@
 # Sortie (à coller dans /admin → Import en masse) :
 #   jsons/insensible_furtivite_a_importer.json
 
-import glob
 import json
 import os
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = "jsons/insensible_furtivite_a_importer.json"
@@ -35,13 +35,6 @@ ESPECES = (
 	# Superprédateurs
 	"bete_du_gevaudan", "bete_de_l_apocalypse", "grootslang", "boukhnoun", "fauves",
 )
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
-	return dumps[-1]
 
 
 def main() -> None:

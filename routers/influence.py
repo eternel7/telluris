@@ -81,7 +81,7 @@ def _accepter_personnes(character: dict, perso: dict, tpl: dict) -> tuple:
 def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 	"""Vue de l'antichambre + resync de la fiche (Conventions §10)."""
 	pid = perso["_id"]
-	op = influence.opinions(character, pid, perso)   # départ et souvenirs compris
+	op = influence.opinions(character, pid, perso, get_doc)   # départ et souvenirs compris
 	et = influence.etape(op)
 	if cles is None:
 		tirage = (character.get("influence_offres") or {}).get(pid) or {}
@@ -113,7 +113,7 @@ def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 		"etape_libelle": influence.LIBELLES_ETAPE.get(et, et),
 		"indices": influence.indices(op),
 		"fermee": et == influence.RIVAL,
-		"offres": [influence.vue_offre(t, _nom_cible) for t in influence.offres_proposees(character, perso, cles)],
+		"offres": [influence.vue_offre(t, _nom_cible) for t in influence.offres_proposees(character, perso, cles, get_doc)],
 		"en_cours": en_cours,
 		"preuves": [{k: p.get(k) for k in ("cle", "preuve", "prix")} for p in influence.preuves_contre(character, pid)],
 		"faveurs": influence.vue_faveurs(character, perso, quetes.now_epoch(), get_doc),
@@ -129,7 +129,7 @@ def _payload(character: dict, perso: dict, cles: list | None = None) -> dict:
 @influence_router.get("/influence")
 async def influence_antichambre(current_user: Annotated[dict, Depends(get_current_user)], personnalite: str = ""):
 	character, perso = _perso_et_personnalite(current_user, personnalite)
-	cles, tire = influence.offres_tirees(character, perso, possible_fn=_possible(character, perso))
+	cles, tire = influence.offres_tirees(character, perso, possible_fn=_possible(character, perso), get_doc_fn=get_doc)
 	antichambre = influence.bloc_perso(perso).get("antichambre")
 	interm = get_doc(influence.bloc_perso(perso).get("intermediaire")) or {}
 	for doc in (perso, interm):
@@ -143,8 +143,8 @@ async def influence_antichambre(current_user: Annotated[dict, Depends(get_curren
 async def influence_accepter(current_user: Annotated[dict, Depends(get_current_user)], body: dict = Body(...)):
 	character, perso = _perso_et_personnalite(current_user, body.get("personnalite"))
 	pid, cle = perso["_id"], body.get("cle")
-	cles, _ = influence.offres_tirees(character, perso, possible_fn=_possible(character, perso))
-	tpl = next((t for t in influence.offres_proposees(character, perso, cles) if t["cle"] == cle), None)
+	cles, _ = influence.offres_tirees(character, perso, possible_fn=_possible(character, perso), get_doc_fn=get_doc)
+	tpl = next((t for t in influence.offres_proposees(character, perso, cles, get_doc) if t["cle"] == cle), None)
 	if not tpl:
 		raise HTTPException(status_code=404, detail="Cette affaire n'est plus proposée.")
 	bloc = influence.bloc_influence(perso, tpl)

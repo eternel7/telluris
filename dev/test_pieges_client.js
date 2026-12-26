@@ -13,6 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const src = fs.readFileSync(path.join(__dirname, '..', 'templates', 'play_town_telluris.html'), 'utf8');

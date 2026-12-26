@@ -309,15 +309,14 @@ def test_rang_min_rang_hors_echelle_refuse():
 # ---------------------------------------------------------------------------
 
 def test_cle_condition_inconnue_refuse():
-	lieu = _lieu_garde([{"relation_min": {"lieux": ["lieu:guilde"], "seuil": 50}}])
+	lieu = _lieu_garde([{"offre": "quete:x"}])
 	assert not acces.conditions_remplies(_character(), lieu, get_doc)[0]
 
 
 def test_conditions_invalides_remonte_les_cles_inconnues():
-	# `rang_min` est désormais CÂBLÉ (cf. section plus bas) : seul `relation_min` reste
-	# un point d'extension documenté mais non implémenté.
-	lieu = _lieu_garde([{"relation_min": {"seuil": 50}}, {"rang_min": {"rang": "C"}}])
-	assert set(acces.conditions_invalides(lieu)) == {"relation_min"}
+	# `offre` parle du PNJ à qui l'on s'adresse : la seule condition de dialogue sans sens pour un lieu.
+	lieu = _lieu_garde([{"offre": "quete:x"}, {"rang_min": {"cite": "lieu:auxerre", "rang": "C"}}])
+	assert set(acces.conditions_invalides(lieu)) == {"offre"}
 
 
 def test_conditions_invalides_vide_pour_vocabulaire_connu():
@@ -353,8 +352,8 @@ def test_conditions_invalides_tous_les_sous_filtres_connus_passent():
 	lieu = _lieu_garde([
 		{"quete_active": {"lieu": "l", "types": [], "giver_categorie": "g", "cible": "c",
 						  "objectif_atteint": False}},
-		{"item": {"item": "i", "lieu_parent": "p"}},
-		{"rang_min": {"cite": "c", "rang": "D"}},
+		{"item": {"item": "item:i", "lieu_parent": "p"}},
+		{"rang_min": {"cite": "lieu:c", "rang": "D"}},
 	])
 	assert acces.conditions_invalides(lieu) == []
 
@@ -421,7 +420,7 @@ def test_quete_reussie_est_declaree_au_vocabulaire():
 	assert "quete_reussie" in acces.CONDITIONS_CONNUES
 	assert acces.SOUS_FILTRES_CONNUS["quete_reussie"] == {"id", "attendu"}
 	assert acces.conditions_invalides(
-		_lieu_garde([{"quete_reussie": {"id": "q", "attendu": False}}])) == []
+		_lieu_garde([{"quete_reussie": {"id": "quete:q", "attendu": False}}])) == []
 	assert acces.conditions_invalides(
 		_lieu_garde([{"quete_reussie": {"ids": "q"}}])) == ["quete_reussie.ids"]
 
@@ -429,7 +428,7 @@ def test_quete_reussie_est_declaree_au_vocabulaire():
 def test_quete_reussie_controlee_dans_la_presence_d_un_pnj():
 	"""C'est ce qui masque un PNJ APRÈS une quête : une sous-clé fautive le laisserait visible."""
 	lieu = {"_id": "lieu:cathedrale", "type": "lieu", "pnj": [
-		{"character": "pnj:a", "conditions": [{"quete_reussie": {"id": "q", "attendu": False}}]},
+		{"character": "pnj:a", "conditions": [{"quete_reussie": {"id": "quete:q", "attendu": False}}]},
 		{"character": "pnj:b", "conditions": [{"quete_reussie": {"id": "q", "attendus": False}}]},
 	]}
 	assert acces.conditions_pnj_invalides(lieu) == ["pnj[1].conditions.quete_reussie.attendus"]
@@ -564,8 +563,8 @@ def test_linter_descend_DANS_le_ou():
 	"""Une clé fautive enfouie dans une disjonction est encore moins visible qu'ailleurs : la
 	clause reste vraie par son autre branche, donc la barrière ne bronche pas."""
 	lieu = _lieu_garde([{"ou": [{"combat_gagne": {"lieu": "lieu:salle", "atendu": True}},
-								{"relation_min": {"seuil": 50}}]}])
-	assert acces.conditions_invalides(lieu) == ["ou.combat_gagne.atendu", "ou.relation_min"]
+								{"offre": "quete:x"}]}])
+	assert acces.conditions_invalides(lieu) == ["ou.combat_gagne.atendu", "ou.offre"]
 
 
 @pytest.mark.parametrize("valeur", [[], "x", {}])

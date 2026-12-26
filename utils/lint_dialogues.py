@@ -19,7 +19,6 @@ from models import character_stats
 
 from utils import acces
 from utils import exigence_caract
-from utils.pnj import PASSAGES_CLES
 from utils import pnj as pnj_util
 from utils import apport as apport_util
 from utils import offres as offres_util
@@ -82,91 +81,18 @@ PLACEHOLDERS_DE_L_INSTANT = {"moment"}
 # Clés de `condition` : deux formes structurées, tout le reste est traité comme un FLAG
 # booléen du contexte (utils/pnj.condition_ok). Un flag inconnu vaut False → le choix
 # disparaît pour toujours, silencieusement : c'est la faute la plus coûteuse à diagnostiquer.
-# ⚠️ Miroir EXACT de `utils.pnj.CONDITIONS_STRUCTUREES` (épinglé par un test) : une clé
-# structurée oubliée ici serait signalée comme flag inconnu sur du contenu correct, et une
-# clé de trop laisserait passer une vraie faute.
-CONDITIONS_STRUCTUREES = {
-	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
-	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event", "periode",
-	"quete_echouee", "quete_retard", "renom_min"}
+# Listes du moteur, jamais recopiées.
+CONDITIONS_STRUCTUREES = pnj_util.CONDITIONS_STRUCTUREES
+CONDITIONS_QUETE = pnj_util.CONDITIONS_QUETE
 
-# Les conditions qui NOMMENT une quête. ⚠️ Miroir de `utils.pnj.CONDITIONS_QUETE` : elles
-# partagent la forme `{id, attendu}` et le même prédicat côté moteur, donc le même contrôle.
-CONDITIONS_QUETE = {"quete_reussie", "quete_active", "quete_echouee", "quete_retard"}
-
-# Sous-clés de ces conditions. ⚠️ Les valider est le contrôle qui COMPTE, exactement comme
-# pour `acces.SOUS_FILTRES_CONNUS` : une clé de premier niveau inconnue est refusée par le
-# moteur (donc visible en jeu), tandis qu'une SOUS-clé fautive est ignorée en silence — un
-# `attendus: false` mal orthographié rendrait la condition positive, et le choix qui devait
-# rester caché s'afficherait, révélant l'intrigue sans le moindre symptôme.
 QUETE_REUSSIE_CLES = {"id", "attendu"}
+GRATUIT_SI_CLES = {"lieux", "seuil", "fraction_pv", "conditions"}
 
 
-def fautes_passages(filtre) -> list:
-	"""Ce qui rend une condition `passages` FAUSSE POUR TOUJOURS (cf. `pnj.passages_ok`),
-	en clair — vide si elle est bien formée."""
-	if not isinstance(filtre, dict):
-		return ["doit être un objet `{\"lieu\": \"lieu:...\", \"min\": n, \"max\": n}`"]
-	fautes = [f"sous-clé `{s}` inconnue" for s in sorted(set(filtre) - PASSAGES_CLES)]
-	lieu = filtre.get("lieu")
-	if not isinstance(lieu, str) or not lieu.startswith("lieu:"):
-		fautes.append("`lieu` doit être un id de lieu (`lieu:...`)")
-	bornes = {}
-	for cle in ("min", "max"):
-		if cle in filtre:
-			v = filtre[cle]
-			if isinstance(v, bool) or not isinstance(v, int):
-				fautes.append(f"`{cle}` doit être un entier")
-			else:
-				bornes[cle] = v
-	if "min" not in filtre and "max" not in filtre:
-		fautes.append("sans `min` ni `max`")
-	if "min" in bornes and "max" in bornes and bornes["min"] > bornes["max"]:
-		fautes.append("`min` > `max`")
-	return fautes
-
-
-def fautes_caract_min(filtre) -> list:
-	"""Ce qui rend une condition `caract_min` FAUSSE POUR TOUJOURS (cf. `pnj.caract_min_ok`,
-	fail-closed), en clair — vide si elle est bien formée."""
-	if not isinstance(filtre, dict) or not filtre:
-		return ["doit être un objet non vide `{\"Int\": 45}`"]
-	fautes = []
-	for stat, seuil in filtre.items():
-		if stat not in exigence_caract.STATS:
-			fautes.append(f"stat `{stat}` inconnue (l'une de {', '.join(exigence_caract.STATS)})")
-		if isinstance(seuil, bool) or not isinstance(seuil, int) or seuil <= 0:
-			fautes.append(f"seuil de `{stat}` : un entier > 0 attendu, reçu {seuil!r}")
-	return fautes
-
-
-def fautes_rang_min(filtre) -> list:
-	"""Ce qui rend une condition `rang_min` FAUSSE POUR TOUJOURS (cf.
-	`acces.rang_min_satisfait`, fail-closed), en clair — vide si elle est bien formée."""
-	if not isinstance(filtre, dict):
-		return ["doit être un objet `{\"cite\": \"lieu:...\", \"rang\": \"E\"}`"]
-	fautes = [f"sous-clé `{s}` inconnue" for s in sorted(set(filtre) - acces.SOUS_FILTRES_CONNUS["rang_min"])]
-	cite = filtre.get("cite")
-	if not isinstance(cite, str) or not cite.startswith("lieu:"):
-		fautes.append("`cite` doit être un id de lieu (`lieu:...`)")
-	if filtre.get("rang") not in acces.RANGS:
-		fautes.append(f"`rang` doit être l'un de {', '.join(acces.RANGS)}")
-	return fautes
-
-
-def fautes_renom_min(filtre) -> list:
-	"""Ce qui rend une condition `renom_min` FAUSSE POUR TOUJOURS (`renom.condition_ok`,
-	fail-closed), en clair — vide si elle est bien formée."""
-	from utils import renom
-	if not isinstance(filtre, dict):
-		return ["doit être un objet `{\"cite\": \"lieu:...\", \"palier\": \"connu\"}`"]
-	fautes = [f"sous-clé `{s}` inconnue" for s in sorted(set(filtre) - acces.SOUS_FILTRES_CONNUS["renom_min"])]
-	cite = filtre.get("cite")
-	if not isinstance(cite, str) or not cite.startswith(("lieu:", "implantation:")):
-		fautes.append("`cite` doit être un id de lieu (`lieu:...`)")
-	if renom.palier_de_cle(filtre.get("palier")) is None:
-		fautes.append(f"`palier` doit être l'un de {', '.join(renom.CLES)}")
-	return fautes
+def fautes_condition(cle: str, filtre) -> list:
+	"""`[(chemin, faute)]` d'une condition de DIALOGUE : le contrôle commun aux lieux (`acces.fautes_condition`),
+	flags admis dans un `ou`."""
+	return acces.fautes_condition(cle, filtre, FLAGS_CONNUS | pnj_util.CONDITIONS_DU_PNJ)
 
 
 FLAGS_CONNUS = {
@@ -456,16 +382,31 @@ def analyser_doc(doc: dict) -> list:
 	# moteur ne peut pas rattraper lui-même. Un `lieu:*` gardé n'a le plus souvent AUCUN
 	# `dialogue` (c'est son gardien qui en porte un) : ce contrôle doit donc s'exécuter
 	# même quand le doc n'a rien d'autre à analyser.
-	for cle in acces.conditions_invalides(doc):
-		erreur(f"acces.conditions : clé `{cle}` inconnue du vocabulaire — fail-closed, "
-			   f"ce lieu refusera TOUJOURS l'accès.")
+	for chemin, faute in acces.fautes_acces(doc):
+		erreur(f"acces.conditions : `{chemin}` {faute} — ce lieu refusera TOUJOURS l'accès, ou l'ouvrira à tort.")
 
 	# Présence conditionnée d'un PNJ (`pnj[].conditions`, même vocabulaire) : fail-closed
 	# veut dire ici que le PNJ ne se montre JAMAIS. Sur un GARDIEN, c'est un lieu devenu
 	# inatteignable, et rien ne le dit en jeu — le seuil paraît simplement désert.
-	for cle in acces.conditions_pnj_invalides(doc):
-		erreur(f"{cle} : clé inconnue du vocabulaire — fail-closed, ce PNJ ne se montrera "
-			   f"JAMAIS (et s'il garde un lieu, ce lieu devient inatteignable).")
+	for chemin, faute in acces.fautes_presence(doc):
+		erreur(f"`{chemin}` {faute} — ce PNJ ne se montrera JAMAIS, ou à contretemps "
+			   f"(et s'il garde un lieu, ce lieu devient inatteignable).")
+
+	# Gratuité d'un soin ou d'un don (`pnj.gratuit_ok`) : fautive, le service reste payant sans un mot.
+	for nom, service in (doc.get("services") or {}).items():
+		gratuit = service.get("gratuit_si") if isinstance(service, dict) else None
+		if gratuit is None:
+			continue
+		if not isinstance(gratuit, dict) or not (gratuit.get("lieux") or gratuit.get("conditions")):
+			erreur(f"services.{nom}.gratuit_si : `lieux` ou `conditions` attendus — jamais gratuit.")
+			continue
+		fautes = [("sous-clé", f"`{s}` inconnue") for s in sorted(set(gratuit) - GRATUIT_SI_CLES)]
+		if gratuit.get("lieux"):
+			fautes += fautes_condition("relation_min", {k: gratuit[k] for k in ("lieux", "seuil") if k in gratuit})
+		if gratuit.get("conditions"):
+			fautes += acces.fautes_clauses(gratuit["conditions"], FLAGS_CONNUS | pnj_util.CONDITIONS_DU_PNJ)
+		for chemin, faute in fautes:
+			erreur(f"services.{nom}.gratuit_si : {chemin} {faute} — jamais gratuit, ou à tort.")
 
 	dialogue = doc.get("dialogue") or {}
 	if not dialogue:
@@ -515,6 +456,10 @@ def analyser_doc(doc: dict) -> list:
 			if cle not in CONDITIONS_STRUCTUREES and cle not in FLAGS_CONNUS:
 				erreur(f"`dialogue.departs[{i}]` : condition `{cle}` inconnue du moteur — un flag "
 					   f"absent vaut False, ce départ ne sera jamais pris.")
+			elif cle in CONDITIONS_STRUCTUREES:
+				for chemin, faute in fautes_condition(cle, cond[cle]):
+					erreur(f"`dialogue.departs[{i}]` : `{chemin}` {faute} — ce départ ne sera jamais pris, "
+						   f"ou à contretemps.")
 
 	avec_delai = []
 	for nid, noeud in noeuds.items():
@@ -660,64 +605,12 @@ def analyser_doc(doc: dict) -> list:
 					erreur(f"choix `{cid}` : condition `{cle}` inconnue du moteur. Un flag "
 						   f"absent vaut False → ce choix ne s'affichera JAMAIS.", nid)
 
-			# `quete_reussie` / `quete_active` : les SEULES conditions qui nomment une
-			# quête, donc les seules dont une faute de frappe passe inaperçue en jeu — le
-			# choix reste simplement caché pour toujours (ou s'affiche toujours, dans la
-			# forme `attendu: false`). Même forme, même prédicat moteur, même contrôle.
-			# Une LISTE de filtres = ET (`pnj._quete_nommee_ok`) : chacun est contrôlé à part.
-			for cq in sorted(conditions & CONDITIONS_QUETE):
-				valeur = (choix.get("condition") or {}).get(cq)
-				if isinstance(valeur, list) and not valeur:
-					erreur(f"choix `{cid}` : `{cq}` est une liste vide — fail-closed, le "
-						   f"choix ne s'affichera JAMAIS.", nid)
-				filtres = valeur if isinstance(valeur, list) else [valeur]
-				for filtre in filtres:
-					if not isinstance(filtre, dict):
-						erreur(f"choix `{cid}` : `{cq}` doit être un objet "
-							   f"`{{\"id\": \"quete:...\", \"attendu\": true|false}}` (ou une liste "
-							   f"de tels objets) — fail-closed, le choix ne s'affichera JAMAIS.", nid)
-						continue
-					qid = filtre.get("id")
-					if not isinstance(qid, str) or not qid.startswith("quete:"):
-						erreur(f"choix `{cid}` : `{cq}.id` doit être un id de quête "
-							   f"(`quete:...`) — fail-closed, le choix ne s'affichera "
-							   f"JAMAIS.", nid)
-					for sous in set(filtre) - QUETE_REUSSIE_CLES:
-						erreur(f"choix `{cid}` : `{cq}.{sous}` inconnue. Une "
-							   f"sous-clé fautive est IGNORÉE en silence — la condition "
-							   f"redevient positive et le choix s'affiche à tort.", nid)
-					if "attendu" in filtre and not isinstance(filtre["attendu"], bool):
-						erreur(f"choix `{cid}` : `{cq}.attendu` doit être un "
-							   f"booléen (`true`/`false`).", nid)
-
-			# `event` : un événement des cités (`calendrier.filtre_event_valide`) — id `event:…`,
-			# sous-clés `attendu`, `dans_jours`, `enigme`. Fail-closed : mal formé ⇒ jamais affiché.
-			if "event" in conditions:
-				from utils import calendrier
-				if not calendrier.filtre_event_valide((choix.get("condition") or {}).get("event")):
-					erreur(f"choix `{cid}` : `event` doit être `{{\"id\": \"event:...\"}}` avec "
-						   f"au plus `attendu` (booléen), `dans_jours` (entier ≥ 0), `enigme` "
-						   f"(`enigme:...`) — fail-closed, le choix ne s'affichera JAMAIS.", nid)
-
-			# `periode` : « jour » ou « nuit » (`calendrier.filtre_periode_valide`). Fail-closed.
-			if "periode" in conditions:
-				from utils import calendrier
-				if not calendrier.filtre_periode_valide((choix.get("condition") or {}).get("periode")):
-					erreur(f"choix `{cid}` : `periode` doit valoir \"jour\" ou \"nuit\" — "
-						   f"fail-closed, le choix ne s'affichera JAMAIS.", nid)
-
-			# `enigme_resolue` : même forme `{id, attendu}` que les quêtes nommées, id `enigme:…`.
-			if "enigme_resolue" in conditions:
-				filtre = (choix.get("condition") or {}).get("enigme_resolue")
-				if not isinstance(filtre, dict) or not isinstance(filtre.get("id"), str) \
-						or not filtre["id"].startswith("enigme:"):
-					erreur(f"choix `{cid}` : `enigme_resolue` doit être "
-						   f"`{{\"id\": \"enigme:...\", \"attendu\": true|false}}` — "
-						   f"fail-closed, le choix ne s'affichera JAMAIS.", nid)
-				else:
-					for sous in set(filtre) - QUETE_REUSSIE_CLES:
-						erreur(f"choix `{cid}` : `enigme_resolue.{sous}` inconnue — ignorée "
-							   f"en silence, la condition redevient positive.", nid)
+			# Contrôle commun aux lieux. Une SOUS-clé fautive est ignorée par le moteur : le choix s'affiche à tort ;
+			# une valeur fautive le cache pour toujours. Ni l'un ni l'autre ne se voit en jeu.
+			for cle in sorted(conditions & CONDITIONS_STRUCTUREES):
+				for chemin, faute in fautes_condition(cle, choix["condition"][cle]):
+					erreur(f"choix `{cid}` : `{chemin}` {faute} — le choix ne s'affichera JAMAIS, "
+						   f"ou à contretemps.", nid)
 
 			# Hook d'énigme : `"enigme": "enigme:xxx"` ouvre le panneau d'énigme après le choix.
 			eni = choix.get("enigme")
@@ -731,13 +624,6 @@ def analyser_doc(doc: dict) -> list:
 				erreur(f"choix `{cid}` : `influence` doit être un id de personnalité (`pnj:...`), "
 					   f"reçu {inf!r} — l'antichambre ne s'ouvrirait jamais.", nid)
 
-			# `passages` : fail-closed côté moteur (`pnj.passages_ok`) — un filtre fautif
-			# cache le choix pour toujours, sans symptôme en jeu.
-			if "passages" in conditions:
-				for faute in fautes_passages((choix.get("condition") or {}).get("passages")):
-					erreur(f"choix `{cid}` : `passages` {faute} — fail-closed, le choix "
-						   f"ne s'affichera JAMAIS.", nid)
-
 			# `offre` : nomme une offre ÉCRITE de ce PNJ (utils/offres.py) — un id qui n'en
 			# est pas une laisse le choix caché pour toujours.
 			if "offre" in conditions:
@@ -745,33 +631,6 @@ def analyser_doc(doc: dict) -> list:
 				if not isinstance(qid, str) or qid not in ids_offres(doc):
 					erreur(f"choix `{cid}` : `offre` {qid!r} ne désigne aucune offre écrite de "
 						   f"ce PNJ — fail-closed, le choix ne s'affichera JAMAIS.", nid)
-
-			# `commission_donjon` : nomme un DONJON (`donjon:...`) — un id fautif laisse le
-			# choix caché pour toujours (fail-closed, `pnj.condition_ok`).
-			if "commission_donjon" in conditions:
-				did = (choix.get("condition") or {}).get("commission_donjon")
-				if not isinstance(did, str) or not did.startswith("donjon:"):
-					erreur(f"choix `{cid}` : `commission_donjon` doit être un id de donjon "
-						   f"(`donjon:...`), reçu {did!r} — fail-closed, le choix ne "
-						   f"s'affichera JAMAIS.", nid)
-
-			# `caract_min` : seuil de caractéristique brute, fail-closed (`pnj.caract_min_ok`).
-			if "caract_min" in conditions:
-				for faute in fautes_caract_min((choix.get("condition") or {}).get("caract_min")):
-					erreur(f"choix `{cid}` : `caract_min` {faute} — fail-closed, le choix "
-						   f"ne s'affichera JAMAIS.", nid)
-
-			# `rang_min` : même comparateur fail-closed que la barrière de lieu.
-			if "rang_min" in conditions:
-				for faute in fautes_rang_min((choix.get("condition") or {}).get("rang_min")):
-					erreur(f"choix `{cid}` : `rang_min` {faute} — fail-closed, le choix "
-						   f"ne s'affichera JAMAIS.", nid)
-
-			# `renom_min` : palier de renom dans une cité, même comparateur que la barrière de lieu.
-			if "renom_min" in conditions:
-				for faute in fautes_renom_min((choix.get("condition") or {}).get("renom_min")):
-					erreur(f"choix `{cid}` : `renom_min` {faute} — fail-closed, le choix "
-						   f"ne s'affichera JAMAIS.", nid)
 
 			# Hook de déplacement automatique : `"deplacer": "lieu:xxx"`. On ne peut pas
 			# vérifier que le lieu EXISTE (pas de DB ici), mais un `true`/`"bureau"`/id sans

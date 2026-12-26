@@ -22,6 +22,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 const { lireAvecIncludes, scriptsInline } = require('./_template_js');
 
@@ -58,7 +59,7 @@ vm.runInThisContext(extraireDeclaration(/const GUILDE_EXTERIEUR_CATEGORIE = [^;]
 vm.runInThisContext(extraireDeclaration(/const COLS_LIEN = [^;]+;/, 'COLS_LIEN'));
 vm.runInThisContext(extraireDeclaration(/const LIEUX_HOTE_REQUIS = \[[\s\S]*?\];/, 'LIEUX_HOTE_REQUIS'));
 vm.runInThisContext(extraireDeclaration(/const REGION_TAILLE_MIN = [^;]+;/, 'REGION_TAILLE_MIN'));
-for (const f of ['_escHtml', '_connDest', '_connInterne', '_noeudsRepositionnables', 'etatPnjDeLieu', 'lieuxLigneHtml', '_ljConnexion',
+for (const f of ['_connDest', '_connInterne', '_noeudsRepositionnables', 'etatPnjDeLieu', 'lieuxLigneHtml', '_ljConnexion',
 				 'valeurLigne', 'colonnesDe', 'lieuxMarchandsVisibles', 'portesDeVille',
 				 '_posValide', '_regionCible', '_proposerCases']) {
 	vm.runInThisContext(extraire(f));

@@ -13,9 +13,9 @@
 # Usage : python dev/gen_musiques_enfer.py
 # Sortie (à coller dans /admin → Import en masse) : jsons/musiques_enfer_a_importer.json
 
-import glob
 import json
 import os
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = "jsons/musiques_enfer_a_importer.json"
@@ -51,13 +51,6 @@ COMBATS = {
 	"demon lord.mp3": [
 		"combat_des_furies", "combat_de_geryon", "combat_de_malacoda", "combat_d_antee"],
 }
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
-	return dumps[-1]
 
 
 def cibles() -> dict:

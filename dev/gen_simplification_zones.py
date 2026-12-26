@@ -24,7 +24,6 @@ Rien à simplifier ⇒ le lieu n'est pas émis ; rien du tout ⇒ aucun fichier.
 """
 
 import argparse
-import glob
 import json
 import math
 import os
@@ -34,6 +33,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 
 from utils.zones import compute_bbox, compute_zone_intensity  # noqa: E402
+from dumps import dernier_dump  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "jsons", "simplification_zones_a_importer.json")
 FRANCE = "lieu:france"
@@ -46,13 +46,6 @@ EAU_FRANCE = {"zone:riviere", "zone:marais"}
 # Bête du Gévaudan : le 3×3 autour de sa position doit rester en zone très dangereuse
 # (dev/gen_carte_bete_gevaudan.py, verrouillé par test_la_bete_est_situee_dans_une_zone_ou_elle_rode).
 BETE = (55, 32)
-
-
-def dernier_dump() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("Aucun dump jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 # ── Géométrie sur la grille (cases entières, même test que le moteur) ──────────────────────

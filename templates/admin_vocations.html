@@ -3,6 +3,7 @@
 <head>
 {# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
 <script src="{{ script_url('session.js') }}"></script>
+<script src="{{ script_url('echapper.js') }}"></script>
 <meta charset="UTF-8">
 <title>Telluris — {{ title }}</title>
 <link rel="icon" type="image/png" href="{{ url_for('icons', path='favicon.svg') }}" sizes="any">
@@ -118,7 +119,6 @@ h1{font-size:clamp(28px,3.6vw,44px)}h2{font-size:clamp(22px,2.4vw,30px);padding-
 
 <section id="toutes"><h2>Tous les passages</h2><div id="grille"></div></section>
 <script>
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // Tous les plus courts chemins de `a` à `b` ([] si inaccessible) ; graphe = {id: [ids]}.
 function plusCourtsChemins(graphe,a,b){
 	let front=[[a]];const vus=new Set([a]);

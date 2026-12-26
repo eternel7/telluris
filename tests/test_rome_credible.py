@@ -16,7 +16,8 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RACINE, "dev"))
 import gen_rome_credible as R  # noqa: E402
 from tests.libelles_liens import libelles_inverses  # noqa: E402
-from utils import acces, pnj, transport  # noqa: E402
+from utils import acces, transport  # noqa: E402
+from tests.choix_visibles import visibles  # noqa: E402
 
 G, T, Q = R.G, R.T, R.Q
 _DUMPS = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
@@ -30,9 +31,7 @@ if _DUMPS:
 
 
 def _visibles(pid, noeud="accueil", actives=(), reussies=(), resolues=(), passages=None, **flags):
-	contexte = {"quetes_actives": set(actives), "quetes_reussies": set(reussies), "enigmes_resolues": set(resolues),
-				"passages": passages or {}, "intro_raison": None, "flags": flags, "events": {}, "relations": {}}
-	return {c["id"] for c in pnj._choix_visibles(DOCS[pid], noeud, contexte)}
+	return visibles(DOCS[pid], noeud, actives=actives, reussies=reussies, enigmes=resolues, passages=passages, flags=flags)
 
 
 def _perso(reussies=(), actives=(), passages=None):

@@ -13,6 +13,7 @@ import pytest
 from dev import gen_direction_mine_borin as g
 from utils import donjon, lint_dialogues, pnj
 from utils.lint_dialogues import analyser
+from tests.choix_visibles import visibles  # noqa: E402
 
 MINE = "donjon:mine_de_saint_austrelin"
 
@@ -36,9 +37,7 @@ def borin(base):
 
 
 def _visibles(doc, donjons=(), flags=None):
-	contexte = {"quetes_actives": set(), "quetes_reussies": set(), "flags": flags or {},
-				"donjons_commission": set(donjons)}
-	return {c["id"] for c in pnj._choix_visibles(doc, doc["dialogue"]["noeud_depart"], contexte)}
+	return visibles(doc, flags=flags, donjons=donjons)
 
 
 # ── Condition `commission_donjon` ──────────────────────────────────────────────

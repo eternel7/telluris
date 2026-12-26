@@ -33,10 +33,10 @@
 # Sortie (à coller dans /admin → Import en masse) :
 #   jsons/animations_capacites_a_importer.json
 
-import glob
 import json
 import os
 import sys
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = "jsons/animations_capacites_a_importer.json"
@@ -364,13 +364,6 @@ AFFECTATION = {
 	"sort:meteore": "meteore",
 	"sort:souffle_de_feu": ("impact_brulure", "cone_souffle_feu"),
 }
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
-	return dumps[-1]
 
 
 def charger(chemin: str) -> list:

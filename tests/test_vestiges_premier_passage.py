@@ -11,6 +11,7 @@ import os
 import pytest
 
 from utils import acces, enigmes, lint_dialogues, pnj
+from tests.choix_visibles import visibles  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -45,10 +46,7 @@ RANG_C = {G.LUTECIA: "C"}
 
 
 def _visibles(pnj_id, noeud="accueil", actives=(), reussies=(), flags=None, retenues=(), rangs=None):
-	contexte = {"quetes_actives": set(actives), "quetes_reussies": set(reussies), "flags": flags or {},
-				"offres_retenues": set(retenues), "rangs_guilde": rangs or {}}
-	contexte.update(flags or {})
-	return {c["id"] for c in pnj._choix_visibles(DOCS[pnj_id], noeud, contexte)}
+	return visibles(DOCS[pnj_id], noeud, actives=actives, reussies=reussies, flags=flags, retenues=retenues, rangs=rangs)
 
 
 def _perso(escorte_active=False, reussies=()):

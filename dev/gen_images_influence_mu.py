@@ -138,22 +138,11 @@ def preparer():
 
 
 def _manifeste(nouveau=None):
-	os.makedirs(DOSSIER, exist_ok=True)
-	if nouveau is not None:
-		with open(MANIFESTE, "w", encoding="utf-8") as f:
-			json.dump(nouveau, f, ensure_ascii=False, indent="\t")
-		return nouveau
-	if os.path.exists(MANIFESTE):
-		with open(MANIFESTE, encoding="utf-8") as f:
-			return json.load(f)
-	return _manifeste({"modele": magasins.MODELE_GEMINI, "batch": None, "lots": [], "images": {}, "echecs": []})
+	return magasins.manifeste_lot(MANIFESTE, nouveau)
 
 
 def compter():
-	rest = [b for b in TOUT if b not in _manifeste()["images"]]
-	unit = magasins.EUR_PAR_IMAGE_INTERACTIF * magasins.REMISE_BATCH
-	print(f"{len(rest)}/{len(TOUT)} image(s) à générer ; en lot ≈ {len(rest) * unit:.2f} € ({unit:.3f} €/image, "
-		  f"modèle {magasins.MODELE_GEMINI})")
+	magasins.annoncer_cout(sum(1 for b in TOUT if b not in _manifeste()["images"]), len(TOUT))
 
 
 def _recuperer(man):
@@ -182,9 +171,7 @@ def _recuperer(man):
 		man["images"][cle] = cle + ".webp"
 		ecrites += 1
 		print("  ✓", cle + ".webp")
-	man["lots"].append(man["batch"])
-	man["batch"] = None
-	_manifeste(man)
+	magasins.solder_lot(man, _manifeste)
 	print(f"{ecrites} image(s) écrite(s), {len(erreurs)} échec(s), {len(man['images'])}/{len(TOUT)} au total")
 	for e in erreurs:
 		print("  ✗", e)
@@ -193,18 +180,7 @@ def _recuperer(man):
 def avancer():
 	man = _manifeste()
 	if man.get("batch"):
-		statut = magasins.statut_lot(man["batch"])
-		meta = statut.get("metadata") or statut
-		etat = meta.get("state")
-		print(man["batch"], "→", etat, "|", meta.get("batchStats"))
-		if etat in magasins.ETATS_ECHOUES:
-			print("⚠ Lot en échec : ses requêtes repartiront au prochain `avancer`.")
-			man["lots"].append(man["batch"])
-			man["batch"] = None
-			_manifeste(man)
-			return
-		if etat not in magasins.ETATS_REUSSIS and not statut.get("done"):
-			print("En cours : rejouer `avancer` plus tard.")
+		if not magasins.lot_a_recuperer(man, _manifeste):
 			return
 		_recuperer(man)
 		return

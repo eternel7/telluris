@@ -32,7 +32,6 @@ Effet de bord voulu : deux placements d'une même zone qui se chevauchaient comp
 """
 
 import argparse
-import glob
 import json
 import os
 import sys
@@ -41,6 +40,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 
 from dev.gen_simplification_zones import cases_de, rectangle_cases  # noqa: E402
+from dumps import dernier_dump  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "jsons", "reduction_zones_a_importer.json")
 INTOUCHABLES = {"zone:tres_dangereuse", "zone:zone_danger_1", "zone:zone_danger_2", "zone:zone_danger_3"}
@@ -76,13 +76,6 @@ def famille(zone: str, fond: str) -> str | None:
 	if zone in RELIEF or zone.startswith("zone:foret_"):
 		return "moyen"
 	return None
-
-
-def dernier_dump() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("Aucun dump jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 # ── Géométrie ──────────────────────────────────────────────────────────────────────────────

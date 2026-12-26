@@ -245,8 +245,8 @@ def test_condition_partagee_et_fail_closed(monkeypatch):
 	for mauvais in (None, {}, {"cite": "lieu:ville"}, {**FILTRE, "palier": "Estimé"},
 					{**FILTRE, "attendu": False}, {"cite": 3, "palier": "connu"}):
 		assert not renom.condition_ok(mauvais, {"lieu:ville": 999}), mauvais
-		assert lint_dialogues.fautes_renom_min(mauvais)
-	assert lint_dialogues.fautes_renom_min(FILTRE) == []
+		assert lint_dialogues.fautes_condition("renom_min", mauvais)
+	assert lint_dialogues.fautes_condition("renom_min", FILTRE) == []
 	ctx = pnj.contexte_dialogue({}, {}, lambda _l: 0, renoms=haut)
 	assert pnj.condition_ok({"renom_min": FILTRE}, ctx)
 	assert not pnj.condition_ok({"renom_min": FILTRE}, pnj.contexte_dialogue({}, {}, lambda _l: 0))

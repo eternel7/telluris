@@ -28,7 +28,6 @@
 # Tirages seedés : relancer sur le même dump redonne la même spec.
 
 import ast
-import glob
 import json
 import math
 import os
@@ -41,6 +40,7 @@ if RACINE not in sys.path:
 	sys.path.insert(0, RACINE)
 
 from utils import enseignes  # noqa: E402  (module pur, n'importe que `random`)
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 CITE = "lieu:rhemi"
 DOSSIER_PNJ = os.path.join(RACINE, "templates", "resources", "pnj")
@@ -106,13 +106,6 @@ PREFIXE_IMAGE = {
 
 
 # ── Lecture ─────────────────────────────────────────────────────────────────────
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
-	return dumps[-1]
-
 
 def charger(chemin: str) -> list:
 	with open(chemin, encoding="utf-8") as f:

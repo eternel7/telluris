@@ -38,7 +38,6 @@
 #   l'identique)
 
 import copy
-import glob
 import json
 import os
 import sys
@@ -49,6 +48,7 @@ sys.path.insert(0, os.path.join(RACINE, "dev"))
 
 from objets_uniques_table import retoucher  # noqa: E402 — chiffres du 24/12/2026
 from utils.zones import compute_bbox  # noqa: E402
+from dumps import dump_demande as dernier_dump  # noqa: E402
 
 LIEU_ID = "lieu:france"
 SORTIE = "jsons/geants_mont_saint_michel_a_importer.json"
@@ -116,15 +116,6 @@ EQUIPEMENT = [
 	},
 ]
 EQUIPEMENT = [retoucher(d) for d in EQUIPEMENT]
-
-
-def dernier_dump(argv):
-	if len(argv) > 1:
-		return argv[1]
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("Aucun dump jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def charger(chemin: str) -> dict:

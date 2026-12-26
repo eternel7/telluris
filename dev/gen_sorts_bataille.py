@@ -51,6 +51,7 @@ SORTIE = os.path.join(DOSSIER_JSONS, "sorts_bataille_a_importer.json")
 
 from utils import grimoires  # noqa: E402
 from utils.sorts import FAMILLE_ENVOUTEMENT  # noqa: E402
+from dumps import dernier_dump  # noqa: E402
 
 ECOLE = "Bataille"
 
@@ -174,13 +175,6 @@ SORTS = [
 
 def tous_les_sorts() -> list:
 	return sorted(SORTS, key=lambda d: (d["niveau"], d["_id"]))
-
-
-def dernier_dump() -> str:
-	dumps = sorted(glob.glob(os.path.join(DOSSIER_JSONS, "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("Aucun telluris-dump-*.json dans jsons/ — passez --dump.")
-	return dumps[-1]
 
 
 def docs_des_autres_imports() -> dict:

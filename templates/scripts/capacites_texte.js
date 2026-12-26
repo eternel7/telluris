@@ -206,7 +206,7 @@ function _sortPorteeTexte(s) {
 // le pouvoir part avec l'objet. Nom d'objet = contenu, échappé quand même (innerHTML).
 function _accordeLabel(x) {
 	if (!x || !x.accorde_par) return '';
-	const nom = String(x.accorde_par).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[ch]);
+	const nom = escapeHtml(x.accorde_par);
 	return ` · <span title="Pouvoir de l'objet porté : il disparaît si vous l'ôtez">🏆 accordé par ${nom}</span>`;
 }
 
@@ -259,7 +259,7 @@ function _conditionLabel(c) {
 // passive s'annonce « inactive » ; absent (catalogues d'admin, sans personnage) ⇒ neutre.
 function _armeLabel(c) {
 	if (!c || !c.arme_requise) return '';
-	const txt = String(c.arme_requise).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[ch]);
+	const txt = escapeHtml(c.arme_requise);
 	if (c.arme_ok === false) {
 		const quoi = c.mode === 'passive' ? 'inactive : exige' : 'exige';
 		return ` · <span class="capa-arme-manque" title="Équipez l'arme requise">⛔ ${quoi} ${txt}</span>`;
@@ -271,7 +271,7 @@ function _armeLabel(c) {
 // « inactive » pour une compétence connue ; absent (catalogues d'admin) ⇒ neutre.
 function _exigenceLabel(c, apprise = true) {
 	if (!c || !c.exigence_requise) return '';
-	const txt = String(c.exigence_requise).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[ch]);
+	const txt = escapeHtml(c.exigence_requise);
 	if (c.exigence_ok === false) {
 		const quoi = apprise ? 'inactive : exige' : 'exige';
 		return ` · <span class="capa-arme-manque" title="Caractéristiques brutes à atteindre">⛔ ${quoi} ${txt}</span>`;

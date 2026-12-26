@@ -22,24 +22,17 @@
 # lues VIA le module `character_stats`, jamais en `from … import` (la valeur serait figée à
 # l'import et le réglage à chaud sans effet).
 
-import time
 
 from models import character_stats
 from utils import auberge
 from utils import enigmes
+from utils.commun import now_epoch
 
 # Le carnet et le bestiaire vivent sur le doc personnage, comme `lieux_visites` et
 # `compagnons_connus`. ⚠️ Champs ABSENTS ⇒ carnet vide et bestiaire vide (Convention §4) :
 # aucune migration, un doc déjà en base continue de tourner.
 CHAMP_ENTREES = "journal"
 CHAMP_BESTIAIRE = "bestiaire"
-
-
-def now_epoch() -> int:
-	"""Epoch entier — miroir de `auberge.now_epoch` / `montures.now_epoch`. Local pour que ce
-	module reste léger : importer `utils.quetes` (la source unique du jeu) tirerait bois +
-	expedition + recrutement + marche derrière lui."""
-	return int(time.time())
 
 
 # ── Le carnet : ce que le personnage écrit lui-même ─────────────────────────────

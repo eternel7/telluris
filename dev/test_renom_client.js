@@ -12,6 +12,7 @@
 
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const TEMPLATE = path.join(__dirname, '..', 'templates', 'play_town_telluris.html');

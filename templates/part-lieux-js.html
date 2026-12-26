@@ -97,7 +97,7 @@ function _connAutreBout(conn, ici, pos) {
 // · `opts.guilde` : bouton 🏛️ sur une façade de guilde (seul l'éditeur bâtit la maison)
 // · `opts.ouvert` : le bouton 🧾 devient « ✕ Fermer ».
 // ⚠️ Les `_id` partent dans des `onclick="…('${id}')"` : des identifiants CouchDB (`lieu:<slug>`,
-// `link:…`), jamais une saisie libre. Le label, lui, passe par `_escHtml`.
+// `link:…`), jamais une saisie libre. Le label, lui, passe par `escapeHtml`.
 function lieuxLigneHtml(conn, ici, opts) {
 	const o = opts || {};
 	// Connexion INTERNE : ni fiche ni lieu à éditer (c'est la carte courante) — chaque sens lu
@@ -105,10 +105,10 @@ function lieuxLigneHtml(conn, ici, opts) {
 	if (_connInterne(conn)) {
 		const [a, b] = conn.nodes;
 		const p = n => Array.isArray(n.pos) ? `[${n.pos[0]},${n.pos[1]}]` : '—';
-		const sens = (de, vers) => `${p(de)} ➔ « ${_escHtml(vers.label || 'sans label')} » ${p(vers)}`;
+		const sens = (de, vers) => `${p(de)} ➔ « ${escapeHtml(vers.label || 'sans label')} » ${p(vers)}`;
 		return `<div class="lieux-ligne" style="border:1px solid var(--border);border-radius:4px;padding:6px;margin-bottom:6px;" ondblclick="_ligneDblclick(event,'${conn._id}','${a.lieu}')" title="Double-clic : 🧾 JSON">
 		<div><b>🔀 Connexion interne</b></div>
-		${o.link ? `<div style="color:#888;">🔗 ${_escHtml(conn._id)}</div>` : ''}
+		${o.link ? `<div style="color:#888;">🔗 ${escapeHtml(conn._id)}</div>` : ''}
 		<div style="color:#888;">${sens(a, b)}<br>${sens(b, a)}</div>
 		<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
 			<button class="btn btn-inline" style="font-size:.62rem;" onclick="openConnForm('edition','${conn._id}')">🔗 Connexion</button>
@@ -139,13 +139,13 @@ function lieuxLigneHtml(conn, ici, opts) {
 	const btnGuilde = estGuilde
 		? `<button class="btn btn-inline" style="font-size:.62rem;" onclick="openGuildeForm('${destId}')">🏛️ Guilde</button>`
 		: '';
-	const pastille = `<span title="${_escHtml((LIEUX_PNJ_ETATS.find(e => e.cle === etat) || {}).label || '')}"`
+	const pastille = `<span title="${escapeHtml((LIEUX_PNJ_ETATS.find(e => e.cle === etat) || {}).label || '')}"`
 		+ ` style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;`
 		+ `background:${LIEUX_PNJ_COULEURS[etat]};border:1px solid rgba(255,255,255,0.5);"></span>`;
 	return `<div class="lieux-ligne" style="border:1px solid var(--border);border-radius:4px;padding:6px;margin-bottom:6px;" ondblclick="_ligneDblclick(event,'${conn._id}','${destId}')" title="Double-clic : 🧾 JSON">
-		<div>${pastille}<b>➔ ${_escHtml(label)}</b></div>
-		${o.link ? `<div style="color:#888;">🔗 ${_escHtml(conn._id)}</div>` : ''}
-		<div style="color:#888;">${_escHtml(type)}${statut ? ' · ' + _escHtml(statut) : ''} — ici ${pos} → là-bas ${posLa}</div>
+		<div>${pastille}<b>➔ ${escapeHtml(label)}</b></div>
+		${o.link ? `<div style="color:#888;">🔗 ${escapeHtml(conn._id)}</div>` : ''}
+		<div style="color:#888;">${escapeHtml(type)}${statut ? ' · ' + escapeHtml(statut) : ''} — ici ${pos} → là-bas ${posLa}</div>
 		<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
 			<button class="btn btn-inline" style="font-size:.62rem;" onclick="openLieuFiche('${destId}')">📄 Fiche</button>
 			<button class="btn btn-inline" style="font-size:.62rem;" onclick="openLieuForm('edition','${destId}')">✏️ Lieu</button>
@@ -155,11 +155,6 @@ function lieuxLigneHtml(conn, ici, opts) {
 			<button class="btn btn-inline" style="font-size:.62rem;" onclick="toggleSousLieuJson('${conn._id}','${destId}')">${o.ouvert ? '✕ Fermer' : '🧾 JSON'}</button>
 		</div>
 	</div>`;
-}
-
-function _escHtml(s) {
-	return String(s == null ? '' : s)
-		.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 // Copie d'une connexion PRIVÉE de ses `details` : get_lieu_connections injecte le
@@ -200,7 +195,7 @@ function _sousLieuJsonHtml(conn, destId) {
 		// place) ; le titre au survol dit lequel.
 		const n = conn.nodes[idx];
 		const quel = interne ? ` ${Number(idx) + 1}` : '';
-		const titre = !interne ? '' : ` « ${_escHtml(n.label || 'sans label')} »`
+		const titre = !interne ? '' : ` « ${escapeHtml(n.label || 'sans label')} »`
 			+ (Array.isArray(n.pos) ? ` [${Number(n.pos[0])},${Number(n.pos[1])}]` : '');
 		return `<button class="btn btn-inline" style="font-size:.6rem;" onclick="armerRepositionnement('${conn._id}','${destId}',${Number(idx)})" title="Déplacer la porte${titre} : cliquez ensuite une case de la carte">🎯 Repositionner${quel}</button>`;
 	};
@@ -208,22 +203,22 @@ function _sousLieuJsonHtml(conn, destId) {
 		? `<div class="lj-desc">🔀 Connexion interne à cette carte : pas de lieu à éditer ici.
 			Ses deux cases se déplacent par le formulaire 🔗 Connexion.</div>`
 		: `<div class="lj-head">
-			<span>📄 ${_escHtml(destId)}</span>
+			<span>📄 ${escapeHtml(destId)}</span>
 			<button class="btn btn-inline" style="font-size:.6rem;" onclick="sauverDocJson('lieu','${destId}')" ${doc ? '' : 'disabled'}>💾</button>
 			<button class="btn btn-inline danger" style="font-size:.6rem;" onclick="supprimerDocJson('lieu','${destId}')" ${doc ? '' : 'disabled'}>🗑</button>
 		</div>
-		<textarea class="lj-area" id="lj-area-lieu" ${doc ? '' : 'disabled'}>${_escHtml(docTxt)}</textarea>
+		<textarea class="lj-area" id="lj-area-lieu" ${doc ? '' : 'disabled'}>${escapeHtml(docTxt)}</textarea>
 		<div class="lj-msg" id="lj-msg-lieu"></div>`;
 	return `${lieuHtml}
 		<div class="lj-head">
-			<span>🔗 ${_escHtml(conn._id)}</span>
+			<span>🔗 ${escapeHtml(conn._id)}</span>
 			${!repo ? '' : idxRepo.map(btnRepo).join('')}
 			<button class="btn btn-inline" style="font-size:.6rem;" onclick="sauverDocJson('conn','${destId}')">💾</button>
 			<button class="btn btn-inline danger" style="font-size:.6rem;" onclick="supprimerDocJson('conn','${destId}')">🗑</button>
 		</div>
 		${repos ? `<div class="lj-repos-hint">Cliquez une case de la carte pour y poser la porte —
 			l'enregistrement est immédiat. Les cases voilées de rouge sont refusées.</div>` : ''}
-		<textarea class="lj-area" id="lj-area-conn">${_escHtml(connTxt)}</textarea>
+		<textarea class="lj-area" id="lj-area-conn">${escapeHtml(connTxt)}</textarea>
 		<div class="lj-msg" id="lj-msg-conn"></div>`;
 }
 
@@ -479,7 +474,7 @@ async function openConnForm(mode, connId, opts) {
 	// redimensionnement en aperçu — cf. `armerRepositionnement`, même refus, même raison).
 	const blocage = LIEUX_HOTE.blocage();
 	if (blocage) {
-		LIEUX_HOTE.statut(`<span style="color:var(--danger)">${_escHtml(blocage)}</span>`);
+		LIEUX_HOTE.statut(`<span style="color:var(--danger)">${escapeHtml(blocage)}</span>`);
 		return;
 	}
 	cxMode = (mode === 'edition') ? 'edition' : 'creation';
@@ -608,7 +603,7 @@ function _cxRepeuplerLieux(prefere) {
 		liste = [tous.find(l => l._id === voulu) || { _id: voulu, label: '', categorie: '' }].concat(liste);
 	}
 	sel.innerHTML = `<option value="" disabled${voulu ? '' : ' selected'}>-- Choisir un lieu --</option>`
-		+ liste.map(l => `<option value="${_escHtml(l._id)}">${_escHtml(_cxLibelle(l))}</option>`).join('');
+		+ liste.map(l => `<option value="${escapeHtml(l._id)}">${escapeHtml(_cxLibelle(l))}</option>`).join('');
 	if (voulu) sel.value = voulu;
 }
 
@@ -629,9 +624,9 @@ function _cxRepeuplerListes() {
 	});
 	((creationOptions && creationOptions.categories) || []).forEach(c => types.add(c));
 	_cxEl('cx-type-liste').innerHTML = [...types].sort()
-		.map(t => `<option value="${_escHtml(t)}"></option>`).join('');
+		.map(t => `<option value="${escapeHtml(t)}"></option>`).join('');
 	_cxEl('cx-status-liste').innerHTML = [...etats].sort()
-		.map(t => `<option value="${_escHtml(t)}"></option>`).join('');
+		.map(t => `<option value="${escapeHtml(t)}"></option>`).join('');
 }
 
 // Le doc du lieu de destination : c'est lui qui porte les `cells` sur lesquelles la case
@@ -1541,96 +1536,6 @@ function _lieuxDuPnj(lieux, pnjId, lieuCourantId) {
 	return out;
 }
 
-// ── Conditions de présence : du doc au constructeur, et retour ──
-// Le vocabulaire (clés, sous-filtres, rangs) vient de `creation_options.conditions`
-// (acces.vocabulaire_conditions) : rien n'en est recopié ici. Ce qui suit ne décide que du
-// WIDGET d'un sous-filtre, d'après son nom — un nom inconnu reçoit un champ texte.
-
-function _genreSousFiltre(sous) {
-	if (sous === 'attendu' || sous === 'objectif_atteint') return 'bool';
-	if (sous === 'types') return 'liste';
-	if (sous === 'min' || sous === 'max') return 'entier';
-	return 'texte';
-}
-
-// Valeur du doc → texte du widget.
-function _brutDepuisValeur(valeur, genre) {
-	if (valeur === undefined || valeur === null) return '';
-	if (genre === 'bool') return valeur === true ? 'true' : (valeur === false ? 'false' : '');
-	if (genre === 'liste') return Array.isArray(valeur) ? valeur.join(', ') : '';
-	return String(valeur);
-}
-
-// Texte du widget → valeur du doc. `undefined` = SUPPRIMER la clé : un filtre vide n'est
-// jamais écrit (`types: []` refuse tout, ce n'est pas l'absence de filtre).
-function _valeurDepuisBrut(brut, genre) {
-	const s = String(brut == null ? '' : brut).trim();
-	if (genre === 'bool') return s === 'true' ? true : (s === 'false' ? false : undefined);
-	if (genre === 'liste') {
-		const l = s.split(',').map(x => x.trim()).filter(Boolean);
-		return l.length ? l : undefined;
-	}
-	// Un entier seulement : le moteur refuse toute autre borne (fail-closed).
-	if (genre === 'entier') return /^-?\d+$/.test(s) ? parseInt(s, 10) : undefined;
-	return s ? s : undefined;
-}
-
-// La clause s'affiche-t-elle en constructeur SANS rien perdre ? Une seule clé, connue ; un
-// filtre objet dont chaque sous-filtre est connu et fait l'aller-retour à l'identique par son
-// widget ; pour `ou`, des sous-clauses elles-mêmes représentables. Sinon elle reste une carte
-// JSON, rendue telle quelle — jamais « corrigée » en silence.
-// Un `ou` VIDE s'affiche (c'est l'état d'un `ou` qu'on vient de choisir) : c'est
-// `_clausesFautives` qui refuse de l'écrire.
-function _clauseRepresentable(clause, vocab) {
-	if (!clause || typeof clause !== 'object' || Array.isArray(clause)) return false;
-	const cles = Object.keys(clause);
-	if (cles.length !== 1) return false;
-	const cle = cles[0];
-	if (((vocab && vocab.cles) || []).indexOf(cle) === -1) return false;
-	const filtre = clause[cle];
-	if (cle === 'ou') {
-		return Array.isArray(filtre) && filtre.every(c => _clauseRepresentable(c, vocab));
-	}
-	if (!filtre || typeof filtre !== 'object' || Array.isArray(filtre)) return false;
-	const connus = ((vocab.sous_filtres || {})[cle]) || [];
-	return Object.keys(filtre).every(sous => {
-		if (connus.indexOf(sous) === -1) return false;
-		const genre = _genreSousFiltre(sous);
-		const v = filtre[sous];
-		if (genre === 'bool' && typeof v !== 'boolean') return false;
-		if (genre === 'liste' && !(Array.isArray(v) && v.every(x => typeof x === 'string'))) return false;
-		if (genre === 'texte' && typeof v !== 'string') return false;
-		if (genre === 'entier' && !Number.isInteger(v)) return false;
-		return JSON.stringify(_valeurDepuisBrut(_brutDepuisValeur(v, genre), genre)) === JSON.stringify(v);
-	});
-}
-
-// Ce qui empêche d'écrire une liste de clauses, en clair — vide si rien. On n'y refuse que ce
-// que le moteur (`acces._clause_remplie`) rendrait FAUX POUR TOUJOURS, donc un PNJ qui ne se
-// montre jamais : une clause à plusieurs clés, un `ou` sans sous-clause, un filtre vide (privé
-// de sa cible). Seul `quete_active: {}` a un sens : « une quête quelconque en cours ».
-function _clausesFautives(conditions, prefixe) {
-	const out = [];
-	(conditions || []).forEach((c, i) => {
-		const ici = (prefixe ? prefixe + ' › ' : '') + 'clause ' + (i + 1);
-		if (!c || typeof c !== 'object' || Array.isArray(c)) { out.push(`${ici} : ce n'est pas un objet`); return; }
-		const cles = Object.keys(c);
-		if (cles.length !== 1) { out.push(`${ici} : une clause porte exactement une clé (${cles.length})`); return; }
-		const cle = cles[0], f = c[cle];
-		if (cle === 'ou') {
-			if (!Array.isArray(f) || !f.length) out.push(`${ici} : « ou » sans sous-clause, toujours faux`);
-			else _clausesFautives(f, ici + ' (ou)').forEach(m => out.push(m));
-		} else if (cle !== 'quete_active' && f && typeof f === 'object' && !Array.isArray(f)
-				&& !Object.keys(f).length) {
-			out.push(`${ici} : « ${cle} » sans aucun filtre rempli`);
-		} else if (cle === 'passages' && f && typeof f === 'object'
-				&& !('min' in f) && !('max' in f)) {
-			out.push(`${ici} : « passages » sans borne min ni max, toujours faux`);
-		}
-	});
-	return out;
-}
-
 // Le formulaire sert DEUX modes. `nlMode` pilote le titre, le bouton, le gel de l'`_id`,
 // l'affichage de la connexion et le contrôle de collision.
 // ⚠️ `nlDocExistant` est le doc RELU EN BASE : c'est lui, et jamais un doc reconstruit,
@@ -1683,7 +1588,7 @@ async function openLieuForm(mode, destId) {
 	if (catDoc && cats.indexOf(catDoc) === -1) cats.push(catDoc);
 	const catSel = _nlEl('nl-categorie');
 	catSel.innerHTML = `<option value="" disabled${catDoc ? '' : ' selected'}>-- Choisir une catégorie --</option>`
-		+ cats.sort().map(c => `<option value="${_escHtml(c)}">${_escHtml(c)}</option>`).join('')
+		+ cats.sort().map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')
 		+ `<option value="__libre__">« autre… »</option>`;
 
 	// Sous-catégorie : même reconstruction, même garde (la valeur du doc est toujours offerte),
@@ -1693,7 +1598,7 @@ async function openLieuForm(mode, destId) {
 	if (sousCatDoc && sousCats.indexOf(sousCatDoc) === -1) sousCats.push(sousCatDoc);
 	const sousCatSel = _nlEl('nl-sous-categorie');
 	sousCatSel.innerHTML = `<option value="">— aucune —</option>`
-		+ sousCats.sort().map(c => `<option value="${_escHtml(c)}">${_escHtml(c)}</option>`).join('')
+		+ sousCats.sort().map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')
 		+ `<option value="__libre__">« autre… »</option>`;
 	sousCatSel.value = sousCatDoc;
 
@@ -1792,7 +1697,7 @@ function basculerViseePnj(r) {
 	nlpVisee = r;
 	_nlEl('lieu-add-overlay').classList.add('la-viser');
 	LIEUX_HOTE.visee.armer();   // APRÈS `nlpVisee = r` : le rendu de la carte en lit l'état
-	LIEUX_HOTE.statut(`Visée : cliquez la case où se tient ${_escHtml(_nlNomAffiche(l))} `
+	LIEUX_HOTE.statut(`Visée : cliquez la case où se tient ${escapeHtml(_nlNomAffiche(l))} `
 		+ `(une case déjà retenue se retire) — <span>Échap</span> pour renoncer.`);
 }
 
@@ -1854,7 +1759,7 @@ function _nlRepeuplerImages() {
 		return o === 'towns' ? f : `${f} — ${o}`;
 	};
 	sel.innerHTML = `<option value="" disabled selected>-- Choisir une image --</option>`
-		+ liste.map(f => `<option value="${_escHtml(f)}">${_escHtml(libelle(f))}</option>`).join('');
+		+ liste.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(libelle(f))}</option>`).join('');
 	if (avant && liste.includes(avant)) sel.value = avant;
 	_nlMajVignetteImage();
 }
@@ -1874,36 +1779,15 @@ function _nlMajVignetteImage() {
 // redessiner au `change` qui suit un blur avalerait le clic qui l'a provoqué (CLAUDE.md §15).
 // Une saisie ne met à jour que la donnée, l'en-tête de sa carte et le résumé.
 // ⚠️ Les identifiants voyagent par des `data-*` lus en JS, jamais dans un
-// `onclick="…('${x}')"` (CLAUDE.md §9). `_escAttr` échappe aussi les guillemets, ce que
-// `_escHtml` ne fait pas : tout texte saisi qui part dans un attribut passe par lui.
+// `onclick="…('${x}')"` (CLAUDE.md §9).
 
 const NL_PNJ_URL = `{{ url_for('pnj', path='') }}`;
-// Ce que dit chaque clé, pour qui lit le constructeur. Une clé servie sans aide reste
-// utilisable : seule l'aide manque.
-const NL_AIDE_CONDITIONS = {
-	quete_active: 'une quête en cours correspond',
-	quete_reussie: 'une quête nommée a été menée à bien',
-	quete_echouee: 'une quête nommée a échoué, jamais réussie depuis',
-	quete_retard: 'une quête nommée a été menée à bien après son échéance',
-	quete_reussie_cite: 'une quête donnée dans cette cité a été menée à bien',
-	item: 'le joueur porte cet objet',
-	rang_min: 'rang de guilde minimal dans une cité',
-	renom_min: 'palier de renom minimal dans une cité (somme des cotes)',
-	combat_gagne: 'combat remporté dans cette salle',
-	lieu_visite: 'lieu déjà visité',
-	passages: 'nombre d’entrées dans un lieu, bornes incluses',
-	ou: 'au moins une des clauses tient',
-};
 // Suggestions par sous-filtre — des `datalist`, jamais une contrainte (`cible` peut aussi
 // désigner une espèce).
 const NL_DATALIST_SOUS = {
 	lieu: 'nl-dl-lieux', cible: 'nl-dl-lieux', lieu_parent: 'nl-dl-lieux',
 	item: 'nl-dl-items', cite: 'nl-dl-cites', giver_categorie: 'nl-dl-cats',
 };
-
-function _escAttr(s) {
-	return _escHtml(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
 
 function _nlPct(p) {
 	const n = Number(p);
@@ -1962,12 +1846,13 @@ function _nlAssurerEcurie() {
 }
 
 function _nlRemplirDatalists() {
-	const opts = ids => ids.map(v => `<option value="${_escAttr(v)}"></option>`).join('');
+	const opts = ids => ids.map(v => `<option value="${escapeHtml(v)}"></option>`).join('');
 	const lieux = (creationOptions && creationOptions.lieux) || [];
 	_nlEl('nl-dl-lieux').innerHTML = opts((creationOptions && creationOptions.lieu_ids) || []);
 	_nlEl('nl-dl-cites').innerHTML = opts(lieux.filter(l => !l.lieu_parent).map(l => l._id));
 	_nlEl('nl-dl-cats').innerHTML = opts((creationOptions && creationOptions.categories) || []);
-	_nlEl('nl-dl-items').innerHTML = opts(Object.keys(itemsDefs).sort());
+	// `itemsDefs` n'existe que dans l'éditeur de carte : /admin/lieux se passe de suggestions d'items.
+	_nlEl('nl-dl-items').innerHTML = opts(typeof itemsDefs === 'undefined' ? [] : Object.keys(itemsDefs).sort());
 }
 
 function _nlNomAffiche(l) {
@@ -1996,10 +1881,10 @@ function _nlBadgesHtml(l, r, doublons) {
 	const b = [`<span class="nlp-badge" title="Chance de présence à l'entrée">${_nlPct(l.probabilite)}</span>`];
 	if (l.json !== null || (l.conditions || []).length) {
 		const detail = l.json !== null ? l.json : JSON.stringify(l.conditions);
-		b.push(`<span class="nlp-badge nlp-si" title="${_escAttr(detail)}">si…</span>`);
+		b.push(`<span class="nlp-badge nlp-si" title="${escapeHtml(detail)}">si…</span>`);
 	}
 	if ((l.cases || []).length) {
-		b.push(`<span class="nlp-badge" title="Ne se tient que sur : ${_escAttr(_casesEnTexte(l.cases))}">📍 ${l.cases.length}</span>`);
+		b.push(`<span class="nlp-badge" title="Ne se tient que sur : ${escapeHtml(_casesEnTexte(l.cases))}">📍 ${l.cases.length}</span>`);
 	}
 	if (orig && orig.progeniture) b.push(`<span class="nlp-badge" title="Porte une progéniture (chaîne d’escorte)">👶</span>`);
 	if (l.ecurie && _nlCapacitesActives().montures) b.push(`<span class="nlp-badge" title="Tient l’écurie">🐴</span>`);
@@ -2025,8 +1910,8 @@ function _nlCarteHtml(l, r, doublons) {
 			<span class="nlp-rang">${r + 1}</span>
 			${vignette}
 			<button type="button" class="nlp-titre" data-act="basculer" data-ligne="${r}" title="${l.ouvert ? 'Replier' : 'Déplier'}">
-				<b data-nom-ligne="${r}">${_escHtml(_nlNomAffiche(l))}</b>
-				<span class="nlp-id">${_escHtml(l.character || '—')}</span>
+				<b data-nom-ligne="${r}">${escapeHtml(_nlNomAffiche(l))}</b>
+				<span class="nlp-id">${escapeHtml(l.character || '—')}</span>
 			</button>
 			<span class="nlp-badges" data-badges-ligne="${r}">${_nlBadgesHtml(l, r, doublons)}</span>
 			<button type="button" class="nlp-x" data-act="retirer" data-ligne="${r}" title="Retirer ce PNJ du lieu">✕</button>
@@ -2043,9 +1928,9 @@ function _nlCorpsHtml(l, r, d) {
 		? pnjs.filter(p => p._id === deduit).concat(pnjs.filter(p => p._id !== deduit)) : pnjs;
 	const optsPnj = `<option value="" disabled${l.character ? '' : ' selected'}>-- Choisir un PNJ --</option>`
 		+ (l.character && !docPnj
-			? `<option value="${_escAttr(l.character)}" selected>${_escHtml(l.character)} (doc absent)</option>` : '')
-		+ tries.map(p => `<option value="${_escAttr(p._id)}"${p._id === l.character ? ' selected' : ''}>`
-			+ `${p._id === deduit ? '★ ' : ''}${_escHtml(p._id)} — ${_escHtml(p.nom)}</option>`).join('');
+			? `<option value="${escapeHtml(l.character)}" selected>${escapeHtml(l.character)} (doc absent)</option>` : '')
+		+ tries.map(p => `<option value="${escapeHtml(p._id)}"${p._id === l.character ? ' selected' : ''}>`
+			+ `${p._id === deduit ? '★ ' : ''}${escapeHtml(p._id)} — ${escapeHtml(p.nom)}</option>`).join('');
 
 	// Le portrait COURANT est toujours offert, même hors du filtre par catégorie (heuristique) :
 	// sinon le `select` retomberait à vide et l'enregistrement effacerait le portrait.
@@ -2053,7 +1938,7 @@ function _nlCorpsHtml(l, r, d) {
 		? ((creationOptions && creationOptions.portraits) || []) : _portraitsPourCategorie(_nlCategorie());
 	if (l.portrait && portraits.indexOf(l.portrait) === -1) portraits = [l.portrait].concat(portraits);
 	const optsPortrait = `<option value=""${l.portrait ? '' : ' selected'}>— aucun : celui du doc PNJ —</option>`
-		+ portraits.map(f => `<option value="${_escAttr(f)}"${f === l.portrait ? ' selected' : ''}>${_escHtml(f)}</option>`).join('');
+		+ portraits.map(f => `<option value="${escapeHtml(f)}"${f === l.portrait ? ' selected' : ''}>${escapeHtml(f)}</option>`).join('');
 
 	const p = Number(l.probabilite);
 	const pct = isFinite(p) ? Math.round(p * 10000) / 100 : '';
@@ -2066,14 +1951,14 @@ function _nlCorpsHtml(l, r, d) {
 	return `<div class="nlp-corps">
 		<label>PNJ <span class="nlp-note">(★ = tenancier générique de la catégorie)</span></label>
 		<select data-champ="character" data-ligne="${r}" style="margin-bottom:0;">${optsPnj}</select>
-		${l.character && !docPnj ? `<div class="la-warn">⚠ Aucun document ${_escHtml(l.character)} en base.</div>` : ''}
+		${l.character && !docPnj ? `<div class="la-warn">⚠ Aucun document ${escapeHtml(l.character)} en base.</div>` : ''}
 		${doublon}
 		<label>Portrait</label>
 		<select data-champ="portrait" data-ligne="${r}" style="margin-bottom:0;">${optsPortrait}</select>
 		<label class="la-check"><input type="checkbox" data-champ="tous-portraits" data-ligne="${r}"${l.tousPortraits ? ' checked' : ''}> tous les portraits</label>
 		${l.portrait ? `<img class="la-thumb" src="${NL_PNJ_URL}${encodeURIComponent(l.portrait)}" alt="">` : ''}
 		<label>Nom <span class="nlp-note">(vide = celui du doc PNJ)</span></label>
-		<input type="text" data-champ="nom" data-ligne="${r}" value="${_escAttr(l.nom)}" placeholder="${_escAttr((docPnj && docPnj.nom) || '')}" style="margin-bottom:0;">
+		<input type="text" data-champ="nom" data-ligne="${r}" value="${escapeHtml(l.nom)}" placeholder="${escapeHtml((docPnj && docPnj.nom) || '')}" style="margin-bottom:0;">
 		<label>Chance de présence</label>
 		<div class="nlp-proba">
 			<input type="range" min="0" max="100" step="1" data-champ="proba-range" data-ligne="${r}" value="${pct}">
@@ -2082,10 +1967,10 @@ function _nlCorpsHtml(l, r, d) {
 		<div class="nlp-note">Tirée à chaque entrée dans le lieu, indépendamment des autres PNJ.</div>
 		<label>Cases où il se tient <span class="nlp-note">(vide = tout le lieu)</span></label>
 		<div class="nlp-cases">
-			<input type="text" data-champ="cases" data-ligne="${r}" value="${_escAttr(l.casesTexte || '')}" placeholder="tout le lieu — ex. 26,27 ; 30,31">
+			<input type="text" data-champ="cases" data-ligne="${r}" value="${escapeHtml(l.casesTexte || '')}" placeholder="tout le lieu — ex. 26,27 ; 30,31">
 			${viser}
 		</div>
-		<div class="la-warn" data-err-cases="${r}">${_escHtml(l.casesErreur || '')}</div>
+		<div class="la-warn" data-err-cases="${r}">${escapeHtml(l.casesErreur || '')}</div>
 		<div class="nlp-note">Tiré pour tout le lieu, mais son bouton 🗣 et son dialogue n'existent que sur ces cases.${viser ? '' : ' 🎯 : depuis l\'éditeur, sur la carte de ce lieu, en mode Lieux.'}</div>
 		${_nlConditionsHtml(l, r)}
 		${_nlAutresLieuxHtml(l, r)}
@@ -2100,78 +1985,10 @@ function _nlConditionsHtml(l, r) {
 			<button type="button" class="btn btn-inline nlp-mini" data-act="json" data-ligne="${r}">${json ? '🧩 Constructeur' : '{ } JSON'}</button>
 		</div>`;
 	if (json) {
-		return tete + `<textarea class="nlp-json" rows="6" data-champ="json" data-ligne="${r}">${_escHtml(l.json)}</textarea>`
-			+ `<div class="la-warn" data-err-json="${r}">${_escHtml(l.jsonErreur)}</div>`;
+		return tete + `<textarea class="nlp-json" rows="6" data-champ="json" data-ligne="${r}">${escapeHtml(l.json)}</textarea>`
+			+ `<div class="la-warn" data-err-json="${r}">${escapeHtml(l.jsonErreur)}</div>`;
 	}
-	return tete + _nlClausesHtml(l, r, l.conditions, '', 'ET');
-}
-
-// Une liste de clauses (la racine, ou le `ou` d'une clause). `cheminListe` : "" pour la
-// racine, "0/ou" pour le `ou` de la 1re clause, etc.
-function _nlClausesHtml(l, r, clauses, cheminListe, liant) {
-	const vocab = _nlVocab();
-	const items = (clauses || []).map((c, i) => {
-		const chemin = cheminListe ? `${cheminListe}/${i}` : String(i);
-		const mot = i ? liant : (cheminListe ? '' : 'SI');
-		return _nlClauseHtml(l, r, c, chemin, mot, vocab);
-	}).join('');
-	return `<div class="nlp-clauses">${items}`
-		+ `<button type="button" class="btn btn-inline nlp-mini" data-act="ajouter-clause" data-ligne="${r}" data-chemin="${cheminListe}">`
-		+ `+ clause${cheminListe ? ' (ou)' : ''}</button></div>`;
-}
-
-function _nlClauseHtml(l, r, c, chemin, liant, vocab) {
-	const retirer = `<button type="button" class="nlp-x" data-act="retirer-clause" data-ligne="${r}" data-chemin="${chemin}" title="Retirer cette clause">✕</button>`;
-	if (!_clauseRepresentable(c, vocab)) {
-		return `<div class="nlp-clause nlp-clause-json">
-			<div class="nlp-clause-tete"><span class="nlp-liant">${liant}</span>
-				<span class="nlp-aide">hors constructeur — conservée telle quelle, modifiable en JSON</span>${retirer}</div>
-			<textarea class="nlp-json" rows="3" data-json-clause="1" data-ligne="${r}" data-chemin="${chemin}">${_escHtml(JSON.stringify(c, null, 2))}</textarea>
-			<div class="la-warn" data-err-clause="${r}|${chemin}">${_escHtml((l.clauseErreurs || {})[chemin] || '')}</div>
-		</div>`;
-	}
-	const cle = Object.keys(c)[0];
-	const options = vocab.cles.map(k => `<option value="${_escAttr(k)}"${k === cle ? ' selected' : ''}>${_escHtml(k)}</option>`).join('');
-	let corps;
-	if (cle === 'ou') {
-		corps = _nlClausesHtml(l, r, c.ou, `${chemin}/ou`, 'OU');
-	} else {
-		const filtre = c[cle];
-		const connus = (vocab.sous_filtres || {})[cle] || [];
-		// Les sous-filtres présents dans l'ORDRE DU DOC, puis les autres : rien n'est réordonné.
-		const ordre = Object.keys(filtre).concat(connus.filter(s => !(s in filtre)));
-		corps = `<div class="nlp-sousfiltres">${ordre.map(s => _nlSousFiltreHtml(filtre[s], s, r, chemin, vocab)).join('')}</div>`;
-	}
-	return `<div class="nlp-clause">
-		<div class="nlp-clause-tete"><span class="nlp-liant">${liant}</span>
-			<select data-cle-clause="1" data-ligne="${r}" data-chemin="${chemin}">${options}</select>
-			<span class="nlp-aide">${_escHtml(NL_AIDE_CONDITIONS[cle] || '')}</span>${retirer}</div>
-		${corps}
-	</div>`;
-}
-
-function _nlSousFiltreHtml(valeur, sous, r, chemin, vocab) {
-	const genre = _genreSousFiltre(sous);
-	const brut = _brutDepuisValeur(valeur, genre);
-	const attrs = `data-sous="${_escAttr(sous)}" data-ligne="${r}" data-chemin="${chemin}"`;
-	let champ;
-	if (genre === 'bool') {
-		champ = `<select ${attrs}><option value="">—</option>`
-			+ `<option value="true"${brut === 'true' ? ' selected' : ''}>vrai</option>`
-			+ `<option value="false"${brut === 'false' ? ' selected' : ''}>faux</option></select>`;
-	} else if (sous === 'rang' || sous === 'palier') {
-		const rangs = ((sous === 'rang' ? vocab.rangs : vocab.paliers) || []).slice();
-		if (brut && rangs.indexOf(brut) === -1) rangs.push(brut);
-		champ = `<select ${attrs}><option value="">—</option>`
-			+ rangs.map(x => `<option value="${_escAttr(x)}"${x === brut ? ' selected' : ''}>${_escHtml(x)}</option>`).join('')
-			+ `</select>`;
-	} else {
-		const dl = NL_DATALIST_SOUS[sous];
-		champ = `<input type="text" ${attrs} value="${_escAttr(brut)}"${dl ? ` list="${dl}"` : ''}`
-			+ `${genre === 'liste' ? ' placeholder="séparés par des virgules"' : ''}>`;
-	}
-	const note = sous === 'attendu' ? ' <i>faux = la négation</i>' : '';
-	return `<label class="nlp-sf"><span>${_escHtml(sous)}${note}</span>${champ}</label>`;
+	return tete + condClausesHtml(l.conditions, { attrs: `data-ligne="${r}"`, vocab: _nlVocab(), datalists: NL_DATALIST_SOUS, erreurs: l.clauseErreurs });
 }
 
 // La vue inverse : où d'autre ce PNJ peut se montrer. Lecture seule — chaque lieu s'ouvre
@@ -2184,8 +2001,8 @@ function _nlAutresLieuxHtml(l, r) {
 	let html = `<label>Aussi présent dans</label>`;
 	if (autres.length) {
 		html += `<div class="nlp-autres">` + autres.map(a =>
-			`<button type="button" class="nlp-lien" data-act="ouvrir-lieu" data-ligne="${r}" data-lieu="${_escAttr(a._id)}" title="Ouvrir ${_escAttr(a._id)}">`
-			+ `${_escHtml(a.label)} <span>${_nlPct(a.probabilite)}${a.conditionne ? ' · si…' : ''}</span> ↗</button>`).join('')
+			`<button type="button" class="nlp-lien" data-act="ouvrir-lieu" data-ligne="${r}" data-lieu="${escapeHtml(a._id)}" title="Ouvrir ${escapeHtml(a._id)}">`
+			+ `${escapeHtml(a.label)} <span>${_nlPct(a.probabilite)}${a.conditionne ? ' · si…' : ''}</span> ↗</button>`).join('')
 			+ `</div>`;
 	} else if (!generique) {
 		html += `<div class="la-warn">⚠ Nulle part ailleurs : retiré d'ici, ce PNJ ne serait plus joignable (dialogue et services).</div>`;
@@ -2205,7 +2022,7 @@ function _nlClesConserveesHtml(l) {
 	const possedees = ['character', 'nom', 'portrait', 'probabilite', 'conditions', 'cases', 'montures'];
 	const autres = Object.keys(orig).filter(k => possedees.indexOf(k) === -1);
 	return autres.length
-		? `<div class="nlp-note" style="margin-top:8px;">Conservé tel quel : <i>${autres.map(_escHtml).join(', ')}</i></div>` : '';
+		? `<div class="nlp-note" style="margin-top:8px;">Conservé tel quel : <i>${autres.map(escapeHtml).join(', ')}</i></div>` : '';
 }
 
 function _nlMajResume() {
@@ -2222,7 +2039,7 @@ function _nlMajEcurieSelect() {
 	const sel = _nlEl('nl-ecurie-ligne');
 	if (!sel) return;
 	sel.innerHTML = nlPnjLignes.length
-		? nlPnjLignes.map((l, r) => `<option value="${r}"${l.ecurie ? ' selected' : ''}>${r + 1} — ${_escHtml(_nlNomAffiche(l))}</option>`).join('')
+		? nlPnjLignes.map((l, r) => `<option value="${r}"${l.ecurie ? ' selected' : ''}>${r + 1} — ${escapeHtml(_nlNomAffiche(l))}</option>`).join('')
 		: `<option value="">(aucun PNJ : ajoutez-en un)</option>`;
 }
 
@@ -2232,23 +2049,6 @@ function _nlMajEntete(r) {
 	if (nom) nom.textContent = _nlNomAffiche(l);
 	const badges = document.querySelector(`#nl-pnj-liste [data-badges-ligne="${r}"]`);
 	if (badges) badges.innerHTML = _nlBadgesHtml(l, r, _pnjDoublons(nlPnjLignes));
-}
-
-// La liste de clauses désignée par `cheminListe` ("" = la racine, "0/ou" = le `ou` de la 1re).
-function _nlListeClauses(l, cheminListe) {
-	let liste = l.conditions;
-	const segs = cheminListe ? String(cheminListe).split('/') : [];
-	for (let k = 0; k < segs.length; k += 2) liste = liste[parseInt(segs[k], 10)].ou;
-	return liste;
-}
-
-// Une clause : la liste qui la porte et son indice.
-function _nlClauseA(l, chemin) {
-	const segs = String(chemin).split('/');
-	return {
-		liste: _nlListeClauses(l, segs.slice(0, -1).join('/')),
-		index: parseInt(segs[segs.length - 1], 10),
-	};
 }
 
 function _nlPnjClic(ev) {
@@ -2281,19 +2081,12 @@ function _nlPnjClic(ev) {
 	case 'basculer':
 		l.ouvert = !l.ouvert;
 		break;
-	case 'ajouter-clause': {
-		const vocab = _nlVocab();
-		const cle = vocab.cles.indexOf('quete_active') !== -1 ? 'quete_active' : (vocab.cles[0] || 'quete_active');
-		_nlListeClauses(l, b.dataset.chemin).push({ [cle]: cle === 'ou' ? [] : {} });
+	case 'ajouter-clause':
+	case 'retirer-clause':
+		condGeste(l.conditions, act, b.dataset.chemin, _nlVocab());
+		if (act === 'retirer-clause') l.clauseErreurs = {};   // les indices ont glissé
 		l.auto = false;
 		break;
-	}
-	case 'retirer-clause': {
-		const { liste, index } = _nlClauseA(l, b.dataset.chemin);
-		liste.splice(index, 1);
-		l.clauseErreurs = {};   // les indices ont glissé
-		break;
-	}
 	case 'json':
 		if (l.json === null) {
 			l.json = JSON.stringify(l.conditions, null, 2);
@@ -2371,29 +2164,12 @@ function _nlPnjSaisie(ev) {
 		}
 		const err = document.querySelector(`#nl-pnj-liste [data-err-json="${r}"]`);
 		if (err) err.textContent = l.jsonErreur;
-	} else if (d.cleClause) {
-		const { liste, index } = _nlClauseA(l, d.chemin);
-		liste[index] = el.value === 'ou' ? { ou: [] } : { [el.value]: {} };
-		l.clauseErreurs = {};
-	} else if (d.sous) {
-		const { liste, index } = _nlClauseA(l, d.chemin);
-		const clause = liste[index];
-		const cle = Object.keys(clause)[0];
-		const v = _valeurDepuisBrut(el.value, _genreSousFiltre(d.sous));
-		if (v === undefined) delete clause[cle][d.sous]; else clause[cle][d.sous] = v;
-		redessiner = false;   // un <select> de sous-filtre ne change pas la forme de la carte
-	} else if (d.jsonClause) {
-		const { liste, index } = _nlClauseA(l, d.chemin);
-		try {
-			const v = JSON.parse(el.value);
-			if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error('une clause est un objet');
-			liste[index] = v;
-			delete l.clauseErreurs[d.chemin];
-		} catch (e) {
-			l.clauseErreurs[d.chemin] = e.message;
+	} else if (d.chemin !== undefined) {
+		redessiner = condSaisie(l.conditions, el, _nlVocab(), l.clauseErreurs);
+		if (d.jsonClause) {
+			const err = document.querySelector(`#nl-pnj-liste [data-err-clause="${d.chemin}"][data-ligne="${r}"]`);
+			if (err) err.textContent = l.clauseErreurs[d.chemin] || '';
 		}
-		const err = document.querySelector(`#nl-pnj-liste [data-err-clause="${r}|${d.chemin}"]`);
-		if (err) err.textContent = l.clauseErreurs[d.chemin] || '';
 	} else {
 		return;
 	}
@@ -2502,10 +2278,10 @@ function _nlRenderCapacites() {
 		const parCat = _capaciteAccordee(cap, cat, sousCat);
 		const coche = parCat || !!nlCapacites[cap.id];
 		return `<label class="nl-cap${parCat ? ' par-categorie' : ''}">
-			<input type="checkbox" data-cap="${_escHtml(cap.id)}" ${coche ? 'checked' : ''} ${parCat ? 'disabled' : ''}
+			<input type="checkbox" data-cap="${escapeHtml(cap.id)}" ${coche ? 'checked' : ''} ${parCat ? 'disabled' : ''}
 				onchange="_nlCapacite(this)">
-			<span class="t"><b>${_escHtml(cap.label)}</b>
-				<span class="n">${_escHtml(cap.note)}</span></span>
+			<span class="t"><b>${escapeHtml(cap.label)}</b>
+				<span class="n">${escapeHtml(cap.note)}</span></span>
 		</label>`;
 	}).join('') || `<div style="padding:8px;font-size:.66rem;color:#666;">Aucune capacité au catalogue.</div>`;
 
@@ -2568,10 +2344,10 @@ function _nlRenderMontures() {
 	_nlEl('nl-montures-liste').innerHTML = liste.map(id => {
 		const e = especesDefs[id];
 		return `<label class="nl-cap">
-			<input type="checkbox" data-espece="${_escHtml(id)}" ${nlMontures.indexOf(id) !== -1 ? 'checked' : ''}
+			<input type="checkbox" data-espece="${escapeHtml(id)}" ${nlMontures.indexOf(id) !== -1 ? 'checked' : ''}
 				onchange="_nlMonture(this)">
-			<span class="t"><b>${_escHtml(e.nom || id)}</b>
-				<span class="n">${_escHtml(id)}</span></span>
+			<span class="t"><b>${escapeHtml(e.nom || id)}</b>
+				<span class="n">${escapeHtml(id)}</span></span>
 		</label>`;
 	}).join('');
 }
@@ -2715,7 +2491,7 @@ function _djOuvrir() {
 function _djRemplirDonjons(choisi) {
 	const sel = _nlEl('dj-donjon');
 	sel.innerHTML = _djDonjons().map(d =>
-		`<option value="${_escAttr(d._id)}">${_escHtml((d.nom || d._id) + ' — ' + d._id)}</option>`).join('')
+		`<option value="${escapeHtml(d._id)}">${escapeHtml((d.nom || d._id) + ' — ' + d._id)}</option>`).join('')
 		+ `<option value="${DJ_NOUVEAU}">➕ Nouveau donjon…</option>`;
 	sel.value = choisi;
 }
@@ -2738,7 +2514,7 @@ function _djRemplirPortail(valeur) {
 	const lieux = ((creationOptions && creationOptions.lieux) || []).slice();
 	if (valeur && !lieux.some(l => l._id === valeur)) lieux.unshift({ _id: valeur, label: '', categorie: '' });
 	_nlEl('dj-portail').innerHTML = `<option value="">— aucun —</option>`
-		+ lieux.map(l => `<option value="${_escAttr(l._id)}">${_escHtml(_cxLibelle(l) + ' (' + l._id + ')')}</option>`).join('');
+		+ lieux.map(l => `<option value="${escapeHtml(l._id)}">${escapeHtml(_cxLibelle(l) + ' (' + l._id + ')')}</option>`).join('');
 	_nlEl('dj-portail').value = valeur;
 }
 
@@ -2746,7 +2522,7 @@ function _djRemplirGardiens(valeur) {
 	const pnjs = ((creationOptions && creationOptions.pnj) || []).slice();
 	if (valeur && !pnjs.some(p => p._id === valeur)) pnjs.unshift({ _id: valeur, nom: valeur });
 	_nlEl('dj-gardien').innerHTML = `<option value="">— choisir —</option>`
-		+ pnjs.map(p => `<option value="${_escAttr(p._id)}">${_escHtml((p.nom || p._id) + ' — ' + p._id)}</option>`).join('');
+		+ pnjs.map(p => `<option value="${escapeHtml(p._id)}">${escapeHtml((p.nom || p._id) + ' — ' + p._id)}</option>`).join('');
 	_nlEl('dj-gardien').value = valeur || '';
 }
 
@@ -2760,10 +2536,10 @@ function _djRenderEspeces() {
 	const liste = orphelines.concat(toutes)
 		.filter(e => !f || (`${e._id} ${e.nom || ''}`).toLowerCase().indexOf(f) !== -1);
 	_nlEl('dj-especes').innerHTML = liste.map(e => `<label class="nl-cap">
-			<input type="checkbox" data-espece="${_escAttr(e._id)}" ${djEspeces.indexOf(e._id) !== -1 ? 'checked' : ''}
+			<input type="checkbox" data-espece="${escapeHtml(e._id)}" ${djEspeces.indexOf(e._id) !== -1 ? 'checked' : ''}
 				onchange="_djEspece(this)">
-			<span class="t"><b>${_escHtml(e.nom || e._id)}</b>
-				<span class="n">${_escHtml(e._id)}${e.orpheline ? ' — introuvable en base' : ''}</span></span>
+			<span class="t"><b>${escapeHtml(e.nom || e._id)}</b>
+				<span class="n">${escapeHtml(e._id)}${e.orpheline ? ' — introuvable en base' : ''}</span></span>
 		</label>`).join('')
 		|| `<div style="padding:8px;font-size:.66rem;color:#666;">Aucune espèce ne correspond.</div>`;
 	_djMajCompteEspeces();
@@ -2843,8 +2619,8 @@ function _djRenderPassages() {
 	const nomDe = lid => { const l = lieux.find(x => x._id === lid); return (l && l.label) || lid; };
 	_nlEl('dj-passages').innerHTML = passages.map(p => `<div class="dj-passage">
 			<span class="dj-badge${p.surface ? ' surface' : ''}">${p.surface ? 'surface' : 'étage'}</span>
-			<span class="v">[${p.pos[0]},${p.pos[1]}] → ${_escHtml(nomDe(p.vers))} [${p.versPos[0]},${p.versPos[1]}]</span>
-			${ici ? `<button type="button" class="btn btn-inline" style="font-size:.6rem;" data-passage="${_escAttr(p.id)}">✏️</button>` : ''}
+			<span class="v">[${p.pos[0]},${p.pos[1]}] → ${escapeHtml(nomDe(p.vers))} [${p.versPos[0]},${p.versPos[1]}]</span>
+			${ici ? `<button type="button" class="btn btn-inline" style="font-size:.6rem;" data-passage="${escapeHtml(p.id)}">✏️</button>` : ''}
 		</div>`).join('') || `<div class="nlp-note">Aucun passage.</div>`;
 	const warn = [];
 	if (!cxIdsCharges) warn.push('⚠ Connexions illisibles : passages non vérifiés.');
@@ -3068,7 +2844,7 @@ async function enregistrerLieuEdite() {
 	creationOptions = null;
 	await LIEUX_HOTE.apresEcriture({ lieu: doc });
 	const mentionDonjon = donjonsEcrits.length
-		? ` Donjon : ${donjonsEcrits.map(d => `<span>${_escHtml(d._id)}</span>`).join(', ')}.` : '';
+		? ` Donjon : ${donjonsEcrits.map(d => `<span>${escapeHtml(d._id)}</span>`).join(', ')}.` : '';
 	LIEUX_HOTE.statut(`Lieu <span>${doc._id}</span> mis à jour.` + mentionDonjon + _nlMentionControle(controle));
 }
 
@@ -3240,8 +3016,8 @@ function lfVoirPortrait(i) {
 	lfEtat.portraitAffiche = true;
 	_lfRendreMap(
 		`<button class="lf-backbtn" onclick="lfImageLieu()"><span class="chevron-retour" aria-hidden="true">‹</span> Revenir à l'image du lieu</button>`
-		+ `<div class="lf-portrait-nom">${_escHtml(p.nom)}</div>`
-		+ `<div class="lf-map-scroll"><img class="lf-img-fit" src="{{ url_for('pnj', path='') }}${encodeURIComponent(p.portrait)}" alt="${_escHtml(p.nom)}"></div>`);
+		+ `<div class="lf-portrait-nom">${escapeHtml(p.nom)}</div>`
+		+ `<div class="lf-map-scroll"><img class="lf-img-fit" src="{{ url_for('pnj', path='') }}${encodeURIComponent(p.portrait)}" alt="${escapeHtml(p.nom)}"></div>`);
 }
 
 async function openLieuFiche(destId) {
@@ -3298,8 +3074,8 @@ async function openLieuFiche(destId) {
 			? `<ul class="lf-sublist">${lfEtat.pnjs.map((p, i) => `<li class="lf-subitem">` + (p.portrait
 				? `<button class="lf-subbtn lf-pnjbtn lf-pnjbtn-on" onclick="lfVoirPortrait(${i})">`
 					+ `<img class="lf-pnj-thumb" src="{{ url_for('pnj', path='') }}${encodeURIComponent(p.portrait)}" alt="">`
-					+ `<span class="lf-pnj-nom">🗣 ${_escHtml(p.nom)}</span></button>`
-				: `<div class="lf-subbtn lf-pnjbtn lf-pnjbtn-off"><span class="lf-pnj-nom">🗣 ${_escHtml(p.nom)}`
+					+ `<span class="lf-pnj-nom">🗣 ${escapeHtml(p.nom)}</span></button>`
+				: `<div class="lf-subbtn lf-pnjbtn lf-pnjbtn-off"><span class="lf-pnj-nom">🗣 ${escapeHtml(p.nom)}`
 					+ `<span class="lf-pnj-sansportrait">aucun portrait</span></span></div>`)
 				+ `</li>`).join('')}</ul>`
 			: `<div class="lf-empty">Aucun</div>`);

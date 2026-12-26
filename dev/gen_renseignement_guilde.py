@@ -15,7 +15,6 @@
 # Sortie (/admin → Import en masse) : jsons/renseignement_guilde_a_importer.json
 
 import copy
-import glob
 import json
 import os
 import sys
@@ -27,6 +26,7 @@ sys.path.insert(0, os.path.join(RACINE, "dev"))
 import gen_renseignement  # noqa: E402
 from utils import lint_dialogues  # noqa: E402
 from utils import renseignement  # noqa: E402
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 SORTIE = "jsons/renseignement_guilde_a_importer.json"
 CATEGORIE_COMPTOIR = "guilde_aventurier_comptoir"
@@ -54,13 +54,6 @@ def avec_service(pnj: dict) -> dict | None:
 		choix.append(dict(CHOIX, action=dict(CHOIX["action"])))
 	noeuds[NOEUD] = {"texte": TEXTE, "choix": [{"id": "retour", "label": "« Merci. »", "next": depart}]}
 	return doc
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
-	return dumps[-1]
 
 
 def main() -> None:

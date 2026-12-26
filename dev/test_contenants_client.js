@@ -17,6 +17,7 @@
 
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const TEMPLATE = path.join(__dirname, '..', 'templates', 'play_town_telluris.html');
@@ -93,7 +94,6 @@ test('durée courte : jamais « 0 min » ni négatif', () => {
 
 // ── Transmettre depuis le contenu (⇄) : aucune garde de charge du sac côté client ──
 // Classe de bug : le bouton greffé hors de la ligne, ou adressé au sac au lieu du contenant.
-globalThis.escapeHtml = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 vm.runInThisContext(extraire('_pcfLigne'));
 vm.runInThisContext(require('fs').readFileSync(path.join(__dirname, '..', 'templates', 'scripts', 'transmettre.js'), 'utf8'));
 for (const nom of ['_grpRentre']) vm.runInThisContext(extraire(nom));
@@ -106,7 +106,7 @@ test('ligne du contenu : ← sortir ET ⇄ transmettre, dans la même ligne, adr
 	assert.ok(/^<div class="sh-inv-item">[\s\S]*_ctnSortir[\s\S]*ouvrirTransmettre\(event, this\)">⇄<\/button><\/div>$/.test(html));
 	assert.ok(!/disabled/.test(trm), 'trop lourd pour le sac ne bloque pas le menu');
 	assert.ok(/data-idx="2"/.test(trm) && /data-item="item:pierre"/.test(trm));
-	const lu = JSON.parse(trm.match(/data-trm-src="([^"]*)"/)[1].replace(/&#34;/g, '"'));
+	const lu = JSON.parse(trm.match(/data-trm-src="([^"]*)"/)[1].replace(/&quot;/g, '"'));
 	assert.deepStrictEqual(lu, src);
 });
 
@@ -151,7 +151,7 @@ test('panneau 👥 : _grpRentre vers un contenant', () => {
 // Combat : clés d'attribution et jauges (templates/combat_telluris.html).
 const COMBAT = path.join(__dirname, '..', 'templates', 'combat_telluris.html');
 const jsCombat = scriptsInline(lireAvecIncludes(COMBAT));
-for (const nom of ['lootMembers', 'lootContenants', 'lootCle', 'lootJauge', '_lootEsc']) {
+for (const nom of ['lootMembers', 'lootContenants', 'lootCle', 'lootJauge']) {
 	vm.runInThisContext(extraire(nom, jsCombat));
 }
 globalThis.state = {
@@ -177,7 +177,7 @@ test('butin : clé membre vs contenant, jauge du contenant', () => {
 });
 
 test('butin : le nom d\'un contenant est échappé', () => {
-	assert.strictEqual(_lootEsc('<b>"Fonte" d\'Ané</b>'), '&lt;b&gt;&quot;Fonte&quot; d&#39;Ané&lt;/b&gt;');
+	assert.strictEqual(escapeHtml('<b>"Fonte" d\'Ané</b>'), '&lt;b&gt;&quot;Fonte&quot; d&#39;Ané&lt;/b&gt;');
 });
 
 // ── Fenêtre 👜 : tri par nom et fiche au clic, comme le coffre et le panneau 👥 ──────
@@ -212,7 +212,7 @@ test('fenêtre 👜 : colonnes triées par nom, index d\'origine et fiche conser
 // ── ✏️ Renommer un contenant : même fiche, même formulaire que l'équipement ──────────
 // Classes de bug : bouton absent (la fiche d'un contenant est en mode 'mono'), nom courant non
 // pré-rempli, mauvais exemplaire adressé parmi plusieurs coffres identiques.
-for (const nom of ['escapeHtml', '_titreObjet', '_renommerBtn', '_ouvrirRenommage', '_renderMono']) vm.runInThisContext(extraire(nom));
+for (const nom of ['_titreObjet', '_renommerBtn', '_ouvrirRenommage', '_renderMono']) vm.runInThisContext(extraire(nom));
 vm.runInThisContext('async ' + extraire('_validerRenommage'));
 (async () => {
 	const coffre = { _id: 'item:coffre', nom: 'Herbes', nom_origine: 'Coffre', slots: [], contenant: { capacite_kg: 100, accessible: true } };

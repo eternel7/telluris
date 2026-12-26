@@ -21,10 +21,10 @@
 # par process.
 
 import argparse
-import glob
 import json
 import os
 import sys
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if RACINE not in sys.path:
@@ -77,13 +77,6 @@ def delta(especes: list, rangs: dict) -> list:
 			continue
 		out.append(avec_armure(doc, voulu))
 	return out
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
-	return dumps[-1]
 
 
 def charger(chemin: str) -> list:

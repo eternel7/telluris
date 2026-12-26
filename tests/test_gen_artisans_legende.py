@@ -13,7 +13,8 @@ import pytest
 from models import character_stats
 from tests.libelles_liens import libelles_inverses
 from tests.vue_generee import VueGeneree
-from utils import artisans_legende, commande, horaires, lint_dialogues, marche, pnj
+from utils import artisans_legende, commande, horaires, lint_dialogues, marche
+from tests.choix_visibles import visibles  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _spec = importlib.util.spec_from_file_location("gen_artisans_legende",
@@ -33,8 +34,7 @@ RUMEURS = {G.HALTE: G.HRAFNHILDR, G.LONG_NAVIRE: G.EYVINDR, G.ARSENAL: G.YRSA, G
 
 def _visibles(pid, noeud="accueil", actives=(), reussies=(), **flags):
 	doc = DOCS[pid]
-	ctx = {"quetes_actives": set(actives), "quetes_reussies": set(reussies), "flags": flags}
-	return {c["id"] for c in pnj._choix_visibles(doc, noeud, ctx)}
+	return visibles(doc, noeud, actives=actives, reussies=reussies, flags=flags)
 
 
 def test_le_generateur_ne_produit_aucune_faute():

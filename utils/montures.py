@@ -27,7 +27,6 @@
 # from-import) — elles sont réglables à chaud depuis /admin.
 
 import random
-import time
 import uuid
 
 from db.config import get_doc
@@ -38,15 +37,12 @@ from utils.characters import (
 	sync_equipment_bonus,
 )
 from utils.consommables import caracts_avec_buffs
+from utils.commun import now_epoch
 
 ESPECE_BAGAGE = "espece:bagage"
 
 # Les 8 caractéristiques, dans l'ordre de `espece.base_attributes`.
 CARACTS = ["V", "F", "R", "Ag", "Vol", "Int", "Cha", "Ch"]
-
-
-def now_epoch() -> int:
-	return int(time.time())
 
 
 # ── Le lieu vendeur ──────────────────────────────────────────────────────────────

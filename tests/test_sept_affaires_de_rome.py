@@ -15,7 +15,8 @@ import pytest
 
 from db.config import suivre_modele
 from tests.libelles_liens import libelles_inverses
-from utils import acces, enigmes, lint_dialogues, pnj
+from utils import acces, enigmes, lint_dialogues
+from tests.choix_visibles import visibles  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _DUMPS = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
@@ -62,9 +63,7 @@ def _visibles(pid, actives=(), reussies=(), resolues=(), passages=None, noeud="a
 	offre = ((MONDE[pid]["services"] or {}).get("apport") or {}).get("offre") or {}
 	flags.setdefault("don_recu", False)
 	flags["apport_offert"] = bool(offre) and offre["id"] not in set(actives) | set(reussies)
-	contexte = {"quetes_actives": set(actives), "quetes_reussies": set(reussies), "flags": flags,
-				"enigmes_resolues": set(resolues), "passages": passages or {}, "intro_raison": None}
-	return {c["id"] for c in pnj._choix_visibles(MONDE[pid], noeud, contexte)}
+	return visibles(MONDE[pid], noeud, actives=actives, reussies=reussies, flags=flags, enigmes=resolues, passages=passages)
 
 
 def _avec(ids, *debuts):

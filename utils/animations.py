@@ -26,6 +26,7 @@
 import re
 
 from models import character_stats
+from utils.commun import entier as _as_int
 
 # Sens de lecture des LIGNES dans la feuille. `haut_bas` (le DÉFAUT) = la première image
 # est sur la ligne du HAUT, cas de la grande majorité des feuilles du commerce ; `bas_haut`
@@ -101,13 +102,6 @@ CLES_PAYLOAD = (
 	# Son. Champ absent ⇒ animation muette, comme avant.
 	"son", "son_debut_ms", "son_fin_ms", "son_volume",
 )
-
-
-def _as_int(valeur, defaut: int = 0) -> int:
-	try:
-		return int(valeur)
-	except (TypeError, ValueError):
-		return defaut
 
 
 def _as_float(valeur, defaut: float = 0.0) -> float:

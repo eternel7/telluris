@@ -19,10 +19,10 @@
 #
 # Usage : python dev/gen_rang_max_lutecia.py [jsons/telluris-dump-….json]
 
-import glob
 import json
 import os
 import sys
+from dumps import dernier_dump  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSONS = os.path.join(RACINE, "jsons")
@@ -44,13 +44,6 @@ RANG_SOMMET = (
 	"maintenant, personne ne vous le confiera. Il faudra aller le chercher vous-même — et revenir me "
 	"le raconter. Je l'écrirai. » Un léger sourire. « Ce sera la première fois. »"
 )
-
-
-def dernier_dump():
-	dumps = sorted(glob.glob(os.path.join(JSONS, "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("Aucun dump dans jsons/")
-	return dumps[-1]
 
 
 def comptoir(doc):

@@ -36,6 +36,7 @@ import random
 from utils import donjon
 from utils import pieges as pieges_util
 from utils.characters import tirer_poids
+from utils.commun import entier as _as_int
 
 NOM_DEFAUT = "Coffre"
 ICON_DEFAUT = "🧰"
@@ -60,13 +61,6 @@ QUANTITE_MAX = 20
 
 # Portée (Chebyshev) à laquelle on ouvre un coffre : au contact, comme on ramasse.
 PORTEE_OUVERTURE = 1
-
-
-def _as_int(valeur, defaut: int = 0) -> int:
-	try:
-		return int(valeur)
-	except (TypeError, ValueError):
-		return defaut
 
 
 def _borne(valeur: int, mini: int, maxi: int) -> int:

@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const src = fs.readFileSync(path.join(__dirname, '..', 'templates', 'play_town_telluris.html'), 'utf8');
@@ -36,7 +37,6 @@ function extraire(nom) {
 
 ['_prixTexte', '_guideTarifTexte', '_guideSujetTexte', '_guidePied', '_guideActions', '_guideDepartEtat']
 	.forEach(n => vm.runInThisContext(extraire(n)));
-globalThis.escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 function test(nom, fn) { fn(); console.log('ok -', nom); }
 
@@ -53,7 +53,7 @@ test('le prix n\'est annoncé que sur une réponse payante', () => {
 
 test('pied : métier échappé et prix de la question', () => {
 	const html = _guidePied({ metier_label: '<b>', question_cuivre: 5 });
-	assert.ok(html.includes('&lt;b>') && html.includes('5 cu la question'));
+	assert.ok(html.includes('&lt;b&gt;') && html.includes('5 cu la question'));
 });
 
 test('départ : le sac plein prévient sans retenir', () => {

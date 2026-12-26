@@ -28,6 +28,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const TEMPLATE = path.join(__dirname, '..', 'templates', 'admin_map_editor.html');
@@ -53,11 +54,11 @@ for (const f of ['_capaciteAccordee', '_capacitesDe', '_tagsApres', '_fusionLieu
 				 '_escRe', '_nlImageServie', '_portraitsPourCategorie', '_nomDepuisPortrait',
 				 '_casesEnTexte', '_casesDepuisTexte', '_basculerCase',
 				 '_probaLue', '_nlLigneDepuisEntree', '_fusionPnjEntrees', '_pnjDoublons',
-				 '_probaPersonne', '_lieuxDuPnj',
-				 '_genreSousFiltre', '_brutDepuisValeur', '_valeurDepuisBrut',
-				 '_clauseRepresentable', '_clausesFautives']) {
+				 '_probaPersonne', '_lieuxDuPnj']) {
 	vm.runInThisContext(extraire(f));
 }
+// Constructeur de conditions, commun à /admin/dialogues.
+vm.runInThisContext(fs.readFileSync(path.join(__dirname, '..', 'templates', 'scripts', 'conditions_editeur.js'), 'utf8'));
 
 let passes = 0, echecs = 0;
 function t(nom, fn) {
@@ -673,6 +674,33 @@ t('passages : une borne est un ENTIER, jamais un texte', () => {
 	assert.strictEqual(_valeurDepuisBrut('', 'entier'), undefined);
 	assert.strictEqual(_clauseRepresentable({ passages: { lieu: 'lieu:x', min: '4' } }, VOCAB), false);
 	assert.strictEqual(_clauseRepresentable({ passages: { lieu: 'lieu:x', min: 4.5 } }, VOCAB), false);
+});
+
+t('conditions à valeur texte, période et flag : chacune son champ', () => {
+	const v = Object.assign({}, VOCAB, { cles: VOCAB.cles.concat(['periode', 'commission_donjon']),
+		textes: { commission_donjon: 'donjon:' }, flags: ['don_recu'] });
+	for (const c of [{ periode: 'nuit' }, { commission_donjon: 'donjon:x' }, { don_recu: false }]) {
+		assert.ok(_clauseRepresentable(c, v), JSON.stringify(c));
+	}
+	assert.ok(!_clauseRepresentable({ don_recu: true }, VOCAB), 'un flag n’a pas de sens sur un lieu');
+	const html = condClausesHtml([{ commission_donjon: '"><b' }, { don_recu: false }], { attrs: 'data-ligne="0"', vocab: v });
+	assert.ok(html.includes('&quot;&gt;&lt;b') && !html.includes('"><b'));
+	assert.strictEqual(_clausesFautives([{ commission_donjon: '' }]).length, 1);
+});
+
+t('gestes du constructeur : ajouter, changer de clé, saisir, retirer, jusque dans un ou', () => {
+	const l = [], err = {};
+	const saisir = (dataset, value) => condSaisie(l, { dataset, value }, VOCAB, err);
+	condGeste(l, 'ajouter-clause', '', VOCAB);
+	assert.strictEqual(saisir({ chemin: '0', cleClause: '1' }, 'ou'), true);
+	condGeste(l, 'ajouter-clause', '0/ou', VOCAB);
+	saisir({ chemin: '0/ou/0', cleClause: '1' }, 'passages');
+	assert.strictEqual(saisir({ chemin: '0/ou/0', sous: 'min' }, '3'), false);
+	assert.deepStrictEqual(l, [{ ou: [{ passages: { min: 3 } }] }]);
+	saisir({ chemin: '0/ou/0', jsonClause: '1' }, '{illisible');
+	assert.ok(err['0/ou/0']);
+	condGeste(l, 'retirer-clause', '0/ou/0', VOCAB);
+	assert.deepStrictEqual(l, [{ ou: [] }]);
 });
 
 console.log('\n── Fusion : les tags, en édition ──');

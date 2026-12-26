@@ -17,7 +17,6 @@
 #
 #   python dev/gen_influence_lutecia.py [dump]  →  jsons/influence_lutecia_a_importer.json
 
-import glob
 import json
 import os
 import sys
@@ -27,6 +26,7 @@ sys.path.insert(0, RACINE)
 
 from utils import influence  # noqa: E402
 from utils import lint_dialogues  # noqa: E402
+from dumps import dernier_dump  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "jsons", "influence_lutecia_a_importer.json")
 LUTECIA = "lieu:lutecia"
@@ -249,13 +249,6 @@ def pnj_avec_antichambre(pnj_doc, pid, replique, reponse):
 		{"id": "partir", "label": "« Je repasserai. »", "next": "fin"},
 	]}
 	return doc
-
-
-def dernier_dump():
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("Aucun dump dans jsons/.")
-	return dumps[-1]
 
 
 def verifier(par_id, docs_personnalites):

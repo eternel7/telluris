@@ -21,6 +21,7 @@
 
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const { lireAvecIncludes, scriptsInline } = require('./_template_js');
@@ -39,7 +40,7 @@ function extraire(nom, source) {
 	throw new Error('accolades déséquilibrées dans ' + nom);
 }
 
-['_fbGarde', '_fbComptes', '_fbGroupesHtml', '_fbOrdre', '_sortedOrder', 'escapeHtml']
+['_fbGarde', '_fbComptes', '_fbGroupesHtml', '_fbOrdre', '_sortedOrder']
 	.forEach(n => vm.runInThisContext(extraire(n, js)));
 // Globale lue par `_fbOrdre` (semée ; `let` dans la page).
 globalThis._fbActifs = { vente: new Set(), achat: new Set(), commande: new Set() };

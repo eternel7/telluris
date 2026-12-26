@@ -45,6 +45,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 
 from utils import pieges  # noqa: E402  (module pur : aucune base)
+from dumps import dernier_dump  # noqa: E402
 
 DOSSIER_JSONS = os.path.join(RACINE, "jsons")
 SORTIE = os.path.join(DOSSIER_JSONS, "pieges_a_importer.json")
@@ -242,13 +243,6 @@ def _affiche(chemin) -> str:
 		return os.path.relpath(chemin, RACINE)
 	except ValueError:
 		return os.path.abspath(chemin)
-
-
-def dernier_dump() -> str:
-	dumps = sorted(glob.glob(os.path.join(DOSSIER_JSONS, "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("Aucun dump jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def docs_des_autres_imports() -> dict:

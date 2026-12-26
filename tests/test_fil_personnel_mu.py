@@ -10,7 +10,8 @@ import os
 
 import pytest
 
-from utils import lint_dialogues, pnj
+from utils import lint_dialogues
+from tests.choix_visibles import visibles  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _spec = importlib.util.spec_from_file_location("gen_fil_personnel_mu", os.path.join(RACINE, "dev", "gen_fil_personnel_mu.py"))
@@ -27,9 +28,7 @@ if _DUMPS:
 
 
 def _visibles(pid, noeud="accueil", reussies=(), actives=(), raison=None):
-	contexte = {"quetes_actives": set(actives), "quetes_reussies": set(reussies), "enigmes_resolues": set(),
-				"passages": {}, "intro_raison": raison}
-	return {c["id"] for c in pnj._choix_visibles(DOCS[pid], noeud, contexte)}
+	return visibles(DOCS[pid], noeud, actives=actives, reussies=reussies, raison=raison)
 
 
 def test_dialogues_sains_et_generation_idempotente():

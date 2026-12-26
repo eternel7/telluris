@@ -45,10 +45,12 @@ Voie du contenu **authoré** : relire le dump (source unique), n'injecter que le
 - **Idempotent par construction** : une valeur calculée ne lit pas le champ qu'elle écrit (`gen_armure_naturelle` mesure le rang SANS `armure_naturelle`) ; quand la sortie efface son propre critère (mot « flèche » réécrit par `gen_competences_armes`), une table d'exceptions EXPLICITE prend le relais.
 - **Jamais un doc `rules:*` réémis ENTIER** sans le relire au dump : `rules:world_variables` recopié écrase les réglages faits depuis dans `/admin`.
 - **La source écrite d'abord** : quand une doc porte les blocs (`docs/competences_vocations_3_6_10.md`), on retouche la doc puis on régénère, jamais la sortie.
-- **Dump frais** : un générateur prend `--dump` (le plus récent) ; une entrée qui lit un dump NOMMÉ meurt avec lui et part dans `dev/retires/`.
+- **Dump frais** : un générateur prend `--dump` (le plus récent, `dev/dumps.py` : `dernier_dump`, `dump_demande`, `docs_du_dernier_dump`) ; une entrée qui lit un dump NOMMÉ meurt avec lui et part dans `dev/retires/`.
 - **Analyser, puis corriger** : un rapport en lecture seule (`gen_analyse_armes_armures`, `audit_economy`), puis un générateur de corrections à tables FIGÉES, décidées.
 - **Données partagées** entre générateurs dans un module commun (`dev/legendaires_table.py`) ; une table qui tire `utils.*` se charge APRÈS `brancher_moteur` (table différée).
 - **Un seul fichier par demande** (CLAUDE.md §18) : assembler les bibliothèques de plusieurs générateurs en une sortie (`gen_voisins_france`, `gen_spec_caves_negoces`).
+
+- **Lots d'images** : suivi commun dans `gen_images_magasins.py` (`manifeste_lot`, `lot_a_recuperer`, `solder_lot`, `annoncer_cout`), jamais recopié.
 
 ### Scripts retirés — `dev/retires/`
 Scripts gardés pour l'historique, **jamais relancés** : dump figé disparu, ou sortie qui écraserait l'état actuel (import = PUT complet). Liste et raison de chacun : `dev/retires/README.md`. Hors du catalogue ; `_py` / `_node` lèvent sur un chemin sous `retires/` ou hors de `dev/` (`_refuser_retire`, dès le chargement du module). Verrouillé par `tests/test_dev_tools.py` : chaque script du catalogue existe hors des retirés, chaque retiré a sa ligne au README. Retirer un script : `git mv` + entrée du catalogue + ligne au README.

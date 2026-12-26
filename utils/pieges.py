@@ -32,6 +32,7 @@
 
 import random
 import re
+from utils.commun import entier as _as_int
 
 # Tag codifié d'une salle : `pieges_<quantite>_<danger>`. Underscore, comme `essence_<x>`
 # (utils/bois.py) : le `:` est réservé aux `_id`.
@@ -118,13 +119,6 @@ _TERRAIN_FALAISE = 3
 # Bornes du bloc `pose_piege` d'une compétence.
 POSE_ZONE_MAX = 3
 POSE_PORTEE_MAX = 3
-
-
-def _as_int(valeur, defaut: int = 0) -> int:
-	try:
-		return int(valeur)
-	except (TypeError, ValueError):
-		return defaut
 
 
 def _borne(valeur: int, mini: int, maxi: int) -> int:

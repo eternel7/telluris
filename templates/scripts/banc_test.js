@@ -63,16 +63,10 @@ function bancEcheance(expireAt, maintenant) {
 	return 'échéance dans ' + (h ? h + ' h ' + String(m).padStart(2, '0') : m + ' min');
 }
 
-function bancEchapper(s) {
-	return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({
-		'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-	}[ch]));
-}
-
 // Une carte de quête du panneau. Les ids partent en `data-*` (échappés), jamais dans un
 // `onclick="…('${x}')"` (Convention §9).
 function bancHtmlQuete(q, maintenant) {
-	const e = bancEchapper;
+	const e = escapeHtml;
 	const echeance = bancEcheance(q.expire_at, maintenant);
 	const aller = (q.destinations || []).map(d =>
 		`<button type="button" class="banc-mini" data-banc="aller" data-quete="${e(q.id)}" data-cle="${e(d.cle)}">🧭 ${e(d.label)}</button>`
@@ -154,9 +148,9 @@ function installerBancTest() {
 				data.horloge_h ? `(déjà +${data.horloge_h} h)` : '';
 			if (!selCond.options.length) {
 				selCond.innerHTML = (data.conditions || []).map(c =>
-					`<option value="${bancEchapper(c)}">${bancEchapper(c)}</option>`).join('');
+					`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
 				selRang.innerHTML = (data.rangs || []).map(r =>
-					`<option value="${bancEchapper(r)}">${bancEchapper(r)}</option>`).join('');
+					`<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
 				majChampsCondition();
 			}
 			const cite = document.getElementById('banc-cond-cite');

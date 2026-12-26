@@ -36,7 +36,6 @@
 # Usage : python dev/gen_route_saint_denis.py [jsons/telluris-dump-….json]
 
 import copy
-import glob
 import json
 import os
 import sys
@@ -49,6 +48,7 @@ from gen_genres_especes import accord_de  # noqa: E402
 from gen_jetons_especes import TABLE as JETONS  # noqa: E402
 from gen_loups_garous import _carcasse  # noqa: E402
 from gen_vampires import _attrs  # noqa: E402
+from dumps import dump_demande as dernier_dump  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSONS = os.path.join(RACINE, "jsons")
@@ -721,15 +721,6 @@ def docs_serpent(base: dict) -> list:
 def charger(chemin):
 	with open(chemin, encoding="utf-8") as f:
 		return json.load(f)
-
-
-def dernier_dump(argv):
-	if len(argv) > 1:
-		return argv[1]
-	dumps = sorted(glob.glob(os.path.join(JSONS, "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("Aucun dump jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def generer(base: dict) -> list:

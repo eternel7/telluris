@@ -34,9 +34,9 @@
 # Usage : python dev/gen_sons.py
 # Sortie (à coller dans /admin → Import en masse) : jsons/sons_a_importer.json
 
-import glob
 import json
 import os
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = "jsons/sons_a_importer.json"
@@ -176,13 +176,6 @@ SONS_FEUILLES = {
 def _capacite_active(doc: dict) -> bool:
 	return doc.get("type") == "sort" or (doc.get("type") == "competence"
 										  and doc.get("mode") != "passive")
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
-	return dumps[-1]
 
 
 def charger(chemin: str) -> list:

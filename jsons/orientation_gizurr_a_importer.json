@@ -1,0 +1,1648 @@
+[
+ {
+  "_id": "pnj:aelis_de_montfaucon_hekla",
+  "type": "pnj",
+  "nom": "Aélis de Montfaucon",
+  "race": "humain",
+  "portrait": "architecte_Aélis_de_Montfaucon_souriante_transparent.webp",
+  "description": "Aélis de Montfaucon, architecte, au seuil de l'Hekla : elle étudie le portail et attend le récit, sans le franchir.",
+  "dialogue": {
+   "noeud_depart": "accueil",
+   "noeuds": {
+    "accueil": {
+     "texte": "Aélis est assise devant une table de cuivre et de verre, au bord de la muraille. Elle mesure les fluctuations du gouffre sans le regarder. Elle lève les yeux, et vous vouvoie comme toujours. « Vous voilà. »",
+     "choix": [
+      {
+       "id": "offre",
+       "label": "« Je descends. »",
+       "next": "propose",
+       "condition": {
+        "quete_active": {
+         "id": "quete:la_descente_de_l_hekla",
+         "attendu": false
+        },
+        "quete_reussie": {
+         "id": "quete:la_descente_de_l_hekla",
+         "attendu": false
+        },
+        "apport_offert": true,
+        "passages": {
+         "lieu": "lieu:coeur_du_cocyte",
+         "max": 0
+        }
+       }
+      },
+      {
+       "id": "rappel",
+       "label": "« Vous m'attendez ? »",
+       "next": "rappel",
+       "condition": {
+        "apport_en_cours": true,
+        "apport_possible": false,
+        "passages": {
+         "lieu": "lieu:coeur_du_cocyte",
+         "max": 0
+        }
+       }
+      },
+      {
+       "id": "remettre",
+       "label": "Poser devant elle l'éclat de givre, et raconter.",
+       "condition": {
+        "apport_possible": true
+       },
+       "action": {
+        "service": "apport",
+        "op": "remettre"
+       }
+      },
+      {
+       "id": "mesures",
+       "label": "« Que mesurez-vous ? »",
+       "next": "mesures"
+      },
+      {
+       "id": "apres",
+       "label": "« Et maintenant ? »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:la_descente_de_l_hekla"
+        }
+       }
+      },
+      {
+       "id": "offre_fond",
+       "label": "« Je remonte du fond. »",
+       "next": "offre_fond",
+       "condition": {
+        "quete_active": {
+         "id": "quete:la_descente_de_l_hekla",
+         "attendu": false
+        },
+        "quete_reussie": {
+         "id": "quete:la_descente_de_l_hekla",
+         "attendu": false
+        },
+        "apport_offert": true,
+        "passages": {
+         "lieu": "lieu:coeur_du_cocyte",
+         "min": 1
+        }
+       }
+      },
+      {
+       "id": "rappel_fond",
+       "label": "« J'ai vu le fond. »",
+       "next": "rappel_fond",
+       "condition": {
+        "apport_en_cours": true,
+        "apport_possible": false,
+        "passages": {
+         "lieu": "lieu:coeur_du_cocyte",
+         "min": 1
+        }
+       }
+      },
+      {
+       "id": "fin",
+       "label": "(La laisser mesurer.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "mesures": {
+     "texte": "« Le souffle du seuil. Il fluctue, comme une respiration. » Elle tapote une aiguille. « À Mu, la porte était fermée et l'on sentait quelque chose pousser. Ici, la porte est ouverte, et rien ne pousse. On dirait que quelqu'un, de l'autre côté, tient la porte avec soin. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "propose": {
+     "texte": "Elle repose son compas. « À Mu, nous avions affaire à une porte qu'on avait fermée. Ici, nous allons entrer dans un lieu dont personne ne connaît les règles. Ne supposez pas que ce que vous avez appris à Mu vaut ici. On dit qu'en bas, la glace remplace le feu. Je n'en sais rien. » Un temps. « Je reste. Allez jusqu'au fond, et revenez me dire ce qu'il y a. Rapportez-moi quelque chose de là-bas, que je puisse mesurer. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je reviendrai. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       }
+      },
+      {
+       "id": "plus_tard",
+       "label": "« Pas encore. »",
+       "next": "fin"
+      }
+     ]
+    },
+    "accepte": {
+     "texte": "« Neuf cercles, si le poète florentin dit vrai. Il ne dit pas tout vrai. » Elle vous tend une lanterne. « Je vous attends ici. »",
+     "choix": [
+      {
+       "id": "route",
+       "label": "Passer la porte de fer.",
+       "next": "fin"
+      }
+     ]
+    },
+    "rappel": {
+     "texte": "« Je vous attends ici. Jusqu'au fond, et revenez. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "partiel": {
+     "texte": "« Ce n'est pas d'en bas. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "remis": {
+     "texte": "Aélis prend l'éclat à deux mains. Il ne fond pas, et le froid lui monte aux poignets. Vous racontez : les cercles, les geôliers, les détenus qui ne s'accordent sur rien, et au fond, dans la glace, celui dont ils ont conservé le nom. Elle écrit tout, sans vous interrompre une seule fois.",
+     "choix": [
+      {
+       "id": "comparer_parole",
+       "label": "« À Mu, j'ai vu un trône vide. »",
+       "next": "comparer_parole",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:la_mere_des_serpents"
+        }
+       }
+      },
+      {
+       "id": "comparer_combat",
+       "label": "« À Mu, nous n'avons vu que des fresques. »",
+       "next": "comparer_combat",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:la_mere_des_serpents",
+         "attendu": false
+        }
+       }
+      }
+     ]
+    },
+    "comparer_parole": {
+     "texte": "« Une demeure abandonnée, vue. Une prison habitée, vue. » Elle pose sa plume. « Hadès a quitté sa maison. Lucifer est captif dans la sienne, et ses geôliers le servent encore. » Elle regarde le gouffre. « Alors qu'est-il arrivé aux autres demeures du relevé ? Saint-Pierre. Un arbre du nord. »",
+     "choix": [
+      {
+       "id": "vers_gizurr",
+       "label": "« Et à Saint-Pierre, comment entre-t-on ? »",
+       "next": "vers_gizurr",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:la_descente_de_l_hekla"
+         },
+         {
+          "id": "quete:les_jeux_du_colisee",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_voix_de_marozia",
+          "attendu": false
+         }
+        ],
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
+        }
+       }
+      },
+      {
+       "id": "fin",
+       "label": "(Ne rien répondre.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "comparer_combat": {
+     "texte": "« Les fresques, et un seul mot sur une liste : demeure. » Elle relit sa page. « Ici, une prison habitée, vue. À Mu, une maison vide, peut-être. Pour vous, la comparaison reste une hypothèse. » Elle regarde le gouffre. « Si Hadès a quitté la sienne et si Lucifer est captif dans la sienne, qu'est-il arrivé aux autres demeures du relevé ? »",
+     "choix": [
+      {
+       "id": "vers_gizurr",
+       "label": "« Saint-Pierre est sur la liste. Comment y entre-t-on ? »",
+       "next": "vers_gizurr",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:la_descente_de_l_hekla"
+         },
+         {
+          "id": "quete:les_jeux_du_colisee",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_voix_de_marozia",
+          "attendu": false
+         }
+        ],
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
+        }
+       }
+      },
+      {
+       "id": "fin",
+       "label": "(Ne rien répondre.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "apres": {
+     "texte": "Aélis vous observe un moment, plus longtemps que d'habitude. « Vous avez changé. » Elle cherche un mot, ne le trouve pas. « Je ne sais pas quoi. Vous non plus, peut-être. » Elle revient à ses aiguilles. « Rome garde une autre porte marquée demeure. Celle de Saint-Pierre. »",
+     "choix": [
+      {
+       "id": "vers_gizurr",
+       "label": "« Et à Saint-Pierre, comment entre-t-on ? »",
+       "next": "vers_gizurr",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:la_descente_de_l_hekla"
+         },
+         {
+          "id": "quete:les_jeux_du_colisee",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_voix_de_marozia",
+          "attendu": false
+         }
+        ],
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
+        }
+       }
+      },
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "offre_fond": {
+     "texte": "Elle repose son compas, lentement, et regarde vos mains. Elles sont vides. « Racontez-moi tout ce que vous voudrez. Je ne pourrai rien en mesurer. » Ce n'est pas un reproche. « Accepteriez-vous d'y retourner ? Rapportez-moi quelque chose de là-bas. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je reviendrai. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       }
+      },
+      {
+       "id": "plus_tard",
+       "label": "« Pas encore. »",
+       "next": "fin"
+      }
+     ]
+    },
+    "rappel_fond": {
+     "texte": "« Et vous n'en avez rien rapporté. » Un linge plié en quatre attend au bord de la table, à côté des instruments. « Demandez à qui s'y trouve. Le pire qu'on puisse vous répondre, c'est non. » Elle s'arrête sur ce qu'elle vient de dire. « Enfin. Je suppose. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "vers_gizurr": {
+     "texte": "« Pas en frappant. » Elle désigne la porte de fer du bout de son crayon. « Un officier est passé pendant que vous étiez en bas. Il demandait si vous étiez de retour. Le commandeur veut vous voir, là-haut, à la forteresse. » Elle souffle sur sa page. « Il écrit à Rome, lui. Et Rome lui répond. Commencez par Gizurr. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    }
+   }
+  },
+  "vocation": "lettre",
+  "services": {
+   "apport": {
+    "offre": {
+     "id": "quete:la_descente_de_l_hekla",
+     "titre": "La descente de l'Hekla",
+     "description": "Derrière le seuil de l'Hekla s'étend un autre monde, dont personne ne connaît les règles. Descendez, voyez ce qu'il y a au fond, et revenez raconter à Aélis de Montfaucon ce que vous avez vu. Rapportez-lui une preuve que vous êtes allé jusqu'au bout.",
+     "item": "item:eclat_de_givre_du_cocyte",
+     "quantite": 1,
+     "unique": true,
+     "recompenses": {
+      "xp": 800,
+      "cuivre": 0
+     }
+    },
+    "noeuds": {
+     "accepte": "accepte",
+     "partiel": "partiel",
+     "remis": "remis"
+    }
+   }
+  }
+ },
+ {
+  "_id": "pnj:aelis_de_montfaucon_hekla_temoins",
+  "type": "pnj",
+  "nom": "Aélis de Montfaucon",
+  "race": "humain",
+  "portrait": "architecte_Aélis_de_Montfaucon_souriante_transparent.webp",
+  "description": "Aélis de Montfaucon, architecte, au seuil de l'Hekla. Elle ne mesure plus : elle recueille.",
+  "dialogue": {
+   "noeud_depart": "accueil",
+   "noeuds": {
+    "accueil": {
+     "texte": "Aélis a repoussé ses instruments au bout de la table. À leur place, des feuilles blanches, une pierre sur chacune, à cause du souffle du gouffre. « Vous redescendez. » Ce n'est pas une question.",
+     "choix": [
+      {
+       "id": "offre",
+       "label": "« Qu'est-ce que ces feuilles ? »",
+       "next": "propose",
+       "condition": {
+        "quete_active": {
+         "id": "quete:les_voix_d_en_bas",
+         "attendu": false
+        },
+        "quete_reussie": {
+         "id": "quete:les_voix_d_en_bas",
+         "attendu": false
+        },
+        "apport_offert": true
+       }
+      },
+      {
+       "id": "rappel",
+       "label": "« J'écoute encore. »",
+       "next": "rappel",
+       "condition": {
+        "apport_en_cours": true,
+        "apport_possible": false
+       }
+      },
+      {
+       "id": "remettre",
+       "label": "Poser quatre feuilles pliées sous les pierres.",
+       "condition": {
+        "apport_possible": true
+       },
+       "action": {
+        "service": "apport",
+        "op": "remettre"
+       }
+      },
+      {
+       "id": "accord",
+       "label": "« Avez-vous trouvé ce qu'ils ont en commun ? »",
+       "next": "accord",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:les_voix_d_en_bas"
+        }
+       }
+      },
+      {
+       "id": "mesures",
+       "label": "« Que mesurez-vous ? »",
+       "next": "mesures"
+      },
+      {
+       "id": "apres",
+       "label": "« Et maintenant ? »",
+       "next": "apres"
+      },
+      {
+       "id": "fin",
+       "label": "(La laisser à ses feuilles.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "mesures": {
+     "texte": "« Le souffle du seuil. Il fluctue, comme une respiration. » Elle tapote une aiguille. « À Mu, la porte était fermée et l'on sentait quelque chose pousser. Ici, la porte est ouverte, et rien ne pousse. On dirait que quelqu'un, de l'autre côté, tient la porte avec soin. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "apres": {
+     "texte": "Aélis vous observe un moment, plus longtemps que d'habitude. « Vous avez changé. » Elle cherche un mot, ne le trouve pas. « Je ne sais pas quoi. Vous non plus, peut-être. » Elle revient à ses aiguilles. « Rome garde une autre porte marquée demeure. Celle de Saint-Pierre. »",
+     "choix": [
+      {
+       "id": "vers_gizurr",
+       "label": "« Et à Saint-Pierre, comment entre-t-on ? »",
+       "next": "vers_gizurr",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:la_descente_de_l_hekla"
+         },
+         {
+          "id": "quete:les_jeux_du_colisee",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_voix_de_marozia",
+          "attendu": false
+         }
+        ],
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
+        }
+       }
+      },
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "propose": {
+     "texte": "« Vous m'avez raconté le fond. J'ai tout écrit, et je me suis aperçue que je n'avais que vous. » Elle déplace une pierre. « Il y a des gens, le long des cercles. Des vieux. Certains disent qu'ils n'ont pas toujours été là. Demandez-leur qui était là avant. Ne corrigez rien. Rapportez-moi ce qu'ils disent, pas ce que cela vaut. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Combien vous en faut-il ? »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       }
+      },
+      {
+       "id": "plus_tard",
+       "label": "« Pas encore. »",
+       "next": "fin"
+      }
+     ]
+    },
+    "accepte": {
+     "texte": "« Quatre. Avec trois, on trouve toujours une majorité. » Elle vous tend du papier. « N'écoutez pas que les morts. J'en sais au moins un, d'en bas, qui a parlé à Aix, et qui n'a pas pu s'arrêter. »",
+     "choix": [
+      {
+       "id": "route",
+       "label": "(Glisser le papier dans votre sac.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "rappel": {
+     "texte": "Elle compte les pierres du regard. « Il m'en faut quatre. Prenez votre temps. Ils en ont. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "partiel": {
+     "texte": "Elle pose la pierre sur la feuille, et en garde le reste dans la main. « Quatre. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "remis": {
+     "texte": "Elle lit les quatre feuilles debout, dans l'ordre, puis dans un autre ordre. Le gouffre soulève un coin du papier ; elle le rabat du doigt sans s'en rendre compte. « Rien ne concorde. Ni le nombre, ni le lieu, ni même qu'il y ait eu quelqu'un. »",
+     "choix": [
+      {
+       "id": "inutile",
+       "label": "« Alors cela ne sert à rien. »",
+       "next": "inutile"
+      },
+      {
+       "id": "mentent",
+       "label": "« Ils mentent peut-être tous. »",
+       "next": "mentent"
+      }
+     ]
+    },
+    "inutile": {
+     "texte": "« Quand tout le monde raconte la même chose, c'est une leçon apprise. » Elle glisse les feuilles dans son carnet, sans les ranger. « Quand personne ne s'accorde, il arrive qu'il se soit passé quelque chose. » Elle biffe sa propre phrase. « Ou rien. Je n'écris pas cela. »",
+     "choix": [
+      {
+       "id": "fin",
+       "label": "(Regarder le gouffre avec elle.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "mentent": {
+     "texte": "« J'y ai pensé. Mais un menteur se renseigne. Il arrange son histoire avec celle du voisin. » Elle montre les feuilles. « Ceux-là ne se sont pas parlé. » Un temps. « Ou alors c'est nous qui venons toujours poser la même question. »",
+     "choix": [
+      {
+       "id": "fin",
+       "label": "(Regarder le gouffre avec elle.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "accord": {
+     "texte": "« Une chose. Une seule, et ce n'est pas dans ce qu'ils disent. » Elle tourne le carnet vers vous. Dans la marge, à la même hauteur, elle a noté chaque fois où la voix s'arrête. « Ils se taisent au même endroit. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "vers_gizurr": {
+     "texte": "« Pas en frappant. » Elle désigne la porte de fer du bout de son crayon. « Un officier est passé pendant que vous étiez en bas. Il demandait si vous étiez de retour. Le commandeur veut vous voir, là-haut, à la forteresse. » Elle souffle sur sa page. « Il écrit à Rome, lui. Et Rome lui répond. Commencez par Gizurr. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    }
+   }
+  },
+  "vocation": "lettre",
+  "services": {
+   "apport": {
+    "offre": {
+     "id": "quete:les_voix_d_en_bas",
+     "titre": "Les voix d'en bas",
+     "description": "Le long des cercles de l'Enfer, certains détenus disent venir d'ailleurs, et avoir connu ce qu'il y avait avant. Aélis de Montfaucon, au seuil de l'Hekla, veut leurs paroles, sans correction. Cherchez-les à l'écart du chemin : sur la rive, dans le vent, dans une église à l'envers, derrière une porte de Dité, dans le désert, sur les ponts.",
+     "item": "item:temoignage_d_en_bas",
+     "quantite": 4,
+     "unique": true,
+     "recompenses": {
+      "xp": 1200,
+      "cuivre": 0
+     }
+    },
+    "noeuds": {
+     "accepte": "accepte",
+     "partiel": "partiel",
+     "remis": "remis"
+    }
+   }
+  }
+ },
+ {
+  "_id": "pnj:saemundr_hekla",
+  "type": "pnj",
+  "nom": "Sæmundr",
+  "race": "humain",
+  "portrait": "maitre_saemundr_d_akureyri01.webp",
+  "description": "Élémentaliste natif d'Akureyri, affecté à la forteresse de l'Hekla : il connaît les démons et les manifestations du seuil.",
+  "dialogue": {
+   "noeud_depart": "accueil",
+   "noeuds": {
+    "accueil": {
+     "texte": "Un homme maigre, le manteau brûlé aux manches, qui regarde la porte de fer de la cour comme on regarde un feu qu'on a appris à tenir. Il vous sourit sans se retourner.",
+     "choix": [
+      {
+       "id": "qui",
+       "label": "« Sæmundr ? On parle de vous à Akureyri. »",
+       "next": "qui"
+      },
+      {
+       "id": "offre",
+       "label": "« Le commandeur parle d'un démon qui ment. »",
+       "next": "propose",
+       "condition": {
+        "quete_active": {
+         "id": "quete:chasse_au_malebranche",
+         "attendu": false
+        },
+        "quete_reussie": {
+         "id": "quete:chasse_au_malebranche",
+         "attendu": false
+        },
+        "apport_offert": true
+       }
+      },
+      {
+       "id": "chasse",
+       "label": "« Le Malebranche, que faut-il savoir ? »",
+       "next": "chasse",
+       "condition": {
+        "quete_active": {
+         "id": "quete:chasse_au_malebranche"
+        }
+       }
+      },
+      {
+       "id": "rappel",
+       "label": "« Le démon… »",
+       "next": "rappel",
+       "condition": {
+        "apport_en_cours": true,
+        "apport_possible": false
+       }
+      },
+      {
+       "id": "remettre",
+       "label": "Lui tendre l'aveu du démon.",
+       "condition": {
+        "apport_possible": true
+       },
+       "action": {
+        "service": "apport",
+        "op": "remettre"
+       }
+      },
+      {
+       "id": "enfer_chasse",
+       "label": "« Qu'y a-t-il derrière la porte ? »",
+       "next": "enfer",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:chasse_au_malebranche"
+        },
+        "passages": {
+         "lieu": "lieu:coeur_du_cocyte",
+         "max": 0
+        }
+       }
+      },
+      {
+       "id": "enfer_ruse",
+       "label": "« Qu'y a-t-il derrière la porte ? »",
+       "next": "enfer",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:le_demon_qui_ment"
+        },
+        "passages": {
+         "lieu": "lieu:coeur_du_cocyte",
+         "max": 0
+        }
+       }
+      },
+      {
+       "id": "dante_chasse",
+       "label": "« Un poète florentin, dit-on, en serait revenu. »",
+       "next": "dante",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:chasse_au_malebranche"
+        },
+        "passages": {
+         "lieu": "lieu:coeur_du_cocyte",
+         "max": 0
+        }
+       }
+      },
+      {
+       "id": "dante_ruse",
+       "label": "« Un poète florentin, dit-on, en serait revenu. »",
+       "next": "dante",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:le_demon_qui_ment"
+        },
+        "passages": {
+         "lieu": "lieu:coeur_du_cocyte",
+         "max": 0
+        }
+       }
+      },
+      {
+       "id": "enfer_fond",
+       "label": "« J'ai vu pour qui les geôliers travaillent. »",
+       "next": "enfer_fond",
+       "condition": {
+        "passages": {
+         "lieu": "lieu:coeur_du_cocyte",
+         "min": 1
+        }
+       }
+      },
+      {
+       "id": "dante_fond",
+       "label": "« Le poète florentin disait vrai. Pas partout. »",
+       "next": "dante_fond",
+       "condition": {
+        "passages": {
+         "lieu": "lieu:coeur_du_cocyte",
+         "min": 1
+        }
+       }
+      },
+      {
+       "id": "vers_gizurr",
+       "label": "« Du nouveau, à la forteresse ? »",
+       "next": "vers_gizurr",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:la_descente_de_l_hekla"
+         },
+         {
+          "id": "quete:les_jeux_du_colisee",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_voix_de_marozia",
+          "attendu": false
+         }
+        ],
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
+        }
+       }
+      },
+      {
+       "id": "fin",
+       "label": "(Le laisser veiller.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "qui": {
+     "texte": "« Natif d'Akureyri, et j'en garde le nom. » Il rit. « Les Islandais racontent qu'un Sæmundr le Savant a berné le diable en personne. Ce n'était qu'un démon mineur, et pas si bête. Moi, je connais les démons et ce qui remue au seuil. On m'a affecté ici. Je n'ai pas demandé à partir. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "propose": {
+     "texte": "« Il est aux cellules. Un fugitif d'autrefois, qu'on garde pour l'étudier. » Sæmundr se tourne enfin vers vous. « Il prétend savoir comment le Malebranche est sorti, et avoir fermé lui-même la porte extérieure pour l'en empêcher. Le registre des gardes est au poste. » Il sourit. « Ne cherchez pas à savoir s'il ment. Partez du principe qu'il ment. Cherchez ce qu'il ne peut pas dire sans se contredire. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je le ferai mentir. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       }
+      },
+      {
+       "id": "plus_tard",
+       "label": "« Je préfère la chasse. »",
+       "next": "fin"
+      }
+     ]
+    },
+    "accepte": {
+     "texte": "« Trois gardes, trois postes, une nuit en trois tranches. Le registre en dit un peu, lui le reste. Une seule façon fait tenir les deux ensemble. » Il retourne à sa porte. « Quand il avouera, recopiez ses mots. Il les reniera demain. »",
+     "choix": [
+      {
+       "id": "route",
+       "label": "« Aux cellules. »",
+       "next": "fin"
+      }
+     ]
+    },
+    "chasse": {
+     "texte": "« Ne le prenez pas pour une bête. Il réfléchit, il observe, et il sait quand il doit fuir. » Sæmundr compte sur ses doigts. « Il pose des pièges, il frappe de loin, et quand il perd l'avantage, il détale. Empêchez-le de fuir, ou rattrapez-le. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rappel": {
+     "texte": "« Le registre au poste, ses dires dans la cellule. Ce qu'il ne peut pas dire sans se contredire. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "partiel": {
+     "texte": "« Ce ne sont pas ses mots. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "remis": {
+     "texte": "Sæmundr lit l'aveu deux fois, et range la feuille avec un plaisir visible. « Il a menti, et il l'a dit. Sur le fugitif, rien de sûr : il n'en savait pas plus que nous. Ils n'en savent jamais plus que nous, c'est ce qui me rassure. » Il hoche la tête. « Je préviens le commandeur. Le seuil vous est ouvert. »",
+     "choix": [
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "enfer": {
+     "texte": "« Une prison. » Il dit le mot sans emphase. « Les portes s'ouvrent et se ferment, les détenus restent détenus, les geôliers font leur travail. Ce n'est pas une ruine. » Il regarde la porte de fer. « Ce que je ne comprends pas, c'est pour qui ils le font. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "dante": {
+     "texte": "« Un poète, guidé par un poète plus ancien. » Sæmundr baisse la voix. « Les Templiers jugent ce récit dangereux. Moi, je le trouve exact par endroits, et faux ailleurs. Qu'il ait vécu ce qu'il raconte ou qu'il l'ait recueilli, personne n'en sait rien. Le lieu ne lui obéit pas tout à fait. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "enfer_fond": {
+     "texte": "Il se retourne, cette fois. « Et lui ? Il le leur demande ? » Vous repensez aux chaînes, et vous secouez la tête. Sæmundr regarde de nouveau la porte de fer. « Je dormais mieux quand je croyais ne pas comprendre. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "dante_fond": {
+     "texte": "« Où se trompe-t-il ? » Il a déjà un carnet à la main. Vous cherchez. Plus vous tenez un cercle, plus votre souvenir ressemble au poème. Il attend, puis range le carnet sans avoir rien écrit. « Oui », dit-il. « C'est ce que je craignais. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "vers_gizurr": {
+     "texte": "« Un officier s'est arrêté pour me parler. Ils ne s'arrêtent jamais. » Il sourit à la porte de fer. « Il cherchait le témoin. C'est vous, désormais. Gizurr écrit depuis l'aube, et il a déjà jeté deux plumes. Passez le voir avant la troisième. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    }
+   }
+  },
+  "vocation": "elementaliste",
+  "services": {
+   "apport": {
+    "offre": {
+     "id": "quete:le_demon_qui_ment",
+     "titre": "Le démon qui ment",
+     "description": "La forteresse garde un démon captif, pris lors d'une évasion ancienne. Il prétend savoir comment le Malebranche est sorti, et avoir fermé la porte extérieure pour l'en empêcher. Confrontez ses dires au registre des gardes, aux cellules, et rapportez son aveu à Sæmundr.",
+     "item": "item:aveu_du_demon_captif",
+     "quantite": 1,
+     "unique": true,
+     "recompenses": {
+      "xp": 400,
+      "cuivre": 0
+     }
+    },
+    "noeuds": {
+     "accepte": "accepte",
+     "partiel": "partiel",
+     "remis": "remis"
+    }
+   }
+  }
+ },
+ {
+  "_id": "pnj:thordis_sursdottir",
+  "type": "pnj",
+  "nom": "Þórdís Súrsdóttir",
+  "race": "nain",
+  "portrait": "intendante_naine_f_reykjavik01.webp",
+  "description": "Intendante de la commanderie des Templiers de Reykjavik : vivres et soufre de la forteresse de l'Hekla, et ce qui remonte du gouffre.",
+  "dialogue": {
+   "noeud_depart": "accueil",
+   "noeuds": {
+    "accueil": {
+     "texte": "Une naine aux manches retroussées compte des caisses le long du mur, un registre ouvert sur l'avant-bras. Elle trempe sa plume, inscrit un chiffre, passe à la caisse suivante. Une petite caisse ferrée, sans étiquette, attend à ses pieds.",
+     "choix": [
+      {
+       "id": "caisses",
+       "label": "« Où partent ces caisses ? »",
+       "next": "caisses"
+      },
+      {
+       "id": "antichambre",
+       "label": "« Le commandeur a-t-il besoin de quelqu'un ? »",
+       "next": "antichambre",
+       "influence": "pnj:gunnarr_hamundarson"
+      },
+      {
+       "id": "vers_gizurr",
+       "label": "« Rien pour moi, de l'Hekla ? »",
+       "next": "vers_gizurr",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:la_descente_de_l_hekla"
+         },
+         {
+          "id": "quete:les_jeux_du_colisee",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_voix_de_marozia",
+          "attendu": false
+         }
+        ],
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
+        }
+       }
+      },
+      {
+       "id": "fin",
+       "label": "(La laisser compter.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "caisses": {
+     "texte": "« Morue pour la forteresse. Soufre pour la tour. » Elle pose le pied sur la petite caisse ferrée. « Celle-là ne vous regarde pas. »",
+     "choix": [
+      {
+       "id": "ferree",
+       "label": "« Et celle-là, justement ? »",
+       "next": "cristal",
+       "condition": {
+        "rang_min": {
+         "cite": "lieu:reykjavik",
+         "rang": "A"
+        }
+       }
+      },
+      {
+       "id": "retour",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "cristal": {
+     "texte": "Elle vous regarde un moment, puis soulève le couvercle du bout de sa plume. Dans la paille, des éclats couleur de miel. « Ça pousse sur la roche, au bord du gouffre. Le commandeur fait tout gratter, chaque semaine. Ce qu'on laisse là-haut finit par tenir quelque chose ouvert. » Elle referme. « Une part paie le portail d'Akureyri. Le reste part par la tour, à qui peut payer. Douze mille cuivres l'éclat, et votre nom au registre. »",
+     "choix": [
+      {
+       "id": "acheter",
+       "label": "Acheter un cristal de mana jaune.",
+       "action": {
+        "service": "vente",
+        "op": "acheter",
+        "item": "item:cristal_de_mana_jaune"
+       }
+      },
+      {
+       "id": "registre",
+       "label": "« Pourquoi mon nom ? »",
+       "next": "registre"
+      },
+      {
+       "id": "retour",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "registre": {
+     "texte": "« Pour savoir où ils vont. » Elle tourne une page pleine de noms. « Un éclat posé au mauvais endroit, c'est une porte qui ne se ferme plus. Le jour où ça arrive, le commandeur voudra savoir qui. »",
+     "choix": [
+      {
+       "id": "acheter",
+       "label": "Acheter un cristal de mana jaune.",
+       "action": {
+        "service": "vente",
+        "op": "acheter",
+        "item": "item:cristal_de_mana_jaune"
+       }
+      },
+      {
+       "id": "retour",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "vendu": {
+     "texte": "Elle inscrit votre nom, la date, et pousse {objet} vers vous dans un carré de laine. « {prix}. » Elle souffle sur l'encre. « Ne le posez pas près d'une faille. »",
+     "choix": [
+      {
+       "id": "accueil",
+       "label": "Revenir.",
+       "next": "accueil"
+      },
+      {
+       "id": "fin",
+       "label": "(Partir.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "sans_fonds": {
+     "texte": "Elle compte vos pièces, s'arrête avant la fin et les fait glisser vers vous. « Il en manque. Le registre attendra. »",
+     "choix": [
+      {
+       "id": "accueil",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "trop_charge": {
+     "texte": "Elle regarde votre sac, puis vous. « Pas même la place d'un caillou ? » Elle remet {objet} dans la paille. « Videz votre sac, et revenez. »",
+     "choix": [
+      {
+       "id": "accueil",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "antichambre": {
+     "texte": "Elle trempe sa plume, inscrit un chiffre, puis seulement vous regarde. « Le commandeur ne demande rien à personne. Moi, je compte ce qui manque. » Elle tourne le registre d'un quart. « Il manque toujours quelque chose. »",
+     "choix": [
+      {
+       "id": "autre",
+       "label": "« Autre chose. »",
+       "next": "accueil"
+      },
+      {
+       "id": "partir",
+       "label": "« Je repasserai. »",
+       "next": "fin"
+      }
+     ]
+    },
+    "vers_gizurr": {
+     "texte": "« Avec la charrette de la forteresse. Elle monte pleine de morue, elle redescend vide. Cette fois, un billet. » Elle le tire d'entre deux pages et vous le lit, la plume suivant les mots. « “Que le témoin repasse me voir. Gizurr Þórvaldsson.” » Elle le range. « Je n'ai pas su dans quelle colonne le mettre. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    }
+   }
+  },
+  "vocation": "templier",
+  "services": {
+   "vente": {
+    "articles": [
+     {
+      "item": "item:cristal_de_mana_jaune",
+      "cout_cuivre": 12000
+     }
+    ],
+    "noeuds": {
+     "fait": "vendu",
+     "sans_fonds": "sans_fonds",
+     "trop_charge": "trop_charge"
+    }
+   }
+  }
+ },
+ {
+  "_id": "pnj:othon_sergent_de_saint_ange",
+  "type": "pnj",
+  "nom": "Othon",
+  "race": "nain",
+  "portrait": "sergent_nain_m_saint_ange01.webp",
+  "description": "Sergent du Château Saint-Ange, au service de la porte du mausolée.",
+  "dialogue": {
+   "noeud_depart": "accueil",
+   "noeuds": {
+    "accueil": {
+     "texte": "Un nain note votre arrivée, l'heure, et l'état de vos bottes. « Jérusalem, c'est l'arche. L'audience, c'est l'escalier. Le reste, c'est fermé. »",
+     "choix": [
+      {
+       "id": "cachet",
+       "label": "« J'ai un cachet aux clés. »",
+       "next": "cachet",
+       "condition": {
+        "quete_active": {
+         "id": "quete:la_porte_de_saint_pierre",
+         "attendu": false
+        },
+        "quete_reussie": {
+         "id": "quete:la_porte_de_saint_pierre",
+         "attendu": false
+        }
+       }
+      },
+      {
+       "id": "tombeau",
+       "label": "« C'était un tombeau, ici ? »",
+       "next": "tombeau"
+      },
+      {
+       "id": "offre",
+       "label": "« Vous regardez souvent le toit. »",
+       "next": "propose",
+       "condition": {
+        "apport_offert": true
+       }
+      },
+      {
+       "id": "rappel",
+       "label": "« Pour l'ange… »",
+       "next": "rappel",
+       "condition": {
+        "apport_en_cours": true,
+        "apport_possible": false
+       }
+      },
+      {
+       "id": "remettre",
+       "label": "Lui tendre la déposition de Junia.",
+       "condition": {
+        "apport_possible": true
+       },
+       "action": {
+        "service": "apport",
+        "op": "remettre"
+       }
+      },
+      {
+       "id": "apres",
+       "label": "« Vous montez encore, la nuit ? »",
+       "next": "apres",
+       "condition": {
+        "quete_reussie": {
+         "id": "quete:l_ange_du_mausolee"
+        }
+       }
+      },
+      {
+       "id": "rc_renom_sable",
+       "label": "« On vous a parlé de moi ? »",
+       "next": "rc_renom_sable",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:les_jeux_du_colisee"
+         },
+         {
+          "id": "quete:la_voix_de_marozia",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "rc_renom_cire",
+       "label": "« On vous a parlé de moi ? »",
+       "next": "rc_renom_cire",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:la_voix_de_marozia"
+         },
+         {
+          "id": "quete:les_jeux_du_colisee",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "rc_renom_deux",
+       "label": "« On vous a parlé de moi ? »",
+       "next": "rc_renom_deux",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:les_jeux_du_colisee"
+         },
+         {
+          "id": "quete:la_voix_de_marozia"
+         }
+        ]
+       }
+      },
+      {
+       "id": "rc_releve_moins",
+       "label": "« La relève a changé. »",
+       "next": "rc_releve_moins",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:sceller_l_issue_du_cocyte"
+         }
+        ]
+       }
+      },
+      {
+       "id": "rc_releve_plus",
+       "label": "« La relève a changé. »",
+       "next": "rc_releve_plus",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:refuser_la_sentence"
+         }
+        ]
+       }
+      },
+      {
+       "id": "rc_releve_alterne",
+       "label": "« La relève a changé. »",
+       "next": "rc_releve_alterne",
+       "condition": {
+        "passages": {
+         "lieu": "lieu:salle_du_trone_celeste",
+         "min": 1
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:sceller_l_issue_du_cocyte",
+          "attendu": false
+         },
+         {
+          "id": "quete:refuser_la_sentence",
+          "attendu": false
+         }
+        ]
+       }
+      },
+      {
+       "id": "re_page",
+       "label": "« Il manque quelque chose, à cette page. »",
+       "condition": {
+        "enigme_resolue": {
+         "id": "enigme:le_registre_des_guides"
+        },
+        "quete_reussie": [
+         {
+          "id": "quete:la_page_du_guide_denoncer",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_couvrir",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_page_du_guide_rompre",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_porte_de_saint_pierre",
+          "attendu": false
+         }
+        ],
+        "don_recu": false
+       },
+       "action": {
+        "service": "don"
+       }
+      },
+      {
+       "id": "vers_gizurr",
+       "label": "« Je n'ai pas de cachet. »",
+       "next": "vers_gizurr",
+       "condition": {
+        "quete_reussie": [
+         {
+          "id": "quete:la_descente_de_l_hekla"
+         },
+         {
+          "id": "quete:les_jeux_du_colisee",
+          "attendu": false
+         },
+         {
+          "id": "quete:la_voix_de_marozia",
+          "attendu": false
+         }
+        ],
+        "passages": {
+         "lieu": "lieu:salle_d_audience_de_saint_ange",
+         "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
+        }
+       }
+      },
+      {
+       "id": "fin",
+       "label": "(Passer.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "cachet": {
+     "texte": "Il vérifie les deux clés à la lumière, puis le numéro. « L'escalier. Ne parlez pas fort, là-haut, la voûte est bavarde. »",
+     "choix": [
+      {
+       "id": "rc_mefiance",
+       "label": "« Vous vous méfiez de moi. »",
+       "next": "rc_mefiance"
+      },
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "tombeau": {
+     "texte": "« Le mausolée d'un ancien maître de Rome. Puis les Crescentii l'ont tenu, des générations. » Il montre, au-dessus de la porte, une pierre dont l'inscription a été martelée. « Leur nom était là. Ils envoient quelqu'un chaque année demander qu'on le regrave. Chaque année, on leur répond que la pierre est fragile. »",
+     "choix": [
+      {
+       "id": "rc_blocus",
+       "label": "« Pourquoi le pape l'a-t-il pris ? »",
+       "next": "rc_blocus"
+      },
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "propose": {
+     "texte": "Il baisse son registre. « On dit qu'un ange s'est posé là-haut, au temps de la peste, et qu'il a rengainé son épée. Tout le monde le dit. » Il se gratte la barbe. « Moi, j'y monte la garde, et j'ai vu une plume. Une. Il y a neuf nuits. » Il regarde autour de lui. « Junia, au Capitole. Ses oies ont crié la nuit où les voleurs ont escaladé la butte. Si quelque chose a volé au-dessus de Rome, elles le savent. »",
+     "choix": [
+      {
+       "id": "accepter",
+       "label": "« Je lui demanderai. »",
+       "action": {
+        "service": "apport",
+        "op": "accepter"
+       }
+      },
+      {
+       "id": "plus_tard",
+       "label": "« Une plume de pigeon ? »",
+       "next": "fin"
+      }
+     ]
+    },
+    "accepte": {
+     "texte": "« Qu'elle le mette par écrit. Un sergent ne monte pas chez le pape avec un bruit d'oie. »",
+     "choix": [
+      {
+       "id": "fin",
+       "label": "(Prendre congé.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "rappel": {
+     "texte": "« Junia, au Capitole. Par écrit. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "partiel": {
+     "texte": "« Ça ne dit rien de l'ange. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "remis": {
+     "texte": "Il lit lentement, un doigt sous chaque mot. « “Elles n'ont pas crié. Elles se sont couchées.” » Il relit. « Donc rien n'est passé. Ou quelque chose est passé, et elles… » Il sort de sa manche une longue plume grise, la tourne vers la fenêtre. Elle est blanche. « Je ne vais pas monter chez le pape avec ça. » Il range la feuille et la plume ensemble.",
+     "choix": [
+      {
+       "id": "fin",
+       "label": "(Le laisser à sa porte.)",
+       "next": "fin"
+      }
+     ]
+    },
+    "apres": {
+     "texte": "« Toutes. » Il note l'heure. « Le bronze n'a pas bougé. Enfin, l'épée est un peu plus basse que dans mon souvenir. Mais c'est mon souvenir. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rc_blocus": {
+     "texte": "« À cause d'un hiver. » Il ferme son registre. « On ne partait que par le Panthéon, à l'époque. Les familles voulaient leur mot à dire sur Saint-Pierre. Un matin de gel, elles ont fermé, avec nos relèves de l'autre côté. » Il se tait. « Au printemps, elles ont rouvert. Il en manquait. L'année d'après, on avait notre porte à nous. »",
+     "choix": [
+      {
+       "id": "rc_carrieres",
+       "label": "« Et les Crescentii ? »",
+       "next": "rc_carrieres"
+      },
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rc_carrieres": {
+     "texte": "« Les carrières sont à eux, les maçons aussi. Ils ont vendu la pierre qui les a mis dehors. » Il tapote le mur. « Ils disent que le château leur appartient toujours. Que nous, on est seulement posés dedans. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rc_mefiance": {
+     "texte": "« On garde une porte depuis avant la ville. Et on va l'ouvrir à quelqu'un que l'Enfer a laissé repartir. » Il regarde encore vos bottes. « Quand on me rend un prisonnier sans rançon, moi, je le fouille. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rc_renom_sable": {
+     "texte": "« On me demande si vous passez souvent. Des gamins, avec des bouts de palme. » Il rature une ligne. « J'ai répondu que c'était un château, pas une loge. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rc_renom_cire": {
+     "texte": "« Les Frangipani ont envoyé demander qui vous étiez. Les Pierleoni, combien vous aviez payé. » Il tourne une page. « J'ai dit : bottes correctes. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rc_renom_deux": {
+     "texte": "« J'ai dû vous ouvrir une page à part. » Il vous la montre. Elle est pleine. « D'habitude, je fais ça pour les morts. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rc_releve_moins": {
+     "texte": "« Deux hommes de moins sur l'escalier. J'ai demandé pourquoi. » Il souffle par le nez. « “C'est un ordre.” Je sais que c'est un ordre, c'est moi qui l'écris. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rc_releve_plus": {
+     "texte": "« Double garde, toutes les nuits. Par prudence. » Il compte sur ses doigts. « J'ai trente ans de prudence. On n'a jamais eu besoin d'être deux. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "rc_releve_alterne": {
+     "texte": "« Double une nuit, simple la suivante. J'ai demandé la règle. » Il baisse la voix. « Il m'a dit qu'il la cherchait. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "re_donne": {
+     "texte": "« Quoi ? » Il se penche. Il lit la colonne jusqu'en bas, et reste penché. Puis il détache la page, sans se presser, et la pose au bord de la table, de votre côté. Il compte celles qui restent. « Trente-neuf. » Il l'écrit.",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "re_trop": {
+     "texte": "« Vous n'avez plus une main libre. Posez quelque chose. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    },
+    "vers_gizurr": {
+     "texte": "« Alors vous n'êtes pas là. » Il regarde quand même vos bottes, et la cendre prise dans les coutures. « L'Hekla. C'est le commandeur de là-bas qui le donne, votre cachet. Gizurr Þórvaldsson, à la forteresse. De la main à la main, jamais par courrier. » Il note quelque chose. « Vous avez pris la route par le mauvais bout. Ça arrive. »",
+     "choix": [
+      {
+       "id": "ok",
+       "label": "Revenir.",
+       "next": "accueil"
+      }
+     ]
+    }
+   }
+  },
+  "vocation": "garde",
+  "services": {
+   "apport": {
+    "offre": {
+     "id": "quete:l_ange_du_mausolee",
+     "titre": "L'ange du mausolée",
+     "description": "Le sergent Othon a ramassé une plume au sommet du Château Saint-Ange. Est-ce l'ange du vieux récit, est-il sorti de sous Saint-Pierre ? Demandez à Junia, la gardienne des oies du Capitole, ce que ses bêtes ont entendu cette nuit-là, et rapportez sa déposition.",
+     "item": "item:deposition_de_la_gardienne_des_oies",
+     "quantite": 1,
+     "unique": true,
+     "recompenses": {
+      "xp": 300,
+      "cuivre": 0
+     }
+    },
+    "noeuds": {
+     "accepte": "accepte",
+     "partiel": "partiel",
+     "remis": "remis"
+    }
+   },
+   "don": {
+    "item": "item:page_du_registre_des_guides",
+    "quantite": 1,
+    "cout_cuivre": 0,
+    "unique": true,
+    "unique_porteurs": true,
+    "noeuds": {
+     "fait": "re_donne",
+     "sans_fonds": "re_donne",
+     "trop_charge": "re_trop"
+    }
+   }
+  }
+ }
+]

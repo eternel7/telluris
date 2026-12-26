@@ -40,10 +40,10 @@ Le moteur est celui du jeu : `db.config` est rebranché sur le dump AVANT d'impo
 """
 
 import argparse
-import glob
 import json
 import os
 import sys
+from dumps import dernier_dump  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOSSIER_JSONS = os.path.join(RACINE, "jsons")
@@ -160,13 +160,6 @@ TABLE = {
 	"Carquois_20":          ("atelier_de_l_empenneur", [("item:empennage_de_fleches", 2), ("manche", 2), ("fer", 1), ("cuir", 1)], 1),
 	"Carreaux_argentes":    ("atelier_de_l_empenneur", [("item:empennage_de_fleches", 1), ("manche", 1), ("argent", 1)], 1),
 }
-
-
-def dernier_dump() -> str:
-	dumps = sorted(glob.glob(os.path.join(DOSSIER_JSONS, "telluris-dump-*.json")))
-	if not dumps:
-		sys.exit("ERREUR : aucun jsons/telluris-dump-*.json — exporter depuis /admin.")
-	return dumps[-1]
 
 
 def brancher_moteur(docs: list):

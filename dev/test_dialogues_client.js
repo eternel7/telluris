@@ -56,11 +56,9 @@ function extraire(nom) {
 }
 
 // Le strict nécessaire de ce que sert `_vocabulaire_dialogues` : les fonctions pures ne
-// lisent que `fin` et `conditions_structurees`.
-globalThis.VOCAB = {
-	fin: 'fin',
-	conditions_structurees: ['relation_min', 'intro_raison', 'quete_reussie', 'quete_active'],
-};
+// lisent que `fin`.
+globalThis.VOCAB = { fin: 'fin' };
+vm.runInThisContext(fs.readFileSync(path.join(__dirname, '..', 'templates', 'scripts', 'conditions_editeur.js'), 'utf8'));
 
 for (const f of ['_dlgEntrees', '_dlgSuites', '_dlgAtteignables', '_dlgNextMorts',
 	'_dlgFusionChoix', '_dlgFusionNoeud', '_dlgFusionDoc',
@@ -558,7 +556,7 @@ t('aperçu : les cases cochées deviennent l\'état du serveur, les champs vides
 	});
 	assert.deepStrictEqual(etat, {
 		flags: ['transport_offert'], quetes_reussies: ['quete:a'], quetes_actives: [], quetes_echouees: [], quetes_en_retard: [],
-		enigmes_resolues: ['enigme:s'], events_en_cours: [], offres_retenues: [], donjons_commission: [],
+		enigmes_resolues: ['enigme:s'], events_en_cours: [], clauses_vraies: [], offres_retenues: [], donjons_commission: [],
 		rangs_guilde: { 'lieu:cite': 'C' }, relations: { 'lieu:cite': 7 }, passages: { 'lieu:cite': 2 },
 		caracts: { Int: 45 },
 		renoms: { 'lieu:cite': 'estime' },
@@ -574,6 +572,22 @@ t('aperçu : suite d\'un choix — nœud, fin, next mort', () => {
 	assert.deepStrictEqual(_apSuite({ next: 'fin' }, noeuds, 'fin'), { vers: null, fin: true, mort: false });
 	assert.deepStrictEqual(_apSuite({ action: { service: 'acces' } }, noeuds, 'fin'), { vers: null, fin: true, mort: false });
 	assert.deepStrictEqual(_apSuite({ next: 'nulle_part' }, noeuds, 'fin'), { vers: null, fin: false, mort: true });
+});
+
+t('condition d’un choix ↔ clauses : aller-retour à l’identique, plusieurs clés comprises', () => {
+	for (const c of [
+		{},
+		{ don_recu: true, quete_active: { id: 'quete:a', attendu: false } },   // flag ET structurée : rien ne se perd
+		{ quete_reussie: [{ id: 'quete:a' }, { id: 'quete:b', attendu: false }], periode: 'nuit' },
+		{ ou: [{ item: { item: 'item:x' } }, { don_recu: true }] },
+	]) assert.deepStrictEqual(condDepuisClauses(condEnClauses(c)), { condition: c, erreur: '' });
+	assert.deepStrictEqual(condEnClauses(undefined), []);
+});
+
+t('deux fois la même clé : une liste pour une quête, une faute DITE ailleurs', () => {
+	assert.deepStrictEqual(condDepuisClauses([{ quete_active: { id: 'a' } }, { quete_active: { id: 'b' } }, { quete_active: { id: 'c' } }]).condition,
+		{ quete_active: [{ id: 'a' }, { id: 'b' }, { id: 'c' }] });
+	assert.ok(condDepuisClauses([{ item: { item: 'a' } }, { item: { item: 'b' } }]).erreur.includes('item'));
 });
 
 console.log(`\n${passes} test(s) OK, ${echecs} échec(s).`);

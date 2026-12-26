@@ -29,11 +29,11 @@
 # Sortie : jsons/renfort_mu_a_importer.json
 
 import copy
-import glob
 import importlib.util
 import json
 import os
 import sys
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = "jsons/renfort_mu_a_importer.json"
@@ -165,13 +165,6 @@ def construire(par_id: dict) -> tuple:
 	if erreurs:
 		return [], erreurs
 	return [d for d in voulus if d["_id"] not in par_id or sans_rev(par_id[d["_id"]]) != d], []
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("aucun dump jsons/telluris-dump-*.json")
-	return dumps[-1]
 
 
 def charger(chemin: str) -> dict:

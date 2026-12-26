@@ -11,20 +11,18 @@
 # Contrairement au client de /play, l'aperçu MONTRE les choix masqués (grisés, avec leur
 # condition) : c'est un outil d'auteur, pas une vue joueur.
 
+import json
+
 from utils import pnj
 
 # Clés de condition structurées dont la valeur porte un IDENTIFIANT à inventorier.
 _IDS = ("quete_reussie", "quete_active", "quete_echouee", "quete_retard", "enigme_resolue", "event")
 
 
-def _conditions(pnj_doc: dict):
-	"""Chaque condition de choix de l'arbre (dict non vide), dans l'ordre des nœuds."""
-	noeuds = (((pnj_doc or {}).get("dialogue") or {}).get("noeuds") or {})
-	for noeud in noeuds.values():
-		for choix in (noeud or {}).get("choix") or []:
-			cond = choix.get("condition")
-			if isinstance(cond, dict) and cond:
-				yield cond
+def _cle_clause(clause: dict) -> str:
+	"""Clause évaluée par `acces`, sous sa forme POSITIVE et en texte : la case à cocher « ce fait est vrai »."""
+	return json.dumps({c: {k: v for k, v in f.items() if k != "attendu"} if isinstance(f, dict) else f
+					   for c, f in clause.items()}, ensure_ascii=False, sort_keys=True)
 
 
 def _ajouter(liste: list, valeur) -> None:
@@ -37,12 +35,18 @@ def inventaire_conditions(pnj_doc: dict) -> dict:
 	inv = {"flags": [], "quete_reussie": [], "quete_active": [], "enigme_resolue": [],
 		   "rang_min": [], "relation_min": [], "intro_raison": [], "passages": [],
 		   "offre": [], "commission_donjon": [], "caract_min": [], "event": [], "periode": [],
-		   "quete_echouee": [], "quete_retard": [], "renom_min": []}
-	for cond in _conditions(pnj_doc):
+		   "quete_echouee": [], "quete_retard": [], "renom_min": [], "clauses": []}
+	for cond in pnj.conditions_de_l_arbre(pnj_doc, departs=False):
 		for cle, val in cond.items():
+			decrites = [f for f in (val if isinstance(val, list) else [val])
+						if cle in pnj.CONDITIONS_PAR_CLAUSE or pnj.quete_decrite(cle, f)]
+			for f in decrites:
+				_ajouter(inv["clauses"], _cle_clause({cle: f}))
 			if cle in _IDS:
 				# Une quête nommée peut porter une LISTE de filtres (ET, `pnj._quete_nommee_ok`).
 				for f in (val if isinstance(val, list) else [val]):
+					if f in decrites:
+						continue
 					_ajouter(inv[cle], f.get("id") if isinstance(f, dict) else None)
 			elif cle == "rang_min" and isinstance(val, dict):
 				_ajouter(inv["rang_min"], {"cite": val.get("cite"), "rang": val.get("rang")})
@@ -66,7 +70,7 @@ def inventaire_conditions(pnj_doc: dict) -> dict:
 				_ajouter(inv["flags"], cle)
 	for cle in ("flags", "quete_reussie", "quete_active", "enigme_resolue", "event", "relation_min",
 				"intro_raison", "passages", "offre", "commission_donjon", "caract_min", "periode",
-				"quete_echouee", "quete_retard", "renom_min"):
+				"quete_echouee", "quete_retard", "renom_min", "clauses"):
 		inv[cle].sort(key=str)
 	return inv
 
@@ -77,7 +81,7 @@ def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 	quetes_en_retard: [..], enigmes_resolues: [..],
 	rangs_guilde: {cite: rang}, relations: {lieu: n}, intro_raison: str, passages: {lieu: n},
 	offres_retenues: [..], donjons_commission: [..], events_en_cours: [..], caracts: {stat: n},
-	renoms: {cite: palier}, periode: "jour" | "nuit", prenom: str}` — tout
+	renoms: {cite: palier}, clauses_vraies: [..] (`_cle_clause`), periode: "jour" | "nuit", prenom: str}` — tout
 	est facultatif."""
 	# ⚠️ `etat` vient du client : chaque champ est RELU à sa forme (dict de nombres, liste de
 	# textes), un champ d'une autre forme vaut vide — jamais une erreur 500.
@@ -108,6 +112,13 @@ def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 	# Un PALIER coché devient la plus petite valeur de renom qui l'atteint.
 	from utils import renom
 	paliers = {c: renom.palier_de_cle(p) for c, p in table("renoms", lambda x: renom.palier_de_cle(x) is not None).items()}
+	vraies = set(textes("clauses_vraies"))
+
+	def clause_ok(clause):
+		(_, filtre), = clause.items()
+		attendu = filtre.get("attendu", True) if isinstance(filtre, dict) else True
+		return isinstance(attendu, bool) and (_cle_clause(clause) in vraies) is attendu
+
 	doc = dict(pnj_doc or {})
 	doc["_offres_retenues"] = textes("offres_retenues")
 	return pnj.contexte_dialogue(
@@ -123,6 +134,7 @@ def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 		quetes_echouees=set(textes("quetes_echouees")),
 		quetes_en_retard=set(textes("quetes_en_retard")),
 		renoms={c: renom.seuils()[p - 1] if p else 0 for c, p in paliers.items()},
+		clause_fn=clause_ok,
 	)
 
 

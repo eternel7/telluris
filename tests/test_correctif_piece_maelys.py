@@ -9,7 +9,8 @@ import os
 
 import pytest
 
-from utils import lint_dialogues, pnj
+from utils import lint_dialogues
+from tests.choix_visibles import visibles  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -33,9 +34,7 @@ if _DUMPS:
 
 
 def _visibles(pid, actives=(), reussies=()):
-	contexte = {"quetes_actives": set(actives), "quetes_reussies": set(reussies), "flags": {},
-				"enigmes_resolues": set(), "passages": {}, "intro_raison": None}
-	return {c["id"] for c in pnj._choix_visibles(DOCS[pid], "accueil", contexte)}
+	return visibles(DOCS[pid], "accueil", actives=actives, reussies=reussies)
 
 
 def _sans_condition(doc, cid):

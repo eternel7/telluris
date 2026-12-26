@@ -37,6 +37,7 @@
 
 **Ajouts à l'Hekla** (dans le lot du Paradis) :
 - **Gizurr**, au retour : il annonce le rapport et la convocation, et remet le **cachet aux clés** dès le rang A.
+- **Ceux qui envoient chez Gizurr** (Auteur, 26/12/2026 ; `dev/gen_orientation_gizurr.py`) : Aélis au seuil, Sæmundr dans la cour, Þórdís à Reykjavik, Othon au Château Saint-Ange pour qui arrive sans cachet.
 - **L'archiviste** de la commanderie de Reykjavik (PNJ neuf) commence à parler de ce qu'on fait « là-bas ». Sa paume rougit, il se tait : « Pas même ici. »
 - La porte de Saint-Pierre ne s'ouvre qu'au **rang S**.
 

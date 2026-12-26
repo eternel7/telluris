@@ -15,7 +15,6 @@
 # Usage : python dev/gen_pistage.py
 # Sortie (/admin → Import en masse) : jsons/competence_pistage_a_importer.json
 
-import glob
 import json
 import os
 import sys
@@ -25,6 +24,7 @@ sys.path.insert(0, RACINE)
 sys.path.insert(0, os.path.join(RACINE, "dev"))
 
 import check_competences_doc as check  # noqa: E402
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 SORTIE = "jsons/competence_pistage_a_importer.json"
 
@@ -41,13 +41,6 @@ LECTURE_DES_TRACES = {
 def docs_pistage() -> list:
 	"""Les docs de la passive de pistage, tels qu'importés (sans `_rev`)."""
 	return [dict(LECTURE_DES_TRACES, effets=dict(LECTURE_DES_TRACES["effets"]))]
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
-	return dumps[-1]
 
 
 def delta(base: dict) -> list:

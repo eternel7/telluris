@@ -3,6 +3,7 @@
 <head>
 	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
 	<script src="{{ script_url('session.js') }}"></script>
+	<script src="{{ script_url('echapper.js') }}"></script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Telluris — {{ title }}</title>
@@ -172,11 +173,6 @@ const CAPA_FORMULES_SEULES = true;
 // Aucun porteur, donc aucune charge : le coût affiché est la base.
 function _coutPmCharge(capa) { return +(capa && capa.cout_pm) || 0; }
 
-function escapeHtml(s) {
-	return String(s == null ? '' : s)
-		.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-		.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
 // Texte brut d'un fragment HTML (export .md, index de recherche).
 const _tmp = document.createElement('div');
 function texteDe(html) { _tmp.innerHTML = html || ''; return (_tmp.textContent || '').replace(/\s+/g, ' ').trim(); }

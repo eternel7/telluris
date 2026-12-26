@@ -2,14 +2,9 @@
 // Ouverte par un choix de dialogue `"influence": "pnj:…"` (hook comme `enigme`) ; le SERVEUR
 // tranche tout (routers/influence.py) : présence de l'intermédiaire, étape, offres, rapport.
 // Le joueur voit l'ÉTAPE et un ou deux indices, jamais les six opinions.
-// Fonctions de rendu PURES (`influenceHtml`, `_infEsc`), verrouillées par dev/test_influence_client.js.
+// Fonctions de rendu PURES (`influenceHtml`, `escapeHtml`), verrouillées par dev/test_influence_client.js.
 
 let _influence = null;   // { personnalite } de l'antichambre ouverte
-
-function _infEsc(s) {
-	return String(s == null ? '' : s).replace(/[&<>"']/g, c => (
-		{ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
 
 const _INF_ICONES = { kill: '⚔️', collect: '🌿', visite: '🧭', transport: '📦',
 	chasse: '🎯', escorte: '🛡️', secours: '🆘', enigme: '🔍' };
@@ -22,14 +17,14 @@ function _infRecompenses(r) {
 }
 
 function _infObjectif(o) {
-	const qte = o.quantite > 1 ? `${_infEsc(o.quantite)} × ` : '';
-	const cible = _infEsc(o.cible_nom || '');
+	const qte = o.quantite > 1 ? `${escapeHtml(o.quantite)} × ` : '';
+	const cible = escapeHtml(o.cible_nom || '');
 	if (o.type === 'kill') return `Abattre ${qte}${cible}`;
 	if (o.type === 'collect') return `Rapporter ${qte}${cible}`;
 	if (o.type === 'visite') return `Se rendre : ${cible}`;
 	if (o.type === 'transport') return `Livrer : ${cible}`;
-	if (o.type === 'chasse') return `Traquer une bête d'exception : ${cible}${o.lieu_nom ? ` (${_infEsc(o.lieu_nom)})` : ''}`;
-	if (o.type === 'escorte') return `Conduire ${_infEsc(o.qui || '')} en vie : ${cible}`;
+	if (o.type === 'chasse') return `Traquer une bête d'exception : ${cible}${o.lieu_nom ? ` (${escapeHtml(o.lieu_nom)})` : ''}`;
+	if (o.type === 'escorte') return `Conduire ${escapeHtml(o.qui || '')} en vie : ${cible}`;
 	if (o.type === 'secours') return 'Retrouver des disparus et les ramener ici en vie';
 	if (o.type === 'enigme') return `Démêler : ${cible}`;
 	return cible;
@@ -41,20 +36,20 @@ const _INF_FAVEURS = { remise: '🪙', renseignement: '🗺️', laissez_passer:
 function _infFaveursHtml(faveurs, obtenue) {
 	if (!Array.isArray(faveurs) || !faveurs.length) return '';
 	let h = '<h4>Demander une faveur</h4>';
-	if (obtenue && obtenue.texte) h += `<p class="inf-reponse" role="status">${_infEsc(obtenue.texte)}</p>`;
+	if (obtenue && obtenue.texte) h += `<p class="inf-reponse" role="status">${escapeHtml(obtenue.texte)}</p>`;
 	h += '<p class="inf-choix">Une faveur use ce qu\'on vous doit, puis vous endette. Chaque affaire menée pour cette personnalité vous acquitte un peu.</p>';
 	return h + faveurs.map((f, i) => {
 		const quetes = Array.isArray(f.quetes) ? f.quetes : [];
 		const choix = quetes.length
 			? `<label class="inf-prog" for="inf-quete-${i}">Quête concernée</label>`
 				+ `<select id="inf-quete-${i}" class="inf-select">` + quetes.map(q =>
-					`<option value="${_infEsc(q.id)}">${_infEsc(q.titre)}</option>`).join('') + '</select>'
+					`<option value="${escapeHtml(q.id)}">${escapeHtml(q.titre)}</option>`).join('') + '</select>'
 			: '';
-		return `<div class="inf-offre"><div class="inf-titre">${_INF_FAVEURS[f.type] || ''} ${_infEsc(f.titre)}</div>`
-			+ (f.description ? `<p class="inf-desc">${_infEsc(f.description)}</p>` : '')
-			+ (f.duree ? `<div class="inf-prog">Durée : ${_infEsc(f.duree)}</div>` : '')
-			+ (f.refus ? `<div class="inf-refus">${_infEsc(f.refus)}</div>`
-				: `${choix}<button type="button" class="inf-btn" data-inf-faveur="${_infEsc(f.cle)}">Demander cette faveur</button>`)
+		return `<div class="inf-offre"><div class="inf-titre">${_INF_FAVEURS[f.type] || ''} ${escapeHtml(f.titre)}</div>`
+			+ (f.description ? `<p class="inf-desc">${escapeHtml(f.description)}</p>` : '')
+			+ (f.duree ? `<div class="inf-prog">Durée : ${escapeHtml(f.duree)}</div>` : '')
+			+ (f.refus ? `<div class="inf-refus">${escapeHtml(f.refus)}</div>`
+				: `${choix}<button type="button" class="inf-btn" data-inf-faveur="${escapeHtml(f.cle)}">Demander cette faveur</button>`)
 			+ '</div>';
 	}).join('');
 }
@@ -66,11 +61,11 @@ function influenceHtml(data) {
 	let h = p.portrait
 		? `<img class="inf-portrait" src="/pnj/${encodeURIComponent(p.portrait)}" alt="">`
 		: '';
-	h += `<h3>${_infEsc(p.nom)}</h3>`;
-	if (interm.nom) h += `<p class="inf-interm">Reçu par ${_infEsc(interm.nom)}</p>`;
-	h += `<p class="inf-etape inf-etape-${_infEsc(data.etape)}">Étape : <strong>${_infEsc(data.etape_libelle)}</strong></p>`;
+	h += `<h3>${escapeHtml(p.nom)}</h3>`;
+	if (interm.nom) h += `<p class="inf-interm">Reçu par ${escapeHtml(interm.nom)}</p>`;
+	h += `<p class="inf-etape inf-etape-${escapeHtml(data.etape)}">Étape : <strong>${escapeHtml(data.etape_libelle)}</strong></p>`;
 	if (Array.isArray(data.indices) && data.indices.length) {
-		h += '<ul class="inf-indices">' + data.indices.map(t => `<li>${_infEsc(t)}</li>`).join('') + '</ul>';
+		h += '<ul class="inf-indices">' + data.indices.map(t => `<li>${escapeHtml(t)}</li>`).join('') + '</ul>';
 	}
 	const en = Array.isArray(data.en_cours) ? data.en_cours : [];
 	if (en.length) {
@@ -80,19 +75,19 @@ function influenceHtml(data) {
 			const issues = Array.isArray(q.issues) ? q.issues : [];
 			const bouton = issues.length
 				? '<p class="inf-choix">Un seul choix, sans retour.</p>' + issues.map(i =>
-					`<button type="button" class="inf-btn" data-inf-rendre="${_infEsc(q.id)}" data-inf-issue="${_infEsc(i.issue)}">${_infEsc(i.libelle)}</button>`).join(' ')
+					`<button type="button" class="inf-btn" data-inf-rendre="${escapeHtml(q.id)}" data-inf-issue="${escapeHtml(i.issue)}">${escapeHtml(i.libelle)}</button>`).join(' ')
 				: q.rendable_ici
-				? `<button type="button" class="inf-btn" data-inf-rendre="${_infEsc(q.id)}">${q.complete ? 'Rendre compte' : 'Déposer / rendre'}</button>`
+				? `<button type="button" class="inf-btn" data-inf-rendre="${escapeHtml(q.id)}">${q.complete ? 'Rendre compte' : 'Déposer / rendre'}</button>`
 				: '';
-			return `<div class="inf-offre"><div class="inf-titre">${_infEsc(q.titre)}</div>`
-				+ `<div class="inf-prog">${_infEsc(q.progress_txt || '')}</div>${bouton}</div>`;
+			return `<div class="inf-offre"><div class="inf-titre">${escapeHtml(q.titre)}</div>`
+				+ `<div class="inf-prog">${escapeHtml(q.progress_txt || '')}</div>${bouton}</div>`;
 		}).join('');
 	}
 	const preuves = Array.isArray(data.preuves) ? data.preuves : [];
 	if (preuves.length) {
 		h += '<h4>Ce que vous taisez</h4>';
-		h += preuves.map(p => `<div class="inf-offre inf-sensible"><div class="inf-titre">${_infEsc(p.preuve)}</div>`
-			+ `<button type="button" class="inf-btn" data-inf-silence="${_infEsc(p.cle)}">Monnayer votre silence (${_infEsc(p.prix)} cuivre)</button></div>`).join('');
+		h += preuves.map(p => `<div class="inf-offre inf-sensible"><div class="inf-titre">${escapeHtml(p.preuve)}</div>`
+			+ `<button type="button" class="inf-btn" data-inf-silence="${escapeHtml(p.cle)}">Monnayer votre silence (${escapeHtml(p.prix)} cuivre)</button></div>`).join('');
 	}
 	if (data.fermee) {
 		h += '<p class="inf-ferme">On ne vous confie plus rien ici.</p>';
@@ -108,11 +103,11 @@ function influenceHtml(data) {
 	h += offres.map(o => {
 		const rec = _infRecompenses(o.recompenses);
 		return `<div class="inf-offre${o.sensible ? ' inf-sensible' : ''}">`
-			+ `<div class="inf-titre">${_INF_ICONES[o.type] || ''} ${_infEsc(o.titre)}</div>`
-			+ (o.description ? `<p class="inf-desc">${_infEsc(o.description)}</p>` : '')
-			+ `<div class="inf-prog">${_infObjectif(o)}${rec ? ' — ' + _infEsc(rec) : ''}</div>`
-			+ (o.preuve ? `<div class="inf-prog">À rapporter : ${_infEsc(o.preuve)}. D'autres la prendraient.</div>` : '')
-			+ `<button type="button" class="inf-btn" data-inf-accepter="${_infEsc(o.cle)}">Accepter</button></div>`;
+			+ `<div class="inf-titre">${_INF_ICONES[o.type] || ''} ${escapeHtml(o.titre)}</div>`
+			+ (o.description ? `<p class="inf-desc">${escapeHtml(o.description)}</p>` : '')
+			+ `<div class="inf-prog">${_infObjectif(o)}${rec ? ' — ' + escapeHtml(rec) : ''}</div>`
+			+ (o.preuve ? `<div class="inf-prog">À rapporter : ${escapeHtml(o.preuve)}. D'autres la prendraient.</div>` : '')
+			+ `<button type="button" class="inf-btn" data-inf-accepter="${escapeHtml(o.cle)}">Accepter</button></div>`;
 	}).join('');
 	return h;
 }

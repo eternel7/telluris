@@ -3,6 +3,7 @@
 <head>
 	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
 	<script src="{{ script_url('session.js') }}"></script>
+	<script src="{{ script_url('echapper.js') }}"></script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 	<title>Telluris — {{ title }}</title>
@@ -722,10 +723,6 @@ function urlVersEtat(search) {
 // ══════════════════════════════════════════════════════════════════════════════
 
 const $ = (id) => document.getElementById(id);
-function escapeHtml(s) {
-	return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
 const PALETTE = ['#d9a441', '#5fa8d3', '#7cc47f', '#d46a6a', '#a98fd8', '#4fc1b0', '#e08a4f',
 	'#c97fb3', '#9fb54a', '#6f86d6', '#d8c75a', '#58a6a0', '#b7795b', '#8aa0b8'];
 const ROLES = [['brut', 'Matières brutes'], ['intermediaire', 'Intermédiaires'], ['fini', 'Produits finis'], ['isole', 'Isolés']];

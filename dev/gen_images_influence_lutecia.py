@@ -12,14 +12,10 @@
 # Sortie : templates/resources/pnj/<base>.webp (portraits) et templates/resources/towns/<base>.webp (lieux).
 # Une image déjà présente n'est jamais écrasée : elle part dans dev/batch/influence_lutecia/anciennes/.
 
-import base64
-import io
 import json
 import os
-import shutil
 import sys
 
-from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_images_magasins as magasins  # noqa: E402
@@ -145,73 +141,21 @@ def preparer():
 
 
 def _manifeste(nouveau=None):
-	os.makedirs(DOSSIER, exist_ok=True)
-	if nouveau is not None:
-		with open(MANIFESTE, "w", encoding="utf-8") as f:
-			json.dump(nouveau, f, ensure_ascii=False, indent="\t")
-		return nouveau
-	if os.path.exists(MANIFESTE):
-		with open(MANIFESTE, encoding="utf-8") as f:
-			return json.load(f)
-	return _manifeste({"modele": magasins.MODELE_GEMINI, "batch": None, "lots": [], "images": {}, "echecs": []})
+	return magasins.manifeste_lot(MANIFESTE, nouveau)
 
 
 def compter():
-	rest = [b for b in TOUT if b not in _manifeste()["images"]]
-	unit = magasins.EUR_PAR_IMAGE_INTERACTIF * magasins.REMISE_BATCH
-	print(f"{len(rest)}/{len(TOUT)} image(s) à générer ; en lot ≈ {len(rest) * unit:.2f} € ({unit:.3f} €/image, "
-		  f"modèle {magasins.MODELE_GEMINI})")
+	magasins.annoncer_cout(sum(1 for b in TOUT if b not in _manifeste()["images"]), len(TOUT))
 
 
 def _recuperer(man):
-	os.makedirs(ANCIENNES, exist_ok=True)
-	ecrites, erreurs = 0, []
-	for cle, part, r in magasins.reponses_lot(man["batch"]):
-		if cle not in TOUT or cle in man["images"]:
-			continue
-		if not part:
-			erreurs.append(f"{cle} : {json.dumps(r.get('error') or r, ensure_ascii=False)[:300]}")
-			man["echecs"].append({"cle": cle, "lot": man["batch"]})
-			continue
-		octets = base64.b64decode(part["inlineData"]["data"])
-		rejet = magasins.image_degeneree(*magasins._mesures(octets))
-		if rejet:
-			erreurs.append(f"{cle} : image {rejet}")
-			man["echecs"].append({"cle": cle, "motif": rejet, "lot": man["batch"]})
-			continue
-		cible = os.path.join(DOSSIER_DE[cle], cle + ".webp")
-		if os.path.exists(cible):  # jamais d'écrasement : l'ancienne version est gardée
-			n = 1
-			while os.path.exists(os.path.join(ANCIENNES, f"{cle}_v{n}.webp")):
-				n += 1
-			shutil.move(cible, os.path.join(ANCIENNES, f"{cle}_v{n}.webp"))
-		Image.open(io.BytesIO(octets)).convert("RGB").save(cible, "WEBP", quality=85)
-		man["images"][cle] = cle + ".webp"
-		ecrites += 1
-		print("  ✓", cle + ".webp")
-	man["lots"].append(man["batch"])
-	man["batch"] = None
-	_manifeste(man)
-	print(f"{ecrites} image(s) écrite(s), {len(erreurs)} échec(s), {len(man['images'])}/{len(TOUT)} au total")
-	for e in erreurs:
-		print("  ✗", e)
+	magasins.recuperer_illustrations(man, {c: DOSSIER_DE[c] for c in TOUT}, ANCIENNES, _manifeste)
 
 
 def avancer():
 	man = _manifeste()
 	if man.get("batch"):
-		statut = magasins.statut_lot(man["batch"])
-		meta = statut.get("metadata") or statut
-		etat = meta.get("state")
-		print(man["batch"], "→", etat, "|", meta.get("batchStats"))
-		if etat in magasins.ETATS_ECHOUES:
-			print("⚠ Lot en échec : ses requêtes repartiront au prochain `avancer`.")
-			man["lots"].append(man["batch"])
-			man["batch"] = None
-			_manifeste(man)
-			return
-		if etat not in magasins.ETATS_REUSSIS and not statut.get("done"):
-			print("En cours : rejouer `avancer` plus tard.")
+		if not magasins.lot_a_recuperer(man, _manifeste):
 			return
 		_recuperer(man)
 		return

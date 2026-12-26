@@ -11,7 +11,6 @@
 # Usage : python dev/gen_renseignement.py
 # Sortie (/admin → Import en masse) : jsons/renseignement_a_importer.json
 
-import glob
 import json
 import os
 import sys
@@ -20,6 +19,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 
 from utils import renseignement  # noqa: E402
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 SORTIE = "jsons/renseignement_a_importer.json"
 
@@ -147,13 +147,6 @@ NOTE = {
 
 def docs() -> list:
 	return [json.loads(json.dumps(REGLES)), json.loads(json.dumps(NOTE))]
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
-	return dumps[-1]
 
 
 def _sans_rev(doc: dict) -> dict:

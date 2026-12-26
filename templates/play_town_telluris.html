@@ -20,6 +20,7 @@
 <head>
 	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
 	<script src="{{ script_url('session.js') }}"></script>
+	<script src="{{ script_url('echapper.js') }}"></script>
 	<script src="{{ script_url('attente.js') }}"></script>
 	<script src="{{ script_url('conflit.js') }}"></script>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -8249,10 +8250,10 @@ function _cardCouperBtn(idx, itemId, source, item) {
 // Bouton générique « Voir sur la carte » — dès qu'un item porte un champ `carte` (même
 // forme que `quetes._carte_chasse` : image/dimensions/position/lieu_nom), n'importe quel
 // item peut l'offrir, pas seulement un livre du scriptorium. Réutilise `showQuestMap` TEL
-// QUEL (mêmes `data-carte`/`_escAttr` que le bouton Carte des quêtes de chasse).
+// QUEL (mêmes `data-carte`/`escapeHtml` que le bouton Carte des quêtes de chasse).
 function _carteBtn(item) {
 	if (!item || !item.carte) return '';
-	return `<button class="sh-equip-btn" data-carte='${_escAttr(JSON.stringify(item.carte))}' onclick="showQuestMap(this)">🗺️ Voir sur la carte</button>`;
+	return `<button class="sh-equip-btn" data-carte='${escapeHtml(JSON.stringify(item.carte))}' onclick="showQuestMap(this)">🗺️ Voir sur la carte</button>`;
 }
 // Titre de fiche : nom (propre à l'exemplaire s'il en porte un), puis l'objet d'origine en
 // sous-titre (`nom_origine`, posé par `resolve_item_ref`). ⚠️ Le nom propre ne peut contenir
@@ -11991,12 +11992,6 @@ function _startQuestTimers() {
 // Échappe une chaîne (souvent du JSON) pour l'insérer dans un attribut HTML entre
 // apostrophes : le nom d'un lieu peut contenir une apostrophe (« L'Étal ») qui, non
 // échappée, romprait `data-carte='…'`.
-function _escAttr(s) {
-	return String(s)
-		.replace(/&/g, '&amp;').replace(/'/g, '&#39;')
-		.replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
 // Carte QMAP_N×QMAP_N d'une quête de chasse : crop de l'image du lieu centré sur la case cible.
 // La géométrie reprend celle de #bg-image (image décalée pour centrer une case) ; la case
 // cible est centrée dans une fenêtre de N cases (N pair → centre entre 2 cases).
@@ -12107,7 +12102,7 @@ function renderFicheQuetes(data) {
 			// 🗺️ carte de la zone à explorer (quête de chasse localisée) : les données du crop
 			// voyagent dans data-carte pour rester disponibles sans re-fetch.
 			const mapBtn = q.carte
-				? `<button class="sh-drop-btn" data-aide-pouls data-carte='${_escAttr(JSON.stringify(q.carte))}' onclick="showQuestMap(this)" title="Voir la zone à explorer sur la carte">Carte</button>`
+				? `<button class="sh-drop-btn" data-aide-pouls data-carte='${escapeHtml(JSON.stringify(q.carte))}' onclick="showQuestMap(this)" title="Voir la zone à explorer sur la carte">Carte</button>`
 				: '';
 			return `<div class="sh-quest ${rang}">
 				<div class="sh-quest-hdr">
@@ -12385,11 +12380,6 @@ function _affLabel(sc) {
 // (`nettoyer_nom_compagnie`) — échapper des deux côtés doublerait l'échappement.
 // ⚠️ JAMAIS dans un onclick="…('${x}')" : `'` devient &#39; et casse la chaîne JS.
 // ⚠️ Inutile (et nuisible) pour showToast, qui écrit en textContent.
-function escapeHtml(s) {
-	return String(s == null ? '' : s).replace(/[&<>"']/g,
-		c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-}
-
 // Onglet 🤝 section 👥 : tous les compagnons CONNUS (mémo du perso), actifs d'abord.
 function renderFicheCompagnons(list) {
 	const box = document.getElementById('sh-rel-compagnons');

@@ -11,8 +11,9 @@ import os
 
 import pytest
 
-from utils import acces, lint_dialogues, pnj, portails
+from utils import acces, lint_dialogues, portails
 from tests.vue_generee import VueGeneree
+from tests.choix_visibles import visibles  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -40,10 +41,7 @@ RANG_B = {G.LUTECIA: "B"}
 
 def _visibles(pnj_id, noeud="accueil", actives=(), reussies=(), flags=None, retenues=(), rangs=None,
 			  passages=None):
-	contexte = {"quetes_actives": set(actives), "quetes_reussies": set(reussies), "flags": flags or {},
-				"offres_retenues": set(retenues), "rangs_guilde": rangs or {}, "passages": passages or {}}
-	contexte.update(flags or {})
-	return {c["id"] for c in pnj._choix_visibles(DOCS[pnj_id], noeud, contexte)}
+	return visibles(DOCS[pnj_id], noeud, actives=actives, reussies=reussies, flags=flags, retenues=retenues, rangs=rangs, passages=passages)
 
 
 def _perso(escorte=False, reussies=()):

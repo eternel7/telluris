@@ -10,8 +10,9 @@ import os
 
 import pytest
 
-from utils import lint_dialogues, pnj
+from utils import lint_dialogues
 from tests.vue_generee import VueGeneree
+from tests.choix_visibles import visibles  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -39,9 +40,7 @@ MEMOIRE = {G.BOILEAU: "connu", G.MARCEL: "bateliers", G.CLICHY: "saint_denis", G
 
 
 def _visibles(pnj_id, reussies=(), rangs=None):
-	contexte = {"quetes_actives": set(), "quetes_reussies": set(reussies), "enigmes_resolues": set(),
-				"passages": {}, "flags": {}, "rangs_guilde": rangs or {}}
-	return {c["id"] for c in pnj._choix_visibles(DOCS[pnj_id], "accueil", contexte)}
+	return visibles(DOCS[pnj_id], "accueil", reussies=reussies, rangs=rangs)
 
 
 def test_le_generateur_ne_produit_aucune_faute():

@@ -28,7 +28,6 @@
 #   jsons/competences_armes_a_importer.json   (à importer depuis /admin, APRÈS relecture)
 #   docs/competences_armes.md                  (GÉNÉRÉ : la proposition à relire)
 
-import glob
 import json
 import os
 import re
@@ -38,6 +37,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 
 from utils import exigence_arme   # noqa: E402
+from dumps import dernier_dump as _dump_le_plus_recent  # noqa: E402
 
 SORTIE = "jsons/competences_armes_a_importer.json"
 DOC = "docs/competences_armes.md"
@@ -256,13 +256,6 @@ def tags_manquants(variante: dict, base: dict) -> list:
 
 
 ARC_TEXTE = re.compile(r"fl[eè]che|\barc\b|d[ée]coch|encoch|vol[ée]e", re.I)
-
-
-def _dump_le_plus_recent() -> str:
-	dumps = sorted(glob.glob(os.path.join(RACINE, "jsons", "telluris-dump-*.json")))
-	if not dumps:
-		raise SystemExit("ERREUR : aucun jsons/telluris-dump-*.json — exporter la base d'abord.")
-	return dumps[-1]
 
 
 def charger(chemin: str) -> list:

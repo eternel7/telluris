@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const src = fs.readFileSync(path.join(__dirname, '..', 'templates', 'play_town_telluris.html'), 'utf8');
@@ -35,7 +36,6 @@ function extraire(nom) {
 }
 
 ['_nivVocTexte', '_vocLigne', '_texteConfirmationVocation'].forEach(n => vm.runInThisContext(extraire(n)));
-globalThis.escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 globalThis.VOC_LABELS = { guerrier: { icon: '⚔️', label: 'Guerrier' }, templier: { icon: '⚜️', label: 'Templier' } };
 
 let ok = 0;

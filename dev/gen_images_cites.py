@@ -150,22 +150,12 @@ def preparer():
 
 
 def _manifeste(nouveau=None):
-	os.makedirs(DOSSIER, exist_ok=True)
-	if nouveau is not None:
-		with open(MANIFESTE, "w", encoding="utf-8") as f:
-			json.dump(nouveau, f, ensure_ascii=False, indent="\t")
-		return nouveau
-	if os.path.exists(MANIFESTE):
-		with open(MANIFESTE, encoding="utf-8") as f:
-			return json.load(f)
-	return _manifeste({"modele": magasins.MODELE_GEMINI, "batch": None, "lots": [], "images": {}, "echecs": []})
+	return magasins.manifeste_lot(MANIFESTE, nouveau)
 
 
 def compter():
-	tout = toutes()
-	rest = [k for k in tout if k not in _manifeste()["images"]]
-	unit = magasins.EUR_PAR_IMAGE_INTERACTIF * magasins.REMISE_BATCH
-	print(f"{len(rest)}/{len(tout)} image(s) à générer ; en lot ≈ {len(rest) * unit:.2f} € ({unit:.3f} €/image)")
+	tout, faites = toutes(), _manifeste()["images"]
+	magasins.annoncer_cout(sum(1 for k in tout if k not in faites), len(tout))
 
 
 def _ranger(cible):
@@ -204,9 +194,7 @@ def _recuperer(man, tout):
 		man["images"][cle] = os.path.basename(cible)
 		ecrites += 1
 		print("  ✓", os.path.basename(cible))
-	man["lots"].append(man["batch"])
-	man["batch"] = None
-	_manifeste(man)
+	magasins.solder_lot(man, _manifeste)
 	print(f"{ecrites} image(s) écrite(s), {len(erreurs)} échec(s), {len(man['images'])}/{len(tout)} au total")
 	for e in erreurs:
 		print("  ✗", e)
@@ -216,18 +204,7 @@ def avancer():
 	man = _manifeste()
 	tout = toutes()
 	if man.get("batch"):
-		statut = magasins.statut_lot(man["batch"])
-		meta = statut.get("metadata") or statut
-		etat = meta.get("state")
-		print(man["batch"], "→", etat, "|", meta.get("batchStats"))
-		if etat in magasins.ETATS_ECHOUES:
-			print("⚠ Lot en échec : ses requêtes repartiront au prochain `avancer`.")
-			man["lots"].append(man["batch"])
-			man["batch"] = None
-			_manifeste(man)
-			return
-		if etat not in magasins.ETATS_REUSSIS and not statut.get("done"):
-			print("En cours : rejouer `avancer` plus tard.")
+		if not magasins.lot_a_recuperer(man, _manifeste):
 			return
 		_recuperer(man, tout)
 		return
