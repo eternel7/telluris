@@ -1900,8 +1900,8 @@ function _nlCarteHtml(l, r, doublons) {
 	const d = doublons[r];
 	const dernier = nlPnjLignes.length - 1;
 	const vignette = l.portrait
-		? `<img class="nlp-vignette" src="${NL_PNJ_URL}${encodeURIComponent(l.portrait)}" alt="">`
-		: `<span class="nlp-vignette">?</span>`;
+		? `<img class="nlp-vignette portrait-jeton" src="${NL_PNJ_URL}${encodeURIComponent(l.portrait)}" alt="">`
+		: `<span class="nlp-vignette portrait-jeton">?</span>`;
 	const entete = `<div class="nlp-entete">
 			<span class="nlp-ordre">
 				<button type="button" data-act="haut" data-ligne="${r}" title="Monter"${r === 0 ? ' disabled' : ''}>▲</button>
@@ -3073,7 +3073,7 @@ async function openLieuFiche(destId) {
 		const pnjHtml = `<h3 class="lf-h3-suite">PNJ</h3>` + (lfEtat.pnjs.length
 			? `<ul class="lf-sublist">${lfEtat.pnjs.map((p, i) => `<li class="lf-subitem">` + (p.portrait
 				? `<button class="lf-subbtn lf-pnjbtn lf-pnjbtn-on" onclick="lfVoirPortrait(${i})">`
-					+ `<img class="lf-pnj-thumb" src="{{ url_for('pnj', path='') }}${encodeURIComponent(p.portrait)}" alt="">`
+					+ `<img class="lf-pnj-thumb portrait-jeton" src="{{ url_for('pnj', path='') }}${encodeURIComponent(p.portrait)}" alt="">`
 					+ `<span class="lf-pnj-nom">🗣 ${escapeHtml(p.nom)}</span></button>`
 				: `<div class="lf-subbtn lf-pnjbtn lf-pnjbtn-off"><span class="lf-pnj-nom">🗣 ${escapeHtml(p.nom)}`
 					+ `<span class="lf-pnj-sansportrait">aucun portrait</span></span></div>`)

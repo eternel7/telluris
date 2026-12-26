@@ -127,8 +127,7 @@
 }
 /* Portrait rond du joueur + anneau PV/PM (cadrage posé en JS, cf. applyPlayerPortrait). */
 .player-token .pt-img {
-	position: absolute; inset: 10%; border-radius: 50%;
-	background-repeat: no-repeat;
+	position: absolute; inset: 10%;
 	border: 2px solid var(--gold2); box-shadow: 0 0 10px rgba(0,0,0,0.6);
 }
 /* Tokens monstres positionnés relativement au joueur (centré) */
@@ -629,7 +628,7 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
 }
 .ally-token .at-portrait {
 	width: 70%; height: 70%; border-radius: 50%;
-	background-color: #1a3a5a; background-repeat: no-repeat;
+	background-color: #1a3a5a;
 	border: 2px solid #2e86de; box-shadow: 0 0 8px rgba(46,134,222,0.7);
 	display: flex; align-items: center; justify-content: center;
 	font-size: 13px; font-weight: bold; color: #7ec8ff;
@@ -650,9 +649,6 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
 .ally-token.monture .at-portrait {
 	background-color: #3a2f1a; border-color: #b98c4a;
 	box-shadow: 0 0 8px rgba(185,140,74,0.7); color: #e8c98a;
-    background-size: contain;
-    background-position: center center;
-    background-repeat: no-repeat;
 }
 .ally-token.monture .mt-hp-fill { background: #b98c4a; }
 /* Personne ESCORTÉE : anneau DORÉ, là où la monture est ocre et le compagnon bleu. Même
@@ -661,13 +657,6 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
 .ally-token.protege .at-portrait {
 	background-color: #3b3218; border-color: #f0c453;
 	box-shadow: 0 0 10px rgba(240,196,83,0.85); color: #ffe9ac;
-	/* ⚠️ `contain` et non `cover` : une personne escortée n'a pas de cadrage de fiche,
-	   son image est un personnage EN PIED — la recadrer montrerait un fragment (souvent
-	   le buste, parfois rien d'identifiable). Elle doit tenir entière dans le jeton,
-	   comme la monture. */
-	background-size: contain;
-	background-position: center center;
-	background-repeat: no-repeat;
 }
 .ally-token.protege .mt-hp-fill { background: #f0c453; }
 /* Créature INVOQUÉE : anneau VIOLET — la couleur du lancement de sort dans tout ce combat,
@@ -680,8 +669,6 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
 	box-shadow: 0 0 10px rgba(160,107,214,0.8); color: #d9bcf5;
 	position: relative;
 	background-size: 0 0;
-	background-position: center center;
-	background-repeat: no-repeat;
 }
 .ally-token.invocation .mt-hp-fill { background: #a06bd6; }
 .ally-token .mt-hp { width: 70%; height: 4px; background: #111; border-radius: 2px; margin-top: 2px; overflow: hidden; }
@@ -922,15 +909,8 @@ html.vue-portrait #move-controls { transform: rotate(90deg); }
 .init-badge.dead { order: 2; }
 
 /* ── Portrait/image + anneau de vitalité (partagés badge initiative ↔ player-token) ── */
-.ib-img    { position: absolute; inset: 5px; border-radius: 50%; background-repeat: no-repeat; }
+.ib-img    { position: absolute; inset: 5px; }   /* cadrage : `.portrait-jeton` (part-jeton-css) */
 .ib-letter { position: relative; z-index: 1; }
-/* ⚠️ Portrait ENTIER (`portraits_joueurs[...].entier` : monture, personne escortée) :
-   applyPortraitTo EFFACE alors background-size/position, et `.ib-img` n'en déclare aucun —
-   l'image s'afficherait à sa taille NATIVE, rognée dans un cercle de 32 px. Même remède que
-   sur les jetons alliés (`.ally-token.monture .at-portrait`). */
-.init-badge.monture .ib-img,
-.init-badge.protege .ib-img,
-.init-badge.invocation .ib-img { background-size: contain; background-position: center; }
 /* Deux demi-arcs en bordure : gauche = PV (rouge), droite = PM (bleu). */
 .vit-ring  { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
 .vit-ring path, .vit-ring circle { fill: none; }
@@ -1142,7 +1122,7 @@ html.vue-portrait .vitals-hud { background: rgba(44, 44, 56, 0.75); }
 	width: 36px; height: 36px; overflow: hidden; border-radius: 50%;
 	border: 1.5px solid var(--gold2); background-color: #1a1a1a;
 }
-#bar-portrait { position: absolute; inset: 0; background-repeat: no-repeat; }
+#bar-portrait { position: absolute; inset: 0; }
 .vitals-hud .bv-stats { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .bv-ligne { display: flex; align-items: center; gap: 6px; }
 .bv-texte {
@@ -1595,8 +1575,7 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 	color: #9a8a66; font-size: 13px; transition: border-color .12s, opacity .12s;
 }
 .loot-benef-btn .lb-portrait {
-	width: 100%; height: 100%; border-radius: 50%;
-	background-size: cover; background-position: 50% 50%;
+	width: 100%; height: 100%;
 	display: flex; align-items: center; justify-content: center;
 	color: #cbb98a; font-size: 12px; font-weight: 600;
 }
@@ -1613,8 +1592,7 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 .loot-charges { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
 .loot-charge-row { display: flex; align-items: center; gap: 8px; }
 .loot-charge-row .lcr-portrait {
-	width: 26px; height: 26px; flex: 0 0 auto; border-radius: 50%;
-	background-size: cover; background-position: 50% 50%;
+	width: 26px; height: 26px; flex: 0 0 auto;
 	border: 1px solid rgba(255,255,255,0.12);
 	display: flex; align-items: center; justify-content: center;
 	color: #cbb98a; font-size: 12px; font-weight: 600;
@@ -1743,7 +1721,7 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 <div class="hud-gauche" id="hud-gauche">
 	<div class="vitals-hud" id="vitals-hud" role="status" aria-label="Points de vie et de magie du personnage actif">
 		<div class="bv-portrait-wrap">
-			<div class="bv-portrait"><div id="bar-portrait"></div></div>
+			<div class="bv-portrait"><div id="bar-portrait" class="portrait-jeton"></div></div>
 			<svg class="bv-incant-ring" viewBox="0 0 42 42" aria-hidden="true" focusable="false">
 				<circle class="bv-incant-track" cx="21" cy="21" r="19"/>
 				<circle class="bv-incant-fill" id="bv-incant-fill" cx="21" cy="21" r="19" style="stroke-dasharray: 0 999"/>
@@ -1809,7 +1787,7 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 			<div class="player-token">
 				<!-- Portrait du MEMBRE ACTIF (posé en JS via applyPlayerPortrait, re-appliqué
 				     au changement d'acteur — plus de condition Jinja sur joueurs[0]). -->
-				<div class="pt-img" id="token-portrait"></div>
+				<div class="pt-img portrait-jeton" id="token-portrait"></div>
 				<!-- Regard : même chevron que les monstres (`_poserRegardJoueur`). -->
 				<div class="mt-regard" aria-hidden="true"></div>
 				<svg class="vit-ring" viewBox="0 0 42 42" aria-hidden="true">
@@ -1866,7 +1844,7 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 						{# Personne escortée qui SE DÉFEND (`se_defend`) : dans l'ordre, mais aux couleurs dorées d'une escortée — jamais prise pour un combattant jouable. Créature INVOQUÉE : même situation, aux couleurs violettes du sort qui l'a appelée. #}
 						{% set badge_role = 'invocation' if (jp and jp.est_invocation) else ('protege' if (jp and (jp.est_protege or jp.se_defend)) else 'joueur') %}
 						<div class="init-badge {{ badge_role }}{{ j_ko }} {{ active }}" id="badge-{{ actor_id }}"{% if jp and (jp.est_protege or jp.se_defend) %} title="{{ jp.nom }} — sous votre protection : se défend au contact, sans se déplacer."{% elif jp and jp.est_invocation %} title="{{ jp.nom }} — créature invoquée : elle joue seule, {% if jp.sort_maintenu %}et reste tant que {{ jp.invocateur_nom or 'son invocateur' }} entretient le sort.{% else %}encore {{ jp.invocation_restants }} tour(s) avant de se dissiper.{% endif %}"{% endif %}>
-							{% if portraits_joueurs.get(actor_id, {}).get('image') %}<div class="ib-img" id="badge-portrait-{{ actor_id }}"></div>{% else %}<div class="ib-letter">{{ jp.nom[0] | upper if jp and jp.nom else '?' }}</div>{% endif %}
+							{% if portraits_joueurs.get(actor_id, {}).get('image') %}<div class="ib-img portrait-jeton" id="badge-portrait-{{ actor_id }}"></div>{% else %}<div class="ib-letter">{{ jp.nom[0] | upper if jp and jp.nom else '?' }}</div>{% endif %}
 							<svg class="vit-ring" viewBox="0 0 42 42" aria-hidden="true">
 								<path class="vit-track" d="M21 38 A17 17 0 0 1 21 4"></path>
 								<path class="vit-track" d="M21 38 A17 17 0 0 0 21 4"></path>
@@ -1880,7 +1858,7 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 						{% set badge_dead = '' if (m_item and m_item.vivant) else ' dead' %}
 						{% set m_pv_arc = (m_item.currentPV / m_item.pv_max * 106.814) | round(2) if (m_item and m_item.pv_max > 0) else 0 %}
 						<div class="init-badge monstre{{ badge_dead }} {{ active }}" id="badge-{{ actor_id }}">
-							{% if m_item and m_item.image %}<div class="ib-img" style="background:url('{{ url_for('monsters', path=m_item.image) }}') center/cover no-repeat"></div>{% else %}<div class="ib-letter">{{ m_item.nom[0] | upper if m_item else '?' }}</div>{% endif %}
+							{% if m_item and m_item.image %}<div class="ib-img portrait-jeton" style="background-image:url('{{ url_for('monsters', path=m_item.image) }}')"></div>{% else %}<div class="ib-letter">{{ m_item.nom[0] | upper if m_item else '?' }}</div>{% endif %}
 							<svg class="vit-ring" viewBox="0 0 42 42" aria-hidden="true">
 								<circle class="vit-track" cx="21" cy="21" r="17"></circle>
 								<circle class="vit-pv" id="mbadge-pv-{{ actor_id }}" cx="21" cy="21" r="17" transform="rotate(-90 21 21)" style="stroke-dasharray: {{ m_pv_arc }} 999"></circle>
@@ -1916,7 +1894,7 @@ html.vue-portrait .slot-edit-hint.ouverte { display: block; }
 					<div class="init-badge hors-tour {{ 'monture' if jp.est_monture else 'protege' }}{{ ' dead' if jp.currentPV <= 0 else '' }}"
 					     id="badge-{{ jp.id }}"
 					     title="{{ jp.nom }} — {{ 'monture' if jp.est_monture else 'sous votre protection' }} : ne combat pas, mais peut recevoir un soin ou un effet bénéfique.">
-						{% if portraits_joueurs.get(jp.id, {}).get('image') %}<div class="ib-img" id="badge-portrait-{{ jp.id }}"></div>{% else %}<div class="ib-letter">{{ jp.nom[0] | upper if jp.nom else '?' }}</div>{% endif %}
+						{% if portraits_joueurs.get(jp.id, {}).get('image') %}<div class="ib-img portrait-jeton" id="badge-portrait-{{ jp.id }}"></div>{% else %}<div class="ib-letter">{{ jp.nom[0] | upper if jp.nom else '?' }}</div>{% endif %}
 						<svg class="vit-ring" viewBox="0 0 42 42" aria-hidden="true">
 							<path class="vit-track" d="M21 38 A17 17 0 0 1 21 4"></path>
 							<path class="vit-track" d="M21 38 A17 17 0 0 0 21 4"></path>
@@ -2371,9 +2349,9 @@ function _portraitInvocation(jid) {
 function portraitStyle(jid) {
 	const p = PORTRAITS_JOUEURS[jid] || _portraitInvocation(jid);
 	if (!p || !p.image || !p.largeur || !p.hauteur) return null;
-	// Portrait ENTIER (monture, personne escortée) : aucun cadrage à reproduire — on ne
-	// pose ni `size` ni `pos`, et c'est la feuille de style qui fait tenir l'image
-	// complète dans le jeton (`background-size: contain`). Le drapeau vient du SERVEUR.
+	// Sans cadrage de fiche (monture, personne escortée, invocation) : on ne pose ni `size`
+	// ni `pos`, la feuille de style tranche (`.portrait-jeton`, calé en haut). Le drapeau
+	// `entier` vient du SERVEUR.
 	if (p.entier) return { img: `${p.base || '/characters'}/${p.image}` };
 	// Jamais cadré : l'image REMPLIT la fenêtre par son côté le plus court (même `zoomCover`
 	// que play_town), calée en haut — le plus de personnage possible. ⚠️ Un repli à 100 %
@@ -2737,7 +2715,7 @@ function _creerBadgeInvocation(p) {
 	const st = portraitStyle(p.id);
 	const img = document.createElement('div');
 	if (st) {
-		img.className = 'ib-img';
+		img.className = 'ib-img portrait-jeton';
 		img.id = `badge-portrait-${p.id}`;
 		applyPortraitTo(img, st);
 	} else {
@@ -2765,8 +2743,8 @@ function _creerBadgeMonstreInvoque(m) {
 	el.title = `${m.nom || ''} — appelé par ${m.invocateur_nom || 'un ennemi'}.`;
 	const img = document.createElement('div');
 	if (m.image) {
-		img.className = 'ib-img';
-		img.style.background = `url('/monsters/${encodeURI(m.image)}') center/cover no-repeat`;
+		img.className = 'ib-img portrait-jeton';
+		img.style.backgroundImage = `url('/monsters/${encodeURI(m.image)}')`;
 	} else {
 		img.className = 'ib-letter';
 		img.textContent = (m.nom || '?').charAt(0).toUpperCase();
@@ -3818,7 +3796,7 @@ function renderTokens() {
 			if (gabarit) tok.innerHTML = _gabaritJeton(p, '');
 			const hote = gabarit ? tok.querySelector('.jt-debout') : tok;
 			const inner = document.createElement('div');
-			inner.className = gabarit ? 'jt-portrait' : 'at-portrait';
+			inner.className = gabarit ? 'jt-portrait' : 'at-portrait portrait-jeton';
 			const st = portraitStyle(p.id);
 			if (st) applyPortraitTo(inner, st);
 			else inner.textContent = (p.nom || '?').charAt(0).toUpperCase();
@@ -5920,8 +5898,8 @@ function buildLootTout(membres, ctns) {
 			<span class="ltd-pastille">${pastille}${badge}</span></button>`;
 	};
 	const portrait = j => portraitStyle(j.id)
-		? `<span class="loot-benef-btn" data-jid="${j.id}"><span class="lb-portrait"></span></span>`
-		: `<span class="loot-benef-btn"><span class="lb-portrait">${escapeHtml((j.nom || '?').charAt(0).toUpperCase())}</span></span>`;
+		? `<span class="loot-benef-btn" data-jid="${j.id}"><span class="lb-portrait portrait-jeton"></span></span>`
+		: `<span class="loot-benef-btn"><span class="lb-portrait portrait-jeton">${escapeHtml((j.nom || '?').charAt(0).toUpperCase())}</span></span>`;
 	cont.innerHTML = `<div class="loot-tout-titre">⇈ Tout le butin vers… <span class="ltt-kg">(${total.toFixed(1)} kg)</span></div>
 		<div class="loot-tout-btns">
 			${membres.map(j => dest(j.character_id, '', '', portrait(j), `Tout à ${j.nom || '?'}`)).join('')}
@@ -6024,8 +6002,8 @@ function buildLootList(dispo) {
 	const btnHtml = j => {
 		const st = portraitStyle(j.id);
 		const inner = st
-			? `<span class="lb-portrait"></span>`
-			: `<span class="lb-portrait">${escapeHtml((j.nom || '?').charAt(0).toUpperCase())}</span>`;
+			? `<span class="lb-portrait portrait-jeton"></span>`
+			: `<span class="lb-portrait portrait-jeton">${escapeHtml((j.nom || '?').charAt(0).toUpperCase())}</span>`;
 		return `<button type="button" class="loot-benef-btn" data-benef="${j.character_id}" data-ctn="" data-jid="${j.id}" title="${escapeHtml(j.nom || '')}">${inner}</button>`;
 	};
 	const ctnHtml = c => `<button type="button" class="loot-benef-btn loot-benef-ctn" data-benef="${c.character_id}"
@@ -6123,7 +6101,7 @@ function renderLootCharges(par) {
 		const st = g.jid ? portraitStyle(g.jid) : null;
 		const lbl = g.inconnu ? `+${(par[g.cle] || 0).toFixed(1)} / ${max} kg` : `${total.toFixed(1)} / ${max} kg`;
 		return `<div class="loot-charge-row">
-			<span class="lcr-portrait"${g.jid ? ` data-jid="${g.jid}"` : ''}>${g.jid ? (st ? '' : (g.nom || '?').charAt(0).toUpperCase()) : escapeHtml(g.icon || '👜')}</span>
+			<span class="lcr-portrait portrait-jeton"${g.jid ? ` data-jid="${g.jid}"` : ''}>${g.jid ? (st ? '' : (g.nom || '?').charAt(0).toUpperCase()) : escapeHtml(g.icon || '👜')}</span>
 			<div class="lcr-body">
 				<div class="lcr-name">${escapeHtml(g.nom || '')}</div>
 				<div class="charge-bar"><div class="charge-fill ${fillCls}" style="width:${pct}%"></div><div class="charge-pip"></div></div>

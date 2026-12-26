@@ -441,7 +441,7 @@
 		background: #0d0f14;
 	}
 	.renc-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
-	.renc-img { width: 22px; height: 22px; border-radius: 3px; object-fit: cover; flex-shrink: 0; background: #1c1c28; }
+	.renc-img { width: 22px; height: 22px; border-radius: 3px; flex-shrink: 0; background: #1c1c28; }
 	.renc-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
 	.renc-del { background: none; border: none; color: var(--danger); cursor: pointer; font-size: .9rem; padding: 0 2px; }
 	.renc-zones { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -6510,8 +6510,8 @@ function renderRencontreList() {
 		const e = especesDefs[r.espece];
 		const nom = e ? (e.nom || e._id) : r.espece;
 		const img = (e && e.image)
-			? `<img class="renc-img" src="{{ url_for('monsters', path='') }}${e.image}" alt="">`
-			: `<div class="renc-img"></div>`;
+			? `<img class="renc-img portrait-jeton" src="{{ url_for('monsters', path='') }}${e.image}" alt="">`
+			: `<div class="renc-img portrait-jeton"></div>`;
 		const chips = zoneDefList.length
 			? zoneDefList.map(z => {
 				const on = (r.zones || []).includes(z._id);
