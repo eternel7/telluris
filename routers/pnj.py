@@ -462,7 +462,8 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 									 periode_ici,
 									 quetes.quetes_echouees(character),
 									 quetes.quetes_en_retard(character),
-									 renom.renoms(character) if pnj.cite_un_renom(pnj_doc) else None)
+									 renom.renoms(character) if pnj.cite_un_renom(pnj_doc) else None,
+									 lambda clause: acces.clauses_remplies(character, [clause], get_doc))
 	# Horloge des jets de caractéristique (`retenter_apres`, `pnj.jet_acquis`).
 	contexte["now"] = quetes.now_epoch()
 	return contexte

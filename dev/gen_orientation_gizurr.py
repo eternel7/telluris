@@ -5,8 +5,8 @@
 # cherchiez » n'avait pas d'officier. Quatre voix le disent désormais, sur la route du joueur : Aélis au seuil, Sæmundr dans la cour,
 # Þórdís à Reykjavik, Othon à Rome (pour qui est parti sans cachet). Gizurr ne change pas.
 #
-# Aucun code moteur. Le choix vit après la descente et jusqu'à l'audience du pape : aucune condition ne dit « ce cachet est déjà au
-# sac » chez un autre PNJ que Gizurr, les répliques restent donc vraies pour qui l'a déjà. Docs RELUS dans le dump, rejouable.
+# Le choix vit après la descente, tant que le groupe n'a pas le cachet (condition `item`, commune aux lieux et aux dialogues) et
+# jusqu'à l'audience du pape ; cachet perdu, il revient, comme chez Gizurr. Docs RELUS dans le dump, rejouable.
 # ⚠️ `gen_quetes_de_l_hekla`, `gen_quetes_du_paradis` et `gen_grands_demons` réécrivent ces PNJ de zéro : rejouer celui-ci après eux.
 #
 #   python dev/gen_orientation_gizurr.py [dump.json]   → jsons/orientation_gizurr_a_importer.json
@@ -21,14 +21,14 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
 SORTIE = os.path.join(RACINE, "jsons", "orientation_gizurr_a_importer.json")
 
-GIZURR, NOEUD = "pnj:gizurr_thorvaldsson", "vers_gizurr"
+GIZURR, NOEUD, CACHET = "pnj:gizurr_thorvaldsson", "vers_gizurr", "item:cachet_aux_cles"
 AELIS, AELIS_TEMOINS = "pnj:aelis_de_montfaucon_hekla", "pnj:aelis_de_montfaucon_hekla_temoins"
 SAEMUNDR, THORDIS, OTHON = "pnj:saemundr_hekla", "pnj:thordis_sursdottir", "pnj:othon_sergent_de_saint_ange"
 DESCENTE, AUDIENCE = "quete:la_descente_de_l_hekla", "lieu:salle_d_audience_de_saint_ange"
 # Les deux victoires romaines ouvrent l'escalier sans cachet (barrière `acces` de la salle d'audience).
 CONDITION = {"quete_reussie": [{"id": DESCENTE}, {"id": "quete:les_jeux_du_colisee", "attendu": False},
 							   {"id": "quete:la_voix_de_marozia", "attendu": False}],
-			 "passages": {"lieu": AUDIENCE, "max": 0}}
+			 "passages": {"lieu": AUDIENCE, "max": 0}, "item": {"item": CACHET, "attendu": False}}
 
 DIT_AELIS = (
 	"« Pas en frappant. » Elle désigne la porte de fer du bout de son crayon. « Un officier est passé pendant que vous étiez en bas. Il "

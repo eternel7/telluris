@@ -1548,8 +1548,9 @@ function _lieuxDuPnj(lieux, pnjId, lieuCourantId) {
 
 function _genreSousFiltre(sous) {
 	if (sous === 'attendu' || sous === 'objectif_atteint') return 'bool';
-	if (sous === 'types') return 'liste';
-	if (sous === 'min' || sous === 'max') return 'entier';
+	if (sous === 'types' || sous === 'lieux') return 'liste';
+	// `caract_min` : ses sous-filtres sont les caractéristiques elles-mêmes.
+	if (['min', 'max', 'seuil'].includes(sous) || /^[A-Z][a-z]{0,2}$/.test(sous)) return 'entier';
 	return 'texte';
 }
 
@@ -1886,7 +1887,9 @@ const NL_AIDE_CONDITIONS = {
 	quete_echouee: 'une quête nommée a échoué, jamais réussie depuis',
 	quete_retard: 'une quête nommée a été menée à bien après son échéance',
 	quete_reussie_cite: 'une quête donnée dans cette cité a été menée à bien',
-	item: 'le joueur porte cet objet',
+	item: 'le groupe possède cet objet (sacs, équipement, contenants)',
+	caract_min: 'caractéristique brute minimale',
+	relation_min: 'relation minimale avec l’un de ces lieux',
 	rang_min: 'rang de guilde minimal dans une cité',
 	renom_min: 'palier de renom minimal dans une cité (somme des cotes)',
 	combat_gagne: 'combat remporté dans cette salle',

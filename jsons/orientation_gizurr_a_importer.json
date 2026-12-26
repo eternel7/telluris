@@ -219,6 +219,10 @@
         "passages": {
          "lieu": "lieu:salle_d_audience_de_saint_ange",
          "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
         }
        }
       },
@@ -253,6 +257,10 @@
         "passages": {
          "lieu": "lieu:salle_d_audience_de_saint_ange",
          "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
         }
        }
       },
@@ -287,6 +295,10 @@
         "passages": {
          "lieu": "lieu:salle_d_audience_de_saint_ange",
          "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
         }
        }
       },
@@ -470,6 +482,10 @@
         "passages": {
          "lieu": "lieu:salle_d_audience_de_saint_ange",
          "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
         }
        }
       },
@@ -771,6 +787,10 @@
         "passages": {
          "lieu": "lieu:salle_d_audience_de_saint_ange",
          "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
         }
        }
       },
@@ -979,6 +999,10 @@
         "passages": {
          "lieu": "lieu:salle_d_audience_de_saint_ange",
          "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
         }
        }
       },
@@ -1347,6 +1371,10 @@
         "passages": {
          "lieu": "lieu:salle_d_audience_de_saint_ange",
          "max": 0
+        },
+        "item": {
+         "item": "item:cachet_aux_cles",
+         "attendu": false
         }
        }
       },

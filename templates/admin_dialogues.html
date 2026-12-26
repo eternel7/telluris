@@ -842,6 +842,7 @@ function _apEtat(saisies) {
 		quetes_en_retard: [...(c.quete_retard || [])],
 		enigmes_resolues: [...(c.enigme_resolue || [])],
 		events_en_cours: [...(c.event || [])],
+		clauses_vraies: [...(c.clauses || [])],
 		offres_retenues: [...(c.offre || [])],
 		donjons_commission: [...(c.commission_donjon || [])],
 		rangs_guilde: rangs,
@@ -902,6 +903,7 @@ function apercuRendreConditions(inv) {
 	cases('quete_retard', 'Quêtes réussies en retard');
 	cases('enigme_resolue', 'Énigmes résolues');
 	cases('event', 'Événements en cours');
+	cases('clauses', 'Autres faits (objets portés, lieux, combats…)');
 	cases('offre', 'Offres retenues');
 	cases('commission_donjon', 'Commissions de donjon');
 	if ((inv.rang_min || []).length) {

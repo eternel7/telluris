@@ -309,15 +309,14 @@ def test_rang_min_rang_hors_echelle_refuse():
 # ---------------------------------------------------------------------------
 
 def test_cle_condition_inconnue_refuse():
-	lieu = _lieu_garde([{"relation_min": {"lieux": ["lieu:guilde"], "seuil": 50}}])
+	lieu = _lieu_garde([{"offre": "quete:x"}])
 	assert not acces.conditions_remplies(_character(), lieu, get_doc)[0]
 
 
 def test_conditions_invalides_remonte_les_cles_inconnues():
-	# `rang_min` est désormais CÂBLÉ (cf. section plus bas) : seul `relation_min` reste
-	# un point d'extension documenté mais non implémenté.
-	lieu = _lieu_garde([{"relation_min": {"seuil": 50}}, {"rang_min": {"rang": "C"}}])
-	assert set(acces.conditions_invalides(lieu)) == {"relation_min"}
+	# `offre` parle du PNJ à qui l'on s'adresse : la seule condition de dialogue sans sens pour un lieu.
+	lieu = _lieu_garde([{"offre": "quete:x"}, {"rang_min": {"rang": "C"}}])
+	assert set(acces.conditions_invalides(lieu)) == {"offre"}
 
 
 def test_conditions_invalides_vide_pour_vocabulaire_connu():
@@ -564,8 +563,8 @@ def test_linter_descend_DANS_le_ou():
 	"""Une clé fautive enfouie dans une disjonction est encore moins visible qu'ailleurs : la
 	clause reste vraie par son autre branche, donc la barrière ne bronche pas."""
 	lieu = _lieu_garde([{"ou": [{"combat_gagne": {"lieu": "lieu:salle", "atendu": True}},
-								{"relation_min": {"seuil": 50}}]}])
-	assert acces.conditions_invalides(lieu) == ["ou.combat_gagne.atendu", "ou.relation_min"]
+								{"offre": "quete:x"}]}])
+	assert acces.conditions_invalides(lieu) == ["ou.combat_gagne.atendu", "ou.offre"]
 
 
 @pytest.mark.parametrize("valeur", [[], "x", {}])

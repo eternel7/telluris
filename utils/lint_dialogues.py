@@ -88,7 +88,8 @@ PLACEHOLDERS_DE_L_INSTANT = {"moment"}
 CONDITIONS_STRUCTUREES = {
 	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
 	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event", "periode",
-	"quete_echouee", "quete_retard", "renom_min"}
+	"quete_echouee", "quete_retard", "renom_min",
+	"item", "quete_reussie_cite", "combat_gagne", "gardien_a_son_poste", "lieu_visite", "ou"}
 
 # Les conditions qui NOMMENT une quête. ⚠️ Miroir de `utils.pnj.CONDITIONS_QUETE` : elles
 # partagent la forme `{id, attendu}` et le même prédicat côté moteur, donc le même contrôle.
@@ -154,6 +155,30 @@ def fautes_rang_min(filtre) -> list:
 	return fautes
 
 
+def fautes_ou(filtre) -> list:
+	"""Ce qui fausse un `ou` (même forme que dans une barrière), en clair ; contrôle ses sous-clauses."""
+	if not isinstance(filtre, list) or not filtre:
+		return ["doit être une liste non vide de clauses"]
+	fautes = []
+	for i, clause in enumerate(filtre):
+		if not isinstance(clause, dict) or len(clause) != 1:
+			fautes.append(f"clause {i + 1} : exactement une clé attendue")
+			continue
+		(cle, f), = clause.items()
+		if cle == "ou":
+			sous = fautes_ou(f)
+		elif cle in FAUTES_CONDITION:
+			sous = FAUTES_CONDITION[cle](f)
+		elif cle in pnj_util.CONDITIONS_PAR_CLAUSE or pnj_util.quete_decrite(cle, f):
+			sous = acces.fautes_clause(cle, f)
+		elif cle in CONDITIONS_STRUCTUREES or cle in FLAGS_CONNUS:
+			sous = []
+		else:
+			sous = ["inconnue du moteur"]
+		fautes += [f"clause {i + 1}, `{cle}` : {x}" for x in sous]
+	return fautes
+
+
 def fautes_renom_min(filtre) -> list:
 	"""Ce qui rend une condition `renom_min` FAUSSE POUR TOUJOURS (`renom.condition_ok`,
 	fail-closed), en clair — vide si elle est bien formée."""
@@ -168,6 +193,9 @@ def fautes_renom_min(filtre) -> list:
 		fautes.append(f"`palier` doit être l'un de {', '.join(renom.CLES)}")
 	return fautes
 
+
+FAUTES_CONDITION = {"passages": fautes_passages, "caract_min": fautes_caract_min,
+					"rang_min": fautes_rang_min, "renom_min": fautes_renom_min}
 
 FLAGS_CONNUS = {
 	# Service `evenements` : une fête de la cité en cours ou dans l'horizon / en cours.
@@ -677,6 +705,10 @@ def analyser_doc(doc: dict) -> list:
 							   f"`{{\"id\": \"quete:...\", \"attendu\": true|false}}` (ou une liste "
 							   f"de tels objets) — fail-closed, le choix ne s'affichera JAMAIS.", nid)
 						continue
+					if pnj_util.quete_decrite(cq, filtre):
+						for faute in acces.fautes_clause(cq, filtre):
+							erreur(f"choix `{cid}` : `{cq}` {faute}.", nid)
+						continue
 					qid = filtre.get("id")
 					if not isinstance(qid, str) or not qid.startswith("quete:"):
 						erreur(f"choix `{cid}` : `{cq}.id` doit être un id de quête "
@@ -766,6 +798,13 @@ def analyser_doc(doc: dict) -> list:
 				for faute in fautes_rang_min((choix.get("condition") or {}).get("rang_min")):
 					erreur(f"choix `{cid}` : `rang_min` {faute} — fail-closed, le choix "
 						   f"ne s'affichera JAMAIS.", nid)
+
+			# Conditions venues des lieux, évaluées par `acces` ; et la disjonction `ou`.
+			for cle in sorted(conditions & (pnj_util.CONDITIONS_PAR_CLAUSE | {"ou"})):
+				filtre = choix["condition"][cle]
+				for faute in (fautes_ou(filtre) if cle == "ou" else acces.fautes_clause(cle, filtre)):
+					erreur(f"choix `{cid}` : `{cle}` {faute} — le choix s'afficherait à contretemps, "
+						   f"ou JAMAIS.", nid)
 
 			# `renom_min` : palier de renom dans une cité, même comparateur que la barrière de lieu.
 			if "renom_min" in conditions:

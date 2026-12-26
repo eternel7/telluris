@@ -9,7 +9,7 @@ import sys
 
 import pytest
 
-from utils import lint_dialogues, pnj
+from utils import acces, lint_dialogues, pnj
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RACINE, "dev"))
@@ -25,9 +25,10 @@ if _DUMPS:
 ENTREES = [(i, noeud) for i, (_, entrees) in G.VOIX.items() for noeud, _ in entrees]
 
 
-def _vus(doc, noeud, reussies=(), passages=None):
+def _vus(doc, noeud, reussies=(), passages=None, sac=()):
 	return {c["id"] for c in pnj._choix_visibles(doc, noeud, {
-		"flags": {}, "passages": passages or {}, "quetes_reussies": set(reussies), "quetes_actives": set()})}
+		"flags": {}, "passages": passages or {}, "quetes_reussies": set(reussies), "quetes_actives": set(),
+		"clause_fn": lambda c: acces.clauses_remplies({"inventaire": list(sac)}, [c], lambda _i: None)})}
 
 
 @pytest.mark.parametrize("i,noeud", ENTREES)
@@ -36,6 +37,7 @@ def test_l_orientation_vit_de_la_descente_a_l_audience(i, noeud):
 	assert G.NOEUD not in _vus(doc, noeud)
 	assert G.NOEUD in _vus(doc, noeud, {G.DESCENTE})
 	assert G.NOEUD not in _vus(doc, noeud, {G.DESCENTE}, {G.AUDIENCE: 1})
+	assert G.NOEUD not in _vus(doc, noeud, {G.DESCENTE}, sac=[{"item": G.CACHET}])
 	for q in ("quete:les_jeux_du_colisee", "quete:la_voix_de_marozia"):      # l'escalier s'ouvre alors sans cachet
 		assert G.NOEUD not in _vus(doc, noeud, {G.DESCENTE, q})
 
@@ -44,6 +46,7 @@ def test_chacun_nomme_gizurr_et_gizurr_attend_au_meme_moment():
 	assert all("Gizurr" in d["dialogue"]["noeuds"][G.NOEUD]["texte"] for d in LOT.values())
 	choix = next(c for c in BASE[G.GIZURR]["dialogue"]["noeuds"]["accueil"]["choix"] if c.get("next") == "convocation")
 	assert choix["condition"]["quete_reussie"]["id"] == G.DESCENTE
+	assert BASE[G.GIZURR]["services"]["don"]["item"] == G.CACHET
 
 
 def test_aucune_scene_coupee():
