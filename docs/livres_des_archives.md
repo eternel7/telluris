@@ -10,6 +10,7 @@
 - **Après** : ce que le personnage ajoute, une fois la page lue. Pas toujours.
 - Les livres disent « vous ». Une seule voix dit « tu » : celle de l'introduction, sur la route d'Auxerre.
 - Tout est au **neutre** : aucun accord avec le personnage.
+- **Trois origines de texte** : le **lore** se lit à la source, dans les pages de `/admin/lore`, et n'est jamais recopié ici ; les **brouillons** sont écrits, parce qu'aucune page publiée ne les contient ; les **livres du personnage** sont des textes à trous, ouverts et remplis d'après ce que le jeu a gardé. Sources, trous et conditions : § 4.
 - ⚠️ Un livre ne cite que des faits **gardés**. Il ne montre ni les répliques choisies en route, ni la ligne gravée chez Skuld, ni les défaites.
 - **Les livres à plusieurs fins** : la fin vécue s'ouvre. Les autres sont des livres à l'encre sèche ; le bouton existe, et le personnage les repose (§ 2.11). Seule exception, **Églantine** : il lit les deux.
 
@@ -236,33 +237,37 @@
 
 ### Églantine — Le noyer
 
-> Il y avait un noyer, au village, et une corde que les grands accrochaient trop haut. Elle y grimpait quand même. Elle avait des cheveux roux et le manteau d'un adulte, dont elle retroussait les manches en marchant.
+> Au lavoir, vous teniez la corde. Elle, elle tombait dedans. Il y avait aussi un noyer où l'on n'avait pas le droit de monter. Vous y montiez, et c'est elle qu'on grondait, parce qu'elle restait en bas à crier que vous y étiez.
 >
-> Vous l'avez revue à Auxerre, de l'autre côté des remparts, avec le même manteau. Il traînait un peu moins.
+> À Auxerre, elle était déjà là. Elle s'était assise en face de la porte, tous les matins, pour voir qui arriverait du village. Elle comptait sur ses doigts. Elle s'est arrêtée au premier.
 >
-> Elle avait trouvé un trou dans le mur, et deux enfants pour y passer avec elle. Colin et Pie. Ils voulaient voir la forêt. La forêt, dans les histoires, c'est toujours là que ça commence.
+> « Toi. »
+>
+> Elle a encore ce doigt replié, certains jours. Le garde lui garde un bout de pain. Il croit qu'elle vient pour ça.
 
 ### Églantine — Le trou du rempart
 
-*[Les enfants ramenés à temps]*
+*[« quete:la_petite_du_lavoir » réussie, sans retard]*
 
-> Vous les avez trouvés avant les loups. De peu : les fougères bougeaient encore, et pas du vent.
+> Ils étaient passés par le trou du rempart, pour des noisettes. Colin et Pie sont rentrés en courant. Elle leur avait dit de courir. Elle était restée devant.
 >
-> Colin pleurait. Pie tenait un bâton par le mauvais bout. Elle, elle comptait à voix haute, lentement, comme au jeu où l'on se cache. Elle en était à quatre-vingts.
+> Vous l'avez trouvée sous les feuillus. Elle n'a rien dit pendant un moment, puis sa main a attrapé le bas de votre manche, et l'a gardée.
 >
-> « T'as mis longtemps », dit-elle.
+> « T'as mis du temps. »
 >
-> Vous les avez ramenés par la porte, celle des grandes personnes. Le lendemain, on avait bouché le trou. Le surlendemain, il y en avait un autre, plus petit, trois pas plus loin.
+> Elle a marché dans vos pas, exactement dans vos pas, jusqu'aux marches du temple. Son manteau était crotté jusqu'aux genoux. Il avait ses deux manches.
 
-*[Ramenés trop tard]*
+*[Réussie, en retard]*
 
-> Les loups étaient là avant vous. Elle avait mis Colin et Pie derrière elle, et son bras devant.
+> Ils étaient passés par le trou du rempart, pour des noisettes. Colin et Pie sont rentrés en courant. Elle leur avait dit de courir. Elle était restée devant.
 >
-> Vous l'avez portée jusqu'à la porte. Elle ne pesait rien ; c'est le manteau qui pesait. Elle regardait sa main pendre et disait aux doigts de bouger, l'un après l'autre, par leur nom. Trois ont obéi.
+> Quand vous l'avez trouvée, la manche gauche de son manteau était noire et raide. Elle la tenait contre elle, sans en parler.
 >
-> Depuis, elle lance les cailloux de l'autre main. Elle ne manque jamais le seau.
+> Deux doigts ne se ferment plus. « J'en ai huit autres », a-t-elle dit. Elle a appris de l'autre côté : elle lance de la main droite, sans viser, et le seau sonne au fond de la cour.
 >
-> « Tu m'as rendu service », a-t-elle dit, des années après. Vous n'avez jamais su dans quel sens il fallait l'entendre.
+> « Tu m'as rendu service. »
+>
+> *Le livre ne dit pas sur quel ton.*
 
 ### Églantine — Les vingt cristaux
 
@@ -270,7 +275,7 @@
 
 > Vingt cristaux jaunes, douze nuits. Elle l'avait dit très vite, au milieu de la cour des Moineaux, et un des petits avait cessé de jouer.
 >
-> Vous les lui avez portés de jour. Elle les a recouverts de son manteau avant la fin du compte, puis elle a compté dessous, à tâtons. Vingt. Elle en a fait passer un dans sa manche. Elle l'a remis avec les autres.
+> Vous les lui avez portés de jour. Elle les a recouverts de son manteau avant la fin du compte, puis elle a compté dessous, à tâtons. Vingt. Elle en a fait passer un dans sa manche, l'en a sorti, l'y a remis.
 >
 > « Pie, dit-elle. Va dire au monsieur qu'on déménage pas. »
 >
@@ -324,11 +329,11 @@
 >
 > « Tu as trouvé le pont ? »
 >
-> Le pont était à moitié là. « Dommage. J'en avais besoin. » Il a trempé sa plume. « Pour notre carte. »
+> Le pont était à moitié là. « Dommage. » Il a trempé sa plume. « J'avais besoin de ce pont. » Puis, plus bas : « Pour notre carte. »
 >
 > Vous avez relu le mot dans l'air. Lui dessinait déjà un pont, à moitié.
 >
-> « Tu la tiens à l'envers », dit-il ensuite. Et c'était vrai.
+> « Tu la tiens toujours à l'envers », dit-il ensuite. Lequel des deux la tenait à l'envers, le livre ne le dit pas.
 
 ### Milo — La sacoche
 
@@ -340,7 +345,7 @@
 >
 > Vous lui faites promettre, pour la carte. Il soupire, les deux mains à plat sur le rouleau. Il la laissera. S'il est certain qu'elle est en sécurité.
 >
-> « Et si on trouve quelque chose de nouveau, tu me le racontes en premier. »
+> « Si on trouve quelque chose de nouveau… » Il attend que vous leviez la tête. « Tu me le racontes en premier. »
 
 **Après** — *(Il revient en arrière d'une page. Puis d'une autre.)* « Il n'y en a pas d'autre. J'ai regardé dans la couture. »
 
@@ -370,9 +375,9 @@
 >
 > Elle sentait la camomille et l'eau-de-vie. Elle ne levait pas la tête quand la porte du Coq s'ouvrait : elle vous reconnaissait à votre façon de poser le sac.
 >
-> Un jour, elle a demandé une faveur. Trois fleurs orange, sur les collines. « Et au moindre doute, tu ne la cueilles pas. »
+> « Au moindre doute, tu ne la cueilles pas. » Elle parlait d'une fleur. Elle rangeait le reste de sa vie de la même façon, en bouquets, la tête en bas, au-dessus de l'âtre.
 >
-> *Dans la marge, à l'encre brune, des traits. Un, deux, trois, quatre.*
+> *Dans la marge, à l'encre brune, des traits. {traits_1}.*
 
 ### Élise — Le panier
 
@@ -685,11 +690,11 @@
 
 *[Bûcherons d'Auxerre]*
 
-> Armand Renaud, Étienne Morel, Matthieu Perrin. Un humain, un nain, un ogre, et deux haches pour trois, parce que l'ogre s'était assis sur la sienne.
+> Armand Renaud, Étienne Morel, Matthieu Perrin. Un humain, un nain, un ogre. L'ogre connaissait la grotte ; il y avait poussé les autres quand les crocs étaient sortis des fougères. Le nain avait la jambe ouverte.
 >
-> Ils vivaient encore quand vous avez trouvé la grotte. Devant l'entrée, trois loups trop grands pour y passer la tête. Ils avaient essayé : il y avait du poil sur la pierre, à hauteur d'épaule.
+> Devant l'entrée, trop étroite pour eux, trois loups géants attendaient.
 >
-> Il y avait aussi une inconnue, avec un carnet. Elle avait perdu la route d'Auxerre, et elle avait eu le temps d'en dessiner une.
+> Il y avait aussi une inconnue, sous une capuche de bûcheron, un quignon à la main. Deux paladins étaient morts pour qu'elle coure jusque-là. Vous leur avez ouvert la route à tous les quatre. Elle est sortie la dernière, son carnet contre elle.
 
 ### La bête de Dun-les-Places
 
@@ -916,3 +921,70 @@
 > Devant le pupitre, le marbre n'est pas usé. Personne n'a fait le pas suivant.
 
 **Après** — « Ils ont regardé jusqu'ici. » *(Il fait le pas.)*
+
+---
+
+# 4. Sources, trous et conditions
+
+*[Rien de cette section ne s'affiche. Les conditions sont celles des dialogues (`pnj.condition_ok`) : aucune nouvelle forme à inventer.]*
+
+## 4.1 Les trous
+
+| Trou | Calcul | Si absent |
+|---|---|---|
+| `{prenom}` | fiche du personnage | — |
+| la marque du doigt | `intro.raison` | aucune marque (§ 2.1) |
+| `{traits_1}`, puis *Cinq. Six. Sept.* et *Huit.* | `passages["lieu:le_coq_de_lutece"]`, en toutes lettres, plafonné à huit ; quatre au plus sur la première page | — |
+| `{titre}` | `titre` de la quête finie | livre absent |
+| `{donneur}`, `{lieu}` | `recherche_personne.origine` | sans nom : « le tableau » ; sans lieu : livre absent |
+| `{prenom_autre}`, `{lieu_autre}` | autre personnage du compte au `dernier_jeu` le plus ancien ; label de son lieu | livre absent |
+| `{nb_livres}` | livres ouverts, à garder sur le personnage | — |
+| Milo, Élise, Églantine, Pasquino… | `nom` du doc `pnj:*` | livre absent |
+
+## 4.2 Les brouillons
+
+Chacun garde deux adresses : l'archive d'où vient l'idée (plan § 5 bis), et la page de `/admin/lore` qu'il **contredit**, à côté de laquelle il se range. Si cette page change, le brouillon est à relire.
+
+| Brouillon | Se range près de (`redige/`) | Remarque du personnage si |
+|---|---|---|
+| Mu, noyée par le Déluge | `01`, `06` | `lieu_visite` `lieu:mu` ; plus fort : `quete_reussie` `quete:la_mere_des_serpents` |
+| Le trident d'or de Mu | `06` | `lieu_visite` `lieu:mu`, puis `lieu:atlantis` |
+| Une seule mère | `06`, `07` | `quete_reussie` `quete:la_mere_des_serpents` |
+| Les pierres qui se souviennent | `06` | `quete_reussie` `quete:la_descente_de_mu` |
+| Ce qu'Atlantis apprit de Mu | `06` | `lieu_visite` `lieu:la_maison_du_port_exterieur_comptoir` |
+| Winchester, dite Camelot | `05` | `lieu_visite` `lieu:camelot` |
+| Le duc d'Orléans | `05` | `lieu_visite` `lieu:orleans` |
+| Le fil de Chartres | `05` | `lieu_visite` `lieu:labyrinthe_du_puits_de_chartres`, à défaut `lieu:chartres` |
+| Le crépuscule des dieux | `11` | `lieu_visite` `lieu:cour_des_morts_d_asgard` |
+| Le bélier de Mu, Orphée, Le jardin | `10`, `11` | toujours |
+| Éléonore, Le poste de garde | parmi ses livres | `quete_reussie` `quete:escorte_convoi_de_lutecia` |
+| Hugues, Martin et Étienne | parmi ses livres | `quete_reussie` `quete:escorte_bucherons_d_auxerre` |
+
+## 4.3 Les livres du personnage
+
+| Livre | S'ouvre si | Texte tiré de |
+|---|---|---|
+| Le départ, les autres vies | `intro_raison` | `lieu:auxerre`, `intro` |
+| Églantine, noyer et rempart | `quete_reussie` `quete:la_petite_du_lavoir` ; `quete_retard` pour la seconde page | `pnj:eglantine`, `pnj:eglantine_des_moineaux` |
+| Les vingt cristaux | `quete_reussie` `quete:la_caisse_des_moineaux` | `pnj:eglantine_des_moineaux` |
+| La treizième nuit | `quete_echouee` de la même, et jamais réussie depuis | `pnj:eglantine_des_moineaux` |
+| Milo, La colline | `passages` `lieu:auberge_de_la_tour_de_l_horloge` ≥ 1 | `pnj:milo_cartographe` |
+| Milo, Notre carte | `quete_reussie` `quete:escorte_bucherons_d_auxerre` | idem |
+| Milo, La sacoche, Le convoi | `quete_reussie` `quete:escorte_convoi_de_lutecia` | idem ; la scène du convoi est écrite ici |
+| Élise, Le plancher | `passages` `lieu:le_coq_de_lutece` ≥ 1 | `pnj:elise_herboriste` |
+| Élise, Le panier | `passages` ≥ 8 | idem |
+| Pasquino, trois fins | `quete_reussie` `quete:la_page_du_guide_denoncer` / `_couvrir` / `_rompre` | `pnj:pasquino_guide_du_pape`, `pnj:livilla_sept_affaires` |
+| Échidna, Le passage | `quete_reussie` `quete:la_mere_des_serpents` et `enigme_resolue` `enigme:passage_de_cerbere` | `pnj:echidna`, `pnj:echidna_porte` |
+| Échidna, L'arme levée | `combat_gagne` `lieu:combat_de_l_antre_d_echidna` | `pnj:echidna` |
+| L'issue, trois états | `quete_reussie` `quete:sceller_l_issue_du_cocyte` / `quete:refuser_la_sentence` ; sinon `item` `item:sceau_de_l_issue` | `pnj:metatron`, `pnj:michel_au_trone` |
+| L'offrande | `item` `item:galet_du_puits_releve` / `_cachet` / `_carte` | `pnj:thora_gardienne_du_puits` |
+| La baguette, deux fins | `quete_reussie` `quete:graver_la_baguette` / `quete:laisser_la_baguette_vierge` | `pnj:urd`, `pnj:skuld` |
+| Aélis | `quete_reussie` `quete:escorte_bucherons_d_auxerre` | aucun texte |
+| Affaires finies | `quete_reussie` de la quête du livre | sa quête et ses PNJ |
+| Le contrat | toute autre entrée de `quetes_terminees` sans échec | `titre`, donneur, lieu |
+
+## 4.4 Ce que le jeu ne garde pas
+
+- **Une conversation facultative** (Milo et ses cartes, Élise et le panier) : on sait que la personne est venue, pas qu'elle a parlé. **Proposé** : garder les scènes ouvertes (`dialogues_vus`). Un ancien personnage n'en a pas : la page se lit quand même, et il dit « Je ne me souviens pas de cette soirée. »
+- **L'offrande au puits** : le galet reçu en tient lieu ; jeté ou vendu, la page s'arrête après « Ce qui manque. »
+- **Le passage du grand blót** : aucune trace. **Proposé** : noter le passage sans offrande. Sans cette note, la page ne s'ouvre pas.

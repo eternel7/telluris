@@ -97,7 +97,7 @@
 ### Les cartes
 
 - **Étages 1 et 2** : une seule image. Des rangées de hauts rayonnages en travers, des allées, un sol de marbre très clair, l'escalier en colimaçon à l'autre bout. Au bord du cadre, les rayons continuent.
-- **Taille** : elle suit le nombre de **travées** (cases d'allée devant un rayon), de un à cinq livres chacune. Pour 200 à 230 passages, une soixantaine de travées, soit une carte d'environ **26 × 14**. À recalculer une fois le découpage fait.
+- **Taille** : elle suit le nombre de **travées** (cases d'allée devant un rayon), de un à cinq livres chacune. Pour les 89 sections du lore rédigé et douze brouillons, trente à quarante travées, soit une carte d'environ **20 × 14**, avec de la marge pour le lore à venir.
 - **Cases muettes** : allée centrale, abords de l'escalier.
 - ⚠️ **L'étage 2 a moins de livres**, et leur nombre dépend de ce qui a été vécu. Les moments forts sont sur le chemin de l'escalier ; ailleurs, les quêtes finies ; les autres travées sont vides. Plus on a vécu, plus l'étage est plein.
 - **Vivant** : un livre qui se range, une poussière de lumière, sans rien déplacer sur la grille. Coupé si les animations sont réduites.
@@ -109,14 +109,18 @@
 
 - Des allées droites, rangées, sans poussière. Un livre se remet seul en place. Le catalogue est tenu dans l'écriture d'avant les Nornes.
 - **Un clic, une lecture** (décidé) : dans une travée, les boutons « 📖 *Titre* » ; un clic ouvre le livre et le personnage le lit. Un autre clic, ou un pas hors de la travée, l'arrête. Même place que les énigmes d'un lieu dans le panneau. Un titre déjà lu porte une coche.
-- **Source** : chapitres `01` à `11` de `docs/lore/redige/` (≈ 23 000 mots, soit plus de deux heures de voix) découpés en passages de 60 à 120 mots, autonomes, chacun avec son **titre** (il devient le bouton). Une travée garde ses livres.
-- **Écartés** : `00` (cahier des règles, notes de conception), `20` à `23` (temps de l'aventurier). ⚠️ Au chapitre `11`, le passage sur les joueurs et Jésus dirait tout trop tôt : ôté d'ici, réécrit au bord du blanc (décidé). Relire aussi le sacrifice de Mu, qu'un joueur venu par le combat ne connaît pas.
+- **Source** (décidé) : les chapitres `01` à `11` de `docs/lore/redige/`, lus **directement** dans les fichiers que sert `/admin/lore`. **Rien n'est recopié** : une correction du lore se lit aux Archives le jour même.
+  - **Un livre = une section**, au niveau de titre le plus fin (89 aujourd'hui, de 45 à 1 300 mots) ; son titre est le libellé du bouton, ses paragraphes sont ses pages. Une section ajoutée devient un livre toute seule.
+  - **Ce qui est cité est reconnu** par `docs/lore/entites.json` (cités, êtres, ordres), comme à l'administration. Un nom cité garde son lien, mais vers **un autre livre** des Archives, jamais vers une page d'administration ; sans livre à montrer, il reste du texte.
+  - Les renvois d'une page à l'autre suivent la même règle ; une proposition `?{…}?` ne s'affiche jamais.
+  - Les **exclusions** et le voisinage des brouillons sont les seules listes écrites à la main : une adresse qui ne mène plus à rien se signale au contrôle, pas au joueur.
+- **Écartés** : `00` (cahier des règles, notes de conception), `20` à `23` (temps de l'aventurier). ⚠️ Au chapitre `11`, *La vérité qu'on ne dit pas aux débutants* dirait tout trop tôt : ôté d'ici, réécrit au bord du blanc (décidé) ; de même tout paragraphe qui nomme les joueurs. À la section *Mu*, l'encadré « Vérité du monde » (le sacrifice) ne s'affiche que si `quete:la_mere_des_serpents` est réussie.
 - **Les brouillons** (décidé) : de vraies idées abandonnées, rangées parmi les autres sans avertissement. Le personnage bute : « Ça, ce n'est pas arrivé. » Liste : § 5 bis.
 - **Le rayon des quatre** : Échidna disait vrai ; les dieux sont des victimes ; les mythes traduisent une même chose ; Échidna ment. Aucun livre n'est conclu.
 - **Sortie** (décidé) : l'escalier est au bout de la carte, passage libre, même sans rien avoir lu.
 
 ### Deuxième étage — Lui
-**Écrit** : `docs/livres_des_archives.md` § 2, qui fait foi sur le texte et les conditions.
+**Écrit** : `docs/livres_des_archives.md` § 2 pour le texte, § 4 pour les sources, les trous et les conditions. Tout s'y calcule d'après ce que le jeu a gardé.
 
 *Question : qui a écrit mon histoire ?*
 
@@ -136,8 +140,8 @@
 
 ### La voix (étages 1 et 2)
 
-- **Existe** : `utils/lore_audio.py`, une voix d'homme (Tom) et deux de femme (Siwis, UPMC). La route est réservée à `/admin` : il en faut une pour `/play`, bornée aux passages des Archives.
-- **À préparer d'avance** : tous les passages, dans chaque voix, sinon le premier clic attend la synthèse. Les livres du personnage, eux, se génèrent à l'entrée de l'étage.
+- **Existe** : `utils/lore_audio.py`, une voix d'homme (Tom) et deux de femme (Siwis, UPMC). La route est réservée à `/admin` : il en faut une pour `/play`, bornée aux livres des Archives.
+- **À préparer d'avance** : tous les livres du lore, dans chaque voix, sinon le premier clic attend la synthèse. Les livres du personnage, eux, se génèrent à l'entrée de l'étage.
 - **Arrêt** : le bouton coupe la voix, le texte reste affiché. Coupée une fois, elle ne repart qu'à la demande.
 - Sans Piper : voix du navigateur, dont on ne garantit pas le sexe.
 - La musique baisse pendant la lecture.
@@ -267,7 +271,7 @@ Décidé le 24/12 : **transmettre, garder, chercher encore, revenir aux siens** 
 ## 10. Production
 
 - **Existe** : lieux et connexions, livres illustrés, conditions (raison de départ, quêtes, énigmes, passages), énigme de placement.
-- **À écrire** : le panneau de l'échange (temps, reprise, réponses gardées), les livres tirés du personnage, l'effacement de l'interface, le découpage du lore rédigé en passages, les livres d'une travée dans le panneau d'actions et leur voix.
+- **À écrire** : le panneau de l'échange (temps, reprise, réponses gardées), les livres tirés du personnage, l'effacement de l'interface, la lecture du lore rédigé par section pour `/play` (`utils/lore`, `entites_citees`), les livres d'une travée dans le panneau d'actions et leur voix.
 - **Images** : deux cartes (bibliothèque, blanc), la cime, les scènes de l'échange. Lot Gemini, coût annoncé avant.
 - **À éviter** : une réponse produite par une IA à la phrase libre. Coût, imprévu, et une voix qui ne serait plus la sienne.
 
@@ -278,5 +282,4 @@ Cadrage arbitré le 26/12/2026 ; plus rien à trancher à ce stade.
 1. Prompts des images : la bibliothèque (étages 1 et 2), le blanc, la cime. Aucun lot sans accord de l'Auteur.
 2. L'échange du blanc : écrit (`docs/dialogue_du_blanc.md`), à relire par l'Auteur.
 3. Les quinze brouillons et les livres du personnage : écrits (`docs/livres_des_archives.md`), à relire par l'Auteur.
-4. Découper le lore rédigé en passages titrés, puis fixer la taille des cartes.
-5. Moteur (§ 10), puis générateur.
+4. Moteur (§ 10), puis générateur.
