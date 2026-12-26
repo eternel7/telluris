@@ -978,13 +978,17 @@ Chacun garde deux adresses : l'archive d'où vient l'idée (plan § 5 bis), et l
 | Échidna, L'arme levée | `combat_gagne` `lieu:combat_de_l_antre_d_echidna` | `pnj:echidna` |
 | L'issue, trois états | `quete_reussie` `quete:sceller_l_issue_du_cocyte` / `quete:refuser_la_sentence` ; sinon `item` `item:sceau_de_l_issue` | `pnj:metatron`, `pnj:michel_au_trone` |
 | L'offrande | `item` `item:galet_du_puits_releve` / `_cachet` / `_carte` | `pnj:thora_gardienne_du_puits` |
+| Le grand blót | `puits_sans_offrande` (§ 4.4) | `pnj:thora_gardienne_du_puits` |
 | La baguette, deux fins | `quete_reussie` `quete:graver_la_baguette` / `quete:laisser_la_baguette_vierge` | `pnj:urd`, `pnj:skuld` |
 | Aélis | `quete_reussie` `quete:escorte_bucherons_d_auxerre` | aucun texte |
 | Affaires finies | `quete_reussie` de la quête du livre | sa quête et ses PNJ |
 | Le contrat | toute autre entrée de `quetes_terminees` sans échec | `titre`, donneur, lieu |
 
-## 4.4 Ce que le jeu ne garde pas
+## 4.4 Les deux traces à garder
 
-- **Une conversation facultative** (Milo et ses cartes, Élise et le panier) : on sait que la personne est venue, pas qu'elle a parlé. **Proposé** : garder les scènes ouvertes (`dialogues_vus`). Un ancien personnage n'en a pas : la page se lit quand même, et il dit « Je ne me souviens pas de cette soirée. »
-- **L'offrande au puits** : le galet reçu en tient lieu ; jeté ou vendu, la page s'arrête après « Ce qui manque. »
-- **Le passage du grand blót** : aucune trace. **Proposé** : noter le passage sans offrande. Sans cette note, la page ne s'ouvre pas.
+Décidé par l'Auteur le 26/12/2026. Champs neufs sur le personnage ; absents, rien ne change en jeu.
+
+- **`dialogues_vus`** : les scènes facultatives ouvertes, `{"pnj:…": [nœuds]}`, pour les seuls PNJ dont un livre dépend (Milo, Élise). Trace absente (ancien personnage, ou conversation jamais ouverte) : la page se lit quand même, et il dit « Je ne me souviens pas de cette soirée. »
+- **`puits_sans_offrande`** : le passage du puits d'Uppsala pendant le grand blót, noté quand il a lieu. Trace absente : la page du blót ne s'ouvre pas.
+
+**L'offrande au puits** n'en demande pas : le galet reçu en tient lieu. Jeté ou vendu, la page s'arrête après « Ce qui manque. »

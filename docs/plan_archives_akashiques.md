@@ -56,6 +56,7 @@
 | Églantine, Pasquino, Échidna, l'issue du Cocyte, l'offrande, la baguette | **Plusieurs fins** écrites ; une seule a été vécue |
 | Fait daté conservé : quêtes finies et leur issue, énigmes, passages par lieu, bestiaire, carnet, dernière partie jouée | De quoi écrire des livres **vrais** |
 | **Non conservé** : les répliques choisies, la ligne gravée chez Skuld, les défaites | Aucun livre ne doit prétendre les connaître |
+| **À garder désormais** (décidé) : les scènes facultatives ouvertes avec Milo et Élise, le passage du puits pendant le grand blót | `docs/livres_des_archives.md` § 4.4 |
 
 ## 3. Critique de l'idée de départ
 
@@ -271,7 +272,7 @@ Décidé le 24/12 : **transmettre, garder, chercher encore, revenir aux siens** 
 ## 10. Production
 
 - **Existe** : lieux et connexions, livres illustrés, conditions (raison de départ, quêtes, énigmes, passages), énigme de placement.
-- **À écrire** : le panneau de l'échange (temps, reprise, réponses gardées), les livres tirés du personnage, l'effacement de l'interface, la lecture du lore rédigé par section pour `/play` (`utils/lore`, `entites_citees`), les livres d'une travée dans le panneau d'actions et leur voix.
+- **À écrire** : le panneau de l'échange (temps, reprise, réponses gardées), les livres tirés du personnage, les deux traces à garder (`dialogues_vus`, `puits_sans_offrande` ; à poser **en premier**, elles ne se rattrapent pas), l'effacement de l'interface, la lecture du lore rédigé par section pour `/play` (`utils/lore`, `entites_citees`), les livres d'une travée dans le panneau d'actions et leur voix.
 - **Images** : deux cartes (bibliothèque, blanc), la cime, les scènes de l'échange. Lot Gemini, coût annoncé avant.
 - **À éviter** : une réponse produite par une IA à la phrase libre. Coût, imprévu, et une voix qui ne serait plus la sienne.
 
