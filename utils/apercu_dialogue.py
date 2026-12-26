@@ -37,7 +37,7 @@ def inventaire_conditions(pnj_doc: dict) -> dict:
 	inv = {"flags": [], "quete_reussie": [], "quete_active": [], "enigme_resolue": [],
 		   "rang_min": [], "relation_min": [], "intro_raison": [], "passages": [],
 		   "offre": [], "commission_donjon": [], "caract_min": [], "event": [], "periode": [],
-		   "quete_echouee": [], "quete_retard": []}
+		   "quete_echouee": [], "quete_retard": [], "renom_min": []}
 	for cond in _conditions(pnj_doc):
 		for cle, val in cond.items():
 			if cle in _IDS:
@@ -46,6 +46,8 @@ def inventaire_conditions(pnj_doc: dict) -> dict:
 					_ajouter(inv[cle], f.get("id") if isinstance(f, dict) else None)
 			elif cle == "rang_min" and isinstance(val, dict):
 				_ajouter(inv["rang_min"], {"cite": val.get("cite"), "rang": val.get("rang")})
+			elif cle == "renom_min" and isinstance(val, dict):
+				_ajouter(inv["renom_min"], val.get("cite"))
 			elif cle == "relation_min" and isinstance(val, dict):
 				for lid in val.get("lieux") or []:
 					_ajouter(inv["relation_min"], lid)
@@ -64,7 +66,7 @@ def inventaire_conditions(pnj_doc: dict) -> dict:
 				_ajouter(inv["flags"], cle)
 	for cle in ("flags", "quete_reussie", "quete_active", "enigme_resolue", "event", "relation_min",
 				"intro_raison", "passages", "offre", "commission_donjon", "caract_min", "periode",
-				"quete_echouee", "quete_retard"):
+				"quete_echouee", "quete_retard", "renom_min"):
 		inv[cle].sort(key=str)
 	return inv
 
@@ -75,7 +77,7 @@ def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 	quetes_en_retard: [..], enigmes_resolues: [..],
 	rangs_guilde: {cite: rang}, relations: {lieu: n}, intro_raison: str, passages: {lieu: n},
 	offres_retenues: [..], donjons_commission: [..], events_en_cours: [..], caracts: {stat: n},
-	periode: "jour" | "nuit", prenom: str}` — tout
+	renoms: {cite: palier}, periode: "jour" | "nuit", prenom: str}` — tout
 	est facultatif."""
 	# ⚠️ `etat` vient du client : chaque champ est RELU à sa forme (dict de nombres, liste de
 	# textes), un champ d'une autre forme vaut vide — jamais une erreur 500.
@@ -103,6 +105,9 @@ def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 		"caracteristiques_current": {k: int(v) for k, v in table("caracts", entier).items()},
 	}
 	relations = {k: int(v) for k, v in table("relations", entier).items()}
+	# Un PALIER coché devient la plus petite valeur de renom qui l'atteint.
+	from utils import renom
+	paliers = {c: renom.palier_de_cle(p) for c, p in table("renoms", lambda x: renom.palier_de_cle(x) is not None).items()}
 	doc = dict(pnj_doc or {})
 	doc["_offres_retenues"] = textes("offres_retenues")
 	return pnj.contexte_dialogue(
@@ -117,6 +122,7 @@ def contexte_apercu(pnj_doc: dict, etat: dict | None) -> dict:
 		periode=etat.get("periode") if etat.get("periode") in ("jour", "nuit") else None,
 		quetes_echouees=set(textes("quetes_echouees")),
 		quetes_en_retard=set(textes("quetes_en_retard")),
+		renoms={c: renom.seuils()[p - 1] if p else 0 for c, p in paliers.items()},
 	)
 
 

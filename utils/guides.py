@@ -259,15 +259,15 @@ def guide_de(character: dict, get_doc_fn) -> dict | None:
 				 if montures.est_guide(m)), None)
 
 
-def tarifs(metier: dict) -> tuple[int, int]:
-	"""(arrhes, prix d'une question) d'un métier, en cuivres."""
-	return (max(0, int((metier or {}).get("arrhes_cuivre", 0) or 0)),
-			max(0, int((metier or {}).get("question_cuivre", 0) or 0)))
+def tarifs(metier: dict, remise: float = 0.0) -> tuple[int, int]:
+	"""(arrhes, prix d'une question) d'un métier, en cuivres. `remise` : renom de cité."""
+	return tuple(int(round(max(0, int((metier or {}).get(cle, 0) or 0)) * (1 - remise)))
+				 for cle in ("arrhes_cuivre", "question_cuivre"))
 
 
-def vue_contrat(guide: dict, regles: dict) -> dict:
+def vue_contrat(guide: dict, regles: dict, remise: float = 0.0) -> dict:
 	metier = metier_de(guide, regles)
-	arrhes, question = tarifs(metier)
+	arrhes, question = tarifs(metier, remise)
 	return {"metier_label": metier.get("label", ""), "arrhes_cuivre": arrhes, "question_cuivre": question}
 
 

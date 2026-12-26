@@ -38,6 +38,7 @@ from utils import contenants
 from utils import recrutement
 from utils import pouvoirs_objets
 from utils import proprietes
+from utils import renom
 from utils.marche import (
 	debit_character, get_relation, relation_value, prix_range_cuivre,
 	prix_marche, stock_cible_pour, resolve_stock_vente,
@@ -131,9 +132,14 @@ def _prix_lot(prix: int) -> list:
 	return [int(prix) * k for k in range(1, marche.LOT_ACHAT_MAX + 1)]
 
 
+def _relation_prix(character: dict, lieu_doc: dict) -> dict:
+	"""Relation d'un écran de PRIX : cote inchangée, bonus du renom de cité posé (utils/renom.py)."""
+	return renom.avec_renom(get_relation(character, lieu_doc), character, lieu_doc, get_doc, find_docs)
+
+
 def _garde_relation(character: dict, lieu_doc: dict) -> dict:
 	"""Même refus que les trois endpoints mutants du marché : un marchand banni ne traite pas."""
-	relation = get_relation(character, lieu_doc)
+	relation = _relation_prix(character, lieu_doc)
 	if relation_value(relation) <= 0:
 		raise HTTPException(status_code=403, detail="Ce marchand refuse de traiter avec vous.")
 	return relation
@@ -316,7 +322,7 @@ def comptoir_commande(current_user: Annotated[dict, Depends(get_current_user)]):
 	bascule sur le threadpool et la boucle d'événements n'est pas bloquée pendant les
 	lectures. Les endpoints qui écrivent restent `async def`."""
 	character, lieu_doc = _acces(current_user, guichet=True)
-	relation = get_relation(character, lieu_doc)
+	relation = _relation_prix(character, lieu_doc)
 	sur_mesure = commande_util.lieu_fabrique_sur_mesure(lieu_doc)
 	clos = _clos(character, lieu_doc)
 	return {
@@ -938,7 +944,7 @@ def retirer_commande(
 		commande_util.purger_commandes(character, now)
 		if save_doc(character) is None:
 			raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
-		relation = get_relation(character, lieu_doc)
+		relation = _relation_prix(character, lieu_doc)
 		return _payload_commande(character, lieu_doc, relation, now, purse=purse,
 								 message="L'artisan ne retrouve pas votre pièce — vous êtes remboursé.")
 
@@ -958,7 +964,7 @@ def retirer_commande(
 	if save_doc(character) is None:
 		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 
-	relation = get_relation(character, lieu_doc)
+	relation = _relation_prix(character, lieu_doc)
 	payload = _payload_commande(character, lieu_doc, relation, now,
 								message="Retiré : %s." % (item.get("nom") or cmd.get("item")))
 	payload["retire"] = resolve_item_ref(ref)
@@ -992,7 +998,7 @@ def annuler_commande(
 	if save_doc(character) is None:
 		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 
-	relation = get_relation(character, lieu_doc)
+	relation = _relation_prix(character, lieu_doc)
 	return _payload_commande(character, lieu_doc, relation, now, message="Commande annulée.")
 
 

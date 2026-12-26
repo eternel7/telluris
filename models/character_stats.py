@@ -558,6 +558,32 @@ QUETE_PAYS_RAYON: int = 10
 QUETE_BOARD_DUREE_SECONDES: int = 3600
 QUETE_BOARD_DUREE_JITTER: float = 0.5
 
+# ── Renom de cité (utils/renom.py) ───────────────────────────────────────────────
+# Renom = somme des écarts à RELATION_INITIALE de toutes les cotes du personnage dans la cité.
+# SEUIL_* : entrée des paliers Connu, Estimé, Protégé, Figure. Tout le reste vaut PAR PALIER (0 à 4) :
+# PRIME_PCT = prime de cuivre du tableau de guilde ; CONFIANCE = points ajoutés à la cote pour une
+# course ou une progéniture ; COURSE_PROBA_PCT = fréquence de ces offres ; CARGAISON_PCT = bornes ET
+# prime d'une course ; PRIX_COTE = points de cote pour les prix ; REMISE_PCT = nuit, guide, contrat de
+# mission, logement ; RENSEIGNEMENT_COTE = points de cote pour le jet 🔎. 0 = effet désactivé.
+RENOM_SEUIL_CONNU: int = 10
+RENOM_SEUIL_ESTIME: int = 30
+RENOM_SEUIL_PROTEGE: int = 60
+RENOM_SEUIL_FIGURE: int = 100
+RENOM_PRIME_PCT: float = 5.0
+RENOM_CONFIANCE: int = 5
+RENOM_COURSE_PROBA_PCT: float = 25.0
+RENOM_CARGAISON_PCT: float = 10.0
+RENOM_PRIX_COTE: int = 2
+RENOM_REMISE_PCT: float = 3.0
+RENOM_RENSEIGNEMENT_COTE: int = 10
+# Tableau de guilde : places RÉSERVÉES aux Estimés, en plus de QUETE_BOARD_TAILLE ; nombre d'offres
+# générées toujours ouvertes à tous, quel que soit leur rang.
+QUETE_BOARD_RESERVEES: int = 1
+QUETE_BOARD_OUVERTES_MIN: int = 3
+# Abandon VOLONTAIRE d'une quête : points perdus par lieu de la maison du donneur (course échue et
+# escorté mort restent à QUETE_TRANSPORT_RELATION_DELTA).
+QUETE_ABANDON_RELATION_DELTA: int = 3
+
 # ── Quêtes de transport (magasins) ───────────────────────────────────────────────
 # À chaque ENTRÉE dans un lieu marchand, le tenancier a QUETE_TRANSPORT_PROBA de chance
 # de proposer une course : livrer une cargaison à un autre magasin qui rachète ces biens,
@@ -837,7 +863,7 @@ ESCORTE_PROGENITURE_XP: int = 25
 # XP : par NIVEAU du lieu de péril (`niveau_min` de la salle, 1 pour un lieu explorable) ; la
 #   prime en cuivre en dérive par QUETE_CUIVRE_PAR_XP. `recompenses.xp` du bloc surcharge.
 # DELAI_H : ils ne tiendront pas indéfiniment — passé ce délai depuis l'acceptation, la quête
-#   échoue SANS sanction de réputation (on n'accuse pas le joueur d'un délai écoulé). 0 = aucun délai.
+#   échoue (sanction : RETARD_RELATION_DELTA). 0 = aucun délai.
 # PV_DEPART : fraction des PV max avec laquelle on les retrouve (blessés : c'est le « péril »).
 # FENETRE_H : un même lieu ne peut porter qu'UN secours par fenêtre (id stable sur la tranche).
 # NB_MIN / NB_MAX : taille du groupe à secourir.
@@ -848,6 +874,11 @@ SECOURS_PV_DEPART: float = 0.5
 SECOURS_FENETRE_H: int = 24
 SECOURS_NB_MIN: int = 2
 SECOURS_NB_MAX: int = 3
+# REFUS_RELATION_DELTA : refuser de secourir (le dire, ou quitter le comptoir sans répondre après avoir
+#   entendu la demande) — perdu sur la cote du comptoir, donc sur le renom de la cité. 0 = gratuit.
+# RETARD_RELATION_DELTA : délai d'un secours ACCEPTÉ dépassé.
+SECOURS_REFUS_RELATION_DELTA: int = 2
+SECOURS_RETARD_RELATION_DELTA: int = 2
 
 # ── Influence politique (utils/influence.py, docs/conception_interactions_influence.md) ──────────
 # Six opinions cachées par personnalité et par personnage ; le joueur voit l'ÉTAPE qui s'en déduit.
@@ -1531,6 +1562,22 @@ def current_world_variables() -> dict:
 		"SECOURS_FENETRE_H": SECOURS_FENETRE_H,
 		"SECOURS_NB_MIN": SECOURS_NB_MIN,
 		"SECOURS_NB_MAX": SECOURS_NB_MAX,
+		"RENOM_SEUIL_CONNU": RENOM_SEUIL_CONNU,
+		"RENOM_SEUIL_ESTIME": RENOM_SEUIL_ESTIME,
+		"RENOM_SEUIL_PROTEGE": RENOM_SEUIL_PROTEGE,
+		"RENOM_SEUIL_FIGURE": RENOM_SEUIL_FIGURE,
+		"RENOM_PRIME_PCT": RENOM_PRIME_PCT,
+		"RENOM_CONFIANCE": RENOM_CONFIANCE,
+		"RENOM_COURSE_PROBA_PCT": RENOM_COURSE_PROBA_PCT,
+		"RENOM_CARGAISON_PCT": RENOM_CARGAISON_PCT,
+		"RENOM_PRIX_COTE": RENOM_PRIX_COTE,
+		"RENOM_REMISE_PCT": RENOM_REMISE_PCT,
+		"RENOM_RENSEIGNEMENT_COTE": RENOM_RENSEIGNEMENT_COTE,
+		"QUETE_BOARD_RESERVEES": QUETE_BOARD_RESERVEES,
+		"QUETE_BOARD_OUVERTES_MIN": QUETE_BOARD_OUVERTES_MIN,
+		"QUETE_ABANDON_RELATION_DELTA": QUETE_ABANDON_RELATION_DELTA,
+		"SECOURS_REFUS_RELATION_DELTA": SECOURS_REFUS_RELATION_DELTA,
+		"SECOURS_RETARD_RELATION_DELTA": SECOURS_RETARD_RELATION_DELTA,
 		"INFLUENCE_MONTANT_1": INFLUENCE_MONTANT_1,
 		"INFLUENCE_MONTANT_2": INFLUENCE_MONTANT_2,
 		"INFLUENCE_MONTANT_3": INFLUENCE_MONTANT_3,
@@ -1693,6 +1740,10 @@ def load_world_variables() -> dict:
 	global ESCORTE_GUILDE_PROBA, ESCORTE_PROGENITURE_XP
 	global SECOURS_PROBA, SECOURS_XP, SECOURS_DELAI_H, SECOURS_PV_DEPART
 	global SECOURS_FENETRE_H, SECOURS_NB_MIN, SECOURS_NB_MAX
+	global RENOM_SEUIL_CONNU, RENOM_SEUIL_ESTIME, RENOM_SEUIL_PROTEGE, RENOM_SEUIL_FIGURE
+	global RENOM_PRIME_PCT, RENOM_CONFIANCE, RENOM_COURSE_PROBA_PCT, RENOM_CARGAISON_PCT
+	global RENOM_PRIX_COTE, RENOM_REMISE_PCT, RENOM_RENSEIGNEMENT_COTE, QUETE_BOARD_RESERVEES
+	global QUETE_BOARD_OUVERTES_MIN, QUETE_ABANDON_RELATION_DELTA, SECOURS_REFUS_RELATION_DELTA, SECOURS_RETARD_RELATION_DELTA
 	global INFLUENCE_MONTANT_1, INFLUENCE_MONTANT_2, INFLUENCE_MONTANT_3, INFLUENCE_DECROISSANCE, INFLUENCE_BORNE, INFLUENCE_SEUIL_CONNU
 	global INFLUENCE_SEUIL_INTERLOCUTEUR, INFLUENCE_SEUIL_ALLIE, INFLUENCE_SEUIL_RIVAL, INFLUENCE_INDICE_SEUIL, INFLUENCE_OFFRES_MAX
 	global INFLUENCE_RENDEMENT_MIN, INFLUENCE_FAVEUR_REMISE_H, INFLUENCE_FAVEUR_REMISE_RELATION
@@ -2103,6 +2154,22 @@ def load_world_variables() -> dict:
 	SECOURS_FENETRE_H = max(1, int(v.get("SECOURS_FENETRE_H", SECOURS_FENETRE_H)))
 	SECOURS_NB_MIN = max(1, int(v.get("SECOURS_NB_MIN", SECOURS_NB_MIN)))
 	SECOURS_NB_MAX = max(SECOURS_NB_MIN, int(v.get("SECOURS_NB_MAX", SECOURS_NB_MAX)))
+	RENOM_SEUIL_CONNU = max(0, int(v.get("RENOM_SEUIL_CONNU", RENOM_SEUIL_CONNU)))
+	RENOM_SEUIL_ESTIME = max(0, int(v.get("RENOM_SEUIL_ESTIME", RENOM_SEUIL_ESTIME)))
+	RENOM_SEUIL_PROTEGE = max(0, int(v.get("RENOM_SEUIL_PROTEGE", RENOM_SEUIL_PROTEGE)))
+	RENOM_SEUIL_FIGURE = max(0, int(v.get("RENOM_SEUIL_FIGURE", RENOM_SEUIL_FIGURE)))
+	RENOM_PRIME_PCT = max(0.0, float(v.get("RENOM_PRIME_PCT", RENOM_PRIME_PCT)))
+	RENOM_CONFIANCE = max(0, int(v.get("RENOM_CONFIANCE", RENOM_CONFIANCE)))
+	RENOM_COURSE_PROBA_PCT = max(0.0, float(v.get("RENOM_COURSE_PROBA_PCT", RENOM_COURSE_PROBA_PCT)))
+	RENOM_CARGAISON_PCT = max(0.0, float(v.get("RENOM_CARGAISON_PCT", RENOM_CARGAISON_PCT)))
+	RENOM_PRIX_COTE = max(0, int(v.get("RENOM_PRIX_COTE", RENOM_PRIX_COTE)))
+	RENOM_REMISE_PCT = max(0.0, float(v.get("RENOM_REMISE_PCT", RENOM_REMISE_PCT)))
+	RENOM_RENSEIGNEMENT_COTE = max(0, int(v.get("RENOM_RENSEIGNEMENT_COTE", RENOM_RENSEIGNEMENT_COTE)))
+	QUETE_BOARD_RESERVEES = max(0, int(v.get("QUETE_BOARD_RESERVEES", QUETE_BOARD_RESERVEES)))
+	QUETE_BOARD_OUVERTES_MIN = max(0, int(v.get("QUETE_BOARD_OUVERTES_MIN", QUETE_BOARD_OUVERTES_MIN)))
+	QUETE_ABANDON_RELATION_DELTA = max(0, int(v.get("QUETE_ABANDON_RELATION_DELTA", QUETE_ABANDON_RELATION_DELTA)))
+	SECOURS_REFUS_RELATION_DELTA = max(0, int(v.get("SECOURS_REFUS_RELATION_DELTA", SECOURS_REFUS_RELATION_DELTA)))
+	SECOURS_RETARD_RELATION_DELTA = max(0, int(v.get("SECOURS_RETARD_RELATION_DELTA", SECOURS_RETARD_RELATION_DELTA)))
 	INFLUENCE_MONTANT_1 = float(v.get("INFLUENCE_MONTANT_1", INFLUENCE_MONTANT_1))
 	INFLUENCE_MONTANT_2 = float(v.get("INFLUENCE_MONTANT_2", INFLUENCE_MONTANT_2))
 	INFLUENCE_MONTANT_3 = float(v.get("INFLUENCE_MONTANT_3", INFLUENCE_MONTANT_3))

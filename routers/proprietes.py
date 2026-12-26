@@ -25,6 +25,7 @@ from utils.characters import (
 )
 from utils.marche import debit_character
 from utils import marche as marche_util
+from utils import renom
 from utils import auberge
 from utils import banc_test
 from utils import recrutement
@@ -78,7 +79,7 @@ def _type_view(cat: dict, tdef: dict, prix: dict | None = None) -> dict:
 		"description": tdef.get("description", ""),
 		"prix": prix["prix"] if prix else base,
 		"prix_base": base,
-		"majoration": ({k: prix[k] for k in ("voisinage_pct", "occupation_facteur", "proprietes_case")}
+		"majoration": ({k: prix[k] for k in ("voisinage_pct", "occupation_facteur", "proprietes_case", "renom_pct")}
 					   if prix else None),
 		"capacites": {
 			"occupants_max": int(tdef.get("occupants_max") or 0),
@@ -124,12 +125,13 @@ def _payload_offre(character: dict, lieu_doc: dict, cat: dict) -> dict:
 	auberge (prix de base)."""
 	types = []
 	vois = None
+	remise = renom.remise(character, lieu_doc, get_doc, find_docs)
 	for tid in proprietes.types_achetables_ici(lieu_doc, character.get("position"), get_doc):
 		tdef = proprietes.type_def(cat, tid)
 		if tdef:                                   # zone pointant un type absent : ignorée
 			if vois is None:
 				vois = _voisinage_ici(character, lieu_doc, cat)
-			types.append(_type_view(cat, tdef, proprietes.prix_achat(tdef, cat, vois)))
+			types.append(_type_view(cat, tdef, proprietes.prix_achat(tdef, cat, vois, remise)))
 	location = None
 	if auberge.lieu_est_taverne(lieu_doc):
 		tdef = _type_location(cat)
@@ -140,7 +142,7 @@ def _payload_offre(character: dict, lieu_doc: dict, cat: dict) -> dict:
 				proprietes.traiter_expiration_location(ch)
 			location = {
 				"type": _type_view(cat, tdef),
-				"prix": loc["prix_cuivre"],
+				"prix": _loyer(loc, remise),
 				"duree_s": loc["duree_s"],
 				"grace_s": proprietes.grace_location_s(cat),
 				"chambre": _resume(ch, cat, character) if ch else None,
@@ -151,6 +153,10 @@ def _payload_offre(character: dict, lieu_doc: dict, cat: dict) -> dict:
 		"mes_proprietes": _mes_proprietes(character, cat),
 		"purse": cuivre_to_purse(money_to_cuivre(character)),
 	}
+
+
+def _loyer(loc: dict, remise: float) -> int:
+	return int(round(loc["prix_cuivre"] * (1 - remise)))
 
 
 def _type_location(cat: dict) -> dict | None:
@@ -355,7 +361,8 @@ async def acheter(current_user: Annotated[dict, Depends(get_current_user)], body
 	if not tdef:
 		raise HTTPException(status_code=404, detail="Type de propriété inconnu.")
 	# Recalculé ici, jamais lu du client : voisinage marchand + biens déjà sur la case.
-	prix = proprietes.prix_achat(tdef, cat, _voisinage_ici(character, lieu_doc, cat))["prix"]
+	prix = proprietes.prix_achat(tdef, cat, _voisinage_ici(character, lieu_doc, cat),
+								 renom.remise(character, lieu_doc, get_doc, find_docs))["prix"]
 	if money_to_cuivre(character) < prix:
 		raise HTTPException(status_code=409, detail="Vous n'avez pas de quoi payer ce bien.")
 
@@ -395,7 +402,8 @@ async def louer(current_user: Annotated[dict, Depends(get_current_user)]):
 	# Avant `chambre_louee_ici` : une chambre reprise ne se prolonge pas, on en loue une neuve.
 	reprises = _reprises(character, cat)
 	loc = proprietes.location_de(tdef)
-	if money_to_cuivre(character) < loc["prix_cuivre"]:
+	loyer = _loyer(loc, renom.remise(character, lieu_doc, get_doc, find_docs))
+	if money_to_cuivre(character) < loyer:
 		raise HTTPException(status_code=409, detail="Vous n'avez pas de quoi payer la chambre.")
 
 	prop = proprietes.chambre_louee_ici(character, lieu_doc.get("_id"), get_doc)
@@ -408,9 +416,9 @@ async def louer(current_user: Annotated[dict, Depends(get_current_user)]):
 			character, proprietes.MODE_LOCATION)
 		prop["expire_at"] = 0
 		nouveaux.append(proprietes.creer_lien(prop))
-		proprietes.acquerir(character, prop, loc["prix_cuivre"])
+		proprietes.acquerir(character, prop, loyer)
 	proprietes.prolonger_location(prop, loc["duree_s"])
-	if debit_character(character, loc["prix_cuivre"]) is None:
+	if debit_character(character, loyer) is None:
 		raise HTTPException(status_code=409, detail="Fonds insuffisants.")
 	_sauver(prop, *nouveaux, character)
 

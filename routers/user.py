@@ -82,6 +82,7 @@ from utils import fiche as fiche_util
 from utils import vocations as vocations_util
 from utils import scriptorium
 from utils import negoce
+from utils import renom
 from utils import journal as journal_util
 from models import character_stats
 from models.character_stats import (
@@ -1084,7 +1085,7 @@ def move_character(
 				# le payload n'est calculé que s'il a quelque chose à dire (il relit tous les
 				# docs relation + un doc lieu complet par lieu connu).
 				relations_lieux = (relations_lieux_payload(character_to_update)
-								   if (transports_echoues or escorte_maj["depose"]) else None)
+								   if (transports_echoues or escorte_maj["depose"] or escorte_maj["secours_echoues"]) else None)
 				return {"transports_echoues": _echecs_payload(transports_echoues), "escorte": escorte_maj, "relations_lieux": relations_lieux, "position": character_to_update["position"], "links": links, "lieux_marques": indicateurs.marques_lieux(character_to_update), "access": access, "volant": vol_util.vol_actif(character_to_update), "chute": chute, "pieges": pieges_exploration.vue_client(character_to_update, compagnons), "pieges_pas": pieges_pas, "fiche": fiche_util.fiche_resync(character_to_update, get_doc, find_docs) if pieges_pas and pieges_pas["reperes"] else None, "zone_event": _zone_event_payload(zone_event), "activites": activites.activites_du_lieu(lieu_peuple, get_doc, character_to_update["position"]), "vitals": _vitals_payload(character_to_update), "bruit": _bruit_payload(character_to_update, lieu_doc), "ground_cleared": ground_cleared, "ressource_recoltable": _recolte_payload(character_to_update), "effets_actifs": consommables.effets_actifs_payload(character_to_update), "caracts_detail": _caracts_payload(character_to_update), "affinites_detail": recrutement.affinites_detail_payload(character_to_update, get_doc), "guidage": focalisation.guidage(character_to_update, lieu_doc, find_docs, get_doc), "intro_terminee": intro_terminee, "intro_xp": intro_xp, "colonie_offre": colonisation.offre_fonder(character_to_update, lieu_doc, character_to_update["position"], get_doc, find_docs, connexions_du_lieu), "proprietes_offre": proprietes.offre_ici(lieu_doc, character_to_update["position"], auberge.lieu_est_taverne(lieu_doc), proprietes.catalogue(get_doc), get_doc), "pnjs_ici": _pnjs_ici(character_to_update, lieu_doc), "traces": traces_util.traces_ici(character_to_update, lieu_doc, get_doc, find_docs, expedition.membres(character_to_update, get_doc), lieu_est_ville_image(lieu_doc))}
 	raise HTTPException(status_code=404, detail="Incorrect movement info")
 
@@ -2488,6 +2489,11 @@ def _find_ref(refs: list, idx, item_id):
 	return None
 
 
+def _relation_prix(character: dict, lieu_doc: dict) -> dict:
+	"""Relation d'un écran de PRIX : cote inchangée, bonus du renom de cité posé (utils/renom.py)."""
+	return renom.avec_renom(get_relation(character, lieu_doc), character, lieu_doc, get_doc, find_docs)
+
+
 def _prix_vente_joueur(lieu_doc: dict, relation: dict | None, item: dict, item_id: str,
 					   ref=None) -> tuple[int, int, int]:
 	"""`(prix, pmin, pmax)` d'une vente joueur → lieu : source UNIQUE de `_marchand_vendables`
@@ -2592,7 +2598,7 @@ def marchand_quotes(
 		raise HTTPException(status_code=404, detail="Personnage introuvable")
 	lieu_doc = _current_lieu_doc(character)
 	_comptoir_ouvert(character, lieu_doc)
-	relation = get_relation(character, lieu_doc)
+	relation = _relation_prix(character, lieu_doc)
 	porteurs = recrutement.porteurs_effectifs(character, get_doc)
 	return {
 		"lieu_label": lieu_label(lieu_doc),
@@ -2677,7 +2683,7 @@ def garder_objet(
 	if save_doc(porteur) is None:
 		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 	lieu_doc = _current_lieu_doc(principal)
-	relation = get_relation(principal, lieu_doc)
+	relation = _relation_prix(principal, lieu_doc)
 	payload = _inventory_payload(principal)
 	payload["vendables"] = ([] if proprietes.vend_au_proprietaire(principal, lieu_doc, get_doc)
 							else _marchand_vendables(principal, lieu_doc, relation,
@@ -2705,7 +2711,7 @@ async def sell_item(
 	_comptoir_ouvert(principal, lieu_doc)
 	if proprietes.vend_au_proprietaire(principal, lieu_doc, get_doc):
 		raise HTTPException(status_code=403, detail="Vos affaires avec lui se règlent au 📦 Coffre.")
-	relation = get_relation(principal, lieu_doc)
+	relation = _relation_prix(principal, lieu_doc)
 	if relation_value(relation) <= 0:
 		raise HTTPException(status_code=403, detail="Ce marchand refuse de traiter avec vous.")
 
@@ -2796,7 +2802,7 @@ async def buy_item(
 
 	lieu_doc = _current_lieu_doc(character) or {}
 	_comptoir_ouvert(character, lieu_doc)
-	relation = get_relation(character, lieu_doc)
+	relation = _relation_prix(character, lieu_doc)
 	if relation_value(relation) <= 0:
 		raise HTTPException(status_code=403, detail="Ce marchand refuse de traiter avec vous.")
 

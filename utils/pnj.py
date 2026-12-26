@@ -448,6 +448,15 @@ def _lieux_cites(pnj_doc: dict) -> set:
 	return lieux
 
 
+def cite_un_renom(pnj_doc: dict) -> bool:
+	"""L'arbre teste-t-il un `renom_min` ? Le renom relit toutes les cotes du personnage : le router
+	ne le calcule que pour ces arbres-là."""
+	for noeud in (((pnj_doc or {}).get("dialogue") or {}).get("noeuds") or {}).values():
+		if any("renom_min" in ((c or {}).get("condition") or {}) for c in (noeud or {}).get("choix") or []):
+			return True
+	return False
+
+
 def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 					  flags: dict | None = None, placeholders: dict | None = None,
 					  quetes_reussies: set | None = None,
@@ -456,7 +465,8 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 					  events_etat: dict | None = None,
 					  periode: str | None = None,
 					  quetes_echouees: set | None = None,
-					  quetes_en_retard: set | None = None) -> dict:
+					  quetes_en_retard: set | None = None,
+					  renoms: dict | None = None) -> dict:
 	"""Contexte d'évaluation des conditions : relations du personnage avec les lieux
 	cités par l'arbre/les services (`relation_value_fn(lieu_id) -> int`, injectée par le
 	router) + raison d'intro éventuelle. Ajoute aussi `prenom` pour les placeholders.
@@ -513,6 +523,9 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 		# Lu par la condition `periode` : « jour » / « nuit » (`calendrier.periode_effective`),
 		# INJECTÉE par le router comme les événements ; absente ⇒ toute condition `periode` est fausse.
 		"periode": periode,
+		# Lu par la condition `renom_min` : {cité: valeur} (`renom.renoms`), INJECTÉ par le router
+		# si l'arbre en teste un (`cite_un_renom`) ; absent ⇒ renom nul partout.
+		"renoms": dict(renoms or {}),
 		# Lus par les JETS de caractéristique d'un choix (`jet`) : résultats déjà tirés, clés
 		# `cle_jet` — la chance et le « déjà tenté » du libellé en dépendent.
 		"pnj_id": (pnj_doc or {}).get("_id"),
@@ -527,7 +540,7 @@ def contexte_dialogue(character: dict, pnj_doc: dict, relation_value_fn,
 CONDITIONS_STRUCTUREES = frozenset({
 	"relation_min", "intro_raison", "quete_reussie", "quete_active", "passages", "rang_min",
 	"offre", "commission_donjon", "enigme_resolue", "caract_min", "event", "periode",
-	"quete_echouee", "quete_retard"})
+	"quete_echouee", "quete_retard", "renom_min"})
 
 
 def _seuils_caract(filtre) -> dict | None:
@@ -685,6 +698,11 @@ def condition_ok(condition: dict | None, contexte: dict) -> bool:
 		# Jour ou nuit de Telluris : prédicat PARTAGÉ avec les barrières (`calendrier.periode_ok`).
 		from utils import calendrier
 		if not calendrier.periode_ok(condition["periode"], contexte.get("periode")):
+			return False
+	if "renom_min" in condition:
+		# Palier de renom dans une cité : prédicat PARTAGÉ avec les barrières (`renom.condition_ok`).
+		from utils import renom
+		if not renom.condition_ok(condition["renom_min"], contexte.get("renoms")):
 			return False
 	flags = contexte.get("flags") or {}
 	for cle, attendu in condition.items():

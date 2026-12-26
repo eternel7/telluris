@@ -28,6 +28,8 @@ description: Character-sheet social tabs and shared UI — the journal (carnet +
 ### Onglet 🤝 Relations
 Panneau `#sh-relations` (accordéon d'onglet) : 🏪 **Lieux connus** + 👥 **Compagnons** (section `hidden` tant que `renderFicheCompagnons` n'a personne). `relations_lieux_payload(character)` (`utils/marche.py`) liste à plat tous les lieux connus (visités ou avec un doc `relation`), consolidés par `lieu_de_relation` pour qu'une maison qui délègue sa réputation (`relation_lieu`) affiche la même cote partout — couvert par `tests/test_quetes_relation.py`.
 
+**Renom de la cité** : champ `renom` de chaque entrée (`renom.vue`) → palier dans l'en-tête de la ville, bandeau à jauge (`relRenomBloc`) ; franchissement annoncé une fois par `relPaliersChanges` (dernier palier connu en localStorage, silence à la première ouverture).
+
 **Rendu 100 % client** (`renderFicheRelations`) : payload injecté `RELATIONS_LIEUX_INIT` à l'init, puis resynchronisé par tout endpoint qui bouge une relation (`/api/marchander`, dialogue PNJ, expiration paresseuse d'une course). **Groupé par ville** en accordéon (`toggleVilleGroup`, une ville ouverte à la fois, mémorisée par perso dans `localStorage`). **Filtre** `#sh-rel-filter` (nom ou catégorie). **Portrait** : cliquer une ligne plie/déplie son image, zoom au survol.
 
 Échelle **0-100, neutre 50** : Banni(0) / Hostile(<35) / Méfiant(<50) / Neutre(50) / Cordial(<70) / Estimé(<90) / Honoré(≥90). Badge 🚫 si `marchandage_bloque`, bouton 🧭 de focalisation par ligne. L'affinité PNJ suit la même échelle.

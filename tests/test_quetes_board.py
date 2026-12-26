@@ -61,6 +61,8 @@ def board(monkeypatch):
 	# donc à situer autour de 1000 (et non sur l'epoch réelle).
 	monkeypatch.setattr(quetes, "now_epoch", lambda: 1000)
 	monkeypatch.setattr(character_stats, "QUETE_BOARD_TAILLE", 6)
+	# La place réservée au renom a son propre test (`test_la_place_reservee_…`).
+	monkeypatch.setattr(character_stats, "QUETE_BOARD_RESERVEES", 0)
 	monkeypatch.setattr(character_stats, "QUETE_BOARD_DUREE_SECONDES", 3600)
 	monkeypatch.setattr(character_stats, "QUETE_BOARD_DUREE_JITTER", 0.5)
 	return {"docs": docs, "supprimes": supprimes}
@@ -184,6 +186,30 @@ def test_une_quete_authoree_ancienne_reste_au_tableau(board):
 	assert "quete:borin" in {o["_id"] for o in offres}
 	assert board["supprimes"] == []
 	assert len([o for o in offres if o.get("source") == "genere"]) == 6
+
+
+def test_la_place_reservee_s_ajoute_et_ne_se_double_pas(board, monkeypatch):
+	monkeypatch.setattr(character_stats, "QUETE_BOARD_RESERVEES", 1)
+	for _ in range(2):                         # un second remplissage ne recrée rien
+		offres = quetes.remplir_tableau(GUILDE)
+		assert len(offres) == 7
+		assert len([o for o in offres if o.get("reservee")]) == 1
+
+
+def test_la_place_reservee_prend_la_meilleure_du_vivier(board, monkeypatch):
+	monkeypatch.setattr(character_stats, "QUETE_BOARD_RESERVEES", 1)
+	monkeypatch.setattr(character_stats, "QUETE_BOARD_TAILLE", 0)
+	xp = iter(range(10, 10 + 10 * len(ESPECES), 10))
+	vus = []
+
+	def generer(guilde, parent, type_obj, cible, *_a, **_k):
+		vus.append(next(xp))
+		return offre(f"quete:{cible}", expire_at=5000, objectif={"type": type_obj, "cible": cible},
+					 recompenses={"xp": vus[-1], "cuivre": 0})
+	monkeypatch.setattr(quetes, "generer_quete", generer)
+	offres = quetes.remplir_tableau(GUILDE)
+	assert len(vus) == quetes.RESERVEE_ESSAIS
+	assert [o["recompenses"]["xp"] for o in offres] == [max(vus)]
 
 
 # ── Lister ≠ recompléter ─────────────────────────────────────────────────────────

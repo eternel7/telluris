@@ -848,6 +848,7 @@ function _apEtat(saisies) {
 		relations: nombres(s.relations),
 		passages: nombres(s.passages),
 		caracts: nombres(s.caracts),
+		renoms: Object.fromEntries(Object.entries(s.renoms || {}).filter(([, p]) => p)),
 		intro_raison: s.intro || null,
 		periode: s.periode || null,
 	};
@@ -878,7 +879,7 @@ function apercuSaisies() {
 	};
 	const intro = $('ap-intro');
 	const periode = $('ap-periode');
-	return { coches, rangs: lire('[data-ap-rang]'), relations: lire('[data-ap-rel]'),
+	return { coches, rangs: lire('[data-ap-rang]'), renoms: lire('[data-ap-renom]'), relations: lire('[data-ap-rel]'),
 		passages: lire('[data-ap-pass]'), caracts: lire('[data-ap-car]'), intro: intro ? intro.value : '',
 		periode: periode ? periode.value : '' };
 }
@@ -908,6 +909,12 @@ function apercuRendreConditions(inv) {
 		blocs.push('<h4>Rangs de guilde</h4>' + cites.map(cite =>
 			`<label>${e(cite)} <select data-ap-rang data-cle="${e(cite)}"><option value="">—</option>`
 			+ (VOCAB.rangs || []).map(r => `<option value="${e(r)}">${e(r)}</option>`).join('')
+			+ '</select></label>').join(''));
+	}
+	if ((inv.renom_min || []).length) {
+		blocs.push('<h4>Renom dans la cité</h4>' + inv.renom_min.map(cite =>
+			`<label>${e(cite)} <select data-ap-renom data-cle="${e(cite)}"><option value="">—</option>`
+			+ (VOCAB.paliers || []).map(p => `<option value="${e(p)}">${e(p)}</option>`).join('')
 			+ '</select></label>').join(''));
 	}
 	if ((inv.relation_min || []).length) {

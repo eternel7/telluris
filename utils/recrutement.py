@@ -1075,18 +1075,19 @@ def conditions_effectives(av: dict, affinite: int) -> dict:
 			"clauses": list(exigences.get("clauses", []) or [])}
 
 
-def offre_mission(av: dict) -> dict:
+def offre_mission(av: dict, remise: float = 0.0) -> dict:
 	"""Termes PROPOSÉS pour un contrat d'une mission : prix d'avance (fonction du niveau de
 	la recrue) et part de butin réduite. Pure — ne mute rien, ne lit aucun doc.
 
 	⚠️ La part part de l'exigence BRUTE et jamais de la part déjà réduite par l'affinité :
-	la réduction reste appliquée une seule fois, au règlement (`conditions_effectives`)."""
+	la réduction reste appliquée une seule fois, au règlement (`conditions_effectives`).
+	`remise` : part retirée du prix d'avance par le renom de la cité (`renom.remise`)."""
 	niveau = character_stats.compute_character_level((av or {}).get("xp_total", 0))
 	part = int(((av or {}).get("exigences") or {}).get(
 		"part_butin_pct", character_stats.RECRUTEMENT_PART_BUTIN_MIN) or 0)
 	return {
-		"cout_cuivre": (int(character_stats.RECRUTEMENT_MISSION_COUT_CUIVRE)
-						+ int(character_stats.RECRUTEMENT_MISSION_COUT_PAR_NIVEAU) * niveau),
+		"cout_cuivre": int(round((int(character_stats.RECRUTEMENT_MISSION_COUT_CUIVRE)
+								  + int(character_stats.RECRUTEMENT_MISSION_COUT_PAR_NIVEAU) * niveau) * (1 - remise))),
 		"part_butin_pct": max(int(character_stats.RECRUTEMENT_MISSION_PART_MIN),
 							  round(part * float(character_stats.RECRUTEMENT_MISSION_PART_FACTEUR))),
 	}
@@ -1306,13 +1307,13 @@ def cloturer_contrats_mission(character: dict, lieu_doc: dict, compagnons: list 
 	return libres
 
 
-def vue_contrat_echu(av: dict) -> dict:
+def vue_contrat_echu(av: dict, remise: float = 0.0) -> dict:
 	"""Ce qu'il faut au pop-up de fin de mission : de quoi reconnaître le compagnon et lire
 	les termes de la REPRISE. Pure, dans `utils/` — les routers ne s'importent pas entre eux.
 
 	Les termes sont RECALCULÉS (`offre_mission`) et non relus du contrat échu : reprendre,
 	c'est signer un contrat neuf, au tarif du niveau atteint."""
-	termes = offre_mission(av)
+	termes = offre_mission(av, remise)
 	return {
 		"id": av.get("_id"),
 		"prenom": av.get("prenom", ""),

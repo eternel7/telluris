@@ -388,7 +388,7 @@ def test_acceptation_pose_le_delai(db):
 	assert q["expire_at"] == NOW + character_stats.SECOURS_DELAI_H * 3600
 
 
-def test_delai_depasse_echec_sans_sanction(db):
+def test_delai_depasse_echec(db):
 	perso = character(rangs_guilde=dict(INSCRIT))
 	q, _ = _accepter(db, perso)
 	echus, docs = secours.expirer(perso, q["expire_at"] - 1, db["get"])
@@ -405,6 +405,9 @@ def test_traiter_deplacement_annonce_le_secours_echu(db):
 	maj = escorte_util.traiter_deplacement(perso, CITE, {"x": 0, "y": 0}, db["get"], db["save"],
 										   db["find"], now=q["expire_at"] + 1)
 	assert maj["secours_echoues"] == [{"titre": q["titre"]}]
+	# Le comptoir qui l'attendait s'en souvient (donc le renom de la cité, utils/renom.py).
+	cotes = [d["value"] for d in db["docs"].values() if d.get("type") == "relation"]
+	assert cotes == [character_stats.RELATION_INITIALE - character_stats.SECOURS_RETARD_RELATION_DELTA]
 
 
 def test_une_escorte_ecrite_n_expire_jamais(db):

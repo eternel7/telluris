@@ -314,7 +314,10 @@ def id_secours(lieu_id: str, now: int) -> str:
 
 
 def deja_tire(character: dict, quete_id: str) -> bool:
-	"""Ce secours a-t-il déjà été pris (en cours, réussi OU échoué) ?"""
+	"""Ce secours a-t-il déjà été pris (en cours, réussi OU échoué) ou REFUSÉ ? Refusé, il ne revient
+	pas de la tranche : on ne paie pas deux fois pour les mêmes aventuriers."""
+	if quete_id in ((character or {}).get("secours_refuses") or []):
+		return True
 	for q in (character or {}).get("quetes_actives") or []:
 		if q.get("id") == quete_id:
 			return True
@@ -455,12 +458,72 @@ def offre_antichambre(character: dict, antichambre_doc: dict, cite: str, tpl: di
 
 
 # ---------------------------------------------------------------------------
+# Le refus (Auteur, 26/12/2026 : refuser d'aider coûte chez la guilde ET dans la ville)
+# ---------------------------------------------------------------------------
+# Une seule perte, sur la cote du comptoir : le renom de la cité (utils/renom.py) en dérive.
+# Refuser = le DIRE (action `{service: escorte, op: refuser}`), ou quitter le comptoir sans avoir
+# répondu à une demande ENTENDUE. Une demande jamais ouverte ne coûte rien.
+
+REFUS_GARDES = 10          # ids refusés gardés sur le personnage (un id ne vaut que sa tranche)
+
+
+def perte_refus() -> int:
+	return int(character_stats.SECOURS_REFUS_RELATION_DELTA)
+
+
+def perte_retard() -> int:
+	return int(character_stats.SECOURS_RETARD_RELATION_DELTA)
+
+
+def entendre(character: dict, lieu_id: str) -> bool:
+	"""La demande de ce comptoir vient d'être exposée au joueur. True la PREMIÈRE fois."""
+	offert = (character or {}).get("escorte_offerte") or {}
+	if offert.get("lieu") != lieu_id or not est_secours(offert.get("quete")) or offert.get("entendue"):
+		return False
+	character["escorte_offerte"] = {**offert, "entendue": True}
+	return True
+
+
+def refuser(character: dict) -> dict | None:
+	"""Retire la demande du comptoir et retient son refus. Renvoie la quête refusée, None s'il n'y
+	en a pas. Mute sans sauver ; la sanction (`sanctionner`) suit le save du personnage."""
+	offert = (character or {}).get("escorte_offerte") or {}
+	q = offert.get("quete")
+	if not est_secours(q):
+		return None
+	character["escorte_offerte"] = {"lieu": offert.get("lieu"), "quete": None}
+	character["secours_refuses"] = (list(character.get("secours_refuses") or []) + [q.get("id")])[-REFUS_GARDES:]
+	return q
+
+
+def refus_au_depart(character: dict, lieu_id: str) -> dict | None:
+	"""Le joueur a changé de lieu en laissant une demande entendue sans réponse : c'est un refus."""
+	offert = (character or {}).get("escorte_offerte") or {}
+	if not offert.get("entendue") or offert.get("lieu") == lieu_id:
+		return None
+	return refuser(character)
+
+
+def sanctionner(character: dict, q: dict, perte: int, get_doc_fn, save_doc_fn) -> bool:
+	"""Baisse de `perte` la cote du comptoir donneur (doc relation ANNEXE, sauvé ici). Un secours
+	d'influence a une personnalité pour donneur : aucune cote de lieu à baisser."""
+	from utils import influence, marche
+	giver = get_doc_fn(q.get("giver")) if q.get("giver") else None
+	if not giver or perte <= 0 or influence.est_personnalite(giver):
+		return False
+	relation = marche.get_relation(character, giver, get_doc_fn)
+	marche.ajuster_relation(relation, -perte)
+	save_doc_fn(relation)
+	return True
+
+
+# ---------------------------------------------------------------------------
 # Le délai (paresseux)
 # ---------------------------------------------------------------------------
 
 def expirer(character: dict, now: int, get_doc_fn) -> tuple[list, list]:
-	"""Secours dont le délai est passé : archivés EN ÉCHEC, protégés libérés — SANS
-	sanction de réputation (le joueur n'a pas renoncé, il est arrivé trop tard). Mute sans
+	"""Secours dont le délai est passé : archivés EN ÉCHEC, protégés libérés. La
+	sanction (`sanctionner` avec `perte_retard`) revient à l'appelant. Mute sans
 	save. Renvoie `(quêtes échues, docs protege:* mutés à persister)`."""
 	from utils import escorte
 	echues, docs = [], []

@@ -37,6 +37,7 @@ from utils import recrutement
 from utils import montures
 from utils import escorte
 from utils import secours
+from utils import renom
 from utils import indicateurs
 from utils import apport
 from utils import artisans_legende
@@ -460,7 +461,8 @@ def _contexte(character: dict, pnj_doc: dict, lieu_doc: dict | None = None,
 															 calendrier.events_forces(character)),
 									 periode_ici,
 									 quetes.quetes_echouees(character),
-									 quetes.quetes_en_retard(character))
+									 quetes.quetes_en_retard(character),
+									 renom.renoms(character) if pnj.cite_un_renom(pnj_doc) else None)
 	# Horloge des jets de caractéristique (`retenter_apres`, `pnj.jet_acquis`).
 	contexte["now"] = quetes.now_epoch()
 	return contexte
@@ -742,14 +744,16 @@ def _cloturer_contrats(character: dict, lieu_doc: dict, compagnons: list | None 
 	return recrutement.cloturer_contrats_mission(character, lieu_doc, compagnons=compagnons)
 
 
-def _sauver_contrats(libres: list, reponse: dict) -> None:
+def _sauver_contrats(libres: list, reponse: dict, character: dict) -> None:
 	"""Persiste les compagnons libérés et fait remonter de quoi bâtir le pop-up de reprise.
 	⚠️ APRÈS le save autoritatif, comme `_sauver_compagnie` : le turn-in est alors acquis,
 	un 409 rejoué ne peut plus rejouer le départ. Best-effort."""
 	for av in libres or []:
 		save_doc(av)
 	if libres:
-		reponse["contrats_echus"] = [recrutement.vue_contrat_echu(av) for av in libres]
+		# Même remise de renom qu'à la signature (`routers/recrutement._remise`).
+		remise = renom.remise(character, get_doc(character.get("lieu", "")) or {}, get_doc, find_docs)
+		reponse["contrats_echus"] = [recrutement.vue_contrat_echu(av, remise) for av in libres]
 
 
 def _nom_pnj(lieu_id: str | None) -> str | None:
@@ -1116,9 +1120,23 @@ def _resoudre_direction(pnj_doc: dict, lieu_doc: dict, saisie) -> tuple[str | No
 	return noeuds.get("inconnu"), {"recherche": nom}
 
 
+def _solder_echeances(character: dict, echues: list) -> list:
+	"""Secours échus (paresseux) : personnage sauvé d'abord (avec les courses `echues`, déjà
+	soldées), puis personnes libérées et cote du comptoir. Renvoie les secours échoués."""
+	echus, liberes = secours.expirer(character, quetes.now_epoch(), get_doc)
+	if echues or echus:
+		save_doc(character)
+	for doc in liberes:
+		save_doc(doc)
+	for q in echus:
+		secours.sanctionner(character, q, secours.perte_retard(), get_doc, save_doc)
+	return echus
+
+
 def _resoudre_escorte(character: dict, pnj_doc: dict, lieu_doc: dict, op: str,
 					  reponse: dict) -> tuple[str | None, dict]:
-	"""Exécute une action du service `escorte`. Il n'y a QU'UNE opération — `accepter` : la
+	"""Exécute une action du service `escorte` : `accepter`, ou `refuser` pour un SECOURS (cote du
+	comptoir en baisse, utils/secours.py). La
 	dépose se solde toute seule en franchissant la porte du lieu de destination, sans
 	dialogue (`escorte.traiter_deplacement`, appelé par le déplaceur). Miroir simplifié de
 	`_resoudre_transport`, sans `livrer` ni `rapporter`.
@@ -1150,6 +1168,19 @@ def _resoudre_escorte(character: dict, pnj_doc: dict, lieu_doc: dict, op: str,
 		reponse["fiche_actives"], reponse["fiche_terminees"] = quetes.fiche_details(character)
 		return noeuds.get(cle_suite), dits
 
+	if op == "refuser":
+		offre = escorte.offre_courante(character, lieu_doc, pnj_doc)
+		if not secours.est_secours(offre):
+			raise HTTPException(status_code=422, detail="Aucune demande de secours à refuser ici.")
+		dits = _placeholders_escorte(offre, lieu_doc)
+		q = secours.refuser(character)
+		if save_doc(character) is None:
+			raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
+		if secours.sanctionner(character, q, secours.perte_refus(), get_doc, save_doc):
+			reponse["relations_lieux"] = relations_lieux_payload(character)
+			reponse["secours_refuse"] = {"titre": q.get("titre"), "perte": secours.perte_refus()}
+		return noeuds.get("secours_refuse"), dits
+
 	raise HTTPException(status_code=422, detail="Action d'escorte inconnue.")
 
 
@@ -1168,12 +1199,8 @@ async def pnj_dialogue(current_user: Annotated[dict, Depends(get_current_user)],
 	# Une course dont le délai vient d'expirer ne doit pas être livrable : on solde les
 	# échéances (et leur sanction de réputation) avant de composer le dialogue.
 	echues = transport.traiter_expirations(character, quetes.now_epoch(), get_doc, save_doc)
-	# Secours dont le délai est passé (échec SANS sanction) : même solde paresseux.
-	secours_echus, secours_liberes = secours.expirer(character, quetes.now_epoch(), get_doc)
-	if echues or secours_echus:
-		save_doc(character)
-	for doc in secours_liberes:
-		save_doc(doc)
+	# Secours dont le délai est passé : même solde paresseux.
+	secours_echus = _solder_echeances(character, echues)
 	contexte = _contexte(character, pnj_doc, lieu_doc, entree)
 	# Un dialogue encore sous délai s'ouvre sur son `noeud_attente` (refus parlé) et non sur son
 	# nœud de départ. ⚠️ Le GET n'ARME jamais : un `delai_min` porté par le nœud de départ
@@ -1184,7 +1211,7 @@ async def pnj_dialogue(current_user: Annotated[dict, Depends(get_current_user)],
 	reponse = {
 		# Une course a pu périmer en ouvrant le dialogue : la sanction de réputation est déjà
 		# appliquée en base, l'onglet 🤝 (rendu client) doit la voir.
-		"relations_lieux": relations_lieux_payload(character) if echues else None,
+		"relations_lieux": relations_lieux_payload(character) if echues or secours_echus else None,
 	}
 	# Le nœud d'ouverture peut porter une récompense de relation (jamais un armement de délai :
 	# il se verrouillerait lui-même). Si elle est versée, les conditions `relation_min` de ses
@@ -1305,12 +1332,8 @@ async def pnj_dialogue_choix(
 
 	entree, pnj_doc, lieu_doc = _pnj_du_lieu(character, body.get("pnj_id"))
 	echues = transport.traiter_expirations(character, quetes.now_epoch(), get_doc, save_doc)
-	# Secours dont le délai est passé (échec SANS sanction) : même solde paresseux.
-	secours_echus, secours_liberes = secours.expirer(character, quetes.now_epoch(), get_doc)
-	if echues or secours_echus:
-		save_doc(character)
-	for doc in secours_liberes:
-		save_doc(doc)
+	# Secours dont le délai est passé : même solde paresseux.
+	secours_echus = _solder_echeances(character, echues)
 	contexte = _contexte(character, pnj_doc, lieu_doc, entree)
 	noeud_id = body.get("noeud")
 	choix = pnj.choix_valide(pnj_doc, noeud_id, body.get("choix_id"), contexte)
@@ -1324,10 +1347,17 @@ async def pnj_dialogue_choix(
 	soin = pnj.soin_effectif(pnj_doc, contexte)
 	reponse: dict = {}
 	suggestions_direction: list = []
-	if echues:
+	if echues or secours_echus:
 		# Sanction d'une course périmée en cours de dialogue. Un service `transport` qui solde
 		# ensuite une livraison réécrira ce champ avec un payload encore plus frais.
 		reponse["relations_lieux"] = relations_lieux_payload(character)
+
+	# Une demande de secours vient d'être EXPOSÉE : repartir sans y répondre vaudra refus
+	# (`secours.refus_au_depart`, à l'entrée du lieu suivant). Le client le dit au joueur.
+	if ((choix.get("condition") or {}).get("secours_offert") is True
+			and secours.perte_refus() > 0
+			and secours.entendre(character, (lieu_doc or {}).get("_id")) and save_doc(character) is not None):
+		reponse["secours_entendu"] = True
 
 	# Quêtes actives AVANT l'action : celles qui apparaissent ensuite ont CE PNJ pour donneur.
 	ids_avant = {q.get("id") for q in character.get("quetes_actives") or []}
@@ -1797,7 +1827,7 @@ def _resoudre_transport(character: dict, pnj_doc: dict, lieu_doc: dict, op: str,
 			raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 		_sauver_porteurs(touches)
 		_sauver_compagnie(recap)
-		_sauver_contrats(libres, reponse)
+		_sauver_contrats(libres, reponse, character)
 		reponse["transport"] = {
 			"livre": q.get("titre"),
 			"xp": recap["xp"].get("xp_gain", 0),
@@ -1839,7 +1869,7 @@ def _resoudre_transport(character: dict, pnj_doc: dict, lieu_doc: dict, op: str,
 		if save_doc(character) is None:
 			raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 		_sauver_compagnie(recap)
-		_sauver_contrats(libres, reponse)
+		_sauver_contrats(libres, reponse, character)
 		# Les items de récompense (la carte d'aventurier) sont entrés au sac avec la prime.
 		# `resolve_item_ref` — pas `get_doc` — pour que le toast porte le nom de l'INSTANCE :
 		# « Carte d'aventurier (Auxerre) », pas le nom nu du doc générique.
@@ -1928,7 +1958,7 @@ def _resoudre_rang(character: dict, pnj_doc: dict, lieu_doc: dict, op: str,
 		if save_doc(character) is None:
 			raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 		_sauver_compagnie(resultat["recompenses"])
-		_sauver_contrats(libres, reponse)
+		_sauver_contrats(libres, reponse, character)
 		# L'épreuve réussie monte la réputation chez son donneur. ⚠️ APRÈS le save autoritatif :
 		# la quête a quitté `quetes_actives` en base, un 409 rejoué ne peut pas payer deux fois.
 		relation_gain = quetes.recompenser_donneur(
@@ -1980,7 +2010,7 @@ def _resoudre_rang(character: dict, pnj_doc: dict, lieu_doc: dict, op: str,
 		# second rang.
 		_sauver_porteurs(touches)
 		_sauver_compagnie(resultat["recompenses"])
-		_sauver_contrats(libres, reponse)
+		_sauver_contrats(libres, reponse, character)
 		relation_gain = quetes.recompenser_donneur(character, lieu_doc, get_doc, save_doc)
 		rec = spec.get("recompenses") or {}
 		dits = {
@@ -2072,7 +2102,7 @@ def _resoudre_commission(character: dict, pnj_doc: dict, lieu_doc: dict, op: str
 		if save_doc(character) is None:
 			raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
 		_sauver_compagnie(resultat["recompenses"])
-		_sauver_contrats(libres, reponse)
+		_sauver_contrats(libres, reponse, character)
 		# Même chokepoint que le tableau et l'épreuve de rang : le +1 va au DONNEUR de la
 		# commission (le bureau du maître), que `relation_lieu` route vers son comptoir.
 		relation_gain = quetes.recompenser_donneur(

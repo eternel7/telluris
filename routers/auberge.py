@@ -33,6 +33,7 @@ from utils import scriptorium
 from utils import commande as commande_util
 from utils import proprietes
 from utils import colonisation
+from utils import renom
 from utils import echanges_cite
 from utils import fiche as fiche_util
 # ⚠️ Sens d'import : `routers/auberge` → `routers/user`, jamais l'inverse (précédent :
@@ -74,9 +75,16 @@ def _acces_nuit(current_user: dict) -> tuple[dict, dict, int]:
 		return character, lieu_doc, 0
 	if not lieu_doc or not auberge.lieu_est_taverne(lieu_doc):
 		raise HTTPException(status_code=403, detail="Il n'y a pas de salle commune ici.")
-	# Auberge d'une implantation : prix de faveur pour son fondateur et ses associés (§ 10).
-	remise = colonisation.remise_auberge(character, lieu_doc, get_doc) if lieu_doc.get("colonie") else 0.0
-	return character, lieu_doc, int(round(auberge.cout_nuit(lieu_doc, _facteur_fete(character, lieu_doc)) * (1 - remise)))
+	return character, lieu_doc, _cout_nuit(character, lieu_doc)
+
+
+def _cout_nuit(character: dict, lieu_doc: dict) -> int:
+	"""Prix de la nuit, le MÊME affiché et débité. La meilleure de deux remises, jamais leur somme :
+	prix de faveur de l'auberge d'une implantation pour son fondateur et ses associés (§ 10), renom
+	de cité (utils/renom.py)."""
+	colonie = colonisation.remise_auberge(character, lieu_doc, get_doc) if lieu_doc.get("colonie") else 0.0
+	remise = max(colonie, renom.remise(character, lieu_doc, get_doc, find_docs))
+	return int(round(auberge.cout_nuit(lieu_doc, _facteur_fete(character, lieu_doc)) * (1 - remise)))
 
 
 def _ecrivain(character: dict, body: dict) -> tuple[dict, list]:
@@ -206,7 +214,7 @@ def _payload(character: dict, lieu_doc: dict, tables=None, messages=None,
 		# Conservé à côté : le relevé du PRINCIPAL, tel qu'avant l'arrivée du choix d'écrivain.
 		"fournitures": auberge.fournitures_presentes(get_doc, [character]),
 		"purse": cuivre_to_purse(money_to_cuivre(character)),
-		"cout_nuit": auberge.cout_nuit(lieu_doc, _facteur_fete(character, lieu_doc)),
+		"cout_nuit": _cout_nuit(character, lieu_doc),
 		# ⚠️ Le log part AVEC la salle, et pas seulement dans la réponse de la nuit : le
 		# client doit l'avoir EN MAIN au moment du clic pour l'égrener PENDANT que le POST
 		# est en vol. Le recevoir après coup ne couvrirait plus rien — or c'est justement

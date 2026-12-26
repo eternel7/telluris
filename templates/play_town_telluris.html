@@ -1403,6 +1403,16 @@
 		.sh-ville-title { flex: 1; font-weight: bold; font-size: 0.98rem; }
 		.sh-ville-count { font-size: 0.78rem; color: var(--muted); }
 		.sh-ville-score { font-weight: bold; font-size: 0.95rem; }
+		.sh-ville-renom { font-size: 0.8rem; color: var(--accent); }
+		.sh-renom { padding: 8px 4px 10px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; }
+		.sh-renom-ligne { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+		.sh-renom-suite, .sh-renom-avantages { color: var(--muted); }
+		.sh-renom-jauge { height: 6px; margin: 6px 0; border-radius: 3px; background: rgba(255,255,255,0.1); overflow: hidden; }
+		.sh-renom-jauge > span { display: block; height: 100%; background: var(--accent); }
+		.q-verrou > span:first-child { opacity: 0.6; }
+		.q-verrou-txt { display: block; font-weight: bold; }
+		.q-reservee, .q-prime { font-size: 0.8rem; color: var(--accent); }
+		.q-renom { padding: 8px 4px; list-style: none; color: var(--muted); }
 		.sh-ville-score.pos { color: #2ed573; }
 		.sh-ville-score.neg { color: #ff4757; }
 		.sh-ville-score.neu { color: var(--muted); }
@@ -1733,7 +1743,7 @@
 		.sh-quest-status.en-cours { background: rgba(46,133,213,0.3); color: #2e86de; }
 		.sh-quest-status.termine { background: rgba(46,213,115,0.2); color: #2ed573; }
 		/* Chrono des quêtes à délai réel (transport) — vire à l'orange dans les 5 dernières minutes. */
-		.sh-quest-timer { font-size: 0.8rem; padding: 2px 6px; border-radius: 3px; background: rgba(255,255,255,0.08); color: var(--gold2, var(--gold)); white-space: nowrap; }
+		.sh-quest-timer { font-size: 0.8rem; padding: 2px 6px; border-radius: 3px; background: rgba(255,255,255,0.08); color: var(--gold2, var(--accent)); white-space: nowrap; }
 		.sh-quest-timer.urgent { background: rgba(255,165,2,0.25); color: #ffa502; }
 		.sh-quest-timer.expire { background: rgba(255,71,87,0.25); color: #ff4757; }
 		/* Groupe d'actions du header de quête : poussé à droite, reste insécable (le header wrap
@@ -1745,7 +1755,7 @@
 		.sh-abandon-btn:hover { background: rgba(160,60,40,0.15); }
 		.sh-quest-origine { font-size: 0.85rem; color: var(--muted); font-style: italic; margin: 2px 0 4px; }
 		.sh-quest-desc { font-size: 0.9rem; color: var(--muted); }
-		.sh-quest-progress { font-size: 0.9rem; color: var(--gold2, var(--gold)); margin-top: 4px; }
+		.sh-quest-progress { font-size: 0.9rem; color: var(--gold2, var(--accent)); margin-top: 4px; }
 		.sh-quest-reward { display: flex; gap: 8px; margin-top: 6px; font-size: 0.9rem; }
 		.sh-journal-entry { padding: 10px; background: var(--btn-bg); border-left: 3px solid var(--accent-color); margin-bottom: 8px; font-size: 0.95rem; }
 		.sh-journal-date { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
@@ -9893,6 +9903,43 @@ function relLieuRow(r) {
 	</div>`;
 }
 
+// Bandeau de renom en tête d'une cité dépliée (utils/renom.py : palier, jauge, avantages).
+function relRenomBloc(r) {
+	if (!r) return '';
+	const suite = r.suivant ? `encore ${r.suivant.manque} pour « ${r.suivant.nom} »` : 'palier le plus haut';
+	return `<div class="sh-renom">
+		<div class="sh-renom-ligne"><span>Renom <strong>${r.nom}</strong> (${r.valeur})</span><span class="sh-renom-suite">${suite}</span></div>
+		<div class="sh-renom-jauge"><span style="width:${r.jauge_pct}%"></span></div>
+		${r.avantages.length ? `<div class="sh-renom-avantages">${r.avantages.join(' · ')}</div>` : ''}
+	</div>`;
+}
+
+// Changements de palier depuis la dernière fois que CE navigateur a vu ce personnage :
+// `{cité: palier}` retenu → `[{nom, palier, monte}]`. Une cité jamais vue ne s'annonce que si
+// elle dépasse « Étranger » ET que d'autres étaient déjà retenues (première ouverture : silence).
+function relPaliersChanges(avant, groupes) {
+	const apres = {}, changes = [];
+	groupes.forEach(g => {
+		if (!g.renom) return;
+		apres[g.id] = g.renom.palier;
+		if (!avant) return;
+		const p = avant[g.id] || 0;
+		if (p !== g.renom.palier) changes.push({ nom: g.nom, palier: g.renom.nom, monte: g.renom.palier > p });
+	});
+	return { apres, changes };
+}
+
+function _annoncerPaliers(groupes) {
+	const cle = 'telluris.play.renom.' + (typeof REL_CHAR_ID !== 'undefined' ? REL_CHAR_ID : '');
+	let avant = null;
+	try { avant = JSON.parse(localStorage.getItem(cle) || 'null'); } catch (e) {}
+	const { apres, changes } = relPaliersChanges(avant, groupes);
+	try { localStorage.setItem(cle, JSON.stringify(apres)); } catch (e) { return; }
+	changes.forEach(c => showToast(c.monte
+		? `🏛️ ${c.nom} : votre renom grandit.\nVous voilà « ${c.palier} ».`
+		: `🏛️ ${c.nom} : votre renom baisse.\nVous n'êtes plus que « ${c.palier} ».`, { major: c.monte }));
+}
+
 function renderFicheRelations(list) {
 	const box = document.getElementById('sh-rel-lieux');
 	if (!box || !Array.isArray(list)) return;
@@ -9910,9 +9957,13 @@ function renderFicheRelations(list) {
 	}
 	list.forEach(r => {
 		if (r.est_ville) {
-			ensure(r.lieu_id, r.nom).own = r;
+			const g = ensure(r.lieu_id, r.nom);
+			g.own = r;
+			g.renom = r.renom || g.renom;
 		} else if (r.lieu_parent) {
-			ensure(r.lieu_parent, r.parent_nom).children.push(r);
+			const g = ensure(r.lieu_parent, r.parent_nom);
+			g.children.push(r);
+			g.renom = r.renom || g.renom;
 		} else {
 			ensure(REL_AUTRES_ID, 'Autres lieux').children.push(r);
 		}
@@ -9934,7 +9985,8 @@ function renderFicheRelations(list) {
 			const cls = v > 50 ? 'pos' : (v < 50 ? 'neg' : 'neu');
 			headScore = `<span class="sh-ville-score ${cls}">${v}/100</span>`;
 		}
-		const rows = (g.own ? relLieuRow(g.own) : '') + children.map(relLieuRow).join('');
+		if (g.renom) headScore = `<span class="sh-ville-renom">${g.renom.nom}</span>` + headScore;
+		const rows = relRenomBloc(g.renom) + (g.own ? relLieuRow(g.own) : '') + children.map(relLieuRow).join('');
 		const isOpen = (g.id === openId);
 		return `<div class="sh-ville${isOpen ? ' open' : ''}" data-ville-id="${g.id}">
 			<button type="button" class="sh-ville-head" onclick="toggleVilleGroup('${g.id}')">
@@ -9947,6 +9999,7 @@ function renderFicheRelations(list) {
 		</div>`;
 	}).join('');
 	box.innerHTML = html;
+	_annoncerPaliers(villes);
 
 	// Ré-appliquer le filtre courant (le rendu remplace tout le HTML).
 	const f = document.getElementById('sh-rel-filter');
@@ -11893,9 +11946,9 @@ function _notifierEscorte(esc) {
 			+ 'Ramenez cette personne vivante : ' + (r.titre || '—'));
 	});
 	if (esc.depose) showToast(_escorteDeposeTexte(esc.depose), {major: true});
-	// Secours arrivé trop tard (délai dépassé) : échec SANS sanction de réputation.
+	// Secours arrivé trop tard (délai dépassé) : la guilde qui l'attendait s'en souvient.
 	(esc.secours_echoues || []).forEach(q => {
-		showToast('⌛ Secours échoué : ' + (q.titre || '—') + ' — trop tard.');
+		showToast('⌛ Secours échoué : ' + (q.titre || '—') + ' — trop tard.\nLa Guilde et la cité vous en tiennent rigueur.');
 	});
 }
 
@@ -12156,14 +12209,22 @@ function renderQuetesOffres(data) {
 		return;
 	}
 	if (!offres.length) { list.innerHTML = '<li class="sell-empty">Aucune offre pour le moment.</li>'; return; }
-	list.innerHTML = offres.map(o => `<li class="sh-inv-item">
+	list.innerHTML = _renomLigneTableau(data.renom) + offres.map(o => `<li class="sh-inv-item${o.verrou ? ' q-verrou' : ''}">
 		<span>
-			<strong>${o.titre}</strong>${o.source === 'authoree' ? ' 📌' : ''}<br>
+			<strong>${o.titre}</strong>${o.source === 'authoree' ? ' 📌' : ''}${o.reservee ? ' <span class="q-reservee">réservée</span>' : ''}<br>
 			<span class="q-desc">${o.description}</span>
-			<span class="sell-prix">✨ ${o.recompenses.xp} XP · ${formatPrix(o.recompenses)}</span>
+			<span class="sell-prix">Rang ${o.rang} · ✨ ${o.recompenses.xp} XP · ${formatPrix(o.recompenses)}${o.prime_renom > 0 ? ` <span class="q-prime">prime de renom comprise</span>` : ''}</span>
+			${o.verrou ? `<span class="q-verrou-txt">🔒 Renom requis : ${o.verrou}</span>` : ''}
 		</span>
-		<button class="sh-drop-btn" onclick="accepterQuete('${o.id}',this)" title="Accepter la quête">Accepter</button>
+		<button class="sh-drop-btn" ${o.verrou ? 'disabled' : ''} onclick="accepterQuete('${o.id}',this)" title="${o.verrou ? 'Renom requis dans la cité : ' + o.verrou : 'Accepter la quête'}">Accepter</button>
 	</li>`).join('');
+}
+
+// En-tête du tableau : palier de renom dans la cité et ce qui manque pour le suivant.
+function _renomLigneTableau(r) {
+	if (!r) return '';
+	return `<li class="q-renom">Renom dans la cité : <strong>${r.nom}</strong>${r.suivant
+		? ` · encore ${r.suivant.manque} pour « ${r.suivant.nom} »` : ''}</li>`;
 }
 
 // Le panneau est révélé AVANT le fetch : l'attendre laissait l'écran figé pendant tout
@@ -12796,6 +12857,7 @@ function _propMajoration(t) {
 	if (!m || !(t.prix > t.prix_base)) return '';
 	const parts = ['Base ' + _prixTexte(t.prix_base)];
 	if (m.voisinage_pct > 0) parts.push(`quartier marchand +${m.voisinage_pct} %`);
+	if (m.renom_pct > 0) parts.push(`renom dans la cité −${m.renom_pct} %`);
 	if (m.proprietes_case > 0) parts.push(`${m.proprietes_case} bien${m.proprietes_case > 1 ? 's' : ''} déjà ici ×${m.occupation_facteur}`);
 	return `<span class="q-desc">${parts.join(' · ')}</span>`;
 }
@@ -14940,6 +15002,7 @@ async function reprendreAventurier(avId) {
 // paresseux au rendu de /play : affinité tombée sous le seuil pendant l'absence).
 const AFFINITES_INIT = {{ affinites_detail | tojson | safe }};
 renderFicheCompagnons(AFFINITES_INIT);
+(r => { if (r) showToast(_secoursRefuseTexte(r)); })({{ secours_refuse | default(none) | tojson | safe }});
 {{ compagnons_partis | tojson | safe }}.forEach(n => showToast('👋 ' + n + ' a quitté le groupe.'));
 // Compagnon-JOUEUR : ce que mon personnage, engagé par d'autres joueurs, m'a rapporté.
 (g => { if (g && (g.xp || g.cuivre)) showToast('⚔ Vos services vous ont rapporté '
@@ -16291,6 +16354,11 @@ function closePnjPanel() {
 	window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// Refus de secourir (dit au comptoir, ou départ sans réponse) : la cote du comptoir baisse.
+function _secoursRefuseTexte(r) {
+	return '💔 Refusé — ' + (r.titre || 'secours') + '\n🤝 La Guilde −' + r.perte + ' · votre renom dans la cité en souffre.';
+}
+
 async function choisirPnj(choixId, extra) {
 	if (!_pnjNoeudCourant) return;
 	_pnjReponse = _pnjLibelleReponse(choixId, extra);
@@ -16320,6 +16388,8 @@ async function choisirPnj(choixId, extra) {
 		// Récompense de réputation portée par le nœud qu'on vient d'atteindre (versée une seule
 		// fois par personnage, tant qu'un autre nœud n'a pas levé sa clé).
 		if (data.relation_gain) showToast(_relationGainTexte(data.relation_gain));
+		if (data.secours_entendu) showToast('⚠️ On attend votre réponse : repartir d\'ici sans la donner vaudra refus.');
+		if (data.secours_refuse) showToast(_secoursRefuseTexte(data.secours_refuse));
 		if (data.soin) {
 			showToast('✨ +' + data.soin.pv_rendu + ' PV' + (data.soin.gratuit ? ' — offert' : ''));
 		}

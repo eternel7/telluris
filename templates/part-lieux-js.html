@@ -1888,6 +1888,7 @@ const NL_AIDE_CONDITIONS = {
 	quete_reussie_cite: 'une quête donnée dans cette cité a été menée à bien',
 	item: 'le joueur porte cet objet',
 	rang_min: 'rang de guilde minimal dans une cité',
+	renom_min: 'palier de renom minimal dans une cité (somme des cotes)',
 	combat_gagne: 'combat remporté dans cette salle',
 	lieu_visite: 'lieu déjà visité',
 	passages: 'nombre d’entrées dans un lieu, bornes incluses',
@@ -2158,8 +2159,8 @@ function _nlSousFiltreHtml(valeur, sous, r, chemin, vocab) {
 		champ = `<select ${attrs}><option value="">—</option>`
 			+ `<option value="true"${brut === 'true' ? ' selected' : ''}>vrai</option>`
 			+ `<option value="false"${brut === 'false' ? ' selected' : ''}>faux</option></select>`;
-	} else if (sous === 'rang') {
-		const rangs = (vocab.rangs || []).slice();
+	} else if (sous === 'rang' || sous === 'palier') {
+		const rangs = ((sous === 'rang' ? vocab.rangs : vocab.paliers) || []).slice();
 		if (brut && rangs.indexOf(brut) === -1) rangs.push(brut);
 		champ = `<select ${attrs}><option value="">—</option>`
 			+ rangs.map(x => `<option value="${_escAttr(x)}"${x === brut ? ' selected' : ''}>${_escHtml(x)}</option>`).join('')

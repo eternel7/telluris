@@ -13,7 +13,7 @@ from db.config import find_docs, get_doc, save_doc
 from models import character_stats
 from utils import artisans_legende, chasse, localisation_donjons
 from utils import donjon as donjon_util
-from utils import expedition, fiche, focalisation, journal, marche, pouvoirs_objets, quetes, recrutement
+from utils import expedition, fiche, focalisation, journal, marche, pouvoirs_objets, quetes, recrutement, renom
 from utils import renseignement as rens
 from utils.zones import peupler_lieu
 from utils.auth import get_current_user
@@ -111,6 +111,8 @@ def _contexte(character: dict, complet=True) -> dict:
 	index = _index_complet() if complet is True else _index_chaine(lieu_doc)
 	membres = expedition.membres(character, get_doc)
 	relation = marche.relation_value(marche.get_relation(character, lieu_doc)) if lieu_doc else None
+	# Une cité où l'on est connu parle plus volontiers (utils/renom.py).
+	relation = renom.cote_renseignement(relation, character, lieu_doc, get_doc, find_docs)
 	# Zones d'influence sous les pieds : `sauvage` et `ciel_ouvert` se jugent à la position.
 	zones = (rens.zones_sous_les_pieds(lieu_doc, character.get("position"),
 									   load_zone_defs_for_lieu(lieu_doc, get_doc))

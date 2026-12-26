@@ -17,6 +17,7 @@ from utils import apport
 from utils import quetes
 from utils import focalisation
 from utils import rang_quete
+from utils import renom
 from utils import recrutement
 from utils import contenants
 from utils import escorte
@@ -45,17 +46,23 @@ def _guild_lieu(character: dict) -> dict:
 	return lieu_doc
 
 
-def _offre_view(o: dict) -> dict:
-	"""Vue d'une offre du tableau pour le client (prix éclaté en bourse + nom de cible)."""
+def _offre_view(o: dict, exige: int = 0, palier: int = 0, rang: str | None = None) -> dict:
+	"""Vue d'une offre du tableau pour le client (prix éclaté en bourse + nom de cible). `exige` =
+	palier de renom demandé, `palier` = celui du personnage : l'offre part VERROUILLÉE, jamais
+	cachée, et sa prime de renom est déjà dans le prix affiché."""
 	obj = o.get("objectif", {})
 	rec = o.get("recompenses", {}) or {}
-	purse = cuivre_to_purse(rec.get("cuivre", 0))
+	bonus = renom.prime(rec.get("cuivre", 0), palier)
+	purse = cuivre_to_purse(int(rec.get("cuivre", 0) or 0) + bonus)
 	return {
 		"id": o.get("_id"),
+		"verrou": renom.NOMS[exige] if exige > palier else None,
+		"reservee": bool(o.get("reservee")),
+		"prime_renom": bonus,
 		"source": o.get("source", "genere"),
 		"titre": o.get("titre", "—"),
 		"description": o.get("description", ""),
-		"rang": rang_quete.rang_affiche(o, get_doc),
+		"rang": rang or rang_quete.rang_affiche(o, get_doc),
 		"objectif": obj,
 		"cible_nom": quetes._cible_nom(obj),
 		"recompenses": {
@@ -89,6 +96,12 @@ def _fiche_payload(character: dict) -> dict:
 	}
 
 
+def _verrous(offres: list) -> tuple[dict, dict]:
+	"""(palier de renom exigé, rang affiché) de chaque offre, par id."""
+	rangs = {o.get("_id"): rang_quete.rang_affiche(o, get_doc) for o in offres}
+	return renom.verrous(offres, lambda o: rangs[o.get("_id")]), rangs
+
+
 def _board_payload(character: dict, lieu_doc: dict, completer: bool = False) -> dict:
 	"""Offres du tableau + quêtes actives (détaillées) de ce donneur + bourse.
 
@@ -106,6 +119,11 @@ def _board_payload(character: dict, lieu_doc: dict, completer: bool = False) -> 
 	else:
 		offres = quetes.remplir_tableau(lieu_doc) if completer else quetes.lister_offres(lieu_doc)
 	giver = lieu_doc.get("_id")
+	valeur = renom.valeur_ici(character, lieu_doc, get_doc, find_docs) if inscrit else 0
+	palier = renom.palier_de(valeur)
+	exige, rangs = _verrous(offres)
+	# Les offres ouvertes d'abord ; l'ordre du tableau est gardé à l'intérieur de chaque groupe.
+	offres = sorted(offres, key=lambda o: exige[o.get("_id")] > palier)
 	fiche = _fiche_payload(character)
 	# ⚠️ `actives` est un SOUS-ENSEMBLE de `fiche_actives` : les recalculer était une seconde
 	# passe de `quete_detail` sur les mêmes quêtes — donc une relecture de plus, par quête de
@@ -116,7 +134,8 @@ def _board_payload(character: dict, lieu_doc: dict, completer: bool = False) -> 
 	}
 	return {
 		**fiche,
-		"offres": [_offre_view(o) for o in offres],
+		"offres": [_offre_view(o, exige[o.get("_id")], palier, rangs[o.get("_id")]) for o in offres],
+		"renom": renom.vue(valeur) if inscrit else None,
 		"actives": [d for d in fiche["fiche_actives"] if d.get("id") in ids_giver],
 		"lieu_parent": lieu_doc.get("lieu_parent"),
 		"inscription_requise": None if inscrit else INSCRIPTION_REQUISE,
@@ -155,8 +174,21 @@ async def quetes_accepter(
 	if quetes.quete_active(character, quete_id):
 		raise HTTPException(status_code=409, detail="Quête déjà acceptée.")
 
+	# Renom de cité : le verrou se juge sur le tableau ENTIER (des offres restent ouvertes à tous),
+	# comme à l'affichage. La prime du palier est FIGÉE à l'acceptation, telle qu'affichée.
+	palier = renom.palier_ici(character, lieu_doc, get_doc, find_docs)
+	exige = 0
+	if quete_doc.get("source") == "genere":
+		exige = _verrous(quetes.lister_offres(lieu_doc))[0].get(quete_id, 0)
+	if exige > palier:
+		raise HTTPException(status_code=403, detail=(
+			f"La Guilde réserve cette quête à qui a fait ses preuves dans la cité (renom : {renom.NOMS[exige]})."))
+	snapshot = quetes.snapshot_quete(quete_doc)
+	cuivre = int(snapshot["recompenses"].get("cuivre", 0) or 0)
+	snapshot["recompenses"]["cuivre"] = cuivre + renom.prime(cuivre, palier)
+
 	actives = character.get("quetes_actives", [])
-	actives.append(quetes.snapshot_quete(quete_doc))
+	actives.append(snapshot)
 	character["quetes_actives"] = actives
 	if save_doc(character) is None:
 		raise HTTPException(status_code=409, detail="Conflit de sauvegarde — réessayez.")
@@ -295,7 +327,8 @@ async def quetes_terminer(
 	# Contrats d'une mission arrivés à terme : le client en fait un pop-up par compagnon,
 	# proposant de le reprendre pour une mission de plus (ou de le laisser partir).
 	if contrats_echus:
-		payload["contrats_echus"] = [recrutement.vue_contrat_echu(av) for av in contrats_echus]
+		rabais = renom.remise(character, lieu_doc, get_doc, find_docs)
+		payload["contrats_echus"] = [recrutement.vue_contrat_echu(av, rabais) for av in contrats_echus]
 	# Liens resserrés par la quête réussie ensemble → resync de l'onglet 🤝 section 👥.
 	if groupe:
 		payload["affinites_detail"] = recrutement.affinites_detail_payload(character, get_doc)
@@ -382,7 +415,8 @@ async def quetes_abandonner(
 	giver_doc = get_doc(q.get("giver")) if q.get("giver") else None
 	sanction = None
 	if giver_doc:
-		sanction = quetes.sanctionner_renoncement(character, giver_doc, get_doc, save_doc, find_docs)
+		sanction = quetes.sanctionner_renoncement(character, giver_doc, get_doc, save_doc, find_docs,
+												  perte=character_stats.QUETE_ABANDON_RELATION_DELTA)
 	# Les compagnons aussi tiquent quand on renonce : petit malus d'affinité de groupe.
 	for av in recrutement.groupe_effectif(character, get_doc):
 		recrutement.ajuster_affinite(character, av["_id"],
