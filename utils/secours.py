@@ -19,7 +19,8 @@
 #     filtre STRICT, sans le repli « toutes les zones » de `escorte.zones_dangereuses` : un
 #     cœur de ville n'est pas un lieu de péril ; la zone doit en outre pouvoir faire SURGIR un
 #     monstre (`_monstres_possibles` : `combat` à sa table ET espèce rencontrable sur le lieu
-#     PEUPLÉ) — un faubourg ou un bas quartier « dangereux » sans rencontre est écarté ;
+#     PEUPLÉ) — un faubourg ou un bas quartier « dangereux » sans rencontre est écarté —, et
+#     une case de la zone doit se rejoindre À PIED (utils/atteignable.py : jamais le large) ;
 #   · les salles des `donjon:*` joints à ce voisinage — un étage dont la connexion part de la
 #     cité ou d'un voisin (donjon à étages), ou dont le `portail` (donjon classique) y est ;
 #   · moins tout ce qui porte le tag `sans_secours` (lieu, salle ou doc donjon), les salles
@@ -35,7 +36,7 @@ import random
 import unicodedata
 
 from models import character_stats
-from utils import acces, donjon, quetes, zones
+from utils import acces, chasse, donjon, quetes, zones
 
 
 TAG_SANS_SECOURS = "sans_secours"
@@ -190,7 +191,9 @@ def candidats(cite_id: str, get_doc_fn, find_docs_fn, connexions_fn) -> list:
 				zones_cache[zid] = get_doc_fn(zid) or {}
 			danger = _danger(zones_cache[zid])
 			if danger > 0 and _monstres_possibles(peuple, zones_cache[zid],
-					[q for q in placements if q.get("zone") == zid]):
+					[q for q in placements if q.get("zone") == zid]) and any(
+					chasse.case_du_placement(q, doc, connexions_fn, hors_zone=False) is not None
+					for q in placements if q.get("zone") == zid):
 				sortie.append({"lieu": lid, "zones": [zid], "niveau": _borner_niveau(round(danger)),
 							   "rang_porte": rang_porte})
 

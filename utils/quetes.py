@@ -187,7 +187,11 @@ def pays_a_portee(pays_doc: dict, ancrages: list, rayon: int) -> dict:
 			return False
 		return any(max(abs(x - ax), abs(y - ay)) <= rayon for ax, ay in ancrages)
 
-	placements = [p for p in pays_doc.get("zone_influences") or [] if _a_portee(p)]
+	return reduire_aux_placements(pays_doc, [p for p in pays_doc.get("zone_influences") or [] if _a_portee(p)])
+
+
+def reduire_aux_placements(lieu_doc: dict, placements: list) -> dict:
+	"""Copie du lieu ne gardant que ces `placements`, et les `rencontres` / `ressources` qu'ils portent."""
 	zones = zones_util.cles_actives(placements)
 
 	def _reduire(entrees):
@@ -201,9 +205,9 @@ def pays_a_portee(pays_doc: dict, ancrages: list, rayon: int) -> dict:
 				out.append(dict(e, zones=gardees))
 		return out
 
-	copie = dict(pays_doc, zone_influences=placements, rencontres=_reduire(pays_doc.get("rencontres")))
-	if "ressources" in pays_doc:
-		copie["ressources"] = _reduire(pays_doc.get("ressources"))
+	copie = dict(lieu_doc, zone_influences=placements, rencontres=_reduire(lieu_doc.get("rencontres")))
+	if "ressources" in lieu_doc:
+		copie["ressources"] = _reduire(lieu_doc.get("ressources"))
 	return copie
 
 
@@ -364,6 +368,8 @@ def _generer_chasse(guild_doc: dict, parent_doc: dict, cible, get_doc_fn=None) -
 	if not lieu_doc or not espece_doc:
 		return None
 	position = chasse.position_de_chasse(lieu_doc, espece_doc)
+	if position is None:
+		return None
 	profil_id = chasse.resoudre_profil_chasse(lieu_doc, espece_doc, chasse.TIER_MAX_MOINS_1, position, get_doc_fn)
 	if not profil_id:
 		return None
@@ -373,9 +379,8 @@ def _generer_chasse(guild_doc: dict, parent_doc: dict, cible, get_doc_fn=None) -
 
 	xp = max(1, round(_xp_unitaire(espece_doc, profil_id, get_doc_fn) * character_stats.QUETE_CHASSE_XP_FACTEUR))
 	cuivre = max(0, round(xp * character_stats.QUETE_CUIVRE_PAR_XP))
-	objectif = {"type": "chasse", "cible": espece_id, "lieu": lieu_id, "profil": profil_id, "quantite": 1}
-	if position is not None:
-		objectif["position"] = position
+	objectif = {"type": "chasse", "cible": espece_id, "lieu": lieu_id, "profil": profil_id, "quantite": 1,
+				"position": position}
 
 	guild_id = guild_doc.get("_id", "")
 	sub = guild_id.split(":", 1)[-1] if ":" in guild_id else guild_id
@@ -540,6 +545,9 @@ def remplir_tableau(guild_doc: dict) -> list:
 	manquantes = manque_ordinaires + max(0, int(character_stats.QUETE_BOARD_RESERVEES) - reservees)
 
 	if manquantes > 0 and parent_doc:
+		from utils import chasse  # import paresseux : chasse dépend de ce module
+		# Une cible qui ne vit qu'au large, ou sur un îlot sans pont, n'est pas demandée.
+		parent_doc = chasse.lieu_a_pied(parent_doc)
 		# Caches mémoïsés LOCAUX à cette passe : `_candidats_chasse` relit les mêmes docs
 		# lieu/espèce/zone/profil à chaque paire (lieu, espèce) — sans lui, un tableau à
 		# compléter revisite la même douzaine de docs des dizaines de fois. ⚠️ Le finder est
@@ -561,6 +569,7 @@ def remplir_tableau(guild_doc: dict) -> list:
 		if parent_doc.get("sous_categorie") == "capitale":
 			connexions = find_docs_c({"type": "connection", "nodes": {"$elemMatch": {"lieu": parent_id}}})
 			for pays in pays_relies(parent_doc, connexions, get_doc_c):
+				pays = chasse.lieu_a_pied(pays)
 				niveaux[pays["_id"]] = niveau_representatif(pays, get_doc_c)
 				for t, c in ([("kill", eid) for eid in especes_du_parent(pays)]
 							 + [("collect", iid) for iid in cibles_collect(pays, get_doc_c, find_docs_c)]):

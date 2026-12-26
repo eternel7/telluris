@@ -295,6 +295,7 @@ Un générateur par entrée (non exhaustif — `ls dev/gen_*.py`) ; règles d'é
 - `gen_orientation_gizurr.py` — après la descente de l'Hekla, Aélis, Sæmundr, Þórdís et Othon envoient chez Gizurr, qui donne le cachet aux clés ; Gizurr inchangé.
 - `gen_acces_sept_affaires.py` — accès aux sept affaires de Rome : renom « Connu » OU Pasquino à votre service ; à rejouer après `gen_sept_affaires_de_rome.py`.
 - `gen_retrait_quetes_cite.py "Prénom Nom" lieu:cite` — un personnage remis à zéro sur les quêtes d'une cité (dump FRAIS obligatoire : PUT complet du personnage).
+- `gen_rendez_vous_a_pied.py [dump] [--nom Nom]` — rendez-vous de quêtes actives injoignables à pied : liste, et réparation d'un personnage (dump FRAIS obligatoire : PUT complet du personnage).
 - `gen_events.py` — fêtes des cités, premier lot (France) : événements, plaine du Lendit et étals, PNJ de fête, service `evenements`, énigmes, souvenirs.
 - `gen_curiosites_des_arches.py` — Curiosités des Arches étoffées : salle, quatre PNJ, concours du jury, rachat des Archives, ambiances.
 - `gen_magasins_auxerre.py` — boutiques d'Auxerre (même forme que le lot de lieux de l'éditeur).

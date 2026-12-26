@@ -185,14 +185,13 @@ def test_case_praticable_traverse_une_zone_bloquee():
 	assert cells[pos["y"]][pos["x"]] >= 1
 
 
-def test_case_praticable_ne_sort_jamais_de_la_marge():
-	# Seule la colonne du bord est praticable → elle est INTERDITE par la marge : repli sur la
-	# position bornée plutôt que de coller la cible au bord.
+def test_case_atteignable_au_bord_vaut_mieux_qu_un_mur():
+	# Seule la colonne du bord est praticable : la marge cède, une cible dans un mur serait injouable.
 	cells = _cells(20, 20, 0)
 	for y in range(20):
 		cells[y][0] = 1
 	pos = chasse.position_de_chasse(_lieu_avec_cells(cells, 5, 5), LOUP)
-	assert pos == {"x": 5, "y": 5}  # inchangée : aucune case praticable dans [2, 17]
+	assert pos["x"] == 0
 
 
 def test_case_praticable_repli_sans_cells():

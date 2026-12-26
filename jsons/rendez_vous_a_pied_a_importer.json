@@ -1,0 +1,6788 @@
+[
+ {
+  "_id": "character:user:eternel7@gmail.com_797cf945-fd8b-4ae2-b138-a9e293e1b566",
+  "_rev": "42484-98d99cd80a773232646005accefab03f",
+  "user_id": "user:eternel7@gmail.com",
+  "type": "character",
+  "sex": "F",
+  "race": "hobbit",
+  "voc": "duelliste",
+  "image": "assassin_f_hobbit06.jpg",
+  "prenom": "Zora",
+  "nom": "Scarmouche",
+  "cite": "lieu:auxerre",
+  "lieu": "lieu:nidaros",
+  "position": {
+   "x": 62,
+   "y": 7
+  },
+  "caracteristiques_current": {
+   "V": 7,
+   "F": 40,
+   "R": 30,
+   "Ag": 59,
+   "Vol": 57,
+   "Int": 46,
+   "Cha": 38,
+   "Ch": 45
+  },
+  "currentPV": 307,
+  "currentPM": 452,
+  "lieux_visites": [
+   "lieu:auxerre",
+   "lieu:auxerre_porte_douve_exterieur03",
+   "lieu:auxerre_porte_douve_interieur03",
+   "lieu:la_tannerie_des_remparts",
+   "lieu:la_couronne_des_pierres_vives",
+   "lieu:la_vielle_et_le_luth",
+   "lieu:le_bastion_de_l_yonne",
+   "lieu:le_bastion_de_l_yonne_interieur",
+   "lieu:le_bastion_de_l_yonne_comptoir",
+   "lieu:fumee_de_l_yonne",
+   "lieu:le_cellier_sale",
+   "lieu:auxerre_porte_douve_interieur02",
+   "lieu:auxerre_porte_douve_exterieur02",
+   "lieu:les_etalages_d_autessiodurum",
+   "lieu:temple_de_malakor02",
+   "lieu:temple_de_malakor",
+   "lieu:l_athanor_de_saint_germain",
+   "lieu:l_enclume_du_rempart",
+   "lieu:la_corde_de_boyau",
+   "lieu:auberge_de_la_tour_de_l_horloge",
+   "lieu:la_corde_tendue",
+   "lieu:le_garde_manger_des_3_fees",
+   "lieu:le_soulier_de_saint_crepin",
+   "lieu:l_etabli_du_faubourg",
+   "lieu:le_fournil_de_l_yonne",
+   "lieu:la_fleche_d_argent",
+   "lieu:la_marmite_du_guet",
+   "lieu:l_empennage_du_rempart",
+   "lieu:la_bricole_et_le_collier",
+   "lieu:la_meche_de_sainte_colombe",
+   "lieu:l_alambic_du_cellier_des_fosses",
+   "lieu:temple_portail_de_saint_austrelin",
+   "lieu:auxerre_porte_douve_interieur01",
+   "lieu:auxerre_porte_douve_exterieur01",
+   "lieu:boucherie_de_la_tour_de_l_horloge",
+   "lieu:auxerre_porte_pont_interieur02",
+   "lieu:auxerre_porte_pont_exterieur02",
+   "lieu:auxerre_porte_pont_exterieur",
+   "lieu:auxerre_porte_pont_interieur",
+   "lieu:le_chanvre_tresse",
+   "lieu:la_cuve_de_cendre",
+   "lieu:l_ivoire_et_le_buis",
+   "lieu:le_joyau_d_auxerre",
+   "lieu:la_gibeciere_d_auxerre",
+   "lieu:l_ossuaire_muet",
+   "lieu:le_suaire_de_cendres",
+   "lieu:l_echope_du_cuir_d_auxerre",
+   "lieu:le_saloir_du_pont",
+   "lieu:l_officine_des_simples",
+   "lieu:la_plume_et_l_encoche",
+   "lieu:le_chaudron_des_brumes",
+   "lieu:le_mithril_de_saint_germain",
+   "lieu:france",
+   "lieu:dun_les_places",
+   "lieu:les_yeux_de_verre",
+   "lieu:la_semelle_du_pelerin",
+   "lieu:le_harnais_de_l_yonne",
+   "lieu:la_navette_d_auxerre",
+   "lieu:le_duvet_d_oie",
+   "lieu:festin_de_la_joyeuse_halfling",
+   "lieu:bureau_du_maitre_de_guilde_d_auxerre",
+   "lieu:escolives",
+   "lieu:temple_portail_de_saint_austrelin_interieur",
+   "lieu:la_couronne_de_mandragore",
+   "lieu:grotte_dans_foret_humide",
+   "lieu:clairiere_de_la_grotte_liberee",
+   "lieu:la_soie_et_le_crin",
+   "lieu:la_cathedrale_saint_etienne_d_auxerre",
+   "lieu:lutecia",
+   "lieu:notre_dame",
+   "lieu:la_maison_des_parfums",
+   "lieu:l_institut_des_humeurs",
+   "lieu:le_grand_relais_des_frontieres_exterieur",
+   "lieu:le_grand_relais_des_frontieres_interieur",
+   "lieu:le_grand_relais_des_frontieres_comptoir",
+   "lieu:l_arsenal_de_lutecia",
+   "lieu:le_grand_athanor",
+   "lieu:auberge_du_palais",
+   "propriete:domaine_edb17ceeb6eb",
+   "lieu:la_piece_de_viande_de_la_montagne",
+   "lieu:le_couperet_du_parvis",
+   "lieu:la_bonne_decoupe_de_la_greve",
+   "lieu:la_cour_des_arches",
+   "lieu:la_grande_officine_de_lutecia",
+   "lieu:la_grande_megisserie",
+   "lieu:l_orfevrerie_royale",
+   "lieu:le_grand_scriptorium_de_lutecia",
+   "lieu:chartres",
+   "lieu:crypte_de_chartres",
+   "lieu:le_coq_de_lutece",
+   "lieu:a_la_main_d_or",
+   "lieu:l_institut_de_thanaturgie",
+   "lieu:le_fournil_royal_de_la_cite",
+   "lieu:le_sceau_des_morts_de_la_montagne",
+   "lieu:la_miche_chaude_de_la_montagne",
+   "lieu:le_grand_relais_des_frontieres_bureau_du_maitre",
+   "lieu:la_miche_de_la_cite",
+   "lieu:les_grandes_halles",
+   "lieu:abbaye_de_jumieges",
+   "lieu:les_archives_des_seuils",
+   "propriete:domaine_98a2925abe0c",
+   "lieu:auberge_de_la_cite",
+   "lieu:la_halle_aux_changes_des_epars",
+   "lieu:le_relais_de_la_beauce_exterieur",
+   "lieu:le_relais_de_la_beauce_interieur",
+   "lieu:le_relais_de_la_beauce_comptoir",
+   "lieu:le_bestiaire_du_tertre",
+   "lieu:le_mortier_alchimique_du_cloitre",
+   "lieu:le_plumier_du_chasseur_de_l_eure",
+   "lieu:la_hampe_de_la_porte_guillaume",
+   "lieu:le_levain_royal_de_saint_andre",
+   "lieu:le_jardin_des_simples_des_epars",
+   "lieu:le_fumoir_des_halles_du_cloitre",
+   "lieu:le_livre_relie_du_pont_bouju",
+   "lieu:aux_deux_fleches",
+   "lieu:le_museum_du_parvis",
+   "lieu:orleans",
+   "lieu:orleans_temple_sainte_croix",
+   "lieu:le_cable_des_gabarres",
+   "lieu:le_relais_de_la_loire_exterieur",
+   "lieu:le_relais_de_la_loire_interieur",
+   "lieu:le_relais_de_la_loire_comptoir",
+   "lieu:le_relais_de_la_loire_bureau_du_maitre",
+   "lieu:orleans_temple_tourelles",
+   "lieu:orleans_bourgogne",
+   "lieu:la_gibeciere_du_passeur",
+   "lieu:orleans_temple_saint_loup",
+   "lieu:l_enclume_des_tourelles",
+   "lieu:les_halles_du_martroi",
+   "lieu:la_maison_de_negoce_des_gabarres",
+   "lieu:le_manche_du_tertre",
+   "lieu:la_bonne_fleche_de_saint_andre",
+   "lieu:la_coiffe_a_plumes_du_tertre",
+   "lieu:le_bain_de_tan_de_la_basse_ville",
+   "lieu:le_crane_noir_de_saint_andre",
+   "lieu:le_relais_de_la_beauce_bureau_du_maitre",
+   "lieu:le_billot_noir_de_la_porte_guillaume",
+   "lieu:la_cuve_du_tertre",
+   "lieu:la_pierre_tombale_des_epars",
+   "lieu:la_lame_d_acier_du_pont_bouju",
+   "lieu:le_mortier_d_or_de_la_basse_ville",
+   "lieu:le_bain_parfume_du_cloitre",
+   "lieu:le_lissier_du_cloitre",
+   "lieu:la_bonne_miche_du_tertre",
+   "lieu:le_cabinet_des_gemmes_du_cloitre",
+   "lieu:la_maison_du_maroquin_de_saint_andre",
+   "lieu:l_enclume_de_la_montagne",
+   "lieu:le_poids_du_roi_du_parvis",
+   "lieu:montmartre",
+   "lieu:le_relais_de_l_eure",
+   "lieu:la_sangle_du_pont_bouju",
+   "lieu:la_bonne_chaussure_de_la_basse_ville",
+   "lieu:la_besogne_des_halles",
+   "lieu:la_maison_des_epis",
+   "lieu:le_billot_des_ecoles",
+   "lieu:la_pesee_juste_de_la_montagne",
+   "lieu:les_ateliers_de_convergence",
+   "lieu:cave_aux_cinq_arches",
+   "lieu:maison_pliee",
+   "lieu:seuil_de_la_boite",
+   "lieu:le_billot_noir_du_petit_pont",
+   "lieu:notre_dame_portail",
+   "lieu:le_chai_du_petit_pont",
+   "lieu:le_grand_scriptorium_de_la_cite",
+   "lieu:auberge_de_la_greve",
+   "lieu:la_marmite_de_la_seine",
+   "lieu:le_grand_fourneau_de_la_greve",
+   "lieu:enclos_du_temple",
+   "lieu:galerie_du_commandeur",
+   "lieu:antichambre_de_l_arche",
+   "lieu:devant_la_porte_refermee",
+   "lieu:l_etui_a_dague_du_petit_pont",
+   "lieu:la_table_sonore_du_parvis",
+   "lieu:le_velin_de_la_seine",
+   "lieu:seuil_de_mu",
+   "lieu:mu",
+   "lieu:marche_du_dome",
+   "lieu:quai_des_pecheurs_de_mu",
+   "lieu:jardins_de_la_paroi",
+   "lieu:porte_condamnee_de_la_sentinelle",
+   "lieu:fare_des_marees",
+   "lieu:chambre_exterieure_de_la_structure",
+   "lieu:sanctuaire_noye_de_tangaroa",
+   "lieu:conseil_et_templiers_de_mu",
+   "lieu:institut_de_mu",
+   "lieu:forge_de_resonance_de_mu",
+   "lieu:depot_de_maintenance_condamne",
+   "lieu:salle_des_cartes_de_mu",
+   "lieu:ouvrages_de_la_peripherie",
+   "lieu:temple_de_tangaroa_de_mu",
+   "lieu:atelier_d_artefacts_de_mu",
+   "lieu:atelier_du_souffleur_de_vasques",
+   "lieu:sas_des_jardiniers",
+   "lieu:chambre_hydraulique_oubliee",
+   "lieu:boucherie_des_failles_de_mu",
+   "lieu:reserve_des_registres_de_mu",
+   "lieu:siege_d_enmebulugga_de_mu",
+   "lieu:ancienne_salle_des_releves",
+   "lieu:reseau_ancien_de_mu",
+   "lieu:chambre_du_sceau",
+   "lieu:antre_d_echidna",
+   "lieu:salle_des_harmoniques_de_mu",
+   "lieu:siege_d_uanna_de_mu",
+   "lieu:auberge_des_halles",
+   "implantation:053a5f914eb5",
+   "lieu:hallgrimskirkja",
+   "lieu:sanctuaire_portail_de_nidaros",
+   "lieu:bruges",
+   "lieu:plaine_europeenne",
+   "lieu:rhemi",
+   "lieu:au_bon_vigneron",
+   "lieu:la_toison_du_sacre",
+   "lieu:le_joyau_de_la_vesle",
+   "lieu:auberge_du_sacre",
+   "lieu:reykjavik",
+   "lieu:la_halle_des_fumees_exterieur",
+   "lieu:la_halle_des_fumees_interieur",
+   "lieu:la_halle_des_fumees_comptoir",
+   "lieu:la_halle_des_fumees_bureau_du_maitre",
+   "lieu:la_fleche_d_arnarholl",
+   "lieu:la_panse_de_mouton_d_arnarholl",
+   "lieu:les_sechoirs_d_orfirisey",
+   "lieu:les_peaux_de_phoque_du_port",
+   "lieu:la_fumee_de_tourbe_du_port",
+   "lieu:commanderie_de_reykjavik",
+   "lieu:la_grande_soufriere_des_fumees",
+   "lieu:l_enclume_de_la_tour",
+   "lieu:le_velin_des_sagas_de_la_tour",
+   "lieu:le_lichen_de_la_tour",
+   "lieu:le_pain_des_sources",
+   "lieu:islande",
+   "lieu:le_creuset_jaune_des_fumees",
+   "lieu:porte_du_nord_de_reykjavik",
+   "lieu:le_comptoir_de_l_esja",
+   "lieu:le_trophee_de_chasse_de_l_esja",
+   "lieu:la_pierre_de_soleil_de_l_etang",
+   "lieu:le_duvet_d_eider_de_l_etang",
+   "lieu:le_haras_des_laveuses",
+   "lieu:forteresse_de_l_hekla",
+   "lieu:cour_de_la_forteresse_de_l_hekla",
+   "lieu:l_ecorcherie_du_seuil",
+   "lieu:le_comptoir_de_la_porte_de_fer",
+   "lieu:cavite_du_malebranche",
+   "lieu:au_long_navire_de_la_baie",
+   "lieu:forteresse_portail_d_akureyri",
+   "lieu:akureyri",
+   "lieu:seuil_de_l_hekla",
+   "lieu:cellules_de_la_forteresse_de_l_hekla",
+   "lieu:haut_enfer",
+   "lieu:rive_de_l_acheron",
+   "lieu:corniches_du_vent",
+   "lieu:fange_de_la_gourmandise",
+   "lieu:salle_du_festin",
+   "lieu:porte_du_festin",
+   "lieu:arene_de_l_avarice",
+   "lieu:passerelles_du_styx",
+   "lieu:les_grottes_du_hraun",
+   "lieu:la_salle_des_ulfhednar",
+   "lieu:la_laine_brute_des_laveuses",
+   "lieu:le_hof_des_sources",
+   "lieu:l_arsenal_des_ulfhednar_d_arnarholl",
+   "lieu:le_cuir_des_dragons_tombes_de_l_esja",
+   "lieu:la_halle_d_ingolfur",
+   "lieu:la_marmite_des_pecheurs_de_la_baie",
+   "lieu:le_vadmal_et_l_eider_des_laveuses",
+   "lieu:le_cabinet_des_grands_volants_de_l_etang",
+   "lieu:la_serre_chaude_des_fumees",
+   "lieu:la_halte_des_fumees",
+   "lieu:tertre_de_karr",
+   "lieu:la_corne_a_hydromel_du_port",
+   "lieu:cairn_du_glacier",
+   "lieu:portes_de_dite",
+   "lieu:champ_des_tombeaux",
+   "lieu:tour_des_furies",
+   "lieu:la_pesee_juste_du_martroi",
+   "lieu:comptoir_d_aroha_de_mu",
+   "lieu:ecrin_de_pania_de_mu",
+   "lieu:etal_de_ngaio_de_mu",
+   "lieu:flacons_de_mareikura_de_mu",
+   "lieu:la_cuve_de_la_cite",
+   "lieu:cour_des_miracles",
+   "lieu:porte_des_tombeaux",
+   "lieu:rive_du_phlegethon",
+   "lieu:foret_des_suicides",
+   "lieu:desert_de_feu",
+   "lieu:fosse_de_poix",
+   "lieu:fosse_des_serpents",
+   "lieu:ponts_des_flammes",
+   "lieu:puits_des_geants",
+   "lieu:bord_du_puits_des_geants",
+   "lieu:coeur_du_cocyte",
+   "lieu:chambres_du_vent",
+   "lieu:charnier_aux_mouches",
+   "lieu:salle_des_coffres",
+   "lieu:basses_eaux_du_styx",
+   "lieu:rues_de_dite",
+   "lieu:choeur_renverse",
+   "lieu:derriere_le_portail_de_jumieges",
+   "propriete:logement_415785a1137d",
+   "lieu:clairiere_des_musiciens",
+   "lieu:camp_des_legions",
+   "lieu:loge_des_destinees",
+   "lieu:galerie_du_froid",
+   "lieu:issue_dans_la_glace",
+   "lieu:nidaros",
+   "lieu:la_maison_des_partants_exterieur",
+   "lieu:la_maison_des_partants_interieur",
+   "lieu:la_maison_des_partants_comptoir",
+   "lieu:la_maison_des_partants_bureau_du_maitre",
+   "lieu:la_halle_du_roi_nidaros",
+   "lieu:la_halle_de_hladir",
+   "lieu:scandinavie_meridionale",
+   "lieu:laponie",
+   "lieu:la_derniere_soupe_de_skipakrok",
+   "lieu:dimmuborgir",
+   "lieu:la_forge_des_deux_freres",
+   "lieu:le_mortier_des_deux_crues",
+   "lieu:italie",
+   "lieu:rome",
+   "lieu:colisee",
+   "lieu:bibliotheque_du_senat",
+   "lieu:porte_du_capitole",
+   "lieu:pantheon_de_rome",
+   "lieu:basilique_saint_pierre",
+   "lieu:chateau_saint_ange",
+   "lieu:la_maison_des_sept_collines_exterieur",
+   "lieu:la_maison_des_sept_collines_interieur",
+   "lieu:la_maison_des_sept_collines_comptoir",
+   "lieu:la_maison_des_sept_collines_bureau_du_maitre",
+   "lieu:colisee_deux_portes",
+   "lieu:colisee_geoles",
+   "lieu:colisee_infirmerie",
+   "lieu:colisee_loge",
+   "lieu:colisee_machines",
+   "lieu:colisee_salle_d_armes",
+   "lieu:colisee_salle_des_nettoyeurs",
+   "lieu:la_menagerie_morte_du_colisee",
+   "lieu:le_vaincu_du_colisee",
+   "lieu:la_derniere_amphore_du_colisee",
+   "lieu:l_armurerie_des_jeux_du_colisee",
+   "lieu:la_part_du_lion_du_colisee",
+   "lieu:les_des_d_ivoire_de_suburre",
+   "lieu:la_soif_sans_fin_de_suburre",
+   "lieu:la_bourse_vide_de_suburre",
+   "lieu:maison_des_lampes_de_suburre",
+   "lieu:le_lendemain_difficile_de_suburre",
+   "lieu:atelier_de_filocalus",
+   "lieu:les_statues_sans_visage_du_pantheon",
+   "lieu:le_veau_d_or_du_pantheon",
+   "lieu:la_derniere_toilette_du_pantheon",
+   "lieu:le_banquet_perpetuel_du_pantheon",
+   "lieu:l_etabli_des_trois_freres_du_champ_de_mars",
+   "lieu:le_silence_des_copistes_de_saint_pierre",
+   "lieu:l_hospice_des_marcheurs_du_borgo",
+   "lieu:la_memoire_des_pontifes_du_vatican",
+   "lieu:l_infirmerie_des_gardiens_du_vatican",
+   "lieu:les_lauriers_de_la_louve",
+   "lieu:le_dortoir_blanc_de_saint_pierre",
+   "lieu:la_note_juste_du_vatican",
+   "lieu:la_cire_blanche_de_saint_pierre",
+   "lieu:l_hospice_de_la_cle_de_saint_ange",
+   "lieu:l_epee_au_repos_de_saint_ange",
+   "lieu:le_lin_blanc_de_saint_pierre",
+   "lieu:la_juste_mesure_du_borgo",
+   "lieu:sainte_sophie",
+   "lieu:les_langues_de_flamants_de_suburre",
+   "lieu:antichambre_de_marozia",
+   "lieu:salle_du_grand_banquet",
+   "lieu:chantier_du_triomphe",
+   "lieu:curie_du_senat",
+   "lieu:la_pourpre_et_la_soie_du_forum",
+   "lieu:les_bains_de_lait_du_palatin",
+   "lieu:le_cabinet_des_merveilles_du_palatin",
+   "lieu:quai_aux_grains_de_ripa",
+   "lieu:le_four_de_quartier_de_l_aventin",
+   "lieu:le_palais_de_sucre_du_palatin",
+   "lieu:la_marmite_de_la_nonna_du_trastevere",
+   "lieu:la_croute_noire_du_trastevere",
+   "lieu:ruelle_des_porteuses_d_eau",
+   "lieu:commanderie_du_temple_de_jerusalem",
+   "lieu:le_refuge_du_fjord_exterieur",
+   "lieu:le_refuge_du_fjord_interieur",
+   "lieu:le_refuge_du_fjord_comptoir",
+   "lieu:le_refuge_du_fjord_bureau_du_maitre"
+  ],
+  "xp_total": 247647,
+  "attribute_points": 0,
+  "vocations_niveaux": {
+   "assassin": 10,
+   "duelliste": 9
+  },
+  "inventaire": [
+   {
+    "item": "item:coffre_de_retrait",
+    "poids": 20.0,
+    "garde": true,
+    "nom_perso": "Coffre de voyage"
+   },
+   {
+    "item": "item:havresac_de_mimique",
+    "poids": 1.5,
+    "garde": true,
+    "contenu": [
+     {
+      "item": "item:carte_aventurier",
+      "poids": 0.05,
+      "lieu_parent": "lieu:lutecia"
+     },
+     {
+      "item": "item:carte_aventurier",
+      "poids": 0.05,
+      "lieu_parent": "lieu:reykjavik"
+     },
+     {
+      "item": "item:copie_partielle_du_releve_des_seuils",
+      "poids": 0.2
+     },
+     {
+      "item": "item:carte_aventurier",
+      "poids": 0.05,
+      "lieu_parent": "lieu:nidaros"
+     },
+     {
+      "item": "item:cristal_de_mana_jaune",
+      "poids": 0.1,
+      "garde": true
+     },
+     {
+      "item": "item:cristal_de_mana_jaune",
+      "poids": 0.1,
+      "garde": true
+     },
+     {
+      "item": "item:cristal_de_mana_jaune",
+      "poids": 0.1,
+      "garde": true
+     },
+     {
+      "item": "item:cristal_de_mana_jaune",
+      "poids": 0.1,
+      "garde": true
+     },
+     {
+      "item": "item:cristal_de_mana_jaune",
+      "poids": 0.1,
+      "garde": true
+     },
+     {
+      "item": "item:cristal_de_mana_jaune",
+      "poids": 0.1,
+      "garde": true
+     },
+     {
+      "item": "item:cristal_de_mana_jaune",
+      "poids": 0.1,
+      "garde": true
+     },
+     {
+      "item": "item:cristal_de_mana_jaune",
+      "poids": 0.1,
+      "garde": true
+     },
+     {
+      "item": "item:cristal_de_mana_jaune",
+      "poids": 0.1,
+      "garde": true
+     },
+     {
+      "item": "item:cristal_de_mana_jaune",
+      "poids": 0.1,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1797716131,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1797716131,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1797716131,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1797716131,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1797716131,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1797368314,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1797716131,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1797716131,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1797368320,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1797716131,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1797716131,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1797716131,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1798123400,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1798123400,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1798123400,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1798123400,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:Onguent_des_solfatares_b9c69aac",
+      "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+      "commande_at": 1798123400,
+      "poids": 0.3,
+      "garde": true
+     },
+     {
+      "item": "item:carte_aventurier",
+      "poids": 0.05,
+      "lieu_parent": "lieu:akureyri"
+     },
+     {
+      "item": "item:carte_aventurier",
+      "poids": 0.05,
+      "lieu_parent": "lieu:rome"
+     },
+     {
+      "item": "item:Seidstafr",
+      "poids": 1.4
+     }
+    ]
+   },
+   {
+    "item": "item:cachet_aux_cles",
+    "poids": 0.2
+   },
+   {
+    "item": "item:coffre_de_retrait",
+    "poids": 20.0,
+    "contenu": [
+     {
+      "item": "item:dragon_corps_morceau",
+      "poids": 18.0,
+      "profil": "profil:novice",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse de Dragon",
+       "quand": 1797865431
+      }
+     },
+     {
+      "item": "item:dragon_patte",
+      "poids": 11.2,
+      "profil": "profil:novice",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse de Dragon",
+       "quand": 1797865431
+      }
+     },
+     {
+      "item": "item:dragon_queue",
+      "poids": 17.6,
+      "profil": "profil:novice",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse de Dragon",
+       "quand": 1797865431
+      }
+     },
+     {
+      "item": "item:hippogriffe_aile",
+      "poids": 40.0,
+      "profil": "profil:veteran"
+     },
+     {
+      "item": "item:hippogriffe_aile",
+      "poids": 40.0,
+      "profil": "profil:veteran"
+     },
+     {
+      "item": "item:hydre_corps_morceau",
+      "poids": 97.5,
+      "profil": "profil:seigneur",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse d'Hydre",
+       "quand": 1797885646
+      }
+     },
+     {
+      "item": "item:hydre_corps_morceau",
+      "poids": 97.5,
+      "profil": "profil:seigneur",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse d'Hydre",
+       "quand": 1797885646
+      }
+     },
+     {
+      "item": "item:petit_dragon",
+      "poids": 100.0,
+      "profil": "profil:novice"
+     },
+     {
+      "item": "item:dragon_corps_morceau",
+      "poids": 18.0,
+      "profil": "profil:novice",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse de Dragon",
+       "quand": 1797865431
+      }
+     },
+     {
+      "item": "item:dragon_corps_morceau",
+      "poids": 18.0,
+      "profil": "profil:novice",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse de Dragon",
+       "quand": 1797865431
+      }
+     },
+     {
+      "item": "item:wyvern_corps_morceau",
+      "poids": 33.75,
+      "profil": "profil:novice"
+     },
+     {
+      "item": "item:furie_tisiphone",
+      "poids": 80.0,
+      "profil": "profil:seigneur",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse de Tisiphone",
+       "quand": 1797890837
+      }
+     },
+     {
+      "item": "item:dragon",
+      "poids": 160.0,
+      "profil": "profil:novice",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse de Dragon",
+       "quand": 1797971049
+      }
+     },
+     "item:cristal_de_mana_dore",
+     "item:cristal_de_mana_dore",
+     "item:cristal_de_mana_dore",
+     "item:cristal_de_mana_dore",
+     "item:cristal_de_mana_dore",
+     {
+      "item": "item:dragon_aile",
+      "poids": 85.0,
+      "profil": "profil:seigneur",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse de Dragon",
+       "quand": 1798052138
+      }
+     },
+     {
+      "item": "item:dragon_aile",
+      "poids": 85.0,
+      "profil": "profil:seigneur",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse de Dragon",
+       "quand": 1798052138
+      }
+     },
+     "item:coeur",
+     "item:coeur",
+     "item:coeur",
+     "item:coeur",
+     "item:coeur",
+     {
+      "item": "item:cristal_de_concorde",
+      "fabrique_par": "lieu:salle_des_harmoniques_de_mu",
+      "commande_at": 1798046489,
+      "poids": 0.1
+     },
+     "item:cristal_de_mana_blanc_irise",
+     "item:cristal_de_mana_blanc_irise",
+     "item:cristal_de_mana_blanc_irise",
+     "item:adamantite",
+     "item:adamantite",
+     "item:adamantite",
+     "item:mithril",
+     "item:mithril",
+     {
+      "item": "item:geryon_queue_morceau",
+      "poids": 21.33,
+      "profil": "profil:seigneur",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse de Géryon",
+       "quand": 1798035098
+      }
+     },
+     "item:Drusus",
+     {
+      "item": "item:geryon_queue",
+      "poids": 64.0,
+      "profil": "profil:seigneur",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse de Géryon",
+       "quand": 1798056274
+      }
+     }
+    ],
+    "garde": true
+   },
+   {
+    "item": "item:besace_profonde",
+    "poids": 0.5,
+    "garde": true,
+    "contenu": [
+     {
+      "item": "item:Dague_d0f4b4df",
+      "fabrique_par": "lieu:l_arsenal_de_lutecia",
+      "commande_at": 1797794800,
+      "poids": 0.36
+     },
+     {
+      "item": "item:Dague_d0f4b4df",
+      "fabrique_par": "lieu:l_arsenal_de_lutecia",
+      "commande_at": 1797794810,
+      "poids": 0.36
+     },
+     {
+      "item": "item:belzebuth",
+      "poids": 0.4,
+      "profil": "profil:heros",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Aile de Belzébuth",
+       "quand": 1798005034
+      },
+      "garde": true
+     },
+     {
+      "item": "item:maillon_de_raphael",
+      "poids": 0.6
+     },
+     {
+      "item": "item:paimon",
+      "poids": 1.5,
+      "profil": "profil:seigneur",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Langue de cuivre de Paimon",
+       "quand": 1798023767
+      },
+      "garde": true
+     },
+     {
+      "item": "item:belial",
+      "poids": 0.3,
+      "profil": "profil:seigneur",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Masque de Bélial",
+       "quand": 1798039994
+      },
+      "garde": true
+     },
+     {
+      "item": "item:mammon",
+      "poids": 1.0,
+      "profil": "profil:heros",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Œil de Mammon",
+       "quand": 1798006331
+      },
+      "garde": true
+     },
+     {
+      "item": "item:mephistopheles",
+      "poids": 0.2,
+      "profil": "profil:heros",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Ongle de Méphistophélès",
+       "quand": 1798017934
+      },
+      "garde": true
+     },
+     {
+      "item": "item:plaidoyer_de_belial",
+      "poids": 0.3
+     },
+     {
+      "item": "item:astaroth",
+      "poids": 0.6,
+      "profil": "profil:heros",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Tresse d'Astaroth",
+       "quand": 1798009795
+      },
+      "garde": true
+     },
+     {
+      "item": "item:voile_de_sidon",
+      "poids": 0.2
+     },
+     {
+      "item": "item:geryon_corps_morceau",
+      "poids": 83.2,
+      "profil": "profil:seigneur",
+      "chasse": {
+       "par": "Scarmouche",
+       "espece": "Carcasse de Géryon",
+       "quand": 1798056274
+      }
+     },
+     {
+      "item": "item:Bracelets_de_terre_d_Antee",
+      "poids": 0.1
+     }
+    ]
+   }
+  ],
+  "slots": {
+   "main_droite": {
+    "item": "item:Rapiere_eeafad4e",
+    "fabrique_par": "lieu:l_arsenal_de_lutecia",
+    "commande_at": 1798045456,
+    "poids": 1.08
+   },
+   "main_gauche": {
+    "item": "item:Drusus_836f6df4",
+    "fabrique_par": "lieu:l_arsenal_des_ulfhednar_d_arnarholl",
+    "commande_at": 1798053536,
+    "poids": 1.2,
+    "chasse": {
+     "par": "Scarmouche",
+     "espece": "Carcasse de Géryon",
+     "quand": 1798035098
+    }
+   },
+   "torse": {
+    "item": "item:Pourpoint_en_cuir_de_petit_dragon_07aef2fe",
+    "fabrique_par": "lieu:le_cuir_des_dragons_tombes_de_l_esja",
+    "commande_at": 1797887009,
+    "poids": 3.75,
+    "chasse": {
+     "par": "Scarmouche",
+     "espece": "Carcasse d'Hydre",
+     "quand": 1797885646
+    }
+   },
+   "tete": {
+    "item": "item:Casque_a_crete_de_petit_dragon_b44e588e",
+    "fabrique_par": "lieu:le_cuir_des_dragons_tombes_de_l_esja",
+    "commande_at": 1797886952,
+    "poids": 0.6,
+    "chasse": {
+     "par": "Scarmouche",
+     "espece": "Carcasse d'Hydre",
+     "quand": 1797885646
+    }
+   },
+   "epaules": {
+    "item": "item:Cape_d_aile_de_dragon_01a49278",
+    "fabrique_par": "lieu:le_cuir_des_dragons_tombes_de_l_esja",
+    "commande_at": 1797886910,
+    "poids": 1.5,
+    "chasse": {
+     "par": "Scarmouche",
+     "espece": "Carcasse de Dragon",
+     "quand": 1797865431
+    }
+   },
+   "jambes": {
+    "item": "item:Jambieres_en_cuir_de_wyverne_e3fbb818",
+    "fabrique_par": "lieu:le_cuir_des_dragons_tombes_de_l_esja",
+    "commande_at": 1797887450,
+    "poids": 0.78,
+    "chasse": {
+     "par": "Scarmouche",
+     "espece": "Carcasse d'Hydre",
+     "quand": 1797885646
+    }
+   },
+   "pieds": {
+    "item": "item:Bottes_en_cuir_de_dragon_b86454e3",
+    "fabrique_par": "lieu:le_cuir_des_dragons_tombes_de_l_esja",
+    "commande_at": 1797887411,
+    "poids": 0.84,
+    "chasse": {
+     "par": "Scarmouche",
+     "espece": "Carcasse de Dragon",
+     "quand": 1797865431
+    }
+   },
+   "mains": {
+    "item": "item:Gantelets_de_patte_de_dragon_200f8eaf",
+    "fabrique_par": "lieu:le_cuir_des_dragons_tombes_de_l_esja",
+    "commande_at": 1797887491,
+    "poids": 0.54,
+    "chasse": {
+     "par": "Scarmouche",
+     "espece": "Carcasse de Dragon",
+     "quand": 1797865431
+    }
+   },
+   "anneau_1": {
+    "item": "item:Anneau_de_transmutation_3bee035b",
+    "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+    "commande_at": 1797864038,
+    "poids": 0.06
+   },
+   "anneau_2": {
+    "item": "item:Anneau_de_transmutation_d460d1bc",
+    "fabrique_par": "lieu:la_grande_soufriere_des_fumees",
+    "commande_at": 1798151214,
+    "poids": 0.06,
+    "chasse": {
+     "par": "Scarmouche",
+     "espece": "Rémige de Samaël",
+     "quand": 1798040640
+    }
+   },
+   "cou": {
+    "item": "item:Ecaille_de_mue_imperiale_1f843e7a",
+    "fabrique_par": "lieu:la_forge_des_deux_freres",
+    "commande_at": 1798130545,
+    "poids": 0.18,
+    "chasse": {
+     "par": "Scarmouche",
+     "espece": "Dard d'Abaddon",
+     "quand": 1798034560
+    }
+   },
+   "ceinture": {
+    "item": "item:Baudrier_de_l_arsenal_8c61261a",
+    "fabrique_par": "lieu:l_arsenal_des_ulfhednar_d_arnarholl",
+    "commande_at": 1798151656,
+    "poids": 0.72,
+    "chasse": {
+     "par": "Scarmouche",
+     "espece": "Ergot d'Asmodée",
+     "quand": 1797975068
+    }
+   }
+  },
+  "equipment_bonus": {
+   "pv": 84,
+   "pm": 78,
+   "pa": 68,
+   "pa_zones": {
+    "torse": 11,
+    "tete": 9,
+    "epaules": 10,
+    "jambes": 10,
+    "pieds": 10,
+    "bras": 10
+   },
+   "pa_hors_zone": 8,
+   "malus_depl": 0,
+   "cc_bonus": 0,
+   "cd_bonus": 0,
+   "degats_bonus": 13,
+   "degats_dice": "1D6+1D10+1D10+1D8+1D6+1D10+1D10+1D8",
+   "initiative": 13,
+   "buffs": {
+    "Ag": 73,
+    "R": 22,
+    "Vol": 18,
+    "Int": 24,
+    "F": 8,
+    "Cha": 4,
+    "V": 2
+   },
+   "buffs_sources": [
+    {
+     "nom": "Rapière en adamantite de concorde au Dard de Géryon",
+     "icon": "🤺",
+     "buffs": {
+      "Ag": 2,
+      "R": 3,
+      "Vol": 2
+     }
+    },
+    {
+     "nom": "Drusus en adamantite de concorde au Dard de Géryon",
+     "icon": "⚔️",
+     "buffs": {
+      "R": 3,
+      "Vol": 2
+     }
+    },
+    {
+     "nom": "Pourpoint en cuir de petit dragon en adamantite au cristal irisé aux Écailles de l'Hydre",
+     "icon": "🧥",
+     "buffs": {
+      "Ag": 5,
+      "R": 4,
+      "Int": 2
+     }
+    },
+    {
+     "nom": "Casque à crête de petit dragon au cristal irisé aux Écailles de l'Hydre en mithril",
+     "icon": "⛑️",
+     "buffs": {
+      "Vol": 2,
+      "R": 2,
+      "Ag": 6,
+      "Int": 2
+     }
+    },
+    {
+     "nom": "Cape d'aile de dragon au cristal irisé aux Écailles de l'Hydre en mithril",
+     "icon": "🪽",
+     "buffs": {
+      "Ag": 9,
+      "Vol": 2,
+      "Int": 2
+     }
+    },
+    {
+     "nom": "Jambières en cuir de wyverne au cristal irisé aux Écailles de l'Hydre en mithril",
+     "icon": "🦵",
+     "buffs": {
+      "Ag": 8,
+      "R": 2,
+      "Int": 2
+     }
+    },
+    {
+     "nom": "Bottes en cuir de dragon au cristal irisé aux Écailles de l'Hydre en mithril",
+     "icon": "👢",
+     "buffs": {
+      "Ag": 9,
+      "R": 3,
+      "Int": 2
+     }
+    },
+    {
+     "nom": "Gantelets de patte de dragon au cristal irisé aux Écailles de l'Hydre en mithril",
+     "icon": "🧤",
+     "buffs": {
+      "F": 4,
+      "Ag": 9,
+      "Int": 2
+     }
+    },
+    {
+     "nom": "Anneau de transmutation de l’Aigle au cristal irisé en mithril",
+     "icon": "💍",
+     "buffs": {
+      "Int": 5,
+      "Vol": 1,
+      "Ag": 4,
+      "V": 2
+     }
+    },
+    {
+     "nom": "Anneau de transmutation au cristal irisé en mithril à la Rémige de Samaël",
+     "icon": "💍",
+     "buffs": {
+      "Int": 5,
+      "Ag": 7,
+      "Vol": 4
+     }
+    },
+    {
+     "nom": "Écaille de mue impériale au Dard d'Abaddon au cristal irisé en mithril",
+     "icon": "🐉",
+     "buffs": {
+      "Vol": 3,
+      "R": 5,
+      "F": 4,
+      "Ag": 4,
+      "Int": 2
+     }
+    },
+    {
+     "nom": "Baudrier de l'Arsenal à l'Ergot d'Asmodée de concorde en mithril",
+     "icon": "🎽",
+     "buffs": {
+      "Ag": 10,
+      "Cha": 4,
+      "Vol": 2
+     }
+    }
+   ],
+   "derivees_sources": [
+    {
+     "nom": "Rapière en adamantite de concorde au Dard de Géryon",
+     "icon": "🤺",
+     "initiative": 5,
+     "degats": 6,
+     "degats_dice": "1D6+1D10+1D10+1D8"
+    },
+    {
+     "nom": "Drusus en adamantite de concorde au Dard de Géryon",
+     "icon": "⚔️",
+     "degats": 7,
+     "degats_dice": "1D6+1D10+1D10+1D8"
+    },
+    {
+     "nom": "Pourpoint en cuir de petit dragon en adamantite au cristal irisé aux Écailles de l'Hydre",
+     "icon": "🧥",
+     "pv": 10,
+     "pm": 4,
+     "pa": 11,
+     "esquive": 2,
+     "canalisation": 2
+    },
+    {
+     "nom": "Casque à crête de petit dragon au cristal irisé aux Écailles de l'Hydre en mithril",
+     "icon": "⛑️",
+     "pv": 10,
+     "pm": 4,
+     "pa": 9,
+     "initiative": 1,
+     "esquive": 2,
+     "canalisation": 2
+    },
+    {
+     "nom": "Cape d'aile de dragon au cristal irisé aux Écailles de l'Hydre en mithril",
+     "icon": "🪽",
+     "pv": 10,
+     "pm": 4,
+     "pa": 10,
+     "initiative": 2,
+     "esquive": 5,
+     "canalisation": 2
+    },
+    {
+     "nom": "Jambières en cuir de wyverne au cristal irisé aux Écailles de l'Hydre en mithril",
+     "icon": "🦵",
+     "pv": 10,
+     "pm": 4,
+     "pa": 10,
+     "esquive": 2,
+     "canalisation": 2
+    },
+    {
+     "nom": "Bottes en cuir de dragon au cristal irisé aux Écailles de l'Hydre en mithril",
+     "icon": "👢",
+     "pv": 10,
+     "pm": 4,
+     "pa": 10,
+     "initiative": 2,
+     "esquive": 2,
+     "canalisation": 2
+    },
+    {
+     "nom": "Gantelets de patte de dragon au cristal irisé aux Écailles de l'Hydre en mithril",
+     "icon": "🧤",
+     "pv": 12,
+     "pm": 4,
+     "pa": 10,
+     "initiative": 1,
+     "esquive": 2,
+     "canalisation": 2
+    },
+    {
+     "nom": "Anneau de transmutation de l’Aigle au cristal irisé en mithril",
+     "icon": "💍",
+     "pm": 16,
+     "esquive": 3,
+     "canalisation": 2
+    },
+    {
+     "nom": "Anneau de transmutation au cristal irisé en mithril à la Rémige de Samaël",
+     "icon": "💍",
+     "pm": 26,
+     "esquive": 7,
+     "canalisation": 2
+    },
+    {
+     "nom": "Écaille de mue impériale au Dard d'Abaddon au cristal irisé en mithril",
+     "icon": "🐉",
+     "pv": 12,
+     "pm": 4,
+     "esquive": 2,
+     "canalisation": 2
+    },
+    {
+     "nom": "Baudrier de l'Arsenal à l'Ergot d'Asmodée de concorde en mithril",
+     "icon": "🎽",
+     "pv": 10,
+     "pm": 8,
+     "pa": 8,
+     "initiative": 2,
+     "esquive": 2
+    }
+   ],
+   "regen_pv": 0,
+   "regen_pm": 0,
+   "esquive": 29,
+   "canalisation": 18
+  },
+  "or": 2140,
+  "argent": 85,
+  "cuivre": 94,
+  "quetes_actives": [
+   {
+    "id": "quete:secours_nidaros_20813",
+    "titre": "Secours : Charlène Brise-Os et Mirabelle Basse-Vallée",
+    "description": "Des aventuriers ne sont pas revenus : Charlène Brise-Os et Mirabelle Basse-Vallée. Dernier signe de vie : Nidaros. Ils sont blessés mais savent encore se battre. Retrouvez-les et ramenez-les vivants au comptoir de la Guilde : La Maison des Partants - comptoir.",
+    "rang": "E",
+    "giver": "lieu:la_maison_des_partants_comptoir",
+    "objectif": {
+     "type": "escorte",
+     "cible": "lieu:la_maison_des_partants_comptoir",
+     "quantite": 1,
+     "rencontre": {
+      "lieu": "lieu:nidaros",
+      "position": {
+       "x": 60,
+       "y": 8
+      }
+     }
+    },
+    "recompenses": {
+     "xp": 40,
+     "cuivre": 120,
+     "items": []
+    },
+    "proteges": [
+     {
+      "prenom": "Charlène",
+      "nom": "Brise-Os",
+      "race": "ogre",
+      "sex": "F",
+      "image": "duelliste_f_ogre01.jpg",
+      "caracteristiques": {
+       "V": 4,
+       "F": 40,
+       "R": 43,
+       "Ag": 17,
+       "Vol": 20,
+       "Int": 21,
+       "Cha": 12,
+       "Ch": 25
+      },
+      "se_defend": true,
+      "pv_depart": 0.5,
+      "equipement": {
+       "main_droite": "item:Rapiere"
+      }
+     },
+     {
+      "prenom": "Mirabelle",
+      "nom": "Basse-Vallée",
+      "race": "hobbit",
+      "sex": "F",
+      "image": "voleur_f_hobbit06.webp",
+      "caracteristiques": {
+       "V": 4,
+       "F": 16,
+       "R": 23,
+       "Ag": 30,
+       "Vol": 50,
+       "Int": 31,
+       "Cha": 31,
+       "Ch": 31
+      },
+      "se_defend": true,
+      "pv_depart": 0.5,
+      "equipement": {
+       "main_droite": "item:Lame_courte"
+      }
+     }
+    ],
+    "progress": 0,
+    "accepte_at": 1798291589,
+    "type_secours": true,
+    "expire_at": 1798464389,
+    "donneur": "pnj:bergljot_des_partants"
+   }
+  ],
+  "quetes_terminees": [
+   {
+    "id": "quete:transport_borin_premiere_mission",
+    "titre": "Première mission : les caisses du Bastion",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 30,
+     "cuivre": 200,
+     "items": [
+      {
+       "item": "item:carte_aventurier",
+       "poids": 0.05,
+       "lieu_parent": "lieu:auxerre"
+      }
+     ],
+     "rang_guilde": {
+      "cite": "lieu:auxerre",
+      "rang": "F"
+     }
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_comptoir",
+    "termine_at": 1792091950
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_f934df1de257",
+    "titre": "Réguler les Serpent",
+    "rang": "F",
+    "recompenses": {
+     "xp": 105,
+     "cuivre": 315,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1792093351
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_bc90f4ba0019",
+    "titre": "Éliminer les Renard",
+    "rang": "F",
+    "recompenses": {
+     "xp": 36,
+     "cuivre": 108,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1792094391
+   },
+   {
+    "id": "quete:transport_2d977ebb6a4d",
+    "titre": "Livraison : Le cellier salé",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 10,
+     "cuivre": 30,
+     "items": []
+    },
+    "giver": "lieu:le_garde_manger_des_3_fees",
+    "termine_at": 1792094916
+   },
+   {
+    "id": "quete:transport_7488de96e978",
+    "titre": "Livraison : Le Soulier de Saint-Crépin",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 10,
+     "cuivre": 30,
+     "items": []
+    },
+    "giver": "lieu:l_enclume_du_rempart",
+    "termine_at": 1792128552
+   },
+   {
+    "id": "quete:transport_119fb67e76fa",
+    "titre": "Livraison : L'Établi du Faubourg",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 10,
+     "cuivre": 30,
+     "items": []
+    },
+    "giver": "lieu:les_etalages_d_autessiodurum",
+    "termine_at": 1792132776
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_c9631b4bdc17",
+    "titre": "Collecte de Herbes à brûler",
+    "rang": "F",
+    "recompenses": {
+     "xp": 18,
+     "cuivre": 54,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1792215560
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_14184016683f",
+    "titre": "Rapporter du Herbes à brûler",
+    "rang": "F",
+    "recompenses": {
+     "xp": 14,
+     "cuivre": 42,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1792252338
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_b000c66d098b",
+    "titre": "Récolte : Carcasse de lièvre",
+    "rang": "F",
+    "recompenses": {
+     "xp": 82,
+     "cuivre": 246,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1792255472
+   },
+   {
+    "id": "quete:transport_a7d12d6a3a80",
+    "titre": "Livraison : L'Empennage du Rempart",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 10,
+     "cuivre": 30,
+     "items": []
+    },
+    "giver": "lieu:les_etalages_d_autessiodurum",
+    "termine_at": 1793561653
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_71aa3a0aadbf",
+    "titre": "Réguler les Renard",
+    "rang": "F",
+    "recompenses": {
+     "xp": 54,
+     "cuivre": 162,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1793568726
+   },
+   {
+    "id": "quete:escorte_progeniture_le_chanvre_tresse_jehanne",
+    "titre": "Disparition : Jehanne des Vignes",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 30,
+     "cuivre": 250,
+     "items": [],
+     "relation_lieux": [
+      "lieu:le_chanvre_tresse"
+     ]
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_comptoir",
+    "termine_at": 1793569065
+   },
+   {
+    "id": "quete:transport_42abfad07c69",
+    "titre": "Livraison : L'Empennage du Rempart",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 10,
+     "cuivre": 30,
+     "items": []
+    },
+    "giver": "lieu:le_chanvre_tresse",
+    "termine_at": 1793569140
+   },
+   {
+    "id": "quete:transport_105deebf0215",
+    "titre": "Livraison : Le Suaire de Cendres",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 10,
+     "cuivre": 30,
+     "items": []
+    },
+    "giver": "lieu:le_joyau_d_auxerre",
+    "termine_at": 1793569706
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_ece1f77a8849",
+    "titre": "Rapporter du Carcasse de Serpent",
+    "rang": "F",
+    "recompenses": {
+     "xp": 42,
+     "cuivre": 126,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1793731248
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_comptoir_rang_ac6458b72706",
+    "titre": "Épreuve de rang : traquer le Cerf « Sanguinaire »",
+    "rang": "E",
+    "giver": "lieu:le_bastion_de_l_yonne_comptoir",
+    "termine_at": 1793732048
+   },
+   {
+    "id": "quete:transport_92a273c9f423",
+    "titre": "Livraison : La Plume et l'Encoche",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 10,
+     "cuivre": 30,
+     "items": []
+    },
+    "giver": "lieu:l_etabli_du_faubourg",
+    "termine_at": 1793732362
+   },
+   {
+    "id": "quete:la_bete_de_dun_les_places",
+    "titre": "La bête de Dun-les-Places",
+    "rang": "F",
+    "recompenses": {
+     "xp": 70,
+     "cuivre": 800
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_comptoir",
+    "termine_at": 1793737081
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_41596a046fd6",
+    "titre": "Collecte de Herbes à brûler",
+    "rang": "F",
+    "recompenses": {
+     "xp": 22,
+     "cuivre": 66,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1793819180
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_comptoir_rang_dd5fc21afa75",
+    "titre": "Épreuve de rang : traquer le Grand Sanglier « Sanguinaire »",
+    "rang": "D",
+    "giver": "lieu:le_bastion_de_l_yonne_comptoir",
+    "termine_at": 1793820175
+   },
+   {
+    "id": "quete:bureau_du_maitre_de_guilde_d_auxerre_commission_e6bd5b0c2918",
+    "titre": "Commission d'éradication : le Gobelin « Sanguinaire »",
+    "rang": "D",
+    "source": "commission",
+    "lieu": "lieu:la_mine_aux_cristaux",
+    "giver": "lieu:bureau_du_maitre_de_guilde_d_auxerre",
+    "termine_at": 1793908052
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_d9db5680690e",
+    "titre": "Chasse aux Lapin",
+    "rang": "F",
+    "recompenses": {
+     "xp": 82,
+     "cuivre": 246,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1794037554
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_6a64229cc145",
+    "titre": "Collecte de Carcasse d'écureuil",
+    "rang": "F",
+    "recompenses": {
+     "xp": 75,
+     "cuivre": 225,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1794047118
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_26bebf7d48dd",
+    "titre": "Chasse aux Serpent",
+    "rang": "F",
+    "recompenses": {
+     "xp": 105,
+     "cuivre": 315,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1794048247
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_05a3a361133f",
+    "titre": "Réguler les Renard",
+    "rang": "F",
+    "recompenses": {
+     "xp": 36,
+     "cuivre": 108,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1794048248
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_5d11e6f7f8ee",
+    "titre": "Chasse aux Renard",
+    "rang": "F",
+    "recompenses": {
+     "xp": 72,
+     "cuivre": 216,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1794054827
+   },
+   {
+    "id": "quete:le_bastion_de_l_yonne_interieur_893a5c567c7d",
+    "titre": "Chasse aux Ecureuil",
+    "rang": "F",
+    "recompenses": {
+     "xp": 30,
+     "cuivre": 90,
+     "items": []
+    },
+    "giver": "lieu:le_bastion_de_l_yonne_interieur",
+    "termine_at": 1794054829
+   },
+   {
+    "id": "quete:les_morts_d_escolives",
+    "titre": "Les morts d'Escolives",
+    "rang": "F",
+    "recompenses": {
+     "xp": 120,
+     "cuivre": 1500
+    },
+    "giver": "lieu:bureau_du_maitre_de_guilde_d_auxerre",
+    "termine_at": 1794058990
+   },
+   {
+    "id": "quete:bureau_du_maitre_de_guilde_d_auxerre_commission_7329305d8f21",
+    "titre": "Commission d'éradication : l'Araignee Geante « Sanguinaire »",
+    "rang": "D",
+    "source": "commission",
+    "lieu": "lieu:la_mine_aux_cristaux",
+    "giver": "lieu:bureau_du_maitre_de_guilde_d_auxerre",
+    "termine_at": 1794077146
+   },
+   {
+    "id": "quete:escorte_bucherons_d_auxerre",
+    "titre": "Les bûcherons disparus",
+    "rang": "D",
+    "echec": false,
+    "recompenses": {
+     "xp": 120,
+     "cuivre": 1500,
+     "items": [
+      {
+       "item": "item:Cristal_canalisation",
+       "poids": 0.1
+      }
+     ]
+    },
+    "giver": "lieu:bureau_du_maitre_de_guilde_d_auxerre",
+    "termine_at": 1794078568
+   },
+   {
+    "id": "quete:bureau_du_maitre_de_guilde_d_auxerre_commission_21263ed30c74",
+    "titre": "Commission d'éradication : la Chauve Souris Geante « Sanguinaire »",
+    "rang": "D",
+    "source": "commission",
+    "lieu": "lieu:la_mine_aux_cristaux",
+    "giver": "lieu:bureau_du_maitre_de_guilde_d_auxerre",
+    "termine_at": 1794080476
+   },
+   {
+    "id": "quete:escorte_convoi_de_lutecia",
+    "titre": "Le convoi de Lutecia",
+    "rang": "D",
+    "echec": false,
+    "recompenses": {
+     "xp": 120,
+     "cuivre": 1500,
+     "items": []
+    },
+    "giver": "lieu:la_cathedrale_saint_etienne_d_auxerre",
+    "termine_at": 1794081105
+   },
+   {
+    "id": "quete:le_grand_relais_des_frontieres_interieur_eed7fad0f692",
+    "titre": "Réguler les Grand Sanglier",
+    "rang": "F",
+    "recompenses": {
+     "xp": 69,
+     "cuivre": 207,
+     "items": []
+    },
+    "giver": "lieu:le_grand_relais_des_frontieres_interieur",
+    "termine_at": 1794122727
+   },
+   {
+    "id": "quete:epreuve_ossuaire_des_catacombes",
+    "titre": "Les crânes des ossuaires",
+    "rang": "F",
+    "recompenses": {
+     "xp": 66,
+     "cuivre": 500
+    },
+    "giver": "lieu:lutecia",
+    "termine_at": 1794125264
+   },
+   {
+    "id": "quete:le_grand_relais_des_frontieres_comptoir_rang_c337b594bf2d",
+    "titre": "Épreuve de rang : traquer le Grand Sanglier « Sanguinaire »",
+    "rang": "E",
+    "giver": "lieu:le_grand_relais_des_frontieres_comptoir",
+    "termine_at": 1794158295
+   },
+   {
+    "id": "quete:le_grand_relais_des_frontieres_comptoir_rang_b7dd340827e9",
+    "titre": "Épreuve de rang : traquer la Chauve Souris « Impitoyable »",
+    "rang": "D",
+    "giver": "lieu:le_grand_relais_des_frontieres_comptoir",
+    "termine_at": 1794235368
+   },
+   {
+    "id": "quete:escorte_aelis_abbaye_de_jumieges",
+    "titre": "Le portail de Jumièges",
+    "rang": "D",
+    "echec": false,
+    "recompenses": {
+     "xp": 120,
+     "cuivre": 1500,
+     "items": []
+    },
+    "giver": "lieu:la_cour_des_arches",
+    "termine_at": 1794257526
+   },
+   {
+    "id": "quete:rang_c_lettre_a_l_institut",
+    "titre": "Rang C : le portail de Jumièges",
+    "rang": "C",
+    "echec": false,
+    "recompenses": {
+     "xp": 1200,
+     "cuivre": 3000,
+     "items": [],
+     "rang_guilde": {
+      "cite": "lieu:lutecia",
+      "rang": "C"
+     }
+    },
+    "giver": "lieu:le_grand_relais_des_frontieres_bureau_du_maitre",
+    "termine_at": 1794258412
+   },
+   {
+    "id": "quete:le_grand_relais_des_frontieres_comptoir_rang_1d856e8d4d29",
+    "titre": "Épreuve de rang : traquer la Gargouille « Impitoyable »",
+    "rang": "B",
+    "giver": "lieu:le_grand_relais_des_frontieres_comptoir",
+    "termine_at": 1794344242
+   },
+   {
+    "id": "quete:epreuve_feu_des_chaires",
+    "titre": "Ce qui remonte du puits",
+    "rang": "F",
+    "recompenses": {
+     "xp": 248,
+     "cuivre": 2250
+    },
+    "giver": "lieu:crypte_de_chartres",
+    "termine_at": 1794346921
+   },
+   {
+    "id": "quete:rang_a_minotaure_de_chartres",
+    "titre": "Rang A : le puits de Chartres",
+    "rang": "A",
+    "recompenses": {
+     "xp": 2117,
+     "cuivre": 8000,
+     "rang_guilde": {
+      "cite": "lieu:lutecia",
+      "rang": "A"
+     }
+    },
+    "giver": "lieu:le_grand_relais_des_frontieres_bureau_du_maitre",
+    "termine_at": 1794373430
+   },
+   {
+    "id": "quete:epreuve_sur_des_epaules_de_geants",
+    "titre": "De quoi écrire",
+    "rang": "F",
+    "recompenses": {
+     "xp": 40,
+     "cuivre": 250
+    },
+    "giver": "lieu:chartres",
+    "termine_at": 1794388013
+   },
+   {
+    "id": "quete:le_relais_de_la_loire_bureau_du_maitre_commission_8a7bed9f270c",
+    "titre": "Commission d'éradication : le Grand Sanglier « Farouche »",
+    "rang": "D",
+    "source": "commission",
+    "lieu": "lieu:orleans_donjon_foret",
+    "giver": "lieu:le_relais_de_la_loire_bureau_du_maitre",
+    "termine_at": 1794430927
+   },
+   {
+    "id": "quete:le_relais_de_la_loire_bureau_du_maitre_commission_10d91be15fd0",
+    "titre": "Commission d'éradication : la Naiade « Impitoyable »",
+    "rang": "C",
+    "source": "commission",
+    "lieu": "lieu:orleans_donjon_crue",
+    "giver": "lieu:le_relais_de_la_loire_bureau_du_maitre",
+    "termine_at": 1794462789
+   },
+   {
+    "id": "quete:escorte_montmartre_convoi_de_chartres",
+    "titre": "Le convoi de Chartres",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 30,
+     "cuivre": 300,
+     "items": []
+    },
+    "giver": "lieu:montmartre",
+    "termine_at": 1794582818
+   },
+   {
+    "id": "quete:secours_lutecia_20771",
+    "titre": "Secours : Salvia Fouilleterre et Urk Deux-Massues",
+    "rang": "C",
+    "echec": false,
+    "recompenses": {
+     "xp": 80,
+     "cuivre": 240,
+     "items": []
+    },
+    "giver": "lieu:le_grand_relais_des_frontieres_comptoir",
+    "termine_at": 1794643296
+   },
+   {
+    "id": "quete:secours_catacombes0002_20771",
+    "titre": "Secours : Garka Deux-Massues et Martial de Foix",
+    "rang": "D",
+    "echec": false,
+    "recompenses": {
+     "xp": 60,
+     "cuivre": 180,
+     "items": []
+    },
+    "giver": "lieu:le_grand_relais_des_frontieres_comptoir",
+    "termine_at": 1794644141
+   },
+   {
+    "id": "quete:le_relais_de_la_beauce_interieur_3af9e29c20ec",
+    "titre": "Réguler les Lapin",
+    "rang": "F",
+    "recompenses": {
+     "xp": 435,
+     "cuivre": 1305,
+     "items": []
+    },
+    "giver": "lieu:le_relais_de_la_beauce_interieur",
+    "termine_at": 1794693032
+   },
+   {
+    "id": "quete:piece_derriere_le_mur",
+    "titre": "La pièce derrière le mur",
+    "rang": "D",
+    "echec": false,
+    "recompenses": {
+     "xp": 120,
+     "cuivre": 1500,
+     "items": [
+      {
+       "item": "item:besace_profonde",
+       "poids": 0.5
+      }
+     ]
+    },
+    "giver": "lieu:la_cour_des_arches",
+    "termine_at": 1795159791
+   },
+   {
+    "id": "quete:vestiges_du_premier_passage",
+    "titre": "Les vestiges du premier passage",
+    "rang": "B",
+    "echec": false,
+    "recompenses": {
+     "xp": 200,
+     "cuivre": 3000,
+     "items": []
+    },
+    "giver": "lieu:les_archives_des_seuils",
+    "termine_at": 1795366242
+   },
+   {
+    "id": "quete:partir_pour_mu",
+    "titre": "Partir pour Mu",
+    "rang": "A",
+    "echec": false,
+    "recompenses": {
+     "xp": 300,
+     "cuivre": 4500,
+     "items": []
+    },
+    "giver": "lieu:les_archives_des_seuils",
+    "termine_at": 1795447498
+   },
+   {
+    "id": "quete:eaux_sans_poissons",
+    "titre": "Les eaux sans poissons",
+    "rang": "F",
+    "recompenses": {
+     "xp": 180,
+     "cuivre": 1500
+    },
+    "giver": "lieu:quai_des_pecheurs_de_mu",
+    "termine_at": 1795887701
+   },
+   {
+    "id": "quete:eaux_troubles_de_mu",
+    "titre": "Les eaux troubles de Mu",
+    "rang": "F",
+    "recompenses": {
+     "xp": 250,
+     "cuivre": 2500
+    },
+    "giver": "lieu:ouvrages_de_la_peripherie",
+    "termine_at": 1795896915
+   },
+   {
+    "id": "quete:chant_sous_les_ruines",
+    "titre": "Le chant sous les ruines",
+    "rang": "F",
+    "recompenses": {
+     "xp": 180,
+     "cuivre": 1500
+    },
+    "giver": "lieu:fare_des_marees",
+    "termine_at": 1795899458
+   },
+   {
+    "id": "quete:marchand_qui_vend_le_passe",
+    "titre": "Le marchand qui vend le passé",
+    "rang": "F",
+    "recompenses": {
+     "xp": 180,
+     "cuivre": 1500
+    },
+    "giver": "lieu:institut_de_mu",
+    "termine_at": 1795900399
+   },
+   {
+    "id": "quete:service_qui_ne_peut_attendre",
+    "titre": "Un service qui ne peut attendre",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 200,
+     "cuivre": 2000,
+     "items": []
+    },
+    "giver": "lieu:fare_des_marees",
+    "termine_at": 1795901238
+   },
+   {
+    "id": "quete:enfants_de_la_maree",
+    "titre": "Les enfants de la marée",
+    "rang": "F",
+    "recompenses": {
+     "xp": 180,
+     "cuivre": 1500
+    },
+    "giver": "lieu:fare_des_marees",
+    "termine_at": 1795932584
+   },
+   {
+    "id": "quete:confiance_qui_se_merite",
+    "titre": "Une confiance qui se mérite",
+    "rang": "F",
+    "recompenses": {
+     "xp": 250,
+     "cuivre": 3000
+    },
+    "giver": "lieu:institut_de_mu",
+    "termine_at": 1795933024
+   },
+   {
+    "id": "quete:nom_efface",
+    "titre": "Le nom effacé",
+    "rang": "F",
+    "recompenses": {
+     "xp": 180,
+     "cuivre": 1500
+    },
+    "giver": "lieu:institut_de_mu",
+    "termine_at": 1795933222
+   },
+   {
+    "id": "quete:dernier_gardien_de_mu",
+    "titre": "Le dernier gardien de Mu",
+    "rang": "F",
+    "recompenses": {
+     "xp": 180,
+     "cuivre": 1500
+    },
+    "giver": "lieu:institut_de_mu",
+    "termine_at": 1795933610
+   },
+   {
+    "id": "quete:cartographes_qui_ne_dessinent_plus",
+    "titre": "Les cartographes qui ne dessinent plus",
+    "rang": "F",
+    "recompenses": {
+     "xp": 180,
+     "cuivre": 1500
+    },
+    "giver": "lieu:salle_des_cartes_de_mu",
+    "termine_at": 1795935156
+   },
+   {
+    "id": "quete:la_descente_de_mu",
+    "titre": "La descente",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 350,
+     "cuivre": 4000,
+     "items": []
+    },
+    "giver": "lieu:fare_des_marees",
+    "termine_at": 1795940135
+   },
+   {
+    "id": "quete:ana_jusqu_a_la_porte",
+    "titre": "Jusqu'à la porte",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 150,
+     "cuivre": 0,
+     "items": []
+    },
+    "giver": "lieu:institut_de_mu",
+    "termine_at": 1795960478
+   },
+   {
+    "id": "quete:la_mere_des_serpents",
+    "titre": "La mère des serpents",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 400,
+     "cuivre": 0,
+     "items": []
+    },
+    "giver": "lieu:antre_d_echidna",
+    "termine_at": 1795962332
+   },
+   {
+    "id": "quete:le_siege_d_uanna",
+    "titre": "Le siège d'Uanna",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 150,
+     "cuivre": 0,
+     "items": []
+    },
+    "giver": "lieu:conseil_et_templiers_de_mu",
+    "termine_at": 1796017566
+   },
+   {
+    "id": "quete:epreuve_lance_montmartre",
+    "titre": "Les griffons de la Butte",
+    "rang": "F",
+    "recompenses": {
+     "xp": 300,
+     "cuivre": 2500
+    },
+    "giver": "lieu:montmartre",
+    "termine_at": 1796336408
+   },
+   {
+    "id": "quete:escorte_montmartre_pelerins_de_reims",
+    "titre": "Les pèlerins de Reims",
+    "rang": "E",
+    "echec": false,
+    "recompenses": {
+     "xp": 60,
+     "cuivre": 600,
+     "items": []
+    },
+    "giver": "lieu:montmartre",
+    "termine_at": 1796362311
+   },
+   {
+    "id": "quete:transport_72e5e0b43dc6",
+    "titre": "Livraison : Le Vélin des Sagas de la Tour",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 10,
+     "cuivre": 30,
+     "items": []
+    },
+    "giver": "lieu:l_enclume_de_la_tour",
+    "termine_at": 1796480084
+   },
+   {
+    "id": "quete:secours_reykjavik_20792",
+    "titre": "Secours : Krosh Deux-Massues et Eleonora Lunevoile",
+    "rang": "E",
+    "echec": false,
+    "recompenses": {
+     "xp": 40,
+     "cuivre": 120,
+     "items": []
+    },
+    "giver": "lieu:la_halle_des_fumees_comptoir",
+    "termine_at": 1796508686
+   },
+   {
+    "id": "quete:chasse_au_malebranche",
+    "titre": "La chasse au Malebranche",
+    "rang": "C",
+    "recompenses": {
+     "xp": 400,
+     "cuivre": 0
+    },
+    "giver": "lieu:forteresse_de_l_hekla",
+    "termine_at": 1796542870
+   },
+   {
+    "id": "quete:transport_7a612018b18e",
+    "titre": "Livraison : Le Pain des Sources",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 10,
+     "cuivre": 30,
+     "items": []
+    },
+    "giver": "lieu:le_trophee_de_chasse_de_l_esja",
+    "termine_at": 1796591981
+   },
+   {
+    "id": "quete:la_halle_des_fumees_bureau_du_maitre_commission_e22900c4c362",
+    "titre": "Commission d'éradication : la Salamandre de braise « Impitoyable »",
+    "rang": "B",
+    "source": "commission",
+    "lieu": "lieu:muspell_cendres",
+    "giver": "lieu:la_halle_des_fumees_bureau_du_maitre",
+    "termine_at": 1796592495
+   },
+   {
+    "id": "quete:secours_reykjavik_20793",
+    "titre": "Secours : Morga Avale-Tout et Annette Fouille-Filons",
+    "rang": "E",
+    "echec": false,
+    "recompenses": {
+     "xp": 40,
+     "cuivre": 120,
+     "items": []
+    },
+    "giver": "lieu:la_halle_des_fumees_comptoir",
+    "termine_at": 1796593118
+   },
+   {
+    "id": "quete:secours_muspell_brasier_20793",
+    "titre": "Secours : Caelun Rondevalle, Bingo Bonpré et Dorin Fouille-Filons",
+    "rang": "D",
+    "echec": false,
+    "recompenses": {
+     "xp": 60,
+     "cuivre": 180,
+     "items": []
+    },
+    "giver": "lieu:la_halle_des_fumees_comptoir",
+    "termine_at": 1796593675
+   },
+   {
+    "id": "quete:la_halle_des_fumees_bureau_du_maitre_commission_a0f32cdbc477",
+    "titre": "Commission d'éradication : le Hrímþurs « Impitoyable »",
+    "rang": "B",
+    "source": "commission",
+    "lieu": "lieu:niflheim_source",
+    "giver": "lieu:la_halle_des_fumees_bureau_du_maitre",
+    "termine_at": 1796643300
+   },
+   {
+    "id": "quete:transport_4ea587005237",
+    "titre": "Livraison : La Panse de Mouton d'Arnarhóll",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 10,
+     "cuivre": 30,
+     "items": []
+    },
+    "giver": "lieu:la_laine_brute_des_laveuses",
+    "termine_at": 1796936633
+   },
+   {
+    "id": "quete:influence_gunnarr_hamundarson_harpies_de_la_tour_0b9f41dcc3",
+    "titre": "Les harpies de la tour",
+    "rang": "C",
+    "recompenses": {
+     "xp": 200,
+     "cuivre": 600,
+     "items": []
+    },
+    "giver": "pnj:gunnarr_hamundarson",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797016828
+   },
+   {
+    "id": "quete:influence_snorri_sturluson_velin_pour_la_loi_b8c913f4b9",
+    "titre": "Du vélin pour la loi",
+    "rang": "F",
+    "recompenses": {
+     "xp": 100,
+     "cuivre": 300,
+     "items": []
+    },
+    "giver": "pnj:snorri_sturluson",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797017446
+   },
+   {
+    "id": "quete:influence_snorri_sturluson_un_temoin_a_akureyri_dc8e4c16aa",
+    "titre": "Un témoin à Akureyri",
+    "rang": "F",
+    "recompenses": {
+     "xp": 150,
+     "cuivre": 350,
+     "items": []
+    },
+    "giver": "pnj:snorri_sturluson",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797018156
+   },
+   {
+    "id": "quete:influence_thorkell_mani_la_porte_muree_dbcb894134",
+    "titre": "La porte murée",
+    "rang": "F",
+    "recompenses": {
+     "xp": 60,
+     "cuivre": 150,
+     "items": []
+    },
+    "giver": "pnj:thorkell_mani",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797018179
+   },
+   {
+    "id": "quete:influence_snorri_sturluson_velin_pour_la_loi_5b71499ee4",
+    "titre": "Du vélin pour la loi",
+    "rang": "F",
+    "recompenses": {
+     "xp": 100,
+     "cuivre": 300,
+     "items": []
+    },
+    "giver": "pnj:snorri_sturluson",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797018277
+   },
+   {
+    "id": "quete:secours_reykjavik_20798",
+    "titre": "Secours : Podo Pied-Léger, Germain Fouille-Filons et Dis Piochefer",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 20,
+     "cuivre": 60,
+     "items": []
+    },
+    "giver": "lieu:la_halle_des_fumees_comptoir",
+    "termine_at": 1797019487
+   },
+   {
+    "id": "quete:influence_snorri_sturluson_un_temoin_a_akureyri_cfe92f918f",
+    "titre": "Un témoin à Akureyri",
+    "rang": "F",
+    "recompenses": {
+     "xp": 150,
+     "cuivre": 350,
+     "items": []
+    },
+    "giver": "pnj:snorri_sturluson",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797063555
+   },
+   {
+    "id": "quete:influence_thorkell_mani_la_porte_muree_53323360b8",
+    "titre": "La porte murée",
+    "rang": "F",
+    "recompenses": {
+     "xp": 60,
+     "cuivre": 150,
+     "items": []
+    },
+    "giver": "pnj:thorkell_mani",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797063568
+   },
+   {
+    "id": "quete:influence_snorri_sturluson_velin_pour_la_loi_f9a7904301",
+    "titre": "Du vélin pour la loi",
+    "rang": "F",
+    "recompenses": {
+     "xp": 100,
+     "cuivre": 300,
+     "items": []
+    },
+    "giver": "pnj:snorri_sturluson",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797063862
+   },
+   {
+    "id": "quete:influence_thorkell_mani_trolls_de_la_lande_640b9d5b0c",
+    "titre": "Les trolls de la lande",
+    "rang": "D",
+    "recompenses": {
+     "xp": 220,
+     "cuivre": 650,
+     "items": []
+    },
+    "giver": "pnj:thorkell_mani",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797073084
+   },
+   {
+    "id": "quete:influence_egill_skallagrimsson_griffons_des_contreforts_a41845df27",
+    "titre": "Les griffons des contreforts",
+    "rang": "B",
+    "recompenses": {
+     "xp": 240,
+     "cuivre": 650,
+     "items": []
+    },
+    "giver": "pnj:egill_skallagrimsson",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797091192
+   },
+   {
+    "id": "quete:influence_egill_skallagrimsson_le_petit_dragon_de_l_esja_814175c1e9",
+    "titre": "Le petit dragon de l'Esja",
+    "rang": "B",
+    "recompenses": {
+     "xp": 260,
+     "cuivre": 700,
+     "items": []
+    },
+    "giver": "pnj:egill_skallagrimsson",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797091194
+   },
+   {
+    "id": "quete:transport_aa615640b112",
+    "titre": "Livraison : Le Creuset Jaune des Fumées",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 10,
+     "cuivre": 30,
+     "items": []
+    },
+    "giver": "lieu:la_grande_soufriere_des_fumees",
+    "termine_at": 1797099621
+   },
+   {
+    "id": "quete:influence_thorgeirr_godi_hydromel_pour_le_blot_852c78bc94",
+    "titre": "De l'hydromel pour le blót",
+    "rang": "F",
+    "recompenses": {
+     "xp": 80,
+     "cuivre": 250,
+     "items": []
+    },
+    "giver": "pnj:thorgeirr_godi",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797103933
+   },
+   {
+    "id": "quete:influence_thorgeirr_godi_une_bete_pour_le_blot_79d46098e2",
+    "titre": "Une bête pour le blót",
+    "rang": "E",
+    "recompenses": {
+     "xp": 140,
+     "cuivre": 400,
+     "items": []
+    },
+    "giver": "pnj:thorgeirr_godi",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797104763
+   },
+   {
+    "id": "quete:epreuve_pluie_de_surtr",
+    "titre": "Les dragonnets des champs de lave",
+    "rang": "B",
+    "recompenses": {
+     "xp": 248,
+     "cuivre": 2250
+    },
+    "giver": "lieu:reykjavik",
+    "termine_at": 1797184271
+   },
+   {
+    "id": "quete:les_feux_du_tertre",
+    "titre": "Les feux du tertre",
+    "rang": "D",
+    "recompenses": {
+     "xp": 120,
+     "cuivre": 300,
+     "items": [
+      {
+       "item": "item:Karsnautr",
+       "poids": 1.4
+      }
+     ]
+    },
+    "giver": "lieu:la_halte_des_fumees",
+    "termine_at": 1797196052
+   },
+   {
+    "id": "quete:influence_audr_de_hallgrimskirkja_remedes_pour_les_relais_8438b487c4",
+    "titre": "Des remèdes pour les relais",
+    "rang": "F",
+    "recompenses": {
+     "xp": 110,
+     "cuivre": 300,
+     "items": []
+    },
+    "giver": "pnj:audr_de_hallgrimskirkja",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797704050
+   },
+   {
+    "id": "quete:influence_ari_thorgilsson_l_autre_bout_de_l_arche_d4eeeaa82d",
+    "titre": "L'autre bout de l'arche",
+    "rang": "F",
+    "recompenses": {
+     "xp": 150,
+     "cuivre": 350,
+     "items": []
+    },
+    "giver": "pnj:ari_thorgilsson",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797704060
+   },
+   {
+    "id": "quete:influence_audr_de_hallgrimskirkja_loups_de_la_route_du_sud_28cada025b",
+    "titre": "Les loups de la route du sud",
+    "rang": "E",
+    "recompenses": {
+     "xp": 160,
+     "cuivre": 450,
+     "items": []
+    },
+    "giver": "pnj:audr_de_hallgrimskirkja",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797714322
+   },
+   {
+    "id": "quete:transport_f376c414bd25",
+    "titre": "Livraison : La Marmite des Pêcheurs de la Baie",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 10,
+     "cuivre": 30,
+     "items": []
+    },
+    "giver": "lieu:la_grande_soufriere_des_fumees",
+    "termine_at": 1797716518
+   },
+   {
+    "id": "quete:influence_le_courant_une_peau_pour_les_caches_954d2d386f",
+    "titre": "Une peau pour les caches",
+    "rang": "D",
+    "recompenses": {
+     "xp": 220,
+     "cuivre": 800,
+     "items": []
+    },
+    "giver": "pnj:le_courant",
+    "cite": "lieu:mu",
+    "termine_at": 1797717571
+   },
+   {
+    "id": "quete:la_halle_des_fumees_bureau_du_maitre_commission_685971512eda",
+    "titre": "Commission d'éradication : le Loup « Impitoyable »",
+    "rang": "B",
+    "source": "commission",
+    "lieu": "lieu:niflheim_source",
+    "giver": "lieu:la_halle_des_fumees_bureau_du_maitre",
+    "termine_at": 1797798797
+   },
+   {
+    "id": "quete:secours_reykjavik_20807",
+    "titre": "Secours : Thura Croque-Pierre et Lorandril Lunevoile",
+    "rang": "E",
+    "echec": false,
+    "recompenses": {
+     "xp": 40,
+     "cuivre": 120,
+     "items": []
+    },
+    "giver": "lieu:la_halle_des_fumees_comptoir",
+    "termine_at": 1797799096
+   },
+   {
+    "id": "quete:influence_ra_mu_une_commande_au_sceau_du_conseil_494ced9783",
+    "titre": "Une commande au sceau du Conseil",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 200,
+     "cuivre": 600,
+     "items": []
+    },
+    "giver": "pnj:ra_mu",
+    "cite": "lieu:mu",
+    "termine_at": 1797860262
+   },
+   {
+    "id": "quete:influence_hemi_taurua_la_cloche_de_plongee_e8eec0caf5",
+    "titre": "La cloche de plongée",
+    "rang": "F",
+    "recompenses": {
+     "xp": 170,
+     "cuivre": 500,
+     "items": []
+    },
+    "giver": "pnj:hemi_taurua",
+    "cite": "lieu:mu",
+    "termine_at": 1797861864
+   },
+   {
+    "id": "quete:influence_ra_mu_ce_que_disent_les_jardiniers_d96c1ce36b",
+    "titre": "Ce que disent les jardiniers",
+    "rang": "F",
+    "recompenses": {
+     "xp": 160,
+     "cuivre": 500,
+     "items": []
+    },
+    "giver": "pnj:ra_mu",
+    "cite": "lieu:mu",
+    "termine_at": 1797861874
+   },
+   {
+    "id": "quete:transport_8c2ce9441af6",
+    "titre": "Livraison : Le siège d'Enmebulugga",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 10,
+     "cuivre": 30,
+     "items": []
+    },
+    "giver": "lieu:etal_de_ngaio_de_mu",
+    "termine_at": 1797863502
+   },
+   {
+    "id": "quete:la_descente_de_l_hekla",
+    "titre": "La descente de l'Hekla",
+    "rang": "F",
+    "recompenses": {
+     "xp": 800,
+     "cuivre": 0
+    },
+    "giver": "lieu:seuil_de_l_hekla",
+    "termine_at": 1797895047
+   },
+   {
+    "id": "quete:influence_thorkell_mani_le_troll_de_la_borne_e09a98c9f8",
+    "titre": "Le troll de la borne",
+    "rang": "A",
+    "recompenses": {
+     "xp": 420,
+     "cuivre": 1200,
+     "items": []
+    },
+    "giver": "pnj:thorkell_mani",
+    "cite": "lieu:reykjavik",
+    "termine_at": 1797971699
+   },
+   {
+    "id": "quete:les_voix_d_en_bas",
+    "titre": "Les voix d'en bas",
+    "rang": "F",
+    "recompenses": {
+     "xp": 1200,
+     "cuivre": 0
+    },
+    "giver": "lieu:seuil_de_l_hekla",
+    "termine_at": 1798040996
+   },
+   {
+    "id": "quete:le_grand_relais_des_frontieres_comptoir_rang_6b4de60a3ec6",
+    "titre": "Épreuve de rang : traquer la Vouivre « Apocalypse »",
+    "rang": "S",
+    "giver": "lieu:le_grand_relais_des_frontieres_comptoir",
+    "termine_at": 1798045644
+   },
+   {
+    "id": "quete:influence_matiu_horomona_henare_et_sa_piece_de_bronze_d48e38ccd4",
+    "titre": "Hēnare et sa pièce de bronze",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 200,
+     "cuivre": 550,
+     "items": []
+    },
+    "giver": "pnj:matiu_horomona",
+    "cite": "lieu:mu",
+    "termine_at": 1798051394
+   },
+   {
+    "id": "quete:influence_matiu_horomona_un_joint_a_refaire_ef665efb23",
+    "titre": "Un joint à refaire",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 190,
+     "cuivre": 500,
+     "items": []
+    },
+    "giver": "pnj:matiu_horomona",
+    "cite": "lieu:mu",
+    "termine_at": 1798051401
+   },
+   {
+    "id": "quete:le_grand_relais_des_frontieres_comptoir_rang_31572208b5c7",
+    "titre": "Épreuve de rang : traquer le Dragon « Apocalypse »",
+    "rang": "S+",
+    "giver": "lieu:le_grand_relais_des_frontieres_comptoir",
+    "termine_at": 1798055518
+   },
+   {
+    "id": "quete:l_offrande_du_cairn",
+    "titre": "L'offrande du cairn",
+    "rang": "F",
+    "echec": false,
+    "recompenses": {
+     "xp": 250,
+     "cuivre": 0,
+     "items": [
+      {
+       "item": "item:Ecaille_de_mue_imperiale",
+       "poids": 0.3
+      }
+     ]
+    },
+    "giver": "lieu:la_halle_des_fumees_bureau_du_maitre",
+    "termine_at": 1798121092
+   },
+   {
+    "id": "quete:la_halle_des_fumees_bureau_du_maitre_commission_74583a6346da",
+    "titre": "Commission d'éradication : le Loup « Impitoyable »",
+    "rang": "B",
+    "source": "commission",
+    "lieu": "lieu:niflheim_source",
+    "giver": "lieu:la_halle_des_fumees_bureau_du_maitre",
+    "termine_at": 1798123792
+   },
+   {
+    "id": "quete:la_halle_des_fumees_bureau_du_maitre_commission_2460e2db06a9",
+    "titre": "Commission d'éradication : le Loup « Impitoyable »",
+    "rang": "B",
+    "source": "commission",
+    "lieu": "lieu:niflheim_source",
+    "giver": "lieu:la_halle_des_fumees_bureau_du_maitre",
+    "termine_at": 1798124238
+   },
+   {
+    "id": "quete:la_halle_des_fumees_bureau_du_maitre_commission_f998b24da958",
+    "titre": "Commission d'éradication : l'Ifrit « Impitoyable »",
+    "rang": "B",
+    "source": "commission",
+    "lieu": "lieu:muspell_cendres",
+    "giver": "lieu:la_halle_des_fumees_bureau_du_maitre",
+    "termine_at": 1798125081
+   },
+   {
+    "id": "quete:tenir_le_soufflet",
+    "titre": "Tenir le soufflet",
+    "rang": "B",
+    "recompenses": {
+     "xp": 300,
+     "cuivre": 0
+    },
+    "giver": "lieu:la_forge_des_deux_freres",
+    "termine_at": 1798125619
+   },
+   {
+    "id": "quete:la_halle_des_fumees_bureau_du_maitre_commission_0397646014e9",
+    "titre": "Commission d'éradication : le Draugr « Impitoyable »",
+    "rang": "B",
+    "source": "commission",
+    "lieu": "lieu:niflheim_brume",
+    "giver": "lieu:la_halle_des_fumees_bureau_du_maitre",
+    "termine_at": 1798234358
+   },
+   {
+    "id": "quete:gudridr_la_chanteuse",
+    "titre": "Guðríðr la chanteuse",
+    "rang": "C",
+    "echec": false,
+    "recompenses": {
+     "xp": 250,
+     "cuivre": 0,
+     "items": [
+      {
+       "item": "item:Seidstafr",
+       "poids": 1.4
+      }
+     ]
+    },
+    "giver": "lieu:la_halte_des_fumees",
+    "termine_at": 1798290688
+   }
+  ],
+  "rangs_guilde": {
+   "lieu:auxerre": "D",
+   "lieu:lutecia": "S+",
+   "lieu:chartres": "A",
+   "lieu:orleans": "A",
+   "lieu:reykjavik": "A",
+   "lieu:nidaros": "A",
+   "lieu:rome": "S+",
+   "lieu:akureyri": "S+"
+  },
+  "sorts_connus": [],
+  "competences_connues": [
+   "competence:furtivite",
+   "competence:oeil_du_predateur",
+   "competence:frappe_sournoise",
+   "competence:main_froide",
+   "competence:glissade",
+   "competence:pas_feutres",
+   "competence:silhouette_effacee",
+   "competence:detection_des_pieges_assassin",
+   "competence:surineur",
+   "competence:patience_de_l_araignee",
+   "competence:ambidextre_assassin",
+   "competence:reflexes_de_vipere",
+   "competence:desamorcage_des_pieges_assassin",
+   "competence:lame_de_misericorde",
+   "competence:il_de_nuit",
+   "competence:pose_lacet_d_entrave",
+   "competence:maitre_des_ombres",
+   "competence:egorgement",
+   "competence:ombre_parmi_les_ombres",
+   "competence:saignee_silencieuse",
+   "competence:pas_de_l_assassin",
+   "competence:insaisissable",
+   "competence:eventail_de_dagues",
+   "competence:main_de_la_mort",
+   "competence:cur_de_glace",
+   "competence:ombre_incarnee",
+   "competence:maitre_de_la_guilde_noire",
+   "competence:concentration_mortelle",
+   "competence:mort_certaine",
+   "competence:jeu_de_jambes",
+   "competence:fente",
+   "competence:poignet_souple",
+   "competence:elegance",
+   "competence:port_de_tete",
+   "competence:il_de_l_escrimeur",
+   "competence:gentilhomme",
+   "competence:grace_naturelle",
+   "competence:jambes_de_danseur",
+   "competence:coup_d_il",
+   "competence:main_du_prevot",
+   "competence:prestance",
+   "competence:reflexes_de_chat",
+   "competence:garde",
+   "competence:panache",
+   "competence:lame_vivante",
+   "competence:il_de_faucon",
+   "competence:instinct_du_duel"
+  ],
+  "competences_bonus": {
+   "buffs": {
+    "Ag": 53,
+    "F": 13,
+    "Vol": 19,
+    "Int": 15,
+    "Cha": 12,
+    "R": 2
+   },
+   "regen_pv": 0,
+   "regen_pm": 2,
+   "esquive": 50,
+   "detection_pieges": 20,
+   "desamorcage": 20,
+   "buffs_sources": [
+    {
+     "nom": "Œil du prédateur",
+     "icon": "🗡️",
+     "buffs": {
+      "Ag": 2
+     }
+    },
+    {
+     "nom": "Main froide",
+     "icon": "🧊",
+     "buffs": {
+      "Ag": 3
+     }
+    },
+    {
+     "nom": "Surineur",
+     "icon": "🔪",
+     "buffs": {
+      "Ag": 4,
+      "F": 1
+     }
+    },
+    {
+     "nom": "Patience de l'araignée",
+     "icon": "🕷️",
+     "buffs": {
+      "Vol": 5
+     }
+    },
+    {
+     "nom": "Œil de nuit",
+     "icon": "🌙",
+     "buffs": {
+      "Int": 5,
+      "Ag": 1
+     }
+    },
+    {
+     "nom": "Maître des ombres",
+     "icon": "🌑",
+     "buffs": {
+      "Ag": 5,
+      "F": 2
+     }
+    },
+    {
+     "nom": "Main de la mort",
+     "icon": "☠️",
+     "buffs": {
+      "Ag": 5,
+      "F": 5
+     }
+    },
+    {
+     "nom": "Cœur de glace",
+     "icon": "🧊",
+     "buffs": {},
+     "formules": {
+      "Vol": "5+{Int/14}"
+     }
+    },
+    {
+     "nom": "Ombre incarnée",
+     "icon": "👤",
+     "buffs": {
+      "Ag": 5,
+      "F": 5
+     }
+    },
+    {
+     "nom": "Jeu de jambes",
+     "icon": "🤺",
+     "buffs": {
+      "Ag": 2
+     }
+    },
+    {
+     "nom": "Poignet souple",
+     "icon": "🤌",
+     "buffs": {
+      "Ag": 3
+     }
+    },
+    {
+     "nom": "Élégance",
+     "icon": "🎩",
+     "buffs": {
+      "Cha": 3
+     }
+    },
+    {
+     "nom": "Port de tête",
+     "icon": "👑",
+     "buffs": {
+      "Vol": 4
+     }
+    },
+    {
+     "nom": "Gentilhomme",
+     "icon": "🎩",
+     "buffs": {
+      "Cha": 5
+     }
+    },
+    {
+     "nom": "Grâce naturelle",
+     "icon": "🦢",
+     "buffs": {
+      "Ag": 5
+     }
+    },
+    {
+     "nom": "Coup d'œil",
+     "icon": "🎯",
+     "buffs": {
+      "Int": 5
+     }
+    },
+    {
+     "nom": "Main du prévôt",
+     "icon": "✋",
+     "buffs": {
+      "Ag": 5,
+      "Cha": 1
+     }
+    },
+    {
+     "nom": "Prestance",
+     "icon": "🎭",
+     "buffs": {
+      "Ag": 1
+     },
+     "formules": {
+      "Cha": "{Ag/12}"
+     }
+    },
+    {
+     "nom": "Garde",
+     "icon": "🛡️",
+     "buffs": {
+      "Vol": 5,
+      "R": 2
+     }
+    },
+    {
+     "nom": "Panache",
+     "icon": "🪶",
+     "buffs": {
+      "Vol": 5,
+      "Ag": 3
+     }
+    },
+    {
+     "nom": "Lame vivante",
+     "icon": "🗡️",
+     "buffs": {
+      "Ag": 5,
+      "Cha": 3
+     }
+    },
+    {
+     "nom": "Œil de faucon",
+     "icon": "🦅",
+     "buffs": {
+      "Int": 5,
+      "Ag": 4
+     }
+    }
+   ],
+   "auras": [],
+   "formules": {
+    "buffs": {
+     "Vol": "5+{Int/14}",
+     "Cha": "{Ag/12}"
+    }
+   },
+   "ambidextre": 1,
+   "riposte": 1
+  },
+  "intro": {
+   "statut": "terminee",
+   "raison": "famine"
+  },
+  "passages": {
+   "lieu:auxerre": 239,
+   "lieu:auxerre_porte_douve_exterieur03": 3,
+   "lieu:auxerre_porte_douve_interieur03": 3,
+   "lieu:la_tannerie_des_remparts": 1,
+   "lieu:la_couronne_des_pierres_vives": 1,
+   "lieu:la_vielle_et_le_luth": 1,
+   "lieu:le_bastion_de_l_yonne": 73,
+   "lieu:le_bastion_de_l_yonne_interieur": 58,
+   "lieu:le_bastion_de_l_yonne_comptoir": 28,
+   "lieu:fumee_de_l_yonne": 1,
+   "lieu:le_cellier_sale": 6,
+   "lieu:auxerre_porte_douve_interieur02": 31,
+   "lieu:auxerre_porte_douve_exterieur02": 31,
+   "lieu:les_etalages_d_autessiodurum": 31,
+   "lieu:temple_de_malakor02": 1,
+   "lieu:temple_de_malakor": 1,
+   "lieu:l_athanor_de_saint_germain": 10,
+   "lieu:l_enclume_du_rempart": 13,
+   "lieu:la_corde_de_boyau": 3,
+   "lieu:auberge_de_la_tour_de_l_horloge": 7,
+   "lieu:la_corde_tendue": 2,
+   "lieu:le_garde_manger_des_3_fees": 1,
+   "lieu:le_soulier_de_saint_crepin": 4,
+   "lieu:l_etabli_du_faubourg": 4,
+   "lieu:le_fournil_de_l_yonne": 6,
+   "lieu:la_fleche_d_argent": 1,
+   "lieu:la_marmite_du_guet": 3,
+   "lieu:l_empennage_du_rempart": 2,
+   "lieu:la_bricole_et_le_collier": 2,
+   "lieu:la_meche_de_sainte_colombe": 1,
+   "lieu:l_alambic_du_cellier_des_fosses": 2,
+   "lieu:temple_portail_de_saint_austrelin": 13,
+   "lieu:auxerre_porte_douve_interieur01": 3,
+   "lieu:auxerre_porte_douve_exterieur01": 3,
+   "lieu:boucherie_de_la_tour_de_l_horloge": 4,
+   "lieu:auxerre_porte_pont_interieur02": 2,
+   "lieu:auxerre_porte_pont_exterieur02": 1,
+   "lieu:auxerre_porte_pont_exterieur": 1,
+   "lieu:auxerre_porte_pont_interieur": 1,
+   "lieu:le_chanvre_tresse": 2,
+   "lieu:la_cuve_de_cendre": 2,
+   "lieu:l_ivoire_et_le_buis": 2,
+   "lieu:le_joyau_d_auxerre": 2,
+   "lieu:la_gibeciere_d_auxerre": 5,
+   "lieu:l_ossuaire_muet": 1,
+   "lieu:le_suaire_de_cendres": 1,
+   "lieu:l_echope_du_cuir_d_auxerre": 2,
+   "lieu:le_saloir_du_pont": 1,
+   "lieu:l_officine_des_simples": 1,
+   "lieu:la_plume_et_l_encoche": 1,
+   "lieu:le_chaudron_des_brumes": 1,
+   "lieu:le_mithril_de_saint_germain": 1,
+   "lieu:france": 57,
+   "lieu:dun_les_places": 1,
+   "lieu:les_yeux_de_verre": 2,
+   "lieu:la_semelle_du_pelerin": 1,
+   "lieu:le_harnais_de_l_yonne": 1,
+   "lieu:la_navette_d_auxerre": 1,
+   "lieu:le_duvet_d_oie": 2,
+   "lieu:festin_de_la_joyeuse_halfling": 4,
+   "lieu:bureau_du_maitre_de_guilde_d_auxerre": 7,
+   "lieu:escolives": 2,
+   "lieu:temple_portail_de_saint_austrelin_interieur": 4,
+   "lieu:la_couronne_de_mandragore": 1,
+   "lieu:grotte_dans_foret_humide": 1,
+   "lieu:clairiere_de_la_grotte_liberee": 1,
+   "lieu:la_soie_et_le_crin": 1,
+   "lieu:la_cathedrale_saint_etienne_d_auxerre": 2,
+   "lieu:lutecia": 338,
+   "lieu:notre_dame": 23,
+   "lieu:la_maison_des_parfums": 1,
+   "lieu:l_institut_des_humeurs": 11,
+   "lieu:le_grand_relais_des_frontieres_exterieur": 40,
+   "lieu:le_grand_relais_des_frontieres_interieur": 41,
+   "lieu:le_grand_relais_des_frontieres_comptoir": 31,
+   "lieu:l_arsenal_de_lutecia": 42,
+   "lieu:le_grand_athanor": 25,
+   "lieu:auberge_du_palais": 16,
+   "propriete:domaine_edb17ceeb6eb": 1,
+   "lieu:la_piece_de_viande_de_la_montagne": 17,
+   "lieu:le_couperet_du_parvis": 11,
+   "lieu:la_bonne_decoupe_de_la_greve": 4,
+   "lieu:la_cour_des_arches": 24,
+   "lieu:la_grande_officine_de_lutecia": 10,
+   "lieu:la_grande_megisserie": 14,
+   "lieu:l_orfevrerie_royale": 2,
+   "lieu:le_grand_scriptorium_de_lutecia": 5,
+   "lieu:chartres": 89,
+   "lieu:crypte_de_chartres": 11,
+   "lieu:le_coq_de_lutece": 3,
+   "lieu:a_la_main_d_or": 4,
+   "lieu:l_institut_de_thanaturgie": 6,
+   "lieu:le_fournil_royal_de_la_cite": 1,
+   "lieu:le_sceau_des_morts_de_la_montagne": 1,
+   "lieu:la_miche_chaude_de_la_montagne": 1,
+   "lieu:le_grand_relais_des_frontieres_bureau_du_maitre": 9,
+   "lieu:la_miche_de_la_cite": 2,
+   "lieu:les_grandes_halles": 1,
+   "lieu:abbaye_de_jumieges": 5,
+   "lieu:les_archives_des_seuils": 5,
+   "propriete:domaine_98a2925abe0c": 7,
+   "lieu:auberge_de_la_cite": 2,
+   "lieu:la_halle_aux_changes_des_epars": 9,
+   "lieu:le_relais_de_la_beauce_exterieur": 8,
+   "lieu:le_relais_de_la_beauce_interieur": 6,
+   "lieu:le_relais_de_la_beauce_comptoir": 4,
+   "lieu:le_bestiaire_du_tertre": 1,
+   "lieu:le_mortier_alchimique_du_cloitre": 3,
+   "lieu:le_plumier_du_chasseur_de_l_eure": 2,
+   "lieu:la_hampe_de_la_porte_guillaume": 3,
+   "lieu:le_levain_royal_de_saint_andre": 2,
+   "lieu:le_jardin_des_simples_des_epars": 3,
+   "lieu:le_fumoir_des_halles_du_cloitre": 2,
+   "lieu:le_livre_relie_du_pont_bouju": 3,
+   "lieu:aux_deux_fleches": 1,
+   "lieu:le_museum_du_parvis": 5,
+   "propriete:chambre_8a1fcd7e3dfa": 19,
+   "lieu:orleans": 29,
+   "lieu:orleans_temple_sainte_croix": 3,
+   "lieu:le_cable_des_gabarres": 1,
+   "lieu:le_relais_de_la_loire_exterieur": 7,
+   "lieu:le_relais_de_la_loire_interieur": 7,
+   "lieu:le_relais_de_la_loire_comptoir": 8,
+   "lieu:le_relais_de_la_loire_bureau_du_maitre": 4,
+   "lieu:orleans_temple_tourelles": 3,
+   "lieu:orleans_bourgogne": 8,
+   "lieu:la_gibeciere_du_passeur": 1,
+   "lieu:orleans_temple_saint_loup": 3,
+   "lieu:l_enclume_des_tourelles": 1,
+   "lieu:les_halles_du_martroi": 1,
+   "lieu:la_maison_de_negoce_des_gabarres": 1,
+   "lieu:le_manche_du_tertre": 1,
+   "lieu:la_bonne_fleche_de_saint_andre": 1,
+   "lieu:la_coiffe_a_plumes_du_tertre": 1,
+   "lieu:le_bain_de_tan_de_la_basse_ville": 1,
+   "lieu:le_crane_noir_de_saint_andre": 1,
+   "lieu:le_relais_de_la_beauce_bureau_du_maitre": 2,
+   "lieu:le_billot_noir_de_la_porte_guillaume": 9,
+   "lieu:la_cuve_du_tertre": 1,
+   "lieu:la_pierre_tombale_des_epars": 2,
+   "lieu:la_lame_d_acier_du_pont_bouju": 6,
+   "lieu:le_mortier_d_or_de_la_basse_ville": 1,
+   "lieu:le_bain_parfume_du_cloitre": 1,
+   "lieu:le_lissier_du_cloitre": 1,
+   "lieu:la_bonne_miche_du_tertre": 1,
+   "lieu:le_cabinet_des_gemmes_du_cloitre": 5,
+   "lieu:la_maison_du_maroquin_de_saint_andre": 4,
+   "lieu:l_enclume_de_la_montagne": 2,
+   "lieu:le_poids_du_roi_du_parvis": 9,
+   "lieu:montmartre": 3,
+   "lieu:le_relais_de_l_eure": 1,
+   "lieu:la_sangle_du_pont_bouju": 1,
+   "lieu:la_bonne_chaussure_de_la_basse_ville": 1,
+   "lieu:la_besogne_des_halles": 2,
+   "lieu:la_maison_des_epis": 1,
+   "lieu:le_billot_des_ecoles": 2,
+   "lieu:la_pesee_juste_de_la_montagne": 1,
+   "lieu:les_ateliers_de_convergence": 8,
+   "lieu:cave_aux_cinq_arches": 4,
+   "lieu:maison_pliee": 3,
+   "lieu:seuil_de_la_boite": 4,
+   "lieu:le_billot_noir_du_petit_pont": 1,
+   "lieu:notre_dame_portail": 21,
+   "lieu:le_chai_du_petit_pont": 1,
+   "lieu:le_grand_scriptorium_de_la_cite": 6,
+   "lieu:auberge_de_la_greve": 8,
+   "lieu:la_marmite_de_la_seine": 1,
+   "lieu:le_grand_fourneau_de_la_greve": 1,
+   "lieu:enclos_du_temple": 4,
+   "lieu:galerie_du_commandeur": 1,
+   "lieu:antichambre_de_l_arche": 1,
+   "lieu:devant_la_porte_refermee": 1,
+   "lieu:l_etui_a_dague_du_petit_pont": 1,
+   "lieu:la_table_sonore_du_parvis": 1,
+   "lieu:le_velin_de_la_seine": 1,
+   "lieu:seuil_de_mu": 13,
+   "lieu:mu": 150,
+   "lieu:marche_du_dome": 39,
+   "lieu:quai_des_pecheurs_de_mu": 16,
+   "lieu:jardins_de_la_paroi": 6,
+   "lieu:porte_condamnee_de_la_sentinelle": 7,
+   "lieu:fare_des_marees": 14,
+   "lieu:chambre_exterieure_de_la_structure": 5,
+   "lieu:sanctuaire_noye_de_tangaroa": 3,
+   "lieu:conseil_et_templiers_de_mu": 13,
+   "lieu:institut_de_mu": 22,
+   "lieu:forge_de_resonance_de_mu": 7,
+   "lieu:depot_de_maintenance_condamne": 3,
+   "lieu:salle_des_cartes_de_mu": 7,
+   "lieu:ouvrages_de_la_peripherie": 11,
+   "lieu:temple_de_tangaroa_de_mu": 7,
+   "lieu:atelier_d_artefacts_de_mu": 2,
+   "lieu:atelier_du_souffleur_de_vasques": 5,
+   "lieu:sas_des_jardiniers": 1,
+   "lieu:chambre_hydraulique_oubliee": 5,
+   "lieu:boucherie_des_failles_de_mu": 7,
+   "lieu:reserve_des_registres_de_mu": 6,
+   "lieu:siege_d_enmebulugga_de_mu": 30,
+   "lieu:ancienne_salle_des_releves": 2,
+   "lieu:reseau_ancien_de_mu": 7,
+   "lieu:chambre_du_sceau": 6,
+   "lieu:antre_d_echidna": 2,
+   "lieu:salle_des_harmoniques_de_mu": 16,
+   "lieu:siege_d_uanna_de_mu": 2,
+   "lieu:auberge_des_halles": 1,
+   "implantation:053a5f914eb5": 1,
+   "lieu:hallgrimskirkja": 25,
+   "lieu:sanctuaire_portail_de_nidaros": 15,
+   "lieu:bruges": 11,
+   "lieu:plaine_europeenne": 2,
+   "lieu:rhemi": 5,
+   "lieu:au_bon_vigneron": 1,
+   "lieu:la_toison_du_sacre": 1,
+   "lieu:le_joyau_de_la_vesle": 1,
+   "lieu:auberge_du_sacre": 1,
+   "lieu:reykjavik": 388,
+   "lieu:la_halle_des_fumees_exterieur": 50,
+   "lieu:la_halle_des_fumees_interieur": 51,
+   "lieu:la_halle_des_fumees_comptoir": 44,
+   "lieu:la_halle_des_fumees_bureau_du_maitre": 17,
+   "lieu:la_fleche_d_arnarholl": 4,
+   "lieu:la_panse_de_mouton_d_arnarholl": 28,
+   "lieu:les_sechoirs_d_orfirisey": 2,
+   "lieu:les_peaux_de_phoque_du_port": 7,
+   "lieu:la_fumee_de_tourbe_du_port": 1,
+   "lieu:commanderie_de_reykjavik": 4,
+   "lieu:la_grande_soufriere_des_fumees": 43,
+   "lieu:l_enclume_de_la_tour": 16,
+   "lieu:le_velin_des_sagas_de_la_tour": 2,
+   "lieu:le_lichen_de_la_tour": 5,
+   "lieu:le_pain_des_sources": 4,
+   "lieu:islande": 44,
+   "lieu:le_creuset_jaune_des_fumees": 4,
+   "lieu:porte_du_nord_de_reykjavik": 36,
+   "lieu:le_comptoir_de_l_esja": 23,
+   "lieu:le_trophee_de_chasse_de_l_esja": 2,
+   "lieu:la_pierre_de_soleil_de_l_etang": 2,
+   "lieu:le_duvet_d_eider_de_l_etang": 1,
+   "lieu:le_haras_des_laveuses": 1,
+   "lieu:forteresse_de_l_hekla": 27,
+   "lieu:cour_de_la_forteresse_de_l_hekla": 103,
+   "lieu:l_ecorcherie_du_seuil": 30,
+   "lieu:le_comptoir_de_la_porte_de_fer": 31,
+   "lieu:cavite_du_malebranche": 1,
+   "lieu:au_long_navire_de_la_baie": 3,
+   "lieu:forteresse_portail_d_akureyri": 22,
+   "lieu:akureyri": 12,
+   "lieu:seuil_de_l_hekla": 52,
+   "lieu:cellules_de_la_forteresse_de_l_hekla": 2,
+   "lieu:haut_enfer": 44,
+   "lieu:rive_de_l_acheron": 32,
+   "lieu:corniches_du_vent": 19,
+   "lieu:fange_de_la_gourmandise": 15,
+   "lieu:salle_du_festin": 14,
+   "lieu:porte_du_festin": 16,
+   "lieu:arene_de_l_avarice": 19,
+   "lieu:passerelles_du_styx": 14,
+   "lieu:les_grottes_du_hraun": 4,
+   "lieu:la_salle_des_ulfhednar": 5,
+   "lieu:la_laine_brute_des_laveuses": 1,
+   "lieu:le_hof_des_sources": 8,
+   "lieu:l_arsenal_des_ulfhednar_d_arnarholl": 32,
+   "lieu:le_cuir_des_dragons_tombes_de_l_esja": 33,
+   "lieu:la_halle_d_ingolfur": 10,
+   "lieu:la_marmite_des_pecheurs_de_la_baie": 2,
+   "lieu:le_vadmal_et_l_eider_des_laveuses": 3,
+   "lieu:le_cabinet_des_grands_volants_de_l_etang": 15,
+   "lieu:la_serre_chaude_des_fumees": 3,
+   "lieu:la_halte_des_fumees": 12,
+   "lieu:tertre_de_karr": 2,
+   "lieu:la_corne_a_hydromel_du_port": 3,
+   "lieu:cairn_du_glacier": 3,
+   "lieu:portes_de_dite": 8,
+   "lieu:champ_des_tombeaux": 9,
+   "lieu:tour_des_furies": 3,
+   "lieu:la_pesee_juste_du_martroi": 1,
+   "lieu:comptoir_d_aroha_de_mu": 3,
+   "lieu:ecrin_de_pania_de_mu": 3,
+   "lieu:etal_de_ngaio_de_mu": 3,
+   "lieu:flacons_de_mareikura_de_mu": 2,
+   "propriete:chambre_a411d458b151": 23,
+   "lieu:la_cuve_de_la_cite": 1,
+   "lieu:cour_des_miracles": 1,
+   "lieu:porte_des_tombeaux": 3,
+   "lieu:rive_du_phlegethon": 3,
+   "lieu:foret_des_suicides": 4,
+   "lieu:desert_de_feu": 4,
+   "lieu:fosse_de_poix": 3,
+   "lieu:fosse_des_serpents": 3,
+   "lieu:ponts_des_flammes": 5,
+   "lieu:puits_des_geants": 4,
+   "lieu:bord_du_puits_des_geants": 4,
+   "lieu:coeur_du_cocyte": 3,
+   "lieu:chambres_du_vent": 1,
+   "lieu:charnier_aux_mouches": 1,
+   "lieu:salle_des_coffres": 1,
+   "lieu:basses_eaux_du_styx": 1,
+   "lieu:rues_de_dite": 1,
+   "lieu:choeur_renverse": 3,
+   "lieu:derriere_le_portail_de_jumieges": 4,
+   "propriete:logement_415785a1137d": 1,
+   "lieu:clairiere_des_musiciens": 1,
+   "lieu:camp_des_legions": 1,
+   "lieu:loge_des_destinees": 1,
+   "lieu:galerie_du_froid": 1,
+   "lieu:issue_dans_la_glace": 2,
+   "lieu:nidaros": 9,
+   "lieu:la_maison_des_partants_exterieur": 4,
+   "lieu:la_maison_des_partants_interieur": 5,
+   "lieu:la_maison_des_partants_comptoir": 4,
+   "lieu:la_maison_des_partants_bureau_du_maitre": 1,
+   "lieu:la_halle_du_roi_nidaros": 1,
+   "lieu:la_halle_de_hladir": 1,
+   "lieu:scandinavie_meridionale": 3,
+   "lieu:laponie": 1,
+   "lieu:la_derniere_soupe_de_skipakrok": 1,
+   "lieu:dimmuborgir": 6,
+   "lieu:la_forge_des_deux_freres": 3,
+   "lieu:le_mortier_des_deux_crues": 1,
+   "lieu:italie": 2,
+   "lieu:rome": 78,
+   "lieu:colisee": 10,
+   "lieu:bibliotheque_du_senat": 3,
+   "lieu:porte_du_capitole": 3,
+   "lieu:pantheon_de_rome": 3,
+   "lieu:basilique_saint_pierre": 2,
+   "lieu:chateau_saint_ange": 5,
+   "lieu:la_maison_des_sept_collines_exterieur": 5,
+   "lieu:la_maison_des_sept_collines_interieur": 5,
+   "lieu:la_maison_des_sept_collines_comptoir": 5,
+   "lieu:la_maison_des_sept_collines_bureau_du_maitre": 3,
+   "lieu:colisee_deux_portes": 1,
+   "lieu:colisee_geoles": 1,
+   "lieu:colisee_infirmerie": 1,
+   "lieu:colisee_loge": 1,
+   "lieu:colisee_machines": 2,
+   "lieu:colisee_salle_d_armes": 1,
+   "lieu:colisee_salle_des_nettoyeurs": 1,
+   "lieu:la_menagerie_morte_du_colisee": 1,
+   "lieu:le_vaincu_du_colisee": 1,
+   "lieu:la_derniere_amphore_du_colisee": 1,
+   "lieu:l_armurerie_des_jeux_du_colisee": 1,
+   "lieu:la_part_du_lion_du_colisee": 1,
+   "lieu:les_des_d_ivoire_de_suburre": 2,
+   "lieu:la_soif_sans_fin_de_suburre": 1,
+   "lieu:la_bourse_vide_de_suburre": 1,
+   "lieu:maison_des_lampes_de_suburre": 2,
+   "lieu:le_lendemain_difficile_de_suburre": 1,
+   "lieu:atelier_de_filocalus": 2,
+   "lieu:les_statues_sans_visage_du_pantheon": 1,
+   "lieu:le_veau_d_or_du_pantheon": 1,
+   "lieu:la_derniere_toilette_du_pantheon": 1,
+   "lieu:le_banquet_perpetuel_du_pantheon": 1,
+   "lieu:l_etabli_des_trois_freres_du_champ_de_mars": 1,
+   "lieu:le_silence_des_copistes_de_saint_pierre": 1,
+   "lieu:l_hospice_des_marcheurs_du_borgo": 1,
+   "lieu:la_memoire_des_pontifes_du_vatican": 1,
+   "lieu:l_infirmerie_des_gardiens_du_vatican": 1,
+   "lieu:les_lauriers_de_la_louve": 1,
+   "lieu:le_dortoir_blanc_de_saint_pierre": 1,
+   "lieu:la_note_juste_du_vatican": 1,
+   "lieu:la_cire_blanche_de_saint_pierre": 1,
+   "lieu:l_hospice_de_la_cle_de_saint_ange": 1,
+   "lieu:l_epee_au_repos_de_saint_ange": 1,
+   "lieu:le_lin_blanc_de_saint_pierre": 1,
+   "lieu:la_juste_mesure_du_borgo": 1,
+   "lieu:sainte_sophie": 1,
+   "lieu:les_langues_de_flamants_de_suburre": 1,
+   "lieu:antichambre_de_marozia": 3,
+   "lieu:salle_du_grand_banquet": 1,
+   "lieu:chantier_du_triomphe": 2,
+   "lieu:curie_du_senat": 4,
+   "lieu:la_pourpre_et_la_soie_du_forum": 1,
+   "lieu:les_bains_de_lait_du_palatin": 3,
+   "lieu:le_cabinet_des_merveilles_du_palatin": 1,
+   "lieu:quai_aux_grains_de_ripa": 3,
+   "lieu:le_four_de_quartier_de_l_aventin": 1,
+   "lieu:le_palais_de_sucre_du_palatin": 1,
+   "lieu:la_marmite_de_la_nonna_du_trastevere": 1,
+   "lieu:la_croute_noire_du_trastevere": 1,
+   "lieu:ruelle_des_porteuses_d_eau": 3,
+   "lieu:commanderie_du_temple_de_jerusalem": 1,
+   "lieu:le_refuge_du_fjord_exterieur": 4,
+   "lieu:le_refuge_du_fjord_interieur": 3,
+   "lieu:le_refuge_du_fjord_comptoir": 2,
+   "lieu:le_refuge_du_fjord_bureau_du_maitre": 1
+  },
+  "pnj_present": {
+   "lieu": "lieu:nidaros",
+   "characters": []
+  },
+  "objets_au_sol": [],
+  "ressource_recoltable": {
+   "item": "item:Pin_sylvestre",
+   "poids": 7349.47
+  },
+  "transport_offert": null,
+  "escorte_offerte": null,
+  "groupe": [],
+  "focalisation": null,
+  "bestiaire": {
+   "espece:ecureuil": {
+    "vu_at": 1792092409,
+    "combats": 25,
+    "tues": 25,
+    "lieux": [
+     {
+      "id": "lieu:auxerre",
+      "label": "Auxerre"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     },
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     },
+     {
+      "id": "lieu:scandinavie_meridionale",
+      "label": "Scandinavie méridionale"
+     }
+    ]
+   },
+   "espece:renard": {
+    "vu_at": 1792092519,
+    "combats": 49,
+    "tues": 59,
+    "lieux": [
+     {
+      "id": "lieu:auxerre",
+      "label": "Auxerre"
+     },
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     },
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     },
+     {
+      "id": "lieu:scandinavie_meridionale",
+      "label": "Scandinavie méridionale"
+     }
+    ]
+   },
+   "espece:serpent": {
+    "vu_at": 1792092519,
+    "combats": 29,
+    "tues": 30,
+    "lieux": [
+     {
+      "id": "lieu:auxerre",
+      "label": "Auxerre"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     },
+     {
+      "id": "lieu:italie",
+      "label": "Italie"
+     }
+    ]
+   },
+   "espece:lievre": {
+    "vu_at": 1792093062,
+    "combats": 71,
+    "tues": 180,
+    "lieux": [
+     {
+      "id": "lieu:auxerre",
+      "label": "Auxerre"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     },
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:chartres",
+      "label": "Chartres"
+     },
+     {
+      "id": "lieu:rhemi",
+      "label": "Reims"
+     }
+    ]
+   },
+   "espece:loup": {
+    "vu_at": 1792093106,
+    "combats": 75,
+    "tues": 111,
+    "lieux": [
+     {
+      "id": "lieu:auxerre",
+      "label": "Auxerre"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     },
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:chartres",
+      "label": "Chartres"
+     },
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     }
+    ]
+   },
+   "espece:petits_animaux_divers": {
+    "vu_at": 1792093106,
+    "combats": 47,
+    "tues": 95,
+    "lieux": [
+     {
+      "id": "lieu:auxerre",
+      "label": "Auxerre"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     },
+     {
+      "id": "lieu:chartres",
+      "label": "Chartres"
+     },
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     }
+    ]
+   },
+   "espece:cerf": {
+    "vu_at": 1792093762,
+    "combats": 31,
+    "tues": 15,
+    "lieux": [
+     {
+      "id": "lieu:auxerre",
+      "label": "Auxerre"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     },
+     {
+      "id": "lieu:chartres",
+      "label": "Chartres"
+     },
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:italie",
+      "label": "Italie"
+     }
+    ]
+   },
+   "espece:sanglier": {
+    "vu_at": 1792093806,
+    "combats": 25,
+    "tues": 12,
+    "lieux": [
+     {
+      "id": "lieu:auxerre",
+      "label": "Auxerre"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     },
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:italie",
+      "label": "Italie"
+     }
+    ]
+   },
+   "espece:gobelin": {
+    "vu_at": 1793568938,
+    "combats": 23,
+    "tues": 22,
+    "lieux": [
+     {
+      "id": "lieu:auxerre",
+      "label": "Auxerre"
+     },
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:temple_portail_de_saint_austrelin_interieur",
+      "label": "Le portail du Temple‑Portail de Saint‑Austrelin"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     },
+     {
+      "id": "lieu:chartres",
+      "label": "Chartres"
+     }
+    ]
+   },
+   "espece:loup_garou": {
+    "vu_at": 1793734175,
+    "combats": 2,
+    "tues": 2,
+    "lieux": [
+     {
+      "id": "lieu:dun_les_places",
+      "label": "Dun-les-Places"
+     }
+    ]
+   },
+   "espece:chauve_souris": {
+    "vu_at": 1793736989,
+    "combats": 10,
+    "tues": 13,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:grand_sanglier": {
+    "vu_at": 1793819467,
+    "combats": 8,
+    "tues": 8,
+    "lieux": [
+     {
+      "id": "lieu:auxerre",
+      "label": "Auxerre"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     },
+     {
+      "id": "lieu:chartres",
+      "label": "Chartres"
+     },
+     {
+      "id": "lieu:orleans_temple_saint_loup",
+      "label": "Le temple de Saint-Loup"
+     },
+     {
+      "id": "lieu:italie",
+      "label": "Italie"
+     }
+    ]
+   },
+   "espece:strigoi": {
+    "vu_at": 1793820911,
+    "combats": 2,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:escolives",
+      "label": "Escolives"
+     }
+    ]
+   },
+   "espece:rat_geant": {
+    "vu_at": 1793907844,
+    "combats": 2,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:temple_portail_de_saint_austrelin_interieur",
+      "label": "Le portail du Temple‑Portail de Saint‑Austrelin"
+     }
+    ]
+   },
+   "espece:gobelin_chamanique": {
+    "vu_at": 1793907844,
+    "combats": 19,
+    "tues": 20,
+    "lieux": [
+     {
+      "id": "lieu:temple_portail_de_saint_austrelin_interieur",
+      "label": "Le portail du Temple‑Portail de Saint‑Austrelin"
+     },
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     },
+     {
+      "id": "lieu:italie",
+      "label": "Italie"
+     }
+    ]
+   },
+   "espece:araignee_geante": {
+    "vu_at": 1794058877,
+    "combats": 9,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:temple_portail_de_saint_austrelin_interieur",
+      "label": "Le portail du Temple‑Portail de Saint‑Austrelin"
+     },
+     {
+      "id": "lieu:orleans_temple_saint_loup",
+      "label": "Le temple de Saint-Loup"
+     },
+     {
+      "id": "lieu:auxerre",
+      "label": "Forêt dense (Auxerre)",
+      "oui_dire": true
+     }
+    ]
+   },
+   "espece:loup_geant": {
+    "vu_at": 1794077969,
+    "combats": 2,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:grotte_dans_foret_humide",
+      "label": "Grotte dans la forêt humide"
+     },
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:chauve_souris_geante": {
+    "vu_at": 1794080408,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:temple_portail_de_saint_austrelin_interieur",
+      "label": "Le portail du Temple‑Portail de Saint‑Austrelin"
+     }
+    ]
+   },
+   "espece:goule": {
+    "vu_at": 1794123684,
+    "combats": 9,
+    "tues": 27,
+    "lieux": [
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     },
+     {
+      "id": "lieu:fange_de_la_gourmandise",
+      "label": "La fange de la gourmandise"
+     },
+     {
+      "id": "lieu:salle_du_festin",
+      "label": "La salle du festin"
+     }
+    ]
+   },
+   "espece:dryade": {
+    "vu_at": 1794156790,
+    "combats": 3,
+    "tues": 4,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:chartres",
+      "label": "Chartres"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutècia"
+     }
+    ]
+   },
+   "espece:dragon": {
+    "vu_at": 1794158605,
+    "combats": 8,
+    "tues": 4,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     }
+    ]
+   },
+   "espece:vouivre": {
+    "vu_at": 1794158605,
+    "combats": 3,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:basilic": {
+    "vu_at": 1794158605,
+    "combats": 1,
+    "tues": 0,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:bete_du_gevaudan": {
+    "vu_at": 1794158653,
+    "combats": 1,
+    "tues": 0,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:chimere": {
+    "vu_at": 1794158653,
+    "combats": 4,
+    "tues": 0,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:comte_vampire": {
+    "vu_at": 1794158750,
+    "combats": 8,
+    "tues": 4,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     }
+    ]
+   },
+   "espece:harpie": {
+    "vu_at": 1794158823,
+    "combats": 7,
+    "tues": 9,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     }
+    ]
+   },
+   "espece:hippogriffe": {
+    "vu_at": 1794158838,
+    "combats": 2,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:manticore": {
+    "vu_at": 1794158838,
+    "combats": 3,
+    "tues": 0,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:serpent_geant": {
+    "vu_at": 1794158866,
+    "combats": 4,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:orleans_temple_tourelles",
+      "label": "Le temple des Tourelles"
+     }
+    ]
+   },
+   "espece:nosferatu": {
+    "vu_at": 1794158866,
+    "combats": 3,
+    "tues": 0,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:aigle_geant": {
+    "vu_at": 1794158877,
+    "combats": 10,
+    "tues": 9,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     },
+     {
+      "id": "lieu:italie",
+      "label": "Italie"
+     },
+     {
+      "id": "lieu:scandinavie_meridionale",
+      "label": "Scandinavie méridionale"
+     }
+    ]
+   },
+   "espece:petit_dragon": {
+    "vu_at": 1794158900,
+    "combats": 22,
+    "tues": 24,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     },
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     }
+    ]
+   },
+   "espece:gorgone": {
+    "vu_at": 1794158921,
+    "combats": 5,
+    "tues": 2,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:minotaure": {
+    "vu_at": 1794158972,
+    "combats": 12,
+    "tues": 24,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:crypte_de_chartres",
+      "label": "La crypte de Chartres"
+     }
+    ]
+   },
+   "espece:cockatrice": {
+    "vu_at": 1794159053,
+    "combats": 2,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:oiseaux_de_proies": {
+    "vu_at": 1794172920,
+    "combats": 3,
+    "tues": 4,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:geant_ou_titan": {
+    "vu_at": 1794227110,
+    "combats": 2,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:bord_du_puits_des_geants",
+      "label": "Le bord du puits"
+     }
+    ]
+   },
+   "espece:demon_mineur": {
+    "vu_at": 1794257322,
+    "combats": 27,
+    "tues": 42,
+    "lieux": [
+     {
+      "id": "lieu:abbaye_de_jumieges",
+      "label": "Les ruines de l'abbaye de Jumièges"
+     },
+     {
+      "id": "lieu:portes_de_dite",
+      "label": "Les portes de Dité"
+     },
+     {
+      "id": "lieu:champ_des_tombeaux",
+      "label": "Le champ des tombeaux"
+     },
+     {
+      "id": "lieu:rive_de_l_acheron",
+      "label": "La rive de l'Achéron"
+     },
+     {
+      "id": "lieu:salle_des_coffres",
+      "label": "La salle des coffres"
+     }
+    ]
+   },
+   "espece:gargouille": {
+    "vu_at": 1794343737,
+    "combats": 9,
+    "tues": 12,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     }
+    ]
+   },
+   "espece:mimique": {
+    "vu_at": 1794388925,
+    "combats": 8,
+    "tues": 7,
+    "lieux": [
+     {
+      "id": "lieu:crypte_de_chartres",
+      "label": "La crypte de Chartres"
+     },
+     {
+      "id": "lieu:salle_des_coffres",
+      "label": "La salle des coffres"
+     }
+    ]
+   },
+   "espece:homme_arbre": {
+    "vu_at": 1794430830,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:orleans_temple_saint_loup",
+      "label": "Le temple de Saint-Loup"
+     }
+    ]
+   },
+   "espece:naiade": {
+    "vu_at": 1794462698,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:orleans_temple_tourelles",
+      "label": "Le temple des Tourelles"
+     }
+    ]
+   },
+   "espece:ondin": {
+    "vu_at": 1794462698,
+    "combats": 8,
+    "tues": 18,
+    "lieux": [
+     {
+      "id": "lieu:orleans_temple_tourelles",
+      "label": "Le temple des Tourelles"
+     },
+     {
+      "id": "lieu:chartres",
+      "label": "Chartres"
+     },
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     },
+     {
+      "id": "lieu:nidaros",
+      "label": "Nidaros"
+     }
+    ]
+   },
+   "espece:marid": {
+    "vu_at": 1794462698,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:orleans_temple_tourelles",
+      "label": "Le temple des Tourelles"
+     }
+    ]
+   },
+   "espece:squelette": {
+    "vu_at": 1794644097,
+    "combats": 3,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     }
+    ]
+   },
+   "espece:golem_de_chair": {
+    "vu_at": 1794647396,
+    "combats": 1,
+    "tues": 2,
+    "lieux": [
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     }
+    ]
+   },
+   "espece:vampire": {
+    "vu_at": 1794647396,
+    "combats": 2,
+    "tues": 2,
+    "lieux": [
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     }
+    ]
+   },
+   "espece:homme_au_sac": {
+    "vu_at": 1795159609,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:maison_pliee",
+      "label": "La maison pliée"
+     }
+    ]
+   },
+   "espece:nopperabo": {
+    "vu_at": 1795159609,
+    "combats": 1,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:maison_pliee",
+      "label": "La maison pliée"
+     }
+    ]
+   },
+   "espece:rapaces": {
+    "vu_at": 1795271741,
+    "combats": 76,
+    "tues": 94,
+    "lieux": [
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     },
+     {
+      "id": "lieu:rhemi",
+      "label": "Reims"
+     },
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     },
+     {
+      "id": "lieu:la_salle_des_ulfhednar",
+      "label": "La Salle des Ulfheðnar"
+     },
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     }
+    ]
+   },
+   "espece:fantome": {
+    "vu_at": 1795284565,
+    "combats": 1,
+    "tues": 2,
+    "lieux": [
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutecia"
+     }
+    ]
+   },
+   "espece:penanggalan": {
+    "vu_at": 1795366195,
+    "combats": 1,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:antichambre_de_l_arche",
+      "label": "L'antichambre de l'arche"
+     }
+    ]
+   },
+   "espece:troll": {
+    "vu_at": 1795879364,
+    "combats": 21,
+    "tues": 60,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France",
+      "oui_dire": true
+     },
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     },
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     },
+     {
+      "id": "lieu:scandinavie_meridionale",
+      "label": "Scandinavie méridionale"
+     }
+    ]
+   },
+   "espece:naga": {
+    "vu_at": 1795896899,
+    "combats": 2,
+    "tues": 5,
+    "lieux": [
+     {
+      "id": "lieu:ouvrages_de_la_peripherie",
+      "label": "Les ouvrages de la périphérie"
+     },
+     {
+      "id": "lieu:chambre_du_sceau",
+      "label": "La chambre du sceau"
+     }
+    ]
+   },
+   "espece:murene_geante": {
+    "vu_at": 1795900096,
+    "combats": 3,
+    "tues": 5,
+    "lieux": [
+     {
+      "id": "lieu:jardins_de_la_paroi",
+      "label": "Les jardins de la paroi"
+     },
+     {
+      "id": "lieu:chambre_du_sceau",
+      "label": "La chambre du sceau"
+     },
+     {
+      "id": "lieu:mu",
+      "label": "Mu"
+     }
+    ]
+   },
+   "espece:dullahan": {
+    "vu_at": 1796333373,
+    "combats": 4,
+    "tues": 5,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:griffon": {
+    "vu_at": 1796335863,
+    "combats": 8,
+    "tues": 12,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     },
+     {
+      "id": "lieu:italie",
+      "label": "Italie"
+     }
+    ]
+   },
+   "espece:boeufs_musques": {
+    "vu_at": 1796483411,
+    "combats": 8,
+    "tues": 5,
+    "lieux": [
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     }
+    ]
+   },
+   "espece:elementaux": {
+    "vu_at": 1796484953,
+    "combats": 9,
+    "tues": 16,
+    "lieux": [
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     },
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     }
+    ]
+   },
+   "espece:triton": {
+    "vu_at": 1796485653,
+    "combats": 3,
+    "tues": 7,
+    "lieux": [
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     }
+    ]
+   },
+   "espece:salamandre_de_braise": {
+    "vu_at": 1796509739,
+    "combats": 8,
+    "tues": 28,
+    "lieux": [
+     {
+      "id": "lieu:porte_du_nord_de_reykjavik",
+      "label": "La porte du Nord"
+     }
+    ]
+   },
+   "espece:ifrit": {
+    "vu_at": 1796509739,
+    "combats": 6,
+    "tues": 5,
+    "lieux": [
+     {
+      "id": "lieu:porte_du_nord_de_reykjavik",
+      "label": "La porte du Nord"
+     }
+    ]
+   },
+   "espece:fils_de_muspell": {
+    "vu_at": 1796509739,
+    "combats": 7,
+    "tues": 6,
+    "lieux": [
+     {
+      "id": "lieu:porte_du_nord_de_reykjavik",
+      "label": "La porte du Nord"
+     }
+    ]
+   },
+   "espece:gobelin_des_marais": {
+    "vu_at": 1796534910,
+    "combats": 8,
+    "tues": 20,
+    "lieux": [
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     },
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     }
+    ]
+   },
+   "espece:malebranche": {
+    "vu_at": 1796542785,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:cavite_du_malebranche",
+      "label": "La cavité du volcan"
+     }
+    ]
+   },
+   "espece:rennes": {
+    "vu_at": 1796545046,
+    "combats": 15,
+    "tues": 10,
+    "lieux": [
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     },
+     {
+      "id": "lieu:scandinavie_meridionale",
+      "label": "Scandinavie méridionale"
+     },
+     {
+      "id": "lieu:nidaros",
+      "label": "Nidaros"
+     }
+    ]
+   },
+   "espece:revenant": {
+    "vu_at": 1796595260,
+    "combats": 4,
+    "tues": 10,
+    "lieux": [
+     {
+      "id": "lieu:forteresse_portail_d_akureyri",
+      "label": "La forteresse-portail"
+     }
+    ]
+   },
+   "espece:draugr": {
+    "vu_at": 1796595260,
+    "combats": 8,
+    "tues": 10,
+    "lieux": [
+     {
+      "id": "lieu:forteresse_portail_d_akureyri",
+      "label": "La forteresse-portail"
+     },
+     {
+      "id": "lieu:tertre_de_karr",
+      "label": "Le tertre de Kárr"
+     },
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     }
+    ]
+   },
+   "espece:hrimthurs": {
+    "vu_at": 1796595260,
+    "combats": 5,
+    "tues": 4,
+    "lieux": [
+     {
+      "id": "lieu:forteresse_portail_d_akureyri",
+      "label": "La forteresse-portail"
+     }
+    ]
+   },
+   "espece:ours_polaire": {
+    "vu_at": 1796644599,
+    "combats": 18,
+    "tues": 12,
+    "lieux": [
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     },
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     }
+    ]
+   },
+   "espece:charon": {
+    "vu_at": 1796675027,
+    "combats": 16,
+    "tues": 16,
+    "lieux": [
+     {
+      "id": "lieu:rive_de_l_acheron",
+      "label": "La rive de l'Achéron"
+     }
+    ]
+   },
+   "espece:lonza": {
+    "vu_at": 1796675129,
+    "combats": 17,
+    "tues": 20,
+    "lieux": [
+     {
+      "id": "lieu:corniches_du_vent",
+      "label": "Les corniches du vent"
+     }
+    ]
+   },
+   "espece:minos": {
+    "vu_at": 1796675556,
+    "combats": 3,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:corniches_du_vent",
+      "label": "Les corniches du vent"
+     }
+    ]
+   },
+   "espece:ciacco": {
+    "vu_at": 1796801421,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:salle_du_festin",
+      "label": "La salle du festin"
+     }
+    ]
+   },
+   "espece:louve_maigre": {
+    "vu_at": 1796802531,
+    "combats": 16,
+    "tues": 9,
+    "lieux": [
+     {
+      "id": "lieu:arene_de_l_avarice",
+      "label": "L'arène de l'avarice"
+     }
+    ]
+   },
+   "espece:plutus": {
+    "vu_at": 1796848035,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:arene_de_l_avarice",
+      "label": "L'arène de l'avarice"
+     }
+    ]
+   },
+   "espece:demon_guerrier_du_styx": {
+    "vu_at": 1796850070,
+    "combats": 16,
+    "tues": 10,
+    "lieux": [
+     {
+      "id": "lieu:passerelles_du_styx",
+      "label": "Les passerelles du Styx"
+     }
+    ]
+   },
+   "espece:goule_de_la_fange": {
+    "vu_at": 1796855193,
+    "combats": 14,
+    "tues": 18,
+    "lieux": [
+     {
+      "id": "lieu:fange_de_la_gourmandise",
+      "label": "La fange de la gourmandise"
+     }
+    ]
+   },
+   "espece:orc": {
+    "vu_at": 1796938347,
+    "combats": 16,
+    "tues": 32,
+    "lieux": [
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     },
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     }
+    ]
+   },
+   "espece:wyvern": {
+    "vu_at": 1796938644,
+    "combats": 9,
+    "tues": 11,
+    "lieux": [
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     },
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     },
+     {
+      "id": "lieu:italie",
+      "label": "Italie"
+     }
+    ]
+   },
+   "espece:poissons_mammiferes_marins": {
+    "vu_at": 1797019039,
+    "combats": 1,
+    "tues": 2,
+    "lieux": [
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     }
+    ]
+   },
+   "espece:ours": {
+    "vu_at": 1797194821,
+    "combats": 4,
+    "tues": 5,
+    "lieux": [
+     {
+      "id": "lieu:reykjavik",
+      "label": "Reykjavík"
+     },
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     },
+     {
+      "id": "lieu:lutecia",
+      "label": "La capitale Lutècia"
+     },
+     {
+      "id": "lieu:scandinavie_meridionale",
+      "label": "Scandinavie méridionale"
+     }
+    ]
+   },
+   "espece:phlegyas": {
+    "vu_at": 1797273776,
+    "combats": 2,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:passerelles_du_styx",
+      "label": "Les passerelles du Styx"
+     }
+    ]
+   },
+   "espece:ange_dechu": {
+    "vu_at": 1797278903,
+    "combats": 8,
+    "tues": 5,
+    "lieux": [
+     {
+      "id": "lieu:portes_de_dite",
+      "label": "Les portes de Dité"
+     }
+    ]
+   },
+   "espece:phoques_et_morses": {
+    "vu_at": 1797285227,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:islande",
+      "label": "Fjord (Islande)"
+     }
+    ]
+   },
+   "espece:furie_tisiphone": {
+    "vu_at": 1797314982,
+    "combats": 4,
+    "tues": 2,
+    "lieux": [
+     {
+      "id": "lieu:tour_des_furies",
+      "label": "La tour des Furies"
+     }
+    ]
+   },
+   "espece:furie_megere": {
+    "vu_at": 1797314982,
+    "combats": 4,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:tour_des_furies",
+      "label": "La tour des Furies"
+     }
+    ]
+   },
+   "espece:furie_alecto": {
+    "vu_at": 1797314982,
+    "combats": 4,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:tour_des_furies",
+      "label": "La tour des Furies"
+     }
+    ]
+   },
+   "espece:demon_servant": {
+    "vu_at": 1797366597,
+    "combats": 20,
+    "tues": 20,
+    "lieux": [
+     {
+      "id": "lieu:champ_des_tombeaux",
+      "label": "Le champ des tombeaux"
+     },
+     {
+      "id": "lieu:portes_de_dite",
+      "label": "Les portes de Dité"
+     },
+     {
+      "id": "lieu:tour_des_furies",
+      "label": "La tour des Furies"
+     },
+     {
+      "id": "lieu:corniches_du_vent",
+      "label": "Les corniches du vent"
+     },
+     {
+      "id": "lieu:chambres_du_vent",
+      "label": "Les chambres du vent"
+     }
+    ]
+   },
+   "espece:besien": {
+    "vu_at": 1797539210,
+    "combats": 3,
+    "tues": 7,
+    "lieux": [
+     {
+      "id": "lieu:portes_de_dite",
+      "label": "Les portes de Dité"
+     },
+     {
+      "id": "lieu:chambres_du_vent",
+      "label": "Les chambres du vent"
+     }
+    ]
+   },
+   "espece:succube": {
+    "vu_at": 1797539210,
+    "combats": 5,
+    "tues": 7,
+    "lieux": [
+     {
+      "id": "lieu:portes_de_dite",
+      "label": "Les portes de Dité"
+     },
+     {
+      "id": "lieu:chambres_du_vent",
+      "label": "Les chambres du vent"
+     }
+    ]
+   },
+   "espece:demon_guerrier": {
+    "vu_at": 1797539565,
+    "combats": 4,
+    "tues": 6,
+    "lieux": [
+     {
+      "id": "lieu:tour_des_furies",
+      "label": "La tour des Furies"
+     },
+     {
+      "id": "lieu:basses_eaux_du_styx",
+      "label": "Les basses eaux du Styx"
+     },
+     {
+      "id": "lieu:rues_de_dite",
+      "label": "Les rues de Dité"
+     }
+    ]
+   },
+   "espece:murene_de_bassin": {
+    "vu_at": 1797717540,
+    "combats": 2,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:mu",
+      "label": "Mu"
+     }
+    ]
+   },
+   "espece:sirene": {
+    "vu_at": 1797796686,
+    "combats": 1,
+    "tues": 2,
+    "lieux": [
+     {
+      "id": "lieu:islande",
+      "label": "Islande"
+     }
+    ]
+   },
+   "espece:lapin_cornu": {
+    "vu_at": 1797876416,
+    "combats": 1,
+    "tues": 5,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:slime": {
+    "vu_at": 1797876416,
+    "combats": 2,
+    "tues": 10,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:ruelle_des_porteuses_d_eau",
+      "label": "La ruelle des Porteuses-d'Eau"
+     }
+    ]
+   },
+   "espece:mere_gelee": {
+    "vu_at": 1797876416,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:araignee": {
+    "vu_at": 1797877746,
+    "combats": 2,
+    "tues": 0,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:plaine_europeenne",
+      "label": "Plaine européenne"
+     }
+    ]
+   },
+   "espece:hydre": {
+    "vu_at": 1797885359,
+    "combats": 2,
+    "tues": 2,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "Zone tres dangereuse (France)"
+     }
+    ]
+   },
+   "espece:tarasque": {
+    "vu_at": 1797885600,
+    "combats": 1,
+    "tues": 2,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     }
+    ]
+   },
+   "espece:centaure_du_phlegethon": {
+    "vu_at": 1797891591,
+    "combats": 7,
+    "tues": 19,
+    "lieux": [
+     {
+      "id": "lieu:rive_du_phlegethon",
+      "label": "La rive du Phlégéthon"
+     },
+     {
+      "id": "lieu:desert_de_feu",
+      "label": "Le désert de feu"
+     }
+    ]
+   },
+   "espece:harpie_des_suicides": {
+    "vu_at": 1797891680,
+    "combats": 4,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:foret_des_suicides",
+      "label": "La forêt des suicidés"
+     }
+    ]
+   },
+   "espece:chienne_noire": {
+    "vu_at": 1797891680,
+    "combats": 4,
+    "tues": 9,
+    "lieux": [
+     {
+      "id": "lieu:foret_des_suicides",
+      "label": "La forêt des suicidés"
+     }
+    ]
+   },
+   "espece:lion_des_enfers": {
+    "vu_at": 1797891859,
+    "combats": 4,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:desert_de_feu",
+      "label": "Le désert de feu"
+     }
+    ]
+   },
+   "espece:geryon": {
+    "vu_at": 1797892177,
+    "combats": 4,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:desert_de_feu",
+      "label": "Le désert de feu"
+     }
+    ]
+   },
+   "espece:malebranche_de_la_poix": {
+    "vu_at": 1797892258,
+    "combats": 4,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:fosse_de_poix",
+      "label": "La fosse de poix"
+     },
+     {
+      "id": "lieu:ponts_des_flammes",
+      "label": "Les ponts des flammes"
+     }
+    ]
+   },
+   "espece:serpent_de_la_fosse": {
+    "vu_at": 1797894194,
+    "combats": 3,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:fosse_des_serpents",
+      "label": "La fosse des serpents"
+     }
+    ]
+   },
+   "espece:malacoda": {
+    "vu_at": 1797894470,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:ponts_des_flammes",
+      "label": "Les ponts des flammes"
+     }
+    ]
+   },
+   "espece:antee": {
+    "vu_at": 1797894808,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:bord_du_puits_des_geants",
+      "label": "Le bord du puits"
+     }
+    ]
+   },
+   "espece:incube": {
+    "vu_at": 1797973311,
+    "combats": 9,
+    "tues": 11,
+    "lieux": [
+     {
+      "id": "lieu:chambres_du_vent",
+      "label": "Les chambres du vent"
+     },
+     {
+      "id": "lieu:clairiere_des_musiciens",
+      "label": "La clairière des musiciens"
+     }
+    ]
+   },
+   "espece:asmodee": {
+    "vu_at": 1797975068,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:chambres_du_vent",
+      "label": "Les chambres du vent"
+     }
+    ]
+   },
+   "espece:belzebuth": {
+    "vu_at": 1798005034,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:charnier_aux_mouches",
+      "label": "Le charnier aux mouches"
+     }
+    ]
+   },
+   "espece:horreur": {
+    "vu_at": 1798005034,
+    "combats": 2,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:charnier_aux_mouches",
+      "label": "Le charnier aux mouches"
+     }
+    ]
+   },
+   "espece:mammon": {
+    "vu_at": 1798006331,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:salle_des_coffres",
+      "label": "La salle des coffres"
+     }
+    ]
+   },
+   "espece:phoque_demoniaque": {
+    "vu_at": 1798006934,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:basses_eaux_du_styx",
+      "label": "Les basses eaux du Styx"
+     }
+    ]
+   },
+   "espece:leviathan": {
+    "vu_at": 1798007147,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:basses_eaux_du_styx",
+      "label": "Les basses eaux du Styx"
+     }
+    ]
+   },
+   "espece:rejeton_demoniaque": {
+    "vu_at": 1798009080,
+    "combats": 5,
+    "tues": 6,
+    "lieux": [
+     {
+      "id": "lieu:rues_de_dite",
+      "label": "Les rues de Dité"
+     }
+    ]
+   },
+   "espece:astaroth": {
+    "vu_at": 1798009795,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:rues_de_dite",
+      "label": "Les rues de Dité"
+     }
+    ]
+   },
+   "espece:mephistopheles": {
+    "vu_at": 1798017935,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:choeur_renverse",
+      "label": "Le chœur renversé"
+     }
+    ]
+   },
+   "espece:kelpie": {
+    "vu_at": 1798019136,
+    "combats": 2,
+    "tues": 2,
+    "lieux": [
+     {
+      "id": "lieu:france",
+      "label": "France"
+     },
+     {
+      "id": "lieu:nidaros",
+      "label": "Nidaros"
+     }
+    ]
+   },
+   "espece:paimon": {
+    "vu_at": 1798023767,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:clairiere_des_musiciens",
+      "label": "La clairière des musiciens"
+     }
+    ]
+   },
+   "espece:monture_demoniaque": {
+    "vu_at": 1798023916,
+    "combats": 8,
+    "tues": 7,
+    "lieux": [
+     {
+      "id": "lieu:clairiere_des_musiciens",
+      "label": "La clairière des musiciens"
+     },
+     {
+      "id": "lieu:camp_des_legions",
+      "label": "Le camp des légions"
+     }
+    ]
+   },
+   "espece:demon_majeur_de_la_destruction": {
+    "vu_at": 1798033330,
+    "combats": 4,
+    "tues": 4,
+    "lieux": [
+     {
+      "id": "lieu:camp_des_legions",
+      "label": "Le camp des légions"
+     }
+    ]
+   },
+   "espece:abaddon": {
+    "vu_at": 1798034560,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:camp_des_legions",
+      "label": "Le camp des légions"
+     }
+    ]
+   },
+   "espece:belial": {
+    "vu_at": 1798039994,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:loge_des_destinees",
+      "label": "La loge des destinées"
+     }
+    ]
+   },
+   "espece:demon_majeur_de_la_destinee": {
+    "vu_at": 1798039994,
+    "combats": 2,
+    "tues": 3,
+    "lieux": [
+     {
+      "id": "lieu:loge_des_destinees",
+      "label": "La loge des destinées"
+     }
+    ]
+   },
+   "espece:samael": {
+    "vu_at": 1798040640,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:galerie_du_froid",
+      "label": "La galerie du froid"
+     }
+    ]
+   },
+   "espece:prince_demon": {
+    "vu_at": 1798040640,
+    "combats": 1,
+    "tues": 1,
+    "lieux": [
+     {
+      "id": "lieu:galerie_du_froid",
+      "label": "La galerie du froid"
+     }
+    ]
+   },
+   "espece:crocodile": {
+    "vu_at": 1798232391,
+    "combats": 1,
+    "tues": 2,
+    "lieux": [
+     {
+      "id": "lieu:ruelle_des_porteuses_d_eau",
+      "label": "La ruelle des Porteuses-d'Eau"
+     }
+    ]
+   },
+   "espece:oreade": {
+    "vu_at": 1798291079,
+    "combats": 2,
+    "tues": 2,
+    "lieux": [
+     {
+      "id": "lieu:scandinavie_meridionale",
+      "label": "Scandinavie méridionale"
+     }
+    ]
+   }
+  },
+  "effets_actifs": [],
+  "combats_recompenses": [
+   "combat:9aba58bdaa4246e88ad51e1f851b54fd",
+   "combat:49650244b67649d281a8019eabb24fc2",
+   "combat:ff7655d47afc4bf2b88eb97a467b9f89",
+   "combat:8ef16780c7614b2ba010cd3874f95a27",
+   "combat:effe8ff72e904408b675434fab2ed899",
+   "combat:1767f513c9914f1f9f140d2609aaf774",
+   "combat:26c82b29d362459a921ffd1ce96b480a",
+   "combat:2f7459bbeb304dccadc693e0d4b18eef",
+   "combat:e92fdcafb5fc4bacaaa5b3400c1d3297",
+   "combat:cfc4c0c707a0476a8ce751bf45a2153b"
+  ],
+  "butin_collectes": {
+   "combat:e092ca5e13da4094989fc066ed29638c": [
+    "monstre_0",
+    "monstre_1"
+   ],
+   "combat:77600303af44452f948058f6d0ebae80": [
+    "monstre_0"
+   ],
+   "combat:86a188c4ac8c457b9a1753b5c349c719": [
+    "monstre_0"
+   ],
+   "combat:f0159ff723df44388fdab06474162b05": [
+    "monstre_0"
+   ],
+   "combat:63bc526395df40c595f8fc63d106e7d6": [
+    "monstre_0",
+    "monstre_1"
+   ],
+   "combat:ac18da2057c04f289d5ac7c45d6a1000": [
+    "monstre_0",
+    "monstre_1",
+    "monstre_2",
+    "monstre_3",
+    "monstre_4"
+   ],
+   "combat:97f0f052cde349849af6eb6f2fff40a7": [
+    "monstre_5",
+    "monstre_6",
+    "monstre_7"
+   ],
+   "combat:1767f513c9914f1f9f140d2609aaf774": [
+    "monstre_0",
+    "monstre_1",
+    "monstre_2"
+   ],
+   "combat:26c82b29d362459a921ffd1ce96b480a": [
+    "monstre_0",
+    "monstre_0|jambes",
+    "monstre_1",
+    "monstre_1|mains",
+    "monstre_2"
+   ],
+   "combat:cfc4c0c707a0476a8ce751bf45a2153b": [
+    "monstre_0",
+    "monstre_1",
+    "monstre_1|jambes",
+    "monstre_2",
+    "monstre_2|jambes",
+    "monstre_2|mains",
+    "monstre_3",
+    "monstre_3|jambes",
+    "monstre_4",
+    "monstre_4|jambes"
+   ]
+  },
+  "portrait_translate": {
+   "x": -13.68,
+   "y": 0.0
+  },
+  "portrait_zoom": 16,
+  "slots_actions": [
+   {
+    "type": "fuir",
+    "ref": ""
+   },
+   {
+    "type": "ramasser",
+    "ref": ""
+   },
+   {
+    "type": "competence",
+    "ref": "competence:detection_des_pieges_assassin"
+   },
+   {
+    "type": "competence",
+    "ref": "competence:desamorcage_des_pieges_assassin"
+   },
+   {
+    "type": "competence",
+    "ref": "competence:concentration_mortelle"
+   },
+   {
+    "type": "competence",
+    "ref": "competence:glissade"
+   },
+   {
+    "type": "competence",
+    "ref": "competence:furtivite"
+   },
+   {
+    "type": "competence",
+    "ref": "competence:pas_de_l_assassin"
+   },
+   {
+    "type": "consommable",
+    "ref": "item:Onguent_des_solfatares_b9c69aac"
+   },
+   null,
+   {
+    "type": "competence",
+    "ref": "competence:eventail_de_dagues"
+   },
+   {
+    "type": "competence",
+    "ref": "competence:saignee_silencieuse"
+   },
+   {
+    "type": "competence",
+    "ref": "competence:mort_certaine"
+   },
+   {
+    "type": "competence",
+    "ref": "competence:lame_de_misericorde"
+   },
+   {
+    "type": "attaque",
+    "ref": "cac"
+   }
+  ],
+  "dernier_jeu": 1798291686,
+  "montures": [],
+  "proteges": [],
+  "battle_maps_gagnees": [
+   "lieu:clairiere_du_charbonnier",
+   "lieu:la_mine_aux_cristaux",
+   "lieu:crypte_de_la_necropole_d_escolives",
+   "lieu:grotte_en_foret",
+   "lieu:nef_de_l_abbaye_de_jumieges",
+   "lieu:orleans_donjon_foret",
+   "lieu:orleans_donjon_crue",
+   "lieu:chambre_du_sac",
+   "lieu:salle_de_l_arche_eteinte",
+   "lieu:conduites_de_la_lisiere",
+   "lieu:lisiere_des_jardins",
+   "lieu:combat_devant_la_porte_scellee",
+   "lieu:combat_de_charon",
+   "lieu:combat_de_minos",
+   "lieu:combat_de_ciacco",
+   "lieu:combat_de_plutus",
+   "lieu:combat_de_phlegyas",
+   "lieu:combat_des_furies",
+   "lieu:combat_de_geryon",
+   "lieu:combat_de_malacoda",
+   "lieu:combat_d_antee",
+   "lieu:combat_d_asmodee",
+   "lieu:combat_de_belzebuth",
+   "lieu:combat_de_mammon",
+   "lieu:combat_de_leviathan",
+   "lieu:combat_d_astaroth",
+   "lieu:combat_de_mephistopheles",
+   "lieu:combat_de_paimon",
+   "lieu:combat_d_abaddon",
+   "lieu:combat_de_belial",
+   "lieu:combat_de_samael"
+  ],
+  "commandes": [
+   {
+    "id": "20508567b53a490eb548434553359fd7",
+    "lieu": "lieu:le_livre_relie_du_pont_bouju",
+    "lieu_categorie": "scriptorium",
+    "item": "item:Plume_d_oie",
+    "base_item": "",
+    "matieres": [],
+    "statut": "en_attente_materiaux",
+    "fournies": [],
+    "achetees": [],
+    "manquantes": [
+     {
+      "cle": "plumes",
+      "quantite": 1
+     }
+    ],
+    "devis": {
+     "prix_base": 65,
+     "credit_matieres": 0,
+     "cout_matieres": 0,
+     "cout_fabrication": 16,
+     "supplement_complexite": 0,
+     "total": 81
+    },
+    "paye": 0,
+    "poids": 0,
+    "cree_at": 1794372766,
+    "pret_at": 1794373366
+   },
+   {
+    "id": "774c82c066784603af3427d5cb9eafda",
+    "lieu": "lieu:le_livre_relie_du_pont_bouju",
+    "lieu_categorie": "scriptorium",
+    "item": "item:Plume_d_oie",
+    "base_item": "",
+    "matieres": [],
+    "statut": "en_attente_materiaux",
+    "fournies": [],
+    "achetees": [],
+    "manquantes": [
+     {
+      "cle": "plumes",
+      "quantite": 1
+     }
+    ],
+    "devis": {
+     "prix_base": 65,
+     "credit_matieres": 0,
+     "cout_matieres": 0,
+     "cout_fabrication": 16,
+     "supplement_complexite": 0,
+     "total": 81
+    },
+    "paye": 0,
+    "poids": 0,
+    "cree_at": 1794372768,
+    "pret_at": 1794373368
+   },
+   {
+    "id": "07feb27618344f13ac8b02528cf913dd",
+    "lieu": "lieu:le_livre_relie_du_pont_bouju",
+    "lieu_categorie": "scriptorium",
+    "item": "item:Plume_d_oie",
+    "base_item": "",
+    "matieres": [],
+    "statut": "en_attente_materiaux",
+    "fournies": [],
+    "achetees": [],
+    "manquantes": [
+     {
+      "cle": "plumes",
+      "quantite": 1
+     }
+    ],
+    "devis": {
+     "prix_base": 65,
+     "credit_matieres": 0,
+     "cout_matieres": 0,
+     "cout_fabrication": 16,
+     "supplement_complexite": 0,
+     "total": 81
+    },
+    "paye": 0,
+    "poids": 0,
+    "cree_at": 1794372770,
+    "pret_at": 1794373370
+   },
+   {
+    "id": "9c16e558fe36432aa093da747a8d7145",
+    "lieu": "lieu:le_livre_relie_du_pont_bouju",
+    "lieu_categorie": "scriptorium",
+    "item": "item:Plume_d_oie",
+    "base_item": "",
+    "matieres": [],
+    "statut": "en_attente_materiaux",
+    "fournies": [],
+    "achetees": [],
+    "manquantes": [
+     {
+      "cle": "plumes",
+      "quantite": 1
+     }
+    ],
+    "devis": {
+     "prix_base": 65,
+     "credit_matieres": 0,
+     "cout_matieres": 0,
+     "cout_fabrication": 16,
+     "supplement_complexite": 0,
+     "total": 81
+    },
+    "paye": 0,
+    "poids": 0,
+    "cree_at": 1794372772,
+    "pret_at": 1794373372
+   },
+   {
+    "id": "d9b8ddebc3b3476baeac3916386226cb",
+    "lieu": "employe:apothicaire_323377ef295a",
+    "lieu_categorie": "grande_apothicairerie",
+    "item": "item:remede",
+    "base_item": "",
+    "matieres": [],
+    "statut": "en_attente_materiaux",
+    "fournies": [],
+    "achetees": [],
+    "manquantes": [
+     {
+      "cle": "foie",
+      "quantite": 1
+     }
+    ],
+    "devis": {
+     "prix_base": 47,
+     "credit_matieres": 0,
+     "cout_matieres": 0,
+     "cout_fabrication": 12,
+     "supplement_complexite": 0,
+     "total": 59
+    },
+    "paye": 0,
+    "poids": 0,
+    "cree_at": 1794518623,
+    "pret_at": 1794519223
+   },
+   {
+    "chasse": {
+     "par": "Scarmouche",
+     "espece": "Carcasse de Dragon",
+     "quand": 1797865431
+    },
+    "id": "6df5a45da1354d3dbc6377149377c30a",
+    "lieu": "lieu:le_cuir_des_dragons_tombes_de_l_esja",
+    "lieu_categorie": "grande_manufacture_du_cuir",
+    "item": "item:Cape_d_aile_de_dragon_2eb6c1e5",
+    "base_item": "item:Cape_d_aile_de_dragon",
+    "matieres": [
+     {
+      "item": "item:cristal_de_concorde",
+      "quantite": 1
+     },
+     {
+      "item": "item:geryon_corps_morceau",
+      "quantite": 1
+     },
+     {
+      "item": "item:mithril",
+      "quantite": 1
+     }
+    ],
+    "statut": "payee",
+    "fournies": [
+     {
+      "cle": "item:dragon_aile",
+      "item_id": "item:dragon_aile"
+     },
+     {
+      "cle": "item:cristal_de_concorde",
+      "item_id": "item:cristal_de_concorde"
+     },
+     {
+      "cle": "item:geryon_corps_morceau",
+      "item_id": "item:geryon_corps_morceau"
+     },
+     {
+      "cle": "item:mithril",
+      "item_id": "item:mithril"
+     }
+    ],
+    "achetees": [],
+    "manquantes": [],
+    "devis": {
+     "prix_base": 13634,
+     "credit_matieres": 4677,
+     "cout_matieres": 0,
+     "cout_fabrication": 3408,
+     "supplement_complexite": 4090,
+     "total": 16455
+    },
+    "paye": 16455,
+    "poids": 1.5,
+    "cree_at": 1798152187,
+    "pret_at": 1798152787
+   },
+   {
+    "chasse": {
+     "par": "Scarmouche",
+     "espece": "Carcasse de Géryon",
+     "quand": 1798035098
+    },
+    "id": "591726c27a684a028a159f7e4ce3482d",
+    "lieu": "lieu:l_arsenal_des_ulfhednar_d_arnarholl",
+    "lieu_categorie": "grand_arsenal",
+    "item": "item:Drusus_aa6d6ebd",
+    "base_item": "item:Drusus",
+    "matieres": [
+     {
+      "item": "item:adamantite",
+      "quantite": 1
+     },
+     {
+      "item": "item:cristal_de_concorde",
+      "quantite": 1
+     },
+     {
+      "item": "item:geryon_tete_morceau",
+      "quantite": 1
+     }
+    ],
+    "statut": "payee",
+    "fournies": [
+     {
+      "cle": "item:adamantite",
+      "item_id": "item:adamantite"
+     },
+     {
+      "cle": "item:cristal_de_concorde",
+      "item_id": "item:cristal_de_concorde"
+     },
+     {
+      "cle": "item:geryon_tete_morceau",
+      "item_id": "item:geryon_tete_morceau"
+     }
+    ],
+    "achetees": [],
+    "manquantes": [],
+    "devis": {
+     "prix_base": 6354,
+     "credit_matieres": 0,
+     "cout_matieres": 0,
+     "cout_fabrication": 1588,
+     "supplement_complexite": 1906,
+     "total": 9848
+    },
+    "paye": 9848,
+    "poids": 1.2,
+    "cree_at": 1798152576,
+    "pret_at": 1798153176
+   },
+   {
+    "id": "6d6b46917c06402c86be79eddb3100ad",
+    "lieu": "lieu:les_statues_sans_visage_du_pantheon",
+    "lieu_categorie": "grande_maison_des_arts",
+    "item": "item:Passe_partout",
+    "base_item": "",
+    "matieres": [],
+    "statut": "payee",
+    "fournies": [],
+    "achetees": [],
+    "manquantes": [],
+    "devis": {
+     "prix_base": 2600,
+     "credit_matieres": 0,
+     "cout_matieres": 0,
+     "cout_fabrication": 650,
+     "supplement_complexite": 0,
+     "total": 3250
+    },
+    "paye": 3250,
+    "poids": 0.1,
+    "cree_at": 1798207352,
+    "pret_at": 1798207952
+   }
+  ],
+  "laissez_passer": {
+   "lieu:bureau_du_maitre_de_guilde_d_auxerre": {
+    "pose_at": 1793820348,
+    "par": "pnj:borin_barbe_de_jais",
+    "cycle": 1
+   },
+   "lieu:temple_portail_de_saint_austrelin_interieur": {
+    "pose_at": 1793907695,
+    "par": "pnj:templier_nain_m_01",
+    "cycle": 1
+   },
+   "lieu:le_grand_relais_des_frontieres_bureau_du_maitre": {
+    "pose_at": 1794235721,
+    "par": "pnj:eleonore_de_vaugirard",
+    "cycle": 1
+   },
+   "lieu:labyrinthe_du_puits_de_chartres": {
+    "pose_at": 1794346353,
+    "par": "pnj:templier_de_la_crypte_de_chartres",
+    "cycle": 1
+   },
+   "lieu:le_relais_de_la_loire_bureau_du_maitre": {
+    "pose_at": 1794430385,
+    "par": "pnj:perrine_boucher",
+    "cycle": 1
+   },
+   "lieu:le_relais_de_la_beauce_bureau_du_maitre": {
+    "pose_at": 1794516262,
+    "par": "pnj:fulberte_du_tertre",
+    "cycle": 1
+   },
+   "lieu:notre_dame_portail": {
+    "pose_at": 1795280323,
+    "par": "pnj:templier_florian_bouzereau",
+    "cycle": 1
+   },
+   "lieu:la_halle_des_fumees_bureau_du_maitre": {
+    "pose_at": 1796476084,
+    "par": "pnj:karli_de_la_baie",
+    "cycle": 1
+   },
+   "lieu:la_maison_des_partants_bureau_du_maitre": {
+    "pose_at": 1798042404,
+    "par": "pnj:bergljot_des_partants",
+    "cycle": 1
+   },
+   "lieu:la_maison_des_sept_collines_bureau_du_maitre": {
+    "pose_at": 1798181296,
+    "par": "pnj:cornelia_sept_collines",
+    "cycle": 1
+   },
+   "lieu:le_refuge_du_fjord_bureau_du_maitre": {
+    "pose_at": 1798290466,
+    "par": "pnj:thorunn_hyrna",
+    "cycle": 1
+   }
+  },
+  "dialogues_relations": {
+   "pnj:templier_armand_de_vaucremont_01:acces_accompli": 1794080422,
+   "pnj:templier_florent_d_illiers_orleans:acces_accompli": 1794430845,
+   "pnj:templier_raoul_de_gaucourt_orleans:acces_accompli": 1794462743
+  },
+  "dialogues_delais": {
+   "pnj:gautier_de_valcroix": {
+    "jusqu": 1794082277,
+    "noeud": "commission_rapporte"
+   },
+   "pnj:aelis_de_montfaucon_cour_des_arches": {
+    "jusqu": 2109510923,
+    "noeud": "retrouvailles_fin"
+   },
+   "pnj:aelis_de_montfaucon_archives": {
+    "jusqu": 2109618348,
+    "noeud": "retour_03"
+   }
+  },
+  "offres_tirees": {
+   "lieu": "lieu:nidaros",
+   "tirages": {}
+  },
+  "encaisse_clones": {
+   "aventurier:joueur_85f0f5a4a28f4b12b79f02bc8f7b824c": {
+    "xp": 39449,
+    "cuivre": 0
+   }
+  },
+  "proprietes": [
+   "propriete:chambre_8a1fcd7e3dfa",
+   "propriete:chambre_a411d458b151"
+  ],
+  "residence": "propriete:chambre_8a1fcd7e3dfa",
+  "affinites": {
+   "aventurier:le_grand_relais_des_frontieres_interieur_49afc1806717": 51,
+   "aventurier:le_grand_relais_des_frontieres_interieur_fd848327104c": 51,
+   "aventurier:le_relais_de_la_beauce_interieur_31766009e8b9": 51,
+   "aventurier:le_relais_de_la_beauce_interieur_8533eece61b1": 51,
+   "aventurier:la_halle_des_fumees_interieur_0cbef46d7128": 51,
+   "aventurier:la_halle_des_fumees_interieur_10799a185ed8": 51,
+   "aventurier:la_halle_des_fumees_interieur_003a6397bf5b": 51,
+   "aventurier:la_halle_des_fumees_interieur_04226b4e8f22": 51,
+   "aventurier:la_maison_des_partants_interieur_7999ded21092": 51
+  },
+  "journal": [
+   {
+    "cree_at": 1794644201,
+    "lieu": "Le Grand Relais des Frontières - réception",
+    "texte": "Contre un pourboire, la recrue raconte ce qu'elle sait. Morg apprend qu'on trouve « Graine sacrée » dans la zone « Forêt dense » de France — Fléau (rang C)."
+   },
+   {
+    "cree_at": 1794644359,
+    "lieu": "Le Grand Relais des Frontières - réception",
+    "texte": "Contre un pourboire, la recrue raconte ce qu'elle sait. Alicia entend dire qu'on trouverait « Lingot de fer » vers les montagnes, à quelque distance."
+   },
+   {
+    "cree_at": 1794655012,
+    "lieu": "Auberge du Palais",
+    "texte": "Votre réseau a fait son travail. Zora apprend qu'on trouve un Renard du côté de France."
+   },
+   {
+    "cree_at": 1794693184,
+    "lieu": "Le Relais de la Beauce - réception",
+    "texte": "Contre un pourboire, la recrue raconte ce qu'elle sait. Personne n'a entendu parler de « Tête de Griffon » dans les environs."
+   },
+   {
+    "cree_at": 1795879364,
+    "lieu": "Le fare des Marées",
+    "texte": "Votre réseau a fait son travail. Zora apprend qu'on trouve un Troll du côté de France."
+   },
+   {
+    "cree_at": 1796487095,
+    "lieu": "La Halle des Fumées - comptoir",
+    "texte": "Les registres de la Guilde s'ouvrent sur le comptoir. Karli sait que « Le puits d'Antée » abrite Antée."
+   },
+   {
+    "cree_at": 1796590954,
+    "lieu": "La Halle des Fumées - comptoir",
+    "texte": "Les registres de la Guilde s'ouvrent sur le comptoir. Karli sait que « La brume de Niflheim » abrite un Draugr, un Loup, un Revenant, un Hrímþurs."
+   },
+   {
+    "cree_at": 1797016244,
+    "lieu": "La Halle des Fumées - comptoir",
+    "texte": "Les registres de la Guilde s'ouvrent sur le comptoir. Karli apprend qu'on trouve des Bœufs musqués du côté d'Islande."
+   },
+   {
+    "cree_at": 1797016602,
+    "lieu": "La Halle des Fumées - réception",
+    "texte": "Contre un pourboire, la recrue raconte ce qu'elle sait. Personne n'a entendu parler de « Éclat de givre du Cocyte » dans les environs."
+   },
+   {
+    "cree_at": 1797285227,
+    "lieu": "Au Long Navire de la Baie",
+    "texte": "Votre réseau a fait son travail. Zora apprend qu'on trouve des Phoques et morses dans la zone « Fjord » d'Islande — Bête dangereuse (rang E)."
+   },
+   {
+    "cree_at": 1797876769,
+    "lieu": "L'Auberge de la Tour de l'Horloge",
+    "texte": "Votre réseau a fait son travail. Zora apprend qu'on trouve une Araignee Geante dans la zone « Forêt dense » d'Auxerre — Monstre (rang D)."
+   },
+   {
+    "cree_at": 1797885359,
+    "lieu": "Le Coq de Lutèce",
+    "texte": "Votre réseau a fait son travail. Zora apprend qu'on trouve une Hydre dans la zone « Zone tres dangereuse » de France — Monstre (rang D)."
+   },
+   {
+    "cree_at": 1798045677,
+    "lieu": "Le Grand Relais des Frontières - comptoir",
+    "texte": "Les registres de la Guilde s'ouvrent sur le comptoir. Éléonore de Vaugirard sait que « Le vallon des Gelées » abrite un Lapin cornu, un Slime, une Mère-gelée."
+   },
+   {
+    "cree_at": 1798114122,
+    "lieu": "La Halte des Fumées",
+    "texte": "Contre quelques pièces, l'informateur de la taverne se penche vers vous. Zora recueille ceci : « Les deux frères sont près de Mývatn, le lac aux mouches, à l'est d'Akureyri. On les entend les nuits sans vent. »"
+   },
+   {
+    "cree_at": 1798115534,
+    "lieu": "La Halle des Fumées - réception",
+    "texte": "Contre un pourboire, la recrue raconte ce qu'elle sait. Matthias apprend qu'on trouve « Carcasse de Salamandre de braise » dans le donjon « Les braises de Muspell » — Monstre (rang D)."
+   },
+   {
+    "cree_at": 1798121304,
+    "lieu": "La Halle des Fumées - comptoir",
+    "texte": "Les registres de la Guilde s'ouvrent sur le comptoir. Karli entend dire qu'on aurait vu un Loup vers les montagnes, à quelque distance."
+   },
+   {
+    "cree_at": 1798123849,
+    "lieu": "La Halle des Fumées - réception",
+    "texte": "Contre un pourboire, la recrue raconte ce qu'elle sait. Bofur recueille ceci : « Dimmuborgir, les châteaux de lave au bord de Mývatn. Cherchez les grandes orgues de pierre : l'entrée est au pied, et la forge dessous. N'y allez pas sans salamandre de braise. »"
+   },
+   {
+    "cree_at": 1798182185,
+    "lieu": "La Maison des Sept Collines - réception",
+    "texte": "La meute du seuil est un donjon, à Grotte dans la forêt humide, à Auxerre, en France."
+   },
+   {
+    "cree_at": 1798182205,
+    "lieu": "La Maison des Sept Collines - réception",
+    "texte": "Les jeux du Colisée sont un donjon, au Colisée, à Rome, en Italie."
+   },
+   {
+    "cree_at": 1798210594,
+    "lieu": "L'Hospice des Marcheurs du Borgo",
+    "texte": "Les bêtes lâchées sont un donjon, aux geôles du Colisée, à Rome, en Italie."
+   },
+   {
+    "cree_at": 1798210601,
+    "lieu": "L'Hospice des Marcheurs du Borgo",
+    "texte": "La chambre des eaux est un donjon, à la ruelle des Porteuses-d'Eau, à Rome, en Italie."
+   },
+   {
+    "cree_at": 1798210609,
+    "lieu": "L'Hospice des Marcheurs du Borgo",
+    "texte": "Les caves à grain sont un donjon, au quai aux grains de Ripa, à Rome, en Italie."
+   },
+   {
+    "cree_at": 1798210788,
+    "lieu": "Le Dortoir Blanc de Saint-Pierre",
+    "texte": "Contre quelques pièces, l'informateur de la taverne se penche vers vous. Personne n'a entendu parler de « Déposition de la gardienne des oies » dans les environs."
+   },
+   {
+    "cree_at": 1798291522,
+    "lieu": "La Maison des Partants - réception",
+    "texte": "Contre un pourboire, la recrue raconte ce qu'elle sait. Xunaxi recueille ceci : « Ils sont dans les montagnes au sud de Nidaros, là où l'on dit que dorment les trolls. Une cascade y reste gelée tout l'été. »"
+   },
+   {
+    "cree_at": 1798291558,
+    "lieu": "La Maison des Partants - comptoir",
+    "texte": "Les registres de la Guilde s'ouvrent sur le comptoir. Bergljót recueille ceci : « La cascade prise, au pied des sommets, au sud de Nidaros. On passe derrière la glace. Ils vous demanderont un bras de géant du givre, puis de trancher. »"
+   }
+  ],
+  "renseignements_at": {
+   "lieu:la_maison_des_partants_interieur|recrues|aventurier:la_maison_des_partants_interieur_7999ded21092": 1798291522,
+   "lieu:la_maison_des_partants_comptoir|receptionniste|pnj:bergljot_des_partants": 1798291558
+  },
+  "enigmes": {
+   "enigme:reserve_de_villard": {
+    "resolue": true,
+    "essais": 1,
+    "journal": [
+     "Sous le socle, gravé dans le bois : trois cercles entrelacés. Le même sceau que sur la boîte, dit le carnet.",
+     "Des traces de pas dans la poussière de cristal, qui s'arrêtent net au pied du mur du fond.",
+     "Aucune effraction : ni rayure à la serrure, ni éclat au bois.",
+     "Le sceau de Villard est intact. Personne n'a ouvert l'armoire depuis qu'il l'a fermée.",
+     "Une page cornée du carnet : « Pour rouvrir le meuble du fond : le premier tiroir tout au fond, le deuxième à peine tiré, le troisième aux trois quarts. »"
+    ],
+    "etat": {
+     "examines": [
+      "socle",
+      "sol",
+      "porte",
+      "sceau",
+      "carnet"
+     ]
+    },
+    "resolue_at": 1795124006
+   },
+   "enigme:meuble_aux_trois_tiroirs": {
+    "resolue": true,
+    "essais": 1,
+    "journal": [],
+    "etat": {
+     "positions": {
+      "premier": 3,
+      "deuxieme": 0,
+      "troisieme": 2
+     }
+    },
+    "resolue_at": 1795124929
+   },
+   "enigme:cave_aux_cinq_arches": {
+    "resolue": true,
+    "essais": 0,
+    "journal": [
+     "Depuis l'entrée de la cave, l'arche Spirale mène à la salle humide.",
+     "Depuis la salle humide, l'arche Triangle mène à la salle aux racines.",
+     "Depuis la salle aux racines, l'arche Cercle mène à la salle sans écho.",
+     "Depuis la salle sans écho, l'arche Croix mène à l'alcôve."
+    ],
+    "etat": {
+     "position": "alcove"
+    },
+    "note_at": 1795152501,
+    "resolue_at": 1795152501
+   },
+   "enigme:propositions_du_puca": {
+    "resolue": true,
+    "essais": 2,
+    "journal": [
+     "« La porte est ouverte, mais personne ne peut entrer. » — L'accès est ouvert, mais ce qui est derrière n'est pas atteignable.",
+     "« Le chemin est visible, mais personne ne peut le suivre. » — Le chemin est une image, sans lien réel."
+    ],
+    "etat": {
+     "paires": {
+      "porte": "destination",
+      "chemin": "projection"
+     }
+    },
+    "note_at": 1795152866,
+    "resolue_at": 1795152866
+   },
+   "enigme:maison_de_la_zashiki_warashi": {
+    "resolue": true,
+    "essais": 2,
+    "journal": [],
+    "etat": {
+     "placement": {
+      "entree": "soleil",
+      "couloir": "etoile",
+      "fond": "lune",
+      "muree": "vide"
+     }
+    },
+    "resolue_at": 1795153625
+   },
+   "enigme:plan_impossible": {
+    "resolue": true,
+    "essais": 8,
+    "journal": [
+     "Le miroir montre un lien entre Escalier et Pièce inconnue."
+    ],
+    "etat": {
+     "revelees": [
+      "escalier_inconnue"
+     ],
+     "actives": [
+      "cour_galerie",
+      "escalier_inconnue",
+      "galerie_escalier"
+     ],
+     "ancrees": [
+      "escalier_inconnue"
+     ]
+    },
+    "note_at": 1795158490,
+    "resolue_at": 1795158953
+   },
+   "enigme:porte_de_sortie": {
+    "resolue": true,
+    "essais": 1,
+    "journal": [],
+    "etat": {
+     "placement": {
+      "serrure": "trois_cercles"
+     }
+    },
+    "resolue_at": 1795159775
+   },
+   "enigme:gravures_de_la_porte_tiede": {
+    "resolue": true,
+    "essais": 3,
+    "journal": [
+     "« Trois cercles entrelacés. » — Sous le socle vide, dans la réserve de Villard.",
+     "« Six lieux reliés de traits, dont certains s'interrompent. » — Sur la plaque de bronze de la maison pliée.",
+     "« Une spirale, un triangle et un cercle, en file. » — Sur le tissu noir du meuble aux trois tiroirs."
+    ],
+    "etat": {
+     "paires": {
+      "cercles": "socle",
+      "traits": "plaque",
+      "file": "tissu"
+     }
+    },
+    "note_at": 1795333318,
+    "resolue_at": 1795333318
+   },
+   "enigme:anneaux_de_la_porte_tiede": {
+    "resolue": true,
+    "essais": 2,
+    "journal": [],
+    "etat": {
+     "positions": {
+      "exterieur": 2,
+      "median": 4,
+      "interieur": 1
+     }
+    },
+    "echecs": 1,
+    "resolue_at": 1795354473
+   },
+   "enigme:arche_eteinte": {
+    "resolue": true,
+    "essais": 18,
+    "journal": [
+     "Le miroir montre un lien entre Logement du cristal et Au-delà.",
+     "Le miroir montre un lien entre Clé de voûte et Au-delà."
+    ],
+    "etat": {
+     "revelees": [
+      "logement_au_dela",
+      "cle_au_dela"
+     ],
+     "actives": [
+      "cle_au_dela",
+      "seuil_pied_gauche",
+      "pied_gauche_cle"
+     ],
+     "ancrees": [
+      "cle_au_dela"
+     ]
+    },
+    "note_at": 1795359565,
+    "echecs": 17,
+    "resolue_at": 1795366067
+   },
+   "enigme:serrure_du_retour": {
+    "resolue": true,
+    "essais": 1,
+    "journal": [],
+    "etat": {
+     "placement": {
+      "serrure": "trois_cercles"
+     }
+    },
+    "resolue_at": 1795366232
+   },
+   "enigme:courants_de_la_structure": {
+    "resolue": true,
+    "essais": 1,
+    "journal": [],
+    "etat": {
+     "placement": {
+      "demi_tour": "spirale",
+      "affolement": "aiguille",
+      "passage": "ombre"
+     }
+    },
+    "resolue_at": 1795887670
+   },
+   "enigme:fragments_du_chant": {
+    "resolue": true,
+    "essais": 3,
+    "journal": [
+     "« « La ville dort sous un soleil qu'on ne regarde pas. » » — « Mu sous l'astre que nul œil ne soutient. »",
+     "« « Merci pour la coque, qui brille. » » — « Gratitude à Tangaroa pour la coque d'or qui nous tient. »",
+     "« « Ceux qui partent reviendront par l'eau. » » — « Ce que la marée prend, la marée le rend. »"
+    ],
+    "etat": {
+     "paires": {
+      "soleil": "astre",
+      "coque": "or",
+      "retour": "maree"
+     }
+    },
+    "note_at": 1795887829,
+    "resolue_at": 1795887829
+   },
+   "enigme:depot_de_maintenance": {
+    "resolue": true,
+    "essais": 1,
+    "journal": [
+     "Le plafond s'est effondré de lui-même, il y a longtemps : la poussière sur les blocs est épaisse.",
+     "Un passage creusé récemment dans l'éboulis, juste assez large pour une personne.",
+     "Des caisses déplacées le mois dernier : les marques de leur ancien emplacement sont encore nettes.",
+     "Le sceau de condamnation de la porte est intact. On n'entre pas par là.",
+     "Sa lanterne est réglée au plus bas : celle de quelqu'un qui ne veut pas être vu."
+    ],
+    "etat": {
+     "examines": [
+      "eboulis",
+      "trou",
+      "caisses",
+      "porte",
+      "carnet"
+     ]
+    },
+    "note_at": 1795888854,
+    "resolue_at": 1795888887
+   },
+   "enigme:mots_des_enfants": {
+    "resolue": true,
+    "essais": 3,
+    "journal": [
+     "« « Main sur l'eau » (l'enfant fasciné). » — Une paume ouverte au-dessus d'une ligne ondulée.",
+     "« « Ne pas descendre » (la plus petite, en pleurant). » — Une marche barrée d'un trait.",
+     "« « Attendre » (l'enfant qui a peur). » — Deux triangles pointe contre pointe."
+    ],
+    "etat": {
+     "paires": {
+      "main": "paume",
+      "descendre": "marche",
+      "attendre": "sablier"
+     }
+    },
+    "note_at": 1795901345,
+    "resolue_at": 1795901345
+   },
+   "enigme:atelier_du_souffleur": {
+    "resolue": true,
+    "essais": 1,
+    "journal": [
+     "Trois places vides, poussière en rond : trois vasques prises la même semaine.",
+     "Une commande de trois vasques « pour l'Institut », sans le sceau de l'Institut, d'une écriture serrée.",
+     "Un seau d'eau des abysses, et au fond, un brin de corail jaune encore vivant.",
+     "Rien que du verre et des cendres. Koro souffle comme il a toujours soufflé.",
+     "Le chemin monte vers le bassin tapu. Les consignes sont claires : vous n'y entrez pas."
+    ],
+    "etat": {
+     "examines": [
+      "etagere",
+      "registre",
+      "seau",
+      "four",
+      "bassin"
+     ]
+    },
+    "note_at": 1795932942,
+    "resolue_at": 1795932958
+   },
+   "enigme:registres_grattes": {
+    "resolue": true,
+    "essais": 1,
+    "journal": [
+     "Un siège de dignitaire est vide sur trois ans, au temps du sacrifice. Personne n'y a été nommé.",
+     "Des actes de cette période sont contresignés d'un sceau sans nom : celui du siège vide.",
+     "Sur une copie oubliée au fond de la réserve, le nom n'a pas été gratté : Ruawai.",
+     "Les grattages sont tous de la même main, faits la même année.",
+     "Un rapport de ce siège, sans nom, demande que les dieux rendent compte de la porte."
+    ],
+    "etat": {
+     "examines": [
+      "listes",
+      "actes",
+      "copies",
+      "encre",
+      "rapport"
+     ]
+    },
+    "note_at": 1795933155,
+    "resolue_at": 1795933188
+   },
+   "enigme:rite_de_la_sentinelle": {
+    "resolue": true,
+    "essais": 1,
+    "journal": [],
+    "etat": {
+     "positions": {
+      "salut": 4,
+      "nom": 2,
+      "porte": 3
+     }
+    },
+    "resolue_at": 1795933515
+   },
+   "enigme:reperes_de_la_pierre": {
+    "resolue": true,
+    "essais": 3,
+    "journal": [
+     "« Une borne de pierre gravée, au même endroit sur les trois cartes. » — Un repère sûr : la pierre.",
+     "« Un angle qui dévie d'autant plus qu'on approche du dôme. » — Le trouble vient de la bulle elle-même.",
+     "« Un canal comblé, absent de la carte la plus récente. » — Un vrai changement, fait par des mains."
+    ],
+    "etat": {
+     "paires": {
+      "borne": "fixe",
+      "angle": "bulle",
+      "canal": "travaux"
+     }
+    },
+    "note_at": 1795935133,
+    "resolue_at": 1795935133
+   },
+   "enigme:vannes_du_reseau_ancien": {
+    "resolue": true,
+    "essais": 1,
+    "journal": [],
+    "etat": {
+     "positions": {
+      "haute": 1,
+      "milieu": 2,
+      "basse": 0
+     }
+    },
+    "resolue_at": 1795940113
+   },
+   "enigme:scellement_de_la_porte": {
+    "resolue": true,
+    "essais": 1,
+    "journal": [
+     "Plusieurs logements vides dans le dispositif. Les pièces n'ont pas été arrachées : on les a retirées, proprement, avec les bons outils.",
+     "La pierre vibre sous la main, par vagues lentes. Quelque chose pousse de l'autre côté, et ne passe pas.",
+     "Des empreintes géantes dans la vase séchée, qui ne vont nulle part.",
+     "Rangi a recueilli les récits : trois silhouettes, que personne ne décrit de la même façon.",
+     "Un héros mène, enchaîné, un chien à trois têtes. Plus loin, une femme-serpent regarde la porte.",
+     "Le maître de l'autre côté y est nommé « Celui qui reçoit beaucoup ». Polydegmon, dans la langue des Hellènes : Hadès."
+    ],
+    "etat": {
+     "examines": [
+      "logements",
+      "pression",
+      "empreintes",
+      "silhouettes",
+      "fresques",
+      "inscription"
+     ]
+    },
+    "note_at": 1795940245,
+    "resolue_at": 1795940291
+   },
+   "enigme:passage_de_cerbere": {
+    "resolue": true,
+    "essais": 1,
+    "journal": [
+     "Le miroir montre un lien entre Le fleuve et L'autre rive.",
+     "Le miroir montre un lien entre Le chien à trois têtes et L'autre rive."
+    ],
+    "etat": {
+     "revelees": [
+      "fleuve_rive",
+      "chien_rive"
+     ],
+     "actives": [
+      "chien_rive",
+      "seuil_corail_gauche",
+      "corail_gauche_chien"
+     ],
+     "ancrees": [
+      "chien_rive"
+     ]
+    },
+    "note_at": 1795960730,
+    "resolue_at": 1795961029
+   },
+   "enigme:traces_du_malebranche": {
+    "resolue": true,
+    "essais": 1,
+    "journal": [
+     "Des griffures doubles, à hauteur d'homme, sur les blocs de lave. Elles vont vers le sud, vers le volcan, jamais vers la côte.",
+     "Des traces noires, huileuses, qui sentent la poix. Elles s'arrêtent net au pied d'un éboulis, là où monte une odeur de soufre.",
+     "Deux moutons dépecés, proprement, et les os rangés en tas. Il ne mange pas à la hâte : il s'installe.",
+     "Une source chaude fume plus loin vers l'ouest. Rien n'y mène : les traces l'évitent.",
+     "Des corbeaux tournent au-dessus d'un vallon au nord. Ils tournent toujours quelque part, en Islande."
+    ],
+    "etat": {
+     "examines": [
+      "griffures",
+      "residus",
+      "restes",
+      "fumee",
+      "corbeaux"
+     ]
+    },
+    "note_at": 1796542549,
+    "resolue_at": 1796542562
+   }
+  },
+  "influence_offres": {
+   "pnj:le_fort_du_hraun": {
+    "lieu": "lieu:les_grottes_du_hraun",
+    "passage": 4,
+    "cles": [
+     "un_paquet_pour_lutecia",
+     "du_pain_pour_le_hraun"
+    ]
+   },
+   "pnj:egill_skallagrimsson": {
+    "lieu": "lieu:la_salle_des_ulfhednar",
+    "passage": 5,
+    "cles": [
+     "griffons_des_contreforts",
+     "le_petit_dragon_de_l_esja"
+    ]
+   },
+   "pnj:gunnarr_hamundarson": {
+    "lieu": "lieu:commanderie_de_reykjavik",
+    "passage": 3,
+    "cles": []
+   },
+   "pnj:thorgeirr_godi": {
+    "lieu": "lieu:le_hof_des_sources",
+    "passage": 8,
+    "cles": [
+     "hydromel_pour_le_blot",
+     "une_bete_pour_le_blot"
+    ]
+   },
+   "pnj:thorfinnr_karlsefni": {
+    "lieu": "lieu:le_comptoir_de_l_esja",
+    "passage": 9,
+    "cles": [
+     "morue_pour_la_hanse",
+     "soufre_avant_les_autres"
+    ]
+   },
+   "pnj:snorri_sturluson": {
+    "lieu": "lieu:la_halle_d_ingolfur",
+    "passage": 10,
+    "cles": [
+     "velin_pour_la_loi",
+     "le_temoin_d_akureyri",
+     "un_temoin_a_akureyri"
+    ]
+   },
+   "pnj:thorkell_mani": {
+    "lieu": "lieu:la_halle_d_ingolfur",
+    "passage": 10,
+    "cles": [
+     "trolls_de_la_lande",
+     "la_porte_muree"
+    ]
+   },
+   "pnj:audr_de_hallgrimskirkja": {
+    "lieu": "lieu:hallgrimskirkja",
+    "passage": 10,
+    "cles": [
+     "remedes_pour_les_relais"
+    ]
+   },
+   "pnj:ari_thorgilsson": {
+    "lieu": "lieu:hallgrimskirkja",
+    "passage": 10,
+    "cles": [
+     "basalte_pour_le_gabarit",
+     "l_autre_bout_de_l_arche"
+    ]
+   },
+   "pnj:le_courant": {
+    "lieu": "lieu:quai_des_pecheurs_de_mu",
+    "passage": 14,
+    "cles": [
+     "le_lot_sous_scelle"
+    ]
+   },
+   "pnj:rongo_matiu": {
+    "lieu": "lieu:siege_d_enmebulugga_de_mu",
+    "passage": 15,
+    "cles": [
+     "des_vasques_payees_en_perles",
+     "du_corail_de_recif_pour_la_taille"
+    ]
+   },
+   "pnj:ra_mu": {
+    "lieu": "lieu:conseil_et_templiers_de_mu",
+    "passage": 13,
+    "cles": [
+     "jetons_de_nacre",
+     "une_commande_au_sceau_du_conseil"
+    ]
+   },
+   "pnj:hemi_taurua": {
+    "lieu": "lieu:conseil_et_templiers_de_mu",
+    "passage": 13,
+    "cles": [
+     "les_murenes_du_bassin"
+    ]
+   },
+   "pnj:architecte_en_chef_de_la_cour_des_arches": {
+    "lieu": "lieu:la_cour_des_arches",
+    "passage": 21,
+    "cles": [
+     "pierre_des_carrieres"
+    ]
+   },
+   "pnj:grand_coesre": {
+    "lieu": "lieu:cour_des_miracles",
+    "passage": 1,
+    "cles": [
+     "paquet_sans_questions"
+    ]
+   },
+   "pnj:whetu_arapeta": {
+    "lieu": "lieu:institut_de_mu",
+    "passage": 17,
+    "cles": [
+     "la_cinquieme_vasque",
+     "les_deux_releves",
+     "des_perles_pour_les_statuettes"
+    ]
+   },
+   "pnj:matiu_horomona": {
+    "lieu": "lieu:ouvrages_de_la_peripherie",
+    "passage": 11,
+    "cles": [
+     "deux_pieces_d_avance"
+    ]
+   },
+   "pnj:te_rangi_huatahi": {
+    "lieu": "lieu:temple_de_tangaroa_de_mu",
+    "passage": 7,
+    "cles": [
+     "la_murene_du_bassin_des_offrandes",
+     "le_sel_des_morts"
+    ]
+   }
+  },
+  "influence": {
+   "pnj:gunnarr_hamundarson": {
+    "opinions": {
+     "respect": 1.0
+    },
+    "sortes": {
+     "harpies_de_la_tour": 1
+    }
+   },
+   "pnj:snorri_sturluson": {
+    "opinions": {
+     "dependance": 1.75,
+     "confiance": 1.5
+    },
+    "sortes": {
+     "velin_pour_la_loi": 3,
+     "un_temoin_a_akureyri": 2
+    }
+   },
+   "pnj:thorkell_mani": {
+    "opinions": {
+     "dependance": 2.5,
+     "respect": 1.0
+    },
+    "sortes": {
+     "la_porte_muree": 2,
+     "trolls_de_la_lande": 1,
+     "le_troll_de_la_borne": 1
+    }
+   },
+   "pnj:egill_skallagrimsson": {
+    "opinions": {
+     "confiance": 1.0,
+     "respect": 1.0
+    },
+    "sortes": {
+     "griffons_des_contreforts": 1,
+     "le_petit_dragon_de_l_esja": 1
+    }
+   },
+   "pnj:thorgeirr_godi": {
+    "opinions": {
+     "confiance": 1.0,
+     "dependance": 1.0
+    },
+    "sortes": {
+     "hydromel_pour_le_blot": 1,
+     "une_bete_pour_le_blot": 1
+    }
+   },
+   "pnj:audr_de_hallgrimskirkja": {
+    "opinions": {
+     "confiance": 1.0,
+     "respect": 1.0
+    },
+    "sortes": {
+     "remedes_pour_les_relais": 1,
+     "loups_de_la_route_du_sud": 1
+    }
+   },
+   "pnj:ari_thorgilsson": {
+    "opinions": {
+     "respect": 1.0
+    },
+    "sortes": {
+     "l_autre_bout_de_l_arche": 1
+    }
+   },
+   "pnj:le_courant": {
+    "opinions": {
+     "dette": 1.0
+    },
+    "sortes": {
+     "une_peau_pour_les_caches": 1
+    }
+   },
+   "pnj:ra_mu": {
+    "opinions": {
+     "confiance": 2.0
+    },
+    "sortes": {
+     "une_commande_au_sceau_du_conseil": 1,
+     "ce_que_disent_les_jardiniers": 1
+    }
+   },
+   "pnj:hemi_taurua": {
+    "opinions": {
+     "dependance": 1.0
+    },
+    "sortes": {
+     "la_cloche_de_plongee": 1
+    }
+   },
+   "pnj:matiu_horomona": {
+    "opinions": {
+     "confiance": 2.0
+    },
+    "sortes": {
+     "henare_et_sa_piece_de_bronze": 1,
+     "un_joint_a_refaire": 1
+    }
+   }
+  },
+  "gardes_levees": {
+   "lieu:combat_de_phlegyas": {
+    "lieu": "lieu:passerelles_du_styx",
+    "passage": 5
+   },
+   "lieu:combat_de_charon": {
+    "lieu": "lieu:rive_de_l_acheron",
+    "passage": 30
+   },
+   "lieu:combat_de_minos": {
+    "lieu": "lieu:corniches_du_vent",
+    "passage": 16
+   },
+   "lieu:combat_des_furies": {
+    "lieu": "lieu:tour_des_furies",
+    "passage": 3
+   },
+   "lieu:combat_de_geryon": {
+    "lieu": "lieu:desert_de_feu",
+    "passage": 4
+   },
+   "lieu:combat_de_malacoda": {
+    "lieu": "lieu:ponts_des_flammes",
+    "passage": 1
+   },
+   "lieu:combat_d_antee": {
+    "lieu": "lieu:bord_du_puits_des_geants",
+    "passage": 1
+   },
+   "lieu:combat_d_asmodee": {
+    "lieu": "lieu:chambres_du_vent",
+    "passage": 1
+   },
+   "lieu:combat_de_belzebuth": {
+    "lieu": "lieu:charnier_aux_mouches",
+    "passage": 1
+   },
+   "lieu:combat_de_mammon": {
+    "lieu": "lieu:salle_des_coffres",
+    "passage": 1
+   },
+   "lieu:combat_de_leviathan": {
+    "lieu": "lieu:basses_eaux_du_styx",
+    "passage": 1
+   },
+   "lieu:combat_d_astaroth": {
+    "lieu": "lieu:rues_de_dite",
+    "passage": 1
+   },
+   "lieu:combat_de_mephistopheles": {
+    "lieu": "lieu:choeur_renverse",
+    "passage": 1
+   },
+   "lieu:combat_de_paimon": {
+    "lieu": "lieu:clairiere_des_musiciens",
+    "passage": 1
+   },
+   "lieu:combat_d_abaddon": {
+    "lieu": "lieu:camp_des_legions",
+    "passage": 1
+   },
+   "lieu:combat_de_belial": {
+    "lieu": "lieu:loge_des_destinees",
+    "passage": 1
+   },
+   "lieu:combat_de_samael": {
+    "lieu": "lieu:galerie_du_froid",
+    "passage": 1
+   }
+  },
+  "events_vus": [],
+  "nuit_jour": 4258,
+  "dons_recus": [
+   "pnj:orphee",
+   "pnj:paolo_et_francesca",
+   "pnj:verrine",
+   "pnj:ulysse"
+  ],
+  "portraits_tires": {
+   "pnj:aelis_de_montfaucon_rome": {
+    "lieu": "lieu:chateau_saint_ange",
+    "passage": 3,
+    "portrait": "architecte_Aélis_de_Montfaucon_saint_ange02.webp"
+   }
+  }
+ }
+]
