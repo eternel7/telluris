@@ -1,0 +1,18 @@
+{#
+	Petit jeton à portrait — CADRAGE UNIQUE de toute l'application (Auteur, 26/12/2026) : rond, rempli
+	par l'image, centré en largeur et calé en HAUT (la tête d'abord, jamais le milieu du corps).
+	Classe `portrait-jeton`, posée sur l'<img> ou sur l'élément qui porte le `background-image`.
+	Taille, bordure et couleur de fond restent à chaque jeton ; ⚠️ ne redéfinir nulle part
+	`background-size` / `-position` ni `object-fit` / `-position` d'un tel jeton, et poser l'image par
+	`background-image`, jamais par le raccourci `background` (il effacerait ce cadrage).
+	Deux dérogations : le cadrage choisi par le JOUEUR (en ligne, `applyPortraitTo` de /combat) et la
+	FIGURINE en pied des monstres et invocations sur la carte de combat (`::before`).
+	Inclus par `part-defilement.html`, donc présent dans chaque page.
+#}
+<style>
+	.portrait-jeton {
+		border-radius: 50%;
+		background-size: cover; background-position: 50% 0; background-repeat: no-repeat;
+		object-fit: cover; object-position: 50% 0;
+	}
+</style>

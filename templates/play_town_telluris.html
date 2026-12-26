@@ -3600,7 +3600,6 @@
 		}
 		.grp-form-membre.sel { border-color: var(--accent-color, #d4a64a); box-shadow: 0 0 0 2px var(--accent-color, #d4a64a) inset; }
 		.grp-form-membre.place { opacity: .6; }
-		.grp-form-membre img, .grp-form-case img { border-radius: 50%; object-fit: cover; object-position: top; }
 		.grp-form-membre img { width: 1.6rem; height: 1.6rem; }
 		.grp-form-grille { display: grid; gap: 3px; width: min(100%, 22rem); margin: 0 auto; }
 		.grp-form-case {
@@ -15092,6 +15091,7 @@ function _formImg(m) {
 	if (!m || !m.image) return null;
 	const img = document.createElement('img');
 	img.src = `${m.image_base || '/characters'}/${m.image}`;
+	img.className = 'portrait-jeton';
 	img.alt = '';
 	img.draggable = false;
 	return img;
