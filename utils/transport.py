@@ -103,14 +103,16 @@ def portes_du_parent(graphe: dict, parent_id: str) -> dict:
 	return {a["voisin"]: a["porte"] for a in (graphe or {}).get(parent_id, [])}
 
 
-def porte_effective(graphe: dict, portes: dict, lieu_id: str) -> tuple | None:
+def porte_effective(graphe: dict, portes: dict, lieu_id: str, parent_id: str | None = None) -> tuple | None:
 	"""Porte par laquelle ce lieu débouche sur la grille du parent. Un lieu IMBRIQUÉ n'a pas
 	de porte à lui (le comptoir de la guilde ouvre sur la réception, qui ouvre sur la façade,
 	qui seule ouvre sur la ville) : on remonte alors le graphe jusqu'au premier lieu qui, lui,
-	en a une — c'est bien par là que le joueur sortira. None si aucun ancêtre n'en a."""
+	en a une — c'est bien par là que le joueur sortira. None si aucun ancêtre n'en a.
+	`parent_id` : la carte elle-même, jamais traversée (le bureau du maître de guilde ressort droit
+	sur la ville : on y prendrait la porte du premier lieu venu)."""
 	if lieu_id in (portes or {}):
 		return portes[lieu_id]
-	vus = {lieu_id}
+	vus = {lieu_id, parent_id}
 	file = [lieu_id]
 	while file:
 		courant = file.pop(0)
@@ -186,8 +188,8 @@ def indice_destination(giver_doc: dict, dest_id: str, find_docs_fn, get_doc_fn) 
 		# `porte_effective` et non `portes.get` : un donneur imbriqué (comptoir → réception →
 		# façade) n'ouvre pas lui-même sur la ville, mais la direction se mesure depuis la
 		# porte par laquelle on en sort.
-		porte_x = porte_effective(graphe, portes, (giver_doc or {}).get("_id"))
-		porte_y = porte_effective(graphe, portes, dest_id)
+		porte_x = porte_effective(graphe, portes, (giver_doc or {}).get("_id"), parent_x)
+		porte_y = porte_effective(graphe, portes, dest_id, parent_x)
 		if porte_x and porte_y:
 			direction = direction_cardinale(porte_x, porte_y)
 		repere = repere_proche(dest_id, portes, get_doc_fn, exclure={(giver_doc or {}).get("_id")})
@@ -487,13 +489,14 @@ def plus_proche(giver_doc: dict, candidats: list, find_docs_fn) -> tuple:
 	plus proche de celle du donneur. Une porte inconnue passe en dernier ; ex æquo
 	départagés par le libellé (résultat stable)."""
 	graphe = focalisation.charger_graphe(find_docs_fn)
-	portes = portes_du_parent(graphe, (giver_doc or {}).get("lieu_parent"))
-	porte_x = porte_effective(graphe, portes, (giver_doc or {}).get("_id"))
+	parent = (giver_doc or {}).get("lieu_parent")
+	portes = portes_du_parent(graphe, parent)
+	porte_x = porte_effective(graphe, portes, (giver_doc or {}).get("_id"), parent)
 
 	# À porte égale, le lieu qui DONNE sur la ville passe devant ceux qu'il abrite : demander
 	# « la guilde » mène à sa façade, pas à son comptoir (même porte effective).
 	def eloignement(c):
-		porte = porte_effective(graphe, portes, c[0])
+		porte = porte_effective(graphe, portes, c[0], parent)
 		imbrique = 0 if c[0] in portes else 1
 		if not (porte and porte_x):
 			return (1, 0, imbrique, c[1])
@@ -736,7 +739,7 @@ def texte_lointain(giver_doc: dict, dest_id: str, index: dict, graphe: dict) -> 
 	sortie = lien_sortie = None
 	if cite and j is not None and j + 1 < len(trajet):
 		portes = portes_du_parent(graphe, cite)
-		depuis = porte_effective(graphe, portes, giver_id)
+		depuis = porte_effective(graphe, portes, giver_id, cite)
 		est_porte = trajet[j] != cite
 		if est_porte:
 			case = portes.get(trajet[j])

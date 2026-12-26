@@ -778,7 +778,9 @@ def controler_cases(docs, par_id):
 	connexions = [d for d in tous.values() if d.get("type") == "connection"]
 
 	def cases(lieu):
-		return [tuple(n["pos"]) for d in connexions for n in d["nodes"] if n["lieu"] == lieu]
+		# Une arrivée à sens unique (sortie directe de la guilde) n'est pas une porte : elle partage sa case.
+		return [tuple(n["pos"]) for d in connexions for n in d["nodes"]
+				if n["lieu"] == lieu and n.get("bouton") is not False]
 	for lieu, depart in ((CITE, PORTES[SANCTUAIRE]), (CASCADE, grille_nidaros.SENTIER)):
 		atteintes = L.joignables(tous[lieu], depart)
 		portes = cases(lieu)

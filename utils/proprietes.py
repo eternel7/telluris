@@ -284,14 +284,15 @@ def genre_voisin(lieu_doc: dict) -> str | None:
 def voisinage(connexions: list, cite_id, x: int, y: int, rayon: int, get_doc_fn=None) -> dict:
 	"""{"voisins": [(genre, d)], "proprietes_case": n} autour de (x, y) dans `cite_id`.
 	`connexions` = docs bruts touchant la cité (`lieux.connexions_du_lieu`). Chaque destination
-	compte UNE fois, à sa plus courte distance ; seules celles du rayon sont relues."""
+	compte UNE fois, à sa plus courte distance ; seules celles du rayon sont relues. Une sortie à
+	sens unique (`bouton: false` côté cité) n'est pas une porte du quartier : elle ne compte pas."""
 	lire = get_doc_fn or get_doc
 	distances = {}
 	for conn in connexions or []:
 		nodes = [n for n in conn.get("nodes") or [] if isinstance(n, dict)]
 		ici = next((n for n in nodes if n.get("lieu") == cite_id), None)
 		autre = next((n for n in nodes if n.get("lieu") != cite_id), None)
-		if ici is None or autre is None or not autre.get("lieu"):
+		if ici is None or autre is None or not autre.get("lieu") or ici.get("bouton") is False:
 			continue
 		pos = list(ici.get("pos") or [])[:2]
 		if len(pos) < 2:
