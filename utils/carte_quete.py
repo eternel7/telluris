@@ -94,7 +94,7 @@ def _cles_de_la_cible(lieu_peuple: dict, cible: str, source: str | None) -> set:
 
 
 def _meilleur_placement(lieu_peuple: dict, cles: set, portes: list) -> tuple | None:
-	"""(distance, (x, y)) du placement couvrant `cles` le plus proche d'une porte ; sans porte
+	"""(distance, placement) du placement couvrant `cles` le plus proche d'une porte ; sans porte
 	mesurable, le premier placement. None si aucun placement ne couvre la cible."""
 	meilleur = None
 	for p in lieu_peuple.get("zone_influences") or []:
@@ -105,16 +105,15 @@ def _meilleur_placement(lieu_peuple: dict, cles: set, portes: list) -> tuple | N
 			continue
 		d = min((max(abs(c[0] - px), abs(c[1] - py)) for px, py in portes), default=0)
 		if meilleur is None or d < meilleur[0]:
-			meilleur = (d, c)
+			meilleur = (d, p)
 	return meilleur
 
 
-def _case(lieu_doc: dict, xy: tuple) -> dict:
-	"""Centre de zone borné à la grille puis ramené sur une case praticable — la règle des chasses
-	(`chasse.position_de_chasse`), pour que la carte ne vise ni le vide ni un mur."""
+def _case(lieu_doc: dict, placement: dict) -> dict:
+	"""Case de la zone où envoyer le joueur — la règle des chasses (`chasse.case_du_placement` :
+	atteignable à pied), pour que la carte ne vise ni le vide, ni un mur, ni le large."""
 	from utils import chasse  # paresseux : chasse importe quetes
-	pos = chasse.borner_position({"x": xy[0], "y": xy[1]}, lieu_doc.get("dimensions"))
-	return chasse.case_praticable_proche(pos, lieu_doc) or pos
+	return chasse.case_du_placement(placement, lieu_doc)
 
 
 def localisation_derivee(cite_id: str, cible: str, depart: str | None, get_doc_fn, graphe: dict) -> dict | None:
@@ -148,8 +147,8 @@ def localisation_derivee(cite_id: str, cible: str, depart: str | None, get_doc_f
 			if m and (trouve is None or m[0] < trouve[0]):
 				trouve = (m[0], lid, lieu, m[1])
 		if trouve:
-			_, lid, lieu, xy = trouve
-			return {"lieu": lid, "position": _case(lieu, xy), "depart": depart or cite_id}
+			_, lid, lieu, placement = trouve
+			return {"lieu": lid, "position": _case(lieu, placement), "depart": depart or cite_id}
 	return None
 
 

@@ -158,16 +158,12 @@ def deja_reussie(character: dict, quete_id: str) -> bool:
 # Le rendez-vous
 # ---------------------------------------------------------------------------
 
-def position_de_rencontre(lieu_doc: dict, zones: list | None) -> dict | None:
-	"""Case `{x,y}` où l'on retrouve la personne : centre d'un placement d'une des `zones`,
-	BORNÉ à la grille à `chasse.MARGE_BORDS` cases des bords puis ramené sur une case
-	PRATICABLE. `None` si le lieu n'a pas de grille, si aucune zone n'est demandée (forme
-	« à l'entrée du lieu ») ou si aucune des zones n'est placée ici.
-
-	⚠️ Les DEUX filtres de `chasse.position_de_chasse` sont indispensables et RÉUTILISÉS
-	tels quels : une zone d'influence déborde légitimement du bord de carte (bbox négatives
-	fréquentes, rien ne les valide), et une case dans la carte peut être un mur ou une
-	falaise — le joueur ne pourrait alors jamais entrer dans le 3×3 du rendez-vous."""
+def position_de_rencontre(lieu_doc: dict, zones: list | None, connexions_fn=None) -> dict | None:
+	"""Case `{x,y}` où l'on retrouve la personne : dans un placement d'une des `zones`, ATTEIGNABLE À
+	PIED depuis les entrées du lieu (`chasse.tirer_case`). Aucune des zones ne se rejoint à pied ⇒ la
+	case atteignable la plus proche de l'une d'elles : la personne a gagné la rive. `None` si le lieu
+	n'a pas de grille, si aucune zone n'est demandée (forme « à l'entrée du lieu ») ou si aucune des
+	zones n'est placée ici."""
 	cibles = set(zones or ())
 	if not cibles or not lieu_doc or not lieu_doc.get("dimensions"):
 		return None
@@ -176,10 +172,8 @@ def position_de_rencontre(lieu_doc: dict, zones: list | None) -> dict | None:
 	]
 	if not placements:
 		return None
-	p = random.choice(placements)
-	pos = chasse.borner_position(
-		{"x": p.get("x", 0), "y": p.get("y", 0)}, lieu_doc.get("dimensions"))
-	return chasse.case_praticable_proche(pos, lieu_doc)
+	return (chasse.tirer_case(placements, lieu_doc, connexions_fn)
+			or chasse.case_du_placement(random.choice(placements), lieu_doc, connexions_fn))
 
 
 def bloc_rencontre(spec: dict, get_doc_fn) -> dict | None:

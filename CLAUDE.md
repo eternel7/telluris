@@ -220,6 +220,8 @@ utils/
   slots_actions.py       # barre d'action de combat (pur) : entrées, invariante, migration à la lecture
   animations.py          # animations de combat (pur) : découpe d'une feuille, cascade de canaux, charge `vfx`
   quetes.py              # moteur de génération de quêtes (pur) + état joueur / progression / récompenses
+  atteignable.py         # cases d'un lieu joignables À PIED depuis ses entrées (pur) : règle des flèches (case 1, murs nav), jamais l'eau ni
+                         #   un îlot ; lu par `chasse.case_praticable_proche` (rendez-vous d'escorte / secours, élites, cartes 🗺️, tableau)
   recherche_personne.py  # origine d'une quête (« Donnée par … ») et « Je cherche quelqu'un… » (pur) : donneur posé à
                          #   l'acceptation ou relu, réponse selon la distance (lieu / cité / pays), croquis approximatif
   espece_source.py       # SEUL passage matière → espèce (pur) : `source_espece`, puis le nom, 1ʳᵉ existante ; focus,

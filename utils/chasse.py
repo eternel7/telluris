@@ -47,7 +47,7 @@ from utils.zones import (
 )
 from utils.characters import lieu_label, item_ref_id, item_ref_lieu
 from utils.recrutement import RANGS, CARTE_AVENTURIER_ITEM_ID, porte_carte_valable, carte_valable_dans
-from utils import accord_espece, quetes
+from utils import accord_espece, atteignable, quetes
 
 
 # Paramètres de génération du grade : « le plus haut possible » vs « juste en dessous ».
@@ -94,7 +94,9 @@ def lieux_chasse_de(cite_id: str, get_doc_fn, find_docs_fn) -> list:
 		# Contenu EFFECTIF (`zones.peupler_lieu`) : les défauts des zones font un gibier.
 		l = peupler_lieu(l, get_doc_fn)
 		if l.get("rencontres") and l.get("zone_influences"):
-			out.append(l)
+			# La grille, hors projection, pour les seuls enfants retenus : la case visée doit se rejoindre à pied.
+			complet = get_doc_fn(l.get("_id")) or {}
+			out.append({**l, **{k: complet[k] for k in ("cells", "nav", "_rev") if k in complet}})
 	return out
 
 
@@ -160,47 +162,89 @@ def _anneau(x0: int, y0: int, r: int):
 		yield (x0 + r, y0 + dy)
 
 
-def case_praticable_proche(pos: dict | None, lieu_doc: dict, marge: int = MARGE_BORDS) -> dict | None:
-	"""Case PRATICABLE la plus proche de `pos` (spirale de Chebyshev), sans jamais sortir de la
-	fenêtre `[marge, dim−1−marge]` — un point borné ne doit pas être repoussé contre le bord par
-	la recherche.
+def case_praticable_proche(pos: dict | None, lieu_doc: dict, marge: int = MARGE_BORDS, placement: dict | None = None,
+						   connexions_fn=None, hors_zone: bool = True) -> dict | None:
+	"""Case ATTEIGNABLE À PIED la plus proche de `pos` (spirale de Chebyshev), depuis les entrées du
+	lieu (`utils/atteignable.py` : sol marchable et murs `nav`, la règle des flèches de /play). L'eau et
+	les îlots sans pont ne servent donc jamais de rendez-vous.
 
-	Praticabilité déléguée à `combat._walkable` (`>= 1` et pas une falaise), **source unique** du
-	terrain franchissable : c'est déjà le prédicat du déplacement joueur en exploration, via l'A*
-	de `focalisation.direction_vers`. Import PARESSEUX, comme là-bas — `utils.combat` importe
-	`utils.quetes`, dont dépend ce module, et `chasse` tient à ne pas tirer le moteur de combat.
+	Préférences, dans l'ordre : dans la forme de `placement` (s'il est donné) à `marge` cases des bords ;
+	dans la forme, jusqu'au bord ; hors de la forme (`hors_zone`), à la marge puis jusqu'au bord. Avec
+	`hors_zone=False`, None quand aucune case de la zone n'est atteignable : l'appelant renonce.
 
-	⚠️ Repli sur `pos` INCHANGÉE si le lieu n'a pas de `cells` ou si la fenêtre n'offre aucune case
-	praticable : la position reste bornée (comportement d'avant), on ne supprime jamais la quête
-	pour autant. Une carte dont les `cells` manquent ou sont toutes bloquées est un problème
-	d'authoring — le prix à payer ne doit pas être la disparition silencieuse des chasses.
-	⚠️ La case rendue est praticable, pas forcément DANS la forme de la zone ni CONNECTÉE à la
-	région du joueur (`nav` et enclaves ignorés) — cf. la limitation documentée dans CLAUDE.md."""
+	⚠️ Repli d'avant pour un lieu sans `cells` ou sans aucune case atteignable : la case praticable
+	au sens du combat (`combat._walkable`) la plus proche, sinon `pos` INCHANGÉE."""
 	cells = (lieu_doc or {}).get("cells")
 	if not pos or not cells or not cells[0]:
 		return pos
 	from utils.combat import _walkable  # import paresseux (cf. focalisation.direction_vers)
-	# Fenêtre autorisée dérivée de la grille RÉELLE, la seule que `_walkable` sait indexer.
+	# Fenêtre dérivée de la grille RÉELLE, la seule que `_walkable` sait indexer.
 	w, h = len(cells[0]), len(cells)
-	lo_x, hi_x = _borner_axe(0, w, marge), _borner_axe(w - 1, w, marge)
-	lo_y, hi_y = _borner_axe(0, h, marge), _borner_axe(h - 1, h, marge)
+	fenetre = (_borner_axe(0, w, marge), _borner_axe(w - 1, w, marge),
+			   _borner_axe(0, h, marge), _borner_axe(h - 1, h, marge))
+	grille = (0, w - 1, 0, h - 1)
 	x0, y0 = int(pos.get("x", 0)), int(pos.get("y", 0))
-	# Rayon max = distance de Chebyshev au coin le plus éloigné de la fenêtre → celle-ci est
-	# balayée ENTIÈREMENT avant de renoncer, même si `dimensions` et `cells` se contredisent
-	# (le point de départ est alors hors de la grille réelle).
-	rmax = max(abs(x0 - lo_x), abs(x0 - hi_x), abs(y0 - lo_y), abs(y0 - hi_y))
-	for r in range(0, rmax + 1):
-		for x, y in _anneau(x0, y0, r):
-			if lo_x <= x <= hi_x and lo_y <= y <= hi_y and _walkable(cells, x, y):
-				return {"x": x, "y": y}
-	return pos
+
+	def _premiere(bornes, accepte):
+		lo_x, hi_x, lo_y, hi_y = bornes
+		# Coin le plus éloigné : la fenêtre est balayée ENTIÈREMENT avant de renoncer, même si
+		# `dimensions` et `cells` se contredisent (départ hors de la grille réelle).
+		rmax = max(abs(x0 - lo_x), abs(x0 - hi_x), abs(y0 - lo_y), abs(y0 - hi_y))
+		for r in range(0, rmax + 1):
+			for x, y in _anneau(x0, y0, r):
+				if lo_x <= x <= hi_x and lo_y <= y <= hi_y and accepte(x, y):
+					return {"x": x, "y": y}
+		return None
+
+	atteint = atteignable.du_lieu(lieu_doc, connexions_fn)
+	if atteint:
+		if placement and "w" in placement and "h" in placement:
+			def _dans_la_zone(x, y):
+				return (x, y) in atteint and compute_zone_intensity(x, y, placement) > 0.0
+			trouve = _premiere(fenetre, _dans_la_zone) or _premiere(grille, _dans_la_zone)
+			if trouve or not hors_zone:
+				return trouve
+		return _premiere(fenetre, lambda x, y: (x, y) in atteint) or _premiere(grille, lambda x, y: (x, y) in atteint)
+	return _premiere(fenetre, lambda x, y: _walkable(cells, x, y)) or pos
 
 
-def position_de_chasse(lieu_doc: dict, espece_doc: dict) -> dict | None:
-	"""Centre `{x,y}` d'un placement d'une zone qui CONTIENT l'espèce (tiré au hasard), BORNÉ à la
-	grille du lieu à `MARGE_BORDS` cases des bords puis ramené sur une case PRATICABLE, pour
-	stocker dans l'objectif et résoudre le grade. `None` si le lieu n'a pas de grille
-	(`dimensions`) ou si aucune zone de l'espèce n'est placée."""
+def case_du_placement(placement: dict, lieu_doc: dict, connexions_fn=None, hors_zone: bool = True) -> dict | None:
+	"""Case d'un placement de zone où envoyer le joueur : son centre BORNÉ à la grille (une zone peut
+	déborder du bord de carte, `lieu:auxerre` en porte une centrée en x=86 sur 86 cases), puis ramené
+	sur une case atteignable de la zone."""
+	pos = borner_position({"x": placement.get("x", 0), "y": placement.get("y", 0)}, (lieu_doc or {}).get("dimensions"))
+	return case_praticable_proche(pos, lieu_doc, placement=placement, connexions_fn=connexions_fn, hors_zone=hors_zone)
+
+
+def tirer_case(placements: list, lieu_doc: dict, connexions_fn=None) -> dict | None:
+	"""Case d'un placement tiré au hasard, parmi ceux qui ont une case atteignable à pied. None si aucun."""
+	restants = list(placements or [])
+	while restants:
+		p = random.choice(restants)
+		pos = case_du_placement(p, lieu_doc, connexions_fn, hors_zone=False)
+		if pos is not None:
+			return pos
+		restants = [q for q in restants if q is not p]
+	return None
+
+
+def lieu_a_pied(lieu_doc: dict | None, connexions_fn=None) -> dict | None:
+	"""Copie du lieu PEUPLÉ réduite aux placements qu'un marcheur peut rejoindre (contenu compris) : le
+	tableau de guilde n'y demande plus une cible qui ne vit qu'au large. Rien à retirer, ou lieu sans grille : inchangé."""
+	if not (lieu_doc or {}).get("cells"):
+		return lieu_doc
+	placements = lieu_doc.get("zone_influences") or []
+	gardes = [p for p in placements if case_du_placement(p, lieu_doc, connexions_fn, hors_zone=False) is not None]
+	if len(gardes) == len(placements):
+		return lieu_doc
+	return quetes.reduire_aux_placements(lieu_doc, gardes)
+
+
+def position_de_chasse(lieu_doc: dict, espece_doc: dict, connexions_fn=None) -> dict | None:
+	"""Case `{x,y}` d'un placement d'une zone qui CONTIENT l'espèce (tiré au hasard), atteignable à
+	pied et dans la zone (`tirer_case`), pour stocker dans l'objectif et résoudre le grade. `None` si le
+	lieu n'a pas de grille (`dimensions`), si aucune zone de l'espèce n'est placée, ou si aucune ne se
+	rejoint à pied : hors de la zone, l'élite ne surgirait jamais."""
 	if not lieu_doc or not lieu_doc.get("dimensions"):
 		return None
 	zones_cibles = _zones_de_lespece(lieu_doc, (espece_doc or {}).get("_id"))
@@ -209,19 +253,7 @@ def position_de_chasse(lieu_doc: dict, espece_doc: dict) -> dict | None:
 	placements = [
 		p for p in lieu_doc.get("zone_influences", []) if placement_couvre(p, zones_cibles)
 	]
-	if not placements:
-		return None
-	p = random.choice(placements)
-	# ⚠️ Le centre d'un placement n'est PAS garanti dans la grille : une zone d'influence peut
-	# légitimement déborder du bord (bbox négatives fréquentes), et rien ne valide les bornes ni
-	# dans l'éditeur ni dans `PUT /lieu/{id}/zone_influences`. `lieu:auxerre` porte ainsi un
-	# placement centré en x=86 sur une carte de 86 cases : la chasse envoyait le joueur sur une
-	# case fantôme, hors image.
-	pos = borner_position({"x": p.get("x", 0), "y": p.get("y", 0)}, lieu_doc.get("dimensions"))
-	# ⚠️ Borner ne suffit pas : une case DANS la carte peut être un mur ou une falaise, et le
-	# joueur ne pourrait alors jamais entrer dans le 3×3 de `dans_zone_chasse`. On repart donc
-	# sur la case praticable la plus proche.
-	return case_praticable_proche(pos, lieu_doc)
+	return tirer_case(placements, lieu_doc, connexions_fn)
 
 
 def _profils_compatibles(lieu_doc: dict, espece_doc: dict, position: dict | None, get_doc_fn) -> list:
