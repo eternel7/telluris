@@ -1,11 +1,13 @@
-"""Sortie directe des maisons de guilde (Auteur, 26/12/2026) : depuis la réception et depuis le bureau
-du maître, un bouton « Ressortir dans la ville » qui saute le comptoir, la réception et la façade.
+"""Sortie directe des maisons de guilde (Auteur, 26/12/2026) : depuis la réception, le comptoir et le
+bureau du maître, un bouton « Ressortir dans la ville » qui saute les pièces restantes et la façade.
 
 - Une connexion par lieu de départ, vers la case de la cité où s'ouvre la maison (relue sur sa porte
   actuelle, jamais recopiée).
 - SENS UNIQUE : `"bouton": false` sur le nœud de la cité (`lieux.depart_interdit`) — aucun bouton ni
   marqueur depuis la rue, on entre toujours par la façade, et le bureau reste gardé.
 - Une réception qui donne déjà sur la ville (Pétra, sans façade) n'en reçoit pas.
+- Rien pour une implantation : sa maison de guilde (`guilde_colonie`) n'a qu'une pièce, dont le lien
+  posé par `colonisation.creer_sous_lieu` donne déjà sur la carte.
 - Le label d'un nœud est le bouton qui MÈNE à ce nœud (CLAUDE.md §11 bis).
 
 ⚠️ La case est écrite dans chaque connexion : déplacer la porte d'une guilde (🎯 dans l'éditeur) ne
@@ -26,9 +28,9 @@ from dev.dumps import dump_demande  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "jsons", "sorties_guilde_a_importer.json")
 LABEL = "Ressortir dans la ville"
-RECEPTION, BUREAU = "guilde_aventurier", "bureau_maitre_guilde"
+DEPARTS = {"guilde_aventurier", "guilde_aventurier_comptoir", "bureau_maitre_guilde"}
 # Les pièces d'une maison, traversées pour retrouver sa porte sur la cité.
-MAISON = {RECEPTION, BUREAU, "guilde_aventurier_comptoir", "guilde_aventurier_exterieur"}
+MAISON = DEPARTS | {"guilde_aventurier_exterieur"}
 PREFIXE = "link:sortie_directe_"
 
 
@@ -69,7 +71,7 @@ def sorties(par_id: dict) -> list:
 	"""Toutes les connexions de sortie directe voulues, déjà en base ou non."""
 	liens = [d for d in par_id.values() if d.get("type") == "connection"]
 	out = []
-	for lieu_id in sorted(i for i, d in par_id.items() if d.get("categorie") in (RECEPTION, BUREAU)):
+	for lieu_id in sorted(i for i, d in par_id.items() if d.get("categorie") in DEPARTS):
 		cite = par_id[lieu_id]["lieu_parent"]
 		if any(n["lieu"] == cite for n in _voisins(liens, lieu_id)):
 			continue  # donne déjà sur la ville

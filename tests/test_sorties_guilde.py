@@ -6,7 +6,7 @@ import pytest
 
 from dev import gen_sorties_guilde as gen
 from tests.libelles_liens import libelles_inverses
-from utils import focalisation, proprietes, transport
+from utils import colonisation, focalisation, proprietes, transport
 from utils.lieux import depart_interdit
 
 PIECES = {"facade": "guilde_aventurier_exterieur", "reception": "guilde_aventurier",
@@ -44,9 +44,9 @@ def _graphe(monde):
 	return g
 
 
-def test_reception_et_bureau_ressortent_sur_la_case_de_la_porte():
+def test_reception_comptoir_et_bureau_ressortent_sur_la_case_de_la_porte():
 	lot = gen.sorties(_monde())
-	assert {d["nodes"][1]["lieu"] for d in lot} == {"lieu:reception", "lieu:bureau"}
+	assert {d["nodes"][1]["lieu"] for d in lot} == {"lieu:reception", "lieu:comptoir", "lieu:bureau"}
 	for d in lot:
 		assert d["nodes"][0]["lieu"] == "lieu:ville" and d["nodes"][0]["pos"] == [7, 9]
 	assert libelles_inverses(lot, _monde()) == []
@@ -59,14 +59,14 @@ def test_sens_unique_du_dedans():
 
 
 def test_reception_deja_sur_la_ville_ne_recoit_rien():
-	assert [d["nodes"][1]["lieu"] for d in gen.sorties(_monde(facade=False))] == ["lieu:bureau"]
+	assert [d["nodes"][1]["lieu"] for d in gen.sorties(_monde(facade=False))] == ["lieu:bureau", "lieu:comptoir"]
 
 
 def test_rejouable_et_realigne_sur_une_porte_deplacee():
 	monde = _importe(_monde())
 	assert gen.delta(monde) == []
 	monde["link:b"]["nodes"][0]["pos"] = [3, 4]
-	assert [d["nodes"][0]["pos"] for d in gen.delta(monde)] == [[3, 4], [3, 4]]
+	assert [d["nodes"][0]["pos"] for d in gen.delta(monde)] == [[3, 4]] * 3
 
 
 def test_maison_sans_porte_refusee():
@@ -97,3 +97,13 @@ def test_le_quartier_ne_compte_la_guilde_qu_une_fois():
 		liens = [d for d in monde.values() if d["type"] == "connection"]
 		return proprietes.voisinage(liens, "lieu:ville", 7, 9, 2, monde.get)["voisins"]
 	assert voisins(_importe(_monde())) == voisins(_monde())
+
+
+def test_la_guilde_d_une_implantation_ressort_deja_droit_sur_la_carte():
+	"""Une seule pièce : le lien né avec elle suffit, dans les deux sens."""
+	imp = {"_id": "implantation:x", "label": "Sens"}
+	b = {"id": "b1", "type": "maison_guilde", "categorie": "guilde_colonie", "pos": [3, 5]}
+	lieu, lien = colonisation.creer_sous_lieu(imp, b, colonisation.regles(lambda _id: None), "x.webp")
+	assert lieu["categorie"] == "guilde_colonie"
+	assert [(n["lieu"], n["pos"]) for n in lien["nodes"]] == [("implantation:x", [3, 5]), (lieu["_id"], [0, 0])]
+	assert not any(depart_interdit(lien, n["lieu"], {"x": n["pos"][0], "y": n["pos"][1]}) for n in lien["nodes"])
