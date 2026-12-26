@@ -10,6 +10,7 @@
 <head>
 	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
 	<script src="{{ script_url('session.js') }}"></script>
+	<script src="{{ script_url('echapper.js') }}"></script>
 	<script src="{{ script_url('attente.js') }}"></script>
 	<script src="{{ script_url('conflit.js') }}"></script>
 <meta charset="UTF-8">
@@ -4987,7 +4988,7 @@ function slotJouable(slot, data, canAct, modes) {
 function refreshTargetSelect() {
 	const sel = document.getElementById('target-select');
 	sel.innerHTML = targetableMonsters(currentMode).map(m =>
-		`<option value="${m.id}">${_lootEsc(m.nom)} (${m.currentPV}/${m.pv_max})</option>`
+		`<option value="${m.id}">${escapeHtml(m.nom)} (${m.currentPV}/${m.pv_max})</option>`
 	).join('');
 }
 
@@ -5915,17 +5916,17 @@ function buildLootTout(membres, ctns) {
 				 : `${titre} — rien ne tient`)
 			: titre;
 		return `<button type="button" class="loot-tout-dest${cle && !n ? ' disabled' : ''}" data-benef="${benef}"
-			data-ctn="${ctn}" data-ctn-item="${_lootEsc(ctnItem)}" title="${_lootEsc(t)}">
+			data-ctn="${ctn}" data-ctn-item="${escapeHtml(ctnItem)}" title="${escapeHtml(t)}">
 			<span class="ltd-pastille">${pastille}${badge}</span></button>`;
 	};
 	const portrait = j => portraitStyle(j.id)
 		? `<span class="loot-benef-btn" data-jid="${j.id}"><span class="lb-portrait"></span></span>`
-		: `<span class="loot-benef-btn"><span class="lb-portrait">${_lootEsc((j.nom || '?').charAt(0).toUpperCase())}</span></span>`;
+		: `<span class="loot-benef-btn"><span class="lb-portrait">${escapeHtml((j.nom || '?').charAt(0).toUpperCase())}</span></span>`;
 	cont.innerHTML = `<div class="loot-tout-titre">⇈ Tout le butin vers… <span class="ltt-kg">(${total.toFixed(1)} kg)</span></div>
 		<div class="loot-tout-btns">
 			${membres.map(j => dest(j.character_id, '', '', portrait(j), `Tout à ${j.nom || '?'}`)).join('')}
 			${ctns.map(c => dest(c.character_id, String(c.index), c.item_id || '',
-				`<span class="loot-benef-btn loot-benef-ctn">${_lootEsc(c.icon || '👜')}</span>`,
+				`<span class="loot-benef-btn loot-benef-ctn">${escapeHtml(c.icon || '👜')}</span>`,
 				`Tout dans ${c.nom || 'le contenant'} (porté par ${c.porteur_nom || '?'})`)).join('')}
 			${dest('', '', '', '<span class="loot-benef-btn loot-benef-none">🫳</span>',
 				etage ? 'Tout laisser à cet étage' : 'Tout laisser au sol')}
@@ -6005,11 +6006,6 @@ function lootContenants() {
 
 // Le nom d'un contenant peut être celui que le JOUEUR lui a donné (`nom_perso`) : échappé
 // avant tout innerHTML (Convention §9 ; ce template n'a pas d'`escapeHtml` global).
-function _lootEsc(s) {
-	return String(s == null ? '' : s).replace(/[&<>"']/g, ch =>
-		({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
-}
-
 // Clé d'attribution d'une ligne / d'un bouton : le membre seul, ou `membre#index` pour un contenant.
 function lootCle(benef, ctn) {
 	return benef ? (ctn !== undefined && ctn !== '' ? `${benef}#${ctn}` : benef) : '';
@@ -6029,12 +6025,12 @@ function buildLootList(dispo) {
 		const st = portraitStyle(j.id);
 		const inner = st
 			? `<span class="lb-portrait"></span>`
-			: `<span class="lb-portrait">${_lootEsc((j.nom || '?').charAt(0).toUpperCase())}</span>`;
-		return `<button type="button" class="loot-benef-btn" data-benef="${j.character_id}" data-ctn="" data-jid="${j.id}" title="${_lootEsc(j.nom || '')}">${inner}</button>`;
+			: `<span class="lb-portrait">${escapeHtml((j.nom || '?').charAt(0).toUpperCase())}</span>`;
+		return `<button type="button" class="loot-benef-btn" data-benef="${j.character_id}" data-ctn="" data-jid="${j.id}" title="${escapeHtml(j.nom || '')}">${inner}</button>`;
 	};
 	const ctnHtml = c => `<button type="button" class="loot-benef-btn loot-benef-ctn" data-benef="${c.character_id}"
-		data-ctn="${c.index}" data-ctn-item="${_lootEsc(c.item_id || '')}"
-		title="${_lootEsc(`${c.nom || 'Contenant'} — porté par ${c.porteur_nom || '?'}`)}">${c.icon || '👜'}</button>`;
+		data-ctn="${c.index}" data-ctn-item="${escapeHtml(c.item_id || '')}"
+		title="${escapeHtml(`${c.nom || 'Contenant'} — porté par ${c.porteur_nom || '?'}`)}">${c.icon || '👜'}</button>`;
 	const ctns = lootContenants();
 	document.getElementById('loot-list').innerHTML = dispo.map(d =>
 		`<div class="loot-item" data-mid="${d.monstre_id}" data-cle="${d.cle || d.monstre_id}" data-poids="${d.poids}" data-benef="${principalCid}" data-ctn="" data-ctn-item="">
@@ -6127,9 +6123,9 @@ function renderLootCharges(par) {
 		const st = g.jid ? portraitStyle(g.jid) : null;
 		const lbl = g.inconnu ? `+${(par[g.cle] || 0).toFixed(1)} / ${max} kg` : `${total.toFixed(1)} / ${max} kg`;
 		return `<div class="loot-charge-row">
-			<span class="lcr-portrait"${g.jid ? ` data-jid="${g.jid}"` : ''}>${g.jid ? (st ? '' : (g.nom || '?').charAt(0).toUpperCase()) : _lootEsc(g.icon || '👜')}</span>
+			<span class="lcr-portrait"${g.jid ? ` data-jid="${g.jid}"` : ''}>${g.jid ? (st ? '' : (g.nom || '?').charAt(0).toUpperCase()) : escapeHtml(g.icon || '👜')}</span>
 			<div class="lcr-body">
-				<div class="lcr-name">${_lootEsc(g.nom || '')}</div>
+				<div class="lcr-name">${escapeHtml(g.nom || '')}</div>
 				<div class="charge-bar"><div class="charge-fill ${fillCls}" style="width:${pct}%"></div><div class="charge-pip"></div></div>
 			</div>
 			<span class="lcr-label ${lblCls}">${lbl}</span>
@@ -6156,7 +6152,7 @@ async function leaveCombat() {
 			.find(g => g.ajout > 0 && !g.inconnu && (g.base || 0) + g.ajout > (g.max || 0) + 1e-6);
 		if (trop) {
 			document.getElementById('charge-label').innerHTML =
-				`<span class="err">${_lootEsc(trop.nom || 'Un membre')} est en surcharge — réattribuez ou laissez au sol.</span>`;
+				`<span class="err">${escapeHtml(trop.nom || 'Un membre')} est en surcharge — réattribuez ou laissez au sol.</span>`;
 			return;
 		}
 		const attributions = lootRows()

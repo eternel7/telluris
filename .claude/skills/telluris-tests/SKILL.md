@@ -30,6 +30,7 @@ Annoncer le nombre de tests passés avant de clore (CLAUDE.md §14).
 - **Toujours** : `DOCS = VueGeneree(BASE, G.generer(BASE))` (`tests/vue_generee.py`) et `MONDE = dict(BASE, **lot)` ; affirmer l'**état final** dans `MONDE`. Ce qui doit rester intact se compare à `BASE` **privé de ce que le lot ajoute** (filtrer l'entrée, le choix, la clé du lot). Delta : `⊆ X`, jamais `== X`.
 - **Vérifier les deux états avant de livrer** : contre un dump qui n'a pas le lot (antérieur), et contre `BASE + lot` (le test d'idempotence `delta(generer(BASE + lot), BASE + lot) == []` est obligatoire).
 - ⚠️ `not in BASE` sélectionne les docs neufs : après l'import, la sélection est vide et le test passe **à vide**. La remplacer par la liste des docs que le lot écrit.
+- **Choix visibles d'un nœud** : `tests/choix_visibles.py` (`contexte(…)`, `visibles(doc, noeud, ctx)`), jamais un contexte de dialogue recopié dans un test.
 - Un contrôle « aucune autre source de X » qui cherche l'id dans le texte des docs ne compte pas une recette qui **consomme** X (`matieres_premieres`) : seule celle qui le **produit** (`objet_final`) en est une source (`test_le_cristal_jaune_ne_vient_que_des_coffres_de_donjon`).
 
 
@@ -50,6 +51,7 @@ Aucune dépendance (ni `package.json`, ni second écosystème), code 1 en échec
 - **Extraction** : les fonctions **pures** sont extraites du template **par nom** (accolades équilibrées, `extraire(nom)`), les constantes aussi (`extraireConst`, ex. `PORTE_*`) plutôt que recopiées — une recopie dérive en silence.
 - ⚠️ **Lire le template par `dev/_template_js.js`** (`lireAvecIncludes`, `scriptsInline`), jamais `fs.readFileSync` brut : le mode Lieux vit dans `part-lieux-*.html`, un template lu sans ses `{% include %}` développés rend « fonction introuvable ».
 - **Chargement direct** quand la logique vit dans `templates/scripts/` : `nav.js` → `deplacement.js` (→ `voies.js`).
+- `escapeHtml` vient de `require('./_echapper')` (pose `scripts/echapper.js` en global), jamais d'une copie dans le harnais.
 - ⚠️ **`vm.runInThisContext`, pas `vm.createContext`** : un contexte séparé est un autre *realm*, ses tableaux ont un autre prototype `Array` et `assert.deepStrictEqual` les refuse tous. Le realm du test permet aussi de **semer des globales** sur `globalThis` : `VOCAB` (dialogues — vocabulaire servi par le serveur), les globales de `_reappliquerPortes` (resize, pour éprouver l'idempotence).
 - Une fonction testable prend ses données **en paramètres** au lieu de lire l'état de page (`dejaPris` de `_prochainLinkId`, `tenanciers` de `_lotDocs`).
 - ⚠️ **Hors de portée sans jsdom** : rendu DOM/SVG/canvas, visées, clic long, ordre mobile, overlays — à vérifier à l'écran (CLAUDE.md §15). Chaque harnais le liste dans son en-tête.

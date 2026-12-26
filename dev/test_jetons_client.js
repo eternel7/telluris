@@ -22,6 +22,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const SCRIPTS = path.join(__dirname, '..', 'templates', 'scripts');

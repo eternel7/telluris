@@ -18,6 +18,7 @@
 
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const TEMPLATE = path.join(__dirname, '..', 'templates', 'admin_map_editor.html');
@@ -73,7 +74,6 @@ const ctx = {
 	window: { innerWidth: 1400, innerHeight: 900, addEventListener: () => {} },
 	localStorage: { getItem: k => stockage[k] ?? null, setItem: (k, v) => { stockage[k] = String(v); } },
 	requestAnimationFrame: f => f(),
-	_escHtml: s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`),
 	document: {
 		activeElement: null,
 		getElementById: id => els[id] || null,

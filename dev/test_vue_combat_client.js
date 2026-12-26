@@ -21,6 +21,7 @@
 
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 const { lireAvecIncludes, scriptsInline } = require('./_template_js');
 

@@ -320,7 +320,7 @@ def test_conditions_invalides_remonte_les_cles_inconnues():
 
 
 def test_conditions_invalides_vide_pour_vocabulaire_connu():
-	lieu = _lieu_garde([{"quete_active": {"types": ["chasse"]}}, {"item": {"item": "item:cle"}},
+	lieu = _lieu_garde([{"quete_active": {}}, {"item": {"item": "item:cle"}},
 					   {"rang_min": {"cite": "lieu:auxerre", "rang": "D"}}])
 	assert acces.conditions_invalides(lieu) == []
 

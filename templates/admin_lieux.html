@@ -3,6 +3,7 @@
 <head>
 	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
 	<script src="{{ script_url('session.js') }}"></script>
+	<script src="{{ script_url('echapper.js') }}"></script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Telluris — {{ title }}</title>
@@ -285,6 +286,7 @@
 <!-- `rendreDeplacable` : le panneau 🔗 connexion de la part partagée se déplace par son titre. -->
 <script src="{{ script_url('deplacable.js') }}"></script>
 <!-- Mode Lieux PARTAGÉ avec /admin/editor. ⚠️ AVANT le script de la page, qui déclare `LIEUX_HOTE`. -->
+<script src="{{ script_url('conditions_editeur.js') }}"></script>
 {% include "part-lieux-js.html" %}
 <script>
 // ── Données du serveur ─────────────────────────────────────────────────────
@@ -482,11 +484,6 @@ function cmp(a, b) {
 	if (typeof a === 'number' && typeof b === 'number') return a - b;
 	return fullText(a).localeCompare(fullText(b), undefined, { numeric: true, sensitivity: 'base' });
 }
-function esc(s) {
-	return String(s == null ? '' : s)
-		.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 // ── Statuts ────────────────────────────────────────────────────────────────
 function setStatusOn(el, msg, kind) { el.textContent = msg; el.className = 'status' + (kind ? ' ' + kind : ''); }
 function setStatus(msg, kind) { setStatusOn($('page-status'), msg, kind); }
@@ -588,9 +585,9 @@ function restoreState() {
 
 // ── Rendu : sélecteur de colonnes ──────────────────────────────────────────
 function renderCols() {
-	$('cols-box').innerHTML = columns.map(c => `<div class="col-item" draggable="true" data-col="${esc(c)}">
+	$('cols-box').innerHTML = columns.map(c => `<div class="col-item" draggable="true" data-col="${escapeHtml(c)}">
 			<span class="drag-handle" title="Glisser pour réordonner">⠿</span>
-			<label><input type="checkbox" data-col="${esc(c)}" ${visible.includes(c) ? 'checked' : ''}>${esc(c)}</label>
+			<label><input type="checkbox" data-col="${escapeHtml(c)}" ${visible.includes(c) ? 'checked' : ''}>${escapeHtml(c)}</label>
 		</div>`).join('');
 	$('cols-box').querySelectorAll('input[data-col]').forEach(cb => {
 		cb.addEventListener('change', () => {
@@ -632,11 +629,11 @@ function renderCols() {
 function renderHead() {
 	const ths = visible.map(c => {
 		const ind = sortCol === c ? (sortDir === 1 ? ' ▲' : ' ▼') : '';
-		return `<th data-col="${esc(c)}" style="width:${widths[c] || DEFAULT_W}px;position:sticky;">`
-			+ `<span class="th-label">${esc(c)}${ind}</span><div class="col-resizer" data-col="${esc(c)}"></div></th>`;
+		return `<th data-col="${escapeHtml(c)}" style="width:${widths[c] || DEFAULT_W}px;position:sticky;">`
+			+ `<span class="th-label">${escapeHtml(c)}${ind}</span><div class="col-resizer" data-col="${escapeHtml(c)}"></div></th>`;
 	}).join('');
 	const filtres = visible.map(c =>
-		`<th><input class="filter-input" data-col="${esc(c)}" value="${esc(filters[c] || '')}" placeholder="filtrer…"></th>`).join('');
+		`<th><input class="filter-input" data-col="${escapeHtml(c)}" value="${escapeHtml(filters[c] || '')}" placeholder="filtrer…"></th>`).join('');
 	$('data-head').innerHTML = `<tr><th class="ligne-col">Lieu</th>${ths}</tr>`
 		+ `<tr class="filters"><th class="ligne-col"></th>${filtres}</tr>`;
 
@@ -689,7 +686,7 @@ function renderBody() {
 		const tds = visible.map(c => {
 			const v = valeurLigne(conn, c, villeId);
 			const vide = v === undefined || v === null || v === '';
-			return `<td${vide ? ' class="muted-cell"' : ''} title="${esc(fullText(v))}">${esc(cellText(v))}</td>`;
+			return `<td${vide ? ' class="muted-cell"' : ''} title="${escapeHtml(fullText(v))}">${escapeHtml(cellText(v))}</td>`;
 		}).join('');
 		const ligne = lieuxLigneHtml(conn, villeId, { link: false, porte: false, guilde: false, ouvert });
 		return `<tr${ouvert ? ' class="selected"' : ''}><td class="ligne-col">${ligne}</td>${tds}</tr>`;

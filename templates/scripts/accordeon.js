@@ -45,16 +45,12 @@ function accordeonBascule(el) {
 	else if (_accOuvert[liste] === el.dataset.cle) _accOuvert[liste] = '';
 }
 
-function _accEsc(s) {
-	return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 // Groupes d'une liste (pur) : [{cle, titre (HTML échappé par l'appelant), n, alerte, html}].
 // Groupes fermés par défaut (on ouvre celui qu'on cherche) ; le mémorisé est rouvert.
 function accordeonGroupesHtml(liste, groupes) {
 	const ouvert = _accOuvert[liste];
-	return groupes.slice().sort((a, b) => accordeonTri(a.titre, b.titre)).map(g => `<details class="acc-groupe" name="acc-${_accEsc(liste)}" data-liste="${_accEsc(liste)}" data-cle="${_accEsc(g.cle)}"${ouvert === g.cle ? ' open' : ''} ontoggle="accordeonBascule(this)">
-		<summary><span class="acc-titre">${g.titre}</span><span class="acc-n">${_accEsc(g.n)}</span>${g.alerte ? `<span class="acc-alerte" title="${_accEsc(g.alerte)}">⚠️ ${_accEsc(g.alerte)}</span>` : ''}</summary>
+	return groupes.slice().sort((a, b) => accordeonTri(a.titre, b.titre)).map(g => `<details class="acc-groupe" name="acc-${escapeHtml(liste)}" data-liste="${escapeHtml(liste)}" data-cle="${escapeHtml(g.cle)}"${ouvert === g.cle ? ' open' : ''} ontoggle="accordeonBascule(this)">
+		<summary><span class="acc-titre">${g.titre}</span><span class="acc-n">${escapeHtml(g.n)}</span>${g.alerte ? `<span class="acc-alerte" title="${escapeHtml(g.alerte)}">⚠️ ${escapeHtml(g.alerte)}</span>` : ''}</summary>
 		<div class="prop-liste">${g.html}</div></details>`).join('');
 }
 

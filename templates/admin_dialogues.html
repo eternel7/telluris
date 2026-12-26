@@ -3,6 +3,7 @@
 <head>
 	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
 	<script src="{{ script_url('session.js') }}"></script>
+	<script src="{{ script_url('echapper.js') }}"></script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Telluris — {{ title }}</title>
@@ -179,6 +180,7 @@
 		.apercu-c:hover { background: rgba(75,143,200,0.2); }
 		.apercu-c.masque { border-style: dashed; border-color: var(--border); color: var(--muted); background: none; }
 		.apercu-c .meta { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
+	{% include "part-conditions-css.html" %}
 	</style>
 	{% include "part-defilement.html" %}
 </head>
@@ -363,6 +365,7 @@
 		<div class="status" id="ov-status"></div>
 	</div>
 
+<script src="{{ script_url('conditions_editeur.js') }}"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════════════
 // Éditeur de dialogues PNJ & d'offres de quête — /admin/dialogues
@@ -378,12 +381,6 @@ const VOCAB = {{ vocabulaire | tojson | safe }};
 
 const $ = id => document.getElementById(id);
 function setStatus(el, msg, kind) { el.textContent = msg; el.className = 'status' + (kind ? ' ' + kind : ''); }
-function escapeHtml(s) {
-	return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
-		'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-	}[c]));
-}
-
 // ── État ────────────────────────────────────────────────────────────────────
 let docsPnj = [];          // tous les docs `pnj:*` relus en base
 let docExistant = null;    // le doc RELU, base de toute fusion — jamais un doc reconstruit
@@ -1203,7 +1200,46 @@ function fermerOverlay() {
 
 // Une ligne par choix. Les `<select>` (next, service/op, flags) rendent la plupart des
 // fautes que le linter attrape IMPOSSIBLES à saisir, plutôt que de les signaler après coup.
+// Condition d'un choix : la vérité est `noeuds[…].choix[i].condition` ; le brouillon garde la LISTE de clauses en cours
+// d'édition (ordre, cartes illisibles, clé en double) tant que les choix ne bougent pas de place.
+let _condBrouillons = {};   // {i: {clauses, erreurs}}
+
+function _condBrouillon(i) {
+	const c = (noeuds[selection].choix || [])[i] || {};
+	return _condBrouillons[i] || (_condBrouillons[i] = { clauses: condEnClauses(c.condition), erreurs: {} });
+}
+
+function _condChoixHtml(i) {
+	const b = _condBrouillon(i);
+	return condClausesHtml(b.clauses, { attrs: `data-cond-i="${i}"`, vocab: VOCAB.conditions, erreurs: b.erreurs });
+}
+
+// Ce qui ne tient pas dans la condition affichée, en clair — '' si rien.
+function _condErreurChoix(i) {
+	const b = _condBrouillon(i);
+	if (Object.keys(b.erreurs).length) return '⚠ une clause JSON est illisible : non enregistrée.';
+	const faute = condDepuisClauses(b.clauses).erreur || _clausesFautives(b.clauses)[0];
+	return faute ? '⚠ ' + faute : '';
+}
+
+function _condEcrire(i, redessiner) {
+	const zone = $('ov-choix'), b = _condBrouillon(i), choix = noeuds[selection].choix[i];
+	const lue = condDepuisClauses(b.clauses);
+	// Clé en double : la dernière condition lisible reste écrite, et la faute s'affiche.
+	if (!lue.erreur) {
+		if (Object.keys(lue.condition).length) choix.condition = JSON.parse(JSON.stringify(lue.condition));
+		else delete choix.condition;
+	}
+	if (redessiner) zone.querySelector(`[data-cond="${i}"]`).innerHTML = _condChoixHtml(i);
+	zone.querySelectorAll(`[data-cond="${i}"] [data-err-clause]`).forEach(el => {
+		el.textContent = b.erreurs[el.dataset.errClause] || '';
+	});
+	zone.querySelector(`[data-cond-err="${i}"]`).textContent = _condErreurChoix(i);
+	appliquerNoeud();
+}
+
 function rendreChoix(choix) {
+	_condBrouillons = {};
 	const idsNoeuds = ordreNoeuds.filter(n => Object.prototype.hasOwnProperty.call(noeuds, n));
 	const html = choix.map((c, i) => {
 		const optsNext = ['<option value="">— aucun (ferme le dialogue) —</option>',
@@ -1228,13 +1264,6 @@ function rendreChoix(choix) {
 				return `<option value="${escapeHtml(v)}"${sel}>${escapeHtml(v)}</option>`;
 			})
 		).join('');
-		const cond = c.condition || {};
-		const condCle = Object.keys(cond)[0] || '';
-		const condVal = condCle ? cond[condCle] : true;
-		const optsFlag = ['<option value="">— aucune —</option>'].concat(
-			VOCAB.flags.map(f => `<option value="${escapeHtml(f)}"${condCle === f ? ' selected' : ''}>${escapeHtml(f)}</option>`)
-		).join('');
-		const structuree = VOCAB.conditions_structurees.indexOf(condCle) >= 0;
 		const jet = c.jet || {};
 		const optsStat = ['<option value="">— aucun —</option>'].concat((VOCAB.stats || []).map(
 			s => `<option value="${escapeHtml(s)}"${jet.stat === s ? ' selected' : ''}>${escapeHtml(s)}</option>`)).join('');
@@ -1255,16 +1284,9 @@ function rendreChoix(choix) {
 			+ `<div class="field"><label>deplacer (lieu:…)</label><input type="text" data-c="deplacer" value="${escapeHtml(c.deplacer || '')}"></div>`
 			+ `<div class="field"><label>énigme (enigme:…)</label><input type="text" data-c="enigme" value="${escapeHtml(c.enigme || '')}"></div>`
 			+ `</div>`
-			+ `<div class="grid" style="margin-top:8px">`
-			+ `<div class="field"><label>condition (flag)</label><select data-c="condflag"${structuree ? ' disabled' : ''}>${optsFlag}</select></div>`
-			+ `<div class="field"><label>attendu</label><select data-c="condval"${structuree ? ' disabled' : ''}>`
-			+ `<option value="true"${condVal !== false ? ' selected' : ''}>true</option>`
-			+ `<option value="false"${condVal === false ? ' selected' : ''}>false</option></select></div>`
-			+ `</div>`
-			+ (structuree
-				? `<div class="hint warn" style="margin-top:6px">Condition structurée <code>${escapeHtml(condCle)}</code> : `
-					+ `conservée telle quelle, éditable seulement dans le JSON (${escapeHtml(JSON.stringify(cond[condCle]))}).</div>`
-				: '')
+			+ `<div class="field" style="margin-top:8px"><label>condition (toutes doivent tenir ; aucune = toujours visible)</label>`
+			+ `<div data-cond="${i}">${_condChoixHtml(i)}</div>`
+			+ `<div class="hint warn" data-cond-err="${i}">${escapeHtml(_condErreurChoix(i))}</div></div>`
 			// Jet de caractéristique : d100 ≤ 50 + caract brute − difficulté (borné 5–95).
 			+ `<div class="grid" style="margin-top:8px">`
 			+ `<div class="field"><label>🎲 jet (stat — remplace le next)</label><select data-c="jetstat">${optsStat}</select></div>`
@@ -1280,7 +1302,26 @@ function rendreChoix(choix) {
 
 function brancherChoix() {
 	const zone = $('ov-choix');
+	zone.querySelectorAll('[data-cond]').forEach(z => {
+		const i = parseInt(z.dataset.cond, 10);
+		z.addEventListener('click', ev => {
+			const b = ev.target.closest('[data-act]');
+			if (!b) return;
+			condGeste(_condBrouillon(i).clauses, b.dataset.act, b.dataset.chemin, VOCAB.conditions);
+			if (b.dataset.act === 'retirer-clause') _condBrouillon(i).erreurs = {};   // les indices ont glissé
+			_condEcrire(i, true);
+		});
+		// Un <select> au `change`, le reste à la FRAPPE, sans redessin (le focus reste).
+		const saisie = ev => {
+			const el = ev.target;
+			if (el.dataset.chemin === undefined || (ev.type === 'change') !== (el.tagName === 'SELECT')) return;
+			_condEcrire(i, condSaisie(_condBrouillon(i).clauses, el, VOCAB.conditions, _condBrouillon(i).erreurs));
+		};
+		z.addEventListener('input', saisie);
+		z.addEventListener('change', saisie);
+	});
 	zone.querySelectorAll('input, select').forEach(el => {
+		if (el.closest('[data-cond]')) return;
 		el.addEventListener('input', appliquerNoeud);
 		el.addEventListener('change', appliquerNoeud);
 	});
@@ -1321,17 +1362,9 @@ function appliquerNoeud() {
 			const bouts = actionBrute.split('/');
 			action = { service: bouts[0], op: bouts[1] || '' };
 		}
-		// Une condition structurée n'est pas éditable ici : on la reconduit telle quelle.
-		let condition = {};
-		const cleAncienne = Object.keys(ancienChoix.condition || {})[0] || '';
-		if (VOCAB.conditions_structurees.indexOf(cleAncienne) >= 0) {
-			condition = ancienChoix.condition;
-		} else if (lire('condflag')) {
-			condition[lire('condflag')] = lire('condval') === 'true';
-		}
 		champsChoix.push({
 			id: lire('id').trim(), label: lire('label'), next: lire('next'),
-			action: action, condition: condition, deplacer: lire('deplacer').trim(),
+			action: action, condition: ancienChoix.condition, deplacer: lire('deplacer').trim(),
 			enigme: lire('enigme').trim(),
 			jet: { stat: lire('jetstat'), difficulte: lire('jetdiff'), succes: lire('jetsucces'), echec: lire('jetechec') }
 		});

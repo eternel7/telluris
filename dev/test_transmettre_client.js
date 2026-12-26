@@ -19,10 +19,10 @@
 const path = require('path');
 const fs = require('fs');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const SCRIPT = path.join(__dirname, '..', 'templates', 'scripts', 'transmettre.js');
-globalThis.escapeHtml = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 vm.runInThisContext(fs.readFileSync(SCRIPT, 'utf8'));
 
 let ok = 0;

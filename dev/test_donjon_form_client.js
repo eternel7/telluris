@@ -16,6 +16,7 @@
 // écriture, l'ouverture du formulaire de connexion par « ➕ Passage ».
 
 const assert = require('assert');
+require('./_echapper');
 const path = require('path');
 const vm = require('vm');
 

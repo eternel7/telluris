@@ -20,6 +20,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const TEMPLATE = path.join(__dirname, '..', 'templates', 'admin_map_editor.html');

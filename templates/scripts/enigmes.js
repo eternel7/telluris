@@ -18,12 +18,6 @@
 
 let _enigme = null;   // { vue, brouillon, outil, selection, resolue_ici }
 
-function _eniEsc(s) {
-	if (typeof escapeHtml === 'function') return escapeHtml(s);
-	return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
-		({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
 function _eniLabel(liste, id) {
 	const x = (liste || []).find(e => e && e.id === id);
 	return x ? (x.label || x.texte || id) : id;
@@ -48,15 +42,15 @@ function _eniIndices(vue) {
 	const el = vue.elements || {};
 	const vus = (vue.etat && vue.etat.examines) || [];
 	const indices = (el.indices || []).map(i =>
-		`<button type="button" class="eni-btn${vus.includes(i.id) ? ' eni-vu' : ''}" data-eni-cle="${_eniEsc(i.id)}">`
-		+ `${vus.includes(i.id) ? '✓ ' : ''}${_eniEsc(i.label)}</button>`).join('');
+		`<button type="button" class="eni-btn${vus.includes(i.id) ? ' eni-vu' : ''}" data-eni-cle="${escapeHtml(i.id)}">`
+		+ `${vus.includes(i.id) ? '✓ ' : ''}${escapeHtml(i.label)}</button>`).join('');
 	return `<h4>Examiner</h4><div class="eni-grille">${indices}</div>`;
 }
 
 function _eniDeduction(vue) {
 	const el = vue.elements || {};
 	const conclusions = (el.conclusions || []).map(c =>
-		`<button type="button" class="eni-btn eni-conclure" data-eni-conclure="${_eniEsc(c.id)}">${_eniEsc(c.label)}</button>`).join('');
+		`<button type="button" class="eni-btn eni-conclure" data-eni-conclure="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`).join('');
 	return _eniIndices(vue)
 		+ `<h4>Conclure</h4><div class="eni-grille">${conclusions}</div>`;
 }
@@ -65,10 +59,10 @@ function _eniCrans(vue, b) {
 	const pieces = (vue.elements && vue.elements.pieces) || [];
 	const lignes = pieces.map(p => {
 		const v = (b.positions || {})[p.id] || 0;
-		return `<div class="eni-cran"><span>${_eniEsc(p.label || p.id)}</span>`
-			+ `<button type="button" class="eni-btn" data-eni-cran="${_eniEsc(p.id)}" data-eni-pas="-1" aria-label="Cran précédent">−</button>`
+		return `<div class="eni-cran"><span>${escapeHtml(p.label || p.id)}</span>`
+			+ `<button type="button" class="eni-btn" data-eni-cran="${escapeHtml(p.id)}" data-eni-pas="-1" aria-label="Cran précédent">−</button>`
 			+ `<output>${v + 1} / ${p.crans || 1}</output>`
-			+ `<button type="button" class="eni-btn" data-eni-cran="${_eniEsc(p.id)}" data-eni-pas="1" aria-label="Cran suivant">+</button></div>`;
+			+ `<button type="button" class="eni-btn" data-eni-cran="${escapeHtml(p.id)}" data-eni-pas="1" aria-label="Cran suivant">+</button></div>`;
 	}).join('');
 	return lignes + `<button type="button" class="eni-btn eni-essayer" data-eni-essayer="1">Essayer</button>`;
 }
@@ -78,10 +72,10 @@ function _eniGraphe(vue) {
 	const etat = vue.etat || {};
 	const arches = (etat.arches_ici || []).map(a => {
 		const arche = (el.arches || []).find(x => x.id === a) || { id: a };
-		return `<button type="button" class="eni-btn eni-arche" data-eni-cle="${_eniEsc(a)}">`
-			+ `${arche.symbole ? _eniEsc(arche.symbole) + ' ' : ''}${_eniEsc(arche.label || a)}</button>`;
+		return `<button type="button" class="eni-btn eni-arche" data-eni-cle="${escapeHtml(a)}">`
+			+ `${arche.symbole ? escapeHtml(arche.symbole) + ' ' : ''}${escapeHtml(arche.label || a)}</button>`;
 	}).join('');
-	return `<p class="eni-ici">Vous êtes : <strong>${_eniEsc(_eniLabel(el.salles, etat.position))}</strong></p>`
+	return `<p class="eni-ici">Vous êtes : <strong>${escapeHtml(_eniLabel(el.salles, etat.position))}</strong></p>`
 		+ `<div class="eni-grille">${arches}</div>`
 		+ (etat.position !== el.depart
 			? `<button type="button" class="eni-btn eni-secondaire" data-eni-recommencer="1">Revenir à l'entrée</button>` : '');
@@ -94,7 +88,7 @@ function _eniAssociation(vue, sel) {
 	const col = (liste, cote) => (liste || []).map(x => {
 		const fait = cote === 'gauche' ? x.id in trouvees : Object.values(trouvees).includes(x.id);
 		return `<button type="button" class="eni-btn${fait ? ' eni-vu' : ''}${choisi[cote] === x.id ? ' eni-choisi' : ''}"`
-			+ ` data-eni-assoc="${cote}" data-eni-id="${_eniEsc(x.id)}"${fait ? ' disabled' : ''}>${_eniEsc(x.texte || x.label || x.id)}</button>`;
+			+ ` data-eni-assoc="${cote}" data-eni-id="${escapeHtml(x.id)}"${fait ? ' disabled' : ''}>${escapeHtml(x.texte || x.label || x.id)}</button>`;
 	}).join('');
 	return `<div class="eni-deux"><div class="eni-col">${col(el.gauche, 'gauche')}</div>`
 		+ `<div class="eni-col">${col(el.droite, 'droite')}</div></div>`;
@@ -103,11 +97,11 @@ function _eniAssociation(vue, sel) {
 function _eniPlacement(vue, b) {
 	const el = vue.elements || {};
 	const options = id => `<option value="">—</option>` + (el.symboles || []).map(s =>
-		`<option value="${_eniEsc(s.id)}"${(b.placement || {})[id] === s.id ? ' selected' : ''}>`
-		+ `${s.icone ? _eniEsc(s.icone) + ' ' : ''}${_eniEsc(s.label || s.id)}</option>`).join('');
+		`<option value="${escapeHtml(s.id)}"${(b.placement || {})[id] === s.id ? ' selected' : ''}>`
+		+ `${s.icone ? escapeHtml(s.icone) + ' ' : ''}${escapeHtml(s.label || s.id)}</option>`).join('');
 	const lignes = (el.emplacements || []).map(e =>
-		`<label class="eni-cran"><span>${_eniEsc(e.label || e.id)}</span>`
-		+ `<select data-eni-place="${_eniEsc(e.id)}">${options(e.id)}</select></label>`).join('');
+		`<label class="eni-cran"><span>${escapeHtml(e.label || e.id)}</span>`
+		+ `<select data-eni-place="${escapeHtml(e.id)}">${options(e.id)}</select></label>`).join('');
 	return lignes + `<button type="button" class="eni-btn eni-essayer" data-eni-essayer="1">Essayer</button>`;
 }
 
@@ -152,22 +146,22 @@ function _eniReseau(vue, b, outil) {
 	const traits = (el.liaisons || []).filter(l => pos[l.a] && pos[l.b]).map(l => {
 		const cls = ['eni-lien', actives.includes(l.id) ? 'eni-ouvert' : '', ancrees.includes(l.id) ? 'eni-ancre' : '',
 			l.revelee ? 'eni-revele' : ''].filter(Boolean).join(' ');
-		return `<line class="${cls}" data-eni-lien="${_eniEsc(l.id)}" x1="${pos[l.a][0]}" y1="${pos[l.a][1]}" x2="${pos[l.b][0]}" y2="${pos[l.b][1]}"/>`;
+		return `<line class="${cls}" data-eni-lien="${escapeHtml(l.id)}" x1="${pos[l.a][0]}" y1="${pos[l.a][1]}" x2="${pos[l.b][0]}" y2="${pos[l.b][1]}"/>`;
 	}).join('');
 	const libelles = _eniLibelles(noeuds, pos);
 	const points = noeuds.map((x, i) => {
 		const [cx, cy] = pos[x.id];
 		const l = libelles[i];
-		return `<g class="eni-noeud" data-eni-noeud="${_eniEsc(x.id)}"><circle cx="${cx}" cy="${cy}" r="9"/>`
-			+ `<text x="${l.x}" y="${l.y}" text-anchor="${l.ancre}">${_eniEsc(x.label || x.id)}</text></g>`;
+		return `<g class="eni-noeud" data-eni-noeud="${escapeHtml(x.id)}"><circle cx="${cx}" cy="${cy}" r="9"/>`
+			+ `<text x="${l.x}" y="${l.y}" text-anchor="${l.ancre}">${escapeHtml(x.label || x.id)}</text></g>`;
 	}).join('');
 	const haut = Math.min(0, ...libelles.map(l => l.y - 12));
 	const bas = Math.max(260, ...libelles.map(l => l.y + 6));
 	const outils = [['cle', '🗝️ Clé'], ['pierre', '🪨 Pierre'], ['miroir', '🪞 Miroir']].map(([k, l]) =>
 		`<button type="button" class="eni-btn${outil === k ? ' eni-choisi' : ''}" data-eni-outil="${k}">${l}</button>`).join('');
 	const liste = (el.liaisons || []).map(l =>
-		`<button type="button" class="eni-btn${actives.includes(l.id) ? ' eni-choisi' : ''}" data-eni-lien="${_eniEsc(l.id)}">`
-		+ `${ancrees.includes(l.id) ? '🪨 ' : ''}${_eniEsc(_eniLabel(noeuds, l.a))} — ${_eniEsc(_eniLabel(noeuds, l.b))}</button>`).join('');
+		`<button type="button" class="eni-btn${actives.includes(l.id) ? ' eni-choisi' : ''}" data-eni-lien="${escapeHtml(l.id)}">`
+		+ `${ancrees.includes(l.id) ? '🪨 ' : ''}${escapeHtml(_eniLabel(noeuds, l.a))} — ${escapeHtml(_eniLabel(noeuds, l.b))}</button>`).join('');
 	return `<div class="eni-grille">${outils}</div>`
 		+ `<svg class="eni-carte" viewBox="0 ${haut} 300 ${bas - haut}" role="img" aria-label="Carte des liaisons">${traits}${points}</svg>`
 		+ `<div class="eni-grille">${liste}</div>`
@@ -177,7 +171,7 @@ function _eniReseau(vue, b, outil) {
 function enigmeCorps(vue, brouillon, outil, selection) {
 	if (!vue) return '';
 	if (vue.resolue) {
-		const fait = `<p class="eni-reussite">${_eniEsc(vue.reussite || '')}</p>`;
+		const fait = `<p class="eni-reussite">${escapeHtml(vue.reussite || '')}</p>`;
 		// Une déduction résolue s'examine encore : un indice laissé de côté reste à noter.
 		return vue.famille === 'deduction' ? fait + _eniIndices(vue) : fait;
 	}
@@ -197,7 +191,7 @@ function enigmeCorps(vue, brouillon, outil, selection) {
 function enigmeScene(vue) {
 	if (!vue || !vue.image) return '';
 	const zones = (vue.zones || []).map(z =>
-		`<button type="button" class="eni-zone" data-eni-zone="${_eniEsc(z.cle)}" title="${_eniEsc(z.label || '')}"`
+		`<button type="button" class="eni-zone" data-eni-zone="${escapeHtml(z.cle)}" title="${escapeHtml(z.label || '')}"`
 		+ ` style="left:${+z.x || 0}%;top:${+z.y || 0}%;width:${+z.w || 0}%;height:${+z.h || 0}%"></button>`).join('');
 	return `<div class="eni-scene"><img src="/enigmes/${encodeURIComponent(vue.image)}" alt=""`
 		+ ` onerror="this.parentNode.remove()">${zones}</div>`;
@@ -207,12 +201,12 @@ function enigmeJournal(vue) {
 	const j = (vue && vue.journal) || [];
 	if (!j.length) return '';
 	return `<details class="eni-journal" open><summary>Journal (${j.length})</summary><ul>`
-		+ j.map(f => `<li>${_eniEsc(f)}</li>`).join('') + `</ul></details>`;
+		+ j.map(f => `<li>${escapeHtml(f)}</li>`).join('') + `</ul></details>`;
 }
 
 function enigmeVoix(commentaires) {
 	return (commentaires || []).map(c =>
-		`<p class="eni-voix"><strong>${_eniEsc(c.qui)}</strong> : « ${_eniEsc(c.texte)} »</p>`).join('');
+		`<p class="eni-voix"><strong>${escapeHtml(c.qui)}</strong> : « ${escapeHtml(c.texte)} »</p>`).join('');
 }
 
 // ── Panneau ────────────────────────────────────────────────────────────────────
@@ -345,8 +339,8 @@ function _eniRendre(message, commentaires) {
 function enigmesIciHtml(liste) {
 	if (!Array.isArray(liste) || !liste.length) return '';
 	return '<h3>Énigmes</h3><ul class="sub-locations-list" id="enigmes-ici">'
-		+ liste.map(e => `<li><button class="sub-loc-btn" data-enigme="${_eniEsc(e.id)}" `
-			+ `onclick="ouvrirEnigme(this.dataset.enigme)">${e.resolue ? '✓' : '🔍'} ${_eniEsc(e.nom)}</button></li>`).join('')
+		+ liste.map(e => `<li><button class="sub-loc-btn" data-enigme="${escapeHtml(e.id)}" `
+			+ `onclick="ouvrirEnigme(this.dataset.enigme)">${e.resolue ? '✓' : '🔍'} ${escapeHtml(e.nom)}</button></li>`).join('')
 		+ '</ul>';
 }
 

@@ -60,6 +60,8 @@ VERDICTS = [
 	({"quete_active": {"id": "quete:autre", "attendu": False}}, True),
 	({"quete_active": {"types": ["chasse"], "lieu": "lieu:salle"}}, True),
 	({"quete_active": {"types": ["kill"]}}, False),
+	({"quete_active": {}}, True),
+	({"quete_active": {"attendu": False}}, False),
 	({"quete_active": [{"id": "quete:c"}, {"types": ["kill"]}]}, False),
 	({"quete_active": [{"id": "quete:c"}, {"types": ["kill"], "attendu": False}]}, True),
 	({"quete_reussie": {"id": "quete:faite"}}, True),
@@ -201,3 +203,14 @@ def test_gratuite_cite_ses_lieux_et_se_controle():
 	assert lint_dialogues.analyser_doc(doc) == []
 	assert lint_dialogues.analyser_doc(_service({"conditions": [{"item": {"item": "cle"}}]}))
 	assert lint_dialogues.analyser_doc(_service({"lieu": ["lieu:v"]}))
+
+
+def test_l_editeur_de_dialogues_recoit_le_vocabulaire_des_lieux_et_le_sien():
+	import main
+	servi, lieux = main._vocabulaire_dialogues()["conditions"], acces.vocabulaire_conditions()
+	assert set(servi["cles"]) == set(lieux["cles"]) | pnj.CONDITIONS_DU_PNJ
+	assert servi["sous_filtres"] == lieux["sous_filtres"]
+	assert set(servi["textes"]) == set(acces.CONDITIONS_TEXTE) | {"offre"}
+	assert set(servi["flags"]) == lint_dialogues.FLAGS_CONNUS
+	# Toute clé servie a un champ : filtre à sous-clés, texte, période ou liste.
+	assert all(lieux["sous_filtres"][c] or c in lieux["textes"] or c in ("ou", "periode") for c in lieux["cles"])

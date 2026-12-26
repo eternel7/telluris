@@ -3,6 +3,7 @@
 <head>
 	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
 	<script src="{{ script_url('session.js') }}"></script>
+	<script src="{{ script_url('echapper.js') }}"></script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Telluris — {{ title }}</title>
@@ -438,9 +439,9 @@ function renderCols() {
 	$('cols-box').innerHTML = columns.map(c => {
 		const calc = virtualCols.includes(c)
 			? ' <span title="Colonne calculée — absente des documents">✧</span>' : '';
-		return `<div class="col-item" draggable="true" data-col="${esc(c)}">
+		return `<div class="col-item" draggable="true" data-col="${escapeHtml(c)}">
 			<span class="drag-handle" title="Glisser pour réordonner">⠿</span>
-			<label><input type="checkbox" data-col="${esc(c)}" ${visible.includes(c) ? 'checked' : ''}>${esc(c)}${calc}</label>
+			<label><input type="checkbox" data-col="${escapeHtml(c)}" ${visible.includes(c) ? 'checked' : ''}>${escapeHtml(c)}${calc}</label>
 		</div>`;
 	}).join('');
 
@@ -497,12 +498,12 @@ function renderHead() {
 	const ths = visible.map(c => {
 		const ind = sortCol === c ? (sortDir === 1 ? ' ▲' : ' ▼') : '';
 		const w = widths[c] || DEFAULT_W;
-		return `<th data-col="${esc(c)}" style="width:${w}px">`
-			+ `<span class="th-label">${esc(c)}${ind}</span>`
-			+ `<div class="col-resizer" data-col="${esc(c)}"></div></th>`;
+		return `<th data-col="${escapeHtml(c)}" style="width:${w}px">`
+			+ `<span class="th-label">${escapeHtml(c)}${ind}</span>`
+			+ `<div class="col-resizer" data-col="${escapeHtml(c)}"></div></th>`;
 	}).join('');
 	const filterThs = visible.map(c =>
-		`<th><input class="filter-input" data-col="${esc(c)}" value="${esc(filters[c] || '')}" placeholder="filtrer…"></th>`
+		`<th><input class="filter-input" data-col="${escapeHtml(c)}" value="${escapeHtml(filters[c] || '')}" placeholder="filtrer…"></th>`
 	).join('');
 	// Colonne des cases à cocher en tête des DEUX lignes (l'alignement des colonnes sticky en dépend).
 	const checkTh = '<th class="check-col"><input type="checkbox" id="check-all"'
@@ -609,12 +610,12 @@ function renderBody() {
 			const attente = calculsEnAttente && v === undefined && virtualCols.includes(c);
 			const txt = attente ? '??' : cellText(v);
 			const cls = (attente || v === undefined || v === null || v === '') ? ' class="muted-cell"' : '';
-			return `<td${cls} title="${esc(fullText(v))}">${esc(txt)}</td>`;
+			return `<td${cls} title="${escapeHtml(fullText(v))}">${escapeHtml(txt)}</td>`;
 		}).join('');
 		// Une ligne sans `_id` n'est ni cochable ni supprimable.
 		const id = r.d && r.d._id;
 		const check = `<td class="check-col"><input type="checkbox" class="row-check"`
-			+ (id ? ` data-id="${esc(id)}"${checked.has(id) ? ' checked' : ''}` : ' disabled')
+			+ (id ? ` data-id="${escapeHtml(id)}"${checked.has(id) ? ' checked' : ''}` : ' disabled')
 			+ `></td>`;
 		const cls = [r.i === selected ? 'selected' : '', id && checked.has(id) ? 'checked' : '']
 			.filter(Boolean).join(' ');
@@ -655,11 +656,6 @@ function cmp(a, b) {
 	if (typeof a === 'number' && typeof b === 'number') return a - b;
 	return fullText(a).localeCompare(fullText(b), undefined, { numeric: true, sensitivity: 'base' });
 }
-function esc(s) {
-	return String(s == null ? '' : s)
-		.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 // ── Éditeur JSON ───────────────────────────────────────────────────
 function openEditor(idx) {
 	selected = idx;

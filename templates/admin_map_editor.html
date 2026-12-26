@@ -6,6 +6,7 @@
 <head>
 	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
 	<script src="{{ script_url('session.js') }}"></script>
+	<script src="{{ script_url('echapper.js') }}"></script>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Telluris — {{ title }}</title>
@@ -1305,6 +1306,7 @@ header .aide-btn:hover, header .aide-btn:focus-visible { background: #e6c98e; ou
 <script src="{{ script_url('deplacable.js') }}"></script>
 <!-- Mode Lieux PARTAGÉ avec /admin/lieux (ligne de liste, fiche, JSON, formulaires de lieu et de
      connexion). ⚠️ AVANT le script de la page : c'est lui qui déclare `LIEUX_HOTE`. -->
+<script src="{{ script_url('conditions_editeur.js') }}"></script>
 {% include "part-lieux-js.html" %}
 <script>
 // ── STATE ──────────────────────────────────────────────────────────────────
@@ -1750,7 +1752,7 @@ const ressourceFiltreSc  = new Set();
 // par les catégories. Multi-sélection par clic ; « Tout » vide la sélection.
 function _chipsFiltreHtml(valeurs, actives) {
 	const chip = (v, label, on) =>
-		`<span class="zchip${on ? ' on' : ''}" data-v="${_escAttr(v)}">${_escHtml(label)}</span>`;
+		`<span class="zchip${on ? ' on' : ''}" data-v="${escapeHtml(v)}">${escapeHtml(label)}</span>`;
 	return chip('', 'Tout', actives.size === 0)
 		+ valeurs.map(v => chip(v, v, actives.has(v))).join('');
 }
@@ -1894,7 +1896,7 @@ function renderLieuFiltres() {
 		const actives = lieuFiltres[rangee];
 		const valeurs = r.rangees[rangee];
 		const chip = (v, label, n, on) =>
-			`<span class="zchip${on ? ' on' : ''}" data-v="${_escAttr(v)}">${_escHtml(label)}<span class="zchip-n">${n}</span></span>`;
+			`<span class="zchip${on ? ' on' : ''}" data-v="${escapeHtml(v)}">${escapeHtml(label)}<span class="zchip-n">${n}</span></span>`;
 		const defilement = el.scrollLeft;
 		// Une rangée à une seule valeur ne trie rien (sauf si elle est active : on doit pouvoir la défaire).
 		el.parentElement.style.display = (valeurs.length > 1 || actives.size) ? '' : 'none';
@@ -2900,7 +2902,7 @@ async function fetchLieuxConnections() {
 	if (editMode === 'lieux') { renderLieuxConnList(); updateLegend(); if (grid.length) renderGrid(); }
 }
 
-// `_connDest`, `_escHtml`, `_connNu`, `lieuxLigneHtml` et l'overlay 🧾 JSON → part-lieux-js.html
+// `_connDest`, `escapeHtml`, `_connNu`, `lieuxLigneHtml` et l'overlay 🧾 JSON → part-lieux-js.html
 
 function renderLieuxConnList() {
 	renderLieuxTerrainAlerte();
@@ -3215,7 +3217,7 @@ function _ptRepeuplerImages(voulues) {
 		if (courante && liste.indexOf(courante) === -1) liste = [courante].concat(liste);
 		const deja = new Set(prises);
 		sel.innerHTML = `<option value="">— choisir —</option>`
-			+ liste.map(f => `<option value="${_escHtml(f)}">${_escHtml(f)}${
+			+ liste.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}${
 				deja.has(f) ? ' (déjà portée)' : ''}</option>`).join('');
 		sel.value = courante || '';
 	}
@@ -3276,7 +3278,7 @@ function _ptMajApercu() {
 			const lieuPris = ptMode === 'creation'
 				&& ((creationOptions && creationOptions.lieu_ids) || []).indexOf(d._id) >= 0;
 			const ko = pris || lieuPris;
-			return `<div class="cx-hint${ko ? ' ko' : ''}">${ko ? '✗ ' : '· '}${_escHtml(d._id || '—')}</div>`;
+			return `<div class="cx-hint${ko ? ' ko' : ''}">${ko ? '✗ ' : '· '}${escapeHtml(d._id || '—')}</div>`;
 		}).join('');
 	}
 	_ptMajHints();
@@ -3837,15 +3839,15 @@ function _gdRenderChaine() {
 	const ligne = (classe, texte, bouton) =>
 		`<div class="cx-hint${classe}" style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">`
 		+ `<span style="flex:1;">${texte}</span>${bouton || ''}</div>`;
-	const lignes = [ligne(' ok', `✓ Façade — ${_escHtml(_gdLabelLieu(gdFacadeId))}`,
+	const lignes = [ligne(' ok', `✓ Façade — ${escapeHtml(_gdLabelLieu(gdFacadeId))}`,
 		gdChaine ? _gdBoutonJson(_gdLienFacade(), gdFacadeId) : '')];
 	_gdEtapes().forEach(e => {
 		const m = ch[e.cle];
 		if (m) {
-			lignes.push(ligne(' ok', `✓ ${e.titre} — ${_escHtml(_gdLabelLieu(m.lieu))}`, _gdBoutonJson(m.link, m.lieu)));
+			lignes.push(ligne(' ok', `✓ ${e.titre} — ${escapeHtml(_gdLabelLieu(m.lieu))}`, _gdBoutonJson(m.link, m.lieu)));
 		} else if (ch.erreur && ch.etapeErreur === e.cle) {
 			(ch.candidats || []).forEach(x => lignes.push(ligne(' ko',
-				`✗ ${e.titre} en double — ${_escHtml(_gdLabelLieu(x.lieu))}`, _gdBoutonJson(x.link, x.lieu))));
+				`✗ ${e.titre} en double — ${escapeHtml(_gdLabelLieu(x.lieu))}`, _gdBoutonJson(x.link, x.lieu))));
 		} else if (ch.etape === e.cle && !ch.erreur) {
 			lignes.push(ligne('', `<b>➕ ${e.titre}</b> — à créer maintenant`));
 		} else {
@@ -3868,7 +3870,7 @@ function _gdMarquerPerime() {
 function _gdRepeuplerSelects(voulues) {
 	const v = voulues || {};
 	const co = creationOptions || {};
-	const option = (val, txt) => `<option value="${_escHtml(val)}">${_escHtml(txt)}</option>`;
+	const option = (val, txt) => `<option value="${escapeHtml(val)}">${escapeHtml(txt)}</option>`;
 
 	const prises = (co.lieux || []).map(l => l.image).filter(Boolean);
 	const images = _gdImages(co.images || [], gdChaine.etape, prises, v.image);
@@ -3919,7 +3921,7 @@ function _gdMajApercu() {
 	_gdEl('gd-ids').innerHTML = docs.map((d, i) => {
 		const ko = (i === 0 && lieuIds.indexOf(d._id) >= 0) || (i === 1 && cxIdsConnus.indexOf(d._id) >= 0);
 		const quoi = i === 0 ? 'nouveau lieu' : (i === 1 ? 'connexion' : 'réécrit : + relation_lieu');
-		return `<div class="cx-hint${ko ? ' ko' : ''}">${ko ? '✗ ' : '· '}${_escHtml(d._id || '—')} <span style="color:#888;">(${quoi})</span></div>`;
+		return `<div class="cx-hint${ko ? ' ko' : ''}">${ko ? '✗ ' : '· '}${escapeHtml(d._id || '—')} <span style="color:#888;">(${quoi})</span></div>`;
 	}).join('');
 
 	const comptoirId = etape.cle === 'comptoir' ? docs[0]._id : ((gdChaine.comptoir && gdChaine.comptoir.lieu) || '');
@@ -3931,10 +3933,10 @@ function _gdMajApercu() {
 	const poses = docs.filter(d => d.relation_lieu === comptoirId).map(d => d._id);
 	const divergents = ['facade', 'reception'].map(cle => gdRelus[cle])
 		.filter(d => d && d.relation_lieu && d.relation_lieu !== comptoirId);
-	rel.innerHTML = `relation_lieu → ${_escHtml(comptoirId)} : `
-		+ (poses.length ? `posé sur ${poses.map(_escHtml).join(', ')}.` : 'déjà en place.')
-		+ divergents.map(d => `<div class="cx-hint ko">⚠ ${_escHtml(d._id)} délègue déjà sa cote à `
-			+ `${_escHtml(d.relation_lieu)} : laissé tel quel.</div>`).join('');
+	rel.innerHTML = `relation_lieu → ${escapeHtml(comptoirId)} : `
+		+ (poses.length ? `posé sur ${poses.map(escapeHtml).join(', ')}.` : 'déjà en place.')
+		+ divergents.map(d => `<div class="cx-hint ko">⚠ ${escapeHtml(d._id)} délègue déjà sa cote à `
+			+ `${escapeHtml(d.relation_lieu)} : laissé tel quel.</div>`).join('');
 }
 
 // ── Ouverture ──────────────────────────────────────────────────────────────
@@ -4109,7 +4111,7 @@ async function submitGuildeForm() {
 	await fetchLieuxConnections();
 	renderLieuxConnList();
 	if (grid.length) renderGrid();
-	setStatus(`Guilde : ${etape.libelle} <span>${_escHtml(docs[0].label)}</span> créé — ${docs.length} documents.`);
+	setStatus(`Guilde : ${etape.libelle} <span>${escapeHtml(docs[0].label)}</span> créé — ${docs.length} documents.`);
 	// Rouvert sur la même façade : le panneau présente l'étape SUIVANTE.
 	await openGuildeForm(facadeId);
 	if (_gdOuvert() && gdChaine && !gdChaine.erreur) {
@@ -4508,7 +4510,7 @@ async function enregistrerRedimensionnement() {
 		_dimMaj();
 		_grilleMaj();   // le 💾 lève `redimEnAttente` : le bouton 🔍 redevient cliquable
 		_dimMsg(`✓ Enregistré — ${rapport.join(', ')}.`, portesKo.length > 0);
-		setStatus(`Lieu <span>${_escHtml(currentLocId)}</span> redimensionné en ${cols}×${rows} - ${currentRev}.`);
+		setStatus(`Lieu <span>${escapeHtml(currentLocId)}</span> redimensionné en ${cols}×${rows} - ${currentRev}.`);
 	} catch (err) {
 		_dimMsg(`✗ ${err.message}`, true);
 	}
@@ -4812,7 +4814,7 @@ async function appliquerGrilleProposee() {
 		_grilleMsg(avecNav
 			? `✓ Grille appliquée — ${differentes} case(s) et ${navDifferents} masque(s) nav modifié(s).`
 			: `✓ Grille appliquée — ${differentes} case(s) modifiée(s).`, false);
-		setStatus(`Lieu <span>${_escHtml(lieuId)}</span> : grille appliquée depuis l'image - ${currentRev}.`);
+		setStatus(`Lieu <span>${escapeHtml(lieuId)}</span> : grille appliquée depuis l'image - ${currentRev}.`);
 	} catch (err) {
 		if (currentLocId !== lieuId) return;
 		grid = ancienne;
@@ -4859,7 +4861,7 @@ async function viderNav() {
 		if (grilleProposee) fermerGrilleProposee(); else renderGrid();
 		updateLegend();
 		_grilleMsg(`✓ Nav vidé — ${nbMurs} masque(s) effacé(s).`, false);
-		setStatus(`Lieu <span>${_escHtml(lieuId)}</span> : nav vidé - ${currentRev}.`);
+		setStatus(`Lieu <span>${escapeHtml(lieuId)}</span> : nav vidé - ${currentRev}.`);
 	} catch (err) {
 		if (currentLocId !== lieuId) return;
 		nav = ancienNav;
@@ -5339,11 +5341,11 @@ function renderLieuxTerrainAlerte() {
 	const total = cases.reduce((s, c) => s + c.lieux.length, 0);
 	const lignes = cases.map(c => {
 		const terrain = c.v === null ? 'hors grille' : `terrain ${c.v} — ${LEGEND_LABELS[c.v] ?? 'Valeur ' + c.v}`;
-		const noms = c.lieux.map(l => _escHtml(l.label)).join(', ');
+		const noms = c.lieux.map(l => escapeHtml(l.label)).join(', ');
 		// `Number(...)` : seuls des nombres partent dans le `onclick`, jamais une chaîne du doc.
 		return `<div style="cursor:pointer;margin-top:3px;" title="Sélectionner la case"`
 			+ ` onclick="selectionnerLieuxCase(${Number(c.cx)},${Number(c.cy)})">`
-			+ `<b>[${Number(c.cx)},${Number(c.cy)}]</b> · ${_escHtml(terrain)} : ${noms}</div>`;
+			+ `<b>[${Number(c.cx)},${Number(c.cy)}]</b> · ${escapeHtml(terrain)} : ${noms}</div>`;
 	}).join('');
 	lieuxTerrainAlerteEl.innerHTML = `<div style="font-weight:bold;">⚠️ ${total} lieu(x) sur une case de terrain ≠ 1</div>`
 		+ `<div style="color:#b98;margin-top:2px;">Hors des flèches de déplacement : 🧭 seulement (2/3/5), inatteignable (0/9).</div>`
@@ -5784,10 +5786,10 @@ function _lotRenderCompo() {
 			// ⚠️ La catégorie voyage par un `data-cat` lu en JS, JAMAIS dans un
 			// `onchange="…('${cat}')"` : une apostrophe la casserait (CLAUDE.md §9),
 			// et des catégories à espaces existent déjà en base (« Porte de rempart »).
-			return `<div class="lot-compo-ligne${c.tenancier ? '' : ' sans-tenancier'}" data-cat="${_escHtml(c.categorie)}">
+			return `<div class="lot-compo-ligne${c.tenancier ? '' : ' sans-tenancier'}" data-cat="${escapeHtml(c.categorie)}">
 				<input type="checkbox" ${n > 0 ? 'checked' : ''}
 					onchange="_lotCocher(this, this.checked)">
-				<span class="cat" title="${c.tenancier ? '' : 'Aucun pnj:marchand_' + _escHtml(c.categorie) + ' en base'}">${_escHtml(c.categorie)}${c.tenancier ? '' : ' ⚠'}</span>
+				<span class="cat" title="${c.tenancier ? '' : 'Aucun pnj:marchand_' + escapeHtml(c.categorie) + ' en base'}">${escapeHtml(c.categorie)}${c.tenancier ? '' : ' ⚠'}</span>
 				<span class="deja">déjà ${c.deja}</span>
 				<input type="number" min="0" max="99" value="${n}"
 					onchange="_lotQuantite(this, this.value)">
@@ -5925,13 +5927,13 @@ function _lotRenderTable() {
 		return;
 	}
 	const opts = (liste, choisie) => (liste || []).map(f =>
-		`<option value="${_escHtml(f)}"${f === choisie ? ' selected' : ''}>${_escHtml(f)}</option>`).join('');
+		`<option value="${escapeHtml(f)}"${f === choisie ? ' selected' : ''}>${escapeHtml(f)}</option>`).join('');
 	_lotEl('lot-table').innerHTML =
 		`<thead><tr><th>Métier</th><th>Case</th><th>Enseigne</th><th>Image</th><th>Portrait</th><th></th></tr></thead><tbody>`
 		+ lotLignes.map((l, i) => `<tr data-i="${i}"${l.case_ok ? '' : ' class="sans-case"'}>
-			<td>${_escHtml(l.categorie)}</td>
+			<td>${escapeHtml(l.categorie)}</td>
 			<td class="case">${l.case_ok ? `${l.cx},${l.cy}` : 'aucune'}</td>
-			<td class="enseigne"><input type="text" value="${_escHtml(l.label)}"
+			<td class="enseigne"><input type="text" value="${escapeHtml(l.label)}"
 				oninput="_lotEdit(${i}, 'label', this.value)" placeholder="enseigne…"></td>
 			<td><select onchange="_lotEdit(${i}, 'image', this.value)">${opts(l.images, l.image)}</select></td>
 			<td><select onchange="_lotEdit(${i}, 'portrait', this.value)"><option value="">— aucun —</option>${opts(l.portraits, l.portrait)}</select></td>
@@ -6386,7 +6388,7 @@ function updateLegendLieux() {
 		const item = document.createElement('div');
 		item.className = 'legend-item';
 		item.innerHTML = `<div class="legend-dot" style="background:${couleur};border-radius:50%;`
-			+ `border:${bordure || '1px solid rgba(255,255,255,0.6)'}"></div><span>${_escHtml(texte)}</span>`;
+			+ `border:${bordure || '1px solid rgba(255,255,255,0.6)'}"></div><span>${escapeHtml(texte)}</span>`;
 		legendEl.appendChild(item);
 	};
 	LIEUX_PNJ_ETATS.forEach(e => ligne(e.couleur, e.label));
@@ -6704,9 +6706,6 @@ function renderZoneProfilWeights() {
 }
 
 // ── CONTENU PAR DÉFAUT DES ZONES (utils/zones.py, `peupler_lieu`) ─────────────
-function _escZ(s) {
-	return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
 const _CONTENU = {
 	rencontres: { cle: 'espece', defauts: 'defauts_rencontres', defs: () => especesDefs, vide: 'espèce' },
 	ressources: { cle: 'ressource', defauts: 'defauts_ressources', defs: () => itemsDefs, vide: 'ressource' },
@@ -6727,11 +6726,11 @@ function renderZoneContenu() {
 	const p = zonesPlacements[selectedZoneIdx];
 	c.innerHTML = Object.entries(_CONTENU).map(([champ, conf]) => {
 		const ids = p[champ] || [];
-		const puces = ids.map((id, i) => `<span class="zchip on" data-zc-champ="${champ}" data-zc-idx="${i}" title="Retirer">${_escZ(_nomContenu(champ, id))} ✕</span>`).join('')
+		const puces = ids.map((id, i) => `<span class="zchip on" data-zc-champ="${champ}" data-zc-idx="${i}" title="Retirer">${escapeHtml(_nomContenu(champ, id))} ✕</span>`).join('')
 			|| `<span style="color:#888;">aucune ${conf.vide}</span>`;
 		const options = Object.values(conf.defs())
 			.slice().sort((a, b) => (a.nom || a._id).localeCompare(b.nom || b._id))
-			.map(d => `<option value="${_escZ(d._id)}">${_escZ(d.nom || d._id)}</option>`).join('');
+			.map(d => `<option value="${escapeHtml(d._id)}">${escapeHtml(d.nom || d._id)}</option>`).join('');
 		return `<div style="margin-bottom:6px;">
 			<div style="font-size:.66rem;color:var(--muted);margin-bottom:2px;">${champ === 'rencontres' ? 'Espèces' : 'Ressources'}</div>
 			<div class="renc-zones">${puces}</div>
@@ -6789,11 +6788,11 @@ function renderDefautsZones() {
 			if (!defauts.length) return '';
 			const puces = defauts.map(d => {
 				const exclu = estExcluDefaut(conf.cle, d[conf.cle], z._id);
-				const reg = (d.regions || []).length ? ` · ${_escZ(d.regions.join(', '))}` : '';
-				return `<span class="zchip ${exclu ? '' : 'on'}" data-dz-id="${_escZ(d[conf.cle])}" data-dz-zone="${_escZ(z._id)}"
-					style="${exclu ? 'text-decoration:line-through;opacity:.6;' : ''}" title="${exclu ? 'Exclu de ce lieu — cliquer pour le rétablir' : 'Cliquer pour exclure de ce lieu'}">${_escZ(_nomContenu(champ, d[conf.cle]))}${reg}</span>`;
+				const reg = (d.regions || []).length ? ` · ${escapeHtml(d.regions.join(', '))}` : '';
+				return `<span class="zchip ${exclu ? '' : 'on'}" data-dz-id="${escapeHtml(d[conf.cle])}" data-dz-zone="${escapeHtml(z._id)}"
+					style="${exclu ? 'text-decoration:line-through;opacity:.6;' : ''}" title="${exclu ? 'Exclu de ce lieu — cliquer pour le rétablir' : 'Cliquer pour exclure de ce lieu'}">${escapeHtml(_nomContenu(champ, d[conf.cle]))}${reg}</span>`;
 			}).join('');
-			return `<div style="margin-bottom:6px;"><div style="font-size:.66rem;color:var(--muted);">${_escZ(z.nom || z._id)}</div><div class="renc-zones">${puces}</div></div>`;
+			return `<div style="margin-bottom:6px;"><div style="font-size:.66rem;color:var(--muted);">${escapeHtml(z.nom || z._id)}</div><div class="renc-zones">${puces}</div></div>`;
 		}).join('');
 		box.innerHTML = `<div style="border-top:1px solid var(--border);margin-top:10px;padding-top:8px;">
 			<label style="font-size:.7rem;color:var(--accent);">🗺️ Défauts des zones (<a href="/admin/zones" target="_blank" style="color:var(--accent2);">/admin/zones</a>)</label>
@@ -6824,7 +6823,7 @@ async function sauverExclusions() {
 			body: JSON.stringify({ exclusions: lieuExclusions, sans_defauts: lieuSansDefauts }),
 		});
 		const data = await res.json().catch(() => ({}));
-		if (!res.ok) { setStatus(`<span style="color:var(--danger)">Erreur : ${_escZ(data.detail || res.status)}</span>`); return; }
+		if (!res.ok) { setStatus(`<span style="color:var(--danger)">Erreur : ${escapeHtml(data.detail || res.status)}</span>`); return; }
 		lieuExclusions = data.exclusions || [];
 		lieuSansDefauts = !!data.sans_defauts;
 		renderDefautsZones();
@@ -6952,8 +6951,8 @@ function depRendrePortes() {
 		const dispo = interne || !!lieuSelect.querySelector('option[value="' + CSS.escape(dest.lieu) + '"]');
 		// ⚠️ Retrouvée par son `_id` et non par sa destination : deux connexions internes
 		// partagent la même (la carte courante).
-		html += '<button class="dep-porte" data-dep-conn="' + _escAttr(conn._id) + '"'
-			+ (dispo ? '' : ' disabled') + '>' + (interne ? '🔀 ' : '➔ ') + _escHtml(nom)
+		html += '<button class="dep-porte" data-dep-conn="' + escapeHtml(conn._id) + '"'
+			+ (dispo ? '' : ' disabled') + '>' + (interne ? '🔀 ' : '➔ ') + escapeHtml(nom)
 			+ (dispo ? '' : ' — sans grille, pas éditable ici') + '</button>';
 	});
 	depPortesEl.innerHTML = html;
@@ -7120,8 +7119,8 @@ function depOpenBtnClic() {
 	tracerVoies();
 	// Le message du tracé part dans la carte masquée : la barre de statut en rend compte.
 	setStatus(voies
-		? `🛤️ ${_escHtml(_voiesComptes())}`
-		: `<span style="color:var(--danger)">${_escHtml(voiesMsgEl ? voiesMsgEl.textContent : 'Tracé impossible.')}</span>`);
+		? `🛤️ ${escapeHtml(_voiesComptes())}`
+		: `<span style="color:var(--danger)">${escapeHtml(voiesMsgEl ? voiesMsgEl.textContent : 'Tracé impossible.')}</span>`);
 }
 
 depOpenBtn.addEventListener('click', depOpenBtnClic);
@@ -7639,7 +7638,7 @@ function ouvrirAideEditeur() {
 	const points = document.getElementById('aide-ed-points');
 	if (!points.children.length) {
 		points.innerHTML = AIDE_ED_ETAPES.map((e, k) =>
-			`<button type="button" onclick="aideEditeurAller(${k})" title="${_escHtml(e.titre)}" aria-label="Étape ${k + 1} : ${_escHtml(e.titre)}">${k + 1}</button>`).join('');
+			`<button type="button" onclick="aideEditeurAller(${k})" title="${escapeHtml(e.titre)}" aria-label="Étape ${k + 1} : ${escapeHtml(e.titre)}">${k + 1}</button>`).join('');
 	}
 	aideEdFocusAvant = document.activeElement;
 	document.getElementById('aide-ed-overlay').hidden = false;

@@ -53,10 +53,9 @@ function livreTextesALire(item) {
  *  jamais dans un nouvel onglet ; un second clic la referme (`livreImageBascule`). */
 function livreImagesHtml(item) {
 	if (!item || item.contenu_scelle || !Array.isArray(item.images) || !item.images.length) return '';
-	const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 	return '<div class="livre-images">' + item.images.map(im =>
 		`<button type="button" class="livre-image" aria-expanded="false" title="Voir en taille réelle" onclick="livreImageBascule(this)">`
-		+ `<img src="${esc(im.url)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></button>`
+		+ `<img src="${escapeHtml(im.url)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></button>`
 	).join('') + '</div>';
 }
 

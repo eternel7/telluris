@@ -574,8 +574,10 @@ RELATION_MIN_CLES = frozenset({"lieux", "seuil"})
 
 
 def quete_decrite(cle: str, filtre) -> bool:
-	"""Un `quete_active` qui DÉCRIT sa quête (type, cible, donneur…), forme venue des barrières."""
-	return cle == "quete_active" and isinstance(filtre, dict) and bool(QUETE_ACTIVE_DESCRIPTIFS & set(filtre))
+	"""Un `quete_active` qui DÉCRIT sa quête (type, cible, donneur…), forme venue des barrières ; sans aucun
+	filtre, « une quête quelconque en cours »."""
+	return cle == "quete_active" and isinstance(filtre, dict) and (
+		bool(QUETE_ACTIVE_DESCRIPTIFS & set(filtre)) or not set(filtre) - {"attendu"})
 
 
 def relation_min_ok(filtre, relation_fn) -> bool:

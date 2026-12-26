@@ -10,10 +10,11 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'templates', 'admin_vocations.html'), 'utf8');
-for (const nom of ['escapeHtml', 'plusCourtsChemins', 'coutsEtapes']) {
+for (const nom of ['plusCourtsChemins', 'coutsEtapes']) {
 	// une fonction finit à la première ligne qui se ferme en colonne 0 (ou sur sa seule ligne)
 	const m = html.match(new RegExp(`^function ${nom}\\((?:.*\\}$|[^]*?^\\}$)`, 'm'));
 	assert.ok(m, `fonction ${nom} introuvable`);

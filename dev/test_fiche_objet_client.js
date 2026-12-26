@@ -20,6 +20,7 @@
 const path = require('path');
 const fs = require('fs');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const TEMPLATE = path.join(__dirname, '..', 'templates', 'play_town_telluris.html');
@@ -41,7 +42,6 @@ function extraire(nom, source = js) {
 const capacites = fs.readFileSync(path.join(__dirname, '..', 'templates', 'scripts', 'capacites_texte.js'), 'utf8');
 vm.runInThisContext(extraire('regenTexte', capacites));
 globalThis._sortEffetsLabel = e => e.riposte ? '↩️ riposte' : '';
-globalThis.escapeHtml = t => String(t).replace(/</g, '&lt;');
 for (const nom of ['_itemMode', '_weaponModeText', '_porteeArme', '_effetsLecture', '_effetsChips', '_cibleCoup', '_effetsRow',
 	'_pouvoirsText', '_textRow', '_desamorcageBonus', '_desamorcageText', '_desamorcageNote']) {
 	vm.runInThisContext(extraire(nom));

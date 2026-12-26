@@ -3,6 +3,7 @@
 <head>
 	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
 	<script src="{{ script_url('session.js') }}"></script>
+	<script src="{{ script_url('echapper.js') }}"></script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Telluris — {{ title }}</title>
@@ -413,12 +414,6 @@ const STATS_CLES = {{ stats_forcables | tojson | safe }};
 
 // Ce qui défile ici vient de la base (noms d'espèces, de personnages, de sorts) :
 // tout ce qui part dans un template literal innerHTML passe par escapeHtml.
-function escapeHtml(s) {
-	return String(s ?? '').replace(/[&<>"']/g, c => ({
-		'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-	}[c]));
-}
-
 function setStatus(msg, kind) {
 	const el = $('run-status');
 	el.textContent = msg || '';

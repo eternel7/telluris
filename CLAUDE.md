@@ -85,6 +85,7 @@ utils/
                          #   (`refresh:<sha256>`), ROTATION à chaque usage, grâce 30 s (requêtes
                          #   parallèles), réutilisation → famille révoquée ; `RafraichissementMiddleware`
                          #   renouvelle AVANT tout endpoint et pose `x-session: aucune` sans session
+  commun.py              # petites fonctions partagées (pur) : `now_epoch`, `entier`
   characters.py          # get/selected character, sync_equipment_bonus, grant_xp,
                          #   carried_weight, charge_max_of, références d'items (item_ref_*)
   musique.py             # musique de /play (pur) : UNE seule, intro > fête en cours > taverne > `musique` du lieu, fondus dans le payload
@@ -417,6 +418,8 @@ templates/
                          #     enveloppe fetch, <head> de /play, /combat, /auth, accueil ; sondage = en-tête `x-attente: non` ;
                          #     page en partance (`beforeunload`) : tout clic de bouton avalé jusqu'au déchargement)
                          #   partage.js (bouton `data-partager`, icône SVG sans libellé, couleur `--muted` de la page : partage natif, sinon copie de l'URL ; pages du lore)
+                         #   echapper.js (`escapeHtml` : SEULE fonction d'échappement, chargée juste après session.js)
+                         #   conditions_editeur.js (constructeur de conditions à menus : présence d'un PNJ ↔ choix de /admin/dialogues)
                          #   conflit.js (409 « Conflit de sauvegarde » dit en douceur : bulle unique via `showToast`, /play ↔ /combat)
                          #   colonisation.js (panneau de l'implantation : fonder, onglets Site / Population / Bâtiments / Défense)
                          #   accordeon.js (accordéon PARTAGÉ, avant colonisation.js : sections titrées d'un onglet → volets, un seul ouvert,
@@ -438,6 +441,7 @@ templates/
   resources/             # assets statiques (characters, towns, maps, monsters, icons, pnj, sounds)
 dev/
   gen_*.py               # générateurs de contenu → jsons/*_a_importer.json (catalogue : docs/catalogue_contenu.md)
+  dumps.py               # dernier dump committé (`dernier_dump`, `dump_demande`) — jamais un glob recopié
   lint_dialogues.py · export_bestiaire.py · gen_grille_image.py
   retires/               # scripts à ne plus lancer (historique), hors de /admin/dev-tools : retires/README.md
   calibrer_grille_image.py

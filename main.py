@@ -1878,6 +1878,14 @@ def admin_lint_dialogues(
 # document complet à coller dans la carte d'import de `/admin`. Elle lit les docs par
 # `GET /admin/table/data?type=pnj` et se fait contrôler par `POST /admin/lint-dialogues`.
 
+def _conditions_d_un_choix() -> dict:
+	voc = acces.vocabulaire_conditions()
+	voc["cles"] = sorted(lint_dialogues.CONDITIONS_STRUCTUREES)
+	voc["textes"] = dict(voc["textes"], offre="quete:")
+	voc["flags"] = sorted(lint_dialogues.FLAGS_CONNUS)
+	return voc
+
+
 def _vocabulaire_dialogues() -> dict:
 	"""Le vocabulaire que le moteur consomme RÉELLEMENT, servi au template.
 
@@ -1892,13 +1900,15 @@ def _vocabulaire_dialogues() -> dict:
 	return {
 		"placeholders": sorted(lint_dialogues.PLACEHOLDERS_CONNUS),
 		"flags": sorted(lint_dialogues.FLAGS_CONNUS),
-		"conditions_structurees": sorted(lint_dialogues.CONDITIONS_STRUCTUREES),
 		"conditions_quete": sorted(lint_dialogues.CONDITIONS_QUETE),
 		"quete_cles": sorted(lint_dialogues.QUETE_REUSSIE_CLES),
 		"relation_cles": sorted(lint_dialogues.RELATION_CLES),
 		# Échelle des rangs de guilde, DANS L'ORDRE (sélecteurs de l'aperçu pas à pas).
 		"rangs": acces.vocabulaire_conditions()["rangs"],
 		"paliers": acces.vocabulaire_conditions()["paliers"],
+		# Constructeur de conditions d'un choix (scripts/conditions_editeur.js), commun au formulaire de lieu :
+		# le vocabulaire des lieux, plus ce qui n'a de sens que face à un PNJ (`offre`, flags).
+		"conditions": _conditions_d_un_choix(),
 		"fin": lint_dialogues.FIN,
 		# Jet de caractéristique d'un choix (`pnj.jet_de`) : stats lançables.
 		"stats": list(exigence_caract.STATS),
@@ -1941,9 +1951,6 @@ def _vocabulaire_dialogues() -> dict:
 			"don": sorted(f for f in lint_dialogues.FLAGS_CONNUS if f.startswith("don_")),
 			"apport": sorted(f for f in lint_dialogues.FLAGS_CONNUS if f.startswith("apport_")),
 		},
-		# Même source que les conditions de présence du formulaire de lieu (`creation_options`).
-		"acces_conditions": acces.vocabulaire_conditions()["cles"],
-		"acces_sous_filtres": acces.vocabulaire_conditions()["sous_filtres"],
 	}
 
 

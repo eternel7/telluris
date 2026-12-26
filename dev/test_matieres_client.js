@@ -18,6 +18,7 @@
 const path = require('path');
 const fs = require('fs');
 const assert = require('assert');
+require('./_echapper');
 const vm = require('vm');
 
 const { scriptsInline } = require('./_template_js');
@@ -35,7 +36,7 @@ function extraire(nom, source) {
 	throw new Error('accolades déséquilibrées dans ' + nom);
 }
 
-['plier', 'escapeHtml', 'valeurDe', 'trierEntrees', 'indexRecherche', 'filtrerEntrees', 'colonneIgnoree',
+['plier', 'valeurDe', 'trierEntrees', 'indexRecherche', 'filtrerEntrees', 'colonneIgnoree',
 	'echelleColonne', 'intensite', 'couleurChaleur', 'basculerEpingle', 'graduations', 'jitter', 'csvCellule']
 	.forEach(n => vm.runInThisContext(extraire(n, js)));
 

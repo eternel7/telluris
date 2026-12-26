@@ -3,6 +3,7 @@
 <head>
 	{# Session expirée (401 / x-session: aucune) → /auth. AVANT les scripts de la page. #}
 	<script src="{{ script_url('session.js') }}"></script>
+	<script src="{{ script_url('echapper.js') }}"></script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Telluris — {{ title }}</title>
@@ -768,12 +769,6 @@ const importLintReport = document.getElementById('import-lint-report');
 function lintClear() {
 	importLintReport.classList.remove('active');
 	importLintReport.innerHTML = '';
-}
-
-function escapeHtml(s) {
-	return String(s).replace(/[&<>"']/g, c => ({
-		'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-	}[c]));
 }
 
 function lintRender(bilan) {
